@@ -1,7 +1,7 @@
 export const schema={index:'u8',age:'f32',warp:'f32',burst:'f32'}
 export const bounds=180
 export const vertexCount=192*6*12
-export const pipeline={blend:'add',depthWriteEnabled:false}
+export const pipeline={blend:{color:{srcFactor:'one',dstFactor:'one'},alpha:{srcFactor:'zero',dstFactor:'one'}},depthWriteEnabled:false}
 export const shader=`
 struct VertexOutput {at:vec3f,uv:vec2f,rgb:vec3f,kind:f32}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{

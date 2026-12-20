@@ -14,6 +14,7 @@ export function step(own, dt) {
   if (!me || own.player !== me) return;
   // `go.x`, `go.z`: m/s they go now. The mover takes them on by it in every step until it says 0, and a doorway that turns them turns it
   const go = own.motion.move;
+  if (own.voyage.mode!==3) {go.x=go.z=0;return}
   // the hand is let go of as its player walks on into another game, and while they ride a thing: they stop
   if (dt === 0 || own.at.parent !== null) { if (go.x !== 0 || go.z !== 0) go.x = go.z = 0; return; }
   // two keys held push no harder than one, and `slow` held makes a full push a soft one: a walk where a hand has keys and no soft push
