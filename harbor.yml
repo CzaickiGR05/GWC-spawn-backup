@@ -1,6 +1,8 @@
 sea:
   at: [1, 0, -41.35, -300]
   color: [0.43, 0.061, 213]
+  size: [2000, 80, 750]
+  water/body: { clear: 3, waves: [0.25, 0.2] }
 port0:
   at: [1,0,0,-17]
   rotation: [0,0,0]
