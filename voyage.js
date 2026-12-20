@@ -1,0 +1,5 @@
+export const schema={mode:'u8',hero:'u8',hp:'f32',charge:'f32',cool:'f32',hit:'f32',panic:'bool',fire:'button',use:'button',fight:'button',trick:'button',ultimate:'button',pause:'button',map:'button',boss:'f32'}
+export const starts={mode:3,hp:100,fire:['Mouse0','PadRB'],use:['KeyE','PadY'],fight:['KeyF','PadX'],trick:['ShiftLeft','PadB'],ultimate:'KeyQ',pause:['Escape','PadStart'],map:['KeyM','PadBack']}
+let ring=spawn({press:{},text:'BELL',style:'position:absolute;bottom:32%;right:30px;padding:20px;background:#142332;border-radius:32px'})
+let foe=null
+export function step(p,dt){if(p.player!==me)return;let v=p.voyage;if(p.at.y< -2||p.at.z< -44){p.at=[1,0,1,-26];v.boss=0}if((v.use.pressed||ring.press.pressed)&&p.at.z< -24)v.boss=100;if(v.boss>0){if(!foe)foe=spawn({at:[1,0,0,-39],passable:true,'shape/box':true,size:[2,1.5,5],color:[.45,.05,250]});foe.at.x=6*Math.sin(time.now);if(v.fire.pressed||ring.press.pressed)v.boss-=10;if(Math.abs(foe.at.x)<2&&p.at.z< -32)v.hp-=12*dt;if(v.hp<=0){v.hp=100;p.at=[1,0,1,0];v.boss=0}}else if(foe){destroy(foe);foe=null}ring.text=v.boss>0?'FIRE '+v.boss:p.at.z< -24?'BELL':'TO PIER ↓'}

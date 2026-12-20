@@ -3,6 +3,7 @@ you:
   per: player
   avatar: {}
   walk: {}
+  voyage: {}
   motion/move: {}
   physics/body: { shape: capsule, kinematic: true, upright: true, layer: 31, mask: 0x7fffffff }
   at: [1, 0, .9, 0]
