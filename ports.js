@@ -1,0 +1,1 @@
+export const ports=[{x:10,z:14,name:'Amity Police Department',note:'Mission Board • Chapters coming soon'},{x:4,z:15,name:'Police Blazer',note:'Patrol vehicle • Driving coming soon'},{x:-3,z:-15,name:"Quint’s Shack",note:'Charters by appointment'},{x:3,z:-18,name:'The Orca',note:'Moored • Sailing coming soon'},{x:17,z:-2,name:'Lifeguard Tower',note:'Watch the shallows'}]

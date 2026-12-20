@@ -1,15 +1,103 @@
 sea:
   at: [1, 0, -41.35, -300]
   color: [0.43, 0.061, 213]
-  size: [2000, 80, 750]
-  water/body: { clear: 3, waves: [0.25, 0.2] }
-pier:
-  shape/box: true
-  at: [1, 0, -0.18, -17]
-  size: [6, 0.44, 38]
-  color: [0.55, 0.065, 63]
-shack:
-  shape/box: true
-  at: [1, -6, 2, -15]
-  size: [6, 4, 8]
-  color: [0.44, 0.075, 32]
+port0:
+  at: [1,0,0,-17]
+  rotation: [0,0,0]
+  waterfront: 0
+port1:
+  at: [1,-6,0,-15]
+  rotation: [0,1.5708,0]
+  waterfront: 1
+port2:
+  at: [1,10,0,18]
+  rotation: [0,3.14159,0]
+  waterfront: 2
+port3:
+  at: [1,4,0,16]
+  rotation: [0,3.14159,0]
+  waterfront: 3
+port4:
+  at: [1,5,-1.35,-18]
+  rotation: [0,0,0]
+  waterfront: 4
+port5:
+  at: [1,17,0,-2]
+  rotation: [0,0,0]
+  waterfront: 5
+port6:
+  at: [1,1.9,0,-33]
+  rotation: [0,0,0]
+  waterfront: 6
+port7:
+  at: [1,-6,0,-7]
+  rotation: [0,1.5708,0]
+  waterfront: 7
+port8:
+  at: [1,-6,0,-23]
+  rotation: [0,1.5708,0]
+  waterfront: 7
+port9:
+  at: [1,-36,0,19]
+  rotation: [0,3.14159,0]
+  waterfront: 8
+port10:
+  at: [1,-26,0,19]
+  rotation: [0,3.14159,0]
+  waterfront: 9
+port11:
+  at: [1,-16,0,19]
+  rotation: [0,3.14159,0]
+  waterfront: 10
+port12:
+  at: [1,-6,0,19]
+  rotation: [0,3.14159,0]
+  waterfront: 8
+port13:
+  at: [1,22,0,19]
+  rotation: [0,3.14159,0]
+  waterfront: 9
+port14:
+  at: [1,32,0,19]
+  rotation: [0,3.14159,0]
+  waterfront: 10
+port15:
+  at: [1,42,0,19]
+  rotation: [0,3.14159,0]
+  waterfront: 8
+port16:
+  at: [1,-42,0,26]
+  rotation: [0,0,0]
+  waterfront: 9
+port17:
+  at: [1,-32,0,26]
+  rotation: [0,0,0]
+  waterfront: 9
+port18:
+  at: [1,-22,0,26]
+  rotation: [0,0,0]
+  waterfront: 9
+port19:
+  at: [1,-12,0,26]
+  rotation: [0,0,0]
+  waterfront: 9
+port20:
+  at: [1,-2,0,26]
+  rotation: [0,0,0]
+  waterfront: 9
+port21:
+  at: [1,8,0,26]
+  rotation: [0,0,0]
+  waterfront: 9
+port22:
+  at: [1,18,0,26]
+  rotation: [0,0,0]
+  waterfront: 9
+port23:
+  at: [1,28,0,26]
+  rotation: [0,0,0]
+  waterfront: 9
+port24:
+  at: [1,38,0,26]
+  rotation: [0,0,0]
+  waterfront: 9
