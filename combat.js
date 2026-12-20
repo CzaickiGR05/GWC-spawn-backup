@@ -1,5 +1,8 @@
 import {act} from 'lib/avatar/acts'
 import {hand as grasp} from 'lib/hands'
+import {PERSON} from 'lib/avatar/motion'
+import {motion,play,stop} from 'lib/motion'
+const aiming=motion(PERSON,'Deck guard',1,(p,t)=>{p.ik('rightHand',.132,.214,-.258);p.ik('leftHand',.056,.19,-.302)},{loop:true})
 import {sound} from 'lib/sound'
 let all=[],targets=[],fish,gun,barrel,clock=0,delay=0,combo=0,last=-2,lock=0,freeze=0,ult=0,ammo=6
 function make(n,x,y,z){let t=spawn({tackle:n,at:[1,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:true});all.push(t);return t}
@@ -10,7 +13,7 @@ function spray(a,n,count){for(let i=0;i<count;i++){let x=Math.sin(i*13)*4,z=Math
 function line(a,b,n,w,life){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,t=make(n,a.x+x/2,a.y+y/2,a.z+z/2);t.size=[w,w,Math.hypot(x,y,z)];t.rotation=[-Math.atan2(y,Math.hypot(x,z)),Math.atan2(x,z),0];fx(t,life)}
 function audio(name){sound(name,undefined,{gain:.52})}
 export function combat(p,dt,input){let v=p.voyage,q=v.hero,a=p.at
-if(v.mode<3||v.hp<=0){if(gun){grasp(p,'right',null);grasp(p,'left',null)}for(let t of all)destroy(t);all=[];targets=[];gun=fish=barrel=null;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
+if(v.mode<3||v.hp<=0){if(gun){stop(p,aiming,.06);grasp(p,'right',null);grasp(p,'left',null)}for(let t of all)destroy(t);all=[];targets=[];gun=fish=barrel=null;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
 if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
 clock+=dt;delay-=dt;lock-=dt;v.cool=Math.max(0,v.cool-dt)
 for(let t of all)if(t.lifeFX!==undefined){t.tickFX?.(t,dt);if((t.lifeFX-=dt)<=0)remove(t)}
@@ -23,8 +26,7 @@ if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35)
 if(lock>0&&q){if(!barrel)barrel=make(3,0,0,0);barrel.at=[1,f.x+2,-.88,f.z];line(f,barrel.at,11,.034,.035)}}
 if(barrel&&(!fish||lock<=0)){remove(barrel);barrel=null}
 let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?8:ult>0&&!q?7:q?6:5
-let changedGun=!gun||gun.tackle!==n;if(changedGun){if(gun){grasp(p,'right',null);grasp(p,'left',null)}remove(gun);gun=spawn({at:[1,hand.x,hand.y,hand.z],size:[1,1,1],rotation:[0,h,0],passable:true,tackle:n,grip:[0,-.045,0]});all.push(gun)}gun.at=[1,hand.x,hand.y,hand.z];gun.rotation=[k+(delay>.22?.15:0),h+(melee?(clock-last-.15)*9:0),0]
-if(changedGun){grasp(p,'right',gun);if((q||n===7)&&!melee)grasp(p,'left',gun)}
+let changedGun=!gun||gun.tackle!==n;if(changedGun){if(gun){stop(p,aiming,.06);grasp(p,'right',null);grasp(p,'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:p,on:'rightHand',grip:[0,-.05,0]}});all.push(gun);grasp(p,'right',gun);if(!melee)play(p,aiming,{fade:.13})}
 let best=100,target=null,box=null
 function aim(t,r){let b=t.at,X=b.x-cam.at.x,Y=b.y-cam.at.y,Z=b.z-cam.at.z,d=Math.hypot(X,Y,Z),dot=(X*x+Z*z)*Math.cos(k)+Y*Math.sin(k),miss=Math.sqrt(Math.max(0,d*d-dot*dot));if(dot>0&&d<55&&miss<(r?1.35+d*.1:6+d*.19)&&miss/d+(r?0:-.12)<best){best=miss/d+(r?0:-.12);target=t;box=r}}
 for(let r of targets)if(r.t)aim(r.t,r);if(fish)aim(fish,null)
