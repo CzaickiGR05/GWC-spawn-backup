@@ -1,0 +1,4 @@
+// World-level scene treatment. Custom styles can replace either function independently.
+export const profiles={amity:{sun:[-.25,-2.52,0],intensity:3.1,fog:.006,white:[1.07,1,.91],grain:.024,skyTop:[.114,.307,.53],skyHaze:[.88,.69,.51],grade:`fn coastalPrint(c:vec3f)->vec3f {let fogLift=vec3f(.008,.015,.019);return fogLift+max(c-vec3f(.007),vec3f(0.))*vec3f(1.05,1.015,.97);}`}}
+export const profile=profiles.amity
+export function step(){for(let t of changed('light/sun')){if(t.light.sun.intensity!==profile.intensity){t.light.sun.intensity=profile.intensity;t.rotation=profile.sun}}}
