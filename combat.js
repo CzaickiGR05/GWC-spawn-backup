@@ -9,7 +9,7 @@ function line(a,b,n,w,life){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,t=make(n,a.x+x/2,a
 function audio(name){sound(name,undefined,{gain:.52})}
 export function combat(p,dt,input){let v=p.voyage,q=v.hero,a=p.at
 if(v.mode<3||v.hp<=0){for(let t of all)destroy(t);all=[];targets=[];gun=fish=barrel=null;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
-if((freeze-=dt)>0)dt*=.08
+if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
 clock+=dt;delay-=dt;lock-=dt;v.cool=Math.max(0,v.cool-dt)
 for(let t of all)if(t.lifeFX!==undefined){t.tickFX?.(t,dt);if((t.lifeFX-=dt)<=0)remove(t)}
 if(!targets.length)for(let i=0;i<6;i++)targets.push({x:i%2?1.85:-1.85,z:-4-i*4.3,resp:0})
