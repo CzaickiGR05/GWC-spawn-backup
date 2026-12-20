@@ -11,8 +11,8 @@ if(i<3.5){let tube=f32(id/192u);let s=f32(id%192u)+q.x;let a=s*.032724925;let uv
 let h=hash(id,444u);let theta=h.x*6.283185+t*(.11+h.w*.13);let ray=vec3f(cos(theta),sin(theta),h.y*2.-1.);let uv=q*2.-1.;var center=ray*(h.z*16.);var extent=vec2f(.007+h.w*h.w*h.w*.048);var col=mix(cold,flare,h.y)*(.6+.4*sin(t*2.+h.x*232.));var kind=2.;
 if(id<950u){let m=fract(h.x-t*.34-w);let a=m*9.+t*1.4+3.14159*f32(id%2u);let r=m*8.;center=vec3f(cos(a)*r,sin(a)*r*.42,sin(a*.9)*2.*m)+.28*(h.zyx-.5);extent=vec2f(.09+.11*h.w);col=mix(cold,hot,f32(id%2u))*(1.-m)*.68;}
 if(id>=950u&&id<1120u){center=ray*(5.+5.*h.z)+vec3f(0.,0.,-2.);extent=vec2f(.08,.4)*(.55+h.w);kind=3.;col*=.42;}
-if(id>=1120u&&id<1400u){let u=max(0.,b-.65*h.z);center=ray*(u*(2.+h.z*2.))+vec3f(0.,0.,u*3.);extent=vec2f(.23,1.12)*smoothstep(0.,.4,u)*(1.-smoothstep(2.6,4.3,u));kind=3.;col*=4.;}
-if(id==1400u){center=vec3f(0.);extent=vec2f(6.+wave*6.+w*w*45.);col=vec3f(.32,.6,1.1)*(1.+wave*3.+w*6.);kind=4.;}
+if(id>=1120u&&id<1400u){let u=max(0.,b-.65*h.z);center=ray*(u*(2.+h.z*2.))+vec3f(0.,0.,u*3.);extent=vec2f(.13,.74)*smoothstep(0.,.4,u)*(1.-smoothstep(2.6,4.3,u));kind=3.;col*=2.;}
+if(id==1400u){center=vec3f(0.);extent=vec2f(6.+wave*6.+w*w*45.);col=vec3f(.32,.6,1.1)*(1.+wave*1.5+w*6.);kind=4.;}
 let a=theta+1.57+t*h.y*.2;let offset=mat2x2f(cos(a),sin(a),-sin(a),cos(a))*(uv*extent);return VertexOutput(vec3f(0.,1000.,0.)+center+vec3f(offset,0.),uv,col,kind);
 }
 fn fragment(f:VertexOutput)->vec4f{let r=length(f.uv);var a=pow(max(0.,1.-r),2.);if(f.kind<1.5){a=1.-abs(f.uv.x);}else if(f.kind>3.5){a=pow(max(0.,1.-r),5.)+.45*pow(max(0.,1.-abs(f.uv.y)*18.),4.)*a;}else if(f.kind>2.5){a=select(0.,.25+.7*step(0.,f.uv.x),abs(f.uv.x)+abs(f.uv.y)<1.);}
