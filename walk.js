@@ -34,7 +34,9 @@ export function step(own, dt) {
   if (wants > 0 && stood > 0) { go.vy = LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
   const fell = go.airborne ? -go.vy : 0;
+  const dock=own.at.y>.64;
   move(own, dt);
+  if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if (!go.airborne && (foot-=Math.hypot(go.x,go.z)*dt)<=0 || fell>SOFT&&!go.airborne) {foot=1.72;const a=own.at; sound(a.y<.15?'cdn/sfx-short-footstep-splash-in-surf.mp3':a.z<1&&Math.abs(a.x)<9?'cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3':'cdn/sfx-one-boot-step-on-beach-sand.mp3',null,{gain:fell>SOFT?.38:.19,rate:1+Math.sin(time.now*12)*.09})}
   if (fell > SOFT && !go.airborne) haptic(fell > HARD ? "heavy" : "soft");
 }
