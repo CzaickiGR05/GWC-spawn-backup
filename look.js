@@ -34,6 +34,7 @@ fn skyLight(direction: vec3f, off: f32) -> vec3f {
 fn skyEase(t: f32) -> f32 { return t * (t * (3. - 2. * t)); }
 fn glowed(seen: vec3f, off: f32) -> vec3f { return mix(seen + (.92 * skyWarm - .92 * seen) * exp(-off / .05), skyGlow, exp(-off / .016)); }
 fn sky(direction: vec3f) -> vec3f {
+  if(camera.space==2u){return vec3f(.001,.003,.011)+vec3f(.006,.014,.052)*exp(-3.*abs(direction.y));}
   let off = sunOff(direction); let toSun = dot(direction, sunDirection()); let seen = skyLight(direction, off);
   // the sun's glare, skipped where it adds nought; its disc: the sky's one light over 1.25
   if (toSun > .97) {
