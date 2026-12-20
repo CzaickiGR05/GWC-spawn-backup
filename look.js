@@ -1,3 +1,4 @@
+import {profile} from './profiles'
 // The look: the blue hour over a field of long grass, the last of the sun on the horizon. lib/sky draws `sky`; lib/light lights the world by `environment`, the same sky with no sun's disc or wisp. `lit` is how a surface answers the light: the sun's (sun.yml) through its shadow, every lamp's, the sky's, as rough and as much a metal as it is, seen through the air's haze. `tonemap` says the color a light is on the screen: `lit` and `sky` end in it, so the picture has no pass after the scene. For an eye that opens in the dark, a glow or pixel art, list lib/tone and take those calls out: it calls `tonemap` itself.
 // the brush: grain made here once, which the sky's wisps are combed out of: no pixel works noise out
 const grain = new Uint8Array(128 * 128 * 4);
@@ -5,13 +6,13 @@ for (let i = 0, h = 7; i < grain.length; i++) { h = (Math.imul(h, 1664525) + 101
 export const textures = { grain: { source: grain, size: [128, 128], format: "rgba8unorm" } };
 export const shader = `
 // The colors, each as light (1: the picture's white). The sky: overhead, a quarter of the way up, low, at its foot; round a low sun and near it; its wisps; under the horizon, where the ground sends its color up
-const skyHigh = vec3f(0.0176, 0.0395, 0.2542); const skyUp = vec3f(0.0513, 0.0802, 0.3712); const skyLow = vec3f(0.5776, 0.1441, 0.1441);
-const skyFoot = vec3f(0.8714, 0.3231, 0.1022); const skyWarm = vec3f(1.0, 0.2542, 0.0685); const skyGlow = vec3f(1.0, 0.5271, 0.162);
-const skyWisp = vec3f(0.807, 0.2542, 0.3515); const skyUnder = vec3f(0.007, 0.0296, 0.0423); const skyBand = vec2f(.1, .38);
+const skyHigh = vec3f(${profile.skyTop}); const skyUp = vec3f(.31,.56,.73); const skyLow = vec3f(${profile.skyHaze});
+const skyFoot = vec3f(.87,.75,.6); const skyWarm = vec3f(1.0, 0.2542, 0.0685); const skyGlow = vec3f(1.0, 0.5271, 0.162);
+const skyWisp = vec3f(.96,.79,.65); const skyUnder = vec3f(0.007, 0.0296, 0.0423); const skyBand = vec2f(.1, .38);
 // the sun's disc, over white: an HDR screen shows it so
 const sunDisc = vec3f(6., 6., 5.13);
 // the air far off, and far off toward the sun; the share of light a meter of it stops
-const airFar = vec3f(0.1022, 0.1022, 0.3231); const airWarm = vec3f(1.0, 0.3231, 0.1022); const airThick = 0.0006;
+const airFar = vec3f(.6,.67,.71); const airWarm = vec3f(1.0, 0.3231, 0.1022); const airThick = ${profile.fog};
 fn grained(uv: vec2f) -> vec2f { return textureSampleLevel(grain, repeatSampler, uv, 0.).rg - .5; }
 // how far a unit direction is from the sun's, 0 at it, heights doubled: warm round a low sun, widest at the horizon
 fn sunOff(direction: vec3f) -> f32 { let sun = sunDirection(); return 1. - (dot(direction, sun) + 3. * direction.y * sun.y) * inverseSqrt((1. + 3. * direction.y * direction.y) * (1. + 3. * sun.y * sun.y)); }
@@ -34,15 +35,15 @@ fn skyLight(direction: vec3f, off: f32) -> vec3f {
 fn skyEase(t: f32) -> f32 { return t * (t * (3. - 2. * t)); }
 fn glowed(seen: vec3f, off: f32) -> vec3f { return mix(seen + (.92 * skyWarm - .92 * seen) * exp(-off / .05), skyGlow, exp(-off / .016)); }
 fn sky(direction: vec3f) -> vec3f {
-  if(camera.space==2u){return vec3f(.001,.003,.011)+vec3f(.006,.014,.052)*exp(-3.*abs(direction.y));}
+  if(u32(camera.space)==2u){return vec3f(.001,.003,.011)+vec3f(.006,.014,.052)*exp(-3.*abs(direction.y));}
   let off = sunOff(direction); let toSun = dot(direction, sunDirection()); let seen = skyLight(direction, off);
   // the sun's glare, skipped where it adds nought; its disc: the sky's one light over 1.25
   if (toSun > .97) {
     let near = 1. - toSun; let risen = step(-.02, direction.y); let glare = .15 * exp(-near / .0014);
-    if (near < .0016) { return tonemap(wisped(mix(seen, sunDisc, risen * max(glare, smoothstep(.00046, .00032, near))), direction, off)); }
-    return tonemapSDR(wisped(mix(seen, sunDisc, risen * glare), direction, off));
+    if (near < .0016) { return (wisped(mix(seen, sunDisc, risen * max(glare, smoothstep(.00046, .00032, near))), direction, off)); }
+    return (wisped(mix(seen, sunDisc, risen * glare), direction, off));
   }
-  return tonemapSDR(wisped(seen, direction, off));
+  return (wisped(seen, direction, off));
 }
 // wisps of high cloud, combed out along the wind
 fn wisped(light: vec3f, direction: vec3f, off: f32) -> vec3f {
@@ -63,15 +64,12 @@ fn lit(s: Lit) -> vec4f {
 fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { return color * (sunlight(at, normal) + lamplight(at, normal) + ambient(at, normal)); }
 fn hazed(color: vec3f, at: vec3f) -> vec3f {
   let way = at - camera.at; let far = length(way); let to = max(dot(way / max(far, .001), sunDirection()), 0.);
-  return tonemap(mix(color, mix(airFar, airWarm, exp(-(1. - to) / .02)), 1. - exp(-airThick * far)));
+  return (mix(color, mix(airFar, airWarm, exp(-(1. - to) / .02)), 1. - exp(-airThick * far)));
 }
 fn pbr(color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f) -> vec3f { return lit(Lit(color, at, normal, roughness, metalness, emissive)).rgb; }
-// tonemapSDR: the light as it is; over 0.8 it keeps its color nearing white, a tanh by an exp. An HDR screen shows what that lays at white over white, softly, by stops over 1.25, where light first reaches white; another's peak is 1. camera.peak, the same: the arm's first read keeps the arm
-fn tonemap(color: vec3f) -> vec3f {
-  let m = max(color.r, max(color.g, color.b)); if (m <= .8 && mainCamera.peak == 1.) { return color; }
-  let bent = tonemapSDR(color); let peak = camera.peak; if (peak == 1.) { return bent; }
-  let p = log2(peak); let s = log2(max(m / 1.25, 1.001));
-  return bent * exp2(p * s * s / (s * s + p * p));
-}
-fn tonemapSDR(color: vec3f) -> vec3f { let m = max(color.r, max(color.g, color.b)); if (m <= .8) { return color; } let e = exp((.8 - m) / .1); return color * ((1. + .6 * e) / (m + m * e)); }
+${profile.grade}
+fn tonemap(c:vec3f)->vec3f{let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
+fn bloom(c:vec3f)->vec3f{return .14*max(c-.85,vec3f(0.));}
+fn exposure(luminance:f32)->f32{return .92;}
+fn post(c:vec3f,uv:vec2f)->vec3f{let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}let grain35=grained(uv*camera.resolution/128.+fract(camera.time*24.)).x;return coastalPrint(c*vec3f(${profile.white}))*vignette+grain35*${profile.grain};}
 `;
