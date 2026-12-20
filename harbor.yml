@@ -1,0 +1,14 @@
+sea:
+  at: [1, 0, -1.35, -300]
+  size: [2000, 80, 750]
+  water/body: { clear: 3, waves: [0.25, 0.2] }
+pier:
+  shape/box: true
+  at: [1, 0, -0.18, -17]
+  size: [6, 0.44, 38]
+  color: [0.55, 0.065, 63]
+shack:
+  shape/box: true
+  at: [1, -6, 2, -15]
+  size: [6, 4, 8]
+  color: [0.44, 0.075, 32]
