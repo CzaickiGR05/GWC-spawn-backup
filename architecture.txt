@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "basedOnSpecVersion": 4,
+  "updatedAt": "2026-12-20T21:31:15.290Z",
+  "summary": "Gannon's World Collider is a space-1 coastal free-roam scene with procedural meadow terrain, a harbor pier, player movement, and a local first-person camera. Library tools provide land, light, sky, and water; player properties own movement and voyage state, while harbor.yml and sun.yml place the scene pieces.",
+  "scriptPaths": [],
+  "places": [
+    "space 1 - coastal meadow and harbor; player starts in you.yml at [1,0,.9,0], with procedural shore/road/grass, sea, pier and shack. Pier runs toward -Z; voyage.js stages the boss encounter beyond its end."
+  ],
+  "kit": [
+    "Interface - no shared button/panel/tab functions; voyage.js spawns a BELL/FIRE prompt (#142332), and pad.js spawns a round JUMP box with its own CSS, cream text and translucent states.",
+    "Screens - no named screen files or screen catalog; voyage.js only changes its BELL/FIRE/TO PIER prompt text.",
+    "Mods - none listed; no mods/<name> folders or mod catalogs appear in this world tree.",
+    "Characters and models - you.yml makes one avatar per player via avatar: {}; lib/avatar draws player figures. voyage.js spawns one moving shape/box boss placeholder; no model catalog or GLB is listed.",
+    "Pictures - land/ground.js surfaces beach, grass and road use PBR textures; look.js makes a 128x128 procedural grain texture. Blue-hour field, long grass and last sun; cdn/texture-realistic-new-england-beach-wet-tan-sand-and-shells.png.pbr.json",
+    "Sounds - no sound files, sound() calls or audio assets are listed.",
+    "Effects and materials - lib/light, lib/sky and lib/water supply environment effects; land/ground.js exports beach/grass/road surfaces and dye [.51,.36,.23].",
+    "Repeated play parts - walk.js implements stick movement, slow walk and buffered jump; voyage.js handles bell activation, moving boss, damage and respawn."
+  ],
+  "roots": [
+    "world.yml - tool order is lib/land, lib/light, lib/sky, lib/water, follow; follow is the final listed world script.",
+    "you.yml - per-player avatar, walk, voyage, motion/move and physics/body; player starts at space 1, y .9, z 0.",
+    "harbor.yml - scene data for sea, pier and shack; coordinates and colors are placed directly in the blocks.",
+    "sun.yml - light/sun scene thing; its rotation sets the sunset direction and color is warm amber.",
+    "eye.js - local eye property creates the first-person camera thing and owns its aim and followed player link."
+  ],
+  "shared": [
+    "land/ground.js - exports terrain surfaces, column(x,z), land(x,y,z,h), lies(x,y,z,up,deep) and dye; imports lib/noise.",
+    "geometry/scatter.js - exports grass and daisy scatter layers with mesh, spacing, sway and where functions; imports lib/noise.",
+    "look.js - exports procedural grain texture and blue-hour shader; shader comment identifies lib/sky and lib/light environment integration.",
+    "follow.js - frame handler reads eye.own and eye.look, positions the camera four meters behind the player, with a .62m side offset."
+  ],
+  "ownership": [
+    "eye.js - schema eye.look (aim), eye.own (thing); local=true. step clamps tilt to ±1.45, finds the local player's walk thing, sets its rotation.y, and updates camera FOV.",
+    "walk.js - schema walk.move (stick), walk.jump and walk.slow (buttons); starts Space/PadA and ShiftLeft/PadL3. Writes motion.move x,z,vy and reads airborne; jump uses a 6.8m/s impulse.",
+    "voyage.js - schema voyage.mode, hero, hp, charge, cool, hit, panic, fire, use, fight, trick, ultimate, pause, map, boss; starts hp 100/mode 3 and listed keyboard/pad bindings.",
+    "follow.js - writes each eye thing's built-in rotation and at on frame from eye.own.at and eye.look.turn/tilt.",
+    "voyage.js - draws a shared local prompt box; spawns/destroys a passable shape/box foe and writes its at.x, the player's voyage.boss/hp and player's at on encounter/reset."
+  ],
+  "flows": [
+    "you.yml → lib/avatar reads avatar:{} on each per-player you thing and draws the player's figure.",
+    "walk.js reads you.walk.move/jump/slow and mainCamera.rotation.y → writes you.motion.move x,z,vy; lib/motion/move imported by walk.js moves the body over the world.",
+    "walk.js sees pointer.touch → asynchronously imports pad.js; pad.js makes a JUMP press box and pressed() feeds jump timing back to walk.js.",
+    "eye.js finds having('walk','player') → writes eye.own; follow.js reads eye.own.at and eye.look.turn/tilt → writes camera at and rotation each frame.",
+    "eye.js writes eye.camera from me.fov or canvas dimensions; the local eye thing is the camera selected for this device.",
+    "voyage.js reads voyage.use/fire and ring.press.pressed → activates voyage.boss; it updates prompt text and moves the spawned foe with time.now.",
+    "voyage.js reads player at and foe position → reduces voyage.hp during contact; zero hp resets player at and clears voyage.boss.",
+    "world.yml loads lib/land, lib/light, lib/sky, lib/water in that order → shared terrain, lighting, sky and water rendering; follow runs afterward."
+  ],
+  "behaviorFamilies": [
+    "walk.js on you.yml - each player's movement shares RUN 4.6m/s, acceleration EASE 7, LEAP 6.8m/s, HEAVY 11.2m/s² and .1s jump grace; input fields vary per player.",
+    "voyage.js on you.yml - per-player mode, hp, combat buttons and boss state; implementation uses a shared prompt and one local foe reference for the bell encounter."
+  ],
+  "probableOrphans": [
+    "look.js",
+    "geometry/scatter.js"
+  ],
+  "migrationNotes": [
+    "world.yml tool order is lib/land, lib/light, lib/sky, lib/water, follow; follow reads eye properties each frame.",
+    "Movement and terrain coordinates are meters in space 1; player starts at z=0 and the pier extends toward negative Z.",
+    "eye.js is local=true and camera placement belongs to follow.js; keep eye.look.turn/tilt as the camera orientation inputs.",
+    "walk.js depends on lib/motion/move and loads pad.js only through import(); touch jump is the round JUMP box, separate from keyboard/pad bindings.",
+    "voyage.js encounter checks and reset positions use hard-coded z thresholds (-24, -32, -39, -44); harbor.yml places the pier at z=-17 with length 38."
+  ],
+  "basedOnManifest": "8c0025c66dbe51e994912f26ab23fc2ebb14c4054fa2c83f8bfd545cafb7908d"
+}
