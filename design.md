@@ -68,3 +68,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 • Grade all roads, move parking out of lanes and render dashes as asphalt paint instead of separate pieces.
 
 2026-12-21 • Replace fixed driving arm angles with individual rotating hand targets on each wheel.
+
+2026-12-21 • Let steep paved grades override the off-road slope limit, retain collision with solid objects. Animate entry and exit over the Blazer side and onto the Orca.
