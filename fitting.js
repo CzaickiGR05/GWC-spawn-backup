@@ -9,7 +9,12 @@ export const schema='bool',local=true
 const cache=new Map(),pending=new Set()
 const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp','cdn/value.5140b201d7dc5bf455ff32b56f536396de7b9b62d45ffcf7e708ba417da850f4.webp','cdn/value.251decf6eaae9cbcca050d53e9cce2d6f2ad66506a2844951e4044fd9259eace.webp']
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
+// Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
 const proofs={
+ "quint_default": "cdn/value.fd1cabb91d72f8955b2bfd27fe9a646f27b477ebcfefe38a86f9e31ff90650f7.webp",
+ "quint_bandana": "cdn/value.c022ade4db1c570cc555501b29f94698ab96f3952716ae0b32d00e2c37f48760.webp",
+ "quint_cozy": "cdn/value.f4d3c073a9f23fb79876ff32ab829112e1435c48daded24d32453f51cea0a396.webp",
+ "quint_town": "cdn/value.4a41afc475e8ef7b4777f4e1d865da3e5d5b719d6199e0deba22c36cc3471920.webp",
  "brody_default": "cdn/value.a42a224c9c4b05dc677a2556e2cf67b2e474277e3dc0fe1c20cbbac7ba2a27ed.webp",
  "brody_beach": "cdn/value.2699802d0d888507580b6d105be916bfbe27f4b4893686b7b58065823aec6786.webp",
  "brody_raft": "cdn/value.3c1fc236535631889f011ab5583d0d6b74748a2f2f46aedf58cd30ffd9a09864.webp",
