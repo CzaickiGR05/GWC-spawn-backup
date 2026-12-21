@@ -38,6 +38,7 @@ import { HANDED, avatarHand, handPainted } from "./handpaint.js";
 import { avatarFoot, footPainted } from "./feet.js";
 import { hersIn } from "./hers.js";
 import { SKINSAYS } from "./herskin.js";
+import { HALF } from "./halves.js";
 import { EASED } from "./eased.js";
 import { BLOOD, BLOODED, ROSY } from "./blood.js";
 import { AGED } from "./aged.js";
@@ -332,9 +333,11 @@ export const weaves = (P) => [P.skin, ...P.wear].some((x) => (x.fabric && x.fabr
 // dressed.js puts a turn or lid in an unweighted second slot, past the rig.
 // Strip just that marker on the body. A weighted second joint stays put.
 const bent = "avatarEased(s.normal, way_.xyz, v.at, s.at, v.bones, v.more, k)";
-const pose = (turns, skin) => turns === undefined ? `let s = ${skin}(at_, way_.xyz, v.bones, v.weights, k);` : `
+// GWC: keep the hinge helpers off of the playable models' skin.
+const rebind = HALF.map(h=>`gwBones = select(gwBones, vec4u(${h.of}u), v.bones == vec4u(${h.bone}u));`).join('\n');
+const pose = (turns, skin) => turns === undefined ? `let s = ${skin}(at_, way_.xyz, gwBones, v.weights, k);` : `
   let turning_ = ${turns};
-  var bones_ = v.bones;
+  var bones_ = gwBones;
   if (!turning_ && bones_.y >= ${RIGGED}u) { bones_.y = 0u; }
   let s = avatarPosed(at_, way_.xyz, bones_, v.weights, v.strip.x, k);
   var normal_ = s.normal;
@@ -371,7 +374,7 @@ ${SKINSAYS}${BLOOD}
 // (BLACK CLOTH HAS FORM: what is added to it so that it shows at least this much light, half of it its own hue. It was a hole, with no bust and no waist. From a charcoal on up a tone shows its own, and nothing is added)
 fn avatarBlack(tone: vec3f, least: f32) -> vec3f { let is9 = max(dot(tone, vec3f(0.2126, 0.7152, 0.0722)), 1.0e-3); return max(least * (1.0 - smoothstep(0.006, 0.018, is9)) - is9, 0.0) * mix(vec3f(1.0), tone / is9, 0.5); }
 ${eases ? EASED(F.elbow, F.knee) : ""}fn vertex(v: VertexInput, k: Thing) -> VertexOutput {
-  var c: VertexOutput;${more ? "" : " if (avatar_stead(k) > 0.0) { return c; }"} let matter_ = u32(v.tone.a * 255.0 + 0.5); var ends_ = v.more.zw; ${through ? "let fx_ = u32(v.tone2.a * 255.0 + 0.5); var at_ = v.at; if (fx_ == 44u || fx_ == 46u) { let q_ = avatarRest(v.at); at_ += v.normal.xyz * ((sin(q_.y * 24.0 + camera.time * 5.0 + q_.x * 15.0) + sin(q_.x * 31.0 + camera.time * 3.7)) * select(0.0016, 0.0026, fx_ == 46u)); }" : garment && lids ? `var at_ = v.at; if (v.bones.y == ${lids}u) { ${spinning.lid("at_", "at_", "v.normal.xyz", "v.strip.x")} }` : `var at_ = v.at;`}${through ? "" : ` at_ += avatarGone(v.bones, v.weights, k); if ((v.more.y & 6u) == 6u && matter_ == ${M.hair}u) { /* (a beard goes with the jaw, and with what the skin it grows on does about the mouth: where it lies there, dressed.js mouthed) */ let feels = headFeels(k); ends_ = vec2u(0u); at_ += vec3f(0.0, v.strip) * (avatar_face(k, ${F.open}) + feels.jaw.x); let s_ = avatar_face(k, ${F.headS}) / avatarTall; let m_ = (f32(v.more.z) - 128.0) / 48.0; if (feels.on) { let d_ = headMoves(feels, m_, (f32(v.more.w) - 128.0) / 48.0, 0.0, 0.0, sign(m_), 0.0, saturate(-v.strip.x / (0.016 * s_)), true); at_ += vec3f(-d_.x, d_.y, -d_.z) * s_; } }`} let line_ = avatarLine(v, k); at_ += line_.xyz; let tone_ = vec4f(mix(v.tone2.rgb, v.tone.rgb, abs(line_.w)), v.tone.a); let tone2_ = vec4f(v.tone2.rgb, select(v.tone2.a, 0.0, line_.w < 0.0)); var way_ = v.normal; if (matter_ == ${M.skin}u && v.more.x == 0u && v.strip.y < 3.5 && v.uv.x < ${HANDED} && (v.uv.x != 0.0 || v.uv.y != 0.0)) { way_ = avatarFolds(way_.xyz, way_.w, v.uv, k); } ${pose(turns, skin)}
+  var c: VertexOutput;${more ? "" : " if (avatar_stead(k) > 0.0) { return c; }"} let matter_ = u32(v.tone.a * 255.0 + 0.5); var ends_ = v.more.zw; ${through ? "let fx_ = u32(v.tone2.a * 255.0 + 0.5); var at_ = v.at; if (fx_ == 44u || fx_ == 46u) { let q_ = avatarRest(v.at); at_ += v.normal.xyz * ((sin(q_.y * 24.0 + camera.time * 5.0 + q_.x * 15.0) + sin(q_.x * 31.0 + camera.time * 3.7)) * select(0.0016, 0.0026, fx_ == 46u)); }" : garment && lids ? `var at_ = v.at; if (v.bones.y == ${lids}u) { ${spinning.lid("at_", "at_", "v.normal.xyz", "v.strip.x")} }` : `var at_ = v.at;`}${through ? "" : ` at_ += avatarGone(v.bones, v.weights, k); if ((v.more.y & 6u) == 6u && matter_ == ${M.hair}u) { /* (a beard goes with the jaw, and with what the skin it grows on does about the mouth: where it lies there, dressed.js mouthed) */ let feels = headFeels(k); ends_ = vec2u(0u); at_ += vec3f(0.0, v.strip) * (avatar_face(k, ${F.open}) + feels.jaw.x); let s_ = avatar_face(k, ${F.headS}) / avatarTall; let m_ = (f32(v.more.z) - 128.0) / 48.0; if (feels.on) { let d_ = headMoves(feels, m_, (f32(v.more.w) - 128.0) / 48.0, 0.0, 0.0, sign(m_), 0.0, saturate(-v.strip.x / (0.016 * s_)), true); at_ += vec3f(-d_.x, d_.y, -d_.z) * s_; } }`} let line_ = avatarLine(v, k); at_ += line_.xyz; let tone_ = vec4f(mix(v.tone2.rgb, v.tone.rgb, abs(line_.w)), v.tone.a); let tone2_ = vec4f(v.tone2.rgb, select(v.tone2.a, 0.0, line_.w < 0.0)); var way_ = v.normal; if (matter_ == ${M.skin}u && v.more.x == 0u && v.strip.y < 3.5 && v.uv.x < ${HANDED} && (v.uv.x != 0.0 || v.uv.y != 0.0)) { way_ = avatarFolds(way_.xyz, way_.w, v.uv, k); } var gwBones = v.bones; ${rebind} ${pose(turns, skin)}
   c.rest = avatarRest(v.at); c.at = avatarBehind(avatarAt(toWorld(s.at, k), k, c.rest, select(1.0, 0.0, matter_ == ${M.skin}u)), v.under, k); c.normal = rotate(${turns !== undefined ? "normal_" : eases ? bent : "s.normal"}, k); c.at = avatarLineOver(c.at, c.normal, line_.w, k);${more}${garment ? ` if (v.bones.y >= ${RIGGED}u && avatar_turning_all(k) > 0.0) { c.at *= 0.0; }` : ""}
   c.faces = v.normal.xyz * vec3f(-1.0, 1.0, -1.0); c.uv = v.uv; c.strip = select(v.strip, vec2f(0.0), line_.w < 0.0); c.shade = vec4f(way_.w, f32(ends_.x) / 255.0, avatarLent(v.under), 0.0);
   if (matter_ == ${M.denim}u) { /* (denim says there how pale it is washed where it is worn: a heroine's jeans are the palest) */ c.shade.w = 1.5 + 0.6 * ${hersIn(F.hers)}; }
