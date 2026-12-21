@@ -36,3 +36,19 @@ for(const [cut,name,cost,firstAppearance,description] of [
  const c=spider.skinCategories[cut>=18?2:1],id='spiderman_'+c.id+'_'+name.toLowerCase().replaceAll(' ','_')
  spider.skins.push({id,name,categoryId:c.id,subcategoryLabel:c.label,firstAppearance,description,gannoidsValue:cost,isDefault:false,isUnlocked:true,isGwcogOriginal:false,visualOverride:{modelRef:id,cut},thumbnailAsset:null,unlockCondition:null})
 }
+for(const [id,label] of [['what_if','What If'],['your_friendly_neighbor','Your Friendly Neighbor'],['standalone','Standalone'],['spectacular','Spectacular']])spider.skinCategories.push({id,label,sortOrder:spider.skinCategories.length+1})
+export const finishes=['pbr_realistic','cel_what_if','cel_comic_yfn','cel_retro_1967','cel_animated_spectacular']
+for(const item of spider.skins)item.visualOverride.shaderProfile=finishes[0]
+const neighbor='Your Friendly Neighborhood Spider-Man (2025)'
+;[
+[3,'Winter','tasm_winter',0,1800,'The Amazing Spider-Man 2 (2014)','A teal beanie, chunky striped scarf, and quilted puffer vest layered over the TASM2 suit for fighting New York winter chills.'],
+[4,'Cloaked','what_if_cloaked',1,3500,"Marvel's What If...? (2021)",'Zombie Hunter Spider-Man—unmasked and draped in the sentient Cloak of Levitation during an apocalyptic outbreak.'],
+[5,'Iconic','yfn_iconic',2,1600,neighbor,'Classic red-and-cerulean comic styling brought to life with crisp hand-inked outlines and Silver-Age energy.'],
+[5,'Proto-Type','yfn_prototype',2,2200,neighbor,'Homemade street-level prototype built from thrift-store athletic gear, goggle lenses, and hose-fed canister web-shooters.'],
+[5,'Dusk','yfn_dusk',2,2500,neighbor,"Oscorp's ultra-sleek black-and-slate stealth prototype designed for silent nocturnal operations."],
+[5,'Future Foundation','yfn_future_foundation',2,3000,neighbor,'High-contrast white-and-midnight-navy Oscorp tactical suit featuring sweeping dark spider armor lines.'],
+[6,'Turn Off the Dark','turn_off_the_dark',0,2100,'Spider-Man: Turn Off the Dark (2011 Broadway Musical)','The theatrical Broadway stage suit featuring high-contrast silver webbing and an ornate custom chest spider.'],
+[6,'1977','1977',0,1000,'The Amazing Spider-Man (1977 TV Series)','Retro 1970s prime-time live-action suit complete with vintage knit fabric creases and dark reflective lenses.'],
+[6,'1967 Show','1967_show',3,1300,'Spider-Man (1967 Animated Series)','Classic 1967 cartoon charm with thick hand-drawn ink lines, flat primary colors, and an iconic un-webbed torso.'],
+[7,'Classic','spectacular_classic',4,2700,'The Spectacular Spider-Man (2008 Animated Series)','Lean animated agility complete with oversized expressive lenses, crisp cel-shading, and classic underarm web-wings.']
+].forEach(([index,name,key,profile,gannoidsValue,firstAppearance,description],i)=>{const id='spiderman_'+key,c=spider.skinCategories[index-1];spider.skins.push({id,name,categoryId:c.id,subcategoryLabel:c.label,isUnlocked:true,isDefault:false,isGwcogOriginal:false,thumbnailAsset:null,unlockCondition:null,description,firstAppearance,gannoidsValue,visualOverride:{cut:21+i,modelRef:id,shaderProfile:finishes[profile]}})})
