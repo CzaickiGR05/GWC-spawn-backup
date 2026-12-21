@@ -1,7 +1,7 @@
 import {sound} from 'lib/sound'
 export const schema={power:'f32'},local=true,pointerEvents='none'
 export function mesh(m){function v(i,j){let a=i*Math.PI/12,b=j*Math.PI/10;m.vertex(.5*Math.cos(a)*Math.sin(b),.5*Math.cos(b),.5*Math.sin(a)*Math.sin(b))}for(let i=0;i<24;i++)for(let j=0;j<10;j++){v(i,j);v(i+1,j);v(i,j+1);v(i,j+1);v(i+1,j);v(i+1,j+1)}}
-export const shader=`fn fragment(c:VertexOutput)->vec4f{let k=c.thing;return vec4f(tint(k)*runningLight_power(k),1.);}`
+export const shader=`fn keep(c:VertexOutput)->bool{return runningLight_power(c.thing)>0.;} fn fragment(c:VertexOutput)->vec4f{let k=c.thing;return vec4f(tint(k)*runningLight_power(k),1.);}`
 let active,kit=[],wail,lamps=true,flash=false,siren=false,started=0
 const white=[1,.06,83],red=[.65,.257,26],green=[.84,.22,149]
 const switches=['LIGHTS','BEACON','SIREN'].map(text=>spawn({text,style:'display:none',press:{}}))
@@ -17,7 +17,7 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
  if(car&&j){siren=!siren;flash=siren}
  if(car&&k){flash=!flash;if(!flash)siren=false}
  if(t&&(l||car&&(j||k)))sound('cdn/sfx-vintage-dashboard-toggle-switch-click.mp3',t,{gain:.45})
- if(siren&&!wail)wail=sound('cdn/sfx-1970s-american-police-car-siren-slow-rising-falling-wail-loop.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
+ if(siren&&!wail)wail=sound('cdn/value.d6836da20c6c441d9457aa86afc872c3c2e6217fc7d11d1ef55cca0f7e318671.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
  if(!t)return
  let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
  if(car)for(let i of [0,4]){set(kit[i],lamps?7:.5,lamps?125:0);set(kit[i+1],brake?12:lamps?1.65:.45,brake?3:lamps?.2:0);set(kit[i+2],reverse?6:.5,reverse?12:0);let dome=kit[i+3],angle=(time.now*9+i*.39)%(2*Math.PI);dome.rotation.y=angle;let d=mainCamera.at,a=t.at,view=Math.atan2(a.x-d.x,a.z-d.z)-t.rotation.y;let beam=Math.max(0,Math.cos(angle-view))**8;set(dome,flash?2+beam*32:.42,flash?62:0)}
