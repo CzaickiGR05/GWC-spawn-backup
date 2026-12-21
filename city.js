@@ -12,7 +12,6 @@ if(park||v<-5){for(let j=0;j<21;j++)tree(x+Math.sin(j*31)*26,z+Math.cos(j*18)*26
 if(i===0){
 spawn({ny:true,penthouse:true,at:[1,x,167,z],passable:false})
 for(let [a,y,b,hue,I] of [[26,5,2,69,38],[29,4,7,74,26],[21,2,-3,66,16],[23,3,6,84,16],[26,7,-10,202,29],[31,6,-4,190,21],[28,3,-8,80,22]])spawn({ny:true,at:[1,x+a,167+y,z+b],passable:true,color:[.96,.068,hue],'light/lamp':{intensity:I,range:9,castShadow:false}})
-for(let s of [-1,1])f(35.54,168.25,s*1.93,.32,3.87,.22,steel);f(35.63,170.18,0,.4,.26,4.12,steel)
 spawn({ny:true,stark:true,at:[1,x,0,z],passable:false})
 }
 if(i!==9&&i!==0){let w=i===3?10:36;f(0,H/2,0,w,H,32,mat,tower?2:1,0,0,true);f(0,H,0,w+.6,.4,32.6,steel);for(let s of [-1,1]){if(i===3)f(s*9,H/2,-3,9,H,28,brick,1,-s*.36,0,true);if(tower)f(s*17,H*.5,16,1.7,H+3,1.8,i===6?red:i===7?green:cream);if(!o||v>=-5&&u!==3&&i!==31)f(s*23,H*.31,-8,10,H*.62,29,seed%2?brick:steel,1,0,0,true)}

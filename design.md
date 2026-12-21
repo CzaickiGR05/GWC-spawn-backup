@@ -219,3 +219,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 — New York walls, roofs, trim, storefronts, water tanks and Stark shell collide by visible geometry. Replace axis-aligned climbing shortcuts with surface-normal grip and collision-resolved movement for curved / angled exteriors and airborne contact.
 2026-12-21 — Death selects only the active destination’s nearest transit stop, including New York landmark doors, not Amity by shared space. Reject stale cross-world stops.
 2026-12-21 — Avengers Tower penthouse inside the crown, street elevator and helipad entries with return trips.
+2026-12-21 — Helipad entry now continuous: replaced use prompt and transfer with open gallery bays and a graded metal threshold so you can see and walk straight inside. Street elevator retained.

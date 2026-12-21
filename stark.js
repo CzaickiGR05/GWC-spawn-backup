@@ -31,8 +31,8 @@ for(let s of [-1,1]){
  for(let j=0;j<4;j++){let x=25+j*3.5;plate(titanium,x,x+3.41,s*13.27-1.12,s*13.27+1.12,166.30)}
  beam(steel,[18,165.37,s*14],[37,165.37,s*14],.78);beam(edge,[36,165.37,s*14],[41,165.63,s*12],.59)
  // recessed gallery threshold and diagonal steel braces
- for(let j=0;j<4;j++){let z=s*(j*3.25);beam(gun,[35,167.35,z],[38.9,180.68,z],.14);beam(steel,[35,167.35,z],[38.9,180.68,z+s*3.25],.078)}
- for(let j=0;j<7;j++)beam(steel,[35+j*.58,167.5+j*2,13*s],[35+j*.58,167.5+j*2,0],.105)
+ for(let j=2;j<4;j++){let z=s*(j*3.25);beam(gun,[35,167.35,z],[38.9,180.68,z],.14);beam(steel,[35,167.35,z],[38.9,180.68,z+s*3.25],.078)}
+ for(let j=0;j<7;j++)beam(steel,[35+j*.58,167.5+j*2,13*s],[35+j*.58,167.5+j*2,j<3?s*6.5:0],.105)
 }
 for(let [r,R,c,y] of [[0,7.83,seam,166.306],[7.43,7.7,edge,166.313],[6.35,7.15,titanium,166.319],[5.95,6.26,gun,166.323],[0,5.91,carbon,166.329],[5.1,5.28,gun,166.335]])arc(c,r,R,y)
 for(let i=0;i<32;i++){let a=i*pi/16;arc(i%4?pewter:edge,5.42,6.76,166.34,a+.019,a+.177,6);arc(i%4?gun:light,5.63,5.92,166.35,a+.04,a+.15,4);arc(gun,0,5.37,166.349,a,a+.006,1)}
@@ -41,7 +41,14 @@ for(let s of [-1,1])plate(titanium,43.7,50.3,2.2*s-.46,2.2*s+.46,166.362);plate(
 shell(glass,[[164,-3,0,16,16.65],[178,-3,0,16,16.65],[185,-4,0,15,16],[191,-6,0,13,15],[202,-9,0,9.5,14],[208,-10,0,8.5,13]])
 shell(steel,[[207.9,-10,0,8.55,13.1],[208.4,-10,0,8.5,13]])
 for(let s of [-1,1]){beam(steel,[-18,166,s*8],[-18,207,s*6],.34);beam(steel,[10,185,s*8],[-1.7,208,s*7],.45)}
-let roof=(a)=>{let q=ring(0,16+2*a,0,19+2*a,15.8,64,.37);return q.map(([x,y,z])=>[x,167+a*(23-.21*x),z])};cap(gun,roof(0));join(black,roof(0),roof(1));cap(steel,roof(1));for(let j=0;j<=10;j++){let a=j/10;join(j===0||j===10?steel:j===3?light:glass,roof(a),roof(a+(j===10?.045:.016)))}
+let roof=(a)=>{let q=ring(0,16+2*a,0,19+2*a,15.8,64,.37);return q.map(([x,y,z])=>[x,167+a*(23-.21*x),z])};// Leave the two front bays open up to the lintel, including every glazing strip.
+function facade(c,a,b){paint(c);for(let i=1;i<63;i++)g.quad(a[i],a[i+1],b[i+1],b[i]);if(a[0][1]>=172)for(let i of [63,0]){let j=(i+1)%64;g.quad(a[i],a[j],b[j],b[i])}}
+cap(gun,roof(0));facade(black,roof(0),roof(.34));facade(black,roof(.34),roof(1));
+// full width, flush approach from the helipad
+let slope=(x,y,w)=>[[x,y,-w],[x,y,w],[x,166.22,w],[x,166.22,-w]]
+join(pewter,slope(34.8,167.16,6.72),slope(40.4,166.29,6.72));
+for(let s of [-1,1]){beam(edge,[35,167,s*6.6],[36.34,172.36,s*6.6],.21);beam(light,[35,167.21,s*6.28],[40.34,166.36,s*6.28],.04);beam(gun,[36.34,172.36,s*6.6],[36.34,172.36,0],.21);for(let i=0;i<8;i++){let x=35+i*.67;let y=167.16-(x-34.8)*.155;beam(iron,[x,y,s*6.4],[x,y,0],.012)}}
+cap(steel,roof(1));for(let j=0;j<=10;j++){let a=j/10;facade(j===0||j===10?steel:j===3?light:glass,roof(a),roof(a+(j===10?.045:.016)))}
 for(let s of [-1,1])for(let j=0;j<13;j++)beam(steel,[11+j*1.84,167,s*15.5],[12+j*1.91,187-j*.39,s*15.5],.075)
 for(let s of [-1,1]){g.save();g.rotate(0,s===1?0:Math.PI,0);g.translate(s*9,177,17.2);for(let j=0;j<72;j++){let a=j*pi/36,b=a+pi/36;for(let [z,c,r] of [[0,black,1.22],[.85,edge,.72],[1.46,light,.35]])beam(c,[7.75*Math.cos(a),7.75*Math.sin(a),z],[7.75*Math.cos(b),7.75*Math.sin(b),z],r)}
 let A=[[-6,-9],[1.4,10],[3.7,10],[4.3,1],[6.6,-1.4],[4.3,-4],[4.3,-2.4],[-.7,-2.4],[-3.25,-9]];for(let [z,c] of [[1.6,steel],[2.6,blue]]){let F=i=>[...A[i],z];paint(c);g.quad(F(0),F(1),[3.3,10,z],[-3.95,-9,z]);g.quad([1.95,10,z],F(2),F(6),[1.95,-2.4,z]);g.quad([-1,.15,z],[4.3,.15,z],F(6),F(7));g.tri(F(3),F(4),F(5));if(c===steel)join(c,A.map(p=>[...p,z]),A.map(p=>[...p,2.6]))}g.restore()}

@@ -97,7 +97,6 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
  if(m===3&&!v.seat&&!p.deck&&v.destination===3){let X=a.x+3000,Z=a.z,Y=a.y;let gate=(name,x,y,z,r)=>({nyDoor:true,name,lift:[1,x-3000,y,z],r});
  if(Y>140&&near?.nyDoor)near=null
  if(Y<5&&Math.hypot(X,Z-17)<5)near=gate('Elevator  •  Penthouse',20.6,168.22,6,-Math.PI/2)
- if(Y>165&&Y<171&&Math.abs(Z)<3.3&&X>31.6&&X<40)near=X>35?gate('Enter penthouse',33.2,168.22,1.06,Math.PI/2):gate('Exit to helipad',37.7,167.4,0,-Math.PI/2)
  if(Y>167&&Y<171&&X>18.5&&X<24&&Math.abs(Z-6)<2.4)near=gate('Elevator  •  Street',0,1.25,20,Math.PI)
  } if(show&&Math.hypot(a.x-bx,a.z-266)<=4)near={mission:true,name:v.hero?'Requires Brody':!LevelManager.ready(p,mission)?'Complete First Light first':'Start '+mission.name};if(m===3&&v.hp<=0){
   if(!p.deathClock){p.reviveStop=closestStop(p);p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
