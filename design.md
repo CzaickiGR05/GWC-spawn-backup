@@ -239,3 +239,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • SDCC24: Disguised and RDJ at 22–23, no handheld props; 3500/5000 dormant. Metalface Monarch stays reserved.
 2026-12-21 • Cyclops, Marvel X-Men, one Doomsday skin, school courtyard, 5h original reserved. My tuning: 145 HP, 4s bank reset, 0.4s focus, 2.5s ultimate with one hit per boss and 15% ceiling above 5%.
 2026-12-21 • Visor should last forever: focused fire now sustains without fuel or cooldown while held, with the banked reflection on release. Planet Splitting Force remains separate.
+2026-12-21 • Scott’s visor ends at the temples; no lens or band behind the head.
