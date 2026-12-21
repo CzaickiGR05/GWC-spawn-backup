@@ -2,7 +2,7 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',shader=material(),bounds=5,local=true
 export function mesh(m,l,t){build(m,g=>{
-let n=t.drake,P=[.54,.235,301],G=[.83,.17,79],O=[.68,.21,42],B=[.18,.06,295],W=[1,0,0],T=null
+let n=t.drake,P=t.dyeScales?[t.dyeScales.tone.x,t.dyeScales.tone.y,t.dyeScales.tone.z]:[.54,.235,301],G=[.83,.17,79],O=[.68,.21,42],B=[.18,.06,295],W=[1,0,0],T=null
 function ball(c,x,y,z,a,b=a,d=a,r=0,h=0,k=0){g.save();g.translate(x,y,z);g.rotate(r,h,k);g.color(c);let last;for(let i=0;i<=16;i++){let u=i*Math.PI/16,row=[];for(let j=0;j<=24;j++){let v=j*Math.PI/12;row.push([a*Math.sin(u)*Math.cos(v),b*Math.cos(u),d*Math.sin(u)*Math.sin(v)]);if(i&&j)g.quad(last[j-1],last[j],row[j],row[j-1])}last=row}g.restore()}
 if(n===0){ball(P,0,0,0,.23,.226,.44);ball(P,0,.14,-.28,.17,.31,.17,-.28);for(let i=0;i<8;i++)ball(G,0,-.13+i*.074,-.28-.14*Math.sin(i*.31),.181-i*.007,.083,.095);for(let i=0;i<9;i++)ball([.62,.21,301],0,.212-i*.004,i*.047-.15,.05,.071,.062);for(let s of [-1,1])for(let i=0;i<15;i++)ball([.48,.21,299],s*(.221-.009*(i%5-2)**2),.079-.043*Math.floor(i/5),.084*(i%5-2),.014,.025,.03)}
 if(n===1){ball(P,0,0,0,.265,.26,.24);ball(P,0,-.103,-.194,.23,.113,.212);ball(B,0,-.162,-.207,.204,.061,.188);for(let s of [-1,1]){ball(W,s*.106,.03,-.206,.084,.115,.052);ball([.39,.17,283],s*.095,.026,-.249,.057,.069,.019);ball(B,s*.095,.03,-.26,.043,.054,.013);ball(W,s*.078,.06,-.273,.016);ball(P,s*.115,.143,-.193,.124,.041,.066,0,0,s*.23);ball(B,s*.083,-.068,-.382,.018,.012,.016);for(let j=0;j<12;j++){let f=j/12;ball(G,s*(.151+.177*f),.183+.304*f,.072+.16*f,.086*(1-f)+.009,.068-.038*f,.082*(1-f)+.009,.45,0,-s*.49)}}for(let i=0;i<4;i++)ball(i?O:G,0,.28-i*.073,.015+i*.081,.045,.13,.07,.6+i*.29)}
