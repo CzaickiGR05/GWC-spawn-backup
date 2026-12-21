@@ -29,7 +29,7 @@ if(!targets.length)for(let i=0;i<6;i++)targets.push({x:i%2?1.85:-1.85,z:-4-i*4.3
 for(let r of targets)if(r.t&&r.t.passable){r.t.passable=false;r.t["physics/body"]={shape:"box",kinematic:true};r.t.at.y=.51}
 for(let r of targets)if(!r.t&&(r.resp-=dt)<=0){if(Math.abs(a.x-r.x)<.86&&Math.abs(a.z-r.z)<.86&&a.y<2)continue;r.t=make(2,r.x,.51,r.z);r.hp=60}
 if(input.bell&&!fish){fish=spawn({white:{},at:[1,0,-.8,-43],rotation:[0,0,0],size:[8,8,8],passable:true});all.push(fish);v.boss=100;fish.ageFX=0;audio('cdn/sfx-loud-brass-ship-bell.mp3',[1,1.9,2.2,-33],1.5)}
-if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(lock>0?q?.48:0:1);let l=Math.max(0,1-Math.abs(b-5.6)/1.3);if(!fish.white)fish.white={};let rig=fish.white,dir=b*Math.PI*2/7,raise=l*l*(3-2*l),bank=Math.sin(dir)
+if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(lock>0?q?.48:0:1);let l=Math.max(0,1-Math.abs(b-5.6)/1.3);if(!fish.white||fish.size.x<7){let age=fish.ageFX;remove(fish);fish=spawn({white:{},at:[1,0,-.8,-43],rotation:[0,0,0],size:[8,8,8],passable:true});fish.ageFX=age;all.push(fish);return}let rig=fish.white,dir=b*Math.PI*2/7,raise=l*l*(3-2*l),bank=Math.sin(dir)
  f.x=7*bank*(1-raise);f.y=-.94+2.14*raise+.13*Math.sin(clock*4);f.z=-43+10*raise;fish.rotation.y=Math.cos(dir)*1.34*(1-raise);fish.rotation.x=raise*(.39-.32*Math.tanh((b-5.58)*6));fish.rotation.z=.21*bank*(1-raise)+rig.pain*.16
  rig.beat+=dt*(lock>0?2.1:4.96+raise*4.7);rig.turn=bank*(1-raise);rig.rush=raise;rig.pain=Math.max(0,rig.pain-dt*3.3);rig.bite=.118+.037*Math.sin(rig.beat*.83)+.845*Math.min(1,Math.max(0,(b-4.61)*1.85))*Math.max(0,Math.min(1,(5.6-b)*5.6))
  if(b<3)fish.warnFX=false;if(b>=3.6&&!fish.warnFX){fish.warnFX=true;label(f,'⚠   LUNGE');audio('cdn/sfx-huge-ocean-splash.mp3',[1,f.x,.35,f.z],1.65)}
