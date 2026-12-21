@@ -1,4 +1,3 @@
-import {regatta} from "./regatta"
 import {lookout} from './lookout'
 import {wind} from './breeze'
 import {build,material} from 'lib/mesh'
@@ -7,7 +6,7 @@ export const schema='u8',bounds=56
 export const surfaces={oakCape:'cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json',redCape:'cdn/texture-old-new-england-red-brick-white-mortar.png.pbr.json',canvasCape:'cdn/texture-woven-natural-white-canvas.png.pbr.json'}
 const sheet=new OffscreenCanvas(1024,512),ctx=sheet.getContext('2d');ctx.fillStyle='#12485a';ctx.fillRect(0,0,1024,512);['AMITY ISLAND','WELCOMES YOU','TOWN HALL','BEACH CLUB'].forEach((t,i)=>{ctx.font='bold 98px serif';ctx.fillStyle=i===1?'#f7bc55':'#fffadf';ctx.textAlign='center';ctx.fillText(t,512,101+i*128,990)})
 const face=new OffscreenCanvas(256,96),f=face.getContext('2d');f.font='bold 85px sans-serif';f.fillStyle='white';f.fillText('STOP',5,80,246)
-export const textures={regattaPrint:{source:regatta},stopFace:{source:face},capeSigns:{source:sheet}},shader=wind(material(surfaces,textures),'cape')
+export const textures={regattaPrint:{source:"cdn/image-u0v725349.webp"},stopFace:{source:face},capeSigns:{source:sheet}},shader=wind(material(surfaces,textures),'cape')
 export const lods=[360,128,48]
 export function mesh(m,lod,t){let k=t.cape;build(m,g=>{
 const W=[.94,.01,80],D=[.23,.03,208],R=[.56,.21,30],O=[.72,.18,45],Y=[.87,.16,90],T=[.54,.12,170],B=[.53,.11,233],M='oakCape',F='redCape',P=Math.PI,C=Math.cos,S=Math.sin

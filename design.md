@@ -144,3 +144,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Creator clarified: only logos may directly use supplied images anywhere in game. Restore uploaded Jaws logo; keep in-game pier capture. Other images are reference only.
 2026-12-21 — Automatic weapon stowing after inactivity. My pick: five seconds, followed by a shorter hip motion for the revolver and a longer sweep for the harpoon. Combat interrupts it.
 2026-12-21 — No screenshots for franchise thumbnails. World select pairs the logo with procedural graphic design, replacing the pier capture there only.
+2026-12-21 — Exception to logos-only upload rule: creator permits original regatta sign print on the Amity roadside sign only.
