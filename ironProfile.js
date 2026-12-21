@@ -104,3 +104,6 @@ const finalSix=[
 ['marvel_tokon_shogun','Sho-Gun',6100,tokon,'Anime fighting-game mecha evolution featuring a razor-sharp silver V-fin crest, layered shogun pauldrons, and luminous cyan vents.'],
 ['marvel_tokon_classic','Classic',2500,tokon,'Silver-Age simplicity sharpened through 2.5D anime cel-shading—smooth classic helm, glowing warm-yellow core, and crisp ink lines.']]
 finalSix.forEach(([id,name,gannoidsValue,firstAppearance,description,shaderProfile='cel_anime_tokon'],j)=>{let c=iron.skinCategories[j<4?4:5];iron.skins.push({id:'iron_man_'+id,name,categoryId:c.id,subcategoryLabel:c.label,isDefault:false,isUnlocked:true,firstAppearance,description,gannoidsValue,thumbnailAsset:null,shaderProfile,visualOverride:{shaderProfile,mark:130+j}})})
+
+const batchSevenProofs=["cdn/value.233f364caeb8f0a8055692d4b31a6f4b07169dae9bac82acdadb69b185ac68d0.webp", "cdn/value.d4a8ab95ce952de36fd5fbc629efd0844c58aab17d93ff0ac84d566ec4ebc5e7.webp", "cdn/value.2e6eb5bd39a8771e16be50ef63354fa840fc8a948db015473e1e18f7fae4a896.webp", "cdn/value.0dd0e5ce71b9144355b1c1c04eb9d88850125574cf070cc28126d827fffb6f8c.webp", "cdn/value.f94ae4c7d34910b47e4bbf78469eaf34674d335858936e1dd90072146e161dbe.webp", "cdn/value.0dd654b9deb4ea8c1ef283fdb98e0d0a6dc8c54f901d98d372f1d9379dbf78f7.webp"]
+batchSevenProofs.forEach((file,i)=>iron.skins[i+61].thumbnailAsset=file)
