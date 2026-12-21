@@ -26,7 +26,7 @@ export function expression(p,b){let m=p.motion.move,v=p.voyage,t=time.now
  if(m.airborne)b.drop=Math.max(b.drop||0,-m.vy)
  else if(b.drop){b.landed=t;b.weight=min(1,b.drop/10);b.drop=0}
  let land=max(0,1-(t-(b.landed??-10))/.32)*(b.weight||0),hurt=v.hp<40,swim=m.swims,air=m.airborne,breath=sin(t*(hurt?4.5:2.1)),idle=hypot(m.x,m.z)<.1
- let phase=t*(v.hero?4.4:6),panic=v.panic,w=swim?1:air?.71:land|| (hurt?.56:0)
- pose(b,'spine',swim?-.66:air?-.23:-.5*land-(hurt?.27:0)+breath*.038,0,hurt?.11:0,w||.32)
+ let phase=t*(v.hero?4.4:6),panic=v.panic,w=swim?1:air?.71:land
+ pose(b,'spine',swim?-.66:air?-.23:-.5*land-(hurt?.27:0)+breath*.038,0,hurt?.035:0,w||.26)
  pose(b,'head',swim?.48:air?-.18:.04*breath,idle?.24*sin(t*.89):0,0,swim||air?.92:idle?.45:0)
- for(let d of [-1,1]){let side=d===1?'right':'left',s=d*sin(phase);pose(b,side+'UpperArm',swim?1.4+s*(panic?.58:1.24):air?.64+.29*d:.69,0,-d*(swim?.95:air?1.03:.25),w);pose(b,side+'LowerArm',swim?.82+.44*s:hurt?1.56:.66,hurt&&!swim?-.64*d:0,0,w)}b.emotePose=true}
+ for(let d of [-1,1]){let side=d===1?'right':'left',s=d*sin(phase);pose(b,side+'UpperArm',swim?1.4+s*(panic?.58:1.24):air?.64+.29*d:.69,0,-d*(swim?.95:air?1.03:.25),w);pose(b,side+'LowerArm',swim?.82+.44*s:.66,0,0,w)}b.emotePose=true}
