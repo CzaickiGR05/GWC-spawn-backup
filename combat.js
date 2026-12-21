@@ -48,6 +48,8 @@ if(n===5){
 }
 if(input.fire||input.fight||input.trick||input.ultimate)p.faceAimUntil=time.now+.42
 const shooter=actor(p),raise=(p.shoulder||input.fire||time.now-(p.shotAt??-5)<.34)&&!melee&&!load&&!input.fight
+let stow=p.motion.move.swims&&!raise&&!melee&&!load&&!ult
+if(gun.stowed!==stow){gun.stowed=stow;gun.size=stow?[.001,.001,.001]:[1,1,1]}
 if(raise||shooter.raised){
  const weight=raise&&input.fire?1:Math.max(0,Math.min(1,(shooter.aimBlend||0)+(raise?1:-1)*dt*8))
  shooter.aimBlend=weight;shooter.raised=weight>0

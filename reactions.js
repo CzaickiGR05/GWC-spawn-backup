@@ -1,3 +1,5 @@
+import {sound as surfAudio} from 'lib/sound'
+import {level as tideAt} from 'lib/water'
 import {pavement} from './chassis'
 import {raycast} from 'lib/ray'
 import {bleed} from './spatter'
@@ -56,6 +58,8 @@ export function citizen(t,dt){let now=time.now,l=t.locals,a=t.at,p=l.x*2+l.z,age
 export function expression(p,b){let m=p.motion.move,v=p.voyage,t=time.now
  if(v.seat||b.riding||p.fallState||!b.motion?.body)return
  let busy=p.shoulder||p.loadingGun||p.dramatic!=null||t-(p.shotAt??-10)<.55||v.fight.held
+ if(m.swims&&!busy){stroke(p,b,m,t);return}
+ if(b.paddle){b.paddle=null;b.floatLift=0;for(let bone of ['spine','chest','head','leftHand','rightHand','leftUpperArm','leftLowerArm','rightUpperArm','rightLowerArm'])pose(b,bone,0,0,0,0)}
  if(busy){if(b.emotePose){pose(b,'leftUpperArm',0,0,0,0);pose(b,'leftLowerArm',0,0,0,0);pose(b,'head',0,0,0,0);b.emotePose=false}return}
  if(m.airborne)b.drop=Math.max(b.drop||0,-m.vy)
  else if(b.drop){b.landed=t;b.weight=min(1,b.drop/10);b.drop=0}
@@ -93,4 +97,30 @@ export function slideVictim(t,dt){let f=t.skidHit;if(!f||dt<=0)return
  let floor=pavement(x,z)+t.size.y/2,y=a.y+(f.vy-=dt*10.7)*dt,drag=Math.exp(-.45*dt)
  if(y<=floor){y=floor;drag=Math.exp(-4*dt);if(f.vy< -1.55){sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',t,{gain:.57});f.vy*=-.17}else f.vy=0;if(speed<.17||!t.down)t.skidHit=null}
  f.vx*=drag;f.vz*=drag;t.at=[1,x,y,z]
+}
+
+// Leave the directional kick and full-body pitch to locomotion. Blend the
+// shoulder and wrist accents with its stroke rather than pinning both arms.
+function stroke(p,b,m,t){
+ const panic=!p.voyage.hero, a=p.at, s=b.paddle||(b.paddle={clock:0,last:t,drive:0,beat:-1})
+ const dt=Math.min(.06,t-s.last);s.last=t
+ s.drive+=(Math.min(1,Math.hypot(m.x,m.z)/(panic?1.15:2.3))-s.drive)*(1-Math.exp(-dt*7))
+ const f=s.drive; s.clock+=dt*((panic?4.8:2.9)+f*(panic?2.45:1.61));let q=s.clock
+ const beat=Math.floor(q/Math.PI),roll=Math.sin(q),lift=Math.cos(2*q-.7),turn=p.rotation.y
+ b.floatLift=.059+.135*f+lift*(panic?.043:.026)
+ pose(b,'spine',-.11-.11*f,.12*roll,f*roll*.12,.44)
+ pose(b,'chest',-.08,roll*(panic?.18:.32),.086*roll,.56)
+ pose(b,'head',.15+f*.55+.055*lift,panic?.32*Math.sin(q*.49):.34*Math.max(0,roll)*f,.09*roll,.66)
+ for(let d of [-1,1]){
+  const side=d===1?'right':'left',pull=d*roll,recover=d*Math.cos(q),wide=.96+.25*lift
+  pose(b,side+'UpperArm',.74+pull*.28+f*(.48+pull*(panic?.48:.96)),d*.18*recover,-d*(wide+f*(.52*recover-.32)),panic?.69:.38)
+  pose(b,side+'LowerArm',.72+.28*recover+f*(.23-.37*pull),-d*.31,0,panic?.64:.37)
+  pose(b,side+'Hand',-.23+.17*pull,.23*d*recover,0,.58)
+ }
+ if(beat===s.beat)return;s.beat=beat
+ const d=beat%2?-1:1,c=Math.cos(turn),u=Math.sin(turn),x=a.x+d*.45*c-u*f*.41,z=a.z-d*.45*u-c*f*.41,y=tideAt(1,x,z);if(!(y<0&&y>-2))return
+ let at=[1,x,y+.08,z],power=.31+.53*f+(panic?.16:0)
+ spawn({at,passable:true,strikeFX:{shape:2,speed:[0,-1.17,0],life:.22},'water/wake':{wide:.28+.26*power},ends:t+.22})
+ surfAudio('cdn/sfx-short-footstep-splash-in-surf.mp3',at,{gain:.23*power,rate:.78+.11*d+.23*f})
+ for(let i=0;i<12;i++){let l=.017+.018*Math.sin(i*2.43)**2;spawn({at,passable:true,strikeFX:{shape:4,speed:[power*(d*c*.55+Math.cos(i*2.4)),power*(.75+i*.13),power*(Math.sin(i*2.4)-d*u*.55)],life:.42},ends:t+.42,size:[l,l*1.33,l],rotation:[0,0,d*.35],color:[.93,.024,211]})}
 }
