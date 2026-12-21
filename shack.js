@@ -12,7 +12,33 @@ for(let i=0;i<3;i++)barrel(-3.04+.78*i,.04,.45)
 coil(-3.5,1.79,2.58,.37,[.65,.139,42])
 // Main vertical board tower and two courses of sash windows
 let cx=2.12,w=1.53,zf=2.64,zb=-2.66,H=9.13
-b(oak,cx,7.92,0,3.04,2.4,5.23)
+// Tower berth. Keep the well open on the west side of the tower.
+const floor=6.52
+for(let i=0;i<16;i++){
+ let short=i<7;b(oak,.68+i*.191,floor-.074,short?1.99:0,.189,.148,short?1.28:5.28)
+}
+for(let i=0;i<17;i++){
+ let z=-2.49+(i+.5)*3.84/17,y=2.84+(i+1)*3.68/17
+ b(oak,1.25,y-.047,z,1.26,.094,.246);b(oak,1.25,y-.147,z+.088,1.25,.16,.05)
+ for(let d of [-1,1])if(i%4===0)b(oak,1.25+d*.606,y+.36,z,.068,.93,.068)
+}
+for(let x of [.644,1.856]){
+ for(let y of [4.51,5.61])turn(x,y,-.57,0,()=>b(oak,0,0,0,.081,.093,5.31),-.764)
+ for(let i=0;i<5;i++)b(oak,x,6.97,-2.44+i*.91,.07,.97,.07)
+ b(oak,x,7.43,-.62,.09,.09,3.78)
+}
+b(oak,1.25,6.43,1.41,1.36,.16,.17);b(oak,1.25,6.42,-2.54,1.34,.21,.16)
+b(oak,1.25,7.43,-2.44,1.25,.09,.09)
+// Narrow bunk with folded blanket, pillow and sea chest
+b(oak,3.126,6.74,-1.45,.78,.43,2.04);b([.66,.043,83],3.126,7,-1.45,.76,.16,2.01)
+b(trim,3.13,7.125,-2.13,.61,.135,.39);b([.32,.045,222],3.12,7.112,-.99,.79,.122,1.09)
+for(let z of [-1.38,-1.32])b(trim,3.12,7.177,z,.77,.012,.024)
+b(oak,3.19,6.77,2.02,.63,.49,.96);b(tar,3.19,7.045,2.02,.66,.082,.99)
+for(let z of [1.72,2.32])b(iron,3.19,6.816,z,.674,.56,.056)
+turn(3.44,8.02,.04,-P/2,()=>coil(0,0,0,.282,tar))
+for(let z of [-2.48,0,2.48]){b(oak,cx,9.08,z,3.02,.16,.145);for(let d of [-1,1])beam(-d*.937,cx+d*.73,10.09,z,2.56,.127,.137)}
+tube(iron,cx,8.72,0,.017,.38);tube(iron,cx,8.62,0,.214,.12,.33);tube([.96,.087,82],cx,8.5,0,.082,.14)
+
 loft(oak,[ring(cx,H,0,w,2.63),ring(cx,H+2.09,0,.005,2.63)])
 for(let side of [-1,1]){
  turn(cx+side*.803,H+1.03,0,0,()=>{b(slate,0,0,0,2.84,.135,5.86);for(let z of [-2.91,2.91])b(trim,0,-.055,z,2.82,.17,.066)},0,-side*.937)
@@ -27,9 +53,16 @@ function sash(x,y,open){
 for(let j=0;j<4;j++)turn(cx,0,0,j*P/2,()=>{
  let front=j%2===0,L=front?3.06:5.28,n=front?16:28
  g.translate(0,0,front?2.64:1.53)
- if(j===1||j===0)for(let i=0;i<n;i++){let x=L*((i+.5)/n-.5),h=6.27+(front?2.08*(1-Math.abs(x)/w):0),z=.028+.009*Math.sin(i*37)
- let cut=j===1?3.81:0;b(oak,x,2.81+(h+cut)/2,z,L/n+.001,h-cut,.09)}
- for(let y of [8.04])for(let x of front?[0]:[-1.32,1.22])sash(x,y,j===1)
+ if(j===1||j===0)for(let i=0;i<n;i++){let x=L*((i+.5)/n-.5),h=3.82,z=.028+.009*Math.sin(i*37)
+ if(j===1)continue;let cut=0;b(oak,x,2.81+(h+cut)/2,z,L/n+.001,h-cut,.09)}
+ let edge=-L/2
+ for(let x of [...(front?[0]:[-1.32,1.22]),L/2+.44]){
+ let end=x-.44;b(oak,(end+edge)/2,7.82,0,end-edge,2.65,.14);edge=x+.44
+ if(x>L/2)break
+ b(oak,x,6.85,0,.88,.71,.14);b(oak,x,9.005,0,.88,.277,.14)
+ for(let d of [-1,1]){b(trim,x+d*.46,8.04,0,.068,1.8,.218);b(trim,x,8.04+d*.84,0,1.02,.095,.236);b(trim,x+d*.146,8.44,0,.025,.79,.05)}
+ b(iron,x,8.04,0,.9,.067,.118);b(trim,x,8.44,0,.88,.026,.059);b(oak,x,7.125,0,1.08,.084,.32)
+ }
 })
 // stovepipe and offset elbow
 tube(iron,3.99,6.46,-2.31,.077,3.98);tube(iron,3.99,10.41,-2.31,.109,.073);b(iron,3.81,6.46,-2.31,.45,.155,.155)
@@ -77,7 +110,7 @@ function workshop(g,b,tube,turn,loft,coil){
  for(let d of [-1,1])for(let z of [-3,-5,-7]){tube(oak,d*3.5,-4,z,.19,6.63);tube(iron,d*3.5,2.22,z,.201,.12)}
  for(let i=0;i<29;i++)b(oak,-3.53+i*.252,2.825,-3.36,.249,.026,7.42)
  b('roofSlate',0,6.91,-4.98,7.85,.21,4.88)
- for(let i=0;i<7;i++){let z=.01-i*1.13;b(oak,0,6.55,z,7.29,.24,.17);for(let d of [-1,1]){b(oak,d*3.46,5.96,z,.15,1.31,.16);turn(d*3.08,6.14,z,0,()=>b(oak,0,0,0,1.27,.12,.14),0,d*.72)}}
+ for(let i=0;i<7;i++){let z=.01-i*1.13;if(i<3){b(oak,-1.55,6.22,z,4.18,.24,.17);b(oak,2.77,6.22,z,1.73,.24,.17)}else b(oak,0,6.55,z,7.29,.24,.17);for(let d of [-1,1]){b(oak,d*3.46,5.96,z,.15,1.31,.16);turn(d*3.08,6.14,z,0,()=>b(oak,0,0,0,1.27,.12,.14),0,d*.72)}}
  b(oak,0,4.86,-7.12,7.39,4.1,.16)
  for(let i=0;i<18;i++)b(oak,0,2.94+i*.219,-7,7.23,.212,.095)
  // long walls with real gaps, deep sills and sash bars

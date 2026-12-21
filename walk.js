@@ -29,7 +29,7 @@ export function step(own, dt) {
   // the hand is let go of as its player walks on into another game, and while they ride a thing: they stop
   if (dt === 0 || own.at.parent !== null) { if (go.x !== 0 || go.z !== 0) go.x = go.z = 0; return; }
   // two keys held push no harder than one, and `slow` held makes a full push a soft one: a walk where a hand has keys and no soft push
-  go.hands=false;go.step=own.at.x<-.85&&own.at.x> -3.1&&own.at.z< -14&&own.at.z> -19?.52:.32;const hand = own.walk, push = (own.voyage.panic?2.6:1)*  Math.max(1, Math.hypot(hand.move.right, hand.move.forward)) * 1, right = hand.move.right / push, forward = hand.move.forward / push;
+  go.hands=false;go.step=own.at.x> -9&&own.at.x< -4&&own.at.z> -17&&own.at.z< -15.5?.46:own.at.x<-.85&&own.at.x> -3.1&&own.at.z< -14&&own.at.z> -19?.52:.32;const hand = own.walk, push = (own.voyage.panic?2.6:1)*  Math.max(1, Math.hypot(hand.move.right, hand.move.forward)) * 1, right = hand.move.right / push, forward = hand.move.forward / push;
   if (pointer.touch && !asked) { asked = true; import("./pad.js").then((file) => { pad = file; }); }
   if (pad?.pressed() || hand.jump.pressed) wants = LATE; else if (wants > 0) wants -= dt;
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
