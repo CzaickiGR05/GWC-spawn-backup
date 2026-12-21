@@ -4,3 +4,5 @@
 Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds between attacks. Hold fire to repeat, 12% ultimate per hit. Boss damage measured in tenths of percentage points. Trial runs permit either backing off or jumping to escape. Deck at .04 m under the feet. Swimming away past the fin forces a return to the beach. Buttons include world switch on M / pad back in selection.
 
 2026-12-20 — Fin too close to shore. My pick: warning at z −56 instead of −14 (20 m past pier), fin 3–7 m ahead instead of 1–3, pushback at −64 instead of −16, no sideways shove out in open water.
+
+2026-12-21 — Repeated accidental flares during movement: move keyboard gimmick from Shift to G (my pick), Circle unchanged. R also fires, I for selection info, O for title settings.

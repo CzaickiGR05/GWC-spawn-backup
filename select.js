@@ -16,7 +16,7 @@ export function select(p,nav,photos=[]){
  if(v.mode!==1&&v.mode!==2){mode=0;hide();return null}
  if(mode!==v.mode){mode=v.mode;idx=mode===1?v.hero:5;search=details=false;message='';input.text=''}
  let key=buttons.find(pair=>pair[1].press.pressed)?.[0]
- if(key===undefined)for(const n of ['pause','back','search','ok','world','left','right','up','down'])if(nav[n]){key=n;break}
+ if(key===undefined)for(const n of (search?['pause','ok']:['pause','back','search','info','ok','world','left','right','up','down']))if(nav[n]){key=n;break}
  const world=mode===2,query=search?input.text.trim().toLowerCase():''
  const rows=(world?[[5],[6,7]]:[[0,1,2],[3,4]]).map(row=>row.filter(i=>names[i].toLowerCase().includes(query)))
  const all=rows.flat();if(all.length&&!all.includes(idx))idx=all[0]
