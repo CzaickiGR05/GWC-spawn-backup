@@ -4,5 +4,6 @@ export function prepareValley(){return import('./valleyBuild.js').then(m=>{scene
 export function realmOn(on){scene?.realmOn(on)}
 export function site(p,dt){return scene?.site(p,dt)}
 export function readSite(p,s,tell){scene?.readSite(p,s,tell)}
-export function realmHit(p,X,Y,Z,r,n,strong,um,fire=false){return scene?.realmHit(p,X,Y,Z,r,n,strong,um,fire)||false}
+export function realmHit(p,X,Y,Z,r,n,strong,um,fire=false,only=null){return scene?.realmHit(p,X,Y,Z,r,n,strong,um,fire,only)||false}
 export function targetRealm(p){return scene?.targetRealm(p)}
+export function foes(){return scene?.foes()||[]}

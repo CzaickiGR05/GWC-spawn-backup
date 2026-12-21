@@ -20,10 +20,11 @@ function label(a,text){let t=spawn({at:[a.x >950?4:1,a.x,a.y+1.5,a.z],text,style
 function spray(a,n,count){for(let i=0;i<count;i++){let x=Math.sin(i*13)*4,z=Math.cos(i*13)*4,y=2+i%7,t=make(n,a.x,a.y,a.z);t.size=n===9?[.019,.096,.019]:[.052,.17,.052];fx(t,n===9?.28:.61,(u,d)=>{u.at.x+=x*d;u.at.y+=(y-=17*d)*d;u.at.z+=z*d;u.rotation.z+=7*d})}}
 function line(a,b,n,w,life){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,t=make(n,a.x+x/2,a.y+y/2,a.z+z/2);t.size=[w,w,Math.hypot(x,y,z)];t.rotation=[-Math.atan2(y,Math.hypot(x,z)),Math.atan2(x,z),0];fx(t,life)}
 function audio(name,where,gain=.89){sound(name,where,{gain})}
+import {silkFight,endSilk} from './silkFight'
 import {flame} from './flame'
 export function fightStep(p,dt,input){
 let v=p.voyage,q=v.hero,a=p.at
-if(v.mode<3||v.hp<=0){p.roar?.stop(.1);p.roar=null;p.power=p.gates=0;p.fireState=null;p.weaponQuiet=0;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
+if(v.mode<3||v.hp<=0){endSilk(p);p.roar?.stop(.1);p.roar=null;p.power=p.gates=0;p.fireState=null;p.weaponQuiet=0;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
 if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
 let clock=p.weaponClock=(p.weaponClock||0)+dt,last=p.lastSwing??-2;delay-=dt;lock-=dt;v.cool=Math.max(0,v.cool-dt)
 for(let t of all)if(t.lifeFX!==undefined){if(t.lifeFX<=dt){remove(t);continue}t.tickFX?.(t,dt);if((t.lifeFX-=dt)<=0)remove(t)}
@@ -31,12 +32,15 @@ if(a.x<950&&!targets.length)for(let i=0;i<6;i++)targets.push({x:i%2?1.85:-1.85,z
 for(let r of targets)if(r.t&&r.t.passable){r.t.passable=false;r.t["physics/body"]={shape:"box",kinematic:true};r.t.at.y=.51}
 for(let r of targets)if(!r.t&&(r.resp-=dt)<=0){if(Math.abs(a.x-r.x)<.86&&Math.abs(a.z-r.z)<.86&&a.y<2)continue;r.t=make(2,r.x,.51,r.z);r.hp=60}
 if(input.bell&&!fish){fish=spawn({white:{},at:[1,0,-.8,-43],rotation:[0,0,0],size:[8,8,8],passable:true});all.push(fish);v.boss=100;fish.ageFX=0;audio('cdn/sfx-loud-brass-ship-bell.mp3',[1,1.9,2.2,-33],1.5)}
-if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(lock>0?q?.48:0:1);let l=Math.max(0,1-Math.abs(b-5.6)/1.3);if(!fish.white||fish.size.x<7){let age=fish.ageFX;remove(fish);fish=spawn({white:{},at:[1,0,-.8,-43],rotation:[0,0,0],size:[8,8,8],passable:true});fish.ageFX=age;all.push(fish);return}let rig=fish.white,dir=b*Math.PI*2/7,raise=l*l*(3-2*l),bank=Math.sin(dir)
+if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(fish.silkStop>time.now?0:lock>0?q?.48:0:1);let l=Math.max(0,1-Math.abs(b-5.6)/1.3);if(!fish.white||fish.size.x<7){let age=fish.ageFX;remove(fish);fish=spawn({white:{},at:[1,0,-.8,-43],rotation:[0,0,0],size:[8,8,8],passable:true});fish.ageFX=age;all.push(fish);return}let rig=fish.white,dir=b*Math.PI*2/7,raise=l*l*(3-2*l),bank=Math.sin(dir)
  f.x=7*bank*(1-raise);f.y=-.94+2.14*raise+.13*Math.sin(clock*4);f.z=-43+7.65*raise;fish.rotation.y=Math.cos(dir)*1.34*(1-raise);fish.rotation.x=-raise*(.32-.19*Math.tanh((b-5.58)*6));fish.rotation.z=.21*bank*(1-raise)+rig.pain*.16
  rig.beat+=dt*(lock>0?2.1:4.96+raise*4.7);rig.turn=bank*(1-raise);rig.rush=raise;rig.pain=Math.max(0,rig.pain-dt*3.3);rig.bite=.118+.037*Math.sin(rig.beat*.83)+.845*Math.min(1,Math.max(0,(b-4.61)*1.85))*Math.max(0,Math.min(1,(5.6-b)*5.6))
  if(b<3)fish.warnFX=false;if(b>=3.6&&!fish.warnFX){fish.warnFX=true;label(f,'⚠   LUNGE');audio('cdn/sfx-huge-ocean-splash.mp3',[1,f.x,.35,f.z],1.65)}
 if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35);if(a.z< -30&&Math.abs(a.x)<4&&a.y<2){hurt(p,25,'SHARK STRIKE',1,5,3)}}
 if(lock>0&&q&&barrel){let t=6-lock,u=Math.min(1,t/.53);barrel.at=[1,barrel.fromX*(1-u)+(f.x+2.6)*u,barrel.fromY*(1-u)+(-.81+.15*Math.sin(clock*5))*u+Math.sin(u*Math.PI)*2,barrel.fromZ*(1-u)+f.z*u];barrel.rotation=[u*7.52+.2*Math.sin(t*4),t,.3*Math.cos(t*6)];line(f,barrel.at,11,.046,.05);if(t>=.53&&!barrel.splashed){barrel.splashed=true;strikeAt('water',{x:f.x+2.6,y:-1.34,z:f.z,nx:0,ny:1,nz:0},false)}}}
+if(q===3){if(gun){remove(gun);gun=null}if(barrel){remove(barrel);barrel=null}
+ silkFight(p,dt,input,targets,fish,remove)
+ if(fish&&!v.boss){lastDive(fish);fish=null}return}
 if(q===2){if(gun){remove(gun);gun=null}flame(p,dt,input,targets,fish,remove);if(fish&&!v.boss){lastDive(fish);fish=null}return}
 if(barrel&&(!fish||lock<=0||!q)){remove(barrel);barrel=null}
 if(!q){
@@ -191,7 +195,7 @@ if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,t
 }
 // Change performers without ending encounters, refilling ammo or resetting target damage.
 export function leaveKit(p){
- holster(p);p.roar?.stop(.06);p.roar=null;p.gates=p.power=0
+ endSilk(p);holster(p);p.roar?.stop(.06);p.roar=null;p.gates=p.power=0
  if(p.fireState){for(const f of p.fireState.shots||[])if(f.o?.at)destroy(f.o);p.fireState=null}
  combo=load=freeze=ult=0;salvo=null;p.dramatic=null;p.loadingGun=false;p.roundsLeft=ammo
 }
@@ -200,7 +204,7 @@ function releaseRest(b){
  b.restingArm=false;grasp(b,'right',null)
  for(const bone of ['rightUpperArm','rightLowerArm','rightHand'])pose(b,bone,0,0,0,0)
 }
-export function holster(p){if(p.voyage.hero===2)return;let b=actor(p);clearIdle(b);b.stillFor=0;b.nextIdle=7;releaseRest(b);p.weaponQuiet=6.2;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null);remove(gun);gun=null;gripping=false}}
+export function holster(p){if(p.voyage.hero>=2)return;let b=actor(p);clearIdle(b);b.stillFor=0;b.nextIdle=7;releaseRest(b);p.weaponQuiet=6.2;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null);remove(gun);gun=null;gripping=false}}
 function clearIdle(b){
  if(!b.shorePose)return
  for(let bone of ['head','chest','spine','leftUpperArm','leftLowerArm','rightUpperArm','rightLowerArm'])pose(b,bone,0,0,0,0)
