@@ -48,9 +48,10 @@ export function step(own, dt) {
   move(own, dt);
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)
-  if(!me.god&&!go.airborne){for(let t of near(own,1.55,'locals')){
+  if(!me.god){for(let t of near(own,1.55,'locals')){
    let x=own.at.x-t.at.x,z=own.at.z-t.at.z,r=Math.hypot(x,z),gap=t.motion?.limp?.85:.68
    if(r<.001||r>1.36||Math.abs(own.at.y-t.at.y)>1.32)continue
+   if(r<gap){own.at.x+=x*(gap-r)/r;own.at.z+=z*(gap-r)/r}
    let inward=(go.x*x+go.z*z)/r,limit=Math.max(0,r-gap)/Math.max(dt,.001)
    if(inward< -limit){go.x-=x/r*(inward+limit);go.z-=z/r*(inward+limit)}
   }}
