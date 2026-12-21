@@ -14,12 +14,12 @@ export function step(dt){for(let p of having('player','voyage'))if(p.player===me
  p.alight=0;if(crackle){crackle.stop(.18);crackle=null}if(p.firelight){destroy(p.firelight);p.firelight=null}continue}
  if(!crackle)crackle=sound('cdn/sfx-close-flickering-crackling-flames-loop.mp3',null,{gain:.28,loop:true});crackle.gain=.28*k
  let y=a.y+(v.seat?1.02:p.fallState?-.53:0),r=p.rotation.y
- if(!p.firelight)p.firelight=spawn({burning:true,passable:true,at:[1,a.x,y,a.z],color:[.8,.19,49],'light/lamp':{intensity:1.6,range:3,castShadow:false},size:[.28,.38,.28],'fx/emit':{fire:1,smoke:.4,push:[0,2,0]}})
- else {let f=p.firelight;f.at=[1,a.x,y,a.z];f.light.lamp.intensity=k*(1.7+.5*Math.sin(now*33));f.fx.emit.fire=k*1.6;f.fx.emit.smoke=.44*k}
- if(now>(p.emberAt||0)){p.emberAt=now+.069;for(let j of [-1,1]){let d=.21*j,o=.1+Math.random()*.11,h=Math.random()*.71-.32
+ if(!p.firelight)p.firelight=spawn({burning:true,passable:true,at:[1,a.x,y,a.z],color:[.8,.19,49],'light/lamp':{intensity:1.6,range:3,castShadow:false},size:[.28,.38,.28],'fx/emit':{fire:.24,smoke:.15,push:[0,2,0]}})
+ else {let f=p.firelight;f.at=[1,a.x,y,a.z];f.light.lamp.intensity=k*(.73+.23*Math.sin(now*33));f.fx.emit.fire=k*.28;f.fx.emit.smoke=.44*k}
+ if(now>(p.emberAt||0)){p.emberAt=now+.095;for(let j of [-1,1]){let d=.21*j,o=.1+Math.random()*.11,h=Math.random()*.71-.32
  let x=a.x+d*Math.cos(r)+o*Math.sin(r),z=a.z-d*Math.sin(r)+o*Math.cos(r)
- spawn({burning:true,passable:true,at:[1,x,y+h,z],size:[.25*k,.62*k,.3],billow:{seed:now+j},ends:now+.31})
+ spawn({burning:true,passable:true,at:[1,x,y+h,z],size:[.15*k,.39*k,.3],billow:{seed:now+j},ends:now+.24})
  }}
  }
- for(let f of having('burning','billow')){f.billow.phase=1-(f.ends-time.now)/.31;f.at.y+=dt*1.6}
+ for(let f of having('burning','billow')){f.billow.phase=1-(f.ends-time.now)/.24;f.at.y+=dt*1.6}
 }
