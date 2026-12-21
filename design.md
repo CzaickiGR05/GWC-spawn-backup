@@ -31,3 +31,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — F swaps to a compact police flashlight for Brody, wooden shark-beater for Quint, no oversized shared prop.
 
 2026-12-21 — Ground contact changes interrupt the previous step immediately. Dialogue animates lips from measured clip envelopes.
+
+2026-12-21 — Creator’s ten new Brody takes alternate independently by action. Instead of every six seconds, auto speech only on a fresh deep-water entry after returning to shallows, 60s minimum apart (my pick), never over a manual line.
