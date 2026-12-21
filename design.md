@@ -153,3 +153,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Separate paged franchise index (F/L3), letter jumps for large lists, cached cross-franchise search and bounded portrait/world pages. Keep world choice independent. Widen roster and destination IDs to 16 bits and retain legacy unlocks in first word.
 2026-12-21 — Artisans now playable with every hero, no LBO entry. My layout: 220m valley, plaza at 1200,0, castle north, terrace west, balloon southeast. Uploaded marimba loop. Gannoids instead of gems; while economy is off give HP and UM directly. Captain 500 HP, 75 cumulative UM cap until ≤25 HP.
 2026-12-21 — Great white defeat: replace instant disappearance on all kill paths with a 5.4 second roll, final thrash and sinking wake (my timing).
+
+2026-12-21 — Gore is now opt-in by world profile instead of universal. Artisans excludes blood for all visitors; Amity retains it. Damage and knockback are unchanged.
