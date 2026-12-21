@@ -207,3 +207,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 
 2026-12-21 • Batch 7: cuts 61–70 on the unchanged Parker rig, existing studio bust capture. Standalone 11, Reilly 3, Comics Spider-Verse 2. Tokon two-tone finish; colony lives only on the mesh. 71 unlocked.
 2026-12-21 • Batch 8: 78 unlocked. Comics Spider-Verse 6, Fan-Films 3. My dormant prices 1500–5500. Standard rig throughout; cyan ribbons bound to skull and wrists. Infinite Responsibility reserved only.
+2026-12-21 • Spider-Mobile VU: fleet 8, Parker vehicle, 15000 dormant. Existing drivetrain, more low-end torque and sand grip, softer spring and longer wheel travel. No vehicle fire input added.

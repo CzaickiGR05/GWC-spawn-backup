@@ -20,8 +20,8 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  let force=throttle*(throttle*v<0?4.3:throttle<0?1.78:3.08)
  v+=d*(force-v*(.061+.0096*s+.34*abs(w)+.021*abs(u))-u*w)
  v=max(-5.3,v);u+=d*(v*w-u*(.84+.09*s+.31*abs(u)));continue}
- let friction=9.1*settings.handling.grip.value*contact*(1-sand*.36)*(1-water*.79)
- let power=gas*(reverse?8.9:v<-.1?3.5:[5.45,3.95,2.78][gear]*(t.shift>0?.23:1)),long=clip(power,friction)
+ let friction=9.1*settings.handling.grip.value*contact*(1-sand*(t.motorArt===8?.19:.36))*(1-water*.79)
+ let power=gas*(reverse?8.9:v<-.1?3.5:(t.motorArt===8?[7.47,4.51,2.78]:[5.45,3.95,2.78])[gear]*(t.shift>0?.23:1)),long=clip(power,friction)
  let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*.56/(1+.0038*s*s)
  let frontSlip=(u-w*1.39-v*Math.tan(angle))/max(3.7,s),rearSlip=(u+w*1.67)/max(3.7,s)
  let F=-friction*frontLoad*tanh(7.8*frontSlip)*(reverse?.77:1),R=-friction*(1-frontLoad)*tanh(9.4*rearSlip)*(brake?.13:1)
