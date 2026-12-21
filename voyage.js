@@ -8,7 +8,7 @@ export const starts={pageLeft:['PageUp','PadLB'],pageRight:['PageDown','PadRB'],
 let init=false,banked=false
 export function step(p,dt){if(p.player!==me)return;let v=p.voyage;if(!init){v.story=0;v.singlePerspective=false;v.mode=0;v.inGame=false;v.boss=0;v.destination=0;p.at=[2,0,900,0];init=true}let n={};for(let k of ['ok','back','up','down','left','right','pause','search','info'])n[k]=v[k].pressed;if(v.mode===1||v.mode===2){n.list=v.browse.pressed;n.prev=v.pageLeft.pressed;n.next=v.pageRight.pressed}if(v.mode===1||v.mode===2||v.mode===4||v.mode===5){let X=p.walk.move.right,Y=p.walk.move.forward,stick=Math.max(Math.abs(X),Math.abs(Y));if(!banked&&stick>.67){n[Math.abs(X)>Math.abs(Y)?X>0?'right':'left':Y>0?'up':'down']=true;banked=true}if(stick<.33)banked=false}for(const stick of having("input/control")){let c=stick.input.control;if(v.mode!==3){if(c.x>=0){stick.savedX=c.x;c.x=-3}}else if(c.x<0)c.x=stick.savedX??.22}if(!v.destination&&v.mode===1&&!v.inGame)v.mode=2;
 
-if(transfer(p))return;if(v.mode!==0||v.inGame)roam(p,dt,n,photos);
+if(v.inGame&&p.at.space===1&&p.at.x>950)p.at=[4,p.at.x,p.at.y,p.at.z];if(transfer(p))return;if(v.mode!==0||v.inGame)roam(p,dt,n,photos);
 title(p,dt,n);
 if(!v.inGame&&v.mode<3){if(v.mode!==1)v.destination=0;p.motion.move.vy=0;if(p.at.space!==2||p.at.y<899.98)p.at=[2,0,900,0]}
 if(!transfer(p)){soundtrack(v,p);trails(p)}}
@@ -16,7 +16,7 @@ if(!transfer(p)){soundtrack(v,p);trails(p)}}
 
 let active=-1,buildIsland
 function transfer(p){let v=p.voyage,id=v.inGame?(p.at.space===4?2:1):0
- if(active===id&&!p.crossing){if(id===1)buildIsland(true);if(id===2)realmOn(true);return false}
+ if(active===id&&!p.crossing)return false
  if(!p.crossing){
   realmOn(false);for(let o of having('harbor'))destroy(o);for(let o of having('realm'))if(o.realm)destroy(o)
   active=0;if(!id)return false
@@ -25,4 +25,4 @@ function transfer(p){let v=p.voyage,id=v.inGame?(p.at.space===4?2:1):0
  }
  let trip=p.crossing;if(!trip.created){for(let o of having('harbor'))return true;for(let o of having('realm'))return true
  if(trip.id===1){if(!buildIsland)return true;buildIsland(true)}else realmOn(true);trip.created=true;return true}
- for(let o of having(trip.id===1?'harbor':'realm')){active=trip.id;destroy(trip.card);p.crossing=null;return false}return true}
+ for(let o of having(trip.id===1?'harbor':'realm')){active=trip.id;if(active===1)buildIsland(true);destroy(trip.card);p.crossing=null;return false}return true}
