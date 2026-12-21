@@ -120,3 +120,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Death animation follows the explored franchise, not hero. Each future franchise needs its own director. Jaws: fatal collapse, overhead lift, closing tidal vignette and surf, pier return.
 
 2026-12-21 — Remove moored Orca and its prompt, keep VU spawning. Soft pickup bells.
+
+2026-12-21 — Independent debris arcs, wall deflection, deck bounces, buoyant wood and staggered decay replace suspended rigid fragments.
