@@ -1,3 +1,4 @@
+import {demolition} from './fracture'
 import {move} from 'lib/motion/move'
 import {limp,knock} from 'lib/motion'
 import {sound} from 'lib/sound'
@@ -10,7 +11,7 @@ export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hp<=0||v.mode!==3||
  p.fallState={vx:x*scale+(lift>0?m.x*.55:0),vz:z*scale+(lift>0?m.z*.55:0),vy:Math.max(0,lift)*scale,until:time.now+Math.min(2,.78+n*.017),kick:[x,lift,z],start:time.now}
  if(!v.hp)page.moment(cause,3,1)
 }
-export function shock(x,y,z,r){for(let p of having('voyage','player'))if(p.player===me){let b=p.voyage.seat?.at||p.at,dx=b.x-x,dz=b.z-z,d=Math.hypot(dx,dz,b.y-y),s=1-d/r;if(s<=0||b.space!==1)continue;if(Math.hypot(dx,dz)<.4){dx=-Math.sin(p.rotation.y);dz=-Math.cos(p.rotation.y)}let k=(2+9*s)/Math.max(.4,Math.hypot(dx,dz));hurt(p,122*s,'BLAST',dx*k,dz*k,1+5.7*s)}}
+export function shock(x,y,z,r){demolition(x,y,z);for(let p of having('voyage','player'))if(p.player===me){let b=p.voyage.seat?.at||p.at,dx=b.x-x,dz=b.z-z,d=Math.hypot(dx,dz,b.y-y),s=1-d/r;if(s<=0||b.space!==1)continue;if(Math.hypot(dx,dz)<.4){dx=-Math.sin(p.rotation.y);dz=-Math.cos(p.rotation.y)}let k=(2+9*s)/Math.max(.4,Math.hypot(dx,dz));hurt(p,122*s,'BLAST',dx*k,dz*k,1+5.7*s)}}
 export function reset(p){if(p.performer?.motion?.limp)limp(p.performer,false,0);p.fallState=null;p.reason='';p.lastHurt=null}
 export function tumble(p,dt){let f=p.fallState,b=p.performer,v=p.voyage;if(!f)return false
  if(!b?.at||v.seat)return false

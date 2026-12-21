@@ -1,3 +1,5 @@
+import {rut} from './sandbank'
+import {plow} from './fracture'
 import {skid} from './tread'
 import {grind,quiet} from './blowout'
 import {begin,advance} from './transfer'
@@ -40,7 +42,7 @@ let water=k?0:surf(t,dt,speed)
 if(!k){speed*=Math.exp(-dt*water*(.77+.076*abs(speed)));slide*=Math.exp(-dt*water*3);gas*=Math.max(0,1-water*.66-t.flood);if(t.flood>=.56){leave(p,t);t.wreck=true;t.passable=true;p.at=[1,b.x-1.7*cos(a),-1.05,b.z+1.7*sin(a)];return true}}
 let dirt=k?0:clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
 let yaw;[speed,slide,steer,yaw]=drive(t,dt,speed,slide,steer,gas,turn,hand,dirt,water,k);
-t.roadV=speed;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,t.motorArt,t,false)
+if(!k){rut(t);plow(t,speed)}t.roadV=speed;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,t.motorArt,t,false)
 if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*2.5;t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{b.x=x;b.z=z;t.rotation.y=a;if(k){let y=h+.105*sin(time.now*2)+.06*cos(b.x*.74+time.now);vy+=((y-b.y)*38-vy*7)*dt;b.y+=vy*dt;t.rotation.x+=((.028*sin(time.now*1.76)+speed*.004)-t.rotation.x)*Math.min(1,dt*4);t.rotation.z+=(clamp(speed*yaw*.041,-.23,.23)+.05*cos(time.now*1.6)-t.rotation.z)*Math.min(1,dt*4)}}
 t.turnInput=steer
 if(!k){dirt*=1-water;settle(t,dt,speed,old,yaw);t.shock=Math.max(0,(t.shock||0)-dt*3);t.pace=abs(speed);grind(t,speed,slide,water)
@@ -61,7 +63,7 @@ function drift(t,dt){let f=t.coast;if(!f)return
  let sea=t.motorArt===1,b=t.at,old=f.v,water=sea?0:surf(t,dt,old),drag=sea?.24:.046+water*1.7+(roadsD(b.x,b.z)>4?.32:0)
  f.v=Math.sign(old)*Math.max(0,abs(old)*(1-drag*dt)-dt*(sea?.42:1.23));f.u*=Math.exp(-dt*(sea?1.4:3));f.w*=Math.exp(-dt*2.4)
  let a=t.rotation.y+f.w*dt,x=b.x+(cos(a)*f.u-sin(a)*f.v)*dt,z=b.z-(cos(a)*f.v+sin(a)*f.u)*dt
- let [h]=check(x,z,a,t.motorArt,t,false)
+ if(!sea){rut(t);plow(t,f.v)}let [h]=check(x,z,a,t.motorArt,t,false)
  if(reason){if(abs(old)>2){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2)}f.v=-old*.18;f.u=f.w=0}else{b.x=x;b.z=z;t.rotation.y=a}
  t.roadV=f.v;t.pace=abs(f.v);t.turnInput*=Math.exp(-dt*5)
  if(!sea)settle(t,dt,f.v,old,f.w);else{b.y=h+.105*sin(time.now*2);t.rotation.z*=Math.exp(-dt*2)}

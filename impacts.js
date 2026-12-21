@@ -1,3 +1,4 @@
+import {smash} from './fracture'
 import {tireShot} from './blowout'
 import {hitRide} from './damage'
 import {level} from 'lib/water'
@@ -63,11 +64,11 @@ export function trace(p,cam,dir,target,box){
    if(disc<=0)continue
    let near=(-b-Math.sqrt(disc))/a;if(near<=0||near>=l)continue
    l=near;let i=(X+u*l)/rx,j=(Y+v*l)/ry,k=(Z+w*l)/rz,m=Math.hypot(i,j,k)
-   h={x:o.x+l*dir[0],y:o.y+l*dir[1],z:o.z+l*dir[2],nx:(i*c+k*s)/m,ny:j/m,nz:(k*c-i*s)/m,decor:rock?'stone':'wood'}
+   h={x:o.x+l*dir[0],y:o.y+l*dir[1],z:o.z+l*dir[2],nx:(i*c+k*s)/m,ny:j/m,nz:(k*c-i*s)/m,thing:t,decor:rock?'stone':'wood'}
  }
  if(target&&(!h||l>d-(box?.64:2)))return null
  let tire=tireShot(o,dir,l,h);if(tire)return tire
  if(!h)return null
- if(hitRide(h.thing,h,p.voyage.hero?35:20))h.decor="metal";strikeAt(h.decor||(h.wet?'water':surface(h.thing,h.x,h.y,h.z)),h,!h.decor)
+ smash(h.thing,p.voyage.hero?44:19,dir[0],dir[2]);if(hitRide(h.thing,h,p.voyage.hero?35:20))h.decor="metal";strikeAt(h.decor||(h.wet?'water':surface(h.thing,h.x,h.y,h.z)),h,!h.decor)
  return {x:h.x,y:h.y,z:h.z}
 }

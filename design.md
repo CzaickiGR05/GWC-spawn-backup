@@ -88,3 +88,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Independent Blazer panels and Orca hatch and barrels. Impact load can unlatch or shear mounts. Rubber skid marks and squeal use axle slip, lockup and contact on paved lanes, not loose sand or exposed rims.
 2026-12-21 — A limp player's collision body now travels too: blast distance scales the launch, ordinary gravity and collision govern landing, recovery waits on touchdown. My launch multiplier defaults to 1.
 2026-12-21 — Exit preserves vehicle roll and transfers travel to the hero; my threshold for a full ragdoll bail is 4.5 m/s (10 mph), with increasing road damage above it. Empty rides slow according to terrain, stop on collision or flood.
+2026-12-21 — Soft ground: temporary 3D relief under boots and tires; sand blasts cut the actual land. Breakable beach and roadside props take accumulated strikes and scatter physical fragments. Structural scenery retained.

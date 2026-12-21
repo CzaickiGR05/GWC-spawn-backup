@@ -1,3 +1,4 @@
+import {print} from './sandbank'
 import {hurt} from './trauma'
 import {raycast} from 'lib/ray'
 import {lies} from './land/ground'
@@ -52,7 +53,7 @@ export function step(own, dt) {
     const [sand,grass,road]=lies(a.x,a.y,a.z)
     const kind=go.swims||a.y<.76?'water':hit?.thing?.waterfront!==undefined||[7,8,25,6].includes(hit?.thing?.cape)?'wood':road>.48?'road':grass>sand?'grass':'sand'
     const changedFloor=materialUnderfoot!==''&&materialUnderfoot!==kind
-    foot-=travel
+    if(!hit?.thing&&(own.sandStep=(own.sandStep||0)-travel)<=0){print(own);own.sandStep=.78}foot-=travel
     if(changedFloor||foot<=0||fell>SOFT){
       if(changedFloor)lastStep?.stop(.018)
       materialUnderfoot=kind;own.stepSurface=kind;foot=1.72
