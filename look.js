@@ -6,7 +6,7 @@ for (let i = 0, h = 7; i < grain.length; i++) { h = (Math.imul(h, 1664525) + 101
 export const textures = { grain: { source: grain, size: [128, 128], format: "rgba8unorm" } };
 export const shader = `
 // The colors, each as light (1: the picture's white). The sky: overhead, a quarter of the way up, low, at its foot; round a low sun and near it; its wisps; under the horizon, where the ground sends its color up
-const skyHigh = vec3f(${profile.skyTop}); const skyUp = vec3f(.123,.408,.759); const skyLow = vec3f(${profile.skyHaze});
+const skyHigh = vec3f(${profile.skyTop}); const skyUp = vec3f(.085,.326,.715); const skyLow = vec3f(${profile.skyHaze});
 const skyFoot = vec3f(.72,.8,.87); const skyWarm = vec3f(1.,.88,.69); const skyGlow = vec3f(1.,.965,.85);
 const skyWisp = vec3f(.96,.79,.65); const skyUnder = vec3f(0.007, 0.0296, 0.0423); const skyBand = vec2f(.1, .38);
 // the sun's disc, over white: an HDR screen shows it so
@@ -54,7 +54,7 @@ fn clouds(at:vec3f)->vec4f{
  let density=.006*smoothstep(edge,edge+.125,n)*(1.-smoothstep(.74,1.,h));
  return vec4f(mix(vec3f(.76,.81,.89),vec3f(1.,.965,.93),h),density);
 }
-fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return clouded(light,direction);}
+fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return mix(light,clouded(light,direction),.46);}
 struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f }
 fn shoreWear(p:vec3f)->f32{
  let v=p.xz+vec2f(.74,-.51)*p.y;
@@ -72,7 +72,7 @@ fn lit(s: Lit) -> vec4f {
 fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { return color * (sunlight(at, normal) + lamplight(at, normal) + ambient(at, normal)); }
 fn fog(at:vec3f)->vec4f{
  let bank9=1.-smoothstep(1.,25.,at.y);
- return vec4f(.74,.84,.95,select(0.,.00005+.00011*bank9,u32(camera.space)==1u));
+ return vec4f(.74,.84,.95,select(0.,.000006+.000041*bank9,u32(camera.space)==1u));
 }
 fn hazed(color: vec3f, at: vec3f) -> vec3f {
   let way = at - camera.at; let far = length(way); let to = max(dot(way / max(far, .001), sunDirection()), 0.);

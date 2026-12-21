@@ -4,7 +4,7 @@ const oak='dockWood',slate='roofSlate',iron=[.235,.016,231],trim=[.704,.023,94],
 const beam=(s,x,y,z,w,h,d)=>turn(x,y,z,0,()=>b(oak,0,0,0,w,h,d),0,s)
 deck(8,6,.04)
 // slatted undercroft and tide-stained bracing
-for(let x of [-3.58,-1.86,.12,1.1,3.56])for(let z of [-2.44,.16,2.42]){tube(oak,x,-.02,z,.131,2.91,.88);for(let h of [.12,2.38])tube(iron,x,h,z,.135,.073);b(tar,x,2.53,0,.18,.25,5.6)}
+for(let x of [-3.58,-1.86,.12,1.1,3.56])for(let z of [-2.44,.16,2.42]){tube(oak,x,-.02,z,.131,2.91,.88);for(let h of [.12,2.38])tube(iron,x,h,z,.135,.073);if(z<0)b(tar,x,2.53,0,.18,.25,5.6)}
 for(let z of [-2.35,.1])for(let x of [-2.7,2.35])beam(.76,x,1.4,z,3,.16,.15)
 b(tar,0,1.36,-2.58,7.29,2.66,.13);b(oak,0,2.72,0,7.34,.22,5.28)
 for(let i=0;i<14;i++)b(oak,-1.78,.21+.166*i,-1.04,3.43,.136,.085)
@@ -27,7 +27,7 @@ function sash(x,y,open){
 for(let j=0;j<4;j++)turn(cx,0,0,j*P/2,()=>{
  let front=j%2===0,L=front?3.06:5.28,n=front?16:28
  g.translate(0,0,front?2.64:1.53)
- for(let i=0;i<n;i++){let x=L*((i+.5)/n-.5),h=6.27+(front?2.08*(1-Math.abs(x)/w):0),z=.012*Math.sin(i*37)
+ for(let i=0;i<n;i++){let x=L*((i+.5)/n-.5),h=6.27+(front?2.08*(1-Math.abs(x)/w):0),z=.028+.009*Math.sin(i*37)
  b(oak,x,2.81+h/2,z,L/n-.01,h,.056);b([.33+.083*Math.sin(i*7),.019,71],x-L/n*.49,2.81+h/2,z+.027,.022,h,.038)}
  for(let y of [5,8.04])for(let x of front?[0]:[-1.32,1.22])sash(x,y,j===1)
 })
