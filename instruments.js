@@ -2,7 +2,7 @@
 let cluster=null
 const hidden='display:none',abs='position:absolute;',center='display:flex;justify-content:center;align-items:center;'
 function build(id){
- const boat=id==='pilot',ink=boat?'#132e38':'#fff1cf',metal=boat?'#c99c54':'#abb4b8',max=boat?30:100,start=boat?-137:-120,arc=-2*start,parts=[]
+ const boat=id==='pilot',ink=boat?'#132e38':'#fff1cf',metal=boat?'#c99c54':'#abb4b8',max=boat?30:100,start=boat?-125:-120,arc=-2*start,parts=[]
  function add(style,text=''){let item=spawn({style:abs+style,text});parts.push(item);return item}
  function label(x,y,size,text,extra=''){return add(`left:${x-45}px;top:${y-10}px;width:90px;height:20px;${center}font:bold ${size}px ${boat?'Georgia':'Arial'};color:${ink};${extra}`,text)}
  function disk(r,bg,extra=''){add(`inset:${100-r}px;border-radius:50%;background:${bg};${extra}`)}
@@ -18,7 +18,7 @@ function build(id){
  }
  label(100,76,10,boat?'ORCA':'AMITY PD','letter-spacing:1px;')
  label(100,121,10,boat?'KNOTS':'MPH','letter-spacing:2px;')
- let status=label(100,155,13,'',`left:64px;width:72px;background:${boat?'#193745':'#050909'};border:1px solid ${metal};border-radius:${boat?10:2}px;color:${boat?'#ffedc4':'#ffba60'};letter-spacing:1px;`)
+ let status=label(100,boat?158:155,13,'',`left:64px;width:72px;background:${boat?'#193745':'#050909'};border:1px solid ${metal};border-radius:${boat?10:2}px;color:${boat?'#ffedc4':'#ffba60'};letter-spacing:1px;`)
  let needle=add(''),base=abs+`left:98px;top:24px;width:4px;height:94px;transform-origin:50% 76px;border-radius:60% 60% 2px 2px;background:${boat?'#b42c20':'#ff5931'};box-shadow:1px 2px 2px #0009;`
  disk(10,`linear-gradient(120deg,#fff7d9,${metal},#594f41)`);disk(6,'#152127');disk(85,'linear-gradient(158deg,#ffffff25,transparent 43%)')
  const root=spawn({style:hidden,children:parts})
