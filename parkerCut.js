@@ -1,3 +1,4 @@
+import {features} from './queens'
 const {sin,cos,abs,PI,max,min}=Math
 // cloth, skin and hardware swatches in linear light
 const ink=[[.012,.016,.024],[.55,.31,.205],[.064,.028,.013],[.86,.85,.77],[.53,.008,.019],[.012,.055,.24],[.085,.16,.265],[.07,.06,.038],[.133,.19,.163],[.009,.022,.052],[.9,.48,.024],[.61,.343,.066],[.34,.18,.074],[.36,.42,.48],[.21,.045,.036],[.032,.038,.05],[.004,.005,.009],[.016,.04,.13],[.135,.068,.027],[.012,.038,.18]]
@@ -8,6 +9,8 @@ fn parkerFabric(c:VertexOutput,n:vec3f,tag:f32)->Lit{
  if(i==19){let r=abs(fract(uv*14.)-.5);col=mix(vec3f(.008,.013,.025),vec3f(.055,.079,.142),.5*dot(step(r,vec2f(.23)),vec2f(1.)));col+=vec3f(.35)*max(1.-smoothstep(.026,.046,r.x),1.-smoothstep(.026,.046,r.y));}
  if(cut==1.&&i==4&&p.y>1.05&&p.y<1.46&&abs(p.x)<.207){col*=.12+.88*smoothstep(.08,.24,length(vec2f(p.x,(p.y-1.32)*.9)));}
  if(cut==2.&&i==16){col*=2.8+grain*.92;}if(cut==3.&&i!=1){let b=sin(61.*p.x+sin(103.*p.y))*cos(p.y*41.+19.*p.z);col*=.47+.41*b;if(p.y<1.43&&b>.84) {col=vec3f(.32,.125,.066);}}
+ if(tag>25.5){col=vec3f(.36,.104,.081);}
+ if(i==1){let x=abs(p.x);let y=p.y-1.667;let shade=exp(-pow(abs(x-.034)*46.,2.)-y*y*4000.)*.48+exp(-x*x*1600.-pow(abs(y+.043)*138.,2.))*.28;col=vec3f(.56,.30,.206)*(1.-shade);col*=.82+.18*smoothstep(1.54,1.61,p.y);col+=vec3f(.042,-.012,0.)*exp(-pow(abs(y+.032)*44.,2.));}
  let metal=i==11||i==13||cut==9.&&(i==4||i==9);let satin=i==15||i==16;
  let norm=normalize(n+vec3f(grain*.08,0.,grain*.035));col*=1.+grain*.18;
  return Lit(col,c.at,norm,select(select(.73,.38,satin),.31,metal),select(.022,.74,metal),col*.063);
@@ -32,12 +35,12 @@ export function sewing(k,grid){
  if(stark&&leg)ribs=0;return [cloth,(head?(civ||home||human):body?(civ||home||school):arm?tailored:loose)?0:ribs]}
  function ball(x,y,z,w,h,d,C,b=2){grid(16,10,(u,v)=>[x+w*sin(2*PI*u)*sin(PI*v),y+h*cos(PI*v),z+d*cos(2*PI*u)*sin(PI*v),b,C])}
  function cord(P,r,C,b=2,end=r){let prev;for(let j=1;j<P.length;j++){let A=P[j-1],D=P[j],l=Math.hypot(...A.map((a,i)=>D[i]-a))||1;let [x,y,z]=A.map((a,i)=>(D[i]-a)/l),m=Math.hypot(x,y)||1;if(!x&&!y)x=1;grid(9,1,(u,v)=>{let a=u*PI*2,w=r+(end-r)*(j-1+v)/(P.length-1),f=w*cos(a)/m,g=w*sin(a)/m;return [A[0]+l*x*v-y*f-x*z*g,A[1]+l*y*v+x*f-y*z*g,A[2]+l*z*v+m*m*g,b,C]})}}
- function trim(body,face){
- if(civ||torn){ball(0,1.637,-.144,.012,.014,.012,7);ball(0,1.648,-.139,.008,.027,.01,7);ball(0,1.602,-.128,.026,.005,.005,20);ball(0,1.596,-.128,.02,.004,.004,7)}
- if(civ||torn){let hair=old?24:8;ball(0,1.745,-.009,.096,.054,.106,hair);ball(0,1.701,.03,.092,.085,.064,hair)
+ function trim(body,face){if(human||torn||old||suit)features(k,grid,ball,cord)
+ if(ven){ball(0,1.637,-.144,.012,.014,.012,7);ball(0,1.648,-.139,.008,.027,.01,7);ball(0,1.602,-.128,.026,.005,.005,20);ball(0,1.596,-.128,.02,.004,.004,7)}
+ if(ven){let hair=old?24:8;ball(0,1.745,-.009,.096,.054,.106,hair);ball(0,1.701,.03,.092,.085,.064,hair)
  for(let j=0;j<34;j++){let u=j/33,x=(u-.5)*.168,y=1.745+.01*sin(j*5),z=-.11+.045*(2*u-1)**2;cord([[x*.7,1.776,-.059],[x,y+.02,z],[x*.91,y,z-.012],[x*.89+(suit?.041:torn?.021:.008),y-(suit?.061+.023*cos(u*5):torn?.069*u:ven?.032:.019),z-.017]],.012,hair,2,.001)}}
  for(let S of [-1,1]){let X=S*.204,a=S>0?9:12
- if(civ||torn||human){let x=S*.034;ball(x,1.667,-.119,.021,.008,.005,9);ball(x,1.667,-.124,.006,.006,.002,ven?8:15);ball(x,1.667,-.126,.003,.004,.001,22);ball(x+.002,1.67,-.127,.0014,.0014,.001,9);cord([[S*.012,1.683,-.128],[S*.042,1.69,-.117],[S*.063,1.684,-.102]],.004,8,2,.002);if(civ)ball(.086*S,1.643,-.011,.012,.027,.018,7)}
+ if(ven){let x=S*.034;ball(x,1.667,-.119,.021,.008,.005,9);ball(x,1.667,-.124,.006,.006,.002,ven?8:15);ball(x,1.667,-.126,.003,.004,.001,22);ball(x+.002,1.67,-.127,.0014,.0014,.001,9);cord([[S*.012,1.683,-.128],[S*.042,1.69,-.117],[S*.063,1.684,-.102]],.004,8,2,.002);if(civ)ball(.086*S,1.643,-.011,.012,.027,.018,7)}
  if(torn){cord([[.06,1.65,-.112],[.04,1.639,-.129],[.032,1.635,-.132]],.002,20);cord([[-.02,1.685,-.14],[-.04,1.667,-.139],[-.036,1.648,-.14]],.002,22)}
  if(home||ven){let x=S*.04;for(let [r,d,C] of [[.046,-.117,ven?17:6],[.041,-.122,ven?23:21],[.032,-.13,ven?17:22],[.027,-.135,ven?6:5]])ball(x,1.666,d,r,r*(ven?.67:1),.012,C);if(ven){ball(x,1.667,-.147,.021,.009,.004,9);ball(x,1.667,-.151,.006,.007,.002,8)}}
  if(school){ball(.092*S,1.65,-.012,.023,.05,.045,6);ball(.109*S,1.65,-.012,.009,.036,.032,21);cord([[.1*S,1.67,-.016],[.09*S,1.736,-.016],[.055*S,1.78,-.016],[0,1.79,-.016]],.009,6)}
