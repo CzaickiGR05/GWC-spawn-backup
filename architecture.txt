@@ -1,86 +1,88 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 121,
-  "updatedAt": "2026-12-21T06:28:13.668Z",
-  "summary": "Gannon's World Collider is a Jaws-themed Amity Island waterfront game with a title and selection sequence, free-roam combat, an optional shark encounter and drivable vehicles. voyage.js routes per-player state; harbor.js creates the island on deployment, while terrain, district placements, cast performers, local camera and HUD are separate systems.",
+  "basedOnSpecVersion": 192,
+  "updatedAt": "2026-12-21T07:30:23.129Z",
+  "summary": "Gannon's World Collider is a Jaws-themed Amity Island game: title and cast selection lead to island free roam, combat and an optional shark encounter, alongside drivable land and sea vehicles. world.yml orders shared rendering and simulation tools; voyage.js routes each player, harbor.js creates the island on deployment, and vehicle, cast, terrain, UI and effects systems divide the scene's work.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity Island, starts at catalog.js world's [1,0,.94,1]; land/ground.js shapes the coast, ponds, roads and paths from geography.js, and harbor.js creates districts, docks, town, trees and vehicles on deployment.",
-    "space 2 - local title/selection staging around [2,0,900,0]; you.yml places each player here before deployment. arrival.js supplies transition effects; no harbor is created until voyage enters play."
+    "space 1 - Amity Island, the world catalog's [1,0,.94,1] spawn; land/ground.js and geography.js define coast, roads and paths, harbor.js creates districts and shoreline contents, locals.js populates islanders, and players explore, fight and drive here.",
+    "space 2 - player/title staging; you.yml starts each player at [2,0,900,0], and title and selection screens run before harbor.js creates Amity on deployment.",
+    "space 3 - cast-card preview stage; select.js places temporary Brody and Quint rig previews here while drawing the selection UI locally."
   ],
   "kit": [
-    "Interface - pad.js draws gameplay HUD, prompts, touch/fire/reload/aim controls and overlays; wiki.js shares backdrop/glass/pill treatments. Teal/navy panels, coral controls, green captions and active-device labels.",
-    "Screens - titles.js makes title and settings; select.js makes world, character and profile screens; pad.js owns pause/HUD overlays; chart.js draws the map and fast-travel choices; garage.js owns vehicle placement/boarding controls.",
+    "Interface - pad.js draws HUD, pause, touch controls, prompts and overlays; wiki.js exports backdrop, coastUI, glass, pill and hudPlate. Dark maritime panels use cyan world and coral cast accents; titles.js draws the title screen.",
+    "Screens - titles.js owns title/settings; select.js world, cast and profiles; pad.js HUD/pause; chart.js map and fast travel; showroom.js searchable, saved/recent land/water fleet catalog; garage.js deploy/board controls.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the current tree.",
-    "Characters and models - catalog.js lists Brody and Quint; actors.js gives each a distinct rig and performer. waterfront.js indexes harbor models, cape.js makes district/sign/prop variants, motorArt.js sculpts the Blazer and Orca; spawn placements are in harbor.js/districts.js.",
-    "Pictures - catalog.js supplies Jaws world logo and photo; select.js/stills.js use world-camera photographs. Style is photographic cards beside drawn glass UI. cdn/img-1985-u6o7m0jgz.webp",
-    "Sounds - titles.js switches title score, coastal ambience and shark-attack music; coastline.js changes local surf/town/pine ambience; walk.js footsteps, combat.js/impacts.js weapons and impacts, roam.js/dialogue.js voices, garage.js vehicle engines and collisions.",
-    "Effects and materials - land/ground.js beach/grass/road surfaces; waterfront.js dock surfaces, cape.js oak/brick/canvas and signs; strand.js granite. arrival.js, billow.js, muzzle.js, hologram.js and strikeFX.js provide transition, blast, muzzle, vehicle-preview and impact effects.",
-    "Repeated play parts - walk.js movement/jump and footfalls; combat.js weapons, crates, shark and charge; roam.js bell, pickups, fin boundary and respawn; garage.js vehicle placement, boarding, driving and exiting."
+    "Characters and models - catalog.js has two playable cast members, Brody and Quint; actors.js gives each a separate rig. fleet.js indexes their Blazer and Orca vehicles; motorArt.js sculpts shared vehicle geometry and garage.js places/boards them.",
+    "Pictures - catalog.js lists Jaws/Amity logo and world photo; select.js and stills.js show photographs in glass cards beside live cast rigs. cdn/img-1985-u6o7m0jgz.webp",
+    "Sounds - titles.js score/attack music; coastline.js local surf, gull, harbor and town loops; walk.js footsteps; combat.js, impacts.js and fracture.js weapons/impact/destruction; garage.js engines, tires and doors; dialogue.js, neighbors.js and reactions.js voices.",
+    "Effects and materials - land/ground.js sand, grass and asphalt PBR; cape.js oak/brick/canvas, waterfront.js dock wood/siding/slate, motorArt.js vehicle enamel/oak/leather/rubber. fracture.js, sandbank.js, spatter.js, puncture.js, strikeFX.js and gannoid.js make breakage, craters, marks, damage and pickups.",
+    "Repeated play parts - walk.js movement and footfalls; combat.js weapons, destructibles and shark; gannoid.js collectible currency; roam.js interactions/respawn; garage.js vehicle placement, boarding, handling, damage and exit."
   ],
   "roots": [
-    "world.yml - tools in order: lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/sound, arrival, portraitBody, coastline, follow.",
-    "you.yml - each player's avatar, walk, voyage, motion/move and physics/body; begins in space 2 at [2,0,900,0], capsule collision, [.6,1.8,.6].",
-    "sun.yml - light/sun scene thing; profiles.js applies Amity lighting and look.js describes sky treatment.",
-    "harbor.js - on-demand space-1 placements and shoreline; voyage.js calls setHarbor for deployment. harbor.yml only notes that placements moved to code.",
-    "eye.js - local first-person camera/aim property; follow.js places the camera, including shoulder view and the vehicle-seat camera.",
-    "world.config.yaml - published Gannon's World Collider title and description; catalog.js holds the Amity world, cast and mission data."
+    "world.yml - ordered tools: lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/light/indirect, lib/fog, lib/sound, arrival, garage, coach, damage, chassis, portraitBody, groundedShade, breeze, span, neighbors, coastline, follow.",
+    "you.yml - per-player walk, voyage, motion/move and physics/body; begins in space 2 at [2,0,900,0], with capsule body, size [.6,1.8,.6], and motorList favorites/recent data.",
+    "world.config.yaml - published title and description; catalog.js holds world, cast, mission/economy state and the deployment spawn.",
+    "harbor.js - voyage-triggered space-1 scene creation and removal; harbor.yml is an empty placement file noting that Amity placements moved into code.",
+    "sun.yml - light/sun scene thing; profiles.js sets Amity sun, while look.js contains additional sky treatment code.",
+    "eye.js - local camera and aim property; follow.js places the player camera and handles shoulder and seated-vehicle views.",
+    "land/ground.js and geography.js - terrain surface/height queries and island coast, road, path, pond and bank coordinates used by placement, movement and driving."
   ],
   "shared": [
-    "catalog.js - Brody/Quint cast, Amity world/logo/spawn and mission data; economy is disabled, unlocked() gates cast-linked vehicles.",
-    "geography.js - coast, spit, roads, paths, ponds and bank(x,z); land/ground.js, districts.js, chart.js, coastline.js and roam.js use island geography.",
-    "land/ground.js - terrain surfaces and column/land/lies/dye; uses geography.js and is queried by walk.js, harbor.js, garage.js, impacts.js and districts.js.",
-    "districts.js and harbor.js - deterministic district dressing and docks/shore placements; harbor.js creates and removes the space-1 scene, including motorArt harbor displays.",
-    "waterfront.js - indexed harbor geometry, dockWood/siding/roofSlate surfaces and signs; harbor.js/districts.js assign waterfront indices.",
-    "actors.js - Brody/Quint descriptions and separate rig profiles; dress creates p.performer, actor chooses active hero and syncActors follows players.",
-    "garage.js - vehicle interaction/placement and driving; imports catalog unlock checks, terrain height, raycast and sound. motorArt.js and hologram.js render vehicles and placement ghosts.",
-    "wiki.js - shared backdrop, glass and pill styles for select.js/pad.js; sound/mix.js groups voice/cavern playback."
+    "catalog.js - Brody/Quint cast and Amity world, logo, photo, spawn and missions; ENABLE_GANNOIDS_ECONOMY controls collectible currency and unlocked() checks cast access.",
+    "geography.js - coast, spit, roads, paths, ponds, bank and saltDistance; land/ground.js, districts.js, chart.js, harbor.js, locals.js and roam.js share island coordinates.",
+    "land/ground.js - beach/grass/road surfaces and column, lies, dye and distance queries; walk.js, harbor.js, garage.js, chassis.js, impacts.js and districts.js use terrain state.",
+    "fleet.js - vehicle records, ids, browse/pick/label/allowed/purge; derives cast unlocks from catalog.js and is used by garage.js, showroom.js, actors.js, chassis.js and damage.js.",
+    "motorArt.js - shared sculpt, surfaces, textures and material shader for indexed vehicles; coach.js, rolling.js and hologram.js reuse its geometry or material exports.",
+    "actors.js - cast rig definitions and rigOf/dress/actor/syncActors; performers use avatar bodies and motion, while combat.js, roam.js, garage.js and portraitBody.js read or update them.",
+    "wiki.js - shared coastUI, backdrop, glass, pill and hudPlate styles; pad.js and select.js use these treatments.",
+    "fittings.js and wheelhouse.js - vehicle mount definitions and Orca cabin construction; coach.js uses mounts for detachable parts, garage.js uses cabin for walkable Orca interior."
   ],
   "ownership": [
-    "voyage.js on you.yml - voyage.destination/mode/hero/hp/charge/cool/hit/panic, seat and open/switcher/brake plus navigation/combat inputs; routes title, selection, play and deployment.",
-    "walk.js on you.yml - walk.move/jump/slow; writes motion.move movement/swimming and stepSurface, resolves ground material and interrupts footsteps on floor changes.",
-    "eye.js - local eye.look aim, aimSpeed/aimWalk and eye.own player link; follow.js writes local camera at/rotation and shot recoil.",
-    "pad.js - local HUD boxes, touch controls, ammo/prompts and overlays; select.js owns local world/cast/profile panels and navigation state; chart.js owns map UI.",
-    "actors.js - creates p.performer and writes performer avatar.person, castRig, driver, at/rotation/grounded; combat.js and roam.js animate/use it.",
-    "harbor.js - local harbor property and setHarbor(enabled); creates/destroys harbor placements and shoreline; strand.js, waterfront.js, cape.js and motorArt.js draw assigned variants.",
-    "garage.js - writes p.voyage.seat and ride transforms while boarding/driving; hologram.js draws the local placement preview, motorArt.js draws the selected vehicle.",
-    "combat.js/impacts.js - combat state and weapon/crate/boss values; impacts.trace resolves hits and strikeAt spawns material-specific marks, sounds and debris."
+    "voyage.js on you.yml - per-player mode, inGame, destination, hero, health/combat, navigation and seat state; routes title, selection, free roam and vehicle use.",
+    "walk.js on you.yml - walk movement/jump/slow and movement step/surface state; reads controls and ground contact, writes motion.move and triggers surface footsteps.",
+    "eye.js - local eye.look and eye.own aim/camera link; follow.js writes camera placement and recoil, and combat.js traces from mainCamera.",
+    "actors.js - creates player performer and writes performer avatar, cast rig, driver, pose and transform; reactions.js supplies expressions, combat.js and roam.js drive actions.",
+    "garage.js - writes voyage.seat, motor transforms and ride/boarding state; showroom.js writes motorList.stars/recent, while chassis.js and handling.js simulate vehicle movement.",
+    "damage.js - motor damage.burn/wear, heat, harm and ruin state; puncture.js renders dents, blowout.js handles tire loss, coach.js tracks part stress, and garage.js consumes damage.",
+    "locals.js - locals.x/z/u/v/phase path and animation state for islanders; reactions.js and daily.js affect behavior, neighbors.js supplies voiced reactions.",
+    "gannoid.js - collectible gannoid value/flight and local pickup feedback; catalog.js:add updates the player's voyage.gannoidsBalance."
   ],
   "flows": [
-    "world.yml tools run in listed order; coastline.js is a world tool before follow.js and plays local coastal ambience from player position/mode.",
-    "you.yml creates each player's avatar/walk/voyage/motion/body → lib/avatar draws the player; actors.dress makes a separate portraitBody performer with the selected avatar.person.",
-    "voyage.js reads player controls → titles.js, select.js and roam.js route title/world/cast selection, deployment and free roam; setHarbor creates space 1 only for active destination play.",
-    "actors.syncActors reads player voyage/at → updates performer position/rotation/grounded; roam.js and combat.js use actor(p), rigOf(p) for actions and weapons.",
-    "walk.js reads controls/camera rotation → writes motion.move; lib/motion/move resolves body; walk.js reads land/ground.lies for footsteps and surface changes.",
-    "eye.js binds local player to eye.own → follow.js reads eye.look and player/seat state, writes camera placement; combat.js uses mainCamera for shoulder aim and sight ray.",
-    "pad.js reads voyage, nearby ports and pointer.touch → draws local HUD; touch actions/nav feed voyage inputs and roam.js; chart.js reads map navigation and returns chosen fast-travel position.",
-    "roam.js reads position/controls → handles interaction, dialogue, fin/respawn, combat and garage; dialogue.js voice placements use delivery.js envelopes for performer mouth animation.",
-    "garage.js reads voyage.open/use/switcher and placement controls → spawns or boards motorArt, writes voyage.seat and vehicle motion; follow.js follows the seated vehicle camera.",
-    "combat.js uses actor/rig, mainCamera and controls → writes weapon/ammo/charge/crate/boss state; impacts.trace and strikeAt create material-specific transient effects.",
-    "harbor.js spawns waterfront/cape/strand and vehicle display variants → their property meshes render them; districts.js and chart.js share geography/land coordinates.",
-    "titles.js starts title score or coastal/attack tracks; coastline.js selects surf/town/pine loops; dialogue.js uses sound/mix.js voice/cavern groups."
+    "world.yml tools run in listed order → garage, coach, damage, chassis, cast/shore shading, wind, span, neighbors, coastline and follow steps participate in world simulation and local presentation.",
+    "you.yml creates each player's avatar/walk/voyage/body → lib/avatar and lib/motion draw and move it; portraitBody.js calls actors.syncActors for separate cast performers.",
+    "voyage.js reads player controls → titles.js, select.js and roam.js route menus, deployment, free roam and combat; deployment calls harbor.setHarbor to create space 1.",
+    "harbor.js uses districts.js, locals.js and geography/land queries → spawns shoreline, buildings, props, vehicles and islanders; waterfront.js, cape.js and strand.js render assigned variants.",
+    "walk.js reads controls and terrain lies → writes motion.move and footfall/surface behavior; sandbank.js receives boot prints, while trauma.js handles injury and falls.",
+    "eye.js binds local player aim → follow.js writes camera pose and vehicle view; combat.js and impacts.js use mainCamera/raycast for shots and hits.",
+    "pad.js reads voyage and nearby ports → draws local HUD/touch controls; chart.js returns map travel choices, and showroom.js reads fleet/favorites to garage vehicle selection.",
+    "roam.js reads position, controls and voyage → invokes combat.js, garage.js, dialogue.js, pad.js and respawn; reactions.js, neighbors.js and delivery.js animate/speak for performers and islanders.",
+    "garage.js reads controls and motorArt → showroom/fleet choose a vehicle; handling.js and chassis.js move/suspend it, coach.js and wheelhouse.js supply parts/interior, follow.js follows seated players.",
+    "combat.js and impacts.js hit cast, props and vehicles → fracture.js smashes props, damage.js wounds vehicles, trauma.js hurts players, and gannoid.js drops currency from destruction/defeat.",
+    "damage.js reads vehicle hits → puncture.js dents panels, blowout.js models tire damage and coach.js manages detachable-part stress; garage.js reads resulting vehicle damage while driving.",
+    "titles.js selects score/attack music; coastline.js selects local shore/town/pine ambience; garage.js plays engine/road sounds and dialogue.js, neighbors.js and reactions.js play voices."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - per-player movement, jump buffering, dock/shore contact and footsteps; walk.move/jump/slow vary per player, tuning and floor sounds are in walk.js.",
-    "voyage.js on you.yml - title/world/cast/select/free-roam/map/pause state, destination, hero, health, combat and seat controls; roam.js transitions and respawns.",
-    "combat.js - weapons, crates, shark and effects vary by hero rig; Brody has single-shot revolver/reload, Quint's harpoon repeats; sight ray follows camera aim.",
-    "actors.js - Brody and Quint use distinct skeletons, proportions, grips and action sequences; each player has a separate performer.",
-    "waterfront.js/cape.js - indexed harbor structures, signs and district props vary by property value; harbor.js/districts.js place them on Amity terrain.",
-    "motorArt.js/garage.js - Police Blazer and Orca differ in sculpt, handling, terrain placement and seat offsets; unlocked character determines vehicle access.",
-    "impacts.js/strikeFX.js - hit material selects sound, mark, particle and water ripple; transient effects carry shape, speed and life.",
-    "roam.js/dialogue.js - character voice lines/reactions follow performers; delivery.js envelopes animate lips, while fin warnings and coastal ambience depend on position."
+    "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary by player.",
+    "voyage.js and roam.js - per-player title, destination, cast, free-roam, combat, map, respawn and seat state; roam actions depend on position, hero, health and nearby interactions.",
+    "combat.js and actors.js - Brody and Quint use distinct rigs and weapons/action profiles; combat state varies by player and targets, while actors maintain separate performers.",
+    "garage.js, fleet.js and motorArt.js - Blazer/Orca differ by land/sea handling, dimensions, interior and access; shared sculpt/material kit draws vehicle body and parts.",
+    "chassis.js, handling.js, tread.js and blowout.js - vehicles vary by wheel contacts, surface grip, steering, speed, load, wear and tire state; coach.js parts can hinge, stress and detach.",
+    "locals.js, daily.js, reactions.js and neighbors.js - islanders follow local paths and daily pace, reacting to danger, injuries, vehicles and recognized cast with contextual actions/voices.",
+    "fracture.js, sandbank.js, spatter.js and gannoid.js - breakable props, terrain craters/prints, wounds and pickups vary by impact, material, force and amount.",
+    "coastline.js, breeze.js, strand.js and profiles.js - local coastal ambience, wind response, strands and scene lighting vary by place, nearby events and world profile."
   ],
   "probableOrphans": [
     "look.js",
     "geometry/scatter.js"
   ],
   "migrationNotes": [
-    "Preserve world.yml tool order; coastline.js now runs after portraitBody and before follow.",
-    "Space 1 is dynamically instantiated by harbor.js via voyage.js; harbor.yml has no placements. Menus stay in space 2 and do not load the harbor until deployment.",
-    "Island, harbor and combat positions use meters in space 1; pier is near origin and extends toward negative Z. Player begins in space 2; catalog.js supplies deployment/respawn position.",
-    "eye.js is local=true; aim.turn/tilt, shoulder camera and combat trace must remain aligned. Vehicle follow reads voyage.seat and vehicle motorArt type.",
-    "Player collision body in you.yml is separate from the visible cast performer; actors.js links performer position/grounded state. Keep Brody and Quint rigs distinct.",
-    "waterfront.js, cape.js, motorArt.js, strand.js and strikeFX.js are original geometry/material parts; harbor/district placement values select variants, and garage spawns motorArt variants."
+    "Preserve world.yml tool order: garage, coach, damage and chassis run before portraitBody, shading, wind, span, neighbors, coastline and follow.",
+    "Amity is dynamically created in space 1 by harbor.js through voyage.js; harbor.yml has no placements. Menus start in space 2; select.js previews live rigs in space 3.",
+    "Island, terrain, vehicle and combat coordinates are meters in space 1; the pier runs toward negative Z. Keep catalog spawn and geography/land coordinate conventions aligned.",
+    "you.yml player body and visible actor performer are separate; actors.js synchronizes them. Brody and Quint retain distinct rig profiles, and actors also bind vehicle driving poses.",
+    "motorArt.js is the shared source for vehicle sculpt/materials reused by coach.js, rolling.js and hologram.js; fleet ids and schema widths must remain consistent across spawned vehicle parts.",
+    "Vehicle motor damage and many visual effects are local; motorList stars/recent are player-owned saved text. gannoid.js uses catalog.add and voyage.gannoidsBalance for collected currency."
   ],
-  "basedOnManifest": "f5cabfa16ed0a3cb02d1edb2e6e38b4faac6b6a493faaee8b3d93d52af351377"
+  "basedOnManifest": "526219f070cd1ea8d5e90241421267679aa3625af32c671ad87d202b6f327309"
 }
