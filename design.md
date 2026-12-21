@@ -110,3 +110,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Islanders break their walks for paired conversations, jogging, stretching, shop windows and searching the beach. Danger interrupts routines.
 
 2026-12-21 — Pedestrians start along their routes, pass on separate sides and maintain body clearance around stationary and fallen people.
+
+2026-12-21 — All islanders have a solid capsule following their stance, turned horizontal while down, and yield space to on-foot players.

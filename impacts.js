@@ -54,6 +54,7 @@ export function trace(p,cam,dir,target,box){
    }
  }
  if(water>0&&water<l&&(!target||box)){l=water;h={x:o.x+l*dir[0],y:o.y+l*dir[1],z:o.z+l*dir[2],nx:0,ny:1,nz:0,wet:true}}
+ if(h?.thing?.pedestrian){let npc=h.thing.pedestrian;let struck=bystander(p,o,dir,l+.49);if(struck)return struck;return {x:h.x,y:h.y,z:h.z}}
  // Shore rocks and trees are passable dressing. Test their volumes separately.
  for(const t of having('strand')){
    if(t.strand<3)continue

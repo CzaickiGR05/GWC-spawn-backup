@@ -17,7 +17,12 @@ for(let s of [-1,1]){walk(310+s*4.85,-96,0,46,3);walk(346,156+s*4.85,33,0,3);wal
 for(let i=0;i<5;i++)walk(186+i*39,258+i*.32,32,.3,3)
 walk(-25,14.3,59,0,5);walk(269,-28,42,-2.36,3);walk(283,228.9,51,3.01,4)
 }
-export function step(t,dt){let pace=citizen(t,dt)*daily(t,dt);if(!pace)return;let l=t.locals,old=l.phase;l.phase+=pace*dt*(1.15+.29*Math.sin(l.x+l.phase*5))/Math.hypot(l.u,l.v);if(t.fled&&Math.floor(old)!==Math.floor(l.phase)){l.phase=Math.floor(old)+.999;t.sheltered=true}let d=l.phase%2,f=d>1?2-d:d,x=l.x+f*l.u,z=l.z+f*l.v;let len=Math.hypot(l.u,l.v)||1,dx=l.u/len*(d>1?-1:1),dz=l.v/len*(d>1?-1:1),side=0
+export function step(t,dt){let low=!!t.down
+ if(!t.solidNPC||!t.solidNPC.at){t.solidNPC=spawn({harbor:true,passable:false,at:[1,t.at.x,t.at.y,t.at.z],size:[.61,t.size.y,.61],rotation:[0,0,0],'physics/body':{kinematic:true,shape:'capsule',layer:30,mask:2147483647,friction:.46}});t.solidNPC.pedestrian=t}
+ let body=t.solidNPC
+ if(body.prone!==low){body.prone=low;body.size=low?[.61,1.53,.61]:[.61,t.size.y,.61];body.rotation=[low?1.57:0,t.rotation.y,0]}
+ body.at=[1,t.at.x,t.at.y-(low?t.size.y*.5-.31:0),t.at.z]
+ let pace=citizen(t,dt)*daily(t,dt);if(!pace)return;let l=t.locals,old=l.phase;l.phase+=pace*dt*(1.15+.29*Math.sin(l.x+l.phase*5))/Math.hypot(l.u,l.v);if(t.fled&&Math.floor(old)!==Math.floor(l.phase)){l.phase=Math.floor(old)+.999;t.sheltered=true}let d=l.phase%2,f=d>1?2-d:d,x=l.x+f*l.u,z=l.z+f*l.v;let len=Math.hypot(l.u,l.v)||1,dx=l.u/len*(d>1?-1:1),dz=l.v/len*(d>1?-1:1),side=0
  for(let o of near(t,2.7,'locals')){if(o===t)continue;let X=o.at.x-t.at.x,Z=o.at.z-t.at.z,along=X*dx+Z*dz
  if(along>-.38&&along<2.38&&Math.abs(X*dz-Z*dx)<1.1)side=Math.max(side,Math.min(1,(2.38-along)*.9))}
  let lane=t.lane||0;lane+=(side-lane)*Math.min(1,dt*(side?6:2));t.lane=lane
@@ -25,4 +30,5 @@ export function step(t,dt){let pace=citizen(t,dt)*daily(t,dt);if(!pace)return;le
  let X=x-t.at.x,Z=z-t.at.z,k=Math.min(1,dt*Math.max(1.86,pace*1.58)/(Math.hypot(X,Z)||1));x=t.at.x+X*k;z=t.at.z+Z*k
  for(let i=0;i<3;i++)for(let o of near(t,1.6,'locals')){if(o===t)continue;let u=x-o.at.x,v=z-o.at.z,r=Math.hypot(u,v),gap=o.motion?.limp?1.12:.79;if(r>=gap)continue;if(r<.001){u=dz;v=-dx;r=1}x=o.at.x+u*gap/r;z=o.at.z+v*gap/r}
  if(Math.hypot(x-t.at.x,z-t.at.z)<dt*.27)l.phase=old
+ for(let p of near(t,1.55,'voyage')){if(p.voyage.seat||p.deck||Math.abs(t.at.y-p.at.y)>1.5)continue;let u=x-p.at.x,v=z-p.at.z,r=Math.hypot(u,v);if(r<.69&&r>.001){x=p.at.x+.69*u/r;z=p.at.z+.69*v/r}}
  t.at=[1,x,h(x,z)+t.size.y/2,z];let facing=Math.atan2(-l.u,-l.v)+(d>1?Math.PI:0),delta=facing-t.rotation.y;t.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*Math.min(1,dt*9)}
