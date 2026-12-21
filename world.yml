@@ -1,1 +1,1 @@
-tools: [lib/land, lib/light, profiles, lib/tone, lib/sky, lib/water, lib/sound, arrival, follow]
+tools: [lib/land, lib/light, profiles, lib/tone, lib/sky, lib/water, lib/sound, arrival, portraitBody, follow]

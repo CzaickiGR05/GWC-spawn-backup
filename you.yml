@@ -1,7 +1,6 @@
 # Each player's own person, drawn as they made themselves (lib/avatar: spawn ref read bodies), where the world begins. `physics/body`: with lib/physics they push what they walk into. `layer`, `mask`: they meet all but their own layer, people's.
 you:
   per: player
-  avatar: {}
   walk: {}
   voyage: {}
   motion/move: {}
