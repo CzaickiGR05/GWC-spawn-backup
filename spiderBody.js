@@ -20,11 +20,11 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
 }
 ${finish}
 fn keep(c:VertexOutput)->bool{
- if(c.cloth.w==30.){let r=fract(vec2f(c.cloth.x*10.,c.cloth.y*9.+.23*cos(31.*c.cloth.x)));return min(r.x,r.y)<.052||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;}if(c.cloth.w<30.5){return true;}
+ if(round(c.cloth.w)==30.){let r=fract(vec2f(c.cloth.x*10.,c.cloth.y*9.+.23*cos(31.*c.cloth.x)));return min(r.x,r.y)<.052||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;}if(c.cloth.w<30.5){return true;}
  let q=fract(c.cloth.xy*65.);return min(q.x,q.y)<.14||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;
 }
 fn fragment(c:VertexOutput)->Lit{
- let tag=c.cloth.w;var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
+ let tag=select(c.cloth.w,round(c.cloth.w),spiderBody_cut(c.thing)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
  let style=spiderBody_ink(c.thing);
  if(style>0.){let p=c.cloth.xyz;
  var col=vec3f(.003,.003,.007);let cut=spiderBody_cut(c.thing);
