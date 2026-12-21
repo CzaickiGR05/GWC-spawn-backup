@@ -3,10 +3,10 @@ function box(at,size,tone,turn=[0,0,0],matter='metal',round=.003){return {shape:
 let visor=[],chest=[],belt=[]
 for(let s of [1]){
  for(let [x,z,l,a] of [[.034,.116,.036,5],[.084,.099,.024,37],[.105,.066,.021,76]]){
- for(let [d,h,col,mat] of [[0,.019,steel,'metal'],[.006,.015,ink,'metal'],[.01,.009,'#79061c','glass'],[.012,.0035,'#ff1033','glow']])visor.push(box([s*(x+d*Math.sin(a*.01745)),-.012,z-.029+d*Math.cos(a*.01745)],[l,h,.005],col,[0,a*s,0],mat))}
+ for(let [d,h,col,mat] of [[0,.019,steel,'metal'],[.006,.015,ink,'metal'],[.01,.009,'#79061c','glass'],[.012,.0035,'#ff1033','glow']])visor.push(box([s*(x+d*Math.sin(a*.01745)),-.012,z-.013+d*Math.cos(a*.01745)],[l,h,.005],col,[0,a*s,0],mat))}
  visor.push(box([s*.103,-.012,.016],[.009,.019,.026],ink),box([s*.113,-.01,.027],[.005,.012,.015],gold))
  for(let [d,w,c] of [[0,.026,edge],[.005,.021,gold]]){
- chest.push(box([s*.075,.078,.092+d],[w,.096,.009],c,[-15,14*s,-48*s],'leather'),box([s*.141,.157+d,-.004],[w,.011,.098],c,[4,0,0],'leather'),box([s*.073,.051,-.157-d],[w,.122,.009],c,[-12,-11*s,-37*s],'leather'))}
+ chest.push(box([s*.075,.078,.092+d],[w,.096,.009],c,[-15,14*s,-48*s],'leather'),box([s*.141,.151+d,.008],[w,.011,.098],c,[4,0,0],'leather'),box([s*.073,.051,-.04-d],[w,.122,.009],c,[5,-11*s,-37*s],'leather'))}
  belt.push(box([s*.119,.042,.073],[.034,.041,.026],edge,[0,40*s,0],'leather',.008),box([s*.128,.054,.087],[.035,.025,.018],gold,[0,40*s,0],'leather'))
 }
 for(let set of [visor,chest,belt])for(let item of set)item.mirror=true
@@ -23,4 +23,4 @@ export const leader={height:1.88,width:.61,person:JSON.stringify({name:'Scott Su
  {kind:'belt',at:.97,wide:.061,tone:ink,trim:gold,tie:'none',matter:'leather'},
  {kind:'gloves',tone:ink,top:'wrist',matter:'leather',edge:'rib',edgeTone:gold,edgeWide:3},
  {kind:'band',on:'wrist',wide:.063,tone:gold,matter:'leather'},
- {kind:'band',on:'neck',wide:.067,tone:ink,matter:'knit'}],also:[{name:'Ruby quartz',on:'head',matter:'metal',blend:0,shapes:visor},{name:'Field harness',on:'chest',matter:'metal',blend:0,shapes:chest},{name:'Belt kit',on:'hips',matter:'metal',blend:0,shapes:belt}]},(k,v)=>typeof v==='number'?Math.round(v*10000)/10000:v)}
+ {kind:'band',on:'neck',wide:.067,tone:ink,matter:'knit'}],also:[{name:'Ruby quartz',on:'head',matter:'metal',blend:0,shapes:visor},{name:'Field harness',on:'chest',matter:'metal',blend:0,shapes:chest.filter(q=>q.at[2]>=0)},{name:'Cross brace',on:'back',matter:'leather',blend:0,shapes:chest.filter(q=>q.at[2]<0)},{name:'Belt kit',on:'hips',matter:'metal',blend:0,shapes:belt}]},(k,v)=>typeof v==='number'?Math.round(v*10000)/10000:v)}
