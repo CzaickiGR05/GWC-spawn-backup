@@ -31,7 +31,8 @@ export const rigs=[
  {person:quint,height:1.76,width:.65,grip:-.057,swings:['chop','slash','stab']}
 ]
 export function rigOf(p){return rigs[p.voyage.hero]}
-export function dress(p,hero){
+import {rig,animate} from './wings'
+export function dress(p,hero){if(hero===2)return rig(p)
  const r=rigs[hero]
  let b=p.performer
  if(!b||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==r.person){
@@ -44,6 +45,7 @@ export function actor(p){return dress(p,p.voyage.hero)}
 export function syncActors(){
  for(const p of having('voyage','player','at')){
  if(!p.voyage.inGame&&p.voyage.mode!==3){p.performer=null;continue}
+ if(p.voyage.hero===2){animate(p);continue}
  if(p.performer){const a=p.performer,h=bodies.rest(a)?.rig?.bones?.head;if(!p.voyage.hero&&!p.motion.move.swims&&!p.deck&&p.voyage.hp>0&&h!=null){if(!a.wisp)a.wisp=h+1
  if(time.now>=(a.nextCurl||0)&&!p.voyage.seat&&!p.fallState&&a.at.space===1){
  a.nextCurl=time.now+.031;let r=a.rotation.y,x=a.at.x-.17*Math.sin(r)-.023*Math.cos(r),z=a.at.z-.17*Math.cos(r)+.023*Math.sin(r)
@@ -75,6 +77,7 @@ export function syncActors(){
  }
  b.rotation.x=b.rotation.z=0;b.at=[p.at.space,p.at.x,p.at.y+(b.size.y-p.size.y)*.5+(p.motion.move.swims&&!p.fallState?b.floatLift||0:0),p.at.z];b.rotation.y=p.rotation.y;b.avatar.grounded=p.motion.move.stands&&!p.motion.move.swims
  }
+ for(const b of having('drake'))if(b.drake===0&&b.driver?.performer!==b){for(let o of b.bits||[])destroy(o);destroy(b)}
  for(const g of having("rimPoint"))destroy(g)
  for(const b of having('portraitBody'))if(!b.driver?.voyage||b.driver.performer!==b)destroy(b)
 }

@@ -13,7 +13,7 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  const narrow=canvas.width<canvas.height,wide=me.fov||(narrow?1.3:canvas.height<480?.95:1.1)
  const phase=p.dramatic,boom=Math.max(0,1-(time.now-(p.impactTime??-8))/.52)**2,cinema=phase==null?0:Math.sin(phase*.766)
  c.camera=wide*(1-.25*zoom-.13*cinema+.12*boom)
- const a=c.eye.look.turn,t=Math.max(-1.22,Math.min(.99,c.eye.look.tilt-.18)),s=Math.sin(a),o=Math.cos(a),point=[1,p.at.x,p.at.y+(p.fallState?-.09:.63)+.045*zoom,p.at.z],side=narrow?.52-.24*zoom:.71-.27*zoom,dist=(p.fallState?4.75:3.45)-zoom*(narrow?1.88:2.2),len=Math.hypot(dist,side),dir=[(s*Math.cos(t)*dist+side*o)/len,-Math.sin(t)*dist/len,(o*Math.cos(t)*dist-side*s)/len]
+ const a=c.eye.look.turn+(v.hero===2&&p.gates>0?.86*Math.sin(p.gates*2.094):0),t=Math.max(-1.22,Math.min(.99,c.eye.look.tilt-.18)),s=Math.sin(a),o=Math.cos(a),point=[1,p.at.x,p.at.y+(p.fallState?-.09:v.hero===2?.31:.63)+.045*zoom,p.at.z],side=narrow?.52-.24*zoom:.71-.27*zoom,dist=(p.fallState?4.75:v.hero===2&&p.rush?5.3:3.45)-zoom*(narrow?1.88:2.2),len=Math.hypot(dist,side),dir=[(s*Math.cos(t)*dist+side*o)/len,-Math.sin(t)*dist/len,(o*Math.cos(t)*dist-side*s)/len]
  const h=raycast(point,dir,len+.21,p),reach=h?Math.max(.26,h.distance-.2):len
  arm=Math.min(len,reach,arm+dt*11)
  

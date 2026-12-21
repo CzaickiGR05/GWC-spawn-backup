@@ -37,7 +37,7 @@ export function bystander(p,o,v,limit){let best=limit,who,bone
  bleed(o.x+best*v[0],o.y+best*v[1],o.z+best*v[2],v)
  return {caught:t,x:o.x+best*v[0],y:o.y+best*v[1],z:o.z+best*v[2]}
 }
-function trip(t,x,z){limp(t,true);t.down=time.now+1.85;t.kick=[t.at.x-x,3,t.at.z-z];t.afraid=time.now+4;t.threat=[x,z]}
+export function trip(t,x,z){limp(t,true);t.down=time.now+1.85;t.kick=[t.at.x-x,3,t.at.z-z];t.afraid=time.now+4;t.threat=[x,z]}
 export function citizen(t,dt){let now=time.now,l=t.locals,a=t.at,p=l.x*2+l.z,age=now+p
  if(t.down){if(t.kick&&t.motion.limp){knock(t,t.hitBone||'chest',t.kick);t.kick=null}if(now>t.down){if(t.roadHP===0){t.roadHP=100;t.wounds=0}limp(t,false,.62);t.down=0;t.cower=now+.67}else return 0}
  for(let o of near(t,7,'motorArt')){if(o.pace>4&&o.roadV){let dx=a.x-o.at.x,dz=a.z-o.at.z,u=sin(o.rotation.y),v=cos(o.rotation.y);if(Math.abs(dx*v-dz*u)>2.15)continue

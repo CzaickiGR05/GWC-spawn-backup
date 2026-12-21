@@ -9,6 +9,7 @@ import {pose} from 'lib/motion'
 let foot=0
 // A player's hand on their person (you.yml), and the step that walks them. The stick walks their person the way this device's camera looks, at a walk under a soft push and a run under a full one. This file says where they want to go and how that feels: how quickly they set off and stop, and how a jump goes. The mover takes them there over the land and whatever stands on it, in this step.
 import { move } from "lib/motion/move";
+import {travel} from './wings'
 export const schema = { move: "stick", jump: "button", slow: "button" };
 export const starts = { jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
 const RUN = 5; // meters a second at a full push: a run
@@ -33,7 +34,7 @@ export function step(own, dt) {
   if (pointer.touch && !asked) { asked = true; import("./pad.js").then((file) => { pad = file; }); }
   if (pad?.pressed() || hand.jump.pressed) wants = LATE; else if (wants > 0) wants -= dt;
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
-  if (wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
+  if (own.voyage.hero!==2 && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
   const turn = mainCamera?.rotation?.y || 0, sin = Math.sin(turn), cos = Math.cos(turn);
   const pace=own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
   const vx = go.x + (wx - go.x) * gain, vz = go.z + (wz - go.z) * gain;
@@ -42,6 +43,7 @@ export function step(own, dt) {
   // a key let go of early is a short jump
   if (wants > 0 && stood > 0) { go.vy = LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
+  if(own.voyage.hero===2){go.step=.92;travel(own,go,dt,hand.jump)}
   const fell = go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const oldX=own.at.x,oldZ=own.at.z;
