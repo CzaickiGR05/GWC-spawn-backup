@@ -10,7 +10,7 @@ let n=dot(normal,normalize(vec3f(-.45,.74,.51)));let edge=abs(dot(normal,normali
 var d=c.color.rgb*select(select(.23,1.22,n>-.06),1.48,n>.45);
 if(dm==150u&&sin(pt.x*640.)*sin(pt.y*640.)>.56&&n<.4){d*=.38;}
 if(dm>=155u&&dm<=157u&&n<.08+brush*.09){d=c.color.rgb*(.52+.19*brush);}
-if(sh>.72&&edge>.32){d+=vec3f(.44);}
+if(sh>.72&&edge>.32&&(dm<160u||dm!=169u&&dm!=162u)){d+=vec3f(.44);}
 if(paintstyle){d=mix(d,c.color.rgb*(1.+n+.14*brush),.79)+vec3f(sh*select(.04,.52,dm==153u));}
 if(edge<select(.21,.07,paintstyle)){d=vec3f(.003);}
 if(dm>=160u){let ink=dm==163u||dm>=168u;let hatch=sin((pt.x+pt.y)*483.)+sin((pt.x-pt.y)*544.);
@@ -163,8 +163,8 @@ if(M>=120){
  if(hard){for(let j=0;j<6;j++){let y=.128+j*.063,w=.178+j*.014;hull(metal,[[y,w,.166+j*.004],[y+.044,w+.009,.175+j*.004],[y+.064,w+.003,.153+j*.004]])}
  for(let s of sides){if(!king)plate(metal,[[0,.35],[s*.221,.395],[s*.241,.504],[s*.12,.569],[0,.529]],-.198,.021);for(let j=0;j<5;j++){if(smith)stud(s*(.121+j*.013),.15+.07*j,-.208,.011);if(planet&&j<3)line(olive,[s*.105,.16+j*.058,-.195],[s*.214,.246+j*.058,-.153],.019)}}}
  else for(let s of sides)for(let j=0;j<4;j++)line(j%2?c:shade,[s*(.104+j*.019),.095,-.124+j*.012],[s*(.11+j*.032),.51,-.144+j*.014],.012)
- if(!cam)for(let j=0;j<3;j++)pad(j===1?shade:film&&j===0?brass:c,.572+j*.031,.24-j*.029,.041,.18-.012*j)
- if(dict){for(let col of [black,yellow]){let z=col===black?-.193:-.21;strip(col,[[-.067,.184,z],[-.067,.484,z],[.028,.484,z],[.075,.454,z],[.075,.221,z],[.034,.184,z],[-.092,.184,z]],col===black?.023:.018)}}
+ if(!cam)for(let j=0;j<3;j++)shell(j===1?shade:film&&j===0?brass:c,[[.511+j*.027,.218-j*.017,.149],[.548+j*.027,.26-j*.026,.179],[.605+j*.027,.155,.117]],36)
+ if(dict){g.save();g.scale(-1,1,1);for(let col of [black,yellow]){let z=col===black?-.193:-.21;strip(col,[[-.067,.184,z],[-.067,.484,z],[.028,.484,z],[.075,.454,z],[.075,.221,z],[.034,.184,z],[-.092,.184,z]],col===black?.023:.018)}g.restore()}
  if(cy){plate(black,[[-.09,.533],[.09,.533],[.049,.401],[-.049,.401]],-.221);for(let j=0;j<5;j++)pad(metal,.421+j*.023,.046+j*.006,.005,.005,-.233);pad(c,.547,.274,.047,.211);pad(c,.58,.103,.066,.159,0,-.287);plate(c,[[-.462,.527],[-.365,.679],[-.16,.578],[-.262,.5]],-.17)}
  for(let s of sides){let x=.184*s
  if(king){for(let j=0;j<6;j++){let a=s*(.142+j*.044),y=.625-.004*j*j;pad(white,y,.063,.078,.145,0,a);for(let k=0;k<3;k++)round(black,a+.014*Math.sin(j*9+k*2),y-.04+.037*k,-.146,.007,.011)}}
@@ -192,7 +192,7 @@ if(M>=120){
  }
  if(i>=2&&i<=5){let w=smith||planet?.111:.092
  if(i===2){hull(metal,[[-.32,.066],[-.189,w],[-.051,w],[.029,.081]])
- for(let j=0;j<3;j++)pad(king?sl:metal,-.068+j*.06,(smith?.156:planet?.146:.12)-j*.009,.054,w+.039)
+ for(let j=0;j<3;j++){let r=(smith?.163:planet?.146:.12)-j*.01,y=-.069+j*.058;shell(king?sl:metal,[[y-.042,r*.91,r],[y,r,r*1.05],[y+.043,r*.92,r],[y+.075,r*.66,r*.7],[y+.089,r*.34,r*.37]],32)}
  if(dict)hull(metal,[[.015,.12,.13],[.08,.18,.15],[.1,.17,.14]])
  if(king||imp)for(let s of sides)for(let j=0;j<3;j++)tip(metal,s*.09,j*.048-.07,0,.026,.112,0,-s*1.13)}
  if(i===3){hull(metal,[[-.33,.066],[-.28,.076],[-.101,w+.014],[-.049,w+.022],[-.022,.067],[.017,.062]])
