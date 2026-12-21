@@ -96,3 +96,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Surface changes play the new footfall on contact with a brief overlapping tail or softer toe scuff from the prior material.
 
 2026-12-21 — Granite shoreline rocks block movement on their mesh, unlike soft beach grasses.
+
+2026-12-21 — Gunfire startles bystanders, near misses force cover and shots interrupt walking with localized physics, staggered recovery and wounded gait. Escape routes stop at their far end during danger.
