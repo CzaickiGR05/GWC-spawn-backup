@@ -192,7 +192,7 @@ if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,t
 // Change performers without ending encounters, refilling ammo or resetting target damage.
 export function leaveKit(p){
  holster(p);p.roar?.stop(.06);p.roar=null;p.gates=p.power=0
- if(p.fireState){for(const f of p.fireState.shots||[])if(f?.at)destroy(f);p.fireState=null}
+ if(p.fireState){for(const f of p.fireState.shots||[])if(f.o?.at)destroy(f.o);p.fireState=null}
  combo=load=freeze=ult=0;salvo=null;p.dramatic=null;p.loadingGun=false;p.roundsLeft=ammo
 }
 function releaseRest(b){
