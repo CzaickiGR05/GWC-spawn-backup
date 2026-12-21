@@ -18,13 +18,13 @@ export function step(dt){for(let p of having('coach'))if(!p.joint?.free&&p.at.pa
  for(let p of list){let j=p.joint;if(!j||j.free||!p.at)continue;let i=j.i,a=mounts[i],door=i<2||i===6,sign=i===0||i===6?-1:1,open=i===0&&(t.boarding||t.bailDoor>time.now),limit=i===2?1.15:i===3?1.59:i>=4&&i<=5?.9:1.32
  if(t.ruined||j.load>=a[8]){release(t,p,j,a,t.ruined);continue}
  let loose=j.load>=a[7],drive=open?1.22:0
- if(!loose&&!open&&!j.q&&!j.w)continue
+ if(i===0&&p.passable&&!open&&j.q<.05)p.passable=false; if(!loose&&!open&&!j.q&&!j.w)continue
  let steps=Math.ceil(dt*120),d=dt/steps
  for(let k=0;k<steps;k++){
  let torque=door?sign*((t.corner||0)+9.8*sin(t.rotation.z))*cos(j.q)-acc*sin(j.q):i===2?.044*v*v-9*cos(j.q)+acc*sin(j.q):i===3?11*sin(j.q+.09)+acc:14*cos(j.q)
  j.w+=d*(loose&&!open?torque*1.43-j.w*(door?1.6:2.8):(drive-j.q)*210-j.w*22);j.q+=j.w*d
  if(j.q<0||j.q>limit){if(abs(j.w)>2.2)sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t,{gain:.32,rate:1.21-i*.055});j.q=max(0,min(limit,j.q));j.w*=-.23}}
- if(!loose&&!open&&j.q<.003){j.w=j.q=0}
+ if(i===0&&p.passable&&!open&&j.q<.05)p.passable=false; if(!loose&&!open&&j.q<.003){j.w=j.q=0}
  let q=j.q*(door?sign:i===5?-1:1),C=cos(q),S=sin(q),[x,y,z,u,h,w]=a
  p.rotation=door?[0,q,0]:[q,0,0];p.at=door?[t,x+u*C+w*S,y+h,z+w*C-u*S]:[t,x+u,y+h*C-w*S,z+w*C+h*S]
  }} }

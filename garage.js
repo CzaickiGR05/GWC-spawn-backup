@@ -74,7 +74,7 @@ function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,s
  let side=(p.at.x-t.at.x)*c-(p.at.z-t.at.z)*s>0?1:-1
  if(p.at.parent)p.at=[1,t.at.x+side*c*2,t.at.y+1.6,t.at.z-side*s*2]
  let u=slide+side*2.4,x=u*c-speed*s,z=-speed*c-u*s
- if(!sea)t.bailDoor=time.now+.45
+ if(!sea){t.bailDoor=time.now+.45;if(t.panels?.[0])t.panels[0].passable=true}
  sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t)
  if(v>=4.5){p.at.y=sea?t.at.y+3.35:p.at.y+.36
  hurt(p,sea?17:Math.min(100,17+.156*(v-4.5)**2),'BAILOUT',x,z,.95)

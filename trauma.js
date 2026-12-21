@@ -21,7 +21,7 @@ export function tumble(p,dt){let f=p.fallState,b=p.performer,v=p.voyage;if(!f)re
  f.vx*=drag;f.vz*=drag;m.x=f.vx;m.z=f.vz;m.step=.04;m.hands=false
  let bx=p.at.x,bz=p.at.z,down=m.vy
  move(p,dt)
- if(dt>0){let x=(p.at.x-bx)/dt,z=(p.at.z-bz)/dt;if(Math.abs(x)<Math.abs(f.vx)*.29)f.vx*=-.15;if(Math.abs(z)<Math.abs(f.vz)*.29)f.vz*=-.15}
+ if(dt>0&&time.now-f.start>.095){let x=(p.at.x-bx)/dt,z=(p.at.z-bz)/dt;if(Math.abs(x)<Math.abs(f.vx)*.29)f.vx*=-.15;if(Math.abs(z)<Math.abs(f.vz)*.29)f.vz*=-.15}
  if(m.airborne||m.vy>0){f.flying=true;f.until=Math.max(f.until,time.now+.47)}else if(f.flying){f.flying=false;f.vx*=f.bail?.81:.61;f.vz*=f.bail?.81:.61;if(!m.swims&&down< -2){sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.76,rate:.85});v.hit=.52;if(down< -5&&!f.bounced){m.vy=-down*.15;f.bounced=true}}}
  }
  if(f.kick&&b.motion.limp&&time.now>f.start+.06){knock(b,'chest',f.kick.map(n=>n*.49));knock(b,'hips',f.kick.map(n=>-n*.13));f.kick=null}
