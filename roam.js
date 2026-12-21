@@ -43,19 +43,18 @@ const brodyLines=[
 ]
 let swimWarned=false, ashore=0
 // Compare actual recordings: several reactions share the same first take.
-const recentVoices=new Map()
-let sequence=0,lastClip=''
-function choose(a,b){
+function choose(p,a,b){
+ const recentVoices=p.voiceHistory||(p.voiceHistory=new Map()),lastClip=p.lastSpokenClip
  if(!a||a===lastClip)return b
  if(!b||b===lastClip)return a
  return (recentVoices.get(a)||0)<=(recentVoices.get(b)||0)?a:b
 }
-function take(k){return choose(brodyLines[2*k],brodyLines[2*k+1])}
+function take(p,k){return choose(p,brodyLines[2*k],brodyLines[2*k+1])}
 let speech,curve,mouth,who,spokenAt=0
 function hush(){speech?.stop(.04);if(who?.['avatar/mood']){const f=who['avatar/mood'];f.on=0;f.n[0]=0;f.n[2]=0;f.more[0]=0}if(mouth)destroy(mouth);mouth=who=speech=null}
 function speak(p,line){
- if(!line||line===lastClip)return
- recentVoices.set(line,++sequence);lastClip=line;p.lastSpokenClip=line
+ if(!line||line===p.lastSpokenClip)return
+ p.voiceHistory.set(line,time.now);p.lastSpokenClip=line
  if(who)hush()
  who=actor(p)
  // A point in the performer's face, forward relative to their facing.
@@ -75,8 +74,8 @@ function talking(){
  f.on=3;f.n[0]=open*.84;f.n[2]=.19*open;f.more[0]=open*.45
 }
 const variants=["cdn/value.5277ebb58705db47abeb07a6ca08b6c32c4ae9174c4eee74eb335d60bce0eb97.mp3", "cdn/value.26f8665b2ebec430cf69c32dd54bd514333190922de44a9d01e8f2baf50d5f48.mp3", "cdn/value.db4bde88dea06990ca071b2ce968dde9df9ab5a7ad310c2b8c96a767319ee895.mp3", "cdn/value.035616c5dab0a7ef17e359bd0eaadbc7d7ceb7ceb7e4736a8692f1154349fd12.mp3", "cdn/value.499564d5193a184a0ee82638bfcad990189c144c111ce993c554926fbe1e458c.mp3", "cdn/value.6c52e151d37ef90fb40352f3dfc5bcf06e431c1739d37ff731f12277a308c25c.mp3", "cdn/value.2f6bc57647bab1b885b6b3931ef296a0b77d22614e3452062ffc108bea4391d3.mp3", "cdn/value.730ef9774247ffd5468050a78d2e0124e963ffc8d2b63fe44665b3ca27a4092d.mp3", "cdn/value.d7e6b0567ab0559d25d498598ef9aa8661c21404f0795316c85b95401792e6a9.mp3", "cdn/value.c3b35bedfb63143291284eb0f3614d7ecbf821414d27cf993ac158a689f3936f.mp3", "cdn/value.290a895b5a0e0df94f9cfae13d638da6a20922f6475a1de477da8afe5246ad8a.mp3", "cdn/value.72b769508dcad343bf440f323aadbadc5a27e7e1d733aabbd3582e3585873a38.mp3", "cdn/value.4d17ad601b00d5b7ac5679ec46775bc85e2401aba5ba7ffb75d63aa8bf33fe34.mp3", "cdn/value.25de02b9124fc4a5332787c4aa7d4bc22a4e59907f4f2740ad2d27e846168d77.mp3", "cdn/value.cdc4b0bd0f29006656f67b4f89ab50fea92a18c90f2a5ce93339a5951a8dbad2.mp3", "cdn/value.6aecbf6d5ea98a1540b4d47dfefb8180e217608289568fad103b74c195a8f8dd.mp3", "cdn/value.48bb34b39cfdfdb991cbd9b6f8e4bdb007584664155b2b035711189885291e93.mp3", "cdn/value.6c907d629c4e00e7fd29af09cf9db4a663cc8731180924d2052b8760d68b86fe.mp3", "cdn/value.9df7a2cf3af4c5f63a8bc3bbefc0ee3f8c049b21a08b03f2272204ac5984647a.mp3", "cdn/value.2a7318d30d43ad4a5d5a6cdeeb5f1714dca2995df1868302102d13472a606c77.mp3"]
-function alternate(i,first){return choose(first,variants[i])}
-function reaction(p,k){act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(k))}
+function alternate(p,i,first){return choose(p,first,variants[i])}
+function reaction(p,k){act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(p,16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(p,k))}
 export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(m===3&&v.hp<=0){
   if(!p.deathClock){p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
@@ -92,13 +91,13 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
  v.hit=Math.max(0,v.hit-dt*2.6);if(a.y< -6||Math.abs(a.x)>630||Math.abs(a.z)>460){respawn(p);tell('Back at Amity Pier');return}
  if(v.hero)v.hours+=dt/3600
  const button=f.use||v.use.pressed;if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[1,near.x,1.2,near.z]);if(near===ports[0]){v.mode=6;return}if(near!==bell)tell(near.name+'   •   '+near.note)}
- let k=[n.up||v.one.pressed,n.right||v.two.pressed,n.down||v.three.pressed,n.left||v.four.pressed].findIndex(Boolean);if(f.pose){k=pose++%4}if(k>=0)reaction(p,k)
+ let k=[n.up||v.one.pressed,n.right||v.two.pressed,n.down||v.three.pressed,n.left||v.four.pressed].findIndex(Boolean);if(f.pose){k=p.emoteIndex||0;p.emoteIndex=(k+1)%4}if(k>=0)reaction(p,k)
  let wet=a.y< -1.06||p.motion.move.swims;v.panic=wet&&!v.hero;fear=Math.max(0,fear-dt)
  if(!wet && !p.motion.move.airborne && a.y>-.45){ashore+=dt;if(ashore>.8)swimWarned=false}else ashore=0
  if(v.panic&&!swimWarned){
    swimWarned=true
    if(!p.motion.move.swims)act(actor(p),'0 shake head | 1.4 look down')
-   if(!who&&fear<=0){speak(p,take(4));fear=60}
+   if(!who&&fear<=0){speak(p,take(p,4));fear=60}
    tell('Deep water   /   Get Brody to shore')
  }
  if(wet&&bank(a.x,a.z)< -48){if(!dorsal){dorsal=spawn({white:{},at:[1,0,-1.16,0],rotation:[0,0,0],size:[8,8,8],passable:true});tell('FIN SIGHTED   /   Return to shore');sound('cdn/sfx-startled-heavy-sea-splash.mp3',[1,a.x,.1,a.z-5],{gain:1.25})}dorsal.at.x=a.x+2.6*Math.sin(time.now*2);dorsal.at.z=a.z-5-2*Math.cos(time.now*2);dorsal.rotation.y=Math.atan2(2.6*Math.cos(time.now*2),2*Math.sin(time.now*2));if(dorsal.white){dorsal.white.beat+=dt*5;dorsal.white.turn=-1;dorsal.white.bite=.14};if(bank(a.x,a.z)< -54){let u=bank(a.x+1,a.z)-bank(a.x-1,a.z),w=bank(a.x,a.z+1)-bank(a.x,a.z-1),k=dt*7/Math.max(.1,Math.hypot(u,w));a.x+=k*u;a.z+=k*w}}else if(dorsal){destroy(dorsal);dorsal=null}
@@ -111,7 +110,7 @@ const heardExtra=[]
 const aboard=['cdn/value.d32239fa4283a54b7293db17dd134c72f40b17a22016f967eb85130e32357746.mp3', 'cdn/value.da1b995ea9d5fd5bc1e0826c2e04f50b9f2c10408f0e335e87be87e31507bebe.mp3', 'cdn/value.7bff8382174a6088a758dbc4f21a28a43523a3f4c348f088fd2552550ba72d5b.mp3', 'cdn/value.06efd14672332836474d89bc14167503218a4dfa0db5cd5fc6a71fbbecd2969d.mp3']
 function remarks(p){
  let ride=p.voyage.seat||p.deck?.boat,previous=p.lastBoard;p.lastBoard=ride
- if(ride&&ride!==previous&&ride.motorArt!==undefined){p.nextCue=time.now+6;let id=p.voyage.hero*2+ride.motorArt;speak(p,alternate(12+id,aboard[id]));return}
+ if(ride&&ride!==previous&&ride.motorArt!==undefined){p.nextCue=time.now+6;let id=p.voyage.hero*2+ride.motorArt;speak(p,alternate(p,12+id,aboard[id]));return}
 
  let v=p.voyage,now=time.now,old=p.cueState,wet=p.motion.move.swims||p.at.y< -1.06
  let state=p.cueState={hero:v.hero,hp:v.hp,boss:v.boss,wet,fin:!!dorsal,load:p.loadingGun,fire:p.shotAt,money:v.gannoidsBalance,deep:wet?(old?.deep||now):0,aim:p.shoulder}
@@ -119,5 +118,5 @@ function remarks(p){
  let event= v.hp<43&&old.hp>=43?1:v.boss&&!old.boss?4:state.fin&&!old.fin?0:!wet&&old.deep&&now-old.deep>2?3:v.hero?state.fire!==old.fire?2:state.money>old.money?5:-1:state.load&&!old.load?2:state.money>old.money?5:-1
  if(event<0)return
  let i=event+6*v.hero;if(heardExtra[i]>now)return
- heardExtra[i]=now+49;p.nextCue=now+7;speak(p,alternate(i,extras[i]))
+ heardExtra[i]=now+49;p.nextCue=now+7;speak(p,alternate(p,i,extras[i]))
 }
