@@ -8,7 +8,7 @@ if(part>=200u){
  let worn=part/10u==24u||part/10u==30u;
  color+=select(.006,.095,worn)*smoothstep(.95,1.,scuff);
  if(part/10u==23u && dot(color,vec3f(1.))>.14){
- let cell=floor(pt*151.);var score=0.;for(var j=0;j<3;j++){let q=floor(cell/(1.+f32(j*j)));score+=fract(sin(dot(q,vec3f(8.19,47.21,15.3)))*4136.);}
+ let cell=floor(pt*151.);var score=0.;for(var j=0;j<3;j++){let q=floor(cell/(1.+f32(j*j)));score+=hash(bitcast<u32>(i32(q.x+q.z*217.)),bitcast<u32>(i32(q.y))).x;}
  color=select(select(vec3f(.061,.034,.019),vec3f(.108,.119,.066),score>.95),select(vec3f(.205,.238,.277),vec3f(.43,.322,.19),score>1.83),score>1.32);}
  if(part==225u && pt.y>-.384 && pt.y<-.064 && pt.z<.035){
  let a=atan2(pt.x,-pt.z);let y=(pt.y+.384)*3.2;let x=a+.13*sin(y*10.+a*3.);
