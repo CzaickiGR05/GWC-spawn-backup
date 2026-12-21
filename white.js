@@ -21,7 +21,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
 }
 fn hideGrain(p:vec3f)->f32{var a=fract(p*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
 fn fragment(c:VertexOutput)->vec4f{
- let p=c.rest;let f=c.tag;let z=p.z;let y=p.y;let x=abs(p.x);let grain=hideGrain(floor(p*480.))-.5;
+ let p=c.rest;let f=round(c.tag);let z=p.z;let y=p.y;let x=abs(p.x);let grain=hideGrain(floor(p*480.))-.5;
  let mottling=sin(z*19.+sin(y*18.))*cos(y*21.+x*30.)+.5*sin(57.*z+12.*x)*sin(y*41.);
  let line=y+.21+.056*sin(z*4.3)+.038*mottling+.012*grain-.14*smoothstep(1.6,2.95,z);
  var col=mix(vec3f(.69,.69,.625),mix(vec3f(.14,.195,.21),vec3f(.025,.047,.064),smoothstep(-.3,.76,y+.13*mottling)),smoothstep(-.018,.021,line));var r=.235;
@@ -34,7 +34,7 @@ fn fragment(c:VertexOutput)->vec4f{
  if(f==8.){col=mix(vec3f(.003,.005,.006),vec3f(.38,.39,.35),smoothstep(.79,1.,white_bite(c.thing)));r=.075;}
  if(f==9.){col=vec3f(.041,.068,.086);}
  if(f==0.){
- let scar=z+.41*y+.009*mottling;let marks=abs(fract(scar*9.)-.5);let patch=smoothstep(.37,.3,abs(scar+.44))*smoothstep(.3,.13,abs(y-.31));
+ let scar=z+.41*y+.009*mottling;let marks=abs(fract(scar*9.)-.5);let patch=(1.-smoothstep(.3,.37,abs(scar+.44)))*(1.-smoothstep(.13,.3,abs(y-.31)));
  col+=vec3f(.22,.17,.14)*patch*(1.-smoothstep(.008,.065,marks));
  let pore=length(vec2f(fract(z*34.)-.5,(y-.06-.045*sin(z*7.))*33.));if(z>2.43&&y>.01&&pore<.16){col*=.35;}
  }
