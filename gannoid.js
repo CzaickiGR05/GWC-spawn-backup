@@ -28,17 +28,15 @@ export function step(t,dt){let f=t.flight;if(!f){destroy(t);return}
  let b=t.at,c=p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
  let turn=mainCamera?Math.atan2(mainCamera.at.x-b.x,mainCamera.at.z-b.z):0
  t.rotation.y=turn+(1-s)*6.28+.55*Math.sin(age*3+f.a);t.rotation.z=.09*Math.cos(f.a+age*4)
- if(d<(v.seat?6:2.65)&&v.hp>0&&(age>.39||v.seat))f.pull=true
+ if(d<(v.seat?6:2.65)&&v.hp>0&&(age>f.duration+.29||v.seat))f.pull=true
  if(f.pull&&d<18){let k=Math.min(1,dt*(8+9/d));b.x+=(c.x-b.x)*k;b.y+=(c.y-b.y)*k;b.z+=(c.z-b.z)*k;if(d<.52)collect(t,p);return}
  b.x=f.start[1]*(1-s)+s*f.x;b.z=f.start[3]*(1-s)+s*f.z;b.y=f.start[2]*(1-s)+s*f.y+4*f.height*s*(1-s)+.42*Math.abs(Math.sin(h*10))*Math.exp(-4*h)+.067*Math.sin(h*4+f.a)*Math.min(1,h*3)
 }
 // Extruded open ring, squared-off cross stroke, two polished bevels.
 export function mesh(m){build(m,g=>{
  const rows=[]
- for(let i=0;i<=60;i++){let a=.68+(Math.PI*2-.85)*i/60;rows.push([.38*Math.cos(a),.38*Math.sin(a),Math.cos(a),Math.sin(a)])}
- rows.push([.375,-.046,1,0],[.16,-.046,0,-1],[.026,-.046,0,-1])
- // join the radial section directly to the horizontal bar at the right edge
- rows.splice(60,2,[.38,-.105,1,0],[.38,.015,1,0]);rows[62]=[.155,-.095,0,-1];rows[63]=[.02,-.095,0,-1]
+ for(let i=0;i<=60;i++){let a=.68+(Math.PI*2-1.01)*i/60;rows.push([.38*Math.cos(a),.38*Math.sin(a),Math.cos(a),Math.sin(a)])}
+ rows.push([.38,-.095,1,-1],[.155,-.095,0,-1],[.02,-.095,0,-1])
  const ring=([x,y,u,v])=>[[.079,.079],[-.079,.079],[-.11,.05],[-.11,-.05],[-.079,-.079],[.079,-.079],[.11,-.05],[.11,.05]].map(([r,z])=>[x+u*r,y+v*r,z])
  let prev
  for(let row of rows){let next=ring(row);if(prev)for(let j=0;j<8;j++){let k=(j+1)%8;g.quad(prev[j],prev[k],next[k],next[j])}prev=next}
