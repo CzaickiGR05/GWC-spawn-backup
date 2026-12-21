@@ -237,3 +237,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Doom Standalone 10, marks 150–159. Doomsday remains default, all unlocked, portraits from the suit camera.
 2026-12-21 • Doom batch two: 11 → 21, Standalone complete. Marks 160–169 use the same sockets, separate cloth panels and suit-only finishes. Doomsday remains default. Dormant prices my pick, 2000–5500.
 2026-12-21 • SDCC24: Disguised and RDJ at 22–23, no handheld props; 3500/5000 dormant. Metalface Monarch stays reserved.
+2026-12-21 • Cyclops, Marvel X-Men, one Doomsday skin, school courtyard, 5h original reserved. My tuning: 145 HP, 4s bank reset, 0.4s focus, 2.5s ultimate with one hit per boss and 15% ceiling above 5%.

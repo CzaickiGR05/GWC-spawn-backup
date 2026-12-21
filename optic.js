@@ -1,0 +1,42 @@
+import {raycast} from 'lib/ray'
+import {sound} from 'lib/sound'
+import {foes,realmHit} from './realm'
+import {scatter,smash} from './fracture'
+import {drop} from './gannoid'
+import {hurt} from './trauma'
+const {sin,cos,min,max,hypot}=Math
+function state(p){return p.optic||(p.optic={next:0,bank:0,last:-3,slide:0,um:0})}
+function add(a,d,l){return {x:a.x+d[0]*l,y:a.y+d[1]*l,z:a.z+d[2]*l}}
+function dir(a,b){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,l=hypot(x,y,z)||1;return [x/l,y/l,z/l]}
+function dist(a,b){return hypot(a.x-b.x,a.y-b.y,a.z-b.z)}
+function line(a,b,w=.08,d=.11){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;spawn({ruby:true,passable:true,at:[mainCamera.at.space,a.x+x/2,a.y+y/2,a.z+z/2],rotation:[-Math.atan2(y,hypot(x,z)),Math.atan2(x,z),0],size:[w,w,hypot(x,y,z)],ends:time.now+d})}
+function ring(a,r,d=[0,1,0]){let q=Math.atan2(d[0],d[2]),last;for(let i=0;i<=22;i++){let k=i*Math.PI/11,x=cos(k)*r,y=sin(k)*r,b={x:a.x+x*cos(q)-y*d[1]*sin(q),y:a.y+y*hypot(d[0],d[2]),z:a.z-x*sin(q)-y*d[1]*cos(q)};if(last)line(last,b,.047,.13);last=b}}
+function pop(a){for(let i=0;i<10;i++)line(a,add(a,[sin(i*7),cos(i*4),sin(i*5)],.49),.029);spawn({passable:true,at:[mainCamera.at.space,a.x,a.y,a.z],color:[.68,.25,22],'fx/emit':{dust:3,out:5,glow:4,lasts:.26},ends:time.now+.12})}
+function zap(p,rate=1){sound('cdn/sfx-punchy-sci-fi-energy-cannon-blast-sharp-crack-low-thump.mp3',p,{rate,gain:.7})}
+export function steps(p,m,dt,x,z,jump,r){let j=state(p),t=time.now,a=p.at,h=sin(r),c=cos(r),air=m.airborne,hold=p.walk.jump.held||p.touchWing
+let speed=j.um>t?0:j.draw!=null?3:7.8,f=speed*z,l=speed*x
+if(j.slide>t){l=j.lr*17;f=j.lr?-4:-17;let q={x:a.x,y:a.y-.81,z:a.z};line(q,add(q,[h*f-c*l,0,c*f+h*l],.065),.068,.16)}else if(j.um>t)f=-.83
+m.x=l*c-h*f;m.z=-l*h-c*f;m.step=.51
+if(!air){if(jump){m.vy=8.8;j.take=t}j.hop=false}else{m.vy-=14*dt;if(jump&&!j.hop&&!j.slam){m.vy=max(m.vy,4);j.hop=true;j.brake=t+.32;zap(p,1.36)}if(!j.slam&&(j.brake>t||hold&&m.vy<0)){m.vy=max(-3,m.vy);j.cushion=true;j.tap=t+.15;let b={x:a.x-h*.39,y:a.y+.63,z:a.z-c*.39};line(b,raycast([a.space,b.x,b.y,b.z],[0,-1,0],18,p)||add(b,[0,-1,0],18),.12,.04)}
+if(z>.4&&hold&&!j.slam){let q=raycast([a.space,a.x,a.y+1.65,a.z],[ -h*.48,-1,-c*.48],2,p);if(q&&q.ny>.72&&q.y>a.y-.55){m.vy=6;j.vault=t+.29}}
+if(j.slam)m.vy=-26}
+}
+export function landed(p,f){let j=state(p),m=p.motion.move;if(j.tap>time.now||j.draw!=null||j.lock!=null||j.um>time.now||j.slide>time.now||j.last>time.now-.39)p.rotation.y=mainCamera.rotation.y;if(m.airborne)return;if(j.cushion||j.slam){let q=add(p.at,[0,-1,0],.8);ring(q,2);pop(q);zap(p,.73);j.wave=j.slam;j.land=time.now+.27;j.slam=j.cushion=false}else if(f>11&&!m.swims)hurt(p,min(100,(f-10)*6),'HARD FALL',1,-2,-3)}
+export function optic(p,dt,input,boxes,fish,remove){let v=p.voyage,t=time.now,j=state(p),a=p.at,c=mainCamera,r=c.rotation.y,k=c.rotation.x,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],o=add(a,d,.16);o.y+=.78
+let list=a.space===4?foes():boxes.filter(b=>b.t?.at).map(b=>b.t);if(fish)list.push(fish);for(let u of near(p,80,'motorArt'))list.push(u)
+function ray(b,u,l){return raycast([a.space,b.x,b.y,b.z],u,l,p)}
+function hit(u,n,um=false){if(!u?.at||um&&j.done.has(u))return;if(um)j.done.add(u);let b=boxes.find(e=>e.t===u),q=u.at;if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,d[0],d[2],7);drop([1,q.x,q.y,q.z],3);remove(u);b.t=null;b.resp=12}}else if(u===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6);u.white.pain=1}else if(u.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u);if(u.jewel!==22&&u.at){q.x+=d[0]*n*.042;q.z+=d[2]*n*.042}}else if(u.velocity){u.velocity.x+=d[0]*n*.12;u.velocity.z+=d[2]*n*.12}if(!um)v.charge=min(100,v.charge+10)}
+function path(b,u,count,w,preview,bank,um){let seen=new Set();for(let i=0;i<count;i++){let h=ray(b,u,100),e=h||add(b,u,100),target=null,L=dist(b,e);for(let obj of list){if(!obj.at||seen.has(obj))continue;let q=obj.at,l=dist(q,b);if(l>L+2)continue;let off=dist(add(b,u,l),q);if(off<(obj===fish?4:um?2:bank?max(1,l*.42):1)&&(!bank||!ray(b,dir(b,q),max(.01,l-1.6)))){target=obj;e=q;L=l}}
+if(target){seen.add(target);if(!preview)hit(target,um?500:count>1?90:36,um)}else if(h&&!preview&&h.thing)smash(h.thing,um?140:45,u[0],u[2]);line(b,e,w,um||preview?.048:.15);if(um){let z=(t*32)%7;for(;z<L;z+=7)ring(add(b,u,z),.72+min(1,z*.04),u)}else if(!preview&&(target||h))pop(e);if(preview)ring(e,.34,u)
+if(!target&&h){let n=[h.nx,h.ny,h.nz],dot=n.reduce((s,x,k)=>s+x*u[k],0);u=u.map((x,k)=>x-2*n[k]*dot)}else if(bank)u=[u[2],-.27,-u[0]];else break;b=add(e,u,.08)}}
+let aim=ray(c.at,d,100)||add(c.at,d,100),u=dir(o,aim)
+if(input.ultimate&&v.charge>=100&&t>=j.um){j.um=t+2.5;j.done=new Set();j.lock=j.draw=null;p.umLeft=75;v.charge=0;sound('cdn/sfx-rising-electric-whine-then-three-second-energy-laser.mp3',p)}
+if(j.um>t){path(o,u,1,1.13,false,false,true);return}
+if(j.wave){j.wave=false;for(let z of list)if(z.at&&dist(z.at,a)<6)hit(z,86)}
+if(input.fight&&t-j.last>.26){j.combo=t-j.last<1?(j.combo+1)%3:0;j.last=t;zap(p,1.3);if(p.motion.move.airborne){j.slam=true;line(o,add(o,[0,-1,0],7),.22)}else{for(let z of list)if(z.at&&dist(z.at,a)<(j.combo===2?6:2.6))hit(z,[32,46,78][j.combo]);if(j.combo===2)for(let i=-6;i<=6;i++)line(o,add(o,[-sin(r+i*.14),0,-cos(r+i*.14)],5))}}
+let hold=v.spDodge.held||p.touchDash;if((hold||input.trick)&&j.lock==null&&j.draw==null)j.lock=t
+if(j.lock!=null){let long=t-j.lock>.29;if(long&&t>=j.bank)path(o,u,3,hold?.023:.18,hold,true,false);if(!hold){if(!long&&t>=j.slide+.42){j.slide=t+.32;j.lr=Math.sign(p.walk.move.right);p.spSafe=t+.39;line(o,add(o,[-sin(r),-.65,-cos(r)],2.6),.14);zap(p)}else if(long&&t>=j.bank){j.bank=t+4;zap(p,.78);v.charge=min(100,v.charge+7)}j.lock=null}return}
+if(input.fire&&t>=j.next&&j.draw==null)j.draw=t;if(!input.fire&&j.draw!=null){let focus=t-j.draw>=.4;j.draw=null;j.tap=t+.27;j.next=t+(focus?.42:.16);path(o,u,focus?2:1,focus?.23:.094,false,false,false);zap(p,focus?.73:1.23);v.charge=min(100,v.charge+(focus?7:3))}}
+export function command(p,k,tell){let j=state(p);j.em=k+1;j.until=time.now+3;tell(['To me, my X-Men. Stay sharp.','Textbook execution. Just like we drilled in the Danger Room.',"That wasn't the plan. Improvising gets people hurt.","Heh. Looks like we didn't even need Plan B."][k],4);p.bark?.stop(.1);p.bark=sound(['cdn/value.59e5ffd00dd1cadbb7ae986346da9ee3430ddedaf9e67ffccd4682ff1c16cc51.mp3','cdn/value.feb12189e732603aeedf7d59529151f81c4bbb04dc0eca68aeb478ccf97959e3.mp3','cdn/value.b613c63906f36fb291e35892b04e511d45e0eb98637a2cf23f64ad2fc1ec62d6.mp3','cdn/value.61689caa607ccf439b5ff107bc4753ae10f3273715ac210b5eed48a0a418a260.mp3'][k],p,{group:'voice'})}
+export function stance(p,b,dt){let j=state(p),m=p.motion.move,t=time.now,h=min(1,hypot(m.x,m.z)/7),w=sin(t*13)*h,um=j.um>t,e=j.until>t?j.em:0,tap=j.tap>t||j.lock!=null||j.draw!=null||e===1||e===3,slide=j.slide>t,kick=j.slam||j.vault>t||j.combo===1&&t-j.last<.36,low=slide||j.land>t
+b.axis.at=[p,0,low?-.31:um?-.08:.012+.025*Math.abs(w),0];b.axis.rotation=[0,0,p.voyage.hp<=0?1.5:0];b.at=[b.axis,0,0,0];b.rotation=[slide?.49:-.13*h,kick&&!j.slam&&! (j.vault>t)?(t-j.last)*17.45:0,0];b.head.rotation=[j.cushion?-.88:e===2?.19*sin(t*6):.12*h,e===3?.34*sin(t*7):0,e===4?.18:0];for(let {arm,leg,hand,foot,s} of b.links){let up=um||tap&&s<0,jab=j.combo===0&&t-j.last<.2&&s>0;arm.size=hand.size=foot.size=[1,1,1];arm.at.x=s*.275;arm.rotation=[up?1.36:jab?1.56:e===2?.92:.15-s*w*.62,0,up?s*.24:s*.14];hand.rotation=[up?2.48:jab?0:e===2?1.16:.36+h*.63,0,up?-s*.59:e===2?-s*1.42:0];leg.rotation=[kick&&s>0?1.58:low?1.19:um?.34:s*w*.78,0,um?s*.44:low?s*.31:s*.065];foot.rotation=[low?-1.65:um?-.54:-.07-max(0,-w*s)*.95,0,0]}}
