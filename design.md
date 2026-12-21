@@ -11,3 +11,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 
 2026-12-21 — Both characters keep their own rigs. Bind helper weights to moving limb bones in avatar art; stock helper binding produced severe knee and shoulder spikes on creator desktop. Verified same view before and after.
 2026-12-21 — Brody's revolver matches supplied short-barrel photo. Replace auto fire / R fire with one round per press, R or LB or touch ammo strip for reload; empty reloads automatically. My game tuning: .23 s between presses, 1.55 s reload, hand-relative scale. Quint keeps repeat fire.
+2026-12-21 — Creator heard beach audio during selection. Replace hero-first with title → world (one per franchise) → global free-roam cast → deploy. No map instantiated until world confirmation; keep collider audio until deployment. No speculative roster slots. Only Brody & Quint; future levels require their assigned hero, not a restriction on free roam.

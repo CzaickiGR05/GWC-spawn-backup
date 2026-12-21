@@ -5,7 +5,7 @@ const STEEP = 1.45; // radians it looks up and down at the most, short of straig
 // radians it sees up and down, unless its player set their own: a desk, a phone upright, whose picture is narrow, and one sideways
 const wide = () => me?.fov || (canvas.width < canvas.height ? 1.3 : canvas.height < 480 ? .95 : 1.1);
 // there from the first picture, at eye height where the world begins, before its player's own thing has come
-spawn({ eye: {}, camera: wide(), at: [1, 0, 1.62, 0], rotation: [0, 0, 0] });
+spawn({ eye: {}, camera: wide(), at: [2, 0, 1000, 10], rotation: [0, 0, 0] });
 export function step(eye,dt) {
   if (!me) return;
   const e = eye.eye, look = e.look;
