@@ -57,3 +57,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Replace Brody’s hand-offset box and tracer with a flash attached to the actual barrel tip through recoil and aim.
 
 2026-12-21 — UM locks the chosen victim through a cinematic tank throw or six-barrel spiral, then a delayed detonation. Original boss damage cap retained. Harbor pass: beveled timber, cleated crates, rigging, railings, hull strakes and storefront details.
+
+2026-12-21 • Full Amity expansion per creator’s maps. Existing pier/bell remains at origin as Menemsha. New eastern Police mission steps; southeast bathing beach, Chappy footbridge, Pond road, west light and inland paths. My pick: ten M/PadBack stops with arrows and Enter/Cross. Fin warning 48 m offshore all around, return current at 54. No progression/vehicle changes. Profile OWL stills from actual world cameras only.
