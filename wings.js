@@ -10,14 +10,18 @@ export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=
  let head=part(1,b,0,.475-.19*(p.rush?1:0),-.385,-.06-.48*(hit&&f.combo===0?hit:0)+.12*(k===3?e:0)*sin(26*t),.13*sin(2*t)+rest*.68,e&&k===2?.23:0)
  part(2,head,0,-.17,-.137,f.fire?-.66:-.17*e-.35*rest);part(4,b,0,0,.29,.08*sin(t*3),.29*sin(t*4))
  for(let d of [-1,1]){for(let h of [-1,1])part(3,b,d*.163,0,h*.255,fl?-.73:s*.68*d*h*sin(u));part(p.power>0?6:5,b,.13*d,.146,-.12,0,(d<0?Math.PI:0)-d*(1-wing)*1.35,(fl?.51*sin(t*(m.swims?30:11)):.46+.087*sin(4*t)),wing)}
+ if(e>0&&k!==1&&t>(p.puffAt||0)){p.puffAt=t+.16;spawn({at:[1,a.x-.73*sin(r),a.y+.08,a.z-.73*cos(r)],passable:true,ends:t+.27,'fx/emit':{fire:k===0||k===4?0:.37,smoke:k===0?.52:.05,out:.08,lasts:.38}})}
  let dart=0,dx=0,dz=0
  for(let pt of ports){let X=pt.x-a.x,Z=pt.z-a.z,L=hypot(X,Z);if(L<6&&L>.1){if(!(p.chimed>t)){sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);p.chimed=t+12}dart=max(0,sin(min(3.14,(t+12-p.chimed)*2.7)));dx=(X*cos(r)-Z*sin(r))/L;dz=(Z*cos(r)+X*sin(r))/L;break}}
+ let closest=5,prize
+ for(let type of ['boon','gannoid'])for(let item of near(p,5,type)){let l=hypot(item.at.x-a.x,item.at.y-a.y,item.at.z-a.z);if(l<closest){closest=l;prize=item}}
+ if(prize){if(p.flyTo!==prize){p.flyTo=prize;p.zip=t;sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p)}let f=min(1,(t-p.zip)*3),X=prize.at.x-a.x,Z=prize.at.z-a.z;dart=f;dx=X*cos(r)-Z*sin(r)+.65;dz=Z*cos(r)+X*sin(r)+.19;if(f>=1&&prize.boon){v.hp=min(100,v.hp+6);v.charge=min(100,v.charge+6);destroy(prize);p.flyTo=null}}
  let fly=part(7,b,(v.hp<15?-.34:-.65)+.42*rest+dart*dx+.36*j*cos(t*6),.56+.12*sin(5*t)+j*.59,-.19-.47*rest+dart*dz+j*.4*sin(t*6),0,.47*sin(t*4));fly.color=v.hp>=75?[.88,.17,86]:v.hp>=40?[.65,.21,250]:[v.hp<15?.38:.78,.18,147];part(8,fly,0,.036,.046,0,0,.69*sin(76*t));if(p.voyage.seat)b.at=[2,0,0,0]
 }
 export function travel(p,m,dt,jump){let v=p.voyage,t=time.now,r=mainCamera.rotation.y,fly=p.power>0
  if(!m.airborne){p.glide=p.flapped=false;p.canFlap=false}
  else if(jump.pressed&&p.canFlap&&!p.flapped){p.flapped=true;m.vy=5.8;sound('cdn/sfx-big-bird-wing-flap.mp3',p)}
- p.glide=m.airborne&&jump.held&&m.vy<=2&&!p.flapped;if(p.glide){p.canFlap=true;m.vy=Math.max(-1.22,m.vy)}
+ p.glide=m.airborne&&(jump.held||p.touchWing)&&m.vy<=2&&!p.flapped;if(p.glide){p.canFlap=true;m.vy=Math.max(-.72,m.vy)}
  p.rush=v.dash.held||v.trick.held||p.touchDash||p.gates>0
  if(fly)m.vy=jump.held?6:Math.sin(mainCamera.rotation.x)*8
  if(p.glide||fly||p.rush){let speed=p.rush?17:fly?12:7,r2=p.gates>0?p.gateYaw:r-p.walk.move.right*.86,g=min(1,dt*10);m.x+=(-sin(r2)*speed-m.x)*g;m.z+=(-cos(r2)*speed-m.z)*g}
