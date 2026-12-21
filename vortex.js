@@ -1,0 +1,4 @@
+export const schema='u8',local=true,vertexCount=6,bounds=18
+export const shader=`struct VertexOutput{at:vec3f,q:vec2f}
+fn vertex(v:VertexInput,k:Thing)->VertexOutput{var c:VertexOutput;let q=quad(v.vertexIndex)*2.-1.;c.q=q;let n=vortex(k);var p=vec3f(q*vec2f(2.5,3.),0.);if(n==1.){p=vec3f(q*vec2f(3.,7.),sin(q.x*13.+camera.time)*.2);}if(n==2.){p=vec3f((q.x+1.)*2.,q.y+.22*sin(camera.time*4.+q.x*3.),q.x*.5);}c.at=toWorld(p,k);return c;}
+fn fragment(c:VertexOutput)->vec4f{let n=vortex(c.thing);let p=c.q;if(n==2.){return vec4f(1.,.04,.13,1.);}if(n==1.){return vec4f(vec3f(.14,.75,1.)+.28*sin(p.x*32.+p.y*6.+camera.time*6.),1.);}let d=length(p);if(d>1.&&p.y>0.){discard;}let a=atan2(p.y,p.x)+d*5.-camera.time;return vec4f(vec3f(.21,.36,.97)+.25*cos(a*4.)+pow(max(0.,sin(a*17.)*sin(d*73.)),16.)*5.,1.);}`

@@ -1,0 +1,41 @@
+import {vale} from './vale'
+import {sound} from 'lib/sound'
+import {drop} from './gannoid'
+import {hurt} from './trauma'
+import {levels} from './dragonProfile'
+export const schema='bool',local=true
+let objects=[],units=[],tracks=[],live=false,cap,balloon,arena=false
+const {sin,cos,hypot,abs,min,max}=Math
+function make(data){let o=spawn({realm:true,passable:true,...data});objects.push(o);return o}
+function put(k,x,z,y=vale(x,z),r=0,s=1){let o=make({at:[1,1200+x,y,z],jewel:k,passable:k===7||k>=9&&k!==10&&k!==12||k===14,rotation:[0,r,0],size:[s,s,s]});if(k>=16){units.push(o);o.home=[x,z,y];o.hp=k===22?500:k===21?80:k===20?40:k===17?35:12}return o}
+function music(name,gain,where){tracks.push(sound(name,where,{gain,loop:true}))}
+let gates=['Stone Hill','Dark Hollow','Town Square','1998 Story Gate'],points=[]
+export function realmOn(on){if(on===live)return;live=on;if(!on){for(let o of objects)if(o.realm)destroy(o);for(let t of tracks)t.stop(.4);objects=[];units=[];tracks=[];points=[];arena=false;return}
+music('cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3',.45);music('cdn/music-upbeat-medieval-fantasy-battle-drums-lute-loop.mp3',0);music('cdn/sfx-summer-breeze-pine-forest-birds-loop.mp3',.23);music('cdn/sfx-gentle-waterfall-loop.mp3',.62,[1,1238,3,-30]);music('cdn/sfx-shimmering-magic-hum-loop.mp3',.48,[1,1135,12,-14]);make({at:[1,1200,-9.9,0],size:[240,20,240],'water/body':{clear:5,waves:[.08,.1]}})
+put(14,0,0,2);put(5,-4,0,2.13);points.push([-4,0,'Golden Guardian'],[68,60,'Balloonist'],[-52,61,'Challenge the Bully Captain'])
+for(let i=0;i<46;i++){let a=i*6.283/46,x=sin(a)*120,z=cos(a)*120;put(11,x*1.5,z*1.5,0,a,.8+.6*sin(i*7)**2);put(12,x,z,7,a,1.25);if(abs(sin(a)*cos(a))>.16)put(13,sin(a)*12,cos(a)*12,2.16)}
+for(let i=0;i<400;i++){let x=sin(i*49)*99,z=cos(i*71)*99,d=hypot(x,z);if(d>104||d<16||abs(x)<6||abs(z-x*.15)<5||x>24&&z>10||x< -30&&z<12||abs(z+24)<8)continue;put(i%3?13:7,x,z,undefined,i,.55+sin(i)**2)}
+for(let s of [-1,1]){for(let z of [-55,-82]){let o=put(0,16*s,z,4);make({at:[1,1200+16*s,30,z],vortex:2})}put(1,9*s,-55,4);put(1,9*s,-82,4);for(let z of [-60,-70,-80])put(1,16*s,z,4,1.57);put(2,10*s,-45,4);put(0,s*7,-89,4,0,1.38);for(let z of [7,-11,-39,-53])put(18,s*5,z)}put(3,0,-55,4);put(3,0,-82,4);put(10,0,-24,1.05)
+for(let j=0;j<4;j++){let x=-72+9*j,z=-23+abs(j-1.5)*3,y=vale(x,z);put(4,x,z,y);make({at:[1,1200+x,y+2.77,z],vortex:0});points.push([x,z,gates[j]])}
+for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){let x=50+i*6,z=28+j*6;if(abs(i)===3&&j||abs(j)===3&&i!==1||abs(j)===1&&abs(i)<3&&i!==j*2&&i!==0||abs(i)===2&&j===0)put(6,x,z,undefined,abs(i)===3||!j?1.57:0)}put(8,50,28);put(3,32,28,vale(32,28));put(8,68,60,vale(68,60)-.2);balloon=put(9,68,60,31);for(let i=-2;i<=2;i++)put(15,68+i*4,66)
+put(12,38,-41,-1);make({at:[1,1238,7,-31],vortex:1});make({at:[1,1238,.38,-31],'fx/emit':{mist:4,out:3,lasts:1.4}})
+for(let i=0;i<14;i++){let a=i*.449;if(i!==6&&i!==7)put(1,-52+18*cos(a),61+18*sin(a),-2,a*-1+1.57,.64)}cap=put(22,-52,68,undefined,3.14,1.7)
+for(let [x,z] of [[-12,6],[8,6],[42,14],[58,40],[-59,6],[14,-38],[-20,-69],[62,58],[-34,51]]){put(17,x,z);put(16,x+2,z)}put(17,9,-55,13);for(let i=0;i<11;i++)put(19,-18-13*sin(i*7),19+i*2);for(let [x,z] of [[-15,-40],[26,-63],[-34,30]])for(let j=0;j<3;j++)put(j===1?21:20,x+j*3,z+j*2)
+}
+export function site(p,dt){let a=p.at,x=a.x-1200,z=a.z,t=time.now,v=p.voyage,alert=false,stop=null;if(!live)return null
+balloon.at.y=31+.54*sin(t);for(let [X,Z,name] of points)if(hypot(X-x,Z-z)<5.3&&!(arena&&name.startsWith('Challenge')))stop={x:X+1200,z:Z,name,realm:true}
+for(let o of units){let k=o.jewel,b=o.at;if(!b||k<19)continue;let dx=a.x-b.x,dz=z-b.z,d=hypot(dx,dz)||.01
+if(k>=23){let dy=a.y-b.y,l=hypot(d,dy);o.rotation.y+=dt*5;o.rotation.z=.4*sin(t*11);if(l<1.25){sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);v.hp=min(100,v.hp+(k===24?25:3));v.charge=min(100,v.charge+6);drop([1,b.x,b.y,b.z],10);destroy(o)}else if(l<12){let f=min(1,dt*13/l);b.x+=dx*f;b.z+=dz*f;b.y+=dy*f}continue}
+let [X,Z,Y]=o.home;if(k===19){o.rotation.x=.17*sin(t*3+X);b.y=Y+.04*sin(t*4+Z);continue}if(k===22&&!arena)continue
+let angry=d<15&&abs(b.y-a.y)<5,step=angry?3:1;if(angry)alert=true;else{dx=X+1200+3*sin(t*.5)-b.x;dz=Z-b.z;d=hypot(dx,dz)||.01}
+o.rotation.y=Math.atan2(dx,dz);o.rotation.x=.065*sin(t*9);if(o.wind){o.rotation.x=-.46;if(t>=o.wind){o.wind=0;if(angry&&d<3.6)hurt(p,k===22?19:8,'GNORC CLUB',-dx,-dz,3)}}else if(angry&&d<2.6){if(!(o.next>t)){o.wind=t+.7;o.next=t+2.8}}else if(d>.3){b.x+=dt*step*dx/d;b.z+=dt*step*dz/d;b.y=vale(b.x-1200,b.z)}}
+tracks[0].gain=alert?.04:.43;tracks[1].gain=alert?.4:0;return stop}
+export function readSite(p,s,tell){let n=s.name;sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);if(n.startsWith('Challenge')){arena=true;p.voyage.boss=100;return}if(n===gates[3])tell('COMING SOON   •   '+levels.map(l=>l.name).join('   /   '),9);else if(n==='Balloonist')tell("Balloonist's away—realm flights coming soon!");else if(n===points[0][2]){tell('The first Artisan shaped this valley from a single golden scale.');spawn({realm:true,at:[1,1196,6,0],color:[.9,.15,85],'fx/emit':{glow:3,dust:3,out:2},ends:time.now+2})}else tell(n+'   /   Coming Soon')}
+export function realmHit(p,X,Y,Z,r,n,strong,um,fire=false){if(!live)return false;let v=p.voyage,hit=false
+for(let o of units.slice()){let b=o.at,k=o.jewel;if(!b||o.dead||k>=23||k===22&&!arena||hypot(X-b.x,Y-b.y-(k===22?1.7:.8),Z-b.z)>r+(k===22?1.45:.76))continue
+if(k===18){if(fire&&!o.lit){o.lit=true;make({at:[1,b.x,b.y+1.6,b.z],'fx/emit':{fire:1.5,glow:1}})}continue}
+if(k===21&&!strong&&(p.at.x-b.x)*sin(o.rotation.y)+(p.at.z-b.z)*cos(o.rotation.y)>0){sound('cdn/sfx-sharp-metallic-impact-ping-and-ring.mp3',o);continue}
+if(k===21&&strong)o.jewel=20
+if(k===22&&um){if(o.hp<=25)n=o.hp;else{n=min(n,p.umLeft??75,o.hp-1);p.umLeft=(p.umLeft??75)-n}}
+o.hp-=n;hit=true;if(!um)v.charge=min(100,v.charge+11);if(k===22)v.boss=max(0,o.hp/5);o.rotation.x=.31;spawn({realm:true,passable:true,at:[1,b.x,b.y+1,b.z],'fx/emit':{dust:3,out:3},ends:time.now+.21});sound('cdn/sfx-heavy-swing-whoosh-thud.mp3',o,{gain:.4});if(o.hp<=0){o.dead=true;if(k===22){arena=false;points=points.filter(q=>!q[2].startsWith('Challenge'));page.moment('Bully Captain defeated',5,3)}for(let i=0;i<(k===19?1:4);i++){let gem=put(k===19?24:23,b.x-1200+cos(i*1.57),b.z+sin(i*1.57),b.y+1);gem.color=[.72,.21,[24,142,244,84][i]]}destroy(o)}}return hit}
+export function targetRealm(p){let best=2,out,c=mainCamera,r=c.rotation.y,k=c.rotation.x;for(let o of units){if(!o.at||o.jewel>=23||o.jewel===22&&!arena)continue;let x=o.at.x-c.at.x,y=o.at.y+1-c.at.y,z=o.at.z-c.at.z,d=hypot(x,y,z),miss=1-((-x*sin(r)-z*cos(r))*cos(k)+y*sin(k))/d;if(d<48&&miss<.026&&miss<best){out=o;best=miss}}return out}
