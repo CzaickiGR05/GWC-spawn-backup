@@ -1,3 +1,4 @@
+import {fifthFinish} from './fifth'
 export {textures} from './campus'
 import {sculpt} from './queens'
 import {sewing,finish} from './parkerCut'
@@ -20,6 +21,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  c.at=toWorld(vec3f(dot(a,p),dot(b,p),dot(d,p)),k);c.normal=worldNormal(normalize(vec3f(dot(a.xyz,n),dot(b.xyz,n),dot(d.xyz,n))),k);c.cloth=vec4f(p.xyz,v.uv.y);return c;
 }
 ${finish}
+${fifthFinish}
 fn keep(c:VertexOutput)->bool{
  if(round(c.cloth.w)==30.){let r=fract(vec2f(c.cloth.x*10.,c.cloth.y*9.+.23*cos(31.*c.cloth.x)));return min(r.x,r.y)<.052||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;}if(c.cloth.w<30.5){return true;}
  let q=fract(c.cloth.xy*65.);return min(q.x,q.y)<.14||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;
@@ -27,6 +29,7 @@ fn keep(c:VertexOutput)->bool{
 fn fragment(c:VertexOutput)->Lit{
  let tag=select(c.cloth.w,round(c.cloth.w),spiderBody_cut(c.thing)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
  let style=spiderBody_ink(c.thing);
+ if(spiderBody_cut(c.thing)>=41.){return fifth(c,n,eye,tag,spiderBody_cut(c.thing),style);}
  if(style>0.){let p=c.cloth.xyz;
  var col=vec3f(.003,.003,.007);let cut=spiderBody_cut(c.thing);
  switch i32(round(tag)){
@@ -77,7 +80,7 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  function point(a,t,e=0,col=null){let j=min(L-1,Math.floor(t)),u=t-j,r=rows[j],b=rows[j+1];function v(i){let A=r[i]||0,B=b[i]||0;return A+(B-A)*u*u*(3-2*u)+.5*u*(1-u)*((1-u)*(B-(rows[max(j-1,0)][i]||0))+u*(A-(rows[min(j+2,L)][i]||0)))}let y=v(0),h=v(1),d=v(2),s=sin(a),c=cos(a),k=shape?shape(y,s,c):0;return [x+v(5)+(h+e+k)*s,y,v(3)-(d+e+k)*c,r[4]+(b[4]-r[4])*u,col===2&&K?(K===2?21:K===3?2:6):col??material(y,s,c)]}
  grid(N,L*2,(u,t)=>point(T*u,t*L));if(ribs){let w=K>=31?(K===33?.0022:.00117):K===27?.003:K===21?.0021:K>=22&&K!==28?.00184:K===17?.0035:K===16||K===18?.0021:K>=11?.0012:.00165,web=K===31||K===33?19:K===27?19:K===21?2:K===13?17:K===18?2:K>=11?22:2
  for(let i=0;i<ribs;i++){let a=i*T/ribs;for(let j=0;j<L;j++){let p=point(a,j+.5);if(K===3&&p[4]===7||K>=11&&p[4]!==10&&K!==13||p[4]<.5||rows[j][1]<.016)continue;grid(3,2,(q,t)=>point(a+(q*2-1)*w/rows[j][1],j+t,.0005+(K>=11?w*1.12:.002)*sin(PI*q),web))}}
- let dy=rows[L][0]-rows[0][0],M=Math.round(abs(dy)/step);function along(y){let j=0;while(j<L-1&&(rows[j+1][0]-y)*dy<0)j++;return max(0,min(L,j+(y-rows[j][0])/(rows[j+1][0]-rows[j][0])))}
+ if(K===50)step*=.57;let dy=rows[L][0]-rows[0][0],M=Math.round(abs(dy)/step);function along(y){let j=0;while(j<L-1&&(rows[j+1][0]-y)*dy<0)j++;return max(0,min(L,j+(y-rows[j][0])/(rows[j+1][0]-rows[j][0])))}
  for(let i=1;i<M;i++)for(let j=0;j<ribs;j++){let y=rows[0][0]+dy*i/M,a=T/ribs;if(K>=11&&K!==13&&point((j+.5)*a,along(y))[4]!==10||K===3&&point((j+.5)*a,along(y))[4]===7||point((j+.5)*a,along(y))[4]<.5)continue;grid(5,3,(t,q)=>point((j+t)*a,along(y+.004*sin(PI*t)+(q*2-1)*w),.0006+(K>=11?w*1.12:.002)*sin(PI*q),web))}
  }return point}
  let red=()=>1,blue=()=>0

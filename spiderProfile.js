@@ -36,8 +36,8 @@ for(const [cut,name,cost,firstAppearance,description] of [
  const c=spider.skinCategories[cut>=18?2:1],id='spiderman_'+c.id+'_'+name.toLowerCase().replaceAll(' ','_')
  spider.skins.push({id,name,categoryId:c.id,subcategoryLabel:c.label,firstAppearance,description,gannoidsValue:cost,isDefault:false,isUnlocked:true,isGwcogOriginal:false,visualOverride:{modelRef:id,cut},thumbnailAsset:null,unlockCondition:null})
 }
-for(const [id,label] of [['what_if','What If'],['your_friendly_neighbor','Your Friendly Neighbor'],['standalone','Standalone'],['spectacular','Spectacular'],['animated_spider_verse','Animated Spider-Verse'],['insomniac','Insomniac']])spider.skinCategories.push({id,label,sortOrder:spider.skinCategories.length+1})
-export const finishes=['pbr_realistic','cel_what_if','cel_comic_yfn','cel_retro_1967','cel_animated_spectacular','cel_90s_unlimited','cel_tnas_2003','cel_spider_verse']
+for(const [id,label] of [['what_if','What If'],['your_friendly_neighbor','Your Friendly Neighbor'],['standalone','Standalone'],['spectacular','Spectacular'],['animated_spider_verse','Animated Spider-Verse'],['insomniac','Insomniac'],['rivals','Rivals'],['comics','Comics']])spider.skinCategories.push({id,label,sortOrder:spider.skinCategories.length+1})
+export const finishes=['pbr_realistic','cel_what_if','cel_comic_yfn','cel_retro_1967','cel_animated_spectacular','cel_90s_unlimited','cel_tnas_2003','cel_spider_verse','cel_rivals_stylized','cel_comic_ditko','cel_comic_mcfarlane']
 for(const item of spider.skins)item.visualOverride.shaderProfile=finishes[0]
 const neighbor='Your Friendly Neighborhood Spider-Man (2025)'
 ;[
@@ -60,5 +60,15 @@ const neighbor='Your Friendly Neighborhood Spider-Man (2025)'
 [8, "India", "spiderverse_india", 7, 4000, "Spider-Man: Across the Spider-Verse (2023)", "Mumbattan's effortless web-slinger—flowing indigo sash, golden bangles, intricate turquoise motifs, and immaculate hair."],
 [9, "Advanced", "insomniac_advanced", 0, 3700, "Marvel's Spider-Man (2018)", "Otto Octavius-assisted athletic redesign featuring reinforced white carbon-fiber spider plating and high-mobility tactical weaves."],
 [9, "ESU", "insomniac_esu", 0, 1800, "Marvel's Spider-Man (2018)", "Masked campus pride—a vintage Empire State University tee, worn denim, sneakers, and wrist web-shooters."],
-[9, "Dark", "insomniac_dark", 0, 3800, "Marvel's Spider-Man (2018)", "Black Cat's sleek tactical gift—matte carbon-fiber stealth armor accented by faceted metallic crimson lenses and emblem."]
+[9, "Dark", "insomniac_dark", 0, 3800, "Marvel's Spider-Man (2018)", "Black Cat's sleek tactical gift—matte carbon-fiber stealth armor accented by faceted metallic crimson lenses and emblem."],
+[9,"Undies","insomniac_undies",0,2000,"Marvel's Spider-Man (2018)","Mask on, web-shooters strapped, and Spider-Man briefs ready—the ultimate 100% completion flex."],
+[9,"Anti-Ock","insomniac_anti_ock",0,4500,"Marvel's Spider-Man (2018)","Forged from Otto Octavius's own actuator alloy—dark metallic armor powered by luminous yellow circuitry."],
+[9,"Velocity","insomniac_velocity",0,4200,"Marvel's Spider-Man (2018)","High-speed metallic armor laced with glowing cyan energy channels built to outpace anything in Manhattan."],
+[9,"2.0","insomniac_2_0",0,3700,"Marvel's Spider-Man 2 (2023)","Streamlined Advanced Suit evolution boasting richer crimson, brighter royal blue, and razor-sharp white carbon plating."],
+[9,"Symbiote","insomniac_symbiote",0,5000,"Marvel's Spider-Man 2 (2023)","Glistening, living alien biomass bonded to Peter's body—amplifying raw strength with predatory white symbiote markings."],
+[9,"Anti-Venom","insomniac_anti_venom",0,5000,"Marvel's Spider-Man 2 (2023)","Purified symbiote power forged from Martin Li's energy—glistening pearl-white biomass pierced by stark black markings."],
+[10,"Default","rivals_default",8,3900,"Marvel Rivals (2024)","High-contrast stylized hero-shooter redesign with vibrant cyan-blue paneling, sleek black armor trim, and bold painterly ink edges."],
+[10,"Bag-Man Beyond","rivals_bag_man_beyond",8,4200,"Marvel Rivals (2024)","Streetwear meets emergency disguise—a crumpled paper bag mask, ESU zip-off hoodie, cargo pants, and wrist tape."],
+[11,"Ditko","comics_ditko",9,3100,"Amazing Fantasy #15 (1962)","Where it all began—Steve Ditko's 1962 Silver-Age debut featuring squinting lenses, underarm web-wings, and classic blue-highlighted black."],
+[11,"McFarlane","comics_mcfarlane",10,3600,"Spider-Man #1 (1990)","Iconic 1990s comic intensity—massive expressive lenses, ultra-dense webbing, and dramatic crosshatched ink shadows."]
 ].forEach(([index,name,key,profile,gannoidsValue,firstAppearance,description],i)=>{const id='spiderman_'+key,c=spider.skinCategories[index-1];spider.skins.push({id,name,categoryId:c.id,subcategoryLabel:c.label,isUnlocked:true,isDefault:false,isGwcogOriginal:false,thumbnailAsset:null,unlockCondition:null,description,firstAppearance,gannoidsValue,visualOverride:{cut:21+i,modelRef:id,shaderProfile:finishes[profile]}})})

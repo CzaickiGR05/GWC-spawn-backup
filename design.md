@@ -200,3 +200,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Creator wants stiffer limited animation on 1967 Show only. My pick: eight drawings per second, immediate action cuts, continuous travel and wrist anchors.
 
 2026-12-21 • Batch 4 extends Peter from 31 to 41 unlocked cuts, nine categories. Print, MTV and Counter-Earth finishes travel with his mesh alone. Prices 1500–4000 are my dormant picks. Keep 1967's stepped timing exclusive to cut 29.
+
+2026-12-21 • Batch 5. Cuts 41–50 on Peter’s existing rig. Insomniac 9, Rivals 2, Comics 2. New mesh-only finishes 8–10, portraits from the studio. 51 unlocked; Friendly Neighbor stays default.

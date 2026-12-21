@@ -1,3 +1,4 @@
+import {cloth5,gear5} from './fifth'
 import {fabric,tailor} from './fourth'
 import {gear,panels} from './panels'
 import {second,detailCut} from './secondCut'
@@ -49,7 +50,7 @@ export function sewing(k,grid){
  let human=k===1,black=k===2,torn=k===3,old=k===4,suit=k===5,stark=k===6||k===7,school=k===7,home=k===8,iron=k===9,ven=k===10,civ=old||suit||ven,jacket=school||old||suit,loose=civ||home||human
  let coat=old?13:suit?6:ven?25:school?16:10,pants=old?15:suit?6:ven?18:home?12:11
  function pattern(rows,mat,ribs){let b=rows[0][4],body=b===0,head=b===2,leg=b===3||b===6,foot=b===5||b===8,arm=b===9||b===12
- if(k>=31)return fabric(k,b,rows,mat,ribs);if(k>=21)return panels(k,b,rows,mat,ribs);if(k>=11)return second(k,b,rows,mat,ribs)
+ if(k>=41)return cloth5(k,b,rows,ribs);if(k>=31)return fabric(k,b,rows,mat,ribs);if(k>=21)return panels(k,b,rows,mat,ribs);if(k>=11)return second(k,b,rows,mat,ribs)
  let tailored=body||arm?loose||school:leg&&loose
  if(tailored)for(let r of rows){let y=r[0];if(body&&(y>1.48||y<.86)||arm&&y<(ven?1.05:.867))continue;let w=(body?.021:leg?.016:.012)*(1+.21*sin(120*y));if(body&&y<1.18)w+=.025;r[1]+=w;r[2]+=w}
  let cloth=(y,s,c)=>{
@@ -66,7 +67,7 @@ export function sewing(k,grid){
  if(stark&&leg)ribs=0;return [cloth,(head?(civ||home||human):body?(civ||home||school):arm?tailored:loose)?0:ribs]}
  function ball(x,y,z,w,h,d,C,b=2){grid(16,10,(u,v)=>[x+w*sin(2*PI*u)*sin(PI*v),y+h*cos(PI*v),z+d*cos(2*PI*u)*sin(PI*v),b,C])}
  function cord(P,r,C,b=2,end=r){let prev;for(let j=1;j<P.length;j++){let A=P[j-1],D=P[j],l=Math.hypot(...A.map((a,i)=>D[i]-a))||1;let [x,y,z]=A.map((a,i)=>(D[i]-a)/l),m=Math.hypot(x,y)||1;if(!x&&!y)x=1;grid(9,1,(u,v)=>{let a=u*PI*2,w=r+(end-r)*(j-1+v)/(P.length-1),f=w*cos(a)/m,g=w*sin(a)/m;return [A[0]+l*x*v-y*f-x*z*g,A[1]+l*y*v+x*f-y*z*g,A[2]+l*z*v+m*m*g,b,C]})}}
- function trim(body,face){if(k>=31)return tailor(k,grid,body,face,ball,cord);if(k>=21)return gear(k,grid,body,face,ball,cord);if(k>=11)return detailCut(k,grid,body,face,ball,cord);if(human||torn||old||suit)features(k,grid,ball,cord)
+ function trim(body,face){if(k>=41)return gear5(k,grid,body,face,ball,cord);if(k>=31)return tailor(k,grid,body,face,ball,cord);if(k>=21)return gear(k,grid,body,face,ball,cord);if(k>=11)return detailCut(k,grid,body,face,ball,cord);if(human||torn||old||suit)features(k,grid,ball,cord)
  if(ven){ball(0,1.637,-.144,.012,.014,.012,7);ball(0,1.648,-.139,.008,.027,.01,7);ball(0,1.602,-.128,.026,.005,.005,20);ball(0,1.596,-.128,.02,.004,.004,7)}
  if(ven){let hair=old?24:8;ball(0,1.745,-.009,.096,.054,.106,hair);ball(0,1.701,.03,.092,.085,.064,hair)
  for(let j=0;j<34;j++){let u=j/33,x=(u-.5)*.168,y=1.745+.01*sin(j*5),z=-.11+.045*(2*u-1)**2;cord([[x*.7,1.776,-.059],[x,y+.02,z],[x*.91,y,z-.012],[x*.89+(suit?.041:torn?.021:.008),y-(suit?.061+.023*cos(u*5):torn?.069*u:ven?.032:.019),z-.017]],.012,hair,2,.001)}}
