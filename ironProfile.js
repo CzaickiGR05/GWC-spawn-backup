@@ -12,7 +12,17 @@ const run=[
 [13,2600,"Streamlined monochrome gunmetal flight-test armor featuring an aerodynamic chest plate and vertical rectangular Arc Reactor."],
 [15,3000,"Codename 'Sneaky'—faceted matte charcoal stealth armor marked with geometric camo trim and weathered steel plating."],
 [16,3200,"Codename 'Nightclub'—a streamlined, weapon-stripped stealth frame built for rapid covert infiltration."],
-[17,3500,"Codename 'Heartbreaker'—heavy artillery-level RT armor centered around an oversized chest repulsor core."]]
+[17,3500,"Codename 'Heartbreaker'—heavy artillery-level RT armor centered around an oversized chest repulsor core."],
+[20,2000,"Codename 'Python'—long-distance charcoal-and-gold armor engineered for extended transcontinental flight."],
+[21,2500,"Codename 'Midas'—high-altitude titanium-alloy armor bathed head-to-toe in gleaming champagne and burnished gold."],
+[22,3000,"Codename 'Hot Rod'—gunmetal War Machine prototype finished with crimson gauntlets and airbrushed hot-rod flames across the shins."],
+[23,2750,"Codename 'Shades'—extreme-heat tactical armor clad in digital desert camouflage with a darkened thermal eye visor."],
+[24,4000,"Codename 'Tank'—heavy combat RT armor pairing weathered dark espresso-brown plating with a reinforced oversized chest core."],
+[27,3200,"Codename 'Disco'—chameleon-capable armor styled in striking metallic cobalt blue and burnt tangerine orange."],
+[28,3500,"Codename 'Jack'—radiation-shielded hazard armor built in high-visibility metallic amber orange and matte charcoal."],
+[30,3750,"Codename 'Blue Steel'—angular electric-blue and brushed-silver armor featuring high-peaked shoulders and a triangular reactor."],
+[31,3900,"Codename 'Piston'—high-velocity emerald-green and polished silver armor tuned for blistering aerial speed."],
+[32,4500,"Codename 'Romeo'—dark metallic espresso-bronze heavy RT armor centered around an oversized concentric chest repulsor."]]
 for(const [mark,gannoidsValue,description] of run)iron.skins.push({id:'iron_man_mcu_mark_'+mark,name:'Mark '+mark,categoryId:'mcu',subcategoryLabel:'MCU',isDefault:false,isUnlocked:true,gannoidsValue,description,thumbnailAsset:null,firstAppearance:mark<5?'Iron Man (2008)':mark<11?'Iron Man 2 (2010)':'Iron Man 3 (2013)',shaderProfile:'pbr_realistic',visualOverride:{shaderProfile:'pbr_realistic',mark}})
 
 const batchOneProofs=['cdn/value.b78cc2d9d48c0b937dbd98379e93e8ecfe80a0b58cbfbfcc103ce1001839d423.webp', 'cdn/value.05fe5e69a5f8e0bfac11ac617ca7111589f6980d60c01988fbd0b4183c44b82b.webp', 'cdn/value.42b4bf0a9d01e56cce6ec61628157e82ff4b5038c6d964c0ba5b4bff3268f5b0.webp', 'cdn/value.c180c9e70f46b92cf8cb635f6a799f3860624bc98d08a1db66ecfc207b5377db.webp', 'cdn/value.1fe957511f27cdd375fee122eddfdfb79806640c28c70f06fc2d3adfdcdb71bf.webp', 'cdn/value.00d6686fe5d88d669421c1e159f56919e4f18f1a676169ebb2ceb6bc13ed9ce4.webp', 'cdn/value.4bb066e9cba71eb92ad446e9f5522b19147658baf73d387eb9e8ea49fdda28fa.webp', 'cdn/value.1fc0781b08021b30379adc48a9593365cd0b23e22c0eca03112b14c46d84c68c.webp', 'cdn/value.4801a5dc0bc8c44323c33f65973c15887552a7a80b28e489a34f045214c2cb4a.webp', 'cdn/value.a3dc0ed138d705db1ce408782a732cd5bf711dbd4783f0185bbda59e74373604.webp']
