@@ -15,4 +15,4 @@ for(let s of [-1,1]){walk(310+s*4.85,-96,0,46,3);walk(346,156+s*4.85,33,0,3);wal
 for(let i=0;i<5;i++)walk(186+i*39,258+i*.32,32,.3,3)
 walk(-25,14.3,59,0,5);walk(269,-28,42,-2.36,3);walk(283,228.9,51,3.01,4)
 }
-export function step(t,dt){let l=t.locals;l.phase+=dt*(1.17+.25*Math.sin(l.x+l.phase*5))/Math.hypot(l.u,l.v);let d=l.phase%2,f=d>1?2-d:d,x=l.x+f*l.u,z=l.z+f*l.v;t.at=[1,x,h(x,z)+t.size.y/2,z];t.rotation.y=Math.atan2(-l.u,-l.v)+(d>1?Math.PI:0)}
+export function step(t,dt){let l=t.locals;l.phase+=dt*(1.15+.29*Math.sin(l.x+l.phase*5))/Math.hypot(l.u,l.v);let d=l.phase%2,f=d>1?2-d:d,x=l.x+f*l.u,z=l.z+f*l.v;t.at=[1,x,h(x,z)+t.size.y/2,z];let facing=Math.atan2(-l.u,-l.v)+(d>1?Math.PI:0),delta=facing-t.rotation.y;t.rotation.y+=Math.atan2(Math.sin(delta),Math.cos(delta))*Math.min(1,dt*9)}
