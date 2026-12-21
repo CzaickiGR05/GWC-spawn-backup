@@ -7,7 +7,7 @@ export const schema={open:'button',switcher:'button',brake:'button',seat:'thing'
 export const starts={open:['KeyV','PadR3'],switcher:['KeyC','PadX'],brake:['Space','PadA']}
 const sin=Math.sin,cos=Math.cos,abs=Math.abs,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 let ghost,kind=0,owned=[],engine,speed=0,slide=0,steer=0,vy=0,reason='',bump=0
-const button=()=>spawn({style:'display:none',press:{}}),menu=button(),swap=button(),accept=button(),cancel=button(),line=button()
+const menu=spawn({style:'display:none',press:{}}),swap=spawn({style:'display:none',press:{}}),accept=spawn({style:'display:none',press:{}}),cancel=spawn({style:'display:none',press:{}}),line=spawn({style:'display:none',press:{}})
 function chip(b,text,x,y,col='#122736ed'){b.style=`position:absolute;left:${x};top:${y};transform:translateX(-50%);border:1px solid #ffffff66;background:${col};padding:11px;border-radius:18px;color:white;white-space:nowrap;font:bold 13px sans-serif;cursor:pointer;`;b.text=text}
 function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:none'}
 function clear(){if(ghost)destroy(ghost);ghost=null}
