@@ -166,3 +166,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 First Light extension • my timing: 3 live 100-second sweeps, ten contacts each, six required each, missed sweep repeats. Intercept beachgoers, tune harbor reports, track a great white. File at radio before 650s. Pauses and intro excluded.
 2026-12-21 • Per creator: all earlier levels of that media title must be cleared before a level opens. 02 The Boy and the Blood, Amity Beach, Brody only. My timing: 90s alarm relay, 120s evacuation, 90s surf search then recovery. Missed quotas or search deadline cost the rescue; retry or return. Attack shown via raft, victim kept covered.
 2026-12-21 • First Light alone loops the supplied Chrissie’s Death score under dialogue, lowering it on pause.
+2026-12-21 • The Boy and the Blood now loops the supplied Main Title / Beach Attacks track instead of the detective score, per creator.
