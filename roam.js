@@ -41,15 +41,21 @@ const brodyLines=[
  // [subtle natural North Jersey and New York metro accent, understated, nervous] Okay, that’s far enough. Ugh, I hate this... come on, back to the sand.
  "cdn/value.6d9774ea25c67925a289a0becaa9d0d5a89df4188bc3d10c8e7dbdc49821cd1d.mp3",
 ]
-let altMask=0, swimWarned=false, ashore=0
-function take(k){
- const bit=1<<k, line=brodyLines[2*k+((altMask&bit)?1:0)]
- altMask^=bit
- return line
+let swimWarned=false, ashore=0
+// Compare actual recordings: several reactions share the same first take.
+const recentVoices=new Map()
+let sequence=0,lastClip=''
+function choose(a,b){
+ if(!a||a===lastClip)return b
+ if(!b||b===lastClip)return a
+ return (recentVoices.get(a)||0)<=(recentVoices.get(b)||0)?a:b
 }
+function take(k){return choose(brodyLines[2*k],brodyLines[2*k+1])}
 let speech,curve,mouth,who,spokenAt=0
 function hush(){speech?.stop(.04);if(who?.['avatar/mood']){const f=who['avatar/mood'];f.on=0;f.n[0]=0;f.n[2]=0;f.more[0]=0}if(mouth)destroy(mouth);mouth=who=speech=null}
 function speak(p,line){
+ if(!line||line===lastClip)return
+ recentVoices.set(line,++sequence);lastClip=line;p.lastSpokenClip=line
  if(who)hush()
  who=actor(p)
  // A point in the performer's face, forward relative to their facing.
@@ -68,8 +74,8 @@ function talking(){
  const j=Math.floor(t),a=Number(curve[j]||0),b=Number(curve[j+1]||0),open=(a+(b-a)*(t-j))/9
  f.on=3;f.n[0]=open*.84;f.n[2]=.19*open;f.more[0]=open*.45
 }
-const variants=["cdn/value.5277ebb58705db47abeb07a6ca08b6c32c4ae9174c4eee74eb335d60bce0eb97.mp3", "cdn/value.26f8665b2ebec430cf69c32dd54bd514333190922de44a9d01e8f2baf50d5f48.mp3", "cdn/value.db4bde88dea06990ca071b2ce968dde9df9ab5a7ad310c2b8c96a767319ee895.mp3", "cdn/value.035616c5dab0a7ef17e359bd0eaadbc7d7ceb7ceb7e4736a8692f1154349fd12.mp3", "cdn/value.499564d5193a184a0ee82638bfcad990189c144c111ce993c554926fbe1e458c.mp3", "cdn/value.6c52e151d37ef90fb40352f3dfc5bcf06e431c1739d37ff731f12277a308c25c.mp3", "cdn/value.2f6bc57647bab1b885b6b3931ef296a0b77d22614e3452062ffc108bea4391d3.mp3", "cdn/value.730ef9774247ffd5468050a78d2e0124e963ffc8d2b63fe44665b3ca27a4092d.mp3", "cdn/value.d7e6b0567ab0559d25d498598ef9aa8661c21404f0795316c85b95401792e6a9.mp3", "cdn/value.c3b35bedfb63143291284eb0f3614d7ecbf821414d27cf993ac158a689f3936f.mp3", "cdn/value.290a895b5a0e0df94f9cfae13d638da6a20922f6475a1de477da8afe5246ad8a.mp3", "cdn/value.72b769508dcad343bf440f323aadbadc5a27e7e1d733aabbd3582e3585873a38.mp3", "cdn/value.4d17ad601b00d5b7ac5679ec46775bc85e2401aba5ba7ffb75d63aa8bf33fe34.mp3", "cdn/value.25de02b9124fc4a5332787c4aa7d4bc22a4e59907f4f2740ad2d27e846168d77.mp3", "cdn/value.cdc4b0bd0f29006656f67b4f89ab50fea92a18c90f2a5ce93339a5951a8dbad2.mp3", "cdn/value.6aecbf6d5ea98a1540b4d47dfefb8180e217608289568fad103b74c195a8f8dd.mp3", "cdn/value.48bb34b39cfdfdb991cbd9b6f8e4bdb007584664155b2b035711189885291e93.mp3", "cdn/value.6c907d629c4e00e7fd29af09cf9db4a663cc8731180924d2052b8760d68b86fe.mp3", "cdn/value.9df7a2cf3af4c5f63a8bc3bbefc0ee3f8c049b21a08b03f2272204ac5984647a.mp3", "cdn/value.2a7318d30d43ad4a5d5a6cdeeb5f1714dca2995df1868302102d13472a606c77.mp3"],played=[]
-function alternate(i,first){played[i]=!played[i];return played[i]?first:variants[i]}
+const variants=["cdn/value.5277ebb58705db47abeb07a6ca08b6c32c4ae9174c4eee74eb335d60bce0eb97.mp3", "cdn/value.26f8665b2ebec430cf69c32dd54bd514333190922de44a9d01e8f2baf50d5f48.mp3", "cdn/value.db4bde88dea06990ca071b2ce968dde9df9ab5a7ad310c2b8c96a767319ee895.mp3", "cdn/value.035616c5dab0a7ef17e359bd0eaadbc7d7ceb7ceb7e4736a8692f1154349fd12.mp3", "cdn/value.499564d5193a184a0ee82638bfcad990189c144c111ce993c554926fbe1e458c.mp3", "cdn/value.6c52e151d37ef90fb40352f3dfc5bcf06e431c1739d37ff731f12277a308c25c.mp3", "cdn/value.2f6bc57647bab1b885b6b3931ef296a0b77d22614e3452062ffc108bea4391d3.mp3", "cdn/value.730ef9774247ffd5468050a78d2e0124e963ffc8d2b63fe44665b3ca27a4092d.mp3", "cdn/value.d7e6b0567ab0559d25d498598ef9aa8661c21404f0795316c85b95401792e6a9.mp3", "cdn/value.c3b35bedfb63143291284eb0f3614d7ecbf821414d27cf993ac158a689f3936f.mp3", "cdn/value.290a895b5a0e0df94f9cfae13d638da6a20922f6475a1de477da8afe5246ad8a.mp3", "cdn/value.72b769508dcad343bf440f323aadbadc5a27e7e1d733aabbd3582e3585873a38.mp3", "cdn/value.4d17ad601b00d5b7ac5679ec46775bc85e2401aba5ba7ffb75d63aa8bf33fe34.mp3", "cdn/value.25de02b9124fc4a5332787c4aa7d4bc22a4e59907f4f2740ad2d27e846168d77.mp3", "cdn/value.cdc4b0bd0f29006656f67b4f89ab50fea92a18c90f2a5ce93339a5951a8dbad2.mp3", "cdn/value.6aecbf6d5ea98a1540b4d47dfefb8180e217608289568fad103b74c195a8f8dd.mp3", "cdn/value.48bb34b39cfdfdb991cbd9b6f8e4bdb007584664155b2b035711189885291e93.mp3", "cdn/value.6c907d629c4e00e7fd29af09cf9db4a663cc8731180924d2052b8760d68b86fe.mp3", "cdn/value.9df7a2cf3af4c5f63a8bc3bbefc0ee3f8c049b21a08b03f2272204ac5984647a.mp3", "cdn/value.2a7318d30d43ad4a5d5a6cdeeb5f1714dca2995df1868302102d13472a606c77.mp3"]
+function alternate(i,first){return choose(first,variants[i])}
 function reaction(p,k){act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(k))}
 export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(m===3&&v.hp<=0){
