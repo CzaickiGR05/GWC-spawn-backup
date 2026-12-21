@@ -33,13 +33,13 @@ let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(
 let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:actor(p),on:'rightHand',grip:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
 if(!q&&(n===5||n===12))gun.worn.rotation=[load?-.42:.39*Math.max(0,delay/.23),0,load?-.88:0]
 if(input.fire||input.fight)p.faceAimUntil=time.now+.42
-const hold=melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
+const hold=p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
 if(hold!==gripping){grasp(actor(p),'right',hold?gun:null,{fade:.12});gripping=hold}
 // Release the loop on devices that were playing it before the change.
 let best=100,target=null,box=null
-function aim(t,r){let b=t.at,X=b.x-cam.at.x,Y=b.y-cam.at.y,Z=b.z-cam.at.z,d=Math.hypot(X,Y,Z),dot=(X*x+Z*z)*Math.cos(k)+Y*Math.sin(k),miss=Math.sqrt(Math.max(0,d*d-dot*dot));if(dot>0&&d<55&&miss<(r?1.35+d*.1:6+d*.19)&&miss/d+(r?0:-.12)<best){best=miss/d+(r?0:-.12);target=t;box=r}}
+function aim(t,r){let b=t.at,X=b.x-cam.at.x,Y=b.y-cam.at.y,Z=b.z-cam.at.z,d=Math.hypot(X,Y,Z),dot=(X*x+Z*z)*Math.cos(k)+Y*Math.sin(k),miss=Math.sqrt(Math.max(0,d*d-dot*dot));if(dot>0&&d<55&&miss<(p.shoulder&&!input.fight&&!input.ultimate?(r?.72:2.7):r?1.35+d*.1:6+d*.19)&&miss/d+(r?0:-.12)<best){best=miss/d+(r?0:-.12);target=t;box=r}}
 for(let r of targets)if(r.t)aim(r.t,r);if(fish)aim(fish,null)
-let dest=target?target.at:{x:a.x+x*20,y:a.y+20*Math.sin(k),z:a.z+z*20}
+let dest=target?target.at:{x:cam.at.x+x*40*Math.cos(k),y:cam.at.y+40*Math.sin(k),z:cam.at.z+z*40*Math.cos(k)}
 if(input.trick&&!v.cool){v.cool=10;lock=q?6:2.3;audio('cdn/sfx-rocket-flare-hiss.mp3');if(!q){let flare=make(9,a.x,a.y+2,a.z);flare.color=[.88,.19,33];flare['light/lamp']={intensity:65,range:22};flare.size=[.18,.18,.18];fx(flare,4,(u,d)=>u.at.y+=d*3);for(let [x,z,text] of [[10,18,'POLICE'],[-6,-15,'SHACK'],[2,-33,'BELL']])label({x,y:3,z},text)}if(fish)label(fish.at,q?'TETHERED':'STUNNED')}
 let power=false
 if(input.ultimate&&v.charge>=100){act(actor(p),q?'cheer':'throw');v.charge=0;ult=1.6;let tank=make(q?3:4,hand.x,hand.y,hand.z);fx(tank,1.55,(u,d)=>{for(let key of ['x','y','z'])u.at[key]+=(dest[key]-u.at[key])*Math.min(1,d*4);u.rotation.x+=d*5});if(q){let shade=spawn({style:'position:absolute;inset:0;background:#03144088'});all.push(shade);fx(shade,2);for(let i=0;i<6;i++){let a=i*1.047;let c=make(3,dest.x+Math.cos(a)*3,dest.y+6+i,dest.z+Math.sin(a)*3);fx(c,1.55,(u,d)=>{u.at.y=Math.max(dest.y,u.at.y-d*9);u.rotation.x+=d*5;if(u.lifeFX<.25&&!u.burstFX){u.burstFX=true;spray(u.at,9,12)}})}}}

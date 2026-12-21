@@ -20,3 +20,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Active device button labels instead of mixed keyboard/controller hints. Logo-only franchise bubbles, no world title.
 
 2026-12-21 — Character cards use live cast rigs. No second preview, same-franchise captions or Free Roam badge. Card info opens full profiles.
+2026-12-21 — Right mouse / left trigger held or touch AIM toggle for right-shoulder focus; tighter targeting from the crosshair. Normal fire and ultimate bindings unchanged.

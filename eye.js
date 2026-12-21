@@ -16,7 +16,7 @@ export function step(eye,dt) {
   const own=e.own, go=own.motion.move
   if(own.rotation!==undefined && own.at?.parent===null && own.voyage.mode===3){
     const moving=Math.hypot(go.x,go.z)>.45
-    if(own.voyage.fire.held||own.voyage.fight.pressed)own.faceAimUntil=time.now+.42
+    if(own.shoulder||own.voyage.fire.held||own.voyage.fight.pressed)own.faceAimUntil=time.now+.42
     const aim=time.now<(own.faceAimUntil||0)
     const goal=aim?look.turn:moving?Math.atan2(-go.x,-go.z):own.rotation.y
     const delta=goal-own.rotation.y
