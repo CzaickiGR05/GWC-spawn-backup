@@ -36,6 +36,7 @@ b.roll=(b.roll||0)+(bank*fly-(b.roll||0))*k
 // The pitch axis points local +Y down the velocity vector. Roll about +Y, never across it.
 let ford=seat?.motorArt===16,nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
 if(seat){k=1;e=0;brake=0;blast=false;b.roll=0}
+if(dt>0)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)
 axis.at=seat?[seat,boat?0:ford?-.347:nyCar?-.315:buggy?-.42:-.39,boat?4.26:ford?.844:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
 b.at=[axis,0,0,0];b.rotation=[tilt,b.roll+twist+.34*land,.034*weight-.11*land];ease(b.head,land*(.69+.42*min(1,max(0,(1.06-remain)*4)))+fly*1.06+(e===1?.16:0)-tilt*.82,-.32*land-.14*b.roll-twist*.94,e===3?.3:-.027*weight,k)
 for(let {s,arm,hand,leg,foot,wing} of b.links){let shot=!seat&&j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0)+fly*(1.57-pitch):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*sin(phase-.21)*gait*.57-.16*flex-fly*.12+land*(s>0?.78:-1.06)+s*b.roll*.15+.26*brake
@@ -63,7 +64,40 @@ m.x+=(l*cos(r)-f*sin(r)-m.x)*g;m.z+=(-l*sin(r)-f*cos(r)-m.z)*g
 if(v.hover){let y=(h.held||p.touchWing?16:v.downJet.held?-16:0)+v.jet*top*sin(k);m.vy+=((j.beam>t?0:y)-m.vy)*g+9.81*d;if(!air&&y<=0)v.hover=false}else if(air)m.vy-=10*d
 if(j.slam)m.vy=-55
 if(v.hover||j.shot>t||j.beam>t)p.rotation.y=r
-if(!air&&hypot(m.x,m.z)>1&&!(j.step>t)){sound('cdn/sfx-heavy-robotic-metal-step-clunk.mp3',p,{gain:.38});j.step=t+.31}}
+}
+const actuator={
+ knee:'cdn/value.d9d2cb1435f8797dd1a77db1e0a64e93cb2b24c757341aafa7698f4ca3abc3b4.mp3',
+ wrist:'cdn/value.6fdb289dfbc8cf5af860b3608473a897e40404742ccb6b5dffa951d80aa64b17.mp3',
+ brace:'cdn/value.ca33fa5b5a7d30bb131e20d1e6576162ea9aabd1ef1be9e8813b7f86ad49a27e.mp3',
+ vent:'cdn/value.8f2aac528e233dda6dc4a982e94ba38a0297812776f4287c2656f7b14414fe30.mp3',
+ extend:'cdn/value.c53fddc788a9cc92fc3f4824fb6466cbe679d835897bf9eaf23ca66123a50bb6.mp3'
+}
+// One stroke per moving joint cycle, never a bed under idle or the fitting studio.
+function hydraulics(p,b,j,t,phase,h,remain,fly,brake,e,blast){
+ let v=p.voyage,old=b.valves
+ if(v.hp<=0||v.mode!==3||v.seat||p.crossing||p.relay||p.showroom||p.fittingRoom){b.valves=null;return}
+ let lift=cos(phase+1.15)>0,heel=sin(phase-1.38)>0,shot=j.shot>t?j.shot:0
+ b.valves={lift,heel,remain,fly,brake,e,blast,shot,hover:v.hover,dash:j.dash}
+ if(!old)return
+ function stroke(name,gain,rate=1){sound(actuator[name],p,{gain,rate})}
+ if(remain>0){
+  if(old.remain<=0)stroke('vent',.49,.87)
+  else if(old.remain>.48&&remain<=.48)stroke('extend',.39,.91)
+  return
+ }
+ if(h>.7){
+  let pace=min(1,h/5.4)
+  if(lift!==old.lift)stroke('knee',.105+.07*pace,.84+.24*pace+(lift?.045:-.045))
+  if(heel!==old.heel)sound('cdn/sfx-heavy-robotic-metal-step-clunk.mp3',p,{gain:.29,rate:heel?1.04:.97})
+ }
+ if(blast!==old.blast)stroke(blast?'brace':'vent',.34,blast?.84:1.2)
+ else if(shot&&shot!==old.shot)stroke('wrist',j.chain===2?.29:.21,j.side===1?1.09:.93)
+ else if(e!==old.e)stroke(e?'extend':'brace',.17,1.16)
+ if(brake>0&&!old.brake)stroke('vent',.37,1.16)
+ else if(fly>.26&&old.fly<=.26)stroke('brace',.33,1.14)
+ else if(v.hover&&!old.hover)stroke('extend',.31,1.08)
+ else if(j.dash>t&&j.dash!==old.dash)stroke('brace',.24,1.27)
+}
 export function grounded(p,f){let m=p.motion.move,j=state(p);if(!m.airborne&&!m.swims&&(f>10||j.slam)){p.voyage.hover=false;j.land=time.now+1.24;j.wave=j.slam;j.slam=false;sound('cdn/sfx-heavy-metal-ground-slam.mp3',p);spawn({passable:true,at:[p.at.space,p.at.x,p.at.y-.73,p.at.z],'fx/emit':{dust:9,out:7,lasts:.5},ends:time.now+.25})}}
 export function quip(p,k,tell){let j=state(p);j.emote=k+1;j.until=time.now+2.6;j.voice?.stop(.08);j.voice=sound(['cdn/value.a9f578d1cb0d84280a067419eef22c75ce33412f293a06c955a79fc287461c65.mp3','cdn/value.9e12c86e198913b4d134d9937a0795bc52cb1b8fa2b9e50f56f44a5de2ed3c15.mp3','cdn/value.67c04cb7fd067fdf383fcdc96d2456d21cc4454abff82daaac20fbba1b54b362.mp3','cdn/value.1833398bd5d6ec6bdb820f237528c0919b8a180b47b113d2a27775b6c7997e1a.mp3'][k],p,{group:'voice'});tell(["Yeah, yeah, hold the applause. Stark's here.",'And that, ladies and gentlemen, is how you make an entrance.','J.A.R.V.I.S., remind me why I left the lab for this.','Cute. Really. Did you build that in a cave, too?'][k],4)}
 function line(a,b,w,d=.09){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;spawn({passable:true,at:[a.x>950?4:1,a.x+x/2,a.y+y/2,a.z+z/2],rotation:[-Math.atan2(y,hypot(x,z)),Math.atan2(x,z),0],size:[w,w,hypot(x,y,z)],repulse:true,ends:time.now+d})}
