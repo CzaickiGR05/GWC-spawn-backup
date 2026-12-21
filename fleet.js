@@ -1,5 +1,5 @@
 import {unlocked,cast} from './catalog'
-export const fleet=[{id:0,dial:'pursuit',name:'Police Blazer',hero:0,sea:false,w:1.06,l:2.47},{id:1,dial:'pilot',name:'Orca',hero:1,sea:true,w:1.91,l:5.6}]
+export const fleet=[{id:0,dial:'pursuit',name:"Brody's Blazer",hero:0,sea:false,w:1.06,l:2.47},{id:1,dial:'pilot',name:'Orca',hero:1,sea:true,w:1.91,l:5.6}]
 export const byId=new Map(fleet.map(v=>[v.id,v]))
 let list=[],index=0
 export function browse(p,sea){list=fleet.filter(v=>unlocked(p,v.hero)).sort((a,b)=>Number(b.sea===sea)-Number(a.sea===sea)||a.name.localeCompare(b.name));index=0;return list[0]?.id??0}
