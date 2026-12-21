@@ -5,9 +5,9 @@ import {sculpt} from './motorArt'
 import {sound} from 'lib/sound'
 export {attributes,surfaces,textures,shader} from './motorArt'
 export const schema='u8',local=true,bounds=4
-export function mesh(m,l,t){sculpt(m,t.coach<6?0:1,true,t.coach)}
+export function mesh(m,l,t){sculpt(m,t.coach<6?0:1,true,t.coach,t.traffic)}
 const {sin,cos,min,max,abs}=Math
-function parts(t){if(!t.panels)t.panels=(t.motorArt===0?[0,1,2,3,4,5]:[6,7,8,9,10]).map(i=>{let a=mounts[i],p=spawn({coach:i,at:[t,a[0]+a[3],a[1]+a[4],a[2]+a[5]],rotation:[0,0,0],passable:false});p.joint={i,q:0,w:0,load:0};return p});return t.panels}
+function parts(t){if(!t.panels)t.panels=(t.motorArt===0?[0,1,2,3,4,5]:[6,7,8,9,10]).map(i=>{let a=mounts[i],p=spawn({coach:i,...(t.traffic?{traffic:t.traffic}:{}),at:[t,a[0]+a[3],a[1]+a[4],a[2]+a[5]],rotation:[0,0,0],passable:false});p.joint={i,q:0,w:0,load:0};return p});return t.panels}
 export function stress(t,n,z,x,only){for(let p of parts(t)){let j=p.joint;if(!j||j.free)continue;let i=j.i,a=mounts[i];let force=only?(only===p?n:0):n*(i===6?(z>0?1:.16):i>=7?(z<0?1:.28):i<2?(x*a[0]>0?.82:.35):Math.sign(a[2])===Math.sign(z)?1:.11);j.load+=force;j.w+=force*3/a[6]}}
 function release(t,p,j,a,blast){let b=t.at,r=t.rotation,h=r.y,c=cos(h),s=sin(h),x=p.at.x,z=p.at.z,y=p.at.y,i=j.i
  let f=(blast?10:3.4)*Math.sqrt(19/a[6]),u=f*(x*.75+sin(i*13)*.4),v=f*(z*.39+cos(i*4)*.28)-(t.roadV||0)

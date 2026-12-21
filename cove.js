@@ -5,7 +5,7 @@ function fear(o,j,t,dt,called,a){
  let x=t-.08*(j*7%11),w=Math.min(1,Math.max(0,x*3)),u=x*(1+.038*(j%7))+j*4.23,beat=Math.sin(u*5),rock=Math.sin(u*2.3),scan=Math.sin(u*1.8),flinch=Math.pow(Math.max(0,Math.cos(u*1.35)),8),k=(j*3+Math.floor(j/6))%5
  let q=o.at,dest=called?Math.atan2(q.x-a.x,q.z-a.z):Math.atan2(q.x-326,q.z-285),turn=dest-o.rotation.y
  if(!o.run)o.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*6)*w
- if(o.run||x<0||x<(o.againAt||0))return
+ if(!o.run&&x>0){o.baseZ??=q.z;q.z=o.baseZ-.5*(1-Math.cos(Math.min(3.14,x*3)))-.23*Math.sin(u*2);q.y=H(q.x,q.z)+.86;o.rotation.x=.14*rock+.18*flinch;o.rotation.z=.09*beat}else if(o.run){o.rotation.x=o.rotation.z=0}if(o.run||x<0||x<(o.againAt||0))return
  act(o,cries[k],{here:true});o.againAt=x+2.3+(j%6)*.18
 
 }

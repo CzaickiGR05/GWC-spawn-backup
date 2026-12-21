@@ -32,18 +32,18 @@ function install(t){direction=phase=straight=litSide=0;if(t.motorArt){for(let s 
  }mount(t,.61,.39,2.64,[.01,.01,.01],white,1)}let tail=kit.at(-1);tail.size=[.115,.115,.17];tail.runningLight.power=0;tail['fx/emit']={smoke:.15,push:[0,.36,2.1],out:.24}}
 function set(b,p,i){b.runningLight.power=p;b.light.lamp.intensity=i}
 export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.seat?.at&&!v.seat.ruined?v.seat:null
- if(active!==t||t&&!t.motorArt&&kit.length!==13){for(let b of kit)destroy(b);kit=[];active=t;flash=siren=false;lamps=true;started=time.now;if(t)install(t)}
+ if(active&&active!==t)active.policeCall=false;if(active!==t||t&&!t.motorArt&&kit.length!==13){for(let b of kit)destroy(b);kit=[];active=t;flash=siren=false;lamps=true;started=time.now;if(t)install(t)}
  let car=t&&!t.motorArt
- for(let i=0;i<3;i++)switches[i].style=pointer.touch&&t&&(car||!i)?`position:absolute;right:calc(env(safe-area-inset-right) + ${14+i*70}px);top:20%;width:66px;text-align:center;padding:12px 0;background:${[lamps,flash,siren][i]?'#ac391d':'#0e2736dd'};color:#ffebbf;border:1px solid #e8be7a;font:bold 11px Arial`:'display:none'
+ for(let i=0;i<3;i++)switches[i].style=pointer.touch&&t&&(car&&!t.traffic||!i)?`position:absolute;right:calc(env(safe-area-inset-right) + ${14+i*70}px);top:20%;width:66px;text-align:center;padding:12px 0;background:${[lamps,flash,siren][i]?'#ac391d':'#0e2736dd'};color:#ffebbf;border:1px solid #e8be7a;font:bold 11px Arial`:'display:none'
  let l=v.lamps.pressed||switches[0].press.pressed,j=v.siren.pressed||switches[2].press.pressed,k=v.beacons.pressed||switches[1].press.pressed
  if(t&&l)lamps=!lamps
- if(car&&j){siren=!siren;flash=siren}
+ if(t?.traffic){j=false;k=false}if(car&&j){siren=!siren;flash=siren}
  if(car&&k){flash=!flash;if(!flash)siren=false}
  if(t&&(l||car&&(j||k)))sound('cdn/sfx-vintage-dashboard-toggle-switch-click.mp3',t,{gain:.45})
- if(siren&&!wail)wail=sound('cdn/value.d6836da20c6c441d9457aa86afc872c3c2e6217fc7d11d1ef55cca0f7e318671.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
+ if(t)t.policeCall=siren;if(siren&&!wail)wail=sound('cdn/value.d6836da20c6c441d9457aa86afc872c3c2e6217fc7d11d1ef55cca0f7e318671.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
  if(!t)return
  let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
- if(car)for(let i of [0,4]){set(kit[i],lamps?7:.5,lamps?125:0);set(kit[i+1],brake?12:lamps?1.65:.45,brake?3:lamps?.2:0);set(kit[i+2],reverse?6:.5,reverse?12:0);let dome=kit[i+3],angle=(time.now*9+i*.39)%(2*Math.PI);dome.rotation.y=angle;let d=mainCamera.at,a=t.at,view=Math.atan2(a.x-d.x,a.z-d.z)-t.rotation.y;let beam=Math.max(0,Math.cos(angle-view))**8;set(dome,flash?2+beam*32:.42,flash?62:0)}
+ if(car)for(let i of [0,4]){set(kit[i],lamps?7:.5,lamps?125:0);set(kit[i+1],brake?12:lamps?1.65:.45,brake?3:lamps?.2:0);set(kit[i+2],reverse?6:.5,reverse?12:0);let dome=kit[i+3],angle=(time.now*9+i*.39)%(2*Math.PI);dome.rotation.y=angle;if(t.traffic)dome.at.y=-3;let d=mainCamera.at,a=t.at,view=Math.atan2(a.x-d.x,a.z-d.z)-t.rotation.y;let beam=Math.max(0,Math.cos(angle-view))**8;set(dome,flash?2+beam*32:.42,flash?62:0)}
  else {for(let i=0;i<4;i++)set(kit[i],5,1.25);set(kit[4],lamps?9:.6,lamps?430:0)}
  if(car)indicators(p,t,dt)
  let exhaust=kit.at(-1),f=exhaust.fx.emit,hot=Math.exp(-4*(time.now-started)),load=brake?0:Math.abs(gas);f.smoke=(car?.19:.43)*(1+.24*Math.sin(time.now*27)+load*1.9+hot*6);f.mist=car?.08:.55+load*.5;f.push.z=1.6+load*2+hot;f.out=.3+load*.37
