@@ -222,3 +222,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 — Helipad entry now continuous: replaced use prompt and transfer with open gallery bays and a graded metal threshold so you can see and walk straight inside. Street elevator retained.
 2026-12-21 — Tony Stark joins Marvel / Avengers with Mark 7, pad arrival, hover and jet, repulsors, dodge, locks and Unibeam. Roadster, partner and 25 levels metadata only. Forward hover Shift jets; stationary or lateral Shift locks, controller Circle locks independently.
 2026-12-21 — Creator promotes Iron Man's previously pending 1932 Ford Flathead Roadster to playable VU 16, 20000 dormant. Existing garage, bindings and drive solver; Deuce-specific rear slip, gearing, springs, seat and lighting. No new missions or costumes.
+2026-12-21 — Creator replaces the Roadster’s snapshot badge with a procedural side profile to match the other three VU icons.
