@@ -128,7 +128,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===20){spin=2*r;roll=.65*sin(r);bend=-.34}
  if(k===22){tilt=T*min(1,t*2);lift=.64*sin(PI*min(1,t*2))}
  if(!k){lift=.007*sin(3*time.now)-run*.06*q*q;if(sw){tilt=-run*1.24;look=.72*run;lift=.26*run}if(air&&!sw)tilt=-.21}
- if(seat?.motorArt===8){twist=spin=roll=0;look=.01}if(seat){tilt=0;lift=0;bend=.08}
+ if(seat?.motorArt===8||seat?.motorArt===16){twist=spin=roll=0;look=.01}if(seat){tilt=0;lift=0;bend=.08}
  // Follow live joint targets at display cadence. Filter angles before building the
  // bone chain so a change in footing never stretches a limb or splits a wrist.
  const old=b.prev,current=b.prev=[],tight=k>=11&&k<=20,rate=tight?42:k===3||k===10||k===22?36:k===5||k===8?31:k?22:19
@@ -154,7 +154,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===22){U=s===1?2.82:.33;F=.42;fist=1.47;L=1.76*lift;K=-2*lift}
  if(k===23){U=-.55;F=1.27;W=.7;J=-1.16*s}
  if(k===24){U=.75+.17*sin(25*t);F=.98;W=.31;fist=1.41}
- if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
+ if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8||seat.motorArt===16){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
  ;[U,F,W,Y,L,K,H,R,J,fist]=ease([U,F,W,Y,L,K,H,R,J,fist])
  let leg=B[l]=bone(P,s*.088,.938,0,L,0,s*H),shin=B[l+1]=bone(leg,s*.088,.507,0,K);B[l+2]=bone(shin,s*.088,.097,0,-L-K-.14*run,-s*.14)
  let arm=B[a]=bone(C,x,1.398,0,U,Y,s*W),fore=B[a+1]=bone(arm,x,1.115,0,F,0,J),hand=B[a+2]=bone(fore,x,.848,0,R,shot?-s*1.42:0)
@@ -164,7 +164,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(b.spiderBody.cut===56){let wind=min(1,speed*.062+(air?.39:0));let f=b.stream=(b.stream||0)+(wind-(b.stream||0))*(1-Math.exp(-dt*7));for(let j=0;j<4;j++){let u=j/3;B[25+j]=bone(C,0,1.46,.139,-u*(.09+.94*f+.078*sin(m-j)),.095*u*cos(m-j),u*.14*sin(m-j))}}
  if(b.spiderBody.cut===22){let goal=min(1,speed*.075+(air?.34:0)),f=b.flutter=(b.flutter||0)+(goal-(b.flutter||0))*(1-Math.exp(-dt*6));for(let j=0;j<4;j++)B[25+j]=bone(C,0,1.45,.127,-j*(.091+.25*f+.042*sin(m-j)),0,.04*sin(m-j)*j)}
  if([32,36,37].includes(b.spiderBody.cut)){let u=b.spiderBody.cut===32,r=b.spiderBody.cut===36,f=b.flutter=(b.flutter||0)+(min(1,speed*.08+(air?.47:0))-(b.flutter||0))*(1-Math.exp(-dt*7));for(let j=0;j<4;j++)B[25+j]=bone(u?C:P,0,u?1.44:.99,.129,-j*(.026+(r?.17:.34)*f+.024*sin(m-j)),0,.032*sin(m-j)*j);if(!u&&!r)B[28]=bone(B[2],0,1.73,0,-.29*f+.051*sin(m),.096*cos(m),.046*sin(m))}
- if(seat?.motorArt===8)for(let i=25;i<B.length;i++)if(B[i]&&!(i===28&&b.spiderBody.cut===37))B[i]=bone(C,0,1.44,.13,-.12).map((r,j)=>r.map((v,d)=>d===1?v*.55:d===3?v+.648*r[1]:v));let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
+ if(seat?.motorArt===8||seat?.motorArt===16)for(let i=25;i<B.length;i++)if(B[i]&&!(i===28&&b.spiderBody.cut===37))B[i]=bone(C,0,1.44,.13,-.12).map((r,j)=>r.map((v,d)=>d===1?v*.55:d===3?v+.648*r[1]:v));let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
 }
 export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{poses1967:{value:8,min:4,max:24},ink:Math.max(0,finishes.indexOf(skin?.visualOverride?.shaderProfile)),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
 export function step(){
@@ -185,7 +185,7 @@ on('frame',(now,elapsed)=>{
   const diff=goal-b.rotation.y,turn=Math.atan2(sin(diff),cos(diff)),rate=v.spPose>=11&&v.spPose<=20?46:25
   b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
   b.riding=!!seat
-  b.at=seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
+  b.at=seat?.motorArt===16?[seat,-.347,-.071,.123]:seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
   const retro=b.spiderBody.cut===29,hold=1/(b.spiderBody.poses1967.value||8),elapsedPose=(b.exposure||0)+dt
   const state=v.spPose+100*(+!!p.motion.move.airborne)+200*(+!!seat)
   if(!retro||state!==b.celState||elapsedPose>=hold){

@@ -179,7 +179,7 @@ export function starkRadio(p,fin){
  if(j.voice?.playing||j.until>t){cut();next=t+3;return}
  if(t<next||track?.playing||p.fallState)return
  let id=s.beam&&!b.beam?'beam':s.hp<43&&b.hp>=43?'hurt':s.fin&&!b.fin&&r===1?'fin':s.slam&&!b.slam?'slam':s.lock&&!b.lock?'lock':s.heat&&!b.heat?'heat':s.land&&!b.land?'land':s.jet&&!b.jet?'jet':s.ready&&!b.ready?'ready':!s.wet&&b.wet?'wet':s.tower&&!b.tower?'tower':s.g>b.g?'gold':null
- if(ride){if(ride!==b.ride)p.rideComment=t+(ride.traffic?2.4:1);if(!(t>=p.rideComment))return;p.rideComment=Infinity;id=ride.motorArt===1?'boat':ride.motorArt===8?'buggy':ride.traffic?'car':'blazer'}
+ if(ride){if(ride!==b.ride)p.rideComment=t+(ride.traffic?2.4:1);if(!(t>=p.rideComment))return;p.rideComment=Infinity;id=ride.motorArt===1?'boat':ride.motorArt===8?'buggy':ride.traffic||ride.motorArt===16?'car':'blazer'}
  if(!id&&t>visit&&!v.fire.held&&!s.beam&&!v.boss){id=['','amity','valley','ny'][r];visit=t+140}
  if(!id||!bank[id]||seen[id]>t)return
  let n=counts[id]||0;counts[id]=n+1;let [line,file]=bank[id][n%bank[id].length];next=t+7;seen[id]=t+(id==='gold'?75:36)

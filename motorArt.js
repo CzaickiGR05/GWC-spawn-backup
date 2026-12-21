@@ -1,3 +1,4 @@
+import {ford} from './vehicles/ford_flathead_roadster_1932'
 import {buggy} from './vehicles/spider_mobile'
 import {cabin} from './wheelhouse'
 import {mounts} from './fittings'
@@ -21,7 +22,7 @@ if(civil>=10){
  return
 }
 if(civil)Y=[[0],[.47,.092,198],[.48,.155,28],[.56,.08,146]][civil]
-function coat(q){if(k>=8){g.color(...q);g.roughness(q[0]<.3?.8:.285);g.metalness(q[0]===.8?.9:.18);return}if(civil&&q===Y){g.color(...Y);g.metalness(.38);g.roughness(.26);return}let f=q===D?'vuRubber':q===Y?'vuGold':q===W?'vuCream':q===M?k===1?'vuOak':'vuLeather':'';if(f){g.surface(f,q===M?1.6:1);return}g.color(...q);g.metalness(q===A?.86:.09);g.roughness(q===A?.18:q===Y||q===W?.31:.58)}
+function coat(q){if(k>=16){g.color(...q);g.roughness(q[0]===.8?.142:q[0]===.207?.34:q[0]<.2||q[0]===.446?.78:.29);g.metalness(q[0]===.8?.91:q[0]===.207?.42:.12);return}if(k>=8){g.color(...q);g.roughness(q[0]<.3?.8:.285);g.metalness(q[0]===.8?.9:.18);return}if(civil&&q===Y){g.color(...Y);g.metalness(.38);g.roughness(.26);return}let f=q===D?'vuRubber':q===Y?'vuGold':q===W?'vuCream':q===M?k===1?'vuOak':'vuLeather':'';if(f){g.surface(f,q===M?1.6:1);return}g.color(...q);g.metalness(q===A?.86:.09);g.roughness(q===A?.18:q===Y||q===W?.31:.58)}
 function join(q,rows){coat(q);for(let j=1;j<rows.length;j++){let a=rows[j-1],b=rows[j];for(let i=0;i<a.length;i++){let n=(i+1)%a.length;g.quad(a[i],a[n],b[n],b[i])}}for(let a of [rows[0],rows.at(-1)])for(let i=2;i<a.length;i++)g.tri(a[0],a[i-1],a[i])}
 function at(x,y,z,fn,a=0,b=0,d=0){g.save();g.translate(x,y,z);g.rotate(a,b,d);fn();g.restore()}
 function box(q,x,y,z,w,h,d){let e=Math.min(.047,w*.12,h*.18,d*.14);join(q,[[-h/2,e*.5],[-h/2+e,0],[h/2-e,0],[h/2,e*.5]].map(([j,f])=>{let u=w/2-f,v=d/2-f;return [[-u+e,-v],[u-e,-v],[u,-v+e],[u,v-e],[u-e,v],[-u+e,v],[-u,v-e],[-u,-v+e]].map(([a,b])=>[x+a,y+j,z+b])}))}
@@ -34,6 +35,7 @@ function panel(i){let a=mounts[i],s=i===0?-1:1
  else if(i===2){box(Y,0,1.337,-1.545,1.696,.082,1.516);for(let side of [-1,1]){rod(A,side*.15,1.39,-2.22,side*.15,1.39,-.89,.009);box(D,side*.56,1.29,-1.58,.046,.048,1.25)}}
  else if(i===3){box(Y,0,1,2.27,1.97,.71,.13);box(W,0,1,2.34,1.88,.42,.02);box(D,0,.94,2.36,.47,.223,.024);box(W,0,.94,2.379,.434,.188,.013);}else if(i<6){box(A,0,.59,a[2]+a[5],2.06,.15,.18)}
  else if(i===6){box(M,0,2.56,2.38,1.08,1.77,.083);box(D,0,3.12,2.427,.9,.48,.02);box(B,0,3.12,2.44,.82,.41,.018);box(A,.39,2.52,2.46,.17,.038,.056)}else{let x=a[0];rod(Y,x,2,-3.17,x,3,-3.17,.32);for(let y of [2.06,2.73,2.94])rod(M,x,y,-3.17,x,y+.055,-3.17,.331)} }
+if(k>=16)return ford(g,k,body,box,rod,join,at)
 if(k>=8)return buggy(g,k,body,box,rod,join,at)
 if(part>=0){let [x,y,z,u,h,w]=mounts[part];g.translate(-x-u,-y-h,-z-w);panel(part);return}
 if(!body&&k<=1)for(let i=k?6:0;i<(k?11:6);i++)panel(i)
