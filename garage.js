@@ -62,7 +62,7 @@ let b=ghost.at,r=ghost.rotation;purge(kind,null);let ride=spawn({motorArt:kind,a
 if(p.showroom){let id=catalog(p,n);if(id!==null){kind=id;ghost=spawn({hologram:kind,at:[1,0,0,0],passable:true,rotation:[0,0,0],color:[.74,.24,145]})}return true}
 if(open||ghost&&(n.back||swap.press.pressed||g.switcher.pressed)){clear();show(p,column(p.at.x,p.at.z,1)<-1.4);return true}
 if(ghost){if(n.pause||cancel.press.pressed){clear();return true}ghost.hologram=kind;let a=mainCamera.eye.look.turn,d=(byId.get(kind).sea?11:5.7)-clamp(mainCamera.eye.look.tilt*3,-4,1.3),x=p.at.x-sin(a)*d,z=p.at.z-cos(a)*d,[y,r,b]=check(x,z,a,kind,null,true);if(!allowed(p,kind))reason='Unlock '+(kind?'Quint':'Brody');ghost.at=[1,x,Math.max(-1.31,y,kind&&reason?column(x,z,1):y),z];ghost.rotation=[r,a,b];ghost.color=reason?[.68,.235,26]:[.8,.24,147];chip(line,reason||'Clear to deploy','50%','66%',reason?'#a32732':'#137347');chip(swap,(pointer.touch?'':g.switcher.label+' ')+byId.get(kind).name,'26%','76%');chip(accept,v.ok.label+' Deploy','59%','76%');chip(cancel,'×','80%','76%');if(ok&&!reason){sending=true;begin(ghost,byId.get(kind).sea);hide()}return true}
-if(pointer.touch)chip(menu,(pointer.touch?'':g.open.label+'  ')+'VU','50%','4%');for(let o of near(p,9,'motorArt'))if(!o.coast&&!o.ruined&&allowed(p,o.motorArt)&&(!o.passable||o.harbor)){let wet=o.motorArt===1&&(p.motion.move.swims||p.at.y<o.at.y+.85),a=o.rotation.y,dx=p.at.x-o.at.x,dz=p.at.z-o.at.z,ux=dx*cos(a)-dz*sin(a),uz=dx*sin(a)+dz*cos(a)
+if(pointer.touch)chip(menu,(pointer.touch?'':g.open.label+'  ')+'VU',canvas.width<520?'63%':'50%','4%');for(let o of near(p,9,'motorArt'))if(!o.coast&&!o.ruined&&allowed(p,o.motorArt)&&(!o.passable||o.harbor)){let wet=o.motorArt===1&&(p.motion.move.swims||p.at.y<o.at.y+.85),a=o.rotation.y,dx=p.at.x-o.at.x,dz=p.at.z-o.at.z,ux=dx*cos(a)-dz*sin(a),uz=dx*sin(a)+dz*cos(a)
  if(wet&&Math.hypot(ux-2.36,uz-4.1)>3.52){chip(line,'Ladder • rear right side','50%','73%');continue}
  chip(cancel,v.use.label+(wet?' Climb ladder':' Board '+byId.get(o.motorArt).name),'50%','69%');if(use){let ride=o;if(o.harbor){purge(o.motorArt,o);ride=spawn({motorArt:o.motorArt,at:[1,o.at.x,o.at.y,o.at.z],rotation:[0,o.rotation.y,0],passable:true});owned[o.motorArt]=ride;destroy(o)}else {purge(o.motorArt,o);o.passable=true}if(ride.motorArt===1){ride.visit=true;p.deck={boat:ride,x:.16,z:4.53,steps:0};if(wet)p.deck.rungs=0;mainCamera.eye.look.turn=ride.rotation.y+(wet?1.57:0);mainCamera.eye.look.tilt=-.09;return explore(p,dt,false,false)}sit(p,ride);return true}break}return false}
 import {hurt} from './trauma'
@@ -93,8 +93,8 @@ function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,s
  }
  let lift=.08+.87*force
  p.at.y=sea?t.at.y+3.35:p.at.y+.03+.33*force
- hurt(p,sea?3+14*force:Math.min(100,2+force*15+.22*(v-threshold)**2),'BAILOUT',x,z,lift)
- if(p.fallState){p.fallState.vx=x;p.fallState.vz=z;p.fallState.vy=lift;p.fallState.kick=[x*force,lift,z*force];p.fallState.bail=true;p.fallState.until=time.now+.58+force*Math.min(2.07,.43+v*.072)}
+ p.reason='BAILOUT';p.impactTime=-10
+ p.fallState={start:time.now,vx:x,vz:z,vy:lift,bail:true,damage:sea?3+14*force:Math.min(100,2+force*15+.22*(v-threshold)**2),until:time.now+.58+force*Math.min(2.07,.43+v*.072)}
  if(v>11&&p.voyage.hp>0)page.moment('Bailed at speed',3,3)
  }else{let f=Math.min(1,5.9/Math.max(.1,Math.hypot(x,z)));p.motion.move.x=x*f;p.motion.move.z=z*f;p.runOff=time.now+.11+.31*v/threshold;p.rotation.y=Math.atan2(-x,-z)}
  speed=slide=steer=vy=0
