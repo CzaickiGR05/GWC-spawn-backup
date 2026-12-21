@@ -12,10 +12,14 @@ for(let i=1;i<loop.length;i++){let [x,z]=loop[i-1],[u,v]=loop[i],l=Math.hypot(u-
 function point(d){d=(d%length+length)%length;for(let q of lanes)if(d<q.d+q.l)return [q.x+(d-q.d)*q.a,q.z+(d-q.d)*q.b];return loop[0]}
 function route(d,dir,offset){let [x,z]=point(d),[a,b]=point(d-5*dir),[u,v]=point(d+5*dir),r=Math.atan2(a-u,b-v);return [(x*2+a+u)/4+Math.cos(r)*offset,(z*2+b+v)/4-Math.sin(r)*offset,r]}
 function driver(t,i){let o=spawn({at:[t,-.45,1.14,.09],size:[.49,1.59,.49],rotation:[0,0,0],passable:true,exhibit:0,avatar:{person:people[i%6],grounded:true}});t.driverNo=i;t.driver=o}
-export function take(t,p){let o=t.driver;if(!o)return;line(t.driverNo%2?5:4);let h=p.voyage.hero;reply={at:time.now+2.1,i:h===3?6:h*2+alternates[h]};alternates[h]^=1;p.nextCue=time.now+6;t.stolen=true;t.pace=t.roadV=0;t.engine?.stop(.2);t.engine=null;t.driver=null;let a=t.rotation.y,x=t.at.x-1.64*Math.cos(a),z=t.at.z+1.64*Math.sin(a);o.at=[1,x,pavement(x,z)+.8,z];o.rotation.y=a-1.57;o.ends=time.now+4;act(o,'0 hands stop, lean back|1 hands wide, shake head x3',{here:true});sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t)}
+export function take(t,p){if(t.taxi!==undefined){t.stolen=true;t.lane=null}let o=t.driver;if(!o)return;line(t.driverNo%2?5:4);let h=p.voyage.hero;reply={at:time.now+2.1,i:h===3?6:h*2+alternates[h]};alternates[h]^=1;p.nextCue=time.now+6;t.stolen=true;t.pace=t.roadV=0;t.engine?.stop(.2);t.engine=null;t.driver=null;let a=t.rotation.y,x=t.at.x-1.64*Math.cos(a),z=t.at.z+1.64*Math.sin(a);o.at=[1,x,pavement(x,z)+.8,z];o.rotation.y=a-1.57;o.ends=time.now+4;act(o,'0 hands stop, lean back|1 hands wide, shake head x3',{here:true});sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t)}
 export function step(dt){if(reply&&time.now>reply.at){line(reply.i);reply=null}let p;for(let o of having('player','voyage'))if(o.player===me)p=o
 let car=p?.voyage.seat,at=car?.at||p?.at,ok=p?.voyage.inGame&&at?.space===1&&!p.crossing
 if(!ok){if(active)for(let t of having('traffic','motorArt')){t.engine?.stop(.1);if(t.driver)destroy(t.driver);destroy(t)}active=false;return}
+if(at.x< -1500){
+ if(active){for(let t of having('traffic','motorArt'))if(t.taxi===undefined){t.engine?.stop(.1);if(t.driver)destroy(t.driver);destroy(t)}active=false}
+ cityTraffic(p,car,at,dt);return
+}
 if(!active){active=true;for(let i=0;i<20;i++){let d=(i+.26)*length/20,dir=i%2?-1:1,[x,z,r]=route(d,dir,1.95),t=spawn({traffic:i%3+1,motorArt:0,passable:false,at:[1,x,pavement(x,z),z],rotation:[0,r,0]});t.routeD=d;t.dir=dir;t.offset=1.95;t.cruise=8+i%5;t.roadV=5;driver(t,i)}return}
 for(let t of having('traffic','motorArt')){if(t.stolen||!t.dir)continue;let a=t.at,r=t.rotation.y,dist=Math.hypot(at.x-a.x,at.z-a.z),old=t.roadV||0
 let audible=p.voyage.mode===3&&dist<23&&old>1&&!t.ruined
@@ -115,4 +119,46 @@ function trafficPlan(t,dt,old,p,car,dist){
  if(speed<.055)speed=0
  if(t.detour!=null)t.remaining-=speed*dt
  return speed
+}
+
+// High-detail chassis near the action. The same car carries damage and ownership.
+function cityTraffic(p,car,at,dt){
+ for(let t of having('taxi','ny')){
+ let a=t.at,d=Math.hypot(a.x-at.x,a.z-at.z,a.y-at.y),lane=t.lane
+ if(t.stolen)continue
+ if(d<55&&t.motorArt===undefined){
+ t.motorArt=0;t.traffic=10+t.taxi;t.passable=false
+ if(lane){driver(t,Math.abs(lane[0]+lane[2]));t.driver.ny=true}
+ }
+ if(d>76&&t.motorArt!==undefined&&!t.ruined&&!t.damage&&!t.heat&&!t.flats){
+ t.engine?.stop(.1);t.engine=null;if(t.driver){destroy(t.driver);t.driver=null}
+ for(let o of [...(t.rims||[]),...(t.panels||[])])if(o?.at)destroy(o)
+ t.rims=t.panels=t.contacts=null;t.parked=false;t.rotation.x=t.rotation.z=0
+ delete t.motorArt;delete t.traffic;t.passable=true
+ }
+ if(!lane)continue
+ let [x,s,j,cross,start,len,limit]=lane,old=t.roadV??limit,goal=limit,hard=100,axis=cross?'x':'z',side=cross?'z':'x'
+ if(t.driver&&!t.driver.seated&&t.driver.motion?.body){act(t.driver,'sit',{here:true});t.driver.seated=true}
+ if(d<72){
+ function avoid(o,foot){if(o===t||!o.at||Math.abs(o.at.y-a.y)>2.6)return
+ let ahead=(a[axis]-o.at[axis])*s,across=Math.abs(a[side]-o.at[side]);if(ahead<=0||ahead>31)return
+ let perpendicular=!foot&&Math.abs(Math.sin(t.rotation.y-o.rotation.y))>.65
+ if(perpendicular&&o.lane&&o.roadV>0&&!o.ruined){let f=(o.at[side]-a[side])*o.lane[1];if(f< -4||f>ahead+4||f>4&&(ahead+1<f||Math.abs(ahead-f)<=1&&!cross))return}
+ else if(across>(foot?1.54:perpendicular?3.6:2.21))return
+ let gap=Math.max(0,ahead-(foot?3.3:perpendicular?4.3:5.65));hard=Math.min(hard,gap/Math.max(.001,dt));goal=Math.min(goal,gap*1.25,Math.sqrt(16*gap))}
+ for(let o of near(t,35,'motorArt'))avoid(o,false)
+ if(!car)avoid(p,true)
+ for(let o of near(t,18,'avatar'))if(o.ny&&o.lane)avoid(o,true)
+ if(car?.policeCall&&d<35)goal=0
+ }
+ if(t.silkBrake>time.now)goal=0
+ let speed=t.ruined?0:Math.min(hard,Math.max(old-dt*15,Math.min(goal,old+dt*3.6)))
+ if(speed<.06)speed=0
+ let audible=d<23&&speed>1&&p.voyage.mode===3
+ if(audible&&!t.engine)t.engine=sound('cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',t,{loop:true,gain:.01})
+ if(t.engine){if(!audible){t.engine.stop(.1);t.engine=null}else{t.engine.gain=.1*Math.min(1,(23-d)/14);t.engine.rate=.75+speed*.04}}
+ a[axis]-=s*speed*dt;if(a[axis]<start)a[axis]+=len;if(a[axis]>start+len)a[axis]-=len
+ t.roadV=t.pace=speed
+ if(d<35&&t.motorArt!==undefined&&!t.ruined)settle(t,dt,speed,old,0);else if(!t.ruined){a.y=.18;t.spin=(t.spin||0)-speed*dt/.416}
+ }
 }

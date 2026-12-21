@@ -3,7 +3,7 @@ const steel=[.58,.044,236],glass=[.48,.078,235],cream=[.81,.037,81],dark=[.29,.0
 function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=false){return spawn({ny:true,highrise:k,at:[1,x,y,z],size:[w,h,d],rotation:[0,r,roll],color:c,passable:!solid})}
 function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,at:[1,x,y,z],rotation:[0,0,0],style:`white-space:nowrap;font:1000 ${font}px Arial;color:${color};background:#0d2030;padding:16px 30px;text-shadow:0 0 9px ${color}`,text})}
 function tree(x,z,t=1){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[1,x,0,z],size:[t,t,t]})}
-export function clear(){for(let t of having('ny'))destroy(t)}
+export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 export function build(){spawn({ny:true,passable:false,at:[1,-2800,-41.35,0],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-2;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
@@ -83,5 +83,5 @@ let t=spawn({ny:true,...(walk?{avatar:{person:folk[i],grounded:true},size:[.53,H
 for(let j=0;j<len/79;j++)run(j,false)
 if(!axis)for(let j=0;j<len/86;j++)run(j,true)
 }}
-const folk=Array.from({length:22},(_,i)=>JSON.stringify({skin:{tone:['#704531','#bd7650','#efbd91','#824f37','#ce9272'][i%5]},face:{kind:i%2?'woman':'man',age:20+i*2},hair:{like:['bob','side part','side part','bob'][i%4],tone:['#251d1c','#483327','#14121b','#ca9b65','#342421'][i%5]},wear:[{kind:'top',tone:['#27364b','#d08431','#892f3e','#37544d','#18171c','#e5dacf','#3e6390','#995351'][i%8],sleeve:i%3?.98:.34,neck:'crew'},{kind:'legs',tone:['#343338','#284065','#a7927b'][i%3],hem:'ankle'},{kind:'shoes',tone:i%3?'#17181e':'#eeeeec'}]}))
+const folk=Array.from({length:22},(_,i)=>JSON.stringify({skin:{tone:['#704531','#bd7650','#efbd91','#824f37','#ce9272'][i%5]},face:{kind:i%2?'woman':'man',age:20+i*2},hair:{like:['bob','side part','side part','bob'][i%4],tone:['#251d1c','#483327','#14121b','#ca9b65','#342421'][i%5]},wear:[{kind:'top',tone:['#27364b','#d08431','#892f3e','#37544d','#18171c','#e5dacf','#3e6390','#995351'][i%8],sleeve:i%3?.62:.34,neck:'crew'},{kind:'legs',tone:['#343338','#284065','#a7927b'][i%3],hem:'ankle'},{kind:'shoes',tone:i%3?'#17181e':'#eeeeec'}]}))
 

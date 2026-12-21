@@ -1,5 +1,5 @@
 export const schema='bool',local=true
-export function step(t,dt){if(!t.lane)return
+export function step(t,dt){if(!t.lane||t.taxi!==undefined)return
 let [x,s,j,cross,start,len,speed]=t.lane
 if(!speed)return
 let d=((j*59.57+x*5.283+s*13+900000-s*time.now*speed)%len)+start
