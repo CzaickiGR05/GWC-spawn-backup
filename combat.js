@@ -82,12 +82,12 @@ if(ult>0&&salvo){
  dest=salvo.dest;target=salvo.target;box=salvo.box;let was=ult;ult-=dt;p.dramatic=2.05-ult
  if(ult<.51&&was>=.51){act(shooter,'throw');audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',p,1.45);p.shotAt=time.now}
  if(ult>0)return
- power=true;p.impactTime=time.now;p.dramatic=null;salvo=null
+ ult=0;power=true;p.impactTime=time.now;p.dramatic=null;salvo=null
  let spot=[1,dest.x,dest.y+.45,dest.z];audio('cdn/sfx-massive-explosion-boom.mp3',spot,2)
  let flash=make(15,...spot.slice(1));flash['light/lamp']={range:15,intensity:130};flash.color=q?[.85,.11,208]:[.87,.17,56];flash['fx/emit']={fire:q?0:9,mist:q?7:1,smoke:q?0:2,glow:.5,out:8,push:[0,6,0],lasts:.24};fx(flash,.36,(u,d)=>u.light.lamp.intensity*=Math.exp(-14*d))
  for(let i=0;i<18;i++){
- let w=i*2.4,r=.6+i*.123,b=make(q?17:16,...spot.slice(1)),h=.46+i%5*.15
- fx(b,.46+h*.46,(u,d)=>{let s=1-u.lifeFX/(.46+h*.46),f=Math.sin(s*3.14)*h*2.6;u.at.x=spot[1]+Math.cos(w)*r*s;u.at.z=spot[3]+Math.sin(w)*r*s;u.at.y=spot[2]+s*h*(q?5:3);u.size=[f,q?f*2:f,f]})
+ let w=i*2.4,r=.6+i*.123,b=make(15,...spot.slice(1)),h=.46+i%5*.15
+ b.billow={seed:w,sea:q?1:0};fx(b,.46+h*.46,(u,d)=>{let s=1-u.lifeFX/(.46+h*.46),f=Math.sin(s*3.14)*h*2.6;u.billow.phase=s;u.at.x=spot[1]+Math.cos(w)*r*s;u.at.z=spot[3]+Math.sin(w)*r*s;u.at.y=spot[2]+s*h*(q?5:3);u.size=[f,q?f*2:f,f]})
  }
  for(let i=0;i<110;i++){
  let w=i*2.4,r=2+Math.random()*11,b=make(q?10:i%4?9:11,...spot.slice(1)),vy=2+Math.random()*12;b.rotation=[w,0,w];b.size=[.03,.07+Math.random()*.35,.035];fx(b,.55+Math.random()*.84,(u,d)=>{u.at.x+=Math.sin(w)*r*d;u.at.z+=Math.cos(w)*r*d;u.at.y+=(vy-=19*d)*d;u.rotation.x+=d*6;r*=Math.exp(-1.7*d)})
