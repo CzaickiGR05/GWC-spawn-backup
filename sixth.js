@@ -16,7 +16,7 @@ return [color,[51,56,58,59,60].includes(k)?r:0]}
 export function gear6(k,G,B,H,A,C){
 function band(j,x,y,w,d,h,t){G(32,6,(u,v)=>[x+w*sin(T*u)*(1+.063*sin(PI*v)),y+h*(v-.5),-d*cos(T*u)*(1+.063*sin(PI*v)),j,t])}
 function line(P,w,t,b=1){C(P,w,t,b)}
-if(k===57){for(let i=0;i<4;i++)G(12,14,(u,v)=>{let a=i*PI/2,x=(u-.5)*(.268-.033*v),z=-.151+.017*v+.01*sin(12*u+6*v)*sin(PI*u);return [x*cos(a)-z*sin(a),1.525+.289*v+.008*cos(25*u)*(1-v),x*sin(a)+z*cos(a),2,18]});G(4,4,(u,v)=>[(u-.5)*.235,1.814,(v-.5)*.235,2,18]);G(18,16,(u,v)=>[(u-.5)*.224,1.204+.216*v+.021*u,.154-.034*v*v+.008*sin(6*u),1,9]);for(let [i,paths] of ['0100 0501 0509','0109 0509','0109 0909','0109'].entries()){} // block lettering
+if(k===57){for(let i=0;i<4;i++)G(12,14,(u,v)=>{let a=i*PI/2,x=(u-.5)*(.268-.033*v),z=-.151+.017*v+.01*sin(12*u+6*v)*sin(PI*u);return [x*cos(a)-z*sin(a),1.525+.289*v+.008*cos(25*u)*(1-v),x*sin(a)+z*cos(a),2,18]});G(4,4,(u,v)=>[(u-.5)*.235,1.814,(v-.5)*.235,2,18]);G(18,16,(u,v)=>[(u-.5)*.224,1.204+.216*v+.021*u,.154-.034*v*v+.008*sin(6*u),1,9]);
 let alphabet=['0900 0509 0500 0044','5059','90000999','0009 0590 0599','0900459099','90000999 0595'];alphabet[0]='0009 0590 0599';for(let i=0;i<6;i++)for(let stroke of alphabet[i].split(' ')){let P=[];for(let j=0;j<stroke.length;j+=2){let u=(i<4?.09+i*.215:.27+(i-4)*.25)+Number(stroke[j])*.016,v=(i<4?.59:.16)+(9-Number(stroke[j+1]))*.028;P.push([(u-.5)*.224,1.204+.216*v+.021*u,.168-.034*v*v])}line(P,.004,22)}}
 if(k===55||k===57){for(let [r,z,t] of [[.089,-.152,6],[.081,-.16,9]])A(0,1.326,z,r,r,.012,t,1);if(k===57)line([[.019,1.26,-.18],[.019,1.386,-.18],[-.05,1.303,-.18],[.051,1.303,-.18]],.009,11)}
 if(k===53){A(0,1.421,.106,.169,.102,.094,11,1);band(0,0,.989,.156,.12,.067,6);for(let i=0;i<16;i++)A(.157*sin(i*T/16),.993,-.123*cos(i*T/16),.029,.032,.021,19,0);G(28,9,(u,v)=>B((u-.5)*(1.58-.56*v),3.85+1.83*v,.01+.009*sin(PI*v),11))}
@@ -36,3 +36,15 @@ for(let back of [0,1]){if(back&&[55,56,58,60].includes(k))continue;let t=k===52?
 function mark(x,y,e){let p=B(back*PI+S*x+(k===53?.073*(y-10):0),y+(k===53?-1:0),e,t);if(k===55)p[2]=-.178;return p}
 G(12,24,(u,v)=>mark(w*u*sin(PI*v)**.57,big?7.84+3.19*v:8.9+1.85*v,.009));for(let i=0;i<4;i++){let m=big?.64:k===56?.36:.19,n=10.91-i*.644,r=big?1.51:k===56?.56:.257,h=n+(i<2?1:-1)*(big?1.71:1);if(k===54&&i>1){r=i===2?1.45:.39;h=i===2?8:4.44}for(let [a,b,c,d] of [[.013,10.25-i*.18,m,n],[m,n,r,h]])G(16,5,(u,v)=>{let e=(v-.5)*(big?.101:.039)*(1-(a===m?.87*u:0)),L=Math.hypot(c-a,(d-b)*.21);return mark(a+(c-a)*u+e*(d-b)*.21/L,b+(d-b)*u-e*(c-a)/(.21*L),.008)})}}
 }}
+export const ink6=`
+fn sixth(c:VertexOutput,n:vec3f,eye:vec3f,t:f32,k:f32,s:f32)->Lit{
+let p=c.cloth.xyz;let e=abs(dot(eye,n));let l=dot(n*sign(dot(eye,n)),normalize(eye*.82+vec3f(.56,.74,.1)));let q=c.pixel.xy;let m=reflect(-eye,n);let w=sin(94.*p.y+24.*p.x+sin(81.*p.z));let a=fract((q.x+.46*q.y)*.23+w*.1);let b=fract((q.y-.51*q.x)*.22);
+var col=vec3f(.001,.001,.005);let black=col;
+switch i32(t){case 7:{col=vec3f(.87,.479,.319);}case 8,10:{col=vec3f(.84,.008,.033);if(k==56.&&t==10.){col=vec3f(.51,.59,.71);}}case 9:{col=vec3f(.949,.965,1.);}case 11:{col=vec3f(.009,.356,.946);}case 14:{col=vec3f(1.,.52,.063);}case 18:{col=vec3f(.83,.466,.232);}case 19:{col=vec3f(.53,.62,.75);}case 20:{col=vec3f(.135,.054,.032);}case 21:{col=vec3f(.32,.135,.074);}default:{}}
+if(s==14.){if(t==12.){let uv=vec2f(p.x+.48*p.z,p.y-.33*p.z);let cloud=sin(uv.x*32.+uv.y*16.+sin(51.*uv.y)+camera.time*.45);let dust=fract(sin(dot(floor(uv*82.),vec2f(51.78,77.09)))*4171.);col=mix(vec3f(.009,.006,.059),vec3f(.046,.082,.42),.5+.29*cloud+.15*w+.17*l)+vec3f(.04,.38,.89)*pow(1.-e,2.);if(dust>.949&&length(fract(uv*82.)-.5)<.167){col+=vec3f(1.6+.6*sin(camera.time*3.+dust*200.));}}else{col*=.78+.35*l+.098*w;}}
+else{if(t==6.){if(l>.73||e<.31&&l>.08){col=select(vec3f(.046,.117,.224),vec3f(.003,.377,.94),s==11.);}}
+else if(s==13.){col*=select(select(.138,.54,l>.06),1.,l>.39);if(l<.36&&(a<.139||b<.113)){col*=.39;}if(t==14.||t==19.||k==54.||k==56.&&t==10.){let f=abs(m.y+.23*m.x);if(f>.67){col*=1.42;}if(abs(f-.52)<.064||f>.935){col+=vec3f(.67,.59,.49);}}}
+else{if(l<-.041||l<.29&&a<.26-l*.67){col=black;}if(s==12.&&e<.291&&l>.15){col=vec3f(.91,.971,1.);}}
+if(e<.126){col=black;}}
+if(t==22.){col=black;}if(t==5.||t==31.){col=vec3f(select(1.,2.2,k==59.));}if(t==15.){col=vec3f(2.,1.34,.28);}if(t==16.){col=select(vec3f(.018,2.64,.389),vec3f(1.32,1.66,2.09),k==59.);}if(t==17.){col=vec3f(3.,.014,.023);}return Lit(vec3f(0.),c.at,eye,1.,0.,col);
+}`

@@ -1,3 +1,4 @@
+import {ink6} from './sixth'
 import {fifthFinish} from './fifth'
 export {textures} from './campus'
 import {sculpt} from './queens'
@@ -22,6 +23,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
 }
 ${finish}
 ${fifthFinish}
+${ink6}
 fn keep(c:VertexOutput)->bool{
  if(round(c.cloth.w)==30.){let r=fract(vec2f(c.cloth.x*10.,c.cloth.y*9.+.23*cos(31.*c.cloth.x)));return min(r.x,r.y)<.052||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;}if(c.cloth.w<30.5){return true;}
  let q=fract(c.cloth.xy*65.);return min(q.x,q.y)<.14||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;
@@ -29,6 +31,7 @@ fn keep(c:VertexOutput)->bool{
 fn fragment(c:VertexOutput)->Lit{
  let tag=select(c.cloth.w,round(c.cloth.w),spiderBody_cut(c.thing)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
  let style=spiderBody_ink(c.thing);
+ if(spiderBody_cut(c.thing)>=51.){return sixth(c,n,eye,tag,spiderBody_cut(c.thing),style);}
  if(spiderBody_cut(c.thing)>=41.){return fifth(c,n,eye,tag,spiderBody_cut(c.thing),style);}
  if(style>0.){let p=c.cloth.xyz;
  var col=vec3f(.003,.003,.007);let cut=spiderBody_cut(c.thing);
@@ -151,6 +154,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  for(let i=0;i<5;i++){let curl=shot?(i===1||i===2?1.66:.03):k===21&&i<2||k===24&&(i===0||i===4)?0:fist;B[(s===1?15:20)+i]=bone(hand,s*(i===4?.18:.204),i===4?.821:.774,(i===4?-.03:(i-1.5)*.021),0,0,-s*curl)}
  if(p)b[s===1?'rightCel':'leftCel']=hand.map(row=>dot(row,x,.844,0))
  }
+ if(b.spiderBody.cut===56){let wind=min(1,speed*.062+(air?.39:0));let f=b.stream=(b.stream||0)+(wind-(b.stream||0))*(1-Math.exp(-dt*7));for(let j=0;j<4;j++){let u=j/3;B[25+j]=bone(C,0,1.46,.139,-u*(.09+.94*f+.078*sin(m-j)),.095*u*cos(m-j),u*.14*sin(m-j))}}
  if(b.spiderBody.cut===22){let goal=min(1,speed*.075+(air?.34:0)),f=b.flutter=(b.flutter||0)+(goal-(b.flutter||0))*(1-Math.exp(-dt*6));for(let j=0;j<4;j++)B[25+j]=bone(C,0,1.45,.127,-j*(.091+.25*f+.042*sin(m-j)),0,.04*sin(m-j)*j)}
  if([32,36,37].includes(b.spiderBody.cut)){let u=b.spiderBody.cut===32,r=b.spiderBody.cut===36,f=b.flutter=(b.flutter||0)+(min(1,speed*.08+(air?.47:0))-(b.flutter||0))*(1-Math.exp(-dt*7));for(let j=0;j<4;j++)B[25+j]=bone(u?C:P,0,u?1.44:.99,.129,-j*(.026+(r?.17:.34)*f+.024*sin(m-j)),0,.032*sin(m-j)*j);if(!u&&!r)B[28]=bone(B[2],0,1.73,0,-.29*f+.051*sin(m),.096*cos(m),.046*sin(m))}
  let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
