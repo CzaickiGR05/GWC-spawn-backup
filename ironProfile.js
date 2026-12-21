@@ -76,3 +76,17 @@ series.forEach(([name,gannoidsValue,firstAppearance,description],n)=>{let cat=ir
 
 const batchFiveProofs=['cdn/value.0e0c6c11112e3070836dc15a8be5457858a64645d962319f715c25ee921f9d4d.webp', 'cdn/value.e545fc66c6a1f2bc292d21629417344ebeb3e823562bcab60a9595f702803600.webp', 'cdn/value.fbd4d25a9ebdf1cca713f37b008568ae1bd4fbdeae0c5e45d9df17129496fca0.webp', 'cdn/value.1af7d475cf14b45983e706d36af8e1932c7a11e1a7556bc3799300a0ec35b5a0.webp', 'cdn/value.ac9b00c099912dac9491a63fb5b052cc737483b666bab2bbec1ce3f67af65b51.webp', 'cdn/value.6784cbafe12b685ce379249a76a5d223941afff24cda294c44f87faaa5e861b7.webp', 'cdn/value.6ead836e58d3f6f65e2f87d3886027403893d8ad082d32167314486b799056af.webp', 'cdn/value.d52fe3763cade9a35a577de079e42c39b2ee34d6ffca1d0d4c468e4705b8ceae.webp', 'cdn/value.e40f64b779db7a8f47a072947d0bd0451af04c811785d9f09125f8b56c91ac89.webp', 'cdn/value.fdc3d8a66fa5d15a07d5ef84302fb9f904f44095826b6c2010b667c3198a99b5.webp']
 batchFiveProofs.forEach((file,i)=>iron.skins[i+41].thumbnailAsset=file)
+
+iron.skinCategories.push({id:'standalone',label:'Standalone',sortOrder:5})
+const variants=[
+['Blood Edge',6500,'Marvel Rivals (2025)','Vampiric gothic knight armor forged in dark slate and sculpted gold skulls, surging with a crimson-orange core.','cel_rivals_stylized'],
+['Lord Iron',5400,'Marvel 1602: Fantastick Four #2 (2006)','17th-century steampunk ironclad armor forged from hammered copper, riveted brass, and glowing furnace vents.'],
+['Ultimate Universe',4200,'The Ultimates #2 (2002)',"Earth-1610's bulky, high-tech red-and-grey tactical armor powered by a luminous pale-blue chest core."],
+['Mangaverse',4800,'Marvel Mangaverse (2002)','Anime super-robot reimagining featuring oversized vented shoulder pauldrons and razor-sharp red-and-gold mecha plating.','cel_anime_tokon'],
+['Iron Maniac',4400,'Marvel Team-Up (Vol. 3) #2 (2004)',"Earth-5012's ruthless, Doom-inspired dark-steel armor featuring a twin-horned helmet and ribbed violet undersuit."],
+['Iron Scab',3600,'Marvel Comics','Layered crimson lamellar plating and horned golden crestwork paired with flared gold knee guards and a fiery core.'],
+['Dormammuverse',5200,'Exiles / Marvel Comics','Baroque blackened-iron war armor bristling with shoulder spikes, clawed gauntlets, and a spiked steel helmet crest.'],
+['Iron Lantern',6000,'Iron Lantern #1 (1997 — Amalgam Comics)',"Hal Stark's emerald-and-gold Amalgam armor powered by an alien glowing golden lantern core.",'cel_comic_90s_bold'],
+['Twilight',5000,'Avengers: Twilight #1 (2024)','All-crimson future-dystopia armor studded with warm golden-glowing waist power pods and illuminated shin vents.'],
+['EMH!',2500,"The Avengers: Earth's Mightiest Heroes (2010 Animated Series)",'Classic 2010s animated heroism—bold cel-shaded crimson and gold anchored by a glowing icy-blue triangular reactor.','cel_animated_spectacular']]
+variants.forEach(([name,gannoidsValue,firstAppearance,description,shaderProfile='cel_comic_modern'],j)=>{let c=iron.skinCategories[j?4:3];iron.skins.push({name,id:'iron_man_'+(j?'':'rivals_')+name.toLowerCase().replace(/ /g,'_').replace('!',''),categoryId:c.id,subcategoryLabel:c.label,isDefault:false,isUnlocked:true,firstAppearance,description,gannoidsValue,thumbnailAsset:null,shaderProfile,visualOverride:{shaderProfile,mark:120+j}})})

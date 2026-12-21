@@ -4,7 +4,7 @@ export const schema='u16',local=true,bounds=6
 export const shader=material().replace('struct VertexOutput {','struct VertexOutput { shellPos:vec3f,').replace('c.flat =','c.shellPos=v.at; c.flat =').replace('return Painted_(color,',`let dir=reflect(normalize(c.at-camera.at),c.normal);let sh=pow(abs(sin(dir.x*3.+dir.y*4.)),32.);color=color*(.89+.18*fract(sin(dot(floor(c.at.xy*1100.),vec2f(3.71,5.17)))*139.))+vec3f(.085,.093,.11)*sh;
 let part=u32(alloy(c.thing));let pt=c.shellPos;
 if(part>=1010u){
- let ed=part/10u;let modern=ed>=106u;let bold=ed==105u;let view=normalize(camera.at-c.at);let face=abs(dot(normal,view));let shade=dot(normal,normalize(vec3f(-.56,.78,.43)));let ink=vec3f(.002,.002,.005);
+ let ed=part/10u;let modern=ed>=106u;let bold=ed==105u||ed==127u;let view=normalize(camera.at-c.at);let face=abs(dot(normal,view));let shade=dot(normal,normalize(vec3f(-.56,.78,.43)));let ink=vec3f(.002,.002,.005);
  let band=abs(dot(normal,normalize(view+vec3f(-.67,.22,.4))));let stroke=select(.16,.23,bold);let block=shade<select(select(-.25,-.08,ed==103u||ed==104u),.12,bold);
  let uv=pt.xy*vec2f(290.,177.)+pt.z*147.;let tex=sin(uv.x+uv.y+2.*sin(pt.y*44.));let hatch=tex>.36||modern&&sin(uv.x-uv.y)>.68;
  var dye=c.color.rgb*select(1.22,select(.66,1.42,shade>.37),modern);
@@ -12,17 +12,20 @@ if(part>=1010u){
  if(block){dye=select(ink,dye*.24,modern&&shade>-.44);}
  if(hatch&&shade<.1&&ed!=104u&&!bold){dye=ink;}
  if((band>.94||face<stroke+.067)&&!block&&length(c.color.rgb)>.025){dye=select(vec3f(1.57),mix(dye,vec3f(1.73),.44),modern||bold);}
- if(ed>=116u){
+ if(ed>=116u&&ed<=120u){
  let rv=ed>=118u;let brush=sin(uv.x*.55+uv.y*1.92+sin(uv.x*.24)*2.)*sin(uv.y*.28-uv.x*.09);let key=shade+.063*brush;
  dye=c.color.rgb*(.41+.51*smoothstep(-.33,-.23,key)+.39*smoothstep(.27,.41,key)+brush*.094);
  if(band>.86+.035*brush){dye+=vec3f(.24,.18,.15)*select(.43,1.,rv);}
  if(face<.255&&shade>-.31){dye+=vec3f(.33,.52,.71)*select(.3,1.,rv);}
  if(!rv&&brush>.84){dye*=.61;}
  }
+ if(ed==123u||ed==129u){dye=c.color.rgb*select(.32,1.25,shade>-.12);if(band>.91&&shade>0.){dye+=vec3f(.53,.41,.33);}if(ed==123u&&band>.965){dye=vec3f(1.6);}}
+ if(ed==127u){dye=select(ink,c.color.rgb*1.56,shade>-.23&&abs(dir.y+.24)>.18);if(band>.92){dye+=vec3f(.77,.72,.51);}}
  if(ed==114u&&tex>.92){dye*=.58;}
  if(face<stroke){dye=ink;}
  if(length(c.emissive)>.01){dye=select(select(c.emissive,vec3f(.07,1.68,3.4),ed==107u),vec3f(4.,.12,.008),ed==108u);}
  if(ed>=110u&&length(c.emissive)>.01){dye=vec3f(.06,1.62,3.);if(ed==110u){dye=vec3f(.71,1.79,3.);}if(ed==112u){dye=vec3f(.02,3.,.43);}if(ed==115u||ed==119u){dye=vec3f(4.,.19,.01);}}
+ if(ed>=120u&&length(c.emissive)>.01){dye=vec3f(.42,1.7,3.);if(ed==120u){dye=vec3f(4.,.115,.012);}if(ed==121u||ed==126u){dye=vec3f(2.2);}if(ed==125u){dye=vec3f(4.,.43,.44);}if(ed==127u||ed==128u){dye=vec3f(3.,1.34,.028);}if(ed==129u){dye=vec3f(.09,1.03,2.);}}
  return Painted_(vec3f(0.),c.at,normal,1.,0.,dye,1.,false);
 }
 if(part>=200u){
