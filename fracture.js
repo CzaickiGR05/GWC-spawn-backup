@@ -1,3 +1,4 @@
+import {alarm} from './reactions'
 import {sound} from 'lib/sound'
 import {crater} from './sandbank'
 import {build,material} from 'lib/mesh'
@@ -12,5 +13,5 @@ export function smash(t,n,x,z){let hp=breakable(t);if(!hp||t.broken)return false
  for(let i=0;i<(tree?11:7);i++){let r=Math.random(),a=i*2.41,w=rock?.33:tree?.24:.13,u=tree?1.33:cloth?.58:.49+r*.61
  spawn({fracture:true,passable:false,at:[1,b.x+.37*Math.cos(a),b.y+.31+r*h,b.z+.37*Math.sin(a)],size:[w,u,cloth?.42:w*.73],rotation:[r,a,tree?.23:a],velocity:[3*x/d+Math.sin(a)*2,1+r*4,3*z/d+Math.cos(a)*2],color:metal||rock?[.45+r*.22,.019,231]:tree&&i>4?[.38,.068,134]:cloth&&i%2?[.81,.09,74]:wood,'physics/body':{shape:'box',mass:tree?7:1.4,friction:.76,restitution:.24,layer:24,mask:2130706431},'physics/awake':{angularVelocity:[3*r,2,5-r]},ends:time.now+6+r*4})}
  destroy(t);return true}
-export function demolition(x,y,z){crater(x,y,z);let count=0;for(let type of ['cape','strand'])for(let t of near([1,x,y,z],6,type)){let dx=t.at.x-x,dz=t.at.z-z;if(smash(t,180-28*Math.hypot(dx,dz),dx,dz)&&++count>=14)return}}
+export function demolition(x,y,z){alarm(x,z,true);crater(x,y,z);let count=0;for(let type of ['cape','strand'])for(let t of near([1,x,y,z],6,type)){let dx=t.at.x-x,dz=t.at.z-z;if(smash(t,180-28*Math.hypot(dx,dz),dx,dz)&&++count>=14)return}}
 export function plow(t,v){if(Math.abs(v)<2.5)return;let a=t.rotation.y,s=Math.sin(a),c=Math.cos(a);for(let type of ['cape','strand'])for(let o of near(t,5,type)){if(!breakable(o))continue;let x=o.at.x-t.at.x,z=o.at.z-t.at.z;if(Math.abs(x*c-z*s)>(o.cape===16||o.cape===33?2.5:1.35)||Math.abs(x*s+z*c)>2.68||Math.abs(o.at.y-t.at.y)>2)continue;if(time.now<(o.struck||0))continue;o.struck=time.now+.6;if(smash(o,v*v*1.06,x,z)){t.shock=.6;t.sink=.71}}}
