@@ -1,3 +1,4 @@
+import {track} from "./finder"
 import {chart} from './chart'
 import {coastUI as backdrop,hudPlate} from './wiki'
 import {ports} from './ports'
@@ -14,7 +15,7 @@ const rounds=btn(panel+'position:absolute;left:0;top:clamp(84px,6vw,98px);width:
 const portraits={Jaws:['cdn/value.f65444328f848c6ac40323a0d7d1532e97cb23c48b5a442184dbb8fa5b28715c.png','cdn/value.38337044a3e8052a36a4ce9284f7d1fb43362e81ed5f2980c14f9e7739382c26.png']},face=box(hide)
 let toast='',until=0;export function tell(text,duration=2.8){toast=text;until=time.now+duration}
 export function pressed(){return keys.jump.press.pressed}
-export function draw(p,near,driving=false){let v=p.voyage,m=v.mode;const [x,y,w,h]=canvas.safeArea;const img=portraits[cast[v.hero]?.universe]?.[v.hero],d=w<490?66:Math.min(125,Math.max(88,w*.062));face.style=m===3&&img?`position:absolute;left:${x+5}px;top:${y+5}px;width:${d}px;height:${d}px;background:url("${img}") center / contain no-repeat;pointer-events:none;`:hide;hud.style=m===3&&!driving?`position:absolute;left:${x+8}px;top:${y+8}px;width:${w-16}px;height:${h-16}px;`:hide; if(m!==3||driving){p.shoulder=false;p.touchAim=false;return {}}
+export function draw(p,near,driving=false){track(p);let v=p.voyage,m=v.mode;const [x,y,w,h]=canvas.safeArea;const img=portraits[cast[v.hero]?.universe]?.[v.hero],d=w<490?66:Math.min(125,Math.max(88,w*.062));face.style=m===3&&img?`position:absolute;left:${x+5}px;top:${y+5}px;width:${d}px;height:${d}px;background:url("${img}") center / contain no-repeat;pointer-events:none;`:hide;hud.style=m===3&&!driving?`position:absolute;left:${x+8}px;top:${y+8}px;width:${w-16}px;height:${h-16}px;`:hide; if(m!==3||driving){p.shoulder=false;p.touchAim=false;return {}}
  if(pointer.touch&&keys.focusGun.press.pressed)p.touchAim=!p.touchAim
  p.shoulder=!!(v.focusGun.held||v.lt.held||pointer.touch&&p.touchAim)
  keys.focusGun.text=p.shoulder?'WIDE':'AIM'
