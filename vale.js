@@ -2,4 +2,4 @@ export function vale(x,z){let {sin,cos,hypot,max,min}=Math,d=hypot(x,z),r=hypot(
 h*=1-g((20-b)/12)*.64
 h=h*(1-g((6-b)/3))-.32*g((6-b)/3)-3*g((10-r)/5)
 h=min(h,h*(1-g((13-r)/4))+(1-g((13-r)/4))*.13-2.4*g((13-r)/4));h+=max(0, min(1,(40-hypot(x+65,z+14))/20))*9+max(0,min(1,(52-hypot(x-68,z-60))/40))*21
-return h+max(0,min(29,(d-104)*2))*(1+.18*sin(x*.34)+.1*sin(z*.41))}
+let maze=g((26-max(abs(x-50),abs(z-28)))/6),terrace=g((24-max(abs(x+60),abs(z+16)))/6);h=h*(1-maze)+5*maze;h=h*(1-terrace)+10*terrace;return h+max(0,min(29,(d-104)*2))*(1+.18*sin(x*.34)+.1*sin(z*.41))}
