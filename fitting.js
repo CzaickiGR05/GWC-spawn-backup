@@ -18,7 +18,7 @@ function model(slot,i,skin,point,height,turn){
  else {let r=rigs[i],center=base+r.height/2
  if(!slot.mount)slot.mount=spawn({fitting:true,passable:true,at:[5,x,base,z],rotation:[0,turn,0]})
  slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
- if(!slot.performer)slot.performer=spawn({fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person:costume(rigs,i,skin)},rotation:[0,0,0],size:[r.width,r.height,r.width]})
+ if(!slot.performer)slot.performer=spawn({brine:!!skin.visualOverride?.drenched,fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person:costume(rigs,i,skin)},rotation:[0,0,0],size:[r.width,r.height,r.width]})
  let b=slot.performer;b.avatar.grounded=true
  pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',-.024,.06*Math.sin(time.now*.74),.016,.62)
  }
@@ -48,6 +48,6 @@ export function spin(s,dt){
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],dragon?.885:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+dt
- if(s.age>1.6&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ if(s.age>.53&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
  }
 }

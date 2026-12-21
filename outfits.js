@@ -1,5 +1,7 @@
+import {chiefWardrobe,tailor} from './amityKit'
 // Character defaults. Model keys refer to the same rigs as the cast, not display doubles.
 export function wardrobe(id,firstAppearance,description){
+ if(id==='brody')return chiefWardrobe
  const activeSkinId=id+'_default'
  return {id,activeSkinId,skinCategories:[{id:'default',label:'Default',sortOrder:0}],skins:[{
  id:activeSkinId,name:'Default',categoryId:'default',subcategoryLabel:null,isDefault:true,isGwcogOriginal:false,
@@ -20,9 +22,10 @@ const made=new Map()
 export function costume(rigs,i,skin){
  const v=skin.visualOverride||{},ref=v.modelRef,base=ref==='quint'?rigs[1]:ref==='brody'?rigs[0]:rigs[i]
  let raw=ref&&(ref.endsWith('.json')||ref[0]==='{')?ref:base.person
- if(!v.materialOverrides&&!v.accessoryToggles||raw[0]!=='{')return raw
+ if(!v.cut&&!v.materialOverrides&&!v.accessoryToggles||raw[0]!=='{')return raw
  if(made.has(skin))return made.get(skin)
  let a=JSON.parse(raw),toggles=v.accessoryToggles||{},colors=v.materialOverrides||{}
+ if(v.cut)tailor(a,v.cut)
  for(let key of ['wear','also'])if(a[key])a[key]=a[key].filter(t=>toggles[t.name??t.kind]!==false&&toggles[t.kind??t.like]!==false).map(t=>{let change=colors[t.name]??colors[t.kind]??colors[t.like];return {...t,...(typeof change==='string'?{tone:change}:change)}})
  for(let key of ['hair','skin','face'])if(colors[key])a[key]={...a[key],...colors[key]}
  raw=JSON.stringify(a);made.set(skin,raw);return raw

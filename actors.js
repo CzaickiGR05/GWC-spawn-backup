@@ -38,7 +38,7 @@ export function dress(p,hero){if(hero===2)return rig(p)
  const r=rigs[hero],look=equipped(p,cast[hero]),person=costume(rigs,hero,look)
  let b=p.performer
  if(!b||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==person){
- b=spawn({portraitBody:true,passable:true,avatar:{person},at:[p.at.space,p.at.x,p.at.y+(r.height-p.size.y)*.5,p.at.z],size:[r.width,r.height,r.width],rotation:[0,p.rotation.y,0]})
+ b=spawn({brine:!!look.visualOverride?.drenched,portraitBody:true,passable:true,avatar:{person},at:[p.at.space,p.at.x,p.at.y+(r.height-p.size.y)*.5,p.at.z],size:[r.width,r.height,r.width],rotation:[0,p.rotation.y,0]})
  b.castRig=r;b.outfitVersion=person;b.driver=p;p.performer=b
  }
  return b
@@ -48,7 +48,7 @@ export function syncActors(){
  for(const p of having('voyage','player','at')){
  if(!p.voyage.inGame&&p.voyage.mode!==3){p.performer=null;continue}
  if(p.voyage.hero===2){animate(p);continue}
- if(p.performer){const a=p.performer,h=bodies.rest(a)?.rig?.bones?.head;if(!p.voyage.hero&&!p.motion.move.swims&&!p.deck&&p.voyage.hp>0&&h!=null){if(!a.wisp)a.wisp=h+1
+ if(p.performer){const a=p.performer,h=bodies.rest(a)?.rig?.bones?.head;if(!p.voyage.hero&&equipped(p,cast[0]).isDefault&&!p.motion.move.swims&&!p.deck&&p.voyage.hp>0&&h!=null){if(!a.wisp)a.wisp=h+1
  if(time.now>=(a.nextCurl||0)&&!p.voyage.seat&&!p.fallState&&a.at.space===1){
  a.nextCurl=time.now+.031;let r=a.rotation.y,x=a.at.x-.17*Math.sin(r)-.023*Math.cos(r),z=a.at.z-.17*Math.cos(r)+.023*Math.sin(r)
  spawn({hazeTip:{seed:time.now%19},passable:true,at:[1,x,a.at.y+.653,z],ends:time.now+1.13})
