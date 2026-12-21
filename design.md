@@ -167,3 +167,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Per creator: all earlier levels of that media title must be cleared before a level opens. 02 The Boy and The Blood, Amity Beach, Brody only. My timing: 90s alarm relay, 120s evacuation, 90s surf search then recovery. Missed quotas or search deadline cost the rescue; retry or return. Attack shown via raft, victim kept covered.
 2026-12-21 • First Light alone loops the supplied Chrissie’s Death score under dialogue, lowering it on pause.
 2026-12-21 • The Boy and The Blood now loops the supplied Main Title / Beach Attacks track instead of the detective score, per creator.
+2026-12-21 • Free roam islanders follow the player's last successful Amity mission, including earlier replays, not the furthest unlock. Old saves fall back to furthest clear. Aborts and failures leave the timeline alone. Emergency reactions take priority.

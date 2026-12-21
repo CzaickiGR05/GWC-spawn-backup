@@ -31,7 +31,7 @@ if(v.pause.pressed||s.pause.press.pressed){v.mode=4;s.music.gain=.04;if(s.audio)
 s.t+=dt;if(s.attack&&profiles.amity.gore)v.surfStain=Math.max(.001,s.t-6);let t=s.t-s.start,i=s.n,f=s.phase,click=v.use.pressed||v.ok.pressed||s.action.press.pressed,b=s.fish,head='',act='';if(s.t>s.until)s.sub.text='';p.caseCam=null
 function shot(x,y,z,X,Y,Z,l){p.caseCam={at:[1,x,y,z],r:[Math.atan2(Y-y,Math.hypot(X-x,Z-z)),Math.atan2(x-X,z-Z),0],f:l}}
 function phase(k,line){s.phase=k;s.start=s.t;s.n=0;s.mark.text='';s.stage=k>=1&&k<=4?'search':'end';if(line!=null)voice(s,line)}
-function finish(win){s.win=win;s.crowd?.stop(.3);phase(5,win?16:17);v.panic=false;if(win){v.cleared|=2;page.moment('The cove falls silent',6,5)}}
+function finish(win){s.win=win;s.crowd?.stop(.3);phase(5,win?16:17);v.panic=false;if(win){LevelManager.complete(p);page.moment('The cove falls silent',6,5)}}
 function target(x,z,y,name,button,r){let d=Math.hypot(x-a.x,z-a.z),angle=Math.atan2(x-a.x,a.z-z)+(mainCamera?.rotation.y||0);s.mark.at=[1,x,y+.13*Math.sin(s.t*4),z];s.mark.text='▼';head+='\n'+['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/Math.PI)+8)%8]+'  '+name+'   /   '+Math.ceil(d)+' m';act=d<=r?button+'   /   E':'Reach the marker';return d<=r&&click}
 function ping(){sound('cdn/sfx-shrill-lifeguard-whistle-two-short-blasts.mp3',null,{gain:.38})}
 b.white.beat+=dt*6
