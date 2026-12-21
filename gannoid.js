@@ -25,8 +25,8 @@ function collect(t,p){if(!add(p,t.gannoid))return
  destroy(t)}
 export function step(t,dt){let f=t.flight;if(!f){destroy(t);return}
  let p;for(let u of having('voyage','player'))if(u.player===me)p=u
- if(!p||!p.voyage.inGame||(p.at.x>950)!==(f.x>950)){destroy(t);return}if(p.voyage.mode!==3)return
- let b=t.at,c=p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
+ if(!p||!p.voyage.inGame||((p.voyage.seat?.at||p.at).x>950)!==(f.x>950)){destroy(t);return}if(p.voyage.mode!==3)return
+ let b=t.at,c=p.voyage.seat?.at||p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
  let turn=mainCamera?Math.atan2(mainCamera.at.x-b.x,mainCamera.at.z-b.z):0
  t.rotation.y=turn+(1-s)*6.28+.55*Math.sin(age*3+f.a);t.rotation.z=.09*Math.cos(f.a+age*4)
  if(d<(v.seat||v.hero===2?6:2.65)&&v.hp>0&&(age>f.duration+.29||v.seat))f.pull=true

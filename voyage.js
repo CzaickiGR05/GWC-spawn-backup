@@ -11,6 +11,6 @@ export function step(p,dt){if(p.player!==me)return;let v=p.voyage;if(!init){v.mo
 if(v.mode!==0||v.inGame)roam(p,dt,n,photos);
 title(p,dt,n);
 if(!v.inGame&&v.mode<3){if(v.mode!==1)v.destination=0;p.motion.move.vy=0;if(p.at.space!==2||p.at.y<899.98)p.at=[2,0,900,0]}
-let here=v.inGame?p.at.x>950:v.destination===2;realmOn(here);soundtrack(v,p);trails(p);setHarbor(!here&&(v.inGame||v.destination===1))}
+let here=v.inGame?(v.seat?.at||p.at).x>950:v.destination===2;realmOn(here);soundtrack(v,p);trails(p);setHarbor(!here&&(v.inGame||v.destination===1))}
 
 import {setHarbor} from './harbor'

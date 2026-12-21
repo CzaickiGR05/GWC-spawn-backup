@@ -156,3 +156,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 
 2026-12-21 — Gore is now opt-in by world profile instead of universal. Artisans excludes blood for all visitors; Amity retains it. Damage and knockback are unchanged.
 2026-12-21 — All worlds have gold G-shaped Gannoids, including visible drops and exploration trails. Collection adds to wallet independently of the still-disabled economy, counters and locks.
+
+2026-12-21 — VU garage now available in all worlds, not just Amity. Keep driver eligibility and terrain clearance checks.
