@@ -10,7 +10,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let hinge=vec2f(-.125,1.72);let m=sharkRot(gape*v.uv.y*smoothstep(1.72,2.18,p.z));
  p=vec3f(p.x,m*(p.yz-hinge)+hinge);n=vec3f(n.x,m*n.yz);
  let chin=smoothstep(.82,1.72,c.rest.z)*(1.-smoothstep(1.72,2.65,c.rest.z))*smoothstep(.12,.76,-c.rest.y);
- p.y-=.32*chin*gape;
+ p.y-=.21*chin*gape;
  if(v.uv.x==4.){p.z+=.032*gape;}
  if(v.uv.x==6.){p.x+=sign(p.x)*.009*sin(phase*1.4+p.z*7.);}
  let flex=sharkRot(sign(p.x)*(.08*sin(phase*.64)+white_turn(k)*.18)*smoothstep(.82,2.,abs(p.x)));
@@ -69,11 +69,11 @@ export function mesh(m){build(m,g=>{
  loft(arr,([z,w,h],b,e)=>[w*b,-.125+side*h*e,z],0,jaw,44,7,pi)
  loft(arr,([z,w,h],b,e)=>[w*b,-.125+side*.079*e,z],2,jaw,40,7,pi)
  for(let i=0;i<34;i++){let a=i*pi/34,b=(i+1)*pi/34;let q=(a,k)=>[.72*c(a),-.125+(.76+.085*k)*s(a)*k,1.72,2,k<0?.55:-.12];g.quad(q(a,side),q(b,side),[.72*c(b),-.125,1.72,2,0],[.72*c(a),-.125,1.72,2,0])}
- if(side>0)oval(0,-.19,1.74,.684,.57,.23,2)
+ if(side>0)oval(0,-.244,1.879,.636,.371,.261,2)
  let ring=[];for(let j=0;j<=32;j++){let a=pi*j/32;ring.push([.64*c(a),1.76+(side>0?1.22:1.121)*s(a)])}
  loft(ring,([x,z],b,e)=>[x+.066*b*x/.64,-.128+.069*e,z+.071*b*(z-1.76)],3,jaw,14,2)
  for(let r=0;r<2;r++)for(let j=0;j<25;j++){
- let a=pi*(j+.5+r*.31)/25,h=(.079+.071*s(a)+.022*c(j*43))*(1-r*.32),w=.052+.015*s(a)+.006*c(j*21)
+ let a=pi*(j+.5+r*.31)/25,h=(.093+.084*s(a)+.022*c(j*43))*(1-r*.32),w=.052+.015*s(a)+.006*c(j*21)
  loft([[0,1],[.22,.91],[.7,.41],[1,0]],([t,radius],b,e)=>{let out=e*.029*radius-.041*t*t-r*.082,X=w*radius*b+.02*c(a)*t;return [(.62+out)*c(a)-X*s(a),-.126-side*(h*t-.014),1.76+((side>0?1.219:1.115)+out)*s(a)+X*c(a)]},side>0?4:5,jaw,10,2)
  }
  }
@@ -81,7 +81,7 @@ export function mesh(m){build(m,g=>{
   function cheek(x,y){let t=x/18,f=y/14;return [d*(.716-.099*t*t-.075*s(pi*f)*t),-.125,1.72+t*(.59-.134*s(pi*f)),3,-.12+.67*f]}
   g.quad(cheek(i,j),cheek(i+1,j),cheek(i+1,j+1),cheek(i,j+1))
  }
- oval(0,-.165,2.22,.402,.071,.442,3,.55)
+ oval(0,-.095,2.266,.439,.102,.473,2,.55)
  function fin(rows){loft(rows,([x,y,z,w,h],b,e)=>[x+h*b,y,z+w*e],9,0,30,5)}
  fin([[0,.57,.12,.63,.17],[0,.85,.035,.407,.111],[0,1.23,-.054,.216,.071],[0,1.55,-.174,.119,.046],[0,1.635,-.209,.071,.033],[0,1.66,-.225,.004,.004]])
  for(let d of [-1,1]){
