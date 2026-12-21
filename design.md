@@ -235,3 +235,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Doctor Doom, Doomsday only. Castle Doom metadata only. My picks: 240 HP, 4 s ward cooldown, three-second Sentinel Command with single-hit boss cap.
 2026-12-21 • Doom felt like Tony. Independent regal stride, hover, dive, ward and casting poses. My timing: buffered backhand, hook, palm over 1.58 s, damage on contact.
 2026-12-21 • Doom Standalone 10, marks 150–159. Doomsday remains default, all unlocked, portraits from the suit camera.
+2026-12-21 • Doom batch two: 11 → 21, Standalone complete. Marks 160–169 use the same sockets, separate cloth panels and suit-only finishes. Doomsday remains default. Dormant prices my pick, 2000–5500.
