@@ -8,8 +8,11 @@ const barks=[
  ["A dragon, a castle, and not a single parking ticket. I could get used to this.",5.5,"cdn/value.512d349b1b1960c15d6f5f1403274653a63de9c45239cb5ea38cfb3c190e5790.mp3"]
 ]
 const subt=spawn({style:'display:none',text:''})
-let speech=null,expiry=0
+let speech=null,expiry=0,region=0
 export function peterSays(p,k){
+ const needed=k===5?2:k===4?1:0
+ if(needed&&p.voyage.destination!==needed)return
+ region=needed
  const [line,take,file]=barks[k];speech?.stop(.05);p.bark=speech=sound(file,null,{group:'voice'});expiry=time.now+take
  subt.text='SPIDER-MAN   /   '+line
  subt.style=`position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + ${pointer.touch?'31%':'9%'});border-left:4px solid #e4473c;max-width:67%;width:max-content;padding:9px 14px;background:#051727e6;font:600 clamp(14px,1.17vw,22px)/1.32 Arial;text-align:center;color:#fff5da;pointer-events:none;`
@@ -17,7 +20,7 @@ export function peterSays(p,k){
 }
 export function peterPose(p){
  const v=p.voyage,active=v.hero===3&&v.mode===3&&v.hp>0&&!p.relay&&!p.crossing&&!p.showroom&&!p.fittingRoom
- if(speech&&(!active||time.now>=expiry)){speech.stop(.1);speech=null;subt.style='display:none'}
+ if(speech&&(!active||time.now>=expiry||(region&&v.destination!==region))){speech.stop(.1);speech=null;subt.style='display:none'}
  let e=p.spEmote;if(!e)return
  const u=(time.now-e.start)/e.length
  if(!active||p.spBusyUntil>time.now||v.seat||p.fallState||u>=1||p.motion.move.airborne||p.motion.move.swims||Math.hypot(p.walk.move.right,p.walk.move.forward)>.2){p.spEmote=null;return}

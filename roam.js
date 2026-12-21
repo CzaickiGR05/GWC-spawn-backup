@@ -143,6 +143,8 @@ function remarks(p){
 }
 const visitorLines=[['cdn/value.ab157f8cba3c57251d1cb1b500cd574890523774b6d5003f9bf711044818eab4.mp3','cdn/value.3dbbbc356b3b7bd618f1ee2b58831983298988ed5bc4874202287f9de4acaf59.mp3'],['cdn/value.430adb6ef627906d97c8a8e34fd76903dead98b94bc500d828c41df51f7a14c8.mp3','cdn/value.7b3aca0a1a0a616d8669773b0f415c81ecb62f2c60b98c49ec6a2af37316f71c.mp3'],['cdn/value.b0daba68bc946dfde2b79c35bfb04a4233dbc78ac4115f72372dd8a76873ce01.mp3','cdn/value.c2a7580f9ec9c9c6b5558cbffb3fd184e6bcfce762fcecce80e64e1df6467c82.mp3']]
 function visitor(p){let v=p.voyage,h=v.hero,key=v.destination*10+h;if(p.visiting!==key){p.visiting=key;p.travelCue=time.now+14+Math.random()*11;p.visitorVoice?.stop(.05)}
+const place=v.seat?.at||p.deck?.boat?.at||p.at
+if(!((v.destination===1&&place.space===1&&place.x> -1500)||(v.destination===2&&place.space===4)))return
 if(h===3){
  if(time.now>=p.travelCue&&!v.seat&&v.hp>0&&!p.bark?.playing&&!p.showroom&&!p.fallState&&!v.fire.held&&!(p.spBusyUntil>time.now)){
  let sea=v.destination===1
