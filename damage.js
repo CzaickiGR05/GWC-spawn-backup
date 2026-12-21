@@ -1,9 +1,10 @@
+import {burstNear} from './blowout'
 import {sound} from 'lib/sound'
 import {byId} from './fleet'
 export const schema={burn:'f32',wear:'f32'},local=true
 export function wound(t,n,z,side=0,y=1){if(!t?.at||t.motorArt===undefined||t.ruined)return
 let boat=byId.get(t.motorArt).sea,critical=boat?z>.6&&y<2.3:z<-.75&&y<1.48||z>1.36&&y<1.18
-if(!boat&&y<.69&&Math.abs(side)>.7)t.flat=side>0?1:-1
+
 t.harm=Math.min(100,(t.harm||0)+n*.48);t.heat=(t.heat||0)+(critical?n:n*.08);if(!t.damage)t.damage={wear:t.harm/100};else t.damage.wear=t.harm/100
 if(t.heat>=95&&!t.fuse){t.fuse=time.now+1.65;t.originZ=Math.sign(z)||-1;t.originX=Math.sign(side)||1}}
 export function hitRide(t,h,n){if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y);return true}
@@ -12,7 +13,7 @@ function zone(t,i,boat){
  return [1,t.at.x+c*u+s*v,t.at.y+(boat?1.9:1.01)+u*Math.sin(t.rotation.z)-v*Math.sin(t.rotation.x),t.at.z-s*u+c*v]
 }
 function blast(t,boat){
- t.ruined=true;t.damage.burn=1;t.blazing=time.now+11
+ burstNear(t.at.x,t.at.y+1,t.at.z,5.5);t.ruined=true;t.damage.burn=1;t.blazing=time.now+11
  let b=t.at,r=t.rotation
  t.kick={y:b.y,x:r.x,z:r.z,turn:r.y,vy:boat?3.25:6.45,age:0,bounces:0}
  const distance=Math.hypot(mainCamera.at.x-b.x,mainCamera.at.y-b.y,mainCamera.at.z-b.z)

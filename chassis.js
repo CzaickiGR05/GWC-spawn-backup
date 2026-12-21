@@ -19,5 +19,5 @@ for(let t of having('motorArt','at')){if(byId.get(t.motorArt)?.sea)continue;let 
 if(t.wreck){t.flood=Math.min(1,t.flood+dt*.36);settle(t,dt,0,0,0);h=t.contacts;if(t.flood>=1&&Math.abs(t.sink)<.04)t.wreck=false}
 if(!h||time.now-(t.recent||0)>.1){if(!t.parked){h=sample(t);t.contacts=h;t.parked=true;if(Math.abs(t.at.y-h[0])<.65)t.at.y=h.reduce((a,b)=>a+b)/4-.012}}else t.parked=false
 let input=t.turnInput||0
-for(let i=0;i<4;i++){let [x,z]=wheels[i],r=rims[i],offset=clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),-.115,.165);r.at=[t,x,.405+offset,z];r.rotation=[t.spin,i<2?-input*.47:0,0]}
+for(let i=0;i<4;i++){let [x,z]=wheels[i],r=rims[i],offset=clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),-.115,.165);let down=!!(t.flats&(1<<i));if(down)r.rolling=i%2?7:6;r.at=[t,x,(down?.286:.405)+offset,z];r.rotation=[t.spin,i<2?-input*.47:0,0]}
 rims[4].at=[t,-.45,1.39,-.37];rims[4].rotation=[0,0,-input*.56]}}

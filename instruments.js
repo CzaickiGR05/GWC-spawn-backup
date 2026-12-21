@@ -32,5 +32,5 @@ export function instrument(id,speed,t,water,dt){
  c.root.style=abs+`left:${x+w-216*s}px;top:${y+h-216*s}px;width:200px;height:200px;transform-origin:0 0;transform:scale(${s});pointer-events:none;`
  c.needle.style=c.base+`transform:rotate(${c.start+c.arc*Math.min(1,value/c.max)}deg);`
  c.status.text=speed<-.18?(boat?'ASTERN':'R'):boat?(value<.2?'STOP':'AHEAD'):'D'+((t.gear||0)+1)
- return t.fuse?'FIRE · EXIT':t.flood>.04?'FLOODING':t.flat?'FLAT TIRE':t.harm>35?'DAMAGED':water>.05?'WADING':''
+ return t.fuse?'FIRE · EXIT':t.flood>.04?'FLOODING':t.flatCount?(t.flatCount===1?'FLAT TIRE':t.flatCount+' FLAT TIRES'):t.harm>35?'DAMAGED':water>.05?'WADING':''
 }
