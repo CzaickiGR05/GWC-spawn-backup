@@ -1,3 +1,4 @@
+import {pose} from 'lib/motion'
 import {actor,rigOf} from './actors'
 import {act} from 'lib/avatar/acts'
 import {hand as grasp} from 'lib/hands'
@@ -33,6 +34,8 @@ let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(
 let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:actor(p),on:'rightHand',grip:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
 if(!q&&(n===5||n===12))gun.worn.rotation=[load?-.42:.39*Math.max(0,delay/.23),0,load?-.88:0]
 if(input.fire||input.fight)p.faceAimUntil=time.now+.42
+const shooter=actor(p),raise=p.shoulder&&!melee&&!load
+if(raise||shooter.raised){pose(shooter,'rightUpperArm',-.84-k,0,0,raise?1:0,true);shooter.raised=raise}
 const hold=p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
 if(hold!==gripping){grasp(actor(p),'right',hold?gun:null,{fade:.12});gripping=hold}
 // Release the loop on devices that were playing it before the change.

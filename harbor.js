@@ -29,8 +29,15 @@ const docks=[
 ]
 
 export function setHarbor(enabled){
- if(enabled){for(const t of having('harbor'))return}
+ if(enabled){for(const t of having('harbor')){for(const s of having('strand'))return;shore();return}shore()}
  if(!enabled){for(let t of having('harbor'))destroy(t);return}
  spawn({harbor:true,passable:false,at:[1,0,-41.35,-300],color:[.43,.061,213],size:[2000,80,750],'water/body':{clear:3,waves:[.25,.2]}})
  for(let [x,y,z,yaw,k] of docks)spawn({harbor:true,passable:false,at:[1,x,y,z],rotation:[0,yaw,0],waterfront:k})
+}
+import {column} from './land/ground'
+function shore(){let n=123,r=()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)
+function plant(k,x,z,d){spawn({harbor:true,passable:true,at:[1,x,column(x,z,1)-.055,z],rotation:[0,r()*6.28,0],size:[d,d,d],strand:k+Math.floor(r()*3)})}
+for(let i=0;i<108;i++){let x=r()*145-72,z=31+r()*14;if(i<29){x=(r()<.5?-1:1)*(48+r()*25);z=4+r()*29}plant(6,x,z,.77+r()*1.13)}
+for(let i=0;i<175;i++){let x=r()*125-62,z=i<48?14.8+r()*.68:3.7+1.6*Math.sin(x*.41)+r()*1.3;if(Math.abs(x)<4||Math.abs(x-17)<2)continue;for(let j=0;j<4;j++)plant(0,x+r()*1.4,z+r()*.65,.42+r()*1.06);plant(3,x,z,.14+r()*.33)}
+for(let i=0;i<210;i++){let x=r()*122-61;if(Math.abs(x)<7)continue;plant(3,x,-3-Math.min(14,.009*x*x)-1.4*Math.sin(x*.22)+r()*4,(Math.abs(x)>26?2:.47)*r()+.11)}
 }
