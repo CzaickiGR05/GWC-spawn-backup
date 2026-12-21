@@ -4,7 +4,7 @@ const {sin,cos,abs,min,max,hypot,atan2}=Math
 const sat=x=>min(1,max(0,x)), smooth=x=>sat(x)**2*(3-2*sat(x))
 function face(p,dx,dz,reach){
  let a=p.at,best=null,score=10
- if(a.x< -1500){for(let o of having('highrise','at','size')){if(o.highrise>2)continue;let base=o.at.y-o.size.y/2,H=o.size.y;if(a.y<base-.4||a.y>base+H+2)continue;for(let [u,v] of [[1,0],[-1,0],[0,1],[0,-1]]){let X=a.x-o.at.x,Z=a.z-o.at.z,depth=(u?o.size.x:o.size.z)/2,half=(u?o.size.z:o.size.x)/2,side=-v*X+u*Z,gap=-u*X-v*Z-depth;if(dx*u+dz*v>.29&&abs(side)<half+.07&&gap>-.09&&gap<reach&&gap<score){score=gap;best={x:u,z:v,f:0,o,depth,side,half,H,base,gap}}}}return best}
+ if(a.x< -1500)return null // Follow actual mesh contacts via wallMove, never teleport through projections.
  for(let o of near(p,14,'waterfront')){
   let k=o.waterfront;if(k!==7&&(k<8||k>13))continue
   let r=o.rotation.y,S=sin(r),C=cos(r),A=k===7?3:4.25,H=k===12?5:k===13?4:k===7?2.55:5.62+(k-8)*.63

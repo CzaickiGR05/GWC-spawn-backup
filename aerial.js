@@ -91,8 +91,16 @@ function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=
  else if(Math.abs(side)<.08)side=0
  if(w.o)return climb(p,s,w,up,side,run,dt)
  let h=cast(a,a.x,a.y+.14,a.z,u,0,v,1.1)
- if(!h||Math.abs(h.ny)>.48){s.wall=null;s.noWall=t+.32
- if(up>.05||m.vy>1){forward(m,u,v,5);m.vy=8.2;beat(s,8,.45);s.free=t+.34;timer(p,s)}return true}
+ if(a.x< -1500){
+  // Stay on the outward normal as the glazing bends; keep the capsule in motion/move.
+  if(!h)h=cast(a,a.x,a.y-.32,a.z,u,0,v,1.12)
+  if(h&&Math.abs(h.ny)<.69){
+   let l=hypot(h.nx,h.nz),nx=-h.nx/l,nz=-h.nz/l
+   if(nx*u+nz*v>.42){w.x=u=nx;w.z=v=nz}
+  }
+ }
+ if(!h||Math.abs(h.ny)>(a.x< -1500?.69:.48)){s.wall=null;s.noWall=t+.32
+ if((up>.05||m.vy>1)&&(a.x>=-1500||!cast(a,a.x,a.y+.6,a.z,0,1,0,1.25))){forward(m,u,v,5);m.vy=8.2;beat(s,8,.45);s.free=t+.34;timer(p,s)}return true}
  if(!m.airborne&&up<-.2){s.wall=null;s.noWall=t+.25;return false}
  let gap=h.distance,lip=cast(a,a.x,a.y+1.08,a.z,u,0,v,1.6);if(lip&&lip.distance<gap)gap=lip.distance
  let speed=run?10:3.9,drift=clamp((gap-.51)*14,-4,5)
