@@ -2,7 +2,7 @@ import {loop} from './geography'
 import {column} from './land/ground'
 export const schema={points:'vec3f[13]'},local=true,bounds=140,vertexCount=12*6,pointerEvents='none'
 export const shader=`fn vertex(v:VertexInput,k:Thing)->VertexOutput{
- var c:VertexOutput;let i=v.vertexIndex/6u;let q=quad(v.vertexIndex);let a=span_points(k,i);let b=span_points(k,i+1u);let p=mix(a,b,q.x+.5);let n=normalize(cross(camera.at-p,b-a));c.at=p+n*q.y*max(.034,pixels(1.1,p));return c;}
+ var c:VertexOutput;let i=v.vertexIndex/6u;let q=quad(v.vertexIndex);let a=span_points(k,i);let b=span_points(k,i+1u);let p=mix(a,b,q.x+.5);let n=normalize(cross(camera.at-p,b-a));c.at=p+n*q.y*clamp(distance(camera.at,p)*.0012,.025,.066);return c;}
  fn fragment(c:VertexOutput)->vec4f{return vec4f(.023,.022,.019,1.);}`
 let built=false
 function connect(a,b){let town=a.cape===10
