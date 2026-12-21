@@ -1,5 +1,5 @@
 const navy='#243655',ink='#151f30',gold='#d2a244',edge='#805920',steel='#b7a77d'
-function box(at,size,tone,turn=[0,0,0],matter='metal',round=.003){return {shape:'box',at,size,tone,turn,matter,round}}
+function box(at,size,tone,turn=[0,0,0],matter='metal',round=.003){return {shape:'box',at,size,tone,...(turn.some(Boolean)?{turn}:{}),...(matter==='metal'?{}:{matter}),...(round===.003?{}:{round})}}
 let visor=[],chest=[],belt=[]
 for(let s of [-1,1]){
  for(let [x,z,l,a] of [[.034,.116,.036,5],[.084,.099,.024,37],[.105,.066,.021,76]]){
@@ -22,4 +22,4 @@ export const leader={height:1.88,width:.61,person:JSON.stringify({name:'Scott Su
  {kind:'belt',at:.97,wide:.061,tone:ink,trim:gold,tie:'none',matter:'leather'},
  {kind:'gloves',tone:ink,top:'wrist',matter:'leather',edge:'rib',edgeTone:gold,edgeWide:3},
  {kind:'band',on:'wrist',wide:.063,tone:gold,matter:'leather'},
- {kind:'band',on:'neck',wide:.067,tone:ink,matter:'knit'}],also:[{name:'Ruby quartz',on:'head',blend:0,shapes:visor},{name:'Field harness',on:'chest',blend:0,shapes:chest},{name:'Belt kit',on:'hips',blend:0,shapes:belt}]})}
+ {kind:'band',on:'neck',wide:.067,tone:ink,matter:'knit'}],also:[{name:'Ruby quartz',on:'head',matter:'metal',blend:0,shapes:visor},{name:'Field harness',on:'chest',matter:'metal',blend:0,shapes:chest},{name:'Belt kit',on:'hips',matter:'metal',blend:0,shapes:belt}]},(k,v)=>typeof v==='number'?Math.round(v*10000)/10000:v)}
