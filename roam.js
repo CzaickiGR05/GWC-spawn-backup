@@ -7,7 +7,7 @@ import {dress} from './actors'
 import {act} from 'lib/avatar/acts'
 import {sound} from 'lib/sound'
 import {drop} from './gannoid'
-let refreshed=null
+let refreshed=-1
 let death=0,pose=0,dorsal=null,fear=0,passed=false
 const bell={name:'Ring pier bell',x:1.9,z:-33}
 export function respawn(p){p.at=worlds[0].spawn;p.rotation.y=0;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=c.eye.look.turn=0}p.voyage.hp=100;p.voyage.boss=0;death=0}
