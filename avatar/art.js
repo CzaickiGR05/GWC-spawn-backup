@@ -523,7 +523,7 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
   }
   if(m==${M.skin}u){soft=min(1.,soft*1.16+.06);}
   if(loft(k)==1. && c.rest.y>1.555 && m==${M.cloth}u && first.b>first.r && first.b<.065){
-    let bandQ=vec2f(.5+atan2(c.rest.x,c.rest.z)*1.06,(1.633-c.rest.y+c.rest.z*.07-c.rest.x*.017)*25.+.5);
+    let bandQ=vec2f(.5+atan2(c.rest.x,c.rest.z)*.82,(1.644-c.rest.y+c.rest.z*.07-c.rest.x*.017)*21.+.5);
     let inkQ=textureSampleLevel(kerchiefInk,repeatSampler,bandQ,clamp(log2(max(px*3400.,1.)),0.,7.)).a;
     tone=mix(tone,vec3f(.72,.74,.7),inkQ*.95);
   }
