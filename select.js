@@ -48,7 +48,7 @@ export function select(p,nav,photos=[]){
  else if(row.length&&(key==='left'||key==='right'))idx=row[(row.indexOf(idx)+(key==='left'?-1:1)+row.length)%row.length]
  }
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.95,small=w<600
- const sig=["studio2",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig)return null
+ p.showOwl=details&&!world;const sig=[photos.length,photos[idx],"studio2",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig)return null
  hide();last=sig
  const hero=!world?cast[idx]:null,locked=hero&&!unlocked(p,idx)
  const tall=portrait,u=Math.min(w/(tall?390:1080),h/(tall?770:620)),f=n=>`font-size:${Math.max(10,n*u)}px;`,rowStyle='display:flex;align-items:center;',green='color:#2ed573;font-weight:700;letter-spacing:.1em;',soft=pill+'background:#ffffff18;border:1px solid #ffffff26;',hot=pill+'background:#ff4757;',gap=16*u
@@ -83,12 +83,12 @@ export function select(p,nav,photos=[]){
  const section=(title,lines)=>box(glass+'padding:1em;margin-bottom:1em;line-height:1.5;','',[box(green+'font-size:.85em;margin-bottom:.6em;',title),...lines.map(([k,value])=>box('display:flex;gap:4%;padding:.33em 0;border-top:1px solid #ffffff18;','',[box('width:32%;color:#b8c8d6;',k),box('width:64%;font-weight:600;',value)]))])
  const missions=LevelManager.missions.filter(m=>m.character===idx)
  const bio=box(glass+'padding:1.1em;line-height:1.55;margin-bottom:1em;','',[box('font-style:italic;color:#96f6be;margin-bottom:.8em;',`“${hero.quote}”`),box('',hero.bio)])
- const facts=section('IDENTITY',[['Franchise',hero.universe],['First appearance',hero.firstAppearance],['Location',hero.owl],['Vehicle',hero.vehicle],['Original skin',hero.original(p)?'Unlocked':idx?'Play as Quint for 5 hours':'Complete all 10 levels'],['Value',hero.gannoidsValue+' Gannoids'],['Status',unlocked(p,idx)?'Playable':'Locked']])
+ const facts=section('IDENTITY',[['Franchise',hero.universe],['First appearance',hero.firstAppearance],['Location',hero.owl],['Vehicle',hero.vehicle],['Original skin',hero.original(p)?'Unlocked':idx?'Play as Quint for 5 hours':'Complete all 10 levels'],['Status',unlocked(p,idx)?'Playable':'Locked']])
  const kit=section('ABILITIES',[['Primary',hero.primary],['Melee',hero.melee],['Special',hero.gimmick],['Ultimate',hero.ultimate]])
  const looks=section('SKINS  ·  '+hero.skins.length,hero.skins.map((name,j)=>[String(j+1).padStart(2,'0'),name]))
  const levels=section(missions.length?'LEVELS BASED ON · COMING SOON':'MODE',hero.lbo.map(film=>[film,missions.filter(m=>m.film===film).map(m=>m.name).join('  ·  ')||'Free Roam']))
  const column=children=>box(`width:${tall?'100%':'49%'};`,'',children)
- profileScroll=spawn({style:`height:84%;overflow-y:auto;font-size:${Math.max(14,Math.min(21,w/81))}px;`,scroll:{},children:[box(`display:flex;justify-content:space-between;flex-direction:${tall?'column':'row'};`,'',[column([bio,facts]),column([kit,looks,levels])])]})
+ profileScroll=spawn({style:`height:84%;overflow-y:auto;font-size:${Math.max(14,Math.min(21,w/81))}px;`,scroll:{},children:[box(`display:flex;justify-content:space-between;flex-direction:${tall?'column':'row'};`,'',[column([...(photos[idx]?[box(image(photos[idx])+'width:100%;aspect-ratio:1.78;border-radius:14px;margin-bottom:12px;display:flex;align-items:flex-end;padding:14px;text-shadow:0 1px 3px black;',hero.owl)]:[]),bio,facts]),column([kit,looks,levels])])]})
  modal.push(box(fill+backdrop+center,'',[box('width:88%;height:91%;','',[box(rowStyle+'height:16%;justify-content:space-between;','',[box(f(tall?21:34)+'font-weight:700;',hero.name),button('info',hot+f(16),'Close  ×')]),profileScroll])]))
  }
  root=spawn({style:fill+(windows.length?'font-family:Segoe UI,Arial,sans-serif;color:white;':backdrop)+'z-index:100;',press:{},children:[...windows,box('height:11%;background:#ffffff12;border-bottom:1px solid #ffffff26;box-shadow:0 4px 16px #0003;'),panel,...modal]})
