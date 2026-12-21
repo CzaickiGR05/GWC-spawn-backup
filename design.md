@@ -231,3 +231,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Mark 85 closes MCU at 32. Comics opens with nine armor-local ink treatments; the existing collection now exposes both tabs. Mark 7 remains default. Bleeding Edge deploys stabilizers in flight.
 2026-12-21 • Batch 5 extends Comics to 15, adds What If Series and Rivals pairs with local painterly finishes and live studio photographs. My dormant pricing: 2500–6500. Mark 7 remains default.
 2026-12-21 • Batch 6 adds Blood Edge to Rivals and nine Standalone armors, marks 120–129 on shared sockets. 61 unlocked, Mark 7 default. Dormant prices my picks.
+2026-12-21 • Batch 7: 13 Standalone and two Marvel Tokon, 67 unlocked. Iron Commando reserved only. Dormant values 2500–6500 my picks.

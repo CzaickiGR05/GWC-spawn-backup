@@ -93,3 +93,14 @@ variants.forEach(([name,gannoidsValue,firstAppearance,description,shaderProfile=
 
 const batchSixProofs=['cdn/value.3d3d091a8c7f03f7a02f57d18e57060c3bb3002ddf6360949de5406805a71161.webp', 'cdn/value.b9ba48d4ec81a3c31c7b3016419338091c89432d26ff0265fbd036545364ce3f.webp', 'cdn/value.9847b250c0dcc47057d3453a29c26397b5095eced157c0fbe94e4bdd19e8cefd.webp', 'cdn/value.5a4f016af45a33d563525665acedc3ace733c7e2f5fe345292190356a0b7e01b.webp', 'cdn/value.fa21dae274e433005d0bbb2d51bd49cb5bd09ed4b793ae644a4c39b420b162d2.webp', 'cdn/value.38c4d74ffeadbf2ccf71c0b1eaf04259583ddc70ad6905cb2a855ac64d2ebe48.webp', 'cdn/value.f01ffaaee5db938f4bbe23891ef7a8933e7db5bdb9c146402aa3e5c7aa64d492.webp', 'cdn/value.441861cb4539f602a4fb5baa33d825b7293a358b04df531a93dcc27d9ecef61f.webp', 'cdn/value.5dc7196c30024e87f420470ce37a0e822941f094e757e81cdac37c97c65ff033.webp', 'cdn/value.a0bfcffe63c6ed50a66d92fd98bc93a03bbec36339ab598096317c8a4fbd04cc.webp']
 batchSixProofs.forEach((file,i)=>iron.skins[i+51].thumbnailAsset=file)
+iron.skinCategories.push({id:'marvel_tokon',label:'Marvel Tokon',sortOrder:6})
+iron.gwcog={id:'iron_man_iron_commando',name:'Iron Commando',status:'reserved'}
+const tokon='Marvel Tokon: Fighting Souls (2026)'
+const finalSix=[
+['90s_xmen','90s X-Men',3200,'X-Men: The Animated Series (1992) / X-Men ’97 (2024)','Saturday-morning 90s animated modular armor—bold crimson pauldrons, muscular yellow plating, and bright forearm battery pods.','cel_animated_spectacular'],
+['future_revolution','Future Revolution',5600,'Marvel Future Revolution (2021)',"Omega Flight's modernized Stark armor pairing glossy crimson plating with peaked pale-champagne shoulder blades and twin chest nodes.",'pbr_realistic'],
+['andros','Andros',4800,'Iron Man #250 (1989)',"Andros Stark's 2093 heirloom armor—crowned by unmistakable sawtooth golden pauldrons, conduit-linked core, and stark white faceplate.",'cel_comic_90s_bold'],
+['iron_inquisitor','Iron Inquisitor',6500,'Marvel Comics','Forged in cold riveted steel and dark gothic plate—a horned inquisitor helm powered by a blazing crimson furnace core.','cel_comic_modern'],
+['marvel_tokon_shogun','Sho-Gun',6100,tokon,'Anime fighting-game mecha evolution featuring a razor-sharp silver V-fin crest, layered shogun pauldrons, and luminous cyan vents.'],
+['marvel_tokon_classic','Classic',2500,tokon,'Silver-Age simplicity sharpened through 2.5D anime cel-shading—smooth classic helm, glowing warm-yellow core, and crisp ink lines.']]
+finalSix.forEach(([id,name,gannoidsValue,firstAppearance,description,shaderProfile='cel_anime_tokon'],j)=>{let c=iron.skinCategories[j<4?4:5];iron.skins.push({id:'iron_man_'+id,name,categoryId:c.id,subcategoryLabel:c.label,isDefault:false,isUnlocked:true,firstAppearance,description,gannoidsValue,thumbnailAsset:null,shaderProfile,visualOverride:{shaderProfile,mark:130+j}})})
