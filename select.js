@@ -68,7 +68,7 @@ export function select(p,nav,photos=[]){
  masks.push(mask(0,0,canvas.width,Y+1),mask(0,Y+height-1,canvas.width,canvas.height-Y-height+1),mask(0,Y,X+1,height))
  const tiles=all.map((i,j)=>{
  const left=start+j*(width+gap),xx=x+w*.05+left, rig=rigs[i],scale=.94/height,z=5-scale*canvas.height/(2*Math.tan(.24)),dx=(xx+width/2-canvas.width/2)*scale
- if(!details)spawn({select:true,passable:true,avatar:{person:rig.person,grounded:true},size:[rig.width,rig.height,rig.width],rotation:[0,Math.PI+Math.atan2(dx,5-z)+(i?-.15:.15),0],at:[3,dx,50+(canvas.height/2-Y)*scale-rig.height*.5-.085,z]})
+ if(!details)spawn({select:true,passable:true,avatar:{person:rig.person,grounded:true},size:[rig.width,rig.height,rig.width],rotation:[0,Math.PI+Math.atan2(dx,5-z)+(i?-.15:.15),0],at:[3,dx,50+(canvas.height/2-Y)*scale-rig.height*.5-.40,z]})
  masks.push(mask(xx+width-1,Y,j===all.length-1?canvas.width-xx-width+1:gap+2,height))
  const hit=button(i,fill+'background:linear-gradient(transparent 50%,#06131b66 74%,#081620 94%);','',[box(`position:absolute;bottom:6%;width:100%;text-align:center;font-weight:650;font-size:${width*.083}px;`,names[i])])
  const icon=button('bio'+i,center+'position:absolute;right:6%;top:6%;width:2em;height:2em;border-radius:50%;border:1px solid #ffffffac;background:#102029cc;font:italic bold '+Math.max(17,width*.068)+'px Georgia;','i')

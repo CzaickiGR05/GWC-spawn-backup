@@ -32,7 +32,7 @@ export function step(own, dt) {
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
   if (wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
   const turn = mainCamera?.rotation?.y || 0, sin = Math.sin(turn), cos = Math.cos(turn);
-  const wx = (right * cos - forward * sin) * RUN, wz = (-right * sin - forward * cos) * RUN, gain = 1 - Math.exp(-dt * EASE);
+  const pace=own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * EASE);
   const vx = go.x + (wx - go.x) * gain, vz = go.z + (wz - go.z) * gain;
   // within a centimeter a second of what the stick asks they go as it asks
   go.x = Math.abs(wx - vx) < .01 ? wx : vx; go.z = Math.abs(wz - vz) < .01 ? wz : vz;

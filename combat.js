@@ -39,6 +39,7 @@ const shooter=actor(p),raise=p.shoulder&&!melee&&!load&&!input.fight
 if(raise||shooter.raised){
  const weight=Math.max(0,Math.min(1,(shooter.aimBlend||0)+(raise?1:-1)*dt*8))
  shooter.aimBlend=weight;shooter.raised=weight>0
+ for(const bone of ['hips','spine','chest'])pose(shooter,bone,0,0,0,weight)
  const lift=Math.min(.88,Math.max(-1,k))
  pose(shooter,'rightUpperArm',(q?1.25:1.54)+lift,-.12,-.68,weight)
  pose(shooter,'rightLowerArm',q?.54:.29,q?.54:.29,-.16,weight)

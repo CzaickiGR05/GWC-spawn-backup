@@ -51,3 +51,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Hold aim: both barrels follow the sight direction around the hand grip rather than inheriting stride rotation. Keep shot recoil.
 
 2026-12-21 — Brody, from the creator’s figure reference: silver aviators, swept dark crop, angular face, charcoal layers under a pale gray open jacket, dark denim and work gloves. Live portrait and actor share this look.
+
+2026-12-21 — While aiming, steady hips and upper body together, walk at 32% (my pick; aim walk slider). Reframe the cast cards to show faces.
