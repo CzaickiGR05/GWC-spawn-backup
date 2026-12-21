@@ -12,6 +12,17 @@ const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b460
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
 // Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
 const proofs={
+ "spiderman_tasm_winter":"cdn/value.6f7402dab75492bdea2931cc4234e70719138126bf21ba96c1ab060a3067e816.webp",
+ "spiderman_what_if_cloaked":"cdn/value.7b91fa0467f2f7179147f32ca24a34615006c78632146c80bd57df1c3f01af05.webp",
+ "spiderman_yfn_iconic":"cdn/value.1f92199ecab8175fe803891e4292d8ee12ff825dbb26b2de44b29ff4d3d30e7c.webp",
+ "spiderman_yfn_prototype":"cdn/value.bf2fa9c3b671b5b933fe860cc61ee4936a7616ab0878dc33cf9a94df069ceaa7.webp",
+ "spiderman_yfn_dusk":"cdn/value.49ba646f0a2450af8600145902ebc35d219d8b503a1a99ac759257bed2ef7241.webp",
+ "spiderman_yfn_future_foundation":"cdn/value.cae0d4c0067acae52df4402cdfb0a8a8885503b630bc6488ee83ec6e057973fd.webp",
+ "spiderman_turn_off_the_dark":"cdn/value.848495c4ef1505a85f74ba0f6f7732d11f662236997e8cca3eebfa9ec4b82841.webp",
+ "spiderman_1977":"cdn/value.0ddb71c1d21b922c1ccf4c7644c95882f6feb2074ae00c4504e22388d5168a43.webp",
+ "spiderman_1967_show":"cdn/value.4a4fd3b3cc0cb8542784b0ff98bf0d6acc20abfaa11ebab4a9a34cec03c40a9e.webp",
+ "spiderman_spectacular_classic":"cdn/value.ddc3e34279b3e44ccf916b5f70e457482a3002197871815fa34041b92f64b58d.webp",
+
  "spiderman_mcu_night_monkey":"cdn/value.0fe01ec2202abf43e17ebe0210eb9d973d29e06091757505f67957c4fd58d45a.webp",
  "spiderman_mcu_upgraded":"cdn/value.2cd1b976e54dfef2bd470a08a6ecd78ede5d0e925cb48ebbb5d3bf876360d0a2.webp",
  "spiderman_mcu_inside_out":"cdn/value.941185393d360787e86763ac2c9d2b59ae3bbe4f8bf099996dfbc3b03143a372.webp",
