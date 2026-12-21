@@ -1,3 +1,4 @@
+import {hand} from 'lib/hands'
 import {pose} from 'lib/motion'
 const jeans={kind:'legs',matter:'denim',tone:'#34435a',fit:.29,hem:'floor'}
 const boots={kind:'shoes',like:'work boot',tone:'#513627',trim:'#a78a63',tone2:'#241f1c',matter:'leather'}
@@ -37,7 +38,13 @@ export function syncActors(){
  pose(b,'head',-.055,-turn*.28,0,w)
  for(let side of ['left','right']){let d=side==='left'?-1:1
  pose(b,side+'UpperLeg',1.54,-d*.105,0,w);pose(b,side+'LowerLeg',-1.13,0,0,w)
- pose(b,side+'UpperArm',1.17-d*turn*.255,0,-d*.64,w);pose(b,side+'LowerArm',.98,-d*.22,0,w);pose(b,side+'Hand',-.14,0,d*.04,w)
+ for(let part of ['UpperArm','LowerArm','Hand'])pose(b,side+part,0,0,0,0)
+ let key=side+'Rim',grip=b[key]
+ if(seat){let boat=seat.motorArt===1,r=boat?.32:.20,a=-turn*.56+d*.29
+ if(!grip){grip=spawn({rimPoint:true,passable:true,at:[seat,0,0,0],size:[.034,.108,.034],rotation:[0,0,0]});b[key]=grip}
+ grip.at=[seat,(boat?0:-.45)+d*r*Math.cos(a),(boat?4.47:1.39)+d*r*Math.sin(a),boat?1.2:-.37];grip.rotation.z=a
+ hand(b,side,grip)
+ }else if(grip){hand(b,side,null);destroy(grip);b[key]=null}
  }}if(seat){b.avatar.grounded=false;b.at=[seat,seat.motorArt?0:-.45,seat.motorArt?4.4:1.055,seat.motorArt?1.79:.095];b.rotation=[0,0,0];continue}b.at=[p.at.space,p.at.x,p.at.y+(b.size.y-p.size.y)*.5,p.at.z];b.rotation.y=p.rotation.y;b.avatar.grounded=p.motion.move.stands&&!p.motion.move.swims
  }
  for(const b of having('portraitBody'))if(!b.driver?.voyage||b.driver.performer!==b)destroy(b)

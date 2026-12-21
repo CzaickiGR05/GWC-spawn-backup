@@ -66,3 +66,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 • Keep the coastal loop above the pond banks across the full width of the asphalt. Water still blocks cars off-road.
 
 2026-12-21 • Grade all roads, move parking out of lanes and render dashes as asphalt paint instead of separate pieces.
+
+2026-12-21 • Replace fixed driving arm angles with individual rotating hand targets on each wheel.
