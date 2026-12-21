@@ -42,7 +42,7 @@ b.at=[axis,0,0,0];b.rotation=[tilt,b.roll+twist+.34*land,.034*weight-.11*land];e
 for(let {s,arm,hand,leg,foot,wing,flap} of b.links){let shot=!seat&&j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0)+fly*(1.57-pitch):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*sin(phase-.21)*gait*.57-.16*flex-fly*.12+land*(s>0?.78:-1.06)+s*b.roll*.15+.26*brake
 let lift=max(0,s*cos(phase+.4)),knee=flex*(.14+1.05*lift*lift+.16*max(0,-s*sin(phase))),swing=s*stride*.635
 let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
- if(mark>=110){arm.at.x=s*(seat&&(ford||buggy)?.249:.3);let fit=seat&&(ford||buggy)?.83:1;arm.size=[fit,fit,fit];hand.size=[fit,fit,fit]}
+ if(mark>=110){arm.at.x=s*(seat&&(ford||buggy)?.249:.3);let fit=seat&&(ford||buggy)?.83:1;arm.size=[fit,fit,fit];hand.size=[fit,fit,fit];let tucked=seat&&(ford||buggy);foot.size=tucked?[.92,.73,.86]:[1,1,1]}
  ease(arm,ford?.54-s*.23*(seat.turnInput||0):seat?.8-s*.13*(seat.turnInput||0):reach,0,seat?-s*.14:s*(e===2?1.35:e===3?-.51:up?.68:blast?.67:v.hover?.33-.21*fly+.34*brake+s*b.roll*.08:.14+.052*flex+land*(s>0?-.34:.87)),shot?1-(1-k)**2:k)
  ease(hand,up?1.64:ford?1.28+s*.31*(seat.turnInput||0):seat?.68:shot?0:.19+land*(s>0?.19:1.27)-.08*fly+flex*(.27-.18*s*sin(phase-.55)),e===4||e===3?s*1.15:0,0,k)
  ease(leg,seat?1.55:swing+.51*knee-tilt+land*(s>0?.66:2.61)+tuck+s*b.roll*.08,-twist*1.32+land*(s>0?-.25:.69),s*.045*fly-.033*weight,stepK)

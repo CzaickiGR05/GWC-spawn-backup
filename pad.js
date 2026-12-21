@@ -45,7 +45,7 @@ export function draw(p,near,driving=false){track(p);let v=p.voyage,m=v.mode;cons
   name.style=`font:900 ${barWidth<185?11:14}px Arial;letter-spacing:.015em;color:#f7f7ec;white-space:nowrap;`
   name.text=(iron?'IRON MAN   ':'SPIDER-MAN   ')+points(v)+' HP';keys.trick.text=iron?'LOCK':'EVADE'
   status.style=`font:bold ${barWidth<185?11:13}px Arial;letter-spacing:.02em;color:${flash?'#94f5ff':'#ffdaad'};`
-  status.text=iron?`UM ${Math.floor(v.charge)}%    /    ${v.jet>.4?'JET':v.hover?'HOVER':equipped(p,cast[4])?.visualOverride?.mark?'MK '+equipped(p,cast[4]).visualOverride.mark:'MK VII'}`:flash?'DODGE NOW':`UM ${Math.floor(v.charge)}%    /    ZIP ${zips>0?'◆':'◇'}${zips>1?'◆':'◇'}`
+  status.text=iron?`UM ${Math.floor(v.charge)}%    /    ${v.jet>.4?'JET':v.hover?'HOVER':equipped(p,cast[4])?.visualOverride?.mark>=110?equipped(p,cast[4]).name.toUpperCase():equipped(p,cast[4])?.visualOverride?.mark?'MK '+equipped(p,cast[4]).visualOverride.mark:'MK VII'}`:flash?'DODGE NOW':`UM ${Math.floor(v.charge)}%    /    ZIP ${zips>0?'◆':'◇'}${zips>1?'◆':'◇'}`
   power.style=`height:100%;width:${Math.min(100,v.charge)}%;background:linear-gradient(90deg,#bc2631,#fb6b5e);`
   rounds.style=`position:absolute;left:${d-3}px;top:${center+40}px;width:${barWidth}px;height:25px;${mid}font:800 ${barWidth<185?11:14}px Arial;letter-spacing:.05em;background:#0b1c30eb;color:${(iron?heat<85:shots)?'#deeffe':'#ffc070'};border-bottom:2px solid #ab3940;${pass}`
   rounds.text=iron?'HEAT  '+'▮'.repeat(shots)+'▯'.repeat(10-shots)+'  '+heat+'%':'WEB   '+('▮'.repeat(shots)+'▯'.repeat(10-shots))+'   '+shots
