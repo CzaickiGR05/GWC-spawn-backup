@@ -10,7 +10,14 @@ if(n===2)ball(P,0,0,-.09,.204,.067,.182)
 if(n===3){ball(P,0,-.086,.015,.102,.18,.12);ball(P,0,-.235,0,.065,.15,.063,.22);ball(P,0,-.342,-.041,.104,.064,.131);for(let j=-1;j<=1;j++)ball([.92,.06,76],j*.064,-.35,-.145+.024*Math.abs(j),.023,.024,.058,.3)}
 if(n===4){for(let i=0;i<17;i++)ball(P,0,.04*Math.sin(i*.34),i*.052,.109-i*.005,.105-i*.005,.094);for(let i=0;i<5;i++)ball(i?O:G,0,-.03,.88+.044*i,.091-i*.017,.09-i*.016,.054)}
 if(n===13){g.color([.91,.02,277]);for(let i=0;i<22;i++){let a=i*.2856;ball([.92,.027,276],.105*Math.cos(a),.105*Math.sin(a),0,.023)}}
-if(n===5||n===6){if(n===6)g.emissive(1,.15,77,2);for(let j=0;j<4;j++){let x=.11+j*.211;ball(n===6?G:O,x,.07,.12,.144,.032,.294-j*.032,0,-.35);ball(G,x,.094,.12,.013,.023,.294-j*.032,0,-.35)}ball(G,.415,.08,-.104,.483,.044,.053,0,-.17)}
+if([5,6,15,16].includes(n)){
+ if(n>=15)g.scale(-1,1,1)
+ if(n%10===6)g.emissive(1,.15,77,2)
+ function wing(u,v){let edge=Math.sin(Math.PI*u),fold=.055*Math.sin(3*Math.PI*u)**2;return [.92*u,.035+.195*edge-.12*u-.14*v*edge+.022*Math.sin(6*Math.PI*u)*v,-.17*edge+.17*u+(.19+.38*edge-fold*2)*(1-u**4)*v]}
+ g.color(O);for(let i=0;i<48;i++)for(let j=0;j<8;j++)g.quad(wing(i/48,j/8),wing((i+1)/48,j/8),wing((i+1)/48,(j+1)/8),wing(i/48,(j+1)/8))
+ for(let i=0;i<40;i++)ball(G,...wing(i/40,0),.035,.031,.032)
+ for(let i=1;i<=3;i++)for(let j=0;j<15;j++)ball(G,...wing(.32+(i/3-.32)*j/15,j/15),.018,.017,.029)
+}
 if(n===7){g.emissive(.82,.14,80,.32);ball(T,0,0,0,.071);ball(T,0,-.026,.134,.036,.038,.156,.22);for(let s of [-1,1]){ball(W,s*.041,.02,-.048,.035);ball(B,s*.04,.02,-.078,.015);ball(T,s*.033,-.063,.014,.013,.046,.013)}}
 if(n===8)ball([.85,.11,341],0,0,0,.237,.009,.05)
 if(n===9){for(let i=0;i<8;i++){let a=i*Math.PI/4;ball(G,1.68*Math.sin(a),1.68*Math.cos(a),.18,.168,.36,.12,0,0,-a);ball([.8,.17,181],1.68*Math.sin(a),1.68*Math.cos(a),.26,.114,.19,.095,0,0,-a)}for(let j=0;j<26;j++){let u=j*.242;ball([.46,.08,292],1.65*Math.sin(u),1.65*Math.cos(u),0,.262,.224,.24,0,0,-u)}g.emissive(1,.17,80,4);for(let j=0;j<36;j++){let u=j*.17453;ball(G,1.45*Math.sin(u),1.45*Math.cos(u),0,.16,.065,.26,0,0,-u)}}
