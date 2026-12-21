@@ -12,6 +12,17 @@ const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b460
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
 // Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
 const proofs={
+ "spiderman_1602":"cdn/value.c34777e84845a20adee9be2ebfdacd17db632a03b40d47a245ff02bfb56a4c42.webp",
+ "spiderman_poison":"cdn/value.42ea31bf81b48ceb85bbfa64a8268c707aabc551bb2ec23a1621876e1505d57a.webp",
+ "spiderman_super_stories":"cdn/value.e6ba65260ad02ccb9cf6868390665eb5bf453a111db0df8a6799b0dad9579a7b.webp",
+ "spiderman_personalized_dvd":"cdn/value.99e6c89eeb5faaa95393ee89242ab5268b3e4be8b5443652b042897b5cc2ccf5.webp",
+ "spiderman_marvel_tokon":"cdn/value.8cec6c118d86ba44ba063d553f7cc0f7f1038beb6a2f3d5d22001c5a09d944d9.webp",
+ "spiderman_reilly_classic":"cdn/value.06d198f721ef93df94dba1b470dc1d8f944504a35e02e6c896a5c511374c4e7a.webp",
+ "spiderman_reilly_carnage":"cdn/value.9e30ccc487e860c347cf5e0e19e7ed077866415f2e65f1daf5e391707e2a3856.webp",
+ "spiderman_reilly_chasm":"cdn/value.8a348bf656d7e05559cac34aaa8758b4e7f5cd460e24ab12c114fbfbf8ee2d6e.webp",
+ "spiderman_comics_spiderverse_uk":"cdn/value.7b3e477a3d00e445a20bd5f4fe8769b8d04714da7b794506056fec7a08361e4d.webp",
+ "spiderman_comics_spiderverse_spiders_man":"cdn/value.0a221d1e6175d5ac3f5887718bf4f45f65be81736c2ac9e14c392388a768a5b4.webp",
+
  "spiderman_comics_bagley":"cdn/value.c39e7b929a1941719f9029f9614f9e2f319ddf45304fc45403082e153b43b9f7.webp",
  "spiderman_comics_black_suit":"cdn/value.59affefb0371d4e8dd6d6f1df4bf3b5a25f585b288062d35db145b74d91338b3.webp",
  "spiderman_comics_scarlet":"cdn/value.0d3400bf47f1f42a5571806582fefdf93acb626ccf9ba8fbb78ea7aae8fe5db3.webp",
