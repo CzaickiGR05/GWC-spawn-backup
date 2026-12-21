@@ -1,5 +1,5 @@
 import {raycast} from 'lib/ray'
-import {column} from './land/ground'
+import {column,roadsD} from './land/ground'
 import {unlocked} from './catalog'
 import {sound} from 'lib/sound'
 import {settle,pavement} from './chassis'
@@ -11,16 +11,20 @@ function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:non
 function clear(){if(ghost)destroy(ghost);ghost=null}
 function check(x,z,a,k,car,placing){let w=k?1.91:1.06,l=k?5.6:2.47,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';let skip=t=>t===car||t===ghost||t.at?.parent===car&&car!=null
 for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=k?column(X,Z,1):pavement(X,Z);if(k){if(y> -2.16)reason='Find deeper water'}else{if(y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
-if(!k&&hi-lo>1.65)reason='Too steep';if(k)h=-1.35
+if(!k&&hi-lo>1.65&&roadsD(x,z)>4.5)reason='Too steep';if(k)h=-1.35
 let pitch=k?0:Math.atan2(front-back,l*2),roll=k?0:Math.atan2(right-left,w*2)
-for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([1,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit){reason='Not enough clearance';break}}}
+for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([1,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit&&(k||hit.thing||roadsD(x,z)>4.5)){reason='Not enough clearance';break}}}
 if(placing&&!reason)for(let v=-l;v<=l;v+=.6){if(raycast([1,x+s*v-c*w,h+1-v*pitch-w*roll,z+c*v+s*w],[c,roll,-s],2*w,skip)){reason='Space blocked';break}}
 for(let o of near([1,x,h,z],k?10:7,'cape'))if(o.cape>=21&&o.cape<=23){let dx=o.at.x-x,dz=o.at.z-z;if(abs(dx*c-dz*s)<w+.16&&abs(dx*s+dz*c)<l+.16)reason='Tree in the way'}
 return [h,pitch,roll]}
-function sit(p,t){p.voyage.seat=t;speed=slide=steer=vy=0;kind=t.motorArt;p.shoulder=false;p.motion.move.x=p.motion.move.z=0;mainCamera.eye.look.turn=t.rotation.y;mainCamera.eye.look.tilt=0;engine=sound(kind?'cdn/sfx-marine-diesel-trawler-engine-idling-loop.mp3':'cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',t,{loop:true,gain:.52});sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t);clear()}
-function leave(p,t){let a=t.rotation.y;for(let side of [-1,1]){let d=side*(kind?2.6:1.58),x=t.at.x+d*cos(a),z=t.at.z-d*sin(a),hit=raycast([1,x,t.at.y+2.6,z],[0,-1,0],6,t);if(hit&&hit.y>t.at.y+1.55)continue;p.at=[1,x,Math.max(-1.32,hit?.y??column(x,z,1))+.96,z];break}p.voyage.seat=null;p.motion.move.vy=0;engine?.stop(.4);t.passable=false;t.turnInput=0;hide()}
+function sit(p,t){p.climb=0;p.exiting=false;p.voyage.seat=t;speed=slide=steer=vy=0;kind=t.motorArt;p.shoulder=false;p.motion.move.x=p.motion.move.z=0;mainCamera.eye.look.turn=t.rotation.y;mainCamera.eye.look.tilt=0;engine=sound(kind?'cdn/sfx-marine-diesel-trawler-engine-idling-loop.mp3':'cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',t,{loop:true,gain:.52});sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t);clear()}
+function leave(p,t){p.climb=undefined;p.exiting=false;let a=t.rotation.y;for(let side of [-1,1]){let d=side*(kind?2.6:1.58),x=t.at.x+d*cos(a),z=t.at.z-d*sin(a),hit=raycast([1,x,t.at.y+2.6,z],[0,-1,0],6,t);if(hit&&hit.y>t.at.y+1.55)continue;p.at=[1,x,Math.max(-1.32,hit?.y??column(x,z,1))+.96,z];break}p.voyage.seat=null;p.motion.move.vy=0;engine?.stop(.4);t.passable=false;t.turnInput=0;hide()}
 export function garage(p,dt,n){hide();let v=p.voyage,g=p.voyage,t=g.seat;if(v.mode!==3||v.hp<=0){clear();if(t)leave(p,t);if(!v.inGame&&owned.length){for(let o of owned)if(o?.at)destroy(o);owned=[]}return false}let open=g.open.pressed||menu.press.pressed,ok=n.ok||accept.press.pressed,use=v.use.pressed||cancel.press.pressed
-if(t){if(use||open||n.pause){leave(p,t);return true}let a=t.rotation.y,b=t.at,k=t.motorArt,gas=clamp(p.walk.move.forward+(v.rt.held?1:0)-(v.lt.held?1:0),-1,1),hand=g.brake.held,turn=p.walk.move.right,old=speed
+if(t){if(use||open||n.pause)p.exiting=true
+ if(p.exiting||p.climb<1){p.climb=clamp((p.climb??1)+(p.exiting?-1:1)*dt/(t.motorArt?1.55:1.02),0,1);speed=slide=0
+ if(p.exiting&&p.climb<=0){leave(p,t);return true}
+ if(p.climb<1){p.at=[t,t.motorArt?0:-.45,t.motorArt?4.4:1.055,t.motorArt?1.79:.095];return true}}
+ let a=t.rotation.y,b=t.at,k=t.motorArt,gas=clamp(p.walk.move.forward+(v.rt.held?1:0)-(v.lt.held?1:0),-1,1),hand=g.brake.held,turn=p.walk.move.right,old=speed
 steer+=(turn-steer)*(1-Math.exp(-dt*(k?2:5)));speed+=dt*(gas*(gas*speed<0?11:k?3:6.6)-speed*(k?.14:.088)-speed*abs(speed)*.006);speed=clamp(speed,-7,k?14:26);speed=Math.sign(speed)*Math.max(0,abs(speed)-dt*(hand?10:gas?0:.67));let yaw=-steer*speed*(k?.063:.195)/(1+abs(speed)*(k?.06:.099))*(hand?1.36:1);slide+=(-speed*yaw-slide*(k?2:hand?1.5:8))*dt;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,k,t,false)
 if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);bump=time.now+.6}speed=-old*.18;slide=0}else{b.x=x;b.z=z;t.rotation.y=a;if(k){let y=h+.105*sin(time.now*2)+.06*cos(b.x*.74+time.now);vy+=((y-b.y)*38-vy*7)*dt;b.y+=vy*dt;t.rotation.x+=((.028*sin(time.now*1.76)+speed*.004)-t.rotation.x)*Math.min(1,dt*4);t.rotation.z+=(clamp(speed*yaw*.041,-.23,.23)+.05*cos(time.now*1.6)-t.rotation.z)*Math.min(1,dt*4)}}
 t.turnInput=steer
