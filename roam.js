@@ -1,3 +1,5 @@
+import {garage} from './garage'
+import {holster} from './combat'
 import {bank} from './geography'
 import {dialogue,aimVoice} from './dialogue'
 import {beats} from './delivery'
@@ -64,7 +66,7 @@ function talking(){
 }
 function reaction(p,k){act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?'cdn/value.4aa5c3cb126c941cba9d6e1dedf07fee2b1e3a4b73f2980ed4703516592a10d9.mp3':take(k))}
 export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
- let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){combat(p,dt,{});if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false}if(go==='deploy'){combat(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell('Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume')v.mode=3;return}
+ if(garage(p,dt,n)){holster(p);return}let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){combat(p,dt,{});if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false}if(go==='deploy'){combat(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell('Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume')v.mode=3;return}
  if(m!==3){if(key===0)v.mode=3;if(key>0&&LevelManager.canChange(p)){v.mode=[3,1,2,0][key];if(key===3){v.inGame=false;v.destination=0}else v.destination=v.destination||1}return}
  if(n.pause||f.pause){v.mode=4;return}if(v.map.pressed||f.map){v.mode=5;return}
  if(Math.abs(a.x)<6&&a.z < -7 && !passed){passed=true;tell('Follow the planks past the Orca to the bell',2.3)}

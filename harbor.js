@@ -33,7 +33,7 @@ export function setHarbor(enabled){
  if(enabled){for(const t of having('cape'))if(t.cape===27)return;for(const t of having('harbor'))destroy(t);shore();districts()}
  if(!enabled){for(let t of having('harbor'))destroy(t);return}
  spawn({harbor:true,passable:false,at:[1,140,-41.35,90],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:5,waves:[.25,.2]}})
- for(let [x,y,z,yaw,k] of docks)spawn({harbor:true,passable:false,at:[1,x,y,z],rotation:[0,yaw,0],waterfront:k})
+ for(let [x,y,z,yaw,k] of docks)if(k===3||k===4)spawn({harbor:true,motorArt:k-3,passable:false,at:[1,x,y,z],rotation:[0,yaw,0]});else spawn({harbor:true,passable:false,at:[1,x,y,z],rotation:[0,yaw,0],waterfront:k})
 }
 import {column} from './land/ground'
 function shore(){let n=123,r=()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)

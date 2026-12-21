@@ -4,6 +4,7 @@ import {raycast} from 'lib/ray'
 import {surge} from './arrival'
 let arm=3.45,zoom=0
 on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;if(!v||v.mode===0||v.mode===2||v.mode===7||(!v.destination&&v.mode===1)){let a=.19*Math.sin(now*.31);let d=(canvas.width<canvas.height?13:10)-surge*7;c.at=[2,d*Math.sin(a),1000+.42*Math.sin(now*.55),d*Math.cos(a)];c.rotation=[-.03*Math.sin(now*.55),a,0];continue}if(!p.at)continue;if(v.mode===1){if(p.showOwl&&exposing(c,dt))continue;c.at=[3,0,50,5];c.rotation=[0,0,0];c.camera=.48;continue}
+ const ride=p.garage?.seat;if(ride?.at){let b=ride.at,a=c.eye.look.turn,k=ride.motorArt,d=k?15:8,r=Math.max(-.85,Math.min(.08,c.eye.look.tilt-.27));c.camera=1.05;c.at=[1,b.x+Math.sin(a)*d,b.y+(k?3:1.35)-Math.sin(r)*d,b.z+Math.cos(a)*d];c.rotation=[r,a,0];continue}
  zoom+=((p.shoulder&&v.mode===3?1:0)-zoom)*(1-Math.exp(-16*dt))
  const narrow=canvas.width<canvas.height,wide=me.fov||(narrow?1.3:canvas.height<480?.95:1.1)
  const phase=p.dramatic,boom=Math.max(0,1-(time.now-(p.impactTime??-8))/.52)**2,cinema=phase==null?0:Math.sin(phase*.766)
