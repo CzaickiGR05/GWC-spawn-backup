@@ -26,10 +26,10 @@ function chip(b,text,x,y,col='#061c2eee'){b.style=`position:absolute;left:${x};t
 function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:none'}
 function clear(){sending=false;if(ghost)destroy(ghost);ghost=null}
 function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';k=def.sea;let skip=t=>!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
-for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=k?column(X,Z,1):pavement(X,Z);if(k){if(y> -2.16)reason='Find deeper water'}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
-if(!k&&(placing||lo>-.47)&&hi-lo>1.65&&roadsD(x,z)>5.6)reason='Too steep';if(k)h=-1.35
+for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=k?column(X,Z,1):pavement(X,Z);if(k){if(placing&&y> -2.16)reason='Find deeper water';hi=Math.max(hi,y)}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
+if(!k&&(placing||lo>-.47)&&hi-lo>1.65&&roadsD(x,z)>5.6)reason='Too steep';if(k)h=Math.max(-1.35,hi+.1)
 let pitch=k?0:Math.atan2(front-back,l*2),roll=k?0:Math.atan2(right-left,w*2)
-for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([1,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit&&(k||hit.thing?.at||lo>-.47&&roadsD(x,z)>5.6)){reason='Not enough clearance';break}}}
+for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([1,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit&&(k?!!hit.thing?.at:hit.thing?.at||lo>-.47&&roadsD(x,z)>5.6)){reason='Not enough clearance';break}}}
 if(placing&&!reason)for(let v=-l;v<=l;v+=.6){if(raycast([1,x+s*v-c*w,h+1-v*pitch-w*roll,z+c*v+s*w],[c,roll,-s],2*w,skip)){reason='Space blocked';break}}
 for(let o of near([1,x,h,z],k?10:7,'cape'))if(o.cape>=21&&o.cape<=23){let dx=o.at.x-x,dz=o.at.z-z;if(abs(dx*c-dz*s)<w+.16&&abs(dx*s+dz*c)<l+.16)reason='Tree in the way'}
 return [h,pitch,roll]}
@@ -48,7 +48,7 @@ let dirt=k?0:clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
 let yaw;[speed,slide,steer,yaw]=drive(t,dt,speed,slide,steer,gas,turn,hand,dirt,water,k);
 if(!k){rut(t);plow(t,speed)}t.roadV=speed;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,t.motorArt,t,false)
 if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*2.5;t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{let loss=pedImpact(t,x,z,a,speed,slide,byId.get(t.motorArt));speed*=loss;slide*=loss;b.x=x;b.z=z;t.rotation.y=a; }
-if(k){let hull=byId.get(t.motorArt);floatHull(t,dt,speed,t.yawRate,hull.l,hull.w)}
+if(k){let hull=byId.get(t.motorArt);speed=runAground(t,dt,speed,t.yawRate,hull);slide*=Math.exp(-dt*t.grounded*5);t.roadV=speed}
 t.turnInput=steer
 if(!k){dirt*=1-water;settle(t,dt,speed,old,yaw);t.shock=Math.max(0,(t.shock||0)-dt*3);t.pace=abs(speed);grind(t,speed,slide,water)
 let strain=skid(t,speed,slide,yaw,hand,gas*old< -4,water)
@@ -71,7 +71,7 @@ function drift(t,dt){let f=t.coast;if(!f)return
  if(!sea){rut(t);plow(t,f.v)}let [h]=check(x,z,a,t.motorArt,t,false)
  if(reason){if(abs(old)>2){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2)}f.v=-old*.18;f.u=f.w=0}else{let loss=pedImpact(t,x,z,a,f.v,f.u,byId.get(t.motorArt));f.v*=loss;f.u*=loss;b.x=x;b.z=z;t.rotation.y=a}
  t.roadV=f.v;t.pace=abs(f.v);t.turnInput*=Math.exp(-dt*5)
- if(!sea)settle(t,dt,f.v,old,f.w);else{let hull=byId.get(t.motorArt);floatHull(t,dt,f.v,f.w,hull.l,hull.w)}
+ if(!sea)settle(t,dt,f.v,old,f.w);else{let hull=byId.get(t.motorArt);f.v=runAground(t,dt,f.v,f.w,hull);f.u*=Math.exp(-dt*t.grounded*5)}
  if(t.flood>.55)t.wreck=true
  if(t.wreck||Math.hypot(f.v,f.u)<.16){t.coast=null;t.roadV=t.pace=0}
 }
@@ -108,3 +108,27 @@ function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCam
  let helm=d.z<.59,exit=d.z>3.27
  if(helm||exit)chip(cancel,p.voyage.use.label+(helm?' Take helm':' Disembark'),'50%','85%');else if(d.z>2.31)chip(line,'Wheelhouse ahead','50%','85%')
  if(use&&(helm||exit)){if(exit)unboard(p);else{for(let light of d.lights||[])destroy(light);p.deck=null;t.visit=false;sit(p,t)}}return true}
+// Fit a support plane to the curved keel, including the raised stem.
+function runAground(t,dt,v,yaw,hull){
+ let b=t.at,r=t.rotation,s=sin(r.y),c=cos(r.y),rows=[],maxY=-10,lead=0,side=0
+ for(let j=-2;j<=2;j++){
+ let z=j*hull.l*.39,base=1.18-.93*(.5-.25*j)**2,span=hull.w*.56*(1-(.5-.25*j)**4),l=column(b.x+s*z-c*span,b.z+c*z+s*span,1),h=column(b.x+s*z+c*span,b.z+c*z-s*span,1),y=Math.max(h,l)+base
+ rows.push([y,z,span]);if(y>maxY){maxY=y;lead=z;side=clamp((h-l)/Math.max(.8,2*span),-.26,.26)}
+ }
+ let g=clamp((maxY+1.44)/1.24,0,1),old=t.grounded||0,m=abs(v);t.grounded=g
+ floatHull(t,dt,v*(1-g),yaw,hull.l,hull.w)
+ if(!g)return v
+ let trim=clamp((Math.max(-1.35,rows[0][0])-Math.max(-1.35,rows[4][0]))/(hull.l*1.56),-.36,.36)
+ r.x+=(trim-r.x)*(1-Math.exp(-dt*9*g));r.z+=(side-r.z)*(1-Math.exp(-dt*7*g))
+ let floor=-2
+ for(let [y,z,x] of rows)floor=Math.max(floor,y+z*sin(r.x)+abs(x*sin(r.z)))
+ if(b.y<floor){b.y=floor;t.hydro.up=Math.max(0,t.hydro.up)}
+ if(old<.18&&g>=.18&&m>2.2){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t,{gain:clamp(m*.1,.35,1),rate:.76});if(m>4)wound(t,(m-4)**2*.49,lead)}
+ if(m>.85&&g>.22&&time.now>(t.scuff||0)){
+ t.scuff=time.now+.11
+ for(let i of [-1,1]){let x=b.x+lead*s+i*c,z=b.z+lead*c-i*s,y=column(x,z,1);if(y>-.1)spawn({at:[1,x,y+.13,z],passable:true,color:[.78,.065,84],'fx/emit':{dust:.52,out:.9,push:[s*v*.3,1,c*v*.3],lasts:.57},ends:time.now+.13})}
+ }
+ let drag=g*(3.95+.028*m*m)+Math.max(0,Math.sign(v)*trim)*6*g
+ t.yawRate*=Math.exp(-5*g*dt)
+ return Math.sign(v)*Math.max(0,m-drag*dt)
+}

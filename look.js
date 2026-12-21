@@ -71,9 +71,9 @@ fn water(w:Water)->vec4f{
  let bubbles=grained((p*7.6+eddy*3.4+t*.38)/128.).xy;
  let fleck=grained((p*27.+bubbles*2.+eddy*4.1)/128.).x;
  let froth=bodyFoam*(1.+eddy.x*.87+bubbles.x*.83+fleck*.57);
- let fizz=smoothstep(.19,.64,froth);
+ let fizz=smoothstep(.26,.96,froth);
  let under=mix(litSea.rgb,vec3f(.081,.33,.355),.68*smoothstep(.015,.46,froth));
- return vec4f(mix(under,vec3f(.78,.88,.91)*(.92+.27*bubbles.y+.26*fleck),fizz*.95),litSea.a);
+ return vec4f(mix(under,vec3f(.78,.88,.91)*(.92+.27*bubbles.y+.26*fleck),fizz*.87),litSea.a);
 }
 fn amityWater(w:Water)->vec4f{
  let base=waterPlain(w);

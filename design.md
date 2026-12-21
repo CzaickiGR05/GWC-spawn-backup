@@ -132,3 +132,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Low-speed exits carry a few running steps, no injury below my 18 mph default (adjustable); ease into a tumble above it rather than applying a flat 17 damage. Drive ambience follows the vehicle in world space.
 
 2026-12-21 — Vehicle hits use the moving hull instead of a proximity trip or hard stop. Speed and contact angle drive injury, limp impulse and slide. Applies to coasting vehicles too.
+
+2026-12-21 — Orca: instead of a depth wall under way, run onto shore on momentum. My tuning: grounding hits above 4 m/s damage the hull, sand drag strands a fully beached boat. Deployment still needs deep water. Speed and turn shape fading foam on the surface.
