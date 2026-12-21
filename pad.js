@@ -13,7 +13,7 @@ const um=btn('','ULTIMATE'),action=btn('','USE'),notice=box(''),reticle=box(`pos
 const rounds=btn(panel+'position:absolute;left:0;top:84px;width:155px;height:34px;color:#ffda87;', ''),boss=box(''),hurt=box(''),hud=box(hide,'',[hurt,vitals,rounds,touch,top,reticle,um,action,notice,boss]);
 let toast='',until=0;export function tell(text,duration=2.8){toast=text;until=time.now+duration}
 export function pressed(){return keys.jump.press.pressed}
-export function draw(p,near){let v=p.voyage,m=v.mode;const [x,y,w,h]=canvas.safeArea;hud.style=m===3?`position:absolute;left:${x+8}px;top:${y+8}px;width:${w-16}px;height:${h-16}px;`:hide; if(m!==3){p.shoulder=false;p.touchAim=false;return {}}
+export function draw(p,near,driving=false){let v=p.voyage,m=v.mode;const [x,y,w,h]=canvas.safeArea;hud.style=m===3&&!driving?`position:absolute;left:${x+8}px;top:${y+8}px;width:${w-16}px;height:${h-16}px;`:hide; if(m!==3||driving){p.shoulder=false;p.touchAim=false;return {}}
  if(pointer.touch&&keys.focusGun.press.pressed)p.touchAim=!p.touchAim
  p.shoulder=!!(v.focusGun.held||v.lt.held||pointer.touch&&p.touchAim)
  keys.focusGun.text=p.shoulder?'WIDE':'AIM'
