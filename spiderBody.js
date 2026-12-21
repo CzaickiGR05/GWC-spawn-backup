@@ -5,7 +5,7 @@ import {spider,finishes} from './spiderProfile'
 import {build} from 'lib/mesh'
 import {threads} from './aerial'
 export {attributes} from 'lib/mesh'
-export const local=true,schema={ink:"u8",cut:"u8",rows:'vec4f[96]'},bounds=5,pointerEvents='none'
+export const local=true,schema={poses1967:"range",ink:"u8",cut:"u8",rows:'vec4f[96]'},bounds=5,pointerEvents='none'
 export const shader=`
 struct VertexOutput {at:vec3f, normal:vec3f, cloth:vec4f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
@@ -114,6 +114,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  const old=b.prev,current=b.prev=[],tight=k>=11&&k<=20,rate=tight?42:k===3||k===10||k===22?36:k===5||k===8?31:k?22:19
  b.lastPose=k
  function ease(list){return list.map(value=>{let i=current.length,last=old?.[i]??value,d=value-last,linear=i===6
+ if(b.spiderBody.cut===29){let n=linear?value:Math.round(value*14)/14;current.push(n);return n}
  let delta=linear?d:Math.atan2(sin(d),cos(d)),limit=linear?6:i===0||i===1?24:32
  let move=delta*(1-Math.exp(-rate*dt)),n=last+min(limit*dt,max(-limit*dt,move));current.push(n);return n})}
  ;[tilt,spin,roll,bend,twist,look,lift]=ease([tilt,spin,roll,bend,twist,look,lift])
@@ -138,12 +139,12 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  let leg=B[l]=bone(P,s*.088,.938,0,L,0,s*H),shin=B[l+1]=bone(leg,s*.088,.507,0,K);B[l+2]=bone(shin,s*.088,.097,0,-L-K-.14*run,-s*.14)
  let arm=B[a]=bone(C,x,1.398,0,U,Y,s*W),fore=B[a+1]=bone(arm,x,1.115,0,F,0,J),hand=B[a+2]=bone(fore,x,.848,0,R,shot?-s*1.42:0)
  for(let i=0;i<5;i++){let curl=shot?(i===1||i===2?1.66:.03):k===21&&i<2||k===24&&(i===0||i===4)?0:fist;B[(s===1?15:20)+i]=bone(hand,s*(i===4?.18:.204),i===4?.821:.774,(i===4?-.03:(i-1.5)*.021),0,0,-s*curl)}
- if(p){let [X,A,Z]=hand.map(row=>dot(row,x,.844,0)),y=b.rotation.y;p[s===1?'spRight':'spLeft']={x:b.at.x+X*cos(y)+Z*sin(y),y:b.at.y+A,z:b.at.z+Z*cos(y)-X*sin(y)}}
+ if(p)b[s===1?'rightCel':'leftCel']=hand.map(row=>dot(row,x,.844,0))
  }
  if(b.spiderBody.cut===22){let goal=min(1,speed*.075+(air?.34:0)),f=b.flutter=(b.flutter||0)+(goal-(b.flutter||0))*(1-Math.exp(-dt*6));for(let j=0;j<4;j++)B[25+j]=bone(C,0,1.45,.127,-j*(.091+.25*f+.042*sin(m-j)),0,.04*sin(m-j)*j)}
  let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
 }
-export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{ink:Math.max(0,finishes.indexOf(skin?.visualOverride?.shaderProfile)),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
+export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{poses1967:{value:8,min:4,max:24},ink:Math.max(0,finishes.indexOf(skin?.visualOverride?.shaderProfile)),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
 export function step(){
  for(let p of having('voyage','player','at')){
   let v=p.voyage,b=p.spSkin
@@ -163,7 +164,12 @@ on('frame',(now,elapsed)=>{
   b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
   b.riding=!!seat
   b.at=seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
-  animate(b,p,dt)
+  const retro=b.spiderBody.cut===29,hold=1/(b.spiderBody.poses1967.value||8),elapsedPose=(b.exposure||0)+dt
+  const state=v.spPose+100*(+!!p.motion.move.airborne)+200*(+!!seat)
+  if(!retro||state!==b.celState||elapsedPose>=hold){
+   animate(b,p,retro?elapsedPose:dt);b.exposure=retro&&state===b.celState?elapsedPose%hold:0;b.celState=retro?state:null
+  }else b.exposure=elapsedPose
+  for(let side of [1,-1]){let [X,A,Z]=b[side===1?'rightCel':'leftCel'],y=b.rotation.y;p[side===1?'spRight':'spLeft']={x:b.at.x+X*cos(y)+Z*sin(y),y:b.at.y+A,z:b.at.z+Z*cos(y)-X*sin(y)}}
   if(p.player===me)threads(p)
  }
 })
