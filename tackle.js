@@ -1,7 +1,7 @@
 import {sidearm} from './revolver'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const surfaces={cratePine:'cdn/texture-warm-honey-golden-rough-sawn-pine-timber-grain-dark-knots-saw-marks.png.pbr.json'}
+export const surfaces={cratePine:'cdn/texture-honey-pine-wood-grain.png.pbr.json'}
 export const local=true,schema='u8',shader=material(surfaces).replace('c.uv = v.uv;',`c.uv = v.uv;
  if(tackle(k)==5.0 || tackle(k)==6.0){
   let amount=sightLock_blend(k);

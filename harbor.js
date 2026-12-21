@@ -7,7 +7,6 @@ const docks=[
  [-6,0,-15,1.5708,1],
  [370,1.95,146,0,2],
  [375,1.82,149,1.57,3],
- [5,-1.35,-18,0,4],
  [17,0,-2,0,5],
  [1.9,0,-33,0,6],
  [-6,0,-7,1.5708,7],
@@ -28,7 +27,7 @@ const docks=[
 ]
 
 export function setHarbor(enabled){
- if(enabled){for(const t of having('cape'))if(t.cape===27){if(!t.season75){for(let d of having('harbor','cape'))if(d.cape>=18&&d.cape<=20&&d.at.x>=250){let i=Math.round((d.at.x-250)/3);if(i%7===3||i%11===2)destroy(d);else d.at.y=column(d.at.x,d.at.z,1)+4.4*(.91+.11*Math.cos(i*7))}t.season75=true}if(!t.summerLots){for(let d of having('harbor','cape'))if(d.cape===2){let i=Math.round((d.at.x-250)/3);d.rotation.y=.11*Math.sin(i*4);d.size.y=.91+.11*Math.cos(i*7);if(i%7===3||i%11===2){d.cape=3+i%3;d.size=[.87,.94,.87]}}t.summerLots=true}if(!t.gentleCape){for(let d of having('harbor','at')){let a=d.at;if(a.x< -68&&a.z>106&&(d.strand!==undefined||d.cape!==undefined)){a.y=column(a.x,a.z,1)+(d.cape===26?.2:d.strand!==undefined?-.05:0)}}for(let d of having('motorArt','at'))if(d.motorArt===0&&d.at.x< -68&&d.at.z>106){d.at.y=column(d.at.x,d.at.z,1);d.parked=false;d.sink=0}t.gentleCape=true}if(!t.townsfolk){populate();t.townsfolk=true}if(!t.westBankClear){
+ if(enabled){for(let b of having("harbor","motorArt"))if(b.motorArt===1)destroy(b);for(const t of having('cape'))if(t.cape===27){if(!t.season75){for(let d of having('harbor','cape'))if(d.cape>=18&&d.cape<=20&&d.at.x>=250){let i=Math.round((d.at.x-250)/3);if(i%7===3||i%11===2)destroy(d);else d.at.y=column(d.at.x,d.at.z,1)+4.4*(.91+.11*Math.cos(i*7))}t.season75=true}if(!t.summerLots){for(let d of having('harbor','cape'))if(d.cape===2){let i=Math.round((d.at.x-250)/3);d.rotation.y=.11*Math.sin(i*4);d.size.y=.91+.11*Math.cos(i*7);if(i%7===3||i%11===2){d.cape=3+i%3;d.size=[.87,.94,.87]}}t.summerLots=true}if(!t.gentleCape){for(let d of having('harbor','at')){let a=d.at;if(a.x< -68&&a.z>106&&(d.strand!==undefined||d.cape!==undefined)){a.y=column(a.x,a.z,1)+(d.cape===26?.2:d.strand!==undefined?-.05:0)}}for(let d of having('motorArt','at'))if(d.motorArt===0&&d.at.x< -68&&d.at.z>106){d.at.y=column(d.at.x,d.at.z,1);d.parked=false;d.sink=0}t.gentleCape=true}if(!t.townsfolk){populate();t.townsfolk=true}if(!t.westBankClear){
  for(const d of having('harbor','waterfront'))if(d.waterfront>=8&&d.at.x<=-32&&d.at.x>=-72&&d.at.z>=19&&d.at.z<=31)destroy(d)
  for(const d of having('harbor','strand'))if(d.strand>=6&&westBank(d.at.x,d.at.z))destroy(d)
  for(const d of having('harbor','cape'))if(d.cape>=21&&d.cape<=23&&westBank(d.at.x,d.at.z))destroy(d)

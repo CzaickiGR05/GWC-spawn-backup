@@ -118,3 +118,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Solid honey pine pier cargo, separate from dock oak. Delay respawn when occupied.
 
 2026-12-21 — Death animation follows the explored franchise, not hero. Each future franchise needs its own director. Jaws: fatal collapse, overhead lift, closing tidal vignette and surf, pier return.
+
+2026-12-21 — Remove moored Orca and its prompt, keep VU spawning. Soft pickup bells.
