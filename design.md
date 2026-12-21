@@ -196,3 +196,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Batch 2: expand Peter from 11 to 21 cosmetic cuts (6 Raimi, 12 MCU, 3 TASM), four visible tabs, same rig and unlocked fitting. Dormant prices my picks in the requested range. References for tailoring only.
 
 2026-12-21 • Batch 3 extends Peter from 21 to 31, seven categories. Creator: character-only ink profiles follow each costume into photography and play; no stage wires or baked shots. Values my picks, dormant. Original default and sockets retained.
+
+2026-12-21 • Creator wants stiffer limited animation on 1967 Show only. My pick: eight drawings per second, immediate action cuts, continuous travel and wrist anchors.
