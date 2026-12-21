@@ -1,3 +1,4 @@
+import {pedImpact} from './reactions'
 import {rut} from './sandbank'
 import {plow} from './fracture'
 import {skid} from './tread'
@@ -23,7 +24,7 @@ const menu=spawn({style:'display:none',press:{}}),swap=spawn({style:'display:non
 function chip(b,text,x,y,col='#061c2eee'){b.style=`position:absolute;left:${x};top:${y};transform:translateX(-50%);border:1px solid #cfe6ff47;border-left:3px solid #f24a3f;background:${col};padding:11px 15px;border-radius:4px;color:#fff6df;box-shadow:0 4px 15px #02111c44;white-space:nowrap;font:bold clamp(12px,1.04vw,18px) Arial;letter-spacing:.04em;cursor:pointer;`;b.text=text}
 function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:none'}
 function clear(){sending=false;if(ghost)destroy(ghost);ghost=null}
-function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';k=def.sea;let skip=t=>t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
+function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';k=def.sea;let skip=t=>!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
 for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=k?column(X,Z,1):pavement(X,Z);if(k){if(y> -2.16)reason='Find deeper water'}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
 if(!k&&(placing||lo>-.47)&&hi-lo>1.65&&roadsD(x,z)>5.6)reason='Too steep';if(k)h=-1.35
 let pitch=k?0:Math.atan2(front-back,l*2),roll=k?0:Math.atan2(right-left,w*2)
@@ -45,7 +46,7 @@ if(!k){speed*=Math.exp(-dt*water*(.77+.076*abs(speed)));slide*=Math.exp(-dt*wate
 let dirt=k?0:clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
 let yaw;[speed,slide,steer,yaw]=drive(t,dt,speed,slide,steer,gas,turn,hand,dirt,water,k);
 if(!k){rut(t);plow(t,speed)}t.roadV=speed;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,t.motorArt,t,false)
-if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*2.5;t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{b.x=x;b.z=z;t.rotation.y=a;if(k){let y=h+.105*sin(time.now*2)+.06*cos(b.x*.74+time.now);vy+=((y-b.y)*38-vy*7)*dt;b.y+=vy*dt;t.rotation.x+=((.028*sin(time.now*1.76)+speed*.004)-t.rotation.x)*Math.min(1,dt*4);t.rotation.z+=(clamp(speed*yaw*.041,-.23,.23)+.05*cos(time.now*1.6)-t.rotation.z)*Math.min(1,dt*4)}}
+if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*2.5;t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{let loss=pedImpact(t,x,z,a,speed,slide,byId.get(t.motorArt));speed*=loss;slide*=loss;b.x=x;b.z=z;t.rotation.y=a;if(k){let y=h+.105*sin(time.now*2)+.06*cos(b.x*.74+time.now);vy+=((y-b.y)*38-vy*7)*dt;b.y+=vy*dt;t.rotation.x+=((.028*sin(time.now*1.76)+speed*.004)-t.rotation.x)*Math.min(1,dt*4);t.rotation.z+=(clamp(speed*yaw*.041,-.23,.23)+.05*cos(time.now*1.6)-t.rotation.z)*Math.min(1,dt*4)}}
 t.turnInput=steer
 if(!k){dirt*=1-water;settle(t,dt,speed,old,yaw);t.shock=Math.max(0,(t.shock||0)-dt*3);t.pace=abs(speed);grind(t,speed,slide,water)
 let strain=skid(t,speed,slide,yaw,hand,gas*old< -4,water)
@@ -66,7 +67,7 @@ function drift(t,dt){let f=t.coast;if(!f)return
  f.v=Math.sign(old)*Math.max(0,abs(old)*(1-drag*dt)-dt*(sea?.42:1.23));f.u*=Math.exp(-dt*(sea?1.4:3));f.w*=Math.exp(-dt*2.4)
  let a=t.rotation.y+f.w*dt,x=b.x+(cos(a)*f.u-sin(a)*f.v)*dt,z=b.z-(cos(a)*f.v+sin(a)*f.u)*dt
  if(!sea){rut(t);plow(t,f.v)}let [h]=check(x,z,a,t.motorArt,t,false)
- if(reason){if(abs(old)>2){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2)}f.v=-old*.18;f.u=f.w=0}else{b.x=x;b.z=z;t.rotation.y=a}
+ if(reason){if(abs(old)>2){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2)}f.v=-old*.18;f.u=f.w=0}else{let loss=pedImpact(t,x,z,a,f.v,f.u,byId.get(t.motorArt));f.v*=loss;f.u*=loss;b.x=x;b.z=z;t.rotation.y=a}
  t.roadV=f.v;t.pace=abs(f.v);t.turnInput*=Math.exp(-dt*5)
  if(!sea)settle(t,dt,f.v,old,f.w);else{b.y=h+.105*sin(time.now*2);t.rotation.z*=Math.exp(-dt*2)}
  if(t.flood>.55)t.wreck=true

@@ -4,7 +4,7 @@ import {raycast} from 'lib/ray'
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), wheels=[[-.89,-1.53],[.89,-1.53],[-.89,1.53],[.89,1.53]]
 export function pavement(x,z){let h=column(x,z,1);if((Math.abs(x-380)<4.48&&z>=41&&z<=81)||(Math.abs(z-156)<1.98&&x>=443&&x<=475))return Math.max(.025,h);return h}
 function sample(t){let a=t.rotation.y,c=Math.cos(a),s=Math.sin(a)
-return wheels.map(([u,v])=>{let x=t.at.x+u*c+v*s,z=t.at.z-u*s+v*c,h=pavement(x,z),hit=raycast([1,x,h+.78,z],[0,-1,0],2,o=>o===t||o.rolling!==undefined||o.portraitBody||o.player);let dirt=clamp((roadsD(x,z)-3.6)*.85,0,1);return (hit&&Math.abs(hit.y-h)<.46?hit.y:h)+(.006+.046*dirt)*(Math.sin(x*2+z*3)+.55*Math.sin(x*5-z*4))})}
+return wheels.map(([u,v])=>{let x=t.at.x+u*c+v*s,z=t.at.z-u*s+v*c,h=pavement(x,z),hit=raycast([1,x,h+.78,z],[0,-1,0],2,o=>o===t||o.pedestrian||o.rolling!==undefined||o.portraitBody||o.player);let dirt=clamp((roadsD(x,z)-3.6)*.85,0,1);return (hit&&Math.abs(hit.y-h)<.46?hit.y:h)+(.006+.046*dirt)*(Math.sin(x*2+z*3)+.55*Math.sin(x*5-z*4))})}
 function contacts(t){if(!t.rims){t.rims=[3,4,3,4,5].map(rolling=>spawn({rolling,at:[t,0,0,0],rotation:[0,0,0],passable:true}));t.spin=0;t.sink=0}return t.rims}
 const tuning=spawn({chassis:{value:1,min:.3,max:2}})
 export const schema='range'

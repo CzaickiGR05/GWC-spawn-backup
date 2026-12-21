@@ -130,3 +130,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Every character ability needs a working action, modeled equipment and distinct animation. Brody alternates flashlight/baton, flare scans local landmarks and crates. Quint casts a barrel even outside boss combat. Keep the 15% boss cap.
 
 2026-12-21 — Low-speed exits carry a few running steps, no injury below my 18 mph default (adjustable); ease into a tumble above it rather than applying a flat 17 damage. Drive ambience follows the vehicle in world space.
+
+2026-12-21 — Vehicle hits use the moving hull instead of a proximity trip or hard stop. Speed and contact angle drive injury, limp impulse and slide. Applies to coasting vehicles too.
