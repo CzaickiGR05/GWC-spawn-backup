@@ -1,0 +1,24 @@
+import {sound} from 'lib/sound'
+const {sin,cos,min,max,hypot}=Math
+export function rig(p){let b=p.performer;if(b?.drake===0)return b
+ b=spawn({drake:0,at:[1,0,0,0],size:[1,1,1],rotation:[0,0,0],passable:true});p.performer=b;b.driver=p;b.bits=[];return b}
+export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=p.at,f=p.fireState||{},r=p.rotation.y,s=min(1,hypot(m.x,m.z)/5),u=t*14,e=max(0,1-(t-(p.emTime??-10))/2),k=p.emKind,j=k===1?sin(e*3.14159):0,hit=max(0,(f.end||0)-t)*2,fl=p.glide||p.power>0||m.swims,wing=fl?1:.59,rest=t-(p.restStart??t)>8?max(0,sin(t*1.6)):0
+ if(!p.restStart||s>.05||fl||e||f.fire)p.restStart=t
+ b.at=[1,a.x,a.y-p.size.y*.5+.407+.018*sin(t*3)+s*.034*sin(u*2)+j*.86+(hit&&f.combo===2?.46*sin(hit*3):0),a.z];b.rotation=[p.rush?-.48:v.hit*.3,r+(hit&&f.combo===1?hit*6.283:0),k===1?e*6.283:.05*s*sin(u)]
+ let i=0;function part(n,parent,x,y,z,A=0,H=0,Z=0,w=1){let o=b.bits[i];if(!o||o.drake!==n){if(o)destroy(o);o=b.bits[i]=spawn({drake:n,passable:true,at:[parent,x,y,z],rotation:[0,0,0],size:[1,1,1]})}i++;o.at=[parent,x,y,z];o.rotation=[A,H,Z];o.size=[w,1,1];return o}
+ let head=part(1,b,0,.475-.19*(p.rush?1:0),-.385,-.06-.48*(hit&&f.combo===0?hit:0)+.12*(k===3?e:0)*sin(26*t),.13*sin(2*t)+rest*.68,e&&k===2?.23:0)
+ part(2,head,0,-.17,-.137,f.fire?-.66:-.17*e-.35*rest);part(4,b,0,0,.29,.08*sin(t*3),.29*sin(t*4))
+ for(let d of [-1,1]){for(let h of [-1,1])part(3,b,d*.163,0,h*.255,fl?-.73:s*.68*d*h*sin(u));part(p.power>0?6:5,b,.13*d,.146,-.12,0,-d*(1-wing)*2,d*(fl?.51*sin(t*(m.swims?30:11)):.46+.087*sin(4*t)),wing)}
+ let fly=part(7,b,-.65+.42*rest,.56+.12*sin(5*t)+j*.59,-.19-.47*rest,0,.47*sin(t*4));fly.color=v.hp>=75?[.88,.17,86]:v.hp>=40?[.65,.21,250]:[v.hp<15?.38:.78,.18,147];part(8,fly,0,.036,.046,0,0,.69*sin(76*t));if(p.voyage.seat)b.at=[2,0,0,0]
+}
+export function travel(p,m,dt,jump){let v=p.voyage,t=time.now,r=mainCamera.rotation.y,fly=p.power>0
+ if(!m.airborne){p.glide=p.flapped=false;p.canFlap=false}
+ else if(jump.pressed&&p.canFlap&&!p.flapped){p.flapped=true;m.vy=5.8;sound('cdn/sfx-big-bird-wing-flap.mp3',p)}
+ p.glide=m.airborne&&jump.held&&m.vy<=0&&!p.flapped;if(p.glide){p.canFlap=true;m.vy=Math.max(-1.22,m.vy)}
+ p.rush=v.dash.held||v.trick.held||p.touchDash||p.gates>0
+ if(fly)m.vy=jump.held?6:Math.sin(mainCamera.rotation.x)*8
+ if(p.glide||fly||p.rush){let speed=p.rush?17:fly?12:7,r2=p.gates>0?p.gateYaw:r-p.walk.move.right*.86,g=min(1,dt*10);m.x+=(-sin(r2)*speed-m.x)*g;m.z+=(-cos(r2)*speed-m.z)*g}
+ if(!m.swims&&m.stands)p.shore=[p.at.x,p.at.z];if(m.swims){let x=(p.shore?.[0]??0)-p.at.x,z=(p.shore?.[1]??0)-p.at.z,l=hypot(x,z)||1;m.x=8*x/l;m.z=8*z/l;m.vy=5;if(!(p.wetUntil>t))emote(p,4);p.wetUntil=t+3}
+}
+const lines=['Hey! Got any dragons to free or treasure to scorch?',"Now THAT'S how a dragon gets it done!",'Seriously? Even a Gnorc could do better than that.',"Hah! Don't worry, I'll try not to singe the eyebrows.",'Ugh, wet wings—hate this!'],clips=['cdn/value.91342662fda6c084ed6cce9a3369f1ea3e62721b93c4eb12a5521098e3dd2385.mp3','cdn/value.52c1bdb0d8cacdd7e9684bcacf8f6c22cb1cdde3acea92204e77a4152d5bd442.mp3','cdn/value.92ef0ad202f854e9a5dd3e5e223b322ff766efc5c16799f5efb66c71d24087c7.mp3','cdn/value.50b238b1f083a8ecf64b6e65dfe113112085d20c59d9af5f8c7b29d88433c192.mp3','cdn/value.7e1e16c7ac84e3db8786edf96442484c88a6c8e1e8fdcbf455824ce7c140484e.mp3']
+export function emote(p,k){p.emTime=time.now;p.emKind=k;p.bark?.stop(.1);p.bark=sound(clips[k],p,{group:'voice'});spawn({text:lines[k],style:'position:absolute;bottom:19%;left:50%;transform:translateX(-50%);background:#062032df;padding:9px;font:bold 16px Arial;',ends:time.now+3.4})}
