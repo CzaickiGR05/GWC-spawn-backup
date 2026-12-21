@@ -4,14 +4,14 @@ import {drop} from './gannoid'
 import {hurt} from './trauma'
 import {levels} from './dragonProfile'
 export const schema='bool',local=true
-let planted=false,objects=[],units=[],tracks=[],live=false,cap,balloon,arena=false
+let planted=0,objects=[],units=[],tracks=[],live=false,cap,balloon,arena=false
 const {sin,cos,hypot,abs,min,max}=Math
 function make(data){let o=spawn({realm:true,passable:true,...data});objects.push(o);return o}
 function put(k,x,z,y=vale(x,z),r=0,s=1){let o=make({at:[1,1200+x,y,z],jewel:k,passable:k===7||k>=9&&k!==10&&k!==12||k===14,rotation:[0,r,0],size:[s,s,s]});if(k>=16){units.push(o);o.valeNest=[x,z,y];o.valeHP=k===22?500:k===21?80:k===20?40:k===17?35:12}return o}
 function music(name,gain,where){tracks.push(sound(name,where,{gain,loop:true}))}
 let gates=['Stone Hill','Dark Hollow','Town Square','1998 Story Gate'],points=[]
-export function realmOn(on){if(on===live&&planted&&(!on||balloon?.at))return;if(on&&live){for(let u of objects)if(u.realm)destroy(u);for(let t of tracks)t.stop(.2);objects=[];units=[];tracks=[];points=[]}live=on;if(!on){for(let o of objects)if(o.realm)destroy(o);for(let t of tracks)t.stop(.4);objects=[];units=[];tracks=[];points=[];arena=false;return}
-planted=true
+export function realmOn(on){if(on===live&&planted===2&&(!on||balloon?.at))return;if(on&&live){for(let u of objects)if(u.realm)destroy(u);for(let t of tracks)t.stop(.2);objects=[];units=[];tracks=[];points=[]}live=on;if(!on){for(let o of objects)if(o.realm)destroy(o);for(let t of tracks)t.stop(.4);objects=[];units=[];tracks=[];points=[];arena=false;return}
+planted=2
 let state=492,rnd=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
 for(let i=0;i<4300;i++){let x=rnd()*208-104,z=rnd()*208-104,d=hypot(x,z),y=vale(x,z),edge=min(abs(x-2*sin(z*.12)),abs(z-x*.15+2*sin(x*.14)));if(y<.2||d>104||d<13.4||edge<2.8)continue;let rock=i%11===0,scale=rock?.25+rnd()**3*1.2:.56+rnd()*.83;make({strand:rock?3+i%3:i%3,at:[1,1200+x,y-.09,z],rotation:[0,i,0],size:[scale*1.32,scale*.85,scale],color:rock?[.63,.06,58]:[.56,.16,132]})}
 music('cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3',.45);music('cdn/music-upbeat-medieval-fantasy-battle-drums-lute-loop.mp3',0);music('cdn/sfx-summer-breeze-pine-forest-birds-loop.mp3',.23);music('cdn/sfx-gentle-waterfall-loop.mp3',.62,[1,1238,3,-30]);music('cdn/sfx-shimmering-magic-hum-loop.mp3',.48,[1,1135,12,-14]);make({at:[1,1200,-9.9,0],size:[240,20,240],'water/body':{clear:5,waves:[.08,.1]}})
@@ -21,6 +21,8 @@ for(let i=0;i<430;i++){let x=sin(i*49)*99,z=cos(i*71)*99,d=hypot(x,z);if(d>104||
 for(let s of [-1,1]){for(let z of [-55,-82]){let o=put(0,16*s,z,4);make({at:[1,1200+16*s,30,z],vortex:2})}put(1,9*s,-55,4);put(1,9*s,-82,4);for(let z of [-60,-70,-80])put(1,16*s,z,4,1.57);put(2,10*s,-46,4);put(0,s*7,-89,4,0,1.38);for(let z of [7,-11,-39,-53])put(18,s*5,z)}put(3,0,-55,3);put(3,0,-82,4);put(10,0,-24,1.05)
 for(let j=0;j<4;j++){let x=-72+9*j,z=-23+abs(j-1.5)*3,y=vale(x,z);put(4,x,z,y);make({at:[1,1200+x,y+2.77,z],vortex:0});points.push([x,z,gates[j]]);make({at:[1,1200+x,y+7.85,z],text:gates[j].toUpperCase(),style:'font:900 42px Arial;color:#ffdf93;text-shadow:0 4px 5px #471337;white-space:nowrap;'})}
 for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){let x=50+i*6,z=28+j*6;if(abs(i)===3&&j||abs(j)===3&&i!==1||abs(j)===1&&abs(i)<3&&i!==j*2&&i!==0||abs(i)===2&&j===0)put(6,x,z,undefined,abs(i)===3||!j?1.57:0)}put(8,50,28);put(3,32,28,vale(32,28),1.57);put(14,68,60,vale(68,60),0,.49);balloon=put(9,68,60,24);for(let i=-2;i<=2;i++)put(15,68+i*4,66)
+for(let i=0;i<118;i++){let a=rnd()*6.28,x=38+cos(a)*(10+rnd()*3),z=-26+sin(a)*(8+rnd()*3),r=.43+rnd()**2*1.64;if(x<29&&abs(z+24)<4)continue;make({at:[1,1200+x,max(-.14,vale(x,z))-.16,z],jewel:25,size:[r,r,r],rotation:[0,i,0]})}
+for(let i=0;i<60;i++){let a=i*.37,r=.25+rnd()*.82;make({at:[1,1238+cos(a)*3.4,.09+rnd()*.23,-30+sin(a)*1.27],jewel:25,size:[r,r*.65,r],rotation:[0,i,0]})}
 for(let j=0;j<14;j++){let a=j*.36;put(12,38+cos(a)*13,-37-sin(a)*8,-6+sin(a)*4,a,.64+.26*sin(a)**2)}put(12,38,-41,-1);make({at:[1,1238,7,-31],vortex:1});make({at:[1,1238,.38,-31],'fx/emit':{mist:4,out:3,lasts:1.4}})
 for(let i=0;i<14;i++){let a=i*.449;if(i!==6&&i!==7)put(1,-52+18*cos(a),61+18*sin(a),-2,a*-1+1.57,.64)}cap=put(22,-52,68,undefined,3.14,1.7)
 for(let [x,z] of [[-12,6],[8,6],[42,14],[58,40],[-59,6],[14,-38],[-20,-69],[62,58],[-34,51]]){put(17,x,z);put(16,x+2,z)}put(17,9,-55,13);for(let i=0;i<11;i++)put(19,-18-13*sin(i*7),19+i*2);for(let [x,z] of [[-15,-40],[26,-63],[-34,30]])for(let j=0;j<3;j++)put(j===1?21:20,x+j*3,z+j*2)
