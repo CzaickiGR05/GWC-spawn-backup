@@ -9,7 +9,16 @@ let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,
 if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
 let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?34+seed%8*9:10+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick
 if(park||v<-5){for(let j=0;j<21;j++)tree(x+Math.sin(j*31)*26,z+Math.cos(j*18)*26,1+j%3*.42);if(!o)continue}
-if(i!==9){let w=i===3?10:36;f(0,H/2,0,w,H,32,mat,tower?2:1,0,0,true);f(0,H,0,w+.6,.4,32.6,steel);for(let s of [-1,1]){if(i===3)f(s*9,H/2,-3,9,H,28,brick,1,-s*.36,0,true);if(tower)f(s*17,H*.5,16,1.7,H+3,1.8,i===6?red:i===7?green:cream);if(!o||v>=-5&&u!==3&&i!==31)f(s*23,H*.31,-8,10,H*.62,29,seed%2?brick:steel,1,0,0,true)}
+if(i===0){
+spawn({ny:true,stark:true,at:[1,x,0,z],passable:true})
+f(0,82,0,36,164,32,[.26,.04,229],2,0,0,true)
+f(-7,175,0,19,22,24,dark,2,0,0,true)
+f(-10,197,0,12,22,19,dark,2,0,0,true)
+f(16,175,0,35,16,26,dark,2,0,0,true)
+f(22,165,0,36,2,22,dark,3,0,0,true)
+for(let j=-6;j<=6;j++){let w=Math.sqrt(14*14-(Math.abs(j)*2+1)**2);f(36,165.5,2*j,w*2,1.42,2,dark,3,0,0,true)}
+}
+if(i!==9&&i!==0){let w=i===3?10:36;f(0,H/2,0,w,H,32,mat,tower?2:1,0,0,true);f(0,H,0,w+.6,.4,32.6,steel);for(let s of [-1,1]){if(i===3)f(s*9,H/2,-3,9,H,28,brick,1,-s*.36,0,true);if(tower)f(s*17,H*.5,16,1.7,H+3,1.8,i===6?red:i===7?green:cream);if(!o||v>=-5&&u!==3&&i!==31)f(s*23,H*.31,-8,10,H*.62,29,seed%2?brick:steel,1,0,0,true)}
 if(!tower&&H>12){for(let y=4;y<H;y+=3.5){f(10,y,16.7,6,.15,1.6,dark);f(10,y+1,17.46,6,.12,.12,dark);f(10,y+1.7,17,5,.23,.52,dark,3,0,.78)}}
 }
 for(let s of [-1,1]){tree(x+20*s,z+24);f(s*28,4,28,.28,8,.28,dark,3,0,0,true);f(s*28,8,29,1,.36,3,cream)}
@@ -30,8 +39,7 @@ for(let side of [-1,1]){let n=(seed+(side+1))%5;prop(6+n,side*28,.31,-6,side*1.5
 }
 if(!o)continue
 let accent=[0,1,2,14,22].includes(i)?steel:i===4||i===19?green:red
-f(0,2,16.23,5,4,.5,dark);for(let s of [-1,1]){f(2.8*s,2,16.7,.56,4,.58,cream);f(s*.64,1.56,16.56,.08,1.2,.08,cream)}f(0,4,17,10,.46,3,accent);sign(x,4.7,z+18.54,o.label,Math.min(122,1970/o.label.length));if(i<8||i===22)sign(x,H-8,z+16.6,o.label,i===0?1250:i===3?115:350,i===4?'#59ffa7':'#fff1d1')
-if(i===0){for(let j=0;j<15;j++)f(0,H-20-j*3,16+12*Math.exp(-j*.31),28,3.15,2+21*Math.exp(-j*.31),glass,2);for(let s of [-1,1])f(s*15,H-9,25,1,14,9,cream,3,0,-.13*s)}
+f(0,2,16.23,5,4,.5,dark);for(let s of [-1,1]){f(2.8*s,2,16.7,.56,4,.58,cream);f(s*.64,1.56,16.56,.08,1.2,.08,cream)}f(0,4,17,10,.46,3,accent);sign(x,4.7,z+18.54,i===0?"AVENGERS   TOWER":o.label,Math.min(122,1970/o.label.length));if(i>0&&i<8||i===22)sign(x,H-8,z+16.6,o.label,i===0?1250:i===3?115:350,i===4?'#59ffa7':'#fff1d1')
 if(i===4||i===6){for(let j=-4;j<=4;j++)f(j*3.8,H*.52,16.4,.51,H*.91,.68,i===4?[.5,.13,164]:red);f(0,H+2,0,36,4,32,dark,3,0,.17);f(-11,H+12,0,.6,25,.6,cream,3,0,0,true)}
 if(i===5){for(let s of [-1,1])for(let j=1;j<=4;j++)f(s*(3+j*2.6),12,17,1.7,24,2,dark);sign(x,8,z+18.3,'FISK TOWER',135)}
 if(i===1)for(let s of [-1,1])f(s*15,H*.52,0,4,H*1.05,34,cream,3,0,0,true)
@@ -50,7 +58,6 @@ if(i===13||i===23||i===20)sign(x,H+1,z+14,i===13?'H S K':o.label,148,'#ff7066')
 if(i===24){for(let j=0;j<3;j++)f(-10,5+j*4,16.3,7,.3,.6,cream);sign(x,3,z+16.69,'20',49)}
 if(i===11||i===21||i===17||i===14||i===33){for(let j=-4;j<=4;j++){f(j*3.65,H*.62,16.35,3.45,H*.61,.5,glass,2);f(j*3.65+1.72,H*.62,16.71,.17,H*.62,.25,i===14?dark:cream)}}
 if(i===12){f(0,.36,23,21,.08,9,[.47,.09,155]);for(let s of [-1,1]){f(s*10,2,23,.14,4,.14,dark);f(s*10,4,23,.19,1.12,2,cream)}}
-if(i===0){f(0,H-19,22,42,2,28,steel,3,0,0,true);f(-6,H+10,-4,23,23,20,glass,2,0,0,true);f(0,H-7,23,34,13,12,dark);sign(x,H-6,z+29.3,'A',1130,'#74dfff')}
 if(i===1||i===2||i===5||i===7){for(let j=1;j<=3;j++)f(0,H+j*3,0,34-j*5,3,29-j*4,mat,2,0,0,true);if(i===1)f(0,H+10,0,29,1,28,cream,3,0,0,true)}
 if(i===9){tree(x,z,8);f(0,14,0,5,28,5,brick,3,0,0,true);for(let j=0;j<9;j++)f(Math.sin(j*2)*12,24+j*2,Math.cos(j*2)*12,8,9,9,steel,2,j,.5,true)}
 if([8,10,34,35].includes(i)){for(let s of [-1,1]){f(s*15,H*.6,14,7,H*1.2,8,cream,1,0,0,true);for(let j=1;j<4;j++)f(j*s*3,6,18,.87,12,.87,cream)}f(0,12,18,24,1,4,cream)}
@@ -77,3 +84,4 @@ for(let j=0;j<len/79;j++)run(j,false)
 if(!axis)for(let j=0;j<len/86;j++)run(j,true)
 }}
 const folk=Array.from({length:22},(_,i)=>JSON.stringify({skin:{tone:['#704531','#bd7650','#efbd91','#824f37','#ce9272'][i%5]},face:{kind:i%2?'woman':'man',age:20+i*2},hair:{like:['bob','side part','side part','bob'][i%4],tone:['#251d1c','#483327','#14121b','#ca9b65','#342421'][i%5]},wear:[{kind:'top',tone:['#27364b','#d08431','#892f3e','#37544d','#18171c','#e5dacf','#3e6390','#995351'][i%8],sleeve:i%3?.98:.34,neck:'crew'},{kind:'legs',tone:['#343338','#284065','#a7927b'][i%3],hem:'ankle'},{kind:'shoes',tone:i%3?'#17181e':'#eeeeec'}]}))
+
