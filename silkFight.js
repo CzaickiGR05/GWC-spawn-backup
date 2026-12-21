@@ -1,3 +1,4 @@
+import {stick,catchSilk} from './sticky'
 import {foes,realmHit} from './realm'
 import {sound} from 'lib/sound'
 import {raycast} from 'lib/ray'
@@ -66,12 +67,12 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  s.buffer=0;let air=m.airborne&&!m.swims;s.chain=t-s.last<.88&&air===s.air?(s.chain+1)%3:0;s.air=air;s.last=t;action((air?14:11)+s.chain,[.25,.31,.39][s.chain]);s.victim=pick(true);s.turn=r;if(s.victim){let b=s.victim.at;s.turn=atan2(a.x-b.x,a.z-b.z)}sound('cdn/sfx-baton-air-swoosh-whack.mp3',p,{gain:.55,rate:1.38-.12*s.chain})}
  else if(input.fire&&s.ammo&&t>=s.next&&(!s.pose||s.pose===17||s.pose===18)){
  action(s.left?18:17,.18);s.next=t+.132;s.ammo--;s.regen=t+.64;s.pitch=k;p.shotAt=t;p.faceAimUntil=t+.2
- let o=pick(false),z=c.at,dir=[X*cos(k),sin(k),Z*cos(k)],h=o?null:raycast(z,dir,46,p),b=o?point(o):h||{x:z.x+dir[0]*46,y:z.y+dir[1]*46,z:z.z+dir[2]*46};thread(wrist(p,s.left),b);s.left=!s.left;impact(o,1);sound('cdn/sfx-elastic-whip-snap-sticky-thwip.mp3',p,{gain:.47,rate:s.left?1.12:1.04})}
+ let o=pick(false),z=c.at,dir=[X*cos(k),sin(k),Z*cos(k)],h=o?null:catchSilk(p,z,dir,46),b=o?point(o):h||{x:z.x+dir[0]*46,y:z.y+dir[1]*46,z:z.z+dir[2]*46};thread(wrist(p,s.left),b);s.left=!s.left;if(h)stick(a.space,h,dir);else if(o?.tackle===2||o?.jewel===16||o?.jewel===17){let mark=catchSilk(p,z,dir,dist(z,b)+.2);if(mark?.thing===o)stick(a.space,mark,dir)}impact(o,1);sound('cdn/sfx-elastic-whip-snap-sticky-thwip.mp3',p,{gain:.47,rate:s.left?1.12:1.04})}
  p.roundsLeft=s.ammo;p.loadingGun=false
  if(!s.pose){if(v.spPose>=11&&v.spPose<=20)v.spPose=0;return}
  let u=(t-s.start)/(s.end-s.start);v.spPose=s.pose;v.spPhase=u;v.spPitch=s.pitch;v.spLean=0;p.spBusyUntil=t+.1
  if(s.pose===20){m.x=m.z=0;m.vy=8.1*cos(u*3.14159);p.rotation.y=s.turn+6.283*u*u*(3-2*u)
- while(u>.21+s.volley*.009&&s.volley<66){let i=s.volley++,az=i*2.4,y=((i*31)%66)/33-1,d=Math.sqrt(1-y*y)*10;thread(wrist(p,i%2),{x:a.x+sin(az)*d,y:a.y+y*10,z:a.z+cos(az)*d},.19,.245)}
+ while(u>.21+s.volley*.009&&s.volley<66){let i=s.volley++,az=i*2.4,y=((i*31)%66)/33-1,d=Math.sqrt(1-y*y)*10;let dir=[sin(az)*d*.1,y,cos(az)*d*.1],h=catchSilk(p,a,dir,10,true);if(h)stick(a.space,h,dir,true);thread(wrist(p,i%2),h||{x:a.x+sin(az)*d,y:a.y+y*10,z:a.z+cos(az)*d},.19,.245)}
  if(u>.42&&!s.done){s.done=true;for(let o of list)if(dist(a,point(o))<=(o.white?18:14)){thread(wrist(p,true),point(o),.24,.4);impact(o,3)}}}
  else if(s.pose===19){let speed=11*sin(3.14159*u);m.x=s.dx*speed;m.z=s.dz*speed;m.vy=4*cos(u*3.14159);p.rotation.y=atan2(-s.dx,-s.dz)}
  else if(s.pose>=17)p.rotation.y=r
