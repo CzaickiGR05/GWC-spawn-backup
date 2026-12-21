@@ -9,7 +9,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let gape=white_bite(k);let phase=white_beat(k);let hurt=white_pain(k);
  let hinge=vec2f(-.125,1.72);let m=sharkRot(gape*v.uv.y);
  p=vec3f(p.x,m*(p.yz-hinge)+hinge);n=vec3f(n.x,m*n.yz);
- if(v.uv.x==4.){p.z+=.105*gape;}
+ if(v.uv.x==4.){p.z+=.032*gape;}
  if(v.uv.x==6.){p.x+=sign(p.x)*.023*sin(phase*1.4+p.z*7.);}
  let flex=sharkRot(sign(p.x)*(.08*sin(phase*.64)+white_turn(k)*.18)*smoothstep(.82,2.,abs(p.x)));
  p=vec3f(flex*p.xy,p.z);n=vec3f(flex*n.xy,n.z);
@@ -26,8 +26,8 @@ fn fragment(c:VertexOutput)->vec4f{
  let line=y+.21+.056*sin(z*4.3)+.038*mottling+.012*grain-.14*smoothstep(1.6,2.95,z);
  var col=mix(vec3f(.69,.69,.625),mix(vec3f(.14,.195,.21),vec3f(.025,.047,.064),smoothstep(-.3,.76,y+.13*mottling)),smoothstep(-.018,.021,line));var r=.235;
  if(f==1.){col=vec3f(.32,.34,.32);}
- if(f==2.){col=vec3f(.054,.006,.009);r=.39;}
- if(f==3.){col=vec3f(.29,.071,.062);}
+ if(f==2.){return vec4f(vec3f(.044,.003,.005)*(.38+.59*smoothstep(1.7,2.7,z)+.075*mottling),1.);}
+ if(f==3.){col=vec3f(.188,.033,.028);r=.53;}
  if(f==4.||f==5.){col=vec3f(.94,.847,.636);r=.17;}
  if(f==6.){col=vec3f(.039,.062,.075);}
  if(f==7.){col=vec3f(.009,.005,.006);}
@@ -62,13 +62,17 @@ export function mesh(m){build(m,g=>{
  loft(arr,([z,w,h],b,e)=>[w*b,-.125+side*h*e,z],0,jaw,44,7,pi)
  loft(arr,([z,w,h],b,e)=>[w*b,-.125+side*.079*e,z],2,jaw,40,7,pi)
  for(let i=0;i<34;i++){let a=i*pi/34,b=(i+1)*pi/34;let q=(a,k)=>[.72*c(a),-.125+(.76+.085*k)*s(a)*k,1.72,2,k<0?.87:-.17];g.quad(q(a,side),q(b,side),[.72*c(b),-.125,1.72,2,0],[.72*c(a),-.125,1.72,2,0])}
- oval(0,-.12,1.72,.71,.57,.23,2)
+ if(side>0)oval(0,-.12,1.72,.71,.57,.23,2)
  let ring=[];for(let j=0;j<=32;j++){let a=pi*j/32;ring.push([.64*c(a),1.76+(side>0?1.085:1.005)*s(a)])}
  loft(ring,([x,z],b,e)=>[x+.066*b*x/.64,-.128+.069*e,z+.071*b*(z-1.76)],3,jaw,14,2)
  for(let r=0;r<2;r++)for(let j=0;j<25;j++){
  let a=pi*(j+.5+r*.31)/25,h=(.103+.101*s(a)+.018*c(j*43))*(1-r*.32),w=.053+.014*s(a)
  loft([[0,1],[.22,.91],[.7,.41],[1,0]],([t,radius],b,e)=>{let out=e*.029*radius-.041*t*t-r*.082,X=w*radius*b+.02*c(a)*t;return [(.62+out)*c(a)-X*s(a),-.126-side*(h*t-.014),1.76+((side>0?1.074:.999)+out)*s(a)+X*c(a)]},side>0?4:5,jaw,10,2)
  }
+ }
+ for(let d of [-1,1])for(let i=0;i<18;i++)for(let j=0;j<14;j++){
+  function cheek(x,y){let t=x/18,f=y/14;return [d*(.716-.099*t*t-.075*s(pi*f)*t),-.125,1.72+t*(.59-.134*s(pi*f)),3,-.17+1.04*f]}
+  g.quad(cheek(i,j),cheek(i+1,j),cheek(i+1,j+1),cheek(i,j+1))
  }
  oval(0,-.165,2.22,.402,.071,.442,3,.87)
  function fin(rows){loft(rows,([x,y,z,w,h],b,e)=>[x+h*b,y,z+w*e],9,0,30,5)}
