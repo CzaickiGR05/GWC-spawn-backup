@@ -142,3 +142,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 
 2026-12-21 — Character card clicks only preview details. Deploy or confirm enters play; info opens the full profile.
 2026-12-21 — Creator clarified: only logos may directly use supplied images anywhere in game. Restore uploaded Jaws logo; keep in-game pier capture. Other images are reference only.
+2026-12-21 — Automatic weapon stowing after inactivity. My pick: five seconds, followed by a shorter hip motion for the revolver and a longer sweep for the harpoon. Combat interrupts it.

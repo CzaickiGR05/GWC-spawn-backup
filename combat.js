@@ -21,7 +21,7 @@ function line(a,b,n,w,life){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,t=make(n,a.x+x/2,a
 function audio(name,where,gain=.89){sound(name,where,{gain})}
 export function fightStep(p,dt,input){
 let v=p.voyage,q=v.hero,a=p.at
-if(v.mode<3||v.hp<=0){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
+if(v.mode<3||v.hp<=0){p.weaponQuiet=0;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
 if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
 clock+=dt;delay-=dt;lock-=dt;v.cool=Math.max(0,v.cool-dt)
 for(let t of all)if(t.lifeFX!==undefined){if(t.lifeFX<=dt){remove(t);continue}t.tickFX?.(t,dt);if((t.lifeFX-=dt)<=0)remove(t)}
@@ -50,7 +50,28 @@ if(n===5){
 }
 if(input.fire||input.fight||input.trick||input.ultimate)p.faceAimUntil=time.now+.42
 const shooter=actor(p),raise=(p.shoulder||input.fire||time.now-(p.shotAt??-5)<.34)&&!melee&&!load&&!input.fight
-let stow=p.motion.move.swims&&!raise&&!melee&&!load&&!ult
+const swimming=p.motion.move.swims&&!raise&&!melee&&!load&&!ult
+const busy=raise||input.trick||input.ultimate||input.fight||melee||load||ult||input.reload||input.fire
+if(busy||swimming||p.weaponQuiet==null)p.weaponQuiet=0
+else p.weaponQuiet+=dt
+const duration=q?1.04:.79,progress=(p.weaponQuiet-5)/duration
+const folding=progress>=0&&progress<1
+let stow=swimming||progress>=.71
+if(shooter.putAway&&!folding){
+ for(let bone of ['rightUpperArm','rightLowerArm','rightHand','chest'])pose(shooter,bone,0,0,0,0)
+ shooter.putAway=false
+}
+if(folding){
+ const f=Math.min(1,progress/.71),ease=f*f*(3-2*f),lift=Math.sin(f*Math.PI),mix=Math.min(1,progress*5,(1-progress)*3.45)
+ shooter.putAway=true
+ pose(shooter,'chest',-.08,q?-.31:.23,.065,mix)
+ pose(shooter,'rightUpperArm',q?.19+.42*lift-.63*ease:.34*lift-.35*ease,-.19,-.29-.31*lift,mix)
+ pose(shooter,'rightLowerArm',.35+.58*lift+.51*ease,.16+.27*ease,-.16,mix)
+ pose(shooter,'rightHand',-.39*ease,.18*ease,0,mix)
+ gun.worn.rotation=[(q?-.86:-1.32)*ease,.1*lift,-.14*ease]
+ if(stow&&!gun.stowed)sound('cdn/sfx-soft-leather-holster-rustle-small-metal-clasp-click.mp3',p,{gain:.26,rate:q?.86:1})
+}
+if(!folding&&!busy&&q&&!shooter.raised)gun.worn.rotation=[0,0,0]
 if(gun.stowed!==stow){gun.stowed=stow;gun.size=stow?[.001,.001,.001]:[1,1,1]}
 if(raise||shooter.raised){
  const weight=raise&&input.fire?1:Math.max(0,Math.min(1,(shooter.aimBlend||0)+(raise?1:-1)*dt*8))
@@ -68,7 +89,7 @@ if(n===5||n===6){
 }
 if(q&&raise){pose(shooter,'leftUpperArm',1.23+k,.22,.57,shooter.aimBlend);pose(shooter,'leftLowerArm',.64,-.74,.2,shooter.aimBlend)}
 if(load){let t=1-load/1.55,w=Math.sin(t*Math.PI);pose(shooter,'rightUpperArm',.57,-.21,-.56,w);pose(shooter,'rightLowerArm',1.24,.72,0,w);pose(shooter,'leftUpperArm',.68,.31,.61,w);pose(shooter,'leftLowerArm',1.01+.21*Math.sin(t*16),-.85,.1,w);pose(shooter,'head',-.48,0,0,w)}
-const hold=raise||p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
+const hold=!stow&&!folding&&(raise||p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45))
 if(hold!==gripping){grasp(actor(p),'right',hold?gun:null,{fade:.12});gripping=hold}
 // Release the loop on devices that were playing it before the change.
 let best=100,target=null,box=null
@@ -136,4 +157,4 @@ if(!target)return
 const impact=[1,dest.x,dest.y,dest.z];if(!box||q||strike||power)audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));if(!box&&!power&&!strike&&!q)strikeAt('water',{x:dest.x,y:dest.y,z:dest.z,nx:0,ny:1,nz:0,quiet:true},false);else if(!box||q||strike||power)spray(dest,box?11:10,9);if(!power)v.charge=Math.min(100,v.charge+12)
 if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{if(fish?.white)fish.white.pain=1;v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');remove(fish);fish=null}}
 }
-export function holster(p){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null);remove(gun);gun=null;gripping=false}}
+export function holster(p){p.weaponQuiet=6.2;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null);remove(gun);gun=null;gripping=false}}
