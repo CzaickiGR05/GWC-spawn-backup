@@ -58,15 +58,15 @@ function close(p,i){let s=p.relay,v=p.voyage;destroy(s.root);p.relay=null
  if(i==null||i===v.hero||!can(p)||!playable(p,i))return
  leaveKit(p);p.bark?.stop(.08);p.emTime=-99;p.shore=null;p.glide=p.flapped=p.rush=p.touchWing=p.touchDash=p.shoulder=p.touchAim=false
  p.shotAt=p.lastSwing=-10;p.weaponQuiet=6.5;p.restStart=time.now;p.nextCue=time.now+4
- v.hero=i;v.panic=!i&&p.motion.move.swims;remember(v);dress(p,i);tick(.82)
+ p.spTouchDive=p.spTouchHold=p.spTouchPerch=false;p.spEmote=null;p.spActionUntil=0;v.spPose=0;v.hero=i;v.panic=!i&&p.motion.move.swims;remember(v);dress(p,i);tick(.82)
 }
 export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,ready=can(p)
- const touch=pointer.touch
+ const touch=pointer.touch,diving=v.hero===3&&p.motion.move.airborne&&!v.spSwap.held&&!v.seat&&!p.deck
  hot.style=ready&&!s?abs+mid+font+`left:${x+8}px;top:${y+(touch?93:Math.min(143,Math.max(103,w*.062+12)))}px;z-index:38;background:#071925de;border:1px solid #dfb67899;border-radius:20px;color:${cream};font-size:12px;height:${touch?44:26}px;padding:0 12px;cursor:pointer;`:'display:none'
- hot.text=touch?'SWAP':v.lt.label?'L3   SWAP':'X   SWAP'
+ hot.text=touch?'SWAP':diving&&v.lt.label?'L3   DIVE':v.lt.label?'L3   SWAP':'X   SWAP'
  if(!ready){if(s)close(p);return false}
  remember(v)
- if(!s){if(!v.quick.pressed&&!hot.press.pressed)return false;show(p,hot.press.pressed);return true}
+ if(!s){if((!v.quick.pressed||diving)&&!hot.press.pressed)return false;show(p,hot.press.pressed);return true}
  if(w!==s.w||h!==s.h||n.pause||n.back||s.cancel.press.pressed){close(p);return true}
  let index=s.index,dx=pointer.x-s.cx,dy=pointer.y-s.cy
  const hover=pointer.x!==s.ox||pointer.y!==s.oy
