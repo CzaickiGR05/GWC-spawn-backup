@@ -1,3 +1,4 @@
+import {doom} from './doomProfile'
 import {pose,glide,seal} from './monarch'
 import {equipped} from './outfits'
 import {iron as profile} from './ironProfile'
@@ -8,20 +9,20 @@ import {drop} from './gannoid'
 import {pulseHit} from './pulseHit'
 const {sin,cos,min,max,hypot}=Math
 export function suit(at,r,mark=0){let bits=[];function bit(i,p,x,y,z){let b=spawn({alloy:i+10*mark,at:p?[p,x,y,z]:at,rotation:[0,0,0],passable:true});bits.push(b);return b}
-let b=bit(0);b.mark=mark;b.rotation.y=r;b.bits=bits.slice(1);b.head=bit(1,b,0,.77,0);b.links=[];for(let s of [-1,1]){let split=(mark===117||mark===120||mark>=130&&mark<=135)&&s>0,arm=bit(split?8:2,b,s*.3,.506,0),hand=bit(split?9:3,arm,0,-.312,0),leg=bit(4,b,s*.119,0,0),foot=bit(5,leg,0,-.416,0),wing=bit(6,b,s*.109,.402,.235);arm.rotation.z=s*.136;hand.rotation.x=.19;let flap=null;if(mark===107){wing.at=[b,s*.125,.42,.155];flap=bit(9,foot,0,-.19,.104)}if(mark===5)foot.fin=bit(9,foot,0,-.24,.101);b.links.push({s,arm,hand,leg,foot,wing,flap})}if(mark===140){for(let l of b.links){l.wing.at=[b,0,0,0];if(l.s>0)l.wing.size=[0,0,0]}}b.bits=bits.slice(1);return b}
+let b=bit(0);b.mark=mark;b.rotation.y=r;b.bits=bits.slice(1);b.head=bit(1,b,0,.77,0);b.links=[];for(let s of [-1,1]){let split=(mark===117||mark===120||mark>=130&&mark<=135)&&s>0,arm=bit(split?8:2,b,s*.3,.506,0),hand=bit(split?9:3,arm,0,-.312,0),leg=bit(4,b,s*.119,0,0),foot=bit(5,leg,0,-.416,0),wing=bit(6,b,s*.109,.402,.235);arm.rotation.z=s*.136;hand.rotation.x=.19;let flap=null;if(mark===107){wing.at=[b,s*.125,.42,.155];flap=bit(9,foot,0,-.19,.104)}if(mark===5)foot.fin=bit(9,foot,0,-.24,.101);b.links.push({s,arm,hand,leg,foot,wing,flap})}if(mark===140||mark>=150){for(let l of b.links){l.wing.at=[b,0,0,0];if(l.s>0)l.wing.size=[0,0,0]}}b.bits=bits.slice(1);return b}
 export const schema={flightResponse:'range',walkFlex:'range'}
 export const starts={walkFlex:{value:1,min:.35,max:1.55},flightResponse:{value:13,min:5,max:28}}
 export const local=true
 function ease(o,x,y,z,k){let r=o.rotation;r.x+=(x-r.x)*k;r.y+=(y-r.y)*k;r.z+=(z-r.z)*k}
 function clear(p){let b=p.starkRig;if(b){for(let o of b.bits)destroy(o);if(b.axis)destroy(b.axis);destroy(b);p.starkRig=null}if(p.jetSound){p.jetSound.stop(.2);p.jetSound=null}p.armor=null}
 export function step(dt){for(let p of having('player','voyage')){let v=p.voyage;if(v.hero<4||!v.inGame||p.crossing){if(p.starkRig||p.armor){clear(p);if(p.player===me){v.hover=false;v.jet=0}}continue}
-let mark=v.hero===5?140:equipped(p,profile)?.visualOverride?.mark||0
-if(p.starkRig&&p.starkRig.mark!==mark){if(mark===140||p.starkRig.mark===140){p.armor=null;v.hover=false;v.jet=0}let old=p.starkRig;for(let o of old.bits)destroy(o);if(old.axis)destroy(old.axis);destroy(old);p.starkRig=null}
+let mark=v.hero===5?(equipped(p,doom)?.visualOverride?.mark||140):equipped(p,profile)?.visualOverride?.mark||0
+if(p.starkRig&&p.starkRig.mark!==mark){if((mark>=140)!==(p.starkRig.mark>=140)){p.armor=null;v.hover=false;v.jet=0}let old=p.starkRig;for(let o of old.bits)destroy(o);if(old.axis)destroy(old.axis);destroy(old);p.starkRig=null}
 let t=time.now,a=p.at,m=p.motion.move,b=p.starkRig||(p.starkRig=suit([a.space,a.x,a.y,a.z],0,mark)),j=p.armor||{},seat=v.seat,jet=seat?0:v.jet,land=max(0,((j.land||0)-t)*2),e=j.until>t?j.emote:0,blast=j.beam>t
 // Keep the suit on the same moving anchor the chase camera follows, even between ticks.
 if(!b.axis)b.axis=spawn({iron:{},passable:true,rotation:[0,0,0],at:[p,0,0,0]})
 let axis=b.axis,k=1-Math.exp(-dt*axis.iron.flightResponse.value),q=p.rotation.y,h=hypot(m.x,m.z),speed=hypot(h,m.vy)
-if(mark===140&&!seat){pose(p,b,j,dt);continue}
+if(v.hero===5&&!seat){pose(p,b,j,dt);continue}
 let remain=(j.land||0)-t
 if(remain>0&&(seat||m.vy>5&&remain<1.02||v.hover||j.shot>t||blast||h>1.2&&remain<1.04)){remain=min(remain,.28);j.land=t+remain}
 let fall=max(0,min(1,remain/.48)),sink=max(0,min(1,(1.24-remain)/.085));land=fall*fall*(3-2*fall)*sink
@@ -38,8 +39,8 @@ b.roll=(b.roll||0)+(bank*fly-(b.roll||0))*k
 // The pitch axis points local +Y down the velocity vector. Roll about +Y, never across it.
 let ford=seat?.motorArt===16,nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
 if(seat){k=1;e=0;brake=0;blast=false;b.roll=0}
-if(mark===140){fly*=.21;tilt=0;if(seat)j.ward=false}
-if(dt>0&&mark!==140)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)
+if(mark===140||mark>=150){fly*=.21;tilt=0;if(seat)j.ward=false}
+if(dt>0&&v.hero!==5)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)
 axis.at=seat?[seat,boat?0:ford?-.347:nyCar?-.315:buggy?-.42:-.39,boat?4.26:ford?.844:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
 b.at=[axis,0,0,0];b.rotation=[tilt,b.roll+twist+.34*land,.034*weight-.11*land];ease(b.head,land*(.69+.42*min(1,max(0,(1.06-remain)*4)))+fly*1.06+(e===1?.16:0)-tilt*.82,-.32*land-.14*b.roll-twist*.94,e===3?.3:-.027*weight,k)
 for(let {s,arm,hand,leg,foot,wing,flap} of b.links){let shot=!seat&&j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0)+fly*(1.57-pitch):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*sin(phase-.21)*gait*.57-.16*flex-fly*.12+land*(s>0?.78:-1.06)+s*b.roll*.15+.26*brake
@@ -55,8 +56,8 @@ let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
  }else if(leg.plant){leg.at=[b,s*.119,0,0];leg.plant=false}
  if(flap){let spread=!seat&&v.hover?.46+.32*fly+.48*brake:0;ease(flap,-spread*.65,0,0,k);ease(wing,spread,0,-s*spread*.52,k)}else{if(foot.fin)ease(foot.fin,-.43*brake,0,0,k)
  ease(wing,.06+.96*brake+max(0,s*b.roll)*.53,0,0,k)}
-if(mark===140){if(s<0){wing.size=seat?[.56,.14,.45]:[1,1,1];wing.at=[b,0,seat?.39:0,seat?0:.096+.63*Math.sin(.09+.28*gait+.53*jet+.13*sin(t*4)*(v.hover?1:.23))];wing.rotation=[seat?0:-.09-.28*gait-.53*jet-.13*sin(t*4)*(v.hover?1:.23),.05*sin(t*3),e===1?.33:0]}if(!seat){b.head.rotation.x=e===1?.17:.018;b.head.rotation.y=e===3?.43:0;if(e===1)wing.rotation.z=s<0?.18:0;if(j.slam){leg.rotation.x=s>0?.93:.15;foot.rotation.x=0}if(e===4)arm.rotation.x=.36+.13*sin(15*t);if(j.command>t||e===2||e===3&&s>0){arm.rotation.x=e===2?.96:1.97;arm.rotation.z=e===2?-s*.54:s*.52;hand.rotation.z=e===2?-s*1.04:.27*sin(t*10)}if(shot&&j.punch>t)arm.rotation.y=s*(j.shot-t)*3}}
-for(let o of mark===140?[foot]:[foot,hand]){let k=!seat&&(v.hover||e===2||j.dash>t||j.hop>t)&&!(o===hand&&shot)?jet>.5?8:7:0;if(k){if(!o.flare?.at)o.flare=spawn({alloy:k,passable:true,at:[o,0,o===foot?-.49:-.45,0]});o.flare.alloy=k+(mark===120?1300:mark>=110&&mark!==117?mark*10:0);o.flare.ends=t+.1}}}
+if(mark===140||mark>=150){if(s<0){wing.size=seat?[.56,.14,.45]:[1,1,1];wing.at=[b,0,seat?.39:0,seat?0:.096+.63*Math.sin(.09+.28*gait+.53*jet+.13*sin(t*4)*(v.hover?1:.23))];wing.rotation=[seat?0:-.09-.28*gait-.53*jet-.13*sin(t*4)*(v.hover?1:.23),.05*sin(t*3),e===1?.33:0]}if(!seat){b.head.rotation.x=e===1?.17:.018;b.head.rotation.y=e===3?.43:0;if(e===1)wing.rotation.z=s<0?.18:0;if(j.slam){leg.rotation.x=s>0?.93:.15;foot.rotation.x=0}if(e===4)arm.rotation.x=.36+.13*sin(15*t);if(j.command>t||e===2||e===3&&s>0){arm.rotation.x=e===2?.96:1.97;arm.rotation.z=e===2?-s*.54:s*.52;hand.rotation.z=e===2?-s*1.04:.27*sin(t*10)}if(shot&&j.punch>t)arm.rotation.y=s*(j.shot-t)*3}}
+for(let o of v.hero===5?[foot]:[foot,hand]){let k=!seat&&(v.hover||e===2||j.dash>t||j.hop>t)&&!(o===hand&&shot)?jet>.5?8:7:0;if(k){if(!o.flare?.at)o.flare=spawn({alloy:k,passable:true,at:[o,0,o===foot?-.49:-.45,0]});o.flare.alloy=k+(mark===120?1300:mark>=110&&mark!==117?mark*10:0);o.flare.ends=t+.1}}}
 if(p.player===me){if(v.hover&&!p.jetSound)p.jetSound=sound('cdn/sfx-high-tech-turbine-armored-rocket-hover-wind-loop.mp3',null,{loop:true,gain:.24});if(p.jetSound){p.jetSound.rate=.9+jet*.64;if(!v.hover){p.jetSound.stop(.2);p.jetSound=null}}}
 }}
 function state(p){return p.armor||(p.armor={heat:0,last:-5,chain:0,shots:[],next:0,side:1})}

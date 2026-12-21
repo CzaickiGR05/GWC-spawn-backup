@@ -2,3 +2,17 @@ const biography=`Victor Von Doom is the supreme monarch of Latveria and arguably
 const activeSkinId='doctor_doom_mcu_doomsday',shaderProfile='pbr_realistic'
 export const doom={id:'doctor_doom',name:'Doctor Doom',title:'The Master of Science and Sorcery',realName:'Victor von Doom',universe:'Marvel',subcategory:'Avengers Level Threat',categoryRow:'Villains & Threats',firstAppearance:'Fantastic Four #5, 1962',quote:'You are a gnat, easily swatted aside by my armored fist.',biography,bio:biography,gannoidsValue:11010,isUnlocked:true,humanoid:true,owl:{id:'castle_doom',name:'Castle Doom',targetRegion:'marvel_earth_global',status:'stubbed_world_pending'},vu:null,lbo:[],original:p=>p.voyage.doomHours>=5,gwcog:{name:'Metalface Monarch',unlockCondition:{type:'playtime_hours',value:5,label:'Play 5 hours as Doctor Doom'}},activeSkinId,skinCategories:[{id:'mcu',label:'MCU',sortOrder:1}],skins:[{id:activeSkinId,name:'Doomsday',categoryId:'mcu',subcategoryLabel:'MCU',isDefault:true,isUnlocked:true,gannoidsValue:0,shaderProfile,visualOverride:{shaderProfile,mark:140},firstAppearance:'Avengers: Doomsday (2026)',description:`Forged in dark titanium and draped in Latverian emerald wool—Victor von Doom's commanding live-action battle raiment.`}],primary:'Plasma Gauntlets',melee:'Iron Strikes / Foot Dive',gimmick:'Arcane Force Field / Mystic Blink',ultimate:'Sentinel Command'}
 doom.skins[0].thumbnailAsset='cdn/value.c342da4b60197536b934ee7fc33357c3bd6b70314be836122d89cb1682cdfa11.webp'
+doom.skinCategories.push({id:'standalone',label:'Standalone',sortOrder:2})
+const pbr='pbr_realistic',bold='cel_comic_90s_bold',art='cel_comic_cosmic_painterly'
+;[
+['comics','Comics','cel_comic_ditko','Fantastic Four #5 (1962)',"Jack Kirby's definitive Silver-Age monarch—emerald tunic, twin gold clasps, riveted iron mask, and bold halftone comic ink."],
+['2000s','2000s',pbr,'Fantastic Four (2005)','2000s live-action Victor von Doom—tailored dark olive wool trenchcoat, organic chrome-fused skin, and sculpted pewter mask.'],
+['fan4stic','Fan4stic',pbr,'Fant4stic (2015)',"Planet Zero's fused bio-metallic survivor—oxidized bronze body plating, tattered charcoal shroud, and glowing emerald-cracked visage."],
+['all_father','All-Father Doom',art,'Marvel Comics / Fantasy All-Father Variant','Cosmic painted might—spiked silver-chrome cuirass, blazing golden gauntlets, glowing red eyes, and a crimson-lined royal blue mantle.'],
+['zombie','Zombie',pbr,'Marvel Zombies: Dead Days (2007)','Undead monarch of the zombie plague—shattered bloodstained iron jaw, chainmail-lined plate, and tattered Latverian green.'],
+['night_falls','Night Falls',bold,'Earth X / Marvel Comics','Stark cream-white hooded vestments framing a heavily riveted, angular brass-toned iron mask.'],
+['ff_never_formed','Fantastic Four Never Formed',bold,'What If…?','An exposed chrome helm and crimson royal sash edged in gold.'],
+['mutant_x','Mutant X',bold,'Mutant X','A jade hood and black mantle frame a stark iron mask.'],
+['2099','2099','cel_comic_modern','Doom 2099','Midnight armor traced with cyan conduits beneath blazing magenta eyes.'],
+['last_avengers','Last Avengers',art,'The Last Avengers Story','Weathered rust robes and a battered blue-steel mask.']
+].forEach(([id,name,shaderProfile,firstAppearance,description],i)=>doom.skins.push({id:'doctor_doom_'+id,name,shaderProfile,firstAppearance,description,categoryId:'standalone',subcategoryLabel:'Standalone',isDefault:false,isUnlocked:true,gannoidsValue:0,visualOverride:{mark:150+i,shaderProfile}}))

@@ -42,7 +42,7 @@ function layout(p,s){
  let rh=cell*.88+gap*1.4+labelH+nameH,rows=Math.max(1,Math.floor(viewport/rh)),max=Math.max(0,lines.length-rows),lineOf=lines.findIndex(g=>g.ids.includes(index))
  if(s.reveal){s.first=clamp(s.first,lineOf-rows+1,lineOf);s.reveal=false}s.first=clamp(s.first,0,max);s.max=max;s.rows=rows;s.cols=cols;s.lines=lines;s.lineOf=lineOf
  s.layout.header=header;s.rh=rh;s.slide=clamp(s.slide??s.first,0,max);let bar=[]
- if(tabs&&(s.i===3||s.i===4)){let W=gridW-2,H=header-gap*.45,F=Math.max(mini?10:11,13*u),at=13,items=[]
+ if(tabs&&(s.i===3||s.i>=4)){let W=gridW-2,H=header-gap*.45,F=Math.max(mini?10:11,13*u),at=13,items=[]
  for(let [j,t] of s.tabs.entries()){let title=t.label.toUpperCase(),w=F*(title.length*.73+2.2);if(j===s.tab)s.centerTab=at+w/2;items.push(button('tab'+j,rect(at,0,w,H)+center+`white-space:nowrap;font-size:${F}px;font-weight:900;color:${j===s.tab?ivory:steel};border-bottom:3px solid ${j===s.tab?red:'transparent'};`,title));at+=w}
  s.limit=Math.max(0,at+13-W);s.tabGoal=clamp(s.centerTab-W/2,0,s.limit);s.shift??=s.tabGoal;s.track=x=>rect(-x,0,at,H);s.strip=box(s.track(s.shift),'',items);bar=[s.strip];s.edges=[]
  for(let j of [0,1]){let edge=button(j?'next':'prev',rect(j?W-25:0,0,25,H)+center+`color:#ffde97;background:linear-gradient(to ${j?'left':'right'},#112838 32%,transparent);font-size:${F*1.4}px;`,j?'›':'‹');bar.push(edge);s.edges.push(edge)}
@@ -54,7 +54,7 @@ function layout(p,s){
  if(grouped&&(line.start))grid.push(box(rect(padX,py,gridW-2*padX,labelH)+row+'gap:.8em;','',[label(line.name.toUpperCase(),12),box('height:1px;flex:1;background:#d5ae6b55;')]))
  for(let c=0;c<line.ids.length;c++){
  let j=line.ids[c],t=s.list[j],focused=skin===t,dx=gx+padX+c*(cell+gap),dy=gy+py+labelH+gap*.26
- if(nameH)grid.push(box(rect(dx-gx-gap*.42,dy-gy+cell*.88+3,cell+gap*.84,nameH)+center+f(t.id==="spiderman_fanfilms_goblins_last_stand"?10:quartet?14:12)+`${s.i===4?`font-size:${Math.min(13*u,cell/(Math.max(...t.name.split(" ").map(a=>a.length))*.61))}px;`:""}color:${focused?ivory:steel};text-align:center;font-weight:700;`,t.id==="spiderman_fanfilms_goblins_last_stand"?"Goblin’s Last Stand":t.name))
+ if(nameH)grid.push(box(rect(dx-gx-gap*.42,dy-gy+cell*.88+3,cell+gap*.84,nameH)+center+f(t.id==="spiderman_fanfilms_goblins_last_stand"?10:quartet?14:12)+`${s.i>=4?`font-size:${Math.min(13*u,cell/(Math.max(...t.name.split(" ").map(a=>a.length))*.61))}px;`:""}color:${focused?ivory:steel};text-align:center;font-weight:700;`,t.id==="spiderman_fanfilms_goblins_last_stand"?"Goblin’s Last Stand":t.name))
  s.tiles.push({dx,dy,w:cell,h:cell*.88,t});grid.push(button('pick'+j,rect(dx-gx,dy-gy,cell,cell*.88)+picture(s.i,t)+`border:2px solid ${focused?'#ffe2a1':'#91b4cd80'};box-shadow:0 0 0 ${focused?3:1}px ${focused?red:'#071520'};`+f(16),'',[...(!bust(s.i,t)?[box(abs+center+'inset:0;color:#f1cc82;font-weight:900;','◇')]:[]),...(!enabled(t)?[padlock()]:[]),...(own===t?[badge()]:[])]))}
  }
  s.moveGrid=q=>rect(0,-q*rh,gridW,lines.length*rh)
