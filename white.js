@@ -22,21 +22,21 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let nn=yaw*n.xz;c.normal=worldNormal(vec3f(nn.x,n.y,nn.y),k);c.at=toWorld(p*.125,k);return c;
 }
 fn hideGrain(p:vec3f)->f32{var a=fract(p*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
-fn fragment(c:VertexOutput)->vec4f{
+fn fragment(c:VertexOutput)->Lit{
  let p=c.rest;let f=round(c.tag);let z=p.z;let y=p.y;let x=abs(p.x);let grain=hideGrain(floor(p*480.))-.5;
  let mottling=sin(z*19.+sin(y*18.))*cos(y*21.+x*30.)+.5*sin(57.*z+12.*x)*sin(y*41.);
  let band=sin(10.*z+2.*y+sin(z*6.))+.45*sin(21.*z+3.*y);
  let line=y+.19+.052*band+.025*mottling+.009*grain-.19*smoothstep(1.45,2.92,z);
  var col=mix(vec3f(.8,.735,.643),mix(vec3f(.275,.273,.266),vec3f(.079,.092,.119),smoothstep(-.3,.76,y+.13*mottling)),smoothstep(-.062,.079,line));var r=.36;col*=1.+.064*band;
  if(f==1.){col=vec3f(.32,.34,.32);}
- if(f==2.){return vec4f(vec3f(.044,.003,.005)*(.38+.59*smoothstep(1.7,2.7,z)+.075*mottling),1.);}
+ if(f==2.){return Lit(vec3f(.024,.002,.003)*(.38+.59*smoothstep(1.7,2.7,z)+.075*mottling),c.at,c.normal,.96,0.,vec3f(0.));}
  if(f==3.){col=vec3f(.195,.038,.036);r=.53;}
  if(f==4.||f==5.){col=vec3f(.94,.847,.636);r=.39;}
  if(f==6.){col=mix(vec3f(.44,.4,.36),vec3f(.125,.125,.134),smoothstep(-.24,.31,y));r=.57;}
  if(f==7.){col=vec3f(.046,.035,.031);}
- if(f==8.){return vec4f(vec3f(.003,.004,.008)+vec3f(.016,.023,.035)*smoothstep(.2,.262,y),1.); }
+ if(f==8.){return Lit(vec3f(.005,.006,.009),c.at,c.normal,.43,.85,vec3f(.002,.002,.004)); }
  if(f==9.){col=vec3f(.041,.068,.086);}
- if(f==10.){return vec4f(1.4,1.34,1.29,1.);}
+ if(f==10.){return Lit(vec3f(.8),c.at,c.normal,.2,0.,vec3f(.93));}
  if(f==11.){col=vec3f(.114,.105,.098);}
  if(f==0.){
  let cut=abs(y+.047+.22*(z-2.66)+.006*sin(66.*z));
@@ -46,7 +46,7 @@ fn fragment(c:VertexOutput)->vec4f{
  let pore=length(vec2f(fract(z*34.)-.5,(y-.06-.045*sin(z*7.))*33.));if(z>2.43&&y>.01&&pore<.16){col*=.35;}
  }
  col*=1.+.12*grain+.055*mottling;let normal=normalize(c.normal+vec3f(.018*grain,.015*grain,0.));
- return vec4f(pbr(col,c.at,normal,r,0.,vec3f(0.)),1.);
+ return Lit(col,c.at,normal,r,0.,vec3f(0.));
 }`
 export function mesh(m){build(m,g=>{
  g.scale(.125,.125,.125);g.smooth(1.12)
