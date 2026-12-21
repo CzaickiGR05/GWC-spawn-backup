@@ -9,7 +9,7 @@ export function roadsD(x,z){if(x< -1500)return Math.min(Math.abs((x+5000)%80-40)
 export function pathsD(x,z){let d=1000;d=Math.min(d,lineD(x,z,41,10,70,109));d=Math.min(d,lineD(x,z,111,119,70,109));d=Math.min(d,lineD(x,z,-96,144,207,-25));d=Math.min(d,lineD(x,z,111,119,137,27));d=Math.min(d,lineD(x,z,248,146,102,10));d=Math.min(d,lineD(x,z,248,146,3,-178));d=Math.min(d,lineD(x,z,-140,282,26,-62));d=Math.min(d,lineD(x,z,-114,220,18,-76));d=Math.min(d,lineD(x,z,181,228,0,39));d=Math.min(d,lineD(x,z,350,238,0,25));return d}
 function sat(t){return Math.max(0,Math.min(1,t))}
 export function column(x,z,space){
- if(space===1&&x< -1500){let u=x+3000,d=Math.min(Math.abs((u+1600)%80-40),Math.abs((z+1600)%80-40)),coast=Math.max(Math.min(u+213,135-u,z+466,376-z),Math.min(u-265,702-u,z+223,455-z),Math.min(u+224,220-u,z+640,-430-z),Math.min(u-200,281-u,z+365,-277-z),Math.min(u-225,354-u,z+330,-310-z),Math.min(u-110,291-u,11-Math.abs(z-40)),Math.min(u-110,291-u,11-Math.abs(z-200)),Math.min(u-110,291-u,11-Math.abs(z+120)))
+ if(space===1&&x< -1500){let u=x+3000,d=Math.min(Math.abs((u+1600)%80-40),Math.abs((z+1600)%80-40)),coast=Math.max(Math.min(u+213,135-u,z+466,376-z),Math.min(u-265,702-u,z+223,455-z),Math.min(u+224,220-u,z+640,-430-z),Math.min(u-200,281-u,z+365,-277-z),Math.min(u-225,351-u,z+330,-310-z),Math.min(u-328,350-u,z+331,-196-z),Math.min(u-110,291-u,11-Math.abs(z-40)),Math.min(u-110,291-u,11-Math.abs(z-200)),Math.min(u-110,291-u,11-Math.abs(z+120)))
  return Math.min(.18+.13*sat(d-9),Math.max(-8,coast*.62))}
  if(space===4)return Math.hypot(x-1200,z)>240?-5000:vale(x-1200,z)
  const h=terrainHeight(x,z,space)

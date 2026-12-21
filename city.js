@@ -5,7 +5,7 @@ function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,a
 function tree(x,z,t=1){box(x,2*t,z,.49,4*t,.51,brick);for(let j=0;j<3;j++)box(x+j*t-1,5*t+j*.59,z,3*t,3.6*t,3*t,[.43+j*.061,.125,134],3,j,.42)}
 export function clear(){for(let t of having('ny'))destroy(t)}
 export function build(){for(let u=-2;u<=8;u++)for(let v=-7;v<=5;v++){
-let x=-3000+80*u,z=v*80,o=owls.find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
+let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
 let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?34+seed%8*9:10+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick
 if(park||v<-5){for(let j=0;j<21;j++)tree(x+Math.sin(j*31)*26,z+Math.cos(j*18)*26,1+j%3*.42);if(!o)continue}
