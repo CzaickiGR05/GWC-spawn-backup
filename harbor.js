@@ -30,9 +30,9 @@ const docks=[
 ]
 
 export function setHarbor(enabled){
- if(enabled){for(const t of having('cape'))if(t.cape===27){if(!t.curved){for(let d of having('cape'))if(d.at.x< -160&&d.at.z>210&&d.at.z<242&&(d.cape===16||d.cape===26)&&roadsD(d.at.x,d.at.z)<7)destroy(d);t.curved=true}if(!t.lanesCleared){for(let d of having('cape'))if(d.cape===24)destroy(d);for(let d of having('harbor','motorArt'))if(!d.motorArt&&d.at.x===375)d.at.z=149;t.lanesCleared=true}return;}for(const t of having('harbor'))destroy(t);shore();districts()}
+ if(enabled){for(const t of having('cape'))if(t.cape===27){if(!t.tide){for(let w of having('harbor','water/body')){w.water.body.clear=3.8;w.water.body.waves=[.33,.64]}t.tide=true}if(!t.curved){for(let d of having('cape'))if(d.at.x< -160&&d.at.z>210&&d.at.z<242&&(d.cape===16||d.cape===26)&&roadsD(d.at.x,d.at.z)<7)destroy(d);t.curved=true}if(!t.lanesCleared){for(let d of having('cape'))if(d.cape===24)destroy(d);for(let d of having('harbor','motorArt'))if(!d.motorArt&&d.at.x===375)d.at.z=149;t.lanesCleared=true}return;}for(const t of having('harbor'))destroy(t);shore();districts()}
  if(!enabled){for(let t of having('harbor'))destroy(t);return}
- spawn({harbor:true,passable:false,at:[1,140,-41.35,90],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:5,waves:[.25,.2]}})
+ spawn({harbor:true,passable:false,at:[1,140,-41.35,90],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:3.8,waves:[.33,.64]}})
  for(let [x,y,z,yaw,k] of docks)if(k===3||k===4)spawn({harbor:true,motorArt:k-3,passable:false,at:[1,x,y,z],rotation:[0,yaw,0]});else spawn({harbor:true,passable:false,at:[1,x,y,z],rotation:[0,yaw,0],waterfront:k})
 }
 import {column,roadsD} from './land/ground'

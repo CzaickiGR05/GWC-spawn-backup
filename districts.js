@@ -16,5 +16,6 @@ for(let i=0;i<50;i++)if(i%8)put(16,191+i*4,244+.04*i);for(let i=0;i<9;i++)put(25
 put(14,330,291,0,-1.35);let wreck=house(4,374,306,.67,-3.4);wreck.rotation.z=.91
 for(let i=0;i<4;i++)spawn({harbor:true,passable:true,at:[1,-12+i*8,-.7,-28],color:[.86,.023,220],'fx/emit':{mist:.08,out:1.7,push:[1,.06,0],lasts:5}});for(let i=0;i<12;i++)put(17,0,0,0,12,1,'cape',true)
 for(let i=0;i<135;i++){let x=20+r()*270,z=226+r()*58,d=bank(x,z);if(d>0&&d<2.6&&z<264)put(i%3,x,z,r()*6,h(x,z),2.5,"strand",true)}
+for(let i=0;i<1100;i++){let x=-211+656*r(),z=-112+412*r();if(roadsD(x,z)<5||bank(x,z)<5||x>335&&z>122||z>239&&x>160||Math.abs(x)<60&&z<40)continue;put(i%3,x,z,r()*6,h(x,z)-.035,.63+r()*.87,'strand',true)}
 for(let i=0;i<4800;i++){let x=r()*680-211,z=r()*410-130,d=bank(x,z);if(d<0||roadsD(x,z)<6||pathsD(x,z)<2.9||Math.abs(x)<70&&z<45||x>330&&z>110||x>285&&z< -38||z>244&&x>140)continue;if(x< -150||d<8&&i%6===0){put(3+i%3,x,z,r()*6,h(x,z),.31+r()*1.9,'strand',true)}else if(d>19&&z<237)put(21+i%3,x,z,r()*6,h(x,z),.7+r()*1.14,'cape',true);else put(i%3,x,z,r()*6,h(x,z),1.47,'strand',true)}
 }

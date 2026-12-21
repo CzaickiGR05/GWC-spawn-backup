@@ -9,15 +9,15 @@ export function column(x,z,space){
  const h=terrainHeight(x,z,space)
  if(space!==1)return h
  const distance=roadsD(x,z)
- if(distance>10)return h
+ const cape=x< -118&&z>185; if(distance>(cape?28:10))return h
  // Keep the two channels open below the timber crossings.
  if((Math.abs(x-380)<6&&z>41&&z<81)||(x>443&&x<475&&Math.abs(z-156)<5))return h
- const t=sat((10-distance)/5.5)
+ const t=cape?sat((28-distance)/23.5):sat((10-distance)/5.5)
  let level=Math.max(.045,h)
  if(h>.045){let total=0
  for(let [u,v] of [[4,0],[-4,0],[0,4],[0,-4]])total+=Math.max(.045,terrainHeight(x+u,z+v,1))
  level=h*.45+total*.1375}
- if(x< -135&&z>190){const w=sat((-135-x)/22)*sat((z-190)/23);level+=w*(Math.max(.045,Math.min(24,(z-193)*.72,24-(z-239)*.48))-level)}
+ if(cape){const w=sat((-118-x)/28)*sat((z-185)/16);let grade=24*sat((-(x+109)*.8+(276-z)*.18)/57);level+=w*(grade-level)}
  return h+(level-h)*t*t*(3-2*t)
 }
 function terrainHeight(x,z,space){if(space!==1)return -5000;let d=bank(x,z);if(d< -20)return Math.max(-32,d*.24-1.35);let n=noise2(x/9,z/9),west=sat((-x-117)/64)*sat((286-z)/46),h=Math.min(0,d*(.15+west*.7*sat((d+20)/12)))+Math.min(1.35,Math.max(0,d)*.117)-1.35+west*sat(d/14)*24
@@ -45,6 +45,7 @@ fn fragment(c:VertexOutput)->Lit{
  let normal=normalize(mix(a.normal,b.normal,variation));
  let uv=(c.at.xz+vec2f(235.,183.))*5.5/vec2f(4096.,3072.);
  let paint=textureSample(amityPaint,repeatSampler,uv).a*step(0.,min(uv.x,uv.y))*step(max(uv.x,uv.y),1.0);
- let asphalt=mix(base,vec3f(.96,.62,.055)*clamp(.57+a.color.r*2.,.5,1.),paint*.88);
- return Lit(asphalt,c.at,normal,a.roughness,a.metalness,vec3f(0.));
+ let damp=1.-smoothstep(-1.46,-.28,c.at.y+.15*patches);
+ let asphalt=mix(base*mix(vec3f(1.),vec3f(.42,.49,.55),damp),vec3f(.96,.62,.055)*clamp(.57+a.color.r*2.,.5,1.),paint*clamp(.74+patches*.26,.38,.96));
+ return Lit(asphalt,c.at,normal,mix(a.roughness,.24,damp),a.metalness,vec3f(0.));
 }`
