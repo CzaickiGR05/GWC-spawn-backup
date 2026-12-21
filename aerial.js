@@ -1,4 +1,5 @@
 import {raycast} from 'lib/ray'
+import {approach,climb} from './facade'
 import {sound} from 'lib/sound'
 const {min,max,sin,cos,hypot,atan2,exp}=Math
 const clamp=(n,a,b)=>max(a,min(b,n)), unit=n=>clamp(n,0,1)
@@ -71,17 +72,22 @@ function swing(p,s,x,z,dt){let m=p.motion.move,a=p.at,v=p.voyage,t=time.now
  if(along< -min(b.r*.56,15)||u>2.05||dy<2){s.pivot=null;s.release=t;s.free=t+.49+.49*unit((a.y-18)/13)}
 }
 function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=p.walk.move,t=time.now
- if(!w){if(!run||s.noWall>t||m.swims)return false
- let speed=hypot(m.x,m.z),dx=speed>1?m.x/speed:x,dz=speed>1?m.z/speed:z
- if(speed<1&&hand.forward<=0)return false
- let h=cast(a,a.x,a.y+.38,a.z,dx,0,dz,.57+dt*speed)
- if(!h&&!m.airborne){let low=cast(a,a.x,a.y-.44,a.z,dx,0,dz,1.36);if(low&&Math.abs(low.ny)<.48&&speed>3){beat(s,8,.47);m.vy=8;s.free=t+.4;s.noWall=t+.29;cue(surge,1.3)}return false}
+ if(!w){if(s.noWall>t||m.swims||jump||!run&&hand.forward<.35)return false
+ let speed=hypot(m.x,m.z),dx=x*hand.forward-z*hand.right,dz=z*hand.forward+x*hand.right,d=hypot(dx,dz)
+ if(d<.12){dx=speed>2?m.x/speed:x;dz=speed>2?m.z/speed:z}else{dx/=d;dz/=d}
+ let reach=(run?.81:.56)+dt*speed
+ w=approach(p,dx,dz,reach)
+ if(!w){let h=cast(a,a.x,a.y+.38,a.z,dx,0,dz,reach)
+ if(!h&&!m.airborne&&run){let low=cast(a,a.x,a.y-.44,a.z,dx,0,dz,1.36);if(low&&Math.abs(low.ny)<.48&&speed>3){beat(s,8,.47);m.vy=8;s.free=t+.4;s.noWall=t+.29;cue(surge,1.3)}return false}
  if(!h||Math.abs(h.ny)>.42||dx*h.nx+dz*h.nz>-.25)return false
- let len=hypot(h.nx,h.nz);w=s.wall={x:-h.nx/len,z:-h.nz/len,f:0};s.pivot=null;s.id=0;p.spZips=2
+ let len=hypot(h.nx,h.nz);w={x:-h.nx/len,z:-h.nz/len,f:0}}
+ s.wall=w;s.pivot=null;s.id=0;p.spZips=2;cue(surge,1.58)
  }
  let u=w.x,v=w.z
  if(jump){launch(p,s,-u,-v,11,13);s.noWall=t+.4;return true}
  let side=hand.right*(x*u+z*v)+hand.forward*(z*u-x*v),up=hand.forward*(x*u+z*v)-hand.right*(z*u-x*v)
+ if(run&&hypot(up,side)<.12)up=1
+ if(w.o)return climb(p,s,w,up,side,run,dt)
  let h=cast(a,a.x,a.y+.14,a.z,u,0,v,1.1)
  if(!h||Math.abs(h.ny)>.48){s.wall=null;s.noWall=t+.32
  if(up>.05||m.vy>1){forward(m,u,v,5);m.vy=8.2;beat(s,8,.45);s.free=t+.34;timer(p,s)}return true}
@@ -93,7 +99,7 @@ function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=
 }
 export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at,t=time.now,x=-sin(turn),z=-cos(turn),air=m.airborne&&!m.swims
  if(p.weaving&&p.weaving.space!==a.space)unthread(p)
- let s=p.weaving??(p.weaving={space:a.space,scan:0,release:-2,free:0});cords(s);m.wings=0;pose(p,0);v.spLean=0;v.spPitch=mainCamera?.rotation.x||0
+ let s=p.weaving??(p.weaving={space:a.space,scan:0,release:-2,free:0});cords(s);s.climbing=false;m.wings=0;pose(p,0);v.spLean=0;v.spPitch=mainCamera?.rotation.x||0
  if(!air||p.spZips==null)p.spZips=2
  let run=v.spHold.held||p.spTouchHold,dive=v.spDive.held||p.spTouchDive,perch=v.spPerch.pressed||p.spTouchPerch;p.spTouchPerch=false
  if(p.spActionUntil>t){let charges=p.spZips;unthread(p);p.spZips=charges;if(air)m.vy-=11*dt;return}

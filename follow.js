@@ -3,7 +3,7 @@ import {exposing} from './stills'
 
 import {raycast} from 'lib/ray'
 import {surge} from './arrival'
-let wind=0,arm=3.45,zoom=0
+let wind=0,arm=3.45,zoom=0,cling=0
 on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;if(p?.fittingRoom){c.at=p.fittingRoom.cameraAt||[5,0,50,0];c.rotation=[-.112,0,0];c.camera=.31;continue}if(!v||v.mode===0||v.mode===2||v.mode===7||(!v.destination&&v.mode===1)){let a=.19*Math.sin(now*.31);let d=(canvas.width<canvas.height?13:10)-surge*7;c.at=[2,d*Math.sin(a),1000+.42*Math.sin(now*.55),d*Math.cos(a)];c.rotation=[-.03*Math.sin(now*.55),a,0];continue}if(!p.at)continue;if(v.mode===1){if(p.showOwl&&exposing(c,dt))continue;c.at=[3,0,50,5];c.rotation=[0,0,0];c.camera=.48;continue}
  if(p.crossing){c.at=[2,0,900,0];c.rotation=[0,0,0];continue}if(p.caseCam){c.at=p.caseCam.at;c.rotation=p.caseCam.r;c.camera=p.caseCam.f;continue}if(p.finalShot){p.finalShot.director.frame(p,c,p.finalShot);continue}
  if(p.deck?.boat?.at){let d=p.deck,t=d.boat,b=t.at,a=t.rotation.y,x=d.x,z=d.z,y=d.floor+1.49+.016*Math.sin(d.steps*9.52),s=Math.sin(a),q=Math.cos(a);c.at=[b.space,b.x+x*q+z*s,b.y+y-t.rotation.x*z+t.rotation.z*x,b.z+z*q-x*s];c.rotation=[c.eye.look.tilt,c.eye.look.turn,t.rotation.z];c.camera=1.31;continue}
@@ -13,10 +13,11 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  const narrow=canvas.width<canvas.height,wide=me.fov||(narrow?1.3:canvas.height<480?.95:1.1)
  const phase=p.dramatic,boom=Math.max(0,1-(time.now-(p.impactTime??-8))/.52)**2,cinema=phase==null?0:Math.sin(phase*.766)
  const m=p.motion.move
+ cling+=((p.weaving?.wall?1:0)-cling)*(1-Math.exp(-dt*10))
  wind+=((v.hero===3&&!p.shoulder?Math.min(1,Math.max(0,(Math.hypot(m.x,m.vy,m.z)-8)/30)):0)-wind)*(1-Math.exp(-dt*6))
  if(v.hero!==3)wind=0
  c.camera=.205*wind+wide*(1-.25*zoom-.13*cinema+.12*boom)
- const a=c.eye.look.turn+(v.hero===2&&p.gates>0?.86*Math.sin(p.gates*2.094):0),t=Math.max(-1.22,Math.min(.99,c.eye.look.tilt-.18)),s=Math.sin(a),o=Math.cos(a),point=[p.at.space,p.at.x,p.at.y+(p.weaving?.wall?0:p.fallState?-.09:v.hero===2?.31:.63)+.045*zoom,p.at.z],side=narrow?.52-.24*zoom:.71-.27*zoom,dist=wind*1.75+(p.fallState?4.75:v.hero===2&&p.rush?5.3:3.45)-zoom*(narrow?1.88:2.2),len=Math.hypot(dist,side),dir=[(s*Math.cos(t)*dist+side*o)/len,-Math.sin(t)*dist/len,(o*Math.cos(t)*dist-side*s)/len]
+ const a=c.eye.look.turn+(v.hero===2&&p.gates>0?.86*Math.sin(p.gates*2.094):0),t=Math.max(-1.22,Math.min(.99,c.eye.look.tilt-.18)),s=Math.sin(a),o=Math.cos(a),point=[p.at.space,p.at.x,p.at.y+(p.fallState?-.09:v.hero===2?.31:.63*(1-cling))+.045*zoom,p.at.z],side=narrow?.52-.24*zoom:.71-.27*zoom,dist=wind*1.75+(p.fallState?4.75:v.hero===2&&p.rush?5.3:3.45)-zoom*(narrow?1.88:2.2),len=Math.hypot(dist,side),dir=[(s*Math.cos(t)*dist+side*o)/len,-Math.sin(t)*dist/len,(o*Math.cos(t)*dist-side*s)/len]
  const h=raycast(point,dir,len+.21,p),reach=h?Math.max(.26,h.distance-.2):len
  arm=Math.min(len,reach,arm+dt*11)
  

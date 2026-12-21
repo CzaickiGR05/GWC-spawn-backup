@@ -48,6 +48,7 @@ export function draw(p,near,driving=false){track(p);let v=p.voyage,m=v.mode;cons
   power.style=`height:100%;width:${Math.min(100,v.charge)}%;background:linear-gradient(90deg,#bc2631,#fb6b5e);`
   rounds.style=`position:absolute;left:${d-3}px;top:${center+40}px;width:${barWidth}px;height:25px;${mid}font:800 ${barWidth<185?11:14}px Arial;letter-spacing:.05em;background:#0b1c30eb;color:${shots?'#deeffe':'#ffc070'};border-bottom:2px solid #ab3940;${pass}`
   rounds.text='WEB   '+('▮'.repeat(shots)+'▯'.repeat(10-shots))+'   '+shots
+  if(p.weaving?.wall){status.text=v.spPose===7?'WALL RUN':v.spPose===8?'MANTLE':'WALL CRAWL';keys.focusGun.text='RUN'}
   if(!v.boss&&!p.shoulder&&!v.fire.held)reticle.style=hide
  }else{name.style=font+'font-weight:900;letter-spacing:.075em;';status.style=font+'font-size:clamp(10px,.95vw,14px);color:#ffd080;letter-spacing:.015em;'}
  const call=panel+mid+font+'position:absolute;left:50%;transform:translateX(-50%);text-align:center;padding:10px 14px;'
@@ -69,10 +70,10 @@ ${v.use.label}  Interact    •    ${v.lt.label?'D-pad':'1–4'}  Emotes    • 
 
 export function hidePause(){if(page)destroy(page);page=null;choices=[];old='' }
 
-function swingGuide(v){return v.lt.label?`R2  Run / swing    •    Release at a wall to crawl    •    L3  Dive
+function swingGuide(v){return v.lt.label?`R2  Run / swing    •    Push into wall to crawl    •    L3  Dive
 Cross  Jump / launch / air zip    •    L1  Perch zip    •    R3  Vehicles
 Square  Strike    •    R1  Web    •    Circle  Dodge    •    L2 + R2  Web Blossom
-D-pad  Emote    •    L3 on ground  Swap    •    Triangle  Interact`:`Right click  Run / swing    •    Release at a wall to crawl    •    C  Dive
+D-pad  Emote    •    L3 on ground  Swap    •    Triangle  Interact`:`Right click  Run / swing    •    Push into wall to crawl    •    C  Dive
 Space  Jump / launch / air zip    •    V or middle click  Perch zip    •    B  Vehicles
 F  Strike    •    Left click  Web    •    Shift  Dodge    •    Q  Web Blossom
 1–4  Emote    •    X  Swap    •    E  Interact    •    M  Map`}
