@@ -522,7 +522,7 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
     rough = clamp(rough+.12*visible9*(.5-wisp9),.32,.96);
   }
   if(m==${M.skin}u){soft=min(1.,soft*1.16+.06);}
-  if(brine(k)>.5 && (isCloth || m==${M.skin}u || m==${M.hair}u)){
+  if(brine(k)>.5 && m!=${M.hair}u && (isCloth || m==${M.skin}u)){
     let damp9=saturate(.69+.45*(aged9-.5)+.13*(thread9-.5));
     let bare9=m==${M.skin}u;
     rough=mix(rough,select(.32,.38,bare9),damp9);

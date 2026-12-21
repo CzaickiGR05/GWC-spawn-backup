@@ -43,14 +43,14 @@ function uniform(a,coat){
  if(coat)a.wear.push({kind:'top',name:'Amity patrol shell',matter:'cloth',fit:.39,tone:'#172338',lining:'#26344a',collar:'stand',collarTone:'#212c40',neck:'plunge',sleeve:.49,cuff:'rib',tone2:'#111c2e',hem:1.005,open:.085,close:'zip',closeTone:'#998559',seams:'yoke',seamTone:'#243044',pockets:['slant'],pocketTone:'#142031',edge:'rib',edgeTone:'#131e31'})
  a.wear.push({kind:'belt',name:'Duty belt',tone:'#211e1c',matter:'leather',wide:.049,at:.978,tie:'buckle',trim:chrome})
  a.also=coat?[holster]:[holster,radio];a.marks=coat?[patch('left','Amity patrol shell'),patch('right','Amity patrol shell')]:[patch('left',shirt.name),flap(1),flap(-1),badge]
- if(!coat)a.hair={...a.hair,like:'side part',long:.56,bangs:.61,streaks:'#413027'}
 }
 function deck(a,wet){
  a.wear=[{kind:'legs',matter:'cloth',tone:wet?'#dedbc2':'#b29973',fit:.29,hem:wet?.657:.591,pockets:['back','slant'],edge:'hem',edgeTone:wet?'#b5b39e':'#ae976d',wet:wet?.74:0},{kind:'shoes',like:'sneaker',matter:'cloth',tone:wet?'#777a73':'#b0a48c',trim:'#dfdac7',tone2:'#e4dfcd',dirt:.22,wet:wet?.68:0}]
- if(wet){delete a.face.glasses;a.hair={like:'slick back',long:.26,bangs:.2,tone:'#1e1917',streaks:'#352c25'}
+ if(wet){delete a.face.glasses
  a.wear.push({kind:'top',name:'Cable Junction shell',fit:.38,neck:'crew',collar:'stand',collarTone:'#687467',matter:'cloth',tone:'#748275',lining:'#454f47',sleeve:.388,cuff:'turned',tone2:'#626d5d',hem:.894,close:'zip',closeTone:'#898876',seams:'yoke',seamTone:'#536056',pockets:['slant'],pocketTone:'#687262',edge:'hem',edgeTone:'#596459',ruche:1.15,wet:.78},
  {kind:'belt',name:'Salvage line',at:.966,wide:.014,tone:'#e2dcc4',edge:'cord',edgeTone:'#cfc5a9',tie:'knot',matter:'cloth'})
- }else{a.hair={...a.hair,long:.55,bangs:.34};a.wear.push({kind:'top',name:'Raglan',tone:'#232942',matter:'knit',neck:'crew',sleeve:.156,fit:.27,hem:.977,panel:{at:'sleeves',tone:'#21273d',edgeTone:'#30364c'},edge:'rib',edgeTone:'#171f33',cuff:'band',tone2:'#1d2439'},
+ }else{a.wear.push({kind:'top',name:'Raglan',tone:'#232942',matter:'knit',neck:'crew',sleeve:.156,fit:.27,hem:.977,panel:{at:'sleeves',tone:'#21273d',edgeTone:'#30364c'},edge:'rib',edgeTone:'#171f33',cuff:'band',tone2:'#1d2439'},
  {kind:'belt',name:'Saddle leather',at:.98,wide:.026,tone:'#6b432c',matter:'leather',tie:'buckle',buckle:.82});a.also=[watch]}
 }
-export function tailor(a,cut){a.also=[];a.marks=[];if(cut==='patrol'||cut==='summer')uniform(a,cut==='patrol');else deck(a,cut==='raft')}
+// Keep Bigger Boat’s hair in every costume, even at Cable Junction.
+export function tailor(a,cut){if(cut!=='raft')a.face.glasses={...a.face.glasses,tone:'#665246',size:1,clear:.95};a.also=[];a.marks=[];if(cut==='patrol'||cut==='summer')uniform(a,cut==='patrol');else deck(a,cut==='raft')}
