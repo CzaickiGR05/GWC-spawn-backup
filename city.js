@@ -10,7 +10,7 @@ if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
 let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?34+seed%8*9:10+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick
 if(park||v<-5){for(let j=0;j<21;j++)tree(x+Math.sin(j*31)*26,z+Math.cos(j*18)*26,1+j%3*.42);if(!o)continue}
 if(i!==9){let w=i===3?10:36;f(0,H/2,0,w,H,32,mat,tower?2:1,0,0,true);f(0,H,0,w+.6,.4,32.6,steel);for(let s of [-1,1]){if(i===3)f(s*9,H/2,-3,9,H,28,brick,1,-s*.36,0,true);if(tower)f(s*17,H*.5,16,1.7,H+3,1.8,i===6?red:i===7?green:cream);if(!o||v>=-5&&u!==3&&i!==31)f(s*23,H*.31,-8,10,H*.62,29,seed%2?brick:steel,1,0,0,true)}
-if(!tower&&H>12){for(let y=4;y<H;y+=3.5){f(10,y,16.7,6,.15,1.6,dark);f(10,y+1,17.46,6,.12,.12,dark);f(10,y+1.7,17,5,.23,.52,dark,3,0,.78)}f(-9,H+3,-6,4,6,4,brick,3,0,0,true);f(-9,H+6,-6,5,.45,5,dark)}
+if(!tower&&H>12){for(let y=4;y<H;y+=3.5){f(10,y,16.7,6,.15,1.6,dark);f(10,y+1,17.46,6,.12,.12,dark);f(10,y+1.7,17,5,.23,.52,dark,3,0,.78)}}
 }
 for(let s of [-1,1]){tree(x+20*s,z+24);f(s*28,4,28,.28,8,.28,dark,3,0,0,true);f(s*28,8,29,1,.36,3,cream)}
 if(v>=-5&&!park){
@@ -18,6 +18,16 @@ for(let side of [-1,1]){
 let c=side*(i===3?3:11);if(i!==3){f(c,2,16.2,10,3.6,.37,dark);for(let j=-4;j<5;j+=2)f(c+j,2,16.45,1.84,3.15,.16,glass,2);f(c,3.97,17,10.4,.5,2.65,[red,green,dark,steel][(seed+side+5)%4]);if(i<0||[12,13,19,23,27].includes(i))sign(x+c,3.96,z+18.35,['DELI   •   24H','PIZZA','LAUNDRY','COFFEE','NEWS'][Math.abs(seed+side)%5],43)}
 f(side*28,4.5,28.2,2,.62,.14,green);f(side*28,3.2,28.2,.5,1.2,.4,dark);f(side*28,3.45,28.43,.29,.28,.06,side===1?green:red);f(side*25,.66,29,.45,1,.45,red);f(side*25,1.14,29,.6,.17,.6,cream)
 }}
+if(v>=-5&&!park){
+let prop=(stoop,a,h,b,A=0)=>spawn({ny:true,stoop,passable:true,at:[1,x+a,h,z+b],rotation:[0,A,0]})
+if(!tower&&H>12&&i!==31){prop(0,-9,H+.2,-6);f(-9,H+5,-6,4,9,4,dark,3,0,0,true)}
+prop(2,-28,.31,-28,Math.PI);sign(x-28,4.22,z-27.74,(m?'W '+(48-v*10):''+(70+u))+' St',37,'#edffde')
+prop(4,22,.31,-28);prop(4,-28,.31,13,1.57)
+if(seed%3===0||i===0){prop(1,-10,.31,28);sign(x-9,1.91,z+29.36,m?'Subway   ● 1  ● 2  ● 3':'Subway   ● 7',28,'#ffffff')}else prop(3,-12,.31,28)
+if(i<0||i===13||i===23)prop(5,0,.31,-25)
+for(let j=-2;j<=2;j++){let n=(seed+j+35)%5;prop(6+n,j*10,.31,-23,Math.PI);spawn({ny:true,passable:true,at:[1,x+j*10,4.13,z-24.32],rotation:[0,Math.PI,0],style:'white-space:nowrap;font:900 55px Arial;color:#fff4dd;background:#192834;padding:4px 19px',text:['99¢   SLICE','GROCERY   &   DELI','DRY CLEANERS','ESPRESSO','BAGELS'][n]})}
+for(let side of [-1,1]){let n=(seed+(side+1))%5;prop(6+n,side*28,.31,-6,side*1.571);prop(6+(n+2)%5,side*28,.31,4,side*1.571);tree(x+side*23,z-26,1.15);for(let j=0;j<3;j++)spawn({ny:true,passable:true,taxi:(seed+j)%5,rotation:[0,side>0?3.14:0,0],at:[1,x+side*32.46,.18,z-16+j*9]})}
+}
 if(!o)continue
 let accent=[0,1,2,14,22].includes(i)?steel:i===4||i===19?green:red
 f(0,2,16.23,5,4,.5,dark);for(let s of [-1,1]){f(2.8*s,2,16.7,.56,4,.58,cream);f(s*.64,1.56,16.56,.08,1.2,.08,cream)}f(0,4,17,10,.46,3,accent);sign(x,4.7,z+18.54,o.label,Math.min(122,1970/o.label.length));if(i<8||i===22)sign(x,H-8,z+16.6,o.label,i===0?1250:i===3?115:350,i===4?'#59ffa7':'#fff1d1')
@@ -52,8 +62,8 @@ if(i===27||i===12)for(let j=-1;j<=1;j++){f(j*24,5,30,1,10,1,steel);f(j*24,10,30,
 for(let z of [-120,40,200])for(let s of [-1,1]){let Z=z+s*10;for(let j=0;j<=20;j++){let x=-2870+j*7,h=10+30*Math.sin(j*Math.PI/10)**2;box(x,h/2,Z,.31,h,.31,steel,3,0,0,true);if(j<20){let d=10+30*Math.sin((j+1)*Math.PI/10)**2-h;box(x+3.5,h+d/2,Z,Math.hypot(d,7),.62,.65,cream,3,0,Math.atan2(d,7),true)}if(j===5||j===15){box(x,21,Z,4,45,4,steel,3,0,0,true);box(x,41,z,4,4,21,steel,3,0,0,true)}}}
 for(let axis=0;axis<2;axis++)for(let x of axis?[-280,-200,-120,-40,40,120,200,280]:[-3120,-3040,-2960,-2640,-2560,-2480,-2400])for(let s of [-1,1]){
 let start=axis?-3195:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310):x< -2800?760:590
-function run(j,walk){let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?-s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?1:-1)*s*(walk?13.6+j%3*.35:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
-let d=((j*59.57+900000-s*time.now*speed)%len)+start
+function run(j,walk){let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?13.6+j%3*.35:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
+let d=((j*59.57+x*5.283+s*13+900000-s*time.now*speed)%len)+start
 let t=spawn({ny:true,...(walk?{avatar:{person:folk[i],grounded:true},size:[.53,H,.53]}:{taxi:(j+Math.abs(x)+s+6)%6}),at:[1,axis?d:side,walk?.31+H/2:.18,axis?side:d],rotation:[0,a,0],passable:true});t.lane=[x,s,j,axis,start,len,speed]}
 for(let j=0;j<len/79;j++)run(j,false)
 if(!axis)for(let j=0;j<len/86;j++)run(j,true)
