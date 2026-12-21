@@ -62,7 +62,20 @@ struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: 
 // Offshore: wind combs the shorter waves across the longer Atlantic swell.
 var<storage,read> orcaWash:array<f32>;
 fn water(w:Water)->vec4f{
- let litSea=amityWater(w);
+ var litSea=amityWater(w);
+ let spill=voyage_surfStain(eye_own(camera.thing));
+ if(spill>0. && spill<21. && u32(camera.space)==1u && voyage_story(eye_own(camera.thing))==2.){
+ let delta=w.at.xz-vec2f(326.+spill*.09,285.-spill*.1);
+ if(dot(delta,delta)<100.){
+ let rip=grained((delta*.68+spill*.13)/128.).xy;
+ let curl=grained((delta*2.3+rip*1.4-spill*.23)/128.).xy;
+ let rim=length(delta*vec2f(.82,1.)+rip*.68+curl*.31+w.normal.xz*.5);
+ let r=.15+1.86*sqrt(spill);
+ let stain=(1.-smoothstep(.27*r,r,rim))*(1.-smoothstep(4.,21.,spill));
+ let crimson=vec3f(.44,.009,.014)*(.85+.34*curl.x+.44*rip.y)+litSea.rgb*.15;
+ let froth=(1.-smoothstep(.05,.48,abs(rim-spill*2.6)))*(1.-smoothstep(.18,1.2,spill));
+ litSea=vec4f(mix(mix(litSea.rgb,crimson,stain*.94),vec3f(.91,.94,1.),froth*.82),litSea.a);
+ }}
  if(orcaWash[2]==0. || u32(camera.space)!=1u){return litSea;}
  let uv=(w.at.xz-vec2f(orcaWash[0],orcaWash[1]))*2.5;
  if(any(uv<vec2f(1.))||any(uv>=vec2f(254.))){return litSea;}
