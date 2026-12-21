@@ -149,19 +149,27 @@ fn lit(s: Lit) -> vec4f {
  return vec4f(s.color*(vec3f(.48,.55,.67)+vec3f(1.43,1.26,1.07)*key+vec3f(.27,.34,.44)*fill)+s.emissive+edge*mix(vec3f(.065,.13,.16),vec3f(.41,.23,.095),smoothstep(-.2,.6,n.x))*(.3+.7*smoothstep(-.32,.6,n.y)),1.);
  }
  if(u32(camera.space)==4u){let rim=pow(1.-clamp(dot(s.normal,normalize(camera.at-s.at)),0.,1.),3.);return vec4f(mix(matteOf(s.color,s.at,s.normal)*vec3f(.86,.85,.83)+s.emissive+rim*vec3f(.12,.08,.06),vec3f(.49,.41,.84),smoothstep(50.,230.,distance(s.at,camera.at))*.74),1.);}
- let wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;
+ var wear=0.;if(!hudsonSky()){wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;}
  let aged=s.color*(vec3f(1.)+vec3f(.84,1.,1.11)*wear*s.roughness);
   // glints and the sky in it, asked ahead of its matte light: none, all rough, no metal
   if (s.roughness < 1. || s.metalness != 0.) { return vec4f(hazed(specular(s.at, s.normal, s.roughness, mix(vec3f(.04), aged, s.metalness)) + matteOf(aged * (1. - s.metalness), s.at, s.normal) + s.emissive, s.at), 1.); }
   return vec4f(hazed(matteOf(aged, s.at, s.normal) + s.emissive, s.at), 1.);
 }
-fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { return color * (sunlight(at, normal) + lamplight(at, normal) + ambient(at, normal)); }
+fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(at,normal);let fill=ambient(at,normal);let lamps=lamplight(at,normal);
+ if(hudsonSky()){return color*(key*vec3f(1.12,1.035,.943)+lamps+fill*vec3f(.99,1.055,1.105));}
+ return color*(key+lamps+fill); }
 fn fog(at:vec3f)->vec4f{
  let bank9=1.-smoothstep(1.,25.,at.y);
+ if(hudsonSky()){return vec4f(.49,.71,1.,.000009+.000014*bank9);}
  return vec4f(.74,.84,.95,select(0.,.000006+.000041*bank9,u32(camera.space)==1u));
 }
 fn hazed(color: vec3f, at: vec3f) -> vec3f {
   let way = at - camera.at; let far = length(way); let to = max(dot(way / max(far, .001), sunDirection()), 0.);
+  if(hudsonSky()){
+    let skyline=mix(vec3f(.32,.55,.84),vec3f(1.,.84,.63),pow(to,12.));
+    let d=max(far-42.,0.);
+    return fogged(mix(color,skyline,1.-exp(-d*(.00032+.00036*smoothstep(110.,570.,d)))),at);
+  }
   return fogged(mix(color, mix(airFar, airWarm, exp(-(1. - to) / .02)), 1. - exp(-airThick * .49 * far)),at);
 }
 fn pbr(color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f) -> vec3f { return lit(Lit(color, at, normal, roughness, metalness, emissive)).rgb; }
@@ -170,6 +178,15 @@ fn tonemap(c:vec3f)->vec3f{let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.
 fn bloom(c:vec3f)->vec3f{return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
 fn post(c:vec3f,uv:vec2f)->vec3f{let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}if(u32(camera.space)==4u){let l=dot(c,vec3f(.23,.68,.09));let vivid=mix(vec3f(l),c,1.095);let glow=vec3f(.033,.018,.068)*(1.-smoothstep(.01,.48,l));return max(vec3f(0.),vivid*vec3f(1.01,.975,1.02)+glow+vec3f(.025,.009,.0)*smoothstep(.55,1.,l));}if(u32(camera.space)!=1u){return c;}
+ // Clean digital finish for Marvel. Skip both coastal film emulation and animated grain.
+ if(hudsonSky()){
+   let l=clamp(dot(c,vec3f(.2126,.7152,.0722)),0.,1.);
+   let contrast=.17*l*(1.-l)*(2.*l-.67);
+   let colorPop=mix(vec3f(l),c,1.+.125*smoothstep(.01,.29,l)*(1.-smoothstep(.66,.96,l)));
+   let shadeNY=vec3f(.002,.006,.013)*(1.-smoothstep(.02,.35,l));
+   let goldNY=vec3f(.022,.006,-.013)*smoothstep(.34,.8,l)*(1.-smoothstep(.82,1.,l));
+   return max(vec3f(0.),colorPop+contrast+shadeNY+goldNY);
+ }
  let stock=coastalPrint(c);let lightness=dot(stock,vec3f(.27,.63,.1));
  let tone=mix(vec3f(lightness),stock,.85)*vec3f(1.01,.972,.91);
  let shadows=vec3f(.001,.013,.022)*(1.-smoothstep(.02,.48,lightness));
