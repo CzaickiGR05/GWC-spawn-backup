@@ -54,7 +54,8 @@ function speak(p,line){
  // A point in the performer's face, forward relative to their facing.
  mouth=spawn({portraitVoice:true,passable:true,at:[who,0,who.size.y*.399,-.105]})
  speech=dialogue(line,who,mouth)
- curve=beats[line];spokenAt=time.now
+ curve=beats[line]||'0'.repeat(140);spokenAt=time.now
+ if(!beats[line]){const current=speech;speech.onBeat=c=>{if(speech===current)curve=c}}
  if(!who['avatar/mood'])who['avatar/mood']={on:3}
 }
 function talking(){
@@ -67,7 +68,7 @@ function talking(){
  f.on=3;f.n[0]=open*.84;f.n[2]=.19*open;f.more[0]=open*.45
 }
 function reaction(p,k){act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?'cdn/value.4aa5c3cb126c941cba9d6e1dedf07fee2b1e3a4b73f2980ed4703516592a10d9.mp3':take(k))}
-export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
+export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(m===3&&v.hp<=0){
   if(!p.deathClock){p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
   p.deathClock+=dt;tumble(p,dt)
@@ -94,4 +95,16 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
  if(wet&&bank(a.x,a.z)< -48){if(!dorsal){dorsal=spawn({fin:true,at:[1,0,-1.3,0],rotation:[0,0,0],size:[1,1.7,1.4],passable:true});tell('FIN SIGHTED   /   Return to shore');sound('cdn/sfx-startled-heavy-sea-splash.mp3',[1,a.x,.1,a.z-5],{gain:1.25})}dorsal.at.x=a.x+2.6*Math.sin(time.now*2);dorsal.at.z=a.z-5-2*Math.cos(time.now*2);dorsal.rotation.y=(time.now*2)%6.28319;if(bank(a.x,a.z)< -54){let u=bank(a.x+1,a.z)-bank(a.x-1,a.z),w=bank(a.x,a.z+1)-bank(a.x,a.z-1),k=dt*7/Math.max(.1,Math.hypot(u,w));a.x+=k*u;a.z+=k*w}}else if(dorsal){destroy(dorsal);dorsal=null}
  let fishPoint=null;if(v.boss)for(let f of having("tackle","at"))if(f.tackle===1)fishPoint=[1,f.at.x,Math.max(.4,f.at.y),f.at.z];let was=v.boss,full=v.charge>=100;fightStep(p,dt,{...f,fire:(v.hero?v.fire.held:v.fire.pressed)||f.fire,reload:v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:v.trick.pressed||f.trick,ultimate:v.ultimate.pressed||v.lt.held&&v.rt.held||f.ultimate,bell:button&&near===bell});if(was&&!v.boss){page.moment('Amity Harbor is clear',9,3);tell('HARBOR CLEAR   /   Ring again for a rematch');drop([1,0,1,-32],500,fishPoint)}if(!was&&v.boss){page.moment('Something took the bait',2,6);tell('Keep firing   •   Jump the lunge!')}
  if(full&&v.charge===0)page.moment(v.hero?'USS Indianapolis':'Smile, you son of a…',3,5);if(v.hp<=0){fightStep(p,dt,{});page.moment('Too close to the edge',4,2)}
+}
+
+const extras=["cdn/value.2c4530c93610b88802073367d0cb854be2b81c196ddd5baf02affad00150c2e1.mp3", "cdn/value.19e2879ae17586235638f399a488254169c2b1bc91e0039a76782c7ee49ee114.mp3", "cdn/value.a90612bbf895f7047a2e0a788f739f7c2877335e6e94e4083aa229a7a3c0d15d.mp3", "cdn/value.a57066be3fc19da1f036bd14f74144f0abdaccc3d5a40c432e3460a297fd4150.mp3", "cdn/value.bc565d09e006521d94392dd8bb55bf2cb6e36e347f77d2d35e030f557f3e79c2.mp3", "cdn/value.38cfcbdde8adcf84393b068f4bab6b1cbc1ea63ff36291a2cd2500d5a679ed07.mp3", "cdn/value.e5f4d65375da43d94b14aa6dd0ab9d0f7f6ab5dfe7fcef87b0f121fb0a185934.mp3", "cdn/value.9b03fb27565688352251364bfaeff8a9eaf9304eb84e5f1f981a158ff4310016.mp3", "cdn/value.836157a3922c3177f6863969ea30e3363b38a0e28d2c91277caf63fc8c61f341.mp3", "cdn/value.dbaf7e6ce9c30b8ee600eebe3a80fe7130c82bb410f69db472260a1e88085754.mp3", "cdn/value.b3a1fce7af2d02bbf6efde7999607d5cd1b40d4e339a50dba22372982c02b7ef.mp3", "cdn/value.98fdf5a8f716b250ef0f07f28b509049cdf26ca601ccd6d36cc63c89eacd0265.mp3"]
+const heardExtra=[]
+function remarks(p){
+ let v=p.voyage,now=time.now,old=p.cueState,wet=p.motion.move.swims||p.at.y< -1.06
+ let state=p.cueState={hero:v.hero,hp:v.hp,boss:v.boss,wet,fin:!!dorsal,load:p.loadingGun,fire:p.spearTime,money:v.gannoidsBalance,deep:wet?(old?.deep||now):0,aim:p.shoulder}
+ if(!old||old.hero!==v.hero||who||v.hp<=0||p.deck||v.seat||p.fallState||p.nextCue>now)return
+ let event= v.hp<43&&old.hp>=43?1:v.boss&&!old.boss?4:state.fin&&!old.fin?0:!wet&&old.deep&&now-old.deep>2?3:v.hero?state.fire!==old.fire?2:state.money>old.money?5:-1:state.load&&!old.load?2:state.money>old.money?5:-1
+ if(event<0)return
+ let i=event+6*v.hero;if(heardExtra[i]>now)return
+ heardExtra[i]=now+49;p.nextCue=now+7;speak(p,extras[i])
 }

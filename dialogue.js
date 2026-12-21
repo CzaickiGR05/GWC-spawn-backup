@@ -19,6 +19,7 @@ export function dialogue(line,w,mouth){
  buffers.get(line).then(buffer=>{
   if(voice.stopped)return
   const src=voice.src=a.createBufferSource(),pan=voice.pan=a.createStereoPanner(),vol=voice.vol=a.createGain()
+  if(voice.onBeat){let samples=buffer.getChannelData(0),step=Math.round(buffer.sampleRate/25),c='';for(let j=0;j<samples.length;j+=step){let e=0;for(let k=j;k<Math.min(samples.length,j+step);k+=4)e+=samples[k]**2;c+=Math.min(9,Math.round(Math.sqrt(e*4/step)*53))}voice.onBeat(c+'00')}
   src.buffer=buffer;src.voice=true;vol.voice=true;vol.gain.value=.75
   src.connect(pan);pan.connect(vol);vol.connect(a.destination)
   src.onended=()=>{src.disconnect();pan.disconnect();vol.disconnect()}
