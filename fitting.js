@@ -14,12 +14,8 @@ const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b460
 const proofs={
  "spiderman_spectacular_black_suit":"cdn/value.6f7811cb70c2b283d9e0374ef935f781890cbcac3d3a0aef109641fdc4faf1f6.webp",
  "spiderman_unlimited":"cdn/value.5f39bb0ef95d997ca49448a88559719675a1491ca70f2ee3afa9ed5541c55e37.webp",
- "spiderman_tnas":"cdn/value.13639e91689b953e00edbc1586a9106d5f58333955c5be1cca01eedbd27b2869.webp",
- "spiderman_spiderverse_classic":"cdn/value.fc9260b703bebaf3823e36dc88cebbc455db7bae0b770da208a9229277bf0cf3.webp",
- "spiderman_spiderverse_sweatpants":"cdn/value.c499286fdcc08514bec7401469cc42bb338a5b9da8e93e5a0b1019ea60c0489f.webp",
  "spiderman_spiderverse_robed":"cdn/value.a919475c4acbd54715fc911c10141f9e3d46a6143a5c5581cf36e185169edf88.webp",
  "spiderman_spiderverse_india":"cdn/value.74930ec8ef17048a1dbf4a02a6f1228b14d31f8c16e0989197a83c9988ecce6a.webp",
- "spiderman_insomniac_advanced":"cdn/value.c843c0bdbc57298be9f968183c485d8df91e16fbb9d15fe104ddb6171293f612.webp",
  "spiderman_insomniac_esu":"cdn/value.0ffaf92994b1ffd48f2ccb9e22feddd626c0c948ad62dcf9463337f7aae28a89.webp",
  "spiderman_insomniac_dark":"cdn/value.00824454fbe130e8a25348407c14fa2741c8e968e3932b3ad59c1f7de51e5f96.webp",
  "spiderman_tasm_winter":"cdn/value.6f7402dab75492bdea2931cc4234e70719138126bf21ba96c1ab060a3067e816.webp",
