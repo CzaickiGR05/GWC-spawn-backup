@@ -6,9 +6,9 @@ const kinds=['wood','stone','glass','road','metal','grass','sand'],width=[.126,.
 export function scar(m,h){
  let {x,y,z,nx,ny,nz,thing:t}=h,k=kinds.indexOf(m)
  if(k<0||!Number.isFinite(nx+ny+nz)||t?.broken)return
- let host=1
+ let host=h.space||1
  if(t?.at&&t.rotation&&!t.at.parent){host=t;[x,y,z]=inverse(t.rotation,x-t.at.x,y-t.at.y,z-t.at.z);[nx,ny,nz]=inverse(t.rotation,nx,ny,nz)}
- let d=width[k]*(.89+.22*Math.random()),roll=k===0?.32*(Math.random()-.5):Math.random()*6.28
+ let d=width[k]*(h.forceScale||1)*(.89+.22*Math.random()),roll=k===0?.32*(Math.random()-.5):Math.random()*6.28
  spawn({scars:k,at:[host,x+nx*.002,y+ny*.002,z+nz*.002],rotation:[-Math.atan2(ny,Math.hypot(nx,nz)),Math.atan2(nx,nz),roll],size:[d,d,d],ends:time.now+(k>4?32:155),passable:true})
 }
 export function mesh(m,l,t){build(m,g=>{
