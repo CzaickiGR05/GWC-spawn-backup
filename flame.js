@@ -1,3 +1,4 @@
+import { kindle } from "./kindling"
 import {sound} from 'lib/sound'
 import {smash,scatter} from './fracture'
 import {trip} from './reactions'
@@ -14,7 +15,7 @@ for(let o of near(pos,R,'locals'))if(!o.down){trip(o,X,Z);o.kick=[x*6,4,z*6];o.w
 if(fish?.at&&v.boss&&Math.hypot(fish.at.x-X,fish.at.y-Y,fish.at.z-Z)<R+3){hit=true;fish.white.pain=1;if(superShot&&v.boss<=5)v.boss=0;else if(power||superShot){let n=Math.min(f.cap||0,N/10,v.boss-1);if(n>0){f.cap-=n;v.boss-=n}}else v.boss=Math.max(0,v.boss-N/10)}
 if(hit&&!power&&!superShot)v.charge=Math.min(100,v.charge+12)
 if(superShot){let ring=spark(pos,12,1,.36);ring.rotation=[0,0,0];sound('cdn/sfx-fiery-shockwave-blast.mp3',pos,{gain:.58})}
-if(hit||superShot)spawn({at:pos,ends:t+.4,passable:true,'fx/emit':{fire:superShot?4:1,smoke:.6,out:R*.34,lasts:.46}})
+if(superShot)spawn({at:pos,ends:t+.4,passable:true,'fx/emit':{fire:superShot?4:1,smoke:.6,out:R*.34,lasts:.46}})
 }
 if(f.fire&&f.begin&&t-f.begin>.16&&!power&&f.heat<1){if(!p.roar)p.roar=sound('cdn/sfx-blasting-dragon-fire-breath-loop.mp3',p,{gain:.46});if(!(f.sweep>t)){for(let i=1;i<=4;i++)blast(a.x+x*i*2,a.y+D[1]*2*i,a.z+z*i*2,.81+i*.42,9);f.sweep=t+.14}}else if(p.roar){p.roar.stop(.1);p.roar=null}
 if(input.fight&&!power&&t>=(f.melee||0)){f.combo=t-(f.end||-9)<.58?(f.combo+1)%3:0;f.end=t+.5;f.melee=t+.37;blast(a.x+x,a.y,a.z+z,f.combo===1?3:1.9,35+18*f.combo);sound('cdn/sfx-heavy-swing-whoosh-thud.mp3',p)}
@@ -26,6 +27,6 @@ if(p.rush&&t>=(f.bump||0)){blast(a.x+x,a.y,a.z+z,1.4,200);f.bump=t+.12;spark([1,
 f.fire=input.fire||power&&input.fight;if(!f.fire){f.heat=Math.max(0,f.heat-dt*.57);f.begin=null}else if(power||f.heat<1){f.begin??=t;let cone=!power&&t-f.begin>.16;if(!power)f.heat=Math.min(1,f.heat+dt/2.5);if(t>=f.next){f.next=t+(power?.29:cone?.075:.18);let end=raycast([1,c.at.x,c.at.y,c.at.z],D,32,p)?.distance||32,dx=c.at.x+D[0]*end-a.x,dy=c.at.y+D[1]*end-a.y,dz=c.at.z+D[2]*end-a.z,L=Math.hypot(dx,dy,dz)||1
 if(!cone){sound('cdn/sfx-fiery-dragon-fireball-whoosh.mp3',p);p.shotAt=t}
 let o=spark([1,a.x,a.y,a.z],10,power?3:1,1.3);o['fx/emit']={fire:power?3:1,smoke:.08,out:.16,lasts:.2};f.shots.push({o,x:dx/L,y:dy/L,z:dz/L,left:Math.min(L,cone?9:31),cone,power})}}
-for(let s of f.shots){let b=s.o.at;if(!b){s.left=0;continue}let d=Math.min(dt*32,s.left),h=raycast([1,b.x,b.y,b.z],[s.x,s.y,s.z],d,p);b.x+=s.x*d;b.y+=s.y*d;b.z+=s.z*d;s.left-=d;if(h||s.left<=0||fish&&Math.hypot(b.x-fish.at.x,b.y-fish.at.y,b.z-fish.at.z)<3||targets.some(q=>q.t&&Math.hypot(b.x-q.x,b.y-.5,b.z-q.z)<.95)){blast(b.x,b.y,b.z,s.power?5:s.cone?2.6:1.65,s.power?145:s.cone?14:60,s.power);destroy(s.o);s.left=0}}
+for(let s of f.shots){let b=s.o.at;if(!b){s.left=0;continue}let d=Math.min(dt*32,s.left),h=raycast([1,b.x,b.y,b.z],[s.x,s.y,s.z],d,p);if(h)kindle(h);b.x+=s.x*d;b.y+=s.y*d;b.z+=s.z*d;s.left-=d;if(h||s.left<=0||fish&&Math.hypot(b.x-fish.at.x,b.y-fish.at.y,b.z-fish.at.z)<3||targets.some(q=>q.t&&Math.hypot(b.x-q.x,b.y-.5,b.z-q.z)<.95)){blast(b.x,b.y,b.z,s.power?5:s.cone?2.6:1.65,s.power?145:s.cone?14:60,s.power);destroy(s.o);s.left=0}}
 f.shots=f.shots.filter(s=>s.left>0)
 }

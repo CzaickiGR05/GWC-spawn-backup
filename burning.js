@@ -1,10 +1,11 @@
+import { spread } from "./kindling"
 import {sound} from 'lib/sound'
 export const schema='bool',local=true
 let crackle
-export function step(dt){for(let p of having('player','voyage'))if(p.player===me){
+export function step(dt){spread(dt);for(let p of having('player','voyage'))if(p.player===me){
  let v=p.voyage,a=v.seat?.at||p.at,now=time.now,wet=p.motion.move.swims||a.y< -1,active=v.mode===3&&v.hp>0&&a.space===1,heat=0
  if(active&&!wet){for(let f of near(a,3,'fx/emit')){
- if(f.burning||f.tackle===17||f.fx.emit.fire<.55)continue
+ if(f.drake===10||f.burning||f.tackle===17||f.fx.emit.fire<.55)continue
  let b=f.at,r=Math.min(1.42,.74+.19*f.fx.emit.fire)
  if(Math.hypot(a.x-b.x,a.z-b.z)<r&&a.y-b.y<1.82&&b.y-a.y<1.07)heat=1
  }}
