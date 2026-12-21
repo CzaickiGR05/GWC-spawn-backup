@@ -36,6 +36,7 @@ fn skyEase(t: f32) -> f32 { return t * (t * (3. - 2. * t)); }
 fn glowed(seen: vec3f, off: f32) -> vec3f { return mix(seen + (.92 * skyWarm - .92 * seen) * exp(-off / .05), skyGlow, exp(-off / .016)); }
 fn firstHour()->bool{return u32(camera.space)==1u && voyage_story(eye_own(camera.thing))==1.;}
 fn sky(direction: vec3f) -> vec3f {
+ if(u32(camera.space)==5u){return vec3f(.012,.036,.058);}
  if(u32(camera.space)==4u){return wisped(mix(vec3f(1.1,.64,.65),vec3f(.025,.29,.91),smoothstep(-.03,.53,direction.y)),direction,sunOff(direction));}
   if(u32(camera.space)==2u){return vec3f(.001,.003,.011)+vec3f(.006,.014,.052)*exp(-3.*abs(direction.y));}
   if(firstHour()){let d=distance(direction,normalize(vec3f(.16,.09,1.)));let haze=mix(vec3f(1.36,.61,.38),vec3f(.089,.14,.27),smoothstep(.0,.38,direction.y));return haze+vec3f(1.,.68,.35)*(.75*exp(-d*4.)+3.*(1.-smoothstep(.018,.021,d)));}
@@ -122,6 +123,10 @@ fn shoreWear(p:vec3f)->f32{
  return .47*a+.33*b+.2*sin(dot(v,vec2f(6.6,4.4))+a+b);
 }
 fn lit(s: Lit) -> vec4f {
+ if(u32(camera.space)==5u){
+ let n=s.normal;let key=max(0.,dot(n,normalize(vec3f(-.7,.8,.9))));let fill=max(0.,dot(n,normalize(vec3f(.7,.05,.32))));let edge=pow(1.-clamp(dot(n,normalize(camera.at-s.at)),0.,1.),3.);
+ return vec4f(s.color*(vec3f(.48,.55,.67)+vec3f(1.43,1.26,1.07)*key+vec3f(.27,.34,.44)*fill)+s.emissive+edge*mix(vec3f(.065,.13,.16),vec3f(.41,.23,.095),smoothstep(-.2,.6,n.x))*(.3+.7*smoothstep(-.32,.6,n.y)),1.);
+ }
  if(u32(camera.space)==4u){let rim=pow(1.-clamp(dot(s.normal,normalize(camera.at-s.at)),0.,1.),3.);return vec4f(mix(matteOf(s.color,s.at,s.normal)*vec3f(.86,.85,.83)+s.emissive+rim*vec3f(.12,.08,.06),vec3f(.49,.41,.84),smoothstep(50.,230.,distance(s.at,camera.at))*.74),1.);}
  let wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;
  let aged=s.color*(vec3f(1.)+vec3f(.84,1.,1.11)*wear*s.roughness);
