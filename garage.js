@@ -62,7 +62,9 @@ let b=ghost.at,r=ghost.rotation;purge(kind,null);let ride=spawn({motorArt:kind,a
 if(p.showroom){let id=catalog(p,n);if(id!==null){kind=id;ghost=spawn({hologram:kind,at:[1,0,0,0],passable:true,rotation:[0,0,0],color:[.74,.24,145]})}return true}
 if(open||ghost&&(n.back||swap.press.pressed||g.switcher.pressed)){clear();show(p,column(p.at.x,p.at.z,1)<-1.4);return true}
 if(ghost){if(n.pause||cancel.press.pressed){clear();return true}ghost.hologram=kind;let a=mainCamera.eye.look.turn,d=(byId.get(kind).sea?11:5.7)-clamp(mainCamera.eye.look.tilt*3,-4,1.3),x=p.at.x-sin(a)*d,z=p.at.z-cos(a)*d,[y,r,b]=check(x,z,a,kind,null,true);if(!allowed(p,kind))reason='Unlock '+(kind?'Quint':'Brody');ghost.at=[1,x,Math.max(-1.31,y,kind&&reason?column(x,z,1):y),z];ghost.rotation=[r,a,b];ghost.color=reason?[.68,.235,26]:[.8,.24,147];chip(line,reason||'Clear to deploy','50%','66%',reason?'#a32732':'#137347');chip(swap,(pointer.touch?'':g.switcher.label+' ')+byId.get(kind).name,'26%','76%');chip(accept,v.ok.label+' Deploy','59%','76%');chip(cancel,'×','80%','76%');if(ok&&!reason){sending=true;begin(ghost,byId.get(kind).sea);hide()}return true}
-if(pointer.touch)chip(menu,(pointer.touch?'':g.open.label+'  ')+'VU','50%','4%');for(let o of near(p,6,'motorArt'))if(!o.coast&&!o.ruined&&allowed(p,o.motorArt)&&(!o.passable||o.harbor)){chip(cancel,v.use.label+' Board '+byId.get(o.motorArt).name,'50%','69%');if(use){let ride=o;if(o.harbor){purge(o.motorArt,o);ride=spawn({motorArt:o.motorArt,at:[1,o.at.x,o.at.y,o.at.z],rotation:[0,o.rotation.y,0],passable:true});owned[o.motorArt]=ride;destroy(o)}else {purge(o.motorArt,o);o.passable=true}if(ride.motorArt===1){ride.visit=true;p.deck={boat:ride,x:.16,z:4.53,steps:0};mainCamera.eye.look.turn=ride.rotation.y;mainCamera.eye.look.tilt=-.09;return explore(p,dt,false,false)}sit(p,ride);return true}break}return false}
+if(pointer.touch)chip(menu,(pointer.touch?'':g.open.label+'  ')+'VU','50%','4%');for(let o of near(p,7,'motorArt'))if(!o.coast&&!o.ruined&&allowed(p,o.motorArt)&&(!o.passable||o.harbor)){let wet=o.motorArt===1&&(p.motion.move.swims||p.at.y<o.at.y+.85),a=o.rotation.y,dx=p.at.x-o.at.x,dz=p.at.z-o.at.z,ux=dx*cos(a)-dz*sin(a),uz=dx*sin(a)+dz*cos(a)
+ if(wet&&Math.hypot(ux-2.36,uz-4.1)>1.88){chip(line,'Ladder • rear right side','50%','73%');continue}
+ chip(cancel,v.use.label+(wet?' Climb ladder':' Board '+byId.get(o.motorArt).name),'50%','69%');if(use){let ride=o;if(o.harbor){purge(o.motorArt,o);ride=spawn({motorArt:o.motorArt,at:[1,o.at.x,o.at.y,o.at.z],rotation:[0,o.rotation.y,0],passable:true});owned[o.motorArt]=ride;destroy(o)}else {purge(o.motorArt,o);o.passable=true}if(ride.motorArt===1){ride.visit=true;p.deck={boat:ride,x:.16,z:4.53,steps:0};if(wet)p.deck.rungs=0;mainCamera.eye.look.turn=ride.rotation.y+(wet?1.57:0);mainCamera.eye.look.tilt=-.09;return explore(p,dt,false,false)}sit(p,ride);return true}break}return false}
 import {hurt} from './trauma'
 function drift(t,dt){let f=t.coast;if(!f)return
  let sea=t.motorArt===1,b=t.at,old=f.v,water=sea?0:surf(t,dt,old),drag=sea?.24:.046+water*1.7+(roadsD(b.x,b.z)>4?.32:0)
@@ -94,6 +96,11 @@ function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,s
 
 function unboard(p){for(let light of p.deck.lights||[])destroy(light);let t=p.deck.boat;p.deck=null;if(t?.at){t.visit=false;kind=1;leave(p,t)}else p.at=[1,0,1,4]}
 function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCamera.eye.look.turn-a,h=p.walk.move
+ if(d.rungs!==undefined){let f=d.rungs,k=Math.min(1,f+dt/1.94),u=clamp((k-.68)/.32,0,1),ease=u*u*(3-2*u);d.rungs=k
+ if(Math.floor(f*6)!==Math.floor(k*6))sound('cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3',null,{gain:.34,rate:1.32})
+ d.x=2.55-1.59*ease;d.z=4.1+.047*sin(12*Math.PI*k);d.floor=-1.35+2.98*Math.min(1,k/.81)+.052*sin(k*Math.PI*12)+.12*sin(u*Math.PI)
+ mainCamera.eye.look.turn=a+1.57*(1-ease);p.at=[t,d.x,d.floor+.9,d.z];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.shoulder=false
+ if(k>=1)d.rungs=undefined;return true}
  if(!d.lights){d.lights=[[-.65,3.16,.98,3.6],[.44,3.3,-.25,2.5],[.21,3.49,3.05,3.7]].map(([x,y,z,intensity])=>spawn({harbor:true,passable:true,at:[t,x,y,z],color:[.97,.061,74],'light/lamp':{range:3.85,intensity}}))}
  if(out){unboard(p);return true}
  let f=h.forward,r=h.right,dx=(r*cos(turn)-f*sin(turn))*dt*1.72,dz=(-r*sin(turn)-f*cos(turn))*dt*1.72
