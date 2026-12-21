@@ -1,9 +1,9 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='bool',bounds=450
-export const shader=material().replace('return Painted_(color,',`if(color.b>color.r*1.6 && color.b<.24){let p=c.at;let r=reflect(normalize(p-camera.at),c.normal);let u=fract(p.y/3.45);let col=fract((p.x*.77+p.z*.62)/1.54);let rnd=fract(sin(floor(p.y/3.45)*19.+floor((p.x*.77+p.z*.62)/1.54)*8.)*141.34);let reflection=mix(vec3f(.019,.035,.061),vec3f(.23,.42,.61),smoothstep(-.28,.45,r.y+.13*sin(17.*r.x)));color=mix(color,reflection,.56)*(.74+.26*rnd);if(u<.065||col<.024){color*=.26;}if(rnd>.957&&u>.26&&u<.71){color+=vec3f(.33,.18,.075);}}return Painted_(color,`)
+export const shader=material().replace('return Painted_(color,',`if(color.b>color.r*1.6 && color.b<.24){let p=c.at;let r=reflect(normalize(p-camera.at),c.normal);let u=fract(p.y/3.45);let col=fract((p.x*.77+p.z*.62)/1.54);let rnd=fract(sin(floor(p.y/3.45)*19.+floor((p.x*.77+p.z*.62)/1.54)*8.)*141.34);let reflection=mix(vec3f(.019,.035,.061),vec3f(.23,.42,.61),smoothstep(-.28,.45,r.y+.13*sin(17.*r.x)));color=mix(color,reflection,.41)*(.74+.26*rnd);if(u<.065||col<.024){color*=.26;}if(rnd>.988&&u>.26&&u<.71){color+=vec3f(.118,.067,.036);}}return Painted_(color,`)
 export function mesh(m){build(m,g=>{
-const glass=[.385,.068,237],steel=[.65,.022,245],edge=[.82,.027,80],black=[.219,.025,250],blue=[.56,.13,222],light=[.99,.06,78];let pi=Math.PI
+const glass=[.342,.058,237],steel=[.65,.022,245],edge=[.82,.027,80],black=[.219,.025,250],blue=[.56,.13,222],light=[.99,.06,78];let pi=Math.PI
 function paint(c){g.color(...c);g.metalness(c===glass?.51:.67);g.roughness(c===glass?.155:.28);g.emissive(...light,c===light?2.5:0)}
 function join(c,a,b){paint(c);for(let i=0;i<a.length;i++){let j=(i+1)%a.length;g.quad(a[i],a[j],b[j],b[i])}}
 function ring(y,x,z,w,d,n=64,p=.6){return Array.from({length:n},(_,i)=>{let a=i*2*pi/n,F=q=>Math.sign(q)*Math.pow(Math.abs(q),p);return [x+w*F(Math.cos(a)),y,z+d*F(Math.sin(a))]})}
@@ -25,5 +25,5 @@ for(let s of [-1,1]){beam(steel,[-18,166,s*8],[-18,207,s*6],.34);beam(steel,[10,
 let roof=(a)=>{let q=ring(0,16+2*a,0,19+2*a,15.8,64,.37);return q.map(([x,y,z])=>[x,167+a*(23-.21*x),z])};join(black,roof(0),roof(1));cap(steel,roof(1));for(let j=0;j<=10;j++){let a=j/10;join(j===0||j===10?steel:j===3?light:glass,roof(a),roof(a+(j===10?.045:.016)))}
 for(let s of [-1,1])for(let j=0;j<13;j++)beam(steel,[11+j*1.84,167,s*15.5],[12+j*1.91,187-j*.39,s*15.5],.075)
 for(let s of [-1,1]){g.save();g.rotate(0,s===1?0:Math.PI,0);g.translate(s*9,177,17.2);for(let j=0;j<72;j++){let a=j*pi/36,b=a+pi/36;for(let [z,c,r] of [[0,black,1.22],[.85,edge,.72],[1.46,light,.35]])beam(c,[7.75*Math.cos(a),7.75*Math.sin(a),z],[7.75*Math.cos(b),7.75*Math.sin(b),z],r)}
-let A=[[-6,-9],[1.4,10],[4.3,10],[4.3,1],[6.6,-1.4],[4.3,-4],[4.3,-2.4],[-.7,-2.4],[-3.25,-9]];for(let [z,c] of [[1.6,steel],[2.6,blue]]){let F=i=>[...A[i],z];paint(c);g.quad(F(0),F(1),F(2),F(8));g.quad(F(1),F(2),F(6),[1.45,-2.4,z]);g.quad([-1,.15,z],[4.3,.15,z],F(6),F(7));g.tri(F(3),F(4),F(5));if(c===steel)join(c,A.map(p=>[...p,z]),A.map(p=>[...p,2.6]))}g.restore()}
+let A=[[-6,-9],[1.4,10],[3.7,10],[4.3,1],[6.6,-1.4],[4.3,-4],[4.3,-2.4],[-.7,-2.4],[-3.25,-9]];for(let [z,c] of [[1.6,steel],[2.6,blue]]){let F=i=>[...A[i],z];paint(c);g.quad(F(0),F(1),[3.3,10,z],[-3.95,-9,z]);g.quad([1.95,10,z],F(2),F(6),[1.95,-2.4,z]);g.quad([-1,.15,z],[4.3,.15,z],F(6),F(7));g.tri(F(3),F(4),F(5));if(c===steel)join(c,A.map(p=>[...p,z]),A.map(p=>[...p,2.6]))}g.restore()}
 })}
