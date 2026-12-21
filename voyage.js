@@ -15,7 +15,7 @@ if(!transfer(p)){soundtrack(v,p);trails(p)}}
 
 
 let active=-1,buildIsland
-function transfer(p){let v=p.voyage,id=v.inGame?(p.at.space===4?2:1):0
+function transfer(p){let v=p.voyage,id=v.inGame?((v.seat?.at||p.deck?.boat?.at||p.at).space===4?2:1):0
  if(active===id&&!p.crossing)return false
  if(!p.crossing){
   realmOn(false);for(let o of having('harbor'))destroy(o);if(active!==2)for(let o of having('realm'))if(o.realm)destroy(o)
