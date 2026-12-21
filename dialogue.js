@@ -1,0 +1,34 @@
+import {speaker,sound} from 'lib/sound'
+import {raycast} from 'lib/ray'
+// A large enclosed space with overhead rock and long return paths.
+function chamber(w){
+ let a=w.at,origin=[a.space,a.x,a.y+w.size.y*.4,a.z],roof=raycast(origin,[0,1,0],55,w)
+ if(!roof||roof.distance<4)return false
+ let walls=0,long=0
+ for(let j=0;j<8;j++){
+  const h=raycast(origin,[Math.cos(j*.785398),.18,Math.sin(j*.785398)],48,w)
+  if(h){walls++;if(h.distance>6)long++}
+ }
+ return walls>=7&&long>=5
+}
+const buffers=new Map()
+export function dialogue(line,w,mouth){
+ const a=speaker(),voice={ready:false,stopped:false,stop(t){this.stopped=true;if(this.src){this.vol.gain.setTargetAtTime(0,a.currentTime,.009);this.src.stop(a.currentTime+t)}this.echo?.stop(t)}}
+ if(chamber(w)){voice.echo=sound(line,mouth,{group:'cavern',gain:1.1});voice.ready=true;return voice}
+ if(!buffers.has(line))buffers.set(line,files.bytes(line).then(b=>a.decodeAudioData(new Uint8Array(b).buffer)))
+ buffers.get(line).then(buffer=>{
+  if(voice.stopped)return
+  const src=voice.src=a.createBufferSource(),pan=voice.pan=a.createStereoPanner(),vol=voice.vol=a.createGain()
+  src.buffer=buffer;src.voice=true;vol.voice=true;vol.gain.value=.75
+  src.connect(pan);pan.connect(vol);vol.connect(a.destination)
+  src.onended=()=>{src.disconnect();pan.disconnect();vol.disconnect()}
+  aimVoice(voice,w);src.start();voice.ready=true
+ }).catch(()=>{if(!voice.stopped){voice.echo=sound(line,null,{group:'voice'});voice.ready=true}})
+ return voice
+}
+export function aimVoice(v,w){
+ if(!v.pan||!w?.at||!mainCamera?.at)return
+ const cam=mainCamera,c=cam.rotation.y,r=w.rotation.y,x=w.at.x-.105*Math.sin(r)-cam.at.x,z=w.at.z-.105*Math.cos(r)-cam.at.z,y=w.at.y+w.size.y*.399-cam.at.y,d=Math.max(.2,Math.hypot(x,y,z)),now=v.vol.context.currentTime
+ v.pan.pan.setTargetAtTime((x*Math.cos(c)-z*Math.sin(c))/d,now,.025)
+ v.vol.gain.setTargetAtTime(.81*Math.min(1,3.6/d),now,.04)
+}

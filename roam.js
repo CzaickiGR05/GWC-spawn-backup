@@ -1,3 +1,4 @@
+import {dialogue,aimVoice} from './dialogue'
 import {beats} from './delivery'
 import {draw,overlay,tell} from './pad'
 import {combat} from './combat'
@@ -47,11 +48,13 @@ function speak(p,line){
  who=actor(p)
  // A point in the performer's face, forward relative to their facing.
  mouth=spawn({portraitVoice:true,passable:true,at:[who,0,who.size.y*.399,-.105]})
- speech=sound(line,mouth,{group:'voice',gain:1.22})
+ speech=dialogue(line,who,mouth)
  curve=beats[line];spokenAt=time.now
  if(!who['avatar/mood'])who['avatar/mood']={on:3}
 }
 function talking(){
+ if(!speech?.ready){spokenAt=time.now;return}
+ aimVoice(speech,who)
  const t=(time.now-spokenAt)*25
  if(!curve||t>=curve.length+1){hush();return}
  const f=who['avatar/mood'];if(!f)return

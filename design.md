@@ -41,3 +41,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Jaws weather stays clear to mostly clear per creator for film continuity; sparse volumetric fair-weather clouds replace broken cover.
 
 2026-12-21 — Water hits use local wave height, an impulse in the sea and falling spray instead of flat ring meshes. Smaller material-specific scars, shard sizes, dust and spark trails.
+
+2026-12-21 — Creator wants voices echo-free except in highly resonant spaces. Dry spatial stereo outdoors, room sound only under a high ceiling with surrounding distant walls. Gunfire mix unchanged.

@@ -28,16 +28,16 @@ export function strikeAt(m,h,mark=true){
  if(wet){wake(x,y,z,.46,3.6)}
  else if(mark){let width=soft?.137:glass?.105:wood?.071:.056;chip(3,22,[col[0]*(soft?.64:.88),col[1]*.65,col[2]], [width,wood?width*1.6:width,.005],facing(nx,ny,nz),[0,0,0])}
  if(!spark&&!glass)spawn({portraitVoice:true,passable:true,at,ends:time.now+.16,size:[.24,.19,.24],color:col,'fx/emit':{lasts:.09,mist:wet?2:0,dust:wet?0:soft?3.2:.94,push:[nx*1.4,ny*1.8+.45,nz*1.4],out:1.6}})
- for(let i=0;i<(wet?74:spark?17:32);i++){
+ for(let i=0;i<(wet?98:spark?17:32);i++){
  const a=i*2.4+r()*.2,f=r(),l=.007+r()*.017
  if(wet){
    // Narrow jet, then a low skirt and fine spray. The heaviest drops disturb the surface again.
    let core=i<23,skirt=i>=23&&i<49,out=core?.18+r()*.63:1+r()*1.8,u=out*Math.cos(a),b=out*Math.sin(a),v=core?2.2+f*3.6:skirt?1.35+f*1.8:1+f*4.4,d=core?.028+f*.019:skirt?.019+r()*.023:l*.66
-   chip(4,.88,[.79+.18*r(),.025,215],[d,d,d*(core?4.6:2.15)],facing(u,v,b),[u,v,b]);continue
+   chip(4,.88,[.79+.18*r(),.025,215],[d,d,d*(core?2.95:1.68)],facing(u,v,b),[u,v,b]);continue
  }
  let speed=(spark?10:soft?3.1:4.9)*(.24+.76*f),spread=speed*(spark?1.15:.68),u=nx*speed+spread*Math.cos(a),v=ny*speed*.78+(r()-.32)*spread*1.6,b=nz*speed+spread*Math.sin(a)
  let streak=(spark||((m==='stone'||m==='road')&&i<3)),width=.004+r()*.006
- chip(streak?1:glass?5:0,streak?.07+r()*.155:.24+r()*.36,[col[0]*(.67+r()*.38),col[1],col[2]],streak?[width,width,.045+.112*f]:[l,glass?.003:l*.58,wood?l*3.6:glass?l*1.84:l],facing(u,v,b),[u,v,b])
+ chip(streak?1:glass?5:0,streak?.07+r()*.155:.24+r()*.36,[col[0]*(.67+r()*.38),col[1],col[2]],streak?[width,width,.045+.112*f]:[l,glass?.003:l*.58,wood?l*(1.7+r()*2.3):glass?l*1.84:l],facing(u,v,b),[u,v,b])
  }
 }
 export function trace(p,cam,dir,target,box){

@@ -16,7 +16,7 @@ export function mesh(m,l,t){build(m,g=>{
    }prev=row
   }return
  }
- if(k===4){g.roughness(.08);let prev;for(let i=0;i<=6;i++){
+ if(k===4){g.roughness(.05);g.emissive(.81,.025,210,.38);let prev;for(let i=0;i<=6;i++){
   let row=[],a=i*Math.PI/6;for(let j=0;j<8;j++)row.push([.5*Math.sin(a)*Math.cos(.785398*j),.5*Math.sin(a)*Math.sin(.785398*j),.5*Math.cos(a)])
   if(prev)for(let j=0;j<8;j++){let b=(j+1)%8;g.quad(prev[j],prev[b],row[b],row[j])}prev=row
  }return}
@@ -28,7 +28,9 @@ export function step(t,dt){let f=t.strikeFX,u=f.speed,left=t.ends-time.now
  if(f.shape===3)return
  let wet=f.shape===4,drag=Math.exp(-dt*(wet?1.65:f.shape===1?3:1.2))
  u.x*=drag;u.z*=drag;u.y=u.y*drag-10*dt;t.at.x+=dt*u.x;t.at.y+=dt*u.y;t.at.z+=dt*u.z
- if(wet||f.shape===1){t.rotation.x=-Math.atan2(u.y,Math.hypot(u.x,u.z));if(wet&&u.y<0&&t.at.y<level(1,t.at.x,t.at.z)){destroy(t);return}}
+ if(wet||f.shape===1){t.rotation.x=-Math.atan2(u.y,Math.hypot(u.x,u.z));if(wet&&u.y<0&&t.at.y<level(1,t.at.x,t.at.z)){
+ if(t.size.x>.032&&Math.abs(u.x)+Math.abs(u.z)>1.65&&Math.random()<.32){let a=t.at;spawn({strikeFX:{shape:2,speed:[0,-1.4,0],life:.09},at:[1,a.x,a.y+.055,a.z],size:[.13,.13,.13],passable:true,'water/wake':{wide:.13},ends:time.now+.09})}
+ destroy(t);return}}
  else {t.rotation.x+=dt*16;t.rotation.y+=dt*8}
  if(left<.13){let d=Math.max(0,left/(left+dt));t.size.x*=d;t.size.y*=d;t.size.z*=d}
 }
