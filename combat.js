@@ -11,7 +11,7 @@ import {hand as grasp} from 'lib/hands'
 import {sound} from 'lib/sound'
 let salvo=null,gripping=true
 let all=[],targets=[],fish,gun,barrel,clock=0,delay=0,combo=0,last=-2,lock=0,freeze=0,ult=0,ammo=6,load=0
-function make(n,x,y,z){let t=spawn({tackle:n,at:[1,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:true});all.push(t);return t}
+function make(n,x,y,z){let t=spawn({tackle:n,at:[1,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:n!==2,...(n===2?{'physics/body':{shape:'box',kinematic:true}}:{})});all.push(t);return t}
 function remove(t){if(t){destroy(t);all=all.filter(a=>a!==t)}}
 function fx(t,life,fn){t.lifeFX=life;t.tickFX=fn;return t}
 function label(a,text){let t=spawn({at:[1,a.x,a.y+1.5,a.z],text,style:'font:bold 54px sans-serif;color:#ffe899;text-shadow:0 3px 5px black'});all.push(t);fx(t,.88,(u,d)=>u.at.y+=d)}
@@ -25,7 +25,7 @@ if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
 clock+=dt;delay-=dt;lock-=dt;v.cool=Math.max(0,v.cool-dt)
 for(let t of all)if(t.lifeFX!==undefined){if(t.lifeFX<=dt){remove(t);continue}t.tickFX?.(t,dt);if((t.lifeFX-=dt)<=0)remove(t)}
 if(!targets.length)for(let i=0;i<6;i++)targets.push({x:i%2?1.85:-1.85,z:-4-i*4.3,resp:0})
-for(let r of targets)if(!r.t&&(r.resp-=dt)<=0){r.t=make(2,r.x,.56,r.z);r.hp=60}
+for(let r of targets)if(!r.t&&(r.resp-=dt)<=0){if(Math.abs(a.x-r.x)<.86&&Math.abs(a.z-r.z)<.86&&a.y<2)continue;r.t=make(2,r.x,.51,r.z);r.hp=60}
 if(input.bell&&!fish){fish=make(1,0,-.8,-43);v.boss=100;fish.ageFX=0;audio('cdn/sfx-loud-brass-ship-bell.mp3',[1,1.9,2.2,-33],1.5)}
 if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(lock>0?q?.48:0:1);let l=Math.max(0,1-Math.abs(b-5.6)/1.3);f.x=7*Math.sin(b*Math.PI*2/7)*(1-l);f.y=-.93+2.23*l+.2*Math.sin(clock*4);f.z=-43+10*l;fish.rotation.y=Math.cos(b*Math.PI*2/7)*1.3*(1-l);fish.rotation.x=l*.46
 if(b<3)fish.warnFX=false;if(b>=3.6&&!fish.warnFX){fish.warnFX=true;label(f,'⚠   LUNGE');audio('cdn/sfx-huge-ocean-splash.mp3',[1,f.x,.35,f.z],1.65)}

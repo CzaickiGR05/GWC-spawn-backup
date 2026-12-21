@@ -1,7 +1,7 @@
 import {sidearm} from './revolver'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const surfaces={crateOak:'cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json'}
+export const surfaces={cratePine:'cdn/texture-warm-honey-golden-rough-sawn-pine-timber-grain-dark-knots-saw-marks.png.pbr.json'}
 export const local=true,schema='u8',shader=material(surfaces).replace('c.uv = v.uv;',`c.uv = v.uv;
  if(tackle(k)==5.0 || tackle(k)==6.0){
   let amount=sightLock_blend(k);
@@ -23,7 +23,7 @@ if(n===1){oval(0,0,0,.89,.96,3.7,blue);oval(0,-.32,.43,.84,.73,3.1,white);oval(0
 function box(x,y,z,w,h,d,c){g.color(...c);let r=s=>[[-w,-h],[w,-h],[w,h],[-w,h]].map(([a,b])=>[x+a,y+b,z+d*s]);let a=r(-1),b=r(1);g.quad(...a);g.quad(...b);for(let i=0;i<4;i++){let j=(i+1)%4;g.quad(a[i],a[j],b[j],b[i])}}
 if(n===15)return
 if(n===2){
- function plank(x,y,z,w,h,d){g.save();g.surface('crateOak',1.38);let last;for(let [v,r] of [[-1,.008],[-.91,0],[.91,0],[1,.008]]){let row=[[-w+r,-h+r],[w-r,-h+r],[w-r,h-r],[-w+r,h-r]].map(([a,b])=>[x+a,y+b,z+d*v]);if(last)for(let j=0;j<4;j++){let k=(j+1)%4;g.quad(last[j],last[k],row[k],row[j])}if(r)g.quad(...row);last=row}g.restore()}
+ function plank(x,y,z,w,h,d){g.save();g.surface('cratePine',.84);let last;for(let [v,r] of [[-1,.008],[-.91,0],[.91,0],[1,.008]]){let row=[[-w+r,-h+r],[w-r,-h+r],[w-r,h-r],[-w+r,h-r]].map(([a,b])=>[x+a,y+b,z+d*v]);if(last)for(let j=0;j<4;j++){let k=(j+1)%4;g.quad(last[j],last[k],row[k],row[j])}if(r)g.quad(...row);last=row}g.restore()}
  for(let i=-2;i<=2;i++)plank(i*.19,0,0,.093,.466,.464)
  for(let j=0;j<4;j++){g.save();g.rotate(0,j*1.570796,0);for(let s of [-1,1]){plank(0,s*.412,.482,.503,.055,.022);plank(s*.423,0,.482,.05,.357,.02);for(let v of [-1,1]){oval(.42*s,.414*v,.505,.013,.013,.006,black);oval(.365*s,.414*v,.505,.01,.01,.006,black)}}g.rotate(0,0,.786);plank(0,0,.485,.465,.047,.021);g.restore()}return
 }
