@@ -18,16 +18,16 @@ function kerchief(){return {on:'head',name:band,matter:'cloth',blend:0,tone:navy
  {shape:'curve',points:[[-.023,.041,-.125],[-.063,.026,-.14],[-.103,-.008,-.15],[-.15,-.041,-.159]],r:[.006,.008,.007,.0015],flat:2.4,twist:58},
  {shape:'curve',points:[[-.009,.04,-.124],[.002,.008,-.139],[-.01,-.025,-.143],[-.023,-.06,-.132]],r:[.007,.006,.005,.0016],flat:2.1,twist:42,tone:'#202833'}
 ]}}
-function paisley(side){return {on:'head',of:band,at:[0,.42],side,size:.19,matter:'cloth',shapes:[
+function paisley(side){return {on:'head',of:band,at:[0,.37],side,size:.16,matter:'cloth',shapes:[
  {d:'M0 59Q7 51 6 45Q3 36 13 37Q21 39 18 46Q15 50 12 47Q11 44 14 43 M6 60Q25 44 26 60 M18 37Q24 50 38 50Q47 50 45 41Q44 36 38 38Q32 42 39 45 M22 34Q31 51 39 49 M36 61Q35 55 48 52Q59 50 54 37 M42 60Q50 53 51 60 M60 36Q58 54 66 53Q73 51 69 46Q65 43 65 49 M71 36Q86 50 80 57Q75 64 69 58 M82 35Q76 41 84 48Q93 53 94 44Q93 38 87 43 M84 59Q100 48 101 60',line:pearl,width:1.35},
  {d:'M1 40H4 M17 54H20 M30 54H33 M48 44H51 M58 56H61 M72 42H75 M88 54H91 M96 37H99',line:'#e4e5dc',width:1.7}
 ]}}
 function flap(side){return {on:'chest',of:'Olive duck',at:[side*.688,.136],size:.091,turn:side*7,shapes:[{d:'M4 37H96L95 55L51 69L5 55Z',line:'#383927',fill:'#5b6042',width:2},{d:'M9 40V53L51 65L91 53V40',line:'#878564',width:1.3,dash:[3,2]},{d:'M46 52Q50 45 55 52Q54 61 46 56Z',fill:'#393622',matter:'metal'}]}}
 function deckCoat(a,land){
- const shirt={kind:'top',name:'Chambray',tone:land?'#687e96':'#496788',matter:'denim',fit:.245,sleeve:.502,neck:'v',open:.09,collar:'shirt',collarTone:land?'#8192a7':'#617f9f',close:'buttons',closeTone:'#c9be9b',cuff:'band',hem:.98,ruche:.31}
+ const shirt={kind:'top',name:'Chambray',tone:land?'#687e96':'#496788',matter:'denim',fit:.22,sleeve:.443,neck:'v',open:0,collar:'shirt',collarTone:land?'#8192a7':'#617f9f',close:'buttons',closeTone:'#c9be9b',cuff:'band',hem:.98,ruche:.31}
  a.wear.push(shirt,{kind:'belt',name:'Oiled hide',tone:'#392b21',matter:'leather',wide:.04,tie:'buckle',trim:'#958367',dirt:.17},land?
- {kind:'top',name:'Shore leave',tone:'#191a20',matter:'cloth',fabric:'canvas',lining:'#101118',neck:'v',open:.48,fit:.48,sleeve:.491,hem:.941,collar:'shirt',collarTone:'#202126',close:'zip',closeTone:'#655949',cuff:'band',tone2:'#111218',edge:'hem',edgeTone:'#19191a',seams:'yoke',seamTone:'#242528',pockets:['slant'],pocketTone:'#1e1f21',ruche:.41}:
- {kind:'top',name:'Olive duck',tone:'#515538',matter:'cloth',fabric:'canvas',lining:'#383e2c',neck:'v',open:1.07,fit:.52,sleeve:.484,hem:'hip',collar:'shirt',collarTone:'#656846',close:'snaps',closeTone:'#725f3d',tone2:'#494d36',cuff:'band',edge:'hem',edgeTone:'#5a5c3c',ruche:.425,pockets:['chest','flap'],pocketTone:'#585a3b',seams:'yoke',seamTone:'#777653',dirt:.16})
+ {kind:'top',name:'Shore leave',tone:'#191a20',matter:'cloth',fabric:'canvas',lining:'#101118',neck:'v',open:.71,fit:.49,sleeve:.495,hem:.941,collar:'shirt',collarTone:'#202126',close:'zip',closeTone:'#655949',cuff:'band',tone2:'#111218',edge:'hem',edgeTone:'#19191a',seams:'yoke',seamTone:'#242528',pockets:['slant'],pocketTone:'#1e1f21',ruche:.41}:
+ {kind:'top',name:'Olive duck',tone:'#515538',matter:'cloth',fabric:'canvas',lining:'#383e2c',neck:'v',open:1.07,fit:.52,sleeve:.484,hem:'hip',collar:'shirt',collarTone:'#656846',close:'snaps',closeTone:'#725f3d',tone2:'#494d36',cuff:'band',edge:'hem',edgeTone:'#5a5c3c',ruche:.425,pockets:['chest','flap'],pocketTone:'#585a3b',seams:'yoke',seamTone:'#595c40',dirt:.055})
  if(land)return
  a.hair={...a.hair,tone:'#493c31',streaks:'#9c9382',long:.49,bangs:.2}
  a.also=[kerchief()]
@@ -36,10 +36,10 @@ function deckCoat(a,land){
 }
 function shack(a){
  const slate='#252b31',cord='#d9d4bc'
- a.wear.push({kind:'top',name:'Guernsey',neck:'mock',sleeve:.504,collar:'high',collarTone:'#6a655f',matter:'knit',fabric:'wool',tone:'#555450',print:{kind:'speckle',size:.01,tone:'#cdc8b9'},fit:.39,hem:.945,cuff:'rib',tone2:'#1c2534',edge:'rib',edgeTone:'#4c4945',ruche:.36},
- {kind:'top',name:'Boiling bib',neck:'tube',sleeve:'none',back:1,top:1.301,fit:.49,hem:1.003,matter:'rubber',tone:slate,strapTone:cord,straps:['halter'],strapWide:.008,ruche:.2,dirt:.27},
+ a.wear.push({kind:'top',name:'Blue cuffs',fit:.19,neck:'crew',tone:'#20324a',sleeve:.511,cuff:'band',hem:.99},{kind:'top',name:'Guernsey',neck:'mock',sleeve:.472,matter:'knit',fabric:'wool',tone:'#66635f',fit:.39,hem:.945,cuff:'rib',tone2:'#1c2534',edge:'rib',edgeTone:'#524f4b',ruche:.36},
+ {kind:'top',name:'Boiling bib',neck:'tube',sleeve:'none',back:1,top:1.313,fit:.505,hem:1.003,matter:'rubber',tone:slate,strapTone:cord,straps:['halter'],strapWide:.007,ruche:.28,dirt:.08},
  {kind:'skirt',name:'Oilskin',matter:'rubber',tone:slate,top:1.018,hem:.58,flare:.075,slit:{at:'back',to:'waist'},edge:'hem',edgeTone:'#191d24',dirt:.28},
- {kind:'belt',name:'Apron strings',matter:'cloth',tone:cord,edge:'cord',edgeTone:'#bcb69d',at:1.015,wide:.009})
+ {kind:'belt',name:'Apron strings',matter:'cloth',tone:cord,edge:'cord',edgeTone:'#bcb69d',at:1.015,wide:.009,tie:'none'})
 }
 export function orcaCut(a,cut){
  const sea=cut==='cozy',land=cut==='town'

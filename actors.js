@@ -1,4 +1,5 @@
 import {equipped,costume} from './outfits'
+import {loftOf} from './loft'
 import {cast} from './catalog'
 import {expression} from './reactions'
 import {byId} from './fleet'
@@ -38,7 +39,7 @@ export function dress(p,hero){if(hero===2)return rig(p)
  const r=rigs[hero],look=equipped(p,cast[hero]),person=costume(rigs,hero,look)
  let b=p.performer
  if(!b||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==person){
- b=spawn({brine:!!look.visualOverride?.drenched,portraitBody:true,passable:true,avatar:{person},at:[p.at.space,p.at.x,p.at.y+(r.height-p.size.y)*.5,p.at.z],size:[r.width,r.height,r.width],rotation:[0,p.rotation.y,0]})
+ b=spawn({...(loftOf(look)?{loft:loftOf(look)}:{}),brine:!!look.visualOverride?.drenched,portraitBody:true,passable:true,avatar:{person},at:[p.at.space,p.at.x,p.at.y+(r.height-p.size.y)*.5,p.at.z],size:[r.width,r.height,r.width],rotation:[0,p.rotation.y,0]})
  b.castRig=r;b.outfitVersion=person;b.driver=p;p.performer=b
  }
  return b

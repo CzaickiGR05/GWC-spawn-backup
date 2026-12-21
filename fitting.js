@@ -1,6 +1,7 @@
 // A long lens keeps the head-on turntable and the small off-axis portrait camera aligned.
 // The latter is a separate rig behind the opaque collection panel, photographed without the HUD.
 import {rigs} from './actors'
+import {loftOf} from './loft'
 import {animate} from './wings'
 import {costume} from './outfits'
 import {pose} from 'lib/motion'
@@ -27,7 +28,7 @@ function model(slot,i,skin,point,height,turn){
  else {let r=rigs[i],center=base+r.height/2
  if(!slot.mount)slot.mount=spawn({fitting:true,passable:true,at:[5,x,base,z],rotation:[0,turn,0]})
  slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
- if(!slot.performer)slot.performer=spawn({brine:!!skin.visualOverride?.drenched,fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
+ if(!slot.performer)slot.performer=spawn({...(loftOf(skin)?{loft:loftOf(skin)}:{}),brine:!!skin.visualOverride?.drenched,fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
  let b=slot.performer;b.avatar.grounded=true
  pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',-.024,.06*Math.sin(time.now*.74),.016,.62)
  }
