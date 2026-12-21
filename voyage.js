@@ -7,10 +7,10 @@ export const schema={pageLeft:'button',pageRight:'button',browse:'button',dash:'
 export const starts={pageLeft:['PageUp','PadLB'],pageRight:['PageDown','PadRB'],browse:['KeyF','PadL3'],dash:['ShiftLeft','ShiftRight'],lamps:['KeyL','PadUp'],siren:['KeyJ','PadRight'],beacons:['KeyK','PadLeft'],horn:['KeyH','PadL3'],open:["KeyV","PadR3"],switcher:["KeyC","PadX"],brake:["Space","PadA"],mode:0,hp:100,focusGun:'Mouse2',fire:['Mouse0','PadRB'],reload:['KeyR','PadLB'],use:['KeyE','PadY'],fight:['KeyF','PadX'],trick:['KeyG','PadB'],ultimate:'KeyQ',pause:['Escape','PadStart'],map:['KeyM','PadBack'],any:['Space','KeyW','KeyS','KeyA'],ok:['Enter','PadA'],back:['Backspace','PadB'],info:['KeyI','PadX'],settings:'KeyO',search:['KeyT','PadY','Slash'],up:['ArrowUp','PadUp'],down:['ArrowDown','PadDown'],left:['ArrowLeft','PadLeft'],right:['ArrowRight','PadRight'],lt:'PadLT',rt:'PadRT',one:'Digit1',two:'Digit2',three:'Digit3',four:'Digit4'}
 let init=false,banked=false
 export function step(p,dt){if(p.player!==me)return;let v=p.voyage;if(!init){v.mode=0;v.inGame=false;v.boss=0;v.destination=0;p.at=[2,0,900,0];init=true}let n={};for(let k of ['ok','back','up','down','left','right','pause','search','info'])n[k]=v[k].pressed;if(v.mode===1||v.mode===2){n.list=v.browse.pressed;n.prev=v.pageLeft.pressed;n.next=v.pageRight.pressed}if(v.mode===1||v.mode===2||v.mode===4||v.mode===5){let X=p.walk.move.right,Y=p.walk.move.forward,stick=Math.max(Math.abs(X),Math.abs(Y));if(!banked&&stick>.67){n[Math.abs(X)>Math.abs(Y)?X>0?'right':'left':Y>0?'up':'down']=true;banked=true}if(stick<.33)banked=false}for(const stick of having("input/control")){let c=stick.input.control;if(v.mode!==3){if(c.x>=0){stick.savedX=c.x;c.x=-3}}else if(c.x<0)c.x=stick.savedX??.22}if(!v.destination&&v.mode===1&&!v.inGame)v.mode=2;
-soundtrack(v);
+
 if(v.mode!==0||v.inGame)roam(p,dt,n,photos);
 title(p,dt,n);
 if(!v.inGame&&v.mode<3){if(v.mode!==1)v.destination=0;p.motion.move.vy=0;if(p.at.space!==2||p.at.y<899.98)p.at=[2,0,900,0]}
-let here=v.inGame?p.at.x>950:v.destination===2;realmOn(here);trails(p);setHarbor(!here&&(v.inGame||v.destination===1))}
+let here=v.inGame?p.at.x>950:v.destination===2;realmOn(here);soundtrack(v,p);trails(p);setHarbor(!here&&(v.inGame||v.destination===1))}
 
 import {setHarbor} from './harbor'

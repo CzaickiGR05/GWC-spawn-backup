@@ -10,11 +10,11 @@ function make(data){let o=spawn({realm:true,passable:true,...data});objects.push
 function put(k,x,z,y=vale(x,z),r=0,s=1){let o=make({at:[1,1200+x,y,z],jewel:k,passable:k===7||k>=9&&k!==10&&k!==12||k===14,rotation:[0,r,0],size:[s,s,s]});if(k>=16){units.push(o);o.valeNest=[x,z,y];o.valeHP=k===22?500:k===21?80:k===20?40:k===17?35:12}return o}
 function music(name,gain,where){tracks.push(sound(name,where,{gain,loop:true}))}
 let gates=['Stone Hill','Dark Hollow','Town Square','1998 Story Gate'],points=[]
-export function realmOn(on){if(on===live&&planted===3&&(!on||balloon?.at))return;if(on&&live){for(let u of objects)if(u.realm)destroy(u);for(let t of tracks)t.stop(.2);objects=[];units=[];tracks=[];points=[]}live=on;if(!on){for(let o of objects)if(o.realm)destroy(o);for(let t of tracks)t.stop(.4);objects=[];units=[];tracks=[];points=[];arena=false;return}
+export function realmOn(on){if(on===live&&planted===3&&(!on||balloon?.at))return;if(on&&live){for(let u of objects)if(u.realm)destroy(u);for(let t of tracks)t.stop(0);objects=[];units=[];tracks=[];points=[]}live=on;if(!on){for(let o of objects)if(o.realm)destroy(o);for(let t of tracks)t.stop(0);objects=[];units=[];tracks=[];points=[];arena=false;return}
 planted=3
 let state=492,rnd=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
 for(let i=0;i<4300;i++){let x=rnd()*208-104,z=rnd()*208-104,d=hypot(x,z),y=vale(x,z),edge=min(abs(x-2*sin(z*.12)),abs(z-x*.15+2*sin(x*.14)));if(y<.2||d>104||d<13.4||edge<2.8)continue;let rock=i%11===0,scale=rock?.25+rnd()**3*1.2:.56+rnd()*.83;make({strand:rock?3+i%3:i%3,at:[1,1200+x,y-.09,z],rotation:[0,i,0],size:[scale*1.32,scale*.85,scale],color:rock?[.63,.06,58]:[.56,.16,132]})}
-music('cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3',.45);music('cdn/music-upbeat-medieval-fantasy-battle-drums-lute-loop.mp3',0);music('cdn/sfx-summer-breeze-pine-forest-birds-loop.mp3',.23);music('cdn/sfx-gentle-waterfall-loop.mp3',.62,[1,1238,3,-30]);music('cdn/sfx-shimmering-magic-hum-loop.mp3',.48,[1,1135,12,-14]);make({at:[1,1200,-9.9,0],size:[240,20,240],'water/body':{clear:5,waves:[.08,.1]}})
+make({at:[1,1200,-9.9,0],size:[240,20,240],'water/body':{clear:5,waves:[.08,.1]}})
 put(14,0,0,2);put(5,-5,0,2.13,0,.82);points.push([-5,0,'Golden Guardian'],[68,60,'Balloonist'],[-52,61,'Challenge the Bully Captain'])
 for(let i=0;i<46;i++){let a=i*6.283/46,x=sin(a)*120,z=cos(a)*120;put(11,x*1.5,z*1.5,0,a,.8+.6*sin(i*7)**2);put(12,x,z,7,a,1.25);if(abs(sin(a)*cos(a))>.16)put(13,sin(a)*12,cos(a)*12,2.16)}
 for(let i=0;i<430;i++){let x=sin(i*49)*99,z=cos(i*71)*99,d=hypot(x,z);if(d>104||d<16||abs(x)<6||abs(z-x*.15)<5||x>24&&z>10||x< -30&&z<12||abs(z+24)<8)continue;put(i%3?13:7,x,z,undefined,i,.55+sin(i)**2)}
@@ -36,7 +36,7 @@ if(k>=23){let dy=a.y-b.y,l=hypot(d,dy);o.rotation.y+=dt*5;o.rotation.z=.4*sin(t*
 let [X,Z,Y]=o.valeNest;if(k===19){o.rotation.x=.17*sin(t*3+X);b.y=Y+.04*sin(t*4+Z);continue}if(k===22&&!arena)continue;if(k===22)v.boss=o.valeHP/5
 let angry=d<15&&abs(b.y-a.y)<5,step=angry?3:1;if(angry)alert=true;else{dx=X+1200+3*sin(t*.5)-b.x;dz=Z-b.z;d=hypot(dx,dz)||.01}
 o.rotation.y=Math.atan2(dx,dz);o.rotation.x=.065*sin(t*9);if(o.valeWind){o.rotation.x=-.46;if(t>=o.valeWind){o.valeWind=0;if(angry&&d<3.6)hurt(p,k===22?19:8,'GNORC CLUB',-dx,-dz,3)}}else if(angry&&d<2.6){if(!(o.valeNext>t)){o.valeWind=t+.7;o.valeNext=t+2.8}}else if(d>.3){b.x+=dt*step*dx/d;b.z+=dt*step*dz/d;b.y=vale(b.x-1200,b.z)}}
-if(!tracks[1])return stop;tracks[0].gain=alert?.04:.43;tracks[1].gain=alert?.4:0;return stop}
+p.valeCombat=alert;return stop}
 export function readSite(p,s,tell){let n=s.name;sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);if(n.startsWith('Challenge')){arena=true;p.voyage.boss=100;return}if(n===gates[3])tell('COMING SOON   •   '+levels.map(l=>l.name).join('   /   '),9);else if(n==='Balloonist')tell("Balloonist's away—realm flights coming soon!");else if(n===points[0][2]){tell('The first Artisan shaped this valley from a single golden scale.');spawn({realm:true,at:[1,1196,6,0],color:[.9,.15,85],'fx/emit':{glow:3,dust:3,out:2},ends:time.now+2})}else tell(n+'   /   Coming Soon')}
 export function realmHit(p,X,Y,Z,r,n,strong,um,fire=false){if(!live)return false;let v=p.voyage,hit=false
 for(let o of units.slice()){let b=o.at,k=o.jewel;if(!b||o.valeDead||k>=23||k===22&&!arena||hypot(X-b.x,Y-b.y-(k===22?1.7:.8),Z-b.z)>r+(k===22?1.45:.76))continue
