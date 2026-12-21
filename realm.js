@@ -4,13 +4,16 @@ import {drop} from './gannoid'
 import {hurt} from './trauma'
 import {levels} from './dragonProfile'
 export const schema='bool',local=true
-let objects=[],units=[],tracks=[],live=false,cap,balloon,arena=false
+let planted=false,objects=[],units=[],tracks=[],live=false,cap,balloon,arena=false
 const {sin,cos,hypot,abs,min,max}=Math
 function make(data){let o=spawn({realm:true,passable:true,...data});objects.push(o);return o}
 function put(k,x,z,y=vale(x,z),r=0,s=1){let o=make({at:[1,1200+x,y,z],jewel:k,passable:k===7||k>=9&&k!==10&&k!==12||k===14,rotation:[0,r,0],size:[s,s,s]});if(k>=16){units.push(o);o.valeNest=[x,z,y];o.valeHP=k===22?500:k===21?80:k===20?40:k===17?35:12}return o}
 function music(name,gain,where){tracks.push(sound(name,where,{gain,loop:true}))}
 let gates=['Stone Hill','Dark Hollow','Town Square','1998 Story Gate'],points=[]
-export function realmOn(on){if(on===live&&(!on||balloon?.at))return;if(on&&live){for(let u of objects)if(u.realm)destroy(u);for(let t of tracks)t.stop(.2);objects=[];units=[];tracks=[];points=[]}live=on;if(!on){for(let o of objects)if(o.realm)destroy(o);for(let t of tracks)t.stop(.4);objects=[];units=[];tracks=[];points=[];arena=false;return}
+export function realmOn(on){if(on===live&&planted&&(!on||balloon?.at))return;if(on&&live){for(let u of objects)if(u.realm)destroy(u);for(let t of tracks)t.stop(.2);objects=[];units=[];tracks=[];points=[]}live=on;if(!on){for(let o of objects)if(o.realm)destroy(o);for(let t of tracks)t.stop(.4);objects=[];units=[];tracks=[];points=[];arena=false;return}
+planted=true
+let state=492,rnd=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
+for(let i=0;i<4300;i++){let x=rnd()*208-104,z=rnd()*208-104,d=hypot(x,z),y=vale(x,z),edge=min(abs(x-2*sin(z*.12)),abs(z-x*.15+2*sin(x*.14)));if(y<.2||d>104||d<13.4||edge<2.8)continue;let rock=i%11===0,scale=rock?.25+rnd()**3*1.2:.56+rnd()*.83;make({strand:rock?3+i%3:i%3,at:[1,1200+x,y-.09,z],rotation:[0,i,0],size:[scale*1.32,scale*.85,scale],color:rock?[.63,.06,58]:[.56,.16,132]})}
 music('cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3',.45);music('cdn/music-upbeat-medieval-fantasy-battle-drums-lute-loop.mp3',0);music('cdn/sfx-summer-breeze-pine-forest-birds-loop.mp3',.23);music('cdn/sfx-gentle-waterfall-loop.mp3',.62,[1,1238,3,-30]);music('cdn/sfx-shimmering-magic-hum-loop.mp3',.48,[1,1135,12,-14]);make({at:[1,1200,-9.9,0],size:[240,20,240],'water/body':{clear:5,waves:[.08,.1]}})
 put(14,0,0,2);put(5,-5,0,2.13,0,.82);points.push([-5,0,'Golden Guardian'],[68,60,'Balloonist'],[-52,61,'Challenge the Bully Captain'])
 for(let i=0;i<46;i++){let a=i*6.283/46,x=sin(a)*120,z=cos(a)*120;put(11,x*1.5,z*1.5,0,a,.8+.6*sin(i*7)**2);put(12,x,z,7,a,1.25);if(abs(sin(a)*cos(a))>.16)put(13,sin(a)*12,cos(a)*12,2.16)}
