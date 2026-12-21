@@ -12,6 +12,17 @@ const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b460
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
 // Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
 const proofs={
+ "spiderman_insomniac_undies":"cdn/value.1543caba1e2189a9db195aeb4f3743d881afcb014b3dc775c0b5f57042d54f5e.webp",
+ "spiderman_insomniac_anti_ock":"cdn/value.cde498cdb088e4de21c55d67d45c393c070a85fa1954b63b8e118501cdca93f0.webp",
+ "spiderman_insomniac_velocity":"cdn/value.88c766e8d35f6f1e1d337302509817b720aba3a70af2fe5f0a52c6ed0af1b1d8.webp",
+ "spiderman_insomniac_2_0":"cdn/value.52861fbc586e4c5fec2ca25cc68b075f331c6b90b796dff161867b2805e061db.webp",
+ "spiderman_insomniac_symbiote":"cdn/value.24bc18aac316d9c782491acf97e917f256346a11928e9f7cdc231ba1332ad8a2.webp",
+ "spiderman_insomniac_anti_venom":"cdn/value.32426764477f6875300b481d6d571750784ebaee5752b2538f604d2b57e678dc.webp",
+ "spiderman_rivals_default":"cdn/value.4e1dfe0927ecae48f93a463be715ad8636ef76b7a849c4546507ed01a9d5cfe9.webp",
+ "spiderman_rivals_bag_man_beyond":"cdn/value.d12360b256e5868e1f53a35f4d5c428638b1b1f947adac45961893ef4667d4ff.webp",
+ "spiderman_comics_ditko":"cdn/value.d8cd59c9906163545c4303b8bb10da26a1eee644c8e1055b501279707096d75c.webp",
+ "spiderman_comics_mcfarlane":"cdn/value.fd1f32a347cfe89b174490beea4b904c244363255dc084de83b13efb1e23338d.webp",
+
  "spiderman_spectacular_black_suit":"cdn/value.6f7811cb70c2b283d9e0374ef935f781890cbcac3d3a0aef109641fdc4faf1f6.webp",
  "spiderman_unlimited":"cdn/value.5f39bb0ef95d997ca49448a88559719675a1491ca70f2ee3afa9ed5541c55e37.webp",
  "spiderman_spiderverse_robed":"cdn/value.a919475c4acbd54715fc911c10141f9e3d46a6143a5c5581cf36e185169edf88.webp",
