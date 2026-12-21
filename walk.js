@@ -53,7 +53,7 @@ export function step(own, dt) {
   const oldX=own.at.x,oldZ=own.at.z;
   move(own, dt);
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
-  if(spider){afterWeave(own,go,fell);resolve(own)}
+  if(own.voyage.hero===4&&(own.voyage.hover||own.armor?.shot>time.now||own.armor?.beam>time.now))own.rotation.y=mainCamera.rotation.y; if(spider){afterWeave(own,go,fell);resolve(own)}
   else if(own.voyage.hero===4)grounded(own,fell);else if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)
   if(!me.god){for(let t of near(own,1.55,'locals')){
    let x=own.at.x-t.at.x,z=own.at.z-t.at.z,r=Math.hypot(x,z),gap=t.motion?.limp?.85:.68

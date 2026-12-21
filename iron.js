@@ -19,7 +19,7 @@ if(jump){if(t-j.last<.39&&air){v.hover=!v.hover;j.last=-5;m.vy=0;sound('cdn/sfx-
 let boost=v.hover&&z>.28&&(v.rt.held||v.dash.held)&&!v.lt.held&&!v.ultimate.held&&!(j.beam>t);if(!boost&&v.jet>.6)j.brake=t+.55;v.jet+=((boost?1:0)-v.jet)*(1-Math.exp(-d*(boost?4:9)));let speed=v.hover?12:5.4,f=z*speed+v.jet*88*cos(k),l=x*speed,g=1-Math.exp(-d*9)
 if(j.dash>t){f=j.f;l=j.l}if(j.beam>t)f=l=0
 m.x+=(l*cos(r)-f*sin(r)-m.x)*g;m.z+=(-l*sin(r)-f*cos(r)-m.z)*g
-if(v.hover){let y=(h.held||p.touchWing?16:v.downJet.held?-16:0)+v.jet*88*sin(k);m.vy+=((j.beam>t?0:y)+.97-m.vy)*g;if(!air&&y<=0)v.hover=false}else if(air)m.vy-=10*d
+if(v.hover){let y=(h.held||p.touchWing?16:v.downJet.held?-16:0)+v.jet*88*sin(k);m.vy+=((j.beam>t?0:y)-m.vy)*g+9.81*d;if(!air&&y<=0)v.hover=false}else if(air)m.vy-=10*d
 if(j.slam)m.vy=-55
 if(v.hover||j.shot>t||j.beam>t)p.rotation.y=r
 if(!air&&hypot(m.x,m.z)>1&&!(j.step>t)){sound('cdn/sfx-heavy-robotic-metal-step-clunk.mp3',p,{gain:.38});j.step=t+.31}}
