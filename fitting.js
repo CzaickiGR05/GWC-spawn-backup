@@ -1,4 +1,4 @@
-const spawnSpider=()=>null
+import {spawnSpider} from './spiderBody'
 // A long lens keeps the head-on turntable and the small off-axis portrait camera aligned.
 // The latter is a separate rig behind the opaque collection panel, photographed without the HUD.
 import {rigs} from './actors'
@@ -67,7 +67,7 @@ export function spin(s,dt){
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],dragon?.885:i===3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+dt
- if(s.age>.53&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ if((i!==3||s.photo.performer)&&s.age>.53&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
  }
 }
 
