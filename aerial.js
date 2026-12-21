@@ -50,7 +50,7 @@ function swing(p,s,x,z,dt){let m=p.motion.move,a=p.at,v=p.voyage,t=time.now
  if(!s.pivot){
  let side=s.hand=-(s.hand||-1),d=clamp(hypot(m.x,m.z)*.64,10,24),height=clamp(a.y-2,0,12),down=max(0,-m.vy)
  let pt=null
- for(let i of [.28*side,0,-.28*side,.58*side,-.58*side]){
+ for(let i of [.28*side,0,-.28*side,.58*side,-.58*side,...(a.x< -1500?[1,-1,1.4,-1.4]:[])]){
  let h=cast(a,a.x,a.y+.85,a.z,x-z*i,.69,z+x*i,40)
  if(h&&h.y>a.y+6&&h.distance>d*.72){pt=point(h);break}
  }

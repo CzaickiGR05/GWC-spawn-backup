@@ -1,0 +1,29 @@
+import {owls} from './marvel'
+const steel=[.58,.044,236],glass=[.48,.078,235],cream=[.81,.037,81],dark=[.29,.028,252],brick=[.52,.105,36],red=[.59,.21,24],green=[.51,.12,143]
+function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=false){return spawn({ny:true,highrise:k,at:[1,x,y,z],size:[w,h,d],rotation:[0,r,roll],color:c,passable:!solid})}
+function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,at:[1,x,y,z],rotation:[0,0,0],style:`white-space:nowrap;font:1000 ${font}px Arial;color:${color};background:#0d2030;padding:16px 30px;text-shadow:0 0 9px ${color}`,text})}
+function tree(x,z,t=1){box(x,2*t,z,.49,4*t,.51,brick);for(let j=0;j<3;j++)box(x+j*t-1,5*t+j*.59,z,3*t,3.6*t,3*t,[.43+j*.061,.125,134],3,j,.42)}
+export function clear(){for(let t of having('ny'))destroy(t)}
+export function build(){for(let u=-2;u<=8;u++)for(let v=-7;v<=5;v++){
+let x=-3000+80*u,z=v*80,o=owls.find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
+if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
+let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?34+seed%8*9:10+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick
+if(park||v<-5){for(let j=0;j<21;j++)tree(x+Math.sin(j*31)*26,z+Math.cos(j*18)*26,1+j%3*.42);if(!o)continue}
+if(i!==9){let w=i===3?10:36;f(0,H/2,0,w,H,32,mat,tower?2:1,0,0,true);f(0,H,0,w+.6,.4,32.6,steel);for(let s of [-1,1]){if(i===3)f(s*9,H/2,-3,9,H,28,brick,1,-s*.36,0,true);if(tower)f(s*17,H*.5,16,1.7,H+3,1.8,i===6?red:i===7?green:cream);if(!o||v>=-5&&u!==3&&i!==31)f(s*23,H*.31,-8,10,H*.62,29,seed%2?brick:steel,1,0,0,true)}
+if(!tower&&H>12){for(let y=4;y<H;y+=3.5){f(10,y,16.7,6,.15,1.6,dark);f(10,y+1,17.46,6,.12,.12,dark);f(10,y+1.7,17,5,.23,.52,dark,3,0,.78)}f(-9,H+3,-6,4,6,4,brick,3,0,0,true);f(-9,H+6,-6,5,.45,5,dark)}
+}
+for(let s of [-1,1]){tree(x+20*s,z+24);f(s*28,4,28,.28,8,.28,dark,3,0,0,true);f(s*28,8,29,1,.36,3,cream)}
+if(!o)continue
+let accent=[0,1,2,14,22].includes(i)?steel:i===4||i===19?green:red
+f(0,2,16.23,5,4,.5,dark);for(let s of [-1,1]){f(2.8*s,2,16.7,.56,4,.58,cream);f(s*.64,1.56,16.56,.08,1.2,.08,cream)}f(0,4,17,10,.46,3,accent);sign(x,4.7,z+18.54,o.label,Math.min(122,1970/o.label.length));if(i<8||i===22)sign(x,H-8,z+16.6,o.label,i===0?1250:i===3?115:350,i===4?'#59ffa7':'#fff1d1')
+if(i===0){f(0,H-19,22,42,2,28,steel,3,0,0,true);f(-6,H+10,-4,23,23,20,glass,2,0,0,true);f(0,H-7,23,34,13,12,dark);sign(x,H-6,z+29.3,'A',1130,'#74dfff')}
+if(i===1||i===2||i===5||i===7){for(let j=1;j<=3;j++)f(0,H+j*3,0,34-j*5,3,29-j*4,mat,2,0,0,true);if(i===1)f(0,H+10,0,29,1,28,cream,3,0,0,true)}
+if(i===9){tree(x,z,8);for(let j=0;j<9;j++)f(Math.sin(j*2)*12,24+j*2,Math.cos(j*2)*12,8,9,9,steel,2,j,.5,true)}
+if([8,10,34,35].includes(i)){for(let s of [-1,1]){f(s*15,H*.6,14,7,H*1.2,8,cream,1,0,0,true);for(let j=1;j<4;j++)f(j*s*3,6,18,.87,12,.87,cream)}f(0,12,18,24,1,4,cream)}
+if(i===28||i===22){for(let j=0;j<32;j++){let a=j*Math.PI/16;f(25*Math.sin(a),H*.77,25*Math.cos(a),5,.96,6,cream,3,a,0,true)}}
+if(i===31){for(let j=0;j<28;j++){let a=j*Math.PI/14;f(17*Math.cos(a),28+17*Math.sin(a),4,4,.64,1,red,3,0,a+1.57,true);f(9*Math.cos(a),28+9*Math.sin(a),4,18,.14,.14,cream,3,0,a);if(!(j%2))f(17*Math.cos(a),27+17*Math.sin(a),5,2,2,2,j%4?green:red)} }
+if([29,30,32,33,36].includes(i))for(let s of [-1,1]){f(s*23,12,15,4,24,4,steel,3,0,0,true);f(s*23,24,15,6,3,6,i===30?red:dark);f(s*17,2,22,23,4,.4,dark)}
+if(i===27||i===12)for(let j=-1;j<=1;j++){f(j*24,5,30,1,10,1,steel);f(j*24,10,30,24,1,4,dark,3,0,0,true)}
+}
+for(let z of [-120,40,200])for(let s of [-1,1]){let Z=z+s*10;for(let j=0;j<=20;j++){let x=-2870+j*7,h=10+30*Math.sin(j*Math.PI/10)**2;box(x,h/2,Z,.31,h,.31,steel,3,0,0,true);if(j<20){let d=10+30*Math.sin((j+1)*Math.PI/10)**2-h;box(x+3.5,h+d/2,Z,Math.hypot(d,7),.62,.65,cream,3,0,Math.atan2(d,7),true)}if(j===5||j===15){box(x,21,Z,4,45,4,steel,3,0,0,true);box(x,41,z,4,4,21,steel,3,0,0,true)}}}
+for(let x of [-3120,-3040,-2960,-2880,-2640,-2560])for(let j=0;j<9;j++){let s=j%2?1:-1;let t=spawn({ny:true,motorArt:2+j%4,at:[1,x+s*3,.32,0],rotation:[0,s===1?0:Math.PI,0],passable:true});t.lane=[x,s,j];let b=spawn({ny:true,at:[1,x+12*s,1.23,0],size:[.55,1.8,.55],avatar:{person:me.person,grounded:true},rotation:[0,0,0],passable:true});b.lane=[x,s,j]}}
