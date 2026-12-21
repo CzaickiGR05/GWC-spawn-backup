@@ -233,3 +233,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Batch 6 adds Blood Edge to Rivals and nine Standalone armors, marks 120–129 on shared sockets. 61 unlocked, Mark 7 default. Dormant prices my picks.
 2026-12-21 • Batch 7: 13 Standalone and two Marvel Tokon, 67 unlocked. Iron Commando reserved only. Dormant values 2500–6500 my picks.
 2026-12-21 • Doctor Doom, Doomsday only. Castle Doom metadata only. My picks: 240 HP, 4 s ward cooldown, three-second Sentinel Command with single-hit boss cap.
+2026-12-21 • Doom felt like Tony. Independent regal stride, hover, dive, ward and casting poses. My timing: buffered backhand, hook, palm over 1.58 s, damage on contact.
