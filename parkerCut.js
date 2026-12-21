@@ -16,6 +16,7 @@ fn parkerFabric(c:VertexOutput,n:vec3f,tag:f32)->Lit{
  let cells=uv*select(238.,159.,cut==19.);let st=fract(cells+vec2f(.5*floor(cells.y),0.))-.5;
  let res=1.-smoothstep(.44,1.35,length(fwidth(cells)));let bump=(.4-smoothstep(.29,.5,length(st)))*res;
  var rough=.64;var met=.035;var glow=.06;
+ if(cut==11.&&i==15){col*=.41;}
  if(i==4){col=select(vec3f(.59,.008,.024),vec3f(.39,.006,.015),cut>=18.);}
  if(i==5){col=select(vec3f(.009,.062,.32),vec3f(.018,.24,.53),cut==16.);met=.39;rough=.31;col+=edge*vec3f(.04,.23,.39);}
  if(cut==19.&&i==4){rough=.36;}
@@ -24,6 +25,7 @@ fn parkerFabric(c:VertexOutput,n:vec3f,tag:f32)->Lit{
  if(i==15&&cut==19.){col=vec3f(.9,.4,.032)*(.74+.26*sin(reflect(-view,n).y*9.));met=.64;rough=.14;glow=.32;}
  if(cut==20.&&i==7){col*=.85+.1*sin(110.*p.y)+.11*grain;}
  if((cut==20.&&i==15||cut==11.&&i==0)&&p.y>1.54){col*=.8+.25*sin(120.*atan2(p.x,p.z));}
+ if(i==11||i==13||i==5){let refl=reflect(-view,n);col*=.62+.35*smoothstep(.15,.55,refl.y)+.61*pow(abs(refl.x),14.);}
  col*=1.+grain*.17+bump*select(.2,.59,cut==19.);
  return Lit(col,c.at,normalize(n+vec3f(st*res*.14,grain*.08)),rough,met,col*glow);
  }
