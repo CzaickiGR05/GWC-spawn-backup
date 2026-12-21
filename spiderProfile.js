@@ -37,7 +37,7 @@ for(const [cut,name,cost,firstAppearance,description] of [
  spider.skins.push({id,name,categoryId:c.id,subcategoryLabel:c.label,firstAppearance,description,gannoidsValue:cost,isDefault:false,isUnlocked:true,isGwcogOriginal:false,visualOverride:{modelRef:id,cut},thumbnailAsset:null,unlockCondition:null})
 }
 for(const [id,label] of [['what_if','What If'],['your_friendly_neighbor','Your Friendly Neighbor'],['standalone','Standalone'],['spectacular','Spectacular'],['animated_spider_verse','Animated Spider-Verse'],['insomniac','Insomniac'],['rivals','Rivals'],['comics','Comics']])spider.skinCategories.push({id,label,sortOrder:spider.skinCategories.length+1})
-export const finishes=['pbr_realistic','cel_what_if','cel_comic_yfn','cel_retro_1967','cel_animated_spectacular','cel_90s_unlimited','cel_tnas_2003','cel_spider_verse','cel_rivals_stylized','cel_comic_ditko','cel_comic_mcfarlane']
+export const finishes=['pbr_realistic','cel_what_if','cel_comic_yfn','cel_retro_1967','cel_animated_spectacular','cel_90s_unlimited','cel_tnas_2003','cel_spider_verse','cel_rivals_stylized','cel_comic_ditko','cel_comic_mcfarlane','cel_comic_80s','cel_comic_90s_bold','cel_comic_modern','cel_comic_cosmic_painterly']
 for(const item of spider.skins)item.visualOverride.shaderProfile=finishes[0]
 const neighbor='Your Friendly Neighborhood Spider-Man (2025)'
 ;[
@@ -70,5 +70,15 @@ const neighbor='Your Friendly Neighborhood Spider-Man (2025)'
 [10,"Default","rivals_default",8,3900,"Marvel Rivals (2024)","High-contrast stylized hero-shooter redesign with vibrant cyan-blue paneling, sleek black armor trim, and bold painterly ink edges."],
 [10,"Bag-Man Beyond","rivals_bag_man_beyond",8,4200,"Marvel Rivals (2024)","Streetwear meets emergency disguise—a crumpled paper bag mask, ESU zip-off hoodie, cargo pants, and wrist tape."],
 [11,"Ditko","comics_ditko",9,3100,"Amazing Fantasy #15 (1962)","Where it all began—Steve Ditko's 1962 Silver-Age debut featuring squinting lenses, underarm web-wings, and classic blue-highlighted black."],
-[11,"McFarlane","comics_mcfarlane",10,3600,"Spider-Man #1 (1990)","Iconic 1990s comic intensity—massive expressive lenses, ultra-dense webbing, and dramatic crosshatched ink shadows."]
+[11,"McFarlane","comics_mcfarlane",10,3600,"Spider-Man #1 (1990)","Iconic 1990s comic intensity—massive expressive lenses, ultra-dense webbing, and dramatic crosshatched ink shadows."],
+[11,"Bagley","comics_bagley",12,3000,"The Amazing Spider-Man #351 (1991)","Mark Bagley's definitive 90s comic look—oversized expressive teardrop lenses, bright cyan-blue highlights, and classic webbed wings."],
+[11,"Black Suit","comics_black_suit",11,3500,"Secret Wars #8 / The Amazing Spider-Man #252 (1984)","Classic 1980s comic symbiote perfection—pitch-black ink, electric blue highlights, and the iconic oversized white chest spider."],
+[11,"Scarlet","comics_scarlet",12,4000,"Web of Spider-Man #118 (1994)","Ben Reilly's 90s clone-saga original—crimson bodysuit, torn-sleeve blue hoodie, and chunky silver impact-webbing gear."],
+[11,"Iron Spider","comics_iron_spider",13,5000,"The Amazing Spider-Man #529 (2006)","Tony Stark's classic Civil War crimson-and-gold armored upgrade forged with gleaming metallic gauntlets and golden lenses."],
+[11,"Fantastic Four","comics_fantastic_four",13,3000,"Fantastic Four / Modern Marvel Comics","Official Baxter Building colors—sleek cerulean blue and pitch-black unstable-molecule fabric emblazoned with a circular spider crest."],
+[11,"Arcane","comics_arcane",13,5500,"The Amazing Spider-Man — The 8 Deaths of Spider-Man (2024)","Sorcerer Supreme Doom's mystic-forged silver-and-crimson armor marked by a glowing emerald arcane spider and tattered crimson mantle."],
+[11,"Bombastic Bagman","comics_bombastic_bagman",11,2000,"The Amazing Spider-Man #258 (1984)","Emergency spare Fantastic Four uniform, bare feet, and a trusty brown paper bag after ditching the alien symbiote."],
+[11,"Cyborg","comics_cyborg",13,5000,"Superior Spider-Man #33 / Spider-Verse (2014)","Earth-2818's heavily augmented cybernetic web-slinger—armored exoskeleton plating, glowing red optical sensor, and steel claw gauntlets."],
+[11,"Cosmic","comics_cosmic",14,6000,"The Spectacular Spider-Man #158 (1989)","Imbued with the omnipotent Uni-Power of Captain Universe—living starry cosmos, glowing atomic nodes, and radiant cosmic eyes."],
+[6,"Spider-Kid","spider_kid",13,3200,"Spider-Geddon / Spider-Force #1 (2018)","Street-smart young web-slinger sporting an open-top black mask, tousled brown hair, sleeveless webbed vest, and fearless grit."]
 ].forEach(([index,name,key,profile,gannoidsValue,firstAppearance,description],i)=>{const id='spiderman_'+key,c=spider.skinCategories[index-1];spider.skins.push({id,name,categoryId:c.id,subcategoryLabel:c.label,isUnlocked:true,isDefault:false,isGwcogOriginal:false,thumbnailAsset:null,unlockCondition:null,description,firstAppearance,gannoidsValue,visualOverride:{cut:21+i,modelRef:id,shaderProfile:finishes[profile]}})})
