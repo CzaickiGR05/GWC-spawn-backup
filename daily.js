@@ -4,8 +4,8 @@ export function daily(t,dt){let n=time.now,a=t.at,l=t.locals
  if(t.down||t.afraid>n||t.injured>n||t.manner==='wave'){t.errand=null;t.again=n+3;return 1}
  if(t.again===undefined)t.again=n+Math.random()*3
  let e=t.errand
- if(e&&(e.end<n||e.other&&(!e.other.at||e.other.afraid>n||e.other.down))){t.errand=null;t.again=n+5+Math.random()*9;return 1}
- if(!e&&n>=t.again){for(let o of near(t,2.5,'locals')){if(o===t||o.down||o.afraid>n||o.errand||Math.hypot(a.x-o.at.x,a.z-o.at.z)<.98)continue
+ if(e&&(e.end<n||e.other&&(!e.other.at||e.other.afraid>n||e.other.motion?.limp))){t.errand=null;t.again=n+5+Math.random()*9;return 1}
+ if(!e&&n>=t.again){for(let o of near(t,2.5,'locals')){if(o===t||o.motion?.limp||o.afraid>n||o.errand||Math.hypot(a.x-o.at.x,a.z-o.at.z)<.98)continue
  let end=n+5.5;t.errand={kind:'talk',other:o,end};o.errand={kind:'listen',other:t,end};break}
  if(!t.errand){let r=Math.random(),beach=a.z>245,shops=a.x>330||l.x===-25;t.errand={kind:r<.23?'jog':beach?r<.65?'shells':'watch':shops?r<.72?'browse':'stretch':r<.6?'stretch':'watch',end:n+3+Math.random()*5}}
  e=t.errand}

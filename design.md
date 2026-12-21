@@ -108,3 +108,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Local dialogue prioritizes danger over recognition, concern and passing remarks. One speaker at a time.
 
 2026-12-21 — Islanders break their walks for paired conversations, jogging, stretching, shop windows and searching the beach. Danger interrupts routines.
+
+2026-12-21 — Pedestrians start along their routes, pass on separate sides and maintain body clearance around stationary and fallen people.

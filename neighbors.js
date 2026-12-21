@@ -5,11 +5,11 @@ const heard=[]
 function hush(){if(label)destroy(label);label=null;voice?.stop(.12);if(talker?.['avatar/mood']){let f=talker['avatar/mood'];f.on=0;f.n[0]=0;f.more[0]=0}talker=null;voice=null}
 export function step(){let now=time.now
  for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage;if(v.mode!==3||!v.inGame||v.hp<=0){if(talker)hush();return}
- if(talker){if(!talker.at||talker.down||now>=stop)hush();else if(talker['avatar/mood']){let f=talker['avatar/mood'],a=Math.abs(Math.sin(16*now)*Math.cos(7*now))*.62;f.on=3;f.n[0]=a;f.more[0]=a*.45}}
+ if(talker){if(!talker.at||talker.motion?.limp||now>=stop)hush();else if(talker['avatar/mood']){let f=talker['avatar/mood'],a=Math.abs(Math.sin(16*now)*Math.cos(7*now))*.62;f.on=3;f.n[0]=a;f.more[0]=a*.45}}
  let ride=v.seat,origin=ride||p,shot=now-(p.shotAt??-10)<.65,urgent=shot||v.boss>0||ride?.pace>8
  if(now<next&&(!urgent||prior>now))return
  let nearOne=null,dist=urgent?17:7
- for(let t of near(origin,dist,'locals')){if(t.down)continue;let d=Math.hypot(t.at.x-origin.at.x,t.at.z-origin.at.z);if(d<dist){dist=d;nearOne=t}}
+ for(let t of near(origin,dist,'locals')){if(t.motion?.limp)continue;let d=Math.hypot(t.at.x-origin.at.x,t.at.z-origin.at.z);if(d<dist){dist=d;nearOne=t}}
  if(!nearOne)return
  let t=nearOne,female=t.size.y<1.63||Math.abs(t.size.y-1.684)<.01||Math.abs(t.size.y-1.758)<.01,idx=female?1:0
  let line=shot?4+idx:v.boss>0?13:ride?.pace>8?7:p.shoulder?12:t.afraid>now?4+idx:-1
