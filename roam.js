@@ -134,7 +134,7 @@ function remarks(p){
  let i=event+6*v.hero;if(heardExtra[i]>now)return
  // The two line warnings describe a thrown tether, never an ordinary harpoon shot.
  if(i===8){
-  heardExtra[i]=now+180
+  heardExtra[i]=Infinity
   const seen=p.voiceHistory?.has(variants[8]);if(seen&&p.voiceHistory?.has(extras[8]))return
   p.nextCue=now+9;speak(p,seen?extras[8]:variants[8]);return
  }
@@ -145,7 +145,7 @@ function visitor(p){let v=p.voyage,h=v.hero,key=v.destination*10+h;if(p.visiting
 if(h===3){
  if(time.now>=p.travelCue&&!v.seat&&v.hp>0&&!p.bark?.playing&&!p.showroom&&!p.fallState&&!v.fire.held&&!(p.spBusyUntil>time.now)){
  let sea=v.destination===1
- if(sea?dorsal||v.boss>0:!p.valeCombat){peterSays(p,sea?4:5);p.travelCue=Infinity}
+ if(sea?dorsal||v.boss>0:!(p.valeCombat>time.now)){peterSays(p,sea?4:5);p.travelCue=Infinity}
  }return}
 if(!(h===2?v.destination===1:h<2&&v.destination===2)||time.now<p.travelCue||v.boss||v.seat||p.fallState||v.hp<=0||p.showroom||p.valeCombat&&v.destination===2||who||p.bark?.playing||p.nextCue>time.now||v.fire.held)return
 let first=0;if(h===1&&p.at.z>35)first=1;if(h===0&&p.at.z>14)first=1;if(h===2&&p.at.z>-14)first=1
