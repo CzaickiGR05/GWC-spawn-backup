@@ -1,3 +1,4 @@
+import {fabric,tailor} from './fourth'
 import {gear,panels} from './panels'
 import {second,detailCut} from './secondCut'
 import {features} from './queens'
@@ -32,6 +33,9 @@ fn parkerFabric(c:VertexOutput,n:vec3f,tag:f32)->Lit{
  if(cut>=27.&&i==5){col=vec3f(.012,.057,.45);met=.04;rough=.61;}
  if(cut==28.&&i==15){rough=.1;met=.81;col+=vec3f(.17,.21,.27)*smoothstep(.44,.55,reflect(-view,n).y);}
  if(i==11||i==13||i==5){let refl=reflect(-view,n);col*=.62+.35*smoothstep(.15,.55,refl.y)+.61*pow(abs(refl.x),14.);}
+ if(cut==38.){if(i==3){col=vec3f(.98);rough=.29;met=.19;}if(i==5){col=vec3f(.026,.068,.144);}if(i==4){col=vec3f(.78,.041,.014);}}
+ if(cut==39.){if(i==3){col=vec3f(.45,.42,.396);if(p.z<-.077&&abs(p.x)<.161){let uvSeal=vec2f(.5-p.x/.281,.5-(p.y-1.29)/.281);col=mix(col,vec3f(.146,.014,.011),collegeSeal(uvSeal).a*(.81+.16*grain));}}if(i==9){col=vec3f(.027,.039,.058)*(1.+.45*sin(p.y*16.)+.23*grain);}if(i==12){col=vec3f(.44,.352,.26);}}
+ if(cut==40.){if(i==14){col=vec3f(.64,.002,.017);glow=.32;rough=.12;met=.74;col+=vec3f(.45,.08,.1)*pow(abs(reflect(-view,n).x),9.);}else{col*=.49;rough=select(.62,.29,i==15);}}
  col*=1.+grain*.17+bump*select(.2,.59,cut==19.);
  return Lit(col,c.at,normalize(n+vec3f(st*res*.14,grain*.08)),rough,met,col*glow);
  }
@@ -45,7 +49,7 @@ export function sewing(k,grid){
  let human=k===1,black=k===2,torn=k===3,old=k===4,suit=k===5,stark=k===6||k===7,school=k===7,home=k===8,iron=k===9,ven=k===10,civ=old||suit||ven,jacket=school||old||suit,loose=civ||home||human
  let coat=old?13:suit?6:ven?25:school?16:10,pants=old?15:suit?6:ven?18:home?12:11
  function pattern(rows,mat,ribs){let b=rows[0][4],body=b===0,head=b===2,leg=b===3||b===6,foot=b===5||b===8,arm=b===9||b===12
- if(k>=21)return panels(k,b,rows,mat,ribs);if(k>=11)return second(k,b,rows,mat,ribs)
+ if(k>=31)return fabric(k,b,rows,mat,ribs);if(k>=21)return panels(k,b,rows,mat,ribs);if(k>=11)return second(k,b,rows,mat,ribs)
  let tailored=body||arm?loose||school:leg&&loose
  if(tailored)for(let r of rows){let y=r[0];if(body&&(y>1.48||y<.86)||arm&&y<(ven?1.05:.867))continue;let w=(body?.021:leg?.016:.012)*(1+.21*sin(120*y));if(body&&y<1.18)w+=.025;r[1]+=w;r[2]+=w}
  let cloth=(y,s,c)=>{
@@ -62,7 +66,7 @@ export function sewing(k,grid){
  if(stark&&leg)ribs=0;return [cloth,(head?(civ||home||human):body?(civ||home||school):arm?tailored:loose)?0:ribs]}
  function ball(x,y,z,w,h,d,C,b=2){grid(16,10,(u,v)=>[x+w*sin(2*PI*u)*sin(PI*v),y+h*cos(PI*v),z+d*cos(2*PI*u)*sin(PI*v),b,C])}
  function cord(P,r,C,b=2,end=r){let prev;for(let j=1;j<P.length;j++){let A=P[j-1],D=P[j],l=Math.hypot(...A.map((a,i)=>D[i]-a))||1;let [x,y,z]=A.map((a,i)=>(D[i]-a)/l),m=Math.hypot(x,y)||1;if(!x&&!y)x=1;grid(9,1,(u,v)=>{let a=u*PI*2,w=r+(end-r)*(j-1+v)/(P.length-1),f=w*cos(a)/m,g=w*sin(a)/m;return [A[0]+l*x*v-y*f-x*z*g,A[1]+l*y*v+x*f-y*z*g,A[2]+l*z*v+m*m*g,b,C]})}}
- function trim(body,face){if(k>=21)return gear(k,grid,body,face,ball,cord);if(k>=11)return detailCut(k,grid,body,face,ball,cord);if(human||torn||old||suit)features(k,grid,ball,cord)
+ function trim(body,face){if(k>=31)return tailor(k,grid,body,face,ball,cord);if(k>=21)return gear(k,grid,body,face,ball,cord);if(k>=11)return detailCut(k,grid,body,face,ball,cord);if(human||torn||old||suit)features(k,grid,ball,cord)
  if(ven){ball(0,1.637,-.144,.012,.014,.012,7);ball(0,1.648,-.139,.008,.027,.01,7);ball(0,1.602,-.128,.026,.005,.005,20);ball(0,1.596,-.128,.02,.004,.004,7)}
  if(ven){let hair=old?24:8;ball(0,1.745,-.009,.096,.054,.106,hair);ball(0,1.701,.03,.092,.085,.064,hair)
  for(let j=0;j<34;j++){let u=j/33,x=(u-.5)*.168,y=1.745+.01*sin(j*5),z=-.11+.045*(2*u-1)**2;cord([[x*.7,1.776,-.059],[x,y+.02,z],[x*.91,y,z-.012],[x*.89+(suit?.041:torn?.021:.008),y-(suit?.061+.023*cos(u*5):torn?.069*u:ven?.032:.019),z-.017]],.012,hair,2,.001)}}
