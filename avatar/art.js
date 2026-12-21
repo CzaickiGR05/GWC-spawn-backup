@@ -522,6 +522,13 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
     rough = clamp(rough+.12*visible9*(.5-wisp9),.32,.96);
   }
   if(m==${M.skin}u){soft=min(1.,soft*1.16+.06);}
+  if(brine(k)>.5 && (isCloth || m==${M.skin}u || m==${M.hair}u)){
+    let damp9=saturate(.69+.45*(aged9-.5)+.13*(thread9-.5));
+    let bare9=m==${M.skin}u;
+    rough=mix(rough,select(.32,.38,bare9),damp9);
+    sheen+=.11*damp9;
+    tone*=1.-select(.13,.07,bare9)*damp9;
+  }
   var color = tone * (0.51 + 0.49 * ao) + off * off * select(off, 1.0, isCloth && sheen < 1.5) * sheen * 0.35 * (1.0 - metal) * (0.7 + 0.3 * n.y) * (tone + 0.12) * select(1.0, ao, (c.what.z & 65536u) != 0u);
   var glows = vec3f(0.0); if (glow > 0.0) { glows = tone * (0.95 + 0.75 * clamp(0.5 + 0.5 * dot(n, normalize(vec3f(-0.4, 0.8, 0.45))), 0.0, 1.0) + 0.5 * off * off * off) * glow * 0.9; color *= 1.0 - 0.9 * glow; }
   occlusion(0.5 + 0.5 * ao); soft_(avatarFlesh * soft * (1.0 - min(glow, 1.0)), tone);
