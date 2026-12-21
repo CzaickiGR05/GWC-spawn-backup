@@ -1,1 +1,1 @@
-export const ports=[{x:368,z:152,name:'Amity Police Department',note:'Front steps • Briefing room upstairs'},{x:375,z:153,name:"Brody's Blazer",note:'Patrol vehicle'},{x:-3,z:-15,name:"Quint’s Shack",note:'Stairs by the bell end of the porch'},{x:17,z:-2,name:'Lifeguard Tower',note:'Watch the shallows'}]
+export const ports=[{x:368,z:152,name:'Amity Police Department',note:'Front steps • Briefing room upstairs'},{x:-3,z:-15,name:"Quint’s Shack",note:'Stairs by the bell end of the porch'},{x:17,z:-2,name:'Lifeguard Tower',note:'Watch the shallows'}]

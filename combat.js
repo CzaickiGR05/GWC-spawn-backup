@@ -11,7 +11,7 @@ import {act} from 'lib/avatar/acts'
 import {hand as grasp} from 'lib/hands'
 import {sound} from 'lib/sound'
 let salvo=null,gripping=true
-let all=[],targets=[],fish,gun,barrel,clock=0,delay=0,combo=0,last=-2,lock=0,freeze=0,ult=0,ammo=6,load=0
+let all=[],targets=[],fish,gun,barrel,delay=0,combo=0,lock=0,freeze=0,ult=0,ammo=6,load=0
 function make(n,x,y,z){let t=spawn({tackle:n,at:[1,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:n!==2,...(n===2?{'physics/body':{shape:'box',kinematic:true}}:{})});all.push(t);return t}
 function remove(t){if(t){destroy(t);all=all.filter(a=>a!==t)}}
 function fx(t,life,fn){t.lifeFX=life;t.tickFX=fn;return t}
@@ -23,7 +23,7 @@ export function fightStep(p,dt,input){
 let v=p.voyage,q=v.hero,a=p.at
 if(v.mode<3||v.hp<=0){p.weaponQuiet=0;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
 if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
-clock+=dt;delay-=dt;lock-=dt;v.cool=Math.max(0,v.cool-dt)
+let clock=p.weaponClock=(p.weaponClock||0)+dt,last=p.lastSwing??-2;delay-=dt;lock-=dt;v.cool=Math.max(0,v.cool-dt)
 for(let t of all)if(t.lifeFX!==undefined){if(t.lifeFX<=dt){remove(t);continue}t.tickFX?.(t,dt);if((t.lifeFX-=dt)<=0)remove(t)}
 if(!targets.length)for(let i=0;i<6;i++)targets.push({x:i%2?1.85:-1.85,z:-4-i*4.3,resp:0})
 for(let r of targets)if(r.t&&r.t.passable){r.t.passable=false;r.t["physics/body"]={shape:"box",kinematic:true};r.t.at.y=.51}
@@ -145,7 +145,7 @@ if(ult>0&&salvo){
 if(!q&&!power&&(load>0||(!ammo&&!input.fight)))return
 if(!power&&(delay>0||!input.fire&&!input.fight))return
 let strike=input.fight&&!power,damage=power?150:q?39:16
-if(power){}else if(strike){audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;act(shooter,rigOf(p).swings[combo]);last=clock;delay=.32;
+if(power){}else if(strike){audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;act(shooter,rigOf(p).swings[combo]);p.lastSwing=clock;delay=.32;
  if(!q&&combo%2===0){let lamp=make(15,hand.x,hand.y,hand.z);lamp.color=[1,.035,92];lamp.rotation=[k,h,0];lamp['light/lamp']={angle:.74,intensity:39,range:11,castShadow:false};fx(lamp,.31,(u,d)=>{u.rotation.y=h+(u.lifeFX-.15)*5;u.light.lamp.intensity=39*Math.sin(u.lifeFX*10)})}damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:.23;if(!q){const hitSpot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box)
  if(hitSpot){dest=hitSpot;box=target=null}
  else if(box)strikeAt('wood',{x:dest.x-x*.5,y:dest.y,z:dest.z-z*.5,nx:-x,ny:0,nz:-z},false)
