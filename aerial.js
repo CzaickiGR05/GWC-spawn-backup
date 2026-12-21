@@ -86,7 +86,9 @@ function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=
  let u=w.x,v=w.z
  if(jump){launch(p,s,-u,-v,11,13);s.noWall=t+.4;return true}
  let side=hand.right*(x*u+z*v)+hand.forward*(z*u-x*v),up=hand.forward*(x*u+z*v)-hand.right*(z*u-x*v)
- if(run&&hypot(up,side)<.12)up=1
+ if(hypot(up,side)<.12){up=run?1:0;side=0}
+ else if(Math.abs(up)<.08)up=0
+ else if(Math.abs(side)<.08)side=0
  if(w.o)return climb(p,s,w,up,side,run,dt)
  let h=cast(a,a.x,a.y+.14,a.z,u,0,v,1.1)
  if(!h||Math.abs(h.ny)>.48){s.wall=null;s.noWall=t+.32

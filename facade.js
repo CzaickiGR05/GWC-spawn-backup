@@ -31,7 +31,7 @@ function place(p,w,y){let d=w.depth+w.gap,a=w.o.at;p.at=[p.at.space,a.x-w.x*d-w.
 export function approach(p,dx,dz,reach){return p.at.space===1?face(p,dx,dz,reach):null}
 export function climb(p,s,w,up,side,run,dt){
  if(!w.o?.at){s.wall=null;return false}
- let m=p.motion.move,v=p.voyage,y=p.at.y,speed=run?9.3:3.3,t=time.now
+ let m=p.motion.move,v=p.voyage,y=w.height??p.at.y,speed=run?9.3:3.3,t=time.now
  if(y<w.base+1.04&&up<-.12&&!w.over){s.wall=null;s.noWall=t+.3;return false}
  if(!w.over){
   w.side=max(-w.half+.07,min(w.half-.07,w.side+side*dt*speed))
@@ -50,5 +50,5 @@ export function climb(p,s,w,up,side,run,dt){
   if(hypot(up,side)>.01)w.direction=atan2(side,up)
   w.f=(w.f+hypot(up,side)*speed*dt*.27)%1;v.spPose=run?7:6;v.spPhase=w.f;v.spPitch=w.direction||0
  }
- place(p,w,y);m.x=m.z=m.vy=0;m.airborne=true;m.swims=false;m.stands=false;s.climbing=true;return true
+ w.height=y;place(p,w,y);m.x=m.y=m.z=m.vy=0;m.wings=1;m.airborne=true;m.swims=false;m.stands=false;s.climbing=true;return true
 }

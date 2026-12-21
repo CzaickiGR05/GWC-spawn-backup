@@ -50,7 +50,7 @@ export function step(own, dt) {
   const fell = go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const oldX=own.at.x,oldZ=own.at.z;
-  if(!spider||!own.weaving?.climbing)move(own, dt);
+  move(own, dt);
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if(spider){afterWeave(own,go,fell);resolve(own)}
   else if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)
