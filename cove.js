@@ -9,7 +9,7 @@ function add(s,o){let t=spawn(o);s.props.push(t);return t}
 function item(s,k,x,z,y=H(x,z)){return add(s,{at:[1,x,y,z],passable:true,exhibit:k,rotation:[0,0,0]})}
 function home(p){p.at=[1,326,H(326,266)+1,266];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.caseCam=null;p.voyage.panic=false;for(let e of having('eye')){e.eye.look.turn=-1.57;e.eye.look.tilt=0}}
 function clear(p){let s=p.inquiry;s.audio?.stop(.1);s.music.stop(.3);s.crowd?.stop(.2);for(let t of s.props)destroy(t);home(p);p.inquiry=null;p.voyage.mode=3}
-export function startCove(p){let v=p.voyage;if(v.hero!==0||v.story!==2&&!LevelManager.trigger(p,2)){v.mode=3;return}home(p);v.mode=3;let s=p.inquiry={stage:'intro',phase:0,t:0,start:0,n:0,saved:0,props:[],people:[],music:sound('cdn/music-suspenseful-seventies-detective-noir-slow-strings-piano-loop.mp3',null,{group:'music',loop:true,gain:.28})}
+export function startCove(p){let v=p.voyage;if(v.hero!==0||v.story!==2&&!LevelManager.trigger(p,2)){v.mode=3;return}home(p);v.mode=3;let s=p.inquiry={stage:'intro',phase:0,t:0,start:0,n:0,saved:0,props:[],people:[],music:sound('cdn/music-main-title-beach-attacks-uk0lzydc.mp3',null,{group:'music',loop:true,gain:.28})}
 for(let x of posts)item(s,5,x,262)
 for(let [i,x] of groups.entries())for(let j=0;j<3;j++){let X=x+(j-1)*1.38,Z=267+(i%3)*1.45+j*.6+1.7*Math.sin(i*2+j*5);s.people.push(add(s,{exhibit:0,passable:true,at:[1,X,Math.max(-1.52,H(X,Z))+.86,Z],rotation:[0,3,0],size:[.53,1.72,.53],avatar:{person:people[(i+j)%6],grounded:true}}))}
 s.raft=item(s,6,326,285,-1.35);s.fish=add(s,{white:{},size:[8,8,8],passable:true,rotation:[0,0,0],at:[1,326,-2,300]});s.buoy=item(s,7,326,285,-10);s.cover=item(s,8,326,285,-10)
