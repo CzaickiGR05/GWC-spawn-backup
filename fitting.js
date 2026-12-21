@@ -22,7 +22,7 @@ function model(slot,i,skin,point,height,turn){
  }
  return [5,x,base,z]
 }
-export function cleanup(s){drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);s.closed=true}
+export function cleanup(s){drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
 function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.height
  createImageBitmap(canvas,{hud:false}).then(im=>{
  const sheet=new OffscreenCanvas(384,336),ctx=sheet.getContext('2d');let sx=im.width/W,sy=im.height/H
@@ -30,9 +30,10 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  }).then(file=>{if(!s.closed){cache.set(skin,URL.createObjectURL(file));s.refresh=true}}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
+ if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,46,-36],size:[115,30,.1]})
  let {cx,cy,sw,sh,bx,by,bw}=s.layout,i=s.i,dragon=i===2,z=s.zoom
- let k=Math.max((dragon?1.46:1.96)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
- let focus=(dragon?.69:.93)+z*(dragon?.22:.61),pos=locate(cx,cy,k)
+ let k=Math.max((dragon?1.61:2.24)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
+ let focus=(dragon?.68:.96)+z*(dragon?.22:.61),pos=locate(cx,cy,k)
  if(dragon){pos[0]+=Math.sin(s.angle)*z*.46;pos[2]+=Math.cos(s.angle)*z*.46}
  let at=model(s.actor,i,s.skin,pos,focus,s.angle),r=dragon?2.53:1.94
  if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
