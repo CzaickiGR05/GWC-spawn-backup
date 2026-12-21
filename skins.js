@@ -42,7 +42,7 @@ function layout(p,s){
  let rh=cell*.88+gap*1.4+labelH+nameH,rows=Math.max(1,Math.floor(viewport/rh)),max=Math.max(0,lines.length-rows),lineOf=lines.findIndex(g=>g.ids.includes(index))
  if(s.reveal){s.first=clamp(s.first,lineOf-rows+1,lineOf);s.reveal=false}s.first=clamp(s.first,0,max);s.max=max;s.rows=rows;s.cols=cols;s.lines=lines;s.lineOf=lineOf
  let bar=[]
- if(tabs){let a=clamp(s.tab-1,0,Math.max(0,s.tabs.length-3));for(let j=a;j<Math.min(s.tabs.length,a+3);j++)bar.push(button('tab'+j,center+f(portrait?11:13)+`flex:${j===0?.5:s.tabs[j].label.length>10?1.4:1};height:100%;overflow:hidden;font-weight:900;text-align:center;color:${j===s.tab?ivory:steel};border-bottom:3px solid ${j===s.tab?red:'transparent'};`,s.tabs[j].label.toUpperCase()))}
+ if(tabs){let slots=s.i===3?4:3,a=clamp(s.tab-1,0,Math.max(0,s.tabs.length-slots));for(let j=a;j<Math.min(s.tabs.length,a+slots);j++)bar.push(button('tab'+j,center+f(portrait?11:13)+`flex:${j===0?.5:s.tabs[j].label.length>10?1.4:1};height:100%;overflow:hidden;font-weight:900;text-align:center;color:${j===s.tab?ivory:steel};border-bottom:3px solid ${j===s.tab?red:'transparent'};`,s.tabs[j].label.toUpperCase()))}
  else bar=[label('COLLECTION',14,ivory),label(s.tabs[0].label.toUpperCase(),12)]
  let grid=[box(rect(0,0,gridW-2,header-gap*.45)+row+`padding:0 ${padX}px;justify-content:space-between;background:#163345;border-bottom:1px solid #e5bc7c55;`,'',bar)]
  for(let r=s.first;r<Math.min(s.first+rows,lines.length);r++){

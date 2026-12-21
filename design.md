@@ -192,3 +192,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Spider-Man: walk straight into a façade to crawl, hold run for a wall run, release to cling, jump to push off. Amity shop walls carry him over awnings to the roof. Web strands cast no rectangular shadows.
 2026-12-21 • Reactive web fire in both environments. My tuning: 12-second adhesive marks, 5 seconds for Blossom, civilian traffic brakes for 1.65 seconds. Water splashes instead; light breakables take repeated impacts.
 2026-12-21 • Creator batch one: Raimi 6 including Friendly Neighbor first, MCU 5; 11 cosmetic cuts sharing the same bones, sockets and saved selection. My dormant prices 1000–2500; all unlocked.
+
+2026-12-21 • Batch 2: expand Peter from 11 to 21 cosmetic cuts (6 Raimi, 12 MCU, 3 TASM), four visible tabs, same rig and unlocked fitting. Dormant prices my picks in the requested range. References for tailoring only.
