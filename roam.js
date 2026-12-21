@@ -1,3 +1,4 @@
+import {duty} from './duty'
 import {closestStop} from './chart'
 import {site,readSite} from "./realm"
 import {finalTake,cut,duration} from './lastShot'
@@ -85,7 +86,7 @@ let beachStar
 export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;let second=a.x>270,bx=second?326:211,mission=LevelManager.missions[second?1:0];let show=p.player===me&&m===3&&!p.inquiry&&a.space===1&&Math.hypot(a.x-bx,a.z-266)<60
 if(show&&!beachStar)beachStar=spawn({at:[1,bx,3,266],style:'background:#071f2ed9;color:#ffd278;font:bold 28px Arial;padding:9px;border-bottom:4px solid #cf4127;',text:second?'★   The Boy and The Blood':'★   FIRST LIGHT'})
 if(beachStar&&(!show||beachStar.at.x!==bx)){destroy(beachStar);beachStar=null}
-if(p.inquiry){let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(!p.inquiry||v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x<950&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
+if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(!p.inquiry||v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x<950&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(show&&Math.hypot(a.x-bx,a.z-266)<=4)near={mission:true,name:v.hero?'Requires Brody':!LevelManager.ready(p,mission)?'Complete First Light first':'Start '+mission.name};if(m===3&&v.hp<=0){
   if(!p.deathClock){p.reviveStop=closestStop(p);p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
   p.deathClock+=dt;tumble(p,dt)
