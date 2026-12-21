@@ -2,7 +2,7 @@ import {column,roadsD,pathsD} from './land/ground'
 import {bank,loop} from './geography'
 const h=(x,z)=>column(x,z,1),P=Math.PI
 export function districts(){let seed=1234,r=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
-function put(k,x,z,a=0,y=h(x,z),s=1,type='cape',free=false){return spawn({harbor:true,passable:free,at:[1,x,y,z],rotation:[0,a,0],size:[s,s,s],[type]:k})}
+function put(k,x,z,a=0,y=h(x,z),s=1,type='cape',free=false){if((type==='strand'||k>=21&&k<=23)&&roadsD(x,z)<(type==='strand'?6:8))return;return spawn({harbor:true,passable:free,at:[1,x,y,z],rotation:[0,a,0],size:[s,s,s],[type]:k})}
 function house(k,x,z,a=0,y=h(x,z)){return put(k,x,z,a,y,1,'waterfront')}
 put(0,-201,224);for(let j=0;j<12;j++)put(26,-184-1.08*j,224,0,h(-184-1.08*j,224)+.13+.57*Math.sin(j*.62)**2);for(let j=0;j<9;j++)put(16,-179-3*j,216);put(1,-65,274,P);for(let i=0;i<14;i++)if(roadsD(-202+i*3,254)>7)put(16,-202+i*3,254)
 for(let i=0;i<10;i++)put(7,380,43+i*4,0,0);for(let i=0;i<8;i++)put(8,445+i*4,156,P/2,0)

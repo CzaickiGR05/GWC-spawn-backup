@@ -74,3 +74,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 • Replace the fenced sharp lighthouse junction with a graded bend on map and ground. Layer material scales and weathering to break up repeats.
 
 2026-12-21 • Amity realism: cooler coastal daylight, darker wet sand, broken pine silhouettes, staggered grasses and broader grade transitions.
+
+2026-12-21 • Harbor approach: relocate three storefronts and apply road clearance to the original tree belt, rocks and district growth alike.
