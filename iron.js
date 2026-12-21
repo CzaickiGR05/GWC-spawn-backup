@@ -6,12 +6,30 @@ import {pulseHit} from './pulseHit'
 const {sin,cos,min,max,hypot}=Math
 export function suit(at,r){let bits=[];function bit(i,p,x,y,z){let b=spawn({alloy:i,at:p?[p,x,y,z]:at,rotation:[0,0,0],passable:true});bits.push(b);return b}
 let b=bit(0);b.rotation.y=r;b.bits=bits.slice(1);b.head=bit(1,b,0,.77,0);b.links=[];for(let s of [-1,1]){let arm=bit(2,b,s*.3,.506,0),hand=bit(3,arm,0,-.312,0),leg=bit(4,b,s*.119,0,0),foot=bit(5,leg,0,-.416,0),wing=bit(6,b,s*.109,.402,.235);arm.rotation.z=s*.136;hand.rotation.x=.19;b.links.push({s,arm,hand,leg,foot,wing})}b.bits=bits.slice(1);return b}
-function clear(p){let b=p.starkRig;if(b){for(let o of b.bits)destroy(o);destroy(b);p.starkRig=null}if(p.jetSound){p.jetSound.stop(.2);p.jetSound=null}p.armor=null}
+export const schema={flightResponse:'range'}
+export const starts={flightResponse:{value:13,min:5,max:28}}
+export const local=true
+function ease(o,x,y,z,k){let r=o.rotation;r.x+=(x-r.x)*k;r.y+=(y-r.y)*k;r.z+=(z-r.z)*k}
+function clear(p){let b=p.starkRig;if(b){for(let o of b.bits)destroy(o);if(b.axis)destroy(b.axis);destroy(b);p.starkRig=null}if(p.jetSound){p.jetSound.stop(.2);p.jetSound=null}p.armor=null}
 export function step(dt){for(let p of having('player','voyage')){let v=p.voyage;if(v.hero!==4||!v.inGame||p.crossing){if(p.starkRig||p.armor){clear(p);if(p.player===me){v.hover=false;v.jet=0}}continue}
 let t=time.now,a=p.at,m=p.motion.move,b=p.starkRig||(p.starkRig=suit([a.space,a.x,a.y,a.z],0)),j=p.armor||{},seat=v.seat,jet=seat?0:v.jet,land=max(0,((j.land||0)-t)*2),stride=seat||v.hover||m.airborne?0:min(1,hypot(m.x,m.z)/4)*sin(t*10),e=j.until>t?j.emote:0,blast=j.beam>t
 // Keep the suit on the same moving anchor the chase camera follows, even between ticks.
-b.at=[p,0,seat?-.14:.013-.39*land,0];b.rotation=[-jet*(1.52+(j.pitch||0))-.62*land,v.hp<=0?-p.rotation.y:0,v.hp<=0?1.52:jet*(j.bank||0)];b.head.rotation=[jet*.9+(e===1?.16:0),0,e===3?.3:0]
-for(let {s,arm,hand,leg,foot,wing} of b.links){let shot=j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*stride*.54-jet*.23+land*(s>0?.73:-.6);arm.rotation=[reach,0,s*(e===2?1.35:e===3?-.51:up?.68:blast?.67:v.hover?.32:.14)];hand.rotation=[up?1.64:seat?.68:shot?0:.19,e===4||e===3?s*1.15:0,0];leg.rotation.x=seat?1.55:s*stride*.65+land*(s>0?1.82:.12)+.16*v.hover;foot.rotation.x=seat?-1.45:-max(0,s*stride)*.86-land*1.44-.24*v.hover;wing.rotation.x=j.brake>t?1.02:.06
+if(!b.axis)b.axis=spawn({iron:{},passable:true,rotation:[0,0,0],at:[p,0,0,0]})
+let axis=b.axis,k=1-Math.exp(-dt*axis.iron.flightResponse.value),q=p.rotation.y,h=hypot(m.x,m.z),speed=hypot(h,m.vy)
+let u=min(1,max(0,(jet-.035)/.73)),fly=u*u*(3-2*u),yaw=h>.05?Math.atan2(-m.x,-m.z):q,pitch=Math.atan2(m.vy,h)
+let diff=Math.atan2(sin(yaw-q),cos(yaw-q)),turn=b.prevYaw==null?0:Math.atan2(sin(yaw-b.prevYaw),cos(yaw-b.prevYaw))/max(.001,dt);b.prevYaw=yaw
+let bank=max(-.82,min(.82,turn*.27+(j.bank||0)*.55)),brake=max(0,min(1,((j.brake||0)-t)*3)),lean=v.hover&&!seat?(1-fly)*min(1,h/14):0
+b.roll=(b.roll||0)+(bank*fly-(b.roll||0))*k
+// The pitch axis points local +Y down the velocity vector. Roll about +Y, never across it.
+axis.at=[p,0,seat?-.14:.013-.39*land,0];axis.rotation=[fly*(pitch-Math.PI/2)-.62*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
+b.at=[axis,0,0,0];b.rotation=[0,b.roll,0];ease(b.head,fly*1.06+(e===1?.16:0),-.14*b.roll,e===3?.3:0,k)
+for(let {s,arm,hand,leg,foot,wing} of b.links){let shot=j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0)+fly*(1.57-pitch):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*stride*.54-fly*.12+land*(s>0?.73:-.6)+s*b.roll*.15+.26*brake
+let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
+ ease(arm,reach,0,s*(e===2?1.35:e===3?-.51:up?.68:blast?.67:v.hover?.33-.21*fly+.34*brake+s*b.roll*.08:.14),shot?1-(1-k)**2:k)
+ ease(hand,up?1.64:seat?.68:shot?0:.19-.08*fly,e===4||e===3?s*1.15:0,0,k)
+ ease(leg,seat?1.55:s*stride*.65+land*(s>0?1.82:.12)+tuck+s*b.roll*.08,0,s*.045*fly,k)
+ ease(foot,seat?-1.45:-max(0,s*stride)*.86-land*1.44-tuck*1.42,0,0,k)
+ ease(wing,.06+.96*brake+max(0,s*b.roll)*.53,0,0,k)
 for(let o of [foot,hand]){let k=!seat&&(v.hover||e===2||j.dash>t||j.hop>t)&&!(o===hand&&shot)?jet>.5?8:7:0;if(k){if(!o.flare?.at)o.flare=spawn({alloy:k,passable:true,at:[o,0,o===foot?-.49:-.45,0]});o.flare.alloy=k;o.flare.ends=t+.1}}}
 if(p.player===me){if(v.hover&&!p.jetSound)p.jetSound=sound('cdn/sfx-high-tech-turbine-armored-rocket-hover-wind-loop.mp3',null,{loop:true,gain:.24});if(p.jetSound){p.jetSound.rate=.9+jet*.64;if(!v.hover){p.jetSound.stop(.2);p.jetSound=null}}}
 }}
