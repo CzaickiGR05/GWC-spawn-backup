@@ -65,7 +65,7 @@ export function select(p,nav,photos=[]){
  }
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.95,small=w<600
  const landmark=idx===1?'cdn/value.d21ee2494b15106421b031aaea70770ac7bde001e10bc4a8641c6d9a4edb4012.webp':photos[idx]
- p.showOwl=details&&!world;const sig=[photos.length,landmark,"fin45",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig&&root?.style)return null
+ p.showOwl=details&&!world;const sig=[photos.length,landmark,"portrait46",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig&&root?.style)return null
  hide();last=sig
  const hero=!world?cast[idx]:null,locked=hero&&!unlocked(p,idx)
  const tall=portrait,u=Math.min(w/(tall?390:1080),h/(tall?770:620)),f=n=>`font-size:${Math.max(10,n*u)}px;`,rowStyle='display:flex;align-items:center;',green='color:'+(world?'#f5ba60':'#ecc885')+';font-weight:700;letter-spacing:.2em;',soft=pill+'background:#ffffff18;border:1px solid #ffffff26;',hot=pill+'background: #ce3624;border:2px solid #ffc382;',gap=16*u
@@ -87,7 +87,7 @@ export function select(p,nav,photos=[]){
  masks.push(mask(0,0,canvas.width,Y+1),mask(0,Y+height-1,canvas.width,canvas.height-Y-height+1),mask(0,Y,X+1,height))
  const tiles=all.map((i,j)=>{
  const left=start+j*(width+gap),xx=x+w*.05+left, rig=rigs[i],scale=.72/height,z=5-scale*canvas.height/(2*Math.tan(.24)),dx=(xx+width/2-canvas.width/2)*scale
- if(!details)spawn({select:true,passable:true,avatar:{person:rig.person,grounded:true},size:[rig.width,rig.height,rig.width],rotation:[0,Math.PI+Math.atan2(dx,5-z)+(i?.12:-.12),0],at:[3,dx,50+(canvas.height/2-Y)*scale-rig.height*.5-.38,z]})
+ if(!details)spawn({select:true,passable:true,avatar:{person:rig.person,grounded:true},size:[rig.width,rig.height,rig.width],rotation:[0,Math.PI+Math.atan2(-dx,5-z)+(i?-.09:.09),0],at:[3,dx,50+(canvas.height/2-Y)*scale-rig.height*.5-.11,z]})
  masks.push(mask(xx+width-1,Y,j===all.length-1?canvas.width-xx-width+1:gap+2,height))
  const hit=button(i,fill+'box-shadow:inset 0 0 0 4px #041327,inset 0 0 0 5px #ecc68299,inset 0 -9px 0 #bd342d;background:linear-gradient(transparent 58%,#06131b88 76%,#081620 89%);','',[box(`position:absolute;bottom:8%;left:6%;width:92%;text-align:left;color:#fff1cd;text-shadow:0 3px #0d111a;font-weight:900;letter-spacing:-.03em;font-size:${width*.083}px;`,names[i].toUpperCase())])
  const icon=button('bio'+i,center+'position:absolute;right:6%;top:6%;width:2em;height:2em;border-radius:50%;border:1px solid #ffffffac;background:#102029cc;font:italic bold '+Math.max(17,width*.068)+'px Georgia;','i')
