@@ -5,12 +5,13 @@ export const surfaces={oakCape:'cdn/texture-weathered-gray-brown-salt-stained-oa
 const sheet=new OffscreenCanvas(1024,512),ctx=sheet.getContext('2d');ctx.fillStyle='#12485a';ctx.fillRect(0,0,1024,512);['AMITY ISLAND','WELCOMES YOU','TOWN HALL','BEACH CLUB'].forEach((t,i)=>{ctx.font='bold 98px serif';ctx.fillStyle=i===1?'#f7bc55':'#fffadf';ctx.textAlign='center';ctx.fillText(t,512,101+i*128,990)})
 const face=new OffscreenCanvas(256,96),f=face.getContext('2d');f.font='bold 85px sans-serif';f.fillStyle='white';f.fillText('STOP',5,80,246)
 export const textures={stopFace:{source:face},capeSigns:{source:sheet}},shader=material(surfaces,textures)
+export const lods=[360,128,48]
 export function mesh(m,lod,t){let k=t.cape;build(m,g=>{
 const W=[.94,.01,80],D=[.23,.03,208],R=[.56,.21,30],O=[.72,.18,45],Y=[.87,.16,90],T=[.54,.12,170],B=[.53,.11,233],M='oakCape',F='redCape',P=Math.PI,C=Math.cos,S=Math.sin
 function set(c){if(typeof c==='string')g.surface(c,2);else g.color(...c)}
 function loft(c,a,b){g.save();set(c);for(let i=0;i<a.length;i++){let j=(i+1)%a.length;g.quad(a[i],a[j],b[j],b[i]);if(i>1){g.tri(a[0],a[i-1],a[i]);g.tri(b[0],b[i-1],b[i])}}g.restore()}
 function b(c,x,y,z,w,h,d){let u=w/2,v=d/2,e=Math.min(.035,u*.22,v*.22),r=[[-u+e,-v],[u-e,-v],[u,-v+e],[u,v-e],[u-e,v],[-u+e,v],[-u,v-e],[-u,-v+e]],row=a=>r.map(([i,j])=>[x+i,a,z+j]);loft(c,row(y-h/2),row(y+h/2))}
-function tube(c,x,y,z,r,h,f=r,n=20){let row=(a,w)=>Array.from({length:n},(_,i)=>[x+w*C(2*P*i/n),a,z+w*S(2*P*i/n)]);loft(c,row(y,r),row(y+h,f))}
+function tube(c,x,y,z,r,h,f=r,n=20){n=Math.max(n,Math.min([96,64,36,20][lod],Math.ceil(Math.sqrt(r)*[68,43,29,14][lod])));let row=(a,w)=>Array.from({length:n},(_,i)=>[x+w*C(2*P*i/n),a,z+w*S(2*P*i/n)]);loft(c,row(y,r),row(y+h,f))}
 function sign(i,y,z,w,h){b(M,0,y,z,w+.14,h+.16,.15);g.save();g.texture('capeSigns');g.quad(...[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>[(u-.5)*w,y+(.5-v)*h,z+.081,u,(i+v)/4]));g.restore()}
 if(k===0){for(let [c,y,r,h,f] of [[F,-2,4,18,2.46],[D,16,2.55,.7,3],[W,16.7,3,.45,3],[D,17.15,2,.65,2],[Y,17.8,1.83,2,1.83],[D,19.8,2.4,1.9,.14],[D,21,.13,2,.1]])tube(c,0,y,0,r,h,f,48);for(let i=0;i<24;i++){let a=i*P/12;tube(D,2.85*C(a),17,2.85*S(a),.05,1.25);tube(D,1.86*C(a),17,1.86*S(a),.08,3)}for(let i=0;i<4;i++)b(D,0,2+i*3,3.75-i*.25,.85,1.54,.37);for(let s of [-1,1]){b(M,s*5,.49,5,.12,.13,15);for(let j=0;j<8;j++)b(M,s*5,0,j*2-2,.15,1.4,.16)}}
 if(k===1){for(let s of [-1,1])b(M,3*s,2,0,.38,6,.34);for(let j=0;j<9;j++)b(M,0,1.7+j*.41,0,11,.4,.22);sign(0,4.25,.19,10,1.46);sign(1,2.58,.19,8,1.3)}

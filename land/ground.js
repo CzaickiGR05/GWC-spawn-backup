@@ -48,12 +48,20 @@ for(let path of roads){let [x,z]=path[0],run=0
 export const shader=`
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 fn fragment(c:VertexOutput)->Lit{
- let a=ground(c,0,1.18);
+ let ray9=camera.at-c.at;
+ let view9=normalize(ray9);
+ let near9=(1.-smoothstep(3.,16.,length(ray9)))*smoothstep(.06,.32,view9.y)*min(1.,camera.detail*1.6);
+ let coarse9=ground(c,0,1.18);
+ var probe9=c;
+ probe9.at=c.at+vec3f(view9.x,0.,view9.z)*((coarse9.height-.5)*.038*near9/max(.28,view9.y));
+ let a=ground(probe9,0,1.18);
+ let micro9=ground(probe9,0,.235);
+ occlusion(clamp(.84+.24*a.height+.07*micro9.height,.74,1.));
  let b=ground(c,0,3.37);
  let patches=shoreWear(c.at*.53);
  let variation=clamp(.38+patches*.36,.07,.78);
  let base=mix(a.color,b.color,variation)*mix(vec3f(.93,.91,.86),vec3f(1.06,1.06,1.08),.5+patches*.7);
- let normal=normalize(mix(a.normal,b.normal,variation));
+ let normal=normalize(mix(mix(a.normal,b.normal,variation),micro9.normal,.21*near9));
  let uv=(c.at.xz+vec2f(235.,183.))*5.5/vec2f(4096.,3072.);
  let mask=textureSample(amityPaint,repeatSampler,uv).rgb*step(0.,min(uv.x,uv.y))*step(max(uv.x,uv.y),1.0);
  let damp=1.-smoothstep(-1.46,-.28,c.at.y+.15*patches);
@@ -68,5 +76,5 @@ fn fragment(c:VertexOutput)->Lit{
  let tar=vec3f(.069,.074,.079)*(.7+clamp(dot(base,vec3f(.9)),.03,.85))*(.84+.16*patches);
  let grade=mix(base,tar,clamp(max(mask.r,mask.g)*1.08,0.,1.));
  let asphalt=mix(mix(grade,vec3f(.82,.81,.71),edge*wear)*mix(vec3f(1.),vec3f(.42,.49,.55),damp),vec3f(.96,.62,.055)*clamp(.57+a.color.r*2.,.5,1.),paint*wear);
- return Lit(asphalt,c.at,normal,mix(a.roughness,.24,damp),a.metalness,vec3f(0.));
+ return Lit(asphalt*(1.+near9*.125*(micro9.height-.5)),c.at,normal,mix(a.roughness,.24,damp),a.metalness,vec3f(0.));
 }`

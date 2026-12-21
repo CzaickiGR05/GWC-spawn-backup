@@ -70,9 +70,13 @@ fn lit(s: Lit) -> vec4f {
   return vec4f(hazed(matteOf(aged, s.at, s.normal) + s.emissive, s.at), 1.);
 }
 fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { return color * (sunlight(at, normal) + lamplight(at, normal) + ambient(at, normal)); }
+fn fog(at:vec3f)->vec4f{
+ let bank9=1.-smoothstep(1.,25.,at.y);
+ return vec4f(.74,.84,.95,select(0.,.00048+.00105*bank9,u32(camera.space)==1u));
+}
 fn hazed(color: vec3f, at: vec3f) -> vec3f {
   let way = at - camera.at; let far = length(way); let to = max(dot(way / max(far, .001), sunDirection()), 0.);
-  return (mix(color, mix(airFar, airWarm, exp(-(1. - to) / .02)), 1. - exp(-airThick * far)));
+  return fogged(mix(color, mix(airFar, airWarm, exp(-(1. - to) / .02)), 1. - exp(-airThick * .49 * far)),at);
 }
 fn pbr(color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f) -> vec3f { return lit(Lit(color, at, normal, roughness, metalness, emissive)).rgb; }
 ${profile.grade}
