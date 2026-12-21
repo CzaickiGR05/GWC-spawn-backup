@@ -527,6 +527,13 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
     let bare9=m==${M.skin}u;
     rough=mix(rough,select(.32,.38,bare9),damp9);
     sheen+=.11*damp9;
+    if(isCloth && c.rest.y>.88 && c.rest.y<1.38){
+      let sag9=abs(c.rest.x)*.34+.016*sin(c.rest.y*31.+c.rest.x*16.);
+      let bunch9=sin((c.rest.y+sag9)*121.+sin(54.*c.rest.z));
+      let pinch9=1.-smoothstep(.05,.32,abs(c.rest.y-1.02));
+      n=normalize(n+vec3f(.04*sign(c.rest.x),.21,.0)*pinch9*bunch9);
+      tone*=1.-.17*pinch9*(1.-bunch9);
+    }
     tone*=1.-select(.13,.07,bare9)*damp9;
   }
   var color = tone * (0.51 + 0.49 * ao) + off * off * select(off, 1.0, isCloth && sheen < 1.5) * sheen * 0.35 * (1.0 - metal) * (0.7 + 0.3 * n.y) * (tone + 0.12) * select(1.0, ao, (c.what.z & 65536u) != 0u);
