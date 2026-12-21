@@ -1,9 +1,9 @@
-const grid='linear-gradient(#72d8ff0c 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,#72d8ff0c 1px,transparent 1px) 0 0/36px 36px,'
-export const backdrop=`background:${grid}repeating-radial-gradient(circle at 85% 71%,transparent 0 64px,#c0aaff14 65px 66px,transparent 67px 75px),linear-gradient(128deg,#037197 0%,#0f244d 32%,#0d1130 59%,#502470);font-family:Arial,sans-serif;color:white;`
-export const coastUI=`background:${grid}repeating-radial-gradient(circle at 7% 65%,transparent 0 55px,#89dfde23 56px 57px,transparent 58px 69px),radial-gradient(ellipse at 6% 66%,#126577,#032134ab 53%),linear-gradient(133deg,#062f40,#051120 64%,#0e5568);font-family:Arial,sans-serif;color:#fff4da;`
-export const glass='background:linear-gradient(120deg,#22516b,#102138 55%,#14334b);border:1px solid #709eb2;border-top:4px solid #ffc97a;border-radius:3px 16px;box-shadow:inset 0 0 0 4px #051929,0 6px 0 #040e20,0 14px 24px #00101e88;'
-export const pill='border-radius:2px 12px;padding:.68em 1.5em;font-weight:900;letter-spacing:.06em;box-shadow:inset 0 2px 0 #ffffff55,inset 0 -4px 0 #05082150,0 3px 0 #020f22,0 5px 16px #0006;white-space:nowrap;text-shadow:0 2px 2px #03102a;&:hover{filter:brightness(1.3);transform:translateY(-2px)}&:active{transform:scale(.96)}'
-export const hudPlate='background:linear-gradient(115deg,#134960 0%,#061b2e 52%,#0a2c42 85%,#174154);color:#fff5df;text-shadow:0 2px 2px #00111a;box-shadow:inset 0 0 0 2px #061524,inset 0 4px 0 #fff5d62b,0 0 0 2px #031827,0 4px 0 #00101da6,0 7px 16px #00142559;border:1px solid #deb978;border-radius:3px 14px;'
+export const backdrop='background:#101820;color:#fff4d7;font-family:Arial,sans-serif;'
+export const coastUI='background:#102634;color:#fff1cf;font-family:Arial,sans-serif;'
+export const glass='border-top:3px solid #e6b465;background:#091d2a;color:#fff0ce;'
+export const pill='padding:.68em 1.45em;font-weight:900;letter-spacing:.06em;white-space:nowrap;border-bottom:3px solid #0007;&:hover{filter:brightness(1.2)}&:active{transform:scale(.96)}'
+export const hudPlate='background:#0b2534f7;border-top:2px solid #f7db9b;border-bottom:3px solid #050f19;color:#fff2d2;box-shadow:3px 3px #04111888;'
+export function film(){return spawn({style:'position:absolute;inset:0;pointer-events:none;',children:['top','bottom'].map(side=>spawn({style:`position:absolute;left:0;right:0;${side}:0;height:1.7vmin;background:repeating-linear-gradient(90deg,#10171c 0 1.1vmin,#ead7ab 1.1vmin 2.6vmin,#10171c 2.6vmin 3.7vmin);border-top:.35vmin solid #10171c;border-bottom:.35vmin solid #10171c;`}))})}
 // Etched brass compass or collider rings. Decorative layer only.
 export function dial(sea,place){const ink=sea?'#f9cc81':'#82efff',parts=[];const add=(style,text='')=>parts.push(spawn({style:'position:absolute;pointer-events:none;'+style,text}))
 for(let i of [0,2,6,13,15,29,40])add(`inset:${i}%;border:${i===6?'3px dashed':'1px solid'} ${ink};border-radius:50%;`)
