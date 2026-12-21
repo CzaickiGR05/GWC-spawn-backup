@@ -6,10 +6,33 @@ let active,kit=[],wail,lamps=true,flash=false,siren=false,started=0
 const white=[1,.06,83],red=[.65,.257,26],green=[.84,.22,149]
 const switches=['LIGHTS','BEACON','SIREN'].map(text=>spawn({text,style:'display:none',press:{}}))
 function mount(t,x,y,z,size,color,range,angle=0,pitch=0,yaw=0){let b=spawn({runningLight:{power:1},passable:true,at:[t,x,y,z],rotation:[pitch,yaw,0],size,color,'light/lamp':{intensity:0,range,angle,castShadow:false}});kit.push(b);return b}
-function install(t){if(t.motorArt){for(let s of [-1,1])mount(t,1.2*s,5.24,-1.4,[.18,.14,.18],s<0?red:green,3);for(let [y,z] of [[9.37,2.6],[1.78,5.47]])mount(t,0,y,z,[.18,.14,.18],white,3);mount(t,0,5.29,-1.598,[.265,.265,.04],white,49,.5,-.16);mount(t,-.9,.35,5.62,[.01,.01,.01],white,1)}else{for(let s of [-1,1]){mount(t,s*.81,1,-2.46,[.253,.253,.047],white,32,.61,-.095,-s*.055);mount(t,s*.91,.96,2.396,[.116,.2,.032],red,3);mount(t,s*.91,.802,2.407,[.101,.046,.019],white,5,1.5,-.28,Math.PI);mount(t,s*.68,2.2,.7,[.25,.191,.25],red,11,1.15,-.24)}mount(t,.61,.39,2.64,[.01,.01,.01],white,1)}let tail=kit.at(-1);tail.size=[.115,.115,.17];tail.runningLight.power=0;tail['fx/emit']={smoke:.15,push:[0,.36,2.1],out:.24}}
+let direction=0,phase=0,straight=0,litSide=0
+function indicators(p,t,dt){
+ const rack=t.turnInput||0,input=p.walk.move.right
+ const side=Math.abs(input)>.36&&input*rack>.26?Math.sign(input):0
+ if(side&&side!==direction){direction=side;phase=straight=0}
+ if(direction){
+  straight=Math.abs(rack)<.19?straight+dt:0
+  if(straight>.19)direction=0
+ }
+ const next=direction&&phase<.345?direction:0
+ if(next!==litSide)sound('cdn/sfx-vintage-dashboard-toggle-switch-click.mp3',undefined,{gain:next?.14:.095,rate:next?1.32:1.06})
+ t.blink=litSide=next;phase=(phase+dt)%.69
+ for(let i=0;i<2;i++){
+  const on=next===i*2-1
+  set(kit[8+i*2],on?11:.43,on?4:0)
+  set(kit[9+i*2],on?9:.45,on?2:0)
+  if(direction===i*2-1)set(kit[1+i*4],on?18:.36,on?5:0)
+ }
+}
+function install(t){direction=phase=straight=litSide=0;if(t.motorArt){for(let s of [-1,1])mount(t,1.2*s,5.24,-1.4,[.18,.14,.18],s<0?red:green,3);for(let [y,z] of [[9.37,2.6],[1.78,5.47]])mount(t,0,y,z,[.18,.14,.18],white,3);mount(t,0,5.29,-1.598,[.265,.265,.04],white,49,.5,-.16);mount(t,-.9,.35,5.62,[.01,.01,.01],white,1)}else{for(let s of [-1,1]){mount(t,s*.81,1,-2.46,[.253,.253,.047],white,32,.61,-.095,-s*.055);mount(t,s*.91,.96,2.396,[.116,.2,.032],red,3);mount(t,s*.91,.802,2.407,[.101,.046,.019],white,5,1.5,-.28,Math.PI);mount(t,s*.68,2.2,.7,[.25,.191,.25],red,11,1.15,-.24)}for(let side of [-1,1]){
+ const amber=[.78,.17,63]
+ mount(t,side*.8,.762,-2.439,[.194,.073,.031],amber,3)
+ mount(t,side*1.026,1.146,-2.163,[.02,.059,.15],amber,2)
+ }mount(t,.61,.39,2.64,[.01,.01,.01],white,1)}let tail=kit.at(-1);tail.size=[.115,.115,.17];tail.runningLight.power=0;tail['fx/emit']={smoke:.15,push:[0,.36,2.1],out:.24}}
 function set(b,p,i){b.runningLight.power=p;b.light.lamp.intensity=i}
 export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.seat?.at&&!v.seat.ruined?v.seat:null
- if(active!==t){for(let b of kit)destroy(b);kit=[];active=t;flash=siren=false;lamps=true;started=time.now;if(t)install(t)}
+ if(active!==t||t&&!t.motorArt&&kit.length!==13){for(let b of kit)destroy(b);kit=[];active=t;flash=siren=false;lamps=true;started=time.now;if(t)install(t)}
  let car=t&&!t.motorArt
  for(let i=0;i<3;i++)switches[i].style=pointer.touch&&t&&(car||!i)?`position:absolute;right:calc(env(safe-area-inset-right) + ${14+i*70}px);top:20%;width:66px;text-align:center;padding:12px 0;background:${[lamps,flash,siren][i]?'#ac391d':'#0e2736dd'};color:#ffebbf;border:1px solid #e8be7a;font:bold 11px Arial`:'display:none'
  let l=v.lamps.pressed||switches[0].press.pressed,j=v.siren.pressed||switches[2].press.pressed,k=v.beacons.pressed||switches[1].press.pressed
@@ -22,5 +45,6 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
  let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
  if(car)for(let i of [0,4]){set(kit[i],lamps?7:.5,lamps?125:0);set(kit[i+1],brake?12:lamps?1.65:.45,brake?3:lamps?.2:0);set(kit[i+2],reverse?6:.5,reverse?12:0);let dome=kit[i+3],angle=(time.now*9+i*.39)%(2*Math.PI);dome.rotation.y=angle;let d=mainCamera.at,a=t.at,view=Math.atan2(a.x-d.x,a.z-d.z)-t.rotation.y;let beam=Math.max(0,Math.cos(angle-view))**8;set(dome,flash?2+beam*32:.42,flash?62:0)}
  else {for(let i=0;i<4;i++)set(kit[i],5,1.25);set(kit[4],lamps?9:.6,lamps?430:0)}
+ if(car)indicators(p,t,dt)
  let exhaust=kit.at(-1),f=exhaust.fx.emit,hot=Math.exp(-4*(time.now-started)),load=brake?0:Math.abs(gas);f.smoke=(car?.19:.43)*(1+.24*Math.sin(time.now*27)+load*1.9+hot*6);f.mist=car?.08:.55+load*.5;f.push.z=1.6+load*2+hot;f.out=.3+load*.37
 }

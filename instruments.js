@@ -21,16 +21,21 @@ function build(id){
  let status=label(100,boat?158:155,13,'',`left:64px;width:72px;background:${boat?'#193745':'#050909'};border:1px solid ${metal};border-radius:${boat?10:2}px;color:${boat?'#ffedc4':'#ffba60'};letter-spacing:1px;`)
  let needle=add(''),base=abs+`left:98px;top:24px;width:4px;height:94px;transform-origin:50% 76px;border-radius:60% 60% 2px 2px;background:${boat?'#b42c20':'#ff5931'};box-shadow:1px 2px 2px #0009;`
  disk(10,`linear-gradient(120deg,#fff7d9,${metal},#594f41)`);disk(6,'#152127');disk(85,'linear-gradient(158deg,#ffffff25,transparent 43%)')
+ const arrows=boat?[]:[label(52,126,17,'◀'),label(148,126,17,'▶')]
  const root=spawn({style:hidden,children:parts})
- return {root,id,needle,status,base,max,start,arc}
+ return {arrows,root,id,needle,status,base,max,start,arc}
 }
 export function parkDial(){if(cluster)cluster.root.style=hidden}
 export function instrument(id,speed,t,water,dt){
- if(cluster?.id!==id){if(cluster)destroy(cluster.root);cluster=build(id)}
+ if(cluster?.id!==id||!cluster.arrows){if(cluster)destroy(cluster.root);cluster=build(id)}
  let c=cluster,boat=id==='pilot',value=Math.abs(speed)*(boat?1.943844:2.236936)
  let [x,y,w,h]=canvas.safeArea,s=Math.max(.58,Math.min(1.32,h/820,w/540))
  c.root.style=abs+`left:${x+w-216*s}px;top:${y+h-216*s}px;width:200px;height:200px;transform-origin:0 0;transform:scale(${s});pointer-events:none;`
  c.needle.style=c.base+`transform:rotate(${c.start+c.arc*Math.min(1,value/c.max)}deg);`
+ for(let i=0;i<c.arrows.length;i++){
+ let light=t.blink===i*2-1
+ c.arrows[i].style=abs+`top:116px;left:${42+96*i}px;width:20px;height:20px;${center}font:bold 17px Arial;color:${light?'#78ff91;text-shadow:0 0 6px #2dff70':'#29453a'};`
+ }
  c.status.text=speed<-.18?(boat?'ASTERN':'R'):boat?(value<.2?'STOP':'AHEAD'):'D'+((t.gear||0)+1)
  return t.fuse?'FIRE · EXIT':t.flood>.04?'FLOODING':t.flatCount?(t.flatCount===1?'FLAT TIRE':t.flatCount+' FLAT TIRES'):t.harm>35?'DAMAGED':water>.05?'WADING':''
 }
