@@ -17,7 +17,7 @@ export function combat(p,dt,input){let v=p.voyage,q=v.hero,a=p.at
 if(v.mode<3||v.hp<=0){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
 if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
 clock+=dt;delay-=dt;lock-=dt;v.cool=Math.max(0,v.cool-dt)
-for(let t of all)if(t.lifeFX!==undefined){t.tickFX?.(t,dt);if((t.lifeFX-=dt)<=0)remove(t)}
+for(let t of all)if(t.lifeFX!==undefined){if(t.lifeFX<=dt){remove(t);continue}t.tickFX?.(t,dt);if((t.lifeFX-=dt)<=0)remove(t)}
 if(!targets.length)for(let i=0;i<6;i++)targets.push({x:i%2?1.85:-1.85,z:-4-i*4.3,resp:0})
 for(let r of targets)if(!r.t&&(r.resp-=dt)<=0){r.t=make(2,r.x,.56,r.z);r.hp=60}
 if(input.bell&&!fish){fish=make(1,0,-.8,-43);v.boss=100;fish.ageFX=0;audio('cdn/sfx-loud-brass-ship-bell.mp3',[1,1.9,2.2,-33],1.5)}
@@ -31,7 +31,7 @@ if(!q){
  else if(ammo<6&&(input.reload||(!ammo&&delay<=0))&&ult<=0){load=1.55;audio('cdn/sfx-metallic-cylinder-click-open-brass-cases-rattling-and-clack-shut.mp3',p)}
  p.roundsLeft=ammo;p.loadingGun=load>0
 }
-let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?(q?13:8):ult>0&&!q?7:q?6:load>0?12:5
+let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?(q?13:8):ult>0&&!q?5:q?6:load>0?12:5
 let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,sightLock:{grip:rigOf(p).grip},worn:{by:actor(p),on:'rightHand',grip:melee?[0,0,-.004]:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
 if(!q&&(n===5||n===12))gun.worn.rotation=[load?-.42:.39*Math.max(0,delay/.23),0,load?-.88:0]
 if(n===5){
@@ -67,11 +67,11 @@ if(input.ultimate&&v.charge>=100&&!ult){
  v.charge=0;ult=2.05;act(shooter,q?'cheer':'throw');p.dramatic=0
  if(!target&&fish){target=fish;dest=fish.at}
  if(!target){let reach=14;dest={x:a.x+x*reach,y:a.z+z*reach< -36?-.87:.68,z:a.z+z*reach}}
- salvo={target,box,dest};audio(q?'cdn/sfx-heavy-ship-horn-over-rattling-anchor-chain.mp3':'cdn/sfx-fast-metallic-whirling-whoosh-cinematic-riser.mp3',p,1.35)
+ if(box)dest={x:dest.x,y:dest.y,z:dest.z};salvo={target,box,dest};audio(q?'cdn/sfx-heavy-ship-horn-over-rattling-anchor-chain.mp3':'cdn/sfx-fast-metallic-whirling-whoosh-cinematic-riser.mp3',p,1.35)
  let sx=a.x,sy=a.y+.6,sz=a.z
  for(let i=0;i<(q?6:1);i++){
   let ang=i*1.0472,b=make(q?3:4,sx,sy,sz);b.size=q?[1,1,1]:[.67,.67,1];
-  fx(b,2.05,(u,d)=>{
+  fx(b,2.05,(u,d)=>{if(!Number.isFinite(dest.x)){u.lifeFX=0;return}
    let t=2.05-u.lifeFX,m=Math.min(1,t/1.72),s=m*(2-m),r=4*Math.sin(Math.PI*m),w=ang+t*2.9
    u.at.x=sx+(dest.x-sx)*s+Math.cos(w)*r*(q?1:.19);u.at.z=sz+(dest.z-sz)*s+Math.sin(w)*r*(q?1:.19);u.at.y=sy+(dest.y-sy)*s+Math.sin(m*Math.PI)*(q?2.8+Math.sin(w):2.15)+.48
    u.rotation=[m*10+ang,w,t*2];if(q&&t>.35&&t<1.72)line(u.at,dest,11,.024,.045)
@@ -84,7 +84,7 @@ if(ult>0&&salvo){
  if(ult>0)return
  power=true;p.impactTime=time.now;p.dramatic=null;salvo=null
  let spot=[1,dest.x,dest.y+.45,dest.z];audio('cdn/sfx-massive-explosion-boom.mp3',spot,2)
- let flash=make(15,...spot.slice(1));flash['light/lamp']={range:15,intensity:1150};flash.color=q?[.85,.11,208]:[.87,.17,56];flash['fx/emit']={fire:q?0:9,mist:q?7:1,smoke:q?0:2,glow:6,out:8,push:[0,6,0],lasts:.24};fx(flash,.36,(u,d)=>u.light.lamp.intensity*=Math.exp(-14*d))
+ let flash=make(15,...spot.slice(1));flash['light/lamp']={range:15,intensity:130};flash.color=q?[.85,.11,208]:[.87,.17,56];flash['fx/emit']={fire:q?0:9,mist:q?7:1,smoke:q?0:2,glow:.5,out:8,push:[0,6,0],lasts:.24};fx(flash,.36,(u,d)=>u.light.lamp.intensity*=Math.exp(-14*d))
  for(let i=0;i<18;i++){
  let w=i*2.4,r=.6+i*.123,b=make(q?17:16,...spot.slice(1)),h=.46+i%5*.15
  fx(b,.46+h*.46,(u,d)=>{let s=1-u.lifeFX/(.46+h*.46),f=Math.sin(s*3.14)*h*2.6;u.at.x=spot[1]+Math.cos(w)*r*s;u.at.z=spot[3]+Math.sin(w)*r*s;u.at.y=spot[2]+s*h*(q?5:3);u.size=[f,q?f*2:f,f]})
