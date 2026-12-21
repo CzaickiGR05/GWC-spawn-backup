@@ -28,7 +28,7 @@ export function step(t,dt){let f=t.flight;if(!f){destroy(t);return}
  let b=t.at,c=p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
  let turn=mainCamera?Math.atan2(mainCamera.at.x-b.x,mainCamera.at.z-b.z):0
  t.rotation.y=turn+(1-s)*6.28+.55*Math.sin(age*3+f.a);t.rotation.z=.09*Math.cos(f.a+age*4)
- if(d<(v.seat?6:2.65)&&v.hp>0&&(age>f.duration+.29||v.seat))f.pull=true
+ if(d<(v.seat||v.hero===2?6:2.65)&&v.hp>0&&(age>f.duration+.29||v.seat))f.pull=true
  if(f.pull&&d<18){let k=Math.min(1,dt*(8+9/d));b.x+=(c.x-b.x)*k;b.y+=(c.y-b.y)*k;b.z+=(c.z-b.z)*k;if(d<.52)collect(t,p);return}
  b.x=f.start[1]*(1-s)+s*f.x;b.z=f.start[3]*(1-s)+s*f.z;b.y=f.start[2]*(1-s)+s*f.y+4*f.height*s*(1-s)+.42*Math.abs(Math.sin(h*10))*Math.exp(-4*h)+.067*Math.sin(h*4+f.a)*Math.min(1,h*3)
 }

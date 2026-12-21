@@ -15,7 +15,9 @@ if(fish?.at&&v.boss&&Math.hypot(fish.at.x-X,fish.at.y-Y,fish.at.z-Z)<R+3){hit=tr
 if(hit&&!power)v.charge=Math.min(100,v.charge+12)
 if(hit||superShot)spawn({at:pos,ends:t+.4,passable:true,'fx/emit':{fire:superShot?4:1,smoke:.6,out:R*.34,lasts:.46}})
 }
+if(f.fire&&f.begin&&t-f.begin>.16&&!power&&f.heat<1){if(!p.roar)p.roar=sound('cdn/sfx-blasting-dragon-fire-breath-loop.mp3',p,{gain:.46});if(!(f.sweep>t)){for(let i=1;i<=4;i++)blast(a.x+x*i*2,a.y+D[1]*2*i,a.z+z*i*2,.81+i*.42,9);f.sweep=t+.14}}else if(p.roar){p.roar.stop(.1);p.roar=null}
 if(input.fight&&!power&&t>=(f.melee||0)){f.combo=t-(f.end||-9)<.58?(f.combo+1)%3:0;f.end=t+.5;f.melee=t+.37;blast(a.x+x,a.y,a.z+z,f.combo===1?3:1.9,35+18*f.combo);sound('cdn/sfx-heavy-swing-whoosh-thud.mp3',p)}
+if(f.end>t&&f.combo===0){p.motion.move.x+=x*dt*19;p.motion.move.z+=z*dt*19}
 if(p.rush&&t>=(f.bump||0)){blast(a.x+x,a.y,a.z+z,1.4,200);f.bump=t+.12;spark([1,a.x,a.y-.7,a.z],10,.38,.16)}
 f.fire=input.fire||power&&input.fight;if(!f.fire){f.heat=Math.max(0,f.heat-dt*.57);f.begin=null}else if(power||f.heat<1){f.begin??=t;let cone=!power&&t-f.begin>.16;if(!power)f.heat=Math.min(1,f.heat+dt/2.5);if(t>=f.next){f.next=t+(power?.29:cone?.075:.18);let end=raycast([1,c.at.x,c.at.y,c.at.z],D,32,p)?.distance||32,dx=c.at.x+D[0]*end-a.x,dy=c.at.y+D[1]*end-a.y,dz=c.at.z+D[2]*end-a.z,L=Math.hypot(dx,dy,dz)||1
 if(!cone){sound('cdn/sfx-fiery-dragon-fireball-whoosh.mp3',p);p.shotAt=t}
