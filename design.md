@@ -164,3 +164,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 
 2026-12-21 • Camera and region follow the vehicle’s world while the player rides in local coordinates. First Light launches on South Beach as Brody, not from the board. Pause freezes the case, allows resume, restart or quit to beach.
 First Light extension • my timing: 3 live 100-second sweeps, ten contacts each, six required each, missed sweep repeats. Intercept beachgoers, tune harbor reports, track a great white. File at radio before 650s. Pauses and intro excluded.
+2026-12-21 • Per creator: all earlier levels of that media title must be cleared before a level opens. 02 The Boy and the Blood, Amity Beach, Brody only. My timing: 90s alarm relay, 120s evacuation, 90s surf search then recovery. Missed quotas or search deadline cost the rescue; retry or return. Attack shown via raft, victim kept covered.

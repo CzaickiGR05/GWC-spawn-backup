@@ -79,12 +79,13 @@ function alternate(p,i,first){return choose(p,first,variants[i])}
 import {emote} from './wings'
 function reaction(p,k){if(p.voyage.hero===2){emote(p,k);return}p.idleBlock=time.now+4;act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(p,16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(p,k))}
 import {startCase,investigate} from './firstLight'
+import {startCove,cove} from "./cove"
 let beachStar
-export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;let show=p.player===me&&m===3&&!p.inquiry&&a.space===1&&Math.hypot(a.x-211,a.z-266)<60
-if(show&&!beachStar)beachStar=spawn({at:[1,211,3,266],style:'background:#071f2ed9;color:#ffd278;font:bold 28px Arial;padding:9px;border-bottom:4px solid #cf4127;',text:'★   FIRST LIGHT'})
-if(!show&&beachStar){destroy(beachStar);beachStar=null}
-if(p.inquiry){let k=overlay(p,n);investigate(p,dt,k);if(!p.inquiry||v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x<950&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
- if(show&&Math.hypot(a.x-211,a.z-266)<=4)near={mission:true,name:v.hero?'First Light • Requires Brody':'Start First Light'};if(m===3&&v.hp<=0){
+export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;let second=a.x>270,bx=second?326:211,mission=LevelManager.missions[second?1:0];let show=p.player===me&&m===3&&!p.inquiry&&a.space===1&&Math.hypot(a.x-bx,a.z-266)<60
+if(show&&!beachStar)beachStar=spawn({at:[1,bx,3,266],style:'background:#071f2ed9;color:#ffd278;font:bold 28px Arial;padding:9px;border-bottom:4px solid #cf4127;',text:second?'★   THE BOY AND THE BLOOD':'★   FIRST LIGHT'})
+if(beachStar&&(!show||beachStar.at.x!==bx)){destroy(beachStar);beachStar=null}
+if(p.inquiry){let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(!p.inquiry||v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x<950&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
+ if(show&&Math.hypot(a.x-bx,a.z-266)<=4)near={mission:true,name:v.hero?'Requires Brody':!LevelManager.ready(p,mission)?'Complete First Light first':'Start '+mission.name};if(m===3&&v.hp<=0){
   if(!p.deathClock){p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
   p.deathClock+=dt;tumble(p,dt)
   if(p.deathClock>=(p.finalShot?.seconds??duration())&&(!p.fallState?.flying||p.deathClock>2.65))respawn(p)
@@ -92,12 +93,12 @@ if(p.inquiry){let k=overlay(p,n);investigate(p,dt,k);if(!p.inquiry||v.mode===3&&
  }
  if(m===3&&p.fallState&&!v.seat&&tumble(p,dt)){holster(p);draw(p,null);p.shoulder=false;return}
  if(m!==3)garage(p,dt,n);if(m===3&&garage(p,dt,n)){draw(p,null,true);holster(p);return}let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false;select(p,{},photos)}if(go==='deploy'){fightStep(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell(v.destination===2?'Artisans   •   Explore the valley':'Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume'){v.destination=p.at.x>950?2:1;v.mode=3};return}
- if(m!==3){if(key===4){v.mode=6;return}if(key===5){p.findCase=true;v.mode=3;overlay(p,{});v.mode=5;return}if(key===0)v.mode=3;if(key>0&&LevelManager.canChange(p)){v.mode=[3,1,2,0][key];if(key===3){v.inGame=false;v.destination=0;fightStep(p,dt,{});garage(p,dt,n);draw(p,null);overlay(p,{})}else v.destination=v.destination||1}return}
+ if(m!==3){if(key===4){v.mode=6;return}if(key===5||key===6){if(key===6&&!(v.cleared&1))return;p.findCase=key===6?4:5;v.mode=3;overlay(p,{});v.mode=5;return}if(key===0)v.mode=3;if(key>0&&LevelManager.canChange(p)){v.mode=[3,1,2,0][key];if(key===3){v.inGame=false;v.destination=0;fightStep(p,dt,{});garage(p,dt,n);draw(p,null);overlay(p,{})}else v.destination=v.destination||1}return}
  if(n.pause||f.pause){v.mode=4;return}if(v.map.pressed||f.map){v.mode=5;return}
  if(Math.abs(a.x)<6&&a.z < -7 && !passed){passed=true;tell('Follow the planks to the bell',2.3)}
  v.hit=Math.max(0,v.hit-dt*2.6);if(a.y< -6||Math.abs(a.x-(a.x>950?1200:0))>630||Math.abs(a.z)>460){respawn(p);tell(v.destination===2?'Back at Artisan Plaza':'Back at Amity Pier');return}
  if(v.hero===1)v.hours+=dt/3600
- const button=f.use||v.use.pressed;if(button&&near?.mission){if(!v.seat&&!p.deck&&!v.boss&&LevelManager.eligible(p,LevelManager.missions[0])){hush();holster(p);v.mode=4;draw(p,null);startCase(p)}else tell('First Light requires Brody on foot outside combat');return}if(button&&near?.realm)readSite(p,near,tell);else if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[1,near.x,1.2,near.z]);if(near===ports[0]){v.mode=6;return}if(near!==bell)tell(near.name+'   •   '+near.note)}
+ const button=f.use||v.use.pressed;if(button&&near?.mission){if(!v.seat&&!p.deck&&!v.boss&&LevelManager.eligible(p,mission)){hush();holster(p);v.mode=4;draw(p,null);if(second)startCove(p);else startCase(p)}else tell(!LevelManager.ready(p,mission)?'Complete First Light first':'Requires Brody on foot outside combat');return}if(button&&near?.realm)readSite(p,near,tell);else if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[1,near.x,1.2,near.z]);if(near===ports[0]){v.mode=6;return}if(near!==bell)tell(near.name+'   •   '+near.note)}
  let k=[n.up||v.one.pressed,n.right||v.two.pressed,n.down||v.three.pressed,n.left||v.four.pressed].findIndex(Boolean);if(f.pose){k=p.emoteIndex||0;p.emoteIndex=(k+1)%4}if(k>=0)reaction(p,k)
  let wet=a.y< -1.06||p.motion.move.swims;v.panic=wet&&!v.hero;fear=Math.max(0,fear-dt)
  if(!wet && !p.motion.move.airborne && a.y>-.45){ashore+=dt;if(ashore>.8)swimWarned=false}else ashore=0
