@@ -23,13 +23,13 @@ for(let i=0;i<14;i++){let a=i*.449;if(i!==6&&i!==7)put(1,-52+18*cos(a),61+18*sin
 for(let [x,z] of [[-12,6],[8,6],[42,14],[58,40],[-59,6],[14,-38],[-20,-69],[62,58],[-34,51]]){put(17,x,z);put(16,x+2,z)}put(17,9,-55,13);for(let i=0;i<11;i++)put(19,-18-13*sin(i*7),19+i*2);for(let [x,z] of [[-15,-40],[26,-63],[-34,30]])for(let j=0;j<3;j++)put(j===1?21:20,x+j*3,z+j*2)
 }
 export function site(p,dt){let a=p.at,x=a.x-1200,z=a.z,t=time.now,v=p.voyage,alert=false,stop=null;if(!live)return null
-balloon.at.y=31+.54*sin(t);for(let [X,Z,name] of points)if(hypot(X-x,Z-z)<5.3&&!(arena&&name.startsWith('Challenge')))stop={x:X+1200,z:Z,name,realm:true}
+if(balloon?.at)balloon.at.y=31+.54*sin(t);for(let [X,Z,name] of points)if(hypot(X-x,Z-z)<5.3&&!(arena&&name.startsWith('Challenge')))stop={x:X+1200,z:Z,name,realm:true}
 for(let o of units){let k=o.jewel,b=o.at;if(!b||k<19)continue;let dx=a.x-b.x,dz=z-b.z,d=hypot(dx,dz)||.01
 if(k>=23){let dy=a.y-b.y,l=hypot(d,dy);o.rotation.y+=dt*5;o.rotation.z=.4*sin(t*11);if(l<1.25){sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);v.hp=min(100,v.hp+(k===24?25:3));v.charge=min(100,v.charge+6);destroy(o)}else if(l<12){let f=min(1,dt*13/l);b.x+=dx*f;b.z+=dz*f;b.y+=dy*f}continue}
 let [X,Z,Y]=o.home;if(k===19){o.rotation.x=.17*sin(t*3+X);b.y=Y+.04*sin(t*4+Z);continue}if(k===22&&!arena)continue
 let angry=d<15&&abs(b.y-a.y)<5,step=angry?3:1;if(angry)alert=true;else{dx=X+1200+3*sin(t*.5)-b.x;dz=Z-b.z;d=hypot(dx,dz)||.01}
 o.rotation.y=Math.atan2(dx,dz);o.rotation.x=.065*sin(t*9);if(o.wind){o.rotation.x=-.46;if(t>=o.wind){o.wind=0;if(angry&&d<3.6)hurt(p,k===22?19:8,'GNORC CLUB',-dx,-dz,3)}}else if(angry&&d<2.6){if(!(o.next>t)){o.wind=t+.7;o.next=t+2.8}}else if(d>.3){b.x+=dt*step*dx/d;b.z+=dt*step*dz/d;b.y=vale(b.x-1200,b.z)}}
-tracks[0].gain=alert?.04:.43;tracks[1].gain=alert?.4:0;return stop}
+if(!tracks[1])return stop;tracks[0].gain=alert?.04:.43;tracks[1].gain=alert?.4:0;return stop}
 export function readSite(p,s,tell){let n=s.name;sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);if(n.startsWith('Challenge')){arena=true;p.voyage.boss=100;return}if(n===gates[3])tell('COMING SOON   •   '+levels.map(l=>l.name).join('   /   '),9);else if(n==='Balloonist')tell("Balloonist's away—realm flights coming soon!");else if(n===points[0][2]){tell('The first Artisan shaped this valley from a single golden scale.');spawn({realm:true,at:[1,1196,6,0],color:[.9,.15,85],'fx/emit':{glow:3,dust:3,out:2},ends:time.now+2})}else tell(n+'   /   Coming Soon')}
 export function realmHit(p,X,Y,Z,r,n,strong,um,fire=false){if(!live)return false;let v=p.voyage,hit=false
 for(let o of units.slice()){let b=o.at,k=o.jewel;if(!b||o.dead||k>=23||k===22&&!arena||hypot(X-b.x,Y-b.y-(k===22?1.7:.8),Z-b.z)>r+(k===22?1.45:.76))continue
