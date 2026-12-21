@@ -9,6 +9,8 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let gape=white_bite(k);let phase=white_beat(k);let hurt=white_pain(k);
  let hinge=vec2f(-.125,1.72);let m=sharkRot(gape*v.uv.y*smoothstep(1.72,2.18,p.z));
  p=vec3f(p.x,m*(p.yz-hinge)+hinge);n=vec3f(n.x,m*n.yz);
+ let chin=smoothstep(.82,1.72,c.rest.z)*(1.-smoothstep(1.72,2.65,c.rest.z))*smoothstep(.12,.76,-c.rest.y);
+ p.y-=.32*chin*gape;
  if(v.uv.x==4.){p.z+=.032*gape;}
  if(v.uv.x==6.){p.x+=sign(p.x)*.009*sin(phase*1.4+p.z*7.);}
  let flex=sharkRot(sign(p.x)*(.08*sin(phase*.64)+white_turn(k)*.18)*smoothstep(.82,2.,abs(p.x)));
@@ -28,11 +30,11 @@ fn fragment(c:VertexOutput)->vec4f{
  var col=mix(vec3f(.8,.735,.643),mix(vec3f(.275,.273,.266),vec3f(.079,.092,.119),smoothstep(-.3,.76,y+.13*mottling)),smoothstep(-.062,.079,line));var r=.36;col*=1.+.064*band;
  if(f==1.){col=vec3f(.32,.34,.32);}
  if(f==2.){return vec4f(vec3f(.044,.003,.005)*(.38+.59*smoothstep(1.7,2.7,z)+.075*mottling),1.);}
- if(f==3.){col=vec3f(.31,.081,.076);r=.53;}
- if(f==4.||f==5.){col=vec3f(.94,.847,.636);r=.17;}
- if(f==6.){col=vec3f(.153,.146,.143);}
+ if(f==3.){col=vec3f(.195,.038,.036);r=.53;}
+ if(f==4.||f==5.){col=vec3f(.94,.847,.636);r=.39;}
+ if(f==6.){col=mix(vec3f(.44,.4,.36),vec3f(.125,.125,.134),smoothstep(-.24,.31,y));r=.57;}
  if(f==7.){col=vec3f(.046,.035,.031);}
- if(f==8.){col=mix(vec3f(.003,.005,.006),vec3f(.021,.022,.023),smoothstep(.79,1.,white_bite(c.thing)));r=.075;}
+ if(f==8.){return vec4f(vec3f(.003,.004,.008)+vec3f(.016,.023,.035)*smoothstep(.2,.262,y),1.); }
  if(f==9.){col=vec3f(.041,.068,.086);}
  if(f==10.){return vec4f(1.4,1.34,1.29,1.);}
  if(f==11.){col=vec3f(.114,.105,.098);}
@@ -63,11 +65,11 @@ export function mesh(m){build(m,g=>{
  const top=[[1.72,.72,.845],[2.02,.711,.827],[2.34,.66,.765],[2.64,.537,.688],[2.89,.407,.57],[3.04,.26,.446],[3.144,.111,.285],[3.166,0,0]]
  const low=[[1.72,.72,.675],[2.02,.706,.632],[2.34,.643,.518],[2.62,.538,.37],[2.81,.377,.263],[2.95,.181,.132],[2.98,0,0]]
  for(let side of [1,-1]){
- let jaw=side<0?.66:-.12,arr=side>0?top:low
+ let jaw=side<0?.55:-.12,arr=side>0?top:low
  loft(arr,([z,w,h],b,e)=>[w*b,-.125+side*h*e,z],0,jaw,44,7,pi)
  loft(arr,([z,w,h],b,e)=>[w*b,-.125+side*.079*e,z],2,jaw,40,7,pi)
- for(let i=0;i<34;i++){let a=i*pi/34,b=(i+1)*pi/34;let q=(a,k)=>[.72*c(a),-.125+(.76+.085*k)*s(a)*k,1.72,2,k<0?.66:-.12];g.quad(q(a,side),q(b,side),[.72*c(b),-.125,1.72,2,0],[.72*c(a),-.125,1.72,2,0])}
- if(side>0)oval(0,-.12,1.72,.71,.57,.23,2)
+ for(let i=0;i<34;i++){let a=i*pi/34,b=(i+1)*pi/34;let q=(a,k)=>[.72*c(a),-.125+(.76+.085*k)*s(a)*k,1.72,2,k<0?.55:-.12];g.quad(q(a,side),q(b,side),[.72*c(b),-.125,1.72,2,0],[.72*c(a),-.125,1.72,2,0])}
+ if(side>0)oval(0,-.19,1.74,.684,.57,.23,2)
  let ring=[];for(let j=0;j<=32;j++){let a=pi*j/32;ring.push([.64*c(a),1.76+(side>0?1.22:1.121)*s(a)])}
  loft(ring,([x,z],b,e)=>[x+.066*b*x/.64,-.128+.069*e,z+.071*b*(z-1.76)],3,jaw,14,2)
  for(let r=0;r<2;r++)for(let j=0;j<25;j++){
@@ -76,10 +78,10 @@ export function mesh(m){build(m,g=>{
  }
  }
  for(let d of [-1,1])for(let i=0;i<18;i++)for(let j=0;j<14;j++){
-  function cheek(x,y){let t=x/18,f=y/14;return [d*(.716-.099*t*t-.075*s(pi*f)*t),-.125,1.72+t*(.59-.134*s(pi*f)),3,-.12+.78*f]}
+  function cheek(x,y){let t=x/18,f=y/14;return [d*(.716-.099*t*t-.075*s(pi*f)*t),-.125,1.72+t*(.59-.134*s(pi*f)),3,-.12+.67*f]}
   g.quad(cheek(i,j),cheek(i+1,j),cheek(i+1,j+1),cheek(i,j+1))
  }
- oval(0,-.165,2.22,.402,.071,.442,3,.66)
+ oval(0,-.165,2.22,.402,.071,.442,3,.55)
  function fin(rows){loft(rows,([x,y,z,w,h],b,e)=>[x+h*b,y,z+w*e],9,0,30,5)}
  fin([[0,.57,.12,.63,.17],[0,.85,.035,.407,.111],[0,1.23,-.054,.216,.071],[0,1.55,-.174,.119,.046],[0,1.635,-.209,.071,.033],[0,1.66,-.225,.004,.004]])
  for(let d of [-1,1]){
@@ -90,7 +92,7 @@ export function mesh(m){build(m,g=>{
  wing([[.24,-.28,-1,.31,.084],[.49,-.32,-1.1,.198,.065],[.72,-.385,-1.315,.005,.005]])
  oval(d*.575,.206,2.365,.073,.112,.127,0,-.12,30);oval(d*.607,.202,2.375,.062,.084,.095,11,-.12,30)
  oval(d*.628,.202,2.383,.053,.073,.082,8,-.12,32)
- oval(d*.666,.222,2.438,.009,.011,.012,10,-.12);oval(d*.675,.225,2.404,.004,.006,.006,10,-.12)
+ oval(d*.674,.222,2.424,.009,.011,.012,10,-.12);oval(d*.681,.225,2.395,.004,.006,.006,10,-.12)
  oval(d*.389,-.035,2.89,.019,.047,.023,7,-.12)
  for(let i=0;i<5;i++){
  let path=Array.from({length:17},(_,j)=>{let t=j/16,y=-.429+1.017*t-.019*i,z=1.461-.114*i+.21*(t-.5)-.052*s(t*pi),x=(.745-.023*(z-1.2)**2)*sqrt(1-((y+.019)/.81)**2);return [x,y,z,s(pi*t)**.55]})
