@@ -12,6 +12,16 @@ const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b460
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
 // Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
 const proofs={
+ "spiderman_comics_bagley":"cdn/value.c39e7b929a1941719f9029f9614f9e2f319ddf45304fc45403082e153b43b9f7.webp",
+ "spiderman_comics_black_suit":"cdn/value.59affefb0371d4e8dd6d6f1df4bf3b5a25f585b288062d35db145b74d91338b3.webp",
+ "spiderman_comics_scarlet":"cdn/value.0d3400bf47f1f42a5571806582fefdf93acb626ccf9ba8fbb78ea7aae8fe5db3.webp",
+ "spiderman_comics_iron_spider":"cdn/value.94de2a3a674eeb14a6f44262d1a4d28765bdcda11afef1a5895434ee2a59bb11.webp",
+ "spiderman_comics_fantastic_four":"cdn/value.1d9554d34f442cbff91a814ce842d2836042ec96ceac7f9cf18c283918967f7e.webp",
+ "spiderman_comics_arcane":"cdn/value.6328d5c909825c11e80b1bc9c2aac37191bb35a9cd21b9abefbe9672302ed068.webp",
+ "spiderman_comics_bombastic_bagman":"cdn/value.820de27fe44cc603c26abbe3d3dbd19155777e655546cdb1530e32ed4e88d690.webp",
+ "spiderman_comics_cyborg":"cdn/value.5f9b765e7291624a1ed9e94d6a5f778f8056f35c639bf87224391db8829dc05b.webp",
+ "spiderman_comics_cosmic":"cdn/value.3eda5eeb9dcb767f6bc318f3c33132142d1443cf625d289091485a93df75f990.webp",
+ "spiderman_spider_kid":"cdn/value.1c9c41fc7f376f65dd069c981fcf1d73f5a2aa3b9a2c598617c803588704c382.webp",
  "spiderman_insomniac_undies":"cdn/value.1543caba1e2189a9db195aeb4f3743d881afcb014b3dc775c0b5f57042d54f5e.webp",
  "spiderman_insomniac_anti_ock":"cdn/value.cde498cdb088e4de21c55d67d45c393c070a85fa1954b63b8e118501cdca93f0.webp",
  "spiderman_insomniac_velocity":"cdn/value.88c766e8d35f6f1e1d337302509817b720aba3a70af2fe5f0a52c6ed0af1b1d8.webp",
