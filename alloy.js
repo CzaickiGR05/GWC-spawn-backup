@@ -3,7 +3,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u16',local=true,bounds=6
 export const shader=material().replace('struct VertexOutput {','struct VertexOutput { shellPos:vec3f,').replace('c.flat =','c.shellPos=v.at; c.flat =').replace('return Painted_(color,',`let dir=reflect(normalize(c.at-camera.at),c.normal);let sh=pow(abs(sin(dir.x*3.+dir.y*4.)),32.);color=color*(.89+.18*fract(sin(dot(floor(c.at.xy*1100.),vec2f(3.71,5.17)))*139.))+vec3f(.085,.093,.11)*sh;
 let part=u32(alloy(c.thing));let pt=c.shellPos;
-if(part>=1010u&&part/10u!=140u&&part/10u!=131u){
+if(part>=1010u&&part/10u!=140u&&part/10u!=141u&&part/10u!=131u){
  let ed=part/10u;let modern=ed>=106u;let bold=ed==105u||ed==127u||ed==132u;let view=normalize(camera.at-c.at);let face=abs(dot(normal,view));let shade=dot(normal,normalize(vec3f(-.56,.78,.43)));let ink=vec3f(.002,.002,.005);
  let band=abs(dot(normal,normalize(view+vec3f(-.67,.22,.4))));let stroke=select(.16,.23,bold);let block=shade<select(select(-.25,-.08,ed==103u||ed==104u),.12,bold);
  let uv=pt.xy*vec2f(290.,177.)+pt.z*147.;let tex=sin(uv.x+uv.y+2.*sin(pt.y*44.));let hatch=tex>.36||modern&&sin(uv.x-uv.y)>.68;
@@ -134,6 +134,7 @@ if(M>=120){
  function skull(c,x,y,z,r){g.save();g.translate(x,y,z);g.scale(r,r,r);hull(c,[[-1.2,.43,.31],[-.22,.84,.45],[.46,.94,.53],[.92,.55,.38]]);for(let s of [-1,1]){pad(ink,.1,.29,.21,.12,-.45,s*.4);line(c,[0,.1,-.56],[s*.8,.5,-.4],.109);pad(ink,-.89,.04,.25,.05,-.33,s*.17)}tip(ink,0,-.61,-.46,.19,.47);g.restore()}
  function ring(c,y,w,d=w,h=.009){pad(c,y,w,h,d)}
  function rivets(y,r){for(let a=0;a<6;a++)med(G,r*Math.sin(a-2.5),y,-r*Math.cos(a-2.5),.008)}
+ if(M===141){if(i===1){hull(iron,[[-.15,.072],[-.045,.149],[.09,.136],[.17,.071]]);pad([.86,.21,158],.019,.119,.019,.032,-.126);for(let j=-3;j<=3;j++)pad(sl,-.062,.008,.042,.027,-.116,j*.021)}if(i===6){pad(iron,0,.164,.138,.159);pad(sl,.091,.166,.057,.153);for(let j=0;j<3;j++)ring([.86,.2,157],.025-j*.039,.166,.162,.007)}return}
  if(M===140){
  let cloth=[.317,.058,161],deep=[.231,.04,164],steel=[.56,.018,246],silver=[.718,.015,234],hide=[.254,.037,52],lit=[.86,.217,151]
  function rim(c,y,w,d){pad(c,y,w,.009,d)}
