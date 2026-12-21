@@ -16,3 +16,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — GWC Wiki V68 upload sets glass navigation, teal background, coral controls and green captions. Use photo cards in place of circular slots.
 
 2026-12-21 — World selection uses full width for franchise logos instead of character split preview. Select a logo directly.
+
+2026-12-21 — Active device button labels instead of mixed keyboard/controller hints. Logo-only franchise bubbles, no world title.

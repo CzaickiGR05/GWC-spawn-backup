@@ -39,7 +39,7 @@ export function select(p,nav,photos=[]){
  else if(row.length&&(key==='left'||key==='right'))idx=row[(row.indexOf(idx)+(key==='left'?-1:1)+row.length)%row.length]
  }
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.95,small=w<600
- const sig=["grid",x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig)return null
+ const sig=["bubble",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig)return null
  hide();last=sig
  const hero=!world?cast[idx]:null,locked=hero&&!unlocked(p,idx),src=photoset[idx]||beach
  const tall=portrait,u=Math.min(w/(tall?390:1080),h/(tall?770:620)),f=n=>`font-size:${Math.max(10,n*u)}px;`,rowStyle='display:flex;align-items:center;',green='color:#2ed573;font-weight:700;letter-spacing:.1em;',soft=pill+'background:#ffffff18;border:1px solid #ffffff26;',hot=pill+'background:#ff4757;',gap=16*u
@@ -49,9 +49,7 @@ export function select(p,nav,photos=[]){
  let content
  if(world){
  const gutter=Math.max(8,12*u),cw=(w*.90-gutter*(cols-1))/cols,ch=cw*.59, nr=Math.max(1,Math.floor(h*.68/(ch+gutter))), cap=cols*nr, start=Math.floor(Math.max(0,all.indexOf(idx))/cap)*cap
- const tiles=all.slice(start,start+cap).map(i=>button(i,glass+`width:${cw}px;height:${ch}px;overflow:hidden;display:flex;flex-direction:column;${idx===i?'border:2px solid #ff4757;box-shadow:0 5px 20px #ff475732;':''}`,'',[
- box(center+'height:69%;background:#fff;','',[box('width:77%;height:78%;'+image(items[i].logo,'center','contain'))]),
- box(center+'height:31%;font-size:'+Math.max(10,cw*.056)+'px;font-weight:600;',items[i].name)]))
+ const tiles=all.slice(start,start+cap).map(i=>button(i,center+`width:${cw}px;height:${ch}px;border-radius:999px;overflow:hidden;background:#fff;border:2px solid ${idx===i?'#ff4757':'#ffffff33'};box-shadow:0 5px 20px #0004;`,'',[box('width:73%;height:75%;'+image(items[i].logo,'center','contain'))]))
  content=box('height:75%;','',[box(rowStyle+'justify-content:space-between;height:9%;'+f(15),'',[box(green,'FRANCHISES'),box('color:#ccdbe4;',all.length+' / '+items.length)]),box(`display:flex;flex-wrap:wrap;align-content:flex-start;gap:${gutter}px;height:91%;`,all.length?'':'No matches',tiles)])
  }else{
  const cardWidth=tall?'48%':world?'100%':'48%'
@@ -61,7 +59,7 @@ export function select(p,nav,photos=[]){
  const group=box(`width:${tall?'100%':'42%'};height:${tall?'38%':'100%'};display:flex;flex-direction:column;`,'',[
  box(rowStyle+`justify-content:space-between;height:${tall?18:14}%;`+f(15),'',[box(green,world?'FRANCHISES':'ALL CHARACTERS'),box('color:#b4c4cd;',`${all.length} / ${items.length}`)]),
  box(`height:${tall?82:world?68:59}%;display:flex;gap:4%;`,all.length?'':'No matches',cards),
- ...(!tall?[box(rowStyle+'gap:.85em;color:#c1cbd7;margin-top:1.2em;'+f(15),'',[box('width:2.7em;height:1.2em;'+image(logo,'center','contain')+'filter:invert(1) hue-rotate(180deg);'),box('',world?'Free Roam':worlds[v.destination-1]?.name||'Free Roam')])]:[])
+ ...(!tall?[box(rowStyle+'gap:.85em;color:#c1cbd7;margin-top:1.2em;'+f(15),'',[box('width:2.7em;height:1.2em;'+image(logo,'center','contain')+'filter:invert(1) hue-rotate(180deg);'),box('','Free Roam')])]:[])
  ])
  const action=message||(locked?'Unlock':world?'Select Character  ›':'Deploy  ›')
  const preview=box(glass+`position:relative;overflow:hidden;width:${tall?'100%':'54%'};height:${tall?'58%':'100%'};`,'',[
@@ -74,7 +72,7 @@ export function select(p,nav,photos=[]){
  box(rowStyle+'gap:.75em;margin-top:1.2em;'+f(tall?15:17),'',[button('ok',hot,action),...(world?[box('color:#ced9e1;'+f(14),cast.length+' characters')]:[button('info',soft,'Details')])])])])
  content=box(rowStyle+`height:75%;justify-content:space-between;${tall?'flex-direction:column;':''}`,'',[group,preview])
  }
- const foot=box(rowStyle+`height:11%;gap:${tall?1:2}em;justify-content:${tall?'space-between':'flex-end'};`+f(tall?14:16),'',[["ok","✕",world?'Select':'Deploy','#82c3ff'],['back','○','Back','#ff6572'],['search','△','Search','#2ed573'],...(v.inGame?[['pause','☰','Resume','white']]:[])].map(([k,g,t,c])=>button(k,rowStyle+'height:100%;gap:.4em;','',[box('font-size:1.35em;color:'+c,g),box('',t)])))
+ const foot=box(rowStyle+`height:11%;gap:${tall?1:2}em;justify-content:${tall?'space-between':'flex-end'};`+f(tall?14:16),'',[["ok","✕",world?'Select':'Deploy','#82c3ff'],['back','○','Back','#ff6572'],['search','△','Search','#2ed573'],...(v.inGame?[['pause','☰','Resume','white']]:[])].map(([k,g,t,c])=>button(k,rowStyle+'height:100%;gap:.4em;','',[...(pointer.touch||!v[k].label?[]:[box('font-size:.85em;font-weight:bold;padding:.24em .5em;background:#0003;border:1px solid #ffffff40;border-radius:.45em;color:'+c,v[k].label)]),box('',t)])))
  const panel=box(`position:absolute;left:${x+w*.05}px;top:${y}px;width:${w*.90}px;height:${h}px;`,'',[navBar,box('height:1.5%;'),content,box('height:1.5%;'),foot])
  const modal=details&&hero?[button('info',fill+stack+'background:#091923fa;padding:6%;','',[box(glass+`padding:4%;width:${tall?100:76}%;line-height:1.4;`+f(16),'',[box(green,'JAWS   /   '+hero.skins.length+' SKINS'),box(f(27)+'font-weight:700;margin:.35em 0;',hero.name),box('color:#dbe4ea;',hero.bio),box('margin:1em 0;color:#2ed573;',hero.primary+'   •   '+hero.gimmick),box('',hero.lbo.join('  /  ')+'   ·   '+hero.ultimate),box(hot+'margin-top:1.3em;width:max-content;','Close  ×')])])]:[]
  root=spawn({style:fill+backdrop+'z-index:100;',press:{},children:[box('height:11%;background:#ffffff12;border-bottom:1px solid #ffffff26;box-shadow:0 4px 16px #0003;'),panel,...modal]})
