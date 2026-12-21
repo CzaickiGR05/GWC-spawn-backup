@@ -1,6 +1,5 @@
 import {build} from 'lib/mesh'
 import {threads} from './aerial'
-import {resolve} from './spiderStage'
 export {attributes} from 'lib/mesh'
 export const local=true,schema={rows:'vec4f[96]'},bounds=5,pointerEvents='none'
 export const shader=`
@@ -54,8 +53,8 @@ export function mesh(m){build(m,g=>{
 function dot(a,x,y,z){return a[0]*x+a[1]*y+a[2]*z+a[3]}
 function bone(P,x,y,z,u=0,v=0,w=0,X=0,Y=0,Z=0){let A=cos(u),B=sin(u),C=cos(v),D=sin(v),E=cos(w),F=sin(w),M=[[C*E+D*B*F,-C*F+D*B*E,D*A,0],[A*F,A*E,-B,0],[-D*E+C*B*F,D*F+C*B*E,C*A,0]];return P.map(p=>{let r=M[0].map((_,i)=>p[0]*M[0][i]+p[1]*M[1][i]+p[2]*M[2][i]);r[3]=dot(p,x+X,y+Y,z+Z)-dot(r,x,y,z);return r})}
 const I=[[1,0,0,0],[0,1,0,0],[0,0,1,0]]
-function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0,t=v.spPhase||0,h=sin(t*PI),r=T*t,run=min(1,Math.hypot(g.x||0,g.z||0)/4),m=b.cycle=(b.cycle||0)+dt*(6+run*7),q=sin(m),air=g.airborne,sw=g.swims,seat=v.seat,B=[],lift=0,tilt=0,spin=0,roll=0,bend=-.04-.22*run,twist=-.11+.2*q*run,look=.07,duck=k===25?1:k===9?h:0
- if(k===1||k===2){tilt=v.spLean||.35;bend=.13;twist=k===1?.33:-.33}
+function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0,t=v.spPhase||0,h=sin(t*PI),r=T*t,speed=Math.hypot(g.x||0,g.z||0),stride=min(1,speed/5),run=b.stride=(b.stride??stride)+(stride-(b.stride??stride))*(1-Math.exp(-dt*17)),m=b.cycle=((b.cycle||0)+dt*(5+run*6+min(4,max(0,speed-6)*.54)))%T,q=sin(m),air=g.airborne,sw=g.swims,seat=v.seat,B=[],lift=0,tilt=0,spin=0,roll=0,bend=-.04-.22*run,twist=-.11+.2*q*run,look=.07,duck=k===25?1:k===9?h:0
+ if(k===1||k===2){tilt=v.spLean??.35;bend=.13;twist=k===1?.33:-.33}
  if(k===3||k===10||k===19){tilt=-r;bend=-.57*h;lift=k===10?-.42*h:k===19?.49*h:0;roll=k===19?.65*h:0}
  if(k===4){tilt=-2.99;bend=-.08}
  if(k===5)tilt=-.55
@@ -67,10 +66,13 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===22){tilt=T*min(1,t*2);lift=.64*sin(PI*min(1,t*2))}
  if(!k){lift=.007*sin(3*time.now)-run*.06*q*q;if(sw){tilt=-run*1.24;look=.72*run;lift=.26*run}if(air&&!sw)tilt=-.21}
  if(seat){tilt=0;lift=0;bend=.08}
- // ease the takeover without scaling any limb
- if(b.lastPose!==k){b.lastPose=k;b.fade=b.prev?1:0;b.old=b.prev}
- let fade=b.fade=max(0,(b.fade||0)-dt*11),current=b.prev=[]
- function ease(list){return list.map(value=>{let last=b.old?.[current.length]??value;let n=value+fade*Math.atan2(sin(last-value),cos(last-value));current.push(n);return n})}
+ // Follow live joint targets at display cadence. Filter angles before building the
+ // bone chain so a change in footing never stretches a limb or splits a wrist.
+ const old=b.prev,current=b.prev=[],tight=k>=11&&k<=20,rate=tight?42:k===3||k===10||k===22?36:k===5||k===8?31:k?22:19
+ b.lastPose=k
+ function ease(list){return list.map(value=>{let i=current.length,last=old?.[i]??value,d=value-last,linear=i===6
+ let delta=linear?d:Math.atan2(sin(d),cos(d)),limit=linear?6:i===0||i===1?24:32
+ let move=delta*(1-Math.exp(-rate*dt)),n=last+min(limit*dt,max(-limit*dt,move));current.push(n);return n})}
  ;[tilt,spin,roll,bend,twist,look,lift]=ease([tilt,spin,roll,bend,twist,look,lift])
  let P=B[0]=bone(I,0,.94,0,tilt,spin,roll,0,lift),C=B[1]=bone(P,0,1.074,0,bend,twist,0);B[2]=bone(C,0,1.55,-.019,look+(k===24?.12*sin(27*t):0),k===23?.7*sin(18*t):-twist*.74,k===21?.19:0)
  for(let s of [1,-1]){let a=s===1?9:12,l=s===1?3:6,x=s*.204,U=-.23+s*q*run*.92,F=.37+.85*run,W=.19+.06*run,Y=0,L=.09-s*q*run*.91,K=-.15-run*max(0,s*cos(m))*1.22,H=.084,R=0,J=0,fist=.27,shot=false
@@ -98,4 +100,25 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
 }
 export function spawnSpider(at,turn){let b=spawn({spiderBody:{},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
-export function step(dt){for(let p of having('voyage','player','at')){let v=p.voyage,b=p.spSkin;if(v.hero!==3||!v.inGame||!p.at.space||p.deck){if(b){destroy(b);p.spSkin=null}continue}if(p.player===me)resolve(p);let at=v.seat?[v.seat,v.seat.motorArt===1?-.13:-.45,v.seat.motorArt===1?1.4:.02,v.seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z],turn=v.seat?0:v.spPose===6||v.spPose===7?v.spYaw:p.rotation.y;if(!b?.spiderBody){b=p.spSkin=spawnSpider(at,turn);b.driver=p}b.at=at;b.rotation.y=turn;animate(b,p,dt);if(p.player===me)threads(p)}for(let b of having('spiderBody'))if(b.driver&&!b.driver.voyage)destroy(b)}
+export function step(){
+ for(let p of having('voyage','player','at')){
+  let v=p.voyage,b=p.spSkin
+  if(v.hero!==3||!v.inGame||!p.at.space||p.deck){if(b){destroy(b);p.spSkin=null}continue}
+  if(!b?.spiderBody){b=p.spSkin=spawnSpider([p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z],p.rotation.y);b.driver=p}
+ }
+ for(let b of having('spiderBody'))if(b.driver&&!b.driver.voyage)destroy(b)
+}
+on('frame',(now,elapsed)=>{
+ const dt=min(.067,elapsed)*time.scale
+ for(let b of having('spiderBody')){
+  const p=b.driver,v=p?.voyage
+  if(!v||v.hero!==3||!p.at||!v.inGame||p.deck)continue
+  const seat=v.seat,wall=v.spPose===6||v.spPose===7,goal=seat?0:wall?v.spYaw:p.rotation.y
+  const diff=goal-b.rotation.y,turn=Math.atan2(sin(diff),cos(diff)),rate=v.spPose>=11&&v.spPose<=20?46:25
+  b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
+  b.riding=!!seat
+  b.at=seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
+  animate(b,p,dt)
+  if(p.player===me)threads(p)
+ }
+})
