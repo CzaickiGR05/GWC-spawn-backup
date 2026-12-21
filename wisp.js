@@ -2,7 +2,7 @@ export const schema='u16',local=true,vertexCount=192,bounds=4,pointerEvents='non
 export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
 export const shader=`struct VertexOutput{at:vec3f,uv:vec2f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
- let i=u32(wisp(k)-1.);let a=boneTurn(k,i);let off=vec3f(.023,-.089,-.16);
+ let i=u32(wisp(k)-1.);let a=boneTurn(k,i);let off=vec3f(.022,-.016,-.148);
  let p=boneAt(k,i)+rotate(off+2.*cross(a.xyz,cross(a.xyz,off)+a.w*off),k);
  let q=quad(v.vertexIndex%6u);let t=(f32(v.vertexIndex/6u)+q.y+.5)/32.;let f=camera.time*3.2-10.*t;
  let shift=vec3f(.07+.047*sin(f),.37,.026*cos(f*1.4))*t;
