@@ -1,4 +1,4 @@
-const spawnSpider=()=>null
+import {spawnSpider} from './spiderBody'
 // A long lens keeps the head-on turntable and the small off-axis portrait camera aligned.
 // The latter is a separate rig behind the opaque collection panel, photographed without the HUD.
 import {rigs} from './actors'
@@ -31,7 +31,7 @@ function model(slot,i,skin,point,height,turn){
  if(slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
  if(i===3){
- if(!slot.performer)slot.performer=spawnSpider([5,x,base,z],turn)
+ if(!slot.performer&&typeof spawnSpider==="function")slot.performer=spawnSpider([5,x,base,z],turn)
  if(slot.performer){slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}
  }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
  else {let r=rigs[i],center=base+r.height/2
@@ -76,7 +76,7 @@ export function spin(s,dt){
 let sitter=null
 export function portraitSession(skin){
  if(sitter&&(sitter.skin!==skin||bust(3,skin))){destroy(sitter.body);destroy(sitter.wall);sitter=null}
- if(!skin||bust(3,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
+ if(typeof spawnSpider!=="function"||!skin||bust(3,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
  let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94
  if(!sitter){
  const d=.68*h/(l*2*Math.tan(.24)),body=spawnSpider([3,0,48.46,5-d],Math.PI-.29)
