@@ -1,6 +1,6 @@
 import {limp,knock} from 'lib/motion'
 import {sound} from 'lib/sound'
-export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hp<=0||v.mode!==3||p.god||p.player!==me)return
+export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
  v.hp=Math.max(0,v.hp-Math.round(n));v.hit=1;p.impactTime=time.now;p.reason=cause;p.lastHurt=time.now
  if(n<17&&v.hp)return
  p.fallState={until:time.now+Math.min(2,.78+n*.017),kick:[x,lift,z],start:time.now}

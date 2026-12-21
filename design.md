@@ -83,3 +83,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 · Heavy vehicle feel: my axle-slip model with load transfer, speed-sensitive rack, three forward ratios, rear grip cut on Space, hull yaw inertia and lateral drift. Grip and steering adjustable.
 2026-12-21 · V opens searchable unlocked fleet, saved favorites, 24 most recent, land/water tabs and bounded page of results. Select before placement.
 2026-12-21 · Vehicle damage from impacts and gunfire degrades acceleration, tire hits pull steering and critical zone damage starts a short fire before destruction.
+
+2026-12-21 — Player injury: 100 HP, shock attenuates over 11 m (vehicle) or 7 m (ultimate), shark bite 25, hard dry landing above 11 m/s. My tuning: 17+ damage triggers a jointed fall, survivors rise; fatal hits return to pier.
