@@ -34,11 +34,11 @@ function layout(p,s){
  nodes.push(box(rect(x,y,w,h*.104)+row+`padding:0 ${inset}px;justify-content:space-between;background:#0d171d;border-bottom:2px solid #e7c180;`, '',[
  box(row+f(portrait?17:25)+'gap:.35em;','',[box('color:#ff594d;font-style:italic;letter-spacing:-.05em;font-weight:1000;','GWC'),box('letter-spacing:.08em;font-weight:800;','/ SKINS')]),box(f(portrait?13:24)+'font-weight:900;',hero.name),box(row+'gap:1em;','',[...(!portrait?[label('COLLECTION',13,steel)]:[]),box(`color:${gold};font-weight:900;`+f(portrait?14:25),count)])]))
  // Keep row boundaries aligned with real categories. A short row is not padded with fake skins.
- let padX=gridW*.048,cols=4,cell=(gridW-2*padX-gap*3-8*u)/cols,header=portrait?Math.max(29,gh*.23):Math.max(35,gh*.108),viewport=gh-header-gap,index=s.list.indexOf(skin)
+ let quartet=!tabs&&s.list.length===4&&!portrait,padX=gridW*.048,cols=quartet?2:4,cell=Math.min((gridW-2*padX-gap*(cols-1)-8*u)/cols,quartet?(gh*.86-2*Math.max(24,32*u)-gap*4)/1.76:Infinity);if(quartet)padX=(gridW-cell*2-gap-8*u)/2;let header=portrait?Math.max(29,gh*.23):Math.max(35,gh*.108),viewport=gh-header-gap,index=s.list.indexOf(skin)
  let grouped=tabs&&s.tab===0,sections=grouped?s.tabs.slice(1):[s.tabs[s.tab]],lines=[]
  for(let group of sections){let ids=[];s.list.forEach((item,j)=>{if(group.id===null||item.categoryId===group.id)ids.push(j)})
  for(let k=0;k<ids.length;k+=cols)lines.push({ids:ids.slice(k,k+cols),name:group.label,start:k===0})}
- const labelH=grouped?Math.max(19,25*u):0,nameH=tabs&&!portrait?Math.max(21,30*u):0
+ const labelH=grouped?Math.max(19,25*u):0,nameH=quartet?Math.max(24,32*u):tabs&&!portrait?Math.max(21,30*u):0
  let rh=cell*.88+gap*1.4+labelH+nameH,rows=Math.max(1,Math.floor(viewport/rh)),max=Math.max(0,lines.length-rows),lineOf=lines.findIndex(g=>g.ids.includes(index))
  if(s.reveal){s.first=clamp(s.first,lineOf-rows+1,lineOf);s.reveal=false}s.first=clamp(s.first,0,max);s.max=max;s.rows=rows;s.cols=cols;s.lines=lines;s.lineOf=lineOf
  let bar=[]
@@ -50,7 +50,7 @@ function layout(p,s){
  if(grouped&&(line.start||r===s.first))grid.push(box(rect(padX,py,gridW-2*padX,labelH)+row+'gap:.8em;','',[label(line.name.toUpperCase(),12),box('height:1px;flex:1;background:#d5ae6b55;')]))
  for(let c=0;c<line.ids.length;c++){
  let j=line.ids[c],t=s.list[j],focused=skin===t,dx=gx+padX+c*(cell+gap),dy=gy+py+labelH+gap*.26
- if(nameH)grid.push(box(rect(dx-gx-gap*.42,dy-gy+cell*.88+3,cell+gap*.84,nameH)+center+f(12)+`color:${focused?ivory:steel};font-weight:700;`,t.name))
+ if(nameH)grid.push(box(rect(dx-gx-gap*.42,dy-gy+cell*.88+3,cell+gap*.84,nameH)+center+f(quartet?14:12)+`color:${focused?ivory:steel};text-align:center;font-weight:700;`,t.name))
  s.tiles.push({dx,dy,w:cell,h:cell*.88,t});grid.push(button('pick'+j,rect(dx-gx,dy-gy,cell,cell*.88)+picture(s.i,t)+`border:2px solid ${focused?'#ffe2a1':'#91b4cd80'};box-shadow:0 0 0 ${focused?3:1}px ${focused?red:'#071520'};`+f(16),'',[...(!bust(s.i,t)?[box(abs+center+'inset:0;color:#f1cc82;font-weight:900;','◇')]:[]),...(!enabled(t)?[padlock()]:[]),...(own===t?[badge()]:[])]))}
  }
  let rail=viewport-gap,handle=rail*rows/(max+rows)

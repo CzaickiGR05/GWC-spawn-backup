@@ -1,7 +1,9 @@
 import {chiefWardrobe,tailor} from './amityKit'
+import {orcaWardrobe,orcaCut} from './orcaKit'
 // Character defaults. Model keys refer to the same rigs as the cast, not display doubles.
 export function wardrobe(id,firstAppearance,description){
  if(id==='brody')return chiefWardrobe
+ if(id==='quint')return orcaWardrobe
  const activeSkinId=id+'_default'
  return {id,activeSkinId,skinCategories:[{id:'default',label:'Default',sortOrder:0}],skins:[{
  id:activeSkinId,name:'Default',categoryId:'default',subcategoryLabel:null,isDefault:true,isGwcogOriginal:false,
@@ -24,15 +26,15 @@ export function costume(rigs,i,skin){
  const v=skin.visualOverride||{},ref=v.modelRef,base=ref==='quint'?rigs[1]:ref==='brody'?rigs[0]:rigs[i]
  let raw=ref&&(ref.endsWith('.json')||ref[0]==='{')?ref:base.person
  if(!v.cut&&!v.materialOverrides&&!v.accessoryToggles||raw[0]!=='{')return raw
- const matchChief=base===rigs[0],previous=fittedLooks.get(skin)
- if(previous && previous.source===raw && previous.override===v && previous.pattern===tailor && previous.chief===matchChief)return previous.person
+ const matchChief=base===rigs[0],previous=fittedLooks.get(skin),pattern=base===rigs[1]?orcaCut:tailor
+ if(previous && previous.source===raw && previous.override===v && previous.pattern===pattern && previous.chief===matchChief)return previous.person
  const source=raw
  let a=JSON.parse(raw),toggles=v.accessoryToggles||{},colors=v.materialOverrides||{}
  const originalHair=matchChief?JSON.parse(rigs[0].person).hair:null
- if(v.cut)tailor(a,v.cut)
+ if(v.cut)pattern(a,v.cut)
  for(let key of ['wear','also'])if(a[key])a[key]=a[key].filter(t=>toggles[t.name??t.kind]!==false&&toggles[t.kind??t.like]!==false).map(t=>{let change=colors[t.name]??colors[t.kind]??colors[t.like];return {...t,...(typeof change==='string'?{tone:change}:change)}})
  for(let key of ['hair','skin','face'])if(colors[key])a[key]={...a[key],...colors[key]}
  if(matchChief)a.hair=originalHair
  const person=JSON.stringify(a)
- fittedLooks.set(skin,{source,override:v,pattern:tailor,chief:matchChief,person});return person
+ fittedLooks.set(skin,{source,override:v,pattern,chief:matchChief,person});return person
 }
