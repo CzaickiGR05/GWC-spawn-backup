@@ -30,11 +30,11 @@ if(!q){
  else if(ammo<6&&(input.reload||(!ammo&&delay<=0))&&ult<=0){load=1.55;audio('cdn/sfx-metallic-cylinder-click-open-brass-cases-rattling-and-clack-shut.mp3',p)}
  p.roundsLeft=ammo;p.loadingGun=load>0
 }
-let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?8:ult>0&&!q?7:q?6:load>0?12:5
-let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:actor(p),on:'rightHand',grip:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
+let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?(q?13:8):ult>0&&!q?7:q?6:load>0?12:5
+let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:actor(p),on:'rightHand',grip:melee?[0,0,-.004]:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
 if(!q&&(n===5||n===12))gun.worn.rotation=[load?-.42:.39*Math.max(0,delay/.23),0,load?-.88:0]
 if(input.fire||input.fight)p.faceAimUntil=time.now+.42
-const shooter=actor(p),raise=p.shoulder&&!melee&&!load
+const shooter=actor(p),raise=p.shoulder&&!melee&&!load&&!input.fight
 if(raise||shooter.raised){
  const weight=Math.max(0,Math.min(1,(shooter.aimBlend||0)+(raise?1:-1)*dt*8))
  shooter.aimBlend=weight;shooter.raised=weight>0
