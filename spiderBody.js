@@ -185,7 +185,7 @@ on('frame',(now,elapsed)=>{
   const diff=goal-b.rotation.y,turn=Math.atan2(sin(diff),cos(diff)),rate=v.spPose>=11&&v.spPose<=20?46:25
   b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
   b.riding=!!seat
-  b.at=seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
+  b.at=seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
   const retro=b.spiderBody.cut===29,hold=1/(b.spiderBody.poses1967.value||8),elapsedPose=(b.exposure||0)+dt
   const state=v.spPose+100*(+!!p.motion.move.airborne)+200*(+!!seat)
   if(!retro||state!==b.celState||elapsedPose>=hold){

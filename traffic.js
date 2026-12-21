@@ -11,7 +11,7 @@ let lanes=[],length=0,active=false
 for(let i=1;i<loop.length;i++){let [x,z]=loop[i-1],[u,v]=loop[i],l=Math.hypot(u-x,v-z);lanes.push({x,z,l,d:length,a:(u-x)/l,b:(v-z)/l});length+=l}
 function point(d){d=(d%length+length)%length;for(let q of lanes)if(d<q.d+q.l)return [q.x+(d-q.d)*q.a,q.z+(d-q.d)*q.b];return loop[0]}
 function route(d,dir,offset){let [x,z]=point(d),[a,b]=point(d-5*dir),[u,v]=point(d+5*dir),r=Math.atan2(a-u,b-v);return [(x*2+a+u)/4+Math.cos(r)*offset,(z*2+b+v)/4-Math.sin(r)*offset,r]}
-function driver(t,i){let o=spawn({at:[t,-.45,1.14,.09],size:[.49,1.59,.49],rotation:[0,0,0],passable:true,exhibit:0,avatar:{person:people[i%6],grounded:true}});t.driverNo=i;t.driver=o}
+function driver(t,i){let o=spawn({at:[t,-.45,t.taxi!==undefined?.59:1.14,.09],size:[.49,1.59,.49],rotation:[0,0,0],passable:true,exhibit:0,avatar:{person:people[i%6],grounded:true}});t.driverNo=i;t.driver=o}
 export function take(t,p){if(t.taxi!==undefined){t.stolen=true;t.lane=null}let o=t.driver;if(!o)return;line(t.driverNo%2?5:4);let h=p.voyage.hero;reply={at:time.now+2.1,i:h===3?6:h*2+alternates[h]};alternates[h]^=1;p.nextCue=time.now+6;t.stolen=true;t.pace=t.roadV=0;t.engine?.stop(.2);t.engine=null;t.driver=null;let a=t.rotation.y,x=t.at.x-1.64*Math.cos(a),z=t.at.z+1.64*Math.sin(a);o.at=[1,x,pavement(x,z)+.8,z];o.rotation.y=a-1.57;o.ends=time.now+4;act(o,'0 hands stop, lean back|1 hands wide, shake head x3',{here:true});sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t)}
 export function step(dt){if(reply&&time.now>reply.at){line(reply.i);reply=null}let p;for(let o of having('player','voyage'))if(o.player===me)p=o
 let car=p?.voyage.seat,at=car?.at||p?.at,ok=p?.voyage.inGame&&at?.space===1&&!p.crossing

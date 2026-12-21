@@ -69,7 +69,7 @@ export function syncActors(){
  if(seat&&u>.86){const rig=bodies.rest(b)?.rig;if(rig){if(!b.drivingClip){const H=b.size.y;b.drivingClip=motion(rig,boat?'helm reach':'driver reach',1,(m,t,k)=>{for(let d of [-1,1]){let name=d===1?'rightHand':'leftHand',a=d*.29-(k*2-1)*.56,r=boat?.32:.20;m.ik(name,d*r*Math.cos(a),((boat?.07:.335)+d*r*Math.sin(a))/H,boat?-.55:-.435);m.pole(name,d*.32,.02,-.15)}},{loop:true,keys:2,blends:9})}
  play(b,b.drivingClip,{blend:(turn+1)*.5,fade:.09,here:true})}}
  else if(b.drivingClip){stop(b,b.drivingClip,p.fallState?.bail?0:.08);b.drivingClip=null}
- if(seat){b.avatar.grounded=false;b.at=[seat,boat?-1.96*(1-f):-.45-1.13*(1-f),boat?2.29+2.11*f+.48*lift:.91+.145*f+.86*lift,boat?3.45-1.66*f:.095];b.rotation=[-.27*lift,-1.48*(1-f),.15*lift];continue}}
+ if(seat){b.avatar.grounded=false;b.at=[seat,boat?-1.96*(1-f):-.45-1.13*(1-f),boat?2.29+2.11*f+.48*lift:seat.taxi!==undefined?.91-.38*f+.21*lift:.91+.145*f+.86*lift,boat?3.45-1.66*f:.095];b.rotation=[-.27*lift,-1.48*(1-f),.15*lift];continue}}
  const fall=p.fallState
  if(fall?.bail&&(!fall.free||b.bracing)){
   const w=fall.free?0:1;b.bracing=!!w

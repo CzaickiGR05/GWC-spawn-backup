@@ -22,4 +22,4 @@ if(t.wreck){t.flood=Math.min(1,t.flood+dt*.36);settle(t,dt,0,0,0);h=t.contacts;i
 if(!h||time.now-(t.recent||0)>.1){if(!t.parked){h=sample(t);t.contacts=h;t.parked=true;if(Math.abs(t.at.y-h[0])<.65)t.at.y=h.reduce((a,b)=>a+b)/4-.012}}else t.parked=false
 let buggy=t.motorArt===8,input=t.turnInput||0
 for(let i=0;i<4;i++){let [x,z]=wheels[i],r=rims[i],offset=clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),buggy?-.22:-.16,buggy?.24:.17);let down=!!(t.flats&(1<<i));if(buggy){let strut=rims[i+5],height=.49-offset;strut.at=[t,x*.8,.46+offset+height*.5,z];strut.size=[1,height,1]}if(down)r.rolling=i%2?7:6;r.at=[t,buggy?x*1.053:x,(down?.268:buggy?i<2?.437:.481:.405)+offset,z];r.rotation=[down?t.spin*1.52:buggy?t.spin*.416/(i<2?.437:.481):t.spin,i<2?-input*.47:0,0]}
-rims[4].at=buggy?[t,-.42,1.2,-.484]:[t,-.45,1.39,-.37];rims[4].rotation=[0,0,-input*.56]}}
+rims[4].at=buggy?[t,-.42,1.2,-.484]:[t,-.45,t.taxi!==undefined?.87:1.39,-.37];rims[4].rotation=[0,0,-input*.56]}}
