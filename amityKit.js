@@ -24,6 +24,7 @@ function patch(side,of){return {name:'Amity Police • '+side,on:side+'Arm',of,a
  {d:'M38 64H62L59 78L50 85L41 78ZM25 63L35 65L36 73L25 69ZM75 63L65 65L64 73L75 69Z',fill:gilt},
  {d:'M47 77L51 65L55 77Z',fill:blue}
 ]}}
+function flap(side){return {on:'chest',of:'Patrol shirt',at:[side*.63,.167],size:.078,shapes:[{d:'M6 31H94V57L50 71L6 57Z',fill:'#b3a482',line:'#928567',width:1.7},{d:'M45 52L48 48H53L56 52V56L53 59H48L45 56Z',fill:'#73634c',matter:'metal'}]}}
 const badge={name:'Chief shield',on:'chest',of:'Patrol shirt',at:[.61,.59],size:.06,matter:'metal',shapes:[
  {d:badgePath,fill:brass,line:'#594332',width:3},{d:'M50 9L82 16L90 24Q77 43 83 53Q84 73 50 92Q16 73 17 53Q23 43 10 24L18 16Z',fill:'#eabc62',line:'#fff4b2',width:3},
  {d:'M19 28Q50 12 81 28L75 38Q50 28 25 38Z M28 65Q50 78 72 65L69 75Q50 87 31 75Z',fill:'#6f4b29'},
@@ -37,19 +38,19 @@ const radio={name:'Clipped VHF',on:'hips',blend:0,shapes:[box([.124,.031,.058],[
 const watch={name:'Deck watch',on:'leftForearm',at:[0,-.204,0],blend:0,shapes:[
  {shape:'ring',r:.032,thick:.009,tone:'#271f1c',matter:'leather'},tube([.027,0,0],[.04,0,0],.022,chrome),tube([.04,0,0],[.042,0,0],.0185,ivory,'cloth'),tube([.042,-.005,0],[.043,.011,.007],.0016,ink),tube([.042,0,0],[.043,.009,-.01],.0016,ink),tube([.035,0,.02],[.035,0,.024],.003,chrome)]}
 function uniform(a,coat){
- const shirt={kind:'top',name:'Patrol shirt',tone:'#c9b992',matter:'cloth',fit:.22,neck:'v',hem:'hip',collar:'shirt',collarTone:'#d6c69d',sleeve:.215,cuff:'turned',tone2:'#b4a580',seams:'yoke',seamTone:'#b6a883',close:'buttons',closeTone:'#786549',pockets:coat?[]:['chest','flap'],pocketTone:'#c1b18b'}
- a.wear=[{kind:'legs',tone:'#ac9c78',matter:'cloth',fit:.26,hem:'floor',crease:true,pockets:['back','slant']},{kind:'shoes',like:'dress shoe',matter:'leather',tone:'#241f1c',trim:'#373537',tone2:'#141416'},{kind:'top',name:'Undershirt',neck:'crew',sleeve:.115,hem:'hip',fit:.06,tone:ivory},shirt]
- if(coat)a.wear.push({kind:'top',name:'Amity patrol shell',matter:'cloth',fit:.39,tone:'#172338',lining:'#26344a',collar:'stand',collarTone:'#212c40',neck:'v',sleeve:.49,cuff:'rib',tone2:'#111c2e',hem:1.015,open:.17,close:'zip',closeTone:'#b2a184',seams:'yoke',seamTone:'#243044',pockets:['slant'],pocketTone:'#142031',edge:'rib',edgeTone:'#131e31'})
+ const shirt={kind:'top',name:'Patrol shirt',tone:'#b6a986',matter:'cloth',fit:.22,neck:'v',hem:.977,collar:'shirt',collarTone:'#c6b892',sleeve:.215,cuff:'turned',tone2:'#b4a580',seams:'yoke',seamTone:'#b6a883',close:'buttons',closeTone:'#786549',pockets:coat?[]:['chest'],pocketTone:'#c1b18b'}
+ a.wear=[{kind:'legs',tone:'#998768',matter:'cloth',fit:.26,hem:'floor',crease:true,pockets:['back','slant']},{kind:'shoes',like:'dress shoe',matter:'leather',tone:'#241f1c',trim:'#373537',tone2:'#141416'},{kind:'top',name:'Undershirt',neck:'crew',sleeve:.115,hem:.99,fit:.06,tone:ivory},shirt]
+ if(coat)a.wear.push({kind:'top',name:'Amity patrol shell',matter:'cloth',fit:.39,tone:'#172338',lining:'#26344a',collar:'stand',collarTone:'#212c40',neck:'plunge',sleeve:.49,cuff:'rib',tone2:'#111c2e',hem:1.005,open:0,close:'zip',closeTone:'#b2a184',seams:'yoke',seamTone:'#243044',pockets:['slant'],pocketTone:'#142031',edge:'rib',edgeTone:'#131e31'})
  a.wear.push({kind:'belt',name:'Duty belt',tone:'#211e1c',matter:'leather',wide:.049,at:.978,tie:'buckle',trim:chrome})
- a.also=coat?[holster]:[holster,radio];a.marks=coat?[patch('left','Amity patrol shell'),patch('right','Amity patrol shell')]:[patch('left',shirt.name),badge]
- if(!coat)a.hair={...a.hair,like:'tousled',long:.35,bangs:.3}
+ a.also=coat?[holster]:[holster,radio];a.marks=coat?[patch('left','Amity patrol shell'),patch('right','Amity patrol shell')]:[patch('left',shirt.name),flap(1),flap(-1),badge]
+ if(!coat)a.hair={...a.hair,like:'side part',long:.56,bangs:.61,streaks:'#413027'}
 }
 function deck(a,wet){
- a.wear=[{kind:'legs',matter:'cloth',tone:wet?'#dedbc2':'#bfaa80',fit:.29,hem:wet?.657:.591,pockets:['back','slant'],edge:'hem',edgeTone:wet?'#b5b39e':'#ae976d',wet:wet?.74:0},{kind:'shoes',like:'sneaker',matter:'cloth',tone:wet?'#777a73':'#b0a48c',trim:'#dfdac7',tone2:'#e4dfcd',dirt:.22,wet:wet?.68:0}]
+ a.wear=[{kind:'legs',matter:'cloth',tone:wet?'#dedbc2':'#b29973',fit:.29,hem:wet?.657:.591,pockets:['back','slant'],edge:'hem',edgeTone:wet?'#b5b39e':'#ae976d',wet:wet?.74:0},{kind:'shoes',like:'sneaker',matter:'cloth',tone:wet?'#777a73':'#b0a48c',trim:'#dfdac7',tone2:'#e4dfcd',dirt:.22,wet:wet?.68:0}]
  if(wet){delete a.face.glasses;a.hair={like:'slick back',long:.26,bangs:.2,tone:'#1e1917',streaks:'#352c25'}
- a.wear.push({kind:'top',name:'Cable Junction shell',fit:.38,neck:'crew',collar:'stand',collarTone:'#687467',matter:'cloth',tone:'#748275',lining:'#454f47',sleeve:.388,cuff:'turned',tone2:'#626d5d',hem:.894,close:'zip',closeTone:'#898876',seams:'yoke',seamTone:'#536056',pockets:['slant'],pocketTone:'#687262',edge:'hem',edgeTone:'#596459',ruche:.68,wet:.76},
+ a.wear.push({kind:'top',name:'Cable Junction shell',fit:.38,neck:'crew',collar:'stand',collarTone:'#687467',matter:'cloth',tone:'#748275',lining:'#454f47',sleeve:.388,cuff:'turned',tone2:'#626d5d',hem:.894,close:'zip',closeTone:'#898876',seams:'yoke',seamTone:'#536056',pockets:['slant'],pocketTone:'#687262',edge:'hem',edgeTone:'#596459',ruche:1.15,wet:.78},
  {kind:'belt',name:'Salvage line',at:.966,wide:.014,tone:'#e2dcc4',edge:'cord',edgeTone:'#cfc5a9',tie:'knot',matter:'cloth'})
- }else{a.hair={...a.hair,long:.55,bangs:.34};a.wear.push({kind:'top',name:'Raglan',tone:'#232942',matter:'knit',neck:'crew',sleeve:.156,fit:.27,hem:'hip',panel:{at:'sleeves',tone:'#21273d',edgeTone:'#30364c'},edge:'rib',edgeTone:'#171f33',cuff:'band',tone2:'#1d2439'},
+ }else{a.hair={...a.hair,long:.55,bangs:.34};a.wear.push({kind:'top',name:'Raglan',tone:'#232942',matter:'knit',neck:'crew',sleeve:.156,fit:.27,hem:.977,panel:{at:'sleeves',tone:'#21273d',edgeTone:'#30364c'},edge:'rib',edgeTone:'#171f33',cuff:'band',tone2:'#1d2439'},
  {kind:'belt',name:'Saddle leather',at:.98,wide:.026,tone:'#6b432c',matter:'leather',tie:'buckle',buckle:.82});a.also=[watch]}
 }
 export function tailor(a,cut){a.also=[];a.marks=[];if(cut==='patrol'||cut==='summer')uniform(a,cut==='patrol');else deck(a,cut==='raft')}
