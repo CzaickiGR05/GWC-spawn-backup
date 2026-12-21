@@ -48,7 +48,7 @@ export function pulseHit(p,eye,dir,palm,end,lock,beam=null){
  spawn({sear:1,passable:true,at:[space,h.x+h.nx*.023,h.y+h.ny*.023,h.z+h.nz*.023],rotation:[-Math.atan2(h.ny,Math.hypot(h.nx,h.nz)),Math.atan2(h.nx,h.nz),Math.random()*6.28],size:[1.68,1.68,.03],ends:now+24})}}
  h.forceScale=9;h.quiet=beam.ring>now;if(!h.quiet)beam.ring=now+.3
  strikeAt(mat,h,fresh&&mat!=='metal'&&!wet)
- spawn({at,passable:true,portraitVoice:true,color:[.87,.12,210],'light/lamp':{intensity:440,range:9,castShadow:false},ends:now+.105})
+ spawn({at,passable:true,portraitVoice:true,color:[.87,.12,210],'light/lamp':{intensity:58,range:6,castShadow:false},ends:now+.105})
  spawn({at,passable:true,portraitVoice:true,color:wet?[.95,.03,220]:[.51,.03,58],'fx/emit':{mist:wet?21:0,dust:wet?0:8,fire:wet?0:4,smoke:wet?0:6,out:4,push:[h.nx*5,h.ny*5+3,h.nz*5],lasts:.72},ends:now+.14})
  return {point:h}
  }
