@@ -1,3 +1,23 @@
+import {pose} from 'lib/motion'
+function fear(o,j,t,dt,called,a){
+ if(!o.motion?.body||!o.skeleton||t<0)return
+ let x=t-.08*(j*7%11),w=Math.min(1,Math.max(0,x*3)),u=x*(1+.038*(j%7))+j*4.23,beat=Math.sin(u*5),rock=Math.sin(u*2.3),scan=Math.sin(u*1.8),flinch=Math.pow(Math.max(0,Math.cos(u*1.35)),8),k=(j+Math.floor(j/3)*2)%5
+ let q=o.at,dest=called?Math.atan2(q.x-a.x,q.z-a.z):Math.atan2(q.x-326,q.z-285),turn=dest-o.rotation.y
+ if(!o.run)o.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*6)*w
+ if(o.run){if(o.relaxed)return;o.relaxed=true;w=0}
+ let duck=k===0?.65+.23*rock:k===3?.34+.21*flinch:.08+.15*flinch
+ pose(o,'spine',-.62*duck+.08*beat+(k===4?.17:0),.14*scan,.095*rock,w)
+ pose(o,'head',k===0?-.37+.12*rock:.16+.095*beat,.41*scan,.12*rock,w)
+ for(let d of [-1,1]){let side=d>0?'right':'left',lead=d===(j%2?1:-1),up,bend,out
+ if(k===0){up=1.76+.13*beat;bend=1.94;out=.38}
+ if(k===1){up=2.46+.22*Math.sin(u*6+d);bend=.4+.32*beat;out=.5+.31*rock*d}
+ if(k===2){up=lead?1.48+.17*rock:.39+.17*beat;bend=lead?.21:1.42;out=lead?.35+.2*scan:.15}
+ if(k===3){up=.91+.14*beat;bend=2.18+.12*rock;out=.08}
+ if(k===4){up=1.25+.24*beat+.21*flinch;bend=.74-.46*beat;out=.45+.18*rock}
+ pose(o,side+'UpperArm',up,0,-d*out,w);pose(o,side+'LowerArm',bend,0,k===1?.42*Math.sin(7*u):0,w)
+ pose(o,side+'UpperLeg',duck*.72+.09*d*rock,0,-.13*d,w);pose(o,side+'LowerLeg',-duck*1.13,0,0,w)
+ }
+}
 
 import {level} from 'lib/water'
 import {profiles} from './profiles'
@@ -35,7 +55,7 @@ function finish(win){s.win=win;s.crowd?.stop(.3);phase(5,win?16:17);v.panic=fals
 function target(x,z,y,name,button,r){let d=Math.hypot(x-a.x,z-a.z),angle=Math.atan2(x-a.x,a.z-z)+(mainCamera?.rotation.y||0);s.mark.at=[1,x,y+.13*Math.sin(s.t*4),z];s.mark.text='▼';head+='\n'+['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/Math.PI)+8)%8]+'  '+name+'   /   '+Math.ceil(d)+' m';act=d<=r?button+'   /   E':'Reach the marker';return d<=r&&click}
 function ping(){sound('cdn/sfx-shrill-lifeguard-whistle-two-short-blasts.mp3',null,{gain:.38})}
 b.white.beat+=dt*6
-for(let [j,o] of s.people.entries()){let q=o.at;if(o.run){q.z=Math.max(246,q.z-dt*(3+j%3*.22));q.y=H(q.x,q.z)+.86;o.rotation.y=0}else if(f===2&&Math.floor(j/3)===i)o.rotation.y=Math.atan2(q.x-a.x,q.z-a.z)}
+for(let [j,o] of s.people.entries()){let q=o.at;if(f||s.attack)fear(o,j,s.t-(s.attack?6:0),dt,f===2&&Math.floor(j/3)===i,a);if(o.run){q.z=Math.max(246,q.z-dt*(3+j%3*.22));q.y=H(q.x,q.z)+.86;o.rotation.y=0}}
 if(f===0){head='02    /    The Boy and The Blood\nAMITY BEACH   •   INDEPENDENCE DAY';act='Skip   /   E';if(t<2.3)shot(311+t*3,5,260,326,0,276,.96);else if(t<5.5)shot(324.6+.19*(t-2),-.23,282.9,326,-.89,285,.61);else shot(322.7-.21*(t-5),1.65,280,326,-1,285,.83);b.at.z=306-2.96*t;b.at.y=-2.45+1.31*Math.exp(-((t-6.31)**2)*6);b.rotation.y=Math.PI;b.white.bite=t>5&&t<6.4?.88:0;s.raft.at.y=-1.37+.09*Math.sin(t*4)+Math.max(0,1-Math.abs(t-6.4)*2)*2;s.raft.rotation.z=Math.min(1.4,Math.max(0,t-6)*3);if(t<6&&!click)paddler(s,t);else if(s.rider){s.rider.at.y=-30;for(let arm of s.arms)arm.at.y=-30}if(t>=6&&!s.attack){s.attack=true;sound('cdn/sfx-huge-ocean-splash.mp3');voice(s,2);s.crowd=sound('cdn/sfx-panicked-beach-crowd-screaming-and-running-loop.mp3',null,{loop:true,gain:.22})}if(t>9.2||click){phase(1,1);b.at.y=-4;b.white.bite=0;s.raft.at.y=-1.4;s.raft.rotation.z=.45;if(!s.crowd)s.crowd=sound('cdn/sfx-panicked-beach-crowd-screaming-and-running-loop.mp3',null,{loop:true,gain:.22})}}
 else if(f===1){let k=[0,1,0,2,0,1,0,2,0][i];head='ALARM RELAY    /    '+s.saved+' calls   •   need 6    /    '+Math.ceil(10-t%10)+'s';if(!s.sent&&target(posts[k],264,H(posts[k],264)+5,['Center','East','West'][k]+' post','Sound alarm',4.8)){ping();s.saved++;s.sent=true;s.mark.text='';if(t>4.5)voice(s,[3,4,19,18,3,4,19,18,3][i])}if(s.sent){act='Alarm sent';head+='\nNext call   /   '+['Center','East','West'][[0,1,0,2,0,1,0,2,0][i+1]??0]}if(t>=(i+1)*10){s.n++;s.sent=false;if(i===8){if(s.saved<6)finish(false);else{phase(2,5);s.saved=0}}}}
 else if(f===2){head='EVACUATE    /    '+s.saved+' groups   •   need 8    /    '+Math.ceil(10-t%10)+'s';let q=s.people[i*3+1].at;if(!s.sent&&target(q.x,q.z,q.y+2,'Group '+(i+1),'Send to dunes',5)){s.sent=true;s.saved++;ping();s.mark.text='';if(t>4)voice(s,[6,7,8,9][i%4]);for(let j=0;j<3;j++)s.people[3*i+j].run=true}if(s.sent){act='Clear';head+='\n'+(i<11?'Next group   /   '+(groups[i+1]>groups[i]?'east':'west'):'Check the surf')}if(t>=(i+1)*10){s.sent=false;s.n++;if(i===11){if(s.saved<8)finish(false);else{for(let o of s.people)o.run=true;s.crowd.stop(.4);phase(3,10);s.hold=0;s.penalty=0}}}}
