@@ -87,7 +87,7 @@ export function skinStep(p,dt,n){
  if(delta){let i=s.list.indexOf(s.skin),j=i+delta
  if(n.up||n.down){let r=s.lines.findIndex(g=>g.ids.includes(i)),next=s.lines[r+(n.up?-1:1)];j=next?next.ids[Math.min(next.ids.length-1,s.lines[r].ids.indexOf(i))]:i}
  focus(s,s.list[clamp(j,0,s.list.length-1)])}
- if(pointer.wheel&&overGrid&&s.max){s.first=clamp(s.first+Math.sign(pointer.wheel),0,s.max);s.refresh=true}
+ if(pointer.wheel&&overGrid&&s.max){s.scrollDelta=(s.scrollDelta||0)+pointer.wheel;let steps=Math.trunc(s.scrollDelta/80);if(steps){s.scrollDelta%=80;s.first=clamp(s.first+steps,0,s.max);s.refresh=true}}
  else if(pointer.wheel&&(stage||overGrid||x<=l.stageR))s.target-=pointer.wheel*.0018
  if(s.rail&&(key==='rail'||s.keys.some(([k,b])=>k==='rail'&&b.press.held))){s.first=clamp(Math.floor((y-s.rail.y)/s.rail.len*(s.max+1)),0,s.max);s.refresh=true}
  if((dx||dy)&&!pointer.touch&&!s.drag&&!delta&&overGrid&&!pointer.wheel)for(let b of s.tiles)if(x>=b.dx&&x<=b.dx+b.w&&y>=b.dy&&y<=b.dy+b.h)focus(s,b.t)
