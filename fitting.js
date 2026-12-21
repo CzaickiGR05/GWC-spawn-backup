@@ -1,0 +1,49 @@
+// A long lens keeps the head-on turntable and the small off-axis portrait camera aligned.
+// The latter is a separate rig behind the opaque collection panel, photographed without the HUD.
+import {rigs} from './actors'
+import {animate} from './wings'
+import {costume} from './outfits'
+import {pose} from 'lib/motion'
+export const schema='bool',local=true
+const cache=new Map(),pending=new Set()
+const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp','cdn/value.5140b201d7dc5bf455ff32b56f536396de7b9b62d45ffcf7e708ba417da850f4.webp','cdn/value.251decf6eaae9cbcca050d53e9cce2d6f2ad66506a2844951e4044fd9259eace.webp']
+export function bust(i,s){return s.thumbnailAsset||cache.get(s)||(s.isDefault?stock[i]:null)}
+function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
+ return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
+function drop(actor){if(!actor)return;let b=actor.performer;if(b){for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
+function model(slot,i,skin,point,height,turn){
+ if(slot.previewSkin!==skin){drop(slot);slot.previewSkin=skin}
+ let [x,y,z]=point,base=y-height
+ if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
+ else {let r=rigs[i],center=base+r.height/2
+ if(!slot.performer)slot.performer=spawn({fitting:true,passable:true,at:[5,x,center,z],avatar:{person:costume(rigs,i,skin)},rotation:[0,turn,0],size:[r.width,r.height,r.width]})
+ let b=slot.performer;b.at=[5,x,center,z];b.rotation.y=turn;b.avatar.grounded=true
+ pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',-.024,.06*Math.sin(time.now*.74),.016,.62)
+ }
+ return [5,x,base,z]
+}
+export function cleanup(s){drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);s.closed=true}
+function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.height
+ createImageBitmap(canvas,{hud:false}).then(im=>{
+ const sheet=new OffscreenCanvas(384,336),ctx=sheet.getContext('2d');let sx=im.width/W,sy=im.height/H
+ ctx.drawImage(im,(x-l*.5)*sx,(y-l*.4375)*sy,l*sx,l*.875*sy,0,0,384,336);im.close();return sheet.convertToBlob({type:'image/webp',quality:.94})
+ }).then(file=>{if(!s.closed){cache.set(skin,URL.createObjectURL(file));s.refresh=true}}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
+}
+export function spin(s,dt){
+ let {cx,cy,sw,sh,bx,by,bw}=s.layout,i=s.i,dragon=i===2,z=s.zoom
+ let k=Math.max((dragon?1.46:1.96)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
+ let focus=(dragon?.69:.93)+z*(dragon?.22:.61),pos=locate(cx,cy,k)
+ if(dragon){pos[0]+=Math.sin(s.angle)*z*.46;pos[2]+=Math.cos(s.angle)*z*.46}
+ let at=model(s.actor,i,s.skin,pos,focus,s.angle),r=dragon?2.53:1.94
+ if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
+ if(!s.photo)s.photo={}
+ let next=s.queue[0]
+ if(next){
+ if(cache.has(next)||next.thumbnailAsset||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
+ let spot=locate(bx,by,(dragon?1.19:.65)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
+ if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
+ model(s.photo,i,next,spot,dragon?.885:rigs[i].height-.235,yaw)
+ s.age=(s.age||0)+dt
+ if(s.age>.75&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ }
+}
