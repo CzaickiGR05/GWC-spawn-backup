@@ -147,6 +147,7 @@ function borderHunt(p,dt,wet){
   tell('FIN SIGHTED   /   Return to shore');sound('cdn/sfx-startled-heavy-sea-splash.mp3',null,{gain:.85})
  }
  let o=dorsal;if(!o.white)return false
+ if(!Number.isFinite(o.heading))o.heading=mainCamera.rotation.y+.68
  let t=o.stalk=(o.stalk||0)+dt
  if(!o.strike&&d>=54&&t>.7&&!me.god){o.strike=.001;sound('cdn/sfx-huge-ocean-splash.mp3',null,{gain:.62,rate:1.18})}
  if(o.strike)o.strike+=dt
