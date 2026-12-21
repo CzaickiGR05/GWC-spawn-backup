@@ -53,7 +53,7 @@ function speak(p,line){
  who=actor(p)
  // A point in the performer's face, forward relative to their facing.
  mouth=spawn({portraitVoice:true,passable:true,at:[who,0,who.size.y*.399,-.105]})
- speech=dialogue(line,who,mouth)
+ speech=dialogue(line,who,mouth,p.voyage.hero===1)
  curve=beats[line]||'0'.repeat(140);spokenAt=time.now
  if(!beats[line]){const current=speech;speech.onBeat=c=>{if(speech===current)curve=c}}
  if(!who['avatar/mood'])who['avatar/mood']={on:3}
