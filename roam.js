@@ -88,11 +88,18 @@ import {startCase,investigate} from './firstLight'
 import {startCove,cove} from "./cove"
 import {pinsNear} from './crests'
 export function roam(p,dt,n,photos){playRoam(p,dt,n,photos);peterPose(p)}
+import {unthread as detachWeb} from './aerial'
 import {neighborhood} from './nyAtlas'
 function playRoam(p,dt,n,photos){if(wheel(p,n)){if(who)hush();if(p.relay)veilHUD(p);return}if(p.fittingRoom){skinStep(p,dt,n);return}let v=p.voyage,a=p.at,m=v.mode;let second=a.x>270,bx=second?326:211,mission=LevelManager.missions[second?1:0];let show=p.player===me&&m===3&&!p.inquiry&&a.space===1&&Math.hypot(a.x-bx,a.z-266)<60
 pinsNear(p,p.player===me&&m===3&&!p.inquiry&&v.inGame)
 if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(!p.inquiry||v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x> -1500&&a.x<950&&v.hero<2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
- let door=neighborhood(p,m,tell);if(door)near=door; if(show&&Math.hypot(a.x-bx,a.z-266)<=4)near={mission:true,name:v.hero?'Requires Brody':!LevelManager.ready(p,mission)?'Complete First Light first':'Start '+mission.name};if(m===3&&v.hp<=0){
+ let door=neighborhood(p,m,tell);if(door)near=door;
+ if(m===3&&!v.seat&&!p.deck&&v.destination===3){let X=a.x+3000,Z=a.z,Y=a.y;let gate=(name,x,y,z,r)=>({nyDoor:true,name,lift:[1,x-3000,y,z],r});
+ if(Y>140&&near?.nyDoor)near=null
+ if(Y<5&&Math.hypot(X,Z-17)<5)near=gate('Elevator  •  Penthouse',20.6,168.22,6,-Math.PI/2)
+ if(Y>165&&Y<171&&Math.abs(Z)<3.3&&X>31.6&&X<40)near=X>35?gate('Enter penthouse',33.2,168.22,1.06,Math.PI/2):gate('Exit to helipad',37.7,167.4,0,-Math.PI/2)
+ if(Y>167&&Y<171&&X>18.5&&X<24&&Math.abs(Z-6)<2.4)near=gate('Elevator  •  Street',0,1.25,20,Math.PI)
+ } if(show&&Math.hypot(a.x-bx,a.z-266)<=4)near={mission:true,name:v.hero?'Requires Brody':!LevelManager.ready(p,mission)?'Complete First Light first':'Start '+mission.name};if(m===3&&v.hp<=0){
   if(!p.deathClock){p.reviveStop=closestStop(p);p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
   p.deathClock+=dt;tumble(p,dt);if(p.taken)devour(p,dt)
   if(p.deathClock>=(p.finalShot?.seconds??duration())&&(!p.fallState?.flying||p.deathClock>2.65))respawn(p,p.reviveStop||closestStop(p))
@@ -105,7 +112,7 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
  if(Math.abs(a.x)<6&&a.z < -7 && !passed){passed=true;tell('Follow the planks to the bell',2.3)}
  v.hit=Math.max(0,v.hit-dt*2.6);if(a.y< -6||(a.x< -1500?Math.abs(a.x+2800)>720||Math.abs(a.z)>740:Math.abs(a.x-(a.x>950?1200:0))>630||Math.abs(a.z)>460)){respawn(p);tell(v.destination===3?'Back in Midtown':v.destination===2?'Back at Artisan Plaza':'Back at Amity Pier');return}
  if(v.hero===1)v.hours+=dt/3600
- const button=f.use||v.use.pressed;if(button&&near?.nyDoor){tell(near.name+"   /   Interior not open yet",3);return}if(button&&near?.mission){if(!v.seat&&!p.deck&&!v.boss&&LevelManager.eligible(p,mission)){hush();holster(p);v.mode=4;draw(p,null);if(second)startCove(p);else startCase(p)}else tell(!LevelManager.ready(p,mission)?'Complete First Light first':'Requires Brody on foot outside combat');return}if(button&&near?.realm)readSite(p,near,tell);else if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[1,near.x,1.2,near.z]);if(near===ports[0]){v.mode=6;return}if(near!==bell)tell(near.name+'   •   '+near.note)}
+ const button=f.use||v.use.pressed;if(button&&near?.lift){detachWeb(p);p.at=near.lift;p.rotation.y=near.r;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.turn=near.r;c.eye.look.tilt=0}sound(near.name.startsWith('Elevator')?'cdn/sfx-modern-lift-ascending-ding-then-doors-glide-open.mp3':'cdn/sfx-short-sliding-metal-glass-door.mp3');return}if(button&&near?.nyDoor){tell(near.name+"   /   Interior not open yet",3);return}if(button&&near?.mission){if(!v.seat&&!p.deck&&!v.boss&&LevelManager.eligible(p,mission)){hush();holster(p);v.mode=4;draw(p,null);if(second)startCove(p);else startCase(p)}else tell(!LevelManager.ready(p,mission)?'Complete First Light first':'Requires Brody on foot outside combat');return}if(button&&near?.realm)readSite(p,near,tell);else if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[1,near.x,1.2,near.z]);if(near===ports[0]){v.mode=6;return}if(near!==bell)tell(near.name+'   •   '+near.note)}
  let k=[n.up||v.one.pressed,n.right||v.two.pressed,n.down||v.three.pressed,n.left||v.four.pressed].findIndex(Boolean);if(f.pose){k=p.emoteIndex||0;p.emoteIndex=(k+1)%4}if(k>=0)reaction(p,k)
  let wet=a.y< -1.06||p.motion.move.swims;v.panic=wet&&!v.hero;fear=Math.max(0,fear-dt)
  if(!wet && !p.motion.move.airborne && a.y>-.45){ashore+=dt;if(ashore>.8)swimWarned=false}else ashore=0
