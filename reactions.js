@@ -107,7 +107,7 @@ function stroke(p,b,m,t){
  s.drive+=(Math.min(1,Math.hypot(m.x,m.z)/(panic?1.15:2.3))-s.drive)*(1-Math.exp(-dt*7))
  const f=s.drive; s.clock+=dt*((panic?4.8:2.9)+f*(panic?2.45:1.61));let q=s.clock
  const beat=Math.floor(q/Math.PI),roll=Math.sin(q),lift=Math.cos(2*q-.7),turn=p.rotation.y
- b.floatLift=.059+.135*f+lift*(panic?.043:.026)
+ b.floatLift=.037-.018*f+lift*(panic?.043:.026)
  pose(b,'spine',-.11-.11*f,.12*roll,f*roll*.12,.44)
  pose(b,'chest',-.08,roll*(panic?.18:.32),.086*roll,.56)
  pose(b,'head',.15+f*.55+.055*lift,panic?.32*Math.sin(q*.49):.34*Math.max(0,roll)*f,.09*roll,.66)
@@ -120,7 +120,7 @@ function stroke(p,b,m,t){
  if(beat===s.beat)return;s.beat=beat
  const d=beat%2?-1:1,c=Math.cos(turn),u=Math.sin(turn),x=a.x+d*.45*c-u*f*.41,z=a.z-d*.45*u-c*f*.41,y=tideAt(1,x,z);if(!(y<0&&y>-2))return
  let at=[1,x,y+.08,z],power=.31+.53*f+(panic?.16:0)
- spawn({at,passable:true,strikeFX:{shape:2,speed:[0,-1.17,0],life:.22},'water/wake':{wide:.28+.26*power},ends:t+.22})
+ spawn({at,passable:true,strikeFX:{shape:2,speed:[0,-.73,0],life:.22},'water/wake':{wide:.115+.092*power},ends:t+.22})
  surfAudio('cdn/sfx-short-footstep-splash-in-surf.mp3',at,{gain:.23*power,rate:.78+.11*d+.23*f})
  for(let i=0;i<12;i++){let l=.017+.018*Math.sin(i*2.43)**2;spawn({at,passable:true,strikeFX:{shape:4,speed:[power*(d*c*.55+Math.cos(i*2.4)),power*(.75+i*.13),power*(Math.sin(i*2.4)-d*u*.55)],life:.42},ends:t+.42,size:[l,l*1.33,l],rotation:[0,0,d*.35],color:[.93,.024,211]})}
 }
