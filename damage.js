@@ -1,15 +1,16 @@
+import {stress} from './coach'
 import {shock} from './trauma'
 import {dent} from './puncture'
 import {burstNear} from './blowout'
 import {sound} from 'lib/sound'
 import {byId} from './fleet'
 export const schema={burn:'f32',wear:'f32'},local=true
-export function wound(t,n,z,side=0,y=1){if(!t?.at||t.motorArt===undefined||t.ruined)return
-let boat=byId.get(t.motorArt).sea,critical=boat?z>.6&&y<2.3:z<-.75&&y<1.48||z>1.36&&y<1.18
+export function wound(t,n,z,side=0,y=1,panel=null){if(!t?.at||t.motorArt===undefined||t.ruined)return
+stress(t,n,z,side,panel);let boat=byId.get(t.motorArt).sea,critical=boat?z>.6&&y<2.3:z<-.75&&y<1.48||z>1.36&&y<1.18
 
 t.harm=Math.min(100,(t.harm||0)+n*.48);t.heat=(t.heat||0)+(critical?n:n*.08);if(!t.damage)t.damage={wear:t.harm/100};else t.damage.wear=t.harm/100
 if(t.heat>=95&&!t.fuse){t.fuse=time.now+1.65;t.originZ=Math.sign(z)||-1;t.originX=Math.sign(side)||1}}
-export function hitRide(t,h,n){if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y);return true}
+export function hitRide(t,h,n){let part=t?.coach!==undefined?t:null;if(part)t=t.at.parent;if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;if(part){let r=t.rotation,c=Math.cos(r.y),s=Math.sin(r.y),x=h.x-t.at.x,z=h.z-t.at.z;dent(part,{x:x*c-z*s,y:h.y-t.at.y,z:x*s+z*c,nx:h.nx*c-h.nz*s,ny:h.ny,nz:h.nx*s+h.nz*c})}else dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y,part);return true}
 function zone(t,i,boat){
  const u=(i%2?1:-1)*(boat?1.27:.73),v=(Math.floor(i/2)-1)*(boat?3.8:1.68),a=t.rotation.y,c=Math.cos(a),s=Math.sin(a)
  return [1,t.at.x+c*u+s*v,t.at.y+(boat?1.9:1.01)+u*Math.sin(t.rotation.z)-v*Math.sin(t.rotation.x),t.at.z-s*u+c*v]

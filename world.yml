@@ -1,1 +1,1 @@
-tools: [lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/sound, arrival, damage, chassis, portraitBody, coastline, follow]
+tools: [lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/sound, arrival, coach, damage, chassis, portraitBody, coastline, follow]
