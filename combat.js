@@ -28,9 +28,11 @@ for(let t of all)if(t.lifeFX!==undefined){if(t.lifeFX<=dt){remove(t);continue}t.
 if(!targets.length)for(let i=0;i<6;i++)targets.push({x:i%2?1.85:-1.85,z:-4-i*4.3,resp:0})
 for(let r of targets)if(r.t&&r.t.passable){r.t.passable=false;r.t["physics/body"]={shape:"box",kinematic:true};r.t.at.y=.51}
 for(let r of targets)if(!r.t&&(r.resp-=dt)<=0){if(Math.abs(a.x-r.x)<.86&&Math.abs(a.z-r.z)<.86&&a.y<2)continue;r.t=make(2,r.x,.51,r.z);r.hp=60}
-if(input.bell&&!fish){fish=make(1,0,-.8,-43);v.boss=100;fish.ageFX=0;audio('cdn/sfx-loud-brass-ship-bell.mp3',[1,1.9,2.2,-33],1.5)}
-if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(lock>0?q?.48:0:1);let l=Math.max(0,1-Math.abs(b-5.6)/1.3);f.x=7*Math.sin(b*Math.PI*2/7)*(1-l);f.y=-.93+2.23*l+.2*Math.sin(clock*4);f.z=-43+10*l;fish.rotation.y=Math.cos(b*Math.PI*2/7)*1.3*(1-l);fish.rotation.x=l*.46
-if(b<3)fish.warnFX=false;if(b>=3.6&&!fish.warnFX){fish.warnFX=true;label(f,'⚠   LUNGE');audio('cdn/sfx-huge-ocean-splash.mp3',[1,f.x,.35,f.z],1.65)}
+if(input.bell&&!fish){fish=spawn({white:{},at:[1,0,-.8,-43],rotation:[0,0,0],size:[8,8,8],passable:true});all.push(fish);v.boss=100;fish.ageFX=0;audio('cdn/sfx-loud-brass-ship-bell.mp3',[1,1.9,2.2,-33],1.5)}
+if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(lock>0?q?.48:0:1);let l=Math.max(0,1-Math.abs(b-5.6)/1.3);if(!fish.white)fish.white={};let rig=fish.white,dir=b*Math.PI*2/7,raise=l*l*(3-2*l),bank=Math.sin(dir)
+ f.x=7*bank*(1-raise);f.y=-.94+2.14*raise+.13*Math.sin(clock*4);f.z=-43+10*raise;fish.rotation.y=Math.cos(dir)*1.34*(1-raise);fish.rotation.x=raise*(.39-.32*Math.tanh((b-5.58)*6));fish.rotation.z=.21*bank*(1-raise)+rig.pain*.16
+ rig.beat+=dt*(lock>0?2.1:4.96+raise*4.7);rig.turn=bank*(1-raise);rig.rush=raise;rig.pain=Math.max(0,rig.pain-dt*3.3);rig.bite=.118+.037*Math.sin(rig.beat*.83)+.845*Math.min(1,Math.max(0,(b-4.61)*1.85))*Math.max(0,Math.min(1,(5.6-b)*5.6))
+ if(b<3)fish.warnFX=false;if(b>=3.6&&!fish.warnFX){fish.warnFX=true;label(f,'⚠   LUNGE');audio('cdn/sfx-huge-ocean-splash.mp3',[1,f.x,.35,f.z],1.65)}
 if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35);if(a.z< -30&&Math.abs(a.x)<4&&a.y<2){hurt(p,25,'SHARK STRIKE',1,5,3)}}
 if(lock>0&&q&&barrel){let t=6-lock,u=Math.min(1,t/.53);barrel.at=[1,barrel.fromX*(1-u)+(f.x+2.6)*u,barrel.fromY*(1-u)+(-.81+.15*Math.sin(clock*5))*u+Math.sin(u*Math.PI)*2,barrel.fromZ*(1-u)+f.z*u];barrel.rotation=[u*7.52+.2*Math.sin(t*4),t,.3*Math.cos(t*6)];line(f,barrel.at,11,.046,.05);if(t>=.53&&!barrel.splashed){barrel.splashed=true;strikeAt('water',{x:f.x+2.6,y:-1.34,z:f.z,nx:0,ny:1,nz:0},false)}}}
 if(barrel&&(!fish||lock<=0||!q)){remove(barrel);barrel=null}
@@ -132,6 +134,6 @@ if(power){}else if(strike){audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=c
  else fx(bolt,.62,(u,d)=>{let f=Math.min(1,(.62-u.lifeFX)/span)*Math.max(0,1-.73/Math.max(1,r));u.at=[1,hand.x+dx*f,hand.y+dy*f,hand.z+dz*f];if(u.lifeFX>.25)line(hand,u.at,11,.014,.044)})}}
 if(!target)return
 const impact=[1,dest.x,dest.y,dest.z];if(!box||q||strike||power)audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));if(!box&&!power&&!strike&&!q)strikeAt('water',{x:dest.x,y:dest.y,z:dest.z,nx:0,ny:1,nz:0,quiet:true},false);else if(!box||q||strike||power)spray(dest,box?11:10,9);if(!power)v.charge=Math.min(100,v.charge+12)
-if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');remove(fish);fish=null}}
+if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{if(fish?.white)fish.white.pain=1;v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');remove(fish);fish=null}}
 }
 export function holster(p){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null);remove(gun);gun=null;gripping=false}}
