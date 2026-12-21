@@ -32,5 +32,6 @@ export function step(t,dt){let f=t.strikeFX,u=f.speed,left=t.ends-time.now
  if(t.size.x>.016&&Math.abs(u.x)+Math.abs(u.z)>1.65&&Math.random()<.32){let a=t.at;spawn({strikeFX:{shape:2,speed:[0,-1.4,0],life:.09},at:[1,a.x,a.y+.055,a.z],size:[.13,.13,.13],passable:true,'water/wake':{wide:.13},ends:time.now+.09})}
  destroy(t);return}}
  else {t.rotation.x+=dt*16;t.rotation.y+=dt*8}
- if(left<.13){let d=Math.max(0,left/(left+dt));t.size.x*=d;t.size.y*=d;t.size.z*=d}
+ if(left<=0){destroy(t);return}
+ if(left<.13&&dt>0){let d=left/(left+dt);t.size.x*=d;t.size.y*=d;t.size.z*=d}
 }
