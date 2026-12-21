@@ -9,7 +9,7 @@ import {pose} from 'lib/motion'
 let foot=0
 // A player's hand on their person (you.yml), and the step that walks them. The stick walks their person the way this device's camera looks, at a walk under a soft push and a run under a full one. This file says where they want to go and how that feels: how quickly they set off and stop, and how a jump goes. The mover takes them there over the land and whatever stands on it, in this step.
 import { move } from "lib/motion/move";
-import {travel} from './wings'
+import {travel as soar} from './wings'
 export const schema = { move: "stick", jump: "button", slow: "button" };
 export const starts = { jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
 const RUN = 5; // meters a second at a full push: a run
@@ -43,7 +43,7 @@ export function step(own, dt) {
   // a key let go of early is a short jump
   if (wants > 0 && stood > 0) { go.vy = LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
-  if(own.voyage.hero===2){go.step=.92;travel(own,go,dt,hand.jump)}
+  if(own.voyage.hero===2){go.step=.92;soar(own,go,dt,hand.jump)}
   const fell = go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const oldX=own.at.x,oldZ=own.at.z;
