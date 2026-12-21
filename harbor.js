@@ -27,10 +27,9 @@ const docks=[
  [28,0,26,0,9],
  [38,0,26,0,9],
 ]
-let active=false
+
 export function setHarbor(enabled){
- if(enabled===active)return
- active=enabled
+ if(enabled){for(const t of having('harbor'))return}
  if(!enabled){for(let t of having('harbor'))destroy(t);return}
  spawn({harbor:true,passable:false,at:[1,0,-41.35,-300],color:[.43,.061,213],size:[2000,80,750],'water/body':{clear:3,waves:[.25,.2]}})
  for(let [x,y,z,yaw,k] of docks)spawn({harbor:true,passable:false,at:[1,x,y,z],rotation:[0,yaw,0],waterfront:k})
