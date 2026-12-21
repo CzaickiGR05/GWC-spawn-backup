@@ -9,6 +9,8 @@ export function column(x,z,space){
  const h=terrainHeight(x,z,space)
  if(space!==1)return h
  const distance=roadsD(x,z)
+ // Graded lots on the narrow north spit, not a dune ridge through the cottages.
+ if(x>278&&x<349&&z< -12){let f=sat(Math.min(x-278,349-x,-12-z,z+121)/16);if(f>0)return h+(.07+.013*(x-310)*.1-h)*f*f*(3-2*f)}
  const cape=x< -118&&z>185; if(distance>(cape?28:10))return h
  // Keep the two channels open below the timber crossings.
  if((Math.abs(x-380)<6&&z>41&&z<81)||(x>443&&x<475&&Math.abs(z-156)<5))return h
@@ -32,8 +34,9 @@ export const dye=[.51,.36,.23]
 
 // Road-space paint mask, sampled by the same fragment as the cracked asphalt.
 const lanes=new OffscreenCanvas(4096,3072),pen=lanes.getContext('2d')
-pen.scale(5.5,5.5);pen.translate(235,183);pen.strokeStyle='white';pen.lineWidth=.215;pen.setLineDash([3,3]);
-for(let route of roads){pen.beginPath();for(let [x,z] of route)pen.lineTo(x,z);pen.stroke()}
+pen.scale(5.5,5.5);pen.translate(235,183);pen.fillStyle='black';pen.fillRect(-235,-183,745,559);pen.lineJoin='round';pen.lineCap='round'
+function stripe(width,color,dash=[]){pen.strokeStyle=color;pen.lineWidth=width;pen.setLineDash(dash);for(let route of roads){pen.beginPath();pen.moveTo(...route[0]);for(let i=1;i<route.length-1;i++){let [x,z]=route[i],point=j=>{let [u,v]=route[j],k=Math.min(.31,5/Math.hypot(u-x,v-z));return [x+(u-x)*k,z+(v-z)*k]};pen.lineTo(...point(i-1));pen.quadraticCurveTo(x,z,...point(i+1))}pen.lineTo(...route[route.length-1]);pen.stroke()}}
+stripe(9.6,'#222');stripe(8.7,'#888');stripe(8.05,'white');stripe(7.26,'#0ff');stripe(6.94,'white');stripe(5.66,'#ddd');stripe(4.83,'white');stripe(2.68,'#ddd');stripe(1.94,'white');pen.lineCap='butt';stripe(.215,'#f00',[3.4,4.3]);
 export const textures={amityPaint:{source:lanes}}
 export const shader=`
 fn fragment(c:VertexOutput)->Lit{
@@ -44,8 +47,12 @@ fn fragment(c:VertexOutput)->Lit{
  let base=mix(a.color,b.color,variation)*mix(vec3f(.93,.91,.86),vec3f(1.06,1.06,1.08),.5+patches*.7);
  let normal=normalize(mix(a.normal,b.normal,variation));
  let uv=(c.at.xz+vec2f(235.,183.))*5.5/vec2f(4096.,3072.);
- let paint=textureSample(amityPaint,repeatSampler,uv).a*step(0.,min(uv.x,uv.y))*step(max(uv.x,uv.y),1.0);
+ let mask=textureSample(amityPaint,repeatSampler,uv).rgb*step(0.,min(uv.x,uv.y))*step(max(uv.x,uv.y),1.0);
  let damp=1.-smoothstep(-1.46,-.28,c.at.y+.15*patches);
- let asphalt=mix(base*mix(vec3f(1.),vec3f(.42,.49,.55),damp),vec3f(.96,.62,.055)*clamp(.57+a.color.r*2.,.5,1.),paint*clamp(.74+patches*.26,.38,.96));
+ let edge=max(0.,mask.g-mask.r);let paint=max(0.,mask.r-mask.g);
+ let wear=clamp(.69+patches*.25+.27*(a.color.r-b.color.r),.32,.94);
+ let tar=vec3f(.069,.074,.079)*(.7+clamp(dot(base,vec3f(.9)),.03,.85))*(.84+.16*patches);
+ let grade=mix(base,tar,clamp(max(mask.r,mask.g)*1.08,0.,1.));
+ let asphalt=mix(mix(grade,vec3f(.82,.81,.71),edge*wear)*mix(vec3f(1.),vec3f(.42,.49,.55),damp),vec3f(.96,.62,.055)*clamp(.57+a.color.r*2.,.5,1.),paint*clamp(.74+patches*.26,.38,.96));
  return Lit(asphalt,c.at,normal,mix(a.roughness,.24,damp),a.metalness,vec3f(0.));
 }`
