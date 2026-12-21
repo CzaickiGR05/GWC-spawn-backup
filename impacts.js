@@ -5,7 +5,7 @@ import {lies} from './land/ground'
 const palette={wood:[.74,.1,72],grass:[.5,.1,115],sand:[.84,.074,81],road:[.39,.01,260],stone:[.65,.013,250],metal:[.91,.15,73],glass:[.88,.06,204],water:[.94,.036,215]}
 const clips={wood:'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3',grass:'cdn/sfx-sharp-thwip-into-dirt-clumps-falling.mp3',sand:'cdn/sfx-sudden-soft-sand-puff-hit.mp3',road:'cdn/sfx-sharp-asphalt-impact-gravel-skitters.mp3',stone:'cdn/sfx-hard-crack-of-chipped-rock.mp3',metal:'cdn/sfx-sharp-metallic-impact-ping-and-ring.mp3',glass:'cdn/sfx-small-glass-crack-tinkling-shards.mp3',water:'cdn/sfx-sharp-single-small-plunk-splash.mp3'}
 function surface(t,x,y,z){
- if(t?.waterfront===undefined){let [s,g,r]=lies(x,y,z);return r>.48?'road':g>s?'grass':'sand'}
+ if(t?.cape!==undefined)return t.cape===0||t.cape===9?'stone':t.cape===14?'metal':'wood';if(t?.waterfront===undefined){let [s,g,r]=lies(x,y,z);return r>.48?'road':g>s?'grass':'sand'}
  const k=t.waterfront,a=t.rotation.y,c=Math.cos(a),s=Math.sin(a),X=Math.abs((x-t.at.x)*c-(z-t.at.z)*s),Z=(x-t.at.x)*s+(z-t.at.z)*c
  if(k===6&&X<.41&&y>1.77&&y<2.57||k===0&&y>3)return 'metal'
  if(k===3)return y>1.17&&y<1.97?'glass':'metal'

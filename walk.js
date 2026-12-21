@@ -48,7 +48,7 @@ export function step(own, dt) {
   if(!go.airborne && (travel>.0001||fell>SOFT)){
     const a=own.at,hit=raycast([1,a.x,a.y-.35,a.z],[0,-1,0],.77,own)
     const [sand,grass,road]=lies(a.x,a.y,a.z)
-    const kind=go.swims||a.y<.76?'water':hit?.thing?.waterfront!==undefined?'wood':road>.48?'road':grass>sand?'grass':'sand'
+    const kind=go.swims||a.y<.76?'water':hit?.thing?.waterfront!==undefined||[7,8,25,6].includes(hit?.thing?.cape)?'wood':road>.48?'road':grass>sand?'grass':'sand'
     const changedFloor=materialUnderfoot!==''&&materialUnderfoot!==kind
     foot-=travel
     if(changedFloor||foot<=0||fell>SOFT){
