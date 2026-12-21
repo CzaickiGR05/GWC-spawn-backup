@@ -12,12 +12,14 @@ for(let b of targets)if(b.t&&Math.hypot(X-b.x,Y-.5,Z-b.z)<R+.64){hit=true;if((b.
 for(let key of ['cape','strand'])for(let o of near(pos,R,key))if(smash(o,N,x,z))hit=true
 for(let o of near(pos,R,'locals'))if(!o.down){trip(o,X,Z);o.kick=[x*6,4,z*6];o.wounds=(o.wounds||0)+1;hit=true}
 if(fish?.at&&v.boss&&Math.hypot(fish.at.x-X,fish.at.y-Y,fish.at.z-Z)<R+3){hit=true;fish.white.pain=1;if(superShot&&v.boss<=5)v.boss=0;else if(power||superShot){let n=Math.min(f.cap||0,N/10,v.boss-1);if(n>0){f.cap-=n;v.boss-=n}}else v.boss=Math.max(0,v.boss-N/10)}
-if(hit&&!power)v.charge=Math.min(100,v.charge+12)
+if(hit&&!power&&!superShot)v.charge=Math.min(100,v.charge+12)
 if(superShot){let ring=spark(pos,12,1,.36);ring.rotation=[0,0,0];sound('cdn/sfx-fiery-shockwave-blast.mp3',pos,{gain:.58})}
 if(hit||superShot)spawn({at:pos,ends:t+.4,passable:true,'fx/emit':{fire:superShot?4:1,smoke:.6,out:R*.34,lasts:.46}})
 }
 if(f.fire&&f.begin&&t-f.begin>.16&&!power&&f.heat<1){if(!p.roar)p.roar=sound('cdn/sfx-blasting-dragon-fire-breath-loop.mp3',p,{gain:.46});if(!(f.sweep>t)){for(let i=1;i<=4;i++)blast(a.x+x*i*2,a.y+D[1]*2*i,a.z+z*i*2,.81+i*.42,9);f.sweep=t+.14}}else if(p.roar){p.roar.stop(.1);p.roar=null}
 if(input.fight&&!power&&t>=(f.melee||0)){f.combo=t-(f.end||-9)<.58?(f.combo+1)%3:0;f.end=t+.5;f.melee=t+.37;blast(a.x+x,a.y,a.z+z,f.combo===1?3:1.9,35+18*f.combo);sound('cdn/sfx-heavy-swing-whoosh-thud.mp3',p)}
+if(f.combo===2&&t>=f.end-.14&&t<f.end&&!f.slam){f.slam=true;spark([1,a.x,a.y-.77,a.z],12,.83,.18);blast(a.x,a.y,a.z,2.6,38)}
+if(f.combo!==2)f.slam=false
 if(f.end>t&&f.combo===0){p.motion.move.x+=x*dt*19;p.motion.move.z+=z*dt*19}
 if(power&&t>(f.trail||0)){f.trail=t+.045;spark([1,a.x,a.y-.45,a.z],10,.57,.23)}
 if(p.rush&&t>=(f.bump||0)){blast(a.x+x,a.y,a.z+z,1.4,200);f.bump=t+.12;spark([1,a.x,a.y-.7,a.z],10,.38,.16)}

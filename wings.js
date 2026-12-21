@@ -5,11 +5,12 @@ export function rig(p){let b=p.performer;if(b?.drake===0)return b
  b=spawn({drake:0,at:[1,0,0,0],size:[1,1,1],rotation:[0,0,0],passable:true});p.performer=b;b.driver=p;b.bits=[];return b}
 export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=p.at,f=p.fireState||{},r=p.rotation.y,s=min(1,hypot(m.x,m.z)/5),u=t*14,e=max(0,1-(t-(p.emTime??-10))/2),k=p.emKind,j=k===1?sin(e*3.14159):0,hit=max(0,(f.end||0)-t)*2,fl=p.glide||p.power>0||m.swims,wing=fl?1:.59,rest=t-(p.restStart??t)>8?max(0,sin(t*1.6)):0
  if(!p.restStart||s>.05||fl||e||f.fire)p.restStart=t
- b.at=[1,a.x,a.y-p.size.y*.5+.407+.018*sin(t*3)+s*.034*sin(u*2)+j*.86+(hit&&f.combo===2?.46*sin(hit*3):0),a.z];b.rotation=[p.rush?-.48:v.hit*.3,r+(hit&&f.combo===1?hit*6.283:0),k===1?e*6.283:.05*s*sin(u)]
+ b.at=[1,a.x,a.y-p.size.y*.5+.407+.018*sin(t*3)+s*.034*sin(u*2)+j*.86+(hit&&f.combo===2?.46*sin(hit*3):0),a.z];b.rotation=[p.rush?-.48:v.hit*.3,r+(hit&&f.combo===1?hit*6.283:0),k===1?e*6.283:.05*s*sin(u)-.17*p.walk.move.right]
  let i=0;function part(n,parent,x,y,z,A=0,H=0,Z=0,w=1){let o=b.bits[i];if(!o||o.drake!==n){if(o)destroy(o);o=b.bits[i]=spawn({drake:n,passable:true,at:[parent,x,y,z],rotation:[0,0,0],size:[1,1,1]})}i++;o.at=[parent,x,y,z];o.rotation=[A,H,Z];o.size=[w,1,1];return o}
+ if(k===0&&e>.81&&p.ringTime!==p.emTime){p.ringTime=p.emTime;spawn({drake:13,at:[1,a.x-.96*sin(r),a.y+.04,a.z-.96*cos(r)],rotation:[0,r,0],passable:true,ends:t+.65})}
  let head=part(1,b,0,.475-.19*(p.rush?1:0),-.385,-.06-.48*(hit&&f.combo===0?hit:0)+.12*(k===3?e:0)*sin(26*t),.13*sin(2*t)+rest*.68,e&&k===2?.23:0)
  part(2,head,0,-.17,-.137,f.fire?-.66:-.17*e-.35*rest);part(4,b,0,0,.29,.08*sin(t*3),.29*sin(t*4))
- for(let d of [-1,1]){for(let h of [-1,1])part(3,b,d*.163,0,h*.255,fl?-.73:s*.68*d*h*sin(u));part(p.power>0?6:5,b,.13*d,.146,-.12,0,(d<0?Math.PI:0)-d*(1-wing)*1.35,(fl?.51*sin(t*(m.swims?30:11)):.46+.087*sin(4*t)),wing)}
+ for(let d of [-1,1]){for(let h of [-1,1])part(3,b,d*.163,0,h*.255,fl?-.73:s*.68*d*h*sin(u)+.22*(m.airborne?1:0)*h);part(p.power>0?6:5,b,.13*d,.146,-.12,0,(d<0?Math.PI:0)-d*(1-wing)*1.35,(fl?.51*sin(t*(m.swims?30:11)):.46+.087*sin(4*t)+.15*(p.wetUntil>t?sin(t*27):0)),wing)}
  if(e>0&&k!==1&&t>(p.puffAt||0)){p.puffAt=t+.16;spawn({at:[1,a.x-.73*sin(r),a.y+.08,a.z-.73*cos(r)],passable:true,ends:t+.27,'fx/emit':{fire:k===0||k===4?0:.37,smoke:k===0?.52:.05,out:.08,lasts:.38}})}
  let dart=0,dx=0,dz=0
  for(let pt of ports){let X=pt.x-a.x,Z=pt.z-a.z,L=hypot(X,Z);if(L<6&&L>.1){if(!(p.chimed>t)){sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);p.chimed=t+12}dart=max(0,sin(min(3.14,(t+12-p.chimed)*2.7)));dx=(X*cos(r)-Z*sin(r))/L;dz=(Z*cos(r)+X*sin(r))/L;break}}
