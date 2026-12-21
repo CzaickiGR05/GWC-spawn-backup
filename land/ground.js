@@ -38,7 +38,13 @@ pen.scale(5.5,5.5);pen.translate(235,183);pen.fillStyle='black';pen.fillRect(-23
 function stripe(width,color,dash=[]){pen.strokeStyle=color;pen.lineWidth=width;pen.setLineDash(dash);for(let route of roads){pen.beginPath();pen.moveTo(...route[0]);for(let i=1;i<route.length-1;i++){let [x,z]=route[i],point=j=>{let [u,v]=route[j],k=Math.min(.31,5/Math.hypot(u-x,v-z));return [x+(u-x)*k,z+(v-z)*k]};pen.lineTo(...point(i-1));pen.quadraticCurveTo(x,z,...point(i+1))}pen.lineTo(...route[route.length-1]);pen.stroke()}}
 stripe(9.6,'#222');stripe(8.7,'#888');stripe(8.05,'white');stripe(7.26,'#0ff');stripe(6.94,'white');stripe(5.66,'#ddd');stripe(4.83,'white');stripe(2.68,'#ddd');stripe(1.94,'white');pen.lineCap='butt';stripe(.215,'#f00',[3.4,4.3]);
 export const textures={amityPaint:{source:lanes}}
+// Distance to the lane in metres, independent of texture texels.
+let segments=[]
+for(let path of roads){let [x,z]=path[0],run=0
+ function add(u,v){let len=Math.hypot(u-x,v-z);segments.push(`{let d=p-vec2f(${x},${z});let dir=vec2f(${(u-x)/len},${(v-z)/len});let l=clamp(dot(d,dir),0.,${len});let r=d-dir*l;let dist=dot(r,r);if(dist<best.x){best=vec2f(dist,l+${run});}}`);x=u;z=v;run+=len}
+ for(let i=1;i<path.length-1;i++){let [cx,cz]=path[i];function point(j){let [u,v]=path[j],k=Math.min(.31,5/Math.hypot(u-cx,v-cz));return [cx+(u-cx)*k,cz+(v-cz)*k]}let [a,b]=point(i-1),[e,f]=point(i+1);add(a,b);for(let j=1;j<=4;j++){let t=j/4,w=1-t;add(w*w*a+2*w*t*cx+t*t*e,w*w*b+2*w*t*cz+t*t*f)}}add(...path[path.length-1])}
 export const shader=`
+fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 fn fragment(c:VertexOutput)->Lit{
  let a=ground(c,0,1.18);
  let b=ground(c,0,3.37);
@@ -49,10 +55,16 @@ fn fragment(c:VertexOutput)->Lit{
  let uv=(c.at.xz+vec2f(235.,183.))*5.5/vec2f(4096.,3072.);
  let mask=textureSample(amityPaint,repeatSampler,uv).rgb*step(0.,min(uv.x,uv.y))*step(max(uv.x,uv.y),1.0);
  let damp=1.-smoothstep(-1.46,-.28,c.at.y+.15*patches);
- let edge=max(0.,mask.g-mask.r);let paint=max(0.,mask.r-mask.g);
- let wear=clamp(.69+patches*.25+.27*(a.color.r-b.color.r),.32,.94);
+ let aa=clamp(.46*length(fwidth(c.at.xz)),.002,.11);
+ var lane=vec2f(10.,0.);
+ if(max(mask.r,mask.g)>.3){lane=laneDistance(c.at.xz);}
+ let grain=shoreWear(c.at*45.);
+ let edge=1.-smoothstep(.056-aa,.056+aa,abs(lane.x-3.57)+grain*.007);
+ let dash=abs(fract(lane.y/8.4)-.5)*8.4-1.52;
+ let paint=1.-smoothstep(-aa,aa,max(lane.x-.061+grain*.009,dash));
+ let wear=clamp(.84+patches*.13+.23*grain+.34*(a.color.r-b.color.r),.28,.99);
  let tar=vec3f(.069,.074,.079)*(.7+clamp(dot(base,vec3f(.9)),.03,.85))*(.84+.16*patches);
  let grade=mix(base,tar,clamp(max(mask.r,mask.g)*1.08,0.,1.));
- let asphalt=mix(mix(grade,vec3f(.82,.81,.71),edge*wear)*mix(vec3f(1.),vec3f(.42,.49,.55),damp),vec3f(.96,.62,.055)*clamp(.57+a.color.r*2.,.5,1.),paint*clamp(.74+patches*.26,.38,.96));
+ let asphalt=mix(mix(grade,vec3f(.82,.81,.71),edge*wear)*mix(vec3f(1.),vec3f(.42,.49,.55),damp),vec3f(.96,.62,.055)*clamp(.57+a.color.r*2.,.5,1.),paint*wear);
  return Lit(asphalt,c.at,normal,mix(a.roughness,.24,damp),a.metalness,vec3f(0.));
 }`
