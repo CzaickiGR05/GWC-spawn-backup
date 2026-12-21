@@ -228,3 +228,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 — Pause reflects current world instead of hardcoded Amity. Blast survivors on nonhuman rigs recover through capsule motion. My max HP picks Brody 100, Quint 120, Spyro 135, Peter 155, Tony 220; blast damage received 100/95/69/79/48%. Saved health remains percentage to keep swaps fair.
 2026-12-21 • MCU batch 2 adds ten unlocked suits after Heartbreaker, using the shared rig and studio. Mark 7 remains default.
 2026-12-21 • MCU batch 3: slots 22–31 Hammerhead to Mark 50. All unlocked, shared suit and sockets; no category change.
+2026-12-21 • Mark 85 closes MCU at 32. Comics opens with nine armor-local ink treatments; the existing collection now exposes both tabs. Mark 7 remains default. Bleeding Edge deploys stabilizers in flight.
