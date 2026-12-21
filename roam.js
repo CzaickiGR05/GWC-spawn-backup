@@ -55,7 +55,7 @@ let speech,curve,mouth,who,spokenAt=0
 function hush(){speech?.stop(.04);if(who?.['avatar/mood']){const f=who['avatar/mood'];f.on=0;f.n[0]=0;f.n[2]=0;f.more[0]=0}if(mouth)destroy(mouth);mouth=who=speech=null}
 function speak(p,line){
  if(!line||line===p.lastSpokenClip)return
- p.voiceHistory.set(line,time.now);p.lastSpokenClip=line
+ (p.voiceHistory||(p.voiceHistory=new Map())).set(line,time.now);p.lastSpokenClip=line
  if(who)hush()
  who=actor(p)
  // A point in the performer's face, forward relative to their facing.
@@ -78,7 +78,7 @@ const variants=["cdn/value.5277ebb58705db47abeb07a6ca08b6c32c4ae9174c4eee74eb335
 function alternate(p,i,first){return choose(p,first,variants[i])}
 import {emote} from './wings'
 function reaction(p,k){if(p.voyage.hero===2){emote(p,k);return}p.idleBlock=time.now+4;act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(p,16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(p,k))}
-export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3&&a.x<950&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
+export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x<950&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(m===3&&v.hp<=0){
   if(!p.deathClock){p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
   p.deathClock+=dt;tumble(p,dt)
@@ -122,3 +122,9 @@ function remarks(p){
  let i=event+6*v.hero;if(heardExtra[i]>now)return
  heardExtra[i]=now+49;p.nextCue=now+7;speak(p,alternate(p,i,extras[i]))
 }
+const visitorLines=[['cdn/value.ab157f8cba3c57251d1cb1b500cd574890523774b6d5003f9bf711044818eab4.mp3','cdn/value.3dbbbc356b3b7bd618f1ee2b58831983298988ed5bc4874202287f9de4acaf59.mp3'],['cdn/value.430adb6ef627906d97c8a8e34fd76903dead98b94bc500d828c41df51f7a14c8.mp3','cdn/value.7b3aca0a1a0a616d8669773b0f415c81ecb62f2c60b98c49ec6a2af37316f71c.mp3'],['cdn/value.b0daba68bc946dfde2b79c35bfb04a4233dbc78ac4115f72372dd8a76873ce01.mp3','cdn/value.c2a7580f9ec9c9c6b5558cbffb3fd184e6bcfce762fcecce80e64e1df6467c82.mp3']]
+function visitor(p){let v=p.voyage,h=v.hero,key=v.destination*10+h;if(p.visiting!==key){p.visiting=key;p.travelCue=time.now+14+Math.random()*11;p.visitorVoice?.stop(.05)}
+if(!(h===2?v.destination===1:h<2&&v.destination===2)||time.now<p.travelCue||v.boss||v.seat||p.fallState||v.hp<=0||p.showroom||p.valeCombat&&v.destination===2||who||p.bark?.playing||p.nextCue>time.now||v.fire.held)return
+let first=0;if(h===1&&p.at.z>35)first=1;if(h===0&&p.at.z>14)first=1;if(h===2&&p.at.z>-14)first=1
+let prev=p.travelLast||(p.travelLast={});if(prev[h]===first)first=1-first;prev[h]=first;p.travelCue=time.now+107+Math.random()*65;p.nextCue=time.now+8
+let line=visitorLines[h][first];if(h===2)p.bark=p.visitorVoice=sound(line,p,{group:'voice'});else speak(p,line)}
