@@ -12,8 +12,16 @@ export function step(eye) {
   if (e.own === null || e.own.player !== me) { let own = null; for (const t of having("walk", "player")) if (t.player === me) { own = t; break; } if (own === null) return; e.own = own; }
   look.locked = e.own.voyage?.mode===3 && !pointer.touch;
   if (look.tilt > STEEP) look.tilt = STEEP; else if (look.tilt < -STEEP) look.tilt = -STEEP;
-  // on their own feet they face the way it looks; what carries them turns them
-  const own = e.own, turn = Math.fround(look.turn);
-  if (own.rotation !== undefined && own.at?.parent === null && own.rotation.y !== turn) own.rotation.y = turn;
-  eye.camera = wide();
+  // Turn the whole body into travel rather than twisting legs against a camera-locked torso.
+  const own=e.own, go=own.motion.move
+  if(own.rotation!==undefined && own.at?.parent===null && own.voyage.mode===3){
+    const moving=Math.hypot(go.x,go.z)>.45
+    if(own.voyage.fire.held||own.voyage.fight.pressed)own.faceAimUntil=time.now+.42
+    const aim=time.now<(own.faceAimUntil||0)
+    const goal=aim?look.turn:moving?Math.atan2(-go.x,-go.z):own.rotation.y
+    const delta=goal-own.rotation.y
+    const yaw=own.rotation.y+Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-(aim?28:16)*dt))
+    if(Math.abs(delta)>.0001)own.rotation.y=Math.atan2(Math.sin(yaw),Math.cos(yaw))
+  }
+  eye.camera=wide();
 }

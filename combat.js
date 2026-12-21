@@ -4,7 +4,7 @@ import {PERSON} from 'lib/avatar/motion'
 import {motion,stop} from 'lib/motion'
 const aiming=motion(PERSON,'Deck guard',1,(p,t)=>{p.ik('rightHand',.132,.214,-.258);p.ik('leftHand',.056,.19,-.302)},{loop:true})
 import {sound} from 'lib/sound'
-let clearedAim=false
+let clearedAim=false, gripping=true
 let all=[],targets=[],fish,gun,barrel,clock=0,delay=0,combo=0,last=-2,lock=0,freeze=0,ult=0,ammo=6
 function make(n,x,y,z){let t=spawn({tackle:n,at:[1,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:true});all.push(t);return t}
 function remove(t){if(t){destroy(t);all=all.filter(a=>a!==t)}}
@@ -27,7 +27,10 @@ if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35)
 if(lock>0&&q){if(!barrel)barrel=make(3,0,0,0);barrel.at=[1,f.x+2,-.88,f.z];line(f,barrel.at,11,.034,.035)}}
 if(barrel&&(!fish||lock<=0)){remove(barrel);barrel=null}
 let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?8:ult>0&&!q?7:q?6:5
-let changedGun=!gun||gun.tackle!==n;if(changedGun){if(gun){stop(p,aiming,.06);grasp(p,'right',null);grasp(p,'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:p,on:'rightHand',grip:[0,-.05,0]}});all.push(gun);grasp(p,'right',gun);}
+let changedGun=!gun||gun.tackle!==n;if(changedGun){if(gun){stop(p,aiming,.06);grasp(p,'right',null);grasp(p,'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:p,on:'rightHand',grip:[0,-.05,0]}});all.push(gun);gripping=false;}
+if(input.fire||input.fight)p.faceAimUntil=time.now+.42
+const hold=melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
+if(hold!==gripping){grasp(p,'right',hold?gun:null,{fade:.12});gripping=hold}
 // Release the loop on devices that were playing it before the change.
 if(!clearedAim){stop(p,aiming,.08);clearedAim=true}
 let best=100,target=null,box=null
