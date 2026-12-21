@@ -56,7 +56,7 @@ fn fragment(c:VertexOutput)->Lit{
  if(style==6.){width=.153;col*=select(.009,1.,l>.01);if(tag==19.){col=vec3f(.81,.84,.92)*smoothstep(.05,.42,l)*(.59+.54*abs(n.x));}}
  if(style==7.){width=.113;let q=c.pixel.xy;let dots=length(fract(vec2f(q.x+.42*q.y,q.y-.42*q.x)/4.6)-.5);let hatch=step(.86,fract((q.x-q.y)*.153));col*=select(vec3f(.33,.32,.55),vec3f(1.),l>-.12);col*=1.-.44*(1.-smoothstep(.12,.37,dots))*(1.-smoothstep(.15,.65,abs(l)));if(l<-.25){col*=1.-.33*hatch;}if(edge<.36){col+=select(vec3f(.31,.01,.097),vec3f(.01,.23,.48),n.x>0.)*.73;}if(cut==36.&&tag==18.){col=vec3f(.74,.255,.39);}if(cut==37.&&tag==12.){col=vec3f(.01,.54,.74);}}
  if(tag==5.||cut==25.&&tag==9.){col=select(vec3f(1.),vec3f(1.,.94,.76),style==4.);}
- if(edge<width&&tag!=31.){col=vec3f(.002,.002,.005);}
+ if(edge<width&&tag!=31.&&!(cut>=31.&&tag==5.)){col=vec3f(.002,.002,.005);}
  return Lit(vec3f(0.),c.at,eye,1.,0.,col);
  }
  if(tag>5.5){return parkerFabric(c,n,tag);}
