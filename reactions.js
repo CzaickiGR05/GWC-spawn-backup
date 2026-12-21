@@ -21,7 +21,9 @@ export function bystander(p,o,v,limit){let best=limit,who,bone
  for(let t of having('locals')){if(t.down)continue
  let dx=t.at.x-o.x,dy=t.at.y-o.y,dz=t.at.z-o.z,H=t.size.y,duck=t.cower>time.now
  let along=dx*v[0]+dy*v[1]+dz*v[2];if(along<.35||along>limit+1)continue
- if(hypot(dx-v[0]*along,dy-v[1]*along,dz-v[2]*along)<2.6)panic(t,p.at.x,p.at.z,true)
+ if(hypot(dx-v[0]*along,dy-v[1]*along,dz-v[2]*along)<2.6){
+ if(p.voyage.hero){let sign=dx*v[2]-dz*v[0]>0?1:-1;t.dodge={x:sign*v[2],z:-sign*v[0],end:time.now+.44};t.threat=[p.at.x,p.at.z];t.afraid=time.now+3.7;t.fled=false;t.cower=0;t.sheltered=false}
+ else panic(t,p.at.x,p.at.z,true)}
  let scale=duck?.77:1
  for(let [y,w,h,name] of [[.43,.145,.113,'head'],[.19,.245,.226,'chest'],[-.028,.198,.126,'hips'],[-.292,.174,.218,'leftUpperLeg']]){
  let Y=dy+H*((y+.5)*scale-.5),r=H*h*scale,k=w*w/(r*r),A=1+(k-1)*v[1]*v[1],B=dx*v[0]+k*Y*v[1]+dz*v[2],D=B*B-A*(dx*dx+Y*Y*k+dz*dz-w*w);if(D<0)continue
@@ -33,7 +35,7 @@ export function bystander(p,o,v,limit){let best=limit,who,bone
  t.down=now+(t.wounds>1||bone==='head'?35:bone==='chest'?6.5:2.3)
  t.manner='down';sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',t,{gain:.57,rate:1.17});
  bleed(o.x+best*v[0],o.y+best*v[1],o.z+best*v[2],v)
- return {x:o.x+best*v[0],y:o.y+best*v[1],z:o.z+best*v[2]}
+ return {caught:t,x:o.x+best*v[0],y:o.y+best*v[1],z:o.z+best*v[2]}
 }
 function trip(t,x,z){limp(t,true);t.down=time.now+1.85;t.kick=[t.at.x-x,3,t.at.z-z];t.afraid=time.now+4;t.threat=[x,z]}
 export function citizen(t,dt){let now=time.now,l=t.locals,a=t.at,p=l.x*2+l.z,age=now+p
@@ -91,7 +93,16 @@ export function pedImpact(car,X,Z,a,v,u,def){
  for(let o of near(t,14,'locals'))if(o!==t&&!o.down)panic(o,X,Z,false)
  }return loss
 }
-export function slideVictim(t,dt){let f=t.skidHit;if(!f||dt<=0)return
+export function slideVictim(t,dt){let f=t.skidHit,h=t.hooked
+ if(h){let p=h.owner
+ if(!p?.at||!p.voyage?.inGame||!p.voyage.hero||p.voyage.hp<=0||p.voyage.seat||!t.down||time.now>=h.end)t.hooked=null
+ else if(time.now>=h.start){let dx=p.at.x-t.at.x,dz=p.at.z-t.at.z,r=hypot(dx,dz)
+ if(r<1.55)t.hooked=null
+ else{let force=min(13,(r-1.3)*5)
+ if(!h.taut){h.taut=true;knock(t,t.hitBone||'chest',[dx*3/r,1.1,dz*3/r]);sound('cdn/sfx-fishing-reel-fast-ratcheting-pull.mp3',p,{gain:.45})}
+ f=t.skidHit={vx:dx*force/r,vz:dz*force/r,vy:f?.vy??1.3,car:p}
+ }}if(!t.hooked&&f){f.vx*=.22;f.vz*=.22}}
+ if(!f||dt<=0)return
  let a=t.at,speed=hypot(f.vx,f.vz),x=a.x+dt*f.vx,z=a.z+dt*f.vz
  if(speed>.15&&raycast([1,a.x,a.y-.31,a.z],[f.vx/speed,0,f.vz/speed],dt*speed+.23,o=>o===f.car||o===t||o===t.solidNPC||!!o.coach||o.rolling!==undefined)){x=a.x;z=a.z;f.vx*=-.14;f.vz*=-.14}
  let floor=pavement(x,z)+t.size.y/2,y=a.y+(f.vy-=dt*10.7)*dt,drag=Math.exp(-.45*dt)

@@ -28,6 +28,7 @@ export function step(t,dt){slideVictim(t,dt);let low=!!t.motion?.limp
  let lane=t.lane||0;lane+=(side-lane)*Math.min(1,dt*(side?6:2));t.lane=lane
  x+=dz*lane*.78;z-=dx*lane*.78
  let X=x-t.at.x,Z=z-t.at.z,k=Math.min(1,dt*Math.max(1.86,pace*1.58)/(Math.hypot(X,Z)||1));x=t.at.x+X*k;z=t.at.z+Z*k
+ if(t.dodge?.end>time.now){let u=t.at.x+t.dodge.x*dt*3.3,v=t.at.z+t.dodge.z*dt*3.3;if(Math.abs(h(u,v)-h(t.at.x,t.at.z))<.22){x=u;z=v;t.manner='dodge'}}
  for(let i=0;i<3;i++)for(let o of near(t,1.6,'locals')){if(o===t)continue;let u=x-o.at.x,v=z-o.at.z,r=Math.hypot(u,v),gap=o.motion?.limp?1.12:.79;if(r>=gap)continue;if(r<.001){u=dz;v=-dx;r=1}x=o.at.x+u*gap/r;z=o.at.z+v*gap/r}
  if(Math.hypot(x-t.at.x,z-t.at.z)<dt*.27)l.phase=old
  for(let p of near(t,1.55,'voyage')){if(p.voyage.seat||p.deck||Math.abs(t.at.y-p.at.y)>1.5)continue;let u=x-p.at.x,v=z-p.at.z,r=Math.hypot(u,v);if(r<.69&&r>.001){x=p.at.x+.69*u/r;z=p.at.z+.69*v/r}}

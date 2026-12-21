@@ -46,7 +46,7 @@ export function strikeAt(m,h,mark=true){
  }
 }
 export function trace(p,cam,dir,target,box){
- alarm(p.at.x,p.at.z,false);let o=cam.at,d=target?Math.hypot(target.at.x-o.x,target.at.y-o.y,target.at.z-o.z):85
+ if(!p.voyage.hero)alarm(p.at.x,p.at.z,false);else p.spearTime=time.now;let o=cam.at,d=target?Math.hypot(target.at.x-o.x,target.at.y-o.y,target.at.z-o.z):85
  let h=raycast(o,dir,d,p),l=h?h.distance:d,water=dir[1]<0?(-1.35-o.y)/dir[1]:Infinity
  if(water>0&&water<l+4&&(!target||box)){
    for(let i=0;i<4;i++){

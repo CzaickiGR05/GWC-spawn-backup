@@ -134,3 +134,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Vehicle hits use the moving hull instead of a proximity trip or hard stop. Speed and contact angle drive injury, limp impulse and slide. Applies to coasting vehicles too.
 
 2026-12-21 — Orca: instead of a depth wall under way, run onto shore on momentum. My tuning: grounding hits above 4 m/s damage the hull, sand drag strands a fully beached boat. Deployment still needs deep water. Speed and turn shape fading foam on the surface.
+2026-12-21 — Harpoon hits tow fallen islanders toward Quint on retraction, with a short recovery near him; witnesses dodge and warn instead of the revolver alarm.
