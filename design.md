@@ -81,3 +81,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 · Shoreline clearance now applies only to deployment. Driving into water causes spray, drag, temporary lift and flooding with automatic evacuation. Redeploy clears unoccupied duplicates including harbor stock. VU catalog indexed by 16-bit model key, unlocked selection built on open; page by ten with arrows in large collections.
 2026-12-21 · Replaced the steep cape road ramp with my 6.2 m rise spread over 121 m, maximum grade 7.7 percent on the climb.
 2026-12-21 · Heavy vehicle feel: my axle-slip model with load transfer, speed-sensitive rack, three forward ratios, rear grip cut on Space, hull yaw inertia and lateral drift. Grip and steering adjustable.
+2026-12-21 · V opens searchable unlocked fleet, saved favorites, 24 most recent, land/water tabs and bounded page of results. Select before placement.

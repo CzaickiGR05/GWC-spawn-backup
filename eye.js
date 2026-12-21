@@ -11,7 +11,7 @@ export function step(eye,dt) {
   const e = eye.eye, look = e.look;
   if (e.own === null || e.own.player !== me) { let own = null; for (const t of having("walk", "player")) if (t.player === me) { own = t; break; } if (own === null) return; e.own = own; }
   look.sensitivity=e.own.shoulder&&e.own.voyage.mode===3?3*e.aimSpeed.value:3;
-  look.locked = e.own.voyage?.mode===3 && !pointer.touch;
+  look.locked = e.own.voyage?.mode===3 && !e.own.showroom && !pointer.touch;
   if (look.tilt > STEEP) look.tilt = STEEP; else if (look.tilt < -STEEP) look.tilt = -STEEP;
   // Turn the whole body into travel rather than twisting legs against a camera-locked torso.
   const own=e.own, go=own.motion.move

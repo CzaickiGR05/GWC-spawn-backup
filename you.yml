@@ -8,3 +8,4 @@ you:
   at: [2, 0, 900, 0]
   size: [.6, 1.8, .6]
   rotation: [0, 0, 0]
+  motorList: {}
