@@ -23,7 +23,7 @@ export function step(own, dt) {
   // the hand is let go of as its player walks on into another game, and while they ride a thing: they stop
   if (dt === 0 || own.at.parent !== null) { if (go.x !== 0 || go.z !== 0) go.x = go.z = 0; return; }
   // two keys held push no harder than one, and `slow` held makes a full push a soft one: a walk where a hand has keys and no soft push
-  go.hands=true;const hand = own.walk, push = (own.voyage.panic?2.6:1)*  Math.max(1, Math.hypot(hand.move.right, hand.move.forward)) * 1, right = hand.move.right / push, forward = hand.move.forward / push;
+  go.hands=false;go.step=.32;const hand = own.walk, push = (own.voyage.panic?2.6:1)*  Math.max(1, Math.hypot(hand.move.right, hand.move.forward)) * 1, right = hand.move.right / push, forward = hand.move.forward / push;
   if (pointer.touch && !asked) { asked = true; import("./pad.js").then((file) => { pad = file; }); }
   if (pad?.pressed() || hand.jump.pressed) wants = LATE; else if (wants > 0) wants -= dt;
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
@@ -40,6 +40,6 @@ export function step(own, dt) {
   const dock=own.at.y>.64;
   move(own, dt);
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
-  if (!go.airborne && (foot-=Math.hypot(go.x,go.z)*dt)<=0 || fell>SOFT&&!go.airborne) {foot=1.72;const a=own.at; sound(a.y<.15?'cdn/sfx-short-footstep-splash-in-surf.mp3':a.z<1&&Math.abs(a.x)<9?'cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3':'cdn/sfx-one-boot-step-on-beach-sand.mp3',null,{gain:fell>SOFT?.38:.19,rate:1+Math.sin(time.now*12)*.09})}
+  if (!go.airborne && (foot-=Math.hypot(go.x,go.z)*dt)<=0 || fell>SOFT&&!go.airborne) {foot=1.72;const a=own.at; sound(a.y<.15?'cdn/sfx-short-footstep-splash-in-surf.mp3':a.z<1&&Math.abs(a.x)<9?'cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3':'cdn/sfx-one-boot-step-on-beach-sand.mp3',[1,a.x,a.y-.72,a.z],{gain:fell>SOFT?.75:.43,rate:1+Math.sin(time.now*12)*.09})}
   if (fell > SOFT && !go.airborne) haptic(fell > HARD ? "heavy" : "soft");
 }
