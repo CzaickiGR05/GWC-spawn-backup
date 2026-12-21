@@ -1,3 +1,5 @@
-export const backdrop='background:radial-gradient(ellipse 48% 78% at 0% 0%,#7f00ff66,transparent),radial-gradient(ellipse 48% 85% at 100% 100%,#00d2ff55,transparent),linear-gradient(45deg,#1e272e,#0f2027,#203a43,#2c5364);font-family:Segoe UI,Arial,sans-serif;color:white;'
-export const glass='background:#ffffff12;border:1px solid #ffffff26;box-shadow:0 4px 16px #0004;border-radius:16px;'
-export const pill='border-radius:30px;padding:.62em 1.35em;font-weight:600;box-shadow:0 4px 8px #0003;white-space:nowrap;'
+export const backdrop='background:radial-gradient(ellipse at 88% 83%,#39227677,transparent 66%),radial-gradient(ellipse at 12% 10%,#12446388,transparent 61%),#080c1c;font-family:Arial,sans-serif;color:white;'
+export const coastUI='background:linear-gradient(108deg,#031320fa,#092638ed 56%,#0a3949d9);font-family:Arial,sans-serif;color:#fff4da;'
+export const glass='background:linear-gradient(130deg,#1b4156ed,#092234ee);border-top:2px solid #bcd6d766;border-radius:4px;box-shadow:0 10px 24px #00101e55;'
+export const pill='border-radius:5px;padding:.68em 1.5em;font-weight:800;letter-spacing:.06em;box-shadow:0 5px 16px #0003;white-space:nowrap;&:hover{filter:brightness(1.3);transform:translateY(-2px)}&:active{transform:scale(.96)}'
+export const hudPlate='background:linear-gradient(112deg,#041728f5,#0c293be8);color:#fff5df;box-shadow:0 4px 14px #00142545;border:1px solid #9fc7d041;border-radius:5px;'
