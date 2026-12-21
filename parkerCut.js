@@ -7,6 +7,7 @@ fn parkerFabric(c:VertexOutput,n:vec3f,tag:f32)->Lit{
  let palette=array<vec3f,20>(${ink.map(a=>'vec3f('+a.join(',')+')').join(',')});let i=clamp(i32(round(tag))-6,0,19);var col=palette[i];let p=c.cloth.xyz;let cut=spiderBody_cut(c.thing);
  let uv=vec2f(p.x+p.z*.83,p.y-.16*p.z);let q=uv*294.;let f=1.-smoothstep(.25,1.,length(fwidth(q)));let grain=sin(q.x*6.28)*cos(q.y*6.28)*f;
  if(i==19){let r=abs(fract(uv*14.)-.5);col=mix(vec3f(.008,.013,.025),vec3f(.055,.079,.142),.5*dot(step(r,vec2f(.23)),vec2f(1.)));col+=vec3f(.35)*max(1.-smoothstep(.026,.046,r.x),1.-smoothstep(.026,.046,r.y));}
+ if(cut==8.&&i==4&&p.y>1.365&&p.z>.045){col*=.4+.6*smoothstep(.118,.175,p.z+abs(p.x)*.57);}
  if(cut==1.&&i==4&&p.y>1.05&&p.y<1.46&&abs(p.x)<.207){col*=.12+.88*smoothstep(.08,.24,length(vec2f(p.x,(p.y-1.32)*.9)));}
  if(cut==2.&&i==16){col*=2.8+grain*.92;}if(cut==3.&&i!=1){let b=sin(61.*p.x+sin(103.*p.y))*cos(p.y*41.+19.*p.z);col*=.47+.41*b;if(p.y<1.43&&b>.84) {col=vec3f(.32,.125,.066);}}
  if(tag>25.5){col=vec3f(.36,.104,.081);}
@@ -45,13 +46,26 @@ export function sewing(k,grid){
  if(home||ven){let x=S*.04;for(let [r,d,C] of [[.046,-.117,ven?17:6],[.041,-.122,ven?23:21],[.032,-.13,ven?17:22],[.027,-.135,ven?6:5]])ball(x,1.666,d,r,r*(ven?.67:1),.012,C);if(ven){ball(x,1.667,-.147,.021,.009,.004,9);ball(x,1.667,-.151,.006,.007,.002,8)}}
  if(school){ball(.092*S,1.65,-.012,.023,.05,.045,6);ball(.109*S,1.65,-.012,.009,.036,.032,21);cord([[.1*S,1.67,-.016],[.09*S,1.736,-.016],[.055*S,1.78,-.016],[0,1.79,-.016]],.009,6)}
  if(school)ball(X,.87,0,.045,.026,.055,12,a+1);if(jacket){grid(8,10,(u,v)=>body(S*(.19+.31*v+u*(.25+.1*sin(v*PI))),6.8+v*6.5-u*.61,.01+.009*sin(PI*u),suit?21:coat));for(let i=0;i<3;i++)ball(X+S*.048,.894+.023*i,-.024,.006,.006,.006,6,a+1)}
- if(home){ball(S*.088,1.45,.079,.079,.062,.091,10,1);cord([[S*.043,1.46,-.1],[S*.049,1.383,-.162],[S*.041,1.29,-.18]],.003,6,1);grid(4,8,(u,v)=>body(S*(.71-.35*v+.03*u),3.25+2*v,.005,20))}
+ if(home){cord([[S*.043,1.46,-.1],[S*.049,1.383,-.162],[S*.041,1.29,-.18]],.003,6,1);grid(4,8,(u,v)=>body(S*(.71-.35*v+.03*u),3.25+2*v,.005,20))}
  if(ven){cord([[S*.115,1.35,.153],[S*.147,1.472,.022],[S*.162,1.419,-.112],[S*.17,1.225,-.126],[S*.184,1.161,.008]],.019,6,1)}
  if(stark||iron||home||ven||human){let n=home?4:1;for(let j=0;j<n;j++){let y=.875+j*.029,w=.042+j*.006;ball(X,y,0,w,.024,w+.008,iron?17:6,a+1);ball(X,y,-w-.006,.027,.016,.011,home||human?19:iron?17:21,a+1)}}
  if(stark&&!school||iron)for(let j=0;j<5;j++)grid(5,4,(u,v)=>body(S*(.64+.24*j+.14*u),2.8+.59*v,.01,iron?17:6))
  }
  if(human)for(let B of [0,PI])for(let i=-5;i<=5;i++){
  grid(2,16,(u,v)=>body(B+i*.224+.014*u,2.4+11*v,.004,10));grid(32,2,(u,v)=>body(B+(u-.5)*2.24,8+i+.18*cos(20*PI*u)+.05*v,.004,10))}
+ if(home){
+ // A single collapsed hood. Sweep from the left collar round the nape to the right,
+ // then over the rolled opening and down the bag to the centre back seam.
+ const profile=[// radius, back depth, shoulder height, central fall
+ [.068,.048,1.465,0],[.08,.077,1.51,-.006],[.09,.101,1.51,.014],[.097,.124,1.485,.063],[.107,.142,1.469,.084],[.119,.159,1.492,.079],[.125,.17,1.504,.078],[.134,.184,1.502,.084],[.141,.19,1.49,.092],[.147,.184,1.478,.105],[.153,.173,1.472,.122],[.158,.189,1.464,.135],[.16,.195,1.452,.146],[.157,.186,1.439,.166],[.147,.174,1.425,.18],[.134,.161,1.414,.19],[.12,.137,1.406,.198],[.105,.088,1.395,.19]]
+ function fold(u,t,extra,mat){let j=min(profile.length-2,Math.floor(t)),f=t-j,[w,d,y,drop]=profile[j].map((v,i)=>v+(profile[j+1][i]-v)*f)
+ let a=(u-.5)*4.62,s=sin(a),c=cos(a),h=max(0,c),fall=h**1.65,wrinkle=.005*sin(6*a+t*.31)*h+.004*cos(11*a-t*.41)*h
+ let taper=min(1,(1.02+c)*1.35),front=min(1,(1+c)*1.7)
+ return [s*(w*taper+extra),1.42+(y-drop*fall+wrinkle-1.42)*front+min(0,c)*.012,c*(c<0?.12:d+extra+wrinkle)+.008,1,mat]}
+ grid(64,34,(u,v)=>fold(u,17*v,0,10))
+ grid(64,6,(u,v)=>fold(u,7.5+.55*v,.002*sin(v*PI),20))
+ grid(4,20,(u,v)=>fold(.5+(u-.5)*.005,8+8*v,.002*sin(v*PI),20))
+ }
  if(home)grid(2,24,(u,v)=>body(.031*(u-.5),2.5+11*v,.006,6))
  if(suit||old)grid(42,2,(u,v)=>body(PI*2*u,1.65+.46*v,.013,22))
  if(iron)for(let S of [-1,1])for(let B of [0,PI])for(let i of [-1,1]){
