@@ -28,11 +28,11 @@ fn fragment(c:VertexOutput)->Lit{
 const {sin,cos,PI,abs,min,max}=Math,T=2*PI
 export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  g.scale(.25,.25,.25);g.smooth(1.15)
- function grid(n,l,F){let last;for(let j=0;j<=l;j++){let row=[];for(let i=0;i<=n;i++){row.push(F(i/n,j/l));if(i*j)g.quad(last[i-1],last[i],row[i],row[i-1])}last=row}}
+ function grid(n,l,F){let last;for(let j=0;j<=l;j++){let row=[];for(let i=0;i<=n;i++){row.push(F(i/n,j/l));if(i*j){let A=last[i-1],B=last[i],C=row[i],D=row[i-1];if(K&&(A[4]!==B[4]||A[4]!==C[4]||A[4]!==D[4])){let t=F((i-.5)/n,(j-.5)/l)[4];g.quad(...[A,B,C,D].map(p=>[p[0],p[1],p[2],p[3],t]))}else g.quad(A,B,C,D)}}last=row}}
  let kit=K?sewing(K,grid):null
  // Hermite lofts through measured cross-sections: height, width, depth, sagittal offset, skin joint, x offset
  function loft(rows,x,N,material,ribs=0,step=.04,shape=null){let L=rows.length-1;if(K){[material,ribs]=kit.pattern(rows,material,ribs)}
- function point(a,t,e=0,col=null){let j=min(L-1,Math.floor(t)),u=t-j,r=rows[j],b=rows[j+1];function v(i){let A=r[i]||0,B=b[i]||0;return A+(B-A)*u*u*(3-2*u)+.5*u*(1-u)*((1-u)*(B-(rows[max(j-1,0)][i]||0))+u*(A-(rows[min(j+2,L)][i]||0)))}let y=v(0),h=v(1),d=v(2),s=sin(a),c=cos(a),k=shape?shape(y,s,c):0;return [x+v(5)+(h+e+k)*s,y,v(3)-(d+e+k)*c,r[4]+(b[4]-r[4])*u,col===2&&K?(K===2?19:K===3?2:6):col??material(y,s,c)]}
+ function point(a,t,e=0,col=null){let j=min(L-1,Math.floor(t)),u=t-j,r=rows[j],b=rows[j+1];function v(i){let A=r[i]||0,B=b[i]||0;return A+(B-A)*u*u*(3-2*u)+.5*u*(1-u)*((1-u)*(B-(rows[max(j-1,0)][i]||0))+u*(A-(rows[min(j+2,L)][i]||0)))}let y=v(0),h=v(1),d=v(2),s=sin(a),c=cos(a),k=shape?shape(y,s,c):0;return [x+v(5)+(h+e+k)*s,y,v(3)-(d+e+k)*c,r[4]+(b[4]-r[4])*u,col===2&&K?(K===2?21:K===3?2:6):col??material(y,s,c)]}
  grid(N,L*2,(u,t)=>point(T*u,t*L));if(ribs){let w=.00165
  for(let i=0;i<ribs;i++){let a=i*T/ribs;for(let j=0;j<L;j++){let p=point(a,j+.5);if(p[4]<.5||rows[j][1]<.016)continue;grid(3,2,(q,t)=>point(a+(q*2-1)*w/rows[j][1],j+t,.0005+.002*sin(PI*q),2))}}
  let dy=rows[L][0]-rows[0][0],M=Math.round(abs(dy)/step);function along(y){let j=0;while(j<L-1&&(rows[j+1][0]-y)*dy<0)j++;return max(0,min(L,j+(y-rows[j][0])/(rows[j+1][0]-rows[j][0])))}
@@ -44,10 +44,10 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  for(let S of [-1,1]){
  if(!K||K===2||K===3&&S<0||K===6||K===7||K===9)
  // swept triangular mirrored glass on a double bevel
- for(let [scale,z,col] of [[1,.004,3],[.94,.006,2],[.88,.008,3],[.77,.009,5]])grid(24,10,(t,u)=>{let x=(t-.5)*scale+.5,a=(.103+1.06*x)*S,h=(.03+1.86*Math.pow(sin(t*PI),.77))*scale;if(K===3&&t>.26&&t<.66&&u<.61)u=.62;let p=face(a,4.68+x*.99+(u-.5)*h+.46*x*x,z+.004*sin(t*PI)*sin(u*PI),col);return p})
+ for(let [scale,z,col] of [[1,.004,3],[.94,.006,2],[.88,.008,3],[.77,.009,5]])grid(24,10,(t,u)=>{let x=(t-.5)*scale+.5,a=(.103+1.06*x)*S,h=(.03+1.86*Math.pow(sin(t*PI),.77))*scale;if(K>=6)h*=1.19;if(K===3&&t>.26&&t<.66&&u<.61)u=.62;let p=face(a,4.68+x*.99+(u-.5)*h+.46*x*x,z+.004*sin(t*PI)*sin(u*PI),col);return p})
  // raised insignia conforming to the chest and scapulae
- for(let B of [0,1]){if([4,5,10].includes(K)||B&&(K===7||K===8))continue;let f=K===9?2.04:K===1?1.9:K===2?1.63:K===6||K===7?.62:B?1.42:1,C=K===1?10:K===2?21:K===9?17:B?4:3;function badge(x,y,e){return body(B*PI+S*x*f,9.8+y*f,e,C)}
- for(let [i,path] of [[[0,.16],[.14,.56],[.13,1.3],[.066,1.81]],[[.02,.11],[.24,.44],[.28,1.11],[.24,1.6]],[[0,0],[.28,-.18],[.32,-.85],[.27,-1.62]],[[0,0],[.17,-.35],[.18,-1.08],[.12,-2]]].entries())for(let j=0;j<3;j++){let [a,b]=path[j],[c,d]=path[j+1];grid(6,4,(t,q)=>{let w=(K===9?5:K===2?2:1)*(2*q-1)*(.009-.002*(j+t));return badge(a+(c-a)*t+w*(d-b)*2,b+(d-b)*t-w*(c-a)*27,.001+.004*sin(q*PI))})}
+ for(let B of [0,1]){if([4,5,10].includes(K)||B&&(K===7||K===8))continue;let f=K===9?2.42:K===1?1.9:K===2?1.63:K===6||K===7?.62:B?1.42:1,C=K===1?10:K===2?21:K===9?17:B?4:3;function badge(x,y,e){return body(B*PI+S*x*f,9.8+y*f,e,C)}
+ for(let [i,path] of [[[0,.16],[.14,.56],[.13,1.3],[.066,1.81]],[[.02,.11],[.24,.44],[.28,1.11],[.24,1.6]],[[0,0],[.28,-.18],[.32,-.85],[.27,-1.62]],[[0,0],[.17,-.35],[.18,-1.08],[.12,-2]]].entries())for(let j=0;j<3;j++){let [a,b]=path[j],[c,d]=path[j+1];grid(6,4,(t,q)=>{let w=(K===9?6:K===2?2:1)*(2*q-1)*(.009-.002*(j+t));return badge(a+(c-a)*t+w*(d-b)*2,b+(d-b)*t-w*(c-a)*27,.001+.004*sin(q*PI))})}
  grid(10,16,(u,v)=>badge(.063*u*Math.sqrt(sin(v*PI))*(.74+.26*cos(v*PI*3)),-.67+1.25*v,.002+.006*(1-u*u)*sin(PI*v))) }
  let l=S===1?3:6,x=.088*S
  loft([[.978,.035,.045,0,l],[.936,.077,.099,.008,l],[.879,.087,.108,.006,l],[.795,.085,.107,-.009,l],[.693,.079,.095,-.012,l],[.598,.069,.078,-.01,l],[.537,.058,.063,-.004,l+.15],[.507,.052,.061,-.006,l+.5],[.474,.05,.052,0,l+.87],[.41,.056,.066,.018,l+1],[.354,.061,.069,.023,l+1],[.31,.056,.062,.021,l+1],[.254,.047,.055,.017,l+1],[.16,.033,.042,.006,l+1],[.097,.035,.046,0,l+1.44],[.053,.04,.049,0,l+2]],x,32,(y,s,c)=>+(y<.344+.032*c),10,.037)
