@@ -31,6 +31,7 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  v=slow(max(-7,v+d*ax),d*((brake?5.3*contact:0)+(!gas?.53:.11)))
  lateral=F+R;u+=(lateral+w*v)*d;w+=((R*1.67-F*1.39)/2.37-w*(.37+2.6/(1+s)))*d
  if(s<2){u*=exp(-d*6);w*=exp(-d*(2-s)*3)}
+ t.frontSlip=frontSlip;t.rearSlip=rearSlip
  t.slip=max(abs(frontSlip),abs(rearSlip))*min(1,s/4)
  }
  t.yawRate=w;t.corner=lateral;t.rpm=.83+.95*min(1,abs(v)/[11,20,32][gear])+.18*abs(gas)
