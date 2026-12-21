@@ -1,6 +1,13 @@
 import {pose} from 'lib/motion'
 function face(t,a,dt){let d=a-t.rotation.y;t.rotation.y+=Math.atan2(Math.sin(d),Math.cos(d))*Math.min(1,dt*6)}
 export function daily(t,dt){let n=time.now,a=t.at,l=t.locals
+ if(t.listener?.at&&t.addressUntil>n&&!t.down&&!t.motion?.limp){
+ let dest=t.listener.voyage.seat||t.listener,o=dest.at,x=a.x-o.x,z=a.z-o.z,r=Math.hypot(x,z)
+ if(r>.05&&r<23){
+ let angle=Math.atan2(x,z);face(t,angle,dt*1.65)
+ pose(t,'head',Math.atan2(o.y-a.y,r)*.65+.038*Math.sin(10*n),Math.sin(angle-t.rotation.y)*.54,0,.95)
+ t.again=n+1;return 0
+ }}
  if(t.down||t.afraid>n||t.injured>n||t.manner==='wave'){t.errand=null;t.again=n+3;return 1}
  if(t.again===undefined)t.again=n+Math.random()*3
  let e=t.errand
