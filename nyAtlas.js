@@ -4,7 +4,7 @@ import {sound} from 'lib/sound'
 let guide,pin,route,root,buttons=[],sel=0,key=''
 export function neighborhood(p,m,tell){let a=p.voyage.seat?.at||p.at;if(m!==3||a.x> -1500){if(pin)destroy(pin);pin=null;if(guide)destroy(guide);guide=null;return}let best,dist=1e6
 for(let o of owls){let d=Math.hypot(a.x-o.x,a.z-o.z-17);if(d<dist){best=o;dist=d}}
-let v=p.voyage,token='|'+best.i+'|';if(dist<35&&!v.nyFound.includes(token)){v.nyFound+=token;tell('LOCATION DISCOVERED: '+best.name,3);sound('cdn/sfx-short-bright-glass-discovery-chime.mp3')}
+let v=p.voyage,token='|'+best.i+'|';if(dist<35&&!v.nyFound.includes(token)){v.nyFound+=token}
 if(route&&Math.hypot(a.x-route.x,a.z-route.z-17)<8)route=null
 if(route){if(!guide)guide=spawn({style:'position:absolute;left:50%;top:12%;transform:translateX(-50%);background:#071a2add;color:#ffdc94;padding:7px 13px;border-bottom:2px solid #ef5241;font:bold 14px Arial',text:''});let dx=route.x-a.x,dz=route.z+17-a.z,angle=Math.atan2(dx,-dz)+mainCamera.rotation.y;guide.text=['↑','↗','→','↘','↓','↙','←','↖'][(8+Math.round(angle*4/Math.PI))%8]+'   '+route.name+'    '+Math.round(Math.hypot(dx,dz))+' m'}else if(guide){destroy(guide);guide=null}
 let dest=route||best;if(!pin)pin=spawn({at:[1,dest.x,5,dest.z+20],style:'padding:7px 11px;background:#061929de;border-bottom:3px solid #ee5037;color:#ffe3a8;font:bold 14px Arial',text:''});let d=Math.hypot(a.x-dest.x,a.z-dest.z-17);pin.at=[1,dest.x,6,dest.z+20];pin.text=(d<5?'E / △   ':'◆   ')+dest.name+'   '+Math.round(d)+' m';if(dist<5&&!v.seat)return {nyDoor:true,name:best.name,x:best.x,z:best.z+17}}
