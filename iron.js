@@ -32,15 +32,18 @@ b.roll=(b.roll||0)+(bank*fly-(b.roll||0))*k
 // The pitch axis points local +Y down the velocity vector. Roll about +Y, never across it.
 let nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
 if(seat){k=1;e=0;brake=0;blast=false;b.roll=0}
-axis.at=seat?[seat,boat?0:nyCar?-.315:buggy?-.42:-.39,boat?4.26:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.493*land+bob,0];axis.rotation=seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-1.12*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
+axis.at=seat?[seat,boat?0:nyCar?-.315:buggy?-.42:-.39,boat?4.26:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
 b.at=[axis,0,0,0];b.rotation=[tilt,b.roll+twist+.34*land,.034*weight-.11*land];ease(b.head,land*(.69+.42*min(1,max(0,(1.06-remain)*4)))+fly*1.06+(e===1?.16:0)-tilt*.82,-.32*land-.14*b.roll-twist*.94,e===3?.3:-.027*weight,k)
-for(let {s,arm,hand,leg,foot,wing} of b.links){let shot=!seat&&j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0)+fly*(1.57-pitch):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*sin(phase-.21)*gait*.57-.16*flex-fly*.12+land*(s>0?.94:-1.06)+s*b.roll*.15+.26*brake
+for(let {s,arm,hand,leg,foot,wing} of b.links){let shot=!seat&&j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0)+fly*(1.57-pitch):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*sin(phase-.21)*gait*.57-.16*flex-fly*.12+land*(s>0?.78:-1.06)+s*b.roll*.15+.26*brake
 let lift=max(0,s*cos(phase+.4)),knee=flex*(.14+1.05*lift*lift+.16*max(0,-s*sin(phase))),swing=s*stride*.635
 let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
  ease(arm,seat?.8-s*.13*(seat.turnInput||0):reach,0,seat?-s*.14:s*(e===2?1.35:e===3?-.51:up?.68:blast?.67:v.hover?.33-.21*fly+.34*brake+s*b.roll*.08:.14+.052*flex+land*(s>0?-.34:.87)),shot?1-(1-k)**2:k)
  ease(hand,up?1.64:seat?.68:shot?0:.19+land*(s>0?.19:1.27)-.08*fly+flex*(.27-.18*s*sin(phase-.55)),e===4||e===3?s*1.15:0,0,k)
  ease(leg,seat?1.55:swing+.51*knee-tilt+land*(s>0?.66:2.61)+tuck+s*b.roll*.08,-twist*1.32+land*(s>0?-.25:.69),s*.045*fly-.033*weight,stepK)
  ease(foot,seat?nyCar?-.82:-1.25:-knee-land*(s>0?1.12:1.96)-tuck*1.42,0,0,stepK)
+ if(land>0){
+  leg.at=[p,s*.119,.013-.431*land,0];leg.rotation=[land*(s>0?-.43:1.53),land*(s>0?-.35:.82),0];foot.rotation=[land*(s>0?-1.04:-2.01),0,0];leg.plant=true
+ }else if(leg.plant){leg.at=[b,s*.119,0,0];leg.plant=false}
  ease(wing,.06+.96*brake+max(0,s*b.roll)*.53,0,0,k)
 for(let o of [foot,hand]){let k=!seat&&(v.hover||e===2||j.dash>t||j.hop>t)&&!(o===hand&&shot)?jet>.5?8:7:0;if(k){if(!o.flare?.at)o.flare=spawn({alloy:k,passable:true,at:[o,0,o===foot?-.49:-.45,0]});o.flare.alloy=k;o.flare.ends=t+.1}}}
 if(p.player===me){if(v.hover&&!p.jetSound)p.jetSound=sound('cdn/sfx-high-tech-turbine-armored-rocket-hover-wind-loop.mp3',null,{loop:true,gain:.24});if(p.jetSound){p.jetSound.rate=.9+jet*.64;if(!v.hover){p.jetSound.stop(.2);p.jetSound=null}}}
