@@ -80,7 +80,10 @@ if(folding){
  pose(shooter,'rightHand',-.39*ease,.18*ease,0,mix)
  if(gun)gun.worn.rotation=[(q?-.86:-1.32)*ease,.1*lift,-.14*ease]
 }
-if(stow&&!swimming){
+// Quint: let the same gait and idle animation drive both arms. The fold
+// already fades out; don't replace it with a permanent weapon-side pose.
+if(stow&&!swimming&&q&&shooter.restingArm)releaseRest(shooter)
+if(stow&&!swimming&&!q){
  if(!shooter.restingArm){grasp(shooter,'right','relaxed',{fade:.13});shooter.restingArm=true}
  const stepSpeed=Math.min(1,Math.hypot(p.motion.move.x,p.motion.move.z)/3.4),swing=Math.sin(clock*9)*stepSpeed
  const w=Math.min(1,(progress-.71)/.29)
