@@ -2,10 +2,10 @@ import {pose} from 'lib/motion'
 import {level} from 'lib/water'
 import {profiles} from './profiles'
 function paddler(s,t){
- if(!s.rider)s.rider=add(s,{exhibit:0,passable:true,at:[1,326,-1,285],rotation:[0,0,0],size:[.44,1.19,.44],avatar:{grounded:true,person:JSON.stringify({skin:{tone:'#e4a471'},face:{kind:'boy',age:10},hair:{like:'side part',tone:'#834421'},wear:[{kind:'top',tone:'#d34b28',sleeve:.4,neck:'crew'},{kind:'legs',tone:'#18496c',hem:'knee'},{kind:'shoes',tone:'#f4eee2'}]})}})
+ if(!s.rider)s.rider=add(s,{exhibit:0,passable:true,at:[1,326,-1,285],rotation:[0,0,0],size:[.44,1.19,.44],avatar:{grounded:true,person:JSON.stringify({skin:{tone:'#e4a471'},face:{kind:'man',age:10},hair:{like:'side part',tone:'#834421'},wear:[{kind:'top',tone:'#d34b28',sleeve:.4,neck:'crew'},{kind:'legs',tone:'#18496c',hem:'knee'},{kind:'shoes',tone:'#f4eee2'}]})}})
  let o=s.rider,u=t*4,roll=.043*Math.sin(u),y=level(1,326,285);if(!(y<0&&y>-2))y=-1.38
- s.raft.at.y=y+.025;s.raft.rotation.z=roll;o.at=[1,326,y+.22,285.19];o.rotation.z=roll
- pose(o,'spine',-.16,0,.07*Math.sin(u),1);pose(o,'head',.12,.3*Math.sin(2*t),0,1)
+ s.raft.at.y=y+.025;s.raft.rotation.z=roll;o.at=[1,326,y+.29,285.19];o.rotation.z=roll
+ if(!o.motion?.body||!o.skeleton||t<.4)return;pose(o,'spine',-.16,0,.07*Math.sin(u),1);pose(o,'head',.12,.3*Math.sin(2*t),0,1)
  for(let d of [-1,1]){let side=d>0?'right':'left';pose(o,side+'UpperLeg',1.51,0,-d*.12,1);pose(o,side+'LowerLeg',-.25,0,0,1);pose(o,side+'UpperArm',.22+d*.91*Math.sin(u),0,-d*(.81+.29*d*Math.cos(u)),1);pose(o,side+'LowerArm',.32,0,0,1)}
 }
 import {radio} from './coveRadio'
