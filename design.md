@@ -23,3 +23,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Right mouse / left trigger held or touch AIM toggle for right-shoulder focus; tighter targeting from the crosshair. Normal fire and ultimate bindings unchanged.
 
 2026-12-21 — Brody and Quint no longer auto-climb walls. World effects are positional with environmental occlusion; score and menus stay non-positional.
+
+2026-12-21 — Footfalls follow the moving player and measure actual travel, not input. Aim extends the firing arm and steadies the wrist.
