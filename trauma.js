@@ -5,7 +5,7 @@ import {limp,knock} from 'lib/motion'
 import {sound} from 'lib/sound'
 export const schema='range'
 const launch=spawn({trauma:{value:1,min:.5,max:1.65}})
-export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero===3&&(p.spSafe>time.now||cause==='HARD FALL'))return;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
+export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero>=3&&(p.spSafe>time.now||cause==='HARD FALL'))return;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
  v.hp=Math.max(0,v.hp-Math.round(n));v.hit=1;p.impactTime=time.now;p.reason=cause;p.lastHurt=time.now
  if(n>=17)bleed(p.at.x,p.at.y,p.at.z,[0,.15,0],!v.hp)
  if(n<17&&v.hp){if(cause!=='BAILOUT')return;v.hit=.09+n*.018;p.impactTime=-10;p.lastHurt=null}
@@ -42,7 +42,7 @@ export function tumble(p,dt){let f=p.fallState,b=p.performer,v=p.voyage;if(!f)re
  move(p,dt)
  if(dt>0&&time.now-f.start>.095){let x=(p.at.x-bx)/dt,z=(p.at.z-bz)/dt;if(Math.abs(x)<Math.abs(f.vx)*.29)f.vx*=-.15;if(Math.abs(z)<Math.abs(f.vz)*.29)f.vz*=-.15}
  if(f.bail&&!f.landed&&!m.airborne&&m.vy<=0&&(m.stands||m.swims)){
- f.landed=time.now;f.until=Math.max(f.until,time.now+.55);let loss=m.swims||v.hero===3?0:Math.round(f.damage||0)
+ f.landed=time.now;f.until=Math.max(f.until,time.now+.55);let loss=m.swims||v.hero>=3?0:Math.round(f.damage||0)
  if(!me.god&&loss){v.hp=Math.max(0,v.hp-loss);v.hit=Math.min(.85,loss*.024);p.impactTime=time.now;p.lastHurt=time.now;if(loss>=17)bleed(p.at.x,p.at.y,p.at.z,[0,.15,0],!v.hp)}
  if(!m.swims)sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.76,rate:.85})
  }
