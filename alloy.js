@@ -25,7 +25,7 @@ if(part>=1010u){
  if(face<stroke){dye=ink;}
  if(length(c.emissive)>.01){dye=select(select(c.emissive,vec3f(.07,1.68,3.4),ed==107u),vec3f(4.,.12,.008),ed==108u);}
  if(ed>=110u&&length(c.emissive)>.01){dye=vec3f(.06,1.62,3.);if(ed==110u){dye=vec3f(.71,1.79,3.);}if(ed==112u){dye=vec3f(.02,3.,.43);}if(ed==115u||ed==119u){dye=vec3f(4.,.19,.01);}}
- if(ed>=120u&&length(c.emissive)>.01){dye=vec3f(.42,1.7,3.);if(ed==120u){dye=vec3f(4.,.115,.012);}if(ed==121u||ed==126u){dye=vec3f(2.2);}if(ed==125u){dye=vec3f(4.,.43,.44);}if(ed==127u||ed==128u){dye=vec3f(3.,1.34,.028);}if(ed==129u){dye=vec3f(.09,1.03,2.);}}
+ if(ed>=120u&&length(c.emissive)>.01){dye=vec3f(.42,1.7,3.);if(ed==120u||ed==130u){dye=vec3f(4.,.115,.012);}if(ed==121u||ed==126u){dye=vec3f(2.2);}if(ed==125u){dye=vec3f(4.,.43,.44);}if(ed==127u||ed==128u){dye=vec3f(3.,1.34,.028);}if(ed==129u){dye=vec3f(.09,1.03,2.);}}
  return Painted_(vec3f(0.),c.at,normal,1.,0.,dye,1.,false);
 }
 if(part>=200u){
@@ -120,6 +120,71 @@ function paint(c){g.color(...c);g.metalness(batch?des?.27:.78:.69);g.roughness(M
 function shell(c,rows,n=24){paint(c);let last;for(let [y,w,d,z=0,x=0,p=.7] of rows){let q=Array.from({length:n},(_,j)=>{let a=j*6.283185/n,f=u=>Math.sign(u)*Math.abs(u)**p;return [x+w*f(Math.sin(a)),y,z-d*f(Math.cos(a))]});if(last)for(let j=0;j<n;j++){let k=(j+1)%n;g.quad(last[j],last[k],q[k],q[j])}if(!last||y===rows.at(-1)[0])for(let j=2;j<n;j++)g.tri(q[0],q[j-1],q[j]);last=q}}
 function pad(c,y,w,h,d,z=0,x=0){shell(c,[[y-h,w*.78,d*.8,z,x],[y-h*.73,w,d,z,x],[y+h*.63,w,d,z,x],[y+h,w*.81,d*.83,z,x]])}
 function disc(y,z,r){g.save();g.translate(0,y,z);g.rotate(-Math.PI/2,0,0);for(let [c,a,b] of [[B,1.23,0],[m16?G:S,1.11,.006],[K,.97,.012],[L,.85,.016]])shell(c,[[b,a*r,a*r,0,0,1],[b+.008,a*r,a*r,0,0,1]],40);g.restore()}
+if(M>=120){
+ const blood=M===120,lord=M===121,ult=M===122,anime=M===123,man=M===124,scab=M===125,demon=M===126,green=M===127,tw=M===128,em=M===129,right=blood&&i>=8
+ if(right)i-=6
+ const ink=[.14,.012,260],sl=[.412,.044,249],vio=[.41,.14,303],iron=[.328,.026,257],red=[.548,.216,24],sun=[.844,.169,87],cu=[.594,.118,43],ag=[.772,.027,253],nav=[.276,.088,259]
+ R=blood||demon?iron:lord?cu:man?sl:green?[.58,.172,153]:tw?[.47,.183,22]:red
+ G=blood||lord?gold:man||demon?sl:ult?ag:tw?R:sun
+ let joint=man?vio:anime?nav:blood?B:ink,limb=blood?iron:man?vio:demon?sl:G
+ function hull(c,a){shell(c,a.map(([y,w,d=w,z=0])=>[y,w,d,z,0,anime?.46:green||lord||tw?.98:.77]),anime?10:26)}
+ function med(c,x,y,z,r,h=r){g.save();g.translate(x,y,z);g.rotate(-1.571,0,0);hull(c,[[0,r,h],[.007,r,h],[.011,r*.91,h*.91]]);g.restore()}
+ function tip(c,x,y,z,r,h,a=0,b=0){g.save();g.translate(x,y,z);g.rotate(a,0,b);shell(c,[[0,r,r],[h*.16,r*.87,r*.87],[h,.001,.001]],9);g.restore()}
+ function skull(c,x,y,z,r){g.save();g.translate(x,y,z);g.scale(r,r,r);hull(c,[[-1.2,.43,.31],[-.22,.84,.45],[.46,.94,.53],[.92,.55,.38]]);for(let s of [-1,1]){pad(ink,.1,.29,.21,.12,-.45,s*.4);line(c,[0,.1,-.56],[s*.8,.5,-.4],.109);pad(ink,-.89,.04,.25,.05,-.33,s*.17)}tip(ink,0,-.61,-.46,.19,.47);g.restore()}
+ function ring(c,y,w,d=w,h=.009){pad(c,y,w,h,d)}
+ function rivets(y,r){for(let a=0;a<6;a++)med(G,r*Math.sin(a-2.5),y,-r*Math.cos(a-2.5),.008)}
+ if(!i){
+ hull(joint,[[-.11,.076,.09],[0,.182,.138],[.19,.17,.134],[.405,.24,.164]])
+ ring(lord?G:R,-.01,.192,.149,.067)
+ for(let j=0;j<5;j++){let y=.065+j*.056,w=.155+j*.011;hull(anime||lord||demon?G:ult?coal:R,[[y,w*.81,.141],[y+.041,w,.155],[y+.064,w,.142]]);if(demon||scab||man)for(let s of [-1,1])line(demon?steel:ink,[0,y,-.152],[s*w*.85,y+.053,-.123],.006)}
+ hull(lord?iron:ult?ag:R,[[.321,.18,.15],[.394,.239,.182],[.468,.27,.192],[.54,.25,.165],[.604,.164,.121],[.63,.106,.095]])
+ pad(joint,.64,.089,.066,.09);ring(blood?G:lord?ink:R,.616,.126,.116,.023)
+ if(lord){hull(cu,[[.437,.29,.181],[.525,.28,.188],[.597,.202,.154],[.655,.118,.119]]);ring(ink,.66,.123,.124,.025);ring(umber,.046,.196,.155,.026);med(G,0,.046,-.154,.037);med(black,0,.46,-.196,.111,.068);for(let k=-1;k<=1;k++)med(L,k*.049,.46,-.207,.011,k?.034:.046);med(cu,0,.265,-.155,.078);med(ink,0,.265,-.168,.063);line(ag,[-.042,.228,-.181],[.041,.301,-.181],.005)}
+ for(let s of [-1,1]){
+ if(lord){med(L,s*.066,.659,-.111,.027,.016);for(let k=0;k<4;k++)med(G,s*(.13+k*.04),.477,-.178+.014*k,.008)}
+ if(em||anime||blood){for(let j=0;j<3;j++)line(anime?ag:G,[s*(.05+j*.05),.55+.009*j,-.169+j*.016],[s*(.095+j*.05),.558+.009*j,-.155+j*.016],.013);if(em)for(let k=0;k<2;k++)line(G,[s*.147,.336+k*.042,-.141],[s*.229,.373+k*.04,-.052],.01)}
+ if(blood){tip(G,s*.126,.567,.026,.041,.144,.21,-s*.3);for(let k=0;k<4;k++)line(G,[s*(.026+k*.012),.39+k*.032,-.221],[s*(.059+k*.019),.416+k*.033,-.193],.007)}
+ if(ult){plate(red,[[0,.34],[s*.182,.509],[s*.15,.576],[0,.586]],-.186);if(s>0){med(iron,.131,.548,-.195,.041);med(L,.131,.548,-.206,.031)}}
+ if(tw||green){med(R,s*.165,.021,-.118,.059,.078);if(tw){med(L,s*.165,.021,-.13,.025);med(R,s*.057,.021,-.154,.053);med(L,s*.057,.021,-.166,.023)}}
+ pad(R,.46,.095,.138,.052,.132,s*.106);for(let k=0;k<4;k++)pad(ink,.4+.026*k,.061,.004,.008,.184,s*.106)
+ }
+ if(blood||demon||scab||anime||em){let w=blood?.067:anime?.061:scab?.072:.108,y=anime?.581:.464,h=blood?.13:w;for(let j=0;j<2;j++){let a=w*(j?.7:1),b=h*(j?.71:1);plate(j?(demon?iron:anime?ag:L):blood?G:demon?sl:ink,[[-a,y+b*.51],[a,y+b*.51],[0,y-b]],anime?-.152-j*.011:-.2-j*.011)}}else if(!lord){med(ink,0,.46,-.199,.083);med(L,0,.46,-.211,.064);if(green)for(let s of [-1,1])pad(L,.46+s*.074,.086,.009,.009,-.205)}
+ }
+ if(i===1){hull(lord||blood?G:R,[[-.13,.06,.079,-.024],[-.064,.098,.109],[.024,.113,.127],[.099,.096,.106],[.137,.064,.07],[.15,.024,.036]])
+ if(lord||blood){line(G,[0,.045,-.144],[0,.159,-.037],.014);line(G,[0,.159,-.037],[0,.109,.09],.014)}
+ if(!lord){shell(G,[[-.103,.046,.018,-.106],[-.042,.075,.024,-.114],[.022,.095,.033,-.107],[.091,.074,.024,-.093]],anime?6:14)
+ if(!blood&&!man&&!demon)plate(R,[[-.043,.108],[.043,.108],[0,.054]],-.124)
+ for(let s of [-1,1]){g.save();g.translate(s*.042,.007,-.142);g.rotate(0,-s*.26,s*(man?.04:.25));pad(ink,0,.042,.014,.009);if(!green&&!anime)pad(L,0,.034,.007,.009,-.006);g.restore();if(man||scab)tip(G,s*.075,.047,-.053,.034,scab?.169:.126,scab?.76:.19,-s*(scab?.51:.2))}
+ if(demon){for(let j=-1;j<=1;j++)tip(steel,0,j?.121:.144,j*.075,.028,.097,j*.56);pad(ink,-.066,.05,.022,.01,-.132);for(let j=-3;j<=3;j++)tip(ag,j*.013,-.081,-.145,.006,.027)}else if(blood){for(let j=-3;j<=3;j++)pad(ink,-.066,.004,.031,.006,-.138,j*.014)}else pad(ink,-.069,.041,.005,.008,-.135)
+ }else for(let s of [-1,1])med(cu,s*.045,-.029,-.118,.011)
+ }
+ if(i===2){hull(limb,[[-.334,.058],[-.23,.083],[-.16,.092],[0,.078]])
+ if(man||demon||scab)for(let j=0;j<6;j++)ring(limb,-.122-j*.03,.092,.093,.012)
+ let w=anime||man||lord||blood||demon?.145:.122;hull(R,[[-.091,w*.81],[-.058,w],[.037,w*.98],[.099,w*.69],[.121,w*.32]])
+ if(lord||ult||anime)ring(ult?ag:anime?G:iron,-.053,w+.003);if(lord)rivets(-.05,w+.01)
+ if(anime){pad(G,0,.083,.069,.029,-.124);pad(nav,-.011,.051,.041,.01,-.151)}
+ if(scab)for(let k=0;k<4;k++)ring(R,.054-k*.054,.123-k*.006,.126-k*.006,.031)
+ if(right||demon){for(let j=-1;j<=1;j++)tip(steel,j*.074,j?.065:.101,-.046,.029,.101,-.33,-j*.54);if(right)for(let j=-1;j<=1;j++)skull(G,j*.069,j?.012:-.017,j?-.118:-.149,.039)}else if(blood)for(let j=-4;j<=4;j++)tip(coal,j*.029,-.033,-.129+.004*j*j,.026,.08+.027*Math.cos(j*5),-2.85,j*.12)
+ }
+ if(i===3){pad(joint,0,.071,.077,.076);let w=ult||lord?.111:.091;hull(ult?ag:R,[[-.34,.058],[-.268,.071],[-.107,w],[-.055,w],[-.027,.073]])
+ if(lord||green||tw||right)ring(right?G:R,-.08,w+.009,w+.009,.028);if(lord)rivets(-.082,w+.011)
+ if(ult||anime||right)plate(ult?R:G,[[-.058,-.085],[.058,-.085],[0,-.294]],-w)
+ if(demon)for(let j=0;j<3;j++)tip(sl,0,-.089-j*.064,-.081,.02,.066,-1.2)
+ pad(R,-.381,.063,.062,.047);med(L,0,-.388,-.048,.029);for(let j=-1.5;j<2;j++){pad(R,-.45,.013,.038,.022,-.006,j*.03);if(demon)tip(sl,j*.03,-.467,-.016,.012,.042,-2.85)}
+ }
+ if(i===4){hull(limb,[[-.432,.075],[-.32,.093,.109],[-.138,.114,.124],[-.05,.114,.12],[.03,.081]])
+ if(man||tw||scab)for(let k=0;k<8;k++)ring(limb,-.114-k*.028,.111-k*.002,.126-k*.002)
+ if(scab||man||blood||anime){plate(R,[[-.1,-.039],[.1,-.039],[.078,-.215],[0,-.323],[-.077,-.211]],-.123);if(blood){line(red,[0,-.104,-.14],[0,-.317,-.14],.009);skull(sl,0,-.152,-.151,.054)}if(scab)for(let k=0;k<4;k++)ring(R,-.061-k*.046,.126-k*.003,.137,.027)}
+ }
+ if(i===5){pad(scab?G:R,0,.096,.093,.106);hull(R,[[-.431,.079],[-.313,.069],[-.148,.098,.108],[-.047,.089,.103]])
+ if(blood||scab||man||anime){plate(man?sl:G,[[-.112,.061],[0,.023],[.112,.061],[.067,-.066],[0,-.131],[-.067,-.066]],-.106);if(blood)skull(G,0,0,-.119,.054)}
+ if(demon||man)for(let j=0;j<3;j++)tip(sl,0,-j*.094,-.099,.022,.066,-1.07)
+ if(green||lord)ring(R,-.121,.106,.117,.032);if(lord)pad(G,-.231,.03,.117,.032,0,.083)
+ if(tw||anime||blood)line(tw?L:blood?red:G,[0,-.117,-.114],[0,-.35,-.074],.012)
+ pad(scab?ag:R,-.42,.088,.067,.148,-.06);pad(ink,-.474,.085,.012,.147,-.06);pad(L,-.49,.05,.007,.05);if(anime)tip(R,0,-.413,-.153,.062,.084,-1.57)}
+ if(i===7||i===8)shell(L,[[0,.047,.047],[-.14,.06,.06],[i===7?-.38:-1.42,.002,.002]])
+ return
+}
 const sea=M===37,star=M===39,mach=M===40,bones=M===41,son=M===42,sentry=M===43,friday=M===45,civil=M===46,remote=M===47,nano=M===50||M===85
 function legacy(){
  const red=[.425,.171,22],white=[.845,.015,253],teal=[.504,.061,167],blueGrey=[.373,.052,247],chrome=[.672,.019,247],champ=[.722,.096,78],bronze=[.603,.092,64],dusk=[.205,.012,245],cyan=[.714,.15,223]

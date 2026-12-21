@@ -7,7 +7,7 @@ import {drop} from './gannoid'
 import {pulseHit} from './pulseHit'
 const {sin,cos,min,max,hypot}=Math
 export function suit(at,r,mark=0){let bits=[];function bit(i,p,x,y,z){let b=spawn({alloy:i+10*mark,at:p?[p,x,y,z]:at,rotation:[0,0,0],passable:true});bits.push(b);return b}
-let b=bit(0);b.mark=mark;b.rotation.y=r;b.bits=bits.slice(1);b.head=bit(1,b,0,.77,0);b.links=[];for(let s of [-1,1]){let split=(mark===117||mark===120)&&s>0,arm=bit(split?(mark===120?9:8):2,b,s*.3,.506,0),hand=bit(split&&mark===117?9:3,arm,0,-.312,0),leg=bit(4,b,s*.119,0,0),foot=bit(5,leg,0,-.416,0),wing=bit(6,b,s*.109,.402,.235);arm.rotation.z=s*.136;hand.rotation.x=.19;let flap=null;if(mark===107){wing.at=[b,s*.125,.42,.155];flap=bit(9,foot,0,-.19,.104)}if(mark===5)foot.fin=bit(9,foot,0,-.24,.101);b.links.push({s,arm,hand,leg,foot,wing,flap})}b.bits=bits.slice(1);return b}
+let b=bit(0);b.mark=mark;b.rotation.y=r;b.bits=bits.slice(1);b.head=bit(1,b,0,.77,0);b.links=[];for(let s of [-1,1]){let split=(mark===117||mark===120)&&s>0,arm=bit(split?8:2,b,s*.3,.506,0),hand=bit(split?9:3,arm,0,-.312,0),leg=bit(4,b,s*.119,0,0),foot=bit(5,leg,0,-.416,0),wing=bit(6,b,s*.109,.402,.235);arm.rotation.z=s*.136;hand.rotation.x=.19;let flap=null;if(mark===107){wing.at=[b,s*.125,.42,.155];flap=bit(9,foot,0,-.19,.104)}if(mark===5)foot.fin=bit(9,foot,0,-.24,.101);b.links.push({s,arm,hand,leg,foot,wing,flap})}b.bits=bits.slice(1);return b}
 export const schema={flightResponse:'range',walkFlex:'range'}
 export const starts={walkFlex:{value:1,min:.35,max:1.55},flightResponse:{value:13,min:5,max:28}}
 export const local=true
@@ -52,7 +52,7 @@ let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
  }else if(leg.plant){leg.at=[b,s*.119,0,0];leg.plant=false}
  if(flap){let spread=!seat&&v.hover?.46+.32*fly+.48*brake:0;ease(flap,-spread*.65,0,0,k);ease(wing,spread,0,-s*spread*.52,k)}else{if(foot.fin)ease(foot.fin,-.43*brake,0,0,k)
  ease(wing,.06+.96*brake+max(0,s*b.roll)*.53,0,0,k)}
-for(let o of [foot,hand]){let k=!seat&&(v.hover||e===2||j.dash>t||j.hop>t)&&!(o===hand&&shot)?jet>.5?8:7:0;if(k){if(!o.flare?.at)o.flare=spawn({alloy:k,passable:true,at:[o,0,o===foot?-.49:-.45,0]});o.flare.alloy=k+(mark>=110&&mark!==117&&mark!==120?mark*10:0);o.flare.ends=t+.1}}}
+for(let o of [foot,hand]){let k=!seat&&(v.hover||e===2||j.dash>t||j.hop>t)&&!(o===hand&&shot)?jet>.5?8:7:0;if(k){if(!o.flare?.at)o.flare=spawn({alloy:k,passable:true,at:[o,0,o===foot?-.49:-.45,0]});o.flare.alloy=k+(mark===120?1300:mark>=110&&mark!==117?mark*10:0);o.flare.ends=t+.1}}}
 if(p.player===me){if(v.hover&&!p.jetSound)p.jetSound=sound('cdn/sfx-high-tech-turbine-armored-rocket-hover-wind-loop.mp3',null,{loop:true,gain:.24});if(p.jetSound){p.jetSound.rate=.9+jet*.64;if(!v.hover){p.jetSound.stop(.2);p.jetSound=null}}}
 }}
 function state(p){return p.armor||(p.armor={heat:0,last:-5,chain:0,shots:[],next:0,side:1})}
