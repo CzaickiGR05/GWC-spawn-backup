@@ -1,3 +1,4 @@
+import {owls} from './marvel'
 import {ENABLE_GANNOIDS_ECONOMY,add} from './catalog'
 import {column} from './land/ground'
 import {sound} from 'lib/sound'
@@ -19,16 +20,21 @@ function collect(t,p){if(!add(p,t.gannoid))return
  total+=t.gannoid
  if(gap>.05||!note){sound('cdn/value.4aeef92871057e8c1410d5b4744a054029bbe3ba1561fbb82e74d4c19714d294.mp3',null,{gain:.23,rate:1+Math.min(.76,note++*.092)})}
  last=time.now
- if(!ENABLE_GANNOIDS_ECONOMY){destroy(t);return}
+ if(!ENABLE_GANNOIDS_ECONOMY&&t.at.x>=-1500){destroy(t);return}
  if(toast)destroy(toast)
  toast=spawn({text:`+${total}   GANNOIDS     /     ${p.voyage.gannoidsBalance}`,style:`position:absolute;top:18%;left:50%;transform:translateX(-50%);background:#0a192cd9;border-bottom:2px solid #ffca52;padding:8px 17px;font:bold 14px Arial;letter-spacing:1px;color:#ffe18b;white-space:nowrap;pointer-events:none;`,ends:time.now+1.6})
  destroy(t)}
 export function step(t,dt){let f=t.flight;if(!f){destroy(t);return}
  let p;for(let u of having('voyage','player'))if(u.player===me)p=u
- if(!p||!p.voyage.inGame||((p.voyage.seat?.at||p.at).x>950)!==(f.x>950)){destroy(t);return}if(p.voyage.mode!==3)return
+ if(!p||!p.voyage.inGame||district((p.voyage.seat?.at||p.at).x)!==district(f.x)){destroy(t);return}if(p.voyage.mode!==3)return
  let b=t.at,c=p.voyage.seat?.at||p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
  let turn=mainCamera?Math.atan2(mainCamera.at.x-b.x,mainCamera.at.z-b.z):0
  t.rotation.y=turn+(1-s)*6.28+.55*Math.sin(age*3+f.a);t.rotation.z=.09*Math.cos(f.a+age*4)
+ if(f.x< -1500&&v.hp>0){
+ let m=p.motion.move,r=v.jet>.1?7:v.hover||p.weaving?.wall?4:0
+ if(r){let u=Math.max(0,Math.min(dt,((c.x-b.x)*m.x+(c.y-b.y)*m.vy+(c.z-b.z)*m.z)/(m.x*m.x+m.vy*m.vy+m.z*m.z+.001)))
+ if(Math.hypot(c.x-b.x-u*m.x,c.y-b.y-u*m.vy,c.z-b.z-u*m.z)<r){collect(t,p);return}}
+ }
  if(d<(v.seat||v.hero===2?6:2.65)&&v.hp>0&&(age>f.duration+.29||v.seat))f.pull=true
  if(f.pull&&d<18){let k=Math.min(1,dt*(8+9/d));b.x+=(c.x-b.x)*k;b.y+=(c.y-b.y)*k;b.z+=(c.z-b.z)*k;if(d<.52)collect(t,p);return}
  b.x=f.start[1]*(1-s)+s*f.x;b.z=f.start[3]*(1-s)+s*f.z;b.y=f.start[2]*(1-s)+s*f.y+4*f.height*s*(1-s)+.42*Math.abs(Math.sin(h*10))*Math.exp(-4*h)+.067*Math.sin(h*4+f.a)*Math.min(1,h*3)
@@ -45,7 +51,14 @@ export function mesh(m){build(m,g=>{
 })}
 export const shader=`fn fragment(c:VertexOutput)->vec4f{let n=c.normal;let v=normalize(camera.at-c.at);let r=reflect(-v,n);let a=.5+.5*sin(6.*r.y+3.*r.x+camera.time*3.);let hot=pow(a,16.);let col=mix(vec3f(.65,.18,.008),vec3f(2.45,1.44,.075),.24+.46*a+.30*n.y)+hot*vec3f(2.,2.,.82);return vec4f(fogged(col,c.at),1.);}`
 
+function district(x){return x< -1500?3:x>950?2:1}
 let region=0
-export function trails(p){let id=p.voyage.inGame?(p.at.space===4?2:1):0;if(region===id)return;region=id;if(!id)return
-function gold(x,z,y){y=(y??Math.max(.04,column(x,z,x>950?4:1)))+.69;let a=[id===2?4:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
-if(id===2){for(let i=0;i<7;i++){if(i<4)gold(1200,-3-i*3.3,2.12);gold(1216+i*2.9,2+i*.5);gold(1184-i*3,-2-i*.6);gold(1200,-36-i*3)}for(let i=-3;i<=3;i++){gold(1200,-24+3*i,3.3-.18*i*i);gold(1142+i*3,-12);gold(1250+i*2,28);gold(1268+i*1.5,60,24.7);gold(1148+i*3,54)}for(let s of [-1,1])for(let i=0;i<5;i++)gold(1200+s*10,-42-i*2,5.4+i*1.27)}else if(id===1){for(let i=0;i<9;i++)gold(.45,-3-i*3.4,.04);for(let i=-8;i<9;i++)gold(i*5,36);for(let i=0;i<8;i++)gold(49,5+i*3)}else{for(let i=1;i<=6;i++)gold(p.at.x,p.at.z-i*3)}}
+export function trails(p){let id=p.voyage.inGame?district(p.at.x):0;if(region===id)return;region=id;if(!id)return
+function gold(x,z,y){y=(y??Math.max(.04,column(x,z,x>950?4:1)))+.69;let a=[id===2?4:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
+if(id===3){
+ for(let o of owls){for(let i=-2;i<=2;i++)gold(o.x+i*4,o.z+26,.31)
+ if([1,2,3,4,5,6,7,20,24,25].includes(o.i))for(let j=0;j<6;j++)gold(o.x-6,o.z+19,9+(o.h-8)*j/5)}
+ for(let z of [-120,40,200])for(let j=0;j<16;j++)gold(-2875+10*j,z,.18)
+ for(let i=0;i<17;i++){let u=i/16;gold(-2950+30*u,-80*u,168+24*Math.sin(Math.PI*u)+10*u);gold(-2960,40+15*i,126-55*u)}
+ for(let i=0;i<12;i++)gold(-2600+21*Math.cos(i*Math.PI/6),408,28+21*Math.sin(i*Math.PI/6))
+ }else if(id===2){for(let i=0;i<7;i++){if(i<4)gold(1200,-3-i*3.3,2.12);gold(1216+i*2.9,2+i*.5);gold(1184-i*3,-2-i*.6);gold(1200,-36-i*3)}for(let i=-3;i<=3;i++){gold(1200,-24+3*i,3.3-.18*i*i);gold(1142+i*3,-12);gold(1250+i*2,28);gold(1268+i*1.5,60,24.7);gold(1148+i*3,54)}for(let s of [-1,1])for(let i=0;i<5;i++)gold(1200+s*10,-42-i*2,5.4+i*1.27)}else if(id===1){for(let i=0;i<9;i++)gold(.45,-3-i*3.4,.04);for(let i=-8;i<9;i++)gold(i*5,36);for(let i=0;i<8;i++)gold(49,5+i*3)}else{for(let i=1;i<=6;i++)gold(p.at.x,p.at.z-i*3)}}
