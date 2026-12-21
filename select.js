@@ -64,7 +64,7 @@ export function select(p,nav,photos=[]){
  else if(row.length&&(key==='left'||key==='right'))idx=row[(row.indexOf(idx)+(key==='left'?-1:1)+row.length)%row.length]
  }
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.95,small=w<600
- const landmark=idx===1?'cdn/value.d21ee2494b15106421b031aaea70770ac7bde001e10bc4a8641c6d9a4edb4012.webp':photos[idx]
+ const landmark=idx===2?null:idx===1?'cdn/value.d21ee2494b15106421b031aaea70770ac7bde001e10bc4a8641c6d9a4edb4012.webp':photos[idx]
  p.showOwl=details&&!world;const sig=[photos.length,landmark,"portrait47",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig&&root?.style)return null
  hide();last=sig
  const hero=!world?cast[idx]:null,locked=hero&&!unlocked(p,idx)

@@ -22,7 +22,7 @@ function audio(name,where,gain=.89){sound(name,where,{gain})}
 import {flame} from './flame'
 export function fightStep(p,dt,input){
 let v=p.voyage,q=v.hero,a=p.at
-if(v.mode<3||v.hp<=0){p.weaponQuiet=0;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
+if(v.mode<3||v.hp<=0){p.power=p.gates=0;p.fireState=null;p.weaponQuiet=0;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
 if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
 let clock=p.weaponClock=(p.weaponClock||0)+dt,last=p.lastSwing??-2;delay-=dt;lock-=dt;v.cool=Math.max(0,v.cool-dt)
 for(let t of all)if(t.lifeFX!==undefined){if(t.lifeFX<=dt){remove(t);continue}t.tickFX?.(t,dt);if((t.lifeFX-=dt)<=0)remove(t)}

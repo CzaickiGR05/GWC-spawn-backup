@@ -8,7 +8,7 @@ export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=
  let i=0;function part(n,parent,x,y,z,A=0,H=0,Z=0,w=1){let o=b.bits[i];if(!o||o.drake!==n){if(o)destroy(o);o=b.bits[i]=spawn({drake:n,passable:true,at:[parent,x,y,z],rotation:[0,0,0],size:[1,1,1]})}i++;o.at=[parent,x,y,z];o.rotation=[A,H,Z];o.size=[w,1,1];return o}
  let head=part(1,b,0,.475-.19*(p.rush?1:0),-.385,-.06-.48*(hit&&f.combo===0?hit:0)+.12*(k===3?e:0)*sin(26*t),.13*sin(2*t)+rest*.68,e&&k===2?.23:0)
  part(2,head,0,-.17,-.137,f.fire?-.66:-.17*e-.35*rest);part(4,b,0,0,.29,.08*sin(t*3),.29*sin(t*4))
- for(let d of [-1,1]){for(let h of [-1,1])part(3,b,d*.163,0,h*.255,fl?-.73:s*.68*d*h*sin(u));part(p.power>0?6:5,b,.13*d,.146,-.12,0,(d<0?Math.PI:0)-d*(1-wing)*1.35,d*(fl?.51*sin(t*(m.swims?30:11)):.46+.087*sin(4*t)),wing)}
+ for(let d of [-1,1]){for(let h of [-1,1])part(3,b,d*.163,0,h*.255,fl?-.73:s*.68*d*h*sin(u));part(p.power>0?6:5,b,.13*d,.146,-.12,0,(d<0?Math.PI:0)-d*(1-wing)*1.35,(fl?.51*sin(t*(m.swims?30:11)):.46+.087*sin(4*t)),wing)}
  let fly=part(7,b,-.65+.42*rest,.56+.12*sin(5*t)+j*.59,-.19-.47*rest,0,.47*sin(t*4));fly.color=v.hp>=75?[.88,.17,86]:v.hp>=40?[.65,.21,250]:[v.hp<15?.38:.78,.18,147];part(8,fly,0,.036,.046,0,0,.69*sin(76*t));if(p.voyage.seat)b.at=[2,0,0,0]
 }
 export function travel(p,m,dt,jump){let v=p.voyage,t=time.now,r=mainCamera.rotation.y,fly=p.power>0

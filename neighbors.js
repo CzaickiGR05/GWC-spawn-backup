@@ -14,8 +14,8 @@ export function step(){let now=time.now
  for(let t of near(origin,dist,'locals')){if(t.motion?.limp)continue;let d=Math.hypot(t.at.x-origin.at.x,t.at.z-origin.at.z);if(d<dist){dist=d;nearOne=t}}
  if(!nearOne)return
  let t=nearOne,female=t.size.y<1.63||Math.abs(t.size.y-1.684)<.01||Math.abs(t.size.y-1.758)<.01,idx=female?1:0
- let line=shot&&v.hero?14+idx:shot?4+idx:v.boss>0?13:ride?.pace>8?7:p.shoulder?12:t.afraid>now?4+idx:-1
- if(line<0){let intro=(v.hero?2:0)+idx;line=now>(heard[intro]??-100)+65?intro:v.hp<32&&now>(heard[6]??-100)+53?6:8+idx+2*(round++%2)}
+ let line=shot&&v.hero===1?14+idx:shot?4+idx:v.boss>0?13:ride?.pace>8?7:p.shoulder?12:t.afraid>now?4+idx:-1
+ if(line<0){let intro=v.hero===2?8+idx:(v.hero?2:0)+idx;line=now>(heard[intro]??-100)+65?intro:v.hp<32&&now>(heard[6]??-100)+53?6:8+idx+2*(round++%2)}
  if(now<(heard[line]??-100)+14)return
  const takes=[[words[line],clips[line]],second[line]],pick=toggle[line]?1:0
  const different=([text,file])=>file!==previousClip&&text!==previousWords
