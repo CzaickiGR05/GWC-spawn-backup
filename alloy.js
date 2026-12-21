@@ -3,7 +3,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u16',local=true,bounds=6
 export const shader=material().replace('struct VertexOutput {','struct VertexOutput { shellPos:vec3f,').replace('c.flat =','c.shellPos=v.at; c.flat =').replace('return Painted_(color,',`let dir=reflect(normalize(c.at-camera.at),c.normal);let sh=pow(abs(sin(dir.x*3.+dir.y*4.)),32.);color=color*(.89+.18*fract(sin(dot(floor(c.at.xy*1100.),vec2f(3.71,5.17)))*139.))+vec3f(.085,.093,.11)*sh;
 let part=u32(alloy(c.thing));let pt=c.shellPos;
-if(part>=1010u&&part/10u!=131u){
+if(part>=1010u&&part/10u!=140u&&part/10u!=131u){
  let ed=part/10u;let modern=ed>=106u;let bold=ed==105u||ed==127u||ed==132u;let view=normalize(camera.at-c.at);let face=abs(dot(normal,view));let shade=dot(normal,normalize(vec3f(-.56,.78,.43)));let ink=vec3f(.002,.002,.005);
  let band=abs(dot(normal,normalize(view+vec3f(-.67,.22,.4))));let stroke=select(.16,.23,bold);let block=shade<select(select(-.25,-.08,ed==103u||ed==104u),.12,bold);
  let uv=pt.xy*vec2f(290.,177.)+pt.z*147.;let tex=sin(uv.x+uv.y+2.*sin(pt.y*44.));let hatch=tex>.36||modern&&sin(uv.x-uv.y)>.68;
@@ -29,7 +29,7 @@ if(part>=1010u&&part/10u!=131u){
  if(ed>=120u&&length(c.emissive)>.01){dye=vec3f(.42,1.7,3.);if(ed==135u){dye=vec3f(3.,2.16,.39);}if(ed==134u){dye=vec3f(.04,2.,3.);}if(ed==133u){dye=select(vec3f(5.,.095,.006),vec3f(5.,2.,1.4),c.color.b>.5);}if(ed==120u||ed==130u){dye=vec3f(4.,.115,.012);}if(ed==121u||ed==126u){dye=vec3f(2.2);}if(ed==125u){dye=vec3f(4.,.43,.44);}if(ed==127u||ed==128u){dye=vec3f(3.,1.34,.028);}if(ed==129u){dye=vec3f(.09,1.03,2.);}}
  return Painted_(vec3f(0.),c.at,normal,1.,0.,dye,1.,false);
 }
-if(part>=200u){
+if(part/10u==140u && c.color.g>c.color.r*1.25){color=c.color.rgb*(1.+.13*sin(pt.x*920.)*sin(pt.y*913.));}else if(part>=200u){
  let scuff=fract(sin(dot(floor(pt*vec3f(145.,2600.,190.)),vec3f(32.3,54.1,9.6)))*715.4);
  let worn=part/10u==24u||part/10u==30u;
  color+=select(.006,.095,worn)*smoothstep(.95,1.,scuff);
@@ -117,7 +117,7 @@ if(m2&&i>=2&&i<=4)for(let s of [-1,1])for(let j=0;j<8;j++)pad(K,(i===2?.048:i===
 if(m5&&i>=2&&i<=5)for(let j=0;j<5;j++){let y=(i===2?.057:i===3?-.063:i===4?-.072:-.122)-j*(i===2?.025:.044);pad(i===4?S:B,y,i===2?.115:i===4?.103:.079,.008,i===2?.118:i===4?.129:.092)}
 if(i===9)for(let j=0;j<3;j++)pad(R,-j*.048,.067,.031,.012,.015*j)
 }
-function paint(c){g.color(...c);g.metalness(batch?des?.27:.78:.69);g.roughness(M===37?.42:M===39?.35:batch?des?.59:tank?.42:c===coal||c===black?.37:.205:m15?.44:grey?.335:m2?.206:.23);g.emissive(...c,M>100&&c[0]===.86?3:c===L||c===F||M>=37&&c[0]===.714?4:0)}
+function paint(c){g.color(...c);g.metalness(M===140?(c[2]===164||c[2]===161?0:.79):batch?des?.27:.78:.69);g.roughness(M===140?(c[2]===164||c[2]===161?.98:.34):M===37?.42:M===39?.35:batch?des?.59:tank?.42:c===coal||c===black?.37:.205:m15?.44:grey?.335:m2?.206:.23);g.emissive(...c,M>100&&c[0]===.86?3:c===L||c===F||M>=37&&c[0]===.714?4:0)}
 function shell(c,rows,n=24){paint(c);let last;for(let [y,w,d,z=0,x=0,p=.7] of rows){let q=Array.from({length:n},(_,j)=>{let a=j*6.283185/n,f=u=>Math.sign(u)*Math.abs(u)**p;return [x+w*f(Math.sin(a)),y,z-d*f(Math.cos(a))]});if(last)for(let j=0;j<n;j++){let k=(j+1)%n;g.quad(last[j],last[k],q[k],q[j])}if(!last||y===rows.at(-1)[0])for(let j=2;j<n;j++)g.tri(q[0],q[j-1],q[j]);last=q}}
 function pad(c,y,w,h,d,z=0,x=0){shell(c,[[y-h,w*.78,d*.8,z,x],[y-h*.73,w,d,z,x],[y+h*.63,w,d,z,x],[y+h,w*.81,d*.83,z,x]])}
 function disc(y,z,r){g.save();g.translate(0,y,z);g.rotate(-Math.PI/2,0,0);for(let [c,a,b] of [[B,1.23,0],[m16?G:S,1.11,.006],[K,.97,.012],[L,.85,.016]])shell(c,[[b,a*r,a*r,0,0,1],[b+.008,a*r,a*r,0,0,1]],40);g.restore()}
@@ -134,6 +134,26 @@ if(M>=120){
  function skull(c,x,y,z,r){g.save();g.translate(x,y,z);g.scale(r,r,r);hull(c,[[-1.2,.43,.31],[-.22,.84,.45],[.46,.94,.53],[.92,.55,.38]]);for(let s of [-1,1]){pad(ink,.1,.29,.21,.12,-.45,s*.4);line(c,[0,.1,-.56],[s*.8,.5,-.4],.109);pad(ink,-.89,.04,.25,.05,-.33,s*.17)}tip(ink,0,-.61,-.46,.19,.47);g.restore()}
  function ring(c,y,w,d=w,h=.009){pad(c,y,w,h,d)}
  function rivets(y,r){for(let a=0;a<6;a++)med(G,r*Math.sin(a-2.5),y,-r*Math.cos(a-2.5),.008)}
+ if(M===140){
+ let cloth=[.317,.058,161],deep=[.231,.04,164],steel=[.56,.018,246],silver=[.718,.015,234],hide=[.254,.037,52],lit=[.86,.217,151]
+ function rim(c,y,w,d){pad(c,y,w,.009,d)}
+ if(!i){hull(deep,[[-.2,.225,.166],[0,.18,.139],[.245,.174,.143],[.46,.26,.169],[.586,.227,.126],[.64,.104,.098]])
+ for(let j=0;j<7;j++)for(let k=-3;k<=3;k++){let u=k*(.043+j*.002),y=.142+j*.058,z=-.146-j*.004+.9*u*u;pad(iron,y,.021+j*.001,.028,.015,z,u);pad(sl,y,.016+j*.001,.022,.013,z-.006,u);line(steel,[u-.014,y+.017,z-.02],[u+.014,y-.017,z-.02],.002)}
+ for(let q of [-1,1]){line(cloth,[q*.14,.081,-.115],[q*.226,.56,-.107],.032);med(gold,q*.171,.544,-.178,.052);med(steel,q*.171,.544,-.189,.041);for(let k=0;k<8;k++)line(gold,[q*.171,.544,-.204],[q*.171+.036*Math.sin(k*.785),.544+.036*Math.cos(k*.785),-.203],.004);pad(cloth,-.176,.055,.214,.024,-.148,q*.13)}
+ for(let k=-7;k<=7;k++)med(gold,k*.017,.491+.0007*k*k,-.187,.012,.007)
+ pad(hide,.06,.202,.055,.16);for(let j=0;j<4;j++)rim(iron,.025+j*.023,.204,.163);pad(gold,.057,.065,.047,.009,-.17);pad(hide,.057,.055,.038,.011,-.175);pad(hide,.005,.055,.082,.074,0,.202)
+ for(let j=0;j<3;j++)pad(j===1?deep:cloth,.587+j*.029,.209-j*.021,.045,.176-j*.011)
+ }
+ if(i===1){hull(ink,[[-.134,.063,.091],[-.045,.101,.122],[.08,.113,.119],[.139,.06,.079]])
+ for(let q of [-1,1]){pad([.47,.055,47],.009,.034,.012,.009,-.119,q*.045);med(ink,q*.043,.01,-.127,.009);line(silver,[0,.023,-.153],[q*.088,.045,-.109],.018);plate(steel,[[q*.016,-.008],[q*.095,.003],[q*.076,-.086],[q*.046,-.121],[q*.026,-.048]],-.128);for(let j=0;j<3;j++)med(silver,q*(.079-j*.009),-.015-j*.032,-.139,.004)}
+ plate(steel,[[-.098,.055],[0,.13],[.098,.055],[0,.019]],-.126);plate(silver,[[0,.052],[.021,-.035],[-.021,-.035]],-.146,.018);pad(steel,-.088,.058,.045,.021,-.124);pad(ink,-.071,.043,.014,.006,-.146);for(let j=-4;j<=4;j++)pad(silver,-.071,.002,.012,.003,-.152,j*.009)
+ let last;for(let [y,w,d,b] of [[-.17,.208,.179,.92],[-.074,.164,.181,.75],[.035,.142,.184,.583],[.104,.122,.18,.31],[.155,.083,.129,0],[.185,.008,.031,0]]){let row=[];paint(cloth);for(let j=0;j<=40;j++){let u=b+(6.283-2*b)*j/40;row.push([w*Math.sin(u),y-.035*Math.abs(Math.sin(u)),-d*Math.cos(u)]);if(j&&last)g.quad(last[j-1],last[j],row[j],row[j-1])}if(last)for(let j of [0,40])line(deep,last[j],row[j],.009);last=row}}
+ if(i===2){hull(iron,[[-.339,.065],[-.204,.084],[-.097,.096],[.041,.087]]);for(let j=0;j<13;j++)rim(sl,-.091-j*.017,.094-j*.001,.094-j*.001);for(let j=0;j<3;j++)pad(j===2?cloth:steel,-.049+j*.056,.125-j*.009,.047,.13-j*.01)}
+ if(i===3){hull(steel,[[-.332,.06],[-.295,.068],[-.084,.093],[-.021,.076],[.02,.061]]);for(let q of [-1,1]){line(silver,[q*.05,-.055,-.074],[q*.035,-.317,-.06],.008);for(let j=0;j<5;j++)med(j===2?lit:iron,q*.042,-.12-j*.034,-.083,.005)}pad(iron,-.38,.063,.061,.044);for(let k=-1.5;k<2;k++)for(let j=0;j<3;j++)pad(sl,-.429-j*.023,.014,.014,.019,-.017,k*.031)}
+ if(i===4)hull(deep,[[-.436,.075],[-.192,.104,.118],[.018,.108,.114]])
+ if(i===5){pad(steel,0,.093,.091,.098);hull(steel,[[-.424,.073],[-.302,.063],[-.123,.091,.105],[.009,.083]]);line(silver,[0,.03,-.103],[0,-.365,-.069],.012);for(let j=0;j<4;j++)pad(steel,-.398-j*.013,.083,.053,.067,-j*.047);pad(iron,-.479,.087,.015,.143,-.061);pad(lit,-.493,.041,.005,.041)}
+ if(i===6){paint(cloth);for(let j=0;j<48;j++){function pt(k,y){let u=k/24-1;return [u*(.312+y*.153),.627-y*1.418,.134+.101*y+.039*Math.cos(u*22)-.127*u*u]}g.quad(pt(j,0),pt(j+1,0),pt(j+1,1),pt(j,1))}}
+ return}
  if(M>=130){
  const x=M===130,f=M===131,a=M===132,h=M===133,t=M===134,c=M===135,s=i>=8?1:-1,W=[.98,.005,90],steel=[.57,.034,220],hot=[.86,.213,34]
  if(i>=8)i-=6
