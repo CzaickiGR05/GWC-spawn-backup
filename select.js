@@ -1,3 +1,5 @@
+import {openSkins} from './skins'
+import {equipped} from './outfits'
 import {collider} from './wiki'
 import {backdrop,coastUI,glass,pill} from './wiki'
 import {LevelManager,worlds,cast,ENABLE_GANNOIDS_ECONOMY,unlocked,buy} from './catalog'
@@ -76,6 +78,7 @@ export function select(p,nav,photos=[]){
  if(!details&&!directory&&(key==='prev'||key==='next'||nav.prev||nav.next)&&all.length){let n=Math.ceil(all.length/cap);idx=all[((Math.floor(all.indexOf(idx)/cap)+(key==='prev'||nav.prev?-1:1)+n)%n)*cap];key=null}
  if(typeof key==='string'&&key.startsWith('bio')){idx=Number(key.slice(3));key='info'}
  if(typeof key==='number'){idx=key;key=world?'ok':'preview'}
+ if(!world&&!directory&&!details&&!search&&all.length&&(key==='skins'||v.skins.pressed)){hide();openSkins(p,idx);return null}
  if(key!=null){message='';sound('cdn/sfx-short-soft-mechanical-menu-tick.mp3',undefined,{gain:.32,rate:key==='ok'?1.35:1})
  if(details){if(key==='up'||key==='down'){if(profileScroll)profileScroll.scroll.y+=key==='up'?-80:80}else details=false}
  else if(key==='pause'&&v.inGame)return 'resume'
@@ -101,7 +104,7 @@ export function select(p,nav,photos=[]){
  box(rowStyle+f(tall?18:25)+'letter-spacing:1px;gap:.36em;','',[box('font-weight:1000;font-style:italic;letter-spacing:-.05em;color:'+(world?'#ffb657':'#ff594d')+';','GWC'),box('font-weight:700;letter-spacing:.08em;',world?' / WORLDS':' / CHARACTERS')]),
  box(rowStyle+'gap:.6em;'+f(tall?13:16),'',[...(filter&&!search?[button('clear',soft,'Clear ×')]:[]),...(!world&&!tall?[button('switch',soft,'‹  Worlds')]:[]),button('search',soft+center+'gap:.75em;','',[box('width:.93em;height:.93em;position:relative;border-radius:50%;border:2px solid white;','',[box('background:white;height:2px;width:.55em;transform:rotate(45deg);position:absolute;right:-.48em;bottom:-.22em;')]),box('',search?'Close':'Search')])])])
  let content,windows=[]
- const pageBtn=soft+center+f(tall?14:16)+'padding:.55em .9em;'
+ const pageBtn=soft+center+f(tall?12:16)+'padding:.55em .9em;'
  const pagesUI=all.length>cap?[button('prev',pageBtn,'‹'),box('font-weight:bold;color:#ffe4ad;',`${offset/cap+1} / ${Math.ceil(all.length/cap)}`),button('next',pageBtn,'›')]:[]
  if(directory){
  const from=Math.floor(cursor/batch)*batch,letters=[...new Set(pages.map(k=>k[0].toUpperCase()))].filter(k=>/[A-Z]/.test(k))
@@ -130,16 +133,16 @@ export function select(p,nav,photos=[]){
  content=box('height:75%;position:relative;','',[box(center+'position:absolute;top:1%;width:100%;height:12%;gap:1em;','',[button('directory',pageBtn+'background:#a7322c;',tall?'Browse': '☷   FRANCHISES   /   F · L3'),...(pages.length<=2&&!tall?pages.map((name,j)=>button('page:'+j,pill+f(16)+(cast[idx]?.universe===name?'background:#f1c178;color:#142331;':'background:#263f50;color:#fff;'),name.toUpperCase())):[button('directory',pageBtn+'max-width:53%;overflow:hidden;',cast[idx]?.universe||'')]),...(tall?[]:[box(green+f(12),'↑ ↓  FRANCHISE')])]),...(!all.length?[box(center+'height:85%;','NO MATCHES')]:[]),...tiles,...(tall&&all.length?[box(`position:absolute;top:${top+height-h*.125+15}px;width:100%;text-align:center;font:bold 1.85vh/1.4 Arial;color:#ffdb99;`,cast[idx].primary+'   /   '+cast[idx].vehicle)]:[]),...(!tall&&w>h*1.55&&all.length?[box(`position:absolute;left:0;top:30%;width:${Math.max(0,start-22)}px;`,'',[box('font:bold 1.9vh monospace;color:#ffbc69;border-top:3px solid #ee4b32;padding-top:1em;','SELECTED'),box('font:900 3.6vh/1.02 Arial;color:#ffedca;margin:.45em 0;',cast[idx].name.toUpperCase()),box('font:italic 2.3vh/1.35 Georgia;color:#f1dbb5;',`“${cast[idx].quote}”`)]),box(`position:absolute;right:0;top:30%;width:${Math.max(0,start-22)}px;`,'',[box('font:bold 1.9vh monospace;color:#ffbc69;border-top:3px solid #ee4b32;padding-top:1em;','EQUIPMENT'),...[cast[idx].primary,cast[idx].vehicle].map(t=>box('font:bold 2.35vh/1.25 Arial;color:#ffedca;padding:.7em 0;border-bottom:1px solid #749197;',t))])]:[]),box(center+'position:absolute;bottom:4%;width:100%;gap:1em;'+f(16),'',all.length?[...pagesUI,button('ok',hot+(tall?'padding:.65em;':''),locked?'UNLOCK    ›':'DEPLOY    ›')]:[])])
  if(all.length&&!details)windows=masks
  }
- const foot=box(rowStyle+`height:11%;gap:${tall?1:2}em;justify-content:${tall?'space-between':'flex-end'};`+f(tall?14:16),'',[["ok","✕",directory||world?'Select':'Deploy','#82c3ff'],['back','○','Back','#ff6572'],['search','△','Search','#2ed573'],...(!directory&&!world&&!pointer.touch?[['info','i','Profile','#bddbea']]:[]),...(v.inGame?[['pause','☰','Resume','white']]:[])].map(([k,g,t,c])=>button(k,rowStyle+'height:100%;gap:.4em;','',[...(pointer.touch||!v[k].label?[]:[box('font-size:.85em;font-weight:bold;padding:.24em .5em;background:#0003;border:1px solid #ffffff40;border-radius:.45em;color:'+c,v[k].label)]),box('',t)])))
+ const foot=box(rowStyle+`height:11%;gap:${tall?.3:1.35}em;justify-content:${tall?'space-between':'flex-end'};`+f(tall?12:16),'',[["ok","✕",directory||world?'Select':'Deploy','#82c3ff'],['back','○','Back','#ff6572'],['search','△','Search','#2ed573'],...(!directory&&!world&&!search?[['skins','R2','Skins','#ffce78']]:[]),...(!directory&&!world&&!pointer.touch?[['info','i','Profile','#bddbea']]:[]),...(v.inGame?[['pause','☰','Resume','white']]:[])].map(([k,g,t,c])=>button(k,rowStyle+'height:100%;gap:.4em;','',[...(pointer.touch||!v[k].label?[]:[box('font-size:.85em;font-weight:bold;padding:.24em .5em;background:#0003;border:1px solid #ffffff40;border-radius:.45em;color:'+c,v[k].label)]),box('',t)])))
  const panel=box(`position:absolute;left:${x+w*.05}px;top:${y}px;width:${w*.90}px;height:${h}px;`,'',[navBar,box('height:1.5%;'),content,box('height:1.5%;'),foot])
  const modal=[]
  if(details&&hero){
  const section=(title,lines)=>box(glass+'padding:1em;margin-bottom:1em;line-height:1.5;','',[box(green+'font-size:.85em;margin-bottom:.6em;',title),...lines.map(([k,value])=>box('display:flex;gap:4%;padding:.33em 0;border-top:1px solid #ffffff18;','',[box('width:32%;color:#b8c8d6;',k),box('width:64%;font-weight:600;',value)]))])
  const missions=LevelManager.missions.filter(m=>m.character===idx)
  const bio=box(glass+'padding:1.1em;line-height:1.55;margin-bottom:1em;','',[box('font-style:italic;color:#f0cd8c;margin-bottom:.8em;',`“${hero.quote}”`),box('',hero.bio)])
- const facts=section('IDENTITY',[['Franchise',hero.universe],['First appearance',hero.firstAppearance],['Location',idx===2?'Artisans':hero.owl],['Vehicle',idx===2?'None':hero.vehicle],['Original skin',hero.original(p)?'Unlocked':idx===2?hero.skins.gwcogUnlockHook:idx?'Play as Quint for 5 hours':'Complete all 10 levels'],['Status',unlocked(p,idx)?'Playable':'Locked']])
+ const facts=section('IDENTITY',[['Franchise',hero.universe],['First appearance',hero.firstAppearance],['Location',idx===2?'Artisans':hero.owl],['Vehicle',idx===2?'None':hero.vehicle],['Equipped skin',equipped(p,hero).name],['Status',unlocked(p,idx)?'Playable':'Locked']])
  const kit=section('ABILITIES',[['Primary',hero.primary],['Melee',hero.melee],['Special',hero.gimmick],['Ultimate',hero.ultimate]])
- const looks=section('SKINS  ·  '+(hero.skins.list||hero.skins).length,(hero.skins.list||hero.skins).map((name,j)=>[String(j+1).padStart(2,'0'),name]))
+ const looks=section('SKINS  ·  '+hero.skins.length,hero.skins.map((s,j)=>[String(j+1).padStart(2,'0'),s.name]))
  const levels=section(idx===0?'LEVELS BASED ON · FIRST LIGHT AVAILABLE':missions.length?'LEVELS BASED ON · COMING SOON':'MODE',(idx===2?[hero.lbo.mediaTitle]:hero.lbo).map(film=>[film,missions.filter(m=>m.film===film).map(m=>m.name).join('  ·  ')||'Free Roam']))
  const column=children=>box(`width:${tall?'100%':'49%'};`,'',children)
  profileScroll=spawn({style:`height:84%;overflow-y:auto;font-size:${Math.max(14,Math.min(21,w/81))}px;`,scroll:{},children:[box(`display:flex;justify-content:space-between;flex-direction:${tall?'column':'row'};`,'',[column([...(landmark?[box(image(landmark)+'width:100%;aspect-ratio:1.78;border-radius:0;margin-bottom:12px;display:flex;align-items:flex-end;padding:14px;text-shadow:0 1px 3px black;',hero.owl)]:[]),bio,facts]),column([kit,looks,levels])])]})
