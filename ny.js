@@ -1,2 +1,8 @@
 export const schema='bool',local=true
-export function step(t,dt){if(t.lane){let [x,s,j]=t.lane;t.at.z=(x< -2800?-380:-150)+((j*71+90000-s*time.now*(t.avatar?1.4:10))%(x< -2800?710:496))}}
+export function step(t,dt){if(!t.lane)return
+let [x,s,j,cross,start,len,speed]=t.lane
+if(!speed)return
+let d=((j*59.57+900000-s*time.now*speed)%len)+start
+if(cross)t.at.x=d;else t.at.z=d
+if(t.avatar)t.at.y=t.size.y/2+(Math.abs((d+1600)%80-40)<9.5?.18:.31)
+}

@@ -50,4 +50,12 @@ if([29,30,32,33,36].includes(i))for(let s of [-1,1]){f(s*23,12,15,4,24,4,steel,3
 if(i===27||i===12)for(let j=-1;j<=1;j++){f(j*24,5,30,1,10,1,steel);f(j*24,10,30,24,1,4,dark,3,0,0,true)}
 }
 for(let z of [-120,40,200])for(let s of [-1,1]){let Z=z+s*10;for(let j=0;j<=20;j++){let x=-2870+j*7,h=10+30*Math.sin(j*Math.PI/10)**2;box(x,h/2,Z,.31,h,.31,steel,3,0,0,true);if(j<20){let d=10+30*Math.sin((j+1)*Math.PI/10)**2-h;box(x+3.5,h+d/2,Z,Math.hypot(d,7),.62,.65,cream,3,0,Math.atan2(d,7),true)}if(j===5||j===15){box(x,21,Z,4,45,4,steel,3,0,0,true);box(x,41,z,4,4,21,steel,3,0,0,true)}}}
-for(let x of [-3120,-3040,-2960,-2880,-2640,-2560])for(let j=0;j<9;j++){let s=j%2?1:-1;let t=spawn({ny:true,taxi:1+j%3,at:[1,x+s*3,.32,0],rotation:[0,s===1?0:Math.PI,0],passable:true});t.lane=[x,s,j];let b=spawn({ny:true,at:[1,x+12*s,1.23,0],size:[.55,1.8,.55],avatar:{person:me.person,grounded:true},rotation:[0,0,0],passable:true});b.lane=[x,s,j]}}
+for(let axis=0;axis<2;axis++)for(let x of axis?[-280,-200,-120,-40,40,120,200,280]:[-3120,-3040,-2960,-2640,-2560,-2480,-2400])for(let s of [-1,1]){
+let start=axis?-3195:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310):x< -2800?760:590
+function run(j,walk){let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?-s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?1:-1)*s*(walk?13.6+j%3*.35:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
+let d=((j*59.57+900000-s*time.now*speed)%len)+start
+let t=spawn({ny:true,...(walk?{avatar:{person:folk[i],grounded:true},size:[.53,H,.53]}:{taxi:(j+Math.abs(x)+s+6)%6}),at:[1,axis?d:side,walk?.31+H/2:.18,axis?side:d],rotation:[0,a,0],passable:true});t.lane=[x,s,j,axis,start,len,speed]}
+for(let j=0;j<len/79;j++)run(j,false)
+if(!axis)for(let j=0;j<len/86;j++)run(j,true)
+}}
+const folk=Array.from({length:22},(_,i)=>JSON.stringify({skin:{tone:['#704531','#bd7650','#efbd91','#824f37','#ce9272'][i%5]},face:{kind:i%2?'woman':'man',age:20+i*2},hair:{like:['bob','side part','short','curly'][i%4],tone:['#251d1c','#483327','#14121b','#ca9b65','#342421'][i%5]},wear:[{kind:'top',tone:['#27364b','#d08431','#892f3e','#37544d','#18171c','#e5dacf','#3e6390','#995351'][i%8],sleeve:i%3?.98:.34,neck:'crew'},{kind:'legs',tone:['#343338','#284065','#a7927b'][i%3],hem:'ankle'},{kind:'shoes',tone:i%3?'#17181e':'#eeeeec'}]}))
