@@ -1,3 +1,4 @@
+import {closestStop} from './chart'
 import {site,readSite} from "./realm"
 import {finalTake,cut,duration} from './lastShot'
 import {tumble,reset} from './trauma'
@@ -19,7 +20,7 @@ let refreshed=-1
 let pose=0,dorsal=null,fear=0,passed=false
 const bell={name:'Ring pier bell',x:1.9,z:-33}
 import {clearSelection} from './select'
-export function respawn(p){if(p.player===me)clearSelection();cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=0;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=c.eye.look.turn=0}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
+export function respawn(p,stop){if(p.player===me)clearSelection();cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=stop?.at??worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=stop?.r??0;p.reviveStop=null;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=0;c.eye.look.turn=p.rotation.y}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
 const brodyLines=[
  // [subtle natural North Jersey and New York metro accent, understated, friendly] Morning. Everything quiet down here? ...Good, let’s keep it that way.
  "cdn/value.5ce2d68b3a14c78b0fb5c435355ba2d285d3fb07cd96d7bc1ca0398fc3eb37f2.mp3",
@@ -86,9 +87,9 @@ if(show&&!beachStar)beachStar=spawn({at:[1,bx,3,266],style:'background:#071f2ed9
 if(beachStar&&(!show||beachStar.at.x!==bx)){destroy(beachStar);beachStar=null}
 if(p.inquiry){let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(!p.inquiry||v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x<950&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(show&&Math.hypot(a.x-bx,a.z-266)<=4)near={mission:true,name:v.hero?'Requires Brody':!LevelManager.ready(p,mission)?'Complete First Light first':'Start '+mission.name};if(m===3&&v.hp<=0){
-  if(!p.deathClock){p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
+  if(!p.deathClock){p.reviveStop=closestStop(p);p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
   p.deathClock+=dt;tumble(p,dt)
-  if(p.deathClock>=(p.finalShot?.seconds??duration())&&(!p.fallState?.flying||p.deathClock>2.65))respawn(p)
+  if(p.deathClock>=(p.finalShot?.seconds??duration())&&(!p.fallState?.flying||p.deathClock>2.65))respawn(p,p.reviveStop||closestStop(p))
   return
  }
  if(m===3&&p.fallState&&!v.seat&&tumble(p,dt)){holster(p);draw(p,null);p.shoulder=false;return}

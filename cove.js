@@ -1,21 +1,21 @@
 import {pose} from 'lib/motion'
 function fear(o,j,t,dt,called,a){
- if(!o.motion?.body||!o.skeleton||t<0)return
+ if(!o.motion?.body||t<0)return
  let x=t-.08*(j*7%11),w=Math.min(1,Math.max(0,x*3)),u=x*(1+.038*(j%7))+j*4.23,beat=Math.sin(u*5),rock=Math.sin(u*2.3),scan=Math.sin(u*1.8),flinch=Math.pow(Math.max(0,Math.cos(u*1.35)),8),k=(j*3+Math.floor(j/6))%5
  let q=o.at,dest=called?Math.atan2(q.x-a.x,q.z-a.z):Math.atan2(q.x-326,q.z-285),turn=dest-o.rotation.y
  if(!o.run)o.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*6)*w
  if(o.run){if(o.relaxed)return;o.relaxed=true;w=0}
  let duck=k===0?.65+.23*rock:k===3?.34+.21*flinch:.08+.15*flinch
- pose(o,'spine',-.62*duck+.08*beat+(k===4?.17:0),.14*scan,.095*rock,w,true)
- pose(o,'head',k===0?-.37+.12*rock:.16+.095*beat,.41*scan,.12*rock,w,true)
+ pose(o,'spine',-.62*duck+.08*beat+(k===4?.17:0),.14*scan,.095*rock,w,false,true)
+ pose(o,'head',k===0?-.37+.12*rock:.16+.095*beat,.41*scan,.12*rock,w,false,true)
  for(let d of [-1,1]){let side=d>0?'right':'left',lead=d===(j%2?1:-1),up,bend,out
  if(k===0){up=1.76+.13*beat;bend=1.94;out=.38}
  if(k===1){up=2.83+.22*Math.sin(u*6+d);bend=.4+.32*beat;out=.88+.31*rock*d}
  if(k===2){up=lead?1.48+.17*rock:.39+.17*beat;bend=lead?.21:1.42;out=lead?.35+.2*scan:.15}
  if(k===3){up=.91+.14*beat;bend=2.18+.12*rock;out=.08}
  if(k===4){up=1.25+.24*beat+.21*flinch;bend=.74-.46*beat;out=.45+.18*rock}
- pose(o,side+'UpperArm',up,0,-d*out,w,true);pose(o,side+'LowerArm',bend,0,k===1?.42*Math.sin(7*u):0,w,true)
- pose(o,side+'UpperLeg',duck*.72+.09*d*rock,0,-.13*d,w,true);pose(o,side+'LowerLeg',-duck*1.13,0,0,w,true)
+ pose(o,side+'UpperArm',up,0,-d*out,w,false,true);pose(o,side+'LowerArm',bend,0,k===1?.42*Math.sin(7*u):0,w,false,true)
+ pose(o,side+'UpperLeg',duck*.72+.09*d*rock,0,-.13*d,w,false,true);pose(o,side+'LowerLeg',-duck*1.13,0,0,w,false,true)
  }
 }
 
