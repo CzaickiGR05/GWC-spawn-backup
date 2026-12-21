@@ -13,7 +13,7 @@ export function mesh(m,l,t){build(m,g=>{
  if(i%4===0){g.color(.72,.02,78);g.tri(ring(i,.34,.067),ring(i,.5,.036),ring(i+1,.36,.064))}
  }
 })}
-function inverse(r,x,y,z){let c=Math.cos(r.y),s=Math.sin(r.y),u=x*c-z*s,v=x*s+z*c;c=Math.cos(r.x);s=Math.sin(r.x);let w=y*c+v*s,k=v*c-y*s;c=Math.cos(r.z);s=Math.sin(r.z);return [u*c+w*s,w*c-u*s,k]}
+export function inverse(r,x,y,z){let c=Math.cos(r.y),s=Math.sin(r.y),u=x*c-z*s,v=x*s+z*c;c=Math.cos(r.x);s=Math.sin(r.x);let w=y*c+v*s,k=v*c-y*s;c=Math.cos(r.z);s=Math.sin(r.z);return [u*c+w*s,w*c-u*s,k]}
 export function dent(t,h){let b=t.at,r=t.rotation
  let [x,y,z]=inverse(r,h.x-b.x,h.y-b.y,h.z-b.z),[i,j,k]=inverse(r,h.nx,h.ny,h.nz)
  if(!Number.isFinite(i+j+k))return

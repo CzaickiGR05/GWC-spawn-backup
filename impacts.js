@@ -1,3 +1,4 @@
+import {scar} from './scars'
 import {alarm,bystander} from './reactions'
 import {smash} from './fracture'
 import {tireShot} from './blowout'
@@ -10,12 +11,19 @@ const palette={wood:[.74,.1,72],grass:[.5,.1,115],sand:[.84,.074,81],road:[.39,.
 const clips={wood:'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3',grass:'cdn/sfx-sharp-thwip-into-dirt-clumps-falling.mp3',sand:'cdn/sfx-sudden-soft-sand-puff-hit.mp3',road:'cdn/sfx-sharp-asphalt-impact-gravel-skitters.mp3',stone:'cdn/sfx-hard-crack-of-chipped-rock.mp3',metal:'cdn/sfx-sharp-metallic-impact-ping-and-ring.mp3',glass:'cdn/sfx-small-glass-crack-tinkling-shards.mp3',water:'cdn/sfx-sharp-single-small-plunk-splash.mp3'}
 function surface(t,x,y,z){
  if(t?.strand!==undefined&&t.strand>=3)return t.strand<6?'stone':'wood'
- if(t?.cape!==undefined)return t.cape===0||t.cape===9?'stone':t.cape===14?'metal':'wood';if(t?.waterfront===undefined){let [s,g,r]=lies(x,y,z);return r>.48?'road':g>s?'grass':'sand'}
+ if(t?.cape!==undefined)return t.cape===0||t.cape===9?'stone':t.cape===11?'road':t.cape===14||t.cape>=29&&t.cape<=32?'metal':'wood';if(t?.waterfront===undefined){let [s,g,r]=lies(x,y,z);return r>.48?'road':g>s?'grass':'sand'}
  const k=t.waterfront,a=t.rotation.y,c=Math.cos(a),s=Math.sin(a),X=Math.abs((x-t.at.x)*c-(z-t.at.z)*s),Z=(x-t.at.x)*s+(z-t.at.z)*c
+ if(k===2){let Y=y-t.at.y
+  if(Z>2.57&&Z<2.69&&[.39,2.53,-2].some(u=>Math.abs(x-t.at.x-u)<.45&&(Math.abs(Y-5.78)<.81||u>0&&Math.abs(Y-2.52)<.81)))return 'glass'
+  if(Y<.78&&Z<2.61||Y>7.36)return 'stone'
+  if(Z>5||Z>2.7&&Math.abs(Y-2.85)<.19&&X>1)return 'metal'
+  return 'wood'
+ }
  if(k===6&&X<.41&&y>1.77&&y<2.57||k===0&&y>3)return 'metal'
  if(k===3)return y>1.17&&y<1.97?'glass':'metal'
  if(k===4)return y<-.13&&y>-.36?'metal':'wood'
  if(k===1||k===2||k>=7){const A=k===1||k===7?3:4.25,H=k===7?2.55:k>=8?5.62+(k-8)*.63:4
+ y-=t.at.y
  if(y>H+.13)return 'stone'
  if(Z>3.07&&Z<3.24&&X<.54&&Math.abs(y-1.68)<.45)return 'glass'
  if((Math.abs(y-1.43)<.74||H>5&&Math.abs(y-4.76)<.74)&&(Z>3.05&&Z<3.13&&Math.abs(X-A*.62)<.56||Math.abs(X-A-.08)<.05&&Math.abs(Math.abs(Z)-1.6)<.56))return 'glass'
@@ -31,7 +39,7 @@ export function strikeAt(m,h,mark=true){
  if(!h.quiet)sound(clips[m],at,{gain:1.15,rate:.92+r()*.16})
  function chip(shape,life,color,size,rotation,speed){spawn({strikeFX:{shape,life,speed},passable:true,ends:time.now+life,at,color,size,rotation})}
  if(wet){wake(x,y,z,.46,3.6)}
- else if(mark){let width=m==='stone'?.119:soft?.137:glass?.105:wood?.071:.056;chip(3,22,[m==='stone'?.87:col[0]*(soft?.64:.88),col[1]*.65,col[2]], [width,wood?width*1.6:width,.005],facing(nx,ny,nz),[0,0,0])}
+ else if(mark)scar(m,h)
  if(!spark&&!glass)spawn({portraitVoice:true,passable:true,at,ends:time.now+.16,size:[.24,.19,.24],color:col,'fx/emit':{lasts:.09,mist:wet?2:0,dust:wet?0:soft?3.2:m==='stone'?5.5:.94,push:[nx*1.4,ny*1.8+.45,nz*1.4],out:1.6}})
  for(let i=0;i<(wet?98:spark?17:32);i++){
  const a=i*2.4+r()*.2,f=r(),l=m==='stone'?.013+r()*.033:.007+r()*.017
@@ -70,9 +78,14 @@ export function trace(p,cam,dir,target,box){
    h={x:o.x+l*dir[0],y:o.y+l*dir[1],z:o.z+l*dir[2],nx:(i*c+k*s)/m,ny:j/m,nz:(k*c-i*s)/m,thing:t,decor:rock?'stone':'wood'}
  }
  let person=bystander(p,o,dir,Math.min(l,target?d-(box?.64:2):l));if(person)return person
+ if(box&&target&&(h?.thing===target||!h||l>d-.64)){
+  if(h?.thing===target)strikeAt('wood',h)
+  else {let a=target.at,dx=o.x-a.x,dz=o.z-a.z,dy=o.y-a.y,k=.49/Math.max(Math.abs(dx),Math.abs(dy),Math.abs(dz)),i=Math.abs(dx*k)>.489,j=!i&&Math.abs(dy*k)>.489;strikeAt('wood',{thing:target,x:a.x+dx*k,y:a.y+dy*k,z:a.z+dz*k,nx:i?Math.sign(dx):0,ny:j?Math.sign(dy):0,nz:i||j?0:Math.sign(dz)})}
+  return null
+ }
  if(target&&(h?.thing===target||!h||l>d-(box?.64:2)))return null
  let tire=tireShot(o,dir,l,h);if(tire)return tire
  if(!h)return null
- smash(h.thing,p.voyage.hero?44:19,dir[0],dir[2]);if(hitRide(h.thing,h,p.voyage.hero?35:20))h.decor="metal";strikeAt(h.decor||(h.wet?'water':surface(h.thing,h.x,h.y,h.z)),h,!h.decor)
+ smash(h.thing,p.voyage.hero?44:19,dir[0],dir[2]);if(hitRide(h.thing,h,p.voyage.hero?35:20))h.decor="metal";strikeAt(h.decor||(h.wet?'water':surface(h.thing,h.x,h.y,h.z)),h,h.decor!=="metal")
  return {x:h.x,y:h.y,z:h.z}
 }
