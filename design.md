@@ -149,3 +149,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Cast pages group only by franchise; destination chooses the free roam map independently. Up/down changes page; left/right picks a character.
 
 2026-12-21 — Nearby fire catches combustible Amity surfaces. My tuning: 4s grass, 6s brush, 7s canvas, 13s wood; two spread hops, 28 patches maximum, smoke tail. Exclude muzzle flashes and emote sparks.
+2026-12-21 — Instead of universal driving, only humanoids drive or take the helm unless the creator explicitly grants canDrive. Spyro may explore the Orca but cannot pilot it.
