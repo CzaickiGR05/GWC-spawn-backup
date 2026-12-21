@@ -18,6 +18,10 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  c.at=toWorld(vec3f(dot(a,p),dot(b,p),dot(d,p)),k);c.normal=worldNormal(normalize(vec3f(dot(a.xyz,n),dot(b.xyz,n),dot(d.xyz,n))),k);c.cloth=vec4f(p.xyz,v.uv.y);return c;
 }
 ${finish}
+fn keep(c:VertexOutput)->bool{
+ if(c.cloth.w<30.5){return true;}
+ let q=fract(c.cloth.xy*65.);return min(q.x,q.y)<.14||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;
+}
 fn fragment(c:VertexOutput)->Lit{
  let tag=c.cloth.w;var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
  let style=spiderBody_ink(c.thing);
