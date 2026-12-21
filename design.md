@@ -215,3 +215,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 — New York location discoveries now register silently instead of showing a popup and playing a chime, at creator request.
 2026-12-21 — Marvel now bypasses Amity’s film grain, print grade, vignette and coastal weathering for clean digital color, warm keys, cool shade and distance-layered blue haze per creator request. Keep the volumetric clouds.
 2026-12-21 — Restrict the crate and pier bell spawn hint to Amity. New York gets no fallback island prompt; keep the swing controls for Peter.
+2026-12-21 — New York traffic and parked vehicles now enter Amity’s civilian vehicle systems nearby. Keep their own body styles and street routes; stolen cars leave their routes.

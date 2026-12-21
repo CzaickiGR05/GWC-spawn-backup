@@ -10,6 +10,16 @@ export const textures={stampVU:{source:stamp}},shader=material(surfaces,textures
 export function mesh(m,l,t){sculpt(m,t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
 let Y=[.736,.147,76],W=[.943,.01,90],D=[.18,.008,255],A=[.81,.013,245],R=[.53,.21,24],B=[.38,.066,225],M=[.48,.089,48],L=[.62,.135,34],P=Math.PI,C=Math.cos,S=Math.sin
+if(civil>=10){
+ if(part<0)return
+ let a=mounts[part],k=civil-10,paint=[[.81,.17,79],[.32,.042,254],[.89,.014,220],[.5,.15,25],[.56,.02,228],[.81,.17,79]][k]
+ g.translate(-a[0]-a[3],-a[1]-a[4],-a[2]-a[5]);let s=part===0?-1:1
+ if(part<2){box(paint,.977*s,.681,-.07,.066,.558,1.22);box(A,1.015*s,.84,.36,.034,.04,.178);box(A,.969*s,.957,-.07,.058,.028,1.21);box(paint,1.06*s,1.051,-.59,.24,.115,.164);if(k%5===0){box(D,s*1.019,.668,-.28,.036,.31,.33);box(W,s*1.041,.71,-.28,.02,.036,.21);box(W,s*1.041,.644,-.28,.02,.164,.038)}}
+ else if(part===2)box(paint,0,.989,-1.54,1.62,.066,1.12)
+ else if(part===3)box(paint,0,.802,2.276,1.15,.37,.099)
+ else{let sign=part===4?-1:1;box(paint,0,.454,sign*2.29,1.67,.204,.16);box(A,0,.432,sign*2.374,1.49,.042,.022)}
+ return
+}
 if(civil)Y=[[0],[.47,.092,198],[.48,.155,28],[.56,.08,146]][civil]
 function coat(q){if(k>=8){g.color(...q);g.roughness(q[0]<.3?.8:.285);g.metalness(q[0]===.8?.9:.18);return}if(civil&&q===Y){g.color(...Y);g.metalness(.38);g.roughness(.26);return}let f=q===D?'vuRubber':q===Y?'vuGold':q===W?'vuCream':q===M?k===1?'vuOak':'vuLeather':'';if(f){g.surface(f,q===M?1.6:1);return}g.color(...q);g.metalness(q===A?.86:.09);g.roughness(q===A?.18:q===Y||q===W?.31:.58)}
 function join(q,rows){coat(q);for(let j=1;j<rows.length;j++){let a=rows[j-1],b=rows[j];for(let i=0;i<a.length;i++){let n=(i+1)%a.length;g.quad(a[i],a[n],b[n],b[i])}}for(let a of [rows[0],rows.at(-1)])for(let i=2;i<a.length;i++)g.tri(a[0],a[i-1],a[i])}
