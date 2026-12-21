@@ -35,6 +35,8 @@ let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gu
 if(!q&&(n===5||n===12))gun.worn.rotation=[load?-.42:.39*Math.max(0,delay/.23),0,load?-.88:0]
 if(input.fire||input.fight)p.faceAimUntil=time.now+.42
 const shooter=actor(p),raise=p.shoulder&&!melee&&!load
+if(raise)gun.worn.rotation=[-.83+(q?0:.39*Math.max(0,delay/.23)),0,0]
+if(!raise&&q&&shooter.raised)gun.worn.rotation=[0,0,0]
 if(raise||shooter.raised){pose(shooter,'rightUpperArm',.96+k,0,0,raise?1:0,true);shooter.raised=raise}
 const hold=p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
 if(hold!==gripping){grasp(actor(p),'right',hold?gun:null,{fade:.12});gripping=hold}
