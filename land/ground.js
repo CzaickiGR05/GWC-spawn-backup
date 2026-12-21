@@ -39,7 +39,10 @@ const lanes=new OffscreenCanvas(4096,3072),pen=lanes.getContext('2d')
 pen.scale(5.5,5.5);pen.translate(235,183);pen.fillStyle='black';pen.fillRect(-235,-183,745,559);pen.lineJoin='round';pen.lineCap='round'
 function stripe(width,color,dash=[]){pen.strokeStyle=color;pen.lineWidth=width;pen.setLineDash(dash);for(let route of roads){pen.beginPath();pen.moveTo(...route[0]);for(let i=1;i<route.length-1;i++){let [x,z]=route[i],point=j=>{let [u,v]=route[j],k=Math.min(.31,5/Math.hypot(u-x,v-z));return [x+(u-x)*k,z+(v-z)*k]};pen.lineTo(...point(i-1));pen.quadraticCurveTo(x,z,...point(i+1))}pen.lineTo(...route[route.length-1]);pen.stroke()}}
 stripe(9.6,'#222');stripe(8.7,'#888');stripe(8.05,'white');stripe(7.26,'#0ff');stripe(6.94,'white');stripe(5.66,'#ddd');stripe(4.83,'white');stripe(2.68,'#ddd');stripe(1.94,'white');pen.lineCap='butt';stripe(.215,'#f00',[3.4,4.3]);
-export const textures={amityPaint:{source:lanes}}
+// Fine mineral aggregate and crushed shell. One repeat, 2048 square, with filtered minification.
+const mineral=new OffscreenCanvas(2048,2048),gr=mineral.getContext('2d'),dust=gr.createImageData(2048,2048)
+for(let j=0,seed=217;j<dust.data.length;j+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;dust.data[j]=seed>>>24;dust.data[j+1]=(seed>>>16)&255;dust.data[j+2]=seed&255;dust.data[j+3]=255}gr.putImageData(dust,0,0)
+export const textures={shellDust:{source:mineral},amityPaint:{source:lanes}}
 // Distance to the lane in metres, independent of texture texels.
 let segments=[]
 for(let path of roads){let [x,z]=path[0],run=0
@@ -68,7 +71,10 @@ fn fragment(c:VertexOutput)->Lit{
  let aa=clamp(.46*length(fwidth(c.at.xz)),.002,.11);
  var lane=vec2f(10.,0.);
  if(max(mask.r,mask.g)>.3){lane=laneDistance(c.at.xz);}
- let grain=shoreWear(c.at*45.);
+ let mineral9=textureSample(shellDust,repeatSampler,probe9.at.xz*.82).rgb;
+ let fleck9=near9*(mineral9.r-.33);
+ let grain=shoreWear(c.at*45.)*(1.-smoothstep(.01,.055,aa))+fleck9;
+
  let edge=1.-smoothstep(.056-aa,.056+aa,abs(lane.x-3.57)+grain*.007);
  let dash=abs(fract(lane.y/8.4)-.5)*8.4-1.52;
  let paint=1.-smoothstep(-aa,aa,max(lane.x-.061+grain*.009,dash));
@@ -76,5 +82,5 @@ fn fragment(c:VertexOutput)->Lit{
  let tar=vec3f(.069,.074,.079)*(.7+clamp(dot(base,vec3f(.9)),.03,.85))*(.84+.16*patches);
  let grade=mix(base,tar,clamp(max(mask.r,mask.g)*1.08,0.,1.));
  let asphalt=mix(mix(grade,vec3f(.82,.81,.71),edge*wear)*mix(vec3f(1.),vec3f(.42,.49,.55),damp),vec3f(.96,.62,.055)*clamp(.57+a.color.r*2.,.5,1.),paint*wear);
- return Lit(asphalt*(1.+near9*.125*(micro9.height-.5)),c.at,normal,mix(a.roughness,.24,damp),a.metalness,vec3f(0.));
+ return Lit(asphalt*(1.+near9*.125*(micro9.height-.5)+fleck9*.33),c.at,normal,mix(clamp(a.roughness+fleck9*.13,.12,1.),.24,damp),a.metalness,vec3f(0.));
 }`

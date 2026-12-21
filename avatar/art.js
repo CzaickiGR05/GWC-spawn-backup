@@ -510,7 +510,19 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
   let nv = abs(dot(n, v)); let off = 1.0 - nv; /* (nor is cloth a mirror where it is seen along itself: at a limb's edge that is a line, and there it was the whole side of a gown) */ if (isCloth && m != ${M.metal}u) { rough = mix(1.0, rough, smoothstep(0.0, 0.35, nv)); }
   // (and cloth from further in: its threads stand up into the light; a knit's and a velvet's, longer, at its very edge, so a black one is black. What is worn is paler where it is rubbed and darker toward its edges, its said tone the middle of it. No cloth mirrors what is round it)
   if (isCloth && metal < 0.5) { tone = mix(tone * 0.95, mix(tone, vec3f(dot(tone, vec3f(0.2126, 0.7152, 0.0722))), 0.04) * 1.04, aged9) * mix(0.9, 1.02, smoothstep(0.0, 0.07, edge)); if (plain9) { tone = (tone * (1.0 + 1.5 * (1.0 - 0.6 * saturate(first.g)) * (lay9 - 0.5))) * mix(1.0, fold9, 0.5 + 0.75 * saturate(first.g)) * (1.0 - 0.3 * (1.0 - smoothstep(0.0, 0.06, edge))) * (1.0 + (0.12 - 0.075 * saturate(first.g)) * 2.0 * (thread9 - 0.5)); } }
-  var color = tone * (0.55 + 0.45 * ao) + off * off * select(off, 1.0, isCloth && sheen < 1.5) * sheen * 0.35 * (1.0 - metal) * (0.7 + 0.3 * n.y) * (tone + 0.12) * select(1.0, ao, (c.what.z & 65536u) != 0u);
+  // Filter individual fibres to their projected coverage before they fall below a pixel.
+  let threadAt9 = c.rest.x + .34*c.rest.z + .0018*sin(80.*c.rest.y+31.*c.rest.z);
+  let density9 = select(720., 1100., m == ${M.hair}u);
+  let across9 = threadAt9*density9;
+  let visible9 = 1.-smoothstep(.19,.84,fwidth(across9));
+  if (m == ${M.fur}u || m == ${M.hair}u) {
+    let wisp9 = .5+.5*cos(6.283185*across9+.65*sin(2.18*across9));
+    tone *= 1.+visible9*(wisp9-.5)*.34;
+    sheen += (.14+.13*wisp9)*select(.44,1.,m==${M.fur}u);
+    rough = clamp(rough+.12*visible9*(.5-wisp9),.32,.96);
+  }
+  if(m==${M.skin}u){soft=min(1.,soft*1.16+.06);}
+  var color = tone * (0.51 + 0.49 * ao) + off * off * select(off, 1.0, isCloth && sheen < 1.5) * sheen * 0.35 * (1.0 - metal) * (0.7 + 0.3 * n.y) * (tone + 0.12) * select(1.0, ao, (c.what.z & 65536u) != 0u);
   var glows = vec3f(0.0); if (glow > 0.0) { glows = tone * (0.95 + 0.75 * clamp(0.5 + 0.5 * dot(n, normalize(vec3f(-0.4, 0.8, 0.45))), 0.0, 1.0) + 0.5 * off * off * off) * glow * 0.9; color *= 1.0 - 0.9 * glow; }
   occlusion(0.5 + 0.5 * ao); soft_(avatarFlesh * soft * (1.0 - min(glow, 1.0)), tone);
   ${through ? BLENDED : "return avatarPixel(color, glows, c.at, n, rough, metal, k, c.rest, nv, c.pixel.xy);"}
