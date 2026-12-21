@@ -8,7 +8,7 @@ case 63:case 64:case 65:return h?10:t?y>.974+.069*x&&y<1.057+.069*x||y>1.037&&(y
 case 66:return h||t&&y>1.215+.096*x||a&&y>1.342||l&&y<.39&&c>.29||f&&y>.04||b>=15&&![16,17,21,22].includes(b)?10:11
 case 67:return h||t&&y>1.24||a&&y>1.36?10:8
 case 68:return h||t&&y>1.38||a&&o>.18&&y>.91?21:6
-case 69:if(t){let d=Math.min(x-.38,abs(y-1.344)-.061,abs(y-1.344)-.225*x+.11);return y<1.061?11:d<0?10:d<.039?9:11}return h||a&&y>1.36||b>=15&&y<.744?10:11
+case 69:if(t){let d=Math.min(.23*(x-.29),abs(y-1.344)-.041,abs(abs(y-1.344)-.181*x)-.021);return y<1.061?11:d<0?10:d<.021?9:11}return h||a&&y>1.36||b>=15&&y<.744?10:11
 default:return h?10:24}}
 return [mat,k===62||k===68?0:r]}
 export function gear7(k,G,B,H,A,C){function cuff(j,x,y,w,d,h,t){G(32,6,(u,v)=>[x+w*sin(T*u),y+h*(v-.5),-d*cos(T*u),j,t])}
@@ -35,10 +35,10 @@ fn seventh(c:VertexOutput,n:vec3f,eye:vec3f,t:f32,k:f32,s:f32)->Lit{
  let q=uv*select(368.,251.,tv);let weave=sin(q.x*6.28+sin(q.y*3.14))*cos(q.y*6.28);let fine=1.-smoothstep(.44,1.31,length(fwidth(q)));col*=1.+weave*.19*fine+.036*sin(186.*p.y+29.*sin(11.*p.x));return Lit(col,c.at,normalize(n+vec3f(.083*weave*fine,0.,0.)),select(.387,.87,tv),.01,col*.126);}
  if(s==15.){var col=vec3f(.89,.008,.016);if(t==11.){col=vec3f(.047,.086,.51);}if(t==9.||t==19.){col=vec3f(.71,.81,.98);}col*=select(vec3f(.32,.23,.53),vec3f(1.),L>.35);if(edge<.33&&L>.14||L>.97){col+=vec3f(.38,.39,.49);}if(edge<.155||t==6.||t==22.){col=vec3f(.002,.001,.012);}if(t==5.){col=vec3f(1.);}if(t==15.){col=vec3f(1.6,1.,.005);}return Lit(vec3f(0.),c.at,eye,1.,0.,col);}
  var outp=sixth(c,n,eye,t,k,s);
- if(k==61.&&t==11.){outp.emissive*=vec3f(.96,.23,.59);}
+ if(k==66.&&t==11.){outp.emissive*=vec3f(.95,.44,.78);}if(k==61.&&t==11.){outp.emissive*=vec3f(.96,.23,.59);}
  if(k==62.&&t==19.){outp.emissive*=vec3f(1.64,1.45,1.29);}
  if(k==68.&&t==21.){outp.emissive=vec3f(.213,.041,.39)*select(.24,1.,L>.25);if(edge<.126){outp.emissive=vec3f(.002);}}
  if(k==67.&&(t==8.||t==10.)){let r=uv*62.;let vein=abs(sin(r.x+.49*sin(r.y*2.3))+sin(.79*r.y+sin(r.x*.86))+.22*sin(3.9*r.y+2.*r.x));outp.emissive=select(vec3f(.002,.001,.005),vec3f(.96,.057,.014)*select(.31,1.,L>.04),vein<select(.32,1.26,t==10.));}
- if(t==24.){let q=uv*42.+.19*sin(uv.yx*83.+camera.time*2.);let v=fract(q)-.5;let h=hash(u32(100.+floor(q.x)),u32(100.+floor(q.y))).x;let legs=abs(fract((v.y+.18*sin(10.*abs(v.x)+camera.time*5.))*5.)-.5);let light=select(.11,.58+h*.54,length(v*vec2f(1.3,.91))<.239||legs<.098);outp.emissive=vec3f(.088,.139,.176)*light*select(.17,1.,L>.2);}
+ if(t==24.){let q=uv*28.+.19*sin(uv.yx*83.+camera.time*2.);let v=fract(q)-.5;let h=hash(u32(100.+floor(q.x)),u32(100.+floor(q.y))).x;let legs=abs(fract((v.y+.093*sin(10.*abs(v.x)+camera.time*3.))*4.)-.5);let light=select(select(.36,.018,legs<.16),.7+h*.54,length(v*vec2f(1.3,.91))<.21);outp.emissive=vec3f(.088,.139,.176)*light*select(.17,1.,L>.2);}
  return outp;
 }`
