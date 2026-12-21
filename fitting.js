@@ -32,7 +32,7 @@ function model(slot,i,skin,point,height,turn){
  if(slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
  if(i===3){
- if(!slot.performer&&typeof spawnSpider==="function")slot.performer=spawnSpider([5,x,base,z],turn,skin)
+ if(!slot.performer?.at&&typeof spawnSpider==="function")slot.performer=spawnSpider([5,x,base,z],turn,skin)
  if(slot.performer){slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}
  }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
  else {let r=rigs[i],center=base+r.height/2
@@ -52,7 +52,7 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  }).then(file=>{if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));s.refresh=true}else s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
- if(s.i===3&&!s.queensRefresh){s.queensRefresh=true;s.queue=s.hero.skins.slice();for(let skin of s.queue)cache.delete(skin);s.refresh=true}
+ if(s.i===3&&!s.queensRefresh2){s.queensRefresh2=true;s.age=0;s.failed.clear();s.queue=s.hero.skins.slice();for(let skin of s.queue)cache.delete(skin);s.refresh=true}
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
  let {cx,cy,sw,sh,bx,by,bw}=s.layout,i=s.i,dragon=i===2,z=s.zoom
  let k=Math.max((dragon?1.83:2.32)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
@@ -69,7 +69,7 @@ export function spin(s,dt){
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],dragon?.885:i===3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+dt
- if((i!==3||s.photo.performer)&&s.age>(i===3?.24:.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ if((i!==3||s.photo.performer)&&s.age>(i===3?.52:.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
  }
 }
 

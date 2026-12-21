@@ -8,9 +8,9 @@ export function features(k,grid,ball,cord){let older=k===4,fringe=k===5,torn=k==
  for(let S of [-1,1]){
  let X=.034*S
  // almond lids with a shallow upper fold, limbal ring and catchlight
- function eye(t,u,col){let w=(t-.5)*.035,h=sin(PI*t)**.73;return [X+w*S,1.666+.001*t+h*(u-.44)*.0105,-.124+.014*(t-.5)-.004*h*sin(PI*u),2,col]}
+ function eye(t,u,col){let w=(t-.5)*.035,h=sin(PI*t)**.73;return [X+w*S,1.666+.001*t+h*(u-.44)*.0105,-.126+.014*(t-.5)-.004*h*sin(PI*u),2,col]}
  grid(24,8,(t,u)=>eye(t,u,9));for(let v of [0,1,1.49])cord(Array.from({length:18},(_,i)=>eye(i/17,v,7).slice(0,3)),v===1?.0011:.00065,v===1?8:20,2,.0003)
- ball(X,1.667,-.128,.0057,.0051,.0014,15);ball(X,1.667,-.129,.0046,.0046,.001,12);ball(X,1.667,-.13,.0026,.003,.0007,22);ball(X+.0018,1.669,-.131,.0011,.0011,.0004,9)
+ ball(X,1.667,-.130,.0057,.0051,.0014,15);ball(X,1.667,-.131,.0046,.0046,.001,12);ball(X,1.667,-.132,.0026,.003,.0007,22);ball(X+.0018,1.669,-.133,.0011,.0011,.0004,9)
  for(let i=0;i<6;i++)cord([[S*.013,1.68+i*.00074,-.132],[S*.032,1.683+i*.00074,-.128],[S*.046,1.684+i*.00068,-.12],[S*.058,1.68+i*.00038,-.111]],.00085,older?24:8,2,.00035)
  if(human)continue
  ball(S*.011,1.628,-.139,.007,.005,.008,7);ball(S*.009,1.625,-.145,.0038,.0015,.0019,8)
@@ -24,7 +24,7 @@ export function features(k,grid,ball,cord){let older=k===4,fringe=k===5,torn=k==
  grid(56,16,(t,u)=>{let a=t*PI*2,c=cos(a),v=u*(1.71-.66*c+.028*sin(12*a));return [.095*sin(a)*sin(v),1.676+.113*cos(v),-.016-.11*c*sin(v),2,hair]})
  for(let j=0;j<54;j++){let t=j/53,x=(t-.5)*.17,z=-.112+.059*(2*t-1)**2,y=1.742+.014*sin(t*PI)-.019*(2*t-1)**2,dx=t<.72?-.024:.019
  let tip=fringe?.024+.046*sin(PI*t)**2:torn?.018+.042*t*(.6+.4*sin(j*7)):.011
- let path=[[x*.42+.023,1.76,.026],[x*.64+.014,1.789,-.036],[x*.81+.009,1.771-.015*abs(2*t-1),z+.01],[x,y,z-.008],[x*.87+(fringe?-.022:dx*.54),y-tip,z-.019]]
+ let path=[[x*.42+.023,1.76,.026],[x*.66+.007,1.79-.028*(2*t-1)**2,-.036],[x*.81+.009,1.771-.031*abs(2*t-1),z+.01],[x,y,z-.008],[x*.87+(fringe?-.022:dx*.54),y-tip,z-.019]]
  cord(path,.009,j%6===0&&!older?24:hair,2,.0007)
  }
 }
