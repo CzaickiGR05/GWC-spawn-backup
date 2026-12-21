@@ -32,8 +32,8 @@ export function strikeAt(m,h,mark=true){
  const a=i*2.4+r()*.2,f=r(),l=.007+r()*.017
  if(wet){
    // Narrow jet, then a low skirt and fine spray. The heaviest drops disturb the surface again.
-   let core=i<23,skirt=i>=23&&i<49,out=core?.18+r()*.63:1+r()*1.8,u=out*Math.cos(a),b=out*Math.sin(a),v=core?2.2+f*3.6:skirt?1.35+f*1.8:1+f*4.4,d=core?.028+f*.019:skirt?.019+r()*.023:l*.66
-   chip(4,.88,[.79+.18*r(),.025,215],[d,d,d*(core?2.95:1.68)],facing(u,v,b),[u,v,b]);continue
+   let core=i<23,skirt=i>=23&&i<49,out=core?.18+r()*.63:1+r()*1.8,u=out*Math.cos(a),b=out*Math.sin(a),v=core?2.1+f*2.5:skirt?1.35+f*1.8:1+f*4.4,d=core?.009+f*.017:skirt?.009+r()*.013:l*.46
+   chip(4,.88,[.79+.18*r(),.025,215],[d,d,d*(core?1.85:1.3)],facing(u,v,b),[u,v,b]);continue
  }
  let speed=(spark?10:soft?3.1:4.9)*(.24+.76*f),spread=speed*(spark?1.15:.68),u=nx*speed+spread*Math.cos(a),v=ny*speed*.78+(r()-.32)*spread*1.6,b=nz*speed+spread*Math.sin(a)
  let streak=(spark||((m==='stone'||m==='road')&&i<3)),width=.004+r()*.006
