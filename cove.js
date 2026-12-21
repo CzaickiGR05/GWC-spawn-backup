@@ -5,7 +5,7 @@ function fear(o,j,t,dt,called,a){
  let x=t-.08*(j*7%11),w=Math.min(1,Math.max(0,x*3)),u=x*(1+.038*(j%7))+j*4.23,beat=Math.sin(u*5),rock=Math.sin(u*2.3),scan=Math.sin(u*1.8),flinch=Math.pow(Math.max(0,Math.cos(u*1.35)),8),k=(j*3+Math.floor(j/6))%5
  let q=o.at,dest=called?Math.atan2(q.x-a.x,q.z-a.z):Math.atan2(q.x-326,q.z-285),turn=dest-o.rotation.y
  if(!o.run)o.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*6)*w
- if(!o.run&&x>0){o.baseZ??=q.z;q.z=o.baseZ-.5*(1-Math.cos(Math.min(3.14,x*3)))-.23*Math.sin(u*2);q.y=H(q.x,q.z)+.86;o.rotation.x=.14*rock+.18*flinch;o.rotation.z=.09*beat}else if(o.run){o.rotation.x=o.rotation.z=0}if(o.run||x<0||x<(o.againAt||0))return
+ if(!o.run&&x>0){o.baseZ??=q.z;q.z=o.baseZ-.5*(1-Math.cos(Math.min(3.14,x*3)))-.23*Math.sin(u*2);q.y=H(q.x,q.z)+.86;o.rotation.x=.22*rock+.24*flinch;o.rotation.z=.12*beat}else if(o.run){o.rotation.x=o.rotation.z=0}if(o.run||x<0||x<(o.againAt||0))return
  act(o,cries[k],{here:true});o.againAt=x+2.3+(j%6)*.18
 
 }
@@ -34,7 +34,7 @@ for(let x of posts)item(s,5,x,262)
 for(let [i,x] of groups.entries())for(let j=0;j<3;j++){let X=x+(j-1)*1.38,Z=267+(i%3)*1.45+j*.6+1.7*Math.sin(i*2+j*5);s.people.push(add(s,{exhibit:0,passable:true,at:[1,X,Math.max(-1.52,H(X,Z))+.86,Z],rotation:[0,3,0],size:[.53,1.72,.53],avatar:{person:people[(i+j)%6],grounded:true}}))}
 s.raft=item(s,6,326,285,-1.35);s.fish=add(s,{white:{},size:[8,8,8],passable:true,rotation:[0,0,0],at:[1,326,-2,300]});s.buoy=item(s,7,326,285,-10);s.cover=item(s,8,326,285,-10)
 s.mark=add(s,{at:[1,326,4,264],style:'font:900 44px Arial;color:#ffe188;text-shadow:0 3px 6px black;',text:''})
-function label(css,text='',press=false){return add(s,{style:'position:absolute;font:900 clamp(13px,2vmin,27px) Arial;white-space:pre-line;text-align:center;color:#ffebbd;padding:10px 16px;background:#071929ed;border-left:5px solid #df4426;'+css,text,...press?{press:{}}:{}})}let mid='left:50%;transform:translateX(-50%);width:max-content;max-width:82%;';s.heading=label(mid+'top:5%;');s.action=label(mid+'bottom:7%;background:#aa3421;','',true);s.sub=label(mid+'bottom:19%;pointer-events:none;');s.pause=label('left:1%;top:5%;','Ⅱ',true);voice(s,0)}
+function label(css,text='',press=false){return add(s,{style:'position:absolute;font:900 clamp(13px,2vmin,27px) Arial;white-space:pre-line;text-align:center;color:#ffebbd;padding:10px 16px;background:#071929ed;border-left:5px solid #df4426;'+css,text,...press?{press:{}}:{}})}let mid='left:50%;transform:translateX(-50%);width:max-content;max-width:82%;';s.heading=label(mid+'top:5%;');s.action=label(mid+'bottom:7%;background:#aa3421;','',true);s.sub=label(mid+'bottom:19%;pointer-events:none;');s.pause=label('right:4%;top:5%;','Ⅱ',true);voice(s,0)}
 export function cove(p,dt,key){let s=p.inquiry,v=p.voyage,a=p.at
 function exit(retry){if(v.hp<=0)v.hp=100;clear(p);if(retry)startCove(p);else LevelManager.end(p,s.win)}
 if(v.mode===4){if(key===0){v.mode=3;s.music.gain=.28;if(s.audio)s.audio.gain=1;if(s.crowd)s.crowd.gain=.22}else if(key===1||key===2)exit(key===1);return}

@@ -22,13 +22,33 @@ if(dist<42&&!t.engine&&!t.ruined)t.engine=sound('cdn/sfx-vintage-v8-truck-engine
 if(t.ruined){t.roadV=0;continue}
 if(t.driver&&!t.driver.seated&&t.driver.motion?.body){act(t.driver,'sit',{here:true});t.driver.seated=true}
 let yieldTo=car?.policeCall&&dist<62;if(yieldTo)t.yieldUntil=time.now+2
-let pull=time.now<t.yieldUntil,goal=pull?3.55:1.95,rate=Math.min(1,dt*2);t.offset+=(goal-t.offset)*rate
-let target=pull?(t.offset>3.39?0:3.8):t.cruise
-function avoid(q,span,front){let x=q.x-a.x,z=q.z-a.z,f=-x*Math.sin(r)-z*Math.cos(r);if(f>0&&Math.abs(x*Math.cos(r)-z*Math.sin(r))<span)target=Math.min(target,Math.max(0,(f-front)*1.5))}
-if(dist<18)avoid(at,car?2.12:1.48,car?6:3.3)
-for(let o of near(t,15,'motorArt'))if(o!==t)avoid(o.at,2.06,5.9)
-for(let o of near(t,11,'locals'))avoid(o.at,1.45,3.1)
-let speed=Math.max(old-dt*10,Math.min(target,old+dt*3));if(speed<.08)speed=0;t.routeD+=speed*t.dir*dt
+let pull=time.now<t.yieldUntil,goal=pull?3.55:1.95,target=pull?(t.offset>3.39?0:3.8):t.cruise
+let cs=Math.cos(r),sn=Math.sin(r),limit=Infinity,block=null,passable=true,occupied=[],merge=true
+function assess(o,vehicle){let q=o.at;if(!q||o===t)return
+ let x=q.x-a.x,z=q.z-a.z,f=-x*sn-z*cs,l=x*cs-z*sn,rel=(o.rotation?.y||0)-r
+ let moving=vehicle?(o.roadV||0):0,along=moving*Math.cos(rel),width=vehicle?1.24+Math.abs(Math.cos(rel))*1.1+Math.abs(Math.sin(rel))*2.43:1.77,front=vehicle?3.3+2.5*Math.abs(Math.cos(rel))+Math.abs(Math.sin(rel)):3.9
+ let projected=l-(vehicle?moving*Math.sin(rel):-(o.motion?.move?.x||0)*cs+(o.motion?.move?.z||0)*sn)*Math.min(1,Math.max(0,f/Math.max(old,4)))
+ if(f> -front&&f<26)occupied.push({f,l,width,front,along,projected})
+ if(f< -front||f>28)return
+ if(f<=0&&l<0&&Math.abs(l)<width+1.5)merge=false
+ if(f<=0||Math.min(Math.abs(l),Math.abs(projected))>=width&&l*projected>0)return
+ let gap=f-front,cap=Math.max(0,Math.min(Math.max(0,along)+gap*.73,Math.sqrt(16*Math.max(0,gap)+Math.max(0,along)**2)))
+ if(cap<limit){limit=cap;block={l,f,width,front};passable=Math.abs(moving)<.55}
+}
+for(let o of near(t,30,'motorArt'))assess(o,true)
+if(!car&&dist<30)assess(p,false)
+for(let o of near(t,22,'locals'))assess(o,false)
+if(!pull&&block&&passable&&block.f<14)t.waiting=(t.waiting||0)+dt;else t.waiting=0
+if(!pull&&t.waiting>.75&&block&&!t.bypass){for(let side of [1,-1]){let dest=t.offset+block.l+side*(block.width+.44);if(dest>3.55||dest< -1.96)continue
+ if(occupied.some(o=>o.f> -o.front&&o.f<block.f+8+Math.max(0,-o.along)*2&&Math.abs(o.l+t.offset-dest)<o.width))continue
+ let [px,pz]=route(t.routeD+block.f*t.dir,t.dir,dest);if(Math.abs(pavement(px,pz)-a.y)>.85)continue
+ t.bypass=dest;t.passLeft=block.f+block.front+1;break}}
+if(pull)t.bypass=null
+if(t.bypass!=null){goal=t.bypass;target=Math.min(4,target);if(t.passLeft<=0){t.bypass=null;t.waiting=0}}
+if(!merge&&goal<t.offset&&t.offset>2)goal=t.offset
+let shift=Math.max(-dt*1.65,Math.min(dt*1.65,goal-t.offset));if(occupied.some(o=>Math.abs(o.f)<o.front-.5&&Math.abs(o.l-shift)<o.width&&Math.abs(o.l-shift)<Math.abs(o.l)))shift=0
+t.offset+=shift;target=Math.min(target,limit)
+let speed=Math.max(old-dt*12,Math.min(target,old+dt*3));if(speed<.08||limit===0)speed=0;t.routeD+=speed*t.dir*dt;if(t.bypass!=null)t.passLeft-=speed*dt
 let [x,z,yaw]=route(t.routeD,t.dir,t.offset),dif=Math.atan2(Math.sin(yaw-r),Math.cos(yaw-r));a.x=x;a.z=z;t.rotation.y=yaw;t.turnInput=Math.min(1,Math.max(-1,-dif/Math.max(.001,dt)));t.pace=t.roadV=speed
 if(dist<55)settle(t,dt,speed,old,dif/dt||0);else{a.y=pavement(x,z);t.spin=(t.spin||0)-speed*dt/.416;t.parked=false}
 }}
