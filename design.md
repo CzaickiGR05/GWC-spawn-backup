@@ -55,3 +55,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — While aiming, steady hips and upper body together, walk at 32% (my pick; aim walk slider). Reframe the cast cards to show faces.
 
 2026-12-21 — Replace Brody’s hand-offset box and tracer with a flash attached to the actual barrel tip through recoil and aim.
+
+2026-12-21 — UM locks the chosen victim through a cinematic tank throw or six-barrel spiral, then a delayed detonation. Original boss damage cap retained. Harbor pass: beveled timber, cleated crates, rigging, railings, hull strakes and storefront details.
