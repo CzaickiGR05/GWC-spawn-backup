@@ -1,0 +1,17 @@
+import {column} from './land/ground'
+import {raycast} from 'lib/ray'
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), wheels=[[-.89,-1.53],[.89,-1.53],[-.89,1.53],[.89,1.53]]
+function sample(t){let a=t.rotation.y,c=Math.cos(a),s=Math.sin(a)
+return wheels.map(([u,v])=>{let x=t.at.x+u*c+v*s,z=t.at.z-u*s+v*c,h=column(x,z,1),hit=raycast([1,x,h+.78,z],[0,-1,0],2,o=>o===t||o.rolling!==undefined||o.portraitBody||o.player);return hit&&Math.abs(hit.y-h)<.46?hit.y:h})}
+function contacts(t){if(!t.rims){t.rims=[3,4,3,4,5].map(rolling=>spawn({rolling,at:[t,0,0,0],rotation:[0,0,0],passable:true}));t.spin=0;t.sink=0}return t.rims}
+export function settle(t,dt,speed,old,yaw){let h=sample(t),y=h.reduce((s,v)=>s+v,0)/4-.012;contacts(t)
+let accel=clamp((speed-old)/Math.max(dt,.001),-12,9),pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/6.12)+accel*.005,roll=Math.atan((h[1]+h[3]-h[0]-h[2])/3.56)+clamp(speed*yaw*.011,-.11,.11)
+let r=t.rotation,b=t.at
+for(let left=dt;left>0;left-=.008){let d=Math.min(left,.008);t.sink+=d*(Math.max(0,15+(y-b.y)*215-t.sink*19)-15);b.y+=t.sink*d;if(b.y<y-.1){b.y=y-.1;t.sink=Math.max(0,-.14*t.sink)}r.x+=(pitch-r.x)*d*10;r.z+=(roll-r.z)*d*11}
+t.spin-=speed*dt/.416;t.contacts=h;t.recent=time.now}
+export function step(dt){for(let r of having('rolling'))if(!r.at.parent?.at)destroy(r)
+for(let t of having('motorArt','at')){if(t.motorArt!==0)continue;let rims=contacts(t),h=t.contacts
+if(!h||time.now-(t.recent||0)>.1){if(!t.parked){h=sample(t);t.contacts=h;t.parked=true;if(Math.abs(t.at.y-h[0])<.65)t.at.y=h.reduce((a,b)=>a+b)/4-.012}}else t.parked=false
+let input=t.turnInput||0
+for(let i=0;i<4;i++){let [x,z]=wheels[i],r=rims[i],offset=clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),-.115,.165);r.at=[t,x,.405+offset,z];r.rotation=[t.spin,i<2?-input*.47:0,0]}
+rims[4].at=[t,-.45,1.39,-.37];rims[4].rotation=[0,0,-input*.56]}}
