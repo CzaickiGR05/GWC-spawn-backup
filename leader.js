@@ -6,13 +6,13 @@ for(let s of [1]){
  for(let [d,h,col,mat] of [[0,.024,steel,'metal'],[.006,.018,ink,'metal'],[.01,.012,'#79061c','glass'],[.012,.005,'#ff1033','glow']])visor.push(box([s*(x+d*Math.sin(a*.01745)),-.012,z+d*Math.cos(a*.01745)],[l,h,.005],col,[0,a*s,0],mat))}
  visor.push(box([s*.103,-.012,.034],[.009,.019,.026],ink),box([s*.113,-.01,.041],[.005,.012,.015],gold))
  for(let [d,w,c] of [[0,.026,edge],[.005,.021,gold]]){
- chest.push(box([s*.075,.078,.092+d],[w,.096,.009],c,[-15,14*s,-48*s],'leather'),box([s*.141,.142,.01],[w,.011,.071],c,[4,0,0],'leather'),box([s*.073,.047,-.112-d],[w,.122,.009],c,[6,-11*s,-37*s],'leather'))}
+ chest.push(box([s*.075,.078,.092+d],[w,.096,.009],c,[-15,14*s,-48*s],'leather'),box([s*.141,.153+d,.01],[w,.011,.098],c,[4,0,0],'leather'),box([s*.073,.051,-.134-d],[w,.122,.009],c,[6,-11*s,-37*s],'leather'))}
  belt.push(box([s*.119,.042,.073],[.034,.041,.026],edge,[0,40*s,0],'leather',.008),box([s*.128,.054,.087],[.035,.025,.018],gold,[0,40*s,0],'leather'))
 }
 for(let set of [visor,chest,belt])for(let item of set)item.mirror=true
 chest.push(box([0,-.11,.084],[.022,.128,.011],edge,[12,0,0],'leather'),box([0,-.11,.094],[.018,.125,.006],gold,[12,0,0],'leather'))
 for(let y of [-.056,-.159])chest.push(box([0,y,.121+y*.21],[.024,.006,.005],steel))
-for(let [set,y,z,r] of [[chest,.014,.119,.044],[belt,.04,.132,.034]]){
+for(let [set,y,z,r] of [[chest,.014,.119,.044],[belt,.04,.161,.034]]){
  for(let [d,col,k] of [[0,steel,1],[.009,ink,.84],[.013,'#b01a27',.7]])set.push({shape:'tube',at:[0,y,z+d-.011],to:[0,y,z+d],r:[r*k,r*k],tone:col,matter:'metal'})
  for(let s of [-1,1])set.push(box([0,y,z+.015],[r*.11,r*.77,.003],ink,[0,0,s*45]))}
 export const leader={height:1.88,width:.61,person:JSON.stringify({name:'Scott Summers',move:{style:'masculine',jiggle:0},body:{head:.94,wide:1.06,bulk:.98,muscle:.7,waist:.51,legs:1.035,torso:1.03,arms:1.02},skin:{tone:'#c68c6c'},head:{wide:.96,long:1.05,jaw:.86,chin:.82,brow:.78,cheeks:.2,nose:.94,ears:.44},face:{kind:'man',age:36,eyes:{shape:'almond',size:.79,lid:.24},brows:{tone:'#382723',tilt:-.3},mouth:{curve:-.21,wide:.74,lips:.18}},hair:{like:'side part',tone:'#392821',long:.68,bangs:.38},wear:[
