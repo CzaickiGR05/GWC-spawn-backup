@@ -1,9 +1,7 @@
+import {strikes,contact} from "./treads"
 import {print} from './sandbank'
 import {hurt} from './trauma'
-import {raycast} from 'lib/ray'
-import {lies} from './land/ground'
-let lastStep,materialUnderfoot='',lastContact=-10,lastBlend=-10,scuff
-function footClip(kind){return kind==='water'?'cdn/sfx-short-footstep-splash-in-surf.mp3':kind==='wood'?'cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3':kind==='road'?'cdn/sfx-one-shoe-step-on-gritty-asphalt-immediate-short-dry-tap.mp3':kind==='grass'?'cdn/sfx-single-boot-step-crunch-of-dry-grass-immediate.mp3':'cdn/sfx-one-boot-step-on-beach-sand.mp3'}
+let lastStep,materialUnderfoot='',lastContact=-10,scuff
 import {sound} from 'lib/sound'
 import {pose} from 'lib/motion'
 let foot=0
@@ -58,28 +56,26 @@ export function step(own, dt) {
    if(inward< -limit){go.x-=x/r*(inward+limit);go.z-=z/r*(inward+limit)}
   }}
   const travel=Math.hypot(own.at.x-oldX,own.at.z-oldZ)
-  if(!go.airborne && (travel>.0001||fell>SOFT)){
-    const a=own.at,hit=raycast([a.x >950?4:1,a.x,a.y-.35,a.z],[0,-1,0],.77,own)
-    const [sand,grass,road]=lies(a.x,a.y,a.z)
-    if(go.swims)return
-    const kind=a.y<.76?'water':hit?.thing?.waterfront!==undefined||[7,8,25,6].includes(hit?.thing?.cape)?'wood':road>.48?'road':grass>sand?'grass':'sand'
-    const changedFloor=materialUnderfoot!==''&&materialUnderfoot!==kind
-    if(!hit?.thing&&(own.sandStep=(own.sandStep||0)-travel)<=0){print(own);own.sandStep=.78}foot-=travel
-    if(changedFloor||foot<=0||fell>SOFT){
-      const gap=time.now-lastContact
-      const blend=changedFloor&&gap<1.6&&time.now-lastBlend>.17&&fell<=SOFT
-      if(changedFloor){
-        lastStep?.stop(blend?.155:.095)
-        if(blend){
-          scuff?.stop(.07)
-          if(gap>.17)scuff=sound(footClip(materialUnderfoot),null,{group:'sfx',gain:materialUnderfoot==='water'?.105:.125,rate:1.28})
-          lastBlend=time.now;own.stepBlend=materialUnderfoot+' to '+kind
-        }
+  if(own.footSpace!==own.at.space){
+    own.footSpace=own.at.space;foot=0;lastStep?.stop(.04);scuff?.stop(.04);lastContact=-10;materialUnderfoot=''
+  }
+  if(!go.airborne&&!go.swims&&!own.voyage.seat&&!own.deck&&(travel>.0001||fell>SOFT)){
+    const dragon=own.voyage.hero===2,landed=fell>SOFT,kind=contact(own)
+    const gap=time.now-lastContact,change=kind!==materialUnderfoot
+    if((kind==='sand'||kind==='wetSand')&&(own.sandStep=(own.sandStep||0)-travel)<=0){print(own);own.sandStep=.78}
+    foot-=travel
+    if(landed||(foot<=0||change)&&gap>(dragon?.105:.138)){
+      const stride=dragon?(own.rush?1.85:1.15):own.shoulder?.89:1.56
+      const side=(own.heelCount||0)+1;own.heelCount=side
+      const weight=dragon?.76:own.voyage.hero===1?1.1:1
+      const strength=landed?Math.min(.78,.38+fell*.035):own.shoulder?.24:.385
+      const pitch=(dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
+      if(change&&materialUnderfoot){lastStep?.stop(.063);own.stepBlend=materialUnderfoot+' to '+kind}
+      materialUnderfoot=kind;own.stepSurface=kind;lastContact=time.now;foot=stride
+      lastStep=sound(strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
+      if(dragon&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)){
+        scuff?.stop(.034);scuff=sound(strikes.claw,null,{group:'sfx',gain:strength*.42,rate:pitch*.92})
       }
-      lastContact=time.now
-      materialUnderfoot=kind;own.stepSurface=kind;foot=1.72
-      const clip=footClip(kind)
-      lastStep=sound(clip,null,{group:'sfx',gain:fell>SOFT?.64:changedFloor&&gap<.17?.15:blend?.277:.34,rate:1+Math.sin(time.now*12)*.09})
     }
   }
   if (fell > SOFT && !go.airborne) haptic(fell > HARD ? "heavy" : "soft");

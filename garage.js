@@ -1,3 +1,4 @@
+import {strikes} from "./treads"
 import {take} from "./traffic"
 import {cast as drivers} from "./catalog"
 function canDrive(p){let hero=drivers[p.voyage.hero];return (hero?.canDrive??hero?.humanoid)===true}
@@ -108,7 +109,7 @@ function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,s
 function unboard(p){for(let light of p.deck.lights||[])destroy(light);let t=p.deck.boat;p.deck=null;if(t?.at){t.visit=false;kind=1;leave(p,t)}else p.at=[1,0,1,4]}
 function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCamera.eye.look.turn-a,h=p.walk.move
  if(d.rungs!==undefined){let f=d.rungs,k=Math.min(1,f+dt/1.94),u=clamp((k-.68)/.32,0,1),ease=u*u*(3-2*u);d.rungs=k
- if(Math.floor(f*6)!==Math.floor(k*6))sound('cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3',null,{gain:.34,rate:1.32})
+ if(Math.floor(f*6)!==Math.floor(k*6))sound(strikes.wood,null,{gain:.34,rate:1.32})
  d.x=2.55-1.59*ease;d.z=4.1+.047*sin(12*Math.PI*k);d.floor=-1.35+2.98*Math.min(1,k/.81)+.052*sin(k*Math.PI*12)+.12*sin(u*Math.PI)
  mainCamera.eye.look.turn=a+1.57*(1-ease);p.at=[t,d.x,d.floor+.9,d.z];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.shoulder=false
  if(k>=1)d.rungs=undefined;return true}
@@ -121,7 +122,7 @@ function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCam
  if(z<-.34&&x<.24||z<-.1&&x>.48||z>.17&&z<1.99&&x<-.183||z>1.05&&x>.74)return false
  return true}
  let X=d.x,Z=d.z;if(fits(X+dx,Z))d.x+=dx;if(fits(d.x,Z+dz))d.z+=dz
- d.steps+=Math.hypot(d.x-X,d.z-Z);if(d.steps>.66){d.steps=0;sound('cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3',null,{gain:.29,rate:.95+Math.random()*.12})}
+ d.steps+=Math.hypot(d.x-X,d.z-Z);if(d.steps>.66){d.steps=0;sound(strikes.wood,null,{gain:.29,rate:.95+Math.random()*.12})}
  d.floor=1.63+.23*clamp((2.87-d.z)/.71,0,1);p.at=[t,d.x,d.floor+.9,d.z];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.shoulder=false
  let helm=canDrive(p)&&d.z<.59,exit=d.z>3.27
  if(helm||exit)chip(cancel,p.voyage.use.label+(helm?' Take helm':' Disembark'),'50%','85%');else if(d.z>2.31)chip(line,'Wheelhouse ahead','50%','85%')
