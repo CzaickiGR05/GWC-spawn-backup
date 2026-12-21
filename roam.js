@@ -1,3 +1,4 @@
+import {bank} from './geography'
 import {dialogue,aimVoice} from './dialogue'
 import {beats} from './delivery'
 import {draw,overlay,tell} from './pad'
@@ -66,8 +67,8 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
  let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){combat(p,dt,{});if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false}if(go==='deploy'){combat(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell('Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume')v.mode=3;return}
  if(m!==3){if(key===0)v.mode=3;if(key>0&&LevelManager.canChange(p)){v.mode=[3,1,2,0][key];if(key===3){v.inGame=false;v.destination=0}else v.destination=v.destination||1}return}
  if(n.pause||f.pause){v.mode=4;return}if(v.map.pressed||f.map){v.mode=5;return}
- if(a.z < -7 && !passed){passed=true;tell('Follow the planks past the Orca to the bell',2.3)}
- v.hit=Math.max(0,v.hit-dt*2.6);if(v.hp<=0){if((death+=dt)>.86)respawn(p);return}if(a.y< -6||Math.abs(a.x)>85||a.z>68){respawn(p);tell('Back at Amity Pier');return}
+ if(Math.abs(a.x)<6&&a.z < -7 && !passed){passed=true;tell('Follow the planks past the Orca to the bell',2.3)}
+ v.hit=Math.max(0,v.hit-dt*2.6);if(v.hp<=0){if((death+=dt)>.86)respawn(p);return}if(a.y< -6||Math.abs(a.x)>630||Math.abs(a.z)>460){respawn(p);tell('Back at Amity Pier');return}
  if(v.hero)v.hours+=dt/3600
  const button=f.use||v.use.pressed;if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[1,near.x,1.2,near.z]);if(near===ports[0]){v.mode=6;return}if(near!==bell)tell(near.name+'   •   '+near.note)}
  let k=[n.up||v.one.pressed,n.right||v.two.pressed,n.down||v.three.pressed,n.left||v.four.pressed].findIndex(Boolean);if(f.pose){k=pose++%4}if(k>=0)reaction(p,k)
@@ -79,7 +80,7 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
    if(!who&&fear<=0){speak(p,take(4));fear=60}
    tell('Deep water   /   Get Brody to shore')
  }
- if(wet&&a.z< -56){if(!dorsal){dorsal=spawn({fin:true,at:[1,0,-1.3,0],rotation:[0,0,0],size:[1,1.7,1.4],passable:true});tell('FIN SIGHTED   /   Return to shore');sound('cdn/sfx-startled-heavy-sea-splash.mp3',[1,a.x,.1,a.z-5],{gain:1.25})}dorsal.at.x=a.x+2.6*Math.sin(time.now*2);dorsal.at.z=a.z-5-2*Math.cos(time.now*2);dorsal.rotation.y=(time.now*2)%6.28319;if(a.z< -64)a.z+=dt*6.7;}else if(dorsal){destroy(dorsal);dorsal=null}
+ if(wet&&bank(a.x,a.z)< -48){if(!dorsal){dorsal=spawn({fin:true,at:[1,0,-1.3,0],rotation:[0,0,0],size:[1,1.7,1.4],passable:true});tell('FIN SIGHTED   /   Return to shore');sound('cdn/sfx-startled-heavy-sea-splash.mp3',[1,a.x,.1,a.z-5],{gain:1.25})}dorsal.at.x=a.x+2.6*Math.sin(time.now*2);dorsal.at.z=a.z-5-2*Math.cos(time.now*2);dorsal.rotation.y=(time.now*2)%6.28319;if(bank(a.x,a.z)< -54){let u=bank(a.x+1,a.z)-bank(a.x-1,a.z),w=bank(a.x,a.z+1)-bank(a.x,a.z-1),k=dt*7/Math.max(.1,Math.hypot(u,w));a.x+=k*u;a.z+=k*w}}else if(dorsal){destroy(dorsal);dorsal=null}
  let was=v.boss,full=v.charge>=100;combat(p,dt,{...f,fire:(v.hero?v.fire.held:v.fire.pressed)||f.fire,reload:v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:v.trick.pressed||f.trick,ultimate:v.ultimate.pressed||v.lt.held&&v.rt.held||f.ultimate,bell:button&&near===bell});if(was&&!v.boss){page.moment('Amity Harbor is clear',9,3);tell('HARBOR CLEAR   /   Ring again for a rematch');drop([1,0,1,-32],500)}if(!was&&v.boss){page.moment('Something took the bait',2,6);tell('Keep firing   •   Jump the lunge!')}
  if(full&&v.charge===0)page.moment(v.hero?'USS Indianapolis':'Smile, you son of a…',3,5);if(v.hp<=0){combat(p,dt,{});page.moment('Too close to the edge',4,2)}
 }

@@ -31,7 +31,7 @@ const docks=[
 export function setHarbor(enabled){
  if(enabled){for(const t of having('harbor')){for(const s of having('strand'))return;shore();return}shore()}
  if(!enabled){for(let t of having('harbor'))destroy(t);return}
- spawn({harbor:true,passable:false,at:[1,0,-41.35,-300],color:[.43,.061,213],size:[2000,80,750],'water/body':{clear:3,waves:[.25,.2]}})
+ spawn({harbor:true,passable:false,at:[1,140,-41.35,90],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:5,waves:[.25,.2]}})
  for(let [x,y,z,yaw,k] of docks)spawn({harbor:true,passable:false,at:[1,x,y,z],rotation:[0,yaw,0],waterfront:k})
 }
 import {column} from './land/ground'
