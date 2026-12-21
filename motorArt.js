@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=22
+export const schema='u16',bounds=22
 let stamp=new OffscreenCanvas(768,512),c=stamp.getContext('2d');c.fillStyle='#f1f0e9';c.fillRect(0,0,768,256);c.fillStyle='#302e28';c.textAlign='center';for(let [t,h,y] of [['AMITY',62,66],['POLICE',102,165],['DEPT.',64,231]]){c.font='bold '+h+'px sans-serif';c.fillText(t,384,y)}c.fillStyle='#87462b';c.fillRect(0,256,768,256);c.fillStyle='#fff1bf';c.font='bold 154px serif';c.fillText('O R C A',384,442)
 export const surfaces={vuGold:'cdn/texture-mustard-gold-car-enamel-paint-faint-swirls-and-wear.png.pbr.json',vuOak:'cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json',vuLeather:'cdn/texture-caramel-brown-grained-worn-leather-vinyl-upholstery.png.pbr.json',vuRubber:'cdn/texture-black-rubber-dusty-fine-grain.png.pbr.json',vuCream:'cdn/texture-warm-off-white-marine-enamel-painted-metal-faint-weathering.png.pbr.json'}
 export const textures={stampVU:{source:stamp}},shader=material(surfaces,textures)
