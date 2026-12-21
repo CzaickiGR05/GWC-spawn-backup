@@ -30,6 +30,7 @@ let t=time.now;for(let p of having('voyage','player'))if(p.player===me){let a=p.
  if(!b.clip)b.clip=sound(b.name,w,{loop:true,gain:b.level,group:'sfx'});else b.clip.gain=b.level
  }
  p.ambientLevel=coastalBeds.reduce((sum,b)=>sum+b.level,0);p.surfVolume=coastalBeds[0].level;p.shoreMeters=d
+ districts(p,live&&ny,x,a.y,z,dt)
  if(!live||ny)return
  if(t>ring){ring=t+7;for(let [X,Z,g] of [[330,291,2],[-9,-19,.48]]){let level=g*fade(Math.hypot(x-X,z-Z),52);if(level>.01)sound('cdn/sfx-distant-metal-nautical-bell-buoy-clang.mp3',[1,X,.4,Z],{gain:level})}}
 let i=0;for(let o of having('cape')){let n=o.cape;if(n===17){let b=i*2.4+t*.24;o.at.x=(i<4?0:i<8?312:436)+Math.cos(b)*23;o.at.z=(i<4?-13:i<8?255:151)+Math.sin(b)*23;o.at.y=12+i+Math.sin(b*3);o.rotation.y=-(b%6.283);o.rotation.z=Math.sin(b)*.4;i++}if(n>=18&&n<=20)o.rotation.y=.4*Math.sin(t*4+o.at.x);if(n===14){o.at.y=-1.32+.14*Math.sin(t*2);o.rotation.z=.15*Math.cos(t)}}for(let o of having('motorArt'))if(o.harbor&&o.motorArt===1&&o.at.z<200){o.at.y=-1.32+.093*Math.sin(t*1.7);o.rotation.z=.038*Math.sin(t*2)}
@@ -42,4 +43,32 @@ function cityShore(x,z){
  for(let r=2;r<=38;r+=3)for(let j=0;j<16;j++){
  let a=j*Math.PI/8;if(column(x+r*Math.cos(a),z+r*Math.sin(a),1)<-1.35)return r
  }return 1000
+}
+
+// District sound beds. Equal-power falloff into adjacent blocks, receding beneath rooftop wind.
+const streets=[
+ ['Manhattan','cdn/sfx-new-york-avenue-passing-taxis-soft-tires-occasional-distant-horn-and-street-chatter-outdoors-loop.mp3',.28],
+ ['Queens','cdn/sfx-residential-queens-sidewalk-people-murmur-distant-traffic-and-bicycles-loop.mp3',.22],
+ ['Central Park','cdn/sfx-leafy-city-park-sparrows-chirping-and-leaves-rustling-in-breeze-loop.mp3',.29],
+ ['Upstate','cdn/sfx-peaceful-woodland-birds-rustling-oak-trees-light-breeze-loop.mp3',.28],
+ ['East River','cdn/sfx-distant-harbor-gulls-bridge-tires-and-breeze-no-music-loop.mp3',.22],
+ ['Sunnyside','cdn/sfx-elevated-subway-train-wheels-clattering-across-steel-trestle-then-receding-loop.mp3',.19],
+ ['Coney Island','cdn/sfx-outdoor-boardwalk-carnival-crowd-ride-rattle-arcade-bells-distant-cheers-no-music-loop.mp3',.24],
+ ['Docks','cdn/sfx-distant-dockyard-metal-clanks-and-truck-air-brakes-open-air-loop.mp3',.18],
+ ['Harlem','cdn/sfx-outdoor-basketball-court-bouncing-balls-sneaker-scuffs-distant-players-loop.mp3',.21],
+ ['Theater District','cdn/sfx-busy-sidewalk-crowd-indistinct-conversations-laughter-footsteps-outdoors-loop.mp3',.2],
+ ['Rooftops','cdn/sfx-soft-airy-wind-gusts-high-above-distant-city-streets-no-whistling-loop.mp3',.18]
+].map(([label,name,gain])=>({label,name,gain,level:0}))
+function districts(p,live,x,y,z,dt){
+ let u=x+3000,spot=(X,Z,r)=>fade(Math.hypot(u-X,z-Z),r),roof=1-fade(Math.max(0,y-6),63),park=fade(Math.hypot(Math.max(0,Math.abs(u+40)-54),Math.max(0,Math.abs(z+213)-51)),59),woods=Math.max(fade(Math.max(0,z+495),103),spot(640,0,72)),river=fade(Math.max(0,Math.abs(u-200)-53),72),pier=spot(400,407,113),rail=spot(320,-53,87),dock=Math.max(spot(320,0,66),spot(400,160,85)),court=spot(-80,-377,73),crowd=spot(-80,20,69),land=fade(Math.max(0,Math.abs(u-240)-442,Math.abs(z+90)-530),45),road=(1-park)*(1-woods)*(1-river)*land
+ let weights=[u<200?road*(1-.54*crowd):0,u>=200?road*(1-.7*Math.max(pier,dock)):0,park,woods*land,river*land,rail*(.25+.75*fade(Math.abs(time.now%36-18),10)),pier,dock,court,crowd,roof]
+ let playing=[]
+ for(let [i,b] of streets.entries()){
+ let target=live?b.gain*weights[i]*(i===10?1:1-.96*roof):0
+ b.level=live?target+(b.level-target)*Math.exp(-dt*2.7):0
+ if(b.level<.003){if(b.clip){b.clip.stop(.14);b.clip=null}continue}
+ if(!b.clip||b.clip.playing===false)b.clip=sound(b.name,null,{gain:b.level,loop:true,group:'sfx'});else b.clip.gain=b.level
+ playing.push(b.label)
+ }
+ p.streetSounds=playing.join(', ')
 }
