@@ -137,3 +137,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Harpoon hits tow fallen islanders toward Quint on retraction, with a short recovery near him; witnesses dodge and warn instead of the revolver alarm.
 2026-12-21 — Longer death screens: my default is 4 seconds instead of .99, adjustable 1–9; stretch the overhead move and tidal vignette to match.
 2026-12-21 — GWC spans games, TV, music, books, movies and more. Shared menus use the collider's spectrum instead of a movie-only filmstrip. Franchise-specific HUDs stay local. Vehicle controls: L lamps, K beacon, J siren with lights; brake/reverse, marine running lights and exhaust automatic.
+
+2026-12-21 — No reference images in UI, overriding prior upload permission. Use game captures and original typography instead.
