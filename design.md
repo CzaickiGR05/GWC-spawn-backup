@@ -92,3 +92,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Contextual movement: islanders pause, greet, cover and run or fall in danger. Cast react in air, at landing, in water and when wounded. Combat, seat and ragdoll take priority.
 2026-12-21 — Amity: sunlight bounced via indirect light, marine volume, tighter ground occlusion, height offset and 2K fine aggregate over PBR. Distance tessellation on shoreline rocks, limbs and round Cape structures. Filtered strand shading and skin scattering supplement character materials. Low health leaves arms free between actions.
 2026-12-21 — Surf follows saltwater distance, not an island-wide loop. Foliage has wind, damped contact deflection and blast impulses; extra seed heads and needle sprays close up.
+
+2026-12-21 — Surface changes play the new footfall on contact with a brief overlapping tail or softer toe scuff from the prior material.

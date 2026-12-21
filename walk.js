@@ -2,7 +2,8 @@ import {print} from './sandbank'
 import {hurt} from './trauma'
 import {raycast} from 'lib/ray'
 import {lies} from './land/ground'
-let lastStep,materialUnderfoot=''
+let lastStep,materialUnderfoot='',lastContact=-10,lastBlend=-10,scuff
+function footClip(kind){return kind==='water'?'cdn/sfx-short-footstep-splash-in-surf.mp3':kind==='wood'?'cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3':kind==='road'?'cdn/sfx-one-shoe-step-on-gritty-asphalt-immediate-short-dry-tap.mp3':kind==='grass'?'cdn/sfx-single-boot-step-crunch-of-dry-grass-immediate.mp3':'cdn/sfx-one-boot-step-on-beach-sand.mp3'}
 import {sound} from 'lib/sound'
 import {pose} from 'lib/motion'
 let foot=0
@@ -55,10 +56,20 @@ export function step(own, dt) {
     const changedFloor=materialUnderfoot!==''&&materialUnderfoot!==kind
     if(!hit?.thing&&(own.sandStep=(own.sandStep||0)-travel)<=0){print(own);own.sandStep=.78}foot-=travel
     if(changedFloor||foot<=0||fell>SOFT){
-      if(changedFloor)lastStep?.stop(.018)
+      const gap=time.now-lastContact
+      const blend=changedFloor&&gap<1.6&&time.now-lastBlend>.17&&fell<=SOFT
+      if(changedFloor){
+        lastStep?.stop(blend?.155:.095)
+        if(blend){
+          scuff?.stop(.07)
+          if(gap>.17)scuff=sound(footClip(materialUnderfoot),null,{group:'sfx',gain:materialUnderfoot==='water'?.105:.125,rate:1.28})
+          lastBlend=time.now;own.stepBlend=materialUnderfoot+' to '+kind
+        }
+      }
+      lastContact=time.now
       materialUnderfoot=kind;own.stepSurface=kind;foot=1.72
-      const clip=kind==='water'?'cdn/sfx-short-footstep-splash-in-surf.mp3':kind==='wood'?'cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3':kind==='road'?'cdn/sfx-one-shoe-step-on-gritty-asphalt-immediate-short-dry-tap.mp3':kind==='grass'?'cdn/sfx-single-boot-step-crunch-of-dry-grass-immediate.mp3':'cdn/sfx-one-boot-step-on-beach-sand.mp3'
-      lastStep=sound(clip,null,{group:'sfx',gain:fell>SOFT?.64:.34,rate:1+Math.sin(time.now*12)*.09})
+      const clip=footClip(kind)
+      lastStep=sound(clip,null,{group:'sfx',gain:fell>SOFT?.64:changedFloor&&gap<.17?.15:blend?.277:.34,rate:1+Math.sin(time.now*12)*.09})
     }
   }
   if (fell > SOFT && !go.airborne) haptic(fell > HARD ? "heavy" : "soft");
