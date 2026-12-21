@@ -68,7 +68,7 @@ function swing(p,s,x,z,dt){let m=p.motion.move,a=p.at,v=p.voyage,t=time.now
  let adjust=(pull-radial)/r;m.x+=dx*adjust;m.z+=dz*adjust;m.vy+=dy*adjust
  let speed=hypot(m.x,m.z,m.vy);if(speed>48){m.x*=48/speed;m.z*=48/speed;m.vy*=48/speed}
  m.wings=.999;v.spLean=clamp(atan2(along,dy),-.9,.95);v.spPitch=atan2(dy,along);pose(p,s.hand===1?1:2,unit(.5-along/(b.r*1.5)));cords(s,s.hand===1?b:null,s.hand===-1?b:null)
- if(along< -min(b.r*.56,15)||u>2.05||dy<2){s.pivot=null;s.release=t;s.free=t+.49}
+ if(along< -min(b.r*.56,15)||u>2.05||dy<2){s.pivot=null;s.release=t;s.free=t+.49+.49*unit((a.y-18)/13)}
 }
 function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=p.walk.move,t=time.now
  if(!w){if(!run||s.noWall>t||m.swims)return false
@@ -86,7 +86,8 @@ function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=
  if(!h||Math.abs(h.ny)>.48){s.wall=null;s.noWall=t+.32
  if(up>.05||m.vy>1){forward(m,u,v,5);m.vy=8.2;beat(s,8,.45);s.free=t+.34;timer(p,s)}return true}
  if(!m.airborne&&up<-.2){s.wall=null;s.noWall=t+.25;return false}
- let speed=run?10:3.9,drift=clamp((h.distance-.47)*14,-3,5)
+ let gap=h.distance,lip=cast(a,a.x,a.y+1.08,a.z,u,0,v,1.6);if(lip&&lip.distance<gap)gap=lip.distance
+ let speed=run?10:3.9,drift=clamp((gap-.51)*14,-4,5)
  m.x=-v*side*speed+drift*u;m.z=u*side*speed+drift*v;m.vy=up*speed;m.wings=.999
  w.f=(w.f+hypot(up,side)*speed*dt*.36)%1;p.rotation.y=p.voyage.spYaw=atan2(-u,-v);p.voyage.spPitch=atan2(side,up);pose(p,run?7:6,w.f);return true
 }
@@ -103,7 +104,7 @@ export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at
  if(jump&&d<6)b.jump=true
  if(d<.64){s.zip=null;s.rest=t+.27;p.spZips=2;m.x=m.vy=m.z=0;haptic('soft');if(b.jump)jump=true}
  else if(age>1.7)s.zip=null
- else{let speed=min(39,d/dt)/d;m.x=dx*speed;m.vy=dy*speed;m.z=dz*speed;m.wings=.999;cords(s,b,b);v.spPitch=atan2(dy,hypot(dx,dz));pose(p,5,age*2);return}}
+ else{let speed=min(39,d/dt)/d;m.x=dx*speed;m.vy=(dy+min(3.4,hypot(dx,dz)*.52))*speed;m.z=dz*speed;m.wings=.999;cords(s,b,b);v.spPitch=atan2(dy,hypot(dx,dz));pose(p,5,age*2);return}}
  if(s.rest){if(jump){launch(p,s,x,z,s.rest>t?37:19,14);return}if(s.rest>t||(!forwardInput&&!right&&!air)){pose(p,25);return}s.rest=null}
  if(!run&&s.pivot){s.release=t;s.pivot=null}
  if(air&&jump&&(s.pivot||t-s.release<.3)){launch(p,s,x,z,clamp(hypot(m.x,m.z)+9,25,46),clamp(m.vy+9,12,22));return}
