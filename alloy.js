@@ -13,7 +13,7 @@ if(part>=1010u){
  if(hatch&&shade<.1&&ed!=104u&&!bold){dye=ink;}
  if((band>.94||face<stroke+.067)&&!block&&length(c.color.rgb)>.025){dye=select(vec3f(1.57),mix(dye,vec3f(1.73),.44),modern||bold);}
  if(face<stroke){dye=ink;}
- if(length(c.emissive)>.01){dye=c.emissive;}
+ if(length(c.emissive)>.01){dye=select(select(c.emissive,vec3f(.07,1.68,3.4),ed==107u),vec3f(4.,.12,.008),ed==108u);}
  return Painted_(vec3f(0.),c.at,normal,1.,0.,dye,1.,false);
 }
 if(part>=200u){
