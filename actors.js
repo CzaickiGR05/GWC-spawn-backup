@@ -23,7 +23,7 @@ const quint=JSON.stringify({name:'Sam Quint',move:{style:'masculine',jiggle:0},b
  {kind:'top',name:'Chambray',tone:'#7085a5',matter:'denim',fit:.23,sleeve:.52,neck:'v',open:0,collar:'shirt',collarTone:'#8094af',close:'buttons',closeTone:'#ccc8b2',cuff:'band'},
  {kind:'belt',tone:'#483424',matter:'leather',tie:'buckle'},
  {kind:'top',name:'Surplus field coat',tone:'#524f3f',matter:'cloth',lining:'#423f32',neck:'v',open:.77,fit:.51,sleeve:.483,hem:'hip',trim:'#504d39',collar:'shirt',collarTone:'#696550',close:'snaps',closeTone:'#766748',cuff:'band',seams:'yoke',seamTone:'#534f3d',pockets:['chest','flap'],pocketTone:'#5e5a45',edge:'hem',edgeTone:'#575340'}],
- marks:[{on:'chest',of:'Surplus field coat',at:[-.56,.24],side:'front',size:.119,shapes:[{d:'M1 34 L99 34 L99 66 L1 66 Z',fill:'#a18c70'},{d:'M3 36 L97 36 L97 64 L3 64 Z',line:'#74614d',width:1,dash:[3,2]}]},{on:'chest',of:'Surplus field coat',at:[-.56,.24],side:'front',size:.096,text:'QUINT',bold:true,tone:'#46372c'}],
+ marks:[{on:'chest',of:'Surplus field coat',at:[-.63,.54],side:'front',size:.098,shapes:[{d:'M1 35 L99 35 L99 65 L1 65 Z',fill:'#ab9877'},{d:'M10 41H23V59H10Z M18 54L26 62 M30 41V59H42V41 M49 41V59 M56 59V41L69 59V41 M75 41H92 M83 41V59',line:'#433429',width:3}]}],
  also:[{like:'cap' ,name:'Sun bleached deck cap',on:'crown',tone:'#3b312d',tone2:'#302823',tone3:'#897769',matter:'cloth',size:.97}]})
 // Each playable entry must supply its own proportions, height and motion cues.
 export const rigs=[
