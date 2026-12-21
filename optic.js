@@ -1,3 +1,8 @@
+import {finish} from "./pulseHit"
+import {strikeAt} from "./impacts"
+import {level} from "lib/water"
+import {shockWind} from "./breeze"
+import {crater} from "./sandbank"
 import {raycast} from 'lib/ray'
 import {sound} from 'lib/sound'
 import {foes,realmHit} from './realm'
@@ -26,9 +31,9 @@ export function optic(p,dt,input,boxes,fish,remove){let v=p.voyage,t=time.now,j=
 let list=a.space===4?foes():boxes.filter(b=>b.t?.at).map(b=>b.t);if(fish)list.push(fish);for(let u of near(p,80,'motorArt'))list.push(u)
 function ray(b,u,l){return raycast([a.space,b.x,b.y,b.z],u,l,p)}
 function hit(u,n,um=false){if(!u?.at||um&&j.done.has(u))return;if(um)j.done.add(u);let b=boxes.find(e=>e.t===u),q=u.at;if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,d[0],d[2],7);drop([1,q.x,q.y,q.z],3);remove(u);b.t=null;b.resp=12}}else if(u===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6);u.white.pain=1}else if(u.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u);if(u.jewel!==22&&u.at){q.x+=d[0]*n*.042;q.z+=d[2]*n*.042}}else if(u.velocity){u.velocity.x+=d[0]*n*.12;u.velocity.z+=d[2]*n*.12}if(!um)v.charge=min(100,v.charge+10)}
-function path(b,u,count,w,preview,bank,um){let seen=new Set();for(let i=0;i<count;i++){let h=ray(b,u,100),e=h||add(b,u,100),target=null,L=dist(b,e);for(let obj of list){if(!obj.at||seen.has(obj))continue;let q=obj.at,l=dist(q,b);if(l>L+2)continue;let off=dist(add(b,u,l),q);if(off<(obj===fish?4:um?2:bank?max(1,l*.42):1)&&(!bank||!ray(b,dir(b,q),max(.01,l-1.6)))){target=obj;e=q;L=l}}
-if(target){e={x:e.x,y:e.y,z:e.z};seen.add(target);if(!preview)hit(target,um?500:count>1?90:36,um)}else if(h&&!preview&&h.thing)smash(h.thing,um?140:45,u[0],u[2]);line(b,e,w,um||preview?.048:.15);if(um){let z=(t*32)%7;for(;z<L;z+=7)ring(add(b,u,z),.72+min(1,z*.04),u)}else if(!preview&&(target||h))pop(e);if(preview)ring(e,.34,u)
-if(i+1===count)break;if(!target&&h){let n=[h.nx,h.ny,h.nz],dot=n.reduce((s,x,k)=>s+x*u[k],0);u=u.map((x,k)=>x-2*n[k]*dot)}else if(bank)u=[u[2],-.27,-u[0]];else break;b=add(e,u,.08)}}
+function path(b,u,count,w,preview,bank,um){let seen=new Set();for(let i=0;i<count;i++){let h=ray(b,u,100);if(a.space===1&&a.x> -1500&&u[1]<-.01){let l=(-1.35-b.y)/u[1];if(l>0&&l<100){let q=add(b,u,l),top=level(1,q.x,q.z);if(top<0&&top> -2){l=(top-b.y)/u[1];if(l>0&&l<(h?.distance??100))h={...add(b,u,l),wet:true,nx:0,ny:1,nz:0}}}}let e=h||add(b,u,100),target=null,L=dist(b,e);for(let obj of list){if(!obj.at||seen.has(obj))continue;let q=obj.at,l=dist(q,b);if(l>L+2)continue;let off=dist(add(b,u,l),q);if(off<(obj===fish?4:um?2:bank?max(1,l*.42):1)&&(!bank||!ray(b,dir(b,q),max(.01,l-1.6)))){target=obj;e=q;L=l}}
+if(target){e={x:e.x,y:e.y,z:e.z};seen.add(target);if(!preview)hit(target,um?500:count>1?90:36,um)}if(!preview&&h&&(!target||target.motorArt!==undefined&&dist(h,e)<3))percussion(p,j,h,u,um,count>1||w>.12);line(b,e,w,um||preview?.048:.15);if(um){let z=(t*32)%7;for(;z<L;z+=7)ring(add(b,u,z),.72+min(1,z*.04),u)}else if(!preview&&(target||h))pop(e);if(preview)ring(e,.34,u)
+if(i+1===count||h?.wet)break;if(!target&&h){let n=[h.nx,h.ny,h.nz],dot=n.reduce((s,x,k)=>s+x*u[k],0);u=u.map((x,k)=>x-2*n[k]*dot)}else if(bank)u=[u[2],-.27,-u[0]];else break;b=add(e,u,.08)}}
 let aim=ray(c.at,d,100)||add(c.at,d,100),u=dir(o,aim)
 if(input.ultimate&&v.charge>=100&&t>=j.um){j.um=t+2.5;j.done=new Set();j.lock=j.draw=null;p.umLeft=75;v.charge=0;sound('cdn/sfx-rising-electric-whine-then-three-second-energy-laser.mp3',p)}
 if(j.um>t){path(o,u,1,1.13,false,false,true);return}
@@ -44,3 +49,13 @@ if(!input.fire&&j.draw!=null){let focus=t-j.draw>=.4;j.draw=null;j.tap=t+.27;j.n
 export function command(p,k,tell){let j=state(p);j.em=k+1;j.until=time.now+3;tell(['To me, my X-Men. Stay sharp.','Textbook execution. Just like we drilled in the Danger Room.',"That wasn't the plan. Improvising gets people hurt.","Heh. Looks like we didn't even need Plan B."][k],4);p.bark?.stop(.1);p.bark=sound(['cdn/value.59e5ffd00dd1cadbb7ae986346da9ee3430ddedaf9e67ffccd4682ff1c16cc51.mp3','cdn/value.feb12189e732603aeedf7d59529151f81c4bbb04dc0eca68aeb478ccf97959e3.mp3','cdn/value.b613c63906f36fb291e35892b04e511d45e0eb98637a2cf23f64ad2fc1ec62d6.mp3','cdn/value.61689caa607ccf439b5ff107bc4753ae10f3273715ac210b5eed48a0a418a260.mp3'][k],p,{group:'voice'})}
 export function stance(p,b,dt){let j=state(p),m=p.motion.move,t=time.now,h=min(1,hypot(m.x,m.z)/7),w=sin(t*13)*h,um=j.um>t,e=j.until>t?j.em:0,tap=j.tap>t||j.lock!=null||j.draw!=null||e===1||e===3,slide=j.slide>t,kick=j.slam||j.vault>t||j.combo===1&&t-j.last<.36,low=slide||j.land>t
 b.axis.at=[p,0,low?-.31:um?-.08:.012+.025*Math.abs(w),0];b.axis.rotation=[0,0,p.voyage.hp<=0?1.5:0];b.at=[b.axis,0,0,0];b.rotation=[slide?.49:-.13*h,kick&&!j.slam&&! (j.vault>t)?(t-j.last)*17.45:0,0];b.head.rotation=[j.cushion?-.88:e===2?.19*sin(t*6):.12*h,e===3?.34*sin(t*7):0,e===4?.18:0];for(let {arm,leg,hand,foot,s} of b.links){let up=um||tap&&s>0,jab=j.combo===0&&t-j.last<.2&&s>0;arm.size=hand.size=foot.size=[1,1,1];arm.at.x=s*.266;arm.rotation=[up?1.36:jab?1.56:e===2?.92:.15-s*w*.62,0,up?s*.24:s*.14];hand.rotation=[up?2.48:jab?0:e===2?1.16:.36+h*.63,0,up?-s*.59:e===2?-s*1.42:0];leg.rotation=[kick&&s>0?1.58:low?1.19:um?.34:s*w*.78,0,um?s*.44:low?s*.31:s*.065];foot.rotation=[low?-1.65:um?-.54:-.07-max(0,-w*s)*.95,0,0]}}
+function percussion(p,j,h,u,um,heavy){
+ let t=time.now;if(um&&j.thump>t)return;j.thump=t+.105
+ let {x,y,z,nx,ny,nz,thing}=h,space=p.at.space,mat=finish(h),wet=mat==='water',hard=mat==='metal'||mat==='glass',power=um?2:heavy?1.35:1
+ let fresh=!j.scar||dist(h,j.scar)>.49||t>j.scar.expire
+ if(fresh)j.scar={x,y,z,expire:t+1.8}
+ if(thing)smash(thing,um?148:heavy?96:54,u[0],u[2]);if(space===1&&x> -1500&&fresh){shockWind(x,y,z);if(mat==='sand'&&ny>.68)crater(x,y,z)}
+ strikeAt(mat,{x,y,z,nx,ny,nz,thing,space,forceScale:6*power,quiet:j.crack>t},fresh&&!wet&&mat!=='metal');if(!(j.crack>t))j.crack=t+.22
+ spawn({at:[space,x+nx*.17,y+ny*.17,z+nz*.17],passable:true,portraitVoice:true,color:[.63,.25,24],'light/lamp':{intensity:88*power,range:5*power,castShadow:false},'fx/emit':{dust:wet||hard?0:9*power,mist:wet?18:0,push:[nx*4,ny*4+2,nz*4],out:4*power,lasts:.56},ends:t+.12})
+ if(space===1&&x< -1500)spawn({at:[space,x,y,z],passable:true,portraitVoice:true,paneWave:true,ends:t+.48})
+}

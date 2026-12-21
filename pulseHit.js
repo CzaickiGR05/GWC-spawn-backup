@@ -6,7 +6,7 @@ import {shockWind} from './breeze'
 import {crater} from './sandbank'
 import {wound} from './damage'
 import {hitRide} from './damage'
-function finish(h){let {thing:t,x,y,z,nx,ny,nz}=h
+export function finish(h){let {thing:t,x,y,z,nx,ny,nz}=h
  if(h.wet||t?.water?.body)return 'water'
  if(t?.motorArt!==undefined||t?.coach!==undefined||t?.rolling!==undefined||t?.taxi!==undefined)return 'metal'
  if(x< -1500){
