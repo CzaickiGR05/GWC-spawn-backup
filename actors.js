@@ -75,7 +75,7 @@ export function syncActors(){
    pose(b,side+'UpperArm',.39-d*.63,0,-d*.22,w);pose(b,side+'LowerArm',.34+d*.2,0,0,w)
   }
  }
- b.rotation.x=b.rotation.z=0;b.at=[p.at.space,p.at.x,p.at.y+(b.size.y-p.size.y)*.5+(p.motion.move.swims&&!p.fallState?b.floatLift||0:0),p.at.z];b.rotation.y=p.rotation.y;b.avatar.grounded=p.motion.move.stands&&!p.motion.move.swims
+ b.rotation.x=b.rotation.z=0;b.at=[p.at.space,p.at.x,p.at.y-(p.pullUnder||0)+(b.size.y-p.size.y)*.5+(p.motion.move.swims&&!p.fallState?b.floatLift||0:0),p.at.z];b.rotation.y=p.rotation.y;b.avatar.grounded=p.motion.move.stands&&!p.motion.move.swims
  }
  for(const b of having('drake'))if(b.drake===0&&b.driver?.performer!==b){for(let o of b.bits||[])destroy(o);destroy(b)}
  for(const g of having("rimPoint"))destroy(g)

@@ -171,3 +171,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Death returns you to the closest fast travel point in that world measured at death, not after ragdoll drift. Deployment still uses the original entrance.
 2026-12-21 • Civilian traffic shares VU chassis and panels. Humanoid drivers can take cars with E. Active police sirens pull both lanes toward the shoulder.
 2026-12-21 • Free-order evidence and assignments, parallel evacuation and alarms. Brody may use his kit. Civilian strikes, evidence loss, abandonment and reckless fire cost the mission. My thresholds: three unsafe shots, two posts and eight groups minimum.
+
+2026-12-21 • Amity free swim: instead of pushing back, the fin warns at 48 m and commits to a lethal lunge at 54 m offshore (my tuning). Nearest stop respawn. Boats and mission scenes exempt.

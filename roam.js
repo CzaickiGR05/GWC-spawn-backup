@@ -21,7 +21,7 @@ let refreshed=-1
 let pose=0,dorsal=null,fear=0,passed=false
 const bell={name:'Ring pier bell',x:1.9,z:-33}
 import {clearSelection} from './select'
-export function respawn(p,stop){if(p.player===me)clearSelection();cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=stop?.at??worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=stop?.r??0;p.reviveStop=null;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=0;c.eye.look.turn=p.rotation.y}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
+export function respawn(p,stop){clearHunt(p);if(p.player===me)clearSelection();cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=stop?.at??worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=stop?.r??0;p.reviveStop=null;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=0;c.eye.look.turn=p.rotation.y}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
 const brodyLines=[
  // [subtle natural North Jersey and New York metro accent, understated, friendly] Morning. Everything quiet down here? ...Good, let’s keep it that way.
  "cdn/value.5ce2d68b3a14c78b0fb5c435355ba2d285d3fb07cd96d7bc1ca0398fc3eb37f2.mp3",
@@ -89,7 +89,7 @@ if(beachStar&&(!show||beachStar.at.x!==bx)){destroy(beachStar);beachStar=null}
 if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(!p.inquiry||v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x<950&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(show&&Math.hypot(a.x-bx,a.z-266)<=4)near={mission:true,name:v.hero?'Requires Brody':!LevelManager.ready(p,mission)?'Complete First Light first':'Start '+mission.name};if(m===3&&v.hp<=0){
   if(!p.deathClock){p.reviveStop=closestStop(p);p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
-  p.deathClock+=dt;tumble(p,dt)
+  p.deathClock+=dt;tumble(p,dt);if(p.taken)devour(p,dt)
   if(p.deathClock>=(p.finalShot?.seconds??duration())&&(!p.fallState?.flying||p.deathClock>2.65))respawn(p,p.reviveStop||closestStop(p))
   return
  }
@@ -110,7 +110,7 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
    if(!who&&fear<=0){speak(p,take(p,4));fear=60}
    tell('Deep water   /   Get Brody to shore')
  }
- if(a.x<950&&wet&&bank(a.x,a.z)< -48){if(!dorsal){dorsal=spawn({white:{},at:[1,0,-1.16,0],rotation:[0,0,0],size:[8,8,8],passable:true});tell('FIN SIGHTED   /   Return to shore');sound('cdn/sfx-startled-heavy-sea-splash.mp3',[1,a.x,.1,a.z-5],{gain:1.25})}dorsal.at.x=a.x+2.6*Math.sin(time.now*2);dorsal.at.z=a.z-5-2*Math.cos(time.now*2);dorsal.rotation.y=Math.atan2(2.6*Math.cos(time.now*2),2*Math.sin(time.now*2));if(dorsal.white){dorsal.white.beat+=dt*5;dorsal.white.turn=-1;dorsal.white.bite=.14};if(bank(a.x,a.z)< -54){let u=bank(a.x+1,a.z)-bank(a.x-1,a.z),w=bank(a.x,a.z+1)-bank(a.x,a.z-1),k=dt*7/Math.max(.1,Math.hypot(u,w));a.x+=k*u;a.z+=k*w}}else if(dorsal){destroy(dorsal);dorsal=null}
+ if(borderHunt(p,dt,wet))return
  let fishPoint=null;if(v.boss)for(let f of having("tackle","at"))if(f.tackle===1)fishPoint=[1,f.at.x,Math.max(.4,f.at.y),f.at.z];let was=v.boss,full=v.charge>=100;fightStep(p,dt,{...f,fire:(v.hero?v.fire.held:v.fire.pressed)||f.fire,reload:v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:v.trick.pressed||f.trick,ultimate:v.ultimate.pressed||v.lt.held&&v.rt.held||f.ultimate,bell:button&&near===bell});if(a.x<950&&was&&!v.boss){page.moment('Amity Harbor is clear',9,3);tell('HARBOR CLEAR   /   Ring again for a rematch');drop([1,0,1,-32],500,fishPoint)}if(a.x<950&&!was&&v.boss){page.moment('Something took the bait',2,6);tell('Keep firing   •   Jump the lunge!')}
  if(full&&v.charge===0)page.moment(v.hero===2?'3 Powerup Gates':v.hero?'USS Indianapolis':'Smile, you son of a…',3,5);if(v.hp<=0){fightStep(p,dt,{});page.moment('Too close to the edge',4,2)}
 }
@@ -136,3 +136,28 @@ if(!(h===2?v.destination===1:h<2&&v.destination===2)||time.now<p.travelCue||v.bo
 let first=0;if(h===1&&p.at.z>35)first=1;if(h===0&&p.at.z>14)first=1;if(h===2&&p.at.z>-14)first=1
 let prev=p.travelLast||(p.travelLast={});if(prev[h]===first)first=1-first;prev[h]=first;p.travelCue=time.now+107+Math.random()*65;p.nextCue=time.now+8
 let line=visitorLines[h][first];if(h===2)p.bark=p.visitorVoice=sound(line,p,{group:'voice'});else speak(p,line)}
+
+function clearHunt(p){if(dorsal)destroy(dorsal);dorsal=null;p.taken=false;p.pullUnder=0}
+function borderHunt(p,dt,wet){
+ let a=p.at,v=p.voyage,d=a.space===1&&wet&&!p.deck&&!v.seat?-bank(a.x,a.z):0
+ if(d<48){if(dorsal)clearHunt(p);return false}
+ if(!dorsal){
+  dorsal=spawn({white:{},at:[1,a.x,-1.76,a.z-8],rotation:[0,0,0],size:[8,8,8],passable:true})
+  dorsal.stalk=0;dorsal.heading=mainCamera.rotation.y+.68
+  tell('FIN SIGHTED   /   Return to shore');sound('cdn/sfx-startled-heavy-sea-splash.mp3',null,{gain:.85})
+ }
+ let o=dorsal;if(!o.white)return false
+ let t=o.stalk=(o.stalk||0)+dt
+ if(!o.strike&&d>=54&&t>.7&&!me.god){o.strike=.001;sound('cdn/sfx-huge-ocean-splash.mp3',null,{gain:.62,rate:1.18})}
+ if(o.strike)o.strike+=dt
+ let u=Math.min(1,(o.strike||0)/.88),r=o.heading+=dt*(1-u)*.68,dist=8-5.22*u*u
+ o.rotation.y=r;o.rotation.x=-.19*u;o.at=[1,a.x-dist*Math.sin(r),-1.86+.18*u,a.z-dist*Math.cos(r)]
+ o.white.beat+=dt*(5+8*u);o.white.turn=.8*(1-u);o.white.bite=.14+.9*Math.sin(u*2.1);o.white.rush=u
+ if(u<1)return false
+ p.taken=true;p.reason='TAKEN BY THE GREAT WHITE';v.hp=0;v.hit=1;p.impactTime=time.now
+ sound('cdn/sfx-startled-heavy-sea-splash.mp3',null,{gain:1.2,rate:.72});page.moment('Past the last buoy',4,2);return true
+}
+function devour(p,dt){let t=p.deathClock;p.pullUnder=Math.min(5,t*3.8);if(!dorsal)return
+ let o=dorsal,r=o.heading,u=Math.min(1,t*1.4),dist=2.78-2.5*u
+ o.at=[1,p.at.x-dist*Math.sin(r),-1.68-3*u*u,p.at.z-dist*Math.cos(r)];o.rotation.x=-.19+.66*u;o.white.bite=.91*Math.max(0,1-t*5);o.white.beat+=dt*10
+}
