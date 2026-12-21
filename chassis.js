@@ -5,7 +5,7 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), wheels=[[-.89,-1.53],[.89,-1.53]
 export function pavement(x,z){let h=column(x,z,x>950?4:1);if((Math.abs(x-380)<4.48&&z>=41&&z<=81)||(Math.abs(z-156)<1.98&&x>=443&&x<=475))return Math.max(.025,h);return h}
 function sample(t){let a=t.rotation.y,c=Math.cos(a),s=Math.sin(a)
 return wheels.map(([u,v])=>{let x=t.at.x+u*c+v*s,z=t.at.z-u*s+v*c,h=pavement(x,z),hit=raycast([x >950?4:1,x,h+.78,z],[0,-1,0],2,o=>o===t||o.pedestrian||o.rolling!==undefined||o.portraitBody||o.player);let dirt=clamp((roadsD(x,z)-3.6)*.85,0,1);return (hit&&Math.abs(hit.y-h)<.46?hit.y:h)+(.006+.046*dirt)*(Math.sin(x*2+z*3)+.55*Math.sin(x*5-z*4))})}
-function contacts(t){if(!t.rims){t.rims=(t.motorArt===8?[9,10,11,12,13]:[3,4,3,4,5]).map(rolling=>spawn({rolling,at:[t,0,0,0],rotation:[0,0,0],passable:true}));t.spin=0;t.sink=0}return t.rims}
+function contacts(t){if(!t.rims){t.rims=(t.motorArt===8?[9,10,11,12,13,14,14,14,14]:[3,4,3,4,5]).map(rolling=>spawn({rolling,at:[t,0,0,0],rotation:[0,0,0],passable:true}));t.spin=0;t.sink=0}return t.rims}
 const tuning=spawn({chassis:{value:1,min:.3,max:2}})
 export const schema='range'
 export function settle(t,dt,speed,old,yaw){let h=sample(t),y=h.reduce((s,v)=>s+v,0)/4-.012;contacts(t)
@@ -21,5 +21,5 @@ for(let t of having('motorArt','at')){if(byId.get(t.motorArt)?.sea)continue;let 
 if(t.wreck){t.flood=Math.min(1,t.flood+dt*.36);settle(t,dt,0,0,0);h=t.contacts;if(t.flood>=1&&Math.abs(t.sink)<.04)t.wreck=false}
 if(!h||time.now-(t.recent||0)>.1){if(!t.parked){h=sample(t);t.contacts=h;t.parked=true;if(Math.abs(t.at.y-h[0])<.65)t.at.y=h.reduce((a,b)=>a+b)/4-.012}}else t.parked=false
 let buggy=t.motorArt===8,input=t.turnInput||0
-for(let i=0;i<4;i++){let [x,z]=wheels[i],r=rims[i],offset=clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),buggy?-.22:-.16,buggy?.24:.17);let down=!!(t.flats&(1<<i));if(down)r.rolling=i%2?7:6;r.at=[t,buggy?x*1.053:x,(down?.268:buggy?i<2?.437:.481:.405)+offset,z];r.rotation=[down?t.spin*1.52:buggy?t.spin*.416/(i<2?.437:.481):t.spin,i<2?-input*.47:0,0]}
+for(let i=0;i<4;i++){let [x,z]=wheels[i],r=rims[i],offset=clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),buggy?-.22:-.16,buggy?.24:.17);let down=!!(t.flats&(1<<i));if(buggy){let strut=rims[i+5],height=.49-offset;strut.at=[t,x*.8,.46+offset+height*.5,z];strut.size=[1,height,1]}if(down)r.rolling=i%2?7:6;r.at=[t,buggy?x*1.053:x,(down?.268:buggy?i<2?.437:.481:.405)+offset,z];r.rotation=[down?t.spin*1.52:buggy?t.spin*.416/(i<2?.437:.481):t.spin,i<2?-input*.47:0,0]}
 rims[4].at=buggy?[t,-.42,1.2,-.484]:[t,-.45,1.39,-.37];rims[4].rotation=[0,0,-input*.56]}}
