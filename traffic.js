@@ -22,34 +22,97 @@ let audible=p.voyage.mode===3&&dist<23&&old>1&&!t.ruined
 if(audible&&!t.engine)t.engine=sound('cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',t,{loop:true,gain:.01});if(t.engine){t.engine.rate=.72+old*.045;if(!audible){t.engine.stop(.12);t.engine=null}else t.engine.gain=.14*Math.min(1,(old-1)/4)*Math.min(1,(23-dist)/14)}
 if(t.ruined){t.roadV=0;continue}
 if(t.driver&&!t.driver.seated&&t.driver.motion?.body){act(t.driver,'sit',{here:true});t.driver.seated=true}
-let yieldTo=car?.policeCall&&dist<62;if(yieldTo)t.yieldUntil=time.now+2
-let pull=time.now<t.yieldUntil,goal=pull?3.55:1.95,target=pull?(t.offset>3.39?0:3.8):t.cruise
-let cs=Math.cos(r),sn=Math.sin(r),limit=Infinity,block=null,passable=true,occupied=[],merge=true
-function assess(o,vehicle){let q=o.at;if(!q||o===t)return
- let x=q.x-a.x,z=q.z-a.z,f=-x*sn-z*cs,l=x*cs-z*sn,rel=(o.rotation?.y||0)-r
- let moving=vehicle?(o.roadV||0):0,along=moving*Math.cos(rel),width=vehicle?1.24+Math.abs(Math.cos(rel))*1.1+Math.abs(Math.sin(rel))*2.43:1.77,front=vehicle?3.3+2.5*Math.abs(Math.cos(rel))+Math.abs(Math.sin(rel)):3.9
- let projected=l-(vehicle?moving*Math.sin(rel):-(o.motion?.move?.x||0)*cs+(o.motion?.move?.z||0)*sn)*Math.min(1,Math.max(0,f/Math.max(old,4)))
- if(f> -front&&f<26)occupied.push({f,l,width,front,along,projected})
- if(f< -front||f>28)return
- if(f<=0&&l<0&&Math.abs(l)<width+1.5)merge=false
- if(f<=0||Math.min(Math.abs(l),Math.abs(projected))>=width&&l*projected>0)return
- let gap=f-front,cap=Math.max(0,Math.min(Math.max(0,along)+gap*.73,Math.sqrt(16*Math.max(0,gap)+Math.max(0,along)**2)))
- if(cap<limit){limit=cap;block={l,f,width,front};passable=Math.abs(moving)<.55}
-}
-for(let o of near(t,30,'motorArt'))assess(o,true)
-if(!car&&dist<30)assess(p,false)
-for(let o of near(t,22,'locals'))assess(o,false)
-if(!pull&&block&&passable&&block.f<14)t.waiting=(t.waiting||0)+dt;else t.waiting=0
-if(!pull&&t.waiting>.75&&block&&!t.bypass){for(let side of [1,-1]){let dest=t.offset+block.l+side*(block.width+.44);if(dest>3.55||dest< -1.96)continue
- if(occupied.some(o=>o.f> -o.front&&o.f<block.f+8+Math.max(0,-o.along)*2&&Math.abs(o.l+t.offset-dest)<o.width))continue
- let [px,pz]=route(t.routeD+block.f*t.dir,t.dir,dest);if(Math.abs(pavement(px,pz)-a.y)>.85)continue
- t.bypass=dest;t.passLeft=block.f+block.front+1;break}}
-if(pull)t.bypass=null
-if(t.bypass!=null){goal=t.bypass;target=Math.min(4,target);if(t.passLeft<=0){t.bypass=null;t.waiting=0}}
-if(!merge&&goal<t.offset&&t.offset>2)goal=t.offset
-let shift=Math.max(-dt*1.65,Math.min(dt*1.65,goal-t.offset));if(occupied.some(o=>Math.abs(o.f)<o.front-.5&&Math.abs(o.l-shift)<o.width&&Math.abs(o.l-shift)<Math.abs(o.l)))shift=0
-t.offset+=shift;target=Math.min(target,limit)
-let speed=Math.max(old-dt*12,Math.min(target,old+dt*3));if(speed<.08||limit===0)speed=0;t.routeD+=speed*t.dir*dt;if(t.bypass!=null)t.passLeft-=speed*dt
+let speed=trafficPlan(t,dt,old,p,car,dist);t.routeD=gap(t.routeD+speed*t.dir*dt)
 let [x,z,yaw]=route(t.routeD,t.dir,t.offset),dif=Math.atan2(Math.sin(yaw-r),Math.cos(yaw-r));a.x=x;a.z=z;t.rotation.y=yaw;t.turnInput=Math.min(1,Math.max(-1,-dif/Math.max(.001,dt)));t.pace=t.roadV=speed
 if(dist<55)settle(t,dt,speed,old,dif/dt||0);else{a.y=pavement(x,z);t.spin=(t.spin||0)-speed*dt/.416;t.parked=false}
 }}
+// Signed distance around the loop. A driver can see the car ahead even once it
+// has turned the corner. Opposite lanes are not two intersecting straight rays.
+function gap(d){return d-length*Math.round(d/length)}
+function bendAt(t){
+ let d=t.routeD,dir=t.dir,angle=t.rotation.y
+ let a=route(d+dir*9,dir,0)[2],b=route(d-dir*6,dir,0)[2]
+ return Math.max(0,1-Math.cos(angle-a),1-Math.cos(angle-b))
+}
+function lineUp(t,o){
+ let along=0,side=0,yaw=0
+ for(let i=0;i<3;i++){
+  let [x,z,r]=route(t.routeD+along*t.dir,t.dir,0),dx=o.at.x-x,dz=o.at.z-z,c=Math.cos(r),s=Math.sin(r)
+  along-=s*dx+c*dz;side=dx*c-dz*s;yaw=r
+ }
+ return {along,side,yaw}
+}
+function trafficPlan(t,dt,old,p,car,dist){
+ const dir=t.dir,d=t.routeD,curve=Math.min(1,bendAt(t)*1.4),base=1.95
+ // Retire an unfinished pass from the former steering law, including cars already queued.
+ if(!t.lanePlan){t.bypass=null;t.lanePlan=true;t.offset=Math.max(-2,Math.min(3.55,t.offset??base))}
+ if(car?.policeCall&&dist<62)t.yieldUntil=time.now+2
+ const pull=time.now<t.yieldUntil
+ let target=Math.min(9.85+.14*((t.driverNo%5)-2),10.5-5.1*curve),goal=base,hard=Infinity,head=Infinity,obstacle=null,oncoming=Infinity
+ function brake(space,speed,delay){
+  hard=Math.min(hard,Math.max(0,space)/Math.max(dt,.001))
+  target=Math.min(target,Math.max(0,space/delay),Math.sqrt(speed*speed+11*Math.max(0,space)))
+ }
+ function checkRoad(o,vehicle){
+  if(t===o||!o.at||o.at.space!==1)return
+  if(vehicle&&o.traffic&&o.dir&&!o.stolen&&!o.ruined){
+   let f=gap(o.routeD-d)*dir
+   if(o.dir===dir){
+    if(f>0||(f===0&&o.driverNo<t.driverNo)){
+     head=Math.min(head,f)
+     let stop=7.3+3.8*curve
+     // Already too close in a legacy jam? Let the leader move first.
+     brake(f-stop,Math.max(0,o.roadV||0),1.2)
+     if(f<45)target=Math.min(target,Math.max(5.8,(o.roadV||0)+.21*(f-23)))
+    }
+   }else if(f> -10){
+    oncoming=Math.min(oncoming,f)
+    // A car committed to passing a parked vehicle owns the narrow strip until clear.
+    if((o.detour!=null&&o.detour<.85)||o.offset<.84){
+     if(f<40)goal=Math.max(goal,3.24)
+     if(f>0&&o.detour!=null)brake(f-(o.remaining||0)-6,0,1.2)
+    }
+   }
+   return
+  }
+  let {along:f,side:l,yaw:r}=lineUp(t,o),a=(o.rotation?.y||0)-r
+  let across=vehicle?Math.abs(Math.sin(a)):0,along=vehicle?Math.abs(Math.cos(a)):0
+  let width=vehicle?1.25+along*1.09+across*2.49:1.69,front=vehicle?3.6+along*2.61+across*1.13:4.25
+  if(f< -front-1||f>34||l+width< -2||l-width>4)return
+  let v=vehicle?(o.roadV||0):0
+  let sideways=vehicle?-v*Math.sin(a):(o.motion?.move?.x||0)*Math.cos(r)-(o.motion?.move?.z||0)*Math.sin(r)
+  let projected=l+sideways*Math.max(0,Math.min(1.2,f/Math.max(4,old)))
+  let lo=Math.min(l,projected)-width,hi=Math.max(l,projected)+width
+  if(f<=front+1&&f>=-front){if(t.offset<=lo)goal=Math.min(goal,lo-.14);else if(t.offset>=hi)goal=Math.max(goal,hi+.14)}
+  if(f<=0||t.offset<=lo||t.offset>=hi)return
+  let free=f-front
+  brake(free,Math.max(0,v*Math.cos(a)),1.15)
+  if(!obstacle||free<obstacle.free)obstacle={o,free,f,front,lo,hi,still:Math.abs(v)<.45&&Math.abs(sideways)<.45}
+ }
+ for(let o of near(t,65,'motorArt'))checkRoad(o,true)
+ if(!car&&dist<36)checkRoad(p,false)
+ for(let o of near(t,35,'locals'))checkRoad(o,false)
+ if(pull){t.detour=null;goal=3.48;target=Math.min(target,t.offset>3.37?0:3.6)}
+ else if(t.detour!=null){
+  if(t.remaining<=0){t.detour=null;t.waiting=0}
+  else {goal=t.detour;target=Math.min(target,5.6)}
+ }else if(obstacle&&obstacle.still&&obstacle.f<16&&head>obstacle.f+7){
+  t.waiting=(t.waiting||0)+dt
+  if(t.waiting>.87){
+   for(let dest of [obstacle.hi+.29,obstacle.lo-.29]){
+    if(dest>3.47||dest< -2.04)continue
+    if(dest<.85&&oncoming<57)continue
+    let end=obstacle.f+obstacle.front+2.35,safe=true
+    for(let f=0;f<end+2;f+=3){let [x,z]=route(d+dir*f,dir,dest),[cx,cz]=route(d+dir*f,dir,base);if(Math.abs(pavement(x,z)-pavement(cx,cz))>.55){safe=false;break}}
+    if(!safe)continue
+    t.detour=goal=dest;t.remaining=end;t.waiting=0;break
+   }
+  }
+ }else t.waiting=0
+ let shift=Math.max(-dt*1.55,Math.min(dt*1.55,goal-t.offset))
+ t.offset+=shift
+ let speed=Math.min(hard,Math.max(old-dt*11,Math.min(target,old+dt*2.85)))
+ if(speed<.055)speed=0
+ if(t.detour!=null)t.remaining-=speed*dt
+ return speed
+}
