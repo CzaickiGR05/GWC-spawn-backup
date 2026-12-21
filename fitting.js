@@ -134,7 +134,7 @@ export function spin(s,dt){
  if(bust(i,next)||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
  let spot=locate(bx,by,(dragon?1.19:.65)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
- model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],dragon?.885:i===3?1.55:rigs[i].height-.235,yaw)
+ model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],dragon?.885:i>=3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+dt
  if((i!==3||s.photo.performer)&&s.age>(i===3?.52:.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
  }
