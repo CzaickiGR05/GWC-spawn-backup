@@ -14,4 +14,13 @@ function yarn(){
  }
  g.putImageData(im,0,0);return c
 }
-export const textures={quintMarl:{source:yarn()}}
+function printBand(){
+ const c=new OffscreenCanvas(512,128),g=c.getContext('2d');g.strokeStyle='#ffffff';g.fillStyle='#ffffff';g.lineWidth=5;g.lineJoin='round';g.lineCap='round';
+ for(let i=0;i<4;i++){
+  g.save();g.translate(i*128+64,64);if(i%2)g.scale(-1,-1);
+  g.beginPath();g.moveTo(-53,40);g.bezierCurveTo(-32,30,-38,-35,4,-39);g.bezierCurveTo(61,-49,65,35,6,28);g.bezierCurveTo(-30,26,-28,54,-53,40);g.stroke();
+  g.beginPath();g.moveTo(-18,15);g.bezierCurveTo(-16,-15,7,-36,23,-18);g.bezierCurveTo(37,2,9,19,-18,15);g.stroke();
+  for(let [x,y] of [[5,-3],[-44,-21],[46,38],[-29,-37],[60,-7]]){g.beginPath();g.arc(x,y,5,0,Math.PI*2);g.fill()}g.restore()
+ }return c
+}
+export const textures={quintMarl:{source:yarn(),format:'rgba8unorm'},kerchiefInk:{source:printBand()}}

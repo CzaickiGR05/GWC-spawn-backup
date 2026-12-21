@@ -522,6 +522,11 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
     rough = clamp(rough+.12*visible9*(.5-wisp9),.32,.96);
   }
   if(m==${M.skin}u){soft=min(1.,soft*1.16+.06);}
+  if(loft(k)==1. && c.rest.y>1.555 && m==${M.cloth}u && first.b>first.r && first.b<.065){
+    let bandQ=vec2f(.5+atan2(c.rest.x,c.rest.z)*1.06,(1.633-c.rest.y+c.rest.z*.07-c.rest.x*.017)*25.+.5);
+    let inkQ=textureSampleLevel(kerchiefInk,repeatSampler,bandQ,clamp(log2(max(px*3400.,1.)),0.,7.)).a;
+    tone=mix(tone,vec3f(.72,.74,.7),inkQ*.95);
+  }
   if(loft(k)>0.5 && (isCloth || m==${M.rubber}u || m==${M.leather}u)){
     let mapQ=vec2f(c.rest.x+.68*c.rest.z,c.rest.y+.19*c.rest.z);
     let strandsQ=textureSampleLevel(quintMarl,repeatSampler,mapQ/.103,clamp(log2(max(px*4850.,1.)),0.,7.)).rgb;
@@ -533,7 +538,7 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
       n=normalize(n+vec3f(.22*marlQ,.36*(strandsQ.b-.5),.13*marlQ));
     }else if(loft(k)==2. && m==${M.rubber}u){
       let saltQ=textureSampleLevel(quintMarl,repeatSampler,mapQ/.41,clamp(log2(max(px*1200.,1.)),0.,7.)).g;
-      rough=clamp(.6-.21*saltQ+.32*grainQ,.38,.73);
+      rough=clamp(.72-.19*saltQ+.32*grainQ,.49,.77);
       sheen=.16;metal=0.;tone=tone*(1.+.65*grainQ)+vec3f(.024,.028,.031)*smoothstep(.54,.86,saltQ+.44*grainQ);
       n=normalize(n+vec3f(.13*grainQ,.06*grainQ,0.));
     }else if(m==${M.leather}u || m==${M.cloth}u){
