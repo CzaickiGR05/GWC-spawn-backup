@@ -18,7 +18,7 @@ function push(x,y,z,r,f,burst){for(let id of ['strand','cape'])for(let t of near
  let m=t.spring,k=f*u*(grass?1:.32)/Math.max(.08,d);if(burst){m.v+=X*k*10;m.w+=Z*k*10}else{m.a+=X*k;m.b+=Z*k}
 }}
 export function shockWind(x,y,z){push(x,y,z,12,1.5,true)}
-export function step(dt){for(let p of having('voyage','at'))if(p.at.space===1&&!p.voyage.seat)push(p.at.x,p.at.y,p.at.z,.81,.57,false)
+export function step(dt){for(let rock of changed('strand'))if(rock.strand>=3&&rock.strand<6&&rock.passable)rock.passable=false;for(let p of having('voyage','at'))if(p.at.space===1&&!p.voyage.seat)push(p.at.x,p.at.y,p.at.z,.81,.57,false)
  for(let p of having('motorArt','at'))if(Math.abs(p.roadV||0)>.3)push(p.at.x,p.at.y,p.at.z,2.15,1.32,false)
  for(let p of having('locals','at'))if(Math.hypot(p.at.x-mainCamera.at.x,p.at.z-mainCamera.at.z)<30)push(p.at.x,p.at.y,p.at.z,.68,.48,false)
  let h=Math.min(.03,dt)

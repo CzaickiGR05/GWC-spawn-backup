@@ -94,3 +94,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Surf follows saltwater distance, not an island-wide loop. Foliage has wind, damped contact deflection and blast impulses; extra seed heads and needle sprays close up.
 
 2026-12-21 — Surface changes play the new footfall on contact with a brief overlapping tail or softer toe scuff from the prior material.
+
+2026-12-21 — Granite shoreline rocks block movement on their mesh, unlike soft beach grasses.
