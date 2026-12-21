@@ -63,7 +63,7 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  }).then(file=>{if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));s.refresh=true}else s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
- if(s.proof){if(!s.printed){s.printed=true;destroy(s.root);cleanup(s);s.cameraAt=[5,0,50,0];spawn({studioWall:true,at:[5,0,30,-140],size:[540,160,.1],passable:true});for(let i=0;i<5;i++){let spot=locate((i+.5)*canvas.width/5,canvas.height*.5,.67/(canvas.width/5));spawnSpider([5,spot[0],spot[1]-1.55,spot[2]],Math.PI+Math.atan2(spot[0],-spot[2])-.19,s.hero.skins[s.proof+i])}}return}
+ if(s.proof){if(!s.printed){s.printed=true;s.keys=[];destroy(s.root);cleanup(s);s.cameraAt=[5,0,50,0];spawn({studioWall:true,at:[5,0,30,-140],size:[540,160,.1],passable:true});for(let i=0;i<5;i++){let spot=locate((i+1)*400,canvas.height*.5,.72/400);spawnSpider([5,spot[0],spot[1]-1.55,spot[2]],Math.PI-Math.atan2(spot[0],-spot[2])-.19,s.hero.skins[s.proof+i])}}return}
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
  let {cx,cy,sw,sh,bx,by,bw}=s.layout,i=s.i,dragon=i===2,z=s.zoom
  let k=Math.max((dragon?1.83:2.32)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
