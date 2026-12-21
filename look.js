@@ -7,7 +7,7 @@ export const textures = { grain: { source: grain, size: [128, 128], format: "rgb
 export const shader = `
 // The colors, each as light (1: the picture's white). The sky: overhead, a quarter of the way up, low, at its foot; round a low sun and near it; its wisps; under the horizon, where the ground sends its color up
 const skyHigh = vec3f(${profile.skyTop}); const skyUp = vec3f(.31,.56,.73); const skyLow = vec3f(${profile.skyHaze});
-const skyFoot = vec3f(.87,.75,.6); const skyWarm = vec3f(1.0, 0.2542, 0.0685); const skyGlow = vec3f(1.0, 0.5271, 0.162);
+const skyFoot = vec3f(.72,.8,.87); const skyWarm = vec3f(1.0, 0.2542, 0.0685); const skyGlow = vec3f(1.0, 0.5271, 0.162);
 const skyWisp = vec3f(.96,.79,.65); const skyUnder = vec3f(0.007, 0.0296, 0.0423); const skyBand = vec2f(.1, .38);
 // the sun's disc, over white: an HDR screen shows it so
 const sunDisc = vec3f(6., 6., 5.13);

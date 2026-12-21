@@ -1,6 +1,6 @@
 import {coast,spit,roads,paths,ponds} from './geography'
 import {column} from './land/ground'
-const stops=[[0,1,'Menemsha Harbor',0,'⚓'],[370,153,'Downtown Amity',0,'★'],[380,85,'The Pond & Bridge',0],[482,158,'Chappaquiddick',-.45],[325,263,'Amity Beach',.96],[150,242,'South Shore',3],[-71,266,'Welcome sign',-2.5],[-167,235,'Gay Head Cliffs',1.22],[111,119,'State Forest',0],[310,-75,'North Bluff',0]]
+const stops=[[0,1,'Menemsha Harbor',0,'⚓'],[370,153,'Downtown Amity',0,'★'],[380,85,'The Pond & Bridge',0],[482,158,'Chappaquiddick',-.45],[325,262,'Amity Beach',.96],[150,242,'South Shore',3],[-71,266,'Welcome sign',-2.5],[-167,235,'Gay Head Cliffs',1.22],[111,119,'State Forest',0],[310,-75,'North Bluff',0]]
 let root,marks,arrow,selected,signature,go,exit,title,url
 const X=x=>(x+280)/860,Y=z=>(z+200)/600
 function print(){let c=new OffscreenCanvas(1720,1200),g=c.getContext('2d');g.scale(2,2);g.translate(280,200);g.fillStyle='#153b4b';g.fillRect(-280,-200,860,600);function line(points,color,w,fill){g.beginPath();for(let [x,z] of points)g.lineTo(x,z);if(fill){g.closePath();g.fillStyle=fill;g.fill()}g.strokeStyle=color;g.lineWidth=w;g.lineJoin='round';g.stroke()}
