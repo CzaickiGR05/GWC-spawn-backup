@@ -77,7 +77,7 @@ function drift(t,dt){let f=t.coast;if(!f)return
  if(t.flood>.55)t.wreck=true
  if(t.wreck||Math.hypot(f.v,f.u)<.16){t.coast=null;t.roadV=t.pace=0}
 }
-export function step(dt){for(let t of having('motorArt'))if(t.coast){if(t.ruined)t.coast=null;else drift(t,dt)}}
+export function step(dt){for(let p of having('voyage','player'))if(p.player===me)signal(p);for(let t of having('motorArt'))if(t.coast){if(t.ruined)t.coast=null;else drift(t,dt)}}
 function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,slide),sea=kind===1
  t.coast={v:speed,u:slide,w:t.yawRate||0};leave(p,t)
  let side=(p.at.x-t.at.x)*c-(p.at.z-t.at.z)*s>0?1:-1
@@ -145,3 +145,9 @@ function runAground(t,dt,v,yaw,hull){
  t.yawRate*=Math.exp(-5*g*dt)
  return Math.sign(v)*Math.max(0,m-drag*dt)
 }
+const honkButton=spawn({style:'display:none',press:{},text:'HORN'})
+let honk,honking
+function signal(p){let v=p.voyage,t=v.mode===3&&v.hp>0?v.seat:null
+ honkButton.style=t&&pointer.touch?'position:absolute;bottom:23%;right:calc(env(safe-area-inset-right) + 15px);border-radius:50%;width:62px;height:62px;background:#122536db;border:2px solid #ffd699;color:white;font:bold 13px Arial;display:flex;align-items:center;justify-content:center;&:active{background:#bb601c}':'display:none'
+ if(!t||t.ruined||!(v.horn.held||honkButton.press.held)){if(honk){honk.stop(.13);honk=null;honking=null}return}
+ if(honking!==t){honk?.stop(.08);honking=t;honk=sound(t.motorArt?'cdn/sfx-deep-sustained-fishing-boat-air-horn-foghorn-steady-blast-loop.mp3':'cdn/sfx-vintage-american-truck-dual-tone-electric-car-horn-sustained-steady-honk-loop.mp3',t,{loop:true,gain:1.35})}}
