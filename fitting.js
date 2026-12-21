@@ -7,7 +7,15 @@ import {pose} from 'lib/motion'
 export const schema='bool',local=true
 const cache=new Map(),pending=new Set()
 const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp','cdn/value.5140b201d7dc5bf455ff32b56f536396de7b9b62d45ffcf7e708ba417da850f4.webp','cdn/value.251decf6eaae9cbcca050d53e9cce2d6f2ad66506a2844951e4044fd9259eace.webp']
-export function bust(i,s){return s.thumbnailAsset||cache.get(s)||(s.isDefault?stock[i]:null)}
+// Same turntable lens, .94 inspection and +.29 yaw, cropped 448 × 384 from the 3D stage.
+const proofs={
+ "brody_default": "cdn/value.a42a224c9c4b05dc677a2556e2cf67b2e474277e3dc0fe1c20cbbac7ba2a27ed.webp",
+ "brody_beach": "cdn/value.402bb745770f8f9da129a63396244388b7a7d4ec90600ceb9f98c6e2bb4b0cb7.webp",
+ "brody_raft": "cdn/value.28a3dcb05eb1e35bc04cec9a88da92642f707949e7b8080ba5ac9f3bead9d2a0.webp",
+ "brody_patrol": "cdn/value.1a8b95e82c4852a0aa42d2a7e9e9d4aeec3f5b6eb842b61af929fb0be008a8d5.webp",
+ "brody_summer": "cdn/value.9b633c0ec884f86d3adb501ef7f2a39b1cd1be368a6cbe9877c6913ebacc9515.webp"
+}
+export function bust(i,s){return s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 function drop(actor){if(!actor)return;if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
