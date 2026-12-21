@@ -30,6 +30,7 @@ field.style=`position:absolute;z-index:90;left:${L+16}px;top:${T+56}px;width:${W
 if(!q&&!focus)buttons.push([spawn({style:`position:absolute;z-index:91;left:${L+18}px;top:${T+57}px;width:${W-38}px;height:37px;color:#b1cbd8;padding:9px;font:14px Arial;cursor:text`,text:'Search vehicle, character or franchise',press:{}}),'focus'])
 return null}
 function badge(o,box){
+ if(o.id===16)return box('width:58px;height:40px;margin-left:5px;cursor:pointer;background:#c7d1cf url("cdn/value.da21eb21c71369c7cc1bd1a85df709d03a71d9edaaa8e7f86afa184718783348.png") center / contain no-repeat;border-radius:4px','','go16')
  const pieces=[],ivory='#f6ebce',glass='#265368',gold='#efaf56',ink='#081825',trim='#91b8c6'
  function part(x,y,w,h,col,r=0,angle=0){pieces.push({style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col};border-radius:${r}px;transform:rotate(${angle}deg)`})}
  if(o.id===8){
