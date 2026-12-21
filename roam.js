@@ -14,26 +14,26 @@ let death=0,pose=0,dorsal=null,fear=0,passed=false
 const bell={name:'Ring pier bell',x:1.9,z:-33}
 export function respawn(p){p.at=worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=0;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=c.eye.look.turn=0}p.voyage.hp=100;p.voyage.boss=0;death=0}
 const brodyLines=[
- // [New York City accent, friendly] Morning. Everything quiet down here? ...Good, let’s keep it that way.
- "cdn/value.e9113c7669387ef1a68edaa5de3577cb9b0762c274037061d3732cf485a641b1.mp3",
- // [New York City accent, friendly] Hey, how’s it going? Everybody staying dry?
- "cdn/value.0d98914a0057f740122fd22e7440831142e8086a3604254dac582539b1f497d1.mp3",
- // [New York City accent, relieved] Yeah—finally. Something goes right on this island.
- "cdn/value.29768056dcc3864b7baff12278af40659f93ab09ab93320731eca2552c0dfec8.mp3",
- // [New York City accent, triumphant] Hah! Look at that. I can do anything—I’m the Chief of Police.
- "cdn/value.3195ccdd0da81e2c88c5a2759ead19520c3f082587d0459c3118d285789d424c.mp3",
- // [New York City accent, alarmed] Are you out of your mind? Nobody’s going in that water.
- "cdn/value.1aa3073e9b66b5c14baf20832f52aa603fbb74d72ba2f7dbda14bb8390396b8d.mp3",
- // [New York City accent, stern] Listen to me—the beach is closed. End of story.
- "cdn/value.d963c99d95676e20e9f01ff4f2b6cefdd198f0636e5f37f46bc30a57fb20fb7b.mp3",
- // [New York City accent, amused] Heh... unbelievable. I left New York for peace and quiet.
- "cdn/value.28fbe6ba10f783e84bf957e73c97c2f45d02e233b57a67ea6e7ea31167bc6adc.mp3",
- // [New York City accent, dry humor] Heh. Yeah, sure. Why not? Just another day on Amity.
- "cdn/value.0dd09025c7f255adf7af1cd4afa82a6872e999362a6e2ca37817ab8dc8467645.mp3",
- // [New York City accent, nervous] [sharp exhale] Nope—too deep. I don’t do water. Back to dry land.
- "cdn/value.451731959cf0ecce783f13df99053cc29d3df08e8fec2aa3ef1259d0a89853dc.mp3",
- // [New York City accent, nervous] Okay, that’s far enough. Ugh, I hate this... come on, back to the sand.
- "cdn/value.b69df325e9faa21abceaa546b9bc3a3795e82b925ed19f2711aa916dc47d963a.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, friendly] Morning. Everything quiet down here? ...Good, let’s keep it that way.
+ "cdn/value.5ce2d68b3a14c78b0fb5c435355ba2d285d3fb07cd96d7bc1ca0398fc3eb37f2.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, friendly] Hey, how’s it going? Everybody staying dry?
+ "cdn/value.4f64b9b1eba79dd97a66c26057ce66d263cce19e042d229d54955d54b2838933.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, relieved] Yeah—finally. Something goes right on this island.
+ "cdn/value.9b7dae08136c5f817878edf1fa4e1f72267033689cac2caf877f506183c6bc9c.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, triumphant] Hah! Look at that. I can do anything—I’m the Chief of Police.
+ "cdn/value.2e3da0adc8e4dddb8e1cca025e448bf92954a1cd77bb26b354afcf6315c687e6.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, alarmed] Are you out of your mind? Nobody’s going in that water.
+ "cdn/value.855305c5b20ab201e9d6457a0a8e8ee686d0a7f5a75d2ac2129c5af4c1973814.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, stern] Listen to me—the beach is closed. End of story.
+ "cdn/value.656fcfa2c6b7b892f9cb34321169703c8c15b6b7b3046a88ea9fc645f167dc8e.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, amused] Heh... unbelievable. I left New York for peace and quiet.
+ "cdn/value.30c78b1244fcc928b35e0e6a2f868194c18ce6b3369431f5a46195380bdd7d8f.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, dry humor] Heh. Yeah, sure. Why not? Just another day on Amity.
+ "cdn/value.7572b58aa72f047d1c73899e96bc79f0cf27373a61c2787d59df530bc0493ed5.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, nervous] [sharp exhale] Nope—too deep. I don’t do water. Back to dry land.
+ "cdn/value.1f3d1f5d64646d9b6b0d98941752de5cfdfef116894518716febbb0098f6942b.mp3",
+ // [subtle natural North Jersey and New York metro accent, understated, nervous] Okay, that’s far enough. Ugh, I hate this... come on, back to the sand.
+ "cdn/value.6d9774ea25c67925a289a0becaa9d0d5a89df4188bc3d10c8e7dbdc49821cd1d.mp3",
 ]
 let altMask=0, swimWarned=false, ashore=0
 function take(k){
