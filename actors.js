@@ -1,3 +1,4 @@
+import {byId} from './fleet'
 import {hand} from 'lib/hands'
 import {bodies} from 'lib/bodies'
 import {pose,motion,play,stop} from 'lib/motion'
@@ -34,7 +35,7 @@ export function syncActors(){
  for(const p of having('voyage','player','at')){
  if(!p.voyage.inGame&&p.voyage.mode!==3){p.performer=null;continue}
  const b=actor(p);let seat=p.voyage?.seat;if(seat||b.riding){
- const u=seat?(p.climb??1):0, f=u*u*(3-2*u),w=seat?1:0,turn=seat?.turnInput||0,boat=seat?.motorArt===1,lift=Math.sin(Math.PI*f);b.riding=!!seat
+ const u=seat?(p.climb??1):0, f=u*u*(3-2*u),w=seat?1:0,turn=seat?.turnInput||0,boat=byId.get(seat?.motorArt)?.sea,lift=Math.sin(Math.PI*f);b.riding=!!seat
  for(let bone of ['hips','spine','chest'])pose(b,bone,bone==='chest'?.08:0,0,turn*.03,w)
  pose(b,'head',-.055,-turn*.28,0,w)
  for(let side of ['left','right']){let d=side==='left'?-1:1

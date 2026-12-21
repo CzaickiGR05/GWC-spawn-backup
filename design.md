@@ -79,3 +79,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 
 2026-12-21 · Empty island and unresponsive driving: walkers on the beach and village shoulders, roadside furniture beyond driving lanes, graded north cottages and asphalt wear. My handling picks: softer damped springs, speed-dependent lean, dirt drag, gravel spray and traction loss, brake squeal and impact impulse.
 2026-12-21 · Shoreline clearance now applies only to deployment. Driving into water causes spray, drag, temporary lift and flooding with automatic evacuation. Redeploy clears unoccupied duplicates including harbor stock. VU catalog indexed by 16-bit model key, unlocked selection built on open; page by ten with arrows in large collections.
+2026-12-21 · Replaced the steep cape road ramp with my 6.2 m rise spread over 121 m, maximum grade 7.7 percent on the climb.

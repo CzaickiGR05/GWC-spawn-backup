@@ -11,7 +11,10 @@ export function column(x,z,space){
  const distance=roadsD(x,z)
  // Graded lots on the narrow north spit, not a dune ridge through the cottages.
  if(x>278&&x<349&&z< -12){let f=sat(Math.min(x-278,349-x,-12-z,z+121)/16);f*=sat((bank(x,z)-1)/6);if(f>0)return h+(.07+.013*(x-310)*.1-h)*f*f*(3-2*f)}
- const cape=x< -118&&z>185; if(distance>(cape?28:10))return h
+ if(x< -68&&z>106){
+ let u=sat((-x-72)/121), grade=.045+6.2*u*u*(3-2*u),shoulder=sat((32-distance)/25),w=sat((-x-68)/12)*sat((z-106)/18)*shoulder*shoulder*(3-2*shoulder)
+ if(w>0)return h+(grade-h)*w}
+ const cape=false; if(distance>(cape?28:10))return h
  // Keep the two channels open below the timber crossings.
  if((Math.abs(x-380)<6&&z>41&&z<81)||(x>443&&x<475&&Math.abs(z-156)<5))return h
  const t=cape?sat((28-distance)/23.5):sat((10-distance)/5.5)
@@ -19,10 +22,9 @@ export function column(x,z,space){
  if(h>.045){let total=0
  for(let [u,v] of [[4,0],[-4,0],[0,4],[0,-4]])total+=Math.max(.045,terrainHeight(x+u,z+v,1))
  level=h*.45+total*.1375}
- if(cape){const w=sat((-118-x)/28)*sat((z-185)/16);let grade=24*sat((-(x+109)*.8+(276-z)*.18)/57);level+=w*(grade-level)}
  return h+(level-h)*t*t*(3-2*t)
 }
-function terrainHeight(x,z,space){if(space!==1)return -5000;let d=bank(x,z);if(d< -20)return Math.max(-32,d*.24-1.35);let n=noise2(x/9,z/9),west=sat((-x-117)/64)*sat((286-z)/46),h=Math.min(0,d*(.15+west*.7*sat((d+20)/12)))+Math.min(1.35,Math.max(0,d)*.117)-1.35+west*sat(d/14)*24
+function terrainHeight(x,z,space){if(space!==1)return -5000;let d=bank(x,z);if(d< -20)return Math.max(-32,d*.24-1.35);let n=noise2(x/9,z/9),west=sat((-x-117)/64)*sat((286-z)/46),h=Math.min(0,d*(.15+west*.7*sat((d+20)/12)))+Math.min(1.35,Math.max(0,d)*.117)-1.35+west*sat(d/14)*6.25
 let town=sat(Math.max(0,Math.min(325-x,80-Math.abs(z-156)))/30),hill=sat((d-27)/70)*sat((230-z)/44)*sat(Math.max(Math.abs(x)-48,z-36)/38)*sat(Math.max(340-x,Math.abs(z-156)-38)/42)
 h+=hill*(12+10*noise2(x/63,z/52)+3*noise2(x/29,z/26))+sat((d-14)/34)*sat((-z-37)/38)*8
 h+=sat((x-314)/20)*sat((455-x)/25)*sat((50-Math.abs(z-156))/23)*Math.max(0,(445-x)*.026)
