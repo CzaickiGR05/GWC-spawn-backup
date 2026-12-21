@@ -1,4 +1,4 @@
-let motor=null;function garage(p,dt,n){if(!motor){if(p.voyage.mode===3&&!p.requestedVU){p.requestedVU=true;import('./garage.js').then(m=>motor=m)}return false}return motor.garage(p,dt,n)}
+import {garage} from "./garage"
 import {holster} from './combat'
 import {bank} from './geography'
 import {dialogue,aimVoice} from './dialogue'
