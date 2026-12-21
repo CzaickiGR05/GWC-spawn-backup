@@ -104,3 +104,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Orca boarding starts first person on the aft deck. Walk the wheelhouse, use at forward controls to drive, or use by stern to step off.
 
 2026-12-21 — Orca walkable interior and helm, lifeguard towers rebuilt with graded stairs, overhead cables use anchored segments and release at failed supports. Broken props carry direction into tumbling bodies, loose boards and heavy chips.
+
+2026-12-21 — Local dialogue prioritizes danger over recognition, concern and passing remarks. One speaker at a time.
