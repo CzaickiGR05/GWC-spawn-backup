@@ -12,6 +12,7 @@ struct VertexOutput {at:vec3f, normal:vec3f, cloth:vec4f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  var c:VertexOutput;c.flat=false;var i=u32(v.uv.x)*3u;var f=fract(v.uv.x);var j=i+3u;
  if(v.uv.x>=29.){let arm=select(9u,12u,v.at.x<0.);let hose=v.uv.x>=31.;i=select(3u,0u,hose);j=3u*(arm+select(0u,1u,hose));f=clamp(select((abs(v.at.x)*4.-.149)/.075,(.11-v.at.z*4.)/.11,hose),0.,1.);}
+ if(spiderBody_cut(k)==36.&&v.uv.x>=25.&&v.at.y*4.>1.){i=0u;j=3u;f=smoothstep(1.,1.24,v.at.y*4.);}
  let a=mix(spiderBody_rows(k,i),spiderBody_rows(k,j),f);
  let b=mix(spiderBody_rows(k,i+1u),spiderBody_rows(k,j+1u),f);
  let d=mix(spiderBody_rows(k,i+2u),spiderBody_rows(k,j+2u),f);
