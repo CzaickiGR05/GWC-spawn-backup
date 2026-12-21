@@ -212,3 +212,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Spyro keeps spyro_default and his original joints. Four Standalone cosmetic editions from supplied references, same mesh for live photographs, studio and field. My dormant prices in menu order: 1998, 2200, 3000, 3200. No gameplay changes.
 
 2026-12-21 • Marvel phase 1. Exterior-only New York at offset -3000, world selection 3. 37 numbered destinations use one register for navigation, discovery, site construction and doors. No story or interiors. Future regions inactive. My scale: 80 m blocks, three main river crossings.
+2026-12-21 — New York location discoveries now register silently instead of showing a popup and playing a chime, at creator request.
