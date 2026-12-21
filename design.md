@@ -29,3 +29,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Character dialogue follows a mouth-height point on the performer, with audio-driven lip motion. Brody uses a New York delivery for emotes and deep water.
 
 2026-12-21 — F swaps to a compact police flashlight for Brody, wooden shark-beater for Quint, no oversized shared prop.
+
+2026-12-21 — Ground contact changes interrupt the previous step immediately. Dialogue animates lips from measured clip envelopes.

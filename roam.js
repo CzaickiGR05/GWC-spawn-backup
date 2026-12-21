@@ -1,3 +1,4 @@
+import {beats} from './delivery'
 import {draw,overlay,tell} from './pad'
 import {combat} from './combat'
 import {ports} from './ports'
@@ -17,19 +18,26 @@ const brodyLines=[
  'cdn/value.e755d34ce233b5d769dbe9e9e1307eabc4a1dbc0941c909e7da50f6cadf3eec4.mp3',
  'cdn/value.ce5d5ab90082ad86b2402a3575e5eed2f54a9c0886ac1a53d427630c90293a26.mp3',
  'cdn/value.d5b10d7a9a4be8fbba5b9db0a7ac0be212525cac593466e4b3946ed28e9b823e.mp3']
-let speech,driver,mouth,who
-function hush(){speech?.stop(.04);driver?.stop(.04);if(mouth)destroy(mouth);mouth=who=speech=driver=null}
+let speech,curve,mouth,who,spokenAt=0
+function hush(){speech?.stop(.04);if(who?.['avatar/mood']){const f=who['avatar/mood'];f.on=0;f.n[0]=0;f.n[2]=0;f.more[0]=0}if(mouth)destroy(mouth);mouth=who=speech=null}
 function speak(p,line){
  if(who)hush()
  who=actor(p)
  // A point in the performer's face, forward relative to their facing.
  mouth=spawn({portraitVoice:true,passable:true,at:[who,0,who.size.y*.399,-.105]})
  speech=sound(line,mouth,{group:'voice',gain:1.22})
- // The facial analyser listens to the source before its mix gain.
- driver=sound(line,who,{group:'voice',gain:.025})
+ curve=beats[line];spokenAt=time.now
+ if(!who['avatar/mood'])who['avatar/mood']={on:3}
+}
+function talking(){
+ const t=(time.now-spokenAt)*25
+ if(!curve||t>=curve.length+1){hush();return}
+ const f=who['avatar/mood'];if(!f)return
+ const j=Math.floor(t),a=Number(curve[j]||0),b=Number(curve[j+1]||0),open=(a+(b-a)*(t-j))/9
+ f.on=3;f.n[0]=open*.84;f.n[2]=.19*open;f.more[0]=open*.45
 }
 function reaction(p,k){act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?'cdn/value.4aa5c3cb126c941cba9d6e1dedf07fee2b1e3a4b73f2980ed4703516592a10d9.mp3':brodyLines[k])}
-export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
+export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){combat(p,dt,{});if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false}if(go==='deploy'){combat(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell('Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume')v.mode=3;return}
  if(m!==3){if(key===0)v.mode=3;if(key>0&&LevelManager.canChange(p)){v.mode=[3,1,2,0][key];if(key===3){v.inGame=false;v.destination=0}else v.destination=v.destination||1}return}
  if(n.pause||f.pause){v.mode=4;return}if(v.map.pressed||f.map){v.mode=5;return}

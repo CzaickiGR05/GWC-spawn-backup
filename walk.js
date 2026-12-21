@@ -1,3 +1,6 @@
+import {raycast} from 'lib/ray'
+import {lies} from './land/ground'
+let lastStep,materialUnderfoot=''
 import {sound} from 'lib/sound'
 import {pose} from 'lib/motion'
 let foot=0
@@ -41,6 +44,19 @@ export function step(own, dt) {
   const oldX=own.at.x,oldZ=own.at.z;
   move(own, dt);
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
-  if (!go.airborne && (foot-=Math.hypot(own.at.x-oldX,own.at.z-oldZ))<=0 || fell>SOFT&&!go.airborne) {foot=1.72;const a=own.at; sound(a.y<.15?'cdn/sfx-short-footstep-splash-in-surf.mp3':a.z<1&&Math.abs(a.x)<9?'cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3':'cdn/sfx-one-boot-step-on-beach-sand.mp3',own,{gain:fell>SOFT?.64:.34,rate:1+Math.sin(time.now*12)*.09})}
+  const travel=Math.hypot(own.at.x-oldX,own.at.z-oldZ)
+  if(!go.airborne && (travel>.0001||fell>SOFT)){
+    const a=own.at,hit=raycast([1,a.x,a.y-.35,a.z],[0,-1,0],.77,own)
+    const [sand,grass,road]=lies(a.x,a.y,a.z)
+    const kind=go.swims||a.y<.76?'water':hit?.thing?.waterfront!==undefined?'wood':road>.48?'road':grass>sand?'grass':'sand'
+    const changedFloor=materialUnderfoot!==''&&materialUnderfoot!==kind
+    foot-=travel
+    if(changedFloor||foot<=0||fell>SOFT){
+      if(changedFloor)lastStep?.stop(.018)
+      materialUnderfoot=kind;own.stepSurface=kind;foot=1.72
+      const clip=kind==='water'?'cdn/sfx-short-footstep-splash-in-surf.mp3':kind==='wood'?'cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3':kind==='road'?'cdn/sfx-one-shoe-step-on-gritty-asphalt-immediate-short-dry-tap.mp3':kind==='grass'?'cdn/sfx-single-boot-step-crunch-of-dry-grass-immediate.mp3':'cdn/sfx-one-boot-step-on-beach-sand.mp3'
+      lastStep=sound(clip,own,{gain:fell>SOFT?.64:.34,rate:1+Math.sin(time.now*12)*.09})
+    }
+  }
   if (fell > SOFT && !go.airborne) haptic(fell > HARD ? "heavy" : "soft");
 }
