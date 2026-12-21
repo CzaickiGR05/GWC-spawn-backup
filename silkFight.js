@@ -69,12 +69,13 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  let o=pick(false),z=c.at,dir=[X*cos(k),sin(k),Z*cos(k)],h=o?null:raycast(z,dir,46,p),b=o?point(o):h||{x:z.x+dir[0]*46,y:z.y+dir[1]*46,z:z.z+dir[2]*46};thread(wrist(p,s.left),b);s.left=!s.left;impact(o,1);sound('cdn/sfx-elastic-whip-snap-sticky-thwip.mp3',p,{gain:.47,rate:s.left?1.12:1.04})}
  p.roundsLeft=s.ammo;p.loadingGun=false
  if(!s.pose){if(v.spPose>=11&&v.spPose<=20)v.spPose=0;return}
- let u=(t-s.start)/(s.end-s.start);v.spPose=s.pose;v.spPhase=u;v.spPitch=s.pitch;v.spLean=0;v.spYaw=0;p.spBusyUntil=t+.1
+ let u=(t-s.start)/(s.end-s.start);v.spPose=s.pose;v.spPhase=u;v.spPitch=s.pitch;v.spLean=0;p.spBusyUntil=t+.1
  if(s.pose===20){m.x=m.z=0;m.vy=8.1*cos(u*3.14159);p.rotation.y=s.turn+6.283*u*u*(3-2*u)
  while(u>.21+s.volley*.009&&s.volley<66){let i=s.volley++,az=i*2.4,y=((i*31)%66)/33-1,d=Math.sqrt(1-y*y)*10;thread(wrist(p,i%2),{x:a.x+sin(az)*d,y:a.y+y*10,z:a.z+cos(az)*d},.19,.245)}
- if(u>.42&&!s.done){s.done=true;for(let o of list)if(dist(a,point(o))<=14){thread(wrist(p,true),point(o),.24,.4);impact(o,3)}}}
+ if(u>.42&&!s.done){s.done=true;for(let o of list)if(dist(a,point(o))<=(o.white?18:14)){thread(wrist(p,true),point(o),.24,.4);impact(o,3)}}}
  else if(s.pose===19){let speed=11*sin(3.14159*u);m.x=s.dx*speed;m.z=s.dz*speed;m.vy=4*cos(u*3.14159);p.rotation.y=atan2(-s.dx,-s.dz)}
  else if(s.pose>=17)p.rotation.y=r
  else{let o=s.victim,b=o?.at&&point(o);p.rotation.y=s.turn;let speed=b?min(16,max(0,hypot(b.x-a.x,b.z-a.z)-1.23)*16):2;m.x=-sin(s.turn)*speed;m.z=-cos(s.turn)*speed;if(s.air&&b)m.vy=max(-7,min(6,(b.y-a.y)*7))
  if(u>.49&&!s.done){s.done=true;if(b&&dist(a,b)<3.62){impact(o,0,s.chain);if(s.chain===2&&!s.air&&o.silkAir)m.vy=7.5}}}
+ v.spYaw=p.rotation.y
 }
