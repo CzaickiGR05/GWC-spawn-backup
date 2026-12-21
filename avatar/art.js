@@ -527,12 +527,18 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
     let bare9=m==${M.skin}u;
     rough=mix(rough,select(.32,.38,bare9),damp9);
     sheen+=.11*damp9;
-    if(isCloth && c.rest.y>.88 && c.rest.y<1.38){
-      let sag9=abs(c.rest.x)*.34+.016*sin(c.rest.y*31.+c.rest.x*16.);
-      let bunch9=sin((c.rest.y+sag9)*121.+sin(54.*c.rest.z));
-      let pinch9=1.-smoothstep(.05,.32,abs(c.rest.y-1.02));
-      n=normalize(n+vec3f(.04*sign(c.rest.x),.21,.0)*pinch9*bunch9);
-      tone*=1.-.17*pinch9*(1.-bunch9);
+    if(isCloth && c.rest.y>.66 && c.rest.y<1.44 && first.r<first.g){
+      // Crushed nylon: diagonal ridges fan out from the cinch and the two pushed cuffs.
+      let q9=c.rest;
+      let arm9=smoothstep(.16,.224,abs(q9.x));
+      let draw9=mix(abs(q9.x+.023)*.49,.38*q9.z,arm9);
+      let wave9=(q9.y+draw9+.018*sin(28.*q9.y+16.*q9.x))*114.+1.3*sin(48.*q9.z+9.*q9.x);
+      let creases9=sin(wave9)+.48*sin(1.87*wave9+38.*q9.x+13.*q9.y);
+      let pinch9=mix(1.-smoothstep(.085,.37,abs(q9.y-1.02)),.84,arm9);
+      let fold9=pinch9*smoothstep(.87,.96,q9.y)*mix(.54,1.,smoothstep(.018,.091,abs(q9.x)));
+      n=normalize(n+vec3f(.083*sign(q9.x),.265,.053*arm9)*fold9*creases9);
+      tone*=1.-.26*fold9*smoothstep(-.97,.42,creases9);
+      rough+=.07*fold9*creases9;
     }
     tone*=1.-select(.13,.07,bare9)*damp9;
   }
