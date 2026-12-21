@@ -1,3 +1,4 @@
+import {rimGrip} from './blowout'
 export const schema={grip:'range',steering:'range'}
 const settings=spawn({handling:{grip:{value:1,min:.65,max:1.4},steering:{value:1,min:.6,max:1.4}}})
 const {abs,sign,min,max,tanh,exp}=Math,clip=(x,m)=>max(-m,min(m,x)),slow=(x,n)=>sign(x)*max(0,abs(x)-n)
@@ -7,6 +8,7 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  let contact=h?min(1,max(0,1-(t.at.y-(h[0]+h[1]+h[2]+h[3])/4-.09)*6)):1
  if(!boat&&!(t.shift>0)){let next=m>[10,19,50][gear]?gear+1:m<[0,7,15][gear]?gear-1:gear;if(next!==gear){gear=next;t.shift=.22}}
  t.gear=gear;t.shift=max(0,(t.shift||0)-dt)
+ let mask=t.flats||0,front=(mask&1)+((mask>>1)&1),rear=((mask>>2)&1)+((mask>>3)&1),loss=mask?1-rimGrip():0
  let lateral=0
  for(let left=dt;left>0;left-=.008){let d=min(left,.008),s=abs(v),reverse=v*gas<-.05
  rack+=clip(turn-rack,(boat?1.05:(turn?2.65:3.35)*settings.handling.steering.value)*d)
@@ -16,7 +18,15 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*.56/(1+.0038*s*s)
  let frontSlip=(u-w*1.39-v*Math.tan(angle))/max(3.7,s),rearSlip=(u+w*1.67)/max(3.7,s)
  let F=-friction*frontLoad*tanh(7.8*frontSlip)*(reverse?.77:1),R=-friction*(1-frontLoad)*tanh(9.4*rearSlip)*(brake?.13:1)
+ if(mask){
+ let load=clip(w*v*.037,.19),left=1+load,right=1-load
+ F*=max(.05,1-loss*.5*((mask&1?left:0)+(mask&2?right:0)))
+ R*=max(.05,1-loss*.5*((mask&4?left:0)+(mask&8?right:0)))
+ long*=reverse?1-.17*(front+rear):1-.26*rear
+ w-=sign(v)*min(1,s/4)*(t.flat||0)*(.34+.06*Math.sin(t.spin*5))*d
+ }
  let drag=v*(.025+.0028*s+.29*sand)+abs(F*Math.sin(angle))*sign(v)
+ if(mask)drag+=sign(v)*(front+rear)*(.24+.071*s)
  let ax=long-drag-clip(grade,.35)*9.81-w*u
  v=slow(max(-7,v+d*ax),d*((brake?5.3*contact:0)+(!gas?.53:.11)))
  lateral=F+R;u+=(lateral+w*v)*d;w+=((R*1.67-F*1.39)/2.37-w*(.37+2.6/(1+s)))*d

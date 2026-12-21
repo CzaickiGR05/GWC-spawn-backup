@@ -19,8 +19,10 @@ function blast(t,boat){
  const distance=Math.hypot(mainCamera.at.x-b.x,mainCamera.at.y-b.y,mainCamera.at.z-b.z)
  let level=Math.min(1,16/Math.max(1,distance))
  if(distance<120){
- sound('cdn/sfx-massive-explosion-boom.mp3',null,{gain:level*.95,group:'sfx'})
- sound('cdn/sfx-massive-explosion-boom.mp3',null,{gain:level*.65,rate:.58,group:'sfx'})
+ t.kick.vol=level
+ sound('cdn/sfx-cinematic-vehicle-detonation-sharp-crack-sub-bass-fireball-roar-metal-debris-raining-down-long-tail.mp3',null,{gain:level*.84})
+ sound('cdn/sfx-massive-explosion-boom.mp3',null,{gain:level*.74,rate:1.24,group:'sfx'})
+ sound('cdn/sfx-massive-explosion-boom.mp3',null,{gain:level*.77,rate:.48,group:'sfx'})
  sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',[1,b.x,b.y+2,b.z],{gain:1.9,rate:1.25})}
  for(let p of having('voyage'))if(p.player===me&&distance<23)p.impactTime=time.now
  for(let i=0;i<96;i++){
@@ -31,8 +33,11 @@ function blast(t,boat){
  spawn({damage:{},passable:true,at,color:[.89,.16,60],'light/lamp':{range:12,intensity:48},'fx/emit':{fire:6,smoke:3,glow:.45,out:6,push:[0,6,0],lasts:1.6},ends:time.now+.42})
  for(let k=0;k<4;k++){let a=j*4+k,sz=boat?4.6:3.35;spawn({damage:{},billow:{seed:a},passable:true,at:[1,at[1]+Math.cos(a),at[2]+k*.32,at[3]+Math.sin(a)],size:[sz,sz,sz],ends:time.now+.93})}}
 }
-function recoil(t,dt,boat){let k=t.kick;k.age+=dt;let b=t.at,r=t.rotation;k.vy-=dt*9.81;b.y+=k.vy*dt
- if(b.y<=k.y){b.y=k.y;if(k.vy< -1){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',null,{gain:.45/(1+k.bounces),rate:.85+k.bounces*.13});k.bounces++}k.vy=-k.vy*.32}
+function recoil(t,dt,boat){let k=t.kick;k.age+=dt;
+ if(k.vol&&k.age>.18&&!k.shatter){k.shatter=true;sound('cdn/sfx-small-glass-crack-tinkling-shards.mp3',null,{gain:k.vol*.46,rate:.68})}
+ if(k.vol&&k.age>.42&&!k.tail){k.tail=true;sound('cdn/sfx-sharp-metallic-impact-ping-and-ring.mp3',null,{gain:k.vol*.33,rate:.51})}
+ let b=t.at,r=t.rotation;k.vy-=dt*9.81;b.y+=k.vy*dt
+ if(b.y<=k.y){b.y=k.y;if(k.vy< -1){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',null,{gain:.45*(k.vol||0)/(1+k.bounces),rate:.85+k.bounces*.13});k.bounces++}k.vy=-k.vy*.32}
  let q=k.age,scale=boat?.4:1,fall=Math.exp(-Math.max(0,q-(boat?.6:1.23))*4)
  r.x=k.x-(t.originZ||1)*scale*.42*Math.sin(q*3.6)*fall
  r.z=k.z+(t.originX||1)*scale*.68*Math.sin(q*3.15)*fall

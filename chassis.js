@@ -10,7 +10,9 @@ const tuning=spawn({chassis:{value:1,min:.3,max:2}})
 export const schema='range'
 export function settle(t,dt,speed,old,yaw){let h=sample(t),y=h.reduce((s,v)=>s+v,0)/4-.012;contacts(t)
 if(t.depth>.5){let lift=Math.min(1,(t.depth-.5)*2.6)*(1-(t.flood||0));y+=Math.max(0,t.depth-.56+.065*Math.sin(time.now*3))*lift}
+if(t.flats){y-=.15*t.flatCount/4;y+=.009*Math.sin(t.spin*5)}
 let accel=clamp((speed-old)/Math.max(dt,.001),-12,9),pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/6.12)+accel*.011*tuning.chassis.value,roll=Math.atan((h[1]+h[3]-h[0]-h[2])/3.56)+clamp((t.corner??-speed*yaw)*.018*tuning.chassis.value,-.18,.18)
+if(t.flats){let f=t.flats;pitch+=.024*(((f>>2)&1)+((f>>3)&1)-(f&1)-((f>>1)&1));roll-=.036*t.flat}
 let r=t.rotation,b=t.at
 for(let left=dt;left>0;left-=.008){let d=Math.min(left,.008);t.sink+=d*(Math.max(0,15+(y-b.y)*165-t.sink*13)-15);b.y+=t.sink*d;if(b.y<y-.1){b.y=y-.1;t.sink=Math.max(0,-.14*t.sink)}t.nod=(t.nod||0)+((pitch-r.x)*76-(t.nod||0)*9.4)*d;t.lean=(t.lean||0)+((roll-r.z)*80-(t.lean||0)*9.2)*d;r.x+=t.nod*d;r.z+=t.lean*d}
 t.spin-=speed*dt/.416;t.contacts=h;t.recent=time.now}
@@ -19,5 +21,5 @@ for(let t of having('motorArt','at')){if(byId.get(t.motorArt)?.sea)continue;let 
 if(t.wreck){t.flood=Math.min(1,t.flood+dt*.36);settle(t,dt,0,0,0);h=t.contacts;if(t.flood>=1&&Math.abs(t.sink)<.04)t.wreck=false}
 if(!h||time.now-(t.recent||0)>.1){if(!t.parked){h=sample(t);t.contacts=h;t.parked=true;if(Math.abs(t.at.y-h[0])<.65)t.at.y=h.reduce((a,b)=>a+b)/4-.012}}else t.parked=false
 let input=t.turnInput||0
-for(let i=0;i<4;i++){let [x,z]=wheels[i],r=rims[i],offset=clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),-.115,.165);let down=!!(t.flats&(1<<i));if(down)r.rolling=i%2?7:6;r.at=[t,x,(down?.286:.405)+offset,z];r.rotation=[t.spin,i<2?-input*.47:0,0]}
+for(let i=0;i<4;i++){let [x,z]=wheels[i],r=rims[i],offset=clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),-.16,.17);let down=!!(t.flats&(1<<i));if(down)r.rolling=i%2?7:6;r.at=[t,x,(down?.268:.405)+offset,z];r.rotation=[down?t.spin*1.52:t.spin,i<2?-input*.47:0,0]}
 rims[4].at=[t,-.45,1.39,-.37];rims[4].rotation=[0,0,-input*.56]}}
