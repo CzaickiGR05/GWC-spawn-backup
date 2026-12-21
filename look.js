@@ -56,6 +56,31 @@ fn clouds(at:vec3f)->vec4f{
 }
 fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return mix(light,clouded(light,direction),.46);}
 struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f }
+// Offshore: wind combs the shorter waves across the longer Atlantic swell.
+fn water(w:Water)->vec4f{
+ let base=waterPlain(w);
+ let ray=w.at-mainCamera.at; let range=length(ray);
+ if(range<13. || w.thick<.35 || u32(camera.space)!=1u){return base;}
+ let view=ray/range; let t=mainCamera.time;
+ let axis=vec2f(.866,.5); let p=vec2f(dot(w.at.xz,axis),dot(w.at.xz,vec2f(-.5,.866)));
+ let drift=grained((p*vec2f(.022,.049)-vec2f(.0,.038)*t)/128.);
+ let swell=grained((p*vec2f(.143,.44)+drift*1.7-vec2f(.12,.97)*t)/128.);
+ let chop=grained((p*vec2f(.56,2.45)+swell*1.23-vec2f(.42,2.16)*t)/128.);
+ let capillary=grained((w.at.xz*vec2f(3.45,9.8)+chop*2.-vec2f(.67,3.3)*t)/128.);
+ let fine=1.-smoothstep(.18,1.8,w.foot); let medium=1.-smoothstep(.66,6.,w.foot);
+ let ridge=swell.x*.66+chop.x*medium*.95+capillary.y*fine*.67+drift.x*.28;
+ let gloss=clamp(.39+ridge+w.normal.z*.72,.0,1.);
+ let deepBlue=mix(vec3f(.009,.048,.091),vec3f(.023,.124,.156),.5+drift.y);
+ let reflection=mix(vec3f(.072,.184,.321),vec3f(.255,.423,.588),gloss*gloss);
+ let sea=mix(deepBlue,reflection,(.22+.69*gloss)*exp(-2.3*abs(view.y)));
+ let caps=smoothstep(.46,.8,ridge)*smoothstep(-.09,.41,swell.y+drift.y*.48)*medium;
+ let sunward=pow(max(.0,dot(normalize(view.xz+vec2f(.00001)),normalize(sunDirection().xz))),14.);
+ let scatter=vec3f(.98,.89,.73)*sunward*(.057+2.4*smoothstep(.39,.83,ridge)*fine);
+ let mixSea=mix(base.rgb,sea*base.a,.87)+vec3f(.49,.6,.66)*caps+scatter;
+ let mist=1.-exp(-.00185*max(range-110.,0.));
+ let ocean=mix(mixSea,mix(vec3f(.48,.61,.72),skyFoot,smoothstep(420.,960.,range)),mist);
+ return vec4f(mix(base.rgb,ocean,smoothstep(13.,52.,range)*smoothstep(.35,2.6,w.thick)*(1.-smoothstep(.02,.48,w.foam))),base.a);
+}
 fn shoreWear(p:vec3f)->f32{
  let v=p.xz+vec2f(.74,-.51)*p.y;
  let a=sin(dot(v,vec2f(.83,.69))+1.62*sin(v.y*.33));
