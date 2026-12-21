@@ -1,4 +1,4 @@
-import {finalTake,cut} from './lastShot'
+import {finalTake,cut,duration} from './lastShot'
 import {tumble,reset} from './trauma'
 import {garage} from "./garage"
 import {holster} from './combat'
@@ -74,7 +74,7 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
  if(m===3&&v.hp<=0){
   if(!p.deathClock){p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
   p.deathClock+=dt;tumble(p,dt)
-  if(p.deathClock>.99&&(!p.fallState?.flying||p.deathClock>2.65))respawn(p)
+  if(p.deathClock>=(p.finalShot?.seconds??duration())&&(!p.fallState?.flying||p.deathClock>2.65))respawn(p)
   return
  }
  if(m===3&&p.fallState&&!v.seat&&tumble(p,dt)){holster(p);draw(p,null);p.shoulder=false;return}
