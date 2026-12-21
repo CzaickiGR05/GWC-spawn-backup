@@ -47,7 +47,7 @@ cap(gun,roof(0));facade(black,roof(0),roof(.34));facade(black,roof(.34),roof(1))
 // full width, flush approach from the helipad
 let slope=(x,y,w)=>[[x,y,-w],[x,y,w],[x,166.22,w],[x,166.22,-w]]
 join(pewter,slope(34.8,167.16,6.72),slope(40.4,166.29,6.72));
-for(let s of [-1,1]){beam(edge,[35,167,s*6.6],[36.34,172.36,s*6.6],.21);beam(light,[35,167.21,s*6.28],[40.34,166.36,s*6.28],.04);beam(gun,[36.34,172.36,s*6.6],[36.34,172.36,0],.21);for(let i=0;i<8;i++){let x=35+i*.67;let y=167.16-(x-34.8)*.155;beam(iron,[x,y,s*6.4],[x,y,0],.012)}}
+for(let s of [-1,1]){beam(edge,[35,167,s*6.6],[36.34,172.36,s*6.6],.21);beam(light,[35,167.21,s*6.28],[40.34,166.36,s*6.28],.04);beam(gun,[36.34,172.36,s*6.6],[36.34,172.36,0],.21);for(let i=0;i<8;i++){let x=35+i*.67;let y=167.16-(x-34.8)*.155;beam(gun,[x,y,s*6.4],[x,y,0],.012)}}
 cap(steel,roof(1));for(let j=0;j<=10;j++){let a=j/10;facade(j===0||j===10?steel:j===3?light:glass,roof(a),roof(a+(j===10?.045:.016)))}
 for(let s of [-1,1])for(let j=0;j<13;j++)beam(steel,[11+j*1.84,167,s*15.5],[12+j*1.91,187-j*.39,s*15.5],.075)
 for(let s of [-1,1]){g.save();g.rotate(0,s===1?0:Math.PI,0);g.translate(s*9,177,17.2);for(let j=0;j<72;j++){let a=j*pi/36,b=a+pi/36;for(let [z,c,r] of [[0,black,1.22],[.85,edge,.72],[1.46,light,.35]])beam(c,[7.75*Math.cos(a),7.75*Math.sin(a),z],[7.75*Math.cos(b),7.75*Math.sin(b),z],r)}
