@@ -2,7 +2,7 @@ import {raycast} from 'lib/ray'
 import {column} from './land/ground'
 import {unlocked} from './catalog'
 import {sound} from 'lib/sound'
-import {settle} from './chassis'
+import {settle,pavement} from './chassis'
 const sin=Math.sin,cos=Math.cos,abs=Math.abs,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 let ghost,kind=0,owned=[],engine,speed=0,slide=0,steer=0,vy=0,reason='',bump=0
 const menu=spawn({style:'display:none',press:{}}),swap=spawn({style:'display:none',press:{}}),accept=spawn({style:'display:none',press:{}}),cancel=spawn({style:'display:none',press:{}}),line=spawn({style:'display:none',press:{}})
@@ -10,7 +10,7 @@ function chip(b,text,x,y,col='#122736ed'){b.style=`position:absolute;left:${x};t
 function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:none'}
 function clear(){if(ghost)destroy(ghost);ghost=null}
 function check(x,z,a,k,car,placing){let w=k?1.91:1.06,l=k?5.6:2.47,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';let skip=t=>t===car||t===ghost||t.at?.parent===car&&car!=null
-for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=column(X,Z,1);if(k){if(y> -2.16)reason='Find deeper water'}else{if(y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
+for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=k?column(X,Z,1):pavement(X,Z);if(k){if(y> -2.16)reason='Find deeper water'}else{if(y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
 if(!k&&hi-lo>1.65)reason='Too steep';if(k)h=-1.35
 let pitch=k?0:Math.atan2(front-back,l*2),roll=k?0:Math.atan2(right-left,w*2)
 for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([1,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit){reason='Not enough clearance';break}}}

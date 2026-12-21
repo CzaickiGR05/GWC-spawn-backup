@@ -60,3 +60,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 
 2026-12-21 • Full Amity expansion per creator’s maps. Existing pier/bell remains at origin as Menemsha. New eastern Police mission steps; southeast bathing beach, Chappy footbridge, Pond road, west light and inland paths. My pick: ten M/PadBack stops with arrows and Enter/Cross. Fin warning 48 m offshore all around, return current at 54. No progression/vehicle changes. Profile OWL stills from actual world cameras only.
 2026-12-21 • Creator superseded parked-only VUs. Spawn by associated cast unlock from any hero, preview hull on appropriate surface, blocked positions red. Original momentum model: my picks 26 m/s truck, 14 boat; coast, brake, slip and body roll, not a GTA simulation.
+
+2026-12-21 • Blazer: use four tire contacts, rolling front steering, damped ride height and a seated driving pose rather than floating on average terrain. Both bridge decks count as road above water for placement and driving, rails stay solid.
