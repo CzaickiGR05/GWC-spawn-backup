@@ -45,3 +45,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Creator wants voices echo-free except in highly resonant spaces. Dry spatial stereo outdoors, room sound only under a high ceiling with surrounding distant walls. Gunfire mix unchanged.
 
 2026-12-21 — Brody’s ten lines directed with a natural NJ/NY metro accent per creator, retaining his existing voice and remeasuring lip motion.
+
+2026-12-21 — Local steps and landings play centered in the effects mix instead of panning with the shoulder camera, per creator feedback.

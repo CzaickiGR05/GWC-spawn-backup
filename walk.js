@@ -55,7 +55,7 @@ export function step(own, dt) {
       if(changedFloor)lastStep?.stop(.018)
       materialUnderfoot=kind;own.stepSurface=kind;foot=1.72
       const clip=kind==='water'?'cdn/sfx-short-footstep-splash-in-surf.mp3':kind==='wood'?'cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3':kind==='road'?'cdn/sfx-one-shoe-step-on-gritty-asphalt-immediate-short-dry-tap.mp3':kind==='grass'?'cdn/sfx-single-boot-step-crunch-of-dry-grass-immediate.mp3':'cdn/sfx-one-boot-step-on-beach-sand.mp3'
-      lastStep=sound(clip,own,{gain:fell>SOFT?.64:.34,rate:1+Math.sin(time.now*12)*.09})
+      lastStep=sound(clip,null,{group:'sfx',gain:fell>SOFT?.64:.34,rate:1+Math.sin(time.now*12)*.09})
     }
   }
   if (fell > SOFT && !go.airborne) haptic(fell > HARD ? "heavy" : "soft");
