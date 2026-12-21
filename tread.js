@@ -17,6 +17,6 @@ export function skid(t,v,u,w,hand,stop,water){let a=t.rotation.y,c=cos(a),s=sin(
  if(strength<.06||water>.03||t.flats&(1<<i)||b.y+X*sin(t.rotation.z)-Z*sin(t.rotation.x)-y>.22||roadsD(x,z)>3.69||abs(x-380)<5&&z>41&&z<81||abs(z-156)<3&&x>443&&x<475){t.paths[i]=null;continue}
  peak=max(peak,strength)
  if(prev){let dx=x-prev.x,dz=z-prev.z,dy=y-prev.y,d=hypot(dx,dz);if(d<.215)continue
- if(d<1.35&&abs(dy)<.28){let m=spawn({tread:.21+.64*strength,at:[1,x-dx*.5,y-dy*.5+.017,z-dz*.5],rotation:[-Math.atan2(dy,d),Math.atan2(dx,dz),0],size:[.217,.04,hypot(d,dy)+.013],passable:true,ends:time.now+65});marks.push(m);if(marks.length>950){let old=marks.shift();if(old.at)destroy(old)}}}
+ if(d<1.35&&abs(dy)<.28){let m=spawn({tread:.21+.64*strength,at:[x >950?4:1,x-dx*.5,y-dy*.5+.017,z-dz*.5],rotation:[-Math.atan2(dy,d),Math.atan2(dx,dz),0],size:[.217,.04,hypot(d,dy)+.013],passable:true,ends:time.now+65});marks.push(m);if(marks.length>950){let old=marks.shift();if(old.at)destroy(old)}}}
  t.paths[i]={x,y,z}
  }t.skidding=peak;return peak}

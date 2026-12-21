@@ -9,7 +9,7 @@ export function drop(at,amount,from=null){
 
  let n=amount===500?10:Math.min(6,amount),phase=time.now*7
  for(let i=0;i<n;i++){
- let a=phase+6.283*i/n,r=(.78+.44*Math.sin(3.7*i+phase))*(amount===12?2.5:1),x=at[1]+r*Math.cos(a),z=at[3]+r*Math.sin(a),y=Math.max(.04,column(x,z,1))+.42
+ let a=phase+6.283*i/n,r=(.78+.44*Math.sin(3.7*i+phase))*(amount===12?2.5:1),x=at[1]+r*Math.cos(a),z=at[3]+r*Math.sin(a),y=Math.max(.04,column(x,z,x>950?4:1))+.42
  let t=spawn({at:from||at,gannoid:Math.floor(amount/n)+(i<amount%n?1:0),passable:true,size:[.41,.41,.41],rotation:[0,a,0],ends:time.now+45})
  t.flight={a,x,y,z,start:from||at,age:0,duration:(from?1.12:.55)+.045*i,height:(from?4:1)+.32*Math.sin(i*5),pull:false}
  }}
@@ -46,6 +46,6 @@ export function mesh(m){build(m,g=>{
 export const shader=`fn fragment(c:VertexOutput)->vec4f{let n=c.normal;let v=normalize(camera.at-c.at);let r=reflect(-v,n);let a=.5+.5*sin(6.*r.y+3.*r.x+camera.time*3.);let hot=pow(a,16.);let col=mix(vec3f(.65,.18,.008),vec3f(2.45,1.44,.075),.24+.46*a+.30*n.y)+hot*vec3f(2.,2.,.82);return vec4f(fogged(col,c.at),1.);}`
 
 let region=0
-export function trails(p){let id=p.voyage.inGame?p.voyage.destination:0;if(region===id)return;region=id;if(!id)return
-function gold(x,z,y){y=(y??Math.max(.04,column(x,z,1)))+.69;let a=[1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
+export function trails(p){let id=p.voyage.inGame?(p.at.space===4?2:1):0;if(region===id)return;region=id;if(!id)return
+function gold(x,z,y){y=(y??Math.max(.04,column(x,z,x>950?4:1)))+.69;let a=[id===2?4:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
 if(id===2){for(let i=0;i<7;i++){if(i<4)gold(1200,-3-i*3.3,2.12);gold(1216+i*2.9,2+i*.5);gold(1184-i*3,-2-i*.6);gold(1200,-36-i*3)}for(let i=-3;i<=3;i++){gold(1200,-24+3*i,3.3-.18*i*i);gold(1142+i*3,-12);gold(1250+i*2,28);gold(1268+i*1.5,60,24.7);gold(1148+i*3,54)}for(let s of [-1,1])for(let i=0;i<5;i++)gold(1200+s*10,-42-i*2,5.4+i*1.27)}else if(id===1){for(let i=0;i<9;i++)gold(.45,-3-i*3.4,.04);for(let i=-8;i<9;i++)gold(i*5,36);for(let i=0;i<8;i++)gold(49,5+i*3)}else{for(let i=1;i<=6;i++)gold(p.at.x,p.at.z-i*3)}}
