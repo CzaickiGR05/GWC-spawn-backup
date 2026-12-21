@@ -99,7 +99,11 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
 
 const extras=["cdn/value.2c4530c93610b88802073367d0cb854be2b81c196ddd5baf02affad00150c2e1.mp3", "cdn/value.19e2879ae17586235638f399a488254169c2b1bc91e0039a76782c7ee49ee114.mp3", "cdn/value.a90612bbf895f7047a2e0a788f739f7c2877335e6e94e4083aa229a7a3c0d15d.mp3", "cdn/value.a57066be3fc19da1f036bd14f74144f0abdaccc3d5a40c432e3460a297fd4150.mp3", "cdn/value.bc565d09e006521d94392dd8bb55bf2cb6e36e347f77d2d35e030f557f3e79c2.mp3", "cdn/value.38cfcbdde8adcf84393b068f4bab6b1cbc1ea63ff36291a2cd2500d5a679ed07.mp3", "cdn/value.224b6a338235ce183cfd6cef8927674492b1b54289f30d7c474655ca6590e92e.mp3", "cdn/value.77d20c5bfe87a4cb47a376ca1a55ac001442306e5eeedc1efc66391eec1cc724.mp3", "cdn/value.a33e682623e52af0b40f575b143ec493cfc572c68b622855c26d8d251dc3d42b.mp3", "cdn/value.c2ec58192730590ef52337f2562eafe99271f80f07f0e42940f1216bf20e16ba.mp3", "cdn/value.0f6ba20f4398aac677d0fe7109f54bd16bb99ea66a5c8651896c910aded78e33.mp3", "cdn/value.1df90b8fa8782d4b6db946bb51b4c803628013640bbb391a5a9cba5b407d5e18.mp3"]
 const heardExtra=[]
+const aboard=['cdn/value.d32239fa4283a54b7293db17dd134c72f40b17a22016f967eb85130e32357746.mp3', 'cdn/value.da1b995ea9d5fd5bc1e0826c2e04f50b9f2c10408f0e335e87be87e31507bebe.mp3', 'cdn/value.7bff8382174a6088a758dbc4f21a28a43523a3f4c348f088fd2552550ba72d5b.mp3', 'cdn/value.06efd14672332836474d89bc14167503218a4dfa0db5cd5fc6a71fbbecd2969d.mp3']
 function remarks(p){
+ let ride=p.voyage.seat||p.deck?.boat,previous=p.lastBoard;p.lastBoard=ride
+ if(ride&&ride!==previous&&ride.motorArt!==undefined){p.nextCue=time.now+6;speak(p,aboard[p.voyage.hero*2+ride.motorArt]);return}
+
  let v=p.voyage,now=time.now,old=p.cueState,wet=p.motion.move.swims||p.at.y< -1.06
  let state=p.cueState={hero:v.hero,hp:v.hp,boss:v.boss,wet,fin:!!dorsal,load:p.loadingGun,fire:p.shotAt,money:v.gannoidsBalance,deep:wet?(old?.deep||now):0,aim:p.shoulder}
  if(!old||old.hero!==v.hero||who||v.hp<=0||p.deck||v.seat||p.fallState||p.nextCue>now)return

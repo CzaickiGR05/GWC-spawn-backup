@@ -41,6 +41,7 @@ export function dialogue(line,w,mouth,rough=false){
  return voice
 }
 export function aimVoice(v,w){
+ if(w?.at?.space===2||w?.riding){if(v.pan){v.pan.pan.value=0;v.vol.gain.value=.76}return}
  if(!v.pan||!w?.at||!mainCamera?.at)return
  const cam=mainCamera,c=cam.rotation.y,r=w.rotation.y,x=w.at.x-.105*Math.sin(r)-cam.at.x,z=w.at.z-.105*Math.cos(r)-cam.at.z,y=w.at.y+w.size.y*.399-cam.at.y,d=Math.max(.2,Math.hypot(x,y,z)),now=v.vol.context.currentTime
  v.pan.pan.setTargetAtTime((x*Math.cos(c)-z*Math.sin(c))/d,now,.025)
