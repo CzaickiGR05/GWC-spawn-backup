@@ -51,6 +51,7 @@ else p.weaponQuiet+=dt
 const duration=q?1.04:.79,progress=(p.weaponQuiet-5)/duration
 const folding=progress>=0&&progress<1
 let stow=swimming||progress>=.71
+if(shooter.restingArm&&(!stow||swimming))releaseRest(shooter)
 if(stow){
  if(gun){
   if(!swimming&&folding)sound('cdn/sfx-soft-leather-holster-rustle-small-metal-clasp-click.mp3',p,{gain:.26,rate:q?.86:1})
@@ -78,6 +79,16 @@ if(folding){
  pose(shooter,'rightLowerArm',.35+.58*lift+.51*ease,.16+.27*ease,-.16,mix)
  pose(shooter,'rightHand',-.39*ease,.18*ease,0,mix)
  if(gun)gun.worn.rotation=[(q?-.86:-1.32)*ease,.1*lift,-.14*ease]
+}
+if(stow&&!swimming){
+ if(!shooter.restingArm){grasp(shooter,'right','relaxed',{fade:.13});shooter.restingArm=true}
+ const stepSpeed=Math.min(1,Math.hypot(p.motion.move.x,p.motion.move.z)/3.4),swing=Math.sin(clock*9)*stepSpeed
+ const w=Math.min(1,(progress-.71)/.29)
+ if(w>0){
+ pose(shooter,'rightUpperArm',-.065+.32*swing+.026*Math.sin(clock*2),0,-.14,w)
+ pose(shooter,'rightLowerArm',.14+.18*stepSpeed,0,0,w)
+ pose(shooter,'rightHand',.03,0,0,w)
+ }
 }
 if(gun&&!folding&&!busy&&q&&!shooter.raised)gun.worn.rotation=[0,0,0]
 if(raise||shooter.raised){
@@ -163,4 +174,9 @@ if(!target)return
 const impact=[1,dest.x,dest.y,dest.z];if(!box||q||strike||power)audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));if(!box&&!power&&!strike&&!q)strikeAt('water',{x:dest.x,y:dest.y,z:dest.z,nx:0,ny:1,nz:0,quiet:true},false);else if(!box||q||strike||power)spray(dest,box?11:10,9);if(!power)v.charge=Math.min(100,v.charge+12)
 if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{if(fish?.white)fish.white.pain=1;v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');remove(fish);fish=null}}
 }
-export function holster(p){p.weaponQuiet=6.2;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null);remove(gun);gun=null;gripping=false}}
+function releaseRest(b){
+ if(!b?.restingArm)return
+ b.restingArm=false;grasp(b,'right',null)
+ for(const bone of ['rightUpperArm','rightLowerArm','rightHand'])pose(b,bone,0,0,0,0)
+}
+export function holster(p){releaseRest(actor(p));p.weaponQuiet=6.2;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null);remove(gun);gun=null;gripping=false}}
