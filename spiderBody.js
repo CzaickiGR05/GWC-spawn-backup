@@ -112,7 +112,7 @@ export function step(){
  for(let p of having('voyage','player','at')){
   let v=p.voyage,b=p.spSkin
   if(v.hero!==3||!v.inGame||!p.at.space||p.deck){if(b){destroy(b);p.spSkin=null}continue}
-  let skin=equipped(p,spider);if(b?.spiderBody)b.spiderBody.cut=skin.visualOverride?.cut||0
+  let skin=equipped(p,spider);if(b?.spiderBody&&b.spiderBody.cut!==(skin.visualOverride?.cut||0))b.spiderBody.cut=skin.visualOverride?.cut||0
   if(!b?.spiderBody){b=p.spSkin=spawnSpider([p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z],p.rotation.y,skin);b.driver=p}
  }
  for(let b of having('spiderBody'))if(b.driver&&!b.driver.voyage)destroy(b)
