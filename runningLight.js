@@ -1,0 +1,26 @@
+import {sound} from 'lib/sound'
+export const schema={power:'f32'},local=true,pointerEvents='none'
+export function mesh(m){function v(i,j){let a=i*Math.PI/12,b=j*Math.PI/10;m.vertex(.5*Math.cos(a)*Math.sin(b),.5*Math.cos(b),.5*Math.sin(a)*Math.sin(b))}for(let i=0;i<24;i++)for(let j=0;j<10;j++){v(i,j);v(i+1,j);v(i,j+1);v(i,j+1);v(i+1,j);v(i+1,j+1)}}
+export const shader=`fn fragment(c:VertexOutput)->vec4f{let k=c.thing;return vec4f(tint(k)*runningLight_power(k),1.);}`
+let active,kit=[],wail,lamps=true,flash=false,siren=false,started=0
+const white=[1,.06,83],red=[.65,.257,26],green=[.84,.22,149]
+const switches=['LIGHTS','BEACON','SIREN'].map(text=>spawn({text,style:'display:none',press:{}}))
+function mount(t,x,y,z,size,color,range,angle=0,pitch=0,yaw=0){let b=spawn({runningLight:{power:1},passable:true,at:[t,x,y,z],rotation:[pitch,yaw,0],size,color,'light/lamp':{intensity:0,range,angle,castShadow:false}});kit.push(b);return b}
+function install(t){if(t.motorArt){for(let s of [-1,1])mount(t,1.2*s,5.24,-1.4,[.18,.14,.18],s<0?red:green,3);for(let [y,z] of [[9.37,2.6],[1.78,5.47]])mount(t,0,y,z,[.18,.14,.18],white,3);mount(t,0,5.29,-1.598,[.265,.265,.04],white,49,.5,-.16);mount(t,-.9,.35,5.62,[.01,.01,.01],white,1)}else{for(let s of [-1,1]){mount(t,s*.81,1,-2.46,[.253,.253,.047],white,32,.61,-.095,-s*.055);mount(t,s*.91,.96,2.396,[.116,.2,.032],red,3);mount(t,s*.91,.802,2.407,[.101,.046,.019],white,5,1.5,-.28,Math.PI);mount(t,s*.68,2.2,.7,[.25,.191,.25],red,11,1.15,-.24)}mount(t,.61,.39,2.64,[.01,.01,.01],white,1)}let tail=kit.at(-1);tail.size=[.115,.115,.17];tail.runningLight.power=0;tail['fx/emit']={smoke:.15,push:[0,.36,2.1],out:.24}}
+function set(b,p,i){b.runningLight.power=p;b.light.lamp.intensity=i}
+export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.seat?.at&&!v.seat.ruined?v.seat:null
+ if(active!==t){for(let b of kit)destroy(b);kit=[];active=t;flash=siren=false;lamps=true;started=time.now;if(t)install(t)}
+ let car=t&&!t.motorArt
+ for(let i=0;i<3;i++)switches[i].style=pointer.touch&&t&&(car||!i)?`position:absolute;right:calc(env(safe-area-inset-right) + ${14+i*70}px);top:20%;width:66px;text-align:center;padding:12px 0;background:${[lamps,flash,siren][i]?'#ac391d':'#0e2736dd'};color:#ffebbf;border:1px solid #e8be7a;font:bold 11px Arial`:'display:none'
+ let l=v.lamps.pressed||switches[0].press.pressed,j=v.siren.pressed||switches[2].press.pressed,k=v.beacons.pressed||switches[1].press.pressed
+ if(t&&l)lamps=!lamps
+ if(car&&j){siren=!siren;flash=siren}
+ if(car&&k){flash=!flash;if(!flash)siren=false}
+ if(t&&(l||car&&(j||k)))sound('cdn/sfx-vintage-dashboard-toggle-switch-click.mp3',t,{gain:.45})
+ if(siren&&!wail)wail=sound('cdn/sfx-1970s-american-police-car-siren-slow-rising-falling-wail-loop.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
+ if(!t)return
+ let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
+ if(car)for(let i of [0,4]){set(kit[i],lamps?7:.5,lamps?125:0);set(kit[i+1],brake?12:lamps?1.65:.45,brake?3:lamps?.2:0);set(kit[i+2],reverse?6:.5,reverse?12:0);let dome=kit[i+3],angle=time.now*9+i*.39;dome.rotation.y=angle;let d=mainCamera.at,a=t.at,view=Math.atan2(a.x-d.x,a.z-d.z)-t.rotation.y;let beam=Math.max(0,Math.cos(angle-view))**8;set(dome,flash?2+beam*32:.42,flash?62:0)}
+ else {for(let i=0;i<4;i++)set(kit[i],5,1.25);set(kit[4],lamps?9:.6,lamps?430:0)}
+ let exhaust=kit.at(-1),f=exhaust.fx.emit,hot=Math.exp(-4*(time.now-started)),load=brake?0:Math.abs(gas);f.smoke=(car?.19:.43)*(1+.24*Math.sin(time.now*27)+load*1.9+hot*6);f.mist=car?.08:.55+load*.5;f.push.z=1.6+load*2+hot;f.out=.3+load*.37
+}
