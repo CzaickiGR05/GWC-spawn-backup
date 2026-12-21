@@ -12,6 +12,13 @@ const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b460
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
 // Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
 const proofs={
+ "spiderman_comics_spiderverse_aracnido":"cdn/value.f52328bb2d647cf8718966a6c0abe31daa67f71099c8e0bcfad85d187f542381.webp",
+ "spiderman_comics_spiderverse_ghost_spider":"cdn/value.e5a695dc8c00aeff2afa5e34f8cbd3c30cd19e6f7e9b38e3ce3935f7c15280eb.webp",
+ "spiderman_comics_spiderverse_spider_mite":"cdn/value.eaa1101279653faa124fab2a8e86b4f848a3927b32e82e2dd139f824bd2b10d4.webp",
+ "spiderman_comics_spiderverse_star_spider":"cdn/value.1911c88da24b231cb5c0fafd1d6d488ef0fa558c778a654efbc94642e7a2aaad.webp",
+ "spiderman_fanfilms_goblins_last_stand":"cdn/value.691585d88ae7355cd7f071839fa11f3d6ba725b13bc044f8e4ec22ad864612a1.webp",
+ "spiderman_fanfilms_lotus":"cdn/value.d195f2095b5d60b685e1041ec5eb9a8c9f542b15b4030a89b4dc3de7f3b605c3.webp",
+ "spiderman_fanfilms_1969":"cdn/value.9f16ed17093b07188216b6492a2bcf534c26db898d8c409f2dcc1286604a5840.webp",
  "spiderman_1602":"cdn/value.c34777e84845a20adee9be2ebfdacd17db632a03b40d47a245ff02bfb56a4c42.webp",
  "spiderman_poison":"cdn/value.42ea31bf81b48ceb85bbfa64a8268c707aabc551bb2ec23a1621876e1505d57a.webp",
  "spiderman_super_stories":"cdn/value.e6ba65260ad02ccb9cf6868390665eb5bf453a111db0df8a6799b0dad9579a7b.webp",
