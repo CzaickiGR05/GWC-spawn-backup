@@ -62,3 +62,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 • Creator superseded parked-only VUs. Spawn by associated cast unlock from any hero, preview hull on appropriate surface, blocked positions red. Original momentum model: my picks 26 m/s truck, 14 boat; coast, brake, slip and body roll, not a GTA simulation.
 
 2026-12-21 • Blazer: use four tire contacts, rolling front steering, damped ride height and a seated driving pose rather than floating on average terrain. Both bridge decks count as road above water for placement and driving, rails stay solid.
+
+2026-12-21 • Keep the coastal loop above the pond banks across the full width of the asphalt. Water still blocks cars off-road.
