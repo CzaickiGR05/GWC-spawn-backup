@@ -67,7 +67,7 @@ function talking(){
  const j=Math.floor(t),a=Number(curve[j]||0),b=Number(curve[j+1]||0),open=(a+(b-a)*(t-j))/9
  f.on=3;f.n[0]=open*.84;f.n[2]=.19*open;f.more[0]=open*.45
 }
-function reaction(p,k){act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?'cdn/value.c982224ced7ca59a6502f44ed057f9142d320538f21e997a4175d3d7987393b6.mp3':take(k))}
+function reaction(p,k){act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?'cdn/value.e4b5c52d5be6db3df6908bc829e03c482539de061e45f0f7cfe3550c7c651eda.mp3':take(k))}
 export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(m===3&&v.hp<=0){
   if(!p.deathClock){p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
@@ -97,7 +97,7 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
  if(full&&v.charge===0)page.moment(v.hero?'USS Indianapolis':'Smile, you son of a…',3,5);if(v.hp<=0){fightStep(p,dt,{});page.moment('Too close to the edge',4,2)}
 }
 
-const extras=["cdn/value.2c4530c93610b88802073367d0cb854be2b81c196ddd5baf02affad00150c2e1.mp3", "cdn/value.19e2879ae17586235638f399a488254169c2b1bc91e0039a76782c7ee49ee114.mp3", "cdn/value.a90612bbf895f7047a2e0a788f739f7c2877335e6e94e4083aa229a7a3c0d15d.mp3", "cdn/value.a57066be3fc19da1f036bd14f74144f0abdaccc3d5a40c432e3460a297fd4150.mp3", "cdn/value.bc565d09e006521d94392dd8bb55bf2cb6e36e347f77d2d35e030f557f3e79c2.mp3", "cdn/value.38cfcbdde8adcf84393b068f4bab6b1cbc1ea63ff36291a2cd2500d5a679ed07.mp3", "cdn/value.820ee060acfd303d36cd396f2497188373988e5f6b3ad5743923e6c7f9c93f44.mp3", "cdn/value.9b7b92564c0d97707c3a59b64f66fe0d34ec42cfa56d7b836e61f92089110a00.mp3", "cdn/value.f2df280b02dcd2dd4bdbd9d15080481ea8612f600539d3f5ccaf7fb3bf728a7c.mp3", "cdn/value.5db460f47d85e0404024492052b3513f31c3fa7c241ef94d221d04110d2bb4ec.mp3", "cdn/value.be410ad6fce400f6e956bfb24d1b0932425baeaba33ccbbb66e17646df10b605.mp3", "cdn/value.44b6d210eb45e52d6575ce72333fa5d27bf8ad64148da55ce7c4919139a31ec3.mp3"]
+const extras=["cdn/value.2c4530c93610b88802073367d0cb854be2b81c196ddd5baf02affad00150c2e1.mp3", "cdn/value.19e2879ae17586235638f399a488254169c2b1bc91e0039a76782c7ee49ee114.mp3", "cdn/value.a90612bbf895f7047a2e0a788f739f7c2877335e6e94e4083aa229a7a3c0d15d.mp3", "cdn/value.a57066be3fc19da1f036bd14f74144f0abdaccc3d5a40c432e3460a297fd4150.mp3", "cdn/value.bc565d09e006521d94392dd8bb55bf2cb6e36e347f77d2d35e030f557f3e79c2.mp3", "cdn/value.38cfcbdde8adcf84393b068f4bab6b1cbc1ea63ff36291a2cd2500d5a679ed07.mp3", "cdn/value.47dccd3a6e64a00e58df069194773e84e81a4c8c4bb695b47d8022034fa29a4f.mp3", "cdn/value.9a1c424b89cc24af22c2c4e517acc5b3f1dec4f92bdae85afae207b4d17cb94b.mp3", "cdn/value.04d440076f6f37d4a72b66492611d6a845616ccf5ebacc5b7b66cd8076a3483f.mp3", "cdn/value.85ea1b04173a75d6dcdc1abff984ebdc01165b3fc96b2e7ffc4a96749f51084d.mp3", "cdn/value.23a307586ed4db92f33aa99e001dc2419c59f7d9b9c4ef9d88108fb723834c67.mp3", "cdn/value.dd9fdaba56fe8746634d6b7e2b658db783d1910414aac05c4fe8b206099b8333.mp3"]
 const heardExtra=[]
 function remarks(p){
  let v=p.voyage,now=time.now,old=p.cueState,wet=p.motion.move.swims||p.at.y< -1.06
