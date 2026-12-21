@@ -9,6 +9,7 @@ import {lies} from './land/ground'
 const palette={wood:[.74,.1,72],grass:[.5,.1,115],sand:[.84,.074,81],road:[.39,.01,260],stone:[.65,.013,250],metal:[.91,.15,73],glass:[.88,.06,204],water:[.94,.036,215]}
 const clips={wood:'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3',grass:'cdn/sfx-sharp-thwip-into-dirt-clumps-falling.mp3',sand:'cdn/sfx-sudden-soft-sand-puff-hit.mp3',road:'cdn/sfx-sharp-asphalt-impact-gravel-skitters.mp3',stone:'cdn/sfx-hard-crack-of-chipped-rock.mp3',metal:'cdn/sfx-sharp-metallic-impact-ping-and-ring.mp3',glass:'cdn/sfx-small-glass-crack-tinkling-shards.mp3',water:'cdn/sfx-sharp-single-small-plunk-splash.mp3'}
 function surface(t,x,y,z){
+ if(t?.strand!==undefined&&t.strand>=3)return t.strand<6?'stone':'wood'
  if(t?.cape!==undefined)return t.cape===0||t.cape===9?'stone':t.cape===14?'metal':'wood';if(t?.waterfront===undefined){let [s,g,r]=lies(x,y,z);return r>.48?'road':g>s?'grass':'sand'}
  const k=t.waterfront,a=t.rotation.y,c=Math.cos(a),s=Math.sin(a),X=Math.abs((x-t.at.x)*c-(z-t.at.z)*s),Z=(x-t.at.x)*s+(z-t.at.z)*c
  if(k===6&&X<.41&&y>1.77&&y<2.57||k===0&&y>3)return 'metal'
@@ -30,10 +31,10 @@ export function strikeAt(m,h,mark=true){
  if(!h.quiet)sound(clips[m],at,{gain:1.15,rate:.92+r()*.16})
  function chip(shape,life,color,size,rotation,speed){spawn({strikeFX:{shape,life,speed},passable:true,ends:time.now+life,at,color,size,rotation})}
  if(wet){wake(x,y,z,.46,3.6)}
- else if(mark){let width=soft?.137:glass?.105:wood?.071:.056;chip(3,22,[col[0]*(soft?.64:.88),col[1]*.65,col[2]], [width,wood?width*1.6:width,.005],facing(nx,ny,nz),[0,0,0])}
- if(!spark&&!glass)spawn({portraitVoice:true,passable:true,at,ends:time.now+.16,size:[.24,.19,.24],color:col,'fx/emit':{lasts:.09,mist:wet?2:0,dust:wet?0:soft?3.2:.94,push:[nx*1.4,ny*1.8+.45,nz*1.4],out:1.6}})
+ else if(mark){let width=m==='stone'?.119:soft?.137:glass?.105:wood?.071:.056;chip(3,22,[m==='stone'?.87:col[0]*(soft?.64:.88),col[1]*.65,col[2]], [width,wood?width*1.6:width,.005],facing(nx,ny,nz),[0,0,0])}
+ if(!spark&&!glass)spawn({portraitVoice:true,passable:true,at,ends:time.now+.16,size:[.24,.19,.24],color:col,'fx/emit':{lasts:.09,mist:wet?2:0,dust:wet?0:soft?3.2:m==='stone'?5.5:.94,push:[nx*1.4,ny*1.8+.45,nz*1.4],out:1.6}})
  for(let i=0;i<(wet?98:spark?17:32);i++){
- const a=i*2.4+r()*.2,f=r(),l=.007+r()*.017
+ const a=i*2.4+r()*.2,f=r(),l=m==='stone'?.013+r()*.033:.007+r()*.017
  if(wet){
    // Narrow jet, then a low skirt and fine spray. The heaviest drops disturb the surface again.
    let core=i<23,skirt=i>=23&&i<49,out=core?.18+r()*.63:1+r()*1.8,u=out*Math.cos(a),b=out*Math.sin(a),v=core?2.1+f*2.5:skirt?1.35+f*1.8:1+f*4.4,d=core?.009+f*.017:skirt?.009+r()*.013:l*.46
@@ -55,9 +56,9 @@ export function trace(p,cam,dir,target,box){
  }
  if(water>0&&water<l&&(!target||box)){l=water;h={x:o.x+l*dir[0],y:o.y+l*dir[1],z:o.z+l*dir[2],nx:0,ny:1,nz:0,wet:true}}
  if(h?.thing?.pedestrian){let npc=h.thing.pedestrian;let struck=bystander(p,o,dir,l+.49);if(struck)return struck;return {x:h.x,y:h.y,z:h.z}}
- // Shore rocks and trees are passable dressing. Test their volumes separately.
+ // Only passable tree trunks need a fallback. Solid granite uses the mesh hit.
  for(const t of having('strand')){
-   if(t.strand<3)continue
+   if(t.strand<6)continue
    const rock=t.strand<6,r=t.size.x,rx=(rock?.9:.19)*r,ry=(rock?.61:3)*r,rz=rock?.68*r:rx
    let c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y),dx=o.x-t.at.x,dz=o.z-t.at.z
    let X=(dx*c-dz*s-(rock?0:.22*r))/rx,Y=(o.y-t.at.y-(rock?0:2.7*r))/ry,Z=(dx*s+dz*c)/rz
