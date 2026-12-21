@@ -15,7 +15,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let dir=normalize(mix(toWorld(tip-vec3f(0.,0.,.1),k),toWorld(grip,k)+frame*(tip-grip)+axis*.1,blend)-center);
  var c:VertexOutput;
  c.uv=quad(v.vertexIndex)*2.-1.;
- c.at=center+(camera.right*c.uv.x+camera.up*c.uv.y)*.122*muzzle_strength(k)+dir*.025;
+ c.at=center+(camera.right*c.uv.x+camera.up*c.uv.y)*.155*muzzle_strength(k)+dir*.025;
  return c;
 }
 fn fragment(c:VertexOutput)->vec4f{

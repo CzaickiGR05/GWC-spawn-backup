@@ -39,9 +39,9 @@ if(n===5){
  else gun.muzzle.strength=Math.max(0,1-(time.now-(p.shotAt??-5))/.046)
 }
 if(input.fire||input.fight)p.faceAimUntil=time.now+.42
-const shooter=actor(p),raise=p.shoulder&&!melee&&!load&&!input.fight
+const shooter=actor(p),raise=(p.shoulder||input.fire||time.now-(p.shotAt??-5)<.34)&&!melee&&!load&&!input.fight
 if(raise||shooter.raised){
- const weight=Math.max(0,Math.min(1,(shooter.aimBlend||0)+(raise?1:-1)*dt*8))
+ const weight=raise&&input.fire?1:Math.max(0,Math.min(1,(shooter.aimBlend||0)+(raise?1:-1)*dt*8))
  shooter.aimBlend=weight;shooter.raised=weight>0
  for(const bone of ['hips','spine','chest'])pose(shooter,bone,0,0,0,weight)
  const lift=Math.min(.88,Math.max(-1,k))
@@ -54,7 +54,7 @@ if(n===5||n===6){
  if(!gun.sightLock)gun.sightLock={grip:rigOf(p).grip}
  else {gun.sightLock.blend=shooter.aimBlend||0;gun.sightLock.kick=q?0:.15*Math.max(0,1-(time.now-(p.shotAt??-1))/.17)**2}
 }
-const hold=p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
+const hold=raise||p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
 if(hold!==gripping){grasp(actor(p),'right',hold?gun:null,{fade:.12});gripping=hold}
 // Release the loop on devices that were playing it before the change.
 let best=100,target=null,box=null
