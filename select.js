@@ -20,7 +20,7 @@ export function select(p,nav,photos=[]){
    swept=true
  }
  const v=p.voyage
- if(v.mode!==1&&v.mode!==2){mode=0;hide();return null}
+ if(v.mode!==1&&v.mode!==2){p.showOwl=false;mode=0;hide();return null}
  if(mode!==v.mode){mode=v.mode;idx=mode===1?v.hero:Math.max(0,v.destination-1);buttons=[];search=details=false;message='';input.text=''}
  let key=buttons.find(pair=>pair[1].press.pressed)?.[0]
  if(key===undefined)for(const n of (search?['pause','ok']:['pause','back','search','info','ok','world','left','right','up','down']))if(nav[n]){key=n;break}

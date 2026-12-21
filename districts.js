@@ -6,7 +6,7 @@ function put(k,x,z,a=0,y=h(x,z),s=1,type='cape',free=false){return spawn({harbor
 function house(k,x,z,a=0,y=h(x,z)){return put(k,x,z,a,y,1,'waterfront')}
 put(0,-201,224);for(let j=0;j<12;j++)put(26,-177-1.62*j,224,0,h(-177-1.62*j,224)+.13+.57*Math.sin(j*.62)**2);for(let j=0;j<9;j++)put(16,-179-3*j,222);put(1,-65,274,P);for(let i=0;i<14;i++)put(16,-188+i*3,236)
 for(let i=0;i<10;i++)put(7,380,43+i*4,0,0);for(let i=0;i<8;i++)put(8,445+i*4,156,P/2,0)
-house(13,487,148);put(13,487,148);for(let j=0;j<5;j++)put(8,450,171+j*4,0,0);house(7,496,169,P);house(4,463,145,.26,-1.35)
+house(13,487,148);put(27,490,151);put(13,487,148);for(let j=0;j<5;j++)put(8,450,171+j*4,0,0);house(7,496,169,P);house(4,463,145,.26,-1.35)
 for(let x=340;x<=440;x+=10){for(let s of [-1,1]){if(x===390||x===410)continue;let z=156+s*10,a=s>0?P:0;if(x!==370||s>0)house((x===400&&s>0)?12:8+Math.floor(r()*4),x,z,a);if(x===400&&s>0)put(12,x,z,a);put(9,x,156+s*5,s<0?0:P).rotation.z=s*.026;if(s<0)put(10,x+4.8,151.6)} }
 for(let x of [385,395,405,415])put(11,x,156)
 for(let i=0;i<8;i++){let x=299+22*(i%2),z=-99+15*Math.floor(i/2);house(13,x,z,i%2?-1.57:1.57);put(16,x,z+5)}
@@ -16,5 +16,6 @@ for(let i=0;i<50;i++)if(i%8)put(16,191+i*4,244+.04*i);for(let i=0;i<9;i++)put(25
 put(14,330,291,0,-1.35);let wreck=house(4,374,306,.67,-3.4);wreck.rotation.z=.91
 for(let i=0;i<4;i++)spawn({harbor:true,passable:true,at:[1,-12+i*8,-.7,-28],color:[.86,.023,220],'fx/emit':{mist:.08,out:1.7,push:[1,.06,0],lasts:5}});for(let i=0;i<12;i++)put(17,0,0,0,12,1,'cape',true)
 for(let i=1;i<loop.length;i++){let [x,z]=loop[i-1],[a,b]=loop[i],d=Math.hypot(x-a,z-b),yaw=Math.atan2(a-x,b-z);for(let j=3;j<d;j+=6){let X=x+(a-x)*j/d,Z=z+(b-z)*j/d;if(bank(X,Z)<10)continue;let t=put(24,X,Z,yaw,h(X,Z)+.066,1,'cape',true);t.rotation.x=(h(X-Math.sin(yaw),Z-Math.cos(yaw))-h(X+Math.sin(yaw),Z+Math.cos(yaw)))/2}}
+for(let i=0;i<135;i++){let x=20+r()*270,z=226+r()*58,d=bank(x,z);if(d>0&&d<2.6&&z<264)put(i%3,x,z,r()*6,h(x,z),2.5,"strand",true)}
 for(let i=0;i<4800;i++){let x=r()*680-211,z=r()*410-130,d=bank(x,z);if(d<0||roadsD(x,z)<6||pathsD(x,z)<2.9||Math.abs(x)<70&&z<45||x>330&&z>110||x>285&&z< -38||z>244&&x>140)continue;if(d<8||x< -150){put(3+i%3,x,z,r()*6,h(x,z),.31+r()*1.9,'strand',true)}else if(d>19&&z<237)put(21+i%3,x,z,r()*6,h(x,z),.7+r()*1.14,'cape',true);else put(i%3,x,z,r()*6,h(x,z),1.47,'strand',true)}
 }
