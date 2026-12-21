@@ -124,3 +124,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Independent debris arcs, wall deflection, deck bounces, buoyant wood and staggered decay replace suspended rigid fragments.
 
 2026-12-21 — Quint’s Shack exterior follows both uploaded photos: piling base, screened side porch, timber tower and offset flue in place of shop signage.
+
+2026-12-21 — Restore clear sunny Amity; higher sun, light offshore clouds and much thinner coastal mist.

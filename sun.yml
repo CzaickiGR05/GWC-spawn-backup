@@ -1,5 +1,5 @@
 # The sun of lib/light, going down behind the far range. Turn it and the hour turns (look.js: the sky follows it). `angle`: how wide it looks, and so how soft a shadow's edge is.
 sun:
-  light/sun: { intensity: 1.5, angle: 0.011 }
-  rotation: [-0.02, -2.87, 0]
-  color: [0.94, 0.078, 72]
+  light/sun: { intensity: 3.69, angle: 0.011 }
+  rotation: [-.88, 1.04, 0]
+  color: [0.94, 0.035, 85]
