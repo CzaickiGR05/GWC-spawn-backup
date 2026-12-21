@@ -112,3 +112,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Pedestrians start along their routes, pass on separate sides and maintain body clearance around stationary and fallen people.
 
 2026-12-21 — All islanders have a solid capsule following their stance, turned horizontal while down, and yield space to on-foot players.
+
+2026-12-21 — Gannoids now collectible, replacing economy off. My picks: small/large scenery 2/5, crate 3, vehicle 12; keep 500 for shark, arcing to the pier. No civilian bounty. Personal local drops, persistent voyage wallet, pause to check; both starter heroes remain free.

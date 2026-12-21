@@ -1,3 +1,4 @@
+import {drop} from './gannoid'
 import {shockWind} from './breeze'
 import {alarm} from './reactions'
 import {sound} from 'lib/sound'
@@ -9,7 +10,7 @@ export function mesh(m){build(m,g=>{let a=[[-.5,-.48,-.46],[.49,-.43,-.46],[.4,-
 const strength={1:120,2:37,3:15,4:15,5:15,6:145,10:96,13:28,14:75,15:33,16:25,18:10,19:10,20:10,21:116,22:116,23:116,27:24,28:105,29:21,30:32,31:32,32:32,33:36}
 export function breakable(t){return t?.fallen?0:strength[t?.cape]|| (t?.strand>=6?92:t?.strand>=3?148:0)}
 export function smash(t,n,x,z){let hp=breakable(t);if(!hp||t.broken)return false;t.stress=(t.stress||0)+n;if(t.stress<hp)return false
- let b=t.at,k=t.cape,metal=k===14||k>=29&&k<=32,tree=k>=21&&k<=23||t.strand>=6||k===28||k===10,rock=t.strand>=3&&!tree,cloth=k>=2&&k<=5,wood=[.53,.078,61],h=tree?6:cloth?2.1:k===6?3.6:1.1,d=Math.hypot(x,z)||1;t.broken=true
+ let b=t.at,k=t.cape,metal=k===14||k>=29&&k<=32,tree=k>=21&&k<=23||t.strand>=6||k===28||k===10,rock=t.strand>=3&&!tree,cloth=k>=2&&k<=5,wood=[.53,.078,61],h=tree?6:cloth?2.1:k===6?3.6:1.1,d=Math.hypot(x,z)||1;t.broken=true;drop([1,b.x,b.y+.65,b.z],hp>90?5:2)
  sound(metal?'cdn/sfx-heavy-dull-vehicle-body-collision.mp3':'cdn/sfx-dry-wood-cracking-splintering-break.mp3',[1,b.x,b.y+.6,b.z],{gain:.55})
  let energy=Math.min(13,Math.sqrt(n)*.85),u=x/d,v=z/d
  if(!rock&&k!==16&&k!==33){let pole=k===28||k===10,heavy=tree||k===6||k===1,mass=pole?165:heavy?94:cloth?9:metal?16:24,impulse=energy*Math.min(1.45,Math.sqrt(15/mass)),q=t.size.x

@@ -1,3 +1,4 @@
+import {drop} from './gannoid'
 import {stress} from './coach'
 import {shock} from './trauma'
 import {dent} from './puncture'
@@ -17,7 +18,7 @@ function zone(t,i,boat){
 }
 function blast(t,boat){
  burstNear(t.at.x,t.at.y+1,t.at.z,5.5);t.ruined=true;t.damage.burn=1;t.blazing=time.now+11
- let b=t.at,r=t.rotation
+ let b=t.at,r=t.rotation;drop([1,b.x,b.y+1,b.z],12)
  shock(b.x,b.y+1,b.z,11);t.kick={y:b.y,x:r.x,z:r.z,turn:r.y,vy:boat?3.25:6.45,age:0,bounces:0}
  const distance=Math.hypot(mainCamera.at.x-b.x,mainCamera.at.y-b.y,mainCamera.at.z-b.z)
  let level=Math.min(1,16/Math.max(1,distance))
