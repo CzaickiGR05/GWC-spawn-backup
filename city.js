@@ -60,9 +60,17 @@ if([29,30,32,33,36].includes(i))for(let s of [-1,1]){f(s*23,12,15,4,24,4,steel,3
 if(i===27||i===12)for(let j=-1;j<=1;j++){f(j*24,5,30,1,10,1,steel);f(j*24,10,30,24,1,4,dark,3,0,0,true)}
 }
 for(let z of [-120,40,200])for(let s of [-1,1]){let Z=z+s*10;for(let j=0;j<=20;j++){let x=-2870+j*7,h=10+30*Math.sin(j*Math.PI/10)**2;box(x,h/2,Z,.31,h,.31,steel,3,0,0,true);if(j<20){let d=10+30*Math.sin((j+1)*Math.PI/10)**2-h;box(x+3.5,h+d/2,Z,Math.hypot(d,7),.62,.65,cream,3,0,Math.atan2(d,7),true)}if(j===5||j===15){box(x,21,Z,4,45,4,steel,3,0,0,true);box(x,41,z,4,4,21,steel,3,0,0,true)}}}
+for(let z of [-120,40,200])for(let side of [-1,1]){
+let Z=z+side*9.72
+for(let h of [.46,.92,1.38])box(-2800,h,Z,144,.105,.14,dark)
+box(-2800,.34,Z,144,.36,.54,steel)
+for(let n=0;n<=72;n++)box(-2872+n*2,.88,Z,.115,1.25,.14,steel)
+for(let n=0;n<2;n++){let X=-2835+n*70;box(X,-1.11,Z,7.6,3.2,6.5,dark);box(X,.5,Z,6,.52,5.4,steel);for(let j=0;j<7;j++)box(X,2+j*6,Z,4.42,.56,4.4,dark);for(let a of [-1,1]){box(X+a*1.3,22,Z-side*2, .33,43,.46,dark);box(X,34,z+a*4,2.1,.52,12,steel,3,0,a*.76)}box(X,43.7,Z,.55,.55,.55,red)}
+for(let j=0;j<6;j++){let x=-2860+24*j;box(x,3.3,Z,.16,6,.16,dark);box(x,6.3,Z-side*1.4,.17,.18,3,dark);box(x,6.21,Z-side*2.4,.58,.2,1.07,cream)}
+}
 for(let axis=0;axis<2;axis++)for(let x of axis?[-280,-200,-120,-40,40,120,200,280]:[-3120,-3040,-2960,-2640,-2560,-2480,-2400])for(let s of [-1,1]){
 let start=axis?-3195:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310):x< -2800?760:590
-function run(j,walk){let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?13.6+j%3*.35:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
+function run(j,walk){let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?10.65+j%3*.29:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
 let d=((j*59.57+x*5.283+s*13+900000-s*time.now*speed)%len)+start
 let t=spawn({ny:true,...(walk?{avatar:{person:folk[i],grounded:true},size:[.53,H,.53]}:{taxi:(j+Math.abs(x)+s+6)%6}),at:[1,axis?d:side,walk?.31+H/2:.18,axis?side:d],rotation:[0,a,0],passable:true});t.lane=[x,s,j,axis,start,len,speed]}
 for(let j=0;j<len/79;j++)run(j,false)
