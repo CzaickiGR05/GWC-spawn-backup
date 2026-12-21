@@ -1,89 +1,90 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 343,
-  "updatedAt": "2026-12-21T09:35:45.623Z",
-  "summary": "Gannon's World Collider is an Amity free-roam game with Brody, Quint, vehicles and a Jaws shark encounter, plus Spyro's Artisans Valley. world.yml orders shared tools; voyage.js routes screens and enables either world, while harbor.js and realm.js create their regions dynamically.",
+  "basedOnSpecVersion": 369,
+  "updatedAt": "2026-12-21T10:01:19.534Z",
+  "summary": "Gannon's World Collider pairs Amity Island and Spyro's Artisans Valley with a shared free-roam cast, vehicles, collectibles and combat. voyage.js routes the title and lazily transfers between separately built spaces; First Light is a Brody-only, per-player story case on South Beach.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity Island at the island coordinates and Spyro's Artisans Valley around x=1200; harbor.js creates Amity, realm.js creates the valley, its terrain and props.",
-    "space 2 - title/player staging; you.yml starts the player at [2,0,900,0] before world deployment.",
-    "space 3 - cast-card previews; select.js draws local selection/profile UI and temporary live performer previews."
+    "space 1 - Amity Island and First Light's South Beach; islandBuild.js creates harbor/coast and locals, firstLight.js places case props around x=211–256, z=266.",
+    "space 2 - title/player staging; you.yml starts each player at [2,0,900,0] before deployment.",
+    "space 3 - cast-card previews; select.js draws selection/profile UI and temporary live performer previews.",
+    "space 4 - Artisans Valley; valleyBuild.js creates the valley at x≈1200, realm props, gates, balloon and enemies, separate from Amity's space 1."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass and coral. pad.js draws HUD/touch; titles.js owns title/settings boxes.",
-    "Screens - titles.js title/settings; select.js franchise/world, cast directory and profiles; pad.js HUD/pause; chart.js Amity/Artisans map; showroom.js vehicle catalog; garage.js vehicle controls; lastShot.js ending.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass and coral. pad.js draws HUD, pause and case overlays; titles.js owns title/settings boxes.",
+    "Screens - titles.js title/settings; select.js franchise/world, cast directory and profiles; pad.js HUD/pause/story; chart.js waterfront map; showroom.js vehicles; garage.js controls; firstLight.js case; lastShot.js ending.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js cast: Brody, Quint, Spyro (3); actors.js rigs humans, wings.js rigs Spyro, drake.js draws dragon. jewel.js procedurally builds Artisans props by jewel IDs 0–24; fleet.js lists Blazer/Orca.",
-    "Pictures - catalog.js worlds has Jaws/Spyro logos and Amity image; select.js uses portrait cards/live cast rigs; stills.js exposes world photos. Logo example: cdn/image-u5056tn1j.webp.",
-    "Sounds - titles.js music; coastline.js Amity ambience; realm.js loops Artisans music, forest/waterfall ambience and chimes. Example: cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3.",
-    "Effects/materials - land/ground.js adds Artisans lawn/court surfaces; jewel.js uses ivory/leaf PBR; vortex.js draws gates/waterfall effects; flame.js and realm.js handle fire, hit dust and glow. Example: cdn/texture-warm-ivory-hand-chiseled-castle-masonry.png.pbr.json.",
-    "Repeated play parts - walk.js movement/swimming; combat.js and flame.js attacks; fracture.js breakables; gannoid.js/realm.js pickups; garage.js vehicles; realm.js Artisans enemies, challenge arena and rewards."
+    "Characters/models - catalog.js casts Brody, Quint and Spyro; actors.js human rigs, wings.js Spyro rig, drake.js dragon, exhibit.js case evidence props; jewel.js Artisans models IDs 0–25; fleet.js lists Blazer/Orca.",
+    "Pictures - catalog.js world logos/image; pad.js uses Jaws portraits; select.js uses portrait cards/live rigs; stills.js exposes world photos. Logo example: cdn/img-1985-u6o7m0jgz.webp.",
+    "Sounds - titles.js switches score, Amity, Artisans and attack music; firstLight.js/dispatch.js provide detective score, radio/dialogue, latch and camera cues; coastline.js Amity ambience. Example: cdn/music-suspenseful-seventies-detective-noir-slow-strings-piano-loop.mp3.",
+    "Effects/materials - land/ground.js supplies regional terrain/surfaces; jewel.js PBR Artisans forms; vortex.js gates/waterfall; flame.js shots and gannoid.js collectibles/trails. Example: cdn/texture-warm-ivory-hand-chisele…",
+    "Repeated play parts - walk.js movement/swim; combat.js/flame.js attacks; fracture.js breakables; gannoid.js pickups; garage.js vehicles; realm.js Artisans enemies; firstLight.js patrol, radio-scan, shark-watch sweeps and photo evidence."
   ],
   "roots": [
     "world.yml - ordered tools: lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/light/indirect, lib/fog, lib/sound, arrival, garage, fracture, coach.",
-    "world.yml - continues damage, burning, chassis, portraitBody, groundedShade, breeze, span, neighbors, coastline, follow; no realm tool: voyage.js calls realmOn/site.",
-    "you.yml - per-player walk, voyage, motion/move, physics/body and motorList; player starts in space 2 at [2,0,900,0].",
-    "world.config.yaml - published title/description; catalog.js owns world/cast records, spawn coordinates, selection economy and LevelManager.",
-    "harbor.js - dynamically creates Amity in space 1; harbor.yml is comments only. realm.js dynamically creates Artisans on the same space's x>950 side.",
-    "geography.js and land/ground.js - Amity coast/roads and height; land/ground.js delegates space-1 x>950 terrain to vale.js.",
-    "profiles.js - Amity/Artisans light treatment selected by mainCamera.at.x; sun.yml supplies the shared light/sun thing.",
-    "eye.js and follow.js - local aim and camera placement; combat.js and impacts.js trace from mainCamera."
+    "world.yml - continues damage, burning, chassis, portraitBody, groundedShade, breeze, span, neighbors, coastline, follow; voyage.js is a you.yml per-player tool, and firstLight.js/realm.js are called lazily rather than listed as world tools.",
+    "you.yml - per-player walk, voyage, motion/move, physics/body and motorList; player begins in staging space 2 at [2,0,900,0].",
+    "world.config.yaml - published title/description; catalog.js owns world/cast records, spawn positions, mission roster and LevelManager.",
+    "voyage.js - routes title/world/cast/free roam and transfer; dynamically imports islandBuild.js for Amity or realm.js → valleyBuild.js for Artisans; unloads previous local scene before placement.",
+    "islandBuild.js - setHarbor creates/clears Amity waterfront, structures, beach vegetation and lights; harbor.yml is comments only.",
+    "land/ground.js and geography.js - Amity terrain/coast and roads; land/ground.js routes Artisans terrain to vale.js. profiles.js and sun.yml provide regional lighting.",
+    "eye.js/follow.js - local aim and camera placement; combat.js/impacts.js trace from mainCamera; firstLight.js can set a case camera."
   ],
   "shared": [
-    "catalog.js - cast/world records, ENABLE_GANNOIDS_ECONOMY, unlock/buy helpers and LevelManager; select.js, voyage.js, fleet.js use it.",
-    "realm.js - generates/removes Artisans props and music, handles site interactions, enemies, damage and target selection; voyage.js, roam.js, combat.js and flame.js call it.",
-    "vale.js - Artisans terrain height; imported by land/ground.js column and realm.js prop placement.",
-    "land/ground.js - Amity/Artisans surfaces, column/land/lies/dye and shader; walk.js, harbor.js, garage.js, impacts.js and districts.js use terrain queries.",
-    "geography.js - Amity coast, spit, roads, paths, ponds and bank; districts.js, chart.js, harbor.js, locals.js, roam.js and coastline.js share coordinates.",
-    "actors.js - Brody/Quint rigs, rigOf/dress/actor/syncActors; combat.js, roam.js, garage.js and portraitBody.js use human performers; wings.js handles Spyro.",
-    "fleet.js and motorArt.js - vehicle records/unlocks and shared sculpt, surfaces, textures; garage.js, showroom.js, actors.js, chassis.js and damage.js reuse them.",
-    "kindling.js - probes and spreads fire through eligible cape/strand materials; burning.js imports it and flame.js invokes it for shots."
+    "catalog.js - cast/world records, ENABLE_GANNOIDS_ECONOMY, unlock/buy and LevelManager mission eligibility/trigger/end; select.js, voyage.js, fleet.js, firstLight.js use it.",
+    "voyage.js - per-player navigation and lazy transfer; imports realm.js, gannoid trails, stills, roam and titles, then imports islandBuild.js on demand.",
+    "realm.js - façade dynamically imports valleyBuild.js; exposes realmOn/site/readSite/realmHit/targetRealm to voyage.js, roam.js, combat.js and flame.js.",
+    "valleyBuild.js - Artisans scene placement, music, sites, enemies, jewel HP/behavior and combat; uses vale.js, gannoid.js, trauma.js and dragonProfile.js.",
+    "islandBuild.js - Amity scene construction using locals.js, districts.js and land/ground.js; called by voyage.js after dynamic import.",
+    "land/ground.js - Amity/Artisans surfaces, column/land/lies/dye and shader; walk.js, harbor.js, garage.js, impacts.js, districts.js, firstLight.js use terrain queries.",
+    "geography.js - Amity coast, roads, paths, ponds and bank; districts.js, chart.js, harbor.js, locals.js, roam.js and coastline.js share coordinates.",
+    "actors.js and wings.js - Brody/Quint rigs and Spyro animation; combat.js, roam.js, garage.js, portraitBody.js use performers; firstLight.js uses locals.js people for witnesses."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination u16, hero u16, mode, combat, navigation, controls and extendedOwned u32[2047]; calls realmOn and harbor.setHarbor.",
-    "realm.js - creates local realm and jewel props; writes valeNest, valeHP, valeWind, valeNext, valeDead, valeLit on enemies, plus voyage.boss/hp/charge interactions; draws no UI.",
-    "walk.js on you.yml - movement/jump/swim and surface state; writes motion.move/footfalls; trauma.js handles injury and falls.",
-    "eye.js - local eye.look and eye.own aim/camera link; follow.js positions camera; combat.js/impacts.js trace mainCamera.",
-    "actors.js - human performer rigs, pose and transform; reactions.js expresses cast and combat.js/roam.js drive actions. wings.js owns Spyro rig, flight and emotes.",
-    "garage.js - vehicle transforms, boarding and voyage.seat; showroom.js writes motorList favorites/recent; handling.js/chassis.js simulate vehicles.",
-    "damage.js - vehicle wear/heat/harm/ruin; puncture.js dents, blowout.js tire damage and coach.js part stress; burning.js writes player fire state.",
-    "land/ground.js - terrain surfaces, dye, shader and column/lie queries; jewel.js owns procedural Artisans meshes, using thing.jewel as its model selector."
+    "voyage.js on you.yml - player voyage destination, hero, mode, story/singlePerspective, combat, navigation, controls and extendedOwned; coordinates in-game transfer and calls roam/title.",
+    "firstLight.js - player inquiry state (stage, timer, sweep progress, props, audio, case camera); writes voyage.story/cleared through LevelManager and draws the case overlay through pad.js.",
+    "catalog.js - world/cast/mission definitions and LevelManager; start coordinates, assigned hero, locked state and singlePerspective determine mission trigger eligibility.",
+    "realm.js/valleyBuild.js - realm props and enemy valeNest/valeHP/valeWind/valeNext/valeDead/valeLit; valleyBuild draws no UI and updates voyage boss/hp/charge on combat.",
+    "walk.js on you.yml - player movement/jump/swim and surface state; writes motion.move/footfalls; trauma.js handles injury and falls.",
+    "eye.js - local eye.look and eye.own aim/camera link; follow.js positions camera; combat.js and impacts.js trace mainCamera.",
+    "actors.js/wings.js - human/Spyro performer rigs, poses and transforms; reactions.js expresses cast and combat.js/roam.js drive actions.",
+    "garage.js - vehicle transforms, boarding and voyage.seat; handling.js/chassis.js simulate vehicles, damage.js wear/heat/harm, showroom.js favorites/recent."
   ],
   "flows": [
     "world.yml tool order → garage, fracture, coach, damage, burning, chassis, portraitBody, groundedShade, breeze, span, neighbors, coastline and follow run simulation/presentation.",
-    "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody.js synchronizes actors.js cast performers.",
-    "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; destination 1 enables harbor.setHarbor, destination 2 calls realmOn.",
-    "catalog.js worlds spawn → voyage.js respawn/deploy; Amity uses space-1 island coordinates, Artisans uses x≈1200 within space 1.",
-    "land/ground.js column calls vale.js for x>950 → realm.js uses vale() to place terrain props; land shader selects Artisans look in that region.",
-    "realm.js creates jewel/realm/vortex things → jewel.js draws by jewel ID, vortex.js draws portals/waterfall; profiles.js changes sun by mainCamera position.",
-    "roam.js reads player position → realm.site() finds nearby Artisans points and readSite() handles interactions; chart.js maps either region and fast-travels.",
-    "combat.js and flame.js attacks → realm.targetRealm()/realmHit() damage Artisans units; realmHit() drops gannoids/rewards and updates voyage boss/charge/HP.",
+    "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody.js synchronizes actors.js performers.",
+    "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager/catalog.js provides mission triggers and destination data.",
+    "voyage.js detects target world/vehicle space → unloads harbor/realm and local sounds, shows crossing card, dynamically loads islandBuild.js or valleyBuild.js, then builds the destination.",
+    "catalog.js LevelManager start/eligible/trigger → firstLight.js starts only Brody's First Light at South Beach; case completion sets cleared bit then end restores free roam.",
+    "firstLight.js uses locals.js people, land/ground.js height and dispatch.js dialogue → creates witnesses/evidence and patrol, VHF scan, shark-watch, photograph and case UI states.",
+    "pad.js reads voyage.inquiry/story → displays case HUD and pause; firstLight.js handles pause/resume/restart/quit, timer and camera framing.",
+    "land/ground.js column routes Artisans terrain to vale.js → valleyBuild.js places props at space 4 x≈1200; Amity remains space 1.",
+    "roam.js reads player/seat location → realm.site() for Artisans interaction or firstLight.js startCase for mission access; chart.js maps regions and fast-travels.",
+    "combat.js/flame.js attacks → realm.targetRealm()/realmHit() change enemy HP, drops and voyage boss/charge; gannoid.js adds collected Gannoids to voyage wallet across worlds.",
     "walk.js reads controls and land lies → writes motion.move/footfalls; sandbank.js receives prints and trauma.js injury; Spyro flight runs through wings.js.",
-    "eye.js binds local aim → follow.js positions camera; combat.js selects realm targets from mainCamera; pad.js reads voyage/ports and draws HUD/touch.",
-    "harbor.js uses geography.js, land/ground.js, districts.js and locals.js → creates Amity structures, vehicles and islanders; coastline.js ambience is suppressed beyond x=950.",
-    "flame.js emits fire shots → kindling.js probes eligible surfaces; realmHit() applies compatible hits in Artisans, while burning.js handles player fire state."
+    "harbor.js/islandBuild.js use geography.js, land/ground.js, districts.js and locals.js → create Amity structures/vehicles/islanders; coastline.js ambience follows region."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary by player.",
-    "voyage.js and roam.js - title, world, cast, free roam, combat, map, respawn and seat state vary by destination, hero, health and targets.",
-    "combat.js, actors.js, flame.js, wings.js and realm.js - Brody/Quint human combat, Spyro flight/fire, Artisans enemy and boss combat vary by hero/region.",
-    "realm.js/jewel.js - Artisans castle, gates, hedge maze, balloon, forest, pickups, enemies and Bully Captain are jewel-ID models with distinct placement/HP/behavior.",
+    "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn and seat state vary by destination, hero, health and targets.",
+    "firstLight.js - Brody-only South Beach investigation varies through intro, three 10-contact patrol/VHF/shark-watch sweeps, witness interruptions, photos and filing; retry/pause use per-player inquiry state.",
+    "combat.js, actors.js, flame.js, wings.js and valleyBuild.js - Brody/Quint combat, Spyro flight/fire and Artisans enemies/boss vary by hero and region.",
+    "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
     "garage.js, fleet.js, motorArt.js, handling.js and chassis.js - Blazer/Orca vary by handling, dimensions, interior, grip, speed, load and damage; coach.js parts hinge/detach.",
     "locals.js, daily.js, reactions.js and neighbors.js - islanders vary by path/schedule and react to danger, injury, vehicles, recognition and harpoon pulls.",
-    "fracture.js, sandbank.js, spatter.js, scars.js and gannoid.js - breakables, terrain craters/prints, wounds, impact marks and pickups vary by material/force/amount.",
-    "coastline.js, breeze.js, strand.js, profiles.js and realm.js - Amity ambience versus Artisans music/lighting; terrain and effect response varies by region."
+    "fracture.js, sandbank.js, spatter.js, scars.js and gannoid.js - breakables, terrain marks, wounds, impact marks and collectible drops vary by material/force/amount."
   ],
   "probableOrphans": [
     "look.js",
     "geometry/scatter.js"
   ],
   "migrationNotes": [
-    "Artisans shares space 1 with Amity, offset around x=1200; x>950 selects realm behavior. Keep chart, camera/profile, combat and terrain region checks aligned with that threshold.",
-    "world.yml tool order runs garage, fracture, coach, damage, burning and chassis before portraitBody, groundedShade, breeze, span, neighbors, coastline and follow; realm.js is called from voyage/roam, not listed as a tool.",
-    "catalog.js world records use destination indexes and spawn positions; Artisans is destination 2. voyage.destination/hero are u16 and extendedOwned is u32[2047] for cast unlocks beyond the first 32 bits.",
-    "land/ground.js's column routes x>950 to vale.js; jewel.js placement and terrain shader use local x=x−1200. Keep the offset consistent across terrain, realm content and maps.",
-    "profiles.js selects Artisans gore:false/sun settings by camera x; Amity has gore:true and coastal grade. spatter.js should respect the world treatment.",
-    "jewel.js schema is local u8 with IDs 0–24; realm.js owns dynamically created local props and per-enemy vale* fields, and cleans them/music up on region changes."
+    "Amity is space 1; Artisans is space 4 at x≈1200. voyage.js transfers a player/vehicle into the destination space and builds only one local scene at a time; keep camera, seat, profile and terrain space aligned.",
+    "Amity's South Beach mission begins at [space 1, x=211, z=266]; LevelManager.trigger requires the assigned Brody hero within 4 m. First Light story state and inquiry are per player.",
+    "world.yml tool order runs garage, fracture, coach, damage, burning, chassis before portraitBody, groundedShade, breeze, span, neighbors, coastline and follow; realm and scene builders are dynamically called, not tools.",
+    "catalog.js worlds use space 1/4 and spawn positions; mission 1 is the sole unlocked Jaws mission and requires Brody. voyage.hero/story/singlePerspective and cleared bit must stay compatible with selection and pause routing.",
+    "land/ground.js delegates Artisans heights to vale.js using local x=x−1200; valleyBuild.js places at space 4 x=1200+x. Keep terrain, realm props, maps and camera routing consistent.",
+    "realm.js is a façade over dynamically imported valleyBuild.js; voyage.js dynamically imports islandBuild.js too. Preserve async scene readiness and cleanup before placing the other world's local things."
   ],
-  "basedOnManifest": "0bdcd1e16c8d01b4a7ca6c5bd3bed86b41d124a7a06e58fe62d5b01296ad7b5f"
+  "basedOnManifest": "5060e8b6629a0d26aa2e9958563cbc973d187eeef434d3277c20e3dd931dd848"
 }
