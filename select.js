@@ -24,10 +24,10 @@ export function clearSelection(){
  // Old live edits could leave the individual screen layers detached from the menu.
  for(const b of having('style','children')){
  const s=b.style
- if((s.startsWith('position:absolute;left:')&&s.endsWith('background:#102634;'))||s.startsWith('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;')||(s.startsWith('position:absolute;left:')&&s.includes(';top:')&&b.children.length===5&&b.children[0]?.style?.includes('height:11%;justify-content:space-between;')))destroy(b)
+ if((s==='position:absolute;inset:0;pointer-events:none;'&&b.children.length===2&&b.children[0]?.style?.includes('height:1.15vmin;'))||(s.startsWith('position:absolute;left:')&&s.endsWith('background:#102634;'))||s.startsWith('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;')||(s.startsWith('position:absolute;left:')&&s.includes(';top:')&&b.children.length===5&&b.children[0]?.style?.includes('height:11%;justify-content:space-between;')))destroy(b)
  }
 }
-let reclaimed=0
+let reclaimed=null
 on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;if(m===1||m===2){reclaimed=false;return}if(!reclaimed||root){clearSelection();reclaimed=true}}})
 export function select(p,nav,photos=[]){
  if(!swept){
