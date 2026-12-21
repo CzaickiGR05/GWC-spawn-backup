@@ -17,7 +17,7 @@ function collect(t,p){if(!add(p,t.gannoid))return
  let gap=time.now-last
  if(gap>1.4){total=0;note=0}
  total+=t.gannoid
- if(gap>.05||!note){sound('cdn/sfx-short-bright-gold-coin-pickup-crystal-ping.mp3',null,{gain:.36,rate:1+Math.min(.76,note++*.092)})}
+ if(gap>.05||!note){sound('cdn/value.4aeef92871057e8c1410d5b4744a054029bbe3ba1561fbb82e74d4c19714d294.mp3',null,{gain:.23,rate:1+Math.min(.76,note++*.092)})}
  last=time.now
  if(toast)destroy(toast)
  toast=spawn({text:`+${total}   GANNOIDS     /     ${p.voyage.gannoidsBalance}`,style:`position:absolute;top:18%;left:50%;transform:translateX(-50%);background:#0a192cd9;border-bottom:2px solid #ffca52;padding:8px 17px;font:bold 14px Arial;letter-spacing:1px;color:#ffe18b;white-space:nowrap;pointer-events:none;`,ends:time.now+1.6})
