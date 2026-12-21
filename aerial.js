@@ -21,7 +21,7 @@ export function threads(p){let s=p.weaving;if(!s)return
  s.r=line(p,s.r,s.right,p.spRight,1);s.l=line(p,s.l,s.left,p.spLeft,-1)
 }
 export function unthread(p){let s=p.weaving;if(!s)return
- cords(s);threads(p);if(s.mark)destroy(s.mark);p.weaving=null;p.spTouchPerch=p.spTouchHold=p.spTouchDive=false;p.spZips=2
+ cords(s);threads(p);if(s.mark)destroy(s.mark);p.weaving=null;p.spHasPerch=false;p.spTouchPerch=p.spTouchHold=p.spTouchDive=false;p.spZips=2
 }
 // Cast through a fan and then down onto the near lip, not through its back wall.
 function ledge(p,s,x,z,tilt){let a=p.at,best=null,score=2
@@ -97,7 +97,8 @@ export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at
  let run=v.spHold.held||p.spTouchHold,dive=v.spDive.held||p.spTouchDive,perch=v.spPerch.pressed||p.spTouchPerch;p.spTouchPerch=false
  if(p.spActionUntil>t){unthread(p);if(air)m.vy-=11*dt;return}
  if(!s.zip&&t>=s.scan)ledge(p,s,x,z,v.spPitch)
- if(perch&&s.target&&!s.zip){s.zip={...s.target,start:t};s.pivot=s.wall=s.rest=null;s.id=0;cue(twang,1.24)}
+ p.spHasPerch=!!s.target&&!s.zip
+ if(perch&&s.target&&!s.zip){p.spPerchUsed=t;s.zip={...s.target,start:t};s.pivot=s.wall=s.rest=null;s.id=0;cue(twang,1.24)}
  if(s.zip){let b=s.zip,dx=b.x-a.x,dy=b.y+.925-a.y,dz=b.z-a.z,d=hypot(dx,dy,dz),age=t-b.start
  if(jump&&d<6)b.jump=true
  if(d<.64){s.zip=null;s.rest=t+.27;p.spZips=2;m.x=m.vy=m.z=0;haptic('soft');if(b.jump)jump=true}

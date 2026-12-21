@@ -20,7 +20,7 @@ export function step(eye,dt) {
     const moving=Math.hypot(go.x,go.z)>.45
     if(own.shoulder||own.voyage.fire.held||own.voyage.fight.pressed)own.faceAimUntil=time.now+.42
     const aim=time.now<(own.faceAimUntil||0)
-    const goal=aim?look.turn:moving?Math.atan2(-go.x,-go.z):own.rotation.y
+    const goal=own.voyage.hero===3&&own.weaving?.wall?own.voyage.spYaw:aim?look.turn:moving?Math.atan2(-go.x,-go.z):own.rotation.y
     const delta=goal-own.rotation.y
     const yaw=own.rotation.y+Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-(aim?28:16)*dt))
     if(Math.abs(delta)>.0001)own.rotation.y=Math.atan2(Math.sin(yaw),Math.cos(yaw))
