@@ -7,14 +7,14 @@ import {drop} from './gannoid'
 import {pulseHit} from './pulseHit'
 const {sin,cos,min,max,hypot}=Math
 export function suit(at,r,mark=0){let bits=[];function bit(i,p,x,y,z){let b=spawn({alloy:i+10*mark,at:p?[p,x,y,z]:at,rotation:[0,0,0],passable:true});bits.push(b);return b}
-let b=bit(0);b.mark=mark;b.rotation.y=r;b.bits=bits.slice(1);b.head=bit(1,b,0,.77,0);b.links=[];for(let s of [-1,1]){let split=(mark===117||mark===120||mark>=130&&mark<=135)&&s>0,arm=bit(split?8:2,b,s*.3,.506,0),hand=bit(split?9:3,arm,0,-.312,0),leg=bit(4,b,s*.119,0,0),foot=bit(5,leg,0,-.416,0),wing=bit(6,b,s*.109,.402,.235);arm.rotation.z=s*.136;hand.rotation.x=.19;let flap=null;if(mark===107){wing.at=[b,s*.125,.42,.155];flap=bit(9,foot,0,-.19,.104)}if(mark===5)foot.fin=bit(9,foot,0,-.24,.101);b.links.push({s,arm,hand,leg,foot,wing,flap})}b.bits=bits.slice(1);return b}
+let b=bit(0);b.mark=mark;b.rotation.y=r;b.bits=bits.slice(1);b.head=bit(1,b,0,.77,0);b.links=[];for(let s of [-1,1]){let split=(mark===117||mark===120||mark>=130&&mark<=135)&&s>0,arm=bit(split?8:2,b,s*.3,.506,0),hand=bit(split?9:3,arm,0,-.312,0),leg=bit(4,b,s*.119,0,0),foot=bit(5,leg,0,-.416,0),wing=bit(6,b,s*.109,.402,.235);arm.rotation.z=s*.136;hand.rotation.x=.19;let flap=null;if(mark===107){wing.at=[b,s*.125,.42,.155];flap=bit(9,foot,0,-.19,.104)}if(mark===5)foot.fin=bit(9,foot,0,-.24,.101);b.links.push({s,arm,hand,leg,foot,wing,flap})}if(mark===140){for(let l of b.links){l.wing.at=[b,0,0,0];if(l.s>0)l.wing.size=[0,0,0]}}b.bits=bits.slice(1);return b}
 export const schema={flightResponse:'range',walkFlex:'range'}
 export const starts={walkFlex:{value:1,min:.35,max:1.55},flightResponse:{value:13,min:5,max:28}}
 export const local=true
 function ease(o,x,y,z,k){let r=o.rotation;r.x+=(x-r.x)*k;r.y+=(y-r.y)*k;r.z+=(z-r.z)*k}
 function clear(p){let b=p.starkRig;if(b){for(let o of b.bits)destroy(o);if(b.axis)destroy(b.axis);destroy(b);p.starkRig=null}if(p.jetSound){p.jetSound.stop(.2);p.jetSound=null}p.armor=null}
-export function step(dt){for(let p of having('player','voyage')){let v=p.voyage;if(v.hero!==4||!v.inGame||p.crossing){if(p.starkRig||p.armor){clear(p);if(p.player===me){v.hover=false;v.jet=0}}continue}
-let mark=equipped(p,profile)?.visualOverride?.mark||0
+export function step(dt){for(let p of having('player','voyage')){let v=p.voyage;if(v.hero<4||!v.inGame||p.crossing){if(p.starkRig||p.armor){clear(p);if(p.player===me){v.hover=false;v.jet=0}}continue}
+let mark=v.hero===5?140:equipped(p,profile)?.visualOverride?.mark||0
 if(p.starkRig&&p.starkRig.mark!==mark){let old=p.starkRig;for(let o of old.bits)destroy(o);if(old.axis)destroy(old.axis);destroy(old);p.starkRig=null}
 let t=time.now,a=p.at,m=p.motion.move,b=p.starkRig||(p.starkRig=suit([a.space,a.x,a.y,a.z],0,mark)),j=p.armor||{},seat=v.seat,jet=seat?0:v.jet,land=max(0,((j.land||0)-t)*2),e=j.until>t?j.emote:0,blast=j.beam>t
 // Keep the suit on the same moving anchor the chase camera follows, even between ticks.
@@ -36,6 +36,7 @@ b.roll=(b.roll||0)+(bank*fly-(b.roll||0))*k
 // The pitch axis points local +Y down the velocity vector. Roll about +Y, never across it.
 let ford=seat?.motorArt===16,nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
 if(seat){k=1;e=0;brake=0;blast=false;b.roll=0}
+if(mark===140){fly*=.21;tilt=0;if(seat)j.ward=false}
 if(dt>0)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)
 axis.at=seat?[seat,boat?0:ford?-.347:nyCar?-.315:buggy?-.42:-.39,boat?4.26:ford?.844:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
 b.at=[axis,0,0,0];b.rotation=[tilt,b.roll+twist+.34*land,.034*weight-.11*land];ease(b.head,land*(.69+.42*min(1,max(0,(1.06-remain)*4)))+fly*1.06+(e===1?.16:0)-tilt*.82,-.32*land-.14*b.roll-twist*.94,e===3?.3:-.027*weight,k)
@@ -52,14 +53,15 @@ let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
  }else if(leg.plant){leg.at=[b,s*.119,0,0];leg.plant=false}
  if(flap){let spread=!seat&&v.hover?.46+.32*fly+.48*brake:0;ease(flap,-spread*.65,0,0,k);ease(wing,spread,0,-s*spread*.52,k)}else{if(foot.fin)ease(foot.fin,-.43*brake,0,0,k)
  ease(wing,.06+.96*brake+max(0,s*b.roll)*.53,0,0,k)}
-for(let o of [foot,hand]){let k=!seat&&(v.hover||e===2||j.dash>t||j.hop>t)&&!(o===hand&&shot)?jet>.5?8:7:0;if(k){if(!o.flare?.at)o.flare=spawn({alloy:k,passable:true,at:[o,0,o===foot?-.49:-.45,0]});o.flare.alloy=k+(mark===120?1300:mark>=110&&mark!==117?mark*10:0);o.flare.ends=t+.1}}}
+if(mark===140){if(s<0){wing.size=seat?[.56,.14,.45]:[1,1,1];wing.at=[b,0,seat?.39:0,0];wing.rotation=[seat?0:-.09-.28*gait-.53*jet-.13*sin(t*4)*(v.hover?1:.23),.05*sin(t*3),e===1?.33:0]}if(!seat){b.head.rotation.x=e===1?.17:.018;b.head.rotation.y=e===3?.43:0;if(j.slam){leg.rotation.x=s>0?.93:.15;foot.rotation.x=0}if(j.command>t||e===2||e===3&&s>0){arm.rotation.x=e===2?.96:1.97;arm.rotation.z=e===2?-s*.54:s*.52;hand.rotation.z=e===2?-s*1.04:.27*sin(t*10)}if(shot&&j.punch>t)arm.rotation.y=s*(j.shot-t)*3}}
+for(let o of mark===140?[foot]:[foot,hand]){let k=!seat&&(v.hover||e===2||j.dash>t||j.hop>t)&&!(o===hand&&shot)?jet>.5?8:7:0;if(k){if(!o.flare?.at)o.flare=spawn({alloy:k,passable:true,at:[o,0,o===foot?-.49:-.45,0]});o.flare.alloy=k+(mark===120?1300:mark>=110&&mark!==117?mark*10:0);o.flare.ends=t+.1}}}
 if(p.player===me){if(v.hover&&!p.jetSound)p.jetSound=sound('cdn/sfx-high-tech-turbine-armored-rocket-hover-wind-loop.mp3',null,{loop:true,gain:.24});if(p.jetSound){p.jetSound.rate=.9+jet*.64;if(!v.hover){p.jetSound.stop(.2);p.jetSound=null}}}
 }}
 function state(p){return p.armor||(p.armor={heat:0,last:-5,chain:0,shots:[],next:0,side:1})}
 export function thrust(p,m,d,x,z,jump,r){let j=state(p),t=time.now,v=p.voyage,h=p.walk.jump,air=m.airborne,k=mainCamera.rotation.x;j.pitch=k;j.bank=-x*.56
 if(jump){if(t-j.last<.39&&air){v.hover=!v.hover;j.last=-5;m.vy=0;sound('cdn/sfx-jet-ignition-booming-whoosh.mp3',p)}else{j.last=t;if(!air||m.swims){m.vy=8.6;j.hop=t+.3;sound('cdn/sfx-short-pneumatic-thruster.mp3',p)}}}
-let boost=v.hover&&z>.28&&(v.rt.held||v.dash.held)&&!v.lt.held&&!v.ultimate.held&&!(j.beam>t);if(!boost&&v.jet>.6)j.brake=t+.55;v.jet+=((boost?1:0)-v.jet)*(1-Math.exp(-d*(boost?4:9)));j.burn=boost?min(1,(j.burn||0)+d*.43):0;let top=88+254*j.burn**3,speed=v.hover?12:5.4,f=z*speed+v.jet*top*cos(k),l=x*speed,g=1-Math.exp(-d*9)
-if(v.jet>.62&&!(j.streak>t)){j.streak=t+.038;let a=p.at,u=t*117,b={x:a.x+cos(r)*cos(u)*3-sin(r)*7,y:a.y+sin(u)*2.25+sin(k)*7,z:a.z-sin(r)*cos(u)*3-cos(r)*7};line(b,{x:b.x+sin(r)*4,y:b.y-sin(k)*4,z:b.z+cos(r)*4},.011,.047)}
+let boost=v.hover&&z>.28&&(v.rt.held||v.dash.held)&&!v.lt.held&&!v.ultimate.held&&!(j.beam>t);if(!boost&&v.jet>.6)j.brake=t+.55;v.jet+=((boost?1:0)-v.jet)*(1-Math.exp(-d*(boost?4:9)));j.burn=boost?min(1,(j.burn||0)+d*.43):0;let top=88+254*j.burn**3,speed=v.hover?12:v.hero===5?4.2:5.4,f=z*speed+v.jet*top*cos(k),l=x*speed,g=1-Math.exp(-d*9)
+if(v.hero===5){f=z*speed+v.jet*52*cos(k);top=52;if(j.slam){m.x=-35*sin(r);m.z=-35*cos(r);m.vy=-35;return}}else if(v.jet>.62&&!(j.streak>t)){j.streak=t+.038;let a=p.at,u=t*117,b={x:a.x+cos(r)*cos(u)*3-sin(r)*7,y:a.y+sin(u)*2.25+sin(k)*7,z:a.z-sin(r)*cos(u)*3-cos(r)*7};line(b,{x:b.x+sin(r)*4,y:b.y-sin(k)*4,z:b.z+cos(r)*4},.011,.047)}
 if(j.dash>t){f=j.f;l=j.l}if(j.beam>t)f=l=0
 m.x+=(l*cos(r)-f*sin(r)-m.x)*g;m.z+=(-l*sin(r)-f*cos(r)-m.z)*g
 if(v.hover){let y=(h.held||p.touchWing?16:v.downJet.held?-16:0)+v.jet*top*sin(k);m.vy+=((j.beam>t?0:y)-m.vy)*g+9.81*d;if(!air&&y<=0)v.hover=false}else if(air)m.vy-=10*d
@@ -99,12 +101,27 @@ function hydraulics(p,b,j,t,phase,h,remain,fly,brake,e,blast){
  else if(v.hover&&!old.hover)stroke('extend',.31,1.08)
  else if(j.dash>t&&j.dash!==old.dash)stroke('brace',.24,1.27)
 }
-export function grounded(p,f){let m=p.motion.move,j=state(p);if(!m.airborne&&!m.swims&&(f>10||j.slam)){p.voyage.hover=false;j.land=time.now+1.24;j.wave=j.slam;j.slam=false;sound('cdn/sfx-heavy-metal-ground-slam.mp3',p);spawn({passable:true,at:[p.at.space,p.at.x,p.at.y-.73,p.at.z],'fx/emit':{dust:9,out:7,lasts:.5},ends:time.now+.25})}}
+export function grounded(p,f){if(p.voyage.hero===5){let j=state(p);if(!p.motion.move.airborne){if(j.slam)j.wave=true;else if(arguments[1]>5)burst({x:p.at.x,y:p.at.y-.84,z:p.at.z},1);j.slam=false}return}let m=p.motion.move,j=state(p);if(!m.airborne&&!m.swims&&(f>10||j.slam)){p.voyage.hover=false;j.land=time.now+1.24;j.wave=j.slam;j.slam=false;sound('cdn/sfx-heavy-metal-ground-slam.mp3',p);spawn({passable:true,at:[p.at.space,p.at.x,p.at.y-.73,p.at.z],'fx/emit':{dust:9,out:7,lasts:.5},ends:time.now+.25})}}
 export function quip(p,k,tell){let j=state(p);j.emote=k+1;j.until=time.now+2.6;j.voice?.stop(.08);j.voice=sound(['cdn/value.a9f578d1cb0d84280a067419eef22c75ce33412f293a06c955a79fc287461c65.mp3','cdn/value.9e12c86e198913b4d134d9937a0795bc52cb1b8fa2b9e50f56f44a5de2ed3c15.mp3','cdn/value.67c04cb7fd067fdf383fcdc96d2456d21cc4454abff82daaac20fbba1b54b362.mp3','cdn/value.1833398bd5d6ec6bdb820f237528c0919b8a180b47b113d2a27775b6c7997e1a.mp3'][k],p,{group:'voice'});tell(["Yeah, yeah, hold the applause. Stark's here.",'And that, ladies and gentlemen, is how you make an entrance.','J.A.R.V.I.S., remind me why I left the lab for this.','Cute. Really. Did you build that in a cave, too?'][k],4)}
 function line(a,b,w,d=.09){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;spawn({passable:true,at:[a.x>950?4:1,a.x+x/2,a.y+y/2,a.z+z/2],rotation:[-Math.atan2(y,hypot(x,z)),Math.atan2(x,z),0],size:[w,w,hypot(x,y,z)],repulse:true,ends:time.now+d})}
 export function weapons(p,d,input,boxes,fish,remove){let j=state(p),v=p.voyage,t=time.now,a=p.at,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,X=-sin(r)*cos(k),Z=-cos(r)*cos(k),Y=sin(k),origin={x:a.x,y:a.y+.46,z:a.z},end={x:c.at.x+X*90,y:c.at.y+Y*90,z:c.at.z+Z*90},list=a.space===4?foes():boxes.filter(b=>b.t?.at).map(b=>b.t);if(fish)list.push(fish);for(let o of near(p,65,'motorArt'))if(o!==v.seat)list.push(o)
 let targets=list.filter(o=>o.at&&!o.valeDead).map(o=>{let x=o.at.x-c.at.x,y=o.at.y-c.at.y+(o.jewel>=20?1:0),z=o.at.z-c.at.z,l=x*X+y*Y+z*Z;return {o,l,h:hypot(x-l*X,y-l*Y,z-l*Z),dist:hypot(a.x-o.at.x,a.y-o.at.y,a.z-o.at.z)}}).sort((a,b)=>a.h-b.h)
 function impact(o,n,um=false){if(!o?.at)return;let b=boxes.find(b=>b.t===o),q=o.at;if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,X,Z,8);drop([1,q.x,q.y,q.z],3);remove(o);b.t=null;b.resp=12}}else if(o===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-min(n/5,12));o.white.pain=1}else if(o.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,o);if(o.jewel===20||o.jewel===21){q.x+=X*2;q.z+=Z*2}}else if(o.motorArt!==undefined){o.roadV=0;if(o.velocity){o.velocity.x+=X*5;o.velocity.z+=Z*5}}if(!um)v.charge=min(100,v.charge+9);sound('cdn/sfx-metallic-impact-snap.mp3',p,{gain:.45})}
+if(v.hero===5){
+ j.heat=max(0,j.heat-d*.39);v.charge=min(100,v.charge+d*1.5)
+ let area=(r,n)=>{burst({x:a.x,y:a.y-.64,z:a.z},r*.58);for(let u of targets)if(u.dist<r)impact(u.o,n);sound('cdn/sfx-metallic-impact-snap.mp3',p,{rate:.61})}
+ if(j.wave){area(7,85);j.wave=false}
+ if(input.ultimate&&v.charge>=100&&!(j.command>t)){v.charge=0;j.command=t+3;j.volley=0;j.next=t+3;j.ward=false;j.start=null;j.slam=false;p.umLeft=75;j.hit=new Set();v.hover=true;m.vy=5;sound('cdn/sfx-rising-electric-whine-then-three-second-energy-laser.mp3',p)}
+ if(j.command>t){let age=t+3-j.command,shoot=age>.42+j.volley*.36,foe=targets.filter(u=>u.dist<32&&u.o.motorArt===undefined);if(shoot)j.volley++
+ for(let s=-1;s<=1;s++){let q={x:a.x+cos(r)*s*2.45-sin(r)*4,y:a.y+(s?1:2.45)+sin(t*4+s)*.18,z:a.z-sin(r)*s*2.45-cos(r)*4};let o=j.guards?.[s+1];if(!o?.at){j.guards??=[];o=j.guards[s+1]=suit([a.space,q.x,q.y,q.z],r,140);o.size=[1.21,1.21,1.21];for(let l of o.links){l.arm.rotation.x=1.44;l.wing.rotation.x=-.42}burst(q,1)}o.at=[a.space,q.x,q.y,q.z];o.ends=j.command;for(let bit of o.bits)bit.ends=j.command
+ if(shoot){let dest=foe[(j.volley+s)%foe.length]?.o.at||{x:a.x-sin(r)*12+cos(r)*s*3,y:a.y-.7,z:a.z-cos(r)*12-sin(r)*s*3};magic(q,dest,.094);magic({...dest,y:dest.y+15},dest,.16);burst(dest,2.3)}if(age>2.91&&!o.flash){o.flash=true;burst(q,1.7)}}
+ if(shoot)for(let u of foe)if(!j.hit.has(u.o)){impact(u.o,180,true);j.hit.add(u.o)}return}
+ let hold=v.trick.held||p.touchDash||v.dash.held&&!(v.hover&&p.walk.move.forward>.28)
+ if(hold&&j.start==null&&!(j.wardCD>t))j.start=t
+ if(j.start!=null){if(t-j.start>.19){j.ward=true;if(!j.shield?.at)j.shield=spawn({at:[p,0,0,0],sigil:2,passable:true,size:[1.39,1.39,1.39]});j.shield.ends=t+.06}
+ if(!hold||t-j.start>4){if(j.ward){area(6,50);j.ward=false;j.wardCD=t+4}else{j.dash=t+.17;p.spSafe=t+.36;j.f=p.walk.move.forward*35;j.l=p.walk.move.right*35||(!j.f?35:0);burst(a,1);sound('cdn/sfx-short-pneumatic-thruster.mp3',p)}j.start=null}}
+ if(j.ward||t<j.next)return
+ if(input.fight){if(m.airborne||v.hover){v.hover=false;j.slam=true;return}j.chain=j.lastHit>t?(j.chain+1)%3:0;j.lastHit=t+1;j.side=[1,-1,0][j.chain];j.shot=t+.29;j.next=t+.36;j.punch=j.shot;sound('cdn/sfx-armored-punch-whoosh.mp3',p);if(j.chain===2)area(5,65);else for(let u of targets)if(u.dist<3.3)impact(u.o,34)}else if(input.fire&&j.heat<.85){j.side=-j.side;j.shot=t+.26;j.next=t+.23;j.heat+=.16;let palm={x:a.x+cos(r)*j.side*.32+X*.71,y:origin.y+Y*.71,z:a.z-sin(r)*j.side*.32+Z*.71},res=pulseHit(p,c.at,[X,Y,Z],palm,end,targets.find(u=>u.h<1+u.l*.028&&u.l>0&&u.l<90));magic(palm,res.point);burst(palm,.19);sound('cdn/sfx-sci-fi-repulsor-laser-pulse.mp3',p,{rate:.77});if(res.target)impact(res.target,31)}return}
 j.heat=max(0,j.heat-d*.32);if(input.ultimate&&v.charge>=100&&!(j.beam>t)){v.charge=0;j.beam=t+2.88;j.burnPath={};j.start=null;j.slam=false;p.umLeft=75;j.hit=new Set();sound('cdn/sfx-rising-electric-whine-then-three-second-energy-laser.mp3',p)}
 if(j.beam>t){if(j.beam-t<2.5){let stop=pulseHit(p,c.at,[X,Y,Z],origin,end,null,j.burnPath||(j.burnPath={})).point
 line(origin,stop,1.26,.04);let reach=hypot(stop.x-c.at.x,stop.y-c.at.y,stop.z-c.at.z)
@@ -115,3 +132,7 @@ j.shots=j.shots.filter(s=>{if(!s.o.at)return false;let q=s.o.at,u=min(1,(t-s.bor
 if(j.wave){for(let u of targets)if(u.dist<8)impact(u.o,70);j.wave=false}
 if(t<j.next)return
 if(input.fight){if(m.airborne||v.hover){v.hover=false;j.slam=true;return}j.chain=j.lastHit>t?(j.chain+1)%3:0;j.lastHit=t+.94;j.side=[1,-1,0][j.chain];j.shot=t+.24;j.next=t+.32;if(j.chain===2)for(let s of [-1,1])line({x:a.x+cos(r)*s*.33,y:a.y+.44,z:a.z-sin(r)*s*.33},{x:a.x+X*3,y:a.y+.44,z:a.z+Z*3},.33,.16);sound('cdn/sfx-armored-punch-whoosh.mp3',p);for(let u of targets)if(u.dist<3.8)impact(u.o,28+j.chain*14)}else if(input.fire&&j.heat<.92){j.side=j.side===1?-1:1;j.shot=t+.21;j.next=t+.17;j.heat+=.131;let hit=targets.find(u=>u.h<1+u.l*.035&&u.l>0&&u.l<90);let palm={x:a.x+cos(r)*j.side*.32+X*.66,y:origin.y+Y*.66,z:a.z-sin(r)*j.side*.32+Z*.66},result=pulseHit(p,c.at,[X,Y,Z],palm,end,hit);line(palm,result.point,.19);sound('cdn/sfx-sci-fi-repulsor-laser-pulse.mp3',p,{gain:.52});if(result.target)impact(result.target,24)}}
+
+export function royal(p,k,tell){let j=state(p);j.until=time.now+3;j.emote=k+1;tell(['Kneel, and perhaps Doom shall consider sparing you.','Inevitability requires no celebration. Only obedience.',"Foolish. Beneath even Latveria’s notice.",'Hmph... amusing, how insects mistake courage for competence.'][k]);p.bark?.stop(.06);p.bark=sound(['cdn/value.bea921833f975fd0057667642f87e52aab7a5f3658f5f6ee6e326926d928e668.mp3','cdn/value.01005a2cf03fdc1c348ef5bc98fb07ffa561c5a18a11dd6895039c53bdbc7a21.mp3','cdn/value.ca1dd6b00e0cedefb622680b724e2ed7ea62e1d6932b585aa5cf9620958aa882.mp3','cdn/value.7df7b180b6d4a0f0ca9f6d70e05d76fcdda1bb337d2ad80d28ca127cf0534c04.mp3'][k],p,{group:'voice',rate:.83})}
+function magic(a,b,w=.046){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;spawn({sigil:1,at:[mainCamera.at.space,a.x+x/2,a.y+y/2,a.z+z/2],rotation:[Math.atan2(hypot(x,z),y),Math.atan2(x,z),0],size:[w,hypot(x,y,z),w],passable:true,ends:time.now+.119})}
+function burst(a,r){spawn({sigil:0,at:[mainCamera.at.space,a.x,a.y,a.z],size:[r,1,r],passable:true,ends:time.now+.2});spawn({at:[mainCamera.at.space,a.x,a.y,a.z],passable:true,color:[.84,.19,152],'fx/emit':{glow:5,mist:2,out:4,lasts:.4},ends:time.now+.15})}

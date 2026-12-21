@@ -84,8 +84,8 @@ const variants=["cdn/value.5277ebb58705db47abeb07a6ca08b6c32c4ae9174c4eee74eb335
 function alternate(p,i,first){return choose(p,first,variants[i])}
 import {peterSays,peterPose} from './parker'
 import {emote} from './wings'
-import {quip} from './iron'
-function reaction(p,k){if(p.voyage.hero===4){quip(p,k,tell);return}if(p.voyage.hero===3){peterSays(p,k);return}if(p.voyage.hero===2){emote(p,k);return}p.idleBlock=time.now+4;act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(p,16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(p,k))}
+import {royal,quip} from './iron'
+function reaction(p,k){if(p.voyage.hero===5){royal(p,k,tell);return}if(p.voyage.hero===4){quip(p,k,tell);return}if(p.voyage.hero===3){peterSays(p,k);return}if(p.voyage.hero===2){emote(p,k);return}p.idleBlock=time.now+4;act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(p,16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(p,k))}
 import {startCase,investigate} from './firstLight'
 import {startCove,cove} from "./cove"
 import {pinsNear} from './crests'
@@ -112,7 +112,7 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
  if(n.pause||f.pause){v.mode=4;return}if(v.map.pressed||f.map){v.mode=5;return}
  if(Math.abs(a.x)<6&&a.z < -7 && !passed){passed=true;tell('Follow the planks to the bell',2.3)}
  v.hit=Math.max(0,v.hit-dt*2.6);if(a.y< -6||(a.x< -1500?Math.abs(a.x+2800)>720||Math.abs(a.z)>740:Math.abs(a.x-(a.x>950?1200:0))>630||Math.abs(a.z)>460)){respawn(p);tell(v.destination===3?'Back in Midtown':v.destination===2?'Back at Artisan Plaza':'Back at Amity Pier');return}
- if(v.hero===1)v.hours+=dt/3600
+ if(v.hero===5)v.doomHours+=dt/3600;if(v.hero===1)v.hours+=dt/3600
  const button=f.use||v.use.pressed;if(button&&near?.lift){detachWeb(p);p.at=near.lift;p.rotation.y=near.r;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.turn=near.r;c.eye.look.tilt=0}sound(near.name.startsWith('Elevator')?'cdn/sfx-modern-lift-ascending-ding-then-doors-glide-open.mp3':'cdn/sfx-short-sliding-metal-glass-door.mp3');return}if(button&&near?.nyDoor){tell(near.name+"   /   Interior not open yet",3);return}if(button&&near?.mission){if(!v.seat&&!p.deck&&!v.boss&&LevelManager.eligible(p,mission)){hush();holster(p);v.mode=4;draw(p,null);if(second)startCove(p);else startCase(p)}else tell(!LevelManager.ready(p,mission)?'Complete First Light first':'Requires Brody on foot outside combat');return}if(button&&near?.realm)readSite(p,near,tell);else if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[1,near.x,1.2,near.z]);if(near===ports[0]){v.mode=6;return}if(near!==bell)tell(near.name+'   •   '+near.note)}
  let k=[n.up||v.one.pressed,n.right||v.two.pressed,n.down||v.three.pressed,n.left||v.four.pressed].findIndex(Boolean);if(f.pose){k=p.emoteIndex||0;p.emoteIndex=(k+1)%4}if(k>=0)reaction(p,k)
  let wet=a.y< -1.06||p.motion.move.swims;v.panic=wet&&!v.hero;fear=Math.max(0,fear-dt)
@@ -125,13 +125,13 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
  }
  if(a.x> -1500&&borderHunt(p,dt,wet))return
  let fishPoint=null;if(v.boss)for(let f of having("tackle","at"))if(f.tackle===1)fishPoint=[1,f.at.x,Math.max(.4,f.at.y),f.at.z];let was=v.boss,full=v.charge>=100;fightStep(p,dt,{...f,fire:(v.hero?v.fire.held:v.fire.pressed)||f.fire,reload:v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:(v.hero===3?v.spDodge.pressed:v.trick.pressed)||f.trick,ultimate:v.ultimate.pressed||v.lt.held&&v.rt.held||f.ultimate,bell:button&&near===bell});if(a.x<950&&was&&!v.boss){page.moment('Amity Harbor is clear',9,3);tell('HARBOR CLEAR   /   Ring again for a rematch');drop([1,0,1,-32],500,fishPoint)}if(a.x<950&&!was&&v.boss){page.moment('Something took the bait',2,6);tell('Keep firing   •   Jump the lunge!')}
- if(full&&v.charge===0)page.moment(v.hero===4?'Unibeam':v.hero===3?'Web Blossom':v.hero===2?'3 Powerup Gates':v.hero?'USS Indianapolis':'Smile, you son of a…',3,5);if(v.hp<=0){fightStep(p,dt,{});page.moment('Too close to the edge',4,2)}
+ if(full&&v.charge===0)page.moment(v.hero===5?'Sentinel Command':v.hero===4?'Unibeam':v.hero===3?'Web Blossom':v.hero===2?'3 Powerup Gates':v.hero?'USS Indianapolis':'Smile, you son of a…',3,5);if(v.hp<=0){fightStep(p,dt,{});page.moment('Too close to the edge',4,2)}
 }
 
 const extras=["cdn/value.2c4530c93610b88802073367d0cb854be2b81c196ddd5baf02affad00150c2e1.mp3", "cdn/value.19e2879ae17586235638f399a488254169c2b1bc91e0039a76782c7ee49ee114.mp3", "cdn/value.a90612bbf895f7047a2e0a788f739f7c2877335e6e94e4083aa229a7a3c0d15d.mp3", "cdn/value.a57066be3fc19da1f036bd14f74144f0abdaccc3d5a40c432e3460a297fd4150.mp3", "cdn/value.bc565d09e006521d94392dd8bb55bf2cb6e36e347f77d2d35e030f557f3e79c2.mp3", "cdn/value.38cfcbdde8adcf84393b068f4bab6b1cbc1ea63ff36291a2cd2500d5a679ed07.mp3", "cdn/value.224b6a338235ce183cfd6cef8927674492b1b54289f30d7c474655ca6590e92e.mp3", "cdn/value.77d20c5bfe87a4cb47a376ca1a55ac001442306e5eeedc1efc66391eec1cc724.mp3", "cdn/value.a33e682623e52af0b40f575b143ec493cfc572c68b622855c26d8d251dc3d42b.mp3", "cdn/value.c2ec58192730590ef52337f2562eafe99271f80f07f0e42940f1216bf20e16ba.mp3", "cdn/value.0f6ba20f4398aac677d0fe7109f54bd16bb99ea66a5c8651896c910aded78e33.mp3", "cdn/value.1df90b8fa8782d4b6db946bb51b4c803628013640bbb391a5a9cba5b407d5e18.mp3"]
 const heardExtra=[]
 const aboard=['cdn/value.d32239fa4283a54b7293db17dd134c72f40b17a22016f967eb85130e32357746.mp3', 'cdn/value.da1b995ea9d5fd5bc1e0826c2e04f50b9f2c10408f0e335e87be87e31507bebe.mp3', 'cdn/value.7bff8382174a6088a758dbc4f21a28a43523a3f4c348f088fd2552550ba72d5b.mp3', 'cdn/value.06efd14672332836474d89bc14167503218a4dfa0db5cd5fc6a71fbbecd2969d.mp3']
-function remarks(p){
+function remarks(p){if(p.voyage.hero===5)return;
  let ride=p.voyage.seat||p.deck?.boat,previous=p.lastBoard;p.lastBoard=ride
  if(ride&&ride!==previous&&ride.motorArt!==undefined){p.nextCue=time.now+6;let id=p.voyage.hero*2+ride.motorArt;speak(p,alternate(p,12+id,aboard[id]));return}
 
