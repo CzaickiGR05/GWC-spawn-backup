@@ -52,7 +52,6 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  }).then(file=>{if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));s.refresh=true}else s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
- if(s.i===3&&!s.queensRefresh2){s.queensRefresh2=true;s.age=0;s.failed.clear();s.queue=s.hero.skins.slice();for(let skin of s.queue)cache.delete(skin);s.refresh=true}
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
  let {cx,cy,sw,sh,bx,by,bw}=s.layout,i=s.i,dragon=i===2,z=s.zoom
  let k=Math.max((dragon?1.83:2.32)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
