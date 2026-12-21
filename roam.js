@@ -1,3 +1,4 @@
+import {tumble,reset} from './trauma'
 import {garage} from "./garage"
 import {holster} from './combat'
 import {bank} from './geography'
@@ -15,7 +16,7 @@ import {drop} from './gannoid'
 let refreshed=-1
 let death=0,pose=0,dorsal=null,fear=0,passed=false
 const bell={name:'Ring pier bell',x:1.9,z:-33}
-export function respawn(p){p.at=worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=0;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=c.eye.look.turn=0}p.voyage.hp=100;p.voyage.boss=0;death=0}
+export function respawn(p){reset(p);p.at=worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=0;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=c.eye.look.turn=0}p.voyage.hp=100;p.voyage.boss=0;death=0}
 const brodyLines=[
  // [subtle natural North Jersey and New York metro accent, understated, friendly] Morning. Everything quiet down here? ...Good, let’s keep it that way.
  "cdn/value.5ce2d68b3a14c78b0fb5c435355ba2d285d3fb07cd96d7bc1ca0398fc3eb37f2.mp3",
@@ -66,6 +67,7 @@ function talking(){
 }
 function reaction(p,k){act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?'cdn/value.4aa5c3cb126c941cba9d6e1dedf07fee2b1e3a4b73f2980ed4703516592a10d9.mp3':take(k))}
 export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
+ if(m===3&&p.fallState&&!v.seat&&tumble(p,dt)){holster(p);draw(p,null);p.shoulder=false;if(v.hp<=0){if(death===0)fightStep(p,dt,{});death+=dt;if(death>.9)respawn(p)}return}
  if(m!==3)garage(p,dt,n);if(m===3&&garage(p,dt,n)){draw(p,null,true);holster(p);return}let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false;select(p,{},photos)}if(go==='deploy'){fightStep(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell('Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume')v.mode=3;return}
  if(m!==3){if(key===0)v.mode=3;if(key>0&&LevelManager.canChange(p)){v.mode=[3,1,2,0][key];if(key===3){v.inGame=false;v.destination=0;fightStep(p,dt,{});garage(p,dt,n);draw(p,null);overlay(p,{})}else v.destination=v.destination||1}return}
  if(n.pause||f.pause){v.mode=4;return}if(v.map.pressed||f.map){v.mode=5;return}

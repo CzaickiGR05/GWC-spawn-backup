@@ -1,3 +1,4 @@
+import {shock,hurt} from './trauma'
 import {burstNear} from './blowout'
 import {wound} from './damage'
 import {trace,strikeAt} from './impacts'
@@ -26,7 +27,7 @@ for(let r of targets)if(!r.t&&(r.resp-=dt)<=0){r.t=make(2,r.x,.56,r.z);r.hp=60}
 if(input.bell&&!fish){fish=make(1,0,-.8,-43);v.boss=100;fish.ageFX=0;audio('cdn/sfx-loud-brass-ship-bell.mp3',[1,1.9,2.2,-33],1.5)}
 if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(lock>0?q?.48:0:1);let l=Math.max(0,1-Math.abs(b-5.6)/1.3);f.x=7*Math.sin(b*Math.PI*2/7)*(1-l);f.y=-.93+2.23*l+.2*Math.sin(clock*4);f.z=-43+10*l;fish.rotation.y=Math.cos(b*Math.PI*2/7)*1.3*(1-l);fish.rotation.x=l*.46
 if(b<3)fish.warnFX=false;if(b>=3.6&&!fish.warnFX){fish.warnFX=true;label(f,'⚠   LUNGE');audio('cdn/sfx-huge-ocean-splash.mp3',[1,f.x,.35,f.z],1.65)}
-if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35);if(a.z< -30&&Math.abs(a.x)<4&&a.y<2){v.hp-=25;v.hit=1;act(actor(p),"hit")}}
+if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35);if(a.z< -30&&Math.abs(a.x)<4&&a.y<2){hurt(p,25,'SHARK STRIKE',1,5,3)}}
 if(lock>0&&q){if(!barrel)barrel=make(3,0,0,0);barrel.at=[1,f.x+2,-.88,f.z];line(f,barrel.at,11,.034,.035)}}
 if(barrel&&(!fish||lock<=0)){remove(barrel);barrel=null}
 if(!q){
@@ -86,7 +87,7 @@ if(ult>0&&salvo){
  if(ult<.51&&was>=.51){act(shooter,'throw');audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',p,1.45);p.shotAt=time.now}
  if(ult>0)return
  ult=0;power=true;p.impactTime=time.now;p.dramatic=null;salvo=null
- burstNear(dest.x,dest.y,dest.z,5);for(let t of near([1,dest.x,dest.y,dest.z],5,"motorArt"))wound(t,110,-1);let spot=[1,dest.x,dest.y+.45,dest.z];audio('cdn/sfx-massive-explosion-boom.mp3',spot,2)
+ shock(dest.x,dest.y,dest.z,7);burstNear(dest.x,dest.y,dest.z,5);for(let t of near([1,dest.x,dest.y,dest.z],5,"motorArt"))wound(t,110,-1);let spot=[1,dest.x,dest.y+.45,dest.z];audio('cdn/sfx-massive-explosion-boom.mp3',spot,2)
  let flash=make(15,...spot.slice(1));flash['light/lamp']={range:15,intensity:130};flash.color=q?[.85,.11,208]:[.87,.17,56];flash['fx/emit']={fire:q?0:9,mist:q?7:1,smoke:q?0:2,glow:.5,out:8,push:[0,6,0],lasts:.24};fx(flash,.36,(u,d)=>u.light.lamp.intensity*=Math.exp(-14*d))
  for(let i=0;i<18;i++){
  let w=i*2.4,r=.6+i*.123,b=make(15,...spot.slice(1)),h=.46+i%5*.15

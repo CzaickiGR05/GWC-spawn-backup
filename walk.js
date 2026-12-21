@@ -1,3 +1,4 @@
+import {hurt} from './trauma'
 import {raycast} from 'lib/ray'
 import {lies} from './land/ground'
 let lastStep,materialUnderfoot=''
@@ -22,7 +23,7 @@ export function step(own, dt) {
   const go = own.motion.move;
   // Release the previous hold on live players as well as fresh spawns.
   if(own.hipWeight!==undefined){pose(own,'hips',0,0,0,0);own.hipWeight=undefined}
-  if (own.showroom||own.voyage.mode!==3||own.voyage.hp<=0) {go.x=go.z=0;return}
+  if (own.fallState||own.showroom||own.voyage.mode!==3||own.voyage.hp<=0) {go.x=go.z=0;return}
   // the hand is let go of as its player walks on into another game, and while they ride a thing: they stop
   if (dt === 0 || own.at.parent !== null) { if (go.x !== 0 || go.z !== 0) go.x = go.z = 0; return; }
   // two keys held push no harder than one, and `slow` held makes a full push a soft one: a walk where a hand has keys and no soft push
@@ -44,6 +45,7 @@ export function step(own, dt) {
   const oldX=own.at.x,oldZ=own.at.z;
   move(own, dt);
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
+  if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)
   const travel=Math.hypot(own.at.x-oldX,own.at.z-oldZ)
   if(!go.airborne && (travel>.0001||fell>SOFT)){
     const a=own.at,hit=raycast([1,a.x,a.y-.35,a.z],[0,-1,0],.77,own)
