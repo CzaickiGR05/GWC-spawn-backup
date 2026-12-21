@@ -6,7 +6,7 @@ const docks=[
  [0,0,-17,0,0],
  [-6,0,-15,1.5708,1],
  [370,1.95,146,0,2],
- [375,1.82,149,1.57,3],
+ [375,1.82,153.6,1.57,3],
  [17,0,-2,0,5],
  [1.9,0,-33,0,6],
  [-6,0,-7,1.5708,7],
@@ -27,7 +27,7 @@ const docks=[
 ]
 
 export function setHarbor(enabled){
- if(enabled){for(let d of having("harbor","waterfront"))if(d.waterfront===2&&!d.stationLit){d.stationLit=true;for(let [x,y,z] of [[-1,3.26,1],[.6,3.27,-4.4],[-1,6.56,-2.5],[-2,3,3.38]])spawn({harbor:true,at:[1,370+x,1.95+y,146+z],passable:true,color:[.96,.061,79],"light/lamp":{intensity:8,range:5,castShadow:false}})}for(let h of having('harbor','waterfront'))if(h.waterfront===1&&!h.berthLit){h.berthLit=true;spawn({harbor:true,passable:true,at:[1,-6,8.38,-17.12],color:[.92,.092,71],'light/lamp':{intensity:5,range:4,castShadow:false}})}for(let h of having('harbor','waterfront'))if(h.waterfront===1&&!h.litRoom){h.litRoom=true;for(let [x,z] of [[-10.6,-15],[-8,-16.2],[-8,-13]])spawn({harbor:true,at:[1,x,5.49,z],passable:true,color:[.94,.074,73],'light/lamp':{intensity:4,range:5,castShadow:false}})}
+ if(enabled){for(let d of having("harbor","waterfront"))if(d.waterfront===2&&!d.stationLit){d.stationLit=true;for(let o of having("harbor","motorArt"))if(o.motorArt===0&&o.at.x===375&&o.at.z===149)o.at.z=153.6;for(let [x,y,z] of [[-1,3.26,1],[.6,3.27,-4.4],[-1,6.56,-2.5],[-2,3,3.38]])spawn({harbor:true,at:[1,370+x,1.95+y,146+z],passable:true,color:[.96,.061,79],"light/lamp":{intensity:8,range:5,castShadow:false}})}for(let h of having('harbor','waterfront'))if(h.waterfront===1&&!h.berthLit){h.berthLit=true;spawn({harbor:true,passable:true,at:[1,-6,8.38,-17.12],color:[.92,.092,71],'light/lamp':{intensity:5,range:4,castShadow:false}})}for(let h of having('harbor','waterfront'))if(h.waterfront===1&&!h.litRoom){h.litRoom=true;for(let [x,z] of [[-10.6,-15],[-8,-16.2],[-8,-13]])spawn({harbor:true,at:[1,x,5.49,z],passable:true,color:[.94,.074,73],'light/lamp':{intensity:4,range:5,castShadow:false}})}
  for(let b of having("harbor","motorArt"))if(b.motorArt===1)destroy(b);for(const t of having('cape'))if(t.cape===27){if(!t.marketStreet){
  for(let d of having('harbor','strand'))if(marketD(d.at.x,d.at.z)<(d.strand>=6?10:6))destroy(d)
  for(let d of having('harbor','cape'))if(d.cape>=21&&d.cape<=23&&marketD(d.at.x,d.at.z)<10)destroy(d)
