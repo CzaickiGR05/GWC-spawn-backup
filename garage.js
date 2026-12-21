@@ -41,7 +41,7 @@ if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(t.ruined||p.fallState)
  t.boarding=p.climb<.76&&p.climb>.04; if(p.exiting&&p.climb<=0){leave(p,t);return true}
  if(p.climb<1){p.at=[t,t.motorArt?0:-.45,t.motorArt?4.4:1.055,t.motorArt?1.79:.095];return true}}
  let a=t.rotation.y,b=t.at,k=byId.get(t.motorArt).sea,gas=clamp(p.walk.move.forward+(v.rt.held?1:0)-(v.lt.held?1:0),-1,1),hand=g.brake.held,turn=p.walk.move.right,old=speed
-gas*=1-(t.harm||0)*.006;
+if(k)gas*=1-(t.grounded||0);gas*=1-(t.harm||0)*.006;
 let water=k?0:surf(t,dt,speed)
 if(!k){speed*=Math.exp(-dt*water*(.77+.076*abs(speed)));slide*=Math.exp(-dt*water*3);gas*=Math.max(0,1-water*.66-t.flood);if(t.flood>=.56){leave(p,t);t.wreck=true;t.passable=true;p.at=[1,b.x-1.7*cos(a),-1.05,b.z+1.7*sin(a)];return true}}
 let dirt=k?0:clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
