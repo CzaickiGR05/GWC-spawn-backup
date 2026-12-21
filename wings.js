@@ -17,7 +17,7 @@ export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=
 export function travel(p,m,dt,jump){let v=p.voyage,t=time.now,r=mainCamera.rotation.y,fly=p.power>0
  if(!m.airborne){p.glide=p.flapped=false;p.canFlap=false}
  else if(jump.pressed&&p.canFlap&&!p.flapped){p.flapped=true;m.vy=5.8;sound('cdn/sfx-big-bird-wing-flap.mp3',p)}
- p.glide=m.airborne&&jump.held&&m.vy<=0&&!p.flapped;if(p.glide){p.canFlap=true;m.vy=Math.max(-1.22,m.vy)}
+ p.glide=m.airborne&&jump.held&&m.vy<=2&&!p.flapped;if(p.glide){p.canFlap=true;m.vy=Math.max(-1.22,m.vy)}
  p.rush=v.dash.held||v.trick.held||p.touchDash||p.gates>0
  if(fly)m.vy=jump.held?6:Math.sin(mainCamera.rotation.x)*8
  if(p.glide||fly||p.rush){let speed=p.rush?17:fly?12:7,r2=p.gates>0?p.gateYaw:r-p.walk.move.right*.86,g=min(1,dt*10);m.x+=(-sin(r2)*speed-m.x)*g;m.z+=(-cos(r2)*speed-m.z)*g}

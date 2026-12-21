@@ -43,7 +43,7 @@ export function step(own, dt) {
   // a key let go of early is a short jump
   if (wants > 0 && stood > 0) { go.vy = LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
-  if(own.voyage.hero===2){go.step=.92;soar(own,go,dt,hand.jump)}
+  if(own.voyage.hero===2){go.step=go.airborne?.18:.78;soar(own,go,dt,hand.jump)}
   const fell = go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const oldX=own.at.x,oldZ=own.at.z;
