@@ -3,7 +3,6 @@ you:
   per: player
   walk: {}
   voyage: {}
-  garage: {}
   motion/move: {}
   physics/body: { shape: capsule, kinematic: true, upright: true, layer: 31, mask: 0x7fffffff }
   at: [2, 0, 900, 0]

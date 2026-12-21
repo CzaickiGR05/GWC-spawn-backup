@@ -31,7 +31,7 @@ export function actor(p){return dress(p,p.voyage.hero)}
 export function syncActors(){
  for(const p of having('voyage','player','at')){
  if(!p.voyage.inGame&&p.voyage.mode!==3){p.performer=null;continue}
- const b=actor(p);let seat=p.garage?.seat;if(seat||b.riding){b.riding=!!seat;for(let s of ['left','right']){pose(b,s+'UpperLeg',1.35,0,0,seat?1:0);pose(b,s+'LowerLeg',-1.25,0,0,seat?1:0);pose(b,s+'UpperArm',1.15,0,0,seat?1:0)}}if(seat){b.at=[seat,p.at.x,p.at.y,p.at.z];b.rotation.y=0;continue}b.at=[p.at.space,p.at.x,p.at.y+(b.size.y-p.size.y)*.5,p.at.z];b.rotation.y=p.rotation.y;b.avatar.grounded=p.motion.move.stands&&!p.motion.move.swims
+ const b=actor(p);let seat=p.voyage?.seat;if(seat||b.riding){b.riding=!!seat;for(let s of ['left','right']){pose(b,s+'UpperLeg',1.35,0,0,seat?1:0);pose(b,s+'LowerLeg',-1.25,0,0,seat?1:0);pose(b,s+'UpperArm',1.15,0,0,seat?1:0)}}if(seat){b.at=[seat,p.at.x,p.at.y,p.at.z];b.rotation.y=0;continue}b.at=[p.at.space,p.at.x,p.at.y+(b.size.y-p.size.y)*.5,p.at.z];b.rotation.y=p.rotation.y;b.avatar.grounded=p.motion.move.stands&&!p.motion.move.swims
  }
  for(const b of having('portraitBody'))if(!b.driver?.voyage||b.driver.performer!==b)destroy(b)
 }

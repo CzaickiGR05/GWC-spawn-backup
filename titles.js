@@ -1,4 +1,3 @@
-import 'lib/answers'
 import {ignite,surge} from './arrival'
 import {sound} from 'lib/sound'
 import 'lib/physics/hull'
