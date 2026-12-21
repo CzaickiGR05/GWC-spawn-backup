@@ -18,4 +18,13 @@ arrow.style=pos(p.at.x,p.at.z)+`color:#43ffce;font:bold 22px sans-serif;text-sha
 let [a,b,name,r]=stops[selected];title.text=(W>560?realm?'ARTISANS   /   ':'AMITY ISLAND     /     ':'')+String(!realm&&selected===4?2:!realm&&selected===5?1:selected+1).padStart(2,'0')+'   /   '+name+(realm?'':!selected?' · Quint’s Shack':selected===1?' · Police':selected===4&&W>760?' · Amity Beach':'');if(n.back||n.pause||v.map.pressed||exit.press.pressed)return 0;if(go.press.pressed||n.ok){p.at=[realm?4:1,a,column(a,b,realm?4:1)+1.15,b];p.rotation.y=r;for(let c of having('eye')){c.eye.look.turn=r;c.eye.look.tilt=0}p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;return 0}return -1}
 
 const valleyStops=[[1200,9,'Central Plaza',0],[1200,-47,'Artisans Castle',0],[1227,28,'Hedge Maze',-1.57],[1135,-10,'Portal Terrace',0],[1268,55,'Balloonist Overlook',2.35],[1238,-14,'Waterfall Brook',0],[1148,57,'Captain’s Ruins',3.14]]
-export function closestStop(p){let realm=p.at.space===4,space=realm?4:1,dist=Infinity,best;for(let [x,z,name,r] of realm?valleyStops:islandStops){let d=Math.hypot(p.at.x-x,p.at.z-z);if(d<dist){dist=d;best={at:[space,x,column(x,z,space)+1.15,z],name,r}}}return best}
+import {owls as cityStops} from './marvel'
+export function closestStop(p){
+ let v=p.voyage,a=v.seat?.at||p.deck?.boat?.at||p.at,dist=Infinity,best
+ if(v.destination===3){
+ for(let o of cityStops){let d=Math.hypot(a.x-o.door[1],a.z-o.door[3]);if(d<dist){dist=d;best={at:o.door,name:o.name,r:0}}}
+ return best
+ }
+ let realm=v.destination===2,space=realm?4:1
+ for(let [x,z,name,r] of realm?valleyStops:islandStops){let d=Math.hypot(a.x-x,a.z-z);if(d<dist){dist=d;best={at:[space,x,column(x,z,space)+1.15,z],name,r}}}return best
+}
