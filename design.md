@@ -98,3 +98,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Granite shoreline rocks block movement on their mesh, unlike soft beach grasses.
 
 2026-12-21 — Gunfire startles bystanders, near misses force cover and shots interrupt walking with localized physics, staggered recovery and wounded gait. Escape routes stop at their far end during danger.
+
+2026-12-21 — Gore on NPC shot hits and severe player injury. Blood droplets leave temporary impact stains; heavy wounds pool.

@@ -1,3 +1,4 @@
+import {bleed} from './spatter'
 import {pose,limp,knock} from 'lib/motion'
 const {sin,cos,min,max,hypot}=Math
 import {sound} from 'lib/sound'
@@ -27,6 +28,7 @@ export function bystander(p,o,v,limit){let best=limit,who,bone
  trip(t,p.at.x,p.at.z);t.kick=[v[0]*1.8,.23+v[1],v[2]*1.8];t.afraid=now+17
  t.down=now+(t.wounds>1||bone==='head'?35:bone==='chest'?6.5:2.3)
  t.manner='down';sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',t,{gain:.57,rate:1.17});
+ bleed(o.x+best*v[0],o.y+best*v[1],o.z+best*v[2],v)
  return {x:o.x+best*v[0],y:o.y+best*v[1],z:o.z+best*v[2]}
 }
 function trip(t,x,z){limp(t,true);t.down=time.now+1.85;t.kick=[t.at.x-x,3,t.at.z-z];t.afraid=time.now+4;t.threat=[x,z]}

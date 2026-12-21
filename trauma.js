@@ -1,3 +1,4 @@
+import {bleed} from './spatter'
 import {demolition} from './fracture'
 import {move} from 'lib/motion/move'
 import {limp,knock} from 'lib/motion'
@@ -6,6 +7,7 @@ export const schema='range'
 const launch=spawn({trauma:{value:1,min:.5,max:1.65}})
 export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
  v.hp=Math.max(0,v.hp-Math.round(n));v.hit=1;p.impactTime=time.now;p.reason=cause;p.lastHurt=time.now
+ if(n>=17)bleed(p.at.x,p.at.y,p.at.z,[0,.15,0],!v.hp)
  if(n<17&&v.hp)return
  let m=p.motion.move,scale=lift>0?launch.trauma.value:.55
  p.fallState={vx:x*scale+(lift>0?m.x*.55:0),vz:z*scale+(lift>0?m.z*.55:0),vy:Math.max(0,lift)*scale,until:time.now+Math.min(2,.78+n*.017),kick:[x,lift,z],start:time.now}
