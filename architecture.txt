@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 661,
-  "updatedAt": "2026-12-21T23:13:45.616Z",
+  "basedOnSpecVersion": 665,
+  "updatedAt": "2026-12-21T23:18:40.476Z",
   "summary": "Gannon’s World Collider spans Amity, Artisans Valley and Marvel New York, with free roam, cases, vehicles and five playable characters. voyage.js routes destinations and player modes; scene builders, shared character systems and ordered world tools supply play.",
   "scriptPaths": [],
   "places": [
@@ -12,13 +12,13 @@
     "space 5 - outfit fitting studio; fitting.js stages live human rigs or Spider-Man, a plinth and studioWall for portraits; preview things are dynamic, with no start-data file."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js HUD/pause; titles.js title/settings; relay.js cast wheel; instruments.js vehicle gauges.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js HUD/pause and armor status; titles.js title/settings; relay.js cast wheel; instruments.js gauges.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js collection; pad.js HUD/pause; chart.js map and nyAtlas.js city atlas; showroom.js fleet; garage.js controls; firstLight.js/cove.js cases.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js cast of 5: Brody, Quint, Spyro, Spider-Man and Iron Man; actors.js, wings.js, spiderBody.js and iron.js rigs. Iron armor uses ironProfile.js skin marks through alloy.js; motorArt.js builds VU bodies incl. 1932 Ford.",
-    "Pictures - fitting.js live bust/portrait captures; stills.js world photos; Iron skin thumbnails in ironProfile.js, procedural franchise graphics, no generated 2D art. Marvel logo cdn/image-u2m7ajrm5.webp",
+    "Characters/models - catalog.js cast: Brody, Quint, Spyro, Spider-Man, Iron Man; actors.js, wings.js, spiderBody.js and iron.js rigs. ironProfile.js: 51 Iron skins in MCU, Comics, What If and Rivals; alloy.js draws pieces.",
+    "Pictures - fitting.js bust portraits; stills.js world photos; Iron skin thumbnails in ironProfile.js, procedural franchise graphics. Batch 5 portrait: cdn/value.0e0c6c11112e3070836dc15a8be5457858a64645d962319f715c25ee921f9d4d.webp",
     "Sounds - titles.js region score incl. Marvel cdn/hub-base-track-quiet-npbk0hzg.mp3; coastline.js district beds; Iron Man jet/repulsor and Ford V8 idle/horn in iron.js/garage.js.",
-    "Effects/materials - land/ground.js terrain/surfaces; highrise.js brick PBR; alloy.js shared Iron armor shader (realistic MCU plating, comic ink/mark variants); motorArt.js vehicle surfaces; sear.js burn marks from pulseHit.js.",
+    "Effects/materials - land/ground.js terrain/surfaces; highrise.js brick PBR; alloy.js shared armor shader, MCU plating/comic ink and painterly marks 110–119; motorArt.js surfaces; sear.js pulseHit.js burn marks.",
     "Repeated play parts - walk.js movement/swim and aerial.js Peter traversal; combat.js/silkFight.js attacks; iron.js flight/weapons; fracture.js breakables; gannoid.js pickups; garage.js driving; traffic.js/ny.js vehicles and lanes."
   ],
   "roots": [
@@ -34,15 +34,15 @@
     "outfits.js, amityKit.js, orcaKit.js - stable skin IDs, equipped choices and costume cuts; actors.js, wings.js, select.js, skins.js and fitting.js resolve appearances.",
     "spiderProfile.js - Peter skin categories/cuts and shader finish names; spiderBody.js reads finishes and outfits.js resolves equipped appearance; spider.vu describes Spider-Mobile.",
     "dragonProfile.js - Spyro level and edition appearance records; wings.js resolves edition/palette while dragonCut.js renders cut geometry and shader.",
-    "ironProfile.js - Iron Man metadata: Mark 7 default, 32 MCU and 9 Comics skin records, two tabs, thumbnails/prices and Ford VU; catalog.js registers it, iron.js implements it.",
+    "ironProfile.js - Iron metadata: 51 skins in MCU/Comics/What If/Rivals, Mark 7 default; four tabs, thumbnails/prices and Ford VU; catalog.js registers, iron.js implements marks.",
     "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, follow.js reads fittingRoom cameraAt.",
-    "skins.js - cast skin collection and local selection/layout/input; select.js and roam.js open it, roam.js calls skinStep while fittingRoom exists; MCU/Comics tabs render for Iron Man.",
+    "skins.js - cast skin collection and local selection/layout/input; select.js and roam.js open it, roam.js calls skinStep while fittingRoom exists; Iron collection renders MCU, Comics, What If Series and Rivals tabs.",
     "durability.js - buildsHP per-hero max HP and blast/fall/impact/launch multipliers; trauma.js uses injury() and buildsHP for damage, knockback and recovery."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds and nyFound; routes transfers and opens skins.",
     "firstLight.js and cove.js - per-player case stages, timers, props, people, audio and case camera; LevelManager stores cleared/lastAmity; pad.js and duty.js render/check cases.",
-    "catalog.js and profiles - cast/world/mission definitions, skin cuts and edition/vehicle metadata; ironProfile.js adds Iron Man armor skin records and Ford VU data.",
+    "catalog.js and profiles - cast/world/mission definitions, economy/unlocks, skin cuts and edition/vehicle metadata; ironProfile.js adds Iron Man armor skin records and Ford VU data.",
     "realm.js/valleyBuild.js - realm props and enemy valeNest/valeHP/valeWind/valeNext/valeDead/valeLit; valleyBuild updates voyage boss/hp/charge on combat.",
     "walk.js on you.yml - player movement/jump/swim and surface state; writes motion.move/footfalls; aerial.js adds Peter weaving, zip and web/perch state.",
     "eye.js - local eye.look and eye.own aim/camera link; follow.js positions camera, including fittingRoom cameraAt; combat.js and impacts.js trace mainCamera.",
@@ -61,7 +61,7 @@
     "marvel.js registers 37 New York sites → city.js builds exteriors/doors; site 0 creates stark.js tower and penthouse.js interior; nyAtlas.js routes/discovers sites.",
     "walk.js calls aerial.weave() for Peter → facade.js supports wall grip; aerial writes traversal, spiderBody.js animates it and aerial.threads() draws webs.",
     "walk.js imports iron.thrust/grounded and combat.js imports iron.weapons → voyage hero 4 drives suit flight/actions; iron.js calls pulseHit() for blast impacts, which spawns sear decals and damages surroundings.",
-    "skins.js confirm writes voyage.activeSkinIds by character → iron.js resolves Iron Man's selected mark into suit pieces; alloy.js draws each encoded part with shared shader and MCU/comic treatment."
+    "skins.js confirm writes voyage.activeSkinIds by character → iron.js resolves selected skin visualOverride.mark into mark*10+piece alloy IDs; alloy.js uses mark-specific geometry and shader treatment."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary by player.",
@@ -71,7 +71,7 @@
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
     "garage.js, fleet.js, motorArt.js, handling.js, chassis.js and traffic.js - Blazer, Orca, Spider-Mobile, Ford Roadster, civilian cars and NYC taxis vary by body/handling; traffic follows lane loops.",
-    "ironProfile.js → iron.js/alloy.js - 32 MCU and 9 Comics armors share the suit rig and sockets; mark-specific plating, reactor forms, finishes and comic ink vary. Mark 7 remains default."
+    "ironProfile.js → iron.js/alloy.js - 32 MCU, 15 Comics, 2 What If and 2 Rivals skins share suit rig/sockets; marks 110–119 add comic/painterly geometry and emissive finishes; Mark 7 remains default."
   ],
   "probableOrphans": [
     "look.js",
@@ -83,7 +83,7 @@
     "world.yml order places garage before traffic and portraitBody before spiderStage, iron and spiderBody. Scene builders and case/duty/skin handlers are dynamic calls, not tools.",
     "LevelManager.ready requires earlier missions for the same film to be cleared; stories 1–5 share the JAWS film record and progress via voyage.cleared and lastAmity.",
     "Marvel New York's 37 numbered owls share atlas, discovery, doors and city construction; preserve 80 m grid, x≈−3000 origin, river crossings and cityRev 10. Tower penthouse is on the crown; street/helipad access uses roam.js gates.",
-    "Iron armor pieces use alloy.js u16/local IDs mark*10+piece; ironProfile.js mark/skin IDs and shader mapping feed this same rig and shader. Preserve Mark 7 default and stored voyage.activeSkinIds across new MCU/Comics additions."
+    "Iron pieces use alloy.js IDs mark*10+piece; ironProfile.js mark values 110–119 map new armors and local finish branches in alloy.js; marks 117's right arm/hand use pieces 8/9. Preserve Mark 7 default and voyage.activeSkinIds."
   ],
-  "basedOnManifest": "33231b823f390fc63bddd6d71ce04f46d6f5a6c538d4a944af1683705a54617b"
+  "basedOnManifest": "3003ade863cfcfd4f17021521475e15bfda2eb33c5ac54fc0fb78d09a6a5ce66"
 }
