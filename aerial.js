@@ -67,7 +67,7 @@ function swing(p,s,x,z,dt){let m=p.motion.move,a=p.at,v=p.voyage,t=time.now
  if(a.y<3.4)pull=max(pull,(3.5-a.y)*2.6+(dx*m.x+dz*m.z)/r)
  let adjust=(pull-radial)/r;m.x+=dx*adjust;m.z+=dz*adjust;m.vy+=dy*adjust
  let speed=hypot(m.x,m.z,m.vy);if(speed>48){m.x*=48/speed;m.z*=48/speed;m.vy*=48/speed}
- m.wings=1;v.spLean=clamp(atan2(along,dy),-.9,.95);v.spPitch=atan2(dy,along);pose(p,s.hand===1?1:2,unit(.5-along/(b.r*1.5)));cords(s,s.hand===1?b:null,s.hand===-1?b:null)
+ m.wings=.999;v.spLean=clamp(atan2(along,dy),-.9,.95);v.spPitch=atan2(dy,along);pose(p,s.hand===1?1:2,unit(.5-along/(b.r*1.5)));cords(s,s.hand===1?b:null,s.hand===-1?b:null)
  if(along< -min(b.r*.56,15)||u>2.05||dy<2){s.pivot=null;s.release=t;s.free=t+.49}
 }
 function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=p.walk.move,t=time.now
@@ -87,7 +87,7 @@ function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=
  if(up>.05||m.vy>1){forward(m,u,v,5);m.vy=8.2;beat(s,8,.45);s.free=t+.34;timer(p,s)}return true}
  if(!m.airborne&&up<-.2){s.wall=null;s.noWall=t+.25;return false}
  let speed=run?10:3.9,drift=clamp((h.distance-.47)*14,-3,5)
- m.x=-v*side*speed+drift*u;m.z=u*side*speed+drift*v;m.vy=up*speed;m.wings=1
+ m.x=-v*side*speed+drift*u;m.z=u*side*speed+drift*v;m.vy=up*speed;m.wings=.999
  w.f=(w.f+hypot(up,side)*speed*dt*.36)%1;p.rotation.y=p.voyage.spYaw=atan2(-u,-v);p.voyage.spPitch=atan2(side,up);pose(p,run?7:6,w.f);return true
 }
 export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at,t=time.now,x=-sin(turn),z=-cos(turn),air=m.airborne&&!m.swims
@@ -95,7 +95,7 @@ export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at
  let s=p.weaving??(p.weaving={space:a.space,scan:0,release:-2,free:0});cords(s);m.wings=0;pose(p,0);v.spLean=0;v.spPitch=mainCamera?.rotation.x||0
  if(!air||p.spZips==null)p.spZips=2
  let run=v.spHold.held||p.spTouchHold,dive=v.spDive.held||p.spTouchDive,perch=v.spPerch.pressed||p.spTouchPerch;p.spTouchPerch=false
- if(p.spActionUntil>t){unthread(p);if(air)m.vy-=11*dt;return}
+ if(p.spActionUntil>t){let charges=p.spZips;unthread(p);p.spZips=charges;if(air)m.vy-=11*dt;return}
  if(!s.zip&&t>=s.scan)ledge(p,s,x,z,v.spPitch)
  p.spHasPerch=!!s.target&&!s.zip
  if(perch&&s.target&&!s.zip){p.spPerchUsed=t;s.zip={...s.target,start:t};s.pivot=s.wall=s.rest=null;s.id=0;cue(twang,1.24)}
@@ -103,12 +103,12 @@ export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at
  if(jump&&d<6)b.jump=true
  if(d<.64){s.zip=null;s.rest=t+.27;p.spZips=2;m.x=m.vy=m.z=0;haptic('soft');if(b.jump)jump=true}
  else if(age>1.7)s.zip=null
- else{let speed=min(39,d/dt)/d;m.x=dx*speed;m.vy=dy*speed;m.z=dz*speed;m.wings=1;cords(s,b,b);v.spPitch=atan2(dy,hypot(dx,dz));pose(p,5,age*2);return}}
+ else{let speed=min(39,d/dt)/d;m.x=dx*speed;m.vy=dy*speed;m.z=dz*speed;m.wings=.999;cords(s,b,b);v.spPitch=atan2(dy,hypot(dx,dz));pose(p,5,age*2);return}}
  if(s.rest){if(jump){launch(p,s,x,z,s.rest>t?37:19,14);return}if(s.rest>t||(!forwardInput&&!right&&!air)){pose(p,25);return}s.rest=null}
  if(!run&&s.pivot){s.release=t;s.pivot=null}
  if(air&&jump&&(s.pivot||t-s.release<.3)){launch(p,s,x,z,clamp(hypot(m.x,m.z)+9,25,46),clamp(m.vy+9,12,22));return}
  if(wallMove(p,s,x,z,run,jump,dt))return
- if(air&&run&&s.free<=t&&!dive){swing(p,s,x,z,dt);return}
+ if(air&&run&&s.free<=t&&(m.vy>1||m.vy< -3||s.pivot)&&!dive){swing(p,s,x,z,dt);return}
  s.pivot=null
  let dx=x*forwardInput-z*right,dz=z*forwardInput+x*right
  if(!air){let g=1-exp(-dt*(s.id===10?4:12)),pace=m.swims?5:run?12:6.4
