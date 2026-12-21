@@ -202,10 +202,17 @@ function shoreIdle(b,t,q,second){
  const ease=(start,d)=>{let x=Math.max(0,Math.min(1,(t-start)/d));return x*x*(3-2*x)},w=ease(0,.76)*(1-ease(3.65,.95)),wave=Math.sin(t*3.8)
  const set=(bone,x,y,z)=>pose(b,bone,x,y,z,w)
  if(q&&!second){
- // Slow overhead stretch, elbows leading, then lean into each shoulder.
- let lean=.21-.4*ease(1.15,1.6),lift=ease(.18,.88)*(1-ease(3.05,.88))
- set('head',.26*lift,-lean,-lean);set('spine',.12*lift,0,lean);set('chest',.12*lift,lean*.42,lean*.46)
- for(let d of [-1,1]){let side=d>0?'right':'left';set(side+'UpperArm',.14+.4*lift,0,-d*(.56+2.06*lift+d*lean));set(side+'LowerArm',.36+.52*lift+d*lean,0,0)}
+ // Open the chest and roll the shoulders back without lifting past shoulder level.
+ const pulse=(x)=>{let u=Math.min(1,Math.max(0,x));return u*u*u*(10+u*(-15+6*u))}
+ const arc=(delay)=>pulse((t-delay)/1.65)*(1-pulse((t-2.24-delay)/1.77))
+ const lift=arc(.12),roll=Math.sin((t-.25)*1.52)*lift
+ set('head',.12*lift,-.14*roll,-.09*roll)
+ set('spine',.046*lift,0,.035*roll);set('chest',.085*lift,.057*roll,.04*roll)
+ for(let d of [-1,1]){
+  let side=d>0?'right':'left',reach=arc(.13+.12*d)
+  set(side+'UpperArm',-.06-.26*reach+.085*roll,.06*d*reach,-d*(.55+.62*reach))
+  set(side+'LowerArm',.19+.27*arc(.31+.11*d),0,0)
+ }
  }else if(q){
  // Loosen the elbows, shake the salt off both sleeves.
  set('head',-.49,.31-.62*ease(1.52,.84),.09);set('chest',-.18,0,.04*wave)
