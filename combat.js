@@ -1,3 +1,4 @@
+import {wound} from './damage'
 import {trace,strikeAt} from './impacts'
 import {pose} from 'lib/motion'
 import {actor,rigOf} from './actors'
@@ -84,7 +85,7 @@ if(ult>0&&salvo){
  if(ult<.51&&was>=.51){act(shooter,'throw');audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',p,1.45);p.shotAt=time.now}
  if(ult>0)return
  ult=0;power=true;p.impactTime=time.now;p.dramatic=null;salvo=null
- let spot=[1,dest.x,dest.y+.45,dest.z];audio('cdn/sfx-massive-explosion-boom.mp3',spot,2)
+ for(let t of near([1,dest.x,dest.y,dest.z],5,"motorArt"))wound(t,110,-1);let spot=[1,dest.x,dest.y+.45,dest.z];audio('cdn/sfx-massive-explosion-boom.mp3',spot,2)
  let flash=make(15,...spot.slice(1));flash['light/lamp']={range:15,intensity:130};flash.color=q?[.85,.11,208]:[.87,.17,56];flash['fx/emit']={fire:q?0:9,mist:q?7:1,smoke:q?0:2,glow:.5,out:8,push:[0,6,0],lasts:.24};fx(flash,.36,(u,d)=>u.light.lamp.intensity*=Math.exp(-14*d))
  for(let i=0;i<18;i++){
  let w=i*2.4,r=.6+i*.123,b=make(15,...spot.slice(1)),h=.46+i%5*.15
@@ -101,7 +102,7 @@ let strike=input.fight&&!power,damage=power?150:q?39:16
 if(power){}else if(strike){act(actor(p),rigOf(p).swings[(combo+1)%3]);audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;last=clock;delay=.32;damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:.23;if(!q){const hitSpot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box)
  if(hitSpot){dest=hitSpot;box=target=null}
  else if(box)strikeAt('wood',{x:dest.x-x*.5,y:dest.y,z:dest.z-z*.5,nx:-x,ny:0,nz:-z},false)
- p.roundsLeft=--ammo;p.shotAt=time.now;gun.worn.rotation=[raise?-.04:.39,0,0];gun.muzzle={strength:1,seed:clock*17}}audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',[1,hand.x,hand.y,hand.z],1.1);if(q)line(hand,dest,11,.03,.3)}
+ p.roundsLeft=--ammo;p.shotAt=time.now;gun.worn.rotation=[raise?-.04:.39,0,0];gun.muzzle={strength:1,seed:clock*17}}audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',[1,hand.x,hand.y,hand.z],1.1);if(q){let spot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box);if(spot){dest=spot;target=null}line(hand,dest,11,.03,.3)}}
 if(!target)return
 const impact=[1,dest.x,dest.y,dest.z];if(!box||q||strike||power)audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));if(!box&&!power&&!strike&&!q)strikeAt('water',{x:dest.x,y:dest.y,z:dest.z,nx:0,ny:1,nz:0,quiet:true},false);else if(!box||q||strike||power)spray(dest,box?11:10,9);if(!power)v.charge=Math.min(100,v.charge+12)
 if(box){if((box.hp-=damage)<=0){remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');remove(fish);fish=null}}

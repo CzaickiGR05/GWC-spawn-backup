@@ -1,3 +1,4 @@
+import {hitRide} from './damage'
 import {level} from 'lib/water'
 import {sound} from 'lib/sound'
 import {raycast} from 'lib/ray'
@@ -65,6 +66,6 @@ export function trace(p,cam,dir,target,box){
  }
  if(target&&(!h||l>d-(box?.64:2)))return null
  if(!h)return null
- strikeAt(h.decor||(h.wet?'water':surface(h.thing,h.x,h.y,h.z)),h,!h.decor)
+ if(hitRide(h.thing,h,p.voyage.hero?35:20))h.decor="metal";strikeAt(h.decor||(h.wet?'water':surface(h.thing,h.x,h.y,h.z)),h,!h.decor)
  return {x:h.x,y:h.y,z:h.z}
 }

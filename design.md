@@ -82,3 +82,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 · Replaced the steep cape road ramp with my 6.2 m rise spread over 121 m, maximum grade 7.7 percent on the climb.
 2026-12-21 · Heavy vehicle feel: my axle-slip model with load transfer, speed-sensitive rack, three forward ratios, rear grip cut on Space, hull yaw inertia and lateral drift. Grip and steering adjustable.
 2026-12-21 · V opens searchable unlocked fleet, saved favorites, 24 most recent, land/water tabs and bounded page of results. Select before placement.
+2026-12-21 · Vehicle damage from impacts and gunfire degrades acceleration, tire hits pull steering and critical zone damage starts a short fire before destruction.

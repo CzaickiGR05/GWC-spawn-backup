@@ -11,7 +11,7 @@ house(13,487,148);put(27,490,151).refined=true;put(13,487,148);for(let j=0;j<5;j
 for(let x=340;x<=440;x+=10){for(let s of [-1,1]){if(x===390||x===410)continue;let z=156+s*10,a=s>0?P:0;if(x!==370||s>0)house((x===400&&s>0)?12:8+Math.floor(r()*4),x,z,a);if(x===400&&s>0)put(12,x,z,a);put(9,x,156+s*5,s<0?0:P).rotation.z=s*.026;if(s<0)put(10,x+4.8,151.6)} }
 for(let x of [385,395,405,415])put(11,x,156)
 for(let i=0;i<8;i++){let x=299+22*(i%2),z=-99+15*Math.floor(i/2);house(13,x,z,i%2?-1.57:1.57);if(roadsD(x,z+5)>6)put(16,x,z+5)}
-for(let i=0;i<32;i++){let x=250+3*i,z=247+.043*(x-250);if(Math.abs(x-316)<3)continue;put(2,x,z);put(18+i%3,x,z,0,h(x,z)+4.4,1,'cape',true)}
+for(let i=0;i<32;i++){let x=250+3*i,z=247+.043*(x-250);if(Math.abs(x-316)<3)continue;put(2,x,z+.34*Math.sin(i*7),.09*Math.cos(i*9));put(18+i%3,x,z,0,h(x,z)+4.4,1,'cape',true)}
 for(let x of [181,239,316,363,401])put(6,x,255,0,0);for(let i=0;i<88;i++){let x=165+r()*231,z=253+r()*9;if((x>315&&x<333)||[181,239,316,363,401].some(a=>Math.abs(x-a)<3)||bank(x,z)<4)continue;put(i%7?3+i%3:15,x,z,r()*P,h(x,z),.78+r()*.32,'cape',true)}
 for(let i=0;i<50;i++)if(i%8)put(16,191+i*4,244+.04*i);for(let i=0;i<9;i++)put(25,350,239+i*4,0,.19)
 put(14,330,291,0,-1.35);let wreck=house(4,374,306,.67,-3.4);wreck.rotation.z=.91
