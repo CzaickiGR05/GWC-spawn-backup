@@ -14,3 +14,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Creator heard beach audio during selection. Replace hero-first with title → world (one per franchise) → global free-roam cast → deploy. No map instantiated until world confirmation; keep collider audio until deployment. No speculative roster slots. Only Brody & Quint; future levels require their assigned hero, not a restriction on free roam.
 
 2026-12-21 — GWC Wiki V68 upload sets glass navigation, teal background, coral controls and green captions. Use photo cards in place of circular slots.
+
+2026-12-21 — World selection uses full width for franchise logos instead of character split preview. Select a logo directly.
