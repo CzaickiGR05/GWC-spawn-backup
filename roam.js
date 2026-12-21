@@ -125,11 +125,17 @@ function remarks(p){
  if(ride&&ride!==previous&&ride.motorArt!==undefined){p.nextCue=time.now+6;let id=p.voyage.hero*2+ride.motorArt;speak(p,alternate(p,12+id,aboard[id]));return}
 
  let v=p.voyage,now=time.now,old=p.cueState,wet=p.motion.move.swims||p.at.y< -1.06
- let state=p.cueState={hero:v.hero,hp:v.hp,boss:v.boss,wet,fin:!!dorsal,load:p.loadingGun,fire:p.shotAt,money:v.gannoidsBalance,deep:wet?(old?.deep||now):0,aim:p.shoulder}
+ let state=p.cueState={hero:v.hero,hp:v.hp,boss:v.boss,wet,fin:!!dorsal,load:p.loadingGun,tether:p.castTime,money:v.gannoidsBalance,deep:wet?(old?.deep||now):0,aim:p.shoulder}
  if(!old||old.hero!==v.hero||who||v.hp<=0||p.deck||v.seat||p.fallState||p.nextCue>now)return
- let event= v.hp<43&&old.hp>=43?1:v.boss&&!old.boss?4:state.fin&&!old.fin?0:!wet&&old.deep&&now-old.deep>2?3:v.hero?state.fire!==old.fire?2:state.money>old.money?5:-1:state.load&&!old.load?2:state.money>old.money?5:-1
+ let event= v.hp<43&&old.hp>=43?1:v.boss&&!old.boss?4:state.fin&&!old.fin?0:!wet&&old.deep&&now-old.deep>2?3:v.hero?state.tether!=null&&state.tether!==old.tether?2:state.money>old.money?5:-1:state.load&&!old.load?2:state.money>old.money?5:-1
  if(event<0)return
  let i=event+6*v.hero;if(heardExtra[i]>now)return
+ // The two line warnings describe a thrown tether, never an ordinary harpoon shot.
+ if(i===8){
+  heardExtra[i]=now+180
+  const seen=p.voiceHistory?.has(variants[8]);if(seen&&p.voiceHistory?.has(extras[8]))return
+  p.nextCue=now+9;speak(p,seen?extras[8]:variants[8]);return
+ }
  heardExtra[i]=now+49;p.nextCue=now+7;speak(p,alternate(p,i,extras[i]))
 }
 const visitorLines=[['cdn/value.ab157f8cba3c57251d1cb1b500cd574890523774b6d5003f9bf711044818eab4.mp3','cdn/value.3dbbbc356b3b7bd618f1ee2b58831983298988ed5bc4874202287f9de4acaf59.mp3'],['cdn/value.430adb6ef627906d97c8a8e34fd76903dead98b94bc500d828c41df51f7a14c8.mp3','cdn/value.7b3aca0a1a0a616d8669773b0f415c81ecb62f2c60b98c49ec6a2af37316f71c.mp3'],['cdn/value.b0daba68bc946dfde2b79c35bfb04a4233dbc78ac4115f72372dd8a76873ce01.mp3','cdn/value.c2a7580f9ec9c9c6b5558cbffb3fd184e6bcfce762fcecce80e64e1df6467c82.mp3']]
