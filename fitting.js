@@ -144,7 +144,7 @@ export function spin(s,dt){
 // Its existing 0.48 rad lens in studio 3 also supplies the quick-change wheel.
 let sitter=null
 export function portraitSession(skin){let iron=skin?.id==='iron_man_mcu_mark_7',idx=iron?4:3;
- if(sitter&&(sitter.skin!==skin||bust(idx,skin))){for(let o of sitter.body.bits||[])destroy(o);destroy(sitter.body);destroy(sitter.wall);sitter=null}
+ if(sitter&&(!skin||sitter.skin!==skin||bust(idx,skin))){for(let o of sitter.body.bits||[])destroy(o);destroy(sitter.body);destroy(sitter.wall);sitter=null}
  if(typeof spawnSpider!=="function"||!skin||bust(idx,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
  let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94
  if(!sitter){
