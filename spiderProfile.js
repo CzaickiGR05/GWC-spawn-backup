@@ -36,8 +36,8 @@ for(const [cut,name,cost,firstAppearance,description] of [
  const c=spider.skinCategories[cut>=18?2:1],id='spiderman_'+c.id+'_'+name.toLowerCase().replaceAll(' ','_')
  spider.skins.push({id,name,categoryId:c.id,subcategoryLabel:c.label,firstAppearance,description,gannoidsValue:cost,isDefault:false,isUnlocked:true,isGwcogOriginal:false,visualOverride:{modelRef:id,cut},thumbnailAsset:null,unlockCondition:null})
 }
-for(const [id,label] of [['what_if','What If'],['your_friendly_neighbor','Your Friendly Neighbor'],['standalone','Standalone'],['spectacular','Spectacular']])spider.skinCategories.push({id,label,sortOrder:spider.skinCategories.length+1})
-export const finishes=['pbr_realistic','cel_what_if','cel_comic_yfn','cel_retro_1967','cel_animated_spectacular']
+for(const [id,label] of [['what_if','What If'],['your_friendly_neighbor','Your Friendly Neighbor'],['standalone','Standalone'],['spectacular','Spectacular'],['animated_spider_verse','Animated Spider-Verse'],['insomniac','Insomniac']])spider.skinCategories.push({id,label,sortOrder:spider.skinCategories.length+1})
+export const finishes=['pbr_realistic','cel_what_if','cel_comic_yfn','cel_retro_1967','cel_animated_spectacular','cel_90s_unlimited','cel_tnas_2003','cel_spider_verse']
 for(const item of spider.skins)item.visualOverride.shaderProfile=finishes[0]
 const neighbor='Your Friendly Neighborhood Spider-Man (2025)'
 ;[
@@ -50,5 +50,15 @@ const neighbor='Your Friendly Neighborhood Spider-Man (2025)'
 [6,'Turn Off the Dark','turn_off_the_dark',0,2100,'Spider-Man: Turn Off the Dark (2011 Broadway Musical)','The theatrical Broadway stage suit featuring high-contrast silver webbing and an ornate custom chest spider.'],
 [6,'1977','1977',0,1000,'The Amazing Spider-Man (1977 TV Series)','Retro 1970s prime-time live-action suit complete with vintage knit fabric creases and dark reflective lenses.'],
 [6,'1967 Show','1967_show',3,1300,'Spider-Man (1967 Animated Series)','Classic 1967 cartoon charm with thick hand-drawn ink lines, flat primary colors, and an iconic un-webbed torso.'],
-[7,'Classic','spectacular_classic',4,2700,'The Spectacular Spider-Man (2008 Animated Series)','Lean animated agility complete with oversized expressive lenses, crisp cel-shading, and classic underarm web-wings.']
+[7,'Classic','spectacular_classic',4,2700,'The Spectacular Spider-Man (2008 Animated Series)','Lean animated agility complete with oversized expressive lenses, crisp cel-shading, and classic underarm web-wings.'],
+[7, "Black Suit", "spectacular_black_suit", 4, 2800, "The Spectacular Spider-Man (2008 Animated Series)", "Alien symbiote power layered over the classic animated silhouette—pitch-black webbing, stark white emblem, and dangerous momentum."],
+[6, "Unlimited", "unlimited", 5, 3500, "Spider-Man Unlimited (1999 Animated Series)", "Reed Richards' Counter-Earth nanotech suit complete with jagged crimson armor striping and a translucent web-cape."],
+[6, "TNAS", "tnas", 6, 2250, "Spider-Man: The New Animated Series (2003)", "Early-2000s cel-shaded CGI grit featuring gleaming metallic silver webbing and stark comic-ink shadow contrast."],
+[8, "Classic", "spiderverse_classic", 7, 2500, "Spider-Man: Into the Spider-Verse (2018)", "Multiverse-ready classic red and blue rendered with vibrant halftone print texture and hand-inked comic energy."],
+[8, "Sweatpants", "spiderverse_sweatpants", 7, 1500, "Spider-Man: Into the Spider-Verse (2018)", "Classic mentor gear paired with trusty pinstriped sweatpants and bare feet for low-effort dimensional mentoring."],
+[8, "Robed", "spiderverse_robed", 7, 3200, "Spider-Man: Across the Spider-Verse (2023)", "Unmasked dad-mode Peter B. Parker swinging into multiversal emergencies in an open pink bathrobe and Spider-Man slippers."],
+[8, "India", "spiderverse_india", 7, 4000, "Spider-Man: Across the Spider-Verse (2023)", "Mumbattan's effortless web-slinger—flowing indigo sash, golden bangles, intricate turquoise motifs, and immaculate hair."],
+[9, "Advanced", "insomniac_advanced", 0, 3700, "Marvel's Spider-Man (2018)", "Otto Octavius-assisted athletic redesign featuring reinforced white carbon-fiber spider plating and high-mobility tactical weaves."],
+[9, "ESU", "insomniac_esu", 0, 1800, "Marvel's Spider-Man (2018)", "Masked campus pride—a vintage Empire State University tee, worn denim, sneakers, and wrist web-shooters."],
+[9, "Dark", "insomniac_dark", 0, 3800, "Marvel's Spider-Man (2018)", "Black Cat's sleek tactical gift—matte carbon-fiber stealth armor accented by faceted metallic crimson lenses and emblem."]
 ].forEach(([index,name,key,profile,gannoidsValue,firstAppearance,description],i)=>{const id='spiderman_'+key,c=spider.skinCategories[index-1];spider.skins.push({id,name,categoryId:c.id,subcategoryLabel:c.label,isUnlocked:true,isDefault:false,isGwcogOriginal:false,thumbnailAsset:null,unlockCondition:null,description,firstAppearance,gannoidsValue,visualOverride:{cut:21+i,modelRef:id,shaderProfile:finishes[profile]}})})
