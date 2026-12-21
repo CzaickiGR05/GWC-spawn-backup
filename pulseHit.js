@@ -2,6 +2,9 @@ import {raycast} from 'lib/ray'
 import {level} from 'lib/water'
 import {strikeAt,surface} from './impacts'
 import {smash} from './fracture'
+import {shockWind} from './breeze'
+import {crater} from './sandbank'
+import {wound} from './damage'
 import {hitRide} from './damage'
 function finish(h){let {thing:t,x,y,z,nx,ny,nz}=h
  if(h.wet||t?.water?.body)return 'water'
@@ -16,7 +19,7 @@ function finish(h){let {thing:t,x,y,z,nx,ny,nz}=h
  return !t&&y<.23?'road':'stone'}
  return x>950?'stone':surface(t,x,y,z)
 }
-export function pulseHit(p,eye,dir,palm,end,lock){
+export function pulseHit(p,eye,dir,palm,end,lock,beam=null){
  const space=p.at.space,aim=raycast(eye,dir,90,p)
  let target=lock?.o
  if(aim&&target&&aim.thing!==target&&aim.distance<lock.l-.55)target=null
@@ -30,6 +33,25 @@ export function pulseHit(p,eye,dir,palm,end,lock){
  if(t?.motorArt!==undefined)target=t
  h.space=space;h.forceScale=4.2
  let mat=finish(h),at=[space,h.x+h.nx*.16,h.y+h.ny*.16,h.z+h.nz*.16]
+ if(beam){
+ let now=time.now,last=beam.contact,dist=last?Math.hypot(h.x-last.x,h.y-last.y,h.z-last.z):100
+ if(beam.puff>now)return {point:h}
+ beam.puff=now+.068
+ let wet=mat==='water',fresh=dist>.56||!last||now>last.until
+ let car=t?.motorArt!==undefined?t:t?.at?.parent
+ if(car?.motorArt!==undefined){mat='metal';car.roadV=0
+ if(!car.ruined){hitRide(t,h,54);if(!car.fuse)wound(car,105,-1.4,0,.7)}}
+ if(t)smash(t,170,u[0],u[2])
+ if(fresh){beam.contact={x:h.x,y:h.y,z:h.z,until:now+.52}
+ if(space===1&&h.x>-1500){shockWind(h.x,h.y,h.z);if(mat==='sand'&&h.ny>.7)crater(h.x,h.y,h.z)}
+ if(!wet&&car?.motorArt===undefined&&!t?.broken){
+ spawn({sear:1,passable:true,at:[space,h.x+h.nx*.023,h.y+h.ny*.023,h.z+h.nz*.023],rotation:[-Math.atan2(h.ny,Math.hypot(h.nx,h.nz)),Math.atan2(h.nx,h.nz),Math.random()*6.28],size:[1.68,1.68,.03],ends:now+24})}}
+ h.forceScale=9;h.quiet=beam.ring>now;if(!h.quiet)beam.ring=now+.3
+ strikeAt(mat,h,fresh&&mat!=='metal'&&!wet)
+ spawn({at,passable:true,portraitVoice:true,color:[.87,.12,210],'light/lamp':{intensity:440,range:9,castShadow:false},ends:now+.105})
+ spawn({at,passable:true,portraitVoice:true,color:wet?[.95,.03,220]:[.51,.03,58],'fx/emit':{mist:wet?21:0,dust:wet?0:8,fire:wet?0:4,smoke:wet?0:6,out:4,push:[h.nx*5,h.ny*5+3,h.nz*5],lasts:.72},ends:now+.14})
+ return {point:h}
+ }
  if(t){if(hitRide(t,h,28))mat='metal';else smash(t,56,u[0],u[2])}
  strikeAt(mat,h,mat!=='water'&&mat!=='metal')
  let wet=mat==='water',hot=mat==='metal'||mat==='glass'
