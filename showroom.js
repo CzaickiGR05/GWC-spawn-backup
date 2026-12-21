@@ -6,7 +6,7 @@ let root,buttons=[],sig='',tab=0,idx=0,all=[],hits=[],query=null,stars=[],recent
 const clean=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 export function remember(p,id){recent=[id,...recent.filter(i=>i!==id)].slice(0,24);p.motorList.recent=JSON.stringify(recent)}
 function read(s){try{let a=JSON.parse(s);return Array.isArray(a)?a:[]}catch{return []}}
-export function show(p,wet){p.showroom=true;field.text='';tab=idx=0;query=null;stars=read(p.motorList.stars);recent=read(p.motorList.recent);all=fleet.filter(o=>allowed(p,o.id)).map(o=>({...o,key:clean([o.name,cast[o.hero].name,cast[o.hero].universe,o.sea?'water boat':'land car'].join(' '))})).sort((a,b)=>Number(b.sea===wet)-Number(a.sea===wet)||a.name.localeCompare(b.name))}
+export function show(p,wet){p.showroom=true;field.text='';tab=idx=0;query=null;stars=read(p.motorList.stars);recent=read(p.motorList.recent);all=fleet.filter(o=>allowed(p,o.id)).map(o=>({...o,key:clean([o.name,cast[o.hero].name,cast[o.hero].universe,o.sea?'water boat':'land car police'].join(' '))})).sort((a,b)=>Number(b.sea===wet)-Number(a.sea===wet)||a.name.localeCompare(b.name))}
 export function close(p){p.showroom=false;for(let [b,a] of buttons)if(a==='focus')destroy(b);if(root)destroy(root);root=null;sig='';buttons=[];field.textInput.focused=false;field.style='display:none'}
 export function catalog(p,n){let v=p.voyage,focus=field.textInput.focused,action=buttons.find(([b])=>b.press.pressed)?.[1], [x,y,w,h]=canvas.safeArea,W=Math.min(610,w-24),H=Math.min(210+55*Math.min(7,Math.max(2,all.length)),h-18),L=x+(w-W)/2,T=y+(h-H)/2,rows=Math.max(1,Math.floor((H-210)/55))
 if(action==='close'||n.pause||!focus&&(n.back||v.open.pressed)){close(p);return null}
@@ -18,7 +18,7 @@ if(!focus){idx+=n.down?1:n.up?-1:0;if(pointer.wheel)idx+=Math.sign(pointer.wheel
 if(action==='next'||action==='prev')idx+=action==='next'?rows:-rows
 idx=Math.max(0,Math.min(idx,hits.length-1));if(action?.startsWith('save')||!focus&&n.info&&hits.length){let id=action?.startsWith('save')?+action.slice(4):hits[idx].id;stars=stars.includes(id)?stars.filter(i=>i!==id):[id,...stars];p.motorList.stars=JSON.stringify(stars);query=null;sig=''}
 if(action?.startsWith('go')||!focus&&n.ok&&hits.length){let id=action?+action.slice(2):hits[idx].id;close(p);return id}
-let key=[tab,idx,q,w,h,x,y,focus].join(':');if(key===sig)return null;sig=key;for(let [b,a] of buttons)if(a==='focus')destroy(b);if(root)destroy(root);buttons=[]
+let key=['openCab',tab,idx,q,w,h,x,y,focus].join(':');if(key===sig)return null;sig=key;for(let [b,a] of buttons)if(a==='focus')destroy(b);if(root)destroy(root);buttons=[]
 function box(style,text,act,children=[]){let b=spawn({style:'display:flex;align-items:center;color:#eaf6ff;font:bold 14px Arial;'+style,text,children,...(act?{press:{}}:{})});if(act)buttons.push([b,act]);return b}
 const btn='justify-content:center;background:#203747;border-radius:4px;cursor:pointer;height:34px;&:hover{background:#375466;}'
 let start=Math.floor(idx/rows)*rows,content=[box('width:100%;justify-content:space-between;height:34px','',null,[box('font:bold 21px Arial','VU  /  GARAGE'),box('color:#ecc987',`${hits.length} available`),box(btn+'width:34px','×','close')]),box('height:42px',''),box('gap:4px;width:100%','',null,names.map((s,i)=>box(btn+'flex:1;font-size:'+(W<430?11:14)+'px;'+(tab===i?'background:#ffcf86;color:#0b202c':''),s,'tab'+i)))]
@@ -35,7 +35,14 @@ function badge(o,box){
  if(o.sea){
  part(28,2,2,25,gold);part(20,5,17,1,ivory);part(41,2,1,25,trim,0,-48);part(16,8,1,17,trim,0,27);part(25,1,7,2,ivory,1);part(17,14,21,11,ivory,1);part(15,13,25,2,gold,1);for(let i=0;i<3;i++)part(19+i*6,16,5,5,glass,1);part(7,23,46,8,'#ab6243',3);part(5,21,49,3,ivory,1);part(4,20,15,4,ivory,1,13);part(9,27,43,3,ink,1);part(5,31,47,2,'#76d3da',2);part(20,35,28,1,trim,1)
  }else{
- part(17,10,35,13,ivory,2);part(15,11,4,13,ivory,0,25);part(15,9,37,2,trim,1);part(24,6,11,3,ink);part(24,5,5,4,'#ff6653',1);part(30,5,5,4,'#68d8ff',1);part(18,12,11,8,glass,1);part(31,12,19,8,glass,1);part(39,12,1,8,trim);part(5,20,48,10,ivory,2);part(5,23,48,4,glass);part(25,22,6,6,gold,3);part(3,27,52,2,trim,1);part(5,21,4,3,gold);for(let x of [10,39]){part(x,24,12,12,ink,6);part(x+3,27,6,6,trim,4);part(x+5,29,2,2,glass,2)}
+ const ochre='#eaa022',chrome='#e3edf2'
+ part(5,33,49,3,'#020d19',3)
+ part(19,10,2,10,ochre,1,32);part(21,10,5,1,ochre);part(22,11,1,7,'#b7deed',0,32)
+ for(let x of [26,39]){part(x,15,5,6,'#965131',1);part(x+2,12,3,7,'#b67240',1,-10)}
+ part(32,9,2,11,ink);part(34,9,2,11,ink,0,-18);part(30,8,7,2,chrome,1);part(31,5,5,4,'#ff3925',2);part(32,6,2,1,'#ffb489',1)
+ part(6,24,46,6,ink,1);part(3,17,52,11,ochre,2);part(4,19,50,6,ivory);part(4,18,50,1,'#ffda78');part(20,19,1,8,'#af8437');part(34,19,1,8,'#af8437');part(30,18,3,1,ink);part(19,14,3,3,chrome,1);part(2,19,4,4,chrome,1);part(3,20,2,2,'#fffacc');part(52,20,3,4,'#e0372a');part(1,25,56,2,trim,1)
+ pieces.push({text:'POLICE',style:'position:absolute;left:21px;top:20px;font:bold 3.4px Arial;color:#292931'})
+ for(let x of [7,40]){part(x-1,22,14,11,chrome,6);part(x,23,12,12,'#0a0e17',6);part(x+3,26,6,6,trim,4);part(x+4,27,4,4,ink,2);part(x+5,28,2,2,chrome,1)}
  }
  return box('position:relative;width:58px;height:40px;margin-left:5px;cursor:pointer;background:#04152166;border-radius:4px','','go'+o.id,pieces)
 }
