@@ -1,16 +1,29 @@
+import {move} from 'lib/motion/move'
 import {limp,knock} from 'lib/motion'
 import {sound} from 'lib/sound'
+export const schema='range'
+const launch=spawn({trauma:{value:1,min:.5,max:1.65}})
 export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
  v.hp=Math.max(0,v.hp-Math.round(n));v.hit=1;p.impactTime=time.now;p.reason=cause;p.lastHurt=time.now
  if(n<17&&v.hp)return
- p.fallState={until:time.now+Math.min(2,.78+n*.017),kick:[x,lift,z],start:time.now}
+ let m=p.motion.move,scale=lift>0?launch.trauma.value:.55
+ p.fallState={vx:x*scale+(lift>0?m.x*.55:0),vz:z*scale+(lift>0?m.z*.55:0),vy:Math.max(0,lift)*scale,until:time.now+Math.min(2,.78+n*.017),kick:[x,lift,z],start:time.now}
  if(!v.hp)page.moment(cause,3,1)
 }
-export function shock(x,y,z,r){for(let p of having('voyage','player'))if(p.player===me){let b=p.voyage.seat?.at||p.at,dx=b.x-x,dz=b.z-z,d=Math.hypot(dx,dz,b.y-y),s=1-d/r;if(s<=0||b.space!==1)continue;let k=(3+6*s)/Math.max(.4,Math.hypot(dx,dz));hurt(p,122*s,'BLAST',dx*k,dz*k,2+4*s)}}
+export function shock(x,y,z,r){for(let p of having('voyage','player'))if(p.player===me){let b=p.voyage.seat?.at||p.at,dx=b.x-x,dz=b.z-z,d=Math.hypot(dx,dz,b.y-y),s=1-d/r;if(s<=0||b.space!==1)continue;if(Math.hypot(dx,dz)<.4){dx=-Math.sin(p.rotation.y);dz=-Math.cos(p.rotation.y)}let k=(2+9*s)/Math.max(.4,Math.hypot(dx,dz));hurt(p,122*s,'BLAST',dx*k,dz*k,1+5.7*s)}}
 export function reset(p){if(p.performer?.motion?.limp)limp(p.performer,false,0);p.fallState=null;p.reason='';p.lastHurt=null}
 export function tumble(p,dt){let f=p.fallState,b=p.performer,v=p.voyage;if(!f)return false
  if(!b?.at||v.seat)return false
- if(!f.started){limp(b,true);f.started=true;sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.6})}
- if(f.kick&&b.motion.limp&&time.now>f.start+.06){knock(b,'chest',f.kick);knock(b,'hips',f.kick.map(n=>n*.52));f.kick=null}
- if(time.now>f.until&&v.hp>0){if(!f.rising){limp(b,false,.62);f.rising=true}if(time.now>f.until+.62){p.fallState=null;return false}}
+ let m=p.motion.move
+ if(!f.started){m.vy=f.vy;limp(b,true);f.started=true;sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.6})}
+ if(!f.rising){
+ let drag=Math.exp(-dt*(m.swims?7:m.airborne||m.vy>0?.16:4.5))
+ f.vx*=drag;f.vz*=drag;m.x=f.vx;m.z=f.vz;m.step=.04;m.hands=false
+ let bx=p.at.x,bz=p.at.z,down=m.vy
+ move(p,dt)
+ if(dt>0){let x=(p.at.x-bx)/dt,z=(p.at.z-bz)/dt;if(Math.abs(x)<Math.abs(f.vx)*.29)f.vx*=-.15;if(Math.abs(z)<Math.abs(f.vz)*.29)f.vz*=-.15}
+ if(m.airborne||m.vy>0){f.flying=true;f.until=Math.max(f.until,time.now+.47)}else if(f.flying){f.flying=false;f.vx*=.61;f.vz*=.61;if(!m.swims&&down< -2){sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.76,rate:.85});v.hit=.52;if(down< -5&&!f.bounced){m.vy=-down*.15;f.bounced=true}}}
+ }
+ if(f.kick&&b.motion.limp&&time.now>f.start+.06){knock(b,'chest',f.kick.map(n=>n*.49));knock(b,'hips',f.kick.map(n=>-n*.13));f.kick=null}
+ if(time.now>f.until&&v.hp>0){if(!f.rising){m.x=m.z=0;limp(b,false,.62);f.rising=true}if(time.now>f.until+.62){p.fallState=null;return false}}
  v.hit=Math.max(0,v.hit-dt*2.2);return true}

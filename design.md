@@ -86,3 +86,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 
 2026-12-21 — Player injury: 100 HP, shock attenuates over 11 m (vehicle) or 7 m (ultimate), shark bite 25, hard dry landing above 11 m/s. My tuning: 17+ damage triggers a jointed fall, survivors rise; fatal hits return to pier.
 2026-12-21 — Independent Blazer panels and Orca hatch and barrels. Impact load can unlatch or shear mounts. Rubber skid marks and squeal use axle slip, lockup and contact on paved lanes, not loose sand or exposed rims.
+2026-12-21 — A limp player's collision body now travels too: blast distance scales the launch, ordinary gravity and collision govern landing, recovery waits on touchdown. My launch multiplier defaults to 1.
