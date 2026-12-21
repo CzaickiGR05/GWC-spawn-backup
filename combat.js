@@ -44,6 +44,7 @@ if(!q){
 let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.32||input.fight&&delay<=0&&!load&&!ult,n=melee?(q?13:(clock-last<.32?combo:clock-last<1?combo+1:0)%2?18:8):ult>0&&!q?5:q?6:load>0?12:5
 if(input.fire||input.fight||input.trick||input.ultimate)p.faceAimUntil=time.now+.42
 const shooter=actor(p),raise=(p.shoulder||input.fire||time.now-(p.shotAt??-5)<.34)&&!melee&&!load&&!input.fight
+clearIdle(shooter)
 const swimming=p.motion.move.swims&&!raise&&!melee&&!load&&!ult
 const busy=raise||input.trick||input.ultimate||input.fight||melee||load||ult||input.reload||input.fire
 if(busy||swimming||p.weaponQuiet==null)p.weaponQuiet=0
@@ -92,6 +93,14 @@ if(stow&&!swimming&&!q){
  pose(shooter,'rightLowerArm',.14+.18*stepSpeed,0,0,w)
  pose(shooter,'rightHand',.03,0,0,w)
  }
+}
+const stride=p.motion.move
+if(!stride.stands||stride.swims||Math.hypot(stride.x,stride.z)>.1||busy||p.deck||v.hit>0||p.idleBlock>time.now){shooter.stillFor=0;shooter.nextIdle=7}
+else shooter.stillFor=(shooter.stillFor||0)+dt
+if(stow&&!swimming&&!folding&&shooter.stillFor>=(shooter.nextIdle||7)){
+ let age=shooter.stillFor-(shooter.nextIdle||7)
+ if(age<4.6)shoreIdle(shooter,age,q,!!shooter.secondIdle)
+ else {shooter.secondIdle=!shooter.secondIdle;shooter.nextIdle=shooter.stillFor+(shooter.secondIdle?8:11)}
 }
 if(gun&&!folding&&!busy&&q&&!shooter.raised)gun.worn.rotation=[0,0,0]
 if(raise||shooter.raised){
@@ -182,4 +191,32 @@ function releaseRest(b){
  b.restingArm=false;grasp(b,'right',null)
  for(const bone of ['rightUpperArm','rightLowerArm','rightHand'])pose(b,bone,0,0,0,0)
 }
-export function holster(p){releaseRest(actor(p));p.weaponQuiet=6.2;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null);remove(gun);gun=null;gripping=false}}
+export function holster(p){let b=actor(p);clearIdle(b);b.stillFor=0;b.nextIdle=7;releaseRest(b);p.weaponQuiet=6.2;if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null);remove(gun);gun=null;gripping=false}}
+function clearIdle(b){
+ if(!b.shorePose)return
+ for(let bone of ['head','chest','spine','leftUpperArm','leftLowerArm','rightUpperArm','rightLowerArm'])pose(b,bone,0,0,0,0)
+ b.shorePose=false
+}
+function shoreIdle(b,t,q,second){
+ b.shorePose=true
+ const ease=(start,d)=>{let x=Math.max(0,Math.min(1,(t-start)/d));return x*x*(3-2*x)},w=ease(0,.76)*(1-ease(3.65,.95)),wave=Math.sin(t*3.8)
+ const set=(bone,x,y,z)=>pose(b,bone,x,y,z,w)
+ if(q&&!second){
+ // Slow overhead stretch, elbows leading, then lean into each shoulder.
+ let lean=.21-.4*ease(1.15,1.6),lift=ease(.18,.88)*(1-ease(3.05,.88))
+ set('head',.26*lift,-lean,-lean);set('spine',.12*lift,0,lean);set('chest',.12*lift,lean*.42,lean*.46)
+ for(let d of [-1,1]){let side=d>0?'right':'left';set(side+'UpperArm',.14+.4*lift,0,-d*(.56+2.06*lift+d*lean));set(side+'LowerArm',.36+.52*lift+d*lean,0,0)}
+ }else if(q){
+ // Loosen the elbows, shake the salt off both sleeves.
+ set('head',-.49,.31-.62*ease(1.52,.84),.09);set('chest',-.18,0,.04*wave)
+ for(let d of [-1,1]){let side=d>0?'right':'left',beat=Math.sin(t*10+d)*.19;set(side+'UpperArm',.44+beat,0,-d*(.83+.08*wave));set(side+'LowerArm',.51-beat*1.5,0,0)}
+ }else if(!second){
+ let scan=.79-1.5*ease(1.27,.67)+.33*ease(3,.28)
+ set('head',.09+.055*wave,scan,.075);set('chest',.02,scan*.48,-.06);set('spine',-.1,scan*.18,0)
+ set('leftUpperArm',.68,.14,.72);set('leftLowerArm',1.72,-.41,.12)
+ }else{
+ // Impatient glance at his wrist.
+ set('head',-.55+.5*ease(2.85,.39),.48,.14);set('chest',-.13,.22,.08)
+ set('leftUpperArm',.67,.17,.72);set('leftLowerArm',1.1+.08*wave,-.95,.1)
+ }
+}
