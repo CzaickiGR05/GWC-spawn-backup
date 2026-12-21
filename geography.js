@@ -8,3 +8,6 @@ function field(x,z,points){let d=1e7,s=1;for(let i=0,j=points.length-1;i<points.
 const cache=new Float32Array(920*660)
 function sample(x,z){let i=x+306+(z+236)*920;if(i<0||i>=cache.length||x< -306||x>613)return -90;if(cache[i])return cache[i];let d=field(x,z,coast);if(x>425)d=Math.max(d,field(x,z,spit));if(z>220)for(let [a,b,w,h] of ponds)d=Math.min(d,(Math.hypot((x-a)/w,(z-b)/h)-1)*Math.min(w,h));cache[i]=d;return d}
 export function bank(x,z){let i=Math.floor(x),j=Math.floor(z),u=x-i,v=z-j;return (1-v)*((1-u)*sample(i,j)+u*sample(i+1,j))+v*((1-u)*sample(i,j+1)+u*sample(i+1,j+1))}
+
+// Salt water only. Inland ponds have no breakers.
+export function saltDistance(x,z){return Math.max(field(x,z,coast),field(x,z,spit))}
