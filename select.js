@@ -65,7 +65,7 @@ export function select(p,nav,photos=[]){
  }
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.95,small=w<600
  const landmark=idx===1?'cdn/value.d21ee2494b15106421b031aaea70770ac7bde001e10bc4a8641c6d9a4edb4012.webp':photos[idx]
- p.showOwl=details&&!world;const sig=[photos.length,landmark,"cleanup44",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig&&root?.style)return null
+ p.showOwl=details&&!world;const sig=[photos.length,landmark,"fin45",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig&&root?.style)return null
  hide();last=sig
  const hero=!world?cast[idx]:null,locked=hero&&!unlocked(p,idx)
  const tall=portrait,u=Math.min(w/(tall?390:1080),h/(tall?770:620)),f=n=>`font-size:${Math.max(10,n*u)}px;`,rowStyle='display:flex;align-items:center;',green='color:'+(world?'#f5ba60':'#ecc885')+';font-weight:700;letter-spacing:.2em;',soft=pill+'background:#ffffff18;border:1px solid #ffffff26;',hot=pill+'background: #ce3624;border:2px solid #ffc382;',gap=16*u
@@ -76,8 +76,9 @@ export function select(p,nav,photos=[]){
  if(world){
  const gutter=12*u,cw=(w*.9-gutter*(cols-1))/cols,ch=cw*.59,cap=cols*Math.max(1,Math.floor(h*.68/(ch+gutter))),start=Math.floor(Math.max(0,all.indexOf(idx))/cap)*cap
  const tiles=all.length===1?[]:all.slice(start,start+cap).map(i=>button(i,center+`width:${cw}px;height:${ch}px;background:#fff4da;border:4px solid ${idx===i?'#ff492d':'#171e23'};`,'',[box(items[i].logo?image(items[i].logo,'center','contain')+'width:80%;height:75%;':'color:#192b34;font:bold 20px Arial;',items[i].logo?'':items[i].franchise)]))
- const filmWorld=worlds[0]
- content=all.length===1?button(all[0],'height:75%;position:relative;overflow:hidden;'+image(filmWorld.image),'',[box(fill+'background:linear-gradient(0deg,#071620 0%,#08162077 42%,transparent 80%);'),box('position:absolute;top:5%;left:3%;background:#ffedc7;padding:1.8vmin;width:30vmin;height:14vmin;transform:rotate(-3deg);box-shadow:5px 5px #091723;','',[box(image(filmWorld.logo,'center','contain')+'height:100%;')]),box('position:absolute;left:4%;bottom:6%;color:#fff0cf;','',[box('font:bold 2.3vmin monospace;letter-spacing:.14em;color:#ffc066;','JAWS    /    1975'),box('font:1000 min(10vw,11vh)/1 Arial;letter-spacing:-.035em;','AMITY ISLAND'),box('font:bold 2.6vmin Arial;margin-top:1.3em;border-left:1em solid #ed492d;padding-left:.65em;','CHARACTERS    →')])]):box('height:75%;display:flex;flex-wrap:wrap;gap:12px;',all.length?'':'No matches',tiles)
+ const filmWorld=worlds[all[0]], narrow=w/h<.86
+ const print=narrow?'cdn/value.606f7b607ffc41913cd0cedfeae8451942271e6dc5396ee6cd3f7ea979ee662e.webp':w/h>1.8?'cdn/value.6a586a49ad69ab4d2b4d71eb0b250c3bea9f0beaf732ff9108fe79c97a41dd39.webp':'cdn/value.f2af19a156dac7c8a0c8426f7f3c01772f5f1af4867d6606d7ec77fdd10ca38e.webp'
+ content=all.length===1?button(all[0],'height:75%;position:relative;overflow:hidden;'+image(print,'center','100% 100%'),'',[box(image(filmWorld.logo,'center','contain')+'position:absolute;'+(narrow?'top:4%;left:9%;width:82%;height:24%;':'top:6%;left:3%;width:36%;height:33%;')),box('position:absolute;left:4%;bottom:6%;color:#fff0cf;','',[box('font:bold 2.3vmin monospace;letter-spacing:.14em;color:#ffc066;','JAWS    /    1975'),box('font:1000 min(10vw,11vh)/1 Arial;letter-spacing:-.035em;','AMITY ISLAND'),box('font:bold 2.6vmin Arial;margin-top:1.3em;border-left:1em solid #ed492d;padding-left:.65em;','CHARACTERS    →')])]):box('height:75%;display:flex;flex-wrap:wrap;gap:12px;',all.length?'':'No matches',tiles)
  }else{
  const width=Math.floor(Math.min(w*.425,h*.44)),gap=Math.min(w*.04,h*.045),height=Math.floor(width*1.18),top=Math.floor(h*.47-height*.5),start=(w*.9-width*all.length-gap*(all.length-1))/2
  const masks=[],tone='background:#102634;'
