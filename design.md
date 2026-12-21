@@ -204,3 +204,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Batch 5. Cuts 41–50 on Peter’s existing rig. Insomniac 9, Rivals 2, Comics 2. New mesh-only finishes 8–10, portraits from the studio. 51 unlocked; Friendly Neighbor stays default.
 
 2026-12-21 • Batch 6: Comics 11 and Standalone 6, cuts 51–60. Four local ink profiles. My dormant prices 2000–6000. Arcane reserves secondary joints 25–28. Live studio tiles only.
+
+2026-12-21 • Batch 7: cuts 61–70 on the unchanged Parker rig, existing studio bust capture. Standalone 11, Reilly 3, Comics Spider-Verse 2. Tokon two-tone finish; colony lives only on the mesh. 71 unlocked.
