@@ -16,8 +16,8 @@ export const local=true
 function ease(o,x,y,z,k){let r=o.rotation;r.x+=(x-r.x)*k;r.y+=(y-r.y)*k;r.z+=(z-r.z)*k}
 function clear(p){let b=p.starkRig;if(b){for(let o of b.bits)destroy(o);if(b.axis)destroy(b.axis);destroy(b);p.starkRig=null}if(p.jetSound){p.jetSound.stop(.2);p.jetSound=null}p.armor=null}
 export function step(dt){for(let p of having('player','voyage')){let v=p.voyage;if(v.hero<4||!v.inGame||p.crossing){if(p.starkRig||p.armor){clear(p);if(p.player===me){v.hover=false;v.jet=0}}continue}
-let mark=v.hero===5?(equipped(p,doom)?.visualOverride?.mark||140):equipped(p,profile)?.visualOverride?.mark||0
-if(p.starkRig&&p.starkRig.mark!==mark){if((mark>=140)!==(p.starkRig.mark>=140)){p.armor=null;v.hover=false;v.jet=0}let old=p.starkRig;for(let o of old.bits)destroy(o);if(old.axis)destroy(old.axis);destroy(old);p.starkRig=null}
+let mark=v.hero===6?180:v.hero===5?(equipped(p,doom)?.visualOverride?.mark||140):equipped(p,profile)?.visualOverride?.mark||0
+if(p.starkRig&&p.starkRig.mark!==mark){if(mark===180||p.starkRig.mark===180||(mark>=140)!==(p.starkRig.mark>=140)){p.armor=null;v.hover=false;v.jet=0}let old=p.starkRig;for(let o of old.bits)destroy(o);if(old.axis)destroy(old.axis);destroy(old);p.starkRig=null}
 let t=time.now,a=p.at,m=p.motion.move,b=p.starkRig||(p.starkRig=suit([a.space,a.x,a.y,a.z],0,mark)),j=p.armor||{},seat=v.seat,jet=seat?0:v.jet,land=max(0,((j.land||0)-t)*2),e=j.until>t?j.emote:0,blast=j.beam>t
 // Keep the suit on the same moving anchor the chase camera follows, even between ticks.
 if(!b.axis)b.axis=spawn({iron:{},passable:true,rotation:[0,0,0],at:[p,0,0,0]})
@@ -40,7 +40,7 @@ b.roll=(b.roll||0)+(bank*fly-(b.roll||0))*k
 let ford=seat?.motorArt===16,nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
 if(seat){k=1;e=0;brake=0;blast=false;b.roll=0}
 if(mark===140||mark>=150){fly*=.21;tilt=0;if(seat)j.ward=false}
-if(dt>0&&v.hero!==5)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)
+if(dt>0&&v.hero===4)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)
 axis.at=seat?[seat,boat?0:ford?-.347:nyCar?-.315:buggy?-.42:-.39,boat?4.26:ford?.844:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
 b.at=[axis,0,0,0];b.rotation=[tilt,b.roll+twist+.34*land,.034*weight-.11*land];ease(b.head,land*(.69+.42*min(1,max(0,(1.06-remain)*4)))+fly*1.06+(e===1?.16:0)-tilt*.82,-.32*land-.14*b.roll-twist*.94,e===3?.3:-.027*weight,k)
 for(let {s,arm,hand,leg,foot,wing,flap} of b.links){let shot=!seat&&j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0)+fly*(1.57-pitch):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*sin(phase-.21)*gait*.57-.16*flex-fly*.12+land*(s>0?.78:-1.06)+s*b.roll*.15+.26*brake

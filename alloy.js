@@ -1,9 +1,11 @@
+import {field} from "./field"
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u16',local=true,bounds=6
 export const shader=material().replace('struct VertexOutput {','struct VertexOutput { shellPos:vec3f,').replace('c.flat =','c.shellPos=v.at; c.flat =').replace('return Painted_(color,',`let dir=reflect(normalize(c.at-camera.at),c.normal);let sh=pow(abs(sin(dir.x*3.+dir.y*4.)),32.);color=color*(.89+.18*fract(sin(dot(floor(c.at.xy*1100.),vec2f(3.71,5.17)))*139.))+vec3f(.085,.093,.11)*sh;
 let part=u32(alloy(c.thing));let pt=c.shellPos;
 let dm=part/10u;
+if(dm==180u){color=c.color.rgb*(1.+.083*sin((pt.x+pt.z)*870.)*cos(pt.y*1030.));}
 if(dm==165u){let weave=sin(pt.x*1200.)*cos(pt.y*1100.);color=c.color.rgb*(.93+.14*weave)+vec3f(.085*sh);}
 if(dm==170u||dm==171u){let weave=sin(pt.x*1340.)*cos(pt.y*1470.);color=c.color.rgb*(1.+.073*weave);if(dm==171u&&part%10u==1u&&pt.z<-.12&&pt.y>-.025&&abs(pt.x)>.012){color+=vec3f(.089,.033,.006)*(.6+sh);}}
 if(dm>=150u&&dm<170u&&dm!=165u&&dm!=151u&&dm!=152u&&dm!=154u){
@@ -135,7 +137,7 @@ if(m2&&i>=2&&i<=4)for(let s of [-1,1])for(let j=0;j<8;j++)pad(K,(i===2?.048:i===
 if(m5&&i>=2&&i<=5)for(let j=0;j<5;j++){let y=(i===2?.057:i===3?-.063:i===4?-.072:-.122)-j*(i===2?.025:.044);pad(i===4?S:B,y,i===2?.115:i===4?.103:.079,.008,i===2?.118:i===4?.129:.092)}
 if(i===9)for(let j=0;j<3;j++)pad(R,-j*.048,.067,.031,.012,.015*j)
 }
-function paint(c){g.color(...c);if(M===170||M===171){let metal=c[2]===236||c[2]===85;g.metalness(metal?.87:0);g.roughness(metal?.24:c[2]===149?.87:.48);g.emissive(...c,c[0]===.86?3:0);return}if(M>=150){let textile=c[2]===161||c[2]===164;g.metalness(textile?0:.73);g.roughness(textile?.93:M===154?.58:.29);g.emissive(...c,c[0]===.86?3:0);return}g.metalness(M===140?(c[2]===164||c[2]===161?0:.79):batch?des?.27:.78:.69);g.roughness(M===140?(c[2]===164||c[2]===161?.98:.34):M===37?.42:M===39?.35:batch?des?.59:tank?.42:c===coal||c===black?.37:.205:m15?.44:grey?.335:m2?.206:.23);g.emissive(...c,M>100&&c[0]===.86?3:c===L||c===F||M>=37&&c[0]===.714?4:0)}
+function paint(c){g.color(...c);if(M===180){let metal=c[2]===236||c[2]===79;g.metalness(metal?.77:0);g.roughness(metal?.31:.82);g.emissive(1,.26,23,c[0]===.86?3:0);return}if(M===170||M===171){let metal=c[2]===236||c[2]===85;g.metalness(metal?.87:0);g.roughness(metal?.24:c[2]===149?.87:.48);g.emissive(...c,c[0]===.86?3:0);return}if(M>=150){let textile=c[2]===161||c[2]===164;g.metalness(textile?0:.73);g.roughness(textile?.93:M===154?.58:.29);g.emissive(...c,c[0]===.86?3:0);return}g.metalness(M===140?(c[2]===164||c[2]===161?0:.79):batch?des?.27:.78:.69);g.roughness(M===140?(c[2]===164||c[2]===161?.98:.34):M===37?.42:M===39?.35:batch?des?.59:tank?.42:c===coal||c===black?.37:.205:m15?.44:grey?.335:m2?.206:.23);g.emissive(...c,M>100&&c[0]===.86?3:c===L||c===F||M>=37&&c[0]===.714?4:0)}
 function shell(c,rows,n=24){paint(c);let last;for(let [y,w,d,z=0,x=0,p=.7] of rows){let q=Array.from({length:n},(_,j)=>{let a=j*6.283185/n,f=u=>Math.sign(u)*Math.abs(u)**p;return [x+w*f(Math.sin(a)),y,z-d*f(Math.cos(a))]});if(last)for(let j=0;j<n;j++){let k=(j+1)%n;g.quad(last[j],last[k],q[k],q[j])}if(!last||y===rows.at(-1)[0])for(let j=2;j<n;j++)g.tri(q[0],q[j-1],q[j]);last=q}}
 function pad(c,y,w,h,d,z=0,x=0){shell(c,[[y-h,w*.78,d*.8,z,x],[y-h*.73,w,d,z,x],[y+h*.63,w,d,z,x],[y+h,w*.81,d*.83,z,x]])}
 function disc(y,z,r){g.save();g.translate(0,y,z);g.rotate(-Math.PI/2,0,0);for(let [c,a,b] of [[B,1.23,0],[m16?G:S,1.11,.006],[K,.97,.012],[L,.85,.016]])shell(c,[[b,a*r,a*r,0,0,1],[b+.008,a*r,a*r,0,0,1]],40);g.restore()}
@@ -153,6 +155,7 @@ if(M>=120){
  function ring(c,y,w,d=w,h=.009){pad(c,y,w,h,d)}
  function rivets(y,r){for(let a=0;a<6;a++)med(G,r*Math.sin(a-2.5),y,-r*Math.cos(a-2.5),.008)}
  if(M===141){if(i===1){hull(iron,[[-.15,.072],[-.045,.149],[.09,.136],[.17,.071]]);pad([.86,.21,158],.019,.119,.019,.032,-.126);for(let j=-3;j<=3;j++)pad(sl,-.062,.008,.042,.027,-.116,j*.021)}if(i===6){pad(iron,0,.164,.138,.159);pad(sl,.091,.166,.057,.153);for(let j=0;j<3;j++)ring([.86,.2,157],.025-j*.039,.166,.162,.007)}return}
+ if(M===180)return field(i,g,shell,pad,line,plate)
  if(M===170||M===171){
  const show=M===171,c=[.435,.094,149],d=[.353,.074,149],lap=[.485,.096,149],tee=[.297,.008,278],boot=[.204,.012,248],skin=[.729,.083,49],tan=[.616,.093,41],hair=[.265,.049,49],pepper=[.386,.025,55],glint=[.814,.118,85],frame=[.226,.036,56],amber=[.504,.117,49],chrome=[.715,.016,236],ss=[-1,1]
  function shape(col,rows){shell(col,rows.map(([y,w,h=w,z=0,x=0])=>[y,w,h,z,x,.91]),36)}
