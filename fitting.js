@@ -32,7 +32,7 @@ function model(slot,i,skin,point,height,turn){
  if(slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
  if(i===3){
- if(!slot.performer&&typeof spawnSpider==="function")slot.performer=spawnSpider([5,x,base,z],turn)
+ if(!slot.performer&&typeof spawnSpider==="function")slot.performer=spawnSpider([5,x,base,z],turn,skin)
  if(slot.performer){slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}
  }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
  else {let r=rigs[i],center=base+r.height/2
@@ -68,7 +68,7 @@ export function spin(s,dt){
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],dragon?.885:i===3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+dt
- if((i!==3||s.photo.performer)&&s.age>.53&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ if((i!==3||s.photo.performer)&&s.age>(i===3?.24:.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
  }
 }
 
@@ -80,7 +80,7 @@ export function portraitSession(skin){
  if(typeof spawnSpider!=="function"||!skin||bust(3,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
  let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94
  if(!sitter){
- const d=.68*h/(l*2*Math.tan(.24)),body=spawnSpider([3,0,48.46,5-d],Math.PI-.29)
+ const d=.68*h/(l*2*Math.tan(.24)),body=spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
  if(!body)return
  sitter={skin,body,wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
  }
