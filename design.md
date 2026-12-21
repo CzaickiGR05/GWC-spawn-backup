@@ -8,3 +8,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Repeated accidental flares during movement: move keyboard gimmick from Shift to G (my pick), Circle unchanged. R also fires, I for selection info, O for title settings.
 
 2026-12-21 — Each playable character must have a distinct skeleton and animation profile, never redress a shared player skeleton. My picks: Brody 1.82 m long legs, Quint 1.76 m broad shoulders, different grips and melee sequences.
+
+2026-12-21 — Both characters keep their own rigs. Bind helper weights to moving limb bones in avatar art; stock helper binding produced severe knee and shoulder spikes on creator desktop. Verified same view before and after.
