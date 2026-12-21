@@ -4,7 +4,7 @@ function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=false){return spawn({ny:tr
 function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,at:[1,x,y,z],rotation:[0,0,0],style:`white-space:nowrap;font:1000 ${font}px Arial;color:${color};background:#0d2030;padding:16px 30px;text-shadow:0 0 9px ${color}`,text})}
 function tree(x,z,t=1){box(x,2*t,z,.49,4*t,.51,brick);for(let j=0;j<3;j++)box(x+j*t-1,5*t+j*.59,z,3*t,3.6*t,3*t,[.43+j*.061,.125,134],3,j,.42)}
 export function clear(){for(let t of having('ny'))destroy(t)}
-export function build(){for(let u=-2;u<=8;u++)for(let v=-7;v<=5;v++){
+export function build(){spawn({ny:true,passable:false,at:[1,-2800,-41.35,0],color:[.45,.081,223],size:[2400,80,2700],'water/body':{clear:2.3,waves:[.25,.82]}});for(let u=-2;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
 let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?34+seed%8*9:10+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick
@@ -13,9 +13,21 @@ if(i!==9){let w=i===3?10:36;f(0,H/2,0,w,H,32,mat,tower?2:1,0,0,true);f(0,H,0,w+.
 if(!tower&&H>12){for(let y=4;y<H;y+=3.5){f(10,y,16.7,6,.15,1.6,dark);f(10,y+1,17.46,6,.12,.12,dark);f(10,y+1.7,17,5,.23,.52,dark,3,0,.78)}f(-9,H+3,-6,4,6,4,brick,3,0,0,true);f(-9,H+6,-6,5,.45,5,dark)}
 }
 for(let s of [-1,1]){tree(x+20*s,z+24);f(s*28,4,28,.28,8,.28,dark,3,0,0,true);f(s*28,8,29,1,.36,3,cream)}
+if(v>=-5&&!park){
+for(let side of [-1,1]){
+let c=side*(i===3?3:11);if(i!==3){f(c,2,16.2,10,3.6,.37,dark);for(let j=-4;j<5;j+=2)f(c+j,2,16.45,1.84,3.15,.16,glass,2);f(c,3.97,17,10.4,.5,2.65,[red,green,dark,steel][(seed+side+5)%4]);if(i<0||[12,13,19,23,27].includes(i))sign(x+c,3.96,z+18.35,['DELI   •   24H','PIZZA','LAUNDRY','COFFEE','NEWS'][Math.abs(seed+side)%5],43)}
+f(side*28,4.5,28.2,2,.62,.14,green);f(side*28,3.2,28.2,.5,1.2,.4,dark);f(side*28,3.45,28.43,.29,.28,.06,side===1?green:red);f(side*25,.66,29,.45,1,.45,red);f(side*25,1.14,29,.6,.17,.6,cream)
+}}
 if(!o)continue
 let accent=[0,1,2,14,22].includes(i)?steel:i===4||i===19?green:red
 f(0,2,16.23,5,4,.5,dark);for(let s of [-1,1]){f(2.8*s,2,16.7,.56,4,.58,cream);f(s*.64,1.56,16.56,.08,1.2,.08,cream)}f(0,4,17,10,.46,3,accent);sign(x,4.7,z+18.54,o.label,Math.min(122,1970/o.label.length));if(i<8||i===22)sign(x,H-8,z+16.6,o.label,i===0?1250:i===3?115:350,i===4?'#59ffa7':'#fff1d1')
+if(i===3)for(let j=0;j<10;j++)sign(x,H-15-j*5,z+16.7,'DAILYBUGLE'[j],426,'#ff5036')
+if([8,34,35,16,32].includes(i))for(let s of [-1,1]){for(let j=0;j<26;j++)f(s*(4+j*.9),1.65,22,.115,3.2,.115,dark);for(let y of [1,2.7])f(s*15.5,y,22,24,.12,.12,dark)}
+if([16,24,25,10,8,34].includes(i)){for(let j=0;j<4;j++)f(0,.39+j*.12,19-j*.68,7,.17,.75,cream,3,0,0,true);for(let s of [-1,1]){tree(x+s*6,z+20,.67);f(s*3,2.9,18,.34,.71,.34,[.93,.12,78])}}
+if([15,19,17,23].includes(i)){f(0,5,18,17,2.1,4,accent);sign(x,5,z+20.1,o.label,87);for(let j=-12;j<=12;j++)f(j*.65,4.1,20.09,.22,.22,.22,[.99,.148,86])}
+if(i===31){for(let j=0;j<31;j++){let h=8+4*Math.cos(j*.44);f(j*1.82-27,h/2,-21,.3,h,.5,brick);f(j*1.82-27,h,-21,2.7,.47,2,red,3,0,-.76*Math.sin(j*.44),true)}for(let j=0;j<52;j++)f(0,.39,25+j*.44,54,.14,.41,brick)}
+if(i===30){for(let s of [-1,1])for(let j=0;j<8;j++)f(s*12,H+2+j*4,0,3,4,3,j%2?cream:red,3,0,0,true)}
+if(i===12){f(0,.36,23,21,.08,9,[.47,.09,155]);for(let s of [-1,1]){f(s*10,2,23,.14,4,.14,dark);f(s*10,4,23,.19,1.12,2,cream)}}
 if(i===0){f(0,H-19,22,42,2,28,steel,3,0,0,true);f(-6,H+10,-4,23,23,20,glass,2,0,0,true);f(0,H-7,23,34,13,12,dark);sign(x,H-6,z+29.3,'A',1130,'#74dfff')}
 if(i===1||i===2||i===5||i===7){for(let j=1;j<=3;j++)f(0,H+j*3,0,34-j*5,3,29-j*4,mat,2,0,0,true);if(i===1)f(0,H+10,0,29,1,28,cream,3,0,0,true)}
 if(i===9){tree(x,z,8);for(let j=0;j<9;j++)f(Math.sin(j*2)*12,24+j*2,Math.cos(j*2)*12,8,9,9,steel,2,j,.5,true)}
@@ -26,4 +38,4 @@ if([29,30,32,33,36].includes(i))for(let s of [-1,1]){f(s*23,12,15,4,24,4,steel,3
 if(i===27||i===12)for(let j=-1;j<=1;j++){f(j*24,5,30,1,10,1,steel);f(j*24,10,30,24,1,4,dark,3,0,0,true)}
 }
 for(let z of [-120,40,200])for(let s of [-1,1]){let Z=z+s*10;for(let j=0;j<=20;j++){let x=-2870+j*7,h=10+30*Math.sin(j*Math.PI/10)**2;box(x,h/2,Z,.31,h,.31,steel,3,0,0,true);if(j<20){let d=10+30*Math.sin((j+1)*Math.PI/10)**2-h;box(x+3.5,h+d/2,Z,Math.hypot(d,7),.62,.65,cream,3,0,Math.atan2(d,7),true)}if(j===5||j===15){box(x,21,Z,4,45,4,steel,3,0,0,true);box(x,41,z,4,4,21,steel,3,0,0,true)}}}
-for(let x of [-3120,-3040,-2960,-2880,-2640,-2560])for(let j=0;j<9;j++){let s=j%2?1:-1;let t=spawn({ny:true,motorArt:2+j%4,at:[1,x+s*3,.32,0],rotation:[0,s===1?0:Math.PI,0],passable:true});t.lane=[x,s,j];let b=spawn({ny:true,at:[1,x+12*s,1.23,0],size:[.55,1.8,.55],avatar:{person:me.person,grounded:true},rotation:[0,0,0],passable:true});b.lane=[x,s,j]}}
+for(let x of [-3120,-3040,-2960,-2880,-2640,-2560])for(let j=0;j<9;j++){let s=j%2?1:-1;let t=spawn({ny:true,taxi:1+j%3,at:[1,x+s*3,.32,0],rotation:[0,s===1?0:Math.PI,0],passable:true});t.lane=[x,s,j];let b=spawn({ny:true,at:[1,x+12*s,1.23,0],size:[.55,1.8,.55],avatar:{person:me.person,grounded:true},rotation:[0,0,0],passable:true});b.lane=[x,s,j]}}
