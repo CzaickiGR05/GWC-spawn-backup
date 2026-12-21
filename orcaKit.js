@@ -36,7 +36,7 @@ function deckCoat(a,land){
 }
 function shack(a){
  const slate='#252b31',cord='#d9d4bc'
- a.also.push({name:'Woven neck ties',on:'chest',matter:'cloth',tone:cord,shapes:[{shape:'curve',mirror:true,points:[[.109,.031,.14],[.103,.091,.138],[.092,.145,.114],[.082,.18,.079],[.077,.196,.036],[.075,.196,-.016],[.074,.187,-.045]],r:[.0036,.0035]},{shape:'ring',turn:[90,0,0],at:[.109,.031,.14],thick:.002,r:.006,matter:'metal',tone:'#84796b',mirror:true}]})
+ a.also.push({name:'Woven neck ties',on:'chest',matter:'cloth',tone:cord,shapes:[{shape:'curve',mirror:true,points:[[.108,.031,.131],[.097,.091,.125],[.084,.143,.095],[.076,.16,.062],[.071,.168,.03],[.068,.167,-.012],[.066,.142,-.043]],r:[.0036,.0035]},{shape:'ring',turn:[90,0,0],at:[.109,.031,.14],thick:.002,r:.006,matter:'metal',tone:'#84796b',mirror:true}]})
  a.wear.push({kind:'top',name:'Blue cuffs',fit:.095,neck:'crew',tone:'#17263b',sleeve:.486,cuff:'band',hem:.99},{kind:'top',name:'Guernsey',neck:'high',sleeve:.461,matter:'knit',fabric:'wool',tone:'#615e5c',fit:.31,hem:.945,cuff:'rib',tone2:'#1c2534',edge:'rib',edgeTone:'#524f4b',ruche:.36},
  {kind:'top',name:'Boiling bib',neck:'tube',sleeve:'none',back:1,top:1.313,fit:.505,hem:1.003,matter:'rubber',tone:slate,strapTone:cord,straps:['halter'],strapWide:.011,ruche:.28,dirt:.08},
  {kind:'skirt',name:'Oilskin',matter:'rubber',tone:slate,top:1.018,hem:.58,flare:.075,slit:{at:'back',to:'waist'},edge:'hem',edgeTone:'#191d24',dirt:.28},
