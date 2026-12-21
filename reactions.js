@@ -58,7 +58,7 @@ export function citizen(t,dt){let now=time.now,l=t.locals,a=t.at,p=l.x*2+l.z,age
  t.manner=duck?'cover':wounded?'limp':scared?'flee':hello?'wave':idle?'rest':'walk';return duck||idle?0:wounded?.86+.41*sin(age*8):scared?2.85+.42*sin(p):1}
 
 export function expression(p,b){let m=p.motion.move,v=p.voyage,t=time.now
- if(v.seat||b.riding||p.fallState||!b.motion?.body)return
+ if(v.seat||b.riding||p.fallState||b.shorePose||!b.motion?.body)return
  let busy=p.shoulder||p.loadingGun||p.dramatic!=null||t-(p.shotAt??-10)<.55||v.fight.held
  if(m.swims&&!busy){stroke(p,b,m,t);return}
  if(b.paddle){b.paddle=null;b.floatLift=0;for(let bone of ['spine','chest','head','leftHand','rightHand','leftUpperArm','leftLowerArm','rightUpperArm','rightLowerArm'])pose(b,bone,0,0,0,0)}
