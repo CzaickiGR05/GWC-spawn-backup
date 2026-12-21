@@ -14,19 +14,21 @@ export function realmOn(on){if(on===live&&(!on||balloon?.at))return;if(on&&live)
 music('cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3',.45);music('cdn/music-upbeat-medieval-fantasy-battle-drums-lute-loop.mp3',0);music('cdn/sfx-summer-breeze-pine-forest-birds-loop.mp3',.23);music('cdn/sfx-gentle-waterfall-loop.mp3',.62,[1,1238,3,-30]);music('cdn/sfx-shimmering-magic-hum-loop.mp3',.48,[1,1135,12,-14]);make({at:[1,1200,-9.9,0],size:[240,20,240],'water/body':{clear:5,waves:[.08,.1]}})
 put(14,0,0,2);put(5,-5,0,2.13,0,.82);points.push([-5,0,'Golden Guardian'],[68,60,'Balloonist'],[-52,61,'Challenge the Bully Captain'])
 for(let i=0;i<46;i++){let a=i*6.283/46,x=sin(a)*120,z=cos(a)*120;put(11,x*1.5,z*1.5,0,a,.8+.6*sin(i*7)**2);put(12,x,z,7,a,1.25);if(abs(sin(a)*cos(a))>.16)put(13,sin(a)*12,cos(a)*12,2.16)}
-for(let i=0;i<184;i++){let x=sin(i*49)*99,z=cos(i*71)*99,d=hypot(x,z);if(d>104||d<16||abs(x)<6||abs(z-x*.15)<5||x>24&&z>10||x< -30&&z<12||abs(z+24)<8)continue;put(i%3?13:7,x,z,undefined,i,.55+sin(i)**2)}
-for(let s of [-1,1]){for(let z of [-55,-82]){let o=put(0,16*s,z,4);make({at:[1,1200+16*s,30,z],vortex:2})}put(1,9*s,-55,4);put(1,9*s,-82,4);for(let z of [-60,-70,-80])put(1,16*s,z,4,1.57);put(2,10*s,-45,4);put(0,s*7,-89,4,0,1.38);for(let z of [7,-11,-39,-53])put(18,s*5,z)}put(3,0,-55,4);put(3,0,-82,4);put(10,0,-24,1.05)
-for(let j=0;j<4;j++){let x=-72+9*j,z=-23+abs(j-1.5)*3,y=vale(x,z);put(4,x,z,y);make({at:[1,1200+x,y+2.77,z],vortex:0});points.push([x,z,gates[j]])}
-for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){let x=50+i*6,z=28+j*6;if(abs(i)===3&&j||abs(j)===3&&i!==1||abs(j)===1&&abs(i)<3&&i!==j*2&&i!==0||abs(i)===2&&j===0)put(6,x,z,undefined,abs(i)===3||!j?1.57:0)}put(8,50,28);put(3,32,28,vale(32,28));put(8,68,60,vale(68,60)-.2);balloon=put(9,68,60,31);for(let i=-2;i<=2;i++)put(15,68+i*4,66)
-put(12,38,-41,-1);make({at:[1,1238,7,-31],vortex:1});make({at:[1,1238,.38,-31],'fx/emit':{mist:4,out:3,lasts:1.4}})
+for(let i=0;i<430;i++){let x=sin(i*49)*99,z=cos(i*71)*99,d=hypot(x,z);if(d>104||d<16||abs(x)<6||abs(z-x*.15)<5||x>24&&z>10||x< -30&&z<12||abs(z+24)<8)continue;put(i%3?13:7,x,z,undefined,i,.55+sin(i)**2)}
+for(let s of [-1,1]){for(let z of [-55,-82]){let o=put(0,16*s,z,4);make({at:[1,1200+16*s,30,z],vortex:2})}put(1,9*s,-55,4);put(1,9*s,-82,4);for(let z of [-60,-70,-80])put(1,16*s,z,4,1.57);put(2,10*s,-46,4);put(0,s*7,-89,4,0,1.38);for(let z of [7,-11,-39,-53])put(18,s*5,z)}put(3,0,-55,3);put(3,0,-82,4);put(10,0,-24,1.05)
+for(let j=0;j<4;j++){let x=-72+9*j,z=-23+abs(j-1.5)*3,y=vale(x,z);put(4,x,z,y);make({at:[1,1200+x,y+2.77,z],vortex:0});points.push([x,z,gates[j]]);make({at:[1,1200+x,y+7.85,z],text:gates[j].toUpperCase(),style:'font:900 42px Arial;color:#ffdf93;text-shadow:0 4px 5px #471337;white-space:nowrap;'})}
+for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){let x=50+i*6,z=28+j*6;if(abs(i)===3&&j||abs(j)===3&&i!==1||abs(j)===1&&abs(i)<3&&i!==j*2&&i!==0||abs(i)===2&&j===0)put(6,x,z,undefined,abs(i)===3||!j?1.57:0)}put(8,50,28);put(3,32,28,vale(32,28),1.57);put(14,68,60,vale(68,60),0,.49);balloon=put(9,68,60,24);for(let i=-2;i<=2;i++)put(15,68+i*4,66)
+for(let j=0;j<14;j++){let a=j*.36;put(12,38+cos(a)*13,-37-sin(a)*8,-6+sin(a)*4,a,.64+.26*sin(a)**2)}put(12,38,-41,-1);make({at:[1,1238,7,-31],vortex:1});make({at:[1,1238,.38,-31],'fx/emit':{mist:4,out:3,lasts:1.4}})
 for(let i=0;i<14;i++){let a=i*.449;if(i!==6&&i!==7)put(1,-52+18*cos(a),61+18*sin(a),-2,a*-1+1.57,.64)}cap=put(22,-52,68,undefined,3.14,1.7)
 for(let [x,z] of [[-12,6],[8,6],[42,14],[58,40],[-59,6],[14,-38],[-20,-69],[62,58],[-34,51]]){put(17,x,z);put(16,x+2,z)}put(17,9,-55,13);for(let i=0;i<11;i++)put(19,-18-13*sin(i*7),19+i*2);for(let [x,z] of [[-15,-40],[26,-63],[-34,30]])for(let j=0;j<3;j++)put(j===1?21:20,x+j*3,z+j*2)
 }
 export function site(p,dt){let a=p.at,x=a.x-1200,z=a.z,t=time.now,v=p.voyage,alert=false,stop=null;if(!live)return null
-if(balloon?.at)balloon.at.y=31+.54*sin(t);for(let [X,Z,name] of points)if(hypot(X-x,Z-z)<5.3&&!(arena&&name.startsWith('Challenge')))stop={x:X+1200,z:Z,name,realm:true}
+let radius=hypot(x,z);if(radius>110){a.x=1200+x*109.8/radius;a.z=z*109.8/radius}
+if(v.hp<=0){arena=false;if(cap?.at)cap.valeHP=500}
+if(balloon?.at)balloon.at.y=24+.54*sin(t);for(let [X,Z,name] of points)if(hypot(X-x,Z-z)<5.3&&!(arena&&name.startsWith('Challenge')))stop={x:X+1200,z:Z,name,realm:true}
 for(let o of units){let k=o.jewel,b=o.at;if(!b||k<19||!o.valeNest)continue;let dx=a.x-b.x,dz=z-b.z,d=hypot(dx,dz)||.01
 if(k>=23){let dy=a.y-b.y,l=hypot(d,dy);o.rotation.y+=dt*5;o.rotation.z=.4*sin(t*11);if(l<1.25){sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);v.hp=min(100,v.hp+(k===24?25:3));v.charge=min(100,v.charge+6);destroy(o)}else if(l<12){let f=min(1,dt*13/l);b.x+=dx*f;b.z+=dz*f;b.y+=dy*f}continue}
-let [X,Z,Y]=o.valeNest;if(k===19){o.rotation.x=.17*sin(t*3+X);b.y=Y+.04*sin(t*4+Z);continue}if(k===22&&!arena)continue
+let [X,Z,Y]=o.valeNest;if(k===19){o.rotation.x=.17*sin(t*3+X);b.y=Y+.04*sin(t*4+Z);continue}if(k===22&&!arena)continue;if(k===22)v.boss=o.valeHP/5
 let angry=d<15&&abs(b.y-a.y)<5,step=angry?3:1;if(angry)alert=true;else{dx=X+1200+3*sin(t*.5)-b.x;dz=Z-b.z;d=hypot(dx,dz)||.01}
 o.rotation.y=Math.atan2(dx,dz);o.rotation.x=.065*sin(t*9);if(o.valeWind){o.rotation.x=-.46;if(t>=o.valeWind){o.valeWind=0;if(angry&&d<3.6)hurt(p,k===22?19:8,'GNORC CLUB',-dx,-dz,3)}}else if(angry&&d<2.6){if(!(o.valeNext>t)){o.valeWind=t+.7;o.valeNext=t+2.8}}else if(d>.3){b.x+=dt*step*dx/d;b.z+=dt*step*dz/d;b.y=vale(b.x-1200,b.z)}}
 if(!tracks[1])return stop;tracks[0].gain=alert?.04:.43;tracks[1].gain=alert?.4:0;return stop}

@@ -86,7 +86,7 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
   return
  }
  if(m===3&&p.fallState&&!v.seat&&tumble(p,dt)){holster(p);draw(p,null);p.shoulder=false;return}
- if(m!==3)garage(p,dt,n);if(m===3&&garage(p,dt,n)){draw(p,null,true);holster(p);return}let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false;select(p,{},photos)}if(go==='deploy'){fightStep(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell(v.destination===2?'Artisans   •   Explore the valley':'Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume')v.mode=3;return}
+ if(m!==3)garage(p,dt,n);if(m===3&&a.x<950&&garage(p,dt,n)){draw(p,null,true);holster(p);return}let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false;select(p,{},photos)}if(go==='deploy'){fightStep(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell(v.destination===2?'Artisans   •   Explore the valley':'Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume'){v.destination=p.at.x>950?2:1;v.mode=3};return}
  if(m!==3){if(key===0)v.mode=3;if(key>0&&LevelManager.canChange(p)){v.mode=[3,1,2,0][key];if(key===3){v.inGame=false;v.destination=0;fightStep(p,dt,{});garage(p,dt,n);draw(p,null);overlay(p,{})}else v.destination=v.destination||1}return}
  if(n.pause||f.pause){v.mode=4;return}if(v.map.pressed||f.map){v.mode=5;return}
  if(Math.abs(a.x)<6&&a.z < -7 && !passed){passed=true;tell('Follow the planks to the bell',2.3)}
