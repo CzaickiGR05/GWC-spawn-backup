@@ -173,3 +173,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Free-order evidence and assignments, parallel evacuation and alarms. Brody may use his kit. Civilian strikes, evidence loss, abandonment and reckless fire cost the mission. My thresholds: three unsafe shots, two posts and eight groups minimum.
 
 2026-12-21 • Amity free swim: instead of pushing back, the fin warns at 48 m and commits to a lethal lunge at 54 m offshore (my tuning). Nearest stop respawn. Boats and mission scenes exempt.
+
+2026-12-21 • Skins. Creator: replace the profile’s proposed outfit lists with one unlocked Default per implemented performer, no invented variants. Cast selection and free roam pause open an isolated fitting stage, not another world transfer. Browsing never changes the deployed rig; confirm saves activeSkinId by character, not by page, to each player's voyage. Use uploaded art or actual cast bust captures only. Economy switch unchanged. Multiple category records enable All and ordered tabs. Preserve Square for character profile, C or R2 for skins.
