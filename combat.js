@@ -39,10 +39,10 @@ if(raise||shooter.raised){
  const weight=Math.max(0,Math.min(1,(shooter.aimBlend||0)+(raise?1:-1)*dt*8))
  shooter.aimBlend=weight;shooter.raised=weight>0
  const lift=Math.min(.88,Math.max(-1,k))
- pose(shooter,'rightUpperArm',(q?1.16:1.39)+lift,0,-.68,weight)
+ pose(shooter,'rightUpperArm',(q?1.25:1.54)+lift,-.12,-.68,weight)
  pose(shooter,'rightLowerArm',q?.54:.29,q?.54:.29,-.16,weight)
  pose(shooter,'rightHand',-.12,-.12,0,weight)
- if(!load&&!melee)gun.worn.rotation=[-.12*weight+(q?0:.22*Math.max(0,delay/.23)),0,0]
+ if(!load&&!melee)gun.worn.rotation=[-.26*weight+(q?0:.22*Math.max(0,delay/.23)),0,0]
 }
 const hold=p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
 if(hold!==gripping){grasp(actor(p),'right',hold?gun:null,{fade:.12});gripping=hold}
@@ -58,7 +58,7 @@ if(ult>0){ult-=dt;if(q&&delay<=0){line(hand,dest,11,.07,.11);spray(dest,9,5);del
 if(!q&&!power&&(load>0||(!ammo&&!input.fight)))return
 if(!power&&(delay>0||!input.fire&&!input.fight))return
 let strike=input.fight&&!power,damage=power?150:q?39:16
-if(strike){act(actor(p),rigOf(p).swings[(combo+1)%3]);audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;last=clock;delay=.32;damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:.23;if(!q){p.roundsLeft=--ammo;p.shotAt=time.now;gun.worn.rotation=[raise?.1:.39,0,0];let flash=make(9,hand.x+x*.16,hand.y,hand.z+z*.16);flash.size=[.074,.074,.12];flash.color=[.88,.16,62];flash['light/lamp']={range:2,intensity:5};fx(flash,.047)}audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',[1,hand.x,hand.y,hand.z],1.1);line(hand,dest,q?11:9,q?.03:.006,q?.3:.034);spray(hand,9,4)}
+if(strike){act(actor(p),rigOf(p).swings[(combo+1)%3]);audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;last=clock;delay=.32;damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:.23;if(!q){p.roundsLeft=--ammo;p.shotAt=time.now;gun.worn.rotation=[raise?-.04:.39,0,0];let flash=make(9,hand.x+x*.16,hand.y,hand.z+z*.16);flash.size=[.074,.074,.12];flash.color=[.88,.16,62];flash['light/lamp']={range:2,intensity:5};fx(flash,.047)}audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',[1,hand.x,hand.y,hand.z],1.1);line(hand,dest,q?11:9,q?.03:.006,q?.3:.034);spray(hand,9,4)}
 if(!target)return
 const impact=[1,dest.x,dest.y,dest.z];audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));spray(dest,box?11:10,9);if(!power)v.charge=Math.min(100,v.charge+12)
 if(box){if((box.hp-=damage)<=0){remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');remove(fish);fish=null}}
