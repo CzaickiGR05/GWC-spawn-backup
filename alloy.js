@@ -153,7 +153,7 @@ if(M>=120){
  function rivets(y,r){for(let a=0;a<6;a++)med(G,r*Math.sin(a-2.5),y,-r*Math.cos(a-2.5),.008)}
  if(M===141){if(i===1){hull(iron,[[-.15,.072],[-.045,.149],[.09,.136],[.17,.071]]);pad([.86,.21,158],.019,.119,.019,.032,-.126);for(let j=-3;j<=3;j++)pad(sl,-.062,.008,.042,.027,-.116,j*.021)}if(i===6){pad(iron,0,.164,.138,.159);pad(sl,.091,.166,.057,.153);for(let j=0;j<3;j++)ring([.86,.2,157],.025-j*.039,.166,.162,.007)}return}
  if(M>=160){
- const king=M===160,cal=M===161,dict=M===162,pres=M===163,cam=M===164,film=M===165,cy=M===166,planet=M===167,imp=M===168,smith=M===169,hard=king||cy||planet||smith
+ const lit=[.86,.217,151],king=M===160,cal=M===161,dict=M===162,pres=M===163,cam=M===164,film=M===165,cy=M===166,planet=M===167,imp=M===168,smith=M===169,hard=king||cy||planet||smith
  const c=pres?[.321,.058,263]:king?[.642,.163,137]:dict?[.686,.179,137]:cal?[.449,.105,161]:cy||planet?[.334,.07,164]:film?[.448,.099,161]:[.568,.158,146],shade=[c[0]*.72,c[1]*.75,c[2]],yellow=[.915,.18,93],white=[.964,.01,85],brass=pres?[.824,.157,79]:film?[.647,.107,69]:[.779,.134,80],olive=[.399,.038,111],metal=film||pres?brass:cy?[.382,.051,186]:planet?[.501,.057,254]:smith?[.282,.034,286]:cam?[.61,.05,234]:[.726,.023,241],light=smith?[.428,.037,260]:film||pres?[.812,.115,81]:cy||planet?[.594,.052,220]:[.884,.019,222],black=[.117,.014,271],hide=[.373,.068,52],face=[.778,.092,48],navy=[.263,.069,275],glow=[.86,.001,240],ruby=[.86,.238,23],sides=[-1,1]
  function round(col,x,y,z,w,h=w){g.save();g.translate(x,y,z);g.rotate(-1.571,0,0);shell(col,[[0,w,h,0,0,1],[.01,w,h,0,0,1],[.017,w*.84,h*.84,0,0,1]],28);g.restore()}
  function stud(x,y,z,r=.006){round(black,x,y,z,r);round(light,x,y,z-.011,r*.66)}
