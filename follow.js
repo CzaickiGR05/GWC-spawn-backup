@@ -1,4 +1,3 @@
-import {threads} from './aerial'
 import {byId} from './fleet'
 import {exposing} from './stills'
 
@@ -13,7 +12,6 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  zoom+=((p.shoulder&&v.mode===3?1:0)-zoom)*(1-Math.exp(-16*dt))
  const narrow=canvas.width<canvas.height,wide=me.fov||(narrow?1.3:canvas.height<480?.95:1.1)
  const phase=p.dramatic,boom=Math.max(0,1-(time.now-(p.impactTime??-8))/.52)**2,cinema=phase==null?0:Math.sin(phase*.766)
- if(v.hero===3)threads(p)
  const m=p.motion.move
  wind+=((v.hero===3&&!p.shoulder?Math.min(1,Math.max(0,(Math.hypot(m.x,m.vy,m.z)-8)/30)):0)-wind)*(1-Math.exp(-dt*6))
  if(v.hero!==3)wind=0

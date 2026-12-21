@@ -1,4 +1,6 @@
 import {build} from 'lib/mesh'
+import {threads} from './aerial'
+import {resolve} from './spiderStage'
 export {attributes} from 'lib/mesh'
 export const local=true,schema={rows:'vec4f[96]'},bounds=5,pointerEvents='none'
 export const shader=`
@@ -57,7 +59,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===3||k===10||k===19){tilt=-r;bend=-.57*h;lift=k===10?-.42*h:k===19?.49*h:0;roll=k===19?.65*h:0}
  if(k===4){tilt=-2.99;bend=-.08}
  if(k===5)tilt=-.55
- if(k===6||k===7){bend=-.14;twist=.17*sin(r);look=.42}
+ if(k===6||k===7){bend=-.14;twist=.17*sin(r);look=.42;roll=-(v.spPitch||0)}
  if(k===8){tilt=-.98*h;roll=.92*h}
  if(duck){bend=-1.08*duck;lift=-.525*duck;look=.65*duck}
  if(k>=11&&k<=16){let j=(k-11)%3;spin=j===1?r:0;twist=j===1?.22:-.85*h;tilt=j===2?.44*h:-.27*h;lift=j===2?.22*h:0}
@@ -96,4 +98,4 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
 }
 export function spawnSpider(at,turn){let b=spawn({spiderBody:{},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
-export function step(dt){for(let p of having('voyage','player','at')){let v=p.voyage,b=p.spSkin;if(v.hero!==3||!v.inGame||!p.at.space||p.deck){if(b){destroy(b);p.spSkin=null}continue}let at=v.seat?[v.seat,v.seat.motorArt===1?-.13:-.45,v.seat.motorArt===1?1.4:.02,v.seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z],turn=v.seat?0:v.spPose===6||v.spPose===7?v.spYaw:p.rotation.y;if(!b?.spiderBody){b=p.spSkin=spawnSpider(at,turn);b.driver=p}b.at=at;b.rotation.y=turn;animate(b,p,dt)}for(let b of having('spiderBody'))if(b.driver&&!b.driver.voyage)destroy(b)}
+export function step(dt){for(let p of having('voyage','player','at')){let v=p.voyage,b=p.spSkin;if(v.hero!==3||!v.inGame||!p.at.space||p.deck){if(b){destroy(b);p.spSkin=null}continue}if(p.player===me)resolve(p);let at=v.seat?[v.seat,v.seat.motorArt===1?-.13:-.45,v.seat.motorArt===1?1.4:.02,v.seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z],turn=v.seat?0:v.spPose===6||v.spPose===7?v.spYaw:p.rotation.y;if(!b?.spiderBody){b=p.spSkin=spawnSpider(at,turn);b.driver=p}b.at=at;b.rotation.y=turn;animate(b,p,dt);if(p.player===me)threads(p)}for(let b of having('spiderBody'))if(b.driver&&!b.driver.voyage)destroy(b)}

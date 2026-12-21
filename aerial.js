@@ -89,7 +89,7 @@ function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=
  let gap=h.distance,lip=cast(a,a.x,a.y+1.08,a.z,u,0,v,1.6);if(lip&&lip.distance<gap)gap=lip.distance
  let speed=run?10:3.9,drift=clamp((gap-.51)*14,-4,5)
  m.x=-v*side*speed+drift*u;m.z=u*side*speed+drift*v;m.vy=up*speed;m.wings=.999
- w.f=(w.f+hypot(up,side)*speed*dt*.36)%1;p.rotation.y=p.voyage.spYaw=atan2(-u,-v);p.voyage.spPitch=atan2(side,up);pose(p,run?7:6,w.f);return true
+ w.f=(w.f+hypot(up,side)*speed*dt*.36)%1;p.rotation.y=p.voyage.spYaw=atan2(-u,-v);if(hypot(side,up)>.01)w.direction=atan2(side,up);p.voyage.spPitch=w.direction||0;pose(p,run?7:6,w.f);return true
 }
 export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at,t=time.now,x=-sin(turn),z=-cos(turn),air=m.airborne&&!m.swims
  if(p.weaving&&p.weaving.space!==a.space)unthread(p)
