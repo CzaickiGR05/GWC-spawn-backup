@@ -1,0 +1,39 @@
+// World-space history. Lay down the crests at their expanding radii, not relative to the camera.
+const field=new Float32Array(4+256*256),trail=[]
+export const buffers={orcaWash:field}
+let dirty=false,update=0,ready=false
+on('gpu',()=>{ready=true})
+export function logWash(t,v,yaw,w,l){
+ if(Math.abs(v)<.62||time.now<(t.lastRibbon||0))return
+ t.lastRibbon=time.now+.049
+ const a=t.rotation.y,c=Math.cos(a),s=Math.sin(a),d=Math.sign(v),power=Math.min(1,Math.abs(v)/11)
+ trail.push({time:time.now,x:t.at.x,z:t.at.z,s,c,d,w,l,power,yaw})
+}
+function stamp(x,z,r,v){
+ x=(x-field[0])*2.5;z=(z-field[1])*2.5;r*=2.5
+ const inv=1/(r*r),hi=Math.min(255,Math.floor(x+r)),end=Math.min(255,Math.floor(z+r))
+ for(let j=Math.max(0,Math.ceil(z-r));j<=end;j++)for(let i=Math.max(0,Math.ceil(x-r));i<=hi;i++){
+ let k=4+256*j+i,h=1-((i-x)**2+(j-z)**2)*inv
+ if(h>0)field[k]=Math.max(field[k],v*h*h)
+ }
+}
+on('frame',()=>{
+ if(!ready||time.now<update)return
+ update=time.now+.032
+ while(trail.length&&time.now-trail[0].time>8)trail.shift()
+ if(!trail.length&&!dirty)return
+ field.fill(0);dirty=!!trail.length
+ if(dirty){let last=trail[trail.length-1];field[0]=Math.floor(last.x*.5)*2-51.2;field[1]=Math.floor(last.z*.5)*2-51.2;field[2]=1}
+ for(let f of trail){
+ let {x,z,s,c,d,power:p,w,l,yaw}=f,a=time.now-f.time,q=a*p,fade=(1-a/8)**1.7*Math.sqrt(p),shift=d*(l*.84+q*.68)
+ let wobble=Math.sin(f.time*5.3+a)*.32*p
+ stamp(x+s*shift+c*wobble,z+c*shift-s*wobble,1.48+.72*q+.46*p,fade*(.94+.13*Math.sin(f.time*12)))
+ for(let i of [-1,1]){
+ let out=i*(w*.56+3.4*q/(1+.11*a)+.28*a),along=d*(-l*.64+1.15*q),h=fade*(1+i*yaw*.79)*Math.min(1,p*1.8),r=.81+.48*p+.34*q
+ stamp(x+c*out+s*along,z-s*out+c*along,r,1.36*h)
+ let shoulder=i*(w*.94+1.85*q),back=d*(l*.66+.63*q)
+ stamp(x+c*shoulder+s*back,z-s*shoulder+c*back,r*1.22,.92*h)
+ }
+ }
+ gpu.writeBuffer(field)
+})

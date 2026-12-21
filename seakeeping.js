@@ -1,3 +1,4 @@
+import {logWash} from './wash'
 import {level} from 'lib/water'
 import {sound} from 'lib/sound'
 export const schema={swell:'range'}
@@ -21,16 +22,16 @@ export function floatHull(t,dt,v,yaw,l,w){
  f.pitch+=((trim-r.x)*24-5.6*f.pitch)*d;r.x+=d*f.pitch
  f.bank+=((heel-r.z)*15-3.6*f.bank)*d;r.z+=d*f.bank
  }
- t.pace=m
+ t.pace=m;logWash(t,v,yaw,w,l)
  if(m<1.2||time.now<f.wash)return
- f.wash=time.now+.095
+ f.wash=time.now+.065
  for(let i of [-1,0,1]){
  let x=i*w*.65,z=(i?-.63:.93)*l*Math.sign(v),X=b.x+x*c+z*s,Z=b.z+z*c-x*s,Y=level(1,X,Z)
  if(!(Y>-3&&Y<0))continue
- spawn({at:[1,X,Y+.1,Z],passable:true,'water/wake':{wide:(i?.45:1.1)*(.41+run)},strikeFX:{shape:2,speed:[0,-1.45,0],life:.28},ends:time.now+.28})
+ spawn({at:[1,X,Y+.1,Z],passable:true,'water/wake':{wide:(i?.38:.85)*(.41+run)},strikeFX:{shape:2,speed:[0,-1.45,0],life:.28},ends:time.now+.28})
  if(i&&run>.3)for(let j=0;j<5;j++){
  let q=i*run*(1.6+Math.random()*2),h=run*(.68+Math.random()*2.15),u=.29*v
- spawn({at:[1,X,Y+.06,Z],passable:true,size:[.041,.063,.043],color:[.94,.022,221],strikeFX:{shape:4,life:.56,speed:[q*c-u*s,h,-q*s-u*c]},ends:time.now+.56})
+ spawn({at:[1,X,Y+.06,Z],passable:true,size:[.018,.046,.019],color:[.94,.022,221],strikeFX:{shape:4,life:.56,speed:[q*c-u*s,h,-q*s-u*c]},ends:time.now+.56})
  }
  }
  if(run>.45&&time.now>(f.slap||0)&&f.up<-.12){sound('cdn/sfx-short-footstep-splash-in-surf.mp3',t,{gain:.32*run,rate:.56});f.slap=time.now+1.2}

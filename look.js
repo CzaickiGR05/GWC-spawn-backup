@@ -57,7 +57,25 @@ fn clouds(at:vec3f)->vec4f{
 fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return mix(light,clouded(light,direction),.46);}
 struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f }
 // Offshore: wind combs the shorter waves across the longer Atlantic swell.
+var<storage,read> orcaWash:array<f32>;
 fn water(w:Water)->vec4f{
+ let litSea=amityWater(w);
+ if(orcaWash[2]==0. || u32(camera.space)!=1u){return litSea;}
+ let uv=(w.at.xz-vec2f(orcaWash[0],orcaWash[1]))*2.5;
+ if(any(uv<vec2f(1.))||any(uv>=vec2f(254.))){return litSea;}
+ let ix=4u+u32(uv.x)+256u*u32(uv.y);let f=fract(uv);
+ let bodyFoam=mix(mix(orcaWash[ix],orcaWash[ix+1u],f.x),mix(orcaWash[ix+256u],orcaWash[ix+257u],f.x),f.y);
+ if(bodyFoam<.012){return litSea;}
+ let t=camera.time;let p=w.at.xz;
+ let eddy=grained((p*1.52+vec2f(t*.27,-t*.21))/128.).xy;
+ let bubbles=grained((p*7.6+eddy*3.4+t*.38)/128.).xy;
+ let fleck=grained((p*27.+bubbles*2.+eddy*4.1)/128.).x;
+ let froth=bodyFoam*(1.+eddy.x*.87+bubbles.x*.83+fleck*.57);
+ let fizz=smoothstep(.19,.64,froth);
+ let under=mix(litSea.rgb,vec3f(.081,.33,.355),.68*smoothstep(.015,.46,froth));
+ return vec4f(mix(under,vec3f(.78,.88,.91)*(.92+.27*bubbles.y+.26*fleck),fizz*.95),litSea.a);
+}
+fn amityWater(w:Water)->vec4f{
  let base=waterPlain(w);
  let ray=w.at-mainCamera.at; let range=length(ray);
  if(range<13. || w.thick<.35 || u32(camera.space)!=1u){return base;}
