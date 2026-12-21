@@ -45,16 +45,16 @@ fn sky(direction: vec3f) -> vec3f {
   }
   return (wisped(seen, direction, off));
 }
-// wisps of high cloud, combed out along the wind
-fn wisped(light: vec3f, direction: vec3f, off: f32) -> vec3f {
-  let p = direction.xz / (direction.y + .16); let q = vec2f(p.x * .838 + p.y * .547, p.y * .838 - p.x * .547);
-  let drifts = grained(vec2f(q.x * .0055 + .31, q.y * .05));
-  if (drifts.x > .02) {
-    let thick = drifts.x + .5 * grained(vec2f(q.x * .011 + .1 * drifts.y, q.y * .13)).x;
-    if (thick > .27) { return mix(light, mix(skyWisp, skyGlow, .7 * exp(-off / .08)), .7 * (smoothstep(.27, .45, thick) * smoothstep(.03, .16, direction.y) * smoothstep(.7, .4, direction.y))); }
-  }
-  return light;
+fn cloudLayer()->vec2f{return vec2f(740.,1680.);}
+fn clouds(at:vec3f)->vec4f{
+ let h=(at.y-740.)/940.;
+ let p=(at+vec3f(camera.time*6.,0.,camera.time*2.4))/870.;
+ let n=cloudNoise(p).x*.62+cloudNoise(p*2.65).y*.235+cloudNoise(p*6.8).z*.105+cloudNoise(p*15.).w*.04;
+ let edge=.46+.27*pow(abs(h-.33),1.4)+.3*(1.-smoothstep(0.,.19,h));
+ let density=.024*smoothstep(edge,edge+.14,n)*(1.-smoothstep(.74,1.,h));
+ return vec4f(mix(vec3f(.76,.81,.89),vec3f(1.,.965,.93),h),density);
 }
+fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return clouded(light,direction);}
 struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f }
 fn lit(s: Lit) -> vec4f {
   // glints and the sky in it, asked ahead of its matte light: none, all rough, no metal
