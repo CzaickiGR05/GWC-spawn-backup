@@ -42,12 +42,6 @@ if(!q){
  p.roundsLeft=ammo;p.loadingGun=load>0
 }
 let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.32||input.fight&&delay<=0&&!load&&!ult,n=melee?(q?13:(clock-last<.32?combo:clock-last<1?combo+1:0)%2?18:8):ult>0&&!q?5:q?6:load>0?12:5
-let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,sightLock:{grip:rigOf(p).grip},worn:{by:actor(p),on:'rightHand',grip:melee?[0,0,-.004]:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
-if(!q&&(n===5||n===12))gun.worn.rotation=[load?-.42:.39*Math.max(0,delay/.23),0,load?-.88:0]
-if(n===5){
- if(!gun.muzzle)gun.muzzle={strength:0}
- else gun.muzzle.strength=Math.max(0,1-(time.now-(p.shotAt??-5))/.046)
-}
 if(input.fire||input.fight||input.trick||input.ultimate)p.faceAimUntil=time.now+.42
 const shooter=actor(p),raise=(p.shoulder||input.fire||time.now-(p.shotAt??-5)<.34)&&!melee&&!load&&!input.fight
 const swimming=p.motion.move.swims&&!raise&&!melee&&!load&&!ult
@@ -57,6 +51,21 @@ else p.weaponQuiet+=dt
 const duration=q?1.04:.79,progress=(p.weaponQuiet-5)/duration
 const folding=progress>=0&&progress<1
 let stow=swimming||progress>=.71
+if(stow){
+ if(gun){
+  if(!swimming&&folding)sound('cdn/sfx-soft-leather-holster-rustle-small-metal-clasp-click.mp3',p,{gain:.26,rate:q?.86:1})
+  grasp(shooter,'right',null,{fade:.14});grasp(shooter,'left',null,{fade:.14});gripping=false
+  remove(gun);gun=null
+  for(const bone of ['leftUpperArm','leftLowerArm','leftHand','rightUpperArm','rightLowerArm','rightHand'])pose(shooter,bone,0,0,0,0)
+ }
+}else{
+let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,sightLock:{grip:rigOf(p).grip},worn:{by:actor(p),on:'rightHand',grip:melee?[0,0,-.004]:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
+if(!q&&(n===5||n===12))gun.worn.rotation=[load?-.42:.39*Math.max(0,delay/.23),0,load?-.88:0]
+if(n===5){
+ if(!gun.muzzle)gun.muzzle={strength:0}
+ else gun.muzzle.strength=Math.max(0,1-(time.now-(p.shotAt??-5))/.046)
+}
+}
 if(shooter.putAway&&!folding){
  for(let bone of ['rightUpperArm','rightLowerArm','rightHand','chest'])pose(shooter,bone,0,0,0,0)
  shooter.putAway=false
@@ -68,11 +77,9 @@ if(folding){
  pose(shooter,'rightUpperArm',q?.19+.42*lift-.63*ease:.34*lift-.35*ease,-.19,-.29-.31*lift,mix)
  pose(shooter,'rightLowerArm',.35+.58*lift+.51*ease,.16+.27*ease,-.16,mix)
  pose(shooter,'rightHand',-.39*ease,.18*ease,0,mix)
- gun.worn.rotation=[(q?-.86:-1.32)*ease,.1*lift,-.14*ease]
- if(stow&&!gun.stowed)sound('cdn/sfx-soft-leather-holster-rustle-small-metal-clasp-click.mp3',p,{gain:.26,rate:q?.86:1})
+ if(gun)gun.worn.rotation=[(q?-.86:-1.32)*ease,.1*lift,-.14*ease]
 }
-if(!folding&&!busy&&q&&!shooter.raised)gun.worn.rotation=[0,0,0]
-if(gun.stowed!==stow){gun.stowed=stow;gun.size=stow?[.001,.001,.001]:[1,1,1]}
+if(gun&&!folding&&!busy&&q&&!shooter.raised)gun.worn.rotation=[0,0,0]
 if(raise||shooter.raised){
  const weight=raise&&input.fire?1:Math.max(0,Math.min(1,(shooter.aimBlend||0)+(raise?1:-1)*dt*8))
  shooter.aimBlend=weight;shooter.raised=weight>0
@@ -81,9 +88,9 @@ if(raise||shooter.raised){
  pose(shooter,'rightUpperArm',(q?1.25:1.54)+lift,-.12,-.68,weight)
  pose(shooter,'rightLowerArm',q?.54:.29,q?.54:.29,-.16,weight)
  pose(shooter,'rightHand',-.12,-.12,0,weight)
- if(!load&&!melee)gun.worn.rotation=[-.26*weight+(q?0:.22*Math.max(0,delay/.23)),0,0]
+ if(gun&&!load&&!melee)gun.worn.rotation=[-.26*weight+(q?0:.22*Math.max(0,delay/.23)),0,0]
 }
-if(n===5||n===6){
+if(gun&&(n===5||n===6)){
  if(!gun.sightLock)gun.sightLock={grip:rigOf(p).grip}
  else {gun.sightLock.blend=shooter.aimBlend||0;gun.sightLock.kick=q?0:.15*Math.max(0,1-(time.now-(p.shotAt??-1))/.17)**2}
 }
