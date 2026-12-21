@@ -122,3 +122,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Remove moored Orca and its prompt, keep VU spawning. Soft pickup bells.
 
 2026-12-21 — Independent debris arcs, wall deflection, deck bounces, buoyant wood and staggered decay replace suspended rigid fragments.
+
+2026-12-21 — Quint’s Shack exterior follows both uploaded photos: piling base, screened side porch, timber tower and offset flue in place of shop signage.
