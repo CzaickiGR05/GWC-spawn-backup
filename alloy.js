@@ -5,10 +5,10 @@ export const shader=material().replace('struct VertexOutput {','struct VertexOut
 let part=u32(alloy(c.thing));let pt=c.shellPos;
 let dm=part/10u;
 if(dm>=150u&&dm!=151u&&dm!=152u&&dm!=154u){
-let n=dot(normal,normalize(vec3f(-.45,.74,-.51)));let edge=abs(dot(normal,normalize(camera.at-c.at)));let brush=sin(670.*pt.y+sin(70.*pt.x)*4.+pt.z*320.);let paintstyle=dm==153u||dm==159u;
+let n=dot(normal,normalize(vec3f(-.45,.74,.51)));let edge=abs(dot(normal,normalize(camera.at-c.at)));let brush=sin(670.*pt.y+sin(70.*pt.x)*4.+pt.z*320.);let paintstyle=dm==153u||dm==159u;
 var d=c.color.rgb*select(select(.23,1.22,n>-.06),1.48,n>.45);
 if(dm==150u&&sin(pt.x*640.)*sin(pt.y*640.)>.56&&n<.4){d*=.38;}
-if(dm>=155u&&dm<=157u&&n<.08+brush*.09){d*=.09;}
+if(dm>=155u&&dm<=157u&&n<.08+brush*.09){d=c.color.rgb*(.52+.19*brush);}
 if(sh>.72&&edge>.32){d+=vec3f(.44);}
 if(paintstyle){d=mix(d,c.color.rgb*(1.+n+.14*brush),.79)+vec3f(sh*select(.04,.52,dm==153u));}
 if(edge<select(.21,.07,paintstyle)){d=vec3f(.003);}
