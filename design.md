@@ -141,3 +141,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — No reference images in UI, overriding prior upload permission. Use game captures and original typography instead.
 
 2026-12-21 — Character card clicks only preview details. Deploy or confirm enters play; info opens the full profile.
+2026-12-21 — Creator clarified: only logos may directly use supplied images anywhere in game. Restore uploaded Jaws logo; keep in-game pier capture. Other images are reference only.
