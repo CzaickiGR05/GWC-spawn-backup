@@ -7,7 +7,7 @@ fn parkerFabric(c:VertexOutput,n:vec3f,tag:f32)->Lit{
  let palette=array<vec3f,20>(${ink.map(a=>'vec3f('+a.join(',')+')').join(',')});let i=clamp(i32(round(tag))-6,0,19);var col=palette[i];let p=c.cloth.xyz;let cut=spiderBody_cut(c.thing);
  let uv=vec2f(p.x+p.z*.83,p.y-.16*p.z);let q=uv*294.;let f=1.-smoothstep(.25,1.,length(fwidth(q)));let grain=sin(q.x*6.28)*cos(q.y*6.28)*f;
  if(i==19){let r=abs(fract(uv*14.)-.5);col=mix(vec3f(.008,.013,.025),vec3f(.055,.079,.142),.5*dot(step(r,vec2f(.23)),vec2f(1.)));col+=vec3f(.35)*max(1.-smoothstep(.026,.046,r.x),1.-smoothstep(.026,.046,r.y));}
- if(cut==8.&&i==4&&p.y>1.365&&p.z>.045){col*=.4+.6*smoothstep(.118,.175,p.z+abs(p.x)*.57);}
+ if(cut==8.&&i==4&&p.y>1.365&&p.y<1.54){col*=1.-.6*smoothstep(.025,.077,p.z)*(1.-smoothstep(.118,.175,p.z+abs(p.x)*.57))*(1.-smoothstep(1.504,1.54,p.y));}
  if(cut==1.&&i==4&&p.y>1.05&&p.y<1.46&&abs(p.x)<.207){col*=.12+.88*smoothstep(.08,.24,length(vec2f(p.x,(p.y-1.32)*.9)));}
  if(cut==2.&&i==16){col*=2.8+grain*.92;}if(cut==3.&&i!=1){let b=sin(61.*p.x+sin(103.*p.y))*cos(p.y*41.+19.*p.z);col*=.47+.41*b;if(p.y<1.43&&b>.84) {col=vec3f(.32,.125,.066);}}
  if(tag>25.5){col=vec3f(.36,.104,.081);}
