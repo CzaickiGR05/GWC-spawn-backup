@@ -1,4 +1,4 @@
-import {actor} from './actors'
+import {actor,rigOf} from './actors'
 import {act} from 'lib/avatar/acts'
 import {hand as grasp} from 'lib/hands'
 import {sound} from 'lib/sound'
@@ -25,7 +25,7 @@ if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35)
 if(lock>0&&q){if(!barrel)barrel=make(3,0,0,0);barrel.at=[1,f.x+2,-.88,f.z];line(f,barrel.at,11,.034,.035)}}
 if(barrel&&(!fish||lock<=0)){remove(barrel);barrel=null}
 let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?8:ult>0&&!q?7:q?6:5
-let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:actor(p),on:'rightHand',grip:[0,-.05,0]}});all.push(gun);gripping=false;}
+let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:actor(p),on:'rightHand',grip:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
 if(input.fire||input.fight)p.faceAimUntil=time.now+.42
 const hold=melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
 if(hold!==gripping){grasp(actor(p),'right',hold?gun:null,{fade:.12});gripping=hold}
@@ -40,7 +40,7 @@ if(input.ultimate&&v.charge>=100){act(actor(p),q?'cheer':'throw');v.charge=0;ult
 if(ult>0){ult-=dt;if(q&&delay<=0){line(hand,dest,11,.07,.11);spray(dest,9,5);delay=.14}if(ult>0)return;power=true;audio('cdn/sfx-massive-explosion-boom.mp3');spray(dest,9,50);for(let i=0;i<32;i++){let j=i*Math.PI/16;line(dest,{x:dest.x+4*Math.cos(j),y:dest.y,z:dest.z+4*Math.sin(j)},9,.1,.2)}}
 if(!power&&(delay>0||!input.fire&&!input.fight))return
 let strike=input.fight&&!power,damage=power?150:q?39:16
-if(strike){act(actor(p),['slash','stab','chop'][(combo+1)%3]);audio('cdn/sfx-baton-air-swoosh-whack.mp3');combo=clock-last<1?(combo+1)%3:0;last=clock;delay=.32;damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:--ammo?.24:1;if(!ammo)ammo=6;audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3');line(hand,dest,q?11:9,.03,q?.3:.054);spray(hand,9,4)}
+if(strike){act(actor(p),rigOf(p).swings[(combo+1)%3]);audio('cdn/sfx-baton-air-swoosh-whack.mp3');combo=clock-last<1?(combo+1)%3:0;last=clock;delay=.32;damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:--ammo?.24:1;if(!ammo)ammo=6;audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3');line(hand,dest,q?11:9,.03,q?.3:.054);spray(hand,9,4)}
 if(!target)return
 freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));spray(dest,box?11:10,9);if(!power)v.charge=Math.min(100,v.charge+12)
 if(box){if((box.hp-=damage)<=0){remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3')}}else{v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');remove(fish);fish=null}}

@@ -6,3 +6,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-20 — Fin too close to shore. My pick: warning at z −56 instead of −14 (20 m past pier), fin 3–7 m ahead instead of 1–3, pushback at −64 instead of −16, no sideways shove out in open water.
 
 2026-12-21 — Repeated accidental flares during movement: move keyboard gimmick from Shift to G (my pick), Circle unchanged. R also fires, I for selection info, O for title settings.
+
+2026-12-21 — Each playable character must have a distinct skeleton and animation profile, never redress a shared player skeleton. My picks: Brody 1.82 m long legs, Quint 1.76 m broad shoulders, different grips and melee sequences.
