@@ -1,3 +1,4 @@
+import {dept,precinct} from './precinct'
 import {shack} from "./shack"
 import {lookout} from './lookout'
 import {build,material} from 'lib/mesh'
@@ -8,7 +9,7 @@ export const surfaces={dockWood:'cdn/texture-weathered-gray-brown-salt-stained-o
 const labels=['QUINT’S   •   CHARTERS','AMITY   POLICE','MISSION BOARD','POLICE','ORCA','GUARD   01','SHARK BELL','BAIT & ICE','AMITY  MARKET','LOBSTER  POT','HARBOR INN']
 const sheet=new OffscreenCanvas(1024,1408),ctx=sheet.getContext('2d')
 labels.forEach((s,i)=>{ctx.fillStyle=i%2?'#193045':'#842d21';ctx.fillRect(0,i*128,1024,128);ctx.strokeStyle='#ffedbe';ctx.lineWidth=4;ctx.strokeRect(9,i*128+9,1006,110);ctx.fillStyle='#fff1cd';ctx.textAlign='center';ctx.font='bold 90px serif';ctx.fillText(s,512,i*128+94,944)})
-export const textures={portSigns:{source:sheet}}
+export const textures={dept,portSigns:{source:sheet}}
 export const shader=material(surfaces,textures)
 export function mesh(m,lod,t){const k=t.waterfront;build(m,g=>{
 const W=[.79,.021,85],R=[.49,.16,29],B=[.29,.054,233],G=[.255,.029,232],Y=[.84,.168,86],M=[.59,.08,66],D=[.22,.018,60],S=[.74,.02,230],P=Math.PI
@@ -26,7 +27,7 @@ function barrel(x,y,z){tube(Y,x,y,z,.32,.075,1.06);tube(Y,x,y+.06,z,.34,.84);tub
 function cord(x,y,z,end,sag){let last;for(let i=0;i<=16;i++){let a=i/16,r=[];for(let j=0;j<8;j++)r.push([x+.023*Math.sin(j*P/4),y-sag*4*a*(1-a)+.023*Math.cos(j*P/4),z+(end-z)*a]);if(last)for(let j=0;j<8;j++){g.color(.53+.07*(i%2),.06,75);g.quad(last[j],last[(j+1)%8],r[(j+1)%8],r[j])}last=r}}
 function deck(w,d,y){for(let i=0;i<d*3;i+=2)for(let s of [-1,1])tube(D,s*(w/2-.4),y-.003,-d/2+(i+.5)/3,.013,.007);b('dockWood',0,y-.16,0,w,.28,d);for(let i=0;i<d*3;i++)b('dockWood',0,y-.02,-d/2+(i+.5)/3,w,.04,.325);for(let s of [-1,1])for(let z=-d/2+.3;z<d/2;z+=3){tube('dockWood',s*(w/2-.15),-5,z,.176,y+5.62);let X=s*(w/2-.15);tube(D,X,y+.42,z,.184,.08);for(let i=0;i<4;i++)tube(M,X,y+.21+i*.043,z,.195,.041);if(z+3<d/2&&(!k?z< -5||z>4:true))cord(X,y+.31,z,z+3,.19+.045*Math.cos(z))}}
 function window(x,y,z){b(W,x,y,z,1.28,1.64,.14);b(G,x,y,z+.08,1.12,1.49,.04);b(W,x,y+.85,z,1.43,.12,.31);for(let s of [-1,1]){let c=k===9?R:k===8?B:[.33,.043,154];b(c,x+s*.89,y,z,.46,1.65,.13);for(let j=0;j<11;j++)b(c,x+s*.89,y-.67+j*.132,z+.08,.4,.069,.07)}b(W,x,y,z+.12,.048,1.5,.05);for(let j of [-.25,.25])b(W,x,y+j,z+.12,1.12,.04,.05);b(W,x,y-.84,z,1.42,.12,.34)}
-if(k===1)return shack(g,b,tube,turn,wire,barrel,coil,deck,loft,ring);if(!k){deck(6,38,.04);for(let s of [-1,1]){tube('dockWood',s*2.76,0,14,.14,3.8);b(D,s*2.76,3.65,14,.51,.12,.5);tube(W,s*2.76,3.2,14,.17,.41);for(let j=0;j<4;j++){let x=s*(3.6+j*.97);tube("dockWood",x,-3,13,.22,3.25+j*.53);b("dockWood",x,.25+j*.53,13,.92,.44,1.65)}}}
+if(k===2)return precinct(g,b,tube,turn);if(k===1)return shack(g,b,tube,turn,wire,barrel,coil,deck,loft,ring);if(!k){deck(6,38,.04);for(let s of [-1,1]){tube('dockWood',s*2.76,0,14,.14,3.8);b(D,s*2.76,3.65,14,.51,.12,.5);tube(W,s*2.76,3.2,14,.17,.41);for(let j=0;j<4;j++){let x=s*(3.6+j*.97);tube("dockWood",x,-3,13,.22,3.25+j*.53);b("dockWood",x,.25+j*.53,13,.92,.44,1.65)}}}
 else if(k===6){b('dockWood',.5,1.42,0,.2,2.84,.2);b('dockWood',0,2.73,0,1.42,.19,.24);tube(M,0,2.07,0,.37,.62,.48);tube(Y,0,2.04,0,.4,.065);tube(D,0,1.44,0,.032,.69);tube(M,0,1.85,0,.092,.18);sign(6,.48,1,.19,1.24,.29)}
 else if(k===5){lookout(g,b,tube,'dockWood',true);turn(0,3.22,-1.26,P,()=>sign(5,0,0,0,2.25,.42))}
 else if(k===3){b(W,0,.81,0,2,.69,4.62);b(B,0,.89,0,2.04,.22,4.64);loft(G,[ring(0,1.15,-.46,.97,1.79),ring(0,1.98,-.64,.88,1.44)]);b(W,0,2,-.64,1.94,.14,3.17);b(D,0,2.12,0,1.5,.11,.32);for(let s of [-1,1]){tube(R,.58*s,2.17,0,.15,.21);b(S,0,.46,s*2.34,2.15,.16,.18);b(W,s*.96,1.53,-.1,.084,.82,.11);turn(s*1.04,1.02,.52,s*P/2,()=>sign(3,0,0,.04,1.24,.32));for(let a of [-1,1])turn(s*.89,.43,a*1.49,0,()=>{tube(D,0,-.17,0,.43,.34);tube(S,0,-.19,0,.23,.38)},0,P/2);tube(W,s*.78,.92,2.33,.1,.08)}for(let j=0;j<6;j++)b(S,0,.72+j*.064,2.34,1.24,.025,.04)}
