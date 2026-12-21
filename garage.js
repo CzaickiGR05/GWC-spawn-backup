@@ -86,8 +86,9 @@ function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,s
  speed=slide=steer=vy=0
 }
 
-function unboard(p){let t=p.deck.boat;p.deck=null;if(t?.at){t.visit=false;kind=1;leave(p,t)}else p.at=[1,0,1,4]}
+function unboard(p){for(let light of p.deck.lights||[])destroy(light);let t=p.deck.boat;p.deck=null;if(t?.at){t.visit=false;kind=1;leave(p,t)}else p.at=[1,0,1,4]}
 function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCamera.eye.look.turn-a,h=p.walk.move
+ if(!d.lights){d.lights=[[-.65,3.16,.98,3.6],[.44,3.3,-.25,2.5],[.21,3.49,3.05,3.7]].map(([x,y,z,intensity])=>spawn({harbor:true,passable:true,at:[t,x,y,z],color:[.97,.061,74],'light/lamp':{range:3.85,intensity}}))}
  if(out){unboard(p);return true}
  let f=h.forward,r=h.right,dx=(r*cos(turn)-f*sin(turn))*dt*1.72,dz=(-r*sin(turn)-f*cos(turn))*dt*1.72
  function fits(x,z){if(z>5.07||z< -1.23||abs(x)>1.14)return false
@@ -100,4 +101,4 @@ function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCam
  d.floor=1.63+.23*clamp((2.87-d.z)/.71,0,1);p.at=[t,d.x,d.floor+.9,d.z];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.shoulder=false
  let helm=d.z<.59,exit=d.z>3.27
  if(helm||exit)chip(cancel,p.voyage.use.label+(helm?' Take helm':' Disembark'),'50%','85%');else if(d.z>2.31)chip(line,'Wheelhouse ahead','50%','85%')
- if(use&&(helm||exit)){if(exit)unboard(p);else{p.deck=null;t.visit=false;sit(p,t)}}return true}
+ if(use&&(helm||exit)){if(exit)unboard(p);else{for(let light of d.lights||[])destroy(light);p.deck=null;t.visit=false;sit(p,t)}}return true}
