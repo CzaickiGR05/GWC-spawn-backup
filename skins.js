@@ -42,9 +42,13 @@ function layout(p,s){
  let rh=cell*.88+gap*1.4+labelH+nameH,rows=Math.max(1,Math.floor(viewport/rh)),max=Math.max(0,lines.length-rows),lineOf=lines.findIndex(g=>g.ids.includes(index))
  if(s.reveal){s.first=clamp(s.first,lineOf-rows+1,lineOf);s.reveal=false}s.first=clamp(s.first,0,max);s.max=max;s.rows=rows;s.cols=cols;s.lines=lines;s.lineOf=lineOf
  let bar=[]
- if(tabs){let slots=s.i===3?4:3,a=clamp(s.tab-1,0,Math.max(0,s.tabs.length-slots));for(let j=a;j<Math.min(s.tabs.length,a+slots);j++)bar.push(button('tab'+j,center+f(portrait?11:13)+`flex:${j===0?.5:s.tabs[j].label.length>10?1.4:1};height:100%;overflow:hidden;font-weight:900;text-align:center;color:${j===s.tab?ivory:steel};border-bottom:3px solid ${j===s.tab?red:'transparent'};`,s.tabs[j].label.toUpperCase()))}
+ if(tabs&&s.i===3){let W=gridW-2,H=header-gap*.45,F=Math.max(mini?10:11,13*u),at=13,items=[]
+ for(let [j,t] of s.tabs.entries()){let title=t.label.toUpperCase(),w=F*(title.length*.73+2.2);if(j===s.tab)s.centerTab=at+w/2;items.push(button('tab'+j,rect(at,0,w,H)+center+`white-space:nowrap;font-size:${F}px;font-weight:900;color:${j===s.tab?ivory:steel};border-bottom:3px solid ${j===s.tab?red:'transparent'};`,title));at+=w}
+ s.limit=Math.max(0,at+13-W);s.tabGoal=clamp(s.centerTab-W/2,0,s.limit);s.shift??=s.tabGoal;s.track=x=>rect(-x,0,at,H);s.strip=box(s.track(s.shift),'',items);bar=[s.strip];s.edges=[]
+ for(let j of [0,1]){let edge=button(j?'next':'prev',rect(j?W-25:0,0,25,H)+center+`color:#ffde97;background:linear-gradient(to ${j?'left':'right'},#112838 32%,transparent);font-size:${F*1.4}px;`,j?'›':'‹');bar.push(edge);s.edges.push(edge)}
+ }else if(tabs)for(let [j,t] of s.tabs.entries())bar.push(button('tab'+j,center+f(portrait?11:13)+`flex:${j===0?.5:t.label.length>10?1.4:1};height:100%;font-weight:900;color:${j===s.tab?ivory:steel};`,t.label.toUpperCase()))
  else bar=[label('COLLECTION',14,ivory),label(s.tabs[0].label.toUpperCase(),12)]
- let grid=[box(rect(0,0,gridW-2,header-gap*.45)+row+`padding:0 ${padX}px;justify-content:space-between;background:#163345;border-bottom:1px solid #e5bc7c55;`,'',bar)]
+ let grid=[box(rect(0,0,gridW-2,header-gap*.45)+row+`padding:0 ${padX}px;overflow:hidden;justify-content:space-between;background:#163345;border-bottom:1px solid #e5bc7c55;`,'',bar)]
  for(let r=s.first;r<Math.min(s.first+rows,lines.length);r++){
  const line=lines[r],py=header+(r-s.first)*rh+gap*.45
  if(grouped&&(line.start||r===s.first))grid.push(box(rect(padX,py,gridW-2*padX,labelH)+row+'gap:.8em;','',[label(line.name.toUpperCase(),12),box('height:1px;flex:1;background:#d5ae6b55;')]))
@@ -81,7 +85,7 @@ export function skinStep(p,dt,n){
  const s=p.fittingRoom,v=p.voyage,l=s.layout,key=s.keys.find(([k,b])=>b.press.pressed)?.[0],x=pointer.x,y=pointer.y,dx=x-s.px,dy=y-s.py;s.px=x;s.py=y
  if(key==='back'||n.back||n.pause){tick();cleanup(s);destroy(s.root);p.fittingRoom=null;for(let c of having('eye'))if(s.look){c.eye.look.turn=s.look[0];c.eye.look.tilt=s.look[1]}return}
  const overGrid=x>=l.gx&&x<=l.gx+l.gridW&&y>=l.gy&&y<=l.gy+l.gh,stage=x>=l.stageL&&x<=l.stageR&&y>=l.top&&y<=l.stageB
- if(s.tabs.length>1){let change=v.pageRight.pressed||v.use.pressed||key==='next'?1:v.pageLeft.pressed||v.ultimate.pressed?-1:0
+ if(s.tabs.length>1){let change=v.pageRight.pressed||v.use.pressed||key==='next'?1:v.pageLeft.pressed||v.ultimate.pressed||key==='prev'?-1:0
  if(change||key?.startsWith('tab')){s.tab=change?(s.tab+change+s.tabs.length)%s.tabs.length:Number(key.slice(3));filter(s);tick()}}
  let delta=n.up?-s.cols:n.down?s.cols:n.left?-1:n.right?1:0
  if(delta){let i=s.list.indexOf(s.skin),j=i+delta
@@ -111,5 +115,6 @@ export function skinStep(p,dt,n){
  if(key==='reset'||v.open.pressed||(v.reload.pressed&&!v.pageLeft.pressed)){s.zoom=s.target=s.speed=0;s.angle=Math.PI;tick()}
  if(s.max&&s.refresh&&!s.reveal){let j=s.list.indexOf(s.skin),a=s.lines[s.first].ids[0],b=s.lines[Math.min(s.lines.length-1,s.first+s.rows-1)].ids.slice(-1)[0]+1;if(j<a||j>=b)focus(s,s.list[clamp(j,a,b-1)])}
  if(s.refresh||s.signature!==[...canvas.safeArea,!!v.lt.label,pointer.touch].join('/'))layout(p,s)
+ if(s.strip){s.shift+=(s.tabGoal-s.shift)*(1-Math.exp(-18*dt));s.strip.style=s.track(s.shift);for(let j of [0,1]){let e=s.edges[j];e.baseCss??=e.style;e.style=e.baseCss+((j?s.limit-s.shift:s.shift)<1?'display:none;':'')}}
  spin(s,dt)
 }
