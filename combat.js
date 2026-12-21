@@ -37,7 +37,7 @@ if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(lock>0?q?.48:0:1);let l=Ma
  if(b<3)fish.warnFX=false;if(b>=3.6&&!fish.warnFX){fish.warnFX=true;label(f,'⚠   LUNGE');audio('cdn/sfx-huge-ocean-splash.mp3',[1,f.x,.35,f.z],1.65)}
 if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35);if(a.z< -30&&Math.abs(a.x)<4&&a.y<2){hurt(p,25,'SHARK STRIKE',1,5,3)}}
 if(lock>0&&q&&barrel){let t=6-lock,u=Math.min(1,t/.53);barrel.at=[1,barrel.fromX*(1-u)+(f.x+2.6)*u,barrel.fromY*(1-u)+(-.81+.15*Math.sin(clock*5))*u+Math.sin(u*Math.PI)*2,barrel.fromZ*(1-u)+f.z*u];barrel.rotation=[u*7.52+.2*Math.sin(t*4),t,.3*Math.cos(t*6)];line(f,barrel.at,11,.046,.05);if(t>=.53&&!barrel.splashed){barrel.splashed=true;strikeAt('water',{x:f.x+2.6,y:-1.34,z:f.z,nx:0,ny:1,nz:0},false)}}}
-if(q===2){if(gun){remove(gun);gun=null}flame(p,dt,input,targets,fish,remove);if(fish&&!v.boss){remove(fish);fish=null}return}
+if(q===2){if(gun){remove(gun);gun=null}flame(p,dt,input,targets,fish,remove);if(fish&&!v.boss){lastDive(fish);fish=null}return}
 if(barrel&&(!fish||lock<=0||!q)){remove(barrel);barrel=null}
 if(!q){
  if(load>0){load=Math.max(0,load-dt);if(!load){ammo=6;audio('cdn/sfx-heavy-brass-latch-click.mp3',p)}}
@@ -187,7 +187,7 @@ if(a.x>950){let foe=targetRealm(p);if(power)realmHit(p,dest.x,dest.y+1,dest.z,6,
  else fx(bolt,.62,(u,d)=>{let f=Math.min(1,(.62-u.lifeFX)/span)*Math.max(0,1-.73/Math.max(1,r));u.at=[1,hand.x+dx*f,hand.y+dy*f,hand.z+dz*f];if(u.lifeFX>.25)line(hand,u.at,11,.014,.044)})}}
 if(!target)return
 const impact=[1,dest.x,dest.y,dest.z];if(!box||q||strike||power)audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));if(!box&&!power&&!strike&&!q)strikeAt('water',{x:dest.x,y:dest.y,z:dest.z,nx:0,ny:1,nz:0,quiet:true},false);else if(!box||q||strike||power)spray(dest,box?11:10,9);if(!power)v.charge=Math.min(100,v.charge+12)
-if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{if(fish?.white)fish.white.pain=1;v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');remove(fish);fish=null}}
+if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{if(fish?.white)fish.white.pain=1;v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');lastDive(fish);fish=null}}
 }
 function releaseRest(b){
  if(!b?.restingArm)return
@@ -230,3 +230,9 @@ function shoreIdle(b,t,q,second){
  set('leftUpperArm',.67,.17,.72);set('leftLowerArm',1.1+.08*wave,-.95,.1)
  }
 }
+function lastDive(t){let y=t.at.y,r=t.rotation.y,x=t.at.x,z=t.at.z,w=0
+ audio('cdn/sfx-startled-heavy-sea-splash.mp3',t,1.4)
+ fx(t,5.4,(o,dt)=>{let u=5.4-o.lifeFX,k=Math.min(1,u/1.52),sink=Math.max(0,u-2.4),thrash=Math.max(0,1-u/2)
+ o.white.beat+=dt*(1+15*thrash);o.white.turn=thrash*Math.sin(u*13);o.white.pain=thrash;o.white.bite=.6*thrash;o.white.rush=0
+ o.rotation=[.44*Math.sin(5*u)*thrash-.28*sink,r+.19*Math.sin(3*u),Math.PI*k*k*(3-2*k)+.23*Math.sin(9*u)*thrash];o.at.y=y+(-1.29-y)*Math.min(1,u*3)+.94*Math.sin(Math.PI*k)-sink*sink*.87;o.at.x=x-Math.sin(r)*u*.48;o.at.z=z-Math.cos(r)*u*.48
+ if(u>w&&u<2.8){w=u+.22;spawn({at:[1,o.at.x,-1.18,o.at.z],passable:true,'water/wake':{wide:3},'fx/emit':{mist:1+4*thrash,out:3,push:[0,5,0]},ends:time.now+.35})}})}

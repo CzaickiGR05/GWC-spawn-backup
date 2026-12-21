@@ -107,7 +107,7 @@ fn shoreWear(p:vec3f)->f32{
  return .47*a+.33*b+.2*sin(dot(v,vec2f(6.6,4.4))+a+b);
 }
 fn lit(s: Lit) -> vec4f {
- if(camera.at.x>950.){let rim=pow(1.-clamp(dot(s.normal,normalize(camera.at-s.at)),0.,1.),3.);return vec4f(mix(matteOf(s.color,s.at,s.normal)*vec3f(1.17,1.08,1.)+s.emissive+rim*vec3f(.12,.08,.06),vec3f(.49,.41,.84),smoothstep(50.,230.,distance(s.at,camera.at))*.74),1.);}
+ if(camera.at.x>950.){let rim=pow(1.-clamp(dot(s.normal,normalize(camera.at-s.at)),0.,1.),3.);return vec4f(mix(matteOf(s.color,s.at,s.normal)*vec3f(.86,.85,.83)+s.emissive+rim*vec3f(.12,.08,.06),vec3f(.49,.41,.84),smoothstep(50.,230.,distance(s.at,camera.at))*.74),1.);}
  let wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;
  let aged=s.color*(vec3f(1.)+vec3f(.84,1.,1.11)*wear*s.roughness);
   // glints and the sky in it, asked ahead of its matte light: none, all rough, no metal
