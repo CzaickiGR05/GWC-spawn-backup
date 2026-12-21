@@ -30,10 +30,26 @@ field.style=`position:absolute;z-index:90;left:${L+16}px;top:${T+56}px;width:${W
 if(!q&&!focus)buttons.push([spawn({style:`position:absolute;z-index:91;left:${L+18}px;top:${T+57}px;width:${W-38}px;height:37px;color:#b1cbd8;padding:9px;font:14px Arial;cursor:text`,text:'Search vehicle, character or franchise',press:{}}),'focus'])
 return null}
 function badge(o,box){
- if(o.id===8)return box('position:relative;width:58px;height:40px;margin-left:5px;cursor:pointer;background:url("cdn/value.2ad8d0c9633e390ba6eadcfe5c3bfbabf09eb74e6d94874c5174b1661da316a5.webp") center/cover;border-radius:4px','','go8',[])
  const pieces=[],ivory='#f6ebce',glass='#265368',gold='#efaf56',ink='#081825',trim='#91b8c6'
  function part(x,y,w,h,col,r=0,angle=0){pieces.push({style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col};border-radius:${r}px;transform:rotate(${angle}deg)`})}
- if(o.sea){
+ if(o.id===8){
+ const blue='#279fe9',edge='#85dcff',red='#ef3545',web='#51172a'
+ part(4,33,50,3,'#020d19',3)
+ part(18,8,2,12,blue,1,25);part(20,8,5,2,edge,1);part(21,10,1,8,ivory,1,25)
+ part(37,6,3,15,blue,2,-8);part(36,6,7,3,blue,2);part(41,6,2,14,edge,1,-12)
+ part(22,14,2,7,ink,1,-45);part(22,11,2,7,edge,1,30)
+ part(30,10,6,12,gold,3,10);part(30,11,3,9,'#ffdc78',2,10);part(34,15,11,6,gold,2)
+ part(6,21,46,8,'#1368a9',4);part(3,19,51,6,blue,3);part(20,26,18,2,edge,1)
+ part(18,19,22,4,red,1);for(let x=21;x<39;x+=5)part(x,19,1,4,web,1,-17)
+ part(5,14,6,5,ink,2);part(5,15,2,4,'#ffed99',1)
+ for(let [x,y,r] of [[13,27,8],[44,26,9]]){
+ part(x-r-2,y-r-3,2*r+4,11,red,6);part(x-r-1,y-r-2,2*r+2,1,'#ff9390',1)
+ for(let i=-1;i<=1;i++)part(x+i*5,y-r-3,1,6,web,1,i*32)
+ part(x-r-1,y-r-1,2*r+2,2*r+2,ink,r+1)
+ for(let [d,c] of [[r-2,'#177d9d'],[4,edge],[3,blue],[2,red]])part(x-d,y-d,d*2,d*2,c,d)
+ }
+ part(3,21,4,2,ivory,1);part(52,19,3,3,'#ff805a',1)
+ }else if(o.sea){
  part(28,2,2,25,gold);part(20,5,17,1,ivory);part(41,2,1,25,trim,0,-48);part(16,8,1,17,trim,0,27);part(25,1,7,2,ivory,1);part(17,14,21,11,ivory,1);part(15,13,25,2,gold,1);for(let i=0;i<3;i++)part(19+i*6,16,5,5,glass,1);part(7,23,46,8,'#ab6243',3);part(5,21,49,3,ivory,1);part(4,20,15,4,ivory,1,13);part(9,27,43,3,ink,1);part(5,31,47,2,'#76d3da',2);part(20,35,28,1,trim,1)
  }else{
  const ochre='#eaa022',chrome='#e3edf2'
