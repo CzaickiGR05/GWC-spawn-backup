@@ -101,7 +101,7 @@ const extras=["cdn/value.2c4530c93610b88802073367d0cb854be2b81c196ddd5baf02affad
 const heardExtra=[]
 function remarks(p){
  let v=p.voyage,now=time.now,old=p.cueState,wet=p.motion.move.swims||p.at.y< -1.06
- let state=p.cueState={hero:v.hero,hp:v.hp,boss:v.boss,wet,fin:!!dorsal,load:p.loadingGun,fire:p.spearTime,money:v.gannoidsBalance,deep:wet?(old?.deep||now):0,aim:p.shoulder}
+ let state=p.cueState={hero:v.hero,hp:v.hp,boss:v.boss,wet,fin:!!dorsal,load:p.loadingGun,fire:p.shotAt,money:v.gannoidsBalance,deep:wet?(old?.deep||now):0,aim:p.shoulder}
  if(!old||old.hero!==v.hero||who||v.hp<=0||p.deck||v.seat||p.fallState||p.nextCue>now)return
  let event= v.hp<43&&old.hp>=43?1:v.boss&&!old.boss?4:state.fin&&!old.fin?0:!wet&&old.deep&&now-old.deep>2?3:v.hero?state.fire!==old.fire?2:state.money>old.money?5:-1:state.load&&!old.load?2:state.money>old.money?5:-1
  if(event<0)return
