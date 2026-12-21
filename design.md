@@ -146,3 +146,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — No screenshots for franchise thumbnails. World select pairs the logo with procedural graphic design, replacing the pier capture there only.
 2026-12-21 — Exception to logos-only upload rule: creator permits original regatta sign print on the Amity roadside sign only.
 2026-12-21 — Spyro, supplied Reignited references, third free roam hero. No new map, playable missions, VU or skin picker. Five locked level records, six skin names, 5165 when economy enabled. Economy switched off per brief (previously true); saves retained. Tap jump, hold again for glide, tap to flap. Shift/Circle charge, tap/hold fire, three melee steps, full UM for 1.5s rush then 10s flight. Boss budget 15 above 5%.
+2026-12-21 — Cast pages group only by franchise; destination chooses the free roam map independently. Up/down changes page; left/right picks a character.
