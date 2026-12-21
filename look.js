@@ -56,10 +56,18 @@ fn clouds(at:vec3f)->vec4f{
 }
 fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return clouded(light,direction);}
 struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f }
+fn shoreWear(p:vec3f)->f32{
+ let v=p.xz+vec2f(.74,-.51)*p.y;
+ let a=sin(dot(v,vec2f(.83,.69))+1.62*sin(v.y*.33));
+ let b=sin(dot(v,vec2f(-1.55,1.97))+.82*sin(v.x*2.4));
+ return .47*a+.33*b+.2*sin(dot(v,vec2f(6.6,4.4))+a+b);
+}
 fn lit(s: Lit) -> vec4f {
+ let wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;
+ let aged=s.color*(vec3f(1.)+vec3f(.84,1.,1.11)*wear*s.roughness);
   // glints and the sky in it, asked ahead of its matte light: none, all rough, no metal
-  if (s.roughness < 1. || s.metalness != 0.) { return vec4f(hazed(specular(s.at, s.normal, s.roughness, mix(vec3f(.04), s.color, s.metalness)) + matteOf(s.color * (1. - s.metalness), s.at, s.normal) + s.emissive, s.at), 1.); }
-  return vec4f(hazed(matteOf(s.color, s.at, s.normal) + s.emissive, s.at), 1.);
+  if (s.roughness < 1. || s.metalness != 0.) { return vec4f(hazed(specular(s.at, s.normal, s.roughness, mix(vec3f(.04), aged, s.metalness)) + matteOf(aged * (1. - s.metalness), s.at, s.normal) + s.emissive, s.at), 1.); }
+  return vec4f(hazed(matteOf(aged, s.at, s.normal) + s.emissive, s.at), 1.);
 }
 fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { return color * (sunlight(at, normal) + lamplight(at, normal) + ambient(at, normal)); }
 fn hazed(color: vec3f, at: vec3f) -> vec3f {

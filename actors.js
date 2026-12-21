@@ -1,5 +1,6 @@
 import {hand} from 'lib/hands'
-import {pose,rigAt,motion,play,stop} from 'lib/motion'
+import {bodies} from 'lib/bodies'
+import {pose,motion,play,stop} from 'lib/motion'
 const jeans={kind:'legs',matter:'denim',tone:'#34435a',fit:.29,hem:'floor'}
 const boots={kind:'shoes',like:'work boot',tone:'#513627',trim:'#a78a63',tone2:'#241f1c',matter:'leather'}
 const brody=JSON.stringify({name:'Chief Martin Brody',move:{style:'neutral',jiggle:0},
@@ -43,7 +44,7 @@ export function syncActors(){
  pose(b,side+'Hand',-.25,0,0,w)
  if(b[side+'Rim']){hand(b,side,null);b[side+'Rim']=null}
  }
- if(seat&&u>.86){const rig=rigAt(b.motion?.body?.rig);if(rig){if(!b.drivingClip){const H=b.size.y;b.drivingClip=motion(rig,boat?'helm reach':'driver reach',1,(m,t,k)=>{for(let d of [-1,1]){let name=d===1?'rightHand':'leftHand',a=d*.29-(k*2-1)*.56,r=boat?.32:.20;m.ik(name,d*r*Math.cos(a),((boat?.07:.335)+d*r*Math.sin(a))/H,boat?-.55:-.435);m.pole(name,d*.32,.02,-.15)}},{loop:true,keys:2,blends:9})}
+ if(seat&&u>.86){const rig=bodies.rest(b)?.rig;if(rig){if(!b.drivingClip){const H=b.size.y;b.drivingClip=motion(rig,boat?'helm reach':'driver reach',1,(m,t,k)=>{for(let d of [-1,1]){let name=d===1?'rightHand':'leftHand',a=d*.29-(k*2-1)*.56,r=boat?.32:.20;m.ik(name,d*r*Math.cos(a),((boat?.07:.335)+d*r*Math.sin(a))/H,boat?-.55:-.435);m.pole(name,d*.32,.02,-.15)}},{loop:true,keys:2,blends:9})}
  play(b,b.drivingClip,{blend:(turn+1)*.5,fade:.09,here:true})}}
  else if(b.drivingClip){stop(b,b.drivingClip,.08);b.drivingClip=null}
  if(seat){b.avatar.grounded=false;b.at=[seat,boat?-1.96*(1-f):-.45-1.13*(1-f),boat?2.29+2.11*f+.48*lift:.91+.145*f+.86*lift,boat?3.45-1.66*f:.095];b.rotation=[-.27*lift,-1.48*(1-f),.15*lift];continue}}b.rotation.x=b.rotation.z=0;b.at=[p.at.space,p.at.x,p.at.y+(b.size.y-p.size.y)*.5,p.at.z];b.rotation.y=p.rotation.y;b.avatar.grounded=p.motion.move.stands&&!p.motion.move.swims

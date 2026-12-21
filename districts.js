@@ -4,7 +4,7 @@ const h=(x,z)=>column(x,z,1),P=Math.PI
 export function districts(){let seed=1234,r=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
 function put(k,x,z,a=0,y=h(x,z),s=1,type='cape',free=false){return spawn({harbor:true,passable:free,at:[1,x,y,z],rotation:[0,a,0],size:[s,s,s],[type]:k})}
 function house(k,x,z,a=0,y=h(x,z)){return put(k,x,z,a,y,1,'waterfront')}
-put(0,-201,224);for(let j=0;j<12;j++)put(26,-177-1.62*j,224,0,h(-177-1.62*j,224)+.13+.57*Math.sin(j*.62)**2);for(let j=0;j<9;j++)put(16,-179-3*j,216);put(1,-65,274,P);for(let i=0;i<14;i++)put(16,-188+i*3,236)
+put(0,-201,224);for(let j=0;j<12;j++)put(26,-184-1.08*j,224,0,h(-184-1.08*j,224)+.13+.57*Math.sin(j*.62)**2);for(let j=0;j<9;j++)put(16,-179-3*j,216);put(1,-65,274,P);for(let i=0;i<14;i++)if(roadsD(-202+i*3,254)>7)put(16,-202+i*3,254)
 for(let i=0;i<10;i++)put(7,380,43+i*4,0,0);for(let i=0;i<8;i++)put(8,445+i*4,156,P/2,0)
 house(13,487,148);put(27,490,151).refined=true;put(13,487,148);for(let j=0;j<5;j++)put(8,450,171+j*4,0,0);house(7,496,169,P);house(4,463,145,.26,-1.35)
 for(let x=340;x<=440;x+=10){for(let s of [-1,1]){if(x===390||x===410)continue;let z=156+s*10,a=s>0?P:0;if(x!==370||s>0)house((x===400&&s>0)?12:8+Math.floor(r()*4),x,z,a);if(x===400&&s>0)put(12,x,z,a);put(9,x,156+s*5,s<0?0:P).rotation.z=s*.026;if(s<0)put(10,x+4.8,151.6)} }
