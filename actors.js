@@ -20,9 +20,9 @@ export function rigOf(p){return rigs[p.voyage.hero]}
 export function dress(p,hero){
  const r=rigs[hero]
  let b=p.performer
- if(!b||b.portraitBody!==true||b.castRig!==r){
+ if(!b||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==r.person){
  b=spawn({portraitBody:true,passable:true,avatar:{person:r.person},at:[p.at.space,p.at.x,p.at.y+(r.height-p.size.y)*.5,p.at.z],size:[r.width,r.height,r.width],rotation:[0,p.rotation.y,0]})
- b.castRig=r;b.driver=p;p.performer=b
+ b.castRig=r;b.outfitVersion=r.person;b.driver=p;p.performer=b
  }
  return b
 }
