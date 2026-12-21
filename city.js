@@ -1,6 +1,6 @@
 import {owls} from './marvel'
 const steel=[.58,.044,236],glass=[.48,.078,235],cream=[.81,.037,81],dark=[.29,.028,252],brick=[.52,.105,36],red=[.59,.21,24],green=[.51,.12,143]
-function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=false){return spawn({ny:true,highrise:k,at:[1,x,y,z],size:[w,h,d],rotation:[0,r,roll],color:c,passable:!solid})}
+function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=true){return spawn({ny:true,highrise:k,at:[1,x,y,z],size:[w,h,d],rotation:[0,r,roll],color:c,passable:!solid})}
 function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,at:[1,x,y,z],rotation:[0,0,0],style:`white-space:nowrap;font:1000 ${font}px Arial;color:${color};background:#0d2030;padding:16px 30px;text-shadow:0 0 9px ${color}`,text})}
 function tree(x,z,t=1){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[1,x,0,z],size:[t,t,t]})}
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
@@ -10,13 +10,7 @@ if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
 let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?34+seed%8*9:10+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick
 if(park||v<-5){for(let j=0;j<21;j++)tree(x+Math.sin(j*31)*26,z+Math.cos(j*18)*26,1+j%3*.42);if(!o)continue}
 if(i===0){
-spawn({ny:true,stark:true,at:[1,x,0,z],passable:true})
-f(0,82,0,36,164,32,[.26,.04,229],2,0,0,true)
-f(-7,175,0,19,22,24,dark,2,0,0,true)
-f(-10,197,0,12,22,19,dark,2,0,0,true)
-f(16,175,0,35,16,26,dark,2,0,0,true)
-f(22,165,0,36,2,22,dark,3,0,0,true)
-for(let j=-6;j<=6;j++){let w=Math.sqrt(14*14-(Math.abs(j)*2+1)**2);f(36,165.5,2*j,w*2,1.42,2,dark,3,0,0,true)}
+spawn({ny:true,stark:true,at:[1,x,0,z],passable:false})
 }
 if(i!==9&&i!==0){let w=i===3?10:36;f(0,H/2,0,w,H,32,mat,tower?2:1,0,0,true);f(0,H,0,w+.6,.4,32.6,steel);for(let s of [-1,1]){if(i===3)f(s*9,H/2,-3,9,H,28,brick,1,-s*.36,0,true);if(tower)f(s*17,H*.5,16,1.7,H+3,1.8,i===6?red:i===7?green:cream);if(!o||v>=-5&&u!==3&&i!==31)f(s*23,H*.31,-8,10,H*.62,29,seed%2?brick:steel,1,0,0,true)}
 if(!tower&&H>12){for(let y=4;y<H;y+=3.5){f(10,y,16.7,6,.15,1.6,dark);f(10,y+1,17.46,6,.12,.12,dark);f(10,y+1.7,17,5,.23,.52,dark,3,0,.78)}}
@@ -28,8 +22,8 @@ let c=side*(i===3?3:11);if(i!==3){f(c,2,16.2,10,3.6,.37,dark);for(let j=-4;j<5;j
 f(side*28,4.5,28.2,2,.62,.14,green);f(side*28,3.2,28.2,.5,1.2,.4,dark);f(side*28,3.45,28.43,.29,.28,.06,side===1?green:red);f(side*25,.66,29,.45,1,.45,red);f(side*25,1.14,29,.6,.17,.6,cream)
 }}
 if(v>=-5&&!park){
-let prop=(stoop,a,h,b,A=0)=>spawn({ny:true,stoop,passable:true,at:[1,x+a,h,z+b],rotation:[0,A,0]})
-if(!tower&&H>12&&i!==31){prop(0,-9,H+.2,-6);f(-9,H+5,-6,4,9,4,dark,3,0,0,true)}
+let prop=(stoop,a,h,b,A=0)=>spawn({ny:true,stoop,passable:false,at:[1,x+a,h,z+b],rotation:[0,A,0]})
+if(!tower&&H>12&&i!==31){prop(0,-9,H+.2,-6)}
 prop(2,-28,.31,-28,Math.PI);sign(x-28,4.22,z-27.74,(m?'W '+(48-v*10):''+(70+u))+' St',37,'#edffde')
 prop(4,22,.31,-28);prop(4,-28,.31,13,1.57)
 if(seed%3===0||i===0){prop(1,-10,.31,28);sign(x-9,1.91,z+29.36,m?'Subway   ● 1  ● 2  ● 3':'Subway   ● 7',28,'#ffffff')}else prop(3,-12,.31,28)
