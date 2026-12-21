@@ -49,3 +49,45 @@ export function mesh(m){build(m,g=>{
  for(let i=0;i<5;i++){let b=(S===1?15:20)+i,y=i===4?.81:.774,r=i===4?.014:.011,d=i===4?.066:.096-.012*abs(i-1);loft([[y,r,r,(i-1.5)*.021,b],[y-d*.4,r,r,(i-1.5)*.021,b],[y-d*.82,r*.88,r*.86,(i-1.5)*.021,b],[y-d,.004,.003,(i-1.5)*.021,b]],S*(i===4?.19:.204),10,red,0,.03,null)}
  }
  })}
+function dot(a,x,y,z){return a[0]*x+a[1]*y+a[2]*z+a[3]}
+function bone(P,x,y,z,u=0,v=0,w=0,X=0,Y=0,Z=0){let A=cos(u),B=sin(u),C=cos(v),D=sin(v),E=cos(w),F=sin(w),M=[[C*E+D*B*F,-C*F+D*B*E,D*A,0],[A*F,A*E,-B,0],[-D*E+C*B*F,D*F+C*B*E,C*A,0]];return P.map(p=>{let r=M[0].map((_,i)=>p[0]*M[0][i]+p[1]*M[1][i]+p[2]*M[2][i]);r[3]=dot(p,x+X,y+Y,z+Z)-dot(r,x,y,z);return r})}
+const I=[[1,0,0,0],[0,1,0,0],[0,0,1,0]]
+function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0,t=v.spPhase||0,h=sin(t*PI),r=T*t,run=min(1,Math.hypot(g.x||0,g.z||0)/4),m=b.cycle=(b.cycle||0)+dt*(6+run*7),q=sin(m),air=g.airborne,sw=g.swims,seat=v.seat,B=[],lift=0,tilt=0,spin=0,roll=0,bend=-.04-.22*run,twist=-.11+.2*q*run,look=.07,duck=k===25?1:k===9?h:0
+ if(k===1||k===2){tilt=v.spLean||.35;bend=.13;twist=k===1?.33:-.33}
+ if(k===3||k===10||k===19){tilt=-r;bend=-.57*h;lift=k===10?-.42*h:k===19?.49*h:0;roll=k===19?.65*h:0}
+ if(k===4){tilt=-2.99;bend=-.08}
+ if(k===5)tilt=-.55
+ if(k===6||k===7){bend=-.14;twist=.17*sin(r);look=.42}
+ if(k===8){tilt=-.98*h;roll=.92*h}
+ if(duck){bend=-1.08*duck;lift=-.525*duck;look=.65*duck}
+ if(k>=11&&k<=16){let j=(k-11)%3;spin=j===1?r:0;twist=j===1?.22:-.85*h;tilt=j===2?.44*h:-.27*h;lift=j===2?.22*h:0}
+ if(k===20){spin=2*r;roll=.65*sin(r);bend=-.34}
+ if(k===22){tilt=T*min(1,t*2);lift=.64*sin(PI*min(1,t*2))}
+ if(!k){lift=.007*sin(3*time.now)-run*.06*q*q;if(sw){tilt=-run*1.24;look=.72*run;lift=.26*run}if(air&&!sw)tilt=-.21}
+ if(seat){tilt=0;lift=0;bend=.08}
+ let P=B[0]=bone(I,0,.94,0,tilt,spin,roll,0,lift),C=B[1]=bone(P,0,1.074,0,bend,twist,0);B[2]=bone(C,0,1.55,-.019,look+(k===24?.12*sin(27*t):0),k===23?.7*sin(18*t):-twist*.74,k===21?.19:0)
+ for(let s of [1,-1]){let a=s===1?9:12,l=s===1?3:6,x=s*.204,U=-.23+s*q*run*.92,F=.37+.85*run,W=.19+.06*run,Y=0,L=.09-s*q*run*.91,K=-.15-run*max(0,s*cos(m))*1.22,H=.084,R=0,J=0,fist=.27,shot=false
+ if(air&&!k){U=-.61+s*.61;W=.99;L=.61+s*.86;K=-1.09;H=.37}
+ if(sw&&!k){U=.45+s*q;W=1.03;F=.7;L=.24-s*q*.44;K=-.63}
+ if(k===1||k===2){let up=(k===1)===(s===1);U=up?2.88:-1.03;F=up?.17:.48;W=up?.17:.88;L=up?-.33:1.65+.32*sin(r);K=up?-.4:-1.83;H=.34;fist=up?1.42:0}
+ if(k===3||k===10||k===19||k===8){L=2.01*h+s*.28;K=-2.35*h;W=.58;U=1.14*h;F=.61}
+ if(k===4){U=-.18;W=.32;F=.1;L=.08;K=-.17}
+ if(k===5||k===17&&s===1||k===18&&s===-1){U=1.46+(v.spPitch||0)+(k===5?.49:0);W=.06;F=.16;R=-.44-.41*h;shot=true}
+ if(k===6||k===7){let f=sin(r)*s;U=1.28+f*.87;F=1.03;W=.92;L=.97-.81*f;K=-1.7+.63*f;H=.89;R=-.93}
+ if(duck){L=2.24*duck;K=-2.48*duck;H=.89*duck;U=(s===1||k===25?1.32:-.31)*duck;W=.46;F=.17;R=-.35;fist=0}
+ if(k>=11&&k<=16){let j=(k-11)%3;U=.61;F=1.63;fist=1.46;W=.36;if(j===1){W=1.19;L=s===1?1.78*h:.1;H=s===1?1.22*h:.13;K=-.24}else if(s===1){U=(j===2?1.97:1.49)*min(1,h*1.54);F=j===2?.48:1.42*(1-min(1,h*1.4));Y=.55;W=.08}if(k>13&&s===-1){L=1.38;K=-2.1}}
+ if(k===20){U=1.57;W=1.33;F=.14;shot=true;L=.87+s*.97;K=-1.28;H=.46}
+ if(k===21&&s===1){U=1.36;F=1.61;W=.77;R=.27*sin(26*t);fist=1.2}
+ if(k===22){U=s===1?2.82:.33;F=.42;fist=1.47;L=1.76*lift;K=-2*lift}
+ if(k===23){U=-.55;F=1.27;W=.7;J=-1.16*s}
+ if(k===24){U=.75+.17*sin(25*t);F=.98;W=.31;fist=1.41}
+ if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;fist=1.21}
+ let leg=B[l]=bone(P,s*.088,.938,0,L,0,s*H),shin=B[l+1]=bone(leg,s*.088,.507,0,K);B[l+2]=bone(shin,s*.088,.097,0,-L-K-.14*run,-s*.14)
+ let arm=B[a]=bone(C,x,1.398,0,U,Y,s*W),fore=B[a+1]=bone(arm,x,1.115,0,F,0,J),hand=B[a+2]=bone(fore,x,.848,0,R,shot?-s*1.42:0)
+ for(let i=0;i<5;i++){let curl=shot?(i===1||i===2?1.66:.03):k===21&&i<2||k===24&&(i===0||i===4)?0:fist;B[(s===1?15:20)+i]=bone(hand,s*(i===4?.19:.204),i===4?.81:.774,(i-1.5)*.021,0,0,-s*curl)}
+ if(p){let [X,A,Z]=hand.map(row=>dot(row,x,.844,0)),y=b.rotation.y;p[s===1?'spRight':'spLeft']={x:b.at.x+X*cos(y)+Z*sin(y),y:b.at.y+A,z:b.at.z+Z*cos(y)-X*sin(y)}}
+ }
+ let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
+}
+export function spawnSpider(at,turn){let b=spawn({spiderBody:{},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
+export function step(dt){for(let p of having('voyage','player','at')){let v=p.voyage,b=p.spSkin;if(v.hero!==3||!v.inGame||!p.at.space||p.deck){if(b){destroy(b);p.spSkin=null}continue}let at=v.seat?[v.seat,-.45,.02,.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z],turn=v.seat?0:v.spPose===6||v.spPose===7?v.spYaw:p.rotation.y;if(!b?.spiderBody){b=p.spSkin=spawnSpider(at,turn);b.driver=p}b.at=at;b.rotation.y=turn;animate(b,p,dt)}for(let b of having('spiderBody'))if(b.driver&&!b.driver.voyage)destroy(b)}
