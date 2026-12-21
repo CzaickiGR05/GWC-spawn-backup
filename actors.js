@@ -43,9 +43,10 @@ export function syncActors(){
  if(seat){let boat=seat.motorArt===1,r=boat?.32:.20,a=-turn*.56+d*.29
  if(!grip){grip=spawn({rimPoint:true,passable:true,at:[seat,0,0,0],size:[.034,.108,.034],rotation:[0,0,0]});b[key]=grip}
  grip.at=[seat,(boat?0:-.45)+d*r*Math.cos(a),(boat?4.47:1.39)+d*r*Math.sin(a),boat?1.2:-.37];grip.rotation.z=a
- hand(b,side,grip)
+ hand(b,side,grip,{fade:.1});grip.rider=b
  }else if(grip){hand(b,side,null);destroy(grip);b[key]=null}
  }}if(seat){b.avatar.grounded=false;b.at=[seat,seat.motorArt?0:-.45,seat.motorArt?4.4:1.055,seat.motorArt?1.79:.095];b.rotation=[0,0,0];continue}b.at=[p.at.space,p.at.x,p.at.y+(b.size.y-p.size.y)*.5,p.at.z];b.rotation.y=p.rotation.y;b.avatar.grounded=p.motion.move.stands&&!p.motion.move.swims
  }
+ for(const g of having("rimPoint"))if(!g.rider?.driver?.voyage?.seat)destroy(g)
  for(const b of having('portraitBody'))if(!b.driver?.voyage||b.driver.performer!==b)destroy(b)
 }
