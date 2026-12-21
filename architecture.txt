@@ -1,81 +1,85 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 57,
-  "updatedAt": "2026-12-21T03:13:57.100Z",
-  "summary": "Gannon's World Collider is a Jaws-themed Amity waterfront game with title and hero selection, first-person free roam, combat and an optional great-white encounter. World tools load the environment and transition effects; per-player voyage state routes screens and play, while separate cast bodies are driven alongside each player.",
+  "basedOnSpecVersion": 89,
+  "updatedAt": "2026-12-21T06:00:47.708Z",
+  "summary": "Gannon's World Collider is a Jaws-themed Amity waterfront game: title, world selection, character selection and first-person free roam with combat and an optional shark encounter. Voyage state routes each player's screens while harbor scene data is created only on deployment; cast performers, local camera and screen UI remain separate from player movement and collision.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity Island Waterfront; you.yml starts players at [1,0,.9,0], with land/ground.js terrain, sea and pier/buildings from harbor.yml, interaction ports, bell, crates and optional shark encounter.",
-    "space 2 - local title/void staging around [2,0,1000,0]; arrival.js spawns voidwall and armillary effects while the local player's voyage.mode is 0 or 7."
+    "space 1 - Amity Island waterfront; catalog.js world entry uses space 1 and the player's deployment/respawn point. harbor.js creates sea, waterfront placements and shore dressing on demand; land/ground.js supplies terrain, ports.js interaction sites, bell/crates and optional shark fight.",
+    "space 2 - local title and selection staging around [2,0,900,0]; voyage.js keeps players here before deployment. arrival.js creates local voidwall/armillary transition effects for title/deploy states."
   ],
   "kit": [
-    "Interface - pad.js box/btn helpers make buttons, panels, HUD bars, ammo strip, notices and overlays; navy/teal panels, cream/gold highlights, red damage accents and font styles are set there.",
-    "Screens - titles.js draws the title/start/settings gear; select.js draws character and world/catalog selection; pad.js draws roam HUD, map, pause, mission board and settings panels.",
-    "Mods - none listed; no mods/<name> folders or mod catalog appear in the current world tree.",
-    "Characters and models - catalog.js playable cast: Chief Martin Brody and Sam Quint (2); actors.js creates distinct-sized performer bodies with separate person rigs, avatar/art.js sculpts them, combat.js wears tackle.js gear; waterfront.js selects harbor models.",
-    "Pictures - select.js uses Jaws/Amity photographic references and stills.js captures local waterfront exposures; the art is photographic imagery. cdn/img-1988-u9u0f1kt5.webp",
-    "Sounds - titles.js loops dimensional title, coastal surf and maritime attack tracks; walk.js uses surf/plank/sand steps; combat.js includes revolver, latch reload, crate and shark impacts; arrival.js plays portal transitions.",
-    "Effects and materials - land/ground.js beach/grass/road PBR; waterfront.js dockWood/siding/roofSlate PBR and port-sign texture; profiles.js sets coastal light/fog/grade; arrival.js renders voidwall/armillary; combat.js makes hit and debris effects.",
-    "Repeated play parts - walk.js movement/jump; combat.js crates, shark, weapons and effects; Brody fires six single rounds at .23 s intervals and reloads in 1.55 s; roam.js handles bell, pickups, swim warning/fin and respawn."
+    "Interface - pad.js owns HUD, touch buttons, ammo/reload strip, prompts and overlays; wiki.js exports shared backdrop, glass and pill CSS. Teal/navy panels, coral controls, green captions and responsive device button labels; titles.js has its own title styling.",
+    "Screens - titles.js title/start/settings; select.js world → character/catalog → deploy and character info; pad.js free-roam HUD, pause, map and mission board; wiki.js supplies shared screen treatments.",
+    "Mods - none listed; no mods/<name> folders or mod catalog in the current tree.",
+    "Characters and models - catalog.js has two playable Jaws cast entries, Brody and Quint; actors.js rigs/dress/actor create distinct person skeletons and performer bodies. waterfront.js indexed harbor models; strand.js provides rock/shore dressing mesh variants.",
+    "Pictures - catalog.js world logo and photo; select.js uses world photographs and stills.js captures waterfront exposures, in a photographic style. cdn/img-1985-u6o7m0jgz.webp",
+    "Sounds - titles.js manages title/coastal/attack loops; walk.js material footsteps; combat.js weapons and impacts.js material-specific hit clips; roam.js/dialogue.js play character voice with delivery.js envelopes. cdn/sfx-gentle-sea-sloshing-against-pier-pillars-loop.mp3",
+    "Effects and materials - land/ground.js beach/grass/road PBR; waterfront.js dockWood/siding/roofSlate and port signs; strand.js weathered granite surface; strikeFX.js and arrival.js meshes/shaders; profiles.js coastal light/fog/grade; look.js clouds/sky treatment.",
+    "Repeated play parts - walk.js movement, jump and surface steps; combat.js crates, weapons, shark and charge; roam.js bell, pickups, deep-water fin warning and respawn; impacts.js traces hits and makes material debris/water wakes."
   ],
   "roots": [
-    "world.yml - tools in order: lib/land, lib/light, profiles, lib/tone, lib/sky, lib/water, lib/sound, arrival, portraitBody, follow; portraitBody and follow are world-level scripts.",
-    "you.yml - per-player avatar/walk/voyage/motion/move/physics/body thing; begins at [1,0,.9,0] with capsule body and size [.6,1.8,.6].",
-    "harbor.yml - scene data: sea and 24 waterfront placement things; waterfront indices select geometry in waterfront.js, while positions/rotations place them.",
-    "sun.yml - light/sun scene thing; profiles.js applies Amity sun settings when the light changes.",
-    "eye.js - local eye property creates the device camera thing and aim; follow.js places it, raycasts obstruction and adds a brief recoil from p.shotAt."
+    "world.yml - tools in order: lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/sound, arrival, portraitBody, follow.",
+    "you.yml - per-player avatar/walk/voyage/motion/move/physics/body; starts at [2,0,900,0] in the local title space with capsule collision and [.6,1.8,.6] size.",
+    "sun.yml - light/sun scene thing; profiles.js applies Amity lighting when it changes.",
+    "harbor.js - on-demand space-1 harbor property; voyage.js calls setHarbor when destination/inGame state enables the selected world. harbor.yml is now only a note; placements are generated in code.",
+    "eye.js - local first-person camera property and aim; follow.js places it, raycasts obstruction and applies recoil from player shot state.",
+    "world.config.yaml - published title/description and engine core; catalog.js contains world entry, cast and mission data."
   ],
   "shared": [
-    "catalog.js - cast (playable Brody, Quint), worlds (Amity Island Waterfront), locked mission records, LevelManager and economy functions; ENABLE_GANNOIDS_ECONOMY is false.",
-    "ports.js - named Amity interaction locations; roam.js checks these and the Ring pier bell, while pad.js shows nearby action prompts.",
-    "profiles.js - Amity sun, intensity, fog, white balance, grain, sky colors and coastalPrint grade; look.js imports profile but is not a listed tool.",
-    "land/ground.js - beach/grass/road surfaces and terrain column/land/lies/dye; imports lib/noise. geometry/scatter.js supplies grass/daisy scatter layers but has no listed import.",
-    "waterfront.js - indexed harbor mesh, dockWood/siding/roofSlate surfaces and generated port signs; harbor.yml waterfront field selects each design.",
-    "actors.js - Brody/Quint person descriptions and rig profiles; dress creates/returns p.performer, actor selects current hero, syncActors tracks performer bodies to players.",
-    "avatar/art.js - ejected Spawn avatar body art; mesh/byText/stead and related exports build or interpret sculpted character bodies, used by avatar rendering."
+    "catalog.js - cast (Brody and Quint), worlds (Amity Island Waterfront), locked missions, LevelManager and economy functions; ENABLE_GANNOIDS_ECONOMY is false.",
+    "ports.js - named Amity interaction locations; roam.js checks proximity and pad.js presents action prompts.",
+    "profiles.js - Amity sun, intensity, fog, white balance, grain, sky colors and coastal grade; look.js imports profile for sky/cloud shading.",
+    "land/ground.js - terrain surfaces and column/land/lies/dye; imports lib/noise and is shared with impacts.js, walk.js and harbor.js.",
+    "waterfront.js - indexed harbor mesh, dockWood/siding/roofSlate surfaces and generated port signs; harbor.js spawns variants and assigns waterfront values.",
+    "actors.js - Brody/Quint person descriptions and separate rig profiles; dress creates p.performer, actor selects the active hero, syncActors follows players.",
+    "avatar/art.js - ejected Spawn avatar body art; its mesh and person parsing/sculpt functions are used by avatar rendering and cast performers.",
+    "wiki.js - shared screen CSS constants backdrop, glass and pill; imported by select.js and pad.js. sound/mix.js groups voice/cavern playback settings for sound."
   ],
   "ownership": [
-    "voyage.js - per-player voyage mode, hero, hp, charge, cooldown/hit/panic, reload/fire/melee/navigation inputs, boss, economy, story and playtime fields; routes player mode and calls roam/title.",
-    "walk.js - walk.move/jump/slow inputs; writes motion.move x/z/vy and airborne/swimming state, imports lib/motion/move and pose; touch jump reads pad.js pressed().",
-    "eye.js - local eye.look aim and eye.own player link; step binds local player and clamps pitch. follow.js writes camera at/rotation from player and aim, including shot recoil.",
-    "pad.js - local HUD boxes and styles, ammo/reload display, toast timer, touch controls and overlay page/choice widgets; exports draw, pressed, tell and overlay.",
-    "select.js - local selection/search state, hero/world/catalog choice and photo panels; reads catalog and returns navigation actions.",
-    "titles.js - local title emblem/start prompt/settings button, soundtrack transitions and start gesture; arrival.ignite drives transition surge.",
-    "actors.js - creates p.performer cast body and writes body avatar.person, castRig, driver, at/rotation and grounded; portraitBody.js defines the body property and step.",
-    "tackle.js - local u8 mesh property for combat items; tackle values 5 and 12 delegate revolver.js sidearm geometry, other values build weapons, shark, crate and effects."
+    "voyage.js on you.yml - voyage.destination/mode/hero/hp/charge/cool/hit/panic, focusGun and navigation/combat inputs; drives selection, play, destination and harbor loading.",
+    "walk.js on you.yml - walk.move/jump/slow inputs; writes motion.move movement/airborne/swimming and stepSurface; resolves floor material and interrupts footsteps when surface changes.",
+    "eye.js - local eye.look aim and eye.own player link; follow.js owns local camera at/rotation and shot recoil.",
+    "pad.js - local HUD boxes, styles, ammo/reload display, touch controls, notices and overlay page/choices; select.js owns local selection/catalog panels and navigation state.",
+    "actors.js - creates p.performer and writes performer avatar.person, castRig, driver, at/rotation and grounded; portraitBody.js defines performer body behavior; combat/roam animate it.",
+    "harbor.js - local harbor bool property and setHarbor(enabled); creates/destroys space-1 sea, waterfront placements and shore dressing when voyage deploys or returns to menus.",
+    "strand.js - strand u8 mesh property, granite surface and indexed rock/shore plant variants; strikeFX.js owns local strikeFX shape/speed/life and transient impact/wake geometry.",
+    "portraitVoice.js - local marker property for voice position/lip-linked effects; roam.js creates it at the performer's mouth and updates avatar mood from delivery.js envelopes."
   ],
   "flows": [
-    "world.yml loads lib/land, lib/light, profiles, lib/tone, lib/sky, lib/water, lib/sound, arrival, portraitBody, follow in order; profiles.step reads changed light/sun and applies Amity settings.",
-    "you.yml creates per-player avatar/walk/voyage/motion/body → lib/avatar draws the player; actors.dress creates a separate portraitBody performer with the selected avatar.person.",
-    "actors.syncActors reads each player's voyage and at → updates performer at/rotation/grounded; it destroys orphan performer things. combat and roam use actor(p) for avatar actions and worn weapons.",
-    "voyage.js reads player's controls and voyage.mode → routes roam.js, select.js and titles.js; mode, hero and inGame select the per-player screen and cast.",
-    "walk.js reads walk.move/jump/slow and camera rotation → writes motion.move; lib/motion/move resolves body movement, and walk.js pose releases hip pose while leaving movement animation free.",
-    "eye.js finds having('walk','player') for me → writes eye.own; follow.js reads eye.own.at and eye.look.turn/tilt, raycasts via lib/ray and writes local camera at/rotation.",
-    "pad.js draw reads voyage, nearby ports and pointer.touch → draws local HUD/prompts; overlay reads navigation and desktop controls, and ammo-strip press returns reload input.",
-    "roam.js reads player at, ports and voyage inputs → dresses the selected performer, calls combat.js, handles bell/pickups/fin/respawn, and passes fire/reload/fight/trick/ultimate inputs.",
-    "combat.js uses actor(p), rigOf(p), camera aim and controls → creates tackle-indexed gun/shark/crate/effects; tackle.js draws them, while combat writes ammo/reload, crate hp, charge and boss damage.",
-    "combat.js writes p.shotAt and p.roundsLeft/loadingGun → follow.js adds camera recoil and pad.js draws the round count/reload state; reload is R/LB or touch strip, with empty reload automatic for Brody.",
-    "arrival.js watches local voyage.mode 0/7 → spawns space-2 voidwall/armillary things and updates effects; titles.js starts/stops music and calls arrival.ignite on start.",
-    "harbor.yml waterfront values → waterfront.js selects model geometry; ports.js interaction positions/names → roam.js proximity logic and pad.js action label."
+    "world.yml loads lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/sound, arrival, portraitBody, follow in order; profiles.step applies Amity sun settings.",
+    "you.yml makes each player's avatar/walk/voyage/motion/body → lib/avatar draws player; actors.dress creates a separate portraitBody performer with selected avatar.person.",
+    "voyage.js reads per-player controls and voyage.mode/destination → roam.js, select.js and titles.js route world selection → character selection → deployment; setHarbor loads space 1 only when deployed.",
+    "actors.syncActors reads player voyage/at → follows performer at/rotation/grounded and removes stale performers; roam.js and combat.js use actor(p), rigOf(p) for actions and weapons.",
+    "walk.js reads walk inputs and camera rotation → writes motion.move; lib/motion/move resolves body; walk.js raycasts ground and reads land/ground.lies to choose footsteps and stop the prior clip on floor changes.",
+    "eye.js binds local player to eye.own → follow.js reads eye.own.at and eye.look.turn/tilt, raycasts and writes camera placement/recoil; combat.js uses mainCamera for shoulder aiming and sight ray.",
+    "pad.js reads voyage, nearby ports and pointer.touch → draws local HUD/prompts; device labels provide actual bindings, and touch aim/reload/fire return input to roam.js.",
+    "roam.js reads player position and controls → manages interaction, deployment, dialogue, fin/respawn and calls combat.js; it coordinates dialogue.js audio with delivery.js clip envelopes and performer mouth mood.",
+    "combat.js uses actor/rig, mainCamera and controls → writes ammo, reload, charge, crate hp and boss health; impacts.trace resolves sight ray and strikeAt spawns material-specific marks, sounds and debris.",
+    "impacts.js creates strikeFX and water/wake things → strikeFX.js draws/steps local chips, streaks and ripples; strand geometry is separately tested against shots.",
+    "harbor.js spawns waterfront indexed placements and strand dressing → waterfront.js/strand.js render them; impacts.js reads ground lies and material classes for matching impact treatment.",
+    "titles.js starts/stops music and coastal ambience; dialogue.js places spoken sound at mouth and uses sound/mix.js voice/cavern groups for dry spatial or resonant playback."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - per-player stick movement, jump buffering, dock/shore contact and footsteps; walk.move/jump/slow vary per player, while shared movement tuning lives in walk.js.",
-    "voyage.js on you.yml - per-player title/select/free-roam/map/pause mode, selected hero, health, combat input and charge; roam.js transitions modes and respawns.",
-    "combat.js - tackle-indexed gun, shark, crate pieces and effects; hero selects different rig, melee sequence and weapon, with Brody single-shot/reload and Quint repeating harpoon fire.",
-    "actors.js - Brody (1.82 m) and Quint (1.76 m) have separate person skeleton descriptions, body widths, grips and swing sequences; each player gets a cast performer body.",
-    "waterfront.js - one indexed mesh property varies pier/building/sign models by waterfront u8 value; harbor.yml supplies each placement's index, at and rotation."
+    "walk.js on you.yml - per-player movement, jump buffering, dock/shore contact and footsteps; walk.move/jump/slow vary per player, movement tuning and floor-dependent sound live in walk.js.",
+    "voyage.js on you.yml - per-player title/world/character/select/free-roam/map/pause mode, destination, hero, health and combat inputs; roam.js transitions and respawns.",
+    "combat.js - crates, shark, weapons and effects vary by hero rig; Brody uses six single revolver rounds at .23 s and 1.55 s reload, Quint's harpoon repeats; camera focus adjusts aim tolerance and sight ray.",
+    "actors.js - Brody (1.82 m) and Quint (1.76 m) have distinct skeleton descriptions, proportions, grips and swing sequences; each player owns a separate performer.",
+    "waterfront.js - indexed mesh property varies pier/building/sign models; harbor.js creates placement coordinates and waterfront index values on deployment.",
+    "impacts.js and strikeFX.js - trace hits by terrain/building material and vary sound, mark, particle shape and water ripple; each transient strikeFX thing carries shape, speed and life.",
+    "roam.js/dialogue.js - Brody lines and reactions use North Jersey/New York voice clips; dialogue placement follows mouth and delivery envelopes animate lips; deep-water warning is voiced with cooldown."
   ],
   "probableOrphans": [
     "look.js",
     "geometry/scatter.js"
   ],
   "migrationNotes": [
-    "world.yml tool order is lib/land, lib/light, profiles, lib/tone, lib/sky, lib/water, lib/sound, arrival, portraitBody, follow; keep follow after arrival and portraitBody.",
-    "Gameplay terrain and harbor are meters in space 1; pier extends toward negative Z. Titles/arrival effects are local space-2 staging, not the waterfront.",
-    "eye.js is local=true; eye.look.turn/tilt are aim inputs and follow.js owns camera placement. p.shotAt drives the brief recoil response.",
-    "Player collision body in you.yml is distinct from the visible cast performer. actors.js ties performer position/grounded state to player and removes stale bodies; keep per-hero rigs distinct.",
-    "Brody's revolver is tackle value 5, reload pose value 12; tackle.js delegates both to revolver.js. Brody has six rounds, .23 s shot interval and 1.55 s reload; Quint's harpoon remains repeating.",
-    "harbor.yml waterfront values are model variants; ports.js is the separate interaction catalog. catalog.js economy is disabled; title/selection/HUD boxes and camera are device-local."
+    "world.yml tool order is lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/sound, arrival, portraitBody, follow; preserve follow after arrival and portraitBody.",
+    "Space 1 harbor is dynamically instantiated by harbor.js through voyage.js; harbor.yml no longer holds placements. Menus stay in space 2 and should not load Amity ambience or map before deployment.",
+    "Terrain, harbor and combat impacts use meters in space 1; pier runs toward negative Z. Player starts in space 2; catalog.js world spawn is the deployment/respawn coordinate.",
+    "eye.js is local=true; eye.look.turn/tilt are aim inputs and follow.js owns camera placement. Shoulder focus, camera ray and combat trace must stay aligned.",
+    "Player collision body in you.yml is distinct from visible cast performer; actors.js ties performer position/grounded state to player. Keep Brody and Quint rigs distinct.",
+    "waterfront.js, strand.js and strikeFX.js are mesh/material properties: keep their original JS parts and extend schemas in place; harbor placements choose waterfront index and strikeFX fields drive transient effects."
   ],
-  "basedOnManifest": "f393dbc82e3dbc9bc350205fbf65e9b6604d8a37c133bf58c44fba063b6153f6"
+  "basedOnManifest": "bb22b58a06cc79bff0d8e9f83f5e178c2a5ee3aa9a93c57bceaa44047cfed180"
 }
