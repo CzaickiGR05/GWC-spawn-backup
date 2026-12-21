@@ -21,14 +21,28 @@ const root=spawn({children:[stamp('','position:absolute;inset:0;background:linea
 return {root,prompt,gear}}
 let started=0
 export function title(p,dt,n){let v=p.voyage,yes=v.mode===0&&!v.inGame;if(!yes&&cleanTitleButtons)clearOldControls();if(!titleView){if(!yes)return;titleView=makeTitle()}const {root,prompt,gear}=titleView;root.style=yes?`position:absolute;inset:0;opacity:${1-Math.min(1,surge*2)};`:'display:none';if(!yes){destroy(prompt);destroy(gear);destroy(root);titleView=null;started=0;return}started+=dt;prompt.text=pointer.touch?'TAP TO PLAY':'PRESS '+v.ok.label+' TO PLAY';if(!surge&&(gear.press.pressed||v.settings.pressed)){open('spawn:settings/sound');return}if(!surge&&started>.08&&(n.ok||v.map.pressed||v.lt.pressed||v.rt.pressed||v.ultimate.pressed||v.one.pressed||v.two.pressed||v.three.pressed||v.four.pressed||pointer.down||prompt.press.pressed||Object.values(n).some(Boolean)||v.fire.pressed||v.trick.pressed||v.fight.pressed||v.use.pressed||p.walk.jump.pressed||v.any.pressed))ignite();if(surge>.76){v.mode=2}}
+let birdsAt=0,fallBed,birdCall
+function valleySounds(p,active){
+ const a=p.voyage.seat?.at||p.at
+ const amount=active?Math.max(0,1-Math.hypot(a.x-1238,a.z+30)/18):0
+ if(amount>0){
+ if(!fallBed)fallBed=sound('cdn/sfx-light-splashing-brook-water-trickling-over-stones-loop.mp3',[4,1238,3,-30],{loop:true,gain:.01,group:'sfx'})
+ fallBed.gain=.38*amount
+ }else if(fallBed){fallBed.stop(.18);fallBed=null}
+ if(!active){birdCall?.stop(.12);birdCall=null;birdsAt=0;return}
+ if(!birdsAt)birdsAt=time.now+7
+ if(time.now>birdsAt){birdsAt=time.now+14+Math.random()*17
+ birdCall=sound('cdn/sfx-two-brief-bright-finch-chirps-isolated.mp3',[4,a.x+Math.random()*10-5,a.y+4,a.z-4],{gain:.15,rate:.9+Math.random()*.25,loop:false})}
+}
 let tracks=[],last='';export function soundtrack(v,p){let playing=v.inGame&&v.mode>=3&&v.mode!==7,here=(v.seat?.at||p.deck?.boat?.at||p.at).x>950
 let state=v.story?'off':!playing?'score':here?'garden':v.boss>0?'attackShore':'amityLoop'
+valleySounds(p,state==='garden'&&v.mode===3)
 // Stop any old world loop left by a live edit, including a detached music handle.
 for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
 let motor=n.includes('engine-idl')||n.includes('engine-idle');let orphan=motor&&(!l.of?.at||l.of!==v.seat&&(!l.of.traffic||l.of.stolen||!l.of.engine))
-let stale=orphan||n.includes('shimmering-magic-hum')||state==='score'&&n.startsWith('cdn/')&&owner!=='score'||state!=='garden'&&n.includes('gentle-waterfall')||state==='garden'&&n.includes('engine-')||!v.story&&(n.includes('panicked-beach')||n.includes('chrissies-death')||n.includes('main-title-beach')||n.includes('detective-noir'))
+let stale=orphan||n.includes('shimmering-magic-hum')||state==='score'&&n.startsWith('cdn/')&&owner!=='score'||state!=='garden'&&n.includes('gentle-waterfall')||state==='garden'&&(n.includes('engine-')||n.includes('summer-breeze-pine')||n.includes('gentle-waterfall'))||!v.story&&(n.includes('panicked-beach')||n.includes('chrissies-death')||n.includes('main-title-beach')||n.includes('detective-noir'))
 if(stale||owner&&owner!==state){l.gain=0;destroy(o)}}
-if(state==='garden'&&last===state&&tracks.length===4){tracks[0].gain=p.valeCombat?0:.43;tracks[1].gain=p.valeCombat?.4:0;return}if(last===state&&(state==='off'||tracks.length&&tracks[0].playing!==false))return;let previous=last;last=state;for(let s of tracks){s.gain=0;s.stop(0)};tracks=[];function add(name,gain,group,where=null){tracks.push(sound(name,where,{loop:true,gain,group}))}if(state==='score'){add('cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',.47,'music')}else{
- if(state==='garden'){add('cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3',.43,'music');add('cdn/music-upbeat-medieval-fantasy-battle-drums-lute-loop.mp3',0,'music');add('cdn/sfx-summer-breeze-pine-forest-birds-loop.mp3',.23,'');add('cdn/sfx-gentle-waterfall-loop.mp3',.62,'',[4,1238,3,-30])}
+if(state==='garden'&&last===state&&tracks.length===2){tracks[0].gain=p.valeCombat?0:.43;tracks[1].gain=p.valeCombat?.4:0;return}if(state!=='garden'&&last===state&&(state==='off'||tracks.length&&tracks[0].playing!==false))return;let previous=last;last=state;for(let s of tracks){s.gain=0;s.stop(0)};tracks=[];function add(name,gain,group,where=null){tracks.push(sound(name,where,{loop:true,gain,group}))}if(state==='score'){add('cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',.47,'music')}else{
+ if(state==='garden'){add('cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3',.43,'music');add('cdn/music-upbeat-medieval-fantasy-battle-drums-lute-loop.mp3',0,'music')}
  if(state==='amityLoop')add('cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3',.38,'music')
  if(state==='attackShore')add('cdn/music-tense-maritime-thriller-urgent-orchestral-low-strings-staccato-dark-horns-percussion-loop.mp3',.56,'music')}}
