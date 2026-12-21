@@ -17,7 +17,7 @@ for(let s of [-1,1]){walk(310+s*4.85,-96,0,46,3);walk(346,156+s*4.85,33,0,3);wal
 for(let i=0;i<5;i++)walk(186+i*39,258+i*.32,32,.3,3)
 walk(-25,14.3,59,0,5);walk(269,-28,42,-2.36,3);walk(283,228.9,51,3.01,4)
 }
-export function step(t,dt){let low=!!t.down
+export function step(t,dt){let low=!!t.motion?.limp
  if(!t.solidNPC||!t.solidNPC.at){t.solidNPC=spawn({harbor:true,passable:false,at:[1,t.at.x,t.at.y,t.at.z],size:[.61,t.size.y,.61],rotation:[0,0,0],'physics/body':{kinematic:true,shape:'capsule',layer:30,mask:2147483647,friction:.46}});t.solidNPC.pedestrian=t}
  let body=t.solidNPC
  if(body.prone!==low){body.prone=low;body.size=low?[.61,1.53,.61]:[.61,t.size.y,.61];body.rotation=[low?1.57:0,t.rotation.y,0]}
