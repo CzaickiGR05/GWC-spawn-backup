@@ -1,4 +1,4 @@
-import {spawnSpider} from './spiderBody'
+const spawnSpider=()=>null
 // A long lens keeps the head-on turntable and the small off-axis portrait camera aligned.
 // The latter is a separate rig behind the opaque collection panel, photographed without the HUD.
 import {rigs} from './actors'
