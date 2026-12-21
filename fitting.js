@@ -12,6 +12,7 @@ const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b460
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
 // Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
 const proofs={
+ "spiderman_raimi_friendly_neighbor":"cdn/value.77e427ed6a382912ea481dabedde5702ca2ca050823392cb2fc3016f5148a102.webp",
  "quint_default": "cdn/value.fd1cabb91d72f8955b2bfd27fe9a646f27b477ebcfefe38a86f9e31ff90650f7.webp",
  "quint_bandana": "cdn/value.c022ade4db1c570cc555501b29f94698ab96f3952716ae0b32d00e2c37f48760.webp",
  "quint_cozy": "cdn/value.f4d3c073a9f23fb79876ff32ab829112e1435c48daded24d32453f51cea0a396.webp",
