@@ -1,3 +1,4 @@
+import {site,readSite} from "./realm"
 import {finalTake,cut,duration} from './lastShot'
 import {tumble,reset} from './trauma'
 import {garage} from "./garage"
@@ -77,7 +78,7 @@ const variants=["cdn/value.5277ebb58705db47abeb07a6ca08b6c32c4ae9174c4eee74eb335
 function alternate(p,i,first){return choose(p,first,variants[i])}
 import {emote} from './wings'
 function reaction(p,k){if(p.voyage.hero===2){emote(p,k);return}p.idleBlock=time.now+4;act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(p,16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(p,k))}
-export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=null;if(m===3)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
+export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(m===3&&v.hp<=0){
   if(!p.deathClock){p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
   p.deathClock+=dt;tumble(p,dt)
@@ -85,13 +86,13 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
   return
  }
  if(m===3&&p.fallState&&!v.seat&&tumble(p,dt)){holster(p);draw(p,null);p.shoulder=false;return}
- if(m!==3)garage(p,dt,n);if(m===3&&garage(p,dt,n)){draw(p,null,true);holster(p);return}let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false;select(p,{},photos)}if(go==='deploy'){fightStep(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell('Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume')v.mode=3;return}
+ if(m!==3)garage(p,dt,n);if(m===3&&garage(p,dt,n)){draw(p,null,true);holster(p);return}let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false;select(p,{},photos)}if(go==='deploy'){fightStep(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p);tell(v.destination===2?'Artisans   •   Explore the valley':'Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume')v.mode=3;return}
  if(m!==3){if(key===0)v.mode=3;if(key>0&&LevelManager.canChange(p)){v.mode=[3,1,2,0][key];if(key===3){v.inGame=false;v.destination=0;fightStep(p,dt,{});garage(p,dt,n);draw(p,null);overlay(p,{})}else v.destination=v.destination||1}return}
  if(n.pause||f.pause){v.mode=4;return}if(v.map.pressed||f.map){v.mode=5;return}
  if(Math.abs(a.x)<6&&a.z < -7 && !passed){passed=true;tell('Follow the planks to the bell',2.3)}
- v.hit=Math.max(0,v.hit-dt*2.6);if(a.y< -6||Math.abs(a.x)>630||Math.abs(a.z)>460){respawn(p);tell('Back at Amity Pier');return}
+ v.hit=Math.max(0,v.hit-dt*2.6);if(a.y< -6||Math.abs(a.x-(a.x>950?1200:0))>630||Math.abs(a.z)>460){respawn(p);tell('Back at Amity Pier');return}
  if(v.hero===1)v.hours+=dt/3600
- const button=f.use||v.use.pressed;if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[1,near.x,1.2,near.z]);if(near===ports[0]){v.mode=6;return}if(near!==bell)tell(near.name+'   •   '+near.note)}
+ const button=f.use||v.use.pressed;if(button&&near?.realm)readSite(p,near,tell);else if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[1,near.x,1.2,near.z]);if(near===ports[0]){v.mode=6;return}if(near!==bell)tell(near.name+'   •   '+near.note)}
  let k=[n.up||v.one.pressed,n.right||v.two.pressed,n.down||v.three.pressed,n.left||v.four.pressed].findIndex(Boolean);if(f.pose){k=p.emoteIndex||0;p.emoteIndex=(k+1)%4}if(k>=0)reaction(p,k)
  let wet=a.y< -1.06||p.motion.move.swims;v.panic=wet&&!v.hero;fear=Math.max(0,fear-dt)
  if(!wet && !p.motion.move.airborne && a.y>-.45){ashore+=dt;if(ashore>.8)swimWarned=false}else ashore=0
@@ -101,8 +102,8 @@ export function roam(p,dt,n,photos){let v=p.voyage,a=p.at,m=v.mode;if(who&&(m!==
    if(!who&&fear<=0){speak(p,take(p,4));fear=60}
    tell('Deep water   /   Get Brody to shore')
  }
- if(wet&&bank(a.x,a.z)< -48){if(!dorsal){dorsal=spawn({white:{},at:[1,0,-1.16,0],rotation:[0,0,0],size:[8,8,8],passable:true});tell('FIN SIGHTED   /   Return to shore');sound('cdn/sfx-startled-heavy-sea-splash.mp3',[1,a.x,.1,a.z-5],{gain:1.25})}dorsal.at.x=a.x+2.6*Math.sin(time.now*2);dorsal.at.z=a.z-5-2*Math.cos(time.now*2);dorsal.rotation.y=Math.atan2(2.6*Math.cos(time.now*2),2*Math.sin(time.now*2));if(dorsal.white){dorsal.white.beat+=dt*5;dorsal.white.turn=-1;dorsal.white.bite=.14};if(bank(a.x,a.z)< -54){let u=bank(a.x+1,a.z)-bank(a.x-1,a.z),w=bank(a.x,a.z+1)-bank(a.x,a.z-1),k=dt*7/Math.max(.1,Math.hypot(u,w));a.x+=k*u;a.z+=k*w}}else if(dorsal){destroy(dorsal);dorsal=null}
- let fishPoint=null;if(v.boss)for(let f of having("tackle","at"))if(f.tackle===1)fishPoint=[1,f.at.x,Math.max(.4,f.at.y),f.at.z];let was=v.boss,full=v.charge>=100;fightStep(p,dt,{...f,fire:(v.hero?v.fire.held:v.fire.pressed)||f.fire,reload:v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:v.trick.pressed||f.trick,ultimate:v.ultimate.pressed||v.lt.held&&v.rt.held||f.ultimate,bell:button&&near===bell});if(was&&!v.boss){page.moment('Amity Harbor is clear',9,3);tell('HARBOR CLEAR   /   Ring again for a rematch');drop([1,0,1,-32],500,fishPoint)}if(!was&&v.boss){page.moment('Something took the bait',2,6);tell('Keep firing   •   Jump the lunge!')}
+ if(a.x<950&&wet&&bank(a.x,a.z)< -48){if(!dorsal){dorsal=spawn({white:{},at:[1,0,-1.16,0],rotation:[0,0,0],size:[8,8,8],passable:true});tell('FIN SIGHTED   /   Return to shore');sound('cdn/sfx-startled-heavy-sea-splash.mp3',[1,a.x,.1,a.z-5],{gain:1.25})}dorsal.at.x=a.x+2.6*Math.sin(time.now*2);dorsal.at.z=a.z-5-2*Math.cos(time.now*2);dorsal.rotation.y=Math.atan2(2.6*Math.cos(time.now*2),2*Math.sin(time.now*2));if(dorsal.white){dorsal.white.beat+=dt*5;dorsal.white.turn=-1;dorsal.white.bite=.14};if(bank(a.x,a.z)< -54){let u=bank(a.x+1,a.z)-bank(a.x-1,a.z),w=bank(a.x,a.z+1)-bank(a.x,a.z-1),k=dt*7/Math.max(.1,Math.hypot(u,w));a.x+=k*u;a.z+=k*w}}else if(dorsal){destroy(dorsal);dorsal=null}
+ let fishPoint=null;if(v.boss)for(let f of having("tackle","at"))if(f.tackle===1)fishPoint=[1,f.at.x,Math.max(.4,f.at.y),f.at.z];let was=v.boss,full=v.charge>=100;fightStep(p,dt,{...f,fire:(v.hero?v.fire.held:v.fire.pressed)||f.fire,reload:v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:v.trick.pressed||f.trick,ultimate:v.ultimate.pressed||v.lt.held&&v.rt.held||f.ultimate,bell:button&&near===bell});if(a.x<950&&was&&!v.boss){page.moment('Amity Harbor is clear',9,3);tell('HARBOR CLEAR   /   Ring again for a rematch');drop([1,0,1,-32],500,fishPoint)}if(a.x<950&&!was&&v.boss){page.moment('Something took the bait',2,6);tell('Keep firing   •   Jump the lunge!')}
  if(full&&v.charge===0)page.moment(v.hero===2?'3 Powerup Gates':v.hero?'USS Indianapolis':'Smile, you son of a…',3,5);if(v.hp<=0){fightStep(p,dt,{});page.moment('Too close to the edge',4,2)}
 }
 

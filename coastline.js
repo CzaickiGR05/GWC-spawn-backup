@@ -14,7 +14,7 @@ bed(gulls,-5,5,-8,.86,48)
 bed('cdn/sfx-gentle-sea-sloshing-against-pier-pillars-loop.mp3',-2.8,.15,-32,.83,29)
 for(let x of [140,215,290,365,425]){bed(hiss,x,-.7,265,1.4,48);bed(gulls,x,5,253,.8,42)}
 function fade(d,r){let u=Math.max(0,Math.min(1,1-d/r));return u*u*(3-2*u)}
-export function step(dt){let t=time.now;for(let p of having('voyage','player'))if(p.player===me){let a=p.voyage.seat?.at||p.deck?.boat?.at||p.at,x=a.x,z=a.z,live=p.voyage.mode>=3&&p.voyage.mode!==7&&p.voyage.inGame&&a.space===1
+export function step(dt){let t=time.now;for(let p of having('voyage','player'))if(p.player===me){let a=p.voyage.seat?.at||p.deck?.boat?.at||p.at,x=a.x,z=a.z,live=x<950&&p.voyage.mode>=3&&p.voyage.mode!==7&&p.voyage.inGame&&a.space===1
  let d=live?saltDistance(x,z):1000,dist=Math.hypot(d,Math.max(0,a.y-2)),surf=fade(dist,38)/(1+.043*dist),town=fade(Math.hypot(x-392,z-156),76)
  let levels=[surf,d>0?(1-town)*(1-fade(d,31)):0,town,d<0?1-fade(-d,29):0]
  for(let [i,b] of beds.entries()){
