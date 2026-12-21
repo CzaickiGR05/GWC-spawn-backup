@@ -85,7 +85,13 @@ function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,s
  let threshold=exitTune.garage.bailMPH.value/2.237,force=clamp((v-threshold)/7,0,1),u=slide+side*(.67+1.73*force),x=u*c-speed*s,z=-speed*c-u*s
  if(!sea){t.bailDoor=time.now+.45;if(t.panels?.[0])t.panels[0].passable=true}
  sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t)
- if(v>=threshold){let lift=.08+.87*force
+ if(v>=threshold){if(!sea){
+ // Exit aft of the swept hinge arc, carrying lateral drift away from the rocker.
+ const gap=2.27+.26*force,back=.85
+ p.at=[1,t.at.x+side*gap*c+back*s,t.at.y+1.02,t.at.z-side*gap*s+back*c]
+ t.bailDoor=time.now+.67
+ }
+ let lift=.08+.87*force
  p.at.y=sea?t.at.y+3.35:p.at.y+.03+.33*force
  hurt(p,sea?3+14*force:Math.min(100,2+force*15+.22*(v-threshold)**2),'BAILOUT',x,z,lift)
  if(p.fallState){p.fallState.vx=x;p.fallState.vz=z;p.fallState.vy=lift;p.fallState.kick=[x*force,lift,z*force];p.fallState.bail=true;p.fallState.until=time.now+.58+force*Math.min(2.07,.43+v*.072)}

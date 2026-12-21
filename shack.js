@@ -53,9 +53,10 @@ tube(trim,-1.5,5.16,1.88,.083,.147,.67);tube(iron,-1.5,5.31,1.88,.017,.65)
 sashPorch();function sashPorch(){turn(-2.5,4.32,.429,0,()=>sash(0,0,false))}
 // stair up behind tower, supported handrail
 g.save();g.translate(0,0,2.65)
-for(let i=0;i<14;i++){let x=3.302-i*.256,y=.14+i*.2;b(oak,x,y,1.85,.279,.08,1.19);if(i>0&&i%4===0)b(oak,x,y+.45,1.269,.071,.97,.072)}
+turn(1.66,1.335,1.85,0,()=>b(oak,0,0,0,4.64,.086,1.15),0,-.663)
+for(let i=0;i<14;i++){let x=3.302-i*.256,y=.056+i*.2;b(oak,x,y,1.85,.279,.08,1.19);if(i>0&&i%4===0)b(oak,x,y+.45,1.269,.071,.97,.072)}
 // shift flight out from behind cladding onto pier side
-for(let z of [1.31,2.37])beam(-.663,1.625,1.347,z,4.43,.177,.108)
+for(let z of [1.31,2.37])beam(-.663,1.625,1.23,z,4.43,.177,.108)
 beam(-.663,1.625,2.45,1.29,4.45,.086,.082)
 g.restore()
 b(oak,-.44,2.723,3.8,1.22,.16,2.54)
