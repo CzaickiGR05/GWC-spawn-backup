@@ -1,16 +1,23 @@
 import {noise2} from 'lib/noise'
 export const surfaces={beach:'cdn/texture-soft-pale-golden-fine-beach-sand-delicate-wind-ripples-smooth-pure-grains.png.pbr.json',grass:'cdn/texture-salty-coastal-scrub-grass-dirt.png.pbr.json',road:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
-import {bank} from '../geography'
+import {bank,roads} from '../geography'
 function lineD(x,z,a,b,u,v){let t=Math.min(1,Math.max(0,((x-a)*u+(z-b)*v)/(u*u+v*v)));return Math.sqrt((x-a-u*t)**2+(z-b-v*t)**2)}
 export function roadsD(x,z){let d=1000;d=Math.min(d,lineD(x,z,-191,230,52,-33));d=Math.min(d,lineD(x,z,-139,197,43,-53));d=Math.min(d,lineD(x,z,-96,144,45,-104));d=Math.min(d,lineD(x,z,-51,40,18,-30));d=Math.min(d,lineD(x,z,-33,10,74,0));d=Math.min(d,lineD(x,z,41,10,75,-40));d=Math.min(d,lineD(x,z,116,-30,83,-34));d=Math.min(d,lineD(x,z,199,-64,52,32));d=Math.min(d,lineD(x,z,251,-32,71,-4));d=Math.min(d,lineD(x,z,322,-36,58,70));d=Math.min(d,lineD(x,z,380,34,0,71));d=Math.min(d,lineD(x,z,380,105,10,51));d=Math.min(d,lineD(x,z,390,156,23,68));d=Math.min(d,lineD(x,z,413,224,-63,14));d=Math.min(d,lineD(x,z,350,238,-169,-10));d=Math.min(d,lineD(x,z,181,228,-146,17));d=Math.min(d,lineD(x,z,35,245,-117,22));d=Math.min(d,lineD(x,z,-82,267,-58,15));d=Math.min(d,lineD(x,z,-140,282,-51,-52));d=Math.min(d,lineD(x,z,337,156,116,0));d=Math.min(d,lineD(x,z,410,129,0,60));d=Math.min(d,lineD(x,z,390,156,-53,0));d=Math.min(d,lineD(x,z,322,-36,-12,-61));return d}
 export function pathsD(x,z){let d=1000;d=Math.min(d,lineD(x,z,41,10,70,109));d=Math.min(d,lineD(x,z,111,119,70,109));d=Math.min(d,lineD(x,z,-96,144,207,-25));d=Math.min(d,lineD(x,z,111,119,137,27));d=Math.min(d,lineD(x,z,248,146,102,10));d=Math.min(d,lineD(x,z,248,146,3,-178));d=Math.min(d,lineD(x,z,-140,282,26,-62));d=Math.min(d,lineD(x,z,-114,220,18,-76));d=Math.min(d,lineD(x,z,181,228,0,39));d=Math.min(d,lineD(x,z,350,238,0,25));return d}
 function sat(t){return Math.max(0,Math.min(1,t))}
 export function column(x,z,space){
  const h=terrainHeight(x,z,space)
- if(space!==1||z<206||h>=.045)return h
- // A continuous dry roadbed where the coastal route skirts the ponds.
- const t=sat((9-roadsD(x,z))/4.5)*sat((z-206)/10)
- return h+(.045-h)*t*t*(3-2*t)
+ if(space!==1)return h
+ const distance=roadsD(x,z)
+ if(distance>10)return h
+ // Keep the two channels open below the timber crossings.
+ if((Math.abs(x-380)<6&&z>41&&z<81)||(x>443&&x<475&&Math.abs(z-156)<5))return h
+ const t=sat((10-distance)/5.5)
+ let level=Math.max(.045,h)
+ if(h>.045){let total=0
+ for(let [u,v] of [[4,0],[-4,0],[0,4],[0,-4]])total+=Math.max(.045,terrainHeight(x+u,z+v,1))
+ level=h*.45+total*.1375}
+ return h+(level-h)*t*t*(3-2*t)
 }
 function terrainHeight(x,z,space){if(space!==1)return -5000;let d=bank(x,z);if(d< -20)return Math.max(-32,d*.24-1.35);let n=noise2(x/9,z/9),west=sat((-x-117)/64)*sat((286-z)/46),h=Math.min(0,d*(.15+west*.7*sat((d+20)/12)))+Math.min(1.35,Math.max(0,d)*.117)-1.35+west*sat(d/14)*24
 let town=sat(Math.max(0,Math.min(325-x,80-Math.abs(z-156)))/30),hill=sat((d-27)/70)*sat((230-z)/44)*sat(Math.max(Math.abs(x)-48,z-36)/38)*sat(Math.max(340-x,Math.abs(z-156)-38)/42)
@@ -21,3 +28,17 @@ if(x>434&&x<486&&Math.abs(z-156)<8)h=Math.max(h,-Math.max(0,Math.min(x-447,474-x
 export function land(x,y,z,h,cell,space){return h-y}
 export function lies(x,y,z,up,deep){let r=Math.min(1,Math.max(0,4.35-roadsD(x,z))),g=Math.min(1,Math.max(0,Math.min(pathsD(x,z)-1,Math.min(Math.max((242-z)*.32,(y-.45)*2),Math.max(y*3, Math.min((z-5)*.4,(y+.32)*4)))+.65*noise2(x/5,z/6))));return [(1-g)*(1-r),g*(1-r),r]}
 export const dye=[.51,.36,.23]
+
+// Road-space paint mask, sampled by the same fragment as the cracked asphalt.
+const lanes=new OffscreenCanvas(4096,3072),pen=lanes.getContext('2d')
+pen.scale(5.5,5.5);pen.translate(235,183);pen.strokeStyle='white';pen.lineWidth=.215;pen.setLineDash([3,3]);
+for(let route of roads){pen.beginPath();for(let [x,z] of route)pen.lineTo(x,z);pen.stroke()}
+export const textures={amityPaint:{source:lanes}}
+export const shader=`
+fn fragment(c:VertexOutput)->Lit{
+ let a=ground(c,0,1.0);
+ let uv=(c.at.xz+vec2f(235.,183.))*5.5/vec2f(4096.,3072.);
+ let paint=textureSample(amityPaint,repeatSampler,uv).a*step(0.,min(uv.x,uv.y))*step(max(uv.x,uv.y),1.0);
+ let asphalt=mix(a.color,vec3f(.96,.62,.055)*clamp(.57+a.color.r*2.,.5,1.),paint*.88);
+ return Lit(asphalt,c.at,a.normal,a.roughness,a.metalness,vec3f(0.));
+}`

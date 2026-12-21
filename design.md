@@ -64,3 +64,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 • Blazer: use four tire contacts, rolling front steering, damped ride height and a seated driving pose rather than floating on average terrain. Both bridge decks count as road above water for placement and driving, rails stay solid.
 
 2026-12-21 • Keep the coastal loop above the pond banks across the full width of the asphalt. Water still blocks cars off-road.
+
+2026-12-21 • Grade all roads, move parking out of lanes and render dashes as asphalt paint instead of separate pieces.
