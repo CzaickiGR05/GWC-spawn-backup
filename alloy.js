@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',local=true,bounds=6
+export const schema='u16',local=true,bounds=6
 export const shader=material().replace('return Painted_(color,',`let dir=reflect(normalize(c.at-camera.at),c.normal);let sh=pow(abs(sin(dir.x*3.+dir.y*4.)),32.);color=color*(.89+.18*fract(sin(dot(floor(c.at.xy*1100.),vec2f(3.71,5.17)))*139.))+vec3f(.085,.093,.11)*sh;return Painted_(color,`)
 export function mesh(m,l,t){build(m,g=>{let M=Math.floor(t.alloy/10),i=t.alloy%10,R=[.395,.148,23],B=[.26,.068,23],G=[.69,.089,73],S=[.61,.02,245],K=[.219,.021,249],L=[.961,.065,215],F=[.94,.105,67]
 const m5=M===5,m2=M===2,m6=M===6,m11=M===11,m12=M===12,m13=M===13,m15=M===15,m16=M===16,m17=M===17,grey=m12||m13||m15,steel=[.77,.017,247],smoke=[.34,.025,251],black=[.185,.013,256],brass=[.622,.082,92],hot=[.52,.2,25],gold=[.783,.116,79]
