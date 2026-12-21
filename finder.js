@@ -16,7 +16,7 @@ function bake(){ready=true;let sheet=new OffscreenCanvas(2400,1800),g=sheet.getC
  for(let a of roads)path(a,'#253a39',10)
  for(let a of roads)path(a,'#f5eccd',7)
  for(let b of having('harbor','waterfront')){let k=b.waterfront;if(k===0||k>=7||k===1||k===2){g.save();g.translate(b.at.x,b.at.z);g.rotate(-b.rotation.y);g.fillStyle=k>=8?'#283e42':'#aa8767';if(k===0)g.fillRect(-2,-18,4,36);else g.fillRect(-4,-3,8,6);g.restore()}}
- for(let a of ports){g.beginPath();g.arc(a.x,a.z,3.7,0,7);g.fillStyle='#ffbd5d';g.fill();g.strokeStyle='#412719';g.lineWidth=1;g.stroke()}
+ g.fillStyle='#ffd679';g.font='bold 16px Arial';g.fillText('★',205,272);for(let a of ports){g.beginPath();g.arc(a.x,a.z,3.7,0,7);g.fillStyle='#ffbd5d';g.fill();g.strokeStyle='#412719';g.lineWidth=1;g.stroke()}
  sheet.convertToBlob().then(b=>chart=URL.createObjectURL(b))}
 export function track(p){let v=p.voyage;let art=(v.seat?.at||p.at).x>950;if(v.mode!==3||p.showroom||!v.inGame){map.style='display:none';return}if(art&&!pending)atlas();if(!art&&!ready){for(let b of having('harbor','waterfront')){bake();break}}if(!(art?garden:chart)){map.style="display:none";return}
  const [x,y,w,h]=canvas.safeArea,t=v.seat||p,a=t.at,d=Math.round(Math.max(96,Math.min(194,w*.18,h*.24))),s=d/(art?134:v.seat?238:156),pos=pointer.touch?`right:${canvas.width-x-w+9}px;top:${y+61}px;`:`left:${x+14}px;bottom:${canvas.height-y-h+24}px;`
