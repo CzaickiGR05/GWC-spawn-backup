@@ -6,7 +6,7 @@ export const schema='u8',bounds=56
 export const surfaces={oakCape:'cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json',redCape:'cdn/texture-old-new-england-red-brick-white-mortar.png.pbr.json',canvasCape:'cdn/texture-woven-natural-white-canvas.png.pbr.json'}
 const sheet=new OffscreenCanvas(1024,512),ctx=sheet.getContext('2d');ctx.fillStyle='#12485a';ctx.fillRect(0,0,1024,512);['AMITY ISLAND','WELCOMES YOU','TOWN HALL','BEACH CLUB'].forEach((t,i)=>{ctx.font='bold 98px serif';ctx.fillStyle=i===1?'#f7bc55':'#fffadf';ctx.textAlign='center';ctx.fillText(t,512,101+i*128,990)})
 const face=new OffscreenCanvas(256,96),f=face.getContext('2d');f.font='bold 85px sans-serif';f.fillStyle='white';f.fillText('STOP',5,80,246)
-export const textures={stopFace:{source:face},capeSigns:{source:sheet}},shader=wind(material(surfaces,textures),'cape')
+export const textures={regattaPrint:{source:"cdn/image-u0v725349.webp"},stopFace:{source:face},capeSigns:{source:sheet}},shader=wind(material(surfaces,textures),'cape')
 export const lods=[360,128,48]
 export function mesh(m,lod,t){let k=t.cape;build(m,g=>{
 const W=[.94,.01,80],D=[.23,.03,208],R=[.56,.21,30],O=[.72,.18,45],Y=[.87,.16,90],T=[.54,.12,170],B=[.53,.11,233],M='oakCape',F='redCape',P=Math.PI,C=Math.cos,S=Math.sin
@@ -16,7 +16,25 @@ function b(c,x,y,z,w,h,d){let u=w/2,v=d/2,e=Math.min(.035,u*.22,v*.22),r=[[-u+e,
 function tube(c,x,y,z,r,h,f=r,n=20){n=Math.max(n,Math.min([96,64,36,20][lod],Math.ceil(Math.sqrt(r)*[68,43,29,14][lod])));let row=(a,w)=>Array.from({length:n},(_,i)=>[x+w*C(2*P*i/n),a,z+w*S(2*P*i/n)]);loft(c,row(y,r),row(y+h,f))}
 function sign(i,y,z,w,h){b(M,0,y,z,w+.14,h+.16,.15);g.save();g.texture('capeSigns');g.quad(...[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>[(u-.5)*w,y+(.5-v)*h,z+.081,u,(i+v)/4]));g.restore()}
 if(k===0){for(let [c,y,r,h,f] of [[F,-2,4,18,2.46],[D,16,2.55,.7,3],[W,16.7,3,.45,3],[D,17.15,2,.65,2],[Y,17.8,1.83,2,1.83],[D,19.8,2.4,1.9,.14],[D,21,.13,2,.1]])tube(c,0,y,0,r,h,f,48);for(let i=0;i<24;i++){let a=i*P/12;tube(D,2.85*C(a),17,2.85*S(a),.05,1.25);tube(D,1.86*C(a),17,1.86*S(a),.08,3)}for(let i=0;i<4;i++)b(D,0,2+i*3,3.75-i*.25,.85,1.54,.37);for(let s of [-1,1]){b(M,s*5,.49,5,.12,.13,15);for(let j=0;j<8;j++)b(M,s*5,0,j*2-2,.15,1.4,.16)}}
-if(k===1){for(let s of [-1,1])b(M,3*s,2,0,.38,6,.34);for(let j=0;j<9;j++)b(M,0,1.7+j*.41,0,11,.4,.22);sign(0,4.25,.19,10,1.46);sign(1,2.58,.19,8,1.3)}
+if(k===1){
+ const gold=[.846,.135,89],edge=[.705,.11,78],paint=[.83,.028,82],bolt=[.37,.019,66]
+ for(let x of [-4.42,-1.48,1.48,4.42]){
+ b(M,x,2.65,-.17,.228,7.1,.235)
+ b(paint,x,2.64,-.05,.205,7.02,.018)
+ g.save();g.translate(x,1.68,-1.09);g.rotate(.49,0,0);b(M,0,0,0,.16,4.03,.15);b(paint,.081,0,0,.008,4,.136);g.restore()
+ b(M,x,.07,-1,.23,.15,2.24)
+ for(let h of [.19,1.17,3.48,5.88]){b(bolt,x,h,-.18,.244,.089,.26);b(D,x,h,-.327,.051,.051,.04)}
+ }
+ for(let y of [1.64,3.93,6.23])b(M,0,y,.035,10.92,.148,.162)
+ for(let j=0;j<11;j++)b(M,j-5,3.94,.163,.996,4.91,.092)
+ for(let a of [-1,1]){
+ b(gold,a*5.4,3.94,.243,.2,4.88,.126);b(edge,a*5.491,3.94,.298,.027,4.88,.044)
+ b(gold,0,3.94+a*2.45,.243,11.04,.24,.147);b(edge,0,3.94+a*2.56,.314,11.06,.04,.039)
+ b([.94,.113,92],0,3.94+a*2.34,.313,10.63,.035,.035)
+ for(let x of [-5.4,-4.42,-1.48,1.48,4.42,5.4]){g.save();g.translate(x,3.94+a*2.45,.317);g.rotate(P/2,0,0);tube(bolt,0,0,0,.031,.014,.022,6);g.restore()}
+ }
+ g.save();g.texture('regattaPrint');g.quad([-5.31,1.60,.218,.032,.944],[5.31,1.60,.218,.967,.944],[5.31,6.28,.218,.967,.065],[-5.31,6.28,.218,.032,.065]);g.restore()
+}
 if(k>=2&&k<=5){let cab=k===2,r=cab?1.34:1.48,h=cab?2.43:1.85;for(let i=0;i<24;i++){let a=i*P/12,q=a+P/12,c=i%2?"canvasCape":[O,O,B,T][k-2];g.save();set(c);let A=[r*C(a),h,r*S(a)],L=[r*C(q),h,r*S(q)];g.tri(A,L,[0,h+(cab?1.38:.62),0]);let y=cab?-.3:h-.14;g.quad(A,L,[L[0],y,L[2]],[A[0],y,A[2]]);g.restore()}tube(M,0,-.35,0,.045,cab?4.75:2.89);if(!cab){b([R,Y,B][k-3],0,.055,0,1.22,.06,2.6);for(let j of [-1,1])b(W,0,.09,j,1.22,.02,.09)}}
 if(k===6)lookout(g,b,(c,x,y,z,r,h)=>tube(c,x,y,z,r,h),'oakCape',false)
 if(k===7||k===8){let w=k===7?9:4;b(M,0,-.24,0,w,.46,4);for(let i=0;i<12;i++)b(M,0,0,i/3-1.835,w,.05,.32);for(let s of [-1,1]){tube(M,s*(w/2-.13),-6,0,.14,7);for(let y of [.49,.96])b(M,s*(w/2-.13),y,0,.15,.12,4)}}
