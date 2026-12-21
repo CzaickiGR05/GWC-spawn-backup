@@ -114,7 +114,7 @@ export function skinStep(p,dt,n){
  s.target=clamp(s.target+((v.rt.held&&!s.wait?1:0)-(v.lt.held?1:0))*dt*.85+(key==='more'?.25:key==='less'?-.25:0),0,1);s.zoom+=(s.target-s.zoom)*(1-Math.exp(-12*dt))
  if(key==='reset'||v.open.pressed||(v.reload.pressed&&!v.pageLeft.pressed)){s.zoom=s.target=s.speed=0;s.angle=Math.PI;tick()}
  if(s.max&&s.refresh&&!s.reveal){let j=s.list.indexOf(s.skin),a=s.lines[s.first].ids[0],b=s.lines[Math.min(s.lines.length-1,s.first+s.rows-1)].ids.slice(-1)[0]+1;if(j<a||j>=b)focus(s,s.list[clamp(j,a,b-1)])}
- if(s.refresh||s.signature!==[...canvas.safeArea,!!v.lt.label,pointer.touch].join('/'))layout(p,s)
+ if(s.proof){spin(s,dt);return}if(s.refresh||s.signature!==[...canvas.safeArea,!!v.lt.label,pointer.touch].join('/'))layout(p,s)
  if(s.strip){s.shift+=(s.tabGoal-s.shift)*(1-Math.exp(-18*dt));s.strip.style=s.track(s.shift);for(let j of [0,1]){let e=s.edges[j];e.baseCss??=e.style;e.style=e.baseCss+((j?s.limit-s.shift:s.shift)<1?'display:none;':'')}}
  spin(s,dt)
 }

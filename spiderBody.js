@@ -40,11 +40,12 @@ fn fragment(c:VertexOutput)->Lit{
  case 27:{col=vec3f(.54,.009,.028);}
  case 31:{let q=fract(p.xy*65.);col=select(vec3f(.49,.78,.94),vec3f(.09,.2,.38),min(q.x,q.y)<.13);}
  default:{} }
- let l=dot(n,normalize(vec3f(-.56,.73,.6)));let edge=abs(dot(n,eye));var width=.24;
+ let l=dot(faceForward(n,-eye,n),normalize(vec3f(-.82,.6,.27)));let edge=abs(dot(n,eye));var width=.24;
  if(style==1.){width=.139;let brush=sin(411.*p.y+sin(p.x*125.)+21.*p.z)*.04;col*=.43+.34*smoothstep(-.19,-.05,l)+.31*smoothstep(.48,.63,l)+brush;}
  if(style==2.){col*=select(vec3f(.39,.44,.6),vec3f(1.),l>-.03);if(tag==11.&&edge<.36&&sin(65.*p.y+27.*p.x)> .63){col*=.08;}}
  if(style==3.){width=.31;col*=select(.79,1.,l>-.48);}
  if(style==4.){width=.158;col*=select(.52,1.,l>0.);if(l>.945){col+=.11;}}
+ if(tag==5.||cut==25.&&tag==9.){col=select(vec3f(1.),vec3f(1.,.94,.76),style==4.);}
  if(edge<width&&tag!=31.){col=vec3f(.002,.002,.005);}
  return Lit(vec3f(0.),c.at,eye,1.,0.,col);
  }
