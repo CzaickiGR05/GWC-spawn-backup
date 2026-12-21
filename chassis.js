@@ -10,9 +10,9 @@ const tuning=spawn({chassis:{value:1,min:.3,max:2}})
 export const schema='range'
 export function settle(t,dt,speed,old,yaw){let h=sample(t),y=h.reduce((s,v)=>s+v,0)/4-.012;contacts(t)
 if(t.depth>.5){let lift=Math.min(1,(t.depth-.5)*2.6)*(1-(t.flood||0));y+=Math.max(0,t.depth-.56+.065*Math.sin(time.now*3))*lift}
-let accel=clamp((speed-old)/Math.max(dt,.001),-12,9),pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/6.12)+accel*.009*tuning.chassis.value,roll=Math.atan((h[1]+h[3]-h[0]-h[2])/3.56)+clamp(-speed*yaw*.018*tuning.chassis.value,-.18,.18)
+let accel=clamp((speed-old)/Math.max(dt,.001),-12,9),pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/6.12)+accel*.011*tuning.chassis.value,roll=Math.atan((h[1]+h[3]-h[0]-h[2])/3.56)+clamp((t.corner??-speed*yaw)*.018*tuning.chassis.value,-.18,.18)
 let r=t.rotation,b=t.at
-for(let left=dt;left>0;left-=.008){let d=Math.min(left,.008);t.sink+=d*(Math.max(0,15+(y-b.y)*165-t.sink*13)-15);b.y+=t.sink*d;if(b.y<y-.1){b.y=y-.1;t.sink=Math.max(0,-.14*t.sink)}t.nod=(t.nod||0)+((pitch-r.x)*108-(t.nod||0)*12)*d;t.lean=(t.lean||0)+((roll-r.z)*126-(t.lean||0)*13)*d;r.x+=t.nod*d;r.z+=t.lean*d}
+for(let left=dt;left>0;left-=.008){let d=Math.min(left,.008);t.sink+=d*(Math.max(0,15+(y-b.y)*165-t.sink*13)-15);b.y+=t.sink*d;if(b.y<y-.1){b.y=y-.1;t.sink=Math.max(0,-.14*t.sink)}t.nod=(t.nod||0)+((pitch-r.x)*76-(t.nod||0)*9.4)*d;t.lean=(t.lean||0)+((roll-r.z)*80-(t.lean||0)*9.2)*d;r.x+=t.nod*d;r.z+=t.lean*d}
 t.spin-=speed*dt/.416;t.contacts=h;t.recent=time.now}
 export function step(dt){for(let r of having('rolling'))if(!r.at.parent?.at)destroy(r)
 for(let t of having('motorArt','at')){if(byId.get(t.motorArt)?.sea)continue;let rims=contacts(t),h=t.contacts

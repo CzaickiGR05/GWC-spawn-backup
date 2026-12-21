@@ -1,0 +1,28 @@
+export const schema={grip:'range',steering:'range'}
+const settings=spawn({handling:{grip:{value:1,min:.65,max:1.4},steering:{value:1,min:.6,max:1.4}}})
+const {abs,sign,min,max,tanh,exp}=Math,clip=(x,m)=>max(-m,min(m,x)),slow=(x,n)=>sign(x)*max(0,abs(x)-n)
+export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
+ let w=t.yawRate||0,m=abs(v),gear=t.gear||0
+ let h=t.contacts,grade=h?(h[0]+h[1]-h[2]-h[3])/6.12:0
+ let contact=h?min(1,max(0,1-(t.at.y-(h[0]+h[1]+h[2]+h[3])/4-.09)*6)):1
+ if(!boat&&!(t.shift>0)){let next=m>[10,19,50][gear]?gear+1:m<[0,7,15][gear]?gear-1:gear;if(next!==gear){gear=next;t.shift=.22}}
+ t.gear=gear;t.shift=max(0,(t.shift||0)-dt)
+ let lateral=0
+ for(let left=dt;left>0;left-=.008){let d=min(left,.008),s=abs(v),reverse=v*gas<-.05
+ rack+=clip(turn-rack,(boat?1.05:(turn?2.65:3.35)*settings.handling.steering.value)*d)
+ if(boat){v+=d*(gas*(reverse?4:2.8)-v*(.073+.009*s));v=slow(max(-5,v),brake?3*d:0);w+=(-rack*v*.041-w)*d*1.62;u+=(v*w-1.48*u)*d;continue}
+ let friction=9.1*settings.handling.grip.value*contact*(1-sand*.36)*(1-water*.79)
+ let power=gas*(reverse?8.9:v<-.1?3.5:[5.45,3.95,2.78][gear]*(t.shift>0?.23:1)),long=clip(power,friction)
+ let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*.56/(1+.0038*s*s)
+ let frontSlip=(u-w*1.39-v*Math.tan(angle))/max(3.7,s),rearSlip=(u+w*1.67)/max(3.7,s)
+ let F=-friction*frontLoad*tanh(7.8*frontSlip)*(reverse?.77:1),R=-friction*(1-frontLoad)*tanh(9.4*rearSlip)*(brake?.13:1)
+ let drag=v*(.025+.0028*s+.29*sand)+abs(F*Math.sin(angle))*sign(v)
+ let ax=long-drag-clip(grade,.35)*9.81-w*u
+ v=slow(max(-7,v+d*ax),d*((brake?5.3*contact:0)+(!gas?.53:.11)))
+ lateral=F+R;u+=(lateral+w*v)*d;w+=((R*1.67-F*1.39)/2.37-w*(.37+2.6/(1+s)))*d
+ if(s<2){u*=exp(-d*6);w*=exp(-d*(2-s)*3)}
+ t.slip=max(abs(frontSlip),abs(rearSlip))*min(1,s/4)
+ }
+ t.yawRate=w;t.corner=lateral;t.rpm=.83+.95*min(1,abs(v)/[11,20,32][gear])+.18*abs(gas)
+ return [v,u,rack,w]
+}
