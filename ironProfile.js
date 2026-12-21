@@ -30,3 +30,15 @@ batchOneProofs.forEach((file,i)=>iron.skins[i+1].thumbnailAsset=file)
 
 const batchTwoProofs=['cdn/value.a5e2ce3b632d08aa438606276d3247f42a4681a0bfb0b855551eeed88d7b2cb8.webp', 'cdn/value.9a67f50c0242ef2e27546ee97ed4f39dd5aea1f5c7cbef921e7d5a438f22cf10.webp', 'cdn/value.8848e743579a2a4db8a09b56661ae539a2e0377f45a7f0d1d89183210beefbf7.webp', 'cdn/value.76fd660733fe9bf2a7125b88baf52322d8113d5ca2389d58134073647bfeb209.webp', 'cdn/value.c811361f18af3dadb2ccfe8f831820576dc12d4269eac3861433fed5f891d8ba.webp', 'cdn/value.a5766c6300393cb088185301ff4750d5f75491141af0846b39a2d5c43c40c215.webp', 'cdn/value.ca71c720fc0fef6916105919e3186df975378499170b5b781fb48f749f60de68.webp', 'cdn/value.501741f257ca19c5edfed9cdd15593a5739850c6ae02181966d67444e579e3de.webp', 'cdn/value.58166b48bdd46176b706c4940c9ad3c6a2778246fbba9711fc8fbdecf4e7d9a3.webp', 'cdn/value.012633331c470e25a056ebaa232c1acea5320d6f5b6a3cd903db75e8779f45e6.webp']
 batchTwoProofs.forEach((file,i)=>iron.skins[i+11].thumbnailAsset=file)
+const nextGen=[
+[37,2500,"Codename 'Hammerhead'—heavily pressurized sea-green deep-sea diving armor outfitted with forearm floodlights and reinforced ballast plating."],
+[39,3000,"Codename 'Starboost'—sub-orbital white ceramic and thermal-hex space armor built with an integrated zero-gravity booster pack."],
+[40,3200,"Codename 'Shotgun'—hyper-velocity dark steel-blue armor streamlined to shatter Mach 5."],
+[41,3500,"Codename 'Bones'—lightweight bronze-and-black skeletal endoskeleton armor stripped down for raw speed and maneuverability."],
+[42,3800,"Autonomous prehensile Mark XLII armor sporting an unmistakable champagne-gold-dominant finish with crimson trim."],
+[43,4000,"Refined sentry-capable Mark XLIII armor restoring classic crimson dominance over the Mark XLII frame."],
+[45,4300,"Sculpted, organically contoured Mark XLV armor debuting F.R.I.D.A.Y. and twin luminous blue chest vents."],
+[46,4800,"Precision-engineered Mark XLVI combat armor laced with miniature auxiliary Arc Reactor micro-lights across its frame."],
+[47,5200,"Remote-piloted Mark XLVII armor pairing a crimson upper hull and boots with a gleaming silver-chrome midsection and thighs."],
+[50,6000,"Form-fitting nanotech Mark L armor forged from liquid-metal nanoparticles capable of reshaping on command."]]
+for(const [mark,gannoidsValue,description] of nextGen)iron.skins.push({id:'iron_man_mcu_mark_'+mark,name:'Mark '+mark,categoryId:'mcu',subcategoryLabel:'MCU',isDefault:false,isUnlocked:true,gannoidsValue,description,thumbnailAsset:null,firstAppearance:mark<43?'Iron Man 3 (2013)':mark<46?'Avengers: Age of Ultron (2015)':mark===46?'Captain America: Civil War (2016)':mark===47?'Spider-Man: Homecoming (2017)':'Avengers: Infinity War (2018)',shaderProfile:'pbr_realistic',visualOverride:{shaderProfile:'pbr_realistic',mark}})
