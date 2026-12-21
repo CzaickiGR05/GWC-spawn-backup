@@ -1,31 +1,12 @@
-import {motion,play,stop} from 'lib/motion'
-import {bodies} from 'lib/bodies'
-const cries=new Map()
+import {act} from 'lib/avatar/acts'
+const cries=['0 crouch, hands nape, lean ahead a little|1.3 hands guard, shake head x3','0 hands up, lean left a little, wave x4|1.5 hands high, lean right','0 right hand ahead point, left hand mouth|1.2 right hand high, wave x4','0 hands guard, crouch a little|1 hands stop, lean back, shake head x3','0 right hand mouth, left hand belly, lean ahead a little|1.3 hands wide, look away']
 function fear(o,j,t,dt,called,a){
  if(!o.motion?.body||t<0)return
  let x=t-.08*(j*7%11),w=Math.min(1,Math.max(0,x*3)),u=x*(1+.038*(j%7))+j*4.23,beat=Math.sin(u*5),rock=Math.sin(u*2.3),scan=Math.sin(u*1.8),flinch=Math.pow(Math.max(0,Math.cos(u*1.35)),8),k=(j*3+Math.floor(j/6))%5
  let q=o.at,dest=called?Math.atan2(q.x-a.x,q.z-a.z):Math.atan2(q.x-326,q.z-285),turn=dest-o.rotation.y
  if(!o.run)o.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*6)*w
- if(o.run){if(o.cry){stop(o,o.cry,.18);o.cry=null}return}
- if(x<0||o.cry)return
- let rig=bodies.rest(o)?.rig;if(!rig)return
- let key=rig.id+':'+k
- if(!cries.has(key))cries.set(key,motion(rig,'Beach alarm '+k,3,(m,t)=>{
- let u=t*Math.PI*2/3,beat=Math.sin(u*3),rock=Math.sin(u*2),scan=Math.sin(u),flinch=Math.max(0,Math.cos(u))**8
- let duck=k===0?.65+.23*rock:k===3?.34+.21*flinch:.08+.15*flinch
- m.turn('spine',-.62*duck+.08*beat+(k===4?.17:0),.14*scan,.095*rock)
- m.turn('head',k===0?-.37+.12*rock:.16+.095*beat,.41*scan,.12*rock)
- for(let d of [-1,1]){let side=d>0?'right':'left',lead=d===(k%2?1:-1),up,bend,out
- if(k===0){up=1.76+.13*beat;bend=1.94;out=.38}
- if(k===1){up=2.83+.22*Math.sin(u*6+d);bend=.4+.32*beat;out=.88+.31*rock*d}
- if(k===2){up=lead?1.48+.17*rock:.39+.17*beat;bend=lead?.21:1.42;out=lead?.35+.2*scan:.15}
- if(k===3){up=.91+.14*beat;bend=2.18+.12*rock;out=.08}
- if(k===4){up=1.25+.24*beat+.21*flinch;bend=.74-.46*beat;out=.45+.18*rock}
- m.turn(side+'UpperArm',up,0,-d*out);m.turn(side+'LowerArm',bend,0,k===1?.42*Math.sin(7*u):0)
- m.turn(side+'UpperLeg',duck*.72+.09*d*rock,0,-.13*d);m.turn(side+'LowerLeg',-duck*1.13,0,0)
- }
- },{loop:true,keys:40}))
- o.cry=cries.get(key);play(o,o.cry,{here:true,rate:.75+.08*(j%7),fade:.19})
+ if(o.run||x<0||x<(o.againAt||0))return
+ act(o,cries[k],{here:true});o.againAt=x+2.3+(j%6)*.18
 
 }
 
