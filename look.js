@@ -152,5 +152,5 @@ fn post(c:vec3f,uv:vec2f)->vec3f{let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32
  let tick=floor(camera.time*24.);let px=uv*camera.resolution;
  let noise=grained((floor(px/1.55)+.5+vec2f(37.,59.)*tick)/128.);
  let grain35=noise.x+.46*grained((floor(px/2.8)+.5+vec2f(73.,19.)*tick)/128.).y;
- return max(vec3f(0.),graded*vignette+grain35*(.013+.081*sqrt(clamp(lightness,0.,1.))));}
+ return max(vec3f(0.),graded*vignette+grain35*(.004+.024*sqrt(clamp(lightness,0.,1.))));}
 `;
