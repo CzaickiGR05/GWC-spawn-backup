@@ -53,3 +53,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Brody, from the creator’s figure reference: silver aviators, swept dark crop, angular face, charcoal layers under a pale gray open jacket, dark denim and work gloves. Live portrait and actor share this look.
 
 2026-12-21 — While aiming, steady hips and upper body together, walk at 32% (my pick; aim walk slider). Reframe the cast cards to show faces.
+
+2026-12-21 — Replace Brody’s hand-offset box and tracer with a flash attached to the actual barrel tip through recoil and aim.
