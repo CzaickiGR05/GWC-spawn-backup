@@ -189,6 +189,12 @@ if(!target)return
 const impact=[dest.x >950?4:1,dest.x,dest.y,dest.z];if(!box||q||strike||power)audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));if(!box&&!power&&!strike&&!q)strikeAt('water',{x:dest.x,y:dest.y,z:dest.z,nx:0,ny:1,nz:0,quiet:true},false);else if(!box||q||strike||power)spray(dest,box?11:10,9);if(!power)v.charge=Math.min(100,v.charge+12)
 if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{if(fish?.white)fish.white.pain=1;v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');lastDive(fish);fish=null}}
 }
+// Change performers without ending encounters, refilling ammo or resetting target damage.
+export function leaveKit(p){
+ holster(p);p.roar?.stop(.06);p.roar=null;p.gates=p.power=0
+ if(p.fireState){for(const f of p.fireState.shots||[])if(f?.at)destroy(f);p.fireState=null}
+ combo=load=freeze=ult=0;salvo=null;p.dramatic=null;p.loadingGun=false;p.roundsLeft=ammo
+}
 function releaseRest(b){
  if(!b?.restingArm)return
  b.restingArm=false;grasp(b,'right',null)

@@ -1,4 +1,5 @@
 import {openSkins,skinStep} from './skins'
+import {wheel} from './relay'
 import {hidePause} from './pad'
 import {duty} from './duty'
 import {closestStop} from './chart'
@@ -85,7 +86,7 @@ function reaction(p,k){if(p.voyage.hero===2){emote(p,k);return}p.idleBlock=time.
 import {startCase,investigate} from './firstLight'
 import {startCove,cove} from "./cove"
 import {pinsNear} from './crests'
-export function roam(p,dt,n,photos){if(p.fittingRoom){skinStep(p,dt,n);return}let v=p.voyage,a=p.at,m=v.mode;let second=a.x>270,bx=second?326:211,mission=LevelManager.missions[second?1:0];let show=p.player===me&&m===3&&!p.inquiry&&a.space===1&&Math.hypot(a.x-bx,a.z-266)<60
+export function roam(p,dt,n,photos){if(wheel(p,n)){if(who)hush();return}if(p.fittingRoom){skinStep(p,dt,n);return}let v=p.voyage,a=p.at,m=v.mode;let second=a.x>270,bx=second?326:211,mission=LevelManager.missions[second?1:0];let show=p.player===me&&m===3&&!p.inquiry&&a.space===1&&Math.hypot(a.x-bx,a.z-266)<60
 pinsNear(p,p.player===me&&m===3&&!p.inquiry&&v.inGame)
 if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(!p.inquiry||v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x<950&&v.hero!==2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  if(show&&Math.hypot(a.x-bx,a.z-266)<=4)near={mission:true,name:v.hero?'Requires Brody':!LevelManager.ready(p,mission)?'Complete First Light first':'Start '+mission.name};if(m===3&&v.hp<=0){
