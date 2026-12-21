@@ -12,8 +12,18 @@ let root,last='',idx=0,mode=0,search=false,details=false,buttons=[],message=''
 function button(key,style,text='',children=[]){const b=spawn({style:'cursor:pointer;'+style+';&:hover{filter:brightness(1.3);transform:translateY(-2px)}',text,children,press:{}});buttons.push([key,b]);return b}
 const center='display:flex;align-items:center;justify-content:center;',stack=center+'flex-direction:column;',fill='position:absolute;inset:0;',red='#ee3529'
 function image(src,pos='center',size='cover'){return `background-image:url("${src}");background-size:${size};background-position:${pos};background-repeat:no-repeat;`}
-function hide(){if(root)for(const t of having("select"))destroy(t);profileScroll=null;if(!search||!mode)input.style="display:none";if(root)destroy(root);root=null;last='';buttons=[]}
+function hide(){if(root)for(const t of having("select"))if(t!==root)destroy(t);profileScroll=null;if(!search||!mode)input.style="display:none";if(root)destroy(root);root=null;last='';buttons=[]}
 let swept=false
+export function clearSelection(){
+ hide();mode=0;search=false;details=false;input.style='display:none'
+ for(const b of having('style','children','press')){
+ const css=b.style
+ if(css.startsWith(fill)&&css.endsWith('z-index:100;')&&(css.includes('font-family:Segoe UI,Arial,sans-serif;color:white;')||css.includes(backdrop)))destroy(b)
+ }
+ for(const t of having('select'))destroy(t)
+}
+let reclaimed=false
+on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;if(m===1||m===2){reclaimed=false;return}if(!reclaimed||root){clearSelection();reclaimed=true}}})
 export function select(p,nav,photos=[]){
  if(!swept){
    hide()
@@ -50,7 +60,7 @@ export function select(p,nav,photos=[]){
  }
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.95,small=w<600
  const landmark=idx===1?'cdn/value.d21ee2494b15106421b031aaea70770ac7bde001e10bc4a8641c6d9a4edb4012.webp':photos[idx]
- p.showOwl=details&&!world;const sig=[photos.length,landmark,"logo43",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig&&root?.style)return null
+ p.showOwl=details&&!world;const sig=[photos.length,landmark,"cleanup44",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig&&root?.style)return null
  hide();last=sig
  const hero=!world?cast[idx]:null,locked=hero&&!unlocked(p,idx)
  const tall=portrait,u=Math.min(w/(tall?390:1080),h/(tall?770:620)),f=n=>`font-size:${Math.max(10,n*u)}px;`,rowStyle='display:flex;align-items:center;',green='color:'+(world?'#f5ba60':'#ecc885')+';font-weight:700;letter-spacing:.2em;',soft=pill+'background:#ffffff18;border:1px solid #ffffff26;',hot=pill+'background: #ce3624;border:2px solid #ffc382;',gap=16*u
@@ -94,7 +104,7 @@ export function select(p,nav,photos=[]){
  profileScroll=spawn({style:`height:84%;overflow-y:auto;font-size:${Math.max(14,Math.min(21,w/81))}px;`,scroll:{},children:[box(`display:flex;justify-content:space-between;flex-direction:${tall?'column':'row'};`,'',[column([...(landmark?[box(image(landmark)+'width:100%;aspect-ratio:1.78;border-radius:0;margin-bottom:12px;display:flex;align-items:flex-end;padding:14px;text-shadow:0 1px 3px black;',hero.owl)]:[]),bio,facts]),column([kit,looks,levels])])]})
  modal.push(box(fill+coastUI+center,'',[box('width:88%;height:91%;','',[box(rowStyle+'height:16%;justify-content:space-between;','',[box(f(tall?21:34)+'font-weight:700;',hero.name),button('info',hot+f(16),'Close  ×')]),profileScroll])]))
  }
- root=spawn({style:fill+(windows.length?'font-family:Segoe UI,Arial,sans-serif;color:white;':backdrop)+'z-index:100;',press:{},children:[...windows,collider(),box('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;'),panel,...modal]})
+ root=spawn({select:true,style:fill+(windows.length?'font-family:Segoe UI,Arial,sans-serif;color:white;':backdrop)+'z-index:100;',press:{},children:[...windows,collider(),box('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;'),panel,...modal]})
  if(search){input.style=`position:absolute;z-index:102;left:${x+w*.04}px;top:${y+h*.02}px;width:${w*.56}px;height:${h*.07}px;background:#10212b;border:1px solid #ed463c;border-radius:10px;color:white;font:16px Arial;padding:6px`;input.textInput.focused=true}else input.style='display:none'
  return null
 }

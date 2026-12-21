@@ -17,7 +17,8 @@ import {drop} from './gannoid'
 let refreshed=-1
 let pose=0,dorsal=null,fear=0,passed=false
 const bell={name:'Ring pier bell',x:1.9,z:-33}
-export function respawn(p){cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=0;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=c.eye.look.turn=0}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
+import {clearSelection} from './select'
+export function respawn(p){if(p.player===me)clearSelection();cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=0;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=c.eye.look.turn=0}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
 const brodyLines=[
  // [subtle natural North Jersey and New York metro accent, understated, friendly] Morning. Everything quiet down here? ...Good, let’s keep it that way.
  "cdn/value.5ce2d68b3a14c78b0fb5c435355ba2d285d3fb07cd96d7bc1ca0398fc3eb37f2.mp3",
