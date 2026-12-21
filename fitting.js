@@ -143,7 +143,7 @@ export function spin(s,dt){
 // Photograph the full mesh at close range behind the opaque cast directory.
 // Its existing 0.48 rad lens in studio 3 also supplies the quick-change wheel.
 let sitter=null
-export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_doom_'),iron=victor||skin?.id?.startsWith('iron_man_'),idx=victor?5:iron?4:3;
+export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_doom_'),iron=skin?.id?.startsWith('cyclops_')||victor||skin?.id?.startsWith('iron_man_'),idx=skin?.id?.startsWith('cyclops_')?6:victor?5:iron?4:3;
  if(sitter&&(!skin||sitter.skin!==skin||bust(idx,skin))){for(let o of sitter.body.bits||[])destroy(o);destroy(sitter.body);destroy(sitter.wall);sitter=null}
  if(typeof spawnSpider!=="function"||!skin||bust(idx,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
  let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94
