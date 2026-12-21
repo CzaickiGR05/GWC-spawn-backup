@@ -1,3 +1,4 @@
+import {ports} from './ports'
 import {drop} from './gannoid'
 import {scatter} from './fracture'
 import {shock,hurt} from './trauma'
@@ -31,21 +32,21 @@ if(input.bell&&!fish){fish=make(1,0,-.8,-43);v.boss=100;fish.ageFX=0;audio('cdn/
 if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(lock>0?q?.48:0:1);let l=Math.max(0,1-Math.abs(b-5.6)/1.3);f.x=7*Math.sin(b*Math.PI*2/7)*(1-l);f.y=-.93+2.23*l+.2*Math.sin(clock*4);f.z=-43+10*l;fish.rotation.y=Math.cos(b*Math.PI*2/7)*1.3*(1-l);fish.rotation.x=l*.46
 if(b<3)fish.warnFX=false;if(b>=3.6&&!fish.warnFX){fish.warnFX=true;label(f,'⚠   LUNGE');audio('cdn/sfx-huge-ocean-splash.mp3',[1,f.x,.35,f.z],1.65)}
 if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35);if(a.z< -30&&Math.abs(a.x)<4&&a.y<2){hurt(p,25,'SHARK STRIKE',1,5,3)}}
-if(lock>0&&q){if(!barrel)barrel=make(3,0,0,0);barrel.at=[1,f.x+2,-.88,f.z];line(f,barrel.at,11,.034,.035)}}
-if(barrel&&(!fish||lock<=0)){remove(barrel);barrel=null}
+if(lock>0&&q&&barrel){let t=6-lock,u=Math.min(1,t/.53);barrel.at=[1,barrel.fromX*(1-u)+(f.x+2.6)*u,barrel.fromY*(1-u)+(-.81+.15*Math.sin(clock*5))*u+Math.sin(u*Math.PI)*2,barrel.fromZ*(1-u)+f.z*u];barrel.rotation=[u*7.52+.2*Math.sin(t*4),t,.3*Math.cos(t*6)];line(f,barrel.at,11,.046,.05);if(t>=.53&&!barrel.splashed){barrel.splashed=true;strikeAt('water',{x:f.x+2.6,y:-1.34,z:f.z,nx:0,ny:1,nz:0},false)}}}
+if(barrel&&(!fish||lock<=0||!q)){remove(barrel);barrel=null}
 if(!q){
  if(load>0){load=Math.max(0,load-dt);if(!load){ammo=6;audio('cdn/sfx-heavy-brass-latch-click.mp3',p)}}
  else if(ammo<6&&(input.reload||(!ammo&&delay<=0))&&ult<=0){load=1.55;audio('cdn/sfx-metallic-cylinder-click-open-brass-cases-rattling-and-clack-shut.mp3',p)}
  p.roundsLeft=ammo;p.loadingGun=load>0
 }
-let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?(q?13:8):ult>0&&!q?5:q?6:load>0?12:5
+let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.32||input.fight&&delay<=0&&!load&&!ult,n=melee?(q?13:(clock-last<.32?combo:clock-last<1?combo+1:0)%2?18:8):ult>0&&!q?5:q?6:load>0?12:5
 let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,sightLock:{grip:rigOf(p).grip},worn:{by:actor(p),on:'rightHand',grip:melee?[0,0,-.004]:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
 if(!q&&(n===5||n===12))gun.worn.rotation=[load?-.42:.39*Math.max(0,delay/.23),0,load?-.88:0]
 if(n===5){
  if(!gun.muzzle)gun.muzzle={strength:0}
  else gun.muzzle.strength=Math.max(0,1-(time.now-(p.shotAt??-5))/.046)
 }
-if(input.fire||input.fight)p.faceAimUntil=time.now+.42
+if(input.fire||input.fight||input.trick||input.ultimate)p.faceAimUntil=time.now+.42
 const shooter=actor(p),raise=(p.shoulder||input.fire||time.now-(p.shotAt??-5)<.34)&&!melee&&!load&&!input.fight
 if(raise||shooter.raised){
  const weight=raise&&input.fire?1:Math.max(0,Math.min(1,(shooter.aimBlend||0)+(raise?1:-1)*dt*8))
@@ -61,6 +62,8 @@ if(n===5||n===6){
  if(!gun.sightLock)gun.sightLock={grip:rigOf(p).grip}
  else {gun.sightLock.blend=shooter.aimBlend||0;gun.sightLock.kick=q?0:.15*Math.max(0,1-(time.now-(p.shotAt??-1))/.17)**2}
 }
+if(q&&raise){pose(shooter,'leftUpperArm',1.23+k,.22,.57,shooter.aimBlend);pose(shooter,'leftLowerArm',.64,-.74,.2,shooter.aimBlend)}
+if(load){let t=1-load/1.55,w=Math.sin(t*Math.PI);pose(shooter,'rightUpperArm',.57,-.21,-.56,w);pose(shooter,'rightLowerArm',1.24,.72,0,w);pose(shooter,'leftUpperArm',.68,.31,.61,w);pose(shooter,'leftLowerArm',1.01+.21*Math.sin(t*16),-.85,.1,w);pose(shooter,'head',-.48,0,0,w)}
 const hold=raise||p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
 if(hold!==gripping){grasp(actor(p),'right',hold?gun:null,{fade:.12});gripping=hold}
 // Release the loop on devices that were playing it before the change.
@@ -68,10 +71,22 @@ let best=100,target=null,box=null
 function aim(t,r){let b=t.at,X=b.x-cam.at.x,Y=b.y-cam.at.y,Z=b.z-cam.at.z,d=Math.hypot(X,Y,Z),dot=(X*x+Z*z)*Math.cos(k)+Y*Math.sin(k),miss=Math.sqrt(Math.max(0,d*d-dot*dot));if(dot>0&&d<55&&miss<(p.shoulder&&!input.fight&&!input.ultimate?(r?.81+Math.min(.54,d*.022):3.15+d*.02):r?1.35+d*.1:6+d*.19)&&miss/d+(r?0:-.12)<best){best=miss/d+(r?0:-.12);target=t;box=r}}
 for(let r of targets)if(r.t)aim(r.t,r);if(fish)aim(fish,null)
 let dest=target?target.at:{x:cam.at.x+x*40*Math.cos(k),y:cam.at.y+40*Math.sin(k),z:cam.at.z+z*40*Math.cos(k)}
-if(input.trick&&!v.cool){v.cool=10;lock=q?6:2.3;audio('cdn/sfx-rocket-flare-hiss.mp3',[1,hand.x,hand.y,hand.z]);if(!q){let flare=make(9,a.x,a.y+2,a.z);flare.color=[.88,.19,33];flare['light/lamp']={intensity:65,range:22};flare.size=[.18,.18,.18];fx(flare,4,(u,d)=>u.at.y+=d*3);for(let [x,z,text] of [[10,18,'POLICE'],[-6,-15,'SHACK'],[2,-33,'BELL']])label({x,y:3,z},text)}if(fish)label(fish.at,q?'TETHERED':'STUNNED')}
+if(input.trick&&!v.cool&&!ult&&!load){
+ v.cool=10;lock=fish?(q?6:2.3):0;act(shooter,'throw');p.castTime=time.now
+ if(!q){
+ audio('cdn/sfx-rocket-flare-hiss.mp3',p);let flare=make(17,hand.x,hand.y,hand.z);flare.color=[.817,.235,30];flare.rotation=[1.33,h,0];flare['light/lamp']={intensity:94,range:24,castShadow:false};flare['fx/emit']={fire:1.6,smoke:.33,glow:.75,out:.21,push:[0,.63,0],lasts:3.65};let marks=[...ports.map(r=>({x:r.x,z:r.z,name:r.name})),{x:1.9,z:-33,name:'SHARK BELL'}].filter(r=>Math.hypot(r.x-a.x,r.z-a.z)<80);let sx=a.x,sz=a.z
+ fx(flare,4,(u,d)=>{let t=4-u.lifeFX;u.at.y=hand.y+11*t-2.13*t*t;u.at.x=hand.x+x*t*2;u.at.z=hand.z+z*t*2;u.rotation.x=1.35-t*.41;u.light.lamp.intensity=84*Math.min(1,u.lifeFX*2);for(let r of marks)if(Math.hypot(r.x-sx,r.z-sz)<t*40&&!r.marked){label({x:r.x,y:Math.max(hand.y,2),z:r.z},r.name+'  ·  '+Math.round(Math.hypot(r.x-sx,r.z-sz))+' m');r.marked=true}})
+ for(let r of targets)if(r.t&&Math.hypot(r.x-sx,r.z-sz)<32)label(r.t.at,'◇')
+ }else{
+ audio('cdn/sfx-harpoon-gun-twang.mp3',p);let u=make(3,hand.x,hand.y,hand.z)
+ if(fish){barrel=u;u.fromX=hand.x;u.fromY=hand.y;u.fromZ=hand.z}
+ else {let end=target?{x:dest.x,y:dest.y+.99,z:dest.z}:{x:a.x+x*7,y:a.y-.53,z:a.z+z*7};fx(u,3.2,(m,d)=>{let t=3.2-m.lifeFX,f=Math.min(1,t/.59,m.lifeFX/.5);m.at.x=hand.x+(end.x-hand.x)*f;m.at.y=hand.y+(end.y-hand.y)*f+Math.sin(f*Math.PI)*1.8;m.at.z=hand.z+(end.z-hand.z)*f;m.rotation=[f*7.79,.4*t,.17*Math.sin(t*6)];line({x:a.x,y:a.y+.25,z:a.z},m.at,11,.026,.044)})}
+ }if(fish)label(fish.at,q?'TETHERED':'STUNNED')
+}
+if(time.now-(p.castTime??-5)<.52&&!raise){let w=Math.sin((time.now-p.castTime)*6);pose(shooter,'leftUpperArm',q?1.36:2.43,.22,.52,w);pose(shooter,'leftLowerArm',.34,-.25,.13,w)}
 let power=false
 if(input.ultimate&&v.charge>=100&&!ult){
- v.charge=0;ult=2.05;act(shooter,q?'cheer':'throw');p.dramatic=0
+ v.charge=0;ult=2.05;act(shooter,'throw');p.dramatic=0
  if(!target&&fish){target=fish;dest=fish.at}
  if(!target){let reach=14;dest={x:a.x+x*reach,y:a.z+z*reach< -36?-.87:.68,z:a.z+z*reach}}
  if(box)dest={x:dest.x,y:dest.y,z:dest.z};salvo={target,box,dest};audio(q?'cdn/sfx-heavy-ship-horn-over-rattling-anchor-chain.mp3':'cdn/sfx-fast-metallic-whirling-whoosh-cinematic-riser.mp3',p,1.35)
@@ -87,7 +102,8 @@ if(input.ultimate&&v.charge>=100&&!ult){
 }
 if(ult>0&&salvo){
  dest=salvo.dest;target=salvo.target;box=salvo.box;let was=ult;ult-=dt;p.dramatic=2.05-ult
- if(ult<.51&&was>=.51){act(shooter,'throw');audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',p,1.45);p.shotAt=time.now}
+ let weight=Math.min(1,(2.05-ult)*3,Math.max(0,ult)*5);pose(shooter,'chest',q?.27:-.08,q?.39:0,0,weight);pose(shooter,'rightUpperArm',(q?1.25:1.54)+k,-.12,-.68,weight);pose(shooter,'rightLowerArm',q?.54:.29,q?.54:.29,-.16,weight);pose(shooter,'leftUpperArm',q?1.42:1.22,.24,.49,weight);pose(shooter,'leftLowerArm',.68,-.65,0,weight);if(gun.sightLock)gun.sightLock.blend=weight
+ if(ult<.51&&was>=.51){line(hand,dest,q?11:9,.025,.14);audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',p,1.45);p.shotAt=time.now}
  if(ult>0)return
  ult=0;power=true;p.impactTime=time.now;p.dramatic=null;salvo=null
  shock(dest.x,dest.y,dest.z,7);burstNear(dest.x,dest.y,dest.z,5);for(let t of near([1,dest.x,dest.y,dest.z],5,"motorArt"))wound(t,110,-1);let spot=[1,dest.x,dest.y+.45,dest.z];audio('cdn/sfx-massive-explosion-boom.mp3',spot,2)
@@ -104,10 +120,11 @@ if(ult>0&&salvo){
 if(!q&&!power&&(load>0||(!ammo&&!input.fight)))return
 if(!power&&(delay>0||!input.fire&&!input.fight))return
 let strike=input.fight&&!power,damage=power?150:q?39:16
-if(power){}else if(strike){act(actor(p),rigOf(p).swings[(combo+1)%3]);audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;last=clock;delay=.32;damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:.23;if(!q){const hitSpot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box)
+if(power){}else if(strike){audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;act(shooter,rigOf(p).swings[combo]);last=clock;delay=.32;
+ if(!q&&combo%2===0){let lamp=make(15,hand.x,hand.y,hand.z);lamp.color=[1,.035,92];lamp.rotation=[k,h,0];lamp['light/lamp']={angle:.74,intensity:39,range:11,castShadow:false};fx(lamp,.31,(u,d)=>{u.rotation.y=h+(u.lifeFX-.15)*5;u.light.lamp.intensity=39*Math.sin(u.lifeFX*10)})}damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:.23;if(!q){const hitSpot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box)
  if(hitSpot){dest=hitSpot;box=target=null}
  else if(box)strikeAt('wood',{x:dest.x-x*.5,y:dest.y,z:dest.z-z*.5,nx:-x,ny:0,nz:-z},false)
- p.roundsLeft=--ammo;p.shotAt=time.now;gun.worn.rotation=[raise?-.04:.39,0,0];gun.muzzle={strength:1,seed:clock*17}}audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',[1,hand.x,hand.y,hand.z],1.1);if(q){let spot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box);if(spot){dest=spot;target=null}line(hand,dest,11,.03,.3)}}
+ p.roundsLeft=--ammo;p.shotAt=time.now;gun.worn.rotation=[raise?-.04:.39,0,0];gun.muzzle={strength:1,seed:clock*17}}audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',[1,hand.x,hand.y,hand.z],1.1);if(q){let spot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box);if(spot){dest=spot;target=null}p.shotAt=time.now;let dx=dest.x-hand.x,dy=dest.y-hand.y,dz=dest.z-hand.z,r=Math.hypot(dx,dy,dz),span=Math.max(.087,Math.min(.34,r/88)),bolt=make(16,hand.x,hand.y,hand.z);bolt.rotation=[Math.atan2(dy,Math.hypot(dx,dz)),Math.atan2(-dx,-dz),0];fx(bolt,.62,(u,d)=>{let f=Math.min(1,(.62-u.lifeFX)/span)*Math.max(0,1-.73/Math.max(1,r));u.at=[1,hand.x+dx*f,hand.y+dy*f,hand.z+dz*f];if(u.lifeFX>.25)line(hand,u.at,11,.014,.044)})}}
 if(!target)return
 const impact=[1,dest.x,dest.y,dest.z];if(!box||q||strike||power)audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));if(!box&&!power&&!strike&&!q)strikeAt('water',{x:dest.x,y:dest.y,z:dest.z,nx:0,ny:1,nz:0,quiet:true},false);else if(!box||q||strike||power)spray(dest,box?11:10,9);if(!power)v.charge=Math.min(100,v.charge+12)
 if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');remove(fish);fish=null}}
