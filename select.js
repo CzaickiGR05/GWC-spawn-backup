@@ -12,7 +12,13 @@ function button(key,style,text='',children=[]){const b=spawn({style:'cursor:poin
 const center='display:flex;align-items:center;justify-content:center;',stack=center+'flex-direction:column;',fill='position:absolute;inset:0;',red='#ee3529'
 function image(src,pos='center',size='cover'){return `background-image:url("${src}");background-size:${size};background-position:${pos};background-repeat:no-repeat;`}
 function hide(){if(root)for(const t of having("select"))destroy(t);profileScroll=null;if(!search||!mode)input.style="display:none";if(root)destroy(root);root=null;last='';buttons=[]}
+let swept=false
 export function select(p,nav,photos=[]){
+ if(!swept){
+   hide()
+   for(const b of having('style'))if(typeof b.style==='string'&&b.style.startsWith('position:absolute;left:')&&b.style.endsWith('background:#142832;'))destroy(b)
+   swept=true
+ }
  const v=p.voyage
  if(v.mode!==1&&v.mode!==2){mode=0;hide();return null}
  if(mode!==v.mode){mode=v.mode;idx=mode===1?v.hero:Math.max(0,v.destination-1);buttons=[];search=details=false;message='';input.text=''}
@@ -36,7 +42,7 @@ export function select(p,nav,photos=[]){
  else if(typeof key==='number'){idx=key}
  else if(key==='ok'&&all.length){if(search){search=false;input.textInput.focused=false}
  else if(world){v.destination=idx+1;v.mode=1;return null}
- else if(!world){if(!unlocked(p,idx)){buy(p,idx);if(!unlocked(p,idx))message='Insufficient Gannoids'}else{v.hero=idx;return 'deploy'}}}
+ else if(!world){if(!unlocked(p,idx)){buy(p,idx);if(!unlocked(p,idx))message='Insufficient Gannoids'}else{v.hero=idx;mode=0;hide();return 'deploy'}}}
 
  else if(world&&row.length&&(key==='up'||key==='down'))idx=row[Math.max(0,Math.min(row.length-1,row.indexOf(idx)+(key==='up'?-cols:cols)))]
  else if(row.length&&(key==='left'||key==='right'))idx=row[(row.indexOf(idx)+(key==='left'?-1:1)+row.length)%row.length]
@@ -57,7 +63,7 @@ export function select(p,nav,photos=[]){
  }else{
  const width=Math.floor(Math.min(w*.425,h*.44)),gap=Math.min(w*.04,h*.045),height=Math.floor(width*1.18),top=Math.floor(h*.47-height*.5),start=(w*.9-width*all.length-gap*(all.length-1))/2
  const masks=[],tone='background:#142832;'
- function mask(l,t,b,d){return box(`position:absolute;left:${l}px;top:${t}px;width:${b}px;height:${d}px;`+tone)}
+ function mask(l,t,b,d){if(details||!all.length)return null;return box(`position:absolute;left:${l}px;top:${t}px;width:${b}px;height:${d}px;`+tone)}
  const X=x+w*.05+start,Y=y+top
  masks.push(mask(0,0,canvas.width,Y+1),mask(0,Y+height-1,canvas.width,canvas.height-Y-height+1),mask(0,Y,X+1,height))
  const tiles=all.map((i,j)=>{
