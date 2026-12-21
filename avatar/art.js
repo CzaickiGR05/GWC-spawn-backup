@@ -538,7 +538,7 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
       n=normalize(n+vec3f(.22*marlQ,.36*(strandsQ.b-.5),.13*marlQ));
     }else if(loft(k)==2. && m==${M.rubber}u){
       let saltQ=textureSampleLevel(quintMarl,repeatSampler,mapQ/.41,clamp(log2(max(px*1200.,1.)),0.,7.)).g;
-      rough=clamp(.72-.19*saltQ+.32*grainQ,.49,.77);
+      rough=clamp(.77-.17*saltQ+.32*grainQ,.53,.8);
       sheen=.16;metal=0.;tone=tone*(1.+.65*grainQ)+vec3f(.024,.028,.031)*smoothstep(.54,.86,saltQ+.44*grainQ);
       n=normalize(n+vec3f(.13*grainQ,.06*grainQ,0.));
     }else if(m==${M.leather}u || m==${M.cloth}u){
