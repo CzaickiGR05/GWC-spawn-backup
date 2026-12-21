@@ -1,18 +1,22 @@
+import {equipped} from './outfits'
+import {iron as profile} from './ironProfile'
 import {sound} from 'lib/sound'
 import {foes,realmHit} from './realm'
 import {scatter} from './fracture'
 import {drop} from './gannoid'
 import {pulseHit} from './pulseHit'
 const {sin,cos,min,max,hypot}=Math
-export function suit(at,r){let bits=[];function bit(i,p,x,y,z){let b=spawn({alloy:i,at:p?[p,x,y,z]:at,rotation:[0,0,0],passable:true});bits.push(b);return b}
-let b=bit(0);b.rotation.y=r;b.bits=bits.slice(1);b.head=bit(1,b,0,.77,0);b.links=[];for(let s of [-1,1]){let arm=bit(2,b,s*.3,.506,0),hand=bit(3,arm,0,-.312,0),leg=bit(4,b,s*.119,0,0),foot=bit(5,leg,0,-.416,0),wing=bit(6,b,s*.109,.402,.235);arm.rotation.z=s*.136;hand.rotation.x=.19;b.links.push({s,arm,hand,leg,foot,wing})}b.bits=bits.slice(1);return b}
+export function suit(at,r,mark=0){let bits=[];function bit(i,p,x,y,z){let b=spawn({alloy:i+10*mark,at:p?[p,x,y,z]:at,rotation:[0,0,0],passable:true});bits.push(b);return b}
+let b=bit(0);b.mark=mark;b.rotation.y=r;b.bits=bits.slice(1);b.head=bit(1,b,0,.77,0);b.links=[];for(let s of [-1,1]){let arm=bit(2,b,s*.3,.506,0),hand=bit(3,arm,0,-.312,0),leg=bit(4,b,s*.119,0,0),foot=bit(5,leg,0,-.416,0),wing=bit(6,b,s*.109,.402,.235);arm.rotation.z=s*.136;hand.rotation.x=.19;if(mark===5)foot.fin=bit(9,foot,0,-.24,.101);b.links.push({s,arm,hand,leg,foot,wing})}b.bits=bits.slice(1);return b}
 export const schema={flightResponse:'range',walkFlex:'range'}
 export const starts={walkFlex:{value:1,min:.35,max:1.55},flightResponse:{value:13,min:5,max:28}}
 export const local=true
 function ease(o,x,y,z,k){let r=o.rotation;r.x+=(x-r.x)*k;r.y+=(y-r.y)*k;r.z+=(z-r.z)*k}
 function clear(p){let b=p.starkRig;if(b){for(let o of b.bits)destroy(o);if(b.axis)destroy(b.axis);destroy(b);p.starkRig=null}if(p.jetSound){p.jetSound.stop(.2);p.jetSound=null}p.armor=null}
 export function step(dt){for(let p of having('player','voyage')){let v=p.voyage;if(v.hero!==4||!v.inGame||p.crossing){if(p.starkRig||p.armor){clear(p);if(p.player===me){v.hover=false;v.jet=0}}continue}
-let t=time.now,a=p.at,m=p.motion.move,b=p.starkRig||(p.starkRig=suit([a.space,a.x,a.y,a.z],0)),j=p.armor||{},seat=v.seat,jet=seat?0:v.jet,land=max(0,((j.land||0)-t)*2),e=j.until>t?j.emote:0,blast=j.beam>t
+let mark=equipped(p,profile)?.visualOverride?.mark||0
+if(p.starkRig&&p.starkRig.mark!==mark){let old=p.starkRig;for(let o of old.bits)destroy(o);if(old.axis)destroy(old.axis);destroy(old);p.starkRig=null}
+let t=time.now,a=p.at,m=p.motion.move,b=p.starkRig||(p.starkRig=suit([a.space,a.x,a.y,a.z],0,mark)),j=p.armor||{},seat=v.seat,jet=seat?0:v.jet,land=max(0,((j.land||0)-t)*2),e=j.until>t?j.emote:0,blast=j.beam>t
 // Keep the suit on the same moving anchor the chase camera follows, even between ticks.
 if(!b.axis)b.axis=spawn({iron:{},passable:true,rotation:[0,0,0],at:[p,0,0,0]})
 let axis=b.axis,k=1-Math.exp(-dt*axis.iron.flightResponse.value),q=p.rotation.y,h=hypot(m.x,m.z),speed=hypot(h,m.vy)
@@ -44,6 +48,7 @@ let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
  if(land>0){
   leg.at=[p,s*.119,.013-.431*land,0];leg.rotation=[land*(s>0?-.43:1.53),land*(s>0?-.35:.82),0];foot.rotation=[land*(s>0?-1.04:-2.01),0,0];leg.plant=true
  }else if(leg.plant){leg.at=[b,s*.119,0,0];leg.plant=false}
+ if(foot.fin)ease(foot.fin,-.43*brake,0,0,k)
  ease(wing,.06+.96*brake+max(0,s*b.roll)*.53,0,0,k)
 for(let o of [foot,hand]){let k=!seat&&(v.hover||e===2||j.dash>t||j.hop>t)&&!(o===hand&&shot)?jet>.5?8:7:0;if(k){if(!o.flare?.at)o.flare=spawn({alloy:k,passable:true,at:[o,0,o===foot?-.49:-.45,0]});o.flare.alloy=k;o.flare.ends=t+.1}}}
 if(p.player===me){if(v.hover&&!p.jetSound)p.jetSound=sound('cdn/sfx-high-tech-turbine-armored-rocket-hover-wind-loop.mp3',null,{loop:true,gain:.24});if(p.jetSound){p.jetSound.rate=.9+jet*.64;if(!v.hover){p.jetSound.stop(.2);p.jetSound=null}}}

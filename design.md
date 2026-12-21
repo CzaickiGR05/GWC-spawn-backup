@@ -223,3 +223,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 — Tony Stark joins Marvel / Avengers with Mark 7, pad arrival, hover and jet, repulsors, dodge, locks and Unibeam. Roadster, partner and 25 levels metadata only. Forward hover Shift jets; stationary or lateral Shift locks, controller Circle locks independently.
 2026-12-21 — Creator promotes Iron Man's previously pending 1932 Ford Flathead Roadster to playable VU 16, 20000 dormant. Existing garage, bindings and drive solver; Deuce-specific rear slip, gearing, springs, seat and lighting. No new missions or costumes.
 2026-12-21 — Creator replaces the Roadster’s snapshot badge with a procedural side profile to match the other three VU icons.
+
+2026-12-21 — Iron Man MCU batch 1: Mark 7 remains the original default. Added 2/3/5/6/11/12/13/15/16/17, live rig portraits and one collapsed category; my dormant prices 1500–3500.
