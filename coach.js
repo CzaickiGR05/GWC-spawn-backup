@@ -15,7 +15,7 @@ function release(t,p,j,a,blast){let b=t.at,r=t.rotation,h=r.y,c=cos(h),s=sin(h),
  j.flight={x:u*c+v*s,y:f*(blast?1.1:.55),z:v*c-u*s,spin:f*.76,yaw:sin(i+1)*f*.64,roll:cos(i+1)*f*.5,car:t};p.passable=true;p.ends=time.now+18;j.free=true
  if(!blast)sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',p,{rate:1.38,gain:.5})}
 export function step(dt){for(let p of having('coach'))if(p.joint?.free){if(p.joint.flight)flyPanel(p,dt);else destroy(p)}else if(!p.joint?.free&&p.at.parent?.motorArt===undefined)destroy(p)
- for(let t of having('motorArt')){if(t.motorArt>1||!t.at)continue
+ for(let t of having('motorArt')){if(t.motorArt===8&&t.panels?.length){for(let panel of t.panels)if(panel?.at)destroy(panel);t.panels=[]}if(t.motorArt>1||!t.at)continue
  let list=parts(t),v=t.roadV||0,acc=max(-16,min(16,(v-(t.lastRoad||0))/max(dt,.001)));t.lastRoad=v
  for(let p of list){let j=p.joint;if(!j||j.free||!p.at)continue;let i=j.i,a=mounts[i],door=i<2||i===6,sign=i===0||i===6?-1:1,open=i===6&&!!t.visit||i===0&&(t.boarding||t.bailDoor>time.now),limit=i===2?1.15:i===3?1.59:i>=4&&i<=5?.9:1.32
  if(t.ruined||j.load>=a[8]){release(t,p,j,a,t.ruined);continue}
