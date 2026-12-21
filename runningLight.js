@@ -20,7 +20,7 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
  if(siren&&!wail)wail=sound('cdn/sfx-1970s-american-police-car-siren-slow-rising-falling-wail-loop.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
  if(!t)return
  let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
- if(car)for(let i of [0,4]){set(kit[i],lamps?7:.5,lamps?125:0);set(kit[i+1],brake?12:lamps?1.65:.45,brake?3:lamps?.2:0);set(kit[i+2],reverse?6:.5,reverse?12:0);let dome=kit[i+3],angle=time.now*9+i*.39;dome.rotation.y=angle;let d=mainCamera.at,a=t.at,view=Math.atan2(a.x-d.x,a.z-d.z)-t.rotation.y;let beam=Math.max(0,Math.cos(angle-view))**8;set(dome,flash?2+beam*32:.42,flash?62:0)}
+ if(car)for(let i of [0,4]){set(kit[i],lamps?7:.5,lamps?125:0);set(kit[i+1],brake?12:lamps?1.65:.45,brake?3:lamps?.2:0);set(kit[i+2],reverse?6:.5,reverse?12:0);let dome=kit[i+3],angle=(time.now*9+i*.39)%(2*Math.PI);dome.rotation.y=angle;let d=mainCamera.at,a=t.at,view=Math.atan2(a.x-d.x,a.z-d.z)-t.rotation.y;let beam=Math.max(0,Math.cos(angle-view))**8;set(dome,flash?2+beam*32:.42,flash?62:0)}
  else {for(let i=0;i<4;i++)set(kit[i],5,1.25);set(kit[4],lamps?9:.6,lamps?430:0)}
  let exhaust=kit.at(-1),f=exhaust.fx.emit,hot=Math.exp(-4*(time.now-started)),load=brake?0:Math.abs(gas);f.smoke=(car?.19:.43)*(1+.24*Math.sin(time.now*27)+load*1.9+hot*6);f.mist=car?.08:.55+load*.5;f.push.z=1.6+load*2+hot;f.out=.3+load*.37
 }
