@@ -32,7 +32,7 @@ if(!q){
  p.roundsLeft=ammo;p.loadingGun=load>0
 }
 let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?(q?13:8):ult>0&&!q?7:q?6:load>0?12:5
-let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:actor(p),on:'rightHand',grip:melee?[0,0,-.004]:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
+let changedGun=!gun||gun.worn.by!==actor(p)||gun.tackle!==n;if(changedGun){if(gun){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,sightLock:{grip:rigOf(p).grip},worn:{by:actor(p),on:'rightHand',grip:melee?[0,0,-.004]:[0,rigOf(p).grip,0]}});all.push(gun);gripping=false;}
 if(!q&&(n===5||n===12))gun.worn.rotation=[load?-.42:.39*Math.max(0,delay/.23),0,load?-.88:0]
 if(input.fire||input.fight)p.faceAimUntil=time.now+.42
 const shooter=actor(p),raise=p.shoulder&&!melee&&!load&&!input.fight
@@ -44,6 +44,10 @@ if(raise||shooter.raised){
  pose(shooter,'rightLowerArm',q?.54:.29,q?.54:.29,-.16,weight)
  pose(shooter,'rightHand',-.12,-.12,0,weight)
  if(!load&&!melee)gun.worn.rotation=[-.26*weight+(q?0:.22*Math.max(0,delay/.23)),0,0]
+}
+if(n===5||n===6){
+ if(!gun.sightLock)gun.sightLock={grip:rigOf(p).grip}
+ else {gun.sightLock.blend=shooter.aimBlend||0;gun.sightLock.kick=q?0:.15*Math.max(0,1-(time.now-(p.shotAt??-1))/.17)**2}
 }
 const hold=p.shoulder||melee||input.fire||(!p.motion.move.swims && !p.motion.move.airborne && Math.hypot(p.motion.move.x,p.motion.move.z)<.45)
 if(hold!==gripping){grasp(actor(p),'right',hold?gun:null,{fade:.12});gripping=hold}

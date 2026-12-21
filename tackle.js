@@ -1,7 +1,19 @@
 import {sidearm} from './revolver'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const local=true,schema='u8',shader=material()
+export const local=true,schema='u8',shader=material().replace('c.uv = v.uv;',`c.uv = v.uv;
+ if(tackle(k)==5.0 || tackle(k)==6.0){
+  let amount=sightLock_blend(k);
+  if(amount>0.0){
+   let anchor=vec3f(0.,sightLock_grip(k),0.);
+   let kick=sightLock_kick(k);
+   let forward=camera.forward*cos(kick)+camera.up*sin(kick);
+   let up=cross(camera.right,forward);
+   let frame=mat3x3f(camera.right,up,-forward);
+   c.at=mix(c.at,toWorld(anchor,k)+frame*(v.at-anchor),amount);
+   c.normal=normalize(mix(c.normal,frame*v.normal.xyz,amount));
+  }
+ }`)
 export function mesh(m,l,t){build(m,g=>{
 let n=t.tackle;if(n===5||n===12)return sidearm(g,n===12)
 function oval(x,y,z,w,h,d,c){g.color(...c);let last;for(let i=0;i<=18;i++){let a=Math.PI*i/18,r=[];for(let j=0;j<24;j++){let b=j*Math.PI/12;r.push([x+w*Math.sin(a)*Math.cos(b),y+h*Math.sin(a)*Math.sin(b),z+d*Math.cos(a)])}if(last)for(let j=0;j<24;j++){let k=(j+1)%24;g.quad(last[j],last[k],r[k],r[j])}last=r}}
