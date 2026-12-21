@@ -16,6 +16,16 @@ export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero===3&&(p.spSafe
 export function shock(x,y,z,r){demolition(x,y,z);for(let p of having('voyage','player'))if(p.player===me){let b=p.voyage.seat?.at||p.at,dx=b.x-x,dz=b.z-z,d=Math.hypot(dx,dz,b.y-y),s=1-d/r;if(s<=0||b.space!==1)continue;if(Math.hypot(dx,dz)<.4){dx=-Math.sin(p.rotation.y);dz=-Math.cos(p.rotation.y)}let k=(2+9*s)/Math.max(.4,Math.hypot(dx,dz));hurt(p,122*s,'BLAST',dx*k,dz*k,1+5.7*s)}}
 export function reset(p){if(p.performer?.motion?.limp)limp(p.performer,false,0);p.fallState=null;p.reason='';p.lastHurt=null}
 export function tumble(p,dt){let f=p.fallState,b=p.performer,v=p.voyage;if(!f)return false
+ if(v.hero===3&&!v.seat){
+  // No avatar ragdoll on the suit. Drive the capsule through knockback and recovery.
+  let m=p.motion.move,t=time.now
+  if(!f.started){m.vy=f.vy;f.started=true;f.until=t+.38}
+  let drag=Math.exp(-dt*(m.airborne?.74:6));m.x=f.vx*=drag;m.z=f.vz*=drag;m.y=0;m.hands=false
+  move(p,dt);f.flying=m.airborne&&t-f.start<2
+  v.spPose=19;v.spPhase=Math.min(1,(t-f.start)/.52);v.hit=Math.max(0,v.hit-dt*2)
+  if(t>f.until&&!f.flying&&v.hp>0)p.fallState=null
+  return true
+ }
  if(!b?.at||v.seat)return false
  let m=p.motion.move
  if(!f.started){m.vy=f.vy;if(!f.bail)limp(b,true);f.started=true;if(!f.bail)sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.6})}

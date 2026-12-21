@@ -34,11 +34,12 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  if(standard){let stacks=o.silkAge>t?o.silkHits:0;if(web){stacks+=counter?2:1;o.silkAge=t+1.25;o.silkHits=stacks}
  let wrapped=stacks>=4||um
  o.silkStop=max(o.silkStop||0,t+(wrapped?3.6:counter?1.28:web?.16:.36));o.valeWind=0
- if(wrapped){o.silkHits=0;if(o.silkAir)o.at.y=o.silkAir.floor;o.silkAir=null;bind(o,3.6)}
+ if(wrapped){o.silkHits=0;if(o.silkAir){o.at.y=o.silkAir.floor;b=point(o)}o.silkAir=null;bind(o,3.6)}
  else if(!web&&!(o.cocoon?.at)&&(hit===2||o.silkAir))o.silkAir={start:t,span:1.25,height:2.25,floor:o.silkAir?.floor??o.at.y}
  else if(web&&!o.cocoon?.at)fx(2,b,[2.65,.25+.21*stacks,1.82],.53,o.rotation.y)
  }else if(counter){o.valeWind=0;o.silkStop=t+.88}
  if(o.jewel<20)n=um?80:web?6:18
+ if(standard&&um)n=min(n,o.valeHP-1)
  if(o.jewel===22)n=um?75:web?5:20+hit*9
  realmHit(p,b.x,b.y,b.z,1,n,true,um,false,o)
  if(o.valeDead&&o.cocoon?.at)destroy(o.cocoon)
@@ -67,8 +68,8 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  action(s.left?18:17,.18);s.next=t+.132;s.ammo--;s.regen=t+.64;s.pitch=k;p.shotAt=t;p.faceAimUntil=t+.2
  let o=pick(false),z=c.at,dir=[X*cos(k),sin(k),Z*cos(k)],h=o?null:raycast(z,dir,46,p),b=o?point(o):h||{x:z.x+dir[0]*46,y:z.y+dir[1]*46,z:z.z+dir[2]*46};thread(wrist(p,s.left),b);s.left=!s.left;impact(o,1);sound('cdn/sfx-elastic-whip-snap-sticky-thwip.mp3',p,{gain:.47,rate:s.left?1.12:1.04})}
  p.roundsLeft=s.ammo;p.loadingGun=false
- if(!s.pose)return
- let u=(t-s.start)/(s.end-s.start);v.spPose=s.pose;v.spPhase=u;v.spPitch=s.pitch;p.spBusyUntil=t+.1
+ if(!s.pose){if(v.spPose>=11&&v.spPose<=20)v.spPose=0;return}
+ let u=(t-s.start)/(s.end-s.start);v.spPose=s.pose;v.spPhase=u;v.spPitch=s.pitch;v.spLean=0;v.spYaw=0;p.spBusyUntil=t+.1
  if(s.pose===20){m.x=m.z=0;m.vy=8.1*cos(u*3.14159);p.rotation.y=s.turn+6.283*u*u*(3-2*u)
  while(u>.21+s.volley*.009&&s.volley<66){let i=s.volley++,az=i*2.4,y=((i*31)%66)/33-1,d=Math.sqrt(1-y*y)*10;thread(wrist(p,i%2),{x:a.x+sin(az)*d,y:a.y+y*10,z:a.z+cos(az)*d},.19,.245)}
  if(u>.42&&!s.done){s.done=true;for(let o of list)if(dist(a,point(o))<=14){thread(wrist(p,true),point(o),.24,.4);impact(o,3)}}}
