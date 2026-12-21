@@ -44,6 +44,7 @@ export function actor(p){return dress(p,p.voyage.hero)}
 export function syncActors(){
  for(const p of having('voyage','player','at')){
  if(!p.voyage.inGame&&p.voyage.mode!==3){p.performer=null;continue}
+ if(p.performer){const a=p.performer,h=bodies.rest(a)?.rig?.bones?.head;if(!p.voyage.hero&&!p.motion.move.swims&&!p.deck&&p.voyage.hp>0&&h!=null){if(!a.wisp)a.wisp=h+1}else if(a.wisp)delete a.wisp}
  const b=actor(p);if(p.deck){b.at=[2,0,-2000,0];continue}expression(p,b);let seat=p.voyage?.seat;if(seat||b.riding){
  const u=seat?(p.climb??1):0, f=u*u*(3-2*u),w=seat?1:0,turn=seat?.turnInput||0,boat=byId.get(seat?.motorArt)?.sea,lift=Math.sin(Math.PI*f);b.riding=!!seat
  for(let bone of ['hips','spine','chest'])pose(b,bone,bone==='chest'?.08:0,0,turn*.03,w)
