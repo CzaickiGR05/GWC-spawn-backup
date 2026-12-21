@@ -32,19 +32,19 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
 export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,46,-36],size:[115,30,.1]})
  let {cx,cy,sw,sh,bx,by,bw}=s.layout,i=s.i,dragon=i===2,z=s.zoom
- let k=Math.max((dragon?1.61:2.24)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
- let focus=(dragon?.68:.96)+z*(dragon?.22:.61),pos=locate(cx,cy,k)
+ let k=Math.max((dragon?1.61:2.18)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
+ let focus=(dragon?.68:.95)+z*(dragon?.19:.59),pos=locate(cx,cy,k)
  if(dragon){pos[0]+=Math.sin(s.angle)*z*.46;pos[2]+=Math.cos(s.angle)*z*.46}
  let at=model(s.actor,i,s.skin,pos,focus,s.angle),r=dragon?2.53:1.94
  if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
  if(!s.photo)s.photo={}
  let next=s.queue[0]
  if(next){
- if(cache.has(next)||next.thumbnailAsset||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
+ if(bust(i,next)||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
  let spot=locate(bx,by,(dragon?1.19:.65)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,spot,dragon?.885:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+dt
- if(s.age>.75&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ if(s.age>1.6&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
  }
 }
