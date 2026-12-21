@@ -1,3 +1,4 @@
+import {populate} from './locals'
 import {districts,westBank} from './districts'
 export const schema='bool'
 export const local=true
@@ -27,7 +28,7 @@ const docks=[
 ]
 
 export function setHarbor(enabled){
- if(enabled){for(const t of having('cape'))if(t.cape===27){if(!t.westBankClear){
+ if(enabled){for(const t of having('cape'))if(t.cape===27){if(!t.townsfolk){populate();t.townsfolk=true}if(!t.westBankClear){
  for(const d of having('harbor','waterfront'))if(d.waterfront>=8&&d.at.x<=-32&&d.at.x>=-72&&d.at.z>=19&&d.at.z<=31)destroy(d)
  for(const d of having('harbor','strand'))if(d.strand>=6&&westBank(d.at.x,d.at.z))destroy(d)
  for(const d of having('harbor','cape'))if(d.cape>=21&&d.cape<=23&&westBank(d.at.x,d.at.z))destroy(d)

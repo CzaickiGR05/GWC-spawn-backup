@@ -76,3 +76,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 • Amity realism: cooler coastal daylight, darker wet sand, broken pine silhouettes, staggered grasses and broader grade transitions.
 
 2026-12-21 • Harbor approach: relocate three storefronts and apply road clearance to the original tree belt, rocks and district growth alike.
+
+2026-12-21 · Empty island and unresponsive driving: walkers on the beach and village shoulders, roadside furniture beyond driving lanes, graded north cottages and asphalt wear. My handling picks: softer damped springs, speed-dependent lean, dirt drag, gravel spray and traction loss, brake squeal and impact impulse.

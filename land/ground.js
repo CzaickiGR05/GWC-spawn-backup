@@ -10,7 +10,7 @@ export function column(x,z,space){
  if(space!==1)return h
  const distance=roadsD(x,z)
  // Graded lots on the narrow north spit, not a dune ridge through the cottages.
- if(x>278&&x<349&&z< -12){let f=sat(Math.min(x-278,349-x,-12-z,z+121)/16);if(f>0)return h+(.07+.013*(x-310)*.1-h)*f*f*(3-2*f)}
+ if(x>278&&x<349&&z< -12){let f=sat(Math.min(x-278,349-x,-12-z,z+121)/16);f*=sat((bank(x,z)-1)/6);if(f>0)return h+(.07+.013*(x-310)*.1-h)*f*f*(3-2*f)}
  const cape=x< -118&&z>185; if(distance>(cape?28:10))return h
  // Keep the two channels open below the timber crossings.
  if((Math.abs(x-380)<6&&z>41&&z<81)||(x>443&&x<475&&Math.abs(z-156)<5))return h
