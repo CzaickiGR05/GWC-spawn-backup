@@ -1,3 +1,4 @@
+import {injury,buildsHP} from './durability'
 import {bleed} from './spatter'
 import {demolition} from './fracture'
 import {move} from 'lib/motion/move'
@@ -6,24 +7,25 @@ import {sound} from 'lib/sound'
 export const schema='range'
 const launch=spawn({trauma:{value:1,min:.5,max:1.65}})
 export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero>=3&&(p.spSafe>time.now||cause==='HARD FALL'))return;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
- v.hp=Math.max(0,v.hp-Math.round(n));v.hit=1;p.impactTime=time.now;p.reason=cause;p.lastHurt=time.now
- if(n>=17)bleed(p.at.x,p.at.y,p.at.z,[0,.15,0],!v.hp)
- if(n<17&&v.hp){if(cause!=='BAILOUT')return;v.hit=.09+n*.018;p.impactTime=-10;p.lastHurt=null}
- let m=p.motion.move,scale=lift>0?launch.trauma.value:.55
+ n=injury(v,n,cause);if(n<=0)return;v.hp=Math.max(0,v.hp-Math.max(1,Math.round(n)));v.hit=1;p.impactTime=time.now;p.reason=cause;p.lastHurt=time.now
+ if(v.hero<2&&n>=17)bleed(p.at.x,p.at.y,p.at.z,[0,.15,0],!v.hp)
+ if((n<17&&!(cause==='BLAST'&&n>=8&&v.hero>=2)||v.seat)&&v.hp){if(cause!=='BAILOUT')return;v.hit=.09+n*.018;p.impactTime=-10;p.lastHurt=null}
+ let m=p.motion.move,scale=(lift>0?launch.trauma.value:.55)*buildsHP[v.hero][4]
  p.fallState={vx:x*scale+(lift>0?m.x*.55:0),vz:z*scale+(lift>0?m.z*.55:0),vy:Math.max(0,lift)*scale,until:time.now+Math.min(2,.78+n*.017),kick:[x,lift,z],start:time.now}
  if(!v.hp)page.moment(cause,3,1)
 }
 export function shock(x,y,z,r){demolition(x,y,z);for(let p of having('voyage','player'))if(p.player===me){let b=p.voyage.seat?.at||p.at,dx=b.x-x,dz=b.z-z,d=Math.hypot(dx,dz,b.y-y),s=1-d/r;if(s<=0||b.space!==1)continue;if(Math.hypot(dx,dz)<.4){dx=-Math.sin(p.rotation.y);dz=-Math.cos(p.rotation.y)}let k=(2+9*s)/Math.max(.4,Math.hypot(dx,dz));hurt(p,122*s,'BLAST',dx*k,dz*k,1+5.7*s)}}
 export function reset(p){if(p.performer?.motion?.limp)limp(p.performer,false,0);p.fallState=null;p.reason='';p.lastHurt=null}
 export function tumble(p,dt){let f=p.fallState,b=p.performer,v=p.voyage;if(!f)return false
- if(v.hero===3&&!v.seat){
+ if(!v.seat&&(v.hero>=2||!b?.at)){
   // No avatar ragdoll on the suit. Drive the capsule through knockback and recovery.
   let m=p.motion.move,t=time.now
-  if(!f.started){m.vy=f.vy;f.started=true;f.until=t+.38}
+  if(!f.started){m.vy=f.vy;f.started=true;f.until=t+(v.hero===4?.25:.38);if(v.hero===4){v.jet=0;if(p.armor)p.armor.slam=false}}
+  if(!Number.isFinite(f.until))f.until=t+.38
   let drag=Math.exp(-dt*(m.airborne?.74:6));m.x=f.vx*=drag;m.z=f.vz*=drag;m.y=0;m.hands=false
   move(p,dt);f.flying=m.airborne&&t-f.start<2
-  v.spPose=19;v.spPhase=Math.min(1,(t-f.start)/.52);v.hit=Math.max(0,v.hit-dt*2)
-  if(t>f.until&&!f.flying&&v.hp>0)p.fallState=null
+  if(v.hero===3){v.spPose=19;v.spPhase=Math.min(1,(t-f.start)/.52)}v.hit=Math.max(0,v.hit-dt*2)
+  if(v.hp>0&&(t>f.until&&(!f.flying||v.hero===4)||t-f.start>1.35)){p.fallState=null;m.step=.32}
   return true
  }
  if(!b?.at||v.seat)return false
@@ -42,7 +44,7 @@ export function tumble(p,dt){let f=p.fallState,b=p.performer,v=p.voyage;if(!f)re
  move(p,dt)
  if(dt>0&&time.now-f.start>.095){let x=(p.at.x-bx)/dt,z=(p.at.z-bz)/dt;if(Math.abs(x)<Math.abs(f.vx)*.29)f.vx*=-.15;if(Math.abs(z)<Math.abs(f.vz)*.29)f.vz*=-.15}
  if(f.bail&&!f.landed&&!m.airborne&&m.vy<=0&&(m.stands||m.swims)){
- f.landed=time.now;f.until=Math.max(f.until,time.now+.55);let loss=m.swims||v.hero>=3?0:Math.round(f.damage||0)
+ f.landed=time.now;f.until=Math.max(f.until,time.now+.55);let loss=m.swims||v.hero>=3?0:Math.round(injury(v,f.damage||0,'BAILOUT'))
  if(!me.god&&loss){v.hp=Math.max(0,v.hp-loss);v.hit=Math.min(.85,loss*.024);p.impactTime=time.now;p.lastHurt=time.now;if(loss>=17)bleed(p.at.x,p.at.y,p.at.z,[0,.15,0],!v.hp)}
  if(!m.swims)sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.76,rate:.85})
  }

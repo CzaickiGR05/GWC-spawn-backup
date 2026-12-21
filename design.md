@@ -225,3 +225,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 — Creator replaces the Roadster’s snapshot badge with a procedural side profile to match the other three VU icons.
 
 2026-12-21 — Iron Man MCU batch 1: Mark 7 remains the original default. Added 2/3/5/6/11/12/13/15/16/17, live rig portraits and one collapsed category; my dormant prices 1500–3500.
+2026-12-21 — Pause reflects current world instead of hardcoded Amity. Blast survivors on nonhuman rigs recover through capsule motion. My max HP picks Brody 100, Quint 120, Spyro 135, Peter 155, Tony 220; blast damage received 100/95/69/79/48%. Saved health remains percentage to keep swaps fair.
