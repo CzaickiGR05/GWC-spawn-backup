@@ -15,3 +15,25 @@ export function tireShot(o,d,l,h){let best=l,car=null,index=0
  if(disc<0)continue;let dist=(-b-Math.sqrt(disc))/a
  if(dist>0&&(dist<best||!car&&dist<best+.16&&(h?.thing===t||h?.thing?.at?.parent===t))){car=t;index=i;best=dist}}
  }if(!car)return null;pop(car,index);return {x:o.x+d[0]*best,y:o.y+d[1]*best,z:o.z+d[2]*best}}
+import {roadsD} from './land/ground'
+export const schema='range'
+const tune=spawn({blowout:{value:.19,min:.06,max:.55}})
+export function rimGrip(){return tune.blowout.value}
+let scrape=null
+export function quiet(){if(scrape)scrape.stop(.1);scrape=null}
+export function grind(t,v,u,water){
+ const speed=Math.hypot(v,u)
+ if(!t.flatCount||speed<.6||water>.08){quiet();return}
+ let count=0,a=t.rotation.y,c=Math.cos(a),s=Math.sin(a),emit=time.now>(t.lastSparks||0)
+ for(let i=0;i<4;i++)if(t.flats&(1<<i)){
+ let [,x,y,z]=hub(t,i),floor=t.contacts?.[i]
+ if(floor==null||y-floor>.42||roadsD(x,z)>3.94||Math.abs(x-380)<5&&z>41&&z<81)continue
+ count++
+ if(emit&&speed>2.1)for(let j=0;j<3;j++){
+ let k=Math.random()*.48,life=.16+Math.random()*.21
+ spawn({passable:true,at:[1,x,floor+.045,z],rotation:[.21+Math.random()*.28,a+Math.atan2(-u,v)+Math.random()*.5-.25,0],color:[.92,.16,62],size:[.014,.013,.07+Math.random()*.15],strikeFX:{shape:1,life,speed:[(s*v-c*u)*k+Math.random()*2-1,1+Math.random()*2.2,(c*v+s*u)*k+Math.random()*2-1]},ends:time.now+life})}}
+ if(emit)t.lastSparks=time.now+.046
+ if(!count){quiet();return}
+ if(!scrape)scrape=sound('cdn/sfx-loud-harsh-metal-wheel-rim-grinding-scraping-on-asphalt-loop.mp3',null,{loop:true,gain:.3})
+ scrape.gain=Math.min(.88,speed*.086)*(.66+.085*count)*(.94+.06*Math.sin(t.spin*6));scrape.rate=.76+Math.min(.72,speed*.043)
+}
