@@ -14,7 +14,7 @@ bed(gulls,-5,5,-8,.86,48)
 bed('cdn/sfx-gentle-sea-sloshing-against-pier-pillars-loop.mp3',-2.8,.15,-32,.83,29)
 for(let x of [140,215,290,365,425]){bed(hiss,x,-.7,265,1.4,48);bed(gulls,x,5,253,.8,42)}
 function fade(d,r){let u=Math.max(0,Math.min(1,1-d/r));return u*u*(3-2*u)}
-export function step(dt){let t=time.now;for(let p of having('voyage','player'))if(p.player===me){let a=p.at,x=a.x,z=a.z,live=p.voyage.mode>=3&&p.voyage.mode!==7&&p.voyage.inGame&&a.space===1
+export function step(dt){let t=time.now;for(let p of having('voyage','player'))if(p.player===me){let a=p.voyage.seat?.at||p.deck?.boat?.at||p.at,x=a.x,z=a.z,live=p.voyage.mode>=3&&p.voyage.mode!==7&&p.voyage.inGame&&a.space===1
  let d=live?saltDistance(x,z):1000,dist=Math.hypot(d,Math.max(0,a.y-2)),surf=fade(dist,38)/(1+.043*dist),town=fade(Math.hypot(x-392,z-156),76)
  let levels=[surf,d>0?(1-town)*(1-fade(d,31)):0,town,d<0?1-fade(-d,29):0]
  for(let [i,b] of beds.entries()){
@@ -23,7 +23,7 @@ export function step(dt){let t=time.now;for(let p of having('voyage','player'))i
  if(b.level<.0008){if(b.clip){b.clip.stop(.09);b.clip=null}continue}
  if(!b.clip)b.clip=sound(b.name,w,{loop:true,gain:b.level,group:'sfx'});else b.clip.gain=b.level
  }
- p.surfVolume=beds[0].level;p.shoreMeters=d
+ p.ambientLevel=beds.reduce((sum,b)=>sum+b.level,0);p.surfVolume=beds[0].level;p.shoreMeters=d
  if(!live)return
  if(t>ring){ring=t+7;for(let [X,Z,g] of [[330,291,2],[-9,-19,.48]]){let level=g*fade(Math.hypot(x-X,z-Z),52);if(level>.01)sound('cdn/sfx-distant-metal-nautical-bell-buoy-clang.mp3',[1,X,.4,Z],{gain:level})}}
 let i=0;for(let o of having('cape')){let n=o.cape;if(n===17){let b=i*2.4+t*.24;o.at.x=(i<4?0:i<8?312:436)+Math.cos(b)*23;o.at.z=(i<4?-13:i<8?255:151)+Math.sin(b)*23;o.at.y=12+i+Math.sin(b*3);o.rotation.y=-(b%6.283);o.rotation.z=Math.sin(b)*.4;i++}if(n>=18&&n<=20)o.rotation.y=.4*Math.sin(t*4+o.at.x);if(n===14){o.at.y=-1.32+.14*Math.sin(t*2);o.rotation.z=.15*Math.cos(t)}}for(let o of having('motorArt'))if(o.harbor&&o.motorArt===1&&o.at.z<200){o.at.y=-1.32+.093*Math.sin(t*1.7);o.rotation.z=.038*Math.sin(t*2)}

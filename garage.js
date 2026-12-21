@@ -4,6 +4,8 @@ import {skid} from './tread'
 import {grind,quiet} from './blowout'
 import {begin,advance} from './transfer'
 let sending=false
+export const schema={bailMPH:'range'}
+const exitTune=spawn({garage:{bailMPH:{value:18,min:10,max:26}}})
 import {instrument,parkDial} from './instruments'
 import {wound} from './damage'
 import {show,close,catalog,remember} from './showroom'
@@ -51,7 +53,7 @@ if(!rumble){rumble=sound('cdn/sfx-car-tires-rolling-gravel-dirt-crunch-loop.mp3'
 rumble.gain=dirt*clamp(abs(speed)*.067,0,.8);rumble.rate=.68+abs(speed)*.04;if(screech){screech.gain=strain*.68;screech.rate=.81+strain*.16+Math.min(.28,abs(speed)*.012);if(!strain){screech.stop(.055);screech=null}}
 if((dirt>.15||strain>.42)&&abs(speed)>2&&time.now>(t.spray||0)){t.spray=time.now+.045;for(let side of [-1,1]){let X=b.x+cos(a)*side*.89+sin(a)*1.53,Z=b.z-sin(a)*side*.89+cos(a)*1.53,Y=pavement(X,Z);if(dirt>.15)for(let i=0;i<4;i++)spawn({passable:true,at:[1,X,Y+.1,Z],rotation:[i,side,a],color:[.63+i*.048,.058,78],size:[.029,.048,.035],strikeFX:{shape:0,life:.48,speed:[sin(a)*3+side*Math.random(),1+Math.random()*2,cos(a)*3+side*Math.random()]},ends:time.now+.48});spawn({passable:true,at:[1,X,Y+.14,Z],color:dirt>.15?[.75,.045,78]:[.67,.01,230],'fx/emit':{dust:.32,out:.76,push:[sin(a),.35,cos(a)],lasts:.62},ends:time.now+.09})}}
 }
-if(engine)engine.rate=k?.82+abs(speed)*.048+abs(gas)*.16:t.rpm;let e=mainCamera.eye.look,delta=a-e.turn;e.turn+=Math.atan2(sin(delta),cos(delta))*dt*Math.min(4,abs(speed)*.54);p.rotation.y=0;p.at=[t,k?0:-.45,k?4.4:1.055,k?1.79:.095];let warning=instrument(byId.get(t.motorArt).dial,speed,t,water,dt);if(warning)chip(line,warning,'50%','80%','#932c20');if(pointer.touch||abs(speed)<1.3||t.fuse)chip(cancel,v.use.label+(abs(speed)>=4.5?' Bail':' Exit'),pointer.touch?'81%':'50%',pointer.touch?'52%':'89%');return true}
+if(engine)engine.rate=k?.82+abs(speed)*.048+abs(gas)*.16:t.rpm;let e=mainCamera.eye.look,delta=a-e.turn;e.turn+=Math.atan2(sin(delta),cos(delta))*dt*Math.min(4,abs(speed)*.54);p.rotation.y=0;p.at=[t,k?0:-.45,k?4.4:1.055,k?1.79:.095];let warning=instrument(byId.get(t.motorArt).dial,speed,t,water,dt);if(warning)chip(line,warning,'50%','80%','#932c20');if(pointer.touch||abs(speed)<1.3||t.fuse)chip(cancel,v.use.label+(Math.hypot(speed,slide)*2.237>=exitTune.garage.bailMPH.value?' Bail':' Exit'),pointer.touch?'81%':'50%',pointer.touch?'52%':'89%');return true}
 if(sending&&ghost){if(advance(ghost,dt)){
 let b=ghost.at,r=ghost.rotation;purge(kind,null);let ride=spawn({motorArt:kind,at:[1,b.x,b.y,b.z],rotation:[r.x,r.y,r.z],passable:false});owned[kind]=ride;remember(p,kind);clear()}return true}
 if(p.showroom){let id=catalog(p,n);if(id!==null){kind=id;ghost=spawn({hologram:kind,at:[1,0,0,0],passable:true,rotation:[0,0,0],color:[.74,.24,145]})}return true}
@@ -75,14 +77,15 @@ function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,s
  t.coast={v:speed,u:slide,w:t.yawRate||0};leave(p,t)
  let side=(p.at.x-t.at.x)*c-(p.at.z-t.at.z)*s>0?1:-1
  if(p.at.parent)p.at=[1,t.at.x+side*c*2,t.at.y+1.6,t.at.z-side*s*2]
- let u=slide+side*2.4,x=u*c-speed*s,z=-speed*c-u*s
+ let threshold=exitTune.garage.bailMPH.value/2.237,force=clamp((v-threshold)/7,0,1),u=slide+side*(.67+1.73*force),x=u*c-speed*s,z=-speed*c-u*s
  if(!sea){t.bailDoor=time.now+.45;if(t.panels?.[0])t.panels[0].passable=true}
  sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t)
- if(v>=4.5){p.at.y=sea?t.at.y+3.35:p.at.y+.36
- hurt(p,sea?17:Math.min(100,17+.156*(v-4.5)**2),'BAILOUT',x,z,.95)
- if(p.fallState){p.fallState.vx=x;p.fallState.vz=z;p.fallState.vy=.95;p.fallState.bail=true;p.fallState.until=time.now+Math.min(2.65,.95+v*.072)}
+ if(v>=threshold){let lift=.08+.87*force
+ p.at.y=sea?t.at.y+3.35:p.at.y+.03+.33*force
+ hurt(p,sea?3+14*force:Math.min(100,2+force*15+.22*(v-threshold)**2),'BAILOUT',x,z,lift)
+ if(p.fallState){p.fallState.vx=x;p.fallState.vz=z;p.fallState.vy=lift;p.fallState.kick=[x*force,lift,z*force];p.fallState.bail=true;p.fallState.until=time.now+.58+force*Math.min(2.07,.43+v*.072)}
  if(v>11&&p.voyage.hp>0)page.moment('Bailed at speed',3,3)
- }else{p.motion.move.x=x;p.motion.move.z=z}
+ }else{let f=Math.min(1,5.9/Math.max(.1,Math.hypot(x,z)));p.motion.move.x=x*f;p.motion.move.z=z*f;p.runOff=time.now+.11+.31*v/threshold;p.rotation.y=Math.atan2(-x,-z)}
  speed=slide=steer=vy=0
 }
 
