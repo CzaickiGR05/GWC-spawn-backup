@@ -1,3 +1,4 @@
+import {chalkBoard} from './chalk'
 import {dept,precinct} from './precinct'
 import {shack} from "./shack"
 import {lookout} from './lookout'
@@ -9,7 +10,7 @@ export const surfaces={dockWood:'cdn/texture-weathered-gray-brown-salt-stained-o
 const labels=['QUINT’S   •   CHARTERS','AMITY   POLICE','MISSION BOARD','POLICE','ORCA','GUARD   01','SHARK BELL','BAIT & ICE','AMITY  MARKET','LOBSTER  POT','HARBOR INN']
 const sheet=new OffscreenCanvas(1024,1408),ctx=sheet.getContext('2d')
 labels.forEach((s,i)=>{ctx.fillStyle=i%2?'#193045':'#842d21';ctx.fillRect(0,i*128,1024,128);ctx.strokeStyle='#ffedbe';ctx.lineWidth=4;ctx.strokeRect(9,i*128+9,1006,110);ctx.fillStyle='#fff1cd';ctx.textAlign='center';ctx.font='bold 90px serif';ctx.fillText(s,512,i*128+94,944)})
-export const textures={dept,portSigns:{source:sheet}}
+export const textures={chalkBoard,dept,portSigns:{source:sheet}}
 export const shader=material(surfaces,textures)
 export function mesh(m,lod,t){const k=t.waterfront;build(m,g=>{
 const W=[.79,.021,85],R=[.49,.16,29],B=[.29,.054,233],G=[.255,.029,232],Y=[.84,.168,86],M=[.59,.08,66],D=[.22,.018,60],S=[.74,.02,230],P=Math.PI
