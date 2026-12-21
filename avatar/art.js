@@ -1,11 +1,10 @@
-// Amity: bind fabric and skin directly, without extra elbow/knee smoothing.
+// Bind helper-joint weights to their actual moving limbs.
 export * from 'lib/avatar/art'
-import {coated as bodyMesh} from 'lib/avatar/art'
-export function coated(m,lod,text,home,l0,l1,l2,head,whole,part=0){
- return bodyMesh(m,lod,text,home,l0,l1,l2,head,whole,part,false)
-}
-export function mesh(m,lod,t){
- const a=t.avatar
- if(!a||t['avatar/turning']?.all||a.lies%16>=4||(a.lies%16&&t['avatar/coat']!==undefined)){m.none?.();return 0}
- return coated(m,lod,a.bodied||a.drawn,a.home,a.l0,a.l1,a.l2,a.home?a.lost:a.head,a.lies>15,t['avatar/turning']?1:0)
-}
+import * as art from 'lib/avatar/art'
+import {HALF} from 'lib/avatar/halves'
+const adjust = `fn amityBind(b:vec4u)->vec4u {var r=b;
+${HALF.map(h=>`r=select(r,vec4u(${h.of}u),b==vec4u(${h.bone}u));`).join('\n')}
+return r;}`
+function bind(s){return adjust+'\n'+s.replaceAll('v.bones','amityBind(v.bones)')}
+export const shader=bind(art.shader), coat=bind(art.coat), woven=bind(art.woven), wovencoat=bind(art.wovencoat), lookcoat=bind(art.lookcoat)
+export const turning=()=>bind(art.turning())
