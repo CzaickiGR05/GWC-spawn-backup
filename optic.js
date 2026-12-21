@@ -54,7 +54,7 @@ export function stance(p,b,dt){let j=state(p),m=p.motion.move,t=time.now,h=min(1
 let rig=bodies.rest(b)?.rig;if(!rig)return
 let reach=um?2:tap?1:0
 if(reach!==b.reaching){if(b.touchClip)stop(b,b.touchClip,.09);b.reaching=reach
- if(reach){b.touchClip=motion(rig,'optic temple '+reach,1,c=>{for(let s of reach===2?[-1,1]:[1]){let id=s===1?'rightHand':'leftHand';c.ik(id,s*.083,.387,-.036);c.pole(id,s*.23,.2,-.15)}},{loop:true,keys:2});play(b,b.touchClip,{fade:.065,here:true})}
+ if(reach){b.touchClip=motion(rig,'optic temple '+reach,1,c=>{for(let s of reach===2?[-1,1]:[1]){let id=s===1?'rightHand':'leftHand';c.ik(id,s*.082,.408,-.084);c.pole(id,s*.23,.2,-.15)}},{loop:true,keys:2});play(b,b.touchClip,{fade:.065,here:true})}
  for(let side of ['left','right'])hand(b,side,reach&&(side==='right'||um)?{index:[0,0],middle:[0,0],ring:[1,1],little:[1,1]}:null)}
 if(low||um)b.at.y-=low?.22:.066
 b.rotation.y+=kick&&!j.slam&&!(j.vault>t)?(t-j.last)*17.45:0
