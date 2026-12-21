@@ -6,7 +6,7 @@ import {limp,knock} from 'lib/motion'
 import {sound} from 'lib/sound'
 export const schema='range'
 const launch=spawn({trauma:{value:1,min:.5,max:1.65}})
-export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero>=3&&(p.spSafe>time.now||cause==='HARD FALL'))return;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
+export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero===5&&p.armor?.ward)return;if(v.hero>=3&&(p.spSafe>time.now||cause==='HARD FALL'))return;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
  n=injury(v,n,cause);if(n<=0)return;v.hp=Math.max(0,v.hp-Math.max(1,Math.round(n)));v.hit=1;p.impactTime=time.now;p.reason=cause;p.lastHurt=time.now
  if(v.hero<2&&n>=17)bleed(p.at.x,p.at.y,p.at.z,[0,.15,0],!v.hp)
  if((n<17&&!(cause==='BLAST'&&n>=8&&v.hero>=2)||v.seat)&&v.hp){if(cause!=='BAILOUT')return;v.hit=.09+n*.018;p.impactTime=-10;p.lastHurt=null}
