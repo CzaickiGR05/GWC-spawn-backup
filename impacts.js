@@ -1,3 +1,4 @@
+import {level} from 'lib/water'
 import {sound} from 'lib/sound'
 import {raycast} from 'lib/ray'
 import {lies} from './land/ground'
@@ -17,20 +18,38 @@ function surface(t,x,y,z){
  return 'wood'
 }
 function facing(x,y,z){return [-Math.atan2(y,Math.hypot(x,z)),Math.atan2(x,z),0]}
+function wake(x,y,z,width,fall){
+ spawn({strikeFX:{shape:2,life:.16,speed:[0,-fall,0]},passable:true,ends:time.now+.16,at:[1,x,y+width*.42,z],size:[width,width,width],'water/wake':{wide:width}})
+}
 export function strikeAt(m,h,mark=true){
- let {x,y,z,nx,ny,nz}=h,at=[1,x+nx*.012,y+ny*.012,z+nz*.012],col=palette[m],spark=m==='metal',wet=m==='water',wood=m==='wood',glass=m==='glass'
- sound(clips[m],at,{gain:1.22,rate:.94+Math.random()*.12})
+ let {x,y,z,nx,ny,nz}=h,at=[1,x+nx*.005,y+ny*.005,z+nz*.005],col=palette[m],spark=m==='metal',wet=m==='water',wood=m==='wood',glass=m==='glass',soft=m==='grass'||m==='sand',r=Math.random
+ if(!h.quiet)sound(clips[m],at,{gain:1.15,rate:.92+r()*.16})
  function chip(shape,life,color,size,rotation,speed){spawn({strikeFX:{shape,life,speed},passable:true,ends:time.now+life,at,color,size,rotation})}
- if(mark)chip(wet?2:3,wet?.56:18,wet?col:[.2,.018,60],wet?[.12,.12,.02]:[.087,.074,.02],facing(nx,ny,nz),[0,0,0])
- for(let i=0;i<(wet?30:18);i++){
- let r=Math.random,angle=i*2.4,d=1+r()*(spark?7:wet?5:3),w=(.25+r())*(wet?1.3:2.2),u=nx*d+w*Math.cos(angle),v=ny*d+(r()-.35)*4,b=nz*d+w*Math.sin(angle),l=.012+r()*.031
- chip(spark?1:0,spark?.13+r()*.16:.28+r()*.36,[col[0]*(.74+r()*.35),col[1],col[2]],spark?[.012,.014,.23]:[l,glass?.009:l*.54,wood||wet?l*3:l],facing(u,v,b),[u,v,b])
+ if(wet){wake(x,y,z,.46,3.6)}
+ else if(mark){let width=soft?.137:glass?.105:wood?.071:.056;chip(3,22,[col[0]*(soft?.64:.88),col[1]*.65,col[2]], [width,wood?width*1.6:width,.005],facing(nx,ny,nz),[0,0,0])}
+ if(!spark&&!glass)spawn({portraitVoice:true,passable:true,at,ends:time.now+.16,size:[.24,.19,.24],color:col,'fx/emit':{lasts:.09,mist:wet?2:0,dust:wet?0:soft?3.2:.94,push:[nx*1.4,ny*1.8+.45,nz*1.4],out:1.6}})
+ for(let i=0;i<(wet?74:spark?17:32);i++){
+ const a=i*2.4+r()*.2,f=r(),l=.007+r()*.017
+ if(wet){
+   // Narrow jet, then a low skirt and fine spray. The heaviest drops disturb the surface again.
+   let core=i<23,skirt=i>=23&&i<49,out=core?.18+r()*.63:1+r()*1.8,u=out*Math.cos(a),b=out*Math.sin(a),v=core?2.2+f*3.6:skirt?1.35+f*1.8:1+f*4.4,d=core?.028+f*.019:skirt?.019+r()*.023:l*.66
+   chip(4,.88,[.79+.18*r(),.025,215],[d,d,d*(core?4.6:2.15)],facing(u,v,b),[u,v,b]);continue
+ }
+ let speed=(spark?10:soft?3.1:4.9)*(.24+.76*f),spread=speed*(spark?1.15:.68),u=nx*speed+spread*Math.cos(a),v=ny*speed*.78+(r()-.32)*spread*1.6,b=nz*speed+spread*Math.sin(a)
+ let streak=(spark||((m==='stone'||m==='road')&&i<3)),width=.004+r()*.006
+ chip(streak?1:glass?5:0,streak?.07+r()*.155:.24+r()*.36,[col[0]*(.67+r()*.38),col[1],col[2]],streak?[width,width,.045+.112*f]:[l,glass?.003:l*.58,wood?l*3.6:glass?l*1.84:l],facing(u,v,b),[u,v,b])
  }
 }
 export function trace(p,cam,dir,target,box){
  let o=cam.at,d=target?Math.hypot(target.at.x-o.x,target.at.y-o.y,target.at.z-o.z):85
  let h=raycast(o,dir,d,p),l=h?h.distance:d,water=dir[1]<0?(-1.35-o.y)/dir[1]:Infinity
- if(water>0&&water<l&&(!target||box)){l=water;h={x:o.x+l*dir[0],y:-1.35,z:o.z+l*dir[2],nx:0,ny:1,nz:0,wet:true}}
+ if(water>0&&water<l+4&&(!target||box)){
+   for(let i=0;i<4;i++){
+    const top=level(1,o.x+water*dir[0],o.z+water*dir[2]);if(!(top>-2&&top<0))break
+    water=(top-o.y)/dir[1]
+   }
+ }
+ if(water>0&&water<l&&(!target||box)){l=water;h={x:o.x+l*dir[0],y:o.y+l*dir[1],z:o.z+l*dir[2],nx:0,ny:1,nz:0,wet:true}}
  // Shore rocks and trees are passable dressing. Test their volumes separately.
  for(const t of having('strand')){
    if(t.strand<3)continue

@@ -1,16 +1,34 @@
 import {build,material} from 'lib/mesh'
+import {level} from 'lib/water'
 export {attributes} from 'lib/mesh'
 export const schema={shape:'u8',speed:'vec3f',life:'f32'},local=true
 export const shader=material()
 export function mesh(m,l,t){build(m,g=>{
- let k=t.strikeFX.shape
- if(k===1)g.emissive(.9,.16,65,6)
- if(k===2||k===3){let prev,first;for(let i=0;i<=18;i++){let a=i*Math.PI/9,r=k===2?.5:.42+.066*Math.sin(i*14),s=k===2?.465:0,row=i===18?first:[r,s].map(u=>[u*Math.cos(a),u*Math.sin(a),0]);if(i===0)first=row;else if(k===2)g.quad(prev[0],row[0],row[1],prev[1]);else g.tri(prev[0],row[0],row[1]);prev=row}return}
- const a=[-.5,-.3,0],b=[.43,-.38,0],c=[.1,.5,0],d=[0,0,.56],e=[.12,0,-.44];for(let [p,q] of [[a,b],[b,c],[c,a]]){g.tri(p,q,d);g.tri(q,p,e)}
+ const k=t.strikeFX.shape
+ if(k===2)return
+ if(k===1)g.emissive(.94,.14,68,4)
+ if(k===3){
+  // chipped outer edge, bruised lip, dark centre
+  let first,prev
+  for(let i=0;i<=32;i++){
+   let a=i*Math.PI/16,outer=.38+.062*Math.sin(i*14)+.055*Math.cos(i*2.1),r=.21+.025*Math.cos(i*8),row=i===32?first:[outer,r,.14].map((v,j)=>[v*Math.cos(a),v*Math.sin(a),j*.12]);if(!i)first=row;else{
+    g.color(null);g.quad(prev[0],row[0],row[1],prev[1]);g.color(.25,.02,54);g.quad(prev[1],row[1],row[2],prev[2]);g.color(.093,.01,61);g.tri(prev[2],row[2],[0,0,.25])
+   }prev=row
+  }return
+ }
+ if(k===4){g.roughness(.08);let prev;for(let i=0;i<=6;i++){
+  let row=[],a=i*Math.PI/6;for(let j=0;j<8;j++)row.push([.5*Math.sin(a)*Math.cos(.785398*j),.5*Math.sin(a)*Math.sin(.785398*j),.5*Math.cos(a)])
+  if(prev)for(let j=0;j<8;j++){let b=(j+1)%8;g.quad(prev[j],prev[b],row[b],row[j])}prev=row
+ }return}
+ if(k===5){g.roughness(.08);g.metalness(.45)}
+ const a=[-.5,-.3,-.12],b=[.43,-.38,.22],c=[.1,.5,0],d=[0,0,.56],e=[.12,0,-.44];for(let [p,q] of [[a,b],[b,c],[c,a]]){g.tri(p,q,d);g.tri(q,p,e)}
 })}
-export function step(t,dt){let f=t.strikeFX,u=f.speed,timeLeft=t.ends-time.now
- if(f.shape===2){t.size.x=t.size.y=.15+1.7*(f.life-timeLeft);return}
+export function step(t,dt){let f=t.strikeFX,u=f.speed,left=t.ends-time.now
+ if(f.shape===2){t.at.y+=u.y*dt;return}
  if(f.shape===3)return
- t.at.x+=dt*u.x;t.at.y+=dt*u.y;t.at.z+=dt*u.z;u.y-=13*dt;if(!f.shape)t.rotation.x+=dt*10
- if(timeLeft<.14){let d=Math.max(0,timeLeft/(timeLeft+dt));t.size.x*=d;t.size.y*=d;t.size.z*=d}
+ let wet=f.shape===4,drag=Math.exp(-dt*(wet?1.65:f.shape===1?3:1.2))
+ u.x*=drag;u.z*=drag;u.y=u.y*drag-10*dt;t.at.x+=dt*u.x;t.at.y+=dt*u.y;t.at.z+=dt*u.z
+ if(wet||f.shape===1){t.rotation.x=-Math.atan2(u.y,Math.hypot(u.x,u.z));if(wet&&u.y<0&&t.at.y<level(1,t.at.x,t.at.z)){destroy(t);return}}
+ else {t.rotation.x+=dt*16;t.rotation.y+=dt*8}
+ if(left<.13){let d=Math.max(0,left/(left+dt));t.size.x*=d;t.size.y*=d;t.size.z*=d}
 }
