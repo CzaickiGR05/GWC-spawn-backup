@@ -1,11 +1,10 @@
 import {sound} from 'lib/sound'
 import {pose} from 'lib/motion'
-let brace=0
 let foot=0
 // A player's hand on their person (you.yml), and the step that walks them. The stick walks their person the way this device's camera looks, at a walk under a soft push and a run under a full one. This file says where they want to go and how that feels: how quickly they set off and stop, and how a jump goes. The mover takes them there over the land and whatever stands on it, in this step.
 import { move } from "lib/motion/move";
-export const schema = { move: "stick", jump: "button", slow: "button", hipSway:"range" };
-export const starts = { hipSway:{min:0,max:1,value:.48}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
+export const schema = { move: "stick", jump: "button", slow: "button" };
+export const starts = { jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
 const RUN = 5; // meters a second at a full push: a run
 const EASE = 7; // how quickly they come to the speed the stick asks, and to a stop: a second, seven times what is left
 const LEAP = 6.8; // meters a second a jump leaves the ground at
@@ -18,11 +17,8 @@ export function step(own, dt) {
   if (!me || own.player !== me) return;
   // `go.x`, `go.z`: m/s they go now. The mover takes them on by it in every step until it says 0, and a doorway that turns them turns it
   const go = own.motion.move;
-  // Ease the pelvis toward a level running stance, leaving the stride and feet free.
-  let target=own.voyage.mode>=3 && own.voyage.hp>0 && !go.swims && !go.climbs ? (1-own.walk.hipSway.value)*(go.airborne?.55:1):0
-  brace+=(target-brace)*(1-Math.exp(-dt*14))
-  if(Math.abs(brace-target)<.002)brace=target
-  if(own.hipWeight!==brace){pose(own,'hips',0,0,0,brace);own.hipWeight=brace}
+  // Release the previous hold on live players as well as fresh spawns.
+  if(own.hipWeight!==undefined){pose(own,'hips',0,0,0,0);own.hipWeight=undefined}
   if (own.voyage.mode!==3||own.voyage.hp<=0) {go.x=go.z=0;return}
   // the hand is let go of as its player walks on into another game, and while they ride a thing: they stop
   if (dt === 0 || own.at.parent !== null) { if (go.x !== 0 || go.z !== 0) go.x = go.z = 0; return; }
