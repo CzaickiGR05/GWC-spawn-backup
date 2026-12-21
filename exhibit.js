@@ -11,4 +11,12 @@ if(k===5){for(let a of [-1,1]){for(let b of [-1,1])strip(ivory,a*.68,-.45,b*.54,
 if(k===6){for(let i=-3;i<=3;i++)strip([.88,.17,89],i*.147,0,0,.079,.16,.85-.019*i*i);strip(red,0,.14,.47,.49,.04,.085)}
 if(k===7){strip(red,0,-.22,0,.38,.61,.38);strip(ivory,0,.13,0,.39,.13,.39);strip(gold,0,.39,0,.05,1,.05);strip(red,.23,1,0,.24,.36,.02)}
 if(k===8){for(let i=-8;i<=8;i++)strip(ivory,0,0,i*.093,.32-.0019*i*i,.22+.055*Math.cos(i*.6),.055);strip(navy,0,.24,.31,.31,.045,.04)}
+if(k===9||k===10){
+ const skin=[.75,.094,52],hair=[.31,.067,43],shirt=[.63,.19,32],blue=[.43,.095,252]
+ function oval(c,x,y,z,w,h,d){g.color(c);g.smooth(1);let row;for(let j=0;j<=14;j++){let a=Math.PI*j/14,r=Math.sin(a),next=[];for(let i=0;i<22;i++){let b=i*Math.PI/11;next.push([x+w*r*Math.cos(b),y+h*Math.cos(a),z+d*r*Math.sin(b)])}if(row)for(let i=0;i<22;i++){let n=(i+1)%22;g.quad(row[i],row[n],next[n],next[i])}row=next}}
+ if(k===10){oval(skin,0,-.195,0,.048,.185,.05);oval(shirt,0,-.055,0,.067,.115,.075);oval(skin,0,-.386,-.023,.049,.081,.031);oval(skin,-.038,-.373,-.04,.02,.041,.021)}else{
+ oval(blue,0,.089,0,.157,.095,.102);oval(shirt,0,.253,0,.155,.21,.099);oval(skin,0,.432,0,.061,.076,.059);oval(ivory,0,.409,0,.085,.022,.068);oval(skin,0,.55,-.016,.114,.134,.117);oval(hair,0,.609,.009,.127,.106,.122);oval(hair,0,.555,.063,.117,.098,.073)
+ for(let i=-4;i<=4;i++)oval(hair,.024*i,.647-.002*i*i,-.08+.003*i*i,.042,.044+.016*Math.sin(i),.051)
+ for(let a of [-1,1]){oval(skin,a*.111,.537,-.002,.022,.034,.021);oval(ivory,a*.046,.551,-.121,.021,.014,.009);oval(navy,a*.046,.551,-.128,.01,.012,.005);oval(hair,a*.047,.577,-.118,.026,.005,.005);oval(skin,a*.085,.082,-.322,.054,.053,.217);oval(blue,a*.084,.093,-.104,.077,.075,.157);oval(skin,a*.085,.115,-.535,.043,.086,.049);oval(ivory,a*.087,.139,-.534,.044,.018,.053)}oval(skin,0,.526,-.13,.017,.018,.019);oval([.48,.085,29],0,.487,-.119,.028,.005,.006);oval(ivory,0,.313,-.095,.13,.022,.009)
+ }}
 })}
