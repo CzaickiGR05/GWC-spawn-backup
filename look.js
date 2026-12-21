@@ -50,8 +50,8 @@ fn clouds(at:vec3f)->vec4f{
  let h=(at.y-740.)/940.;
  let p=(at+vec3f(camera.time*6.,0.,camera.time*2.4))/870.;
  let n=cloudNoise(p).x*.62+cloudNoise(p*2.65).y*.235+cloudNoise(p*6.8).z*.105+cloudNoise(p*15.).w*.04;
- let edge=.46+.27*pow(abs(h-.33),1.4)+.3*(1.-smoothstep(0.,.19,h));
- let density=.024*smoothstep(edge,edge+.14,n)*(1.-smoothstep(.74,1.,h));
+ let edge=.642+.34*pow(abs(h-.33),1.4)+.3*(1.-smoothstep(0.,.19,h));
+ let density=.013*smoothstep(edge,edge+.125,n)*(1.-smoothstep(.74,1.,h));
  return vec4f(mix(vec3f(.76,.81,.89),vec3f(1.,.965,.93),h),density);
 }
 fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return clouded(light,direction);}

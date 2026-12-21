@@ -37,3 +37,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Shoulder aiming defaults to 52% speed (my pick, adjustable), with extra tolerance for near misses. Revolver impacts follow the sight ray, with material-specific fragments and positional sound.
 
 2026-12-21 — Replaced flat wisps with a volumetric marine layer. Disabled late reflections for voices, keeping spatial positioning.
+
+2026-12-21 — Jaws weather stays clear to mostly clear per creator for film continuity; sparse volumetric fair-weather clouds replace broken cover.
