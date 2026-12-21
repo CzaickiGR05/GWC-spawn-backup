@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 676,
-  "updatedAt": "2026-12-21T23:25:44.309Z",
-  "summary": "Gannon’s World Collider spans Amity, Artisans Valley and Marvel New York, with free roam, cases, vehicles and five playable characters. voyage.js routes destinations and player modes; scene builders, shared character systems and ordered world tools supply play.",
+  "basedOnSpecVersion": 692,
+  "updatedAt": "2026-12-21T23:37:38.783Z",
+  "summary": "Gannon’s World Collider spans Amity, Artisans Valley and Marvel New York, with free roam, cases, vehicles and six playable characters. voyage.js routes destinations and hero modes; ordered world tools, scene builders and shared character systems supply play.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and cases at [1,211,266] and [1,326,266]; Marvel New York occupies x≈−3000 with 37 destinations, Avengers Tower and its penthouse interior.",
@@ -12,14 +12,14 @@
     "space 5 - outfit fitting studio; fitting.js stages live human rigs or Spider-Man, a plinth and studioWall for portraits; preview things are dynamic, with no start-data file."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js HUD/pause and armor status; titles.js title/settings; relay.js cast wheel; instruments.js gauges.",
-    "Screens - titles.js title/settings; select.js world/cast/profile; skins.js collection; pad.js HUD/pause; chart.js map and nyAtlas.js city atlas; showroom.js fleet; garage.js controls; firstLight.js/cove.js cases.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js HUD/pause, Doom ward/charge; titles.js, relay.js and instruments.js.",
+    "Screens - titles.js title/settings; select.js world/cast/profile; skins.js collection; pad.js HUD/pause; chart.js map, nyAtlas.js city atlas; showroom.js fleet; garage.js controls; firstLight.js/cove.js cases.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js cast: Brody, Quint, Spyro, Spider-Man, Iron Man; actors.js, wings.js, spiderBody.js and iron.js rigs. ironProfile.js: 67 armors; alloy.js draws armor marks 110–135 on shared suit sockets.",
-    "Pictures - fitting.js bust portraits; stills.js world photos; ironProfile.js skin thumbnails/live studio photos, procedural franchise graphics. Marvel Tokon batch sample: cdn/value.233f364caeb8f0a8055692d4b31a6f4b07169dae9bac82acdadb69b185ac68d0.webp",
-    "Sounds - titles.js region score incl. Marvel cdn/hub-base-track-quiet-npbk0hzg.mp3; coastline.js district beds; Iron Man jet/repulsor and Ford V8 idle/horn in iron.js/garage.js.",
-    "Effects/materials - land/ground.js terrain/surfaces; highrise.js brick PBR; alloy.js shared armor shader with comic/painterly and marks 130–135 finishes; motorArt.js surfaces; sear.js pulseHit.js burn marks.",
-    "Repeated play parts - walk.js movement/swim and aerial.js Peter traversal; combat.js/silkFight.js attacks; iron.js flight/weapons; fracture.js breakables; gannoid.js pickups; garage.js driving; traffic.js/ny.js vehicles and lanes."
+    "Characters/models - catalog.js cast: Brody, Quint, Spyro, Spider-Man, Iron Man, Doctor Doom; actors.js, wings.js, spiderBody.js and iron.js rigs; doomProfile.js has 11 Doom skins.",
+    "Pictures - fitting.js bust portraits and live stage captures; stills.js world photos; doomProfile.js skin thumbnail cdn/value.c342da4b60197536b934ee7fc33357c3bd6b70314be836122d89cb1682cdfa11.webp; fitting.js captures busts.",
+    "Sounds - titles.js region score; coastline.js district beds; iron.js/monarch.js Iron jets, Doom armored strides and arcane casting; garage.js Ford V8 idle/horn.",
+    "Effects/materials - land/ground.js terrain/surfaces; alloy.js shared Iron/Doom armor geometry and shader finishes (Doom marks 140–159); sigil.js Doom spell/ward geometry and shader; sear.js pulseHit.js burn marks.",
+    "Repeated play parts - walk.js movement/swim; aerial.js Peter traversal; combat.js/silkFight.js attacks; iron.js Iron/Doom flight, weapons and powers; fracture.js breakables; gannoid.js pickups; garage.js driving; traffic.js/ny.js vehicles."
   ],
   "roots": [
     "world.yml - ordered tools start ny, then land/light/cloud/water/fog/sound and arrival; garage precedes traffic; iron runs after spiderStage and before spiderBody, then presentation tools.",
@@ -30,28 +30,28 @@
     "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast interface entry points."
   ],
   "shared": [
-    "catalog.js - cast/world records, economy, unlock/buy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases use it; imports ironProfile.js, spiderProfile.js and dragonProfile.js metadata.",
-    "outfits.js, amityKit.js, orcaKit.js - stable skin IDs, equipped choices and costume cuts; actors.js, wings.js, select.js, skins.js and fitting.js resolve appearances.",
+    "catalog.js - cast/world records, economy, unlock/buy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases use it; imports character profiles including doomProfile.js.",
+    "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js, iron.js resolve appearances.",
     "spiderProfile.js - Peter skin categories/cuts and shader finish names; spiderBody.js reads finishes and outfits.js resolves equipped appearance; spider.vu describes Spider-Mobile.",
     "dragonProfile.js - Spyro level and edition appearance records; wings.js resolves edition/palette while dragonCut.js renders cut geometry and shader.",
-    "ironProfile.js - Iron armor skin records/categories, thumbnails, prices and Ford VU; 67 skins after six additions, including Marvel Tokon Sho-Gun and Classic; Iron Commando reserved; Mark 7 remains default.",
+    "ironProfile.js / doomProfile.js - Iron armor and Doctor Doom skin records, categories, thumbnails and prices; Iron Mark 7 and Doom Doomsday are defaults.",
     "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, follow.js reads fittingRoom cameraAt.",
-    "skins.js - cast skin collection and local selection/layout/input; select.js and roam.js open it, roam.js calls skinStep while fittingRoom exists; Iron collection includes Standalone and Marvel Tokon tabs.",
+    "skins.js - cast skin collection and local selection/layout/input; select.js and roam.js open it, roam.js calls skinStep while fittingRoom exists; Doom has MCU and Standalone categories.",
     "durability.js - buildsHP per-hero max HP and blast/fall/impact/launch multipliers; trauma.js uses injury() and buildsHP for damage, knockback and recovery."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds and nyFound; routes transfers and opens skins.",
     "firstLight.js and cove.js - per-player case stages, timers, props, people, audio and case camera; LevelManager stores cleared/lastAmity; pad.js and duty.js render/check cases.",
-    "catalog.js and profiles - cast/world/mission definitions, economy/unlocks, skin cuts and edition/vehicle metadata; ironProfile.js adds Iron armor records/categories and Ford VU data.",
+    "catalog.js and character profiles - cast/world/mission definitions, economy/unlocks, skin cuts and edition/vehicle metadata; doomProfile.js defines Doom's MCU/Standalone wardrobe.",
     "realm.js/valleyBuild.js - realm props and enemy valeNest/valeHP/valeWind/valeNext/valeDead/valeLit; valleyBuild updates voyage boss/hp/charge on combat.",
     "walk.js on you.yml - player movement/jump/swim and surface state; writes motion.move/footfalls; aerial.js adds Peter weaving, zip and web/perch state.",
     "eye.js - local eye.look and eye.own aim/camera link; follow.js positions camera, including fittingRoom cameraAt; combat.js and impacts.js trace mainCamera.",
-    "actors.js/wings.js and iron.js - Brody/Quint, Spyro and Iron Man rigs; spiderBody.js owns Peter cut/ink/pose rows; iron.js maintains p.starkRig and p.armor suit/action state.",
+    "actors.js/wings.js and iron.js - Brody/Quint, Spyro, Iron Man and Doctor Doom rigs; spiderBody.js owns Peter cut/ink/pose rows; iron.js maintains p.starkRig and p.armor action state.",
     "coastline.js - per-player ambientLevel, surfVolume, shoreMeters and streetSounds; computes shoreline/district beds and plays/fades local ambient clips."
   ],
   "flows": [
     "world.yml order → ny lanes, environment and sound, arrival, garage then traffic, fracture/coach/damage/burning/chassis, portraitBody, spiderStage, iron, spiderBody and presentation tools.",
-    "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and iron.js draws the Iron Man armor.",
+    "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and iron.js draws Iron Man or Doom armor.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits.",
     "voyage.js classifies New York at x<−1500 in space 1 → city.js clears/rebuilds ny things and tracks cityRev 10; other transfers build Amity or activate Artisans.",
     "catalog.js LevelManager trigger → roam.js starts First Light at [1,211,266] or The Boy and The Blood at [1,326,266] for Brody; second case requires first cleared.",
@@ -59,19 +59,19 @@
     "land/ground.js routes Artisans terrain to vale.js → valleyBuild.js places props in space 4 near x=1200; Amity remains space 1.",
     "roam.js reads player/seat location → realm.site() for Artisans or case triggers for Amity; chart.js maps regions, nyAtlas.js routes/discovers New York and records voyage.nyFound.",
     "marvel.js registers 37 New York sites → city.js builds exteriors/doors; site 0 creates stark.js tower and penthouse.js interior; nyAtlas.js routes/discovers sites.",
-    "walk.js calls aerial.weave() for Peter → facade.js supports wall grip; aerial writes traversal, spiderBody.js animates it and aerial.threads() draws webs.",
-    "walk.js imports iron.thrust/grounded and combat.js imports iron.weapons → voyage hero 4 drives suit flight/actions; iron.js calls pulseHit() for blast impacts, which spawns sear decals and damages surroundings.",
-    "skins.js confirm writes voyage.activeSkinIds by character → iron.js resolves selected skin visualOverride.mark into mark*10+piece alloy IDs; alloy.js renders marks 120–135 geometry and shader finishes."
+    "walk.js calls aerial.weave() for Peter or iron.thrust() for heroes 4/5 → facade.js supports Peter wall grip; iron.js/monarch.js drive Doom traversal and poses.",
+    "voyage.activeSkinIds → outfits.js resolves selected profile skin; iron.js chooses Iron/Doom visualOverride.mark and makes alloy pieces; alloy.js renders marks 110–135 and 140–159.",
+    "iron.js/monarch.js cast and ward actions spawn sigil things → sigil.js meshes/shades rune discs, bolts and shields; walk.js and pad.js provide movement and Doom action UI."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary by player.",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn and seat vary by destination/hero/health/targets; fittingRoom suspends roam for skinStep.",
     "firstLight.js and cove.js - Brody Amity cases vary by inquiry state: patrol/VHF/shark-watch sweeps and evidence in First Light; evacuation, cove search and raft recovery in case 2.",
-    "combat.js, actors.js, flame.js, wings.js, iron.js and valleyBuild.js - Brody/Quint combat, Spyro flight/fire, Iron Man hover/weapons and Artisans enemies/boss vary by hero and region.",
+    "combat.js, actors.js, flame.js, wings.js, iron.js and valleyBuild.js - Brody/Quint combat, Spyro flight/fire, Iron weapons/flight, Doom rune magic/combo and Artisans enemies/boss vary by hero and region.",
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
     "garage.js, fleet.js, motorArt.js, handling.js, chassis.js and traffic.js - Blazer, Orca, Spider-Mobile, Ford Roadster, civilian cars and NYC taxis vary by body/handling; traffic follows lane loops.",
-    "ironProfile.js → iron.js/alloy.js - 67 Iron skins across MCU, Comics, What If, Rivals, Standalone and Marvel Tokon share suit rig/sockets; marks 110–135 select armor geometry and finishes; Mark 7 remains default."
+    "ironProfile.js / doomProfile.js → iron.js/alloy.js - Iron skins use marks 110–135 and Doom's 11 skins marks 140–159 on shared armor sockets; Doom uses distinct monarch.js flight, blink, runes and combos."
   ],
   "probableOrphans": [
     "look.js",
@@ -83,7 +83,7 @@
     "world.yml order places garage before traffic and portraitBody before spiderStage, iron and spiderBody. Scene builders and case/duty/skin handlers are dynamic calls, not tools.",
     "LevelManager.ready requires earlier missions for the same film to be cleared; stories 1–5 share the JAWS film record and progress via voyage.cleared and lastAmity.",
     "Marvel New York's 37 numbered owls share atlas, discovery, doors and city construction; preserve 80 m grid, x≈−3000 origin, river crossings and cityRev 10. Tower penthouse is on the crown; street/helipad access uses roam.js gates.",
-    "Iron pieces use alloy.js IDs mark*10+piece; marks 110–135 map armor geometry/finishes, including right-arm pieces 8/9 for marks 117, 120 and 130–135. Mark 7 default; preserve selected visualOverride.mark and the alloy shader's special mark 131 handling."
+    "Iron pieces use alloy.js IDs mark*10+piece: Iron marks 110–135 and Doom marks 140–159 share alloy geometry/shader; character-specific profiles and motion remain separate."
   ],
-  "basedOnManifest": "cb0057de044c642ec9540e0081239643621f643e94056d5430aed9f2e1b5910b"
+  "basedOnManifest": "d00e80e1e5c743a5414bed5f18f4b1eebefd5111909f10c1a0143725daf1d7dc"
 }
