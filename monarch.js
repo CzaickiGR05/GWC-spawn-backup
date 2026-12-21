@@ -15,7 +15,7 @@ export function pose(p,b,j,d){let v=p.voyage,m=p.motion.move,t=time.now,a=b.axis
  if(w>.55&&b.boot!==Math.floor(ph/Math.PI)){b.boot=Math.floor(ph/Math.PI);sound('cdn/sfx-heavy-medieval-armored-boot-stomp-clank.mp3',p,{gain:.33})}
  let hit=j.strike>t,u=hit?1-(j.strike-t)/j.duration:0,sweep=sin(u*3.14159),snap=min(1,max(0,(u-.23)*4)),twist=hit?(j.chain===2?-.4:(j.chain?1:-1)*(.95-2*snap))*sweep:spell?-.5*j.side:0
  function turn(o,x,y,z){let f=1-exp(-d*(hit||spell||dive?34:12));for(let [axis,val] of [['x',x],['y',y],['z',z]])o.rotation[axis]+=(val-o.rotation[axis])*f}
- a.at=[p,0,.014-.045*w*step*step+(hover?.052*sin(t*2.8):0),0];turn(a,dive?.26:-.41*fly,0,v.hp<=0?1.5:0);turn(b,0,twist+.085*step,0);turn(b.head,dive?-.57:cast?.31:e===1?.24:ward?-.15:.055+.31*fly+(e===4?.08*sin(t*18):0),e===3?.64:-twist*.92,0)
+ b.at=[a,0,0,0];a.at=[p,0,.014-.045*w*step*step+(hover?.052*sin(t*2.8):0),0];turn(a,dive?.26:-.41*fly,0,v.hp<=0?1.5:0);turn(b,0,twist+.085*step,0);turn(b.head,dive?-.57:cast?.31:e===1?.24:ward?-.15:.055+.31*fly+(e===4?.08*sin(t*18):0),e===3?.64:-twist*.92,0)
  for(let {s,arm,hand,leg,foot,wing} of b.links){arm.at.x=s*.3;arm.size=hand.size=foot.size=[1,1,1];let knee=max(0,s*cos(ph))*w*.83
  turn(leg,dive?(s>0?.56:1.24):hover?.21+s*.21-.31*fly:s*.56*step+knee*.51,-twist,s*(ward?.22:.06));turn(foot,dive?(s>0?0:-1.75):hover?-.29+s*.19:-knee,0,0)
  let x=hover?-.52:-s*.32*step-.15,y=0,z=.2,el=.36,curl=0
