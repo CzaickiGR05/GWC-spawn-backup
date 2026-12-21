@@ -18,7 +18,13 @@ export function reset(p){if(p.performer?.motion?.limp)limp(p.performer,false,0);
 export function tumble(p,dt){let f=p.fallState,b=p.performer,v=p.voyage;if(!f)return false
  if(!b?.at||v.seat)return false
  let m=p.motion.move
- if(!f.started){m.vy=f.vy;limp(b,true);f.started=true;sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.6})}
+ if(!f.started){m.vy=f.vy;if(!f.bail)limp(b,true);f.started=true;sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.6})}
+ if(f.bail&&!f.free&&time.now-f.start>.115){limp(b,true);f.free=time.now;f.kick=null}
+ if(f.free&&!f.rising&&b.motion.limp){
+ let age=time.now-f.free,s=Math.max(.1,Math.hypot(f.vx,f.vz)),x=f.vx/s,z=f.vz/s,k=Math.min(5,1+s*.26)
+ if(!f.roll){knock(b,'chest',[(x+.55*z)*k,-1.6,(z-.55*x)*k]);knock(b,'hips',[-x,1.1,-z]);f.roll=true}
+ else if(age>.075&&!f.flung){knock(b,'leftUpperArm',[z*3,-2,-x*3]);knock(b,'rightUpperLeg',[-x*2,2,-z*2]);f.flung=true}
+ }
  if(!f.rising){
  let drag=Math.exp(-dt*(m.swims?7:m.airborne||m.vy>0?.16:f.bail?2.35:4.5))
  f.vx*=drag;f.vz*=drag;m.x=f.vx;m.z=f.vz;m.step=.04;m.hands=false
@@ -27,6 +33,6 @@ export function tumble(p,dt){let f=p.fallState,b=p.performer,v=p.voyage;if(!f)re
  if(dt>0&&time.now-f.start>.095){let x=(p.at.x-bx)/dt,z=(p.at.z-bz)/dt;if(Math.abs(x)<Math.abs(f.vx)*.29)f.vx*=-.15;if(Math.abs(z)<Math.abs(f.vz)*.29)f.vz*=-.15}
  if(m.airborne||m.vy>0){f.flying=true;f.until=Math.max(f.until,time.now+.47)}else if(f.flying){f.flying=false;f.vx*=f.bail?.81:.61;f.vz*=f.bail?.81:.61;if(!m.swims&&down< -2){sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',null,{gain:.76,rate:.85});v.hit=.52;if(down< -5&&!f.bounced){m.vy=-down*.15;f.bounced=true}}}
  }
- if(f.kick&&b.motion.limp&&time.now>f.start+.06){if(!v.hp){let a=p.rotation.y;knock(b,'rightUpperArm',[1.3,-1,1]);knock(b,'hips',[-.85,-1.8,.3]);knock(b,'chest',[1.1+Math.sin(a)*2.3,-.4,Math.cos(a)*2.3])}knock(b,'chest',f.kick.map(n=>n*.49));knock(b,'hips',f.kick.map(n=>-n*.13));f.kick=null}
+ if(!f.bail&&f.kick&&b.motion.limp&&time.now>f.start+.06){if(!v.hp){let a=p.rotation.y;knock(b,'rightUpperArm',[1.3,-1,1]);knock(b,'hips',[-.85,-1.8,.3]);knock(b,'chest',[1.1+Math.sin(a)*2.3,-.4,Math.cos(a)*2.3])}knock(b,'chest',f.kick.map(n=>n*.49));knock(b,'hips',f.kick.map(n=>-n*.13));f.kick=null}
  if(time.now>f.until&&v.hp>0){if(!f.rising){m.x=m.z=0;limp(b,false,.62);f.rising=true}if(time.now>f.until+.62){p.fallState=null;return false}}
  v.hit=Math.max(0,v.hit-dt*2.2);return true}
