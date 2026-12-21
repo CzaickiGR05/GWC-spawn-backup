@@ -37,8 +37,8 @@ h+=sat((x-314)/20)*sat((455-x)/25)*sat((50-Math.abs(z-156))/23)*Math.max(0,(445-
 if(Math.abs(x)<58&&z<34){let w=sat((58-Math.abs(x))/12)*sat((34-z)/8);h=h*(1-w)+w*Math.min(0,(z+3+Math.min(14,.009*x*x)+1.4*Math.sin(x*.22))*.19)}
 if(x>434&&x<486&&Math.abs(z-156)<8)h=Math.max(h,-Math.max(0,Math.min(x-447,474-x))*.44);if(Math.abs(x-380)<6&&z>32&&z<91)h=Math.max(h,-Math.max(0,Math.min(z-44,78-z))*.42);if(z>242&&x>165&&x<414&&d>0)return Math.min(0,(d-5)*.27)+sat((d-2)/8)*(.18*noise2(x/11,z/5)+.055*Math.sin(z*2+x*.21+noise2(x/3,z/4))+.44*sat((251-z)/9)*noise2(x/14,z/9));return h+sat((d-2)/4)*sat((21-d)/7)*sat((roadsD(x,z)-5)/4)*sat((Math.abs(x)-4)/9)*(.16*noise2(x/7,z/4)+.048*Math.sin(z*1.6+x*.35+n))+n*.38*sat((roadsD(x,z)-5)/9)*sat((Math.abs(x)-48)/16)}
 export function land(x,y,z,h,cell,space){return h-y}
-export function lies(x,y,z,up,deep){let r=Math.min(1,Math.max(0,4.35-roadsD(x,z))),g=Math.min(1,Math.max(0,Math.min(pathsD(x,z)-1,Math.min(Math.max((242-z)*.32,(y-.45)*2),Math.max(y*3, Math.min((z-5)*.4,(y+.32)*4)))+.65*noise2(x/5,z/6))));return [(1-g)*(1-r),g*(1-r),r]}
-export const dye=[.51,.36,.23]
+export function lies(x,y,z,up,deep){let r=Math.min(1,Math.max(0,4.35-roadsD(x,z))),g=Math.min(1,Math.max(0,Math.min(pathsD(x,z)-1,Math.min(Math.max((242-z)*.32,(y-.45)*2),Math.max(y*3, Math.min((z-5)*.4,(y+.32)*4)))+.65*noise2(x/5,z/6))));return [(1-g)*(1-r),g*(1-r),r,0,0]}
+export const dye=[.51,.36,.23,.33,.52]
 
 // Road-space paint mask, sampled by the same fragment as the cracked asphalt.
 const lanes=new OffscreenCanvas(4096,3072),pen=lanes.getContext('2d')
