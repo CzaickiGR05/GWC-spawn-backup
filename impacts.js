@@ -31,8 +31,21 @@ export function trace(p,cam,dir,target,box){
  let o=cam.at,d=target?Math.hypot(target.at.x-o.x,target.at.y-o.y,target.at.z-o.z):85
  let h=raycast(o,dir,d,p),l=h?h.distance:d,water=dir[1]<0?(-1.35-o.y)/dir[1]:Infinity
  if(water>0&&water<l&&(!target||box)){l=water;h={x:o.x+l*dir[0],y:-1.35,z:o.z+l*dir[2],nx:0,ny:1,nz:0,wet:true}}
+ // Shore rocks and trees are passable dressing. Test their volumes separately.
+ for(const t of having('strand')){
+   if(t.strand<3)continue
+   const rock=t.strand<6,r=t.size.x,rx=(rock?.9:.19)*r,ry=(rock?.61:3)*r,rz=rock?.68*r:rx
+   let c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y),dx=o.x-t.at.x,dz=o.z-t.at.z
+   let X=(dx*c-dz*s-(rock?0:.22*r))/rx,Y=(o.y-t.at.y-(rock?0:2.7*r))/ry,Z=(dx*s+dz*c)/rz
+   let u=(dir[0]*c-dir[2]*s)/rx,v=dir[1]/ry,w=(dir[0]*s+dir[2]*c)/rz
+   let a=u*u+v*v+w*w,b=X*u+Y*v+Z*w,disc=b*b-a*(X*X+Y*Y+Z*Z-1)
+   if(disc<=0)continue
+   let near=(-b-Math.sqrt(disc))/a;if(near<=0||near>=l)continue
+   l=near;let i=(X+u*l)/rx,j=(Y+v*l)/ry,k=(Z+w*l)/rz,m=Math.hypot(i,j,k)
+   h={x:o.x+l*dir[0],y:o.y+l*dir[1],z:o.z+l*dir[2],nx:(i*c+k*s)/m,ny:j/m,nz:(k*c-i*s)/m,decor:rock?'stone':'wood'}
+ }
  if(target&&(!h||l>d-(box?.64:2)))return null
  if(!h)return null
- strikeAt(h.wet?'water':surface(h.thing,h.x,h.y,h.z),h)
+ strikeAt(h.decor||(h.wet?'water':surface(h.thing,h.x,h.y,h.z)),h,!h.decor)
  return {x:h.x,y:h.y,z:h.z}
 }
