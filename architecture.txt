@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 537,
-  "updatedAt": "2026-12-21T20:42:26.473Z",
-  "summary": "Gannon's World Collider spans Amity Island and Artisans Valley, with free roam, cases, vehicles and four playable characters. voyage.js routes worlds and cast; Peter Parker's independent traversal and spiderBody.js support 41 procedural suit cuts and eight shader finishes.",
+  "basedOnSpecVersion": 547,
+  "updatedAt": "2026-12-21T21:04:21.275Z",
+  "summary": "Gannon's World Collider spans Amity Island and Artisans Valley, with free roam, cases, vehicles and four playable characters. voyage.js routes worlds and cast; Peter Parker's independent traversal and spiderBody.js support 61 procedural suit cuts across 11 categories, routed through shared geometry and shader finish helpers.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island; islandBuild.js builds harbor/coast and locals. First Light starts near [1,211,266]; The Boy and The Blood at [1,326,266] builds cove rescue props, raft, families and shark encounter.",
@@ -15,10 +15,10 @@
     "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js HUD; titles.js title/settings; relay.js cast wheel uses bust cards; skins.js category tabs.",
     "Screens - titles.js title/settings; select.js franchise/world, cast and profiles; skins.js collection; pad.js HUD/pause/story; chart.js map; showroom.js vehicles; garage.js controls; firstLight.js/cove.js cases; lastShot.js ending.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js lists Brody, Quint, Spyro, Spider-Man (4); actors.js humans, wings.js Spyro, spiderBody.js Peter; spiderProfile.js now has 41 cuts in nine categories; jewel.js IDs 0–25; motorArt.js cars.",
-    "Pictures - fitting.js bust/proof portraits; stills.js world photos; Spider-Man photo-card style with live suit renders or supplied proofs; cdn/value.00824454fbe130e8a25348407c14fa2741c8e968e3932b3ad59c1f7de51e5f96.webp",
+    "Characters/models - catalog.js lists Brody, Quint, Spyro, Spider-Man (4); actors.js humans, wings.js Spyro, spiderBody.js Peter; spiderProfile.js has 61 cuts in 11 categories; jewel.js IDs 0–25; motorArt.js cars.",
+    "Pictures - fitting.js bust/proof portraits; stills.js world photos; Spider-Man photo-card style with live suit renders or supplied proofs; cdn/value.c39e7b929a1941719f9029f9614f9e2f319ddf45304fc45403082e153b43b9f7.webp",
     "Sounds - titles.js region score; beachCalls.js/dispatch.js and coveRadio.js case audio; treads.js contact bank; parker.js barks; aerial.js/silkFight.js web cues.",
-    "Effects/materials - land/ground.js terrain; motorArt.js VU materials; jewel.js forms; spiderBody.js suit shader/eight finishes; fourth.js cuts 31–40 fabrics, restored navy panels and Advanced tapered carbon inlay; campus.js ESU seal.",
+    "Effects/materials - land/ground.js terrain; motorArt.js VU materials; jewel.js forms; spiderBody.js suit shader with 15 finishes; fourth.js/fifth.js/sixth.js cut-specific fabric, panels and shader finishes; campus.js seal and waistPrint textures.",
     "Repeated play parts - walk.js movement/swim and Peter web traversal; combat.js/silkFight.js attacks; sticky.js impacts; fracture.js breakables; gannoid.js pickups; garage.js vehicles; traffic.js following/yield; treads.js footsteps."
   ],
   "roots": [
@@ -32,22 +32,22 @@
   "shared": [
     "catalog.js - cast/world records, ENABLE_GANNOIDS_ECONOMY, unlock/buy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases use it; spiderProfile.js adds Peter metadata.",
     "outfits.js, amityKit.js, orcaKit.js - stable skin IDs, equipped choices and costume cuts; dedicated Brody/Quint wardrobes; actors.js, wings.js, select.js, skins.js and fitting.js use appearance choices.",
-    "spiderProfile.js - Peter's skin categories, 41 cut records and eight shader finish names; spiderBody.js reads finishes and outfits.js resolves equipped appearance.",
+    "spiderProfile.js - Peter's skin categories, 61 cut records and 15 shader finish names; spiderBody.js reads finishes and outfits.js resolves equipped appearance.",
     "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, follow.js reads fittingRoom cameraAt; bust() prefers thumbnailAsset/proofs/cache, then default stock.",
     "skins.js - cast skin collection and local selection/layout/input; select.js and roam.js open it, roam.js calls skinStep while fittingRoom exists.",
-    "panels.js, secondCut.js and fourth.js - Spider-Man suit gear, prior alternate-cut geometry, and fabric/tailor geometry for cuts 31–40 including the Advanced suit inlay; parkerCut.js routes cuts to these helpers.",
-    "campus.js - draws the collegeSeal OffscreenCanvas texture; spiderBody.js re-exports textures and parkerCut.js uses the seal for the ESU shirt material.",
+    "panels.js, secondCut.js, fourth.js, fifth.js and sixth.js - Spider-Man gear and cut-specific geometry/material helpers for cuts 21–60; parkerCut.js routes by cut range.",
+    "campus.js - draws collegeSeal and waistPrint OffscreenCanvas textures; spiderBody.js re-exports them and cut helpers use them for ESU graphics and Spider-Man waistband print.",
     "crests.js - stamp()/crest() franchise marks and pinsNear() mission markers; chart.js, finder.js and roam.js use it; reads catalog.js worlds and LevelManager."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story/singlePerspective, combat/navigation/controls, Spider-Man spPose/spPhase and activeSkinIds; routes transfer and opens skins.",
     "firstLight.js and cove.js - per-player inquiry stages, timers, props, people, audio and case camera; LevelManager records cleared/lastAmity; pad.js and duty.js render/check cases.",
-    "catalog.js/spiderProfile.js - cast, world and mission definitions, Peter skinCategories, 41 cuts and visualOverride.cut/shaderProfile; LevelManager mission eligibility/progression.",
+    "catalog.js/spiderProfile.js - cast, world and mission definitions, Peter skinCategories, 61 cuts and visualOverride.cut/shaderProfile; LevelManager mission eligibility/progression.",
     "realm.js/valleyBuild.js - realm props and enemy valeNest/valeHP/valeWind/valeNext/valeDead/valeLit; valleyBuild updates voyage boss/hp/charge on combat.",
     "walk.js on you.yml - player movement/jump/swim and surface state; writes motion.move/footfalls; Peter traversal writes weaving, spZips and web/perch state through aerial.js.",
     "eye.js - local eye.look and eye.own aim/camera link; follow.js positions camera, including fittingRoom cameraAt; combat.js and impacts.js trace mainCamera.",
     "actors.js/wings.js - Brody/Quint and Spyro rigs; spiderBody.js draws Peter and owns local cut:u8, ink:u8, poses1967:range and rows:vec4f[96]; reactions/combat drive actions.",
-    "fitting.js creates/cleans preview bodies and camera stage; skins.js owns local collection layout/tab/scroll state. fourth.js adds cut-specific mesh fabric and torso panel assignments, including Advanced carbon inlay; campus.js owns generated collegeSeal texture."
+    "fitting.js creates/cleans preview bodies and camera stage; skins.js owns local collection layout/tab/scroll state. fourth.js/fifth.js/sixth.js supply cut-specific mesh and shader geometry/materials; campus.js owns generated ESU and waist-print textures."
   ],
   "flows": [
     "world.yml tool order → garage, traffic, fracture, coach, damage, burning, chassis, portraitBody, spiderStage, spiderBody, groundedShade, breeze, span, neighbors, coastline and follow run simulation/presentation.",
@@ -61,17 +61,17 @@
     "roam.js reads player/seat location → realm.site() for Artisans interaction or case triggers for Amity; chart.js maps regions and fast-travels.",
     "combat.js sends hero 3 to silkFight.js → writes silkKit/voyage combat state and spawns silkFX/web threads; sticky.js catches shots, makes marks and writes traffic silkBrake.",
     "walk.js calls aerial.weave() for Peter → facade.js supports wall grip; swings/wall cling/air zips write motion.move; spiderBody.js animates rows and aerial.threads() draws web lines.",
-    "select.js opens skins.js → outfits.js writes voyage.activeSkinIds; spiderProfile.js selects spiderBody cut/ink; parkerCut.js routes cuts 11+/21+/31+ to secondCut.js/panels.js/fourth.js; campus.js supplies the ESU seal texture."
+    "select.js opens skins.js → outfits.js writes voyage.activeSkinIds; spiderProfile.js selects cut/ink; parkerCut.js routes cuts 11–20 to secondCut.js, 21–30 panels.js, 31–40 fourth.js, 41–50 fifth.js, 51–60 sixth.js; campus.js supplies textures."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary by player.",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn and seat state vary by destination, hero, health and targets; fittingRoom suspends roam for skinStep.",
     "firstLight.js and cove.js - Brody-only Amity cases vary by inquiry state: patrol/VHF/shark-watch sweeps and evidence in First Light; evacuation, cove search and raft recovery in case 2.",
     "combat.js, actors.js, flame.js, wings.js and valleyBuild.js - Brody/Quint combat, Spyro flight/fire and Artisans enemies/boss vary by hero and region.",
-    "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter's swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; poses, movement, 41 suit cuts and eight finishes vary.",
+    "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter's swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; poses, movement, 61 suit cuts and 15 finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
     "garage.js, fleet.js, motorArt.js, handling.js, chassis.js and traffic.js - Blazer/Orca and civilian cars share VU chassis/panels but vary by model, handling, dimensions, load, driver and damage; traffic follows loop headways.",
-    "actors.js/wings.js/outfits.js and spiderProfile.js - Brody, Quint and Spyro use dedicated rigs and stable-ID looks; Peter's 41 cuts share spiderBody pose geometry with cut-specific panels, fabric and shader finishes."
+    "actors.js/wings.js/outfits.js and spiderProfile.js - Brody, Quint and Spyro use dedicated rigs and stable-ID looks; Peter's 61 cuts share spiderBody pose geometry with cut-specific panels, fabric and shader finish."
   ],
   "probableOrphans": [
     "look.js",
@@ -82,8 +82,8 @@
     "Amity cases start at [1,211,266] and [1,326,266]; LevelManager.trigger checks assigned Brody and a 4 m radius. Mission crests mark actual starts on chart and minimap.",
     "world.yml order puts garage before traffic, then fracture/coach/damage; spiderStage and spiderBody follow portraitBody. Scene builders and case/duty/skin handlers are dynamic calls, not tools.",
     "LevelManager.ready requires earlier missions for the same film to be cleared; stories 1–5 share the JAWS film record and progress via voyage.cleared and lastAmity.",
-    "Peter's spiderBody.rows is local vec4f[96]; cut selects geometry and ink selects spiderProfile finish. Cuts 31–40 use fourth.js; its suit surface/fabric panels and Advanced tapered carbon inlay share the existing mesh path; campus.js collegeSeal feeds the suit mesh.",
+    "Peter's spiderBody.rows is local vec4f[96]; cut selects geometry, ink selects finish. Cuts 31–40 use fourth.js, 41–50 fifth.js, 51–60 sixth.js; parkerCut.js routes these to the shared spiderBody shader; campus.js supplies textures.",
     "land/ground.js delegates Artisans heights to vale.js using x=x−1200; valleyBuild.js places at space 4 x=1200+x. Keep terrain, realm props, maps and camera routing consistent."
   ],
-  "basedOnManifest": "24827b5dd8e5f83bd61d73bbba57367a66a068575fb4b33da4b76e5a5fec6ab0"
+  "basedOnManifest": "807f3e9bd9229b513c955d71e166970ec75576ca1b91b63dbff57442fd130993"
 }
