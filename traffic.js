@@ -22,7 +22,7 @@ let audible=p.voyage.mode===3&&dist<23&&old>1&&!t.ruined
 if(audible&&!t.engine)t.engine=sound('cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',t,{loop:true,gain:.01});if(t.engine){t.engine.rate=.72+old*.045;if(!audible){t.engine.stop(.12);t.engine=null}else t.engine.gain=.14*Math.min(1,(old-1)/4)*Math.min(1,(23-dist)/14)}
 if(t.ruined){t.roadV=0;continue}
 if(t.driver&&!t.driver.seated&&t.driver.motion?.body){act(t.driver,'sit',{here:true});t.driver.seated=true}
-let speed=trafficPlan(t,dt,old,p,car,dist);t.routeD=gap(t.routeD+speed*t.dir*dt)
+let speed=trafficPlan(t,dt,old,p,car,dist);if(t.silkBrake>time.now)speed=Math.min(speed,Math.max(0,old-17*dt));t.routeD=gap(t.routeD+speed*t.dir*dt)
 let [x,z,yaw]=route(t.routeD,t.dir,t.offset),dif=Math.atan2(Math.sin(yaw-r),Math.cos(yaw-r));a.x=x;a.z=z;t.rotation.y=yaw;t.turnInput=Math.min(1,Math.max(-1,-dif/Math.max(.001,dt)));t.pace=t.roadV=speed
 if(dist<55)settle(t,dt,speed,old,dif/dt||0);else{a.y=pavement(x,z);t.spin=(t.spin||0)-speed*dt/.416;t.parked=false}
 }}

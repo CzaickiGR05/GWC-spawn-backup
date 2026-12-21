@@ -190,3 +190,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Enforce the stricter once-per-session tether cue even across long play. The earlier three-minute cooldown could allow the second recording of the same line.
 
 2026-12-21 • Spider-Man: walk straight into a façade to crawl, hold run for a wall run, release to cling, jump to push off. Amity shop walls carry him over awnings to the roof. Web strands cast no rectangular shadows.
+2026-12-21 • Reactive web fire in both environments. My tuning: 12-second adhesive marks, 5 seconds for Blossom, civilian traffic brakes for 1.65 seconds. Water splashes instead; light breakables take repeated impacts.

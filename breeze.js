@@ -11,12 +11,13 @@ export function wind(source,which){return source.replace('c.normal = worldNormal
  c.at+=vec3f(flexWind.x,-min(.44*tipWind*size_y(k),dot(flexWind,flexWind)*select(.25,1.24,bladeWind)),flexWind.y);
  }} c.normal = worldNormal`)}
 const active=new Set()
-function push(x,y,z,r,f,burst){for(let id of ['strand','cape'])for(let t of near([1,x,y,z],r+2,id)){
+function push(x,y,z,r,f,burst,space=1){for(let id of ['strand','cape'])for(let t of near([space,x,y,z],r+2,id)){
  let grass=t.strand<3;if(!grass&&!(t.strand>=6||t.cape>=21&&t.cape<=23))continue
  let X=t.at.x-x,Z=t.at.z-z,d=Math.hypot(X,Z),u=1-d/(r+(grass?.35:.6));if(u<=0||Math.abs(t.at.y-y)>3+r*.3)continue
  if(!active.has(t)){active.add(t);t.spring={x:0,z:0,v:0,w:0,a:0,b:0};t.breeze={}}
  let m=t.spring,k=f*u*(grass?1:.32)/Math.max(.08,d);if(burst){m.v+=X*k*10;m.w+=Z*k*10}else{m.a+=X*k;m.b+=Z*k}
 }}
+export function flick(space,x,y,z){push(x,y,z,2.3,.85,true,space)}
 export function shockWind(x,y,z){push(x,y,z,12,1.5,true)}
 export function step(dt){for(let rock of changed('strand'))if(rock.strand>=3&&rock.strand<6&&rock.passable)rock.passable=false;for(let p of having('voyage','at'))if(p.at.space===1&&!p.voyage.seat)push(p.at.x,p.at.y,p.at.z,.81,.57,false)
  for(let p of having('motorArt','at'))if(Math.abs(p.roadV||0)>.3)push(p.at.x,p.at.y,p.at.z,2.15,1.32,false)
