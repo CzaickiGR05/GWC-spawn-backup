@@ -1,3 +1,4 @@
+import {ink8} from './eighth'
 import {ink7} from './seventh'
 import {ink6} from './sixth'
 import {fifthFinish} from './fifth'
@@ -26,6 +27,7 @@ ${finish}
 ${fifthFinish}
 ${ink6}
 ${ink7}
+${ink8}
 fn keep(c:VertexOutput)->bool{
  if(round(c.cloth.w)==30.){let r=fract(vec2f(c.cloth.x*10.,c.cloth.y*9.+.23*cos(31.*c.cloth.x)));return min(r.x,r.y)<.052||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;}if(c.cloth.w<30.5){return true;}
  let q=fract(c.cloth.xy*65.);return min(q.x,q.y)<.14||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;
@@ -33,6 +35,7 @@ fn keep(c:VertexOutput)->bool{
 fn fragment(c:VertexOutput)->Lit{
  let tag=select(c.cloth.w,round(c.cloth.w),spiderBody_cut(c.thing)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
  let style=spiderBody_ink(c.thing);
+ if(spiderBody_cut(c.thing)>=71.){return eighth(c,n,eye,tag,spiderBody_cut(c.thing));}
  if(spiderBody_cut(c.thing)>=61.){return seventh(c,n,eye,tag,spiderBody_cut(c.thing),style);}
  if(spiderBody_cut(c.thing)>=51.){return sixth(c,n,eye,tag,spiderBody_cut(c.thing),style);}
  if(spiderBody_cut(c.thing)>=41.){return fifth(c,n,eye,tag,spiderBody_cut(c.thing),style);}
@@ -85,10 +88,10 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  function loft(rows,x,N,material,ribs=0,step=.04,shape=null){let L=rows.length-1;if(K){[material,ribs]=kit.pattern(rows,material,ribs)}
  function point(a,t,e=0,col=null){let j=min(L-1,Math.floor(t)),u=t-j,r=rows[j],b=rows[j+1];function v(i){let A=r[i]||0,B=b[i]||0;return A+(B-A)*u*u*(3-2*u)+.5*u*(1-u)*((1-u)*(B-(rows[max(j-1,0)][i]||0))+u*(A-(rows[min(j+2,L)][i]||0)))}let y=v(0),h=v(1),d=v(2),s=sin(a),c=cos(a),k=shape?shape(y,s,c):0;return [x+v(5)+(h+e+k)*s,y,v(3)-(d+e+k)*c,r[4]+(b[4]-r[4])*u,col===2&&K?(K===2?21:K===3?2:6):col??material(y,s,c)]}
  if(K===70&&rows[0][4]!==2&&N>=28){for(let j=0;j<L*4;j++){let a=j*2.399,t=(j+.5)/4,[x,y,z,b]=point(a,t,.005);grid(7,4,(u,v)=>[x+.006*cos(T*u)*sin(PI*v),y+.009*cos(PI*v),z+.006*sin(T*u)*sin(PI*v),b,24]);for(let d of [-1,1])for(let i of [-1,0,1])grid(2,1,(u,v)=>[x+.016*u*d*cos(a)+.007*sin(PI*u)*sin(a),y+i*(.003+.007*u)+.002*v,z+.016*u*d*sin(a)-.007*sin(PI*u)*cos(a),b,22])}}
- grid(N,L*2,(u,t)=>point(T*u,t*L,K===70&&rows[0][4]!==2?.006*sin(135*u+773*t):0));if(ribs){let w=K===63||K===64?.00103:K>=31?(K===33?.0022:.00117):K===27?.003:K===21?.0021:K>=22&&K!==28?.00184:K===17?.0035:K===16||K===18?.0021:K>=11?.0012:.00165,web=K===31||K===33?19:K===27?19:K===21?2:K===13?17:K===18?2:K>=11?22:2
- for(let i=0;i<ribs;i++){let a=i*T/ribs;for(let j=0;j<L;j++){let p=point(a,j+.5);if(K===3&&p[4]===7||K>=11&&p[4]!==10&&K!==13||p[4]<.5||rows[j][1]<.016)continue;grid(3,2,(q,t)=>point(a+(q*2-1)*w/rows[j][1],j+t,.0005+(K===63||K===64?0:K>=11?w*1.12:.002)*sin(PI*q),web))}}
- if(K===50)step*=.57;let dy=rows[L][0]-rows[0][0],M=Math.round(abs(dy)/step);function along(y){let j=0;while(j<L-1&&(rows[j+1][0]-y)*dy<0)j++;return max(0,min(L,j+(y-rows[j][0])/(rows[j+1][0]-rows[j][0])))}
- for(let i=1;i<M;i++)for(let j=0;j<ribs;j++){let y=rows[0][0]+dy*i/M,a=T/ribs;if(K>=11&&K!==13&&point((j+.5)*a,along(y))[4]!==10||K===3&&point((j+.5)*a,along(y))[4]===7||point((j+.5)*a,along(y))[4]<.5)continue;grid(5,3,(t,q)=>point((j+t)*a,along(y+.004*sin(PI*t)+(q*2-1)*w),.0006+(K===63||K===64?0:K>=11?w*1.12:.002)*sin(PI*q),web))}
+ grid(N,L*2,(u,t)=>point(T*u,t*L,K===70&&rows[0][4]!==2?.006*sin(135*u+773*t):0));if(ribs){let w=K>=75||K===63||K===64?.00103:K>=31?(K===33?.0022:.00117):K===27?.003:K===21?.0021:K>=22&&K!==28?.00184:K===17?.0035:K===16||K===18?.0021:K>=11?.0012:.00165,web=K===31||K===33?19:K===27?19:K===21?2:K===13?17:K===18?2:K>=11?22:2
+ for(let i=0;i<ribs;i++){let a=i*T/ribs;for(let j=0;j<L;j++){let p=point(a,j+.5);if(K===3&&p[4]===7||K>=11&&p[4]!==10&&K!==13||p[4]<.5||rows[j][1]<.016)continue;grid(3,2,(q,t)=>point(a+(q*2-1)*w/rows[j][1],j+t,.0005+(K>=75||K===63||K===64?0:K>=11?w*1.12:.002)*sin(PI*q),web))}}
+ if(K===77)step*=1.32;if(K===50)step*=.57;let dy=rows[L][0]-rows[0][0],M=Math.round(abs(dy)/step);function along(y){let j=0;while(j<L-1&&(rows[j+1][0]-y)*dy<0)j++;return max(0,min(L,j+(y-rows[j][0])/(rows[j+1][0]-rows[j][0])))}
+ for(let i=1;i<M;i++)for(let j=0;j<ribs;j++){let y=rows[0][0]+dy*i/M,a=T/ribs;if(K>=11&&K!==13&&point((j+.5)*a,along(y))[4]!==10||K===3&&point((j+.5)*a,along(y))[4]===7||point((j+.5)*a,along(y))[4]<.5)continue;grid(5,3,(t,q)=>point((j+t)*a,along(y+.004*sin(PI*t)+(q*2-1)*w),.0006+(K>=75||K===63||K===64?0:K>=11?w*1.12:.002)*sin(PI*q),web))}
  }return point}
  let red=()=>1,blue=()=>0
  let body=loft([[.827,.044,.061,0,0],[.874,.133,.099,.014,0],[.94,.156,.11,.014,0],[1,.147,.103,.006,.12],[1.064,.146,.098,0,.36],[1.121,.152,.104,0,.61],[1.177,.165,.109,0,.85],[1.235,.183,.116,0,1],[1.27,.196,.12,0,1],[1.294,.205,.13,-.006,1],[1.345,.216,.133,-.006,1],[1.39,.22,.116,0,1],[1.427,.208,.093,0,1],[1.453,.155,.081,.005,1],[1.485,.086,.071,0,1.18],[1.526,.062,.062,-.01,1.53],[1.592,.062,.065,-.017,2]],0,64,(y,s,c)=>+(y>.984&& (y<1.05+.035*s*s||y>1.47||c>.62-.29*Math.max(0,(y-1.22)*5)+.22*Math.max(0,(1.22-y)*6))),24,.042,(y,s,c)=>c>0&&y>1.05&&y<1.4?.014*sin(PI*(y-1.05)/.35)*min(1,abs(s)*9)*max(0,c)*(.8+.45*cos((y-1.32)*98)):0)
@@ -171,7 +174,7 @@ export function step(){
   let skin=equipped(p,spider);if(b?.spiderBody)b.spiderBody.ink=Math.max(0,finishes.indexOf(skin.visualOverride.shaderProfile));if(b?.spiderBody&&b.spiderBody.cut!==(skin.visualOverride?.cut||0))b.spiderBody.cut=skin.visualOverride?.cut||0
   if(!b?.spiderBody){b=p.spSkin=spawnSpider([p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z],p.rotation.y,skin);b.driver=p}
  }
- for(let b of having('spiderBody'))if(b.driver&&!b.driver.voyage)destroy(b)
+ for(let b of having('spiderBody')){if(b.spiderBody.cut===72){if(!b.hellfire)b.hellfire=true}else if(b.hellfire)delete b.hellfire;if(b.driver&&!b.driver.voyage)destroy(b)}
 }
 on('frame',(now,elapsed)=>{
  const dt=min(.067,elapsed)*time.scale

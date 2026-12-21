@@ -206,3 +206,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Batch 6: Comics 11 and Standalone 6, cuts 51–60. Four local ink profiles. My dormant prices 2000–6000. Arcane reserves secondary joints 25–28. Live studio tiles only.
 
 2026-12-21 • Batch 7: cuts 61–70 on the unchanged Parker rig, existing studio bust capture. Standalone 11, Reilly 3, Comics Spider-Verse 2. Tokon two-tone finish; colony lives only on the mesh. 71 unlocked.
+2026-12-21 • Batch 8: 78 unlocked. Comics Spider-Verse 6, Fan-Films 3. My dormant prices 1500–5500. Standard rig throughout; cyan ribbons bound to skull and wrists. Infinite Responsibility reserved only.
