@@ -4,7 +4,7 @@ import {column,roadsD} from './land/ground'
 import {loop,bank} from './geography'
 export const schema={x:'f32',z:'f32',u:'f32',v:'f32',phase:'f32'},local=true
 const h=(x,z)=>column(x,z,1)
-const people=['#bc3928','#254773','#db9242','#efebe2','#328d81','#803c59'].map((tone,i)=>JSON.stringify({skin:{tone:['#c48861','#995936','#e8ae80'][i%3]},face:{kind:i%2?'man':'woman',age:24+i*4},hair:{like:i%2?'side part':'bob',tone:['#492717','#1c1714','#ad7437'][i%3]},wear:[{kind:'top',tone,sleeve:.33,neck:'crew'},{kind:'legs',tone:i%2?'#444f64':'#e3caac',hem:'ankle'},{kind:'shoes',tone:'#edeadd'}]}))
+export const people=['#bc3928','#254773','#db9242','#efebe2','#328d81','#803c59'].map((tone,i)=>JSON.stringify({skin:{tone:['#c48861','#995936','#e8ae80'][i%3]},face:{kind:i%2?'man':'woman',age:24+i*4},hair:{like:i%2?'side part':'bob',tone:['#492717','#1c1714','#ad7437'][i%3]},wear:[{kind:'top',tone,sleeve:.33,neck:'crew'},{kind:'legs',tone:i%2?'#444f64':'#e3caac',hem:'ankle'},{kind:'shoes',tone:'#edeadd'}]}))
 export function populate(){
 function item(cape,x,z,a=0){if(h(x,z)<-.28||roadsD(x,z)<4.7)return;spawn({harbor:true,cape,passable:false,at:[1,x,h(x,z),z],rotation:[0,a,0]})}
 for(let d of having('harbor','waterfront'))if(d.at.x===299||d.at.x===321)d.at.y=h(d.at.x,d.at.z)

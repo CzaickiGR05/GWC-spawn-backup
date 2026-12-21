@@ -34,9 +34,11 @@ fn skyLight(direction: vec3f, off: f32) -> vec3f {
 }
 fn skyEase(t: f32) -> f32 { return t * (t * (3. - 2. * t)); }
 fn glowed(seen: vec3f, off: f32) -> vec3f { return mix(seen + (.92 * skyWarm - .92 * seen) * exp(-off / .05), skyGlow, exp(-off / .016)); }
+fn firstHour()->bool{return u32(camera.space)==1u && voyage_story(eye_own(camera.thing))==1.;}
 fn sky(direction: vec3f) -> vec3f {
  if(camera.at.x>950.){return wisped(mix(vec3f(1.1,.64,.65),vec3f(.025,.29,.91),smoothstep(-.03,.53,direction.y)),direction,sunOff(direction));}
   if(u32(camera.space)==2u){return vec3f(.001,.003,.011)+vec3f(.006,.014,.052)*exp(-3.*abs(direction.y));}
+  if(firstHour()){let d=distance(direction,normalize(vec3f(.16,.09,1.)));let haze=mix(vec3f(1.36,.61,.38),vec3f(.089,.14,.27),smoothstep(.0,.38,direction.y));return haze+vec3f(1.,.68,.35)*(.75*exp(-d*4.)+3.*(1.-smoothstep(.018,.021,d)));}
   let off = sunOff(direction); let toSun = dot(direction, sunDirection()); let seen = skyLight(direction, off);
   // the sun's glare, skipped where it adds nought; its disc: the sky's one light over 1.25
   if (toSun > .97) {
@@ -51,7 +53,7 @@ fn clouds(at:vec3f)->vec4f{
  let h=(at.y-740.)/940.;
  let p=(at+vec3f(camera.time*6.,0.,camera.time*2.4))/870.;
  let n=cloudNoise(p).x*.62+cloudNoise(p*2.65).y*.235+cloudNoise(p*6.8).z*.105+cloudNoise(p*15.).w*.04;
- let edge=.795+.34*pow(abs(h-.33),1.4)+.3*(1.-smoothstep(0.,.19,h));
+ let edge=select(.795,.61,firstHour())+.34*pow(abs(h-.33),1.4)+.3*(1.-smoothstep(0.,.19,h));
  let density=.006*smoothstep(edge,edge+.125,n)*(1.-smoothstep(.74,1.,h));
  return vec4f(mix(vec3f(.76,.81,.89),vec3f(1.,.965,.93),h),density);
 }
@@ -128,5 +130,5 @@ ${profile.grade}
 fn tonemap(c:vec3f)->vec3f{let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
 fn bloom(c:vec3f)->vec3f{return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
-fn post(c:vec3f,uv:vec2f)->vec3f{let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}if(camera.at.x>950.){let l=dot(c,vec3f(.23,.68,.09));let vivid=mix(vec3f(l),c,1.095);let glow=vec3f(.033,.018,.068)*(1.-smoothstep(.01,.48,l));return max(vec3f(0.),vivid*vec3f(1.01,.975,1.02)+glow+vec3f(.025,.009,.0)*smoothstep(.55,1.,l));}let grain35=grained(uv*camera.resolution/128.+fract(camera.time*24.)).x;return coastalPrint(c*vec3f(${profile.white}))*vignette+grain35*${profile.grain};}
+fn post(c:vec3f,uv:vec2f)->vec3f{let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}if(camera.at.x>950.){let l=dot(c,vec3f(.23,.68,.09));let vivid=mix(vec3f(l),c,1.095);let glow=vec3f(.033,.018,.068)*(1.-smoothstep(.01,.48,l));return max(vec3f(0.),vivid*vec3f(1.01,.975,1.02)+glow+vec3f(.025,.009,.0)*smoothstep(.55,1.,l));}if(firstHour()){return c*vec3f(1.08,.86,.76)+vec3f(.012,.016,.046);}let grain35=grained(uv*camera.resolution/128.+fract(camera.time*24.)).x;return coastalPrint(c*vec3f(${profile.white}))*vignette+grain35*${profile.grain};}
 `;

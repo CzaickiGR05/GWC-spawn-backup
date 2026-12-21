@@ -158,3 +158,5 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — All worlds have gold G-shaped Gannoids, including visible drops and exploration trails. Collection adds to wallet independently of the still-disabled economy, counters and locks.
 
 2026-12-21 — VU garage now available in all worlds, not just Amity. Keep driver eligibility and terrain clearance checks.
+
+2026-12-21 • All story levels require their assigned hero throughout. First Light: Brody only, via Amity pause or station board. My picks: 180s after dawn intro, three exposures, two interruptions costing 15s per ignored six seconds. File by radio to clear bit 1; free roam restores daytime.

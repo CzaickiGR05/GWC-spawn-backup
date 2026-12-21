@@ -22,7 +22,7 @@ return {root,prompt,gear}}
 let started=0
 export function title(p,dt,n){let v=p.voyage,yes=v.mode===0&&!v.inGame;if(!yes&&cleanTitleButtons)clearOldControls();if(!titleView){if(!yes)return;titleView=makeTitle()}const {root,prompt,gear}=titleView;root.style=yes?`position:absolute;inset:0;opacity:${1-Math.min(1,surge*2)};`:'display:none';if(!yes){destroy(prompt);destroy(gear);destroy(root);titleView=null;started=0;return}started+=dt;prompt.text=pointer.touch?'TAP TO PLAY':'PRESS '+v.ok.label+' TO PLAY';if(!surge&&(gear.press.pressed||v.settings.pressed)){open('spawn:settings/sound');return}if(!surge&&started>.08&&(n.ok||v.map.pressed||v.lt.pressed||v.rt.pressed||v.ultimate.pressed||v.one.pressed||v.two.pressed||v.three.pressed||v.four.pressed||pointer.down||prompt.press.pressed||Object.values(n).some(Boolean)||v.fire.pressed||v.trick.pressed||v.fight.pressed||v.use.pressed||p.walk.jump.pressed||v.any.pressed))ignite();if(surge>.76){v.mode=2}}
 let tracks=[],last='';export function soundtrack(v,p){let playing=v.inGame&&v.mode>=3&&v.mode!==7,here=(v.seat?.at||p.deck?.boat?.at||p.at).x>950
-let state=!playing?'score':here?'garden':v.boss>0?'attackShore':'amityLoop'
+let state=v.story?'off':!playing?'score':here?'garden':v.boss>0?'attackShore':'amityLoop'
 // Stop any old world loop left by a live edit, including a detached music handle.
 for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
 if(owner&&owner!==state){l.gain=0;destroy(o)}}
