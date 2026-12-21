@@ -1,9 +1,9 @@
 import {roadsD} from './land/ground'
 export const local=true,schema='f32',pointerEvents='none'
 export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
-export function mesh(m){let v=(x,z)=>m.vertex(x,0,z);let a=v(-.5,-.5),b=v(.5,-.5),c=v(.5,.5),d=v(-.5,.5);m.tri(a,c,b);m.tri(a,d,c)}
+export const vertexCount=6
 export const shader=`struct VertexOutput{at:vec3f,across:f32}
-fn vertex(v:VertexInput,k:Thing)->VertexOutput{return VertexOutput(toWorld(v.at,k),v.at.x);}
+fn vertex(v:VertexInput,k:Thing)->VertexOutput{let uv=quad(v.vertexIndex);return VertexOutput(toWorld(vec3f(uv.x,0.,uv.y),k),uv.x);}
 fn fragment(c:VertexOutput)->vec4f{let x=abs(c.across);let w=1.-smoothstep(.37,.5,x);let grooves=.64+.36*smoothstep(.013,.041,abs(x-.19));return vec4f(.009,.008,.007,w*grooves*tread(c.thing)*(.82+.22*shoreWear(c.at*63.)));}`
 const {min,max,abs,sin,cos,hypot}=Math
 let marks=[]
