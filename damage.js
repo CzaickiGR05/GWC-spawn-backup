@@ -1,3 +1,4 @@
+import {dent} from './puncture'
 import {burstNear} from './blowout'
 import {sound} from 'lib/sound'
 import {byId} from './fleet'
@@ -7,7 +8,7 @@ let boat=byId.get(t.motorArt).sea,critical=boat?z>.6&&y<2.3:z<-.75&&y<1.48||z>1.
 
 t.harm=Math.min(100,(t.harm||0)+n*.48);t.heat=(t.heat||0)+(critical?n:n*.08);if(!t.damage)t.damage={wear:t.harm/100};else t.damage.wear=t.harm/100
 if(t.heat>=95&&!t.fuse){t.fuse=time.now+1.65;t.originZ=Math.sign(z)||-1;t.originX=Math.sign(side)||1}}
-export function hitRide(t,h,n){if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y);return true}
+export function hitRide(t,h,n){if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y);return true}
 function zone(t,i,boat){
  const u=(i%2?1:-1)*(boat?1.27:.73),v=(Math.floor(i/2)-1)*(boat?3.8:1.68),a=t.rotation.y,c=Math.cos(a),s=Math.sin(a)
  return [1,t.at.x+c*u+s*v,t.at.y+(boat?1.9:1.01)+u*Math.sin(t.rotation.z)-v*Math.sin(t.rotation.x),t.at.z-s*u+c*v]
@@ -43,7 +44,7 @@ function recoil(t,dt,boat){let k=t.kick;k.age+=dt;
  r.z=k.z+(t.originX||1)*scale*.68*Math.sin(q*3.15)*fall
  r.y=k.turn+scale*.21*Math.min(1,q*1.1)*(t.originX||1)
  if(q>2.6){b.y=k.y;r.x=k.x;r.z=k.z;t.kick=null}}
-export function step(dt){for(let t of having('motorArt','damage')){if(!t.heat||t.depth>.7)continue
+export function step(dt){for(let d of having('puncture'))if(!d.at.parent?.at)destroy(d);for(let t of having('motorArt','damage')){if(!t.heat||t.depth>.7)continue
  let boat=byId.get(t.motorArt).sea
  if(t.fuse&&!t.ruined&&time.now>t.fuse)blast(t,boat)
  if(t.kick)recoil(t,dt,boat)
