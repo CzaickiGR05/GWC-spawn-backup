@@ -1,3 +1,4 @@
+import {floatHull} from './seakeeping'
 import {pedImpact} from './reactions'
 import {rut} from './sandbank'
 import {plow} from './fracture'
@@ -46,7 +47,8 @@ if(!k){speed*=Math.exp(-dt*water*(.77+.076*abs(speed)));slide*=Math.exp(-dt*wate
 let dirt=k?0:clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
 let yaw;[speed,slide,steer,yaw]=drive(t,dt,speed,slide,steer,gas,turn,hand,dirt,water,k);
 if(!k){rut(t);plow(t,speed)}t.roadV=speed;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,t.motorArt,t,false)
-if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*2.5;t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{let loss=pedImpact(t,x,z,a,speed,slide,byId.get(t.motorArt));speed*=loss;slide*=loss;b.x=x;b.z=z;t.rotation.y=a;if(k){let y=h+.105*sin(time.now*2)+.06*cos(b.x*.74+time.now);vy+=((y-b.y)*38-vy*7)*dt;b.y+=vy*dt;t.rotation.x+=((.028*sin(time.now*1.76)+speed*.004)-t.rotation.x)*Math.min(1,dt*4);t.rotation.z+=(clamp(speed*yaw*.041,-.23,.23)+.05*cos(time.now*1.6)-t.rotation.z)*Math.min(1,dt*4)}}
+if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*2.5;t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{let loss=pedImpact(t,x,z,a,speed,slide,byId.get(t.motorArt));speed*=loss;slide*=loss;b.x=x;b.z=z;t.rotation.y=a; }
+if(k){let hull=byId.get(t.motorArt);floatHull(t,dt,speed,t.yawRate,hull.l,hull.w)}
 t.turnInput=steer
 if(!k){dirt*=1-water;settle(t,dt,speed,old,yaw);t.shock=Math.max(0,(t.shock||0)-dt*3);t.pace=abs(speed);grind(t,speed,slide,water)
 let strain=skid(t,speed,slide,yaw,hand,gas*old< -4,water)
@@ -69,7 +71,7 @@ function drift(t,dt){let f=t.coast;if(!f)return
  if(!sea){rut(t);plow(t,f.v)}let [h]=check(x,z,a,t.motorArt,t,false)
  if(reason){if(abs(old)>2){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2)}f.v=-old*.18;f.u=f.w=0}else{let loss=pedImpact(t,x,z,a,f.v,f.u,byId.get(t.motorArt));f.v*=loss;f.u*=loss;b.x=x;b.z=z;t.rotation.y=a}
  t.roadV=f.v;t.pace=abs(f.v);t.turnInput*=Math.exp(-dt*5)
- if(!sea)settle(t,dt,f.v,old,f.w);else{b.y=h+.105*sin(time.now*2);t.rotation.z*=Math.exp(-dt*2)}
+ if(!sea)settle(t,dt,f.v,old,f.w);else{let hull=byId.get(t.motorArt);floatHull(t,dt,f.v,f.w,hull.l,hull.w)}
  if(t.flood>.55)t.wreck=true
  if(t.wreck||Math.hypot(f.v,f.u)<.16){t.coast=null;t.roadV=t.pace=0}
 }

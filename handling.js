@@ -12,7 +12,14 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  let lateral=0
  for(let left=dt;left>0;left-=.008){let d=min(left,.008),s=abs(v),reverse=v*gas<-.05
  rack+=clip(turn-rack,(boat?1.05:(turn?2.65:3.35)*settings.handling.steering.value)*d)
- if(boat){v+=d*(gas*(reverse?4:2.8)-v*(.073+.009*s));v=slow(max(-5,v),brake?3*d:0);w+=(-rack*v*.041-w)*d*1.62;u+=(v*w-1.48*u)*d;continue}
+ if(boat){
+ let throttle=t.propeller||0,cmd=brake&&s>.25?-sign(v):brake?0:gas
+ throttle+=(cmd-throttle)*(1-exp(-d*(cmd*throttle<0?5:2.35)));t.propeller=throttle
+ let wash=abs(throttle),helm=(v*.039+throttle*.094)/(1+.028*s)
+ w+=(-rack*helm-w)*d*(.84+wash*.48+s*.042)
+ let force=throttle*(throttle*v<0?4.3:throttle<0?1.78:3.08)
+ v+=d*(force-v*(.061+.0096*s+.34*abs(w)+.021*abs(u))-u*w)
+ v=max(-5.3,v);u+=d*(v*w-u*(.84+.09*s+.31*abs(u)));continue}
  let friction=9.1*settings.handling.grip.value*contact*(1-sand*.36)*(1-water*.79)
  let power=gas*(reverse?8.9:v<-.1?3.5:[5.45,3.95,2.78][gear]*(t.shift>0?.23:1)),long=clip(power,friction)
  let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*.56/(1+.0038*s*s)
