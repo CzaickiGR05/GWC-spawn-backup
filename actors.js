@@ -17,13 +17,14 @@ const brody=JSON.stringify({name:'Chief Martin Brody',move:{style:'neutral',jigg
  also:[{name:'Cigarette',on:'head',matter:'paper',tone:'#eee6d3',blend:0,shapes:[{shape:'tube',at:[.014,-.056,.073],to:[.022,-.087,.155],r:[.004,.004]},{shape:'tube',at:[.022,-.087,.155],to:[.023,-.089,.16],r:[.004,.004],tone:'#a45836'}]}]})
 const quint=JSON.stringify({name:'Sam Quint',move:{style:'masculine',jiggle:0},body:{head:1.015,wide:1.045,bulk:1.02,muscle:.24,waist:.72,legs:.99,torso:1.035,arms:1.025,hands:1.055},
  skin:{tone:'#b77554'},head:{wide:1.015,long:1.045,jaw:.82,chin:.76,brow:.89,cheeks:.26,nose:1.045,ears:.55},
- face:{kind:'man',age:55,eyes:{shape:'almond',size:.76,wide:1.065,lid:.395,iris:'#829ba3',inner:'#4a5e62',lash:.08},brows:{tone:'#432f25',tilt:-.09,thick:.96,arch:.27,high:-.36},mouth:{wide:.83,curve:-.13,lips:.14}},
- hair:{like:'side part',tone:'#4f423a',long:.68,bangs:.08},beard:{like:'mutton chops',tone:'#514239',length:.012,wide:.37,moustache:.63},
+ face:{kind:'man',age:55,eyes:{shape:'almond',size:.845,wide:1.065,lid:.28,iris:'#829ba3',inner:'#4a5e62',lash:.08},brows:{tone:'#432f25',tilt:.43,thick:.96,arch:.19,high:-.49},mouth:{wide:.83,curve:-.13,lips:.14}},
+ hair:{like:'side part',tone:'#332a25',long:.68,bangs:.08},beard:{like:'mutton chops',tone:'#382c25',length:.008,wide:.12,moustache:.63},
  wear:[{...jeans,tone:'#282729'},boots,
- {kind:'top',name:'Chambray',tone:'#7085a5',matter:'denim',fit:.23,sleeve:.52,neck:'v',open:.22,collar:'shirt',collarTone:'#8094af',close:'buttons',closeTone:'#ccc8b2',cuff:'band'},
+ {kind:'top',name:'Chambray',tone:'#7085a5',matter:'denim',fit:.23,sleeve:.52,neck:'v',open:0,collar:'shirt',collarTone:'#8094af',close:'buttons',closeTone:'#ccc8b2',cuff:'band'},
  {kind:'belt',tone:'#483424',matter:'leather',tie:'buckle'},
- {kind:'top',name:'Surplus field coat',tone:'#67634e',matter:'cloth',lining:'#423f32',neck:'v',open:.77,fit:.51,sleeve:.483,hem:'hip',trim:'#504d39',collar:'shirt',collarTone:'#696550',close:'snaps',closeTone:'#766748',cuff:'band',seams:'yoke',seamTone:'#534f3d',pockets:['chest','flap'],pocketTone:'#5e5a45',edge:'hem',edgeTone:'#575340'}],
- also:[{like:'cap',name:'Sun bleached deck cap',on:'crown',tone:'#67574e',tone2:'#51453e',tone3:'#897769',matter:'cloth',size:1.025}]})
+ {kind:'top',name:'Surplus field coat',tone:'#524f3f',matter:'cloth',lining:'#423f32',neck:'v',open:.77,fit:.51,sleeve:.483,hem:'hip',trim:'#504d39',collar:'shirt',collarTone:'#696550',close:'snaps',closeTone:'#766748',cuff:'band',seams:'yoke',seamTone:'#534f3d',pockets:['chest','flap'],pocketTone:'#5e5a45',edge:'hem',edgeTone:'#575340'}],
+ marks:[{on:'chest',of:'Surplus field coat',at:[-.56,.24],side:'front',size:.119,shapes:[{d:'M1 34 L99 34 L99 66 L1 66 Z',fill:'#a18c70'},{d:'M3 36 L97 36 L97 64 L3 64 Z',line:'#74614d',width:1,dash:[3,2]}]},{on:'chest',of:'Surplus field coat',at:[-.56,.24],side:'front',size:.096,text:'QUINT',bold:true,tone:'#46372c'}],
+ also:[{like:'cap' ,name:'Sun bleached deck cap',on:'crown',tone:'#3b312d',tone2:'#302823',tone3:'#897769',matter:'cloth',size:.97}]})
 // Each playable entry must supply its own proportions, height and motion cues.
 export const rigs=[
  {person:brody,height:1.82,width:.59,grip:-.047,swings:['slash','stab','chop']},
