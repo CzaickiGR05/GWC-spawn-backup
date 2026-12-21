@@ -21,7 +21,16 @@ fn environment(direction: vec3f) -> vec3f {
   return skyLight(direction, sunOff(direction));
 }
 // off: its sunOff. skyFoot is mixed in under skyBand.x, skyHigh over skyBand.y
+fn hudsonSky()->bool{return u32(mainCamera.space)==1u && mainCamera.at.x < -1500.;}
 fn skyLight(direction: vec3f, off: f32) -> vec3f {
+  if(hudsonSky()){
+    let y=direction.y;
+    let clear=mix(vec3f(.026,.234,.67),vec3f(.009,.076,.345),smoothstep(.18,.96,y));
+    let blue=mix(vec3f(.26,.56,1.04),clear,smoothstep(.035,.4,y));
+    let haze=mix(vec3f(.76,.855,.98),blue,smoothstep(-.012,.114,y));
+    let flare=vec3f(1.12,.854,.52)*(.23*exp(-off*6.)+.65*exp(-off*35.));
+    return mix(skyUnder,haze+flare,smoothstep(-.2,-.002,y));
+  }
   let up = direction.y;
   if (up < skyBand.x || up > skyBand.y) {
     if (up > skyBand.y) { return glowed(mix(mix(skyLow, skyUp, smoothstep(.07, .42, up)), skyHigh, skyEase((up - skyBand.y) / (1. - skyBand.y))), off); }
@@ -49,8 +58,20 @@ fn sky(direction: vec3f) -> vec3f {
   }
   return (wisped(seen, direction, off));
 }
-fn cloudLayer()->vec2f{return vec2f(740.,1680.);}
+fn cloudLayer()->vec2f{return select(vec2f(740.,1680.),vec2f(620.,2350.),hudsonSky());}
 fn clouds(at:vec3f)->vec4f{
+ if(hudsonSky()){
+   let u=(at.y-620.)/1730.;
+   let wind=vec3f(10.4,0.,-4.2)*mainCamera.time;
+   let q=(at+wind+vec3f(200.*u,0.,-150.*u))*vec3f(.00071,.00054,.00071);
+   let mass=cloudNoise(q).x;
+   let curls=cloudNoise(2.75*q+vec3f(0.,mainCamera.time*.002,0.)).yzw;
+   let n=mass*.684+dot(curls,vec3f(.18,.094,.042));
+   let shape=.564+.34*pow(abs(u-.26),1.52)+.35*(1.-smoothstep(0.,.11,u));
+   let rho=.0092*smoothstep(shape,shape+.144,n)*(1.-smoothstep(.76,.995,u));
+   let tintNY=mix(vec3f(.58,.705,.914),vec3f(1.18,1.135,1.06),smoothstep(.02,.47,u));
+   return vec4f(tintNY,rho);
+ }
  let h=(at.y-740.)/940.;
  let p=(at+vec3f(camera.time*6.,0.,camera.time*2.4))/870.;
  let n=cloudNoise(p).x*.62+cloudNoise(p*2.65).y*.235+cloudNoise(p*6.8).z*.105+cloudNoise(p*15.).w*.04;
@@ -58,7 +79,7 @@ fn clouds(at:vec3f)->vec4f{
  let density=.006*smoothstep(edge,edge+.125,n)*(1.-smoothstep(.74,1.,h));
  return vec4f(mix(vec3f(.76,.81,.89),vec3f(1.,.965,.93),h),density);
 }
-fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return mix(light,clouded(light,direction),.46);}
+fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return mix(light,clouded(light,direction),select(.46,.974,hudsonSky()));}
 struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f }
 // Offshore: wind combs the shorter waves across the longer Atlantic swell.
 var<storage,read> orcaWash:array<f32>;
