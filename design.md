@@ -163,3 +163,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 • No simultaneous world builds. Space 1 Amity, 4 Artisans. Release local scene before placing destination, show transfer only during in-game work.
 
 2026-12-21 • Camera and region follow the vehicle’s world while the player rides in local coordinates. First Light launches on South Beach as Brody, not from the board. Pause freezes the case, allows resume, restart or quit to beach.
+First Light extension • my timing: 3 live 100-second sweeps, ten contacts each, six required each, missed sweep repeats. Intercept beachgoers, tune harbor reports, track a great white. File at radio before 650s. Pauses and intro excluded.
