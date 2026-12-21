@@ -10,3 +10,4 @@ Play tuning: 1000 shark HP, 25 damage per telegraphed breach, seven seconds betw
 2026-12-21 — Each playable character must have a distinct skeleton and animation profile, never redress a shared player skeleton. My picks: Brody 1.82 m long legs, Quint 1.76 m broad shoulders, different grips and melee sequences.
 
 2026-12-21 — Both characters keep their own rigs. Bind helper weights to moving limb bones in avatar art; stock helper binding produced severe knee and shoulder spikes on creator desktop. Verified same view before and after.
+2026-12-21 — Brody's revolver matches supplied short-barrel photo. Replace auto fire / R fire with one round per press, R or LB or touch ammo strip for reload; empty reloads automatically. My game tuning: .23 s between presses, 1.55 s reload, hand-relative scale. Quint keeps repeat fire.
