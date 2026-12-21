@@ -42,7 +42,7 @@ export function select(p,nav,photos=[]){
  else if(row.length&&(key==='left'||key==='right'))idx=row[(row.indexOf(idx)+(key==='left'?-1:1)+row.length)%row.length]
  }
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.95,small=w<600
- const sig=["studio",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig)return null
+ const sig=["studio2",pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig)return null
  hide();last=sig
  const hero=!world?cast[idx]:null,locked=hero&&!unlocked(p,idx)
  const tall=portrait,u=Math.min(w/(tall?390:1080),h/(tall?770:620)),f=n=>`font-size:${Math.max(10,n*u)}px;`,rowStyle='display:flex;align-items:center;',green='color:#2ed573;font-weight:700;letter-spacing:.1em;',soft=pill+'background:#ffffff18;border:1px solid #ffffff26;',hot=pill+'background:#ff4757;',gap=16*u
@@ -66,21 +66,21 @@ export function select(p,nav,photos=[]){
  masks.push(mask(xx+width-1,Y,j===all.length-1?canvas.width-xx-width+1:gap+2,height))
  const hit=button(i,fill+'background:linear-gradient(transparent 50%,#06131b66 74%,#081620 94%);','',[box(`position:absolute;bottom:6%;width:100%;text-align:center;font-weight:650;font-size:${width*.083}px;`,names[i])])
  const icon=button('bio'+i,center+'position:absolute;right:6%;top:6%;width:2em;height:2em;border-radius:50%;border:1px solid #ffffffac;background:#102029cc;font:italic bold '+Math.max(17,width*.068)+'px Georgia;','i')
- return box(`position:absolute;left:${left}px;top:${top-h*.125}px;width:${width}px;height:${height}px;overflow:hidden;border-radius:18px;border:3px solid ${idx===i?'#ff4757':'#ffffff60'};box-shadow:0 0 0 5px #142832,0 9px 20px #0006;`,'',[hit,icon])})
- content=box('height:75%;position:relative;','',[box(green+f(15)+'position:absolute;top:4%;width:100%;text-align:center;',all.length?'ALL CHARACTERS':'NO MATCHES'),...tiles,box(center+'position:absolute;bottom:4%;width:100%;gap:1em;'+f(16),'',all.length?[button('ok',hot,'Deploy  ›'),button('info',soft,(v.info.label?v.info.label+'   ':'')+'Profile')]:[])])
+ return box(`position:absolute;left:${left}px;top:${top-h*.125}px;width:${width}px;height:${height}px;overflow:hidden;border-radius:18px;border:3px solid ${idx===i?'#ff4757':'#ffffff60'};box-shadow:0 0 0 10px #142832,0 9px 20px #0006;`,'',[hit,icon])})
+ content=box('height:75%;position:relative;','',[box(green+f(15)+'position:absolute;top:4%;width:100%;text-align:center;',all.length?'ALL CHARACTERS':'NO MATCHES'),...tiles,box(center+'position:absolute;bottom:4%;width:100%;gap:1em;'+f(16),'',all.length?[button('ok',hot,'Deploy  ›')]:[])])
  if(all.length&&!details)windows=masks
  }
- const foot=box(rowStyle+`height:11%;gap:${tall?1:2}em;justify-content:${tall?'space-between':'flex-end'};`+f(tall?14:16),'',[["ok","✕",world?'Select':'Deploy','#82c3ff'],['back','○','Back','#ff6572'],['search','△','Search','#2ed573'],...(v.inGame?[['pause','☰','Resume','white']]:[])].map(([k,g,t,c])=>button(k,rowStyle+'height:100%;gap:.4em;','',[...(pointer.touch||!v[k].label?[]:[box('font-size:.85em;font-weight:bold;padding:.24em .5em;background:#0003;border:1px solid #ffffff40;border-radius:.45em;color:'+c,v[k].label)]),box('',t)])))
+ const foot=box(rowStyle+`height:11%;gap:${tall?1:2}em;justify-content:${tall?'space-between':'flex-end'};`+f(tall?14:16),'',[["ok","✕",world?'Select':'Deploy','#82c3ff'],['back','○','Back','#ff6572'],['search','△','Search','#2ed573'],...(!world&&!pointer.touch?[['info','i','Profile','#bddbea']]:[]),...(v.inGame?[['pause','☰','Resume','white']]:[])].map(([k,g,t,c])=>button(k,rowStyle+'height:100%;gap:.4em;','',[...(pointer.touch||!v[k].label?[]:[box('font-size:.85em;font-weight:bold;padding:.24em .5em;background:#0003;border:1px solid #ffffff40;border-radius:.45em;color:'+c,v[k].label)]),box('',t)])))
  const panel=box(`position:absolute;left:${x+w*.05}px;top:${y}px;width:${w*.90}px;height:${h}px;`,'',[navBar,box('height:1.5%;'),content,box('height:1.5%;'),foot])
  const modal=[]
  if(details&&hero){
  const section=(title,lines)=>box(glass+'padding:1em;margin-bottom:1em;line-height:1.5;','',[box(green+'font-size:.85em;margin-bottom:.6em;',title),...lines.map(([k,value])=>box('display:flex;gap:4%;padding:.33em 0;border-top:1px solid #ffffff18;','',[box('width:32%;color:#b8c8d6;',k),box('width:64%;font-weight:600;',value)]))])
  const missions=LevelManager.missions.filter(m=>m.character===idx)
  const bio=box(glass+'padding:1.1em;line-height:1.55;margin-bottom:1em;','',[box('font-style:italic;color:#96f6be;margin-bottom:.8em;',`“${hero.quote}”`),box('',hero.bio)])
- const facts=section('IDENTITY',[['Franchise',hero.universe],['First appearance',hero.firstAppearance],['Location',hero.owl],['Vehicle',hero.vehicle],['Value',hero.gannoidsValue+' Gannoids'],['Status',unlocked(p,idx)?'Playable':'Locked']])
+ const facts=section('IDENTITY',[['Franchise',hero.universe],['First appearance',hero.firstAppearance],['Location',hero.owl],['Vehicle',hero.vehicle],['Original skin',hero.original(p)?'Unlocked':idx?'Play as Quint for 5 hours':'Complete all 10 levels'],['Value',hero.gannoidsValue+' Gannoids'],['Status',unlocked(p,idx)?'Playable':'Locked']])
  const kit=section('ABILITIES',[['Primary',hero.primary],['Melee',hero.melee],['Special',hero.gimmick],['Ultimate',hero.ultimate]])
  const looks=section('SKINS  ·  '+hero.skins.length,hero.skins.map((name,j)=>[String(j+1).padStart(2,'0'),name]))
- const levels=section('LEVELS BASED ON',hero.lbo.map(film=>[film,missions.filter(m=>m.film===film).map(m=>m.name).join('  ·  ')||'Free Roam']))
+ const levels=section(missions.length?'LEVELS BASED ON · COMING SOON':'MODE',hero.lbo.map(film=>[film,missions.filter(m=>m.film===film).map(m=>m.name).join('  ·  ')||'Free Roam']))
  const column=children=>box(`width:${tall?'100%':'49%'};`,'',children)
  profileScroll=spawn({style:`height:84%;overflow-y:auto;font-size:${Math.max(14,Math.min(21,w/81))}px;`,scroll:{},children:[box(`display:flex;justify-content:space-between;flex-direction:${tall?'column':'row'};`,'',[column([bio,facts]),column([kit,looks,levels])])]})
  modal.push(box(fill+backdrop+center,'',[box('width:88%;height:91%;','',[box(rowStyle+'height:16%;justify-content:space-between;','',[box(f(tall?21:34)+'font-weight:700;',hero.name),button('info',hot+f(16),'Close  ×')]),profileScroll])]))
