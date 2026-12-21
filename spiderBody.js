@@ -20,8 +20,8 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
 ${finish}
 fn fragment(c:VertexOutput)->Lit{
  let tag=c.cloth.w;var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
- let style=spiderBody_ink(c.thing);let p=c.cloth.xyz;
- if(style>0.){
+ let style=spiderBody_ink(c.thing);
+ if(style>0.){let p=c.cloth.xyz;
  var col=vec3f(.003,.003,.007);let cut=spiderBody_cut(c.thing);
  switch i32(round(tag)){
  case 4,10:{col=vec3f(.88,.021,.034);}
