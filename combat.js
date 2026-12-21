@@ -85,7 +85,7 @@ if(stow&&!swimming){
  const stepSpeed=Math.min(1,Math.hypot(p.motion.move.x,p.motion.move.z)/3.4),swing=Math.sin(clock*9)*stepSpeed
  const w=Math.min(1,(progress-.71)/.29)
  if(w>0){
- pose(shooter,'rightUpperArm',-.065+.32*swing+.026*Math.sin(clock*2),0,-.14,w)
+ pose(shooter,'rightUpperArm',-.065+.32*swing+.026*Math.sin(clock*2),0,-.60,w)
  pose(shooter,'rightLowerArm',.14+.18*stepSpeed,0,0,w)
  pose(shooter,'rightHand',.03,0,0,w)
  }
