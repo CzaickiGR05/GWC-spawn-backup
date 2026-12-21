@@ -17,7 +17,7 @@ let t=time.now,a=p.at,m=p.motion.move,b=p.starkRig||(p.starkRig=suit([a.space,a.
 if(!b.axis)b.axis=spawn({iron:{},passable:true,rotation:[0,0,0],at:[p,0,0,0]})
 let axis=b.axis,k=1-Math.exp(-dt*axis.iron.flightResponse.value),q=p.rotation.y,h=hypot(m.x,m.z),speed=hypot(h,m.vy)
 let remain=(j.land||0)-t
-if(remain>0&&(seat||m.airborne||v.hover||j.shot>t||blast||h>1.2&&remain<1.04)){remain=min(remain,.28);j.land=t+remain}
+if(remain>0&&(seat||m.vy>5&&remain<1.02||v.hover||j.shot>t||blast||h>1.2&&remain<1.04)){remain=min(remain,.28);j.land=t+remain}
 let fall=max(0,min(1,remain/.48)),sink=max(0,min(1,(1.24-remain)/.085));land=fall*fall*(3-2*fall)*sink
 if(land>0){jet=0;e=0;k=1}
 let walking=!land&&!seat&&!v.hover&&!m.airborne&&!m.swims&&v.hp>0
