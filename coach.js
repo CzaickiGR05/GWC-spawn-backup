@@ -15,7 +15,7 @@ function release(t,p,j,a,blast){let b=t.at,r=t.rotation,h=r.y,c=cos(h),s=sin(h),
 export function step(dt){for(let p of having('coach'))if(!p.joint?.free&&p.at.parent?.motorArt===undefined)destroy(p)
  for(let t of having('motorArt')){if(t.motorArt>1||!t.at)continue
  let list=parts(t),v=t.roadV||0,acc=max(-16,min(16,(v-(t.lastRoad||0))/max(dt,.001)));t.lastRoad=v
- for(let p of list){let j=p.joint;if(!j||j.free||!p.at)continue;let i=j.i,a=mounts[i],door=i<2||i===6,sign=i===0||i===6?-1:1,open=i===0&&(t.boarding||t.bailDoor>time.now),limit=i===2?1.15:i===3?1.59:i>=4&&i<=5?.9:1.32
+ for(let p of list){let j=p.joint;if(!j||j.free||!p.at)continue;let i=j.i,a=mounts[i],door=i<2||i===6,sign=i===0||i===6?-1:1,open=i===6&&!!t.visit||i===0&&(t.boarding||t.bailDoor>time.now),limit=i===2?1.15:i===3?1.59:i>=4&&i<=5?.9:1.32
  if(t.ruined||j.load>=a[8]){release(t,p,j,a,t.ruined);continue}
  let loose=j.load>=a[7],drive=open?1.22:0
  if(i===0&&p.passable&&!open&&j.q<.05)p.passable=false; if(!loose&&!open&&!j.q&&!j.w)continue

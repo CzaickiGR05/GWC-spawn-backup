@@ -5,6 +5,7 @@ import {raycast} from 'lib/ray'
 import {surge} from './arrival'
 let arm=3.45,zoom=0
 on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;if(!v||v.mode===0||v.mode===2||v.mode===7||(!v.destination&&v.mode===1)){let a=.19*Math.sin(now*.31);let d=(canvas.width<canvas.height?13:10)-surge*7;c.at=[2,d*Math.sin(a),1000+.42*Math.sin(now*.55),d*Math.cos(a)];c.rotation=[-.03*Math.sin(now*.55),a,0];continue}if(!p.at)continue;if(v.mode===1){if(p.showOwl&&exposing(c,dt))continue;c.at=[3,0,50,5];c.rotation=[0,0,0];c.camera=.48;continue}
+ if(p.deck?.boat?.at){let d=p.deck,t=d.boat,b=t.at,a=t.rotation.y,x=d.x,z=d.z,y=d.floor+1.49+.016*Math.sin(d.steps*9.52),s=Math.sin(a),q=Math.cos(a);c.at=[1,b.x+x*q+z*s,b.y+y-t.rotation.x*z+t.rotation.z*x,b.z+z*q-x*s];c.rotation=[c.eye.look.tilt,c.eye.look.turn,t.rotation.z];c.camera=1.31;continue}
  const ride=p.voyage?.seat;if(ride?.at){let b=ride.at,a=c.eye.look.turn,k=byId.get(ride.motorArt).sea,d=k?15:8,r=Math.max(-.85,Math.min(.08,c.eye.look.tilt-.27));let hit=k?0:ride.shock||0;c.camera=1.05+(k?0:(ride.pace||0)*.004)+hit*.09;r+=hit*.045*Math.sin(now*64);c.at=[1,b.x+Math.sin(a)*d,b.y+(k?3:1.35)-Math.sin(r)*d,b.z+Math.cos(a)*d];c.rotation=[r,a,k?0:ride.rotation.z*.13+hit*.028*Math.sin(now*43)];continue}
  zoom+=((p.shoulder&&v.mode===3?1:0)-zoom)*(1-Math.exp(-16*dt))
  const narrow=canvas.width<canvas.height,wide=me.fov||(narrow?1.3:canvas.height<480?.95:1.1)

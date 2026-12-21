@@ -31,8 +31,8 @@ for(let o of near([1,x,h,z],k?10:7,'cape'))if(o.cape>=21&&o.cape<=23){let dx=o.a
 return [h,pitch,roll]}
 function sit(p,t){remember(p,t.motorArt);p.climb=0;p.exiting=false;p.voyage.seat=t;speed=slide=steer=vy=0;t.gear=t.yawRate=0;kind=byId.get(t.motorArt).sea?1:0;p.shoulder=false;p.motion.move.x=p.motion.move.z=0;mainCamera.eye.look.turn=t.rotation.y;mainCamera.eye.look.tilt=0;engine=sound(kind?'cdn/sfx-marine-diesel-trawler-engine-idling-loop.mp3':'cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',t,{loop:true,gain:.52});sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t);clear()}
 function leave(p,t){t.paths=[];t.boarding=false;t.roadV=0;quiet();parkDial();p.climb=undefined;p.exiting=false;let a=t.rotation.y;for(let side of [-1,1]){let d=side*(kind?2.6:1.58),x=t.at.x+d*cos(a),z=t.at.z-d*sin(a),hit=raycast([1,x,t.at.y+2.6,z],[0,-1,0],6,t);if(hit&&hit.y>t.at.y+1.55)continue;p.at=[1,x,Math.max(-1.32,hit?.y??column(x,z,1))+.96,z];break}p.voyage.seat=null;p.motion.move.vy=0;engine?.stop(.4);rumble?.stop(.15);screech?.stop(.15);rumble=screech=null;t.passable=false;t.turnInput=0;t.yawRate=0;hide()}
-export function garage(p,dt,n){hide();let v=p.voyage,g=p.voyage,t=g.seat;if(!t||t.ruined||p.exiting||v.use.pressed||cancel.press.pressed||g.open.pressed||n.pause||v.mode!==3||v.hp<=0)parkDial();if(v.mode!==3||v.hp<=0){if(p.showroom)close(p);clear();if(t)leave(p,t);if(!v.inGame&&owned.length){for(let o of owned)if(o?.at)destroy(o);owned=[]}return false}let open=g.open.pressed||menu.press.pressed,ok=n.ok||accept.press.pressed,use=v.use.pressed||cancel.press.pressed
-if(t){if(t.ruined||p.fallState){leave(p,t);return true}if(use||open||n.pause){if(Math.hypot(speed,slide)>.16){dismount(p,t);return true}p.exiting=true}
+export function garage(p,dt,n){hide();let v=p.voyage,g=p.voyage,t=g.seat;if(p.deck&&(!p.deck.boat?.at||p.deck.boat.ruined||p.fallState||v.hp<=0||v.mode!==3)){unboard(p)}if(!t||t.ruined||p.exiting||v.use.pressed||cancel.press.pressed||g.open.pressed||n.pause||v.mode!==3||v.hp<=0)parkDial();if(v.mode!==3||v.hp<=0){if(p.showroom)close(p);clear();if(t)leave(p,t);if(!v.inGame&&owned.length){for(let o of owned)if(o?.at)destroy(o);owned=[]}return false}let open=g.open.pressed||menu.press.pressed,ok=n.ok||accept.press.pressed,use=v.use.pressed||cancel.press.pressed
+if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(t.ruined||p.fallState){leave(p,t);return true}if(use||open||n.pause){if(Math.hypot(speed,slide)>.16){dismount(p,t);return true}p.exiting=true}
  if(p.exiting||p.climb<1){p.climb=clamp((p.climb??1)+(p.exiting?-1:1)*dt/(t.motorArt?1.55:1.02),0,1);speed=slide=0
  t.boarding=p.climb<.76&&p.climb>.04; if(p.exiting&&p.climb<=0){leave(p,t);return true}
  if(p.climb<1){p.at=[t,t.motorArt?0:-.45,t.motorArt?4.4:1.055,t.motorArt?1.79:.095];return true}}
@@ -57,7 +57,7 @@ let b=ghost.at,r=ghost.rotation;purge(kind,null);let ride=spawn({motorArt:kind,a
 if(p.showroom){let id=catalog(p,n);if(id!==null){kind=id;ghost=spawn({hologram:kind,at:[1,0,0,0],passable:true,rotation:[0,0,0],color:[.74,.24,145]})}return true}
 if(open||ghost&&(n.back||swap.press.pressed||g.switcher.pressed)){clear();show(p,column(p.at.x,p.at.z,1)<-1.4);return true}
 if(ghost){if(n.pause||cancel.press.pressed){clear();return true}ghost.hologram=kind;let a=mainCamera.eye.look.turn,d=(byId.get(kind).sea?11:5.7)-clamp(mainCamera.eye.look.tilt*3,-4,1.3),x=p.at.x-sin(a)*d,z=p.at.z-cos(a)*d,[y,r,b]=check(x,z,a,kind,null,true);if(!allowed(p,kind))reason='Unlock '+(kind?'Quint':'Brody');ghost.at=[1,x,Math.max(-1.31,y,kind&&reason?column(x,z,1):y),z];ghost.rotation=[r,a,b];ghost.color=reason?[.68,.235,26]:[.8,.24,147];chip(line,reason||'Clear to deploy','50%','66%',reason?'#a32732':'#137347');chip(swap,(pointer.touch?'':g.switcher.label+' ')+byId.get(kind).name,'26%','76%');chip(accept,v.ok.label+' Deploy','59%','76%');chip(cancel,'×','80%','76%');if(ok&&!reason){sending=true;begin(ghost,byId.get(kind).sea);hide()}return true}
-if(pointer.touch)chip(menu,(pointer.touch?'':g.open.label+'  ')+'VU','50%','4%');for(let o of near(p,6,'motorArt'))if(!o.coast&&!o.ruined&&allowed(p,o.motorArt)&&(!o.passable||o.harbor)){chip(cancel,v.use.label+' Board '+byId.get(o.motorArt).name,'50%','69%');if(use){let ride=o;if(o.harbor){purge(o.motorArt,o);ride=spawn({motorArt:o.motorArt,at:[1,o.at.x,o.at.y,o.at.z],rotation:[0,o.rotation.y,0],passable:true});owned[o.motorArt]=ride;destroy(o)}else {purge(o.motorArt,o);o.passable=true}sit(p,ride);return true}break}return false}
+if(pointer.touch)chip(menu,(pointer.touch?'':g.open.label+'  ')+'VU','50%','4%');for(let o of near(p,6,'motorArt'))if(!o.coast&&!o.ruined&&allowed(p,o.motorArt)&&(!o.passable||o.harbor)){chip(cancel,v.use.label+' Board '+byId.get(o.motorArt).name,'50%','69%');if(use){let ride=o;if(o.harbor){purge(o.motorArt,o);ride=spawn({motorArt:o.motorArt,at:[1,o.at.x,o.at.y,o.at.z],rotation:[0,o.rotation.y,0],passable:true});owned[o.motorArt]=ride;destroy(o)}else {purge(o.motorArt,o);o.passable=true}if(ride.motorArt===1){ride.visit=true;p.deck={boat:ride,x:.16,z:4.53,steps:0};mainCamera.eye.look.turn=ride.rotation.y;mainCamera.eye.look.tilt=-.09;return explore(p,dt,false,false)}sit(p,ride);return true}break}return false}
 import {hurt} from './trauma'
 function drift(t,dt){let f=t.coast;if(!f)return
  let sea=t.motorArt===1,b=t.at,old=f.v,water=sea?0:surf(t,dt,old),drag=sea?.24:.046+water*1.7+(roadsD(b.x,b.z)>4?.32:0)
@@ -85,3 +85,19 @@ function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,s
  }else{p.motion.move.x=x;p.motion.move.z=z}
  speed=slide=steer=vy=0
 }
+
+function unboard(p){let t=p.deck.boat;p.deck=null;if(t?.at){t.visit=false;kind=1;leave(p,t)}else p.at=[1,0,1,4]}
+function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCamera.eye.look.turn-a,h=p.walk.move
+ if(out){unboard(p);return true}
+ let f=h.forward,r=h.right,dx=(r*cos(turn)-f*sin(turn))*dt*1.72,dz=(-r*sin(turn)-f*cos(turn))*dt*1.72
+ function fits(x,z){if(z>5.07||z< -1.23||abs(x)>1.14)return false
+ if(z>2.04&&z<2.78&&abs(x)>.317)return false
+ if(z>=2.78)return !(z<3.62&&x<-.26)&&!(z<3.36&&x>.62)
+ if(z<-.34&&x<.24||z<-.1&&x>.48||z>.17&&z<1.99&&x<-.183||z>1.05&&x>.74)return false
+ return true}
+ let X=d.x,Z=d.z;if(fits(X+dx,Z))d.x+=dx;if(fits(d.x,Z+dz))d.z+=dz
+ d.steps+=Math.hypot(d.x-X,d.z-Z);if(d.steps>.66){d.steps=0;sound('cdn/sfx-single-heavy-boot-on-hollow-dock-plank.mp3',null,{gain:.29,rate:.95+Math.random()*.12})}
+ d.floor=1.63+.23*clamp((2.87-d.z)/.71,0,1);p.at=[t,d.x,d.floor+.9,d.z];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.shoulder=false
+ let helm=d.z<.59,exit=d.z>3.27
+ if(helm||exit)chip(cancel,p.voyage.use.label+(helm?' Take helm':' Disembark'),'50%','85%');else if(d.z>2.31)chip(line,'Wheelhouse ahead','50%','85%')
+ if(use&&(helm||exit)){if(exit)unboard(p);else{p.deck=null;t.visit=false;sit(p,t)}}return true}
