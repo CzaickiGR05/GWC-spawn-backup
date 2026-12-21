@@ -12,6 +12,17 @@ const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b460
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
 // Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
 const proofs={
+ "spiderman_mcu_night_monkey":"cdn/value.0fe01ec2202abf43e17ebe0210eb9d973d29e06091757505f67957c4fd58d45a.webp",
+ "spiderman_mcu_upgraded":"cdn/value.2cd1b976e54dfef2bd470a08a6ecd78ede5d0e925cb48ebbb5d3bf876360d0a2.webp",
+ "spiderman_mcu_inside_out":"cdn/value.941185393d360787e86763ac2c9d2b59ae3bbe4f8bf099996dfbc3b03143a372.webp",
+ "spiderman_mcu_integrated":"cdn/value.60626e955d6a13d709c6dc0d32199afe7a554d9ae271dd5380984a602d0ab5ba.webp",
+ "spiderman_mcu_parker_unknown":"cdn/value.c965d9eaea12f7e42377da8cfe8e0ec12a0651f4528770f3d309a7e39dcf0faa.webp",
+ "spiderman_mcu_fresh_start":"cdn/value.31648c1ff5b9256ac3dec02ccddc4a013d31dadd3228cc9ac9482662befdec11.webp",
+ "spiderman_mcu_civil_war_bts":"cdn/value.323c08fd4e41efeb24ac0677a4158ac398074b5e4e4f29178736e7fbf6a763cd.webp",
+ "spiderman_tasm_tasm2":"cdn/value.7a1e90cc6b7bc65a6b39fb1a8c52dc7831811a84ee8fc5b546116eaca424ce2e.webp",
+ "spiderman_tasm_tasm":"cdn/value.73d3ba54c1ba5793d830c8aa528b0911799afbce1ef9c0a3491faeb9f12a6cf9.webp",
+ "spiderman_tasm_homemade":"cdn/value.88c4c8b36f64adf5febefb80e064e7daf87abe3606eec31a597d094390203e80.webp",
+
  "spiderman_raimi_friendly_neighbor":"cdn/value.77e427ed6a382912ea481dabedde5702ca2ca050823392cb2fc3016f5148a102.webp",
  "quint_default": "cdn/value.fd1cabb91d72f8955b2bfd27fe9a646f27b477ebcfefe38a86f9e31ff90650f7.webp",
  "quint_bandana": "cdn/value.c022ade4db1c570cc555501b29f94698ab96f3952716ae0b32d00e2c37f48760.webp",
