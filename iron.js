@@ -16,7 +16,8 @@ export const starts={walkFlex:{value:1,min:.35,max:1.55},flightResponse:{value:1
 export const local=true
 function ease(o,x,y,z,k){let r=o.rotation;r.x+=(x-r.x)*k;r.y+=(y-r.y)*k;r.z+=(z-r.z)*k}
 function clear(p){let b=p.starkRig;if(b){for(let o of b.bits)destroy(o);if(b.axis)destroy(b.axis);destroy(b);p.starkRig=null}if(p.jetSound){p.jetSound.stop(.2);p.jetSound=null}p.armor=null}
-export function step(dt){for(let p of having('player','voyage')){let v=p.voyage;if(v.hero<4||!v.inGame||p.crossing){if(p.starkRig||p.armor){clear(p);if(p.player===me){v.hover=false;v.jet=0}}continue}
+export function step(dt){for(let p of having('player','voyage')){let v=p.voyage;if(v.hero===6&&v.inGame&&!p.crossing){if(p.starkRig||p.armor)clear(p);if(p.performer?.avatar&&!v.seat&&!p.deck)stance(p,p.performer,dt);continue}
+if(v.hero<4||!v.inGame||p.crossing){if(p.starkRig||p.armor){clear(p);if(p.player===me){v.hover=false;v.jet=0}}continue}
 let mark=v.hero===6?180:v.hero===5?(equipped(p,doom)?.visualOverride?.mark||140):equipped(p,profile)?.visualOverride?.mark||0
 if(p.starkRig&&p.starkRig.mark!==mark){if(mark===180||p.starkRig.mark===180||(mark>=140)!==(p.starkRig.mark>=140)){p.armor=null;v.hover=false;v.jet=0}let old=p.starkRig;for(let o of old.bits)destroy(o);if(old.axis)destroy(old.axis);destroy(old);p.starkRig=null}
 let t=time.now,a=p.at,m=p.motion.move,b=p.starkRig||(p.starkRig=suit([a.space,a.x,a.y,a.z],0,mark)),j=p.armor||{},seat=v.seat,jet=seat?0:v.jet,land=max(0,((j.land||0)-t)*2),e=j.until>t?j.emote:0,blast=j.beam>t

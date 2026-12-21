@@ -241,3 +241,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Visor should last forever: focused fire now sustains without fuel or cooldown while held, with the banked reflection on release. Planet Splitting Force remains separate.
 2026-12-21 • Scott’s visor ends at the temples; no lens or band behind the head.
 2026-12-21 • Optic impacts now dislodge debris, rattle nearby New York panes and scar surfaces on sustained fire, reflected shots and the ultimate; kinetic only.
+2026-12-21 • Cyclops uses the same fitted human body, layered clothing, hair, face and driving rig as the Jaws leads instead of linked armor; temple IK and X harness are Scott-specific.

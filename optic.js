@@ -1,3 +1,6 @@
+import {pose,motion,play,stop} from 'lib/motion'
+import {bodies} from 'lib/bodies'
+import {hand} from 'lib/hands'
 import {finish} from "./pulseHit"
 import {strikeAt} from "./impacts"
 import {level} from "lib/water"
@@ -48,7 +51,20 @@ if(input.fire&&j.draw==null)j.draw=t;if(input.fire&&j.draw!=null&&t-j.draw>=.4){
 if(!input.fire&&j.draw!=null){let focus=t-j.draw>=.4;j.draw=null;j.tap=t+.27;j.next=t;path(o,u,focus?2:1,focus?.23:.094,false,false,false);zap(p,focus?.73:1.23);v.charge=min(100,v.charge+(focus?7:3))}}
 export function command(p,k,tell){let j=state(p);j.em=k+1;j.until=time.now+3;tell(['To me, my X-Men. Stay sharp.','Textbook execution. Just like we drilled in the Danger Room.',"That wasn't the plan. Improvising gets people hurt.","Heh. Looks like we didn't even need Plan B."][k],4);p.bark?.stop(.1);p.bark=sound(['cdn/value.59e5ffd00dd1cadbb7ae986346da9ee3430ddedaf9e67ffccd4682ff1c16cc51.mp3','cdn/value.feb12189e732603aeedf7d59529151f81c4bbb04dc0eca68aeb478ccf97959e3.mp3','cdn/value.b613c63906f36fb291e35892b04e511d45e0eb98637a2cf23f64ad2fc1ec62d6.mp3','cdn/value.61689caa607ccf439b5ff107bc4753ae10f3273715ac210b5eed48a0a418a260.mp3'][k],p,{group:'voice'})}
 export function stance(p,b,dt){let j=state(p),m=p.motion.move,t=time.now,h=min(1,hypot(m.x,m.z)/7),w=sin(t*13)*h,um=j.um>t,e=j.until>t?j.em:0,tap=j.tap>t||j.lock!=null||j.draw!=null||e===1||e===3,slide=j.slide>t,kick=j.slam||j.vault>t||j.combo===1&&t-j.last<.36,low=slide||j.land>t
-b.axis.at=[p,0,low?-.31:um?-.08:.012+.025*Math.abs(w),0];b.axis.rotation=[0,0,p.voyage.hp<=0?1.5:0];b.at=[b.axis,0,0,0];b.rotation=[slide?.49:-.13*h,kick&&!j.slam&&! (j.vault>t)?(t-j.last)*17.45:0,0];b.head.rotation=[j.cushion?-.88:e===2?.19*sin(t*6):.12*h,e===3?.34*sin(t*7):0,e===4?.18:0];for(let {arm,leg,hand,foot,s} of b.links){let up=um||tap&&s>0,jab=j.combo===0&&t-j.last<.2&&s>0;arm.size=hand.size=foot.size=[1,1,1];arm.at.x=s*.266;arm.rotation=[up?1.36:jab?1.56:e===2?.92:.15-s*w*.62,0,up?s*.24:s*.14];hand.rotation=[up?2.48:jab?0:e===2?1.16:.36+h*.63,0,up?-s*.59:e===2?-s*1.42:0];leg.rotation=[kick&&s>0?1.58:low?1.19:um?.34:s*w*.78,0,um?s*.44:low?s*.31:s*.065];foot.rotation=[low?-1.65:um?-.54:-.07-max(0,-w*s)*.95,0,0]}}
+let rig=bodies.rest(b)?.rig;if(!rig)return
+let reach=um?2:tap?1:0
+if(reach!==b.reaching){if(b.touchClip)stop(b,b.touchClip,.09);b.reaching=reach
+ if(reach){b.touchClip=motion(rig,'optic temple '+reach,1,c=>{for(let s of reach===2?[-1,1]:[1]){let id=s===1?'rightHand':'leftHand';c.ik(id,s*.083,.387,-.036);c.pole(id,s*.23,.2,-.15)}},{loop:true,keys:2});play(b,b.touchClip,{fade:.065,here:true})}
+ for(let side of ['left','right'])hand(b,side,reach&&(side==='right'||um)?{index:[0,0],middle:[0,0],ring:[1,1],little:[1,1]}:null)}
+if(low||um)b.at.y-=low?.22:.066
+b.rotation.y+=kick&&!j.slam&&!(j.vault>t)?(t-j.last)*17.45:0
+pose(b,'head',j.cushion?-.74:e===2?.16*sin(t*6):0,e===3?.33*sin(t*7):0,e===4?.16:0,e||j.cushion||tap||um?1:0)
+pose(b,'chest',slide?.41:um?-.17:0,0,0,slide||um?1:0)
+for(let s of [-1,1]){let side=s===1?'right':'left',jab=j.combo===0&&t-j.last<.2&&s>0,active=low||um||kick
+pose(b,side+'UpperLeg',kick&&s>0?1.62:low?1.12:.36,0,s*(um?.43:.24),active?1:0)
+pose(b,side+'LowerLeg',low?-1.63:um?-.62:-.11,0,0,active?1:0)
+pose(b,side+'UpperArm',jab?1.55:.89,0,-s*.84,jab||e===2?1:0)
+pose(b,side+'LowerArm',jab?.05:1.56,0,0,jab||e===2?1:0)}}
 function percussion(p,j,h,u,um,heavy){
  let t=time.now;if(um&&j.thump>t)return;j.thump=t+.105
  let {x,y,z,nx,ny,nz,thing}=h,space=p.at.space,mat=finish(h),wet=mat==='water',hard=mat==='metal'||mat==='glass',power=um?2:heavy?1.35:1
