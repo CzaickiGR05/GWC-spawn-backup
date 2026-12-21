@@ -33,11 +33,11 @@ export function syncActors(){
  if(!p.voyage.inGame&&p.voyage.mode!==3){p.performer=null;continue}
  const b=actor(p);let seat=p.voyage?.seat;if(seat||b.riding){
  const w=seat?1:0,turn=seat?.turnInput||0;b.riding=!!seat
- for(let bone of ['hips','spine','chest'])pose(b,bone,bone==='chest'?-.085:0,0,turn*.03,w)
- pose(b,'head',.075,-turn*.28,0,w)
+ for(let bone of ['hips','spine','chest'])pose(b,bone,bone==='chest'?.08:0,0,turn*.03,w)
+ pose(b,'head',-.055,-turn*.28,0,w)
  for(let side of ['left','right']){let d=side==='left'?-1:1
  pose(b,side+'UpperLeg',1.54,-d*.105,0,w);pose(b,side+'LowerLeg',-1.13,0,0,w)
- pose(b,side+'UpperArm',.94-d*turn*.31,0,-d*.64,w);pose(b,side+'LowerArm',.96,-d*.15,0,w);pose(b,side+'Hand',-.14,0,d*.04,w)
+ pose(b,side+'UpperArm',1.17-d*turn*.255,0,-d*.64,w);pose(b,side+'LowerArm',.98,-d*.22,0,w);pose(b,side+'Hand',-.14,0,d*.04,w)
  }}if(seat){b.avatar.grounded=false;b.at=[seat,seat.motorArt?0:-.45,seat.motorArt?4.4:1.055,seat.motorArt?1.79:.095];b.rotation=[0,0,0];continue}b.at=[p.at.space,p.at.x,p.at.y+(b.size.y-p.size.y)*.5,p.at.z];b.rotation.y=p.rotation.y;b.avatar.grounded=p.motion.move.stands&&!p.motion.move.swims
  }
  for(const b of having('portraitBody'))if(!b.driver?.voyage||b.driver.performer!==b)destroy(b)
