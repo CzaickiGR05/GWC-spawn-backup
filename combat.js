@@ -1,10 +1,10 @@
 import {act} from 'lib/avatar/acts'
 import {hand as grasp} from 'lib/hands'
 import {PERSON} from 'lib/avatar/motion'
-import {motion,play,stop} from 'lib/motion'
+import {motion,stop} from 'lib/motion'
 const aiming=motion(PERSON,'Deck guard',1,(p,t)=>{p.ik('rightHand',.132,.214,-.258);p.ik('leftHand',.056,.19,-.302)},{loop:true})
 import {sound} from 'lib/sound'
-let raised=null, readyUntil=0, traveling=false
+let clearedAim=false
 let all=[],targets=[],fish,gun,barrel,clock=0,delay=0,combo=0,last=-2,lock=0,freeze=0,ult=0,ammo=6
 function make(n,x,y,z){let t=spawn({tackle:n,at:[1,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:true});all.push(t);return t}
 function remove(t){if(t){destroy(t);all=all.filter(a=>a!==t)}}
@@ -27,12 +27,9 @@ if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35)
 if(lock>0&&q){if(!barrel)barrel=make(3,0,0,0);barrel.at=[1,f.x+2,-.88,f.z];line(f,barrel.at,11,.034,.035)}}
 if(barrel&&(!fish||lock<=0)){remove(barrel);barrel=null}
 let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.31,n=melee?8:ult>0&&!q?7:q?6:5
-let changedGun=!gun||gun.tackle!==n;if(changedGun){if(gun){stop(p,aiming,.06);grasp(p,'right',null);grasp(p,'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:p,on:'rightHand',grip:[0,-.05,0]}});all.push(gun);grasp(p,'right',gun);raised=false}
-const gait=p.motion.move,speed=Math.hypot(gait.x,gait.z)
-traveling=speed>(traveling?.35:1.1)
-if(input.fire)readyUntil=clock+.46
-const shouldRaise=!melee&&!gait.swims&&!gait.climbs&&!gait.airborne&&!v.panic&&(!traveling||readyUntil>clock)
-if(raised!==shouldRaise){if(shouldRaise)play(p,aiming,{fade:.16});else stop(p,aiming,.18);raised=shouldRaise}
+let changedGun=!gun||gun.tackle!==n;if(changedGun){if(gun){stop(p,aiming,.06);grasp(p,'right',null);grasp(p,'left',null)}remove(gun);gun=spawn({size:[1,1,1],passable:true,tackle:n,worn:{by:p,on:'rightHand',grip:[0,-.05,0]}});all.push(gun);grasp(p,'right',gun);}
+// Release the loop on devices that were playing it before the change.
+if(!clearedAim){stop(p,aiming,.08);clearedAim=true}
 let best=100,target=null,box=null
 function aim(t,r){let b=t.at,X=b.x-cam.at.x,Y=b.y-cam.at.y,Z=b.z-cam.at.z,d=Math.hypot(X,Y,Z),dot=(X*x+Z*z)*Math.cos(k)+Y*Math.sin(k),miss=Math.sqrt(Math.max(0,d*d-dot*dot));if(dot>0&&d<55&&miss<(r?1.35+d*.1:6+d*.19)&&miss/d+(r?0:-.12)<best){best=miss/d+(r?0:-.12);target=t;box=r}}
 for(let r of targets)if(r.t)aim(r.t,r);if(fish)aim(fish,null)
