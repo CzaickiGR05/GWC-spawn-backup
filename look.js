@@ -35,6 +35,7 @@ fn skyLight(direction: vec3f, off: f32) -> vec3f {
 fn skyEase(t: f32) -> f32 { return t * (t * (3. - 2. * t)); }
 fn glowed(seen: vec3f, off: f32) -> vec3f { return mix(seen + (.92 * skyWarm - .92 * seen) * exp(-off / .05), skyGlow, exp(-off / .016)); }
 fn sky(direction: vec3f) -> vec3f {
+ if(camera.at.x>950.){return wisped(mix(vec3f(1.1,.64,.65),vec3f(.025,.29,.91),smoothstep(-.03,.53,direction.y)),direction,sunOff(direction));}
   if(u32(camera.space)==2u){return vec3f(.001,.003,.011)+vec3f(.006,.014,.052)*exp(-3.*abs(direction.y));}
   let off = sunOff(direction); let toSun = dot(direction, sunDirection()); let seen = skyLight(direction, off);
   // the sun's glare, skipped where it adds nought; its disc: the sky's one light over 1.25
@@ -106,6 +107,7 @@ fn shoreWear(p:vec3f)->f32{
  return .47*a+.33*b+.2*sin(dot(v,vec2f(6.6,4.4))+a+b);
 }
 fn lit(s: Lit) -> vec4f {
+ if(camera.at.x>950.){let rim=pow(1.-clamp(dot(s.normal,normalize(camera.at-s.at)),0.,1.),3.);return vec4f(mix(matteOf(s.color,s.at,s.normal)*vec3f(1.17,1.08,1.)+s.emissive+rim*vec3f(.12,.08,.06),vec3f(.49,.41,.84),smoothstep(50.,230.,distance(s.at,camera.at))*.74),1.);}
  let wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;
  let aged=s.color*(vec3f(1.)+vec3f(.84,1.,1.11)*wear*s.roughness);
   // glints and the sky in it, asked ahead of its matte light: none, all rough, no metal

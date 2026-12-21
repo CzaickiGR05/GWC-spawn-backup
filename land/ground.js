@@ -1,5 +1,6 @@
+import {vale} from "../vale"
 import {noise2} from 'lib/noise'
-export const surfaces={beach:'cdn/texture-soft-pale-golden-fine-beach-sand-delicate-wind-ripples-smooth-pure-grains.png.pbr.json',grass:'cdn/texture-salty-coastal-scrub-grass-dirt.png.pbr.json',road:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
+export const surfaces={beach:'cdn/texture-soft-pale-golden-fine-beach-sand-delicate-wind-ripples-smooth-pure-grains.png.pbr.json',grass:'cdn/texture-salty-coastal-scrub-grass-dirt.png.pbr.json',road:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json',lawn:'cdn/texture-lush-emerald-stylized-meadow-grass.png.pbr.json',court:'cdn/texture-warm-creamy-gold-limestone-cobblestone.png.pbr.json'}
 import {bank,roads} from '../geography'
 function lineD(x,z,a,b,u,v){let t=Math.min(1,Math.max(0,((x-a)*u+(z-b)*v)/(u*u+v*v)));return Math.sqrt((x-a-u*t)**2+(z-b-v*t)**2)}
 export function marketD(x,z){if(x< -61||x>66||z< -9||z>48)return 1000
@@ -8,6 +9,7 @@ export function roadsD(x,z){let d=marketD(x,z);d=Math.min(d,lineD(x,z,-174,247,-
 export function pathsD(x,z){let d=1000;d=Math.min(d,lineD(x,z,41,10,70,109));d=Math.min(d,lineD(x,z,111,119,70,109));d=Math.min(d,lineD(x,z,-96,144,207,-25));d=Math.min(d,lineD(x,z,111,119,137,27));d=Math.min(d,lineD(x,z,248,146,102,10));d=Math.min(d,lineD(x,z,248,146,3,-178));d=Math.min(d,lineD(x,z,-140,282,26,-62));d=Math.min(d,lineD(x,z,-114,220,18,-76));d=Math.min(d,lineD(x,z,181,228,0,39));d=Math.min(d,lineD(x,z,350,238,0,25));return d}
 function sat(t){return Math.max(0,Math.min(1,t))}
 export function column(x,z,space){
+ if(space===1&&x>950)return vale(x-1200,z)
  const h=terrainHeight(x,z,space)
  if(space!==1)return h
  const market=marketD(x,z)
@@ -55,6 +57,7 @@ for(let path of roads){let [x,z]=path[0],run=0
 export const shader=`
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 fn fragment(c:VertexOutput)->Lit{
+ if(c.at.x>950.){let p=c.at.xz-vec2f(1200.,0.);let s=ground(c,3,3.);let b=ground(c,4,4.);let path=min(abs(p.x-2.*sin(p.y*.12)),abs(p.y-.15*p.x+2.*sin(p.x*.14)));let t=max(1.-smoothstep(13.,14.,length(p)),1.-smoothstep(2.,3.,path+s.height));let green=vec3f(.088,.39,.028)*(.69+s.color.g+s.height*.47+.22*sin(p.x*.5));return Lit(mix(mix(vec3f(.38,.19,.105),green,smoothstep(.49,.81,c.normal.y)),vec3f(.62,.4,.21)*(.48+b.color.r),t),c.at,normalize(mix(s.normal,b.normal,t)+c.normal),.83,0.,vec3f(0.));}
  let ray9=camera.at-c.at;
  let view9=normalize(ray9);
  let near9=(1.-smoothstep(3.,16.,length(ray9)))*smoothstep(.06,.32,view9.y)*min(1.,camera.detail*1.6);
