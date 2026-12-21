@@ -25,4 +25,5 @@ let tracks=[],last='';export function soundtrack(v){let state=v.mode<3||v.mode==
  add('cdn/sfx-wooden-boat-hull-creaking-ropes-straining-waves-lapping-loop.mp3',.88,'sfx',[1,4.1,.9,-17]);
  add('cdn/sfx-distant-gulls-calling-over-quiet-harbor-air-loop.mp3',.86,'sfx',[1,-5,5,-8]);
  add('cdn/sfx-gentle-sea-sloshing-against-pier-pillars-loop.mp3',.83,'sfx',[1,-2.8,.15,-32]);
+ for(let x of [140,215,290,365,425]){add('cdn/sfx-small-waves-folding-onto-sand-surf-foam-hiss-loop.mp3',1.4,'sfx',[1,x,-.7,265]);add('cdn/sfx-distant-gulls-calling-over-quiet-harbor-air-loop.mp3',.8,'sfx',[1,x,5,253])}
  if(state==='attack3d')add('cdn/music-tense-maritime-thriller-urgent-orchestral-low-strings-staccato-dark-horns-percussion-loop.mp3',.56,'music')}}
