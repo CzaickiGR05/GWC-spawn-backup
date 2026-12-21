@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 623,
-  "updatedAt": "2026-12-21T22:36:38.079Z",
+  "basedOnSpecVersion": 648,
+  "updatedAt": "2026-12-21T23:01:15.272Z",
   "summary": "Gannon’s World Collider spans Amity, Artisans Valley and Marvel New York, with free roam, cases, vehicles and five playable characters. voyage.js routes destinations and player modes; scene builders, shared character systems and ordered world tools supply play.",
   "scriptPaths": [],
   "places": [
@@ -12,14 +12,14 @@
     "space 5 - outfit fitting studio; fitting.js stages live human rigs or Spider-Man, a plinth and studioWall for portraits; preview things are dynamic, with no start-data file."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js HUD; titles.js title/settings; relay.js cast wheel; instruments.js gauges.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js HUD/pause; titles.js title/settings; relay.js cast wheel; instruments.js vehicle gauges.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js collection; pad.js HUD/pause; chart.js map and nyAtlas.js city atlas; showroom.js fleet; garage.js controls; firstLight.js/cove.js cases.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js cast of 5: Brody, Quint, Spyro, Spider-Man and Iron Man; actors.js, wings.js, spiderBody.js and iron.js suit; profiles define cuts/editions. stark.js tower, penthouse.js interior.",
+    "Characters/models - catalog.js cast of 5: Brody, Quint, Spyro, Spider-Man and Iron Man; actors.js, wings.js, spiderBody.js and iron.js rigs. motorArt.js builds VU bodies incl. 1932 Ford via vehicles/ford_flathead_roadster_1932.js; garage.js places and drives them.",
     "Pictures - fitting.js live bust/portrait captures; stills.js world photos; logo/procedural franchise graphics, no generated 2D art. Marvel logo cdn/image-u2m7ajrm5.webp",
-    "Sounds - titles.js region score incl. Marvel cdn/hub-base-track-quiet-npbk0hzg.mp3; coastline.js district beds incl. cdn/sfx-new-york-avenue-passing-taxis-soft-tires-occasional-distant-horn-and-street-chatter-outdoors-loop.mp3; cases and character voice/vehicle clips.",
-    "Effects/materials - land/ground.js terrain/surfaces; highrise.js red-brick PBR; look.js city atmosphere; stark.js tower shader; alloy.js metallic/emissive Iron Man armor; penthouse.js walnut, metal, linen and illuminated interior; repulse.js beam traces.",
-    "Repeated play parts - walk.js movement/swim and aerial.js Peter traversal; combat.js/silkFight.js attacks; iron.js flight/weapons; fracture.js breakables; gannoid.js pickups; garage.js driving; traffic.js and ny.js vehicles/lanes."
+    "Sounds - titles.js region score incl. Marvel cdn/hub-base-track-quiet-npbk0hzg.mp3; coastline.js district beds; Iron Man jet/repulsor and new Ford V8 idle/horn in iron.js/garage.js, including cdn/sfx-1932-ford-flathead-v8-hot-rod-deep-lumpy-burbling-exhaust-idle-loop.mp3.",
+    "Effects/materials - land/ground.js terrain/surfaces; highrise.js brick PBR; alloy.js armor; motorArt.js vehicle surfaces; sear.js burn marks spawned by pulseHit.js; repulse beams and gannoid.js pickups.",
+    "Repeated play parts - walk.js movement/swim and aerial.js Peter traversal; combat.js/silkFight.js attacks; iron.js flight/weapons; fracture.js breakables; gannoid.js pickups; garage.js driving; traffic.js/ny.js vehicles and lanes."
   ],
   "roots": [
     "world.yml - ordered tools start ny, then land/light/cloud/water/fog/sound and arrival; garage precedes traffic; iron runs after spiderStage and before spiderBody, then presentation tools.",
@@ -34,20 +34,22 @@
     "outfits.js, amityKit.js, orcaKit.js - stable skin IDs, equipped choices and costume cuts; actors.js, wings.js, select.js, skins.js and fitting.js resolve appearances.",
     "spiderProfile.js - Peter skin categories/cuts and shader finish names; spiderBody.js reads finishes and outfits.js resolves equipped appearance; spider.vu describes Spider-Mobile.",
     "dragonProfile.js - Spyro level and edition appearance records; wings.js resolves edition/palette while dragonCut.js renders cut geometry and shader.",
-    "ironProfile.js - Iron Man cast/profile, Mark 7 default skin and metadata; catalog.js registers it, while iron.js implements the deployed suit and actions.",
+    "ironProfile.js - Iron Man profile, Mark 7 default and armor cuts; catalog.js registers it, iron.js implements the suit; 1932 Ford VU metadata references vehicles/ford_flathead_roadster_1932.",
     "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, follow.js reads fittingRoom cameraAt.",
     "skins.js - cast skin collection and local selection/layout/input; select.js and roam.js open it, roam.js calls skinStep while fittingRoom exists.",
-    "marvel.js and nyAtlas.js - 37 New York destination register, discovery, route and atlas UI; chart.js and roam.js use stops, city.js and voyage.js use registry/build data."
+    "durability.js - buildsHP per-hero max HP and blast/fall/impact/launch multipliers; trauma.js uses injury() and buildsHP for damage, knockback and recovery."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds and nyFound; routes transfers and opens skins.",
     "firstLight.js and cove.js - per-player case stages, timers, props, people, audio and case camera; LevelManager stores cleared/lastAmity; pad.js and duty.js render/check cases.",
-    "catalog.js and profiles - cast/world/mission definitions, skin cuts and edition/vehicle metadata; ironProfile.js adds Iron Man and Mark 7 profile data.",
+    "catalog.js and profiles - cast/world/mission definitions, skin cuts and edition/vehicle metadata; ironProfile.js adds Iron Man profiles, armor skins and Ford VU data.",
     "realm.js/valleyBuild.js - realm props and enemy valeNest/valeHP/valeWind/valeNext/valeDead/valeLit; valleyBuild updates voyage boss/hp/charge on combat.",
     "walk.js on you.yml - player movement/jump/swim and surface state; writes motion.move/footfalls; aerial.js adds Peter weaving, zip and web/perch state.",
     "eye.js - local eye.look and eye.own aim/camera link; follow.js positions camera, including fittingRoom cameraAt; combat.js and impacts.js trace mainCamera.",
     "actors.js/wings.js and iron.js - Brody/Quint, Spyro and Iron Man rigs; spiderBody.js owns Peter cut/ink/pose rows; iron.js maintains p.starkRig and p.armor suit/action state.",
-    "coastline.js - per-player ambientLevel, surfVolume, shoreMeters and streetSounds; computes shoreline/district beds and plays/fades local ambient clips."
+    "coastline.js - per-player ambientLevel, surfVolume, shoreMeters and streetSounds; computes shoreline/district beds and plays/fades local ambient clips.",
+    "garage.js, chassis.js, handling.js and motorArt.js - vehicle spawn, motorArt/seat/instrument state, terrain contacts, suspension and drive; fleet.js supplies VU records and allows/purges vehicles.",
+    "trauma.js - voyage.hp/hit and p.fallState injury/recovery; durability.js scales hero-specific damage. pulseHit.js applies Iron Man blast impacts and spawns sear.js burn decals; sear.js decays sear."
   ],
   "flows": [
     "world.yml order → ny lanes, environment and sound, arrival, garage then traffic, fracture/coach/damage/burning/chassis, portraitBody, spiderStage, iron, spiderBody and presentation tools.",
@@ -57,11 +59,11 @@
     "catalog.js LevelManager trigger → roam.js starts First Light at [1,211,266] or The Boy and The Blood at [1,326,266] for Brody; second case requires first cleared.",
     "roam.js routes active inquiry → duty.js checks police-duty failures and draws pad.js; firstLight.js/cove.js use locals, terrain and audio to advance cases and completion.",
     "land/ground.js routes Artisans terrain to vale.js → valleyBuild.js places props in space 4 near x=1200; Amity remains space 1.",
-    "roam.js reads player/seat location → realm.site() for Artisans or case triggers for Amity; chart.js maps regions, nyAtlas.js routes New York and records voyage.nyFound.",
-    "marvel.js owls register 37 New York sites → city.js builds exteriors/doors; site 0 creates stark.js tower and penthouse.js interior; nyAtlas.js routes/discovers sites.",
-    "roam.js proximity/vertical position at Avengers Tower → Elevator gates transfer between street level and penthouse floor; city.js places penthouse at tower crown.",
+    "roam.js reads player/seat location → realm.site() for Artisans or case triggers for Amity; chart.js maps regions, nyAtlas.js routes/discovers New York and records voyage.nyFound.",
+    "marvel.js registers 37 New York sites → city.js builds exteriors/doors; site 0 creates stark.js tower and penthouse.js interior; nyAtlas.js routes/discovers sites.",
     "walk.js calls aerial.weave() for Peter → facade.js supports wall grip; aerial writes traversal, spiderBody.js animates it and aerial.threads() draws webs.",
-    "walk.js imports iron.thrust/grounded and combat.js imports iron.weapons → voyage hero 4 drives suit flight/actions; iron.suit spawns alloy parts and repulse beam-trace things."
+    "walk.js imports iron.thrust/grounded and combat.js imports iron.weapons → voyage hero 4 drives suit flight/actions; iron.js calls pulseHit() for blast impacts, which spawns sear decals and damages surroundings.",
+    "garage.js reads fleet.js VU data → motorArt.js builds vehicle meshes, handling.js drives and chassis.js settles them; Ford motorArt 16 selects its body, rear-slip/gear tune and instruments."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary by player.",
@@ -70,7 +72,7 @@
     "combat.js, actors.js, flame.js, wings.js, iron.js and valleyBuild.js - Brody/Quint combat, Spyro flight/fire, Iron Man hover/weapons and Artisans enemies/boss vary by hero and region.",
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
-    "garage.js, fleet.js, motorArt.js, handling.js, chassis.js and traffic.js - Blazer, Orca, Spider-Mobile, civilian cars and NYC taxis vary by model/handling; traffic follows lane loops.",
+    "garage.js, fleet.js, motorArt.js, handling.js, chassis.js and traffic.js - Blazer, Orca, Spider-Mobile, Ford Roadster, civilian cars and NYC taxis vary by body/handling; traffic follows lane loops.",
     "coastline.js, titles.js and look.js - New York shoreline and district ambience vary by listener coordinates; music and sky/grade switch by Marvel location."
   ],
   "probableOrphans": [
@@ -83,7 +85,7 @@
     "world.yml order places garage before traffic and portraitBody before spiderStage, iron and spiderBody. Scene builders and case/duty/skin handlers are dynamic calls, not tools.",
     "LevelManager.ready requires earlier missions for the same film to be cleared; stories 1–5 share the JAWS film record and progress via voyage.cleared and lastAmity.",
     "Marvel New York's 37 numbered owls share atlas, discovery, doors and city construction; preserve 80 m grid, x≈−3000 origin, river crossings and cityRev 10. Tower penthouse is on the crown; street/helipad access uses roam.js gates.",
-    "Spyro editions retain wings/drake rig and switch per-part dragonCut; keep local cut selection and drake.js base-mesh suppression coordinated. Iron Man is catalog hero index 4; iron.js suit pieces use alloy.js property and world tool order."
+    "Spyro editions retain wings/drake rig and switch per-part dragonCut; coordinate its local cut selection with drake.js mesh suppression. Iron Man is hero index 4; motorArt 16 is Ford Flathead, retaining garage bindings and shared drive solver."
   ],
-  "basedOnManifest": "a8376c5c8983368be6f2350155f14c6f795b997232473fcd5f9fc4fa77de337d"
+  "basedOnManifest": "073ff55a08af877c967259dec0204c8dda72898800e4ad7787719376f7f1cfdb"
 }
