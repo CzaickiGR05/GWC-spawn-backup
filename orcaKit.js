@@ -31,7 +31,7 @@ function deckCoat(a,land){
  if(land)return
  a.hair={...a.hair,tone:'#493c31',streaks:'#9c9382',long:.49,bangs:.2}
  a.also=[kerchief()]
- a.marks=[...['front','left','right','back'].map(paisley),flap(-1),flap(1),{name:'Stencil',on:'chest',of:'Olive duck',side:'front',at:[-.7,.47],size:.091,shapes:[{d:'M2 35H98V65H2Z',fill:'#a4997c',line:'#796d4c',width:1.6},{d:'M8 42H21V58H8Z M16 54L25 62 M29 41V58H41V41 M47 42H55 M51 42V58 M47 58H55 M60 59V41L73 59V41 M78 42H94 M86 42V59',line:'#373429',width:3.1}]}]
+ a.marks=[flap(-1),flap(1),{name:'Stencil',on:'chest',of:'Olive duck',side:'front',at:[-.7,.47],size:.091,shapes:[{d:'M2 35H98V65H2Z',fill:'#a4997c',line:'#796d4c',width:1.6},{d:'M8 42H21V58H8Z M16 54L25 62 M29 41V58H41V41 M47 42H55 M51 42V58 M47 58H55 M60 59V41L73 59V41 M78 42H94 M86 42V59',line:'#373429',width:3.1}]}]
  a.wear.push({kind:'gloves',name:'Work gloves',matter:'leather',tone:'#412c22',top:'wrist',edge:'band',edgeTone:'#503626',edgeWide:1.45,trim:'#543a29',tone2:'#34231b',dirt:.32})
 }
 function shack(a){
