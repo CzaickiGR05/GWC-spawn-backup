@@ -36,8 +36,27 @@ export function optic(p,dt,input,boxes,fish,remove){let v=p.voyage,t=time.now,j=
 let list=(a.space===4||a.space===7)?foes():boxes.filter(b=>b.t?.at).map(b=>b.t);if(fish)list.push(fish);for(let u of near(p,80,'motorArt'))list.push(u)
 function ray(b,u,l){return raycast([a.space,b.x,b.y,b.z],u,l,p)}
 function hit(u,n,um=false){if(!u?.at||um&&j.done.has(u))return;if(um)j.done.add(u);let b=boxes.find(e=>e.t===u),q=u.at;if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,d[0],d[2],7);drop([1,q.x,q.y,q.z],3);remove(u);b.t=null;b.resp=12}}else if(u===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6);u.white.pain=1}else if(u.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u);if(u.jewel!==22&&u.at){q.x+=d[0]*n*.042;q.z+=d[2]*n*.042}}else if(u.velocity){u.velocity.x+=d[0]*n*.12;u.velocity.z+=d[2]*n*.12}if(!um)earnUM(v,10)}
-function path(b,u,count,w,preview,bank,um){let seen=new Set();for(let i=0;i<count;i++){let h=ray(b,u,100);if(a.space===1&&a.x> -1500&&u[1]<-.01){let l=(-1.35-b.y)/u[1];if(l>0&&l<100){let q=add(b,u,l),top=level(1,q.x,q.z);if(top<0&&top> -2){l=(top-b.y)/u[1];if(l>0&&l<(h?.distance??100))h={...add(b,u,l),wet:true,nx:0,ny:1,nz:0}}}}let e=h||add(b,u,100),target=null,L=dist(b,e);for(let obj of list){if(!obj.at||seen.has(obj))continue;let q=obj.at,l=dist(q,b);if(l>L+2)continue;let off=dist(add(b,u,l),q);if(off<(obj===fish?4:um?2:bank?max(1,l*.42):1)&&(!bank||!ray(b,dir(b,q),max(.01,l-1.6)))){target=obj;e=q;L=l}}
-if(target){e={x:e.x,y:e.y,z:e.z};seen.add(target);if(!preview)hit(target,um?500:count>1?90:36,um)}if(!preview&&h&&(!target||target.motorArt!==undefined&&dist(h,e)<3)){trail(p,j,h,i,um?.83:w+.044,finish(h));percussion(p,j,h,u,um,count>1||w>.12)}line(b,e,w,um||preview||j.draw!=null?.048:.15);if(um){let z=(t*32)%7;for(;z<L;z+=7)ring(add(b,u,z),.72+min(1,z*.04),u)}else if(!preview&&target)pop(e);if(preview)ring(e,.34,u)
+function path(b,u,count,w,preview,bank,um){let seen=new Set();for(let i=0;i<count;i++){let wall=ray(b,u,100),h=wall?{...wall,x:wall.x,y:wall.y,z:wall.z,distance:wall.distance,nx:wall.nx,ny:wall.ny,nz:wall.nz,thing:wall.thing}:null;if(a.space===1&&a.x> -1500&&u[1]<-.01){let l=(-1.35-b.y)/u[1];if(l>0&&l<100){let q=add(b,u,l),top=level(1,q.x,q.z);if(top<0&&top> -2){l=(top-b.y)/u[1];if(l>0&&l<(h?.distance??100))h={...add(b,u,l),wet:true,nx:0,ny:1,nz:0}}}}let e=h||add(b,u,100),target=null,L=dist(b,e);for(let obj of list){if(!bank&&obj.jewel!==undefined)continue;if(!obj.at||seen.has(obj))continue;let q=obj.at,l=dist(q,b);if(l>L+2)continue;let off=dist(add(b,u,l),q);if(off<(obj===fish?4:um?2:bank?max(1,l*.42):1)&&(!bank||!ray(b,dir(b,q),max(.01,l-1.6)))){target=obj;e=q;L=l}}
+
+e={x:e.x,y:e.y,z:e.z};L=dist(b,e)
+// Sweep each drawn segment against feet-to-head capsules. Resolve damage only on pulses.
+if(!preview){
+ const axis=dir(b,e),damage=um?500:count>1?90:36
+ let flashes=0
+ for(const enemy of list){
+  if(!enemy.at||enemy.jewel===undefined||seen.has(enemy)||enemy.valeDead||um&&j.done.has(enemy))continue
+  const q=enemy.at,x=q.x-b.x,z=q.z-b.z,y=q.y-b.y,flat=axis[0]*axis[0]+axis[2]*axis[2]
+  const projection=x*axis[0]+z*axis[2],along=flat>.00001?projection/flat:0
+  const low=y+.26,high=y+(enemy.riot?1.64:1.86),height=max(low,min(high,axis[1]*along))
+  const l=max(0,min(L,projection+height*axis[1])),vY=l*axis[1]
+  if(hypot(x-l*axis[0],max(0,low-vY,vY-high),z-l*axis[2])>(um?2:.39+w*.5))continue
+  seen.add(enemy);hit(enemy,damage,um)
+  if(flashes++<3&&!um)pop(add(b,axis,l))
+ }
+ if(target&&!seen.has(target))hit(target,damage,um)
+}
+if(target)seen.add(target);
+if(!preview&&h&&(!target||target.motorArt!==undefined&&dist(h,e)<3)){trail(p,j,h,i,um?.83:w+.044,finish(h));percussion(p,j,h,u,um,count>1||w>.12)}line(b,e,w,um||preview||j.draw!=null?.048:.15);if(um){let z=(t*32)%7;for(;z<L;z+=7)ring(add(b,u,z),.72+min(1,z*.04),u)}else if(!preview&&target)pop(e);if(preview)ring(e,.34,u)
 if(i+1===count||h?.wet)break;if(!target&&h){let n=[h.nx,h.ny,h.nz],dot=n.reduce((s,x,k)=>s+x*u[k],0);u=u.map((x,k)=>x-2*n[k]*dot)}else if(bank)u=[u[2],-.27,-u[0]];else break;b=add(e,u,.08)}}
 let aim=ray(c.at,d,100)||add(c.at,d,100),u=dir(o,aim)
 if(input.ultimate&&v.charge>=100&&t>=j.um){j.um=t+2.5;j.done=new Set();j.lock=j.draw=null;p.umLeft=75;v.charge=0;sound('cdn/sfx-rising-electric-whine-then-three-second-energy-laser.mp3',p)}
