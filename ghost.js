@@ -8,3 +8,6 @@ for(const [i,[suffix,name,description]] of [['sv_unmasked','Unmasked','Pink tips
  let c=ghost.skinCategories[i<2?0:i<5?1:2],shaderProfile=i<2?'cel_spiderverse':i<5?'cel_comic':'pbr_realistic'
  ghost.skins.push({id:'spider_gwen_'+suffix,name,description,category:c,categoryId:c,slot:i+2,isDefault:false,isUnlocked:true,gannoidsValue:0,shaderProfile,visualOverride:{cut:102+i,shaderProfile}})
 }
+
+const photos=["cdn/value.71c8480252e2b0395fb4ee78bba25fcda58a4a08674c87b3cbec9559e7ce5a67.webp", "cdn/value.855118b87b6222911c04ab114df8b819d56f8edb0d63a36f484eb38a7c4c2694.webp", "cdn/value.0a973c26c9d9914381aa41c3f58f992740d599658dc1adaee751d7afdf6cbb92.webp", "cdn/value.010c3d38b705c690aa8ea7390298e3973256bae443bfe7a7f28d65e6f359dfab.webp", "cdn/value.6ad9e3fd1fb8716ff01df7412911456f6330644c065e335eb6f98337dab3d6e8.webp", "cdn/value.0867af563db0bafe51e2456741e86bd092e4d6150cea57cc096889f7f7df7054.webp", "cdn/value.8e4e026d545bd2c365f28433be9ba9b0a3e7db1fee7459ece6fe56eb4372c19f.webp", "cdn/value.0a34ee3e337d07f3853fe5341fe0caed13c8e816f8e90db7c02feae76c131b73.webp"]
+ghost.skins.forEach((s,i)=>s.thumbnailAsset=photos[i])

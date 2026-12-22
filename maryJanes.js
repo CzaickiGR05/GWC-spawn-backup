@@ -26,7 +26,7 @@ export function tailor65(K,grid,face,body){
  if(webb)curl(8,2,32,v=>[.02*sin(v*7),1.758-.34*v,.076+.112*sin(2.7*v),.044*(1-v**5)])
  if(classic)grid(26,3,(u,v)=>[.121*cos(u*PI),1.677+.131*sin(u*PI),-.048+.034*v,2,0])
  if(K===102){for(let j=0;j<2;j++)grid(42,9,(u,v)=>[sin(T*u)*(.148-.036*v),1.424+.062*v+.036*cos(T*u),-.115*cos(T*u)+.087*(1-v),1,j?2:1].map((x,i)=>i===1?x+j*.012:x));return}
- if(school||classic)grid(64,6,(u,v)=>{let r=.185+.043*v+.006*sin(18*T*u);return [r*sin(T*u),1.01-.318*v,-r*.78*cos(T*u),0,school?13:14]})
+ if(school||classic)grid(64,6,(u,v)=>{let r=.124+.105*Math.min(1,v*2)+.006*sin(18*T*u);return [r*sin(T*u),1.01-.318*v,-r*.78*cos(T*u),0,school?13:14]})
  if(classic||webb)for(let s of [-1,1]){grid(27,20,(u,v)=>{let a=.34+u*2.803,r=.195-.032*sin(v*PI)+.104*v*v;return [s*r*sin(a),1.431-v*(webb?.66:.83),-r*.77*cos(a),Math.min(1,1.55-2*v+.39),classic?15:1]});grid(8,12,(u,v)=>[s*(.061+.084*u*(1-v)),1.45-.37*v,-.15+.033*u,1,classic?17:1])}
  if(school)for(let s of [-1,1])grid(9,9,(u,v)=>[s*(.01+.072*u+.024*v),1.478-.091*v+.031*u,-.093-.024*v,1,18])
  if(raimi)for(let i=-11;i<=11;i++)oval(.008*i,1.366+.00062*i*i,-.116+.00027*i*i,.004,.004,.004,5,1)
