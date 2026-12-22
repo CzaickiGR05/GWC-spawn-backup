@@ -1,3 +1,4 @@
+import {runway,deck} from './flightZone'
 import {rev} from './twinPipe'
 import {strikes} from "./treads"
 import {take} from "./traffic"
@@ -33,10 +34,10 @@ function chip(b,text,x,y,col='#061c2eee'){b.style=`position:absolute;left:${x};t
 function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:none'}
 function clear(){sending=false;if(ghost)destroy(ghost);ghost=null}
 function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';k=def.sea;let skip=t=>!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
-for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=k?column(X,Z,(X< -1500?7:X>950?4:1)):pavement(X,Z,car?.at.y??mainCamera.at.y-2);if(k){if(placing&&y> -2.16)reason='Find deeper water';hi=Math.max(hi,y)}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
+for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=!k&&car&&car.at.y>deck-2&&runway(x,z)?deck:k?column(X,Z,(X< -1500?7:X>950?4:1)):pavement(X,Z,car?.at.y??mainCamera.at.y-2);if(k){if(placing&&y> -2.16)reason='Find deeper water';hi=Math.max(hi,y)}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
 if(!k&&(placing||lo>-.47)&&hi-lo>1.65&&roadsD(x,z)>5.6)reason='Too steep';if(k)h=Math.max(-1.35,hi+.1)
 let pitch=k?0:Math.atan2(front-back,l*2),roll=k?0:Math.atan2(right-left,w*2)
-if(!k&&x< -1500){
+if(!placing&&!k&&car?.at.y>18&&!runway(x,z))return [h,0,0];if(!k&&x< -1500){
  for(let o of near([x< -1500?7:1,x,h,z],7,'taxi')){
  if(o===car||Math.abs(h-o.at.y)>1.85)continue
  let dx=o.at.x-x,dz=o.at.z-z,b=o.rotation.y,C=cos(b),S=sin(b),u=abs(cos(a-b)),v=abs(sin(a-b))
@@ -64,7 +65,7 @@ if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(!canDrive(p,t)||t.ruin
 if(k)gas*=1-(t.grounded||0);gas*=1-(t.harm||0)*.006;
 let water=k?0:surf(t,dt,speed)
 if(!k){speed*=Math.exp(-dt*water*(.77+.076*abs(speed)));slide*=Math.exp(-dt*water*3);gas*=Math.max(0,1-water*.66-t.flood);if(t.flood>=.56){leave(p,t);t.wreck=true;t.passable=true;p.at=[(b.x< -1500?7:b.x>950?4:1),b.x-1.7*cos(a),-1.05,b.z+1.7*sin(a)];return true}}
-let dirt=k?0:t.motorArt===24&&b.x< -3810?clamp((highway(b.x+3000,b.z)[0]-5)*.65,0,1):clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
+let dirt=k||b.y>deck-2?0:t.motorArt===24&&b.x< -3810?clamp((highway(b.x+3000,b.z)[0]-5)*.65,0,1):clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
 let before=t.gear,yaw;[speed,slide,steer,yaw]=drive(t,dt,speed,slide,steer,gas,turn,hand,dirt,water,k);
 if(!k){rut(t);plow(t,speed)}t.roadV=speed;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,t.motorArt,t,false)
 if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*2.5;t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{let loss=pedImpact(t,x,z,a,speed,slide,byId.get(t.motorArt));speed*=loss;slide*=loss;b.x=x;b.z=z;t.rotation.y=a; }
@@ -81,7 +82,7 @@ if(engine&&t.motorArt===24)engine.gain=rev(t,speed,gas,dt);else if(engine)engine
 if(sending&&ghost){if(advance(ghost,dt)){
 let b=ghost.at,r=ghost.rotation;purge(kind,null);let ride=spawn({motorArt:kind,at:[(b.x< -1500?7:b.x>950?4:1),b.x,b.y,b.z],rotation:[r.x,r.y,r.z],passable:false});owned[kind]=ride;remember(p,kind);clear()}return true}
 if(p.showroom){let id=catalog(p,n);if(id!==null){kind=id;ghost=spawn({hologram:kind,at:[1,0,0,0],passable:true,rotation:[0,0,0],color:[.74,.24,145]})}return true}
-if(open||ghost&&(n.back||swap.press.pressed||g.switcher.pressed)){clear();show(p,column(p.at.x,p.at.z,(p.at.x< -1500?7:p.at.x>950?4:1))<-1.4);return true}
+if(open||ghost&&(n.back||swap.press.pressed||g.switcher.pressed)){clear();show(p,p.at.y<20&&column(p.at.x,p.at.z,(p.at.x< -1500?7:p.at.x>950?4:1))<-1.4);return true}
 if(ghost){if(n.pause||cancel.press.pressed){clear();return true}ghost.hologram=kind;let a=mainCamera.eye.look.turn,d=(byId.get(kind).sea?11:5.7)-clamp(mainCamera.eye.look.tilt*3,-4,1.3),x=p.at.x-sin(a)*d,z=p.at.z-cos(a)*d,[y,r,b]=check(x,z,a,kind,null,true);if(!allowed(p,kind))reason='Unlock '+(kind?'Quint':'Brody');ghost.at=[(x< -1500?7:x>950?4:1),x,Math.max(-1.31,y,kind&&reason?column(x,z,(x< -1500?7:x>950?4:1)):y),z];ghost.rotation=[r,a,b];ghost.color=reason?[.68,.235,26]:[.8,.24,147];chip(line,reason||'Clear to deploy','50%','66%',reason?'#a32732':'#137347');chip(swap,(pointer.touch?'':g.switcher.label+' ')+byId.get(kind).name,'26%','76%');chip(accept,v.ok.label+' Deploy','59%','76%');chip(cancel,'×','80%','76%');if(ok&&!reason){sending=true;begin(ghost,byId.get(kind).sea);hide()}return true}
 if(pointer.touch)chip(menu,(pointer.touch?'':g.open.label+'  ')+'VU',canvas.width<520?'63%':'50%','4%');for(let o of near(p,9,'motorArt'))if((o.motorArt===1||canDrive(p,o))&&!o.coast&&!o.ruined&&(o.traffic||allowed(p,o.motorArt))&&(!o.passable||o.harbor)){let wet=o.motorArt===1&&(p.motion.move.swims||p.at.y<o.at.y+.85),a=o.rotation.y,dx=p.at.x-o.at.x,dz=p.at.z-o.at.z,ux=dx*cos(a)-dz*sin(a),uz=dx*sin(a)+dz*cos(a)
  if(o.motorArt!==1&&(Math.abs(p.at.y-o.at.y)>2.4||Math.hypot(Math.max(0,Math.abs(ux)-1.06),Math.max(0,Math.abs(uz)-2.47))>1.55))continue

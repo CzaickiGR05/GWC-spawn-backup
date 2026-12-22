@@ -1,3 +1,4 @@
+import {launch} from './flagship'
 import {jersey} from "./jersey"
 import {newsroom} from './pressRoom'
 import {links,highway,crossings,parkway} from './linksNY'
@@ -11,7 +12,7 @@ function tree(x,z,t=1,y=0){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,pa
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 import {prison} from './prison'
 import {strand} from './midwayNY'
-export function build(){jersey()
+export function build(){jersey();launch()
 spawn({ny:true,libertyHarbor:true,at:[7,-3894,0,522],passable:false});
 for(let i=0;i<124;i++){let a=i*2.39996,r=.54+.215*(i*.618%1),z=Math.cos(a)*r*100,x=Math.sin(a)*r*139-.27*z;if(Math.hypot(x-36,z-12)>53&&Math.abs(z-12)>8&&Math.abs(x-36)>8)tree(x-3930,z+510,.83+i%7*.12)}
 for(let i=0;i<21;i++){let z=603+3*i;box(-3894,.31,z,8,.44,3.01,steel);for(let s of [-1,1]){box(-3894+s*3.8,-1,z,.23,5,.23,dark);box(-3894+s*3.8,1.47,z,.12,.13,3.01,cream)}}box(-3894,.31,668,44,.44,10,steel);sign(-3894,3.8,600,'L I B E R T Y   I S L A N D',81)
