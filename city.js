@@ -1,4 +1,4 @@
-import {links,highway} from './linksNY'
+import {links,highway,crossings} from './linksNY'
 import {kitchen} from './kitchen'
 import {column,outerZone,outerNY} from './land/ground'
 import {owls} from './marvel'
@@ -145,21 +145,14 @@ if(i===31){for(let j=0;j<28;j++){let a=j*Math.PI/14;f(17*Math.cos(a),28+17*Math.
 if([29,30,32,33,36].includes(i))for(let s of [-1,1]){f(s*23,12,15,4,24,4,steel,3,0,0,true);f(s*23,24,15,6,3,6,i===30?red:dark);f(s*17,2,22,23,4,.4,dark)}
 if(i===27||i===12)for(let j=-1;j<=1;j++){f(j*24,5,30,1,10,1,steel);f(j*24,10,30,24,1,4,dark,3,0,0,true)}
 }
-for(let z of [-120,40,200])for(let s of [-1,1]){let Z=z+s*10;for(let j=0;j<=20;j++){let x=-2870+j*7,h=10+30*Math.sin(j*Math.PI/10)**2;box(x,h/2,Z,.31,h,.31,steel,3,0,0,true);if(j<20){let d=10+30*Math.sin((j+1)*Math.PI/10)**2-h;box(x+3.5,h+d/2,Z,Math.hypot(d,7),.62,.65,cream,3,0,Math.atan2(d,7),true)}if(j===5||j===15){box(x,21,Z,4,45,4,steel,3,0,0,true);box(x,41,z,4,4,21,steel,3,0,0,true)}}}
-for(let z of [-120,40,200])for(let side of [-1,1]){
-let Z=z+side*9.72
-for(let h of [.46,.92,1.38])box(-2800,h,Z,144,.105,.14,dark)
-box(-2800,.34,Z,144,.36,.54,steel)
-for(let n=0;n<=72;n++)box(-2872+n*2,.88,Z,.115,1.25,.14,steel)
-for(let n=0;n<2;n++){let X=-2835+n*70;box(X,-1.11,Z,7.6,3.2,6.5,dark);box(X,.5,Z,6,.52,5.4,steel);for(let j=0;j<7;j++)box(X,2+j*6,Z,4.42,.56,4.4,dark);for(let a of [-1,1]){box(X+a*1.3,22,Z-side*2, .33,43,.46,dark);box(X,34,z+a*4,2.1,.52,12,steel,3,0,a*.76)}box(X,43.7,Z,.55,.55,.55,red)}
-for(let j=0;j<6;j++){let x=-2860+24*j;box(x,3.3,Z,.16,6,.16,dark);box(x,6.3,Z-side*1.4,.17,.18,3,dark);box(x,6.21,Z-side*2.4,.58,.2,1.07,cream)}
-}
+crossings.forEach(([a,b,c,d,h],i)=>{spawn({ny:true,flyover:i,passable:false,at:[7,(a+c)/2-3000,0,(b+d)/2],rotation:[0,Math.atan2(b-d,c-a),0]})
+for(let j=14;j<Math.hypot(c-a,d-b);j+=32){let t=j/Math.hypot(c-a,d-b),y=.35+h*Math.sin(Math.PI*t)**2;for(let side of [-10.25,10.25]){let X=a+(c-a)*t-3000+(a===c?side:0),Z=b+(d-b)*t+(b===d?side:0);box(X,y+3,Z,.17,6,.17,dark);box(X,y+6,Z,.62,.32,.68,cream)}}})
+for(let z of [-120,40,200])for(let s of [-1,1]){let Z=z+s*10.8;for(let j=0;j<=20;j++){let x=-2870+j*7,h=12+28*Math.sin(j*Math.PI/10)**2,y=.35+7.6*Math.sin(j*Math.PI/20)**2;box(x,(h+y)/2,Z,.31,h-y,.31,steel);if(j<20){let d=12+28*Math.sin((j+1)*Math.PI/10)**2-h;box(x+3.5,h+d/2,Z,Math.hypot(d,7),.62,.65,cream,3,0,Math.atan2(d,7))}if(j===5||j===15){box(x,16,Z,4,55,3,steel);box(x,41,z,4,4,22,steel);box(x,y-2,z,4,1,22,dark)}}}
 // Raised quay parapets, inboard of the tide line. Local +Z faces the river.
 function quay(a,b,x,z){let n=Math.round(Math.hypot(x-a,z-b)/4);for(let j=0;j<n;j++){let t=(j+.5)/n;spawn({ny:true,quay:true,passable:false,at:[7,-3000+a+(x-a)*t,.24,b+(z-b)*t],rotation:[0,Math.atan2(b-z,x-a),0]})}}
 
-for(let [a,b,c,d,h] of links){let n=Math.ceil(Math.hypot(c-a,d-b)/3.9),angle=Math.atan2(b-d,c-a);for(let j=0;j<n;j++){let t=(j+.5)/n,u=a+t*(c-a),z=b+t*(d-b),y=.21+(h||0)*Math.sin(t*Math.PI)**2;if(!h)continue;for(let side of [-1,1]){let X=u-3000+side*10.3*Math.sin(angle),Z=z+side*10.3*Math.cos(angle);spawn({ny:true,quay:true,passable:false,at:[7,X,y,Z],rotation:[0,angle,0]});if(j%7===2){box(X,y+3,Z,.17,6,.17,dark);box(X,y+6,Z,.6,.32,.65,cream)}}}}
 // Narrows suspension towers and cable fans
-for(let x of [-200,40]){let X=x-3000;for(let side of [-1,1]){let z=880+side*12;box(X,31,z,5,91,4,steel);box(X,77,z,.75,1,.75,red);for(let i=0;i<30;i++){let a=i*8,x0=X-120+a,y=31+44*(1-Math.abs(a-120)/120)**2,Y=31+44*(1-Math.abs(a-112)/120)**2,g=highway(x0+3000,880)[1];box(x0+4,(y+Y)/2,z,Math.hypot(8,Y-y)+.12,.65,.65,steel,3,0,Math.atan2(Y-y,8));box(x0,(g+y)/2,z,.19,y-g,.19,dark)}}for(let h of [35,52,72])box(X,h,880,4,2,24,steel)}
+for(let x of [-200,40]){let X=x-3000;for(let side of [-1,1]){let z=880+side*12;box(X,31,z,5,91,4,steel);box(X,77,z,.75,1,.75,red);for(let i=0;i<30;i++){let a=i*8,x0=X-120+a,y=31+44*(1-Math.abs(a-120)/120)**2,Y=31+44*(1-Math.abs(a-112)/120)**2,g=highway(x0+3000,880)[1];box(x0+4,(y+Y)/2,z,Math.hypot(8,Y-y)+.12,.65,.65,steel,3,0,Math.atan2(Y-y,8));box(x0,(g+y)/2,z,.19,y-g,.19,dark)}}box(X,8,880,5,2,26,steel);for(let h of [35,52,72])box(X,h,880,4,2,24,steel)}
 for(let [x,z,name] of [[-480,1009,'BROOKLYN   ↑   NARROWS'],[320,407,'BROOKLYN   /   CONEY ISLAND'],[294,-599,'THE BRONX'],[1110,1090,'ROCKAWAY']]){box(x-3010,4,z,.32,8,.32,steel);box(x-3006,8,z,9,.3,.32,steel);sign(x-3006,7,z+.32,name,52)}
 quay(-451,-367,-451,365)
 for(let [a,b] of [[-452,-132],[-108,28],[52,188],[212,372]]){quay(131,a,131,b);quay(269,Math.max(-212,a),269,b)}

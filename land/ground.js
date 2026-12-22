@@ -1,4 +1,4 @@
-import {highway,linkWG} from '../linksNY'
+import {highway,linkWG,spanAt} from '../linksNY'
 import {vale} from "../vale"
 import {noise2} from 'lib/noise'
 export const surfaces={beach:'cdn/texture-soft-pale-golden-fine-beach-sand-delicate-wind-ripples-smooth-pure-grains.png.pbr.json',grass:'cdn/texture-salty-coastal-scrub-grass-dirt.png.pbr.json',road:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json',lawn:'cdn/texture-lush-emerald-stylized-meadow-grass.png.pbr.json',court:'cdn/texture-warm-creamy-gold-limestone-cobblestone.png.pbr.json'}
@@ -43,7 +43,7 @@ function harborEdge(u,z){
  let tip=Math.min(z-285,u+304-.82*(z-381),577-z+south,137-u-.58*(z-360))
  let shore=Math.max(westGrid,tip,man,battery,west,pier,hills,compound,queens,works,park,channel)+ripple
  let span=Math.min(u-110,291-u,11-Math.min(Math.abs(z-40),Math.abs(z-200),Math.abs(z+120)))
- return Math.max(shore,span)
+ return shore
 }
 export function outerZone(u,z){return z< -677||z>462||u< -492||u>1124||u>806&&z< -228||u>733&&z>351}
 export function outerStreet(u,z){return Math.min(Math.abs((u+3240)%80-40),Math.abs((z+3240)%80-40))}
@@ -61,7 +61,7 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
  return Math.max(Math.max(bronx,sound,heights,brook,coney,staten,queens,spit,marsh)+wav,neck)
 }
 export function column(x,z,space){
- if(space===7){let u=x+3000,d=avenues(u,z);let [gap,deck]=highway(u,z);if(gap<11.7)return deck;if(u< -760&&u> -1100&&z>390&&z<680&&Math.hypot((u+930+.27*(z-510))/139,(z-550)/100)<1.09){let a=u+930,b=z-510;return Math.min(.35,Math.max(-9,(1-Math.hypot((a+.27*b)/139,b/100)+.036*Math.sin(a*.074+b*.03))*22))}if(z< -680&&u>390&&u<1460&&z> -1210){let a=u-720,b=z+930,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),159-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+6*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13)+4*Math.cos(a*.026-b*.031))*.26))}
+ if(space===7){let u=x+3000,d=avenues(u,z);let [gap,deck]=highway(u,z);if(gap<11.7&&spanAt(u,z)<.39)return .21;if(u< -760&&u> -1100&&z>390&&z<680&&Math.hypot((u+930+.27*(z-510))/139,(z-550)/100)<1.09){let a=u+930,b=z-510;return Math.min(.35,Math.max(-9,(1-Math.hypot((a+.27*b)/139,b/100)+.036*Math.sin(a*.074+b*.03))*22))}if(z< -680&&u>390&&u<1460&&z> -1210){let a=u-720,b=z+930,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),159-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+6*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13)+4*Math.cos(a*.026-b*.031))*.26))}
  if(u> -228&&z>940){let edge=outerNY(u,z);let r=z-1218+.000065*(u-395)**2;return Math.min(.31-.083*sat((z-1128)/17)-1.1*sat((r+22)/36),Math.max(-9,edge*.23))}
  if(Math.abs(u+40)<70&&Math.abs(z+200)<150){let a=u+40,b=z+200,r=Math.hypot(a/46,(b+86)/39);return .31-5*sat((1-r)*4)+sat((r-1.16)*4)*sat((-b-10)/26)*sat((64-Math.abs(a))/12)*sat((146+b)/14)*sat((Math.hypot(a-40,b+40)-16)/14)*(2+1.23*Math.cos(a*.113+b*.073))}
  let coast=harborEdge(u,z)
