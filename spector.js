@@ -27,6 +27,7 @@ const secondPrint=['cdn/value.2ca00f47f00b6ef776ba3908213bcc96dea72973d0d6150c59
  ['ravonna','Ravonna','Ravonna Renslayer','A bird skull veils the avatar beneath the hood. Bronze scales guard her hips.'],
  ['3167ad','3167 AD','Earth • 3167 AD','A circuit of living blue light. Twin fins curve above the pauldrons.']
 ].forEach(([key,name,firstAppearance,description],i)=>{let shaderProfile='cel_comic';spector.skins.push({id:'mk_standalone_'+key,name,category:'Standalone',categoryId:'Standalone',firstAppearance,description,slot:i+12,isDefault:false,isUnlocked:true,shaderProfile,thumbnailAsset:secondPrint[i],visualOverride:{moonCut:i+11,shaderProfile}})})
+const lastPrint=['cdn/value.60601994611fed709d99632e34f7e27a74ec0f324189acc6ea13fccfee32a337.webp', 'cdn/value.ddfdd81b81504b5366eefd9629d835c7f521f076d4c1b1d2b95710c82a264677.webp', 'cdn/value.70e6bf804bb1955ce7e4a133577170a1faaa95fa2be243487d73f71684dacdb9.webp', 'cdn/value.80da301f6d9527957fc2b530da84ca7e2a9ab2968ff2f5cd102a3de1e2c0724e.webp', 'cdn/value.e0ef0208e4b5f3cc4e670bae1d7fa0f91122892bd9a5ac2d4ca9303e8890f1e7.webp', 'cdn/value.815a86424ebb83ab8eb56747388ea1733e9bb8d226a57f6654939d0329aaf504.webp', 'cdn/value.a2bf27973d9a45d8b647121b34f4bac5026b9fad881e03c98a3721f1c8060986.webp']
 ;[
  ['moonwing','MoonWing','Amalgam Comics','A gold crescent stitched into midnight quilting.'],
  ['hunters_moon',"Hunter's Moon",'Dr. Badr','Gold and black beneath the full moon.'],
@@ -37,6 +38,6 @@ const secondPrint=['cdn/value.2ca00f47f00b6ef776ba3908213bcc96dea72973d0d6150c59
  ['knightfall_crescent','Knightfall Crescent','Gannon’s World Collider','Obsidian beneath weathered linen. Spread the mantle to reveal its midnight lining.']
 ].forEach(([key,name,firstAppearance,description],i)=>{
  let original=i===6,category=original?'GWCOG':'Standalone',id=(original?'mk_gwcog_':'mk_standalone_')+key,shaderProfile=original?'pbr_realistic':'cel_comic',unlockCondition=original?{type:'GWCOG',label:'GWCOG Original',id}:null
- spector.skins.push({id,name,category,categoryId:category,firstAppearance,description,slot:i+22,isDefault:false,isUnlocked:true,isGwcogOriginal:original,unlockCondition,shaderProfile,visualOverride:{moonCut:i+21,shaderProfile}})
+ spector.skins.push({id,name,category,categoryId:category,firstAppearance,description,thumbnailAsset:lastPrint[i],slot:i+22,isDefault:false,isUnlocked:true,isGwcogOriginal:original,unlockCondition,shaderProfile,visualOverride:{moonCut:i+21,shaderProfile}})
  if(original)spector.gwcogOriginal={id,name,status:'active',unlockCondition}
 })
