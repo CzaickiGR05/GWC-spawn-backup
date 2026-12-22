@@ -245,3 +245,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Future cast use fitted human bodies, not rigid segmented models. Peter and Victor move to the shared human system with separate proportions and retargeted joint motion. Tony keeps armor.
 2026-12-22 • Scott Standard 11 unlocked. My dormant price picks 1500 to 5000. Avatar ink applied only to illustrated outfits; driving folds long layers.
 2026-12-22 • Supersedes universal fitted rig: typically fully masked characters use custom costume geometry and animation across the whole roster (Peter and Victor restored, for accuracy). Partial masks or uncovered faces use the Scott/Jaws fitted human method. Tony unchanged.
+2026-12-22 • Cyclops Shift only sprints (my pick: 11 m/s vs 7.8). G or Circle taps slide, holds to bank, replacing Shift overlap.
