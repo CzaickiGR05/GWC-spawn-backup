@@ -1,3 +1,4 @@
+import {mannequin} from "./mercRig"
 import {wings} from "./feathers"
 import {strap} from "./strap"
 import {edition} from './printRun'
@@ -99,10 +100,10 @@ function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.hei
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
 function model(slot,i,skin,point,height,turn){
- const person=i>=2&&i<6?null:costume(rigs,i,skin)
+ const person=i===8||i>=2&&i<6?null:costume(rigs,i,skin)
  if(slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
- if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([5,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[5,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3){
+ if(i===8){if(!slot.performer)slot.performer=mannequin([5,x,base,z],turn);slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([5,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[5,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3){
  if(!slot.performer?.at&&typeof spawnSpider==="function")slot.performer=spawnSpider([5,x,base,z],turn,skin)
  if(slot.performer){slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}
  }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
@@ -147,12 +148,12 @@ export function spin(s,dt){
 // Photograph the full mesh at close range behind the opaque cast directory.
 // Its existing 0.48 rad lens in studio 3 also supplies the quick-change wheel.
 let sitter=null
-export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_doom_'),iron=skin?.id?.startsWith('cyclops_')||victor||skin?.id?.startsWith('iron_man_'),idx=skin?.id?.startsWith('captain_america_')?7:skin?.id?.startsWith('cyclops_')?6:victor?5:iron?4:3;
+export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_doom_'),iron=skin?.id?.startsWith('cyclops_')||victor||skin?.id?.startsWith('iron_man_'),idx=skin?.id?.startsWith("dp_")?8:skin?.id?.startsWith('captain_america_')?7:skin?.id?.startsWith('cyclops_')?6:victor?5:iron?4:3;
  if(sitter&&(!skin||sitter.skin!==skin||bust(idx,skin))){for(let o of sitter.body.bits||[])destroy(o);destroy(sitter.body);destroy(sitter.wall);sitter=null}
  if(typeof spawnSpider!=="function"||!skin||bust(idx,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
  let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94
  if(!sitter){
- const d=.68*h/(l*2*Math.tan(.24)),body=idx>=6?spawn({fitting:true,passable:true,at:[3,0,idx===7?49.04:49.01,5-d-(idx===7?.48:0)],rotation:[0,Math.PI-.29,0],printRun:edition(skin),avatar:{person:costume(rigs,idx,skin),grounded:true},size:[rigs[idx].width,rigs[idx].height,rigs[idx].width]}):iron?suit([3,0,49.4,5-d],Math.PI-.29,skin.visualOverride?.mark):spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
+ const d=.68*h/(l*2*Math.tan(.24)),body=idx===8?mannequin([3,0,48.52,5-d],Math.PI-.26):idx>=6?spawn({fitting:true,passable:true,at:[3,0,idx===7?49.04:49.01,5-d-(idx===7?.48:0)],rotation:[0,Math.PI-.29,0],printRun:edition(skin),avatar:{person:costume(rigs,idx,skin),grounded:true},size:[rigs[idx].width,rigs[idx].height,rigs[idx].width]}):iron?suit([3,0,49.4,5-d],Math.PI-.29,skin.visualOverride?.mark):spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
  if(!body)return
  sitter={skin,body,wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
  }
