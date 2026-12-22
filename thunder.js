@@ -32,10 +32,10 @@ export function regalia(b,j,skin,dt,p){
  const draw=j.windup?min(1,max(0,1-(j.windup-t)/j.draw)):0,load=sin(draw*PI),send=shot?max(0,1-(t-j.release)/.4):0,reach=shot?.back?1:0,settle=min(1,max(0,(t-(j.caught??-2))/.34)),kick=sin(PI*Math.sqrt(settle))*(1-settle),recover=1-settle
  const busy=!!(shot||j.windup||recover>0),action=busy&&!raise&&!h,carry=!busy&&!raise&&!fly&&!h&&!stow,run=carry?s:0
  j.stride=(j.stride||0)+dt*(6+6*s);let beat=sin(j.stride)
- let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&twirl&&!fly?t*21:raise?-3:fly&&!action&&!h?-2.68:action?-1.91-.96*draw-.89*recover:carry?-1.73-.11*beat*run:-1.62+h*1.42,carry?-1.29:0,carry?-.41:.06,!shot)
+ let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&twirl&&!fly?t*21:raise?-3:fly&&!action&&!h?-3.11:action?-1.91-.96*draw-.89*recover:carry?-1.73-.11*beat*run:-1.62+h*1.42,carry?-1.29:0,carry?-.41:.06,!shot)
  if(shot&&!seat){delete axe.bone;let a=shot.pos;axe.at=[a.space,a.x,a.y,a.z];axe.rotation=[small?t*23:(t-(j.release??t))*PI*6,shot.r,0];axe.size=[1,1,1]}
  const lead=fly&&!action&&!raise&&!h&&!stow
- if(lead){if(!b.uruReach){let H=b.size.y;b.uruReach=motion(R.rig,'Uru leading hand',1,(m,t,k)=>{let a=k*.92-.14;m.ik('rightHand',.39/H,(.51+.76*sin(a))/H,-.76*cos(a)/H);m.pole('rightHand',.45,.1,-.04)},{loop:true,keys:2,blends:11})}
+ if(lead){if(!b.uruReach){let H=b.size.y;b.uruReach=motion(R.rig,'Uru leading hand',1,(m,t,k)=>{let a=k*1.49;m.ik('rightHand',.34/H,(.53+.79*sin(a))/H,-.78*cos(a)/H);m.pole('rightHand',.45,.1,-.04)},{loop:true,keys:2,blends:11})}
  play(b,b.uruReach,{blend:g,fade:.09,here:true});b.leading=true}
  else if(b.leading){stop(b,b.uruReach,.065);b.leading=false}
  if(seat)return
