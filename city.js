@@ -1,3 +1,4 @@
+import {newsroom} from './pressRoom'
 import {links,highway,crossings,parkway} from './linksNY'
 import {kitchen} from './kitchen'
 import {column,outerZone,outerNY} from './land/ground'
@@ -66,7 +67,7 @@ spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S
 spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=u===5&&v===5?1080:v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(u>=-1&&u<=0&&v>=-4&&v<=-1){if(i===9){tree(x,z,6);box(x,11,z,3,22,3,brick);for(let j=0;j<8;j++)box(x+Math.sin(j*2)*8,19+j*2,z+Math.cos(j*2)*8,7,7,8,steel,2,j,.44);sign(x,4,z+1.6,o.label,54)}continue}
-if(i===3){spawn({ny:true,flatiron:true,at:[7,x,0,z],passable:false});for(let s of [-1,1]){for(let j=0;j<3;j++)spawn({ny:true,stoop:4,passable:false,at:[7,x+s*27,.31,z-23+22*j]});for(let k=0;k<4;k++)spawn({ny:true,taxi:k,passable:true,at:[7,x+32.45*s,.18,z-18+10*k],rotation:[0,s>0?3.14:0,0]})}continue}
+if(i===3){newsroom(x,z);spawn({ny:true,flatiron:true,at:[7,x,0,z],passable:false});for(let s of [-1,1]){for(let j=0;j<3;j++)spawn({ny:true,stoop:4,passable:false,at:[7,x+s*27,.31,z-23+22*j]});for(let k=0;k<4;k++)spawn({ny:true,taxi:k,passable:true,at:[7,x+32.45*s,.18,z-18+10*k],rotation:[0,s>0?3.14:0,0]})}continue}
 if(i===45){spawn({ny:true,parkAve:true,at:[7,x,0,z],passable:false});spawn({ny:true,terminalNY:true,at:[7,x,0,z],passable:false});sign(x,26.14,z+26.72,'G R A N D   C E N T R A L   T E R M I N A L',91,'#f7d691');for(let s of [-1,1]){for(let j=0;j<4;j++){let a=x+s*(20+j*3);box(a,2.61,z+29,.16,4.61,.16,dark);box(a,5,z+29,.48,.68,.48,cream)}tree(x+s*28,z+27)}continue}
 if(i>=41)continue;if(u< -2||i===13){if(v>=0&&v<=2)kitchen(x,z,box,sign,tree);continue}
 if(u===4&&v===0){for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(j*k)tree(x+j*11,z+k*10,1.46);continue}
