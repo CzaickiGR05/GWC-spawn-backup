@@ -1,16 +1,39 @@
-export const local=true,schema={birth:'f32',seed:'f32',core:'bool'},vertexCount=6,bounds=14,pointerEvents='none'
-export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
-export const shader=`
-struct VertexOutput{at:vec3f,st:vec2f,life:f32}
-fn vertex(v:VertexInput,k:Thing)->VertexOutput{
- let st=quad(v.vertexIndex)*2.-1.;let seed=wash_seed(k);let core=wash_core(k)>.5;
- let u=select(clamp(camera.time-wash_birth(k)%3600.,0.,1.),0.,core);
- let r=select(.47+1.78*sqrt(u),1.32,core);
- let drift=vec3f(sin(seed*3.1)*2.6,-2.7+u*2.4,cos(seed)*2.6)*u;
- return VertexOutput(toWorld(vec3f(0),k)+drift+r*(camera.right*st.x+camera.up*st.y),st,u);}
-fn fragment(c:VertexOutput)->vec4f{
- let s=wash_seed(c.thing);let p=c.st;let u=c.life;
- let q=p*6.+s;let f=sin(q.x+sin(q.y*1.6+u*4.))*cos(q.y+sin(q.x*2.))+ .35*sin(q.x*4.+q.y)*cos(q.y*3.);
- let d=dot(p,p);if(wash_core(c.thing)>.5){return vec4f(4.,3.35,3.05,exp(-6.*d)*.78);}
- let a=max(0.,1.-d+.17*f)*(1.-smoothstep(.66,1.,d));
- return vec4f(mix(vec3f(1.8,1.48,1.39),vec3f(.56,.54,.58),smoothstep(0.,.48,u))*(.9+.12*f),.54*a*a*(1.-u));}`
+// World-space history. Lay down the crests at their expanding radii, not relative to the camera.
+const field=new Float32Array(4+256*256),trail=[]
+export const buffers={orcaWash:field}
+let dirty=false,update=0,ready=false
+on('gpu',()=>{ready=true})
+export function logWash(t,v,yaw,w,l){
+ if(Math.abs(v)<.62||time.now<(t.lastRibbon||0))return
+ t.lastRibbon=time.now+.049
+ const a=t.rotation.y,c=Math.cos(a),s=Math.sin(a),d=Math.sign(v),power=Math.min(1,Math.abs(v)/11)
+ trail.push({time:time.now,x:t.at.x,z:t.at.z,s,c,d,w,l,power,yaw})
+}
+function stamp(x,z,r,v){
+ x=(x-field[0])*2.5;z=(z-field[1])*2.5;r*=2.5
+ const inv=1/(r*r),hi=Math.min(255,Math.floor(x+r)),end=Math.min(255,Math.floor(z+r))
+ for(let j=Math.max(0,Math.ceil(z-r));j<=end;j++)for(let i=Math.max(0,Math.ceil(x-r));i<=hi;i++){
+ let k=4+256*j+i,h=1-((i-x)**2+(j-z)**2)*inv
+ if(h>0)field[k]=Math.max(field[k],v*h*h)
+ }
+}
+on('frame',()=>{
+ if(!ready||time.now<update)return
+ update=time.now+.032
+ while(trail.length&&time.now-trail[0].time>8)trail.shift()
+ if(!trail.length&&!dirty)return
+ field.fill(0);dirty=!!trail.length
+ if(dirty){let last=trail[trail.length-1];field[0]=Math.floor(last.x*.5)*2-51.2;field[1]=Math.floor(last.z*.5)*2-51.2;field[2]=1}
+ for(let f of trail){
+ let {x,z,s,c,d,power:p,w,l,yaw}=f,a=time.now-f.time,q=a*p,fade=(1-a/8)**1.7*Math.sqrt(p),shift=d*(l*.84+q*.68)
+ let wobble=Math.sin(f.time*5.3+a)*.32*p
+ stamp(x+s*shift+c*wobble,z+c*shift-s*wobble,1.48+.72*q+.46*p,fade*(.94+.13*Math.sin(f.time*12)))
+ for(let i of [-1,1]){
+ let out=i*(w*.56+3.4*q/(1+.11*a)+.28*a),along=d*(-l*.64+1.15*q),h=fade*(1+i*yaw*.79)*Math.min(1,p*1.8),r=.81+.48*p+.34*q
+ stamp(x+c*out+s*along,z-s*out+c*along,r,1.36*h)
+ let shoulder=i*(w*.94+1.85*q),back=d*(l*.66+.63*q)
+ stamp(x+c*shoulder+s*back,z-s*shoulder+c*back,r*1.22,.92*h)
+ }
+ }
+ gpu.writeBuffer(field)
+})
