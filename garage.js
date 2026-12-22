@@ -35,7 +35,7 @@ for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=k?col
 if(!k&&(placing||lo>-.47)&&hi-lo>1.65&&roadsD(x,z)>5.6)reason='Too steep';if(k)h=Math.max(-1.35,hi+.1)
 let pitch=k?0:Math.atan2(front-back,l*2),roll=k?0:Math.atan2(right-left,w*2)
 if(!k&&x< -1500){
- for(let o of near([1,x,h,z],7,'taxi')){
+ for(let o of near([x< -1500?7:1,x,h,z],7,'taxi')){
  if(o===car||Math.abs(h-o.at.y)>1.85)continue
  let dx=o.at.x-x,dz=o.at.z-z,b=o.rotation.y,C=cos(b),S=sin(b),u=abs(cos(a-b)),v=abs(sin(a-b))
  if(abs(dx*c-dz*s)>w+u+2.33*v||abs(dx*s+dz*c)>l+v+2.33*u||abs(dx*C-dz*S)>1+w*u+l*v||abs(dx*S+dz*C)>2.33+w*v+l*u)continue

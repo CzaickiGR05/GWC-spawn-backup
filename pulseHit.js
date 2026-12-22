@@ -26,7 +26,7 @@ export function pulseHit(p,eye,dir,palm,end,lock,beam=null){
  let goal=target?.at||aim||end,dx=goal.x-palm.x,dy=goal.y-palm.y,dz=goal.z-palm.z,d=Math.hypot(dx,dy,dz)||.001,u=[dx/d,dy/d,dz/d]
  let r=raycast([space,palm.x,palm.y,palm.z],u,d+.06,p)
  let h=r?{x:r.x,y:r.y,z:r.z,nx:r.nx,ny:r.ny,nz:r.nz,thing:r.thing,distance:r.distance}:null
- if(space===1&&u[1]<-.001){let l=(-1.35-palm.y)/u[1];if(l>0&&l<d+3){for(let i=0;i<3;i++){let top=level(1,palm.x+l*u[0],palm.z+l*u[2]);if(!(top>-2.5&&top<0))break;l=(top-palm.y)/u[1]}
+ if((space===1||space===7)&&u[1]<-.001){let l=(-1.35-palm.y)/u[1];if(l>0&&l<d+3){for(let i=0;i<3;i++){let top=level(space,palm.x+l*u[0],palm.z+l*u[2]);if(!(top>-2.5&&top<0))break;l=(top-palm.y)/u[1]}
  if(l>0&&l<(h?.distance??d))h={x:palm.x+l*u[0],y:palm.y+l*u[1],z:palm.z+l*u[2],nx:0,ny:1,nz:0,wet:true,distance:l}}}
  if(!h)return {target,point:goal}
  let t=h.thing;if(t!==target&&h.distance<d-.12)target=null

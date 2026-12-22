@@ -29,7 +29,7 @@ function brace(w,y){
  return .57+max(canopy,sign,.25*edge)
 }
 function place(p,w,y){let d=w.depth+w.gap,a=w.o.at;p.at=[p.at.space,a.x-w.x*d-w.z*w.side,y,a.z-w.z*d+w.x*w.side]}
-export function approach(p,dx,dz,reach){return p.at.space===1?face(p,dx,dz,reach):null}
+export function approach(p,dx,dz,reach){return (p.at.space===1||p.at.space===7)?face(p,dx,dz,reach):null}
 export function climb(p,s,w,up,side,run,dt){
  if(!w.o?.at){s.wall=null;return false}
  let m=p.motion.move,v=p.voyage,y=w.height??p.at.y,speed=run?9.3:3.3,t=time.now

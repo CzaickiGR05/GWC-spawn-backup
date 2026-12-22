@@ -80,5 +80,5 @@ function percussion(p,j,h,u,um,heavy){
  if(thing)smash(thing,um?148:heavy?96:54,u[0],u[2]);if(space===1&&x> -1500&&fresh){shockWind(x,y,z);if(mat==='sand'&&ny>.68)crater(x,y,z)}
  strikeAt(mat,{x,y,z,nx,ny,nz,thing,space,forceScale:6*power,quiet:j.crack>t},false);if(!(j.crack>t))j.crack=t+.22
  spawn({at:[space,x+nx*.17,y+ny*.17,z+nz*.17],passable:true,portraitVoice:true,color:[.63,.25,24],'light/lamp':{intensity:88*power,range:5*power,castShadow:false},'fx/emit':{dust:wet||hard?0:9*power,mist:wet?18:0,push:[nx*4,ny*4+2,nz*4],out:4*power,lasts:.56},ends:t+.12})
- if(space===1&&x< -1500)spawn({at:[space,x,y,z],passable:true,portraitVoice:true,paneWave:true,ends:t+.48})
+ if(space===7&&x< -1500)spawn({at:[space,x,y,z],passable:true,portraitVoice:true,paneWave:true,ends:t+.48})
 }

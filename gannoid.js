@@ -10,7 +10,7 @@ export function drop(at,amount,from=null){
 
  let n=amount===500?10:Math.min(6,amount),phase=time.now*7
  for(let i=0;i<n;i++){
- let a=phase+6.283*i/n,r=(.78+.44*Math.sin(3.7*i+phase))*(amount===12?2.5:1),x=at[1]+r*Math.cos(a),z=at[3]+r*Math.sin(a),y=Math.max(.04,column(x,z,x>950?4:1))+.42
+ let a=phase+6.283*i/n,r=(.78+.44*Math.sin(3.7*i+phase))*(amount===12?2.5:1),x=at[1]+r*Math.cos(a),z=at[3]+r*Math.sin(a),y=Math.max(.04,column(x,z,id===3?7:x>950?4:1))+.42
  let t=spawn({at:from||at,gannoid:Math.floor(amount/n)+(i<amount%n?1:0),passable:true,size:[.41,.41,.41],rotation:[0,a,0],ends:time.now+45})
  t.flight={a,x,y,z,start:from||at,age:0,duration:(from?1.12:.55)+.045*i,height:(from?4:1)+.32*Math.sin(i*5),pull:false}
  }}
@@ -54,7 +54,7 @@ export const shader=`fn fragment(c:VertexOutput)->vec4f{let n=c.normal;let v=nor
 function district(x){return x< -1500?3:x>950?2:1}
 let region=0
 export function trails(p){let id=p.voyage.inGame?district(p.at.x):0;if(region===id)return;region=id;if(!id)return
-function gold(x,z,y){y=(y??Math.max(.04,column(x,z,x>950?4:1)))+.69;let a=[id===2?4:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
+function gold(x,z,y){y=(y??Math.max(.04,column(x,z,id===3?7:x>950?4:1)))+.69;let a=[id===2?4:id===3?7:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
 if(id===3){
  for(let o of owls){for(let i=-2;i<=2;i++)gold(o.x+i*4,o.z+26,.31)
  if([1,2,3,4,5,6,7,20,24,25].includes(o.i))for(let j=0;j<6;j++)gold(o.x-6,o.z+19,9+(o.h-8)*j/5)}

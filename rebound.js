@@ -7,7 +7,7 @@ import {crater} from './sandbank'
 import {level} from 'lib/water'
 import {raycast} from 'lib/ray'
 export function castRim(p,o,d,l){let h=raycast([o.space,o.x,o.y,o.z],d,l,p)
- if(o.space===1&&d[1]<-.001&&o.y<2&&o.y> -2.5){let y=level(1,o.x,o.z),k=(y-o.y)/d[1];if(y> -2.5&&y<0&&k>0&&k<(h?.distance??l))return {x:o.x+k*d[0],y,z:o.z+k*d[2],nx:0,ny:1,nz:0,distance:k,wet:true}}
+ if((o.space===1||o.space===7)&&d[1]<-.001&&o.y<2&&o.y> -2.5){let y=level(o.space,o.x,o.z),k=(y-o.y)/d[1];if(y> -2.5&&y<0&&k>0&&k<(h?.distance??l))return {x:o.x+k*d[0],y,z:o.z+k*d[2],nx:0,ny:1,nz:0,distance:k,wet:true}}
  return h}
 export function rebound(p,h,d,heavy=false){if(!h)return
  let {x,y,z,nx,ny,nz,thing}=h,space=p.at.space,mat=finish(h),size=heavy?2:1.12,now=time.now

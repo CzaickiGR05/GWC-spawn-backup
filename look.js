@@ -21,7 +21,7 @@ fn environment(direction: vec3f) -> vec3f {
   return skyLight(direction, sunOff(direction));
 }
 // off: its sunOff. skyFoot is mixed in under skyBand.x, skyHigh over skyBand.y
-fn hudsonSky()->bool{return u32(mainCamera.space)==1u && mainCamera.at.x < -1500.;}
+fn hudsonSky()->bool{return u32(mainCamera.space)==7u;}
 fn skyLight(direction: vec3f, off: f32) -> vec3f {
   if(hudsonSky()){
     let y=direction.y;

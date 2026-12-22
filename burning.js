@@ -3,7 +3,7 @@ import {sound} from 'lib/sound'
 export const schema='bool',local=true
 let crackle
 export function step(dt){spread(dt);for(let p of having('player','voyage'))if(p.player===me){
- let v=p.voyage,a=v.seat?.at||p.at,now=time.now,wet=p.motion.move.swims||a.y< -1,active=v.mode===3&&v.hp>0&&(a.space===1||a.space===4),heat=0
+ let v=p.voyage,a=v.seat?.at||p.at,now=time.now,wet=p.motion.move.swims||a.y< -1,active=v.mode===3&&v.hp>0&&(a.space===7||a.space===1||a.space===4),heat=0
  if(active&&!wet){for(let f of near(a,3,'fx/emit')){
  if(f.drake===10||f.burning||f.tackle===17||f.fx.emit.fire<.55)continue
  let b=f.at,r=Math.min(1.42,.74+.19*f.fx.emit.fire)

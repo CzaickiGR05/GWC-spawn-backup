@@ -16,8 +16,8 @@ function wrist(p,left){let a=p.at,w=left?p.spLeft:p.spRight,r=p.rotation.y,d=lef
 function bind(o,n){let b=o.at,w=2.8;if(o.cocoon?.at)destroy(o.cocoon);o.cocoon=fx(2,{x:b.x,y:b.y+1.22,z:b.z},[w,2.48,1.93],n,o.rotation.y)}
 function danger(p,list){let a=p.at,t=time.now
  for(let o of list)if(o.valeWind>t&&dist(a,point(o))<4.6||o.white&&o.ageFX%7>4.66&&o.ageFX%7<5.48&&!o.biteFX&&a.z< -28&&abs(a.x)<6&&a.y<4)return o
- if(a.space===1){for(let o of having('white','at'))if(o.strike>0&&o.stalk&&dist(a,o.at)<12)return o
- for(let o of having('motorArt','at')){let b=o.at;if(b.space!==1||dist(b,a)>18)continue
+ if(a.space===1||a.space===7){for(let o of having('white','at'))if(o.strike>0&&o.stalk&&dist(a,o.at)<12)return o
+ for(let o of having('motorArt','at')){let b=o.at;if(b.space!==a.space||dist(b,a)>18)continue
  if(!o.ruined&&o.fuse>t&&o.fuse<t+.85&&dist(a,b)<12)return o
  let v=o.roadV||0;if(v<2||abs(a.y-b.y-1)>1.4)continue
  let x=a.x-b.x,z=a.z-b.z,r=o.rotation.y,d=-x*sin(r)-z*cos(r);if(d>0&&d<2.6+v*.75&&abs(x*cos(r)-z*sin(r))<1.6)return o}}

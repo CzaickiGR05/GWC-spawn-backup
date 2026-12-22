@@ -55,7 +55,7 @@ export function syncActors(){
  if(p.voyage.hero>=3&&p.voyage.hero<6){p.performer=null;continue}
  if(p.voyage.hero===2){animate(p);continue}
  if(p.performer){const a=p.performer,h=bodies.rest(a)?.rig?.bones?.head;if(!p.voyage.hero&&equipped(p,cast[0]).isDefault&&!p.motion.move.swims&&!p.deck&&p.voyage.hp>0&&h!=null){if(!a.wisp)a.wisp=h+1
- if(time.now>=(a.nextCurl||0)&&!p.voyage.seat&&!p.fallState&&a.at.space===1){
+ if(time.now>=(a.nextCurl||0)&&!p.voyage.seat&&!p.fallState&&(a.at.space===1||a.at.space===7)){
  a.nextCurl=time.now+.031;let r=a.rotation.y,x=a.at.x-.17*Math.sin(r)-.023*Math.cos(r),z=a.at.z-.17*Math.cos(r)+.023*Math.sin(r)
  spawn({hazeTip:{seed:time.now%19},passable:true,at:[1,x,a.at.y+.653,z],ends:time.now+1.13})
  }}else if(a.wisp)delete a.wisp}
