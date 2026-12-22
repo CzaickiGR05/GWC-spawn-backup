@@ -359,3 +359,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Friday the 13th cast 17. Part 3 only, OWL and eight chapters stubbed. My picks: 310 HP, 11m Shift, three ground slams, one boss-capped payout.
 
 2026-12-22 • Jason: weighted stride, braced impacts, delayed blade and planted legs. My pick: Jason Weight 1; move speeds and combat windows unchanged.
+
+2026-12-22 • Jason uses chassis-specific hip heights and grip targets instead of a low shared crouch. Driving physics unchanged.

@@ -1,3 +1,4 @@
+import {grip} from './scooterPose'
 import {sound} from 'lib/sound'
 const biography="Born with physical and mental ailments, Jason Voorhees was neglected by those tasked with his care and left to drown in the waters of Crystal Lake. After surviving the ordeal and witnessing the death of his beloved mother, he transformed into a silent, relentless guardian of the woods who hunts any who intrude upon his territory. Wearing a signature hockey mask to hide his features, he has become an unstoppable legend that seemingly returns from the grave to continue his quest for vengeance."
 const lbo=["Friday the 13th Part 2;The Return to Crystal Lake;A Spear in the Heart;Shadows of the Shack;The Machete Awakens;Final Kill","Friday the 13th Part III;The Wounded Escape;Shelly's Prank Gone Wrong;The Biker Showdown;The Final Confrontation;The Unmasking","Friday the 13th: The Final Chapter;Morgue Mayhem;The Hitchhiker's Fate;Teenage Bloodbath;The Jarvis Hunt;Machete to the Skull","Friday the 13th Part 6: Jason Lives;Buried Nightmares;Forest Green Slaughter;Murderous Hunt;Jason's Return to the Camp;Watery Tomb","Friday the 13th Part VII: The New Blood;Emergence of Power;The Experiment's Edge;The Teen Kill Frenzy;The Final Showdown;Depths of Crystal Lake","Friday the 13th Part VIII: Jason Takes Manhattan;Pranked and Reborn;Sailing Into Chaos;A Journey of Terror;To New York, with Death;Sewage of the Damned","Jason Goes to Hell: The Final Friday;FBI vs. Jason;Possessed Pursuit;The Voorhees Curse;Dagger of Destiny;Hell's Grasp","Jason X;Cryo-Slaughter;Frostbite Fatality;Shuttle to Death;Cyborg Slayer;Spacefall Massacre"].map(c=>{let [mediaTitle,...a]=c.split(';');return {mediaTitle,status:'stubbed',levels:a.map((name,i)=>({name,number:i+1,status:'stubbed'}))}})
@@ -8,6 +9,25 @@ const {sin,cos,min,max,hypot}=Math
 export function killer(at,yaw){let o=spawn({at,rotation:[0,yaw,0],passable:true,fitting:true});o.bits=[];pose(o);return o}
 function pose(o,p,dt=0){let v=p?.voyage||{},t=time.now,m=p?.motion.move,i=0
 function part(parent,id,x,y,z,r=0,u=0,b=0){let l=o.bits[i]||(o.bits[i]=spawn({hockey:id,passable:true}));i++;l.hockey=id;l.at=[parent,x,y,z];l.rotation=[r,u,b];return l}
+if(v.seat){
+ const car=v.seat,k=car.motorArt,bike=k===24,scoot=k===26,boat=k===1,ford=k===16,bug=k===8,taxi=car.taxi!==undefined
+ // Pelvis and controls in chassis coordinates. The gameplay capsule rides at its seat marker, not foot level.
+ const [x,y,z,pitch]=bike?[0,.919,.21,-.29]:scoot?[0,.91,.18,-.25]:boat?[0,4.27,1.79,-.1]:ford?[-.347,.82,.12,-.11]:bug?[-.42,.886,.068,-.13]:[-.45,taxi?.62:1.013,.125,-.095]
+ const body=part(o,0,x-p.at.x,y-p.at.y+.9,z-p.at.z,pitch)
+ part(body,1,0,.831,-.084,-pitch-.07)
+ for(let side of [-1,1]){
+  let [gx,gz]=scoot?grip(car.barYaw||0,side):bike?[.38*side,-.32]:[x+side*(boat?.29:.177),boat?1.2:bug?-.484:-.37]
+  let gy=bike?1.11:scoot?1.035:boat?4.57:ford?1.16:bug?1.245:taxi?.91:1.432
+  let dx=gx-x-side*.265,dy=gy-y,dz=gz-z,down=.521-dy*cos(pitch)-dz*sin(pitch),f=dy*sin(pitch)-dz*cos(pitch)
+  let a=.292,b=.36,flex=Math.acos(max(-1,min(1,(down*down+dx*dx+f*f-a*a-b*b)/(2*a*b))))
+  let arm=part(body,2,side*.265,.521,0,Math.atan2(hypot(dx,f),down)-Math.atan2(b*sin(flex),a+b*cos(flex)),Math.atan2(-dx,f))
+  part(arm,3,0,-a,0,flex)
+  if(side===1)part(body,6,.222,.09,.014,-1.55,0,0)
+  let thigh=part(body,4,side*(bike?.15:.116),0,0,(bike?1.12:scoot?1.13:1.57)-pitch,bike?-.265*side:0,0)
+  part(thigh,5,0,-.396,0,bike?-1.18:scoot?-1.12:-1.19)
+ }
+ while(o.bits.length>i)destroy(o.bits.pop());return
+}
 const ease=(a,b,x)=>{let f=max(0,min(1,(x-a)/(b-a)));return f*f*(3-2*f)}
 const w=mainCamera?.eye?.jasonWeight?.value||1,ride=!!v.seat,air=m?.airborne&&!ride?1:0
 const speed=m?hypot(m.x,m.z):0
