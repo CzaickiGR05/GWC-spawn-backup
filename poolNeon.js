@@ -3,7 +3,7 @@ export function neon(q){
  const {id,i,g,e,shell,b,ribbon,plate,c,seam,line,R,H,K,B,F,G,M,W,T,U,L,pair,near}=q
  const grid=id===23,chrome=id===25,tv=id===27,game=id===28
  const aqua=[.837,.16,220],fire=[.64,.252,25],milk=[.876,.025,236],ocean=[.448,.062,226]
- const circuit=(a,path,r=3)=>{seam(B,path,r+2,6);c(a);g.emissive(...a,2.2);g.tube(path,r,7)}
+ const circuit=(a,path,r=3)=>{c(a);g.emissive(...a,1.65);g.tube(path,r+1.2,8)}
  if(chrome){
   if(i===1)for(let s of pair){
    e(R,95*s,390,-80,123,93,78,24)
