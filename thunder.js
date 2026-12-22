@@ -8,7 +8,7 @@ export function ascend(p,m,dt,x,z,jump,r){let j=p.storm||(p.storm={}),t=time.now
 let f=j.fly,u=1-Math.exp(-dt*(f?6:13)),speed=f?(mainCamera.eye.thorSpeed?.value||58):7.6;let turn=Math.atan2(sin(r-(j.yaw??r)),cos(r-(j.yaw??r)));j.yaw=r
 j.roll=(j.roll||0)+((f?max(-1,min(1,turn/max(.001,dt)*.45-x*.8)):0)-(j.roll||0))*(1-Math.exp(-dt*6))
 if(f){m.vy+=((p.voyage.downJet.held?-31:h?28:sin(mainCamera.rotation.x+.14)*z*speed*.84)-m.vy)*u+dt*9.81;if(p.at.y>925)m.vy=-6}else if(m.airborne)m.vy-=dt*6;m.x+=((x*cos(r)-z*sin(r))*speed-m.x)*u;m.z+=((-x*sin(r)-z*cos(r))*speed-m.z)*u;if(f||j.swing>t||j.aim>t){p.rotation.y=r;p.faceAimUntil=t+.12}}
-import {pose} from 'lib/motion'
+import {pose,motion,play,stop} from 'lib/motion'
 import {bodies} from 'lib/bodies'
 import {hand} from 'lib/hands'
 export function regalia(b,j,skin,dt,p){
@@ -34,6 +34,10 @@ export function regalia(b,j,skin,dt,p){
  j.stride=(j.stride||0)+dt*(6+6*s);let beat=sin(j.stride)
  let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&twirl&&!fly?t*21:raise?-3:fly&&!action&&!h?-2.68:action?-1.91-.96*draw-.89*recover:carry?-1.73-.11*beat*run:-1.62+h*1.42,carry?-1.29:0,carry?-.41:.06,!shot)
  if(shot&&!seat){delete axe.bone;let a=shot.pos;axe.at=[a.space,a.x,a.y,a.z];axe.rotation=[small?t*23:(t-(j.release??t))*PI*6,shot.r,0];axe.size=[1,1,1]}
+ const lead=fly&&!action&&!raise&&!h&&!stow
+ if(lead){if(!b.uruReach){let H=b.size.y;b.uruReach=motion(R.rig,'Uru leading hand',1,(m,t,k)=>{let a=k*1.23;m.ik('rightHand',.33/H,(.54+.76*sin(a))/H,-.76*cos(a)/H);m.pole('rightHand',.45,.1,-.04)},{loop:true,keys:2,blends:11})}
+ play(b,b.uruReach,{blend:g,fade:.09,here:true});b.leading=true}
+ else if(b.leading){stop(b,b.uruReach,.065);b.leading=false}
  if(seat)return
  if(b.fist!==(!shot&&!stow)){b.fist=!shot&&!stow;hand(b,'right',b.fist?{index:[1,1],middle:[1,1],ring:[1,1],little:[1,1]}:null)}
  let f=air,w=raise||shot||twirl||fly||action?1:h,lean=fly?-.06*g:e===3?.13*sin(t*15):j.combo===2?-.36*h:0
@@ -46,7 +50,7 @@ export function regalia(b,j,skin,dt,p){
  else if(right&&carry)angle=.03+.16*beat*run
  let free=fly&&!action&&!raise&&!h?flow:0
  angle+=free*(right?-.09*brake+.034*wave+.06*lift:.49*(1-g)+.99*brake+.25*sway-.19*push)
- pose(b,side+'UpperArm',angle,right?1.35*(q-.5)*h:0,right&&free?-.28+.07*turn:right&&carry?.69+.08*run:right&&action?.58+.56*load-.32*send-.25*reach:i*(.31+.26*h+(right?.18*turn:.32*turn)+free*(right?.17*(1-g)+.32*brake:.29+.46*brake+.14*wave)),right&&!stow?1:w);pose(b,side+'LowerArm',right&&free?.1:right&&action?.1+1.51*load+.69*kick:right&&carry?.32+.14*run:.24+.44*h+free*(right?.24*(1-g)-.13*g:.22+.16*wave),0,0,right&&!stow?1:w)
+ pose(b,side+'UpperArm',angle,right?1.35*(q-.5)*h:0,right&&free?-.28+.07*turn:right&&carry?.69+.08*run:right&&action?.58+.56*load-.32*send-.25*reach:i*(.31+.26*h+(right?.18*turn:.32*turn)+free*(right?.17*(1-g)+.32*brake:.29+.46*brake+.14*wave)),right&&free?0:right&&!stow?1:w);pose(b,side+'LowerArm',right&&free?.1:right&&action?.1+1.51*load+.69*kick:right&&carry?.32+.14*run:.24+.44*h+free*(right?.24*(1-g)-.13*g:.22+.16*wave),0,0,right&&free?0:right&&!stow?1:w)
  pose(b,side+'UpperLeg',-.12*g+i*(.21-.15*g)+flow*(.36*brake+.13*i*sway+.15*bank*i+.14*lift+(right?.19:0)*(1-g)),0,i*(.11+flow*(.16*turn+.13*brake)),f);pose(b,side+'LowerLeg',-.46+.29*g+i*(.26-.16*g)-flow*(.36*brake+.19*push+.11*i*wave+.16*turn),0,0,f)}
  if(p&&(fly||twirl||raise||gold||j.power>t)&&!(j.next>t)){j.next=t+.052;let a=p.at,r=p.rotation.y,top={space:a.space,x:a.x+.4*cos(r),y:a.y+(raise?1.53:.43),z:a.z-.4*sin(r)};bolt(top,{x:a.x+.65*sin(55*t)+sin(r)*(fly?3:0),y:a.y+.62*cos(t*51),z:a.z+.5+cos(r)*(fly?3:0)},gold,.24);if(raise&&e!==0)bolt(top,{...top,y:a.y+36},gold,1.4)}
 }
