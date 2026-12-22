@@ -138,6 +138,26 @@ fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}re
 
 fn fragment(c:VertexOutput)->Lit{
  {let x=c.at.x-400.;let z=c.at.z+240.;let t=clamp((-x-4910.)/1330.,0.,1.);let a=abs(z-40.-405.*(1.-cos(3.141593*t)));
+ // Westview junction: local two-lane asphalt fans into three lanes each way.
+ let run=-c.at.x-4280.;
+ if(u32(camera.space)==7u&&run>=0.&&run<241.&&a<=21.){
+ let p=c.at.xz+vec2f(3000.,0.);let n=grained(p*.006);let lawn=surface(grass,c,4.);let tar=surface(road,c,4.);let stone=ground(c,2,6.);
+ let grassNJ=(vec3f(.068,.106,.025)+lawn.color*.26)*(.7+n.x*.69)*vec3f(1.22,1.,.75);
+ let grade=smoothstep(28.,231.,run);let width=mix(5.34,14.,grade);let shoulder=mix(.34,1.,grade);
+ let crossing=min(run,a)-5.34;let corner=vec2f(run,a)-vec2f(11.34);
+ let rim=select(select(a-width,crossing,run<12.),6.-length(corner),max(corner.x,corner.y)<0.);
+ let dirt=vec3f(.29,.24,.18)*(.64+tar.color.r+n.g*.24);
+ let express=stone.color*.076+vec3f(.046,.055,.066)+.017*grained(c.at.xz*1.5).y;
+ let finish=smoothstep(170.,236.,run);var col=mix(tar.color*.61,express,grade);
+ let edge=mix(.085,.017,finish);let line=mix(vec3f(.81,.74,.58),vec3f(.86),grade);
+ if(abs(rim+shoulder)<mix(.078,.112,grade)&&max(run,a)>5.3){col=line;}
+ if(run<5.3&&a>5.3&&run<.087&&fract((p.x+p.y)/8.)<.51){col=vec3f(.98,.64,.09);}
+ if(run>5.3&&abs(a-.37*smoothstep(12.,54.,run))<.1&&(run>18.||fract((p.x+p.y)/8.)<.51)){col=vec3f(1.,.58,.08);}
+ let stripe=width-shoulder;
+ if(fract(x*.11)<.48&&((abs(a-5.)<.095&&stripe>5.96)||(abs(a-9.)<.095&&stripe>9.96))){col=line;}
+ let verge=mix(mix(dirt,grassNJ,smoothstep(.86,2.06,rim)),grassNJ,finish);
+ col=mix(col,verge,smoothstep(-edge,edge,rim));let off=smoothstep(.2,1.7,rim);
+ return Lit(col,c.at,normalize(mix(mix(tar.normal,lawn.normal,off),c.normal,grade)),mix(.86,.84,grade),col*mix(.07,.083,off)*(1.-grade));}
  if(u32(camera.space)==7u&&x<=-4680.&&x> -7398.&&z<2840.&&(x<=-4910.||a<=21.)){
  let sand=ground(c,0,4.);let stone=ground(c,2,6.);let grassCA=ground(c,1,6.);let f=grained(c.at.xz*.018);let flat=smoothstep(.63,.94,c.normal.y);
  var col=mix((stone.color+.11)*vec3f(1.42,.69,.36),(grassCA.color+.07)*mix(vec3f(.47,.77,.39),vec3f(1.54,1.02,.35),smoothstep(.08,.78,t+.17*(f.x-.5))),flat*(.6+.4*f.x));
