@@ -30,7 +30,7 @@ if(v< -5&&u<0)continue
 if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
 let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?47+seed%8*14:14+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick
 if(park||v<-5){for(let j=0;j<21;j++)tree(x+Math.sin(j*31)*26,z+Math.cos(j*18)*26,1+j%3*.42);if(i!==9&&i!==0){if(i===3||i===31||i===19)for(let s of [-1,1]){f(s*22.8,2.29,-1,10.25,4.44,21,dark);f(s*22.8,4.51,-1,10.55,.32,21.4,cream)}
-spawn({ny:true,entryBay:true,passable:true,at:[7,x,.31,z+16.53]})}
+spawn({ny:true,entryBay:true,passable:true,at:[7,x,[16,24,25,10,8].includes(i)?.835:.31,z+16.53]})}
 if(!o)continue}
 if(i===1){spawn({ny:true,fourCourt:true,at:[7,x,.31,z+25],passable:false});spawn({ny:true,fourWater:true,at:[7,x,.31,z+25],passable:true,"sound/source":{name:"cdn/sfx-light-splashing-brook-water-trickling-over-stones-loop.mp3",gain:.48,rate:1.05}});spawn({ny:true,baxter:true,at:[7,x,0,z],passable:false});sign(x,5.98,z+18.49,"B A X T E R   •   B U I L D I N G",44);for(let s of [-1,1])for(let a of [-21,22])tree(x+s*25,z+a);continue}
 if(i===0){
@@ -62,7 +62,7 @@ for(let j=-2;j<=2;j++){let n=(seed+j+35)%5;prop(6+n,j*10,.31,-23,Math.PI);spawn(
 for(let side of [-1,1]){let n=(seed+(side+1))%5;prop(6+n,side*28,.31,-6,side*1.571);prop(6+(n+2)%5,side*28,.31,4,side*1.571);tree(x+side*23,z-26,1.15);for(let j=0;j<3;j++)spawn({ny:true,passable:true,taxi:(seed+j)%5,rotation:[0,side>0?3.14:0,0],at:[7,x+side*32.46,.18,z-16+j*9]})}
 }
 if(i!==9&&i!==0){if(i===3||i===31||i===19)for(let s of [-1,1]){f(s*22.8,2.29,-1,10.25,4.44,21,dark);f(s*22.8,4.51,-1,10.55,.32,21.4,cream)}
-spawn({ny:true,entryBay:true,passable:true,at:[7,x,.31,z+16.53]})}
+spawn({ny:true,entryBay:true,passable:true,at:[7,x,[16,24,25,10,8].includes(i)?.835:.31,z+16.53]})}
 if(!o)continue
 let accent=[0,1,2,14,22].includes(i)?steel:i===4||i===19?green:red
 f(0,2,16.23,5,4,.5,dark);for(let s of [-1,1]){f(2.8*s,2,16.7,.56,4,.58,cream);}f(0,4,17,10,.46,3,accent);sign(x,4.7,z+18.54,i===0?"AVENGERS   TOWER":o.label,Math.min(122,1970/o.label.length));if(i>0&&i<8||i===22)sign(x,H-8,z+16.6,o.label,i===0?1250:i===3?115:350,i===4?'#59ffa7':'#fff1d1')

@@ -10,7 +10,7 @@ let aw=[jade,red,iron][n%3];f(a,2,b+.12,w-.26,3.5,.39,iron);for(let s of [-1,1])
 if(a!==0||id===0||id===7||id===8)label(a,4,b+1.2,['WESTWAY DELI','LAUNDRY','PIZZA • 99¢','BODEGA','BAKERY','VINYL','BARBER','PHARMACY','HUDSON PRINT'][n%9],38)
 for(let y=5;y<H-1;y+=3.5){let A=a+w*.22;f(A,y,b+.91,4.1,.14,1.72);f(A,y+1,b+1.74,4.1,.09,.1);for(let j=-2;j<=2;j++)f(A+j*.97,y+.51,b+1.71,.065,1,.066,iron,3,false);if(y+4<H)f(A,y+1.76,b+1,4.97,.24,.71,iron,3,true,.79)}
 if(n%3===0)spawn({ny:true,tankWest:true,passable:false,at:[7,x+a,H+.3,z+b-8]})}
-for(let j=-2;j<=2;j++){let a=j*11.5,n=id*5+j+2;row(a,-8,11.25,12+((n*7)%6)*3.5,n);if(id===0&&Math.abs(j)<2||id===5&&j===0)continue;row(a,16,11.35,j===0?[0,19,15,0,12,0,0,22,17][id]:12+((n*13)%5)*3.5,n)}
+for(let j=-2;j<=2;j++){let a=j*11.5,n=id*5+j+2;row(a,-8,11.25,12+((n*7)%6)*3.5,n);if(id===0&&Math.abs(j)<2||id===5&&j===0)continue;row(a,16,11.35,j===0?[0,19,15,0,12,0,19,22,17][id]:12+((n*13)%5)*3.5,n)}
 if(id===0){f(0,.34,9,32,.07,28,[.62,.048,55]);for(let s of [-1,1])for(let j=0;j<3;j++){let a=s*12,b=1+j*9;f(a,.61,b,4,.57,4,sand);tree(x+a,z+b,1.55);f(a,.71,b+2.47,4,.18,.72,iron);f(a,1.06,b+2.14,4,.84,.13,jade)}for(let s of [-1,1])f(s*6,3,4,.28,6,.28);label(0,5.65,4.22,'HELL’S KITCHEN',108,'#ffc482');f(0,5.65,4,12.4,1.7,.32,jade);label(0,4.28,4.23,'NINTH AVENUE   •   MARKET',43)}
 if(id===1){label(0,4,17.23,'NELSON & MURDOCK',55);label(0,3.16,16.56,'ATTORNEYS AT LAW',27);for(let s of [-1,1])f(s*4.8,2,16.7,.52,4,.68,sand)}
 if(id===2){label(0,4,17.24,'J O S I E ’ S',66,'#ff654f');label(-3,2,16.58,'OPEN',38,'#50ffee');f(5,7,17,1.42,5.7,.74,red);for(let j=0;j<3;j++)label(5,8.7-j*1.64,17.42,'BAR'[j],116,'#ff7264')}
