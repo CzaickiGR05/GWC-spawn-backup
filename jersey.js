@@ -25,6 +25,8 @@ put(16,-1533,-211);label(-1533,2.35,-210.7,'↑  WESTVIEW\n←  CAMP LEHIGH',600
 spawn({ny:true,at:[7,-4820,5.7,106],passable:true,color:[.97,.065,78],'light/lamp':{intensity:145,range:13,castShadow:false}})
 for(let side of [-1,1])for(let j=0;j<38;j++){let z=-506-j*12;if(Math.min(Math.abs(z+640),Math.abs(z+820),Math.abs(z+940))<16)continue;let x=-1520+side*(44+6*Math.sin(j));spawn({ny:true,borough:j%5,passable:false,at:[7,x-3000,.18,z],size:[1.55,1.65,1.55]})}
 for(let x of [-1851,-1839])for(let j=0;j<3;j++)put(15,x,151+j*20,Math.PI/2)
+label(-1532.7,2.35,-200,'WESTVIEW  →     |     ←  LEHIGH',618,Math.PI/2,'#fffbdb','#21513e',31)
+label(-1820,5.5,112.61,'STORAGE   •   107',456,0,'#faf0d8','#324432',42)
 let seed=81;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
 for(let j=0;j<2900;j++){let x=-2100+rnd()*1220,z=-1420+rnd()*2110;if(Math.abs(x+1520)<166&&z< -468&&z> -1010||Math.abs(x+1760)<117&&z>60&&z<240||highway(x,z)[0]<16||Math.sin(x*.043)+Math.cos(z*.032)<-.45)continue;let y=column(x-3000,z,7);if(y<.1)continue;let t=.82+rnd()*1.46;spawn({ny:true,borough:j%5,at:[7,x-3000,y-.22,z],size:[t,t,t],passable:false})}
 }

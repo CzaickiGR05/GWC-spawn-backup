@@ -1,10 +1,11 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',bounds=670
-export const shader=material()
+export const surfaces={njBrick:'cdn/texture-weathered-new-york-red-brick-mortar.png.pbr.json',njSlate:'cdn/texture-charcoal-blue-grey-roof-slate-shingles.png.pbr.json',njOx:'cdn/texture-weathered-dark-rusted-industrial-steel-with-peeling-black-paint.png.pbr.json',njRock:'cdn/texture-cracked-weathered-mossy-concrete.png.pbr.json'}
+export const shader=material(surfaces)
 export function mesh(m,l,t){build(m,g=>{
 let k=t.gardenState===22?10:t.gardenState,A=[.82,.029,85],D=[.29,.024,225],B=[.48,.092,39],S=[.56,.028,213],W=[.93,.018,83],G=[.36,.054,159],Y=[.72,.12,80],R=[.52,.17,29],H=[.46,.062,62],V=[.39,.055,229],C=[.68,.017,82]
-function b(c,x,y,z,w,h,d){g.color(...c);g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2])}
+function b(c,x,y,z,w,h,d){g.save();if(c===B)g.surface('njBrick',3.4);else if(c===D&&w>4&&h<.3)g.surface('njSlate',3);else if(k===18&&c===S)g.surface('njOx',3);else if((k===11||k===18)&&c===C)g.surface('njRock',5);else {g.color(...c);if(c===V||c===S){g.metalness(.37);g.roughness(.28)}}g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2]);g.restore()}
 function rod(c,a,b,r){g.color(...c);g.cylinder(a,b,r,r,8)}
 function pole(c,x,z,y,h,r){rod(c,[x,y,z],[x,y+h,z],r)}
 function roof(x,y,z,w,h,d){for(let s of [-1,1]){g.save();g.translate(x,y+h,z);g.rotate(0,0,-s*Math.atan2(h,w/2));let r=Math.hypot(h,w/2);b(D,s*r/2,-.17,0,r+.5,.25,d+.85);g.restore();g.color(...A);g.tri([x-w/2,y,z+s*d/2],[x+w/2,y,z+s*d/2],[x,y+h,z+s*d/2])}}
@@ -24,7 +25,7 @@ if(k===13){for(let j=0;j<32;j++){let p=(i,z)=>[7*Math.cos(i*.098175),7*Math.sin(
 if(k===15){for(let j=0;j<=4;j++){let x=-10+j*5;pole(D,x,0,0,3.5,.086);rod(D,[x,3.5,0],[x,4,.54],.07)}for(let y of [0,3.4,3.69,4])rod(S,[-10,y,Math.max(0,y-3.45)],[10,y,Math.max(0,y-3.45)],.045);for(let j=0;j<57;j++)for(let s of [-1,1]){let x=j*.36-10;rod(S,[x,0,0],[x+s*1.7,3.4,0],.015)}}
 if(k===16){for(let x of [-3.4,3.4])b(H,x,0,0,.32,4.1,.32);b(H,0,3.87,0,7.32,.25,.33);b(A,0,.76,0,6.24,2.81,.32)}
 if(k===17){b(A,0,0,0,5,3.9,5);for(let j=0;j<4;j++){g.rotate(0,1.570796,0);win(0,1,2.5,3,2,G)}b(G,0,3.88,0,6,.33,6);b(W,0,4.2,0,6.24,.18,6.24);b(G,-3,0,2,.5,1,.5);for(let i=0;i<16;i++)b(i%2?R:W,-3,.79+i*.39,2,.24,.39,.22)}
-if(k===18||k===20){let w=k===18?14:30;for(let s of [-1,1])b(C,s*w/2,0,0,.56,7,16);b(C,0,0,-8,w,7,.5);b(D,0,7,0,w+1,.61,17);b(C,0,0,0,w,.12,16);if(k===18){b(D,0,.12,2,4,.14,4);b(S,0,.26,2,3.6,.04,3.6);for(let j=-1;j<=1;j++)b(H,0,.3,2+j,3,.035,.13);g.color(...R);g.torus([0,.43,2],[0,1,0],.56,.074,16);for(let j=0;j<4;j++)b(G,-5,0,-5+j*3,2,3,2)}else for(let x of [-10,0,10])b(G,x,0,8,.36,7,.39)}
+if(k===18||k===20){let w=k===18?14:30;for(let s of [-1,1])b(C,s*w/2,0,0,.56,7,16);b(C,0,0,-8,w,7,.5);b(D,0,7,0,w+1,.61,17);b(C,0,0,0,w,.12,16);if(k===18){b(D,0,.12,2,4,.14,4);b(S,0,.26,2,3.6,.04,3.6);for(let j=-1;j<=1;j++)b(H,0,.3,2+j,3,.035,.13);g.color(...R);g.torus([0,.43,2],[0,1,0],.56,.074,16);for(let j=0;j<4;j++)b(G,-5,0,-5+j*3,2,3,2);for(let s of [-1,1])for(let j=-3;j<=3;j++)pole(D,s*1.64,2+j*.51,.28,.08,.06)}else for(let x of [-10,0,10])b(G,x,0,8,.36,7,.39)}
 if(k===19){for(let j=0;j<9;j++)b(H,0,0,23-5*j,4,.35+j*.32,2.8);for(let s of [-1,1])for(let j=0;j<13;j++)pole(D,s*6,j*4-24,0,3,.12)}
 if(k===21){pole(C,0,0,0,.27,2);pole(S,0,0,0,21,.12);pole(Y,0,0,21,.45,.25)}
-})}
+},surfaces)}
