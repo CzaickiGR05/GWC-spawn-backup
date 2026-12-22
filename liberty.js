@@ -1,3 +1,5 @@
+import {equipped} from "./outfits"
+import {steve} from "./rogers"
 import {rebound,castRim} from "./rebound"
 import {wings} from "./feathers"
 import {strap} from "./strap"
@@ -80,10 +82,13 @@ export function step(dt){for(let p of having('player','voyage')){let t=time.now,
 if(!team&&j.ally){for(let bit of j.ally.bits||[])destroy(bit);destroy(j.ally);j.ally=null}
 if(!team&&!cap){j.fly=null;j.guard=false;j.draw=null;j.snap=null;if(j.disc){destroy(j.disc);j.disc=null}continue}
 let a=p.at,r=p.rotation.y,h=min(1,hypot(p.motion.move.x,p.motion.move.z)/10),seat=v.seat
-if(team){if(cap){let q=loc(j.tank);q[3]+=cos(j.r)*.2;q[2]-=.37;q[2]+=max(0,.6-t+j.begin)*5;if(!j.ally)j.ally=suit(q,j.r+PI-.61,0);j.ally.at=q;j.ally.rotation.x=-.31;for(let l of j.ally.links){l.arm.rotation.z=l.s*.52;l.leg.rotation.x=l.s*.26}}else{r=j.r+PI-.48;a=pt(j.star,r,0,.02,-.56);if(!j.ally)j.ally=spawn({at:loc(a),rotation:[0,r,0],avatar:{person:soldier.person,grounded:true},size:[.64,1.88,.64],fitting:true,passable:true});b=j.ally;b.at=loc(a);b.at.y=a.y;h=0}}
-if((cap||team)&&b?.avatar)wings(b);if(b?.avatar&&!seat&&!p.fallState)stance(b,j,t,h)
+if(team){if(cap){let q=loc(j.tank);q[3]+=cos(j.r)*.2;q[2]-=.37;q[2]+=max(0,.6-t+j.begin)*5;if(!j.ally)j.ally=suit(q,j.r+PI-.61,0);j.ally.at=q;j.ally.rotation.x=-.31;for(let l of j.ally.links){l.arm.rotation.z=l.s*.52;l.leg.rotation.x=l.s*.26}}else{r=j.r+PI-.48;a=pt(j.star,r,0,.02,-.56);if(!j.ally)j.ally=spawn({at:loc(a),rotation:[0,r,0],avatar:{person:serviceOf(p),grounded:true},size:[.64,1.88,.64],fitting:true,passable:true});b=j.ally;b.at=loc(a);b.at.y=a.y;h=0}}
+let cut=equipped(p,steve).visualOverride;if((cap||team)&&b?.avatar&&!cut.service)wings(b);if(b?.avatar&&!seat&&!p.fallState)stance(b,j,t,h)
 let arm=j.guard||team||j.crash>t||j.until>t&&j.e!==1,back=seat||h>.75&&!(t-j.catch<.65)&&!arm&&t-j.last>1&&j.draw==null,low=j.low||j.land>t,slam=t-j.last<.37&&j.combo===2,fly=j.fly&&!seat
 let q=fly?j.fly.o:team?j.star:seat?null:low?pt(a,r,0,-.79,.12):back?pt(a,r,0,.43,-.23):arm?pt(a,r,-.05,.35,.55):pt(a,r,-.32,.24+(slam?.54:0),.19+(t-j.last<.32?.35:0))
 let at=seat&&b?.at?[b,0,.56,.155]:loc(q||a),rot=seat?[0,PI,0]:fly?[1.32+.22*sin(t*13),r+.42*sin(t*9),t*(j.fly.power?46:32)]:low?[PI/2,r,0]:[team?.35:0,r+(back?PI:arm?0:.77),0]
-if(back&&!seat&&b?.at){at=[b,0,.35,.22];rot=[0,PI,0]}if(!j.disc?.at)j.disc=spawn({buckler:true,passable:true,at,rotation:rot});if(!fly&&!team&&!low&&!seat&&!j.guard&&!(j.crash>t)&&strap(j.disc,b,back))continue;if(j.disc.bone!==undefined)delete j.disc.bone;j.disc.at=at;j.disc.rotation=rot
+if(back&&!seat&&b?.at){at=[b,0,.35,.22];rot=[0,PI,0]}let variant=1+(cut.shield||0);if(j.disc?.at&&j.disc.buckler!==variant){destroy(j.disc);j.disc=null}if(!j.disc?.at)j.disc=spawn({buckler:variant,passable:true,at,rotation:rot});if(!fly&&!team&&!low&&!seat&&!j.guard&&!(j.crash>t)&&strap(j.disc,b,back))continue;if(j.disc.bone!==undefined)delete j.disc.bone;j.disc.at=at;j.disc.rotation=rot
 }}
+
+import {service} from "./service"
+function serviceOf(p){let n=equipped(p,steve).visualOverride.service;return n?service(n):soldier.person}

@@ -109,9 +109,9 @@ function model(slot,i,skin,point,height,turn){
  else {let r=rigs[i],center=base+r.height/2
  if(!slot.mount)slot.mount=spawn({fitting:true,passable:true,at:[5,x,base,z],rotation:[0,turn,0]})
  slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
- if(i===7&&!slot.shield)slot.shield=spawn({buckler:true,at:[slot.mount,-.37,1.12,-.23],rotation:[0,.54,0],passable:true})
+ if(i===7&&!slot.shield)slot.shield=spawn({buckler:1+(skin.visualOverride.shield||0),at:[slot.mount,-.37,1.12,-.23],rotation:[0,.54,0],passable:true})
  if(!slot.performer)slot.performer=spawn({...(loftOf(skin)?{loft:loftOf(skin)}:{}),printRun:edition(skin),brine:!!skin.visualOverride?.drenched,fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
- let b=slot.performer;b.avatar.grounded=true;if(i===7)wings(b);if(i===7&&slot.shield)strap(slot.shield,b)
+ let b=slot.performer;b.avatar.grounded=true;if(i===7&&!skin.visualOverride.service)wings(b);if(i===7&&slot.shield)strap(slot.shield,b)
  pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',i===1?.123:-.024,.06*Math.sin(time.now*.74),.016,.62)
  }
  return [5,x,base,z]
@@ -136,11 +136,11 @@ export function spin(s,dt){
  let next=s.queue[0]
  if(next){
  if(bust(i,next)||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
- let spot=locate(bx,by,(dragon?1.19:i===4?.78:.65)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
+ let spot=locate(bx,by,(dragon?1.19:i===4?.78:i===7?.84:.65)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
- model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],dragon?.885:i>=3?1.55:rigs[i].height-.235,yaw)
+ model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],dragon?.885:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+dt
- if((i!==3||s.photo.performer)&&s.age>(i===3?.52:.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ if((i!==3||s.photo.performer)&&s.age>(i===3?.52:i===7?1.25:.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
  }
 }
 

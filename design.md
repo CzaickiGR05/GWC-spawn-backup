@@ -254,3 +254,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • Steve’s carried shield rides the lower left arm, not a world offset: keep the grip through idles. Sprint uses chest mount.
 2026-12-22 • Captain America: release the constant camera-facing lock. Use normal free orbit and face movement outside combat, track aim for guard and throws, keep the chosen direction during ultimates.
 2026-12-22 • Captain America: water no longer acts like a solid ricochet surface. Splash, dip and recall without spending a bounce.
+2026-12-22 • MCU wardrobe 11, SSR first and unchanged. Service outfits 1–10 on Steve’s body. USO, STRIKE and Nomad change the shield mesh, never collision. My dormant prices 1500–5500.
