@@ -271,3 +271,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Latveria is now an island with a closed coastline. Preserve the east port and show the same shoreline on the Marvel overview.
 
 2026-12-22 — Wade Wilson in Free Roam, 2016 only. X-Force base, scooter, Wolverine team-up and 15 levels metadata only. My tuning: 8 m blink, 2.4 s healing delay, 36 m cosmic radius.
+
+2026-12-22 — Deadpool cleanup. Replace additive, competing whole-body animations with one action owner. Tap Shift / Circle for Bodyslide; hold while running to sprint. Melee cancels reload, a blink clears attacks, riding and knockdown clear poses. My timing: 0.43 s per combo beat, 0.8 s reload, 2.4 s recovery delay. Five spoken asides with matching captions. Default 2016 only; use a cached photo from the 3D model.
