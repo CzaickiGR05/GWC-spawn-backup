@@ -4,7 +4,13 @@ import {profile} from './profiles'
 const grain = new Uint8Array(128 * 128 * 4);
 for (let i = 0, h = 7; i < grain.length; i++) { h = (Math.imul(h, 1664525) + 1013904223) | 0; grain[i] = h >>> 24; }
 export const textures = { grain: { source: grain, size: [128, 128], format: "rgba8unorm" } };
+const lunarMix=new Float32Array(4)
+export const buffers={lunarMix}
+on('frame',()=>{let strength=0;for(let p of having('voyage','player'))if(p.player===me&&p.voyage.hero===9&&p.voyage.mode===3){let left=(p.luna?.ult||0)-time.now;strength=Math.max(0,Math.min(1,2.4*(2.85-left),1.4*left))}
+ if(strength!==lunarMix[0]){lunarMix[0]=strength;gpu.writeBuffer(lunarMix)}})
 export const shader = `
+var<uniform> lunarMix:vec4f;
+
 // The colors, each as light (1: the picture's white). The sky: overhead, a quarter of the way up, low, at its foot; round a low sun and near it; its wisps; under the horizon, where the ground sends its color up
 const skyHigh = vec3f(${profile.skyTop}); const skyUp = vec3f(.085,.326,.715); const skyLow = vec3f(${profile.skyHaze});
 const skyFoot = vec3f(.72,.8,.87); const skyWarm = vec3f(1.,.88,.69); const skyGlow = vec3f(1.,.965,.85);
@@ -195,7 +201,9 @@ ${profile.grade}
 fn tonemap(c:vec3f)->vec3f{let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
 fn bloom(c:vec3f)->vec3f{return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
-fn post(c:vec3f,uv:vec2f)->vec3f{let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}if(u32(camera.space)==4u){let l=dot(c,vec3f(.23,.68,.09));let vivid=mix(vec3f(l),c,1.095);let glow=vec3f(.033,.018,.068)*(1.-smoothstep(.01,.48,l));return max(vec3f(0.),vivid*vec3f(1.01,.975,1.02)+glow+vec3f(.025,.009,.0)*smoothstep(.55,1.,l));}if(u32(camera.space)==7u){return sitcom50(c,uv);}if(u32(camera.space)!=1u){return c;}
+fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon;
+ if(lunarMix.x>0.){let r2=uv-.5;let farD=smoothstep(9.,38.,depth(uv));let lightness=dot(c,vec3f(.23,.68,.09));let dusk=mix(c,vec3f(lightness),.58)*mix(vec3f(.55,.76,.99),vec3f(.044,.089,.206),farD);c=mix(c,dusk,lunarMix.x*min(1.,.84+dot(r2,r2)*1.7));}
+ let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}if(u32(camera.space)==4u){let l=dot(c,vec3f(.23,.68,.09));let vivid=mix(vec3f(l),c,1.095);let glow=vec3f(.033,.018,.068)*(1.-smoothstep(.01,.48,l));return max(vec3f(0.),vivid*vec3f(1.01,.975,1.02)+glow+vec3f(.025,.009,.0)*smoothstep(.55,1.,l));}if(u32(camera.space)==7u){return sitcom50(c,uv);}if(u32(camera.space)!=1u){return c;}
  // Clean digital finish for Marvel. Skip both coastal film emulation and animated grain.
  if(hudsonSky()){
    let l=clamp(dot(c,vec3f(.2126,.7152,.0722)),0.,1.);
