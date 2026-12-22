@@ -2,7 +2,7 @@ import {level} from 'lib/water'
 import {sound} from 'lib/sound'
 import {pavement} from './chassis'
 export function surf(t,dt,speed){let b=t.at,a=t.rotation.y,s=Math.sin(a),c=Math.cos(a),y=level(1,b.x,b.z);if(!(y<0&&y>-2))y=-1.35
-let depth=y-pavement(b.x,b.z),wet=Math.min(1,Math.max(0,depth/.95));t.depth=depth
+if(b.y>12&&b.x< -1500){t.depth=0;t.flood=0;return 0}let depth=y-pavement(b.x,b.z),wet=Math.min(1,Math.max(0,depth/.95));t.depth=depth
 if(depth>.62)t.flood=Math.min(1,(t.flood||0)+dt*Math.min(.65,depth-.48));else t.flood=Math.max(0,(t.flood||0)-dt*.28)
 let v=Math.abs(speed),sign=speed<0?-1:1,X=b.x-s*1.68*sign,Z=b.z-c*1.68*sign,entry=y-pavement(X,Z)
 if(entry>.025&&entry<1.8&&v>.3&&time.now>(t.nextWake||0)){let fresh=time.now>(t.nextWake||0)+.38;t.nextWake=time.now+.066;if(fresh)sound('cdn/sfx-large-splash-car-plunging-into-water.mp3',t,{gain:Math.min(1,v*.14)})
