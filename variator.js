@@ -1,3 +1,4 @@
+let firing
 // Reed-valve single. One firing per revolution. Slight irregularity, port resonance and flywheel whine.
 // A single looping source per ignition so releasing the seat also releases the motor.
 export function single(c){
@@ -15,12 +16,12 @@ export function single(c){
   }
  }
  for(let i=0;i<wave.length;i++){let p=Math.PI*100*i/hz;wave[i]=Math.tanh(1.6*wave[i]+.082*Math.sin(3*p)+.038*Math.sin(9*p)+.022*Math.sin(13*p+.46*Math.sin(p/10)))}
- let s=c.createBufferSource();s.buffer=b;s.loop=true;s.start();return s
+ let s=c.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=.55;s.start();firing={s,c};return s
 }
 export function burble(t,e,speed,gas,dt){
  const v=Math.abs(speed),load=gas*speed<-.1?0:Math.abs(gas),rpm=Math.max(1630+46*Math.sin(time.now*11),Math.min(7900,1380+v*246+load*(3170-99*Math.min(21,v))+600*load*Math.sin(Math.min(1,v/16)*3.14)))
  t.crankRPM+=(rpm-t.crankRPM)*(1-Math.exp(-dt*(load?8:5)))
- e.rate=t.crankRPM/3000;e.gain=.29+.21*load+.09*Math.min(v/15,1)
+ if(firing)firing.s.playbackRate.setTargetAtTime(t.crankRPM/3000,firing.c.currentTime,.025);e.gain=.29+.21*load+.09*Math.min(v/15,1)
 }
 export function beep(c){
  const rate=24000,b=c.createBuffer(1,rate*.48,rate),wave=b.getChannelData(0)
