@@ -32,7 +32,7 @@ return null}
 function badge(o,box){
  const pieces=[],ivory='#f6ebce',glass='#265368',gold='#efaf56',ink='#081825',trim='#91b8c6'
  function part(x,y,w,h,col,r=0,angle=0){pieces.push({style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col};border-radius:${r}px;transform:rotate(${angle}deg)`})}
- if(o.id===16){
+ if(o.id===24){for(let x of [4,35]){part(x,19,17,17,'#101313',10);part(x+3,22,11,11,'#9b9d85',8);part(x+5,24,7,7,'#353d34',6)}part(10,17,24,5,'#87905d',3,12);part(22,21,11,8,'#848580',3);part(25,12,15,8,'#99a370',4,-17);part(38,7,3,23,'#b5b794',2,-23);part(9,15,10,12,'#935431',2);part(14,13,12,3,'#63381e',2);part(31,6,8,2,'#d6ceaa');part(31,14,4,4,'white',1,45)}else if(o.id===16){
  const steel='#c4dce1',red='#a52431',coal='#111620'
  part(3,25,51,4,coal,2);part(6,26,42,2,steel,1)
  part(5,14,4,13,steel,2);part(6,15,3,10,red,1);part(3,19,3,4,ivory,2)

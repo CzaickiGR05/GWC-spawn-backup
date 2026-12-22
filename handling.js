@@ -3,7 +3,7 @@ export const schema={grip:'range',steering:'range'}
 const settings=spawn({handling:{grip:{value:1,min:.65,max:1.4},steering:{value:1,min:.6,max:1.4}}})
 const {abs,sign,min,max,tanh,exp}=Math,clip=(x,m)=>max(-m,min(m,x)),slow=(x,n)=>sign(x)*max(0,abs(x)-n)
 export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
- let ford=t.motorArt===16,w=t.yawRate||0,m=abs(v),gear=t.gear||0
+ let bike=t.motorArt===24,ford=t.motorArt===16,w=t.yawRate||0,m=abs(v),gear=t.gear||0
  let h=t.contacts,grade=h?(h[0]+h[1]-h[2]-h[3])/6.12:0
  let contact=h?min(1,max(0,1-(t.at.y-(h[0]+h[1]+h[2]+h[3])/4-.09)*6)):1
  if(!boat&&!(t.shift>0)){let next=m>[10,19,50][gear]?gear+1:m<[0,7,15][gear]?gear-1:gear;if(next!==gear){gear=next;t.shift=.22}}
@@ -21,9 +21,9 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  v+=d*(force-v*(.061+.0096*s+.34*abs(w)+.021*abs(u))-u*w)
  v=max(-5.3,v);u+=d*(v*w-u*(.84+.09*s+.31*abs(u)));continue}
  let friction=9.1*settings.handling.grip.value*contact*(1-sand*(t.motorArt===8?.19:.36))*(1-water*.79)
- let power=gas*(reverse?8.9:v<-.1?3.5:(ford?[10.1,6.35,4.65]:t.motorArt===8?[7.47,4.51,2.78]:[5.45,3.95,2.78])[gear]*(t.shift>0?.23:1)),long=clip(power,friction)
- let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*.56/(1+.0038*s*s)
- let frontSlip=(u-w*1.39-v*Math.tan(angle))/max(3.7,s),rearSlip=(u+w*1.67)/max(3.7,s)
+ let power=gas*(reverse?8.9:v<-.1?3.5:(bike?[4.75,3.46,2.21]:ford?[10.1,6.35,4.65]:t.motorArt===8?[7.47,4.51,2.78]:[5.45,3.95,2.78])[gear]*(t.shift>0?.23:1)),long=clip(power,friction)
+ let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*(bike?.43:.56)/(1+.0038*s*s)
+ let frontSlip=(u-w*(bike?.74:1.39)-v*Math.tan(angle))/max(3.7,s),rearSlip=(u+w*(bike?.74:1.67))/max(3.7,s)
  let F=-friction*frontLoad*tanh(7.8*frontSlip)*(reverse?.77:1),R=-friction*(1-frontLoad)*tanh((ford?8.5:9.4)*rearSlip)*(ford&&gas>0&&!reverse?.83+.17*min(1,s/26):1)*(brake?.13:1)
  if(mask){
  let load=clip(w*v*.037,.19),left=1+load,right=1-load
@@ -32,11 +32,11 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  long*=reverse?1-.17*(front+rear):1-.26*rear
  w-=sign(v)*min(1,s/4)*(t.flat||0)*(.34+.06*Math.sin(t.spin*5))*d
  }
- let drag=v*(.025+.0028*s+.29*sand)+abs(F*Math.sin(angle))*sign(v)
+ let drag=v*(.025+(bike?.0037:.0028)*s+.29*sand)+abs(F*Math.sin(angle))*sign(v)
  if(mask)drag+=sign(v)*(front+rear)*(.24+.071*s)
  let ax=long-drag-clip(grade,.35)*9.81-w*u
  v=slow(max(-7,v+d*ax),d*((brake?5.3*contact:0)+(!gas?.53:.11)))
- lateral=F+R;u+=(lateral+w*v)*d;w+=((R*1.67-F*1.39)/2.37-w*(.37+2.6/(1+s)))*d
+ lateral=F+R;u+=(lateral+w*v)*d;w+=((R*(bike?.74:1.67)-F*(bike?.74:1.39))/(bike?.86:2.37)-w*(.37+2.6/(1+s)))*d
  if(s<2){u*=exp(-d*6);w*=exp(-d*(2-s)*3)}
  t.frontSlip=frontSlip;t.rearSlip=rearSlip
  t.slip=max(ford&&gas>0&&s<7?.23*(1-s/7):0,abs(frontSlip),abs(rearSlip))*min(1,s/4)

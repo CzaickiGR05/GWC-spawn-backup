@@ -1,10 +1,11 @@
 import {unlocked,cast} from './catalog'
-export const fleet=[{id:0,dial:'pursuit',name:"Brody's Blazer",hero:0,sea:false,w:1.06,l:2.47},{id:1,dial:'pilot',name:'Orca',hero:1,sea:true,w:1.91,l:5.6},{...cast[3].vu,id:8,vuId:'spider_mobile',hero:3,dial:'web',sea:false,w:1.21,l:2.42},{...cast[4].vu,id:16,hero:4,vuId:cast[4].vu.id,dial:'deuce',w:1.15,l:2.23,sea:false}]
+export const wlaVU={id:'vu_cap_1942_harley_wla',name:'1942 Harley-Davidson WLA',ownerCharacter:'Captain America',universe:'Marvel',isUnlocked:true,gannoidsValue:1942}
+export const fleet=[{id:0,dial:'pursuit',name:"Brody's Blazer",hero:0,sea:false,w:1.06,l:2.47},{id:1,dial:'pilot',name:'Orca',hero:1,sea:true,w:1.91,l:5.6},{...cast[3].vu,id:8,vuId:'spider_mobile',hero:3,dial:'web',sea:false,w:1.21,l:2.42},{...cast[4].vu,id:16,hero:4,vuId:cast[4].vu.id,dial:'deuce',w:1.15,l:2.23,sea:false},{...wlaVU,id:24,vuId:wlaVU.id,hero:7,dial:'wla',w:.46,l:1.13,sea:false}]
 export const byId=new Map(fleet.map(v=>[v.id,v]))
 let list=[],index=0
-export function browse(p,sea){list=fleet.filter(v=>unlocked(p,v.hero)).sort((a,b)=>Number(b.sea===sea)-Number(a.sea===sea)||a.name.localeCompare(b.name));index=0;return list[0]?.id??0}
+export function browse(p,sea){list=fleet.filter(v=>(v.id===24||unlocked(p,v.hero))).sort((a,b)=>Number(b.sea===sea)-Number(a.sea===sea)||a.name.localeCompare(b.name));index=0;return list[0]?.id??0}
 export function pick(delta){index=(index+delta+list.length)%list.length;return list[index]?.id??0}
 export function label(){return `${index+1}/${list.length} · ${list[index]?.name||'Locked'}`}
 export function many(){return list.length>6}
-export function allowed(p,id){let v=byId.get(id);return v&&unlocked(p,v.hero)}
+export function allowed(p,id){let v=byId.get(id);return v&&(v.id===24||unlocked(p,v.hero))}
 export function purge(id,keep){for(let o of having('motorArt'))if(!o.traffic&&o.motorArt===id&&o!==keep){let used=false;for(let p of having('voyage'))if(p.voyage.seat===o)used=true;if(!used){for(let r of having('rolling'))if(r.at.parent===o)destroy(r);destroy(o)}}}

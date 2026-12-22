@@ -154,7 +154,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===22){U=s===1?2.82:.33;F=.42;fist=1.47;L=1.76*lift;K=-2*lift}
  if(k===23){U=-.55;F=1.27;W=.7;J=-1.16*s}
  if(k===24){U=.75+.17*sin(25*t);F=.98;W=.31;fist=1.41}
- if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8||seat.motorArt===16){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
+ if(seat?.motorArt===24){L=1.33;K=-1.26;H=.33;U=.96;F=1.18;W=.31;Y=R=J=0;shot=false;fist=1.22}else if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8||seat.motorArt===16){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
  ;[U,F,W,Y,L,K,H,R,J,fist]=ease([U,F,W,Y,L,K,H,R,J,fist])
  let leg=B[l]=bone(P,s*.088,.938,0,L,0,s*H),shin=B[l+1]=bone(leg,s*.088,.507,0,K);B[l+2]=bone(shin,s*.088,.097,0,-L-K-.14*run,-s*.14)
  let arm=B[a]=bone(C,x,1.398,0,U,Y,s*W),fore=B[a+1]=bone(arm,x,1.115,0,F,0,J),hand=B[a+2]=bone(fore,x,.848,0,R,shot?-s*1.42:0)
@@ -185,7 +185,7 @@ on('frame',(now,elapsed)=>{
   const diff=goal-b.rotation.y,turn=Math.atan2(sin(diff),cos(diff)),rate=v.spPose>=11&&v.spPose<=20?46:25
   b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
   b.riding=!!seat
-  b.at=seat?.motorArt===16?[seat,-.347,-.071,.123]:seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
+  b.at=seat?.motorArt===24?[seat,0,-.063,.18]:seat?.motorArt===16?[seat,-.347,-.071,.123]:seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
   const retro=b.spiderBody.cut===29,hold=1/(b.spiderBody.poses1967.value||8),elapsedPose=(b.exposure||0)+dt
   const state=v.spPose+100*(+!!p.motion.move.airborne)+200*(+!!seat)
   if(!retro||state!==b.celState||elapsedPose>=hold){

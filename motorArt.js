@@ -1,3 +1,4 @@
+import {wla} from './vehicles/wla'
 import {ford} from './vehicles/ford_flathead_roadster_1932'
 import {buggy} from './vehicles/spider_mobile'
 import {cabin} from './wheelhouse'
@@ -11,6 +12,7 @@ export const textures={stampVU:{source:stamp}},shader=material(surfaces,textures
 export function mesh(m,l,t){sculpt(m,t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
 let Y=[.736,.147,76],W=[.943,.01,90],D=[.18,.008,255],A=[.81,.013,245],R=[.53,.21,24],B=[.38,.066,225],M=[.48,.089,48],L=[.62,.135,34],P=Math.PI,C=Math.cos,S=Math.sin
+if(k===24||k===25)return wla(g,k,body)
 if(civil>=10){
  if(part<0)return
  let a=mounts[part],k=civil-10,paint=[[.81,.17,79],[.32,.042,254],[.89,.014,220],[.5,.15,25],[.56,.02,228],[.81,.17,79]][k]
