@@ -10,6 +10,45 @@ export function cuts(g,n,k){
  function band(a,y,w,d,h,z=0){shape(a,[[y-h,w-5,d-4,z],[y-h+5,w,d,z],[y+h-4,w,d,z],[y+h,w-5,d-3,z]])}
  function moon(a,y,z,r,rot=0,l=0){g.save();g.translate(0,y,z);g.rotate(0,0,rot);let p=[],w=[];for(let i=0;i<=30;i++){let t=i/30*4.41-2.205;p.push([r*sin(t),-r*cos(t),0]);w.push(.45+r*.243*sin(i*PI/30))}line(a,p,w,l);g.restore()}
  function teeth(y,z){ball(B,0,y,z,43,39,16);ball([.56,.15,24],0,y-18,z-13,27,12,6);for(let i=-4;i<=4;i++)for(let s of sides)ball(W,i*8,y+s*(26-i*i*.45),z-14,4.6,Math.abs(i)===3?12:6,4)}
+ if(n>=11){
+ const knight=n===11,mes=n===12,norse=n===13,west=n===14,vic=n===15,rome=n===16,war=n===17,shade=n===18,bird=n===19,cy=n===20,coat=west||vic,steel=[.56,.045,244],sand=[.801,.076,76],bone=[.91,.036,85],bronze=[.574,.108,55],purple=[.38,.151,305],azure=[.795,.148,220],lime=[.9,.23,143],flesh=mes?[.423,.073,41]:[.678,.103,49],cloth=mes?sand:shade?purple:cy?D:norse||war||vic?S:W
+ function fur(y,r,z=0){for(let i=0;i<28;i++){let t=i*PI/14,x=r*sin(t),d=z-r*.84*cos(t);line(i%3?bone:sand,[[x*.84,y+26,d*.85],[x,y,d],[x*1.09,y-45-28*sin(i*7),d*1.06]],[23,23,1])}}
+ if(k===2){let hood=knight||rome||shade||bird||cy,veil=shade?purple:W
+ shape(mes?bone:cy||west||shade?B:bird?bone:W,[[-132,22,38,-46],[-105,61,75,-25],[-49,85,98,-6],[5,96,106],[58,100,109],[106,89,92],[143,46,57],[151,9,11]])
+ if(hood){shape(veil,[[64,117,95,23],[113,125,134],[151,98,109],[183,50,66],[201,3,3]]);for(let s of sides){line(veil,[[0,cy?23:69,-149],[s*69,104,-119],[s*111,57,-75],[s*120,-65,-49],[s*149,-185,-34]],[17,31,41,46,55]);line(veil,[[s*72,112,16],[s*91,-35,57],[s*81,-165,64]],[57,68,84]);line(shade?B:S,[[0,cy?17:60,-166],[s*66,86,-148],[s*95,44,-112],[s*99,-66,-85],[s*140,-181,-88]],[2,4,5,5,2])}}
+ for(let s of sides){let x=42*s;ball(B,x,10,-96,bird?35:29,bird?32:14,13);if(!bird&&!west&&!mes)line(shade?lime:W,[[s*17,7,-112],[x,13,-112],[s*66,23,-94]],[2,shade?11:7,1],shade?3:1.3)
+ if(shade){line(bone,[[s*5,-22,-115],[s*53,-15,-112],[s*77,-43,-85],[s*50,-122,-106],[0,-131,-112]],[11,20,14,12,17]);for(let i=0;i<6;i++)for(let j of sides){let xx=s*(5+9*i);line(bone,[[xx,-76+j*48,-124],[xx*.92,-76+j*(i===4?-14:19+9*sin(i)),-137]],[6,1])}}
+ if(bird)line(bone,[[0,22,-114],[s*21,-28,-152],[s*14,-84,-176],[0,-142,-194]],[27,28,15,1]);
+ if(rome||west)for(let i=0;i<5;i++)line(i===3?S:W,[[s*84,-9-i*19,-60],[s*49,-28-i*19,-103],[0,-34-i*23,-115]],[10,16,15]);
+ }
+ if(mes){moon(F,65,-110,19,4.6);line(sand,[[0,18,-106],[0,-36,-129],[0,-47,-106]],[4,10,4]);ball(B,0,-81,-105,26,6,5);for(let i=-3;i<=3;i++)line(F,[[i*7,-70,-106],[i*8,-91,-105]],1.6);for(let i=0;i<25;i++){let t=1+i*.178,x=131*sin(t),z=-133*cos(t);for(let j=0;j<2;j++){let p=[];for(let l=0;l<18;l++){let u=l/17;p.push([x*Math.min(1,.09+u*2.8)+6*sin(l+j*3),154-u*u*(249+35*sin(i)),z*Math.min(1,u*3)+6*cos(l+j*3)])}line(j?B:H,p,9)}}}
+ if(norse||war){shape(norse?steel:S,[[33,128,137],[57,118,132],[104,111,119],[148,85,88],[173,34,42],[178,6,8]]);band(norse?S:steel,46,135,149,10);moon(W,97,-131,28,4.47);if(norse){line(S,[[0,165,4],[0,146,-82],[0,37,-151],[0,-48,-138]],[14,13,14,23]);for(let s of sides)line(steel,[[0,33,-134],[s*85,38,-108],[s*72,-22,-103],[s*37,-29,-116],[0,3,-127]],12);for(let j=0;j<11;j++)for(let i=-6;i<=6;i++){let x=i*14;c((i+j)%2?S:steel);g.torus([x,-42-j*13+Math.abs(i)*4,-116+x*x*.005],[0,0,1],9,3,8)}}}
+ if(coat){let w=west?223:157;band(W,56,w,w*.9,10);shape(cloth,[[60,119,122],[108,113,119],[west?179:272,west?92:127,west?102:130],[west?185:278,84,99]]);band(west?S:steel,90,122,127,24);moon(W,92,-131,25,4.4);if(west)for(let s of sides)line(W,[[s*142,58,-70],[s*193,71,0],[s*220,105,22]],[14,26,11])}
+ }
+ if(k===1){let a=rome?flesh:bird?bronze:cy||shade?B:cloth
+ shape(a,[[-94,126,88],[-34,165,112],[75,147,104],[159,bird?114:145,98],[286,177,115],[381,206,134],[443,219,109],[490,141,78],[529,73,58]]);band(rome||mes?flesh:cloth,534,68,69,66)
+ if(knight||war||cy||shade){shape(cy?D:shade?purple:war?S:W,[[219,154,124],[262,186,139],[381,222,153],[448,221,119],[469,147,115]]);moon(cy?azure:shade?S:steel,352,-159,cy?86:60,cy?PI:4.39,cy?1.8:0)}
+ if(!coat&&!mes&&!war)band(shade?purple:W,491,160,121,38)
+ for(let s of sides){if(rome){ball(flesh,89*s,369,-79,105,76,55);for(let i=0;i<3;i++)ball(flesh,48*s,261-60*i,-91,55,36,25)}
+ if(mes)line(s>0?sand:bone,[[s*93,495,-61],[s*39,365,-107],[-s*97,168,-68]],[51,57,41]);
+ if(coat){line(W,[[s*102,502,-75],[s*127,403,-110],[s*38,209,-108],[s*68,31,-89]],[35,43,18,29]);line(steel,[[s*105,458,-133],[s*115,403,-153],[s*29,217,-124]],4);for(let j=0;j<5;j++)ball(D,26*s,276-45*j,-119,7);if(west)b(H,s*153,-36,-45,39,91,45,13)}
+ if(war)for(let j=0;j<4;j++)ball(D,s*45,232-41*j,-129,7)
+ if(cy){for(let i=0;i<3;i++)line(azure,[[s*92,333+29*i,-152],[s*166,373+30*i,-106]],[8,1],1.5);line(azure,[[s*70,295,-148],[s*57,126,-109]],[10,3],1.3);line(S,[[s*229,455,39],[s*309,502,74],[s*368,608,79],[s*387,733,56]],[41,46,23,1])}
+ if(bird){ball(G,s*80,352,-79,96,87,67);for(let i=0;i<5;i++)line(G,[[s*140,295-i*40,-55],[0,241-i*34,-121]],7)}
+ }
+ if(bird)moon(W,413,-164,48,0,.78);if(vic)line(W,[[0,487,-84],[0,417,-141],[0,298,-143]],[33,38,14]);if(west)band(W,507,109,119,45);if(norse)fur(484,169)
+ band(bird?G:knight||rome?S:H,61,166,118,36);b(norse?G:steel,0,60,-124,46,31,9,6);b(D,0,60,-136,32,20,4)
+ if(coat||cy)for(let i=0;i<17;i++){let t=.97+i*.27,x=179*sin(t),z=-139*cos(t);line(cloth,[[x*.83,278,z*.78],[x,24,z],[x*1.37,-364+31*sin(i),z*1.6+54]],[30,41,39])}
+ }
+ if(k===4||k===3||k===5||k===8){let up=k===4||k===3,plate=k===3||k===8||cy||knight,arm=rome||mes?flesh:shade?purple:cloth
+ if(up){shape(arm,[[-337,59,63],[-245,72,78],[-164,87,91],[-54,97,97],[15,94,92],[69,62,62],[76,16,21]]);if(plate||norse||shade){for(let i=0;i<3;i++)band(norse?D:shade?purple:i===1?steel:S,-132+i*61,98+i*9,102+i*7,38);ball(norse?D:shade?purple:W,0,14,0,115,71,113);if(rome)moon(steel,-16,-119,43,4.6)}if(mes)band(sand,0,101,103,42);if(bird)for(let i=0;i<8;i++)band(i%3?bone:G,-80-29*i,92-i*3,91-i*3,17)}
+ else{shape(arm,[[-284,48,45],[-156,65,63],[-61,82,78],[22,61,61]]);if(plate||bird||coat||norse||shade)for(let i=0;i<7;i++)band(shade?D:coat?W:bird?i%2?bone:G:i%3?S:steel,-45-i*32,86-i*5,85-i*5,19);ball(arm,0,-316,0,55,78,54);for(let i=-1.5;i<=1.5;i++){let x=i*23;ball(arm,x,-358,-22,15,34,26);if(mes||shade)line(mes?bronze:bone,[[x,-286,-49],[x*1.28,-372,-64],[x*1.39,-449,-28]],[13,10,1])}if(mes)for(let i=0;i<3;i++)band(H,-244-37*i,67,70,14)}
+ }
+ if(k===6){shape(mes||rome?flesh:cloth,[[-438,66,64],[-304,76,82],[-126,102,104],[39,94,97]]);if(bird||knight)for(let i=0;i<6;i++)band(bird?i%2?G:bronze:i%2?W:S,-22-i*35,112-i*3,113-i*3,25)}
+ if(k===7){let bare=mes||rome,shoe=bare?flesh:norse||west||vic?H:cy?steel:cloth;shape(shoe,[[-387,57,61],[-268,58,59],[-126,78,87],[24,66,72]]);if(!coat)for(let i=0;i<7;i++)band(bare?H:bird?bone:cy||knight?i%2?steel:S:shoe,-55-i*39,87-i*4,91-i*4,bare?7:21);if(norse)fur(-95,93);ball(shoe,0,-359,-57,72,61,135);b(bare?H:D,0,-405,-53,68,12,121,9);if(west){c(S);g.torus([0,-374,109],[1,0,0],23,6,12);line(S,[[0,-371,0],[0,-371,103]],9)}}
+ if(k===9&&!coat&&!war&&!shade){for(let i=-5;i<=5;i++){let x=i*29;line(bird?bone:cloth,[[x*.88,18,51],[x,-99,9],[x*1.17,(cy?-502:knight?-384:-265)+15*Math.abs(i)+17*sin(i),0]],[21,21,24])}}
+ return
+ }
  if(k===2){
  let human=marc||wild||priest,face=classic||ape?B:human?T:tech?D:W
  shape(face,[[-125,29,51,-41],[-108,57,71,-26],[-62,81,89,-9],[-24,94,103],[9,94,99],[39,98,108],[84,92,95],[117,68,71],[138,18,24]])
