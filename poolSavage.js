@@ -129,7 +129,7 @@ export function savage(kit){
  }
  if(i===8||i===15){
   line(night,[0,29,0],[0,261,0],21,21,12)
-  let p=(a,y)=>[22*Math.sin(a),y,22*Math.cos(a)]
+  let p=(a,y)=>[23*Math.sin(a),y,23*Math.cos(a)]
   for(let j=0;j<7;j++)for(let k=0;k<4;k++){
    let a=k*Math.PI*.5,y=45+33*j
    c(R);g.tri(p(a,y-15),p(a+.72,y),p(a,y+15));g.tri(p(a,y-15),p(a,y+15),p(a-.72,y))
