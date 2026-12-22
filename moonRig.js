@@ -9,7 +9,7 @@ function animate(root,p,dt){
  let m=p?.motion.move,v=p?.voyage,j=p?.luna||{},t=time.now,ride=v?.seat,scoot=ride?.motorArt===26,bike=ride?.motorArt===24,swim=!ride&&m?.swims,air=!ride&&!swim&&m?.airborne,hurt=p?.fallState
  let guard=!ride&&j.dash>t,ult=!ride&&j.ult>t?2.85-j.ult+t:0,slash=!ride&&j.swing>t,heavy=slash&&j.combo===2,spin=slash&&j.combo===1,shoot=!ride&&(j.aim>t||p?.shoulder)&&!guard&&!slash&&!ult
  let face=!hurt&&!ride&&!air&&!swim&&!shoot&&!guard&&!ult&&!slash&&j.em>t?j.sign:-1,em=face>=0,idle=face===4,cheer=face===1,chuckle=face===3,bow=idle?smooth((t-j.spoke)*3)*smooth((j.em-t)*5):0
- if(j.stop>t&&p)return
+ if(j.stop>t&&p&&!ult)return
  root.open+=((air&&j.glide&&!slash&&!guard&&!ult?1:0)-root.open)*(1-exp(-dt*11))
  const glide=root.open,pace=m&&!ride?min(1,hypot(m.x,m.z)/6.4):0,phase=j.phase||0,step=sin(phase)*pace,land=j.land>t&&!air?sin((j.land-t)*PI/.29):0,vault=air&&j.vault>t?sin((j.vault-t)*PI/.58):0
  let u=slash?1-(j.swing-t)/j.duration:0,cut=sin(u*PI),sw=smooth((u-.14)*1.63),slam=ult?smooth((ult-1.16)*3.55)*smooth((2.7-ult)*1.65):0,flick=shoot?smooth((t-(j.shot??-1))/.132)*smooth((.237-t+(j.shot??-1))/.124):0
@@ -58,7 +58,7 @@ export function step(dt){for(let p of having('player','voyage')){
  if(!o)o=p.moonRig=statue([p,0,-.9,0],0)
  o.at=v.seat?.motorArt===26?[v.seat,0,.805,.18]:[p,0,-.9,0]
  let m=p.motion.move,j=p.luna||(p.luna={}),t=time.now
- if(v.seat||p.fallState||v.hp<=0){j.glide=false;j.em=j.swing=j.aim=j.ult=j.dash=j.contact=j.release=j.repeat=0;j.queue=false}
+ if(v.seat||p.fallState||v.hp<=0){j.glide=false;j.em=j.swing=j.aim=j.ult=j.dash=j.contact=j.release=j.repeat=j.idle=j.strike=0;j.queue=false}
  if(own){if(v.mode!==3&&j.em>t){hushMoon();j.em=0}
  if(j.flights?.length)j.flights=j.flights.filter(f=>{let q=(t-f.start)/f.dur;if(q>=1){if(v.mode===3&&v.hp>0&&!v.seat)f.land();return false}f.fly(q);return true})}
  j.phase=(j.phase||0)+dt*min(15,hypot(m.x,m.z)*2.19)

@@ -28,10 +28,10 @@ export function vengeance(p,dt,input,boxes,fish,remove){
  }
  const at=(y=0)=>[a.space,a.x,a.y+y,a.z]
  if(input.ultimate&&v.charge>=100&&!(j.ult>t)){
-  reset(j);p.shoulder=p.touchAim=false;v.charge=0;p.umLeft=75;j.yaw=p.rotation.y=r;j.ult=t+2.85;j.strike=t+1.45;p.spSafe=j.ult
+  reset(j);j.flights=[];p.shoulder=p.touchAim=false;v.charge=0;p.umLeft=75;j.yaw=p.rotation.y=r;j.ult=t+2.85;j.strike=t+1.45;p.spSafe=j.ult
   invoke(p,r);tone('cdn/sfx-eerie-cosmic-choir-rising-bass-crescendo.mp3',p,.89);return
  }
- if(j.ult>t){if(j.strike&&t>=j.strike){j.strike=0;p.impactTime=t;tone('cdn/sfx-heavy-metal-ground-slam.mp3',p,1,.64);tone('cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',p,.72,1.1)
+ if(j.ult>t||j.strike){if(j.strike&&t>=j.strike){j.strike=0;p.impactTime=t;tone('cdn/sfx-heavy-metal-ground-slam.mp3',p,1,.64);tone('cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',p,.72,1.1)
    for(let u of new Set(list)){let q=u.at;if(q&&hypot(q.x-a.x,q.y-a.y,q.z-a.z)<34)hit(u,165,true)}
   }return}
  let moving=hypot(m.x,m.z)>.28||m.airborne||m.swims
