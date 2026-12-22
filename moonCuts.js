@@ -16,7 +16,7 @@ export function cuts(g,n,k){
  if(neo){shape(W,[[-199,137,127],[-117,99,117],[4,104,116],[91,99,104],[142,72,77],[168,35,37],[173,6,7]]);moon(G,62,-114,43,PI,1.45);return}
  for(let s of sides){let x=s*41
  if(human||ape){ball(face,s*92,-3,4,15,31,19);ball(ape?F:T,x,-21,marc?-74:-85,41,27,17);line(H,[[s*9,26,-109],[s*46,40,-100],[s*73,34,-76]],[5,10,3]);if(wild)line(W,[[s*8,28,-113],[s*46,41,-103],[s*76,33,-81]],8)}
- let p=marc||mr?[[s*18,10,-106],[x,14,-104],[s*62,19,-87]]:[[s*15,8,-103],[x,13,-100],[s*65,23,-81]];line(B,p,marc||mr?[1,9,1]:[4,13,4]);line(W,p.map(([x,y,z])=>[x,y,z-5]),[1,8,1],priest||ape||wild?.12:2.85);if(priest||ape||wild)ball(B,x,14,-114,4,6,3)
+ let p=marc?[[s*18,10,-106],[x,14,-104],[s*62,19,-87]]:[[s*15,8,-103],[x,13,-100],[s*65,23,-81]];line(B,p,marc?[1,9,1]:[4,13,4]);line(W,p.map(([x,y,z])=>[x,y,z-5]),[1,8,1],priest||ape||wild?.12:2.85);if(priest||ape||wild)ball(B,x,14,-114,4,6,3)
  }
  if(human||ape){ball(ape?F:T,0,-9,-101,14,34,19);ball(ape?F:T,0,-30,-113,ape?39:20,14,16);for(let s of sides)ball(H,12*s,-35,-126,ape?9:5,4,4);if(ape||wild){if(ape)ball(F,0,-79,-94,61,56,29);teeth(-80,ape?-120:-98)}else{ball([.48,.085,32],0,-67,-99,32,8,6);line(H,[[-32,-69,-100],[0,-66,-107],[32,-69,-100]],2);ball(T,0,-99,-88,34,20,15)}}
  if(wild||marc){for(let i=0;i<75;i++){let t=2.4*i,r=Math.sqrt(i/74),x=97*r*sin(t),z=106*r*cos(t),y=136-r*r*(z<0?56:103)+sin(i)*9,a=wild?i%3?F:S:i%4?H:B;ball(a,x,y,z,24,26,25);line(a,[[x,y+21,z],[x+19,y,z+15],[x,y-22,z+21],[x-10,y-20,z+7]],[7,10,8,3]);if(wild&&r>.73&&z>-56)line(a,[[x,y,z],[x*1.26,8,z*1.2],[x*1.18,-107,z*1.3],[x*1.6,-205+42*sin(i),z]],[22,29,23,1])}if(wild)for(let s of sides)line(W,[[s*73,-11,-79],[s*41,-18,-106],[s*56,-66,-85]],[6,10,1])}

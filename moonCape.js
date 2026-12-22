@@ -1,5 +1,5 @@
 // Gathered pleats & the two principal bending modes of the mantle.
-export const schema={open:'f32',pitch:'f32',draw:'f32',speed:'f32',lift:'f32',lag:'f32',drift:'f32',twist:'f32',shorten:'f32'}
+export const schema={open:'f32',pitch:'f32',draw:'f32',speed:'f32',lift:'f32',lag:'f32',drift:'f32',twist:'f32',shorten:'f32',shield:'f32'}
 export const local=true,bounds=5.8,pointerEvents='none'
 const {min,max,sin,cos,hypot}=Math
 function bend(a,i,target,w,h){
@@ -11,7 +11,7 @@ export function drape(root,torso,p,dt,spread=0){
   root.bits.push(root.cloak);root.foldState=new Float32Array(8)
  }
  const k=root.cloak.moonCape,m=p?.motion?.move,a=root.foldState
- k.draw=p?.voyage?.seat||m?.swims?0:1
+ k.shield=root.cut===10?1:0; k.draw=p?.voyage?.seat||m?.swims?0:1
  if(!k.draw)return
  const yaw=p?.rotation.y||0,t=time.now,dx=m?.x||0,dz=m?.z||0
  const run=min(1,hypot(dx,dz)/7),lift=min(1.15,run*.9+max(0,-(m?.vy||0))*.043)
@@ -60,7 +60,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let flightZ=bow+d*chord+.023*d*(1.-h)*rib;
  let flightY=.054*collar+.122*q-.48*d*(1.-h)+.117*sin(3.14*d)*(1.-h)+(.031*rib+.044*ripple*d)*gather*(1.-h)+u*(.23*wind+.05*sin(t*4.-4.*q));
  let sail=vec3f(2.26*u,flightY*cos(pitch)+flightZ*sin(pitch),flightZ*cos(pitch)-flightY*sin(pitch));
- let pos=mix(train,sail,b)*moonCape_draw(k);
+ let apron=vec3f(0.,0.,-moonCape_shield(k)*smoothstep(.0,.07,d)*(1.-smoothstep(.29,.53,d))*max(0.,train.z-.056));let pos=mix(train+apron,sail,b)*moonCape_draw(k);
  return VertexOutput(toWorld(pos,k),vec3f(u,d,rib));
 }
 fn keep(c:VertexOutput)->bool{return distance(c.at,camera.at)>.43;}
