@@ -4,7 +4,7 @@ import {owls} from './marvel'
 const steel=[.58,.044,236],glass=[.48,.078,235],cream=[.81,.037,81],dark=[.29,.028,252],brick=[.52,.105,36],red=[.59,.21,24],green=[.51,.12,143]
 function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=true){return spawn({ny:true,highrise:k,at:[7,x,y,z],size:[w,h,d],rotation:[0,r,roll],color:c,passable:!solid})}
 function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,at:[7,x,y,z],rotation:[0,0,0],style:`white-space:nowrap;font:1000 ${font}px Arial;color:${color};background:#0d2030;padding:16px 30px;text-shadow:0 0 9px ${color}`,text})}
-function tree(x,z,t=1){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[7,x,0,z],size:[t,t,t]})}
+function tree(x,z,t=1,y=0){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[7,x,y,z],size:[t,t,t]})}
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 import {prison} from './prison'
 export function build(){prison(box,sign,tree);
@@ -18,7 +18,15 @@ for(let j=0;j<7;j++)for(let k=-3;k<3;k++){
  let a=(k+.5)*D,x=R*Math.cos(a)-2160,z=R*Math.sin(a)+60
  box(x,5.7,z,.21,11,.21,dark);box(x,11.2,z,4,.19,.26,steel);for(let side of [-1,1])box(x+side*1.74,11.07,z,.94,.16,.61,cream);box(x,.76,z,.72,.96,.72,[.85,.14,78]);sign(x,5,z+.19,'P  '+String.fromCharCode(68+k)+(1+j/2),76)
 }
-for(let i=0;i<160;i++){let x=-12-130*((i*.618034)%1),z=Math.sin(i*71)*246;if(Math.hypot(x,z)>140&&Math.abs(z+180)>15&&Math.abs(z-140)>15)tree(x-2160,z+60,1.04+.38*Math.sin(i))}
+for(let i=0;i<160;i++){let x=-12-130*((i*.618034)%1),z=Math.sin(i*71)*246;if(Math.hypot(x,z)>140&&Math.abs(z+180)>15&&Math.abs(z-140)>15)tree(x-2160,z+60,1.04+.38*Math.sin(i),column(x-2160,z+60,7)-.31)}
+// Groves on the new waterfront parks. Keep the walking loop clear.
+for(let i=1;i<=930;i++){
+ let t=i*.61803399%1,l=i*.433801%1,u=-212+t*345,z=380+165*l
+ if(i>485){u=186+t*26;z=-352+192*l}
+ if(i>564){let r=264+l*22;u=840+r*Math.sin(t*Math.PI);z=60+r*Math.cos(t*Math.PI)}
+ if(i<=485&&Math.abs(Math.hypot((u+64)*.91,z-375)-115)<5)continue
+ let y=column(u-3000,z,7);if(y>.32&&Math.sin(z*.09+u*.064)+Math.cos(u*.13-z*.02)>-.44)tree(u-3000,z,.65+(i*.3589%1)*1.13,y-.34)
+}
 for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],passable:true})
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
 spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){

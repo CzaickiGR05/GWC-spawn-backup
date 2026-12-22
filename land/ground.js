@@ -23,12 +23,33 @@ function avenues(u,z){
  if(z< -200&&u>560&&u<640)north=a
  return Math.min(north,east)
 }
+// Distances inside the developed quays and park peninsulas, in city metres.
+function harborEdge(u,z){
+ const S=Math.sin,C=Math.cos
+ let ripple=2.2*S(u*.094+z*.068)+1.2*C(z*.154-u*.077)+.62*S(z*.32+u*.19),east=9*S(z*.031)+4*C(z*.063),south=9*S(u*.036)+5*C(u*.065)
+ let man=Math.min(u+226+10*S(z*.019),150+east-u,z+484,389+south-z)
+ // Battery tapers into the Upper Bay; Hudson shoreline steps out at the piers.
+ let battery=Math.min(z-295,546-z,178-.84*(z-365)-Math.abs(u+41+.15*(z-370))+east*.6)
+ let west=Math.min(u+389+east,-160-u,z+67,226-z,u+442-Math.abs(z-84)*.55)
+ let pier=Math.min(u+427+12*S(Math.floor(z/36)*9),-365-u,z+32,198-z,6-Math.abs((z+360)%36-18))
+ let hills=Math.min(249+east-u,u+264,z+663+south+19*S(u*.021),-426-z,306-Math.abs(u)-.38*(-z-460))
+ let compound=Math.min(u+433+8*S(z*.04),-96-u,z+678+south,-408-z,u+498-.65*Math.abs(z+550))
+ let queens=Math.min(u-247+east,721+east-u,z+245+south,470+south+17*S(u*.023)-z,u-193-.66*(z-361),768-u-.59*(z-340))
+ let works=Math.min(u-377+east,807+east-u,z+626+south,-204-z,800-u+.28*(z+470),u-380+.31*(z+460))
+ let park=Math.min(u-660,282+east*.65+south*.41-Math.hypot(Math.max(0,u-840),z-60),z+222+south*.52,345-z+south*.7)
+ let channel=Math.min(14-Math.abs(u-198-7*S(z*.021)),z+371,-149-z,22-.19*Math.abs(z+252))
+ let shore=Math.max(man,battery,west,pier,hills,compound,queens,works,park,channel)+ripple
+ let span=Math.min(u-110,291-u,11-Math.min(Math.abs(z-40),Math.abs(z-200),Math.abs(z+120)))
+ return Math.max(shore,span)
+}
 export function column(x,z,space){
- if(space===7){let u=x+3000,d=avenues(u,z);if(z< -730){let a=u-400,b=z+1120,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),164-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+4*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13))*.26))}let coast=Math.max(Math.min(u-675,1110-u,z+210,330-z),Math.min(u-390,788-u,z+610,-210-z,788-u+.28*(z+470),u-390+.31*(z+460)),Math.min(u+374,-155-u,z+53,213-z),Math.min(u+213,135-u,z+466,376-z),Math.min(u-265,702-u,z+223,455-z),Math.min(u+224,220-u,z+640,-430-z),Math.min(u-110,291-u,11-Math.abs(z-40)),Math.min(u-110,291-u,11-Math.abs(z-200)),Math.min(u-110,291-u,11-Math.abs(z+120)))
+ if(space===7){let u=x+3000,d=avenues(u,z);if(z< -730){let a=u-400,b=z+1120,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),159-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+6*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13)+4*Math.cos(a*.026-b*.031))*.26))}
+ let coast=harborEdge(u,z)
  if(u>=76&&z< -449&&u<235){let q=z+560,t=sat((q-49)/58),d=Math.abs(u-160+40*t*t*(3-2*t)),bank=sat((d-13)/13)*sat((q-44)/13)*sat((111-q)/16)+sat((-q-24)/22)+sat((Math.abs(u-160)-36)/16)*sat((44-q)/12)*sat((q+24)/13);return Math.min(.31-.13*sat((q-85)/26)*sat(10-d)+bank*(2.7+1.39*Math.sin(u*.187+q*.105)+.93*Math.cos(q*.19)),Math.max(-8,coast*.62))}
  if(u>=-77&&u<76&&z< -449){let q=z+560,w=Math.abs(u),t=sat((q-50)/55),lane=Math.abs(w-40*t*t*(3-2*t)),fringe=sat((lane-11)/10)*sat((q-50)/13)*sat((111-q)/10)*sat((75-w)/12);return Math.min(.31-.13*sat((q-90)/21)*sat(10-Math.abs(w-40))+fringe*(1.12+.74*Math.sin(u*.22+q*.13)),Math.max(-8,coast*.62))}
  if(u< -77&&z< -430){let a=u+160,b=z+560;coast=Math.max(coast,Math.min(a+262+8*Math.sin(b*.078),b+105-9*Math.sin(a*.036),130-b-8*Math.sin(a*.067),85-a));return Math.min(.31-.13*sat((b-115)/15)*sat(10-Math.abs(a-40)),Math.max(-8,coast*.42))}
- return Math.min(.18+.13*sat(d-9),Math.max(-8,coast*.62))}
+ let green=Math.max(sat((z-376)/34)*sat((180-u)/60),sat((Math.hypot(u-840,z-60)-260)/12)*sat((u-704)/20)*sat((z+210)/35),sat((z-398)/29)*sat((u-260)/70),sat((z+378)/20)*sat((-149-z)/25)*sat((u-160)/21)*sat((235-u)/21))
+ return Math.min(.18+.13*sat(d-9)+green*sat(coast/13)*(1.65+.94*Math.sin(z*.061+u*.054)+.54*Math.cos(u*.13)),Math.max(-8,coast*.37))}
  if(space===1&&x< -1500)return -32
  if(space===4)return Math.hypot(x-1200,z)>240?-5000:vale(x-1200,z)
  const h=terrainHeight(x,z,space)
@@ -83,7 +104,9 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 fn fragment(c:VertexOutput)->Lit{
- if(u32(camera.space)==7u){if(c.at.y< -.6){return Lit(vec3f(.01,.095,.15),c.at,c.normal,.2,.14,vec3f(.01,.05,.085));}let p=c.at.xz+vec2f(3000.,0.);if(p.y< -730.){let q=p-vec2f(400.,-1120.);let a=ground(c,2,5.);let t=ground(c,1,5.);let lane=min(min(abs(q.y),abs(abs(q.y)-189.)),abs(abs(q.x)-90.));let d=min(lane,abs(abs(q.x)-264.));let edge=max(abs(q.x)-269.,abs(q.y)-196.);var col=vec3f(.058,.087,.041)*(.74+.63*grained(p*.005).r);if(d<8.&&edge<0.){col=vec3f(.09)*(.74+.53*grained(p*.004).r);if(abs(d-5.7)<.12||d<.1&&fract((q.x+q.y)/8.)<.54){col=vec3f(.69,.52,.23);}if(d>6.){col+=vec3f(.13);}}if(q.x>320.||c.at.y<.14){col=vec3f(.124)*(.7+.65*grained(p*.003).r);}return Lit(col,c.at,t.normal,.89,0.,col*.06);}if(p.x>689.&&p.y> -211.&&p.y<331.){
+ if(u32(camera.space)==7u){if(c.at.y< -.6){return Lit(vec3f(.01,.095,.15),c.at,c.normal,.2,.14,vec3f(.01,.05,.085));}let p=c.at.xz+vec2f(3000.,0.);if(p.y< -730.){let q=p-vec2f(400.,-1120.);let a=ground(c,2,5.);let t=ground(c,1,5.);let lane=min(min(abs(q.y),abs(abs(q.y)-189.)),abs(abs(q.x)-90.));let d=min(lane,abs(abs(q.x)-264.));let edge=max(abs(q.x)-269.,abs(q.y)-196.);var col=vec3f(.058,.087,.041)*(.74+.63*grained(p*.005).r);if(d<8.&&edge<0.){col=vec3f(.09)*(.74+.53*grained(p*.004).r);if(abs(d-5.7)<.12||d<.1&&fract((q.x+q.y)/8.)<.54){col=vec3f(.69,.52,.23);}if(d>6.){col+=vec3f(.13);}}if(q.x>320.||c.at.y<.14){col=vec3f(.124)*(.7+.65*grained(p*.003).r);}return Lit(col,c.at,t.normal,.89,0.,col*.06);}if((p.y>373.&&p.x<200.)||(p.x>161.&&p.x<232.&&p.y< -145.&&p.y> -406.)||(p.x>689.&&p.y> -211.&&p.y<365.&&length(p-vec2f(840.,60.))>259.&&!(p.x<850.&&min(abs(p.y+120.),abs(p.y-200.))<8.))||(p.x>240.&&p.x<690.&&p.y>415.&&p.y<429.+7.*sin(p.x*.05))){
+let grass=ground(c,1,3.);let n=grained(p*.004);var col=(vec3f(.042,.09,.021)+grass.color*vec3f(.17,.28,.1))*(.67+n.g*.75);if(p.y>376.&&p.x<180.&&abs(length((p+vec2f(64.,-375.))*vec2f(.91,1.))-115.)<2.6){col=vec3f(.31,.27,.2)*(.73+n.r*.5);}if(c.at.y<.02){col=vec3f(.14,.123,.085)*(.42+n.r);}return Lit(col,c.at,grass.normal,.93,0.,col*.05);}
+if(p.x>689.&&p.y> -211.&&p.y<331.){
 let q=p-vec2f(840.,60.);let v=ground(c,2,5.);let r=length(q);let wear=grained(p*.032).r;
 let angle=atan2(q.y,max(.001,q.x));let row=round((r-142.)/18.);let laneR=142.+18.*row;let strip=abs(r-laneR);let pitch=round(laneR*.52359878/2.8);let sector=abs(fract(angle/.52359878+.5)-.5)*.52359878*laneR;
 let stall=abs(fract(angle/.52359878*pitch+.5)-.5)*2.8;
