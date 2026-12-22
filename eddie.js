@@ -10,9 +10,39 @@ export function beast(at,yaw){let o=spawn({at,rotation:[0,yaw,0],passable:true,f
 const {sin,cos,min,max,hypot}=Math
 function pose(o,p){let t=time.now,v=p?.voyage||{spPhase:0,spLean:0,vnHit:0},m=p?.motion?.move||{x:0,z:0},a=v.spPose,k=0,wall=a===6||a===7,swing=a===1||a===2,air=m.airborne,car=v.vnCar>t,em=v.vnUntil>t?v.vnEm:0,run=min(1,hypot(m.x||0,m.z||0)/7),w=wall?sin(v.spPhase*6.28):run*sin(t*10),hit=max(0,min(1,(v.vnHit-t||0)*2)),slam=sin(hit*3.14),duck=a===25?.43:max(0,(o.vnLanded||0)-t)*1.2+(v.vnCombo===2?.34*slam:0)
 function part(parent,id,x,y,z,r=0,u=0,b=0,d=1){let l=o.bits[k]||(o.bits[k]=spawn({symbiote:id,passable:true}));k++;l.symbiote=id;l.at=[parent,x||0,y||0,z||0];l.rotation=[r||0,u||0,b||0];l.size=[d,d,d];return l}
-if(car){part(o,10,0,.8,0);part(o,11,0,.65,-2.36,.12*sin(t*8),.21*sin(t*5))}
-else{let lean=wall?-1.51:a===4?-2.34:swing?.44-.54*v.spPhase:air?-.68:-.15-.31*run-duck,body=part(o,0,0,1.065-duck+.02*sin(3*t),0,lean,.22*w+slam*(v.vnCombo===0?1.4:.2),swing?v.spLean:0),head=part(body,1,0,.98,-.189,-lean*.62,em===3?.48*sin(t*10):0,em===1?.54:0);part(head,2,0,-.13,-.21,.23*sin(6*t),.33*sin(4*t),.32*cos(6*t),em===1?1.7:1)
-for(let s of [-1,1]){let reach=a===5||swing&&(s===1?a===1:a===2),arm=part(body,3,.444*s,.661,0,reach?2.76:wall?1.4+w*s:em===2?1.7:s*w*.75+.18+slam*1.86+(v.vnFire>t?1.3:0),0,s*(em===2?1.37:reach?.24:.39+(air?.72:0))),fore=part(arm,4,0,-.416,0,reach?.21:.55+.29*w*s);o[s===1?"rightPalm":"leftPalm"]=fore;let thigh=part(o,5,.164*s,1-duck,0,wall?1.52+w*s:.34+duck*2+s*w+(air?.68+s*.49:0),0,s*(wall?.96:.19+duck));part(thigh,6,0,-.513,0,-.57-duck*2-(air?.87:0)-.48*w*s);if(slam&&v.vnCombo===1)part(fore,7,0,-.42,0,0,s*(slam*2-1),0,3*slam)}
+if(car){part(o,10,0,.8+.035*sin(t*24),0,.018*sin(t*17),0,.038*cos(t*11));part(o,11,0,.65,-2.36,.12*sin(t*8),.21*sin(t*5))}
+else{
+let dt=min(.08,t-(o.lastTick??t)),flow=mainCamera?.eye?.venomFlow?.value||1;o.lastTick=t
+function ease(id,target,speed=16){let old=o[id];return o[id]=old==null||!p?target:target+(old-target)*Math.exp(-dt*speed)}
+let pace=ease('stride',air||wall?0:run,10),breath=sin(3.1*t),sway=sin(1.63*t),fast=flow*pace
+let phase=o.gait=(o.gait||0)+dt*(5+7*pace),stride=sin(phase),bounce=-cos(2*phase),dash=v.vnDash>t,dive=a===4,zip=a===5,perch=a===25,fall=air&&!swing&&!wall&&!zip&&!dive
+let side=a===1?1:-1,pull=sin(v.spPhase*3.14),turn=flow*(swing?side*(.29-.57*v.spPhase):fast*.35*stride),u=1-hit,wind=hit?sin(3.14*min(1,u/.35)):0,strike=hit?sin(Math.PI*max(0,min(1,(u-.27)/.73))**.62):0,c=v.vnCombo
+let talk=em?min(1,(v.vnUntil-t)*4):0,laugh=em===4?talk*Math.abs(sin(9*t)):0,flex=em===2?talk:0,no=em===3?talk:0,hi=em===1?talk:0,fire=min(1,max(0,(v.vnFire-t)*4)),chatter=v.vnIdle>t?min(1,(v.vnIdle-t)*2):0
+let load=ease('coil',perch?.48:dash?.32:wall?.09:max(0,(o.vnLanded||0)-t)*1.65+(c===2?.39*strike:.11*wind)+pace*(.108+.064*bounce)+.11*laugh,21)
+let lean=ease('bend',wall?-.1:dive?-2.4:zip?-.72:swing?.32-.67*v.spPhase:dash?-1.07:fall?-.63-.19*sin(7*t):-.27-.28*fast-.31*load+.05*flow*breath+.27*flex-.25*laugh+.18*wind-.38*strike)
+let twist=ease('twist',turn+.085*sway+flow*((c===0?.86:c===1?-.49:0)*(wind-strike)-.38*fire+.14*no*sin(t*8)),24)
+let roll=ease('bank',swing?.54*v.spLean+side*.17*pull:.09*fast*stride+.04*sway+.16*hi)
+let body=part(o,0,.042*stride*pace,1.041-load+.024*breath,wall?.14:0,lean,twist,roll)
+let head=part(body,1,0,.961+.023*flex,-.19-.038*hi,ease('nod',-.62*lean+.05*breath+.32*flex-.24*laugh+.11*hi*cos(5*t)+.07*chatter*sin(9*t)),ease('scan',-.61*twist+.21*flow*sin(t*1.22)*(1-pace)+.54*no*sin(t*9)+.71*chatter),ease('tilt',-.51*roll+.53*hi+.15*no+.1*sway))
+part(head,2,0,-.13,-.21,.26*sin(6*t)+.34*hi*cos(t*11),.41*sin(4*t)+.44*laugh,.43*cos(t*6)+.68*hi*sin(t*9),1+.64*hi+.19*strike+.12*flow*breath)
+for(let s of [-1,1]){
+ let reach=zip||swing&&s===side,f=s*stride,climb=s*sin(v.spPhase*6.283),knee=max(0,s*cos(phase)),rear=max(0,-s*cos(phase))
+ let ax=.09-.97*f*fast+.12*flow*sin(3*t+s),spread=.42+.12*breath+.09*sway*s,elbow=.58+.34*pace-.2*f+.1*sin(t*3+s),sweep=.12*s
+ if(reach){ax=zip?2.12:2.68+.23*pull;spread=zip?.21:.18+.21*(1-pull);elbow=.18+.43*pull}
+ else if(wall){ax=1.58+.77*climb;spread=.78+.31*climb;elbow=.41+.27*climb}
+ else if(swing){ax=-.48+.93*pull;spread=1.24-.51*pull;elbow=.52+.43*pull}
+ else if(dive||dash){ax=-.81+.14*sin(16*t+s);spread=.8;elbow=.21}
+ else if(fall){ax=.29+s*.77+.28*sin(t*6);spread=1.16+.17*cos(8*t);elbow=.61}
+ else if(perch){ax=.83+s*.32;spread=.51;elbow=.14}
+ else if(em){ax+=flex*1.57+hi*(s===1?1.03:.12)+no*.79+laugh*.47;spread+=flex*1.21+hi*.32+no*.71+laugh*.51;elbow+=flex*1.16+.42*laugh+.18*no}
+ if(!reach){if(hit&&(s===1||c!==0)){ax+=(c===2?2.61:-.69)*wind+strike*(c===2?.86:1.76);spread+=.91*wind+.29*strike;elbow+=.44*wind-.41*strike;sweep+=s*(wind*.65-strike*.64)}else if(fire&&s===1){ax+=fire*1.74;spread-=.31*fire;elbow-=.44*fire}}
+ let arm=part(body,3,.444*s,.661+.035*s*stride*pace+.045*flex,0,ease('lift'+s,ax,reach?32:24),ease('across'+s,sweep),s*ease('wide'+s,spread)),fore=part(arm,4,0,-.416,0,ease('bend'+s,elbow,22),.14*sin(t*5+s),s*.11);o[s===1?'rightPalm':'leftPalm']=fore
+ let hip=.31+load*1.9+f*fast+.29*knee*pace,shin=-.55-load*2-.91*pace*rear,wide=.19+load*.87
+ if(wall){hip=1.18-.83*climb;shin=-1.27+.42*climb;wide=.89}
+ else if(swing||fall||zip){let tuck=swing?s*side:s;hip=.61+.72*tuck+.37*pull;shin=-1.12-.52*tuck-.31*pull;wide=.52+.22*tuck}
+ else if(dive||dash){hip=-.42+s*.37;shin=-.71+s*.29;wide=.28}
+ let thigh=part(o,5,.164*s,1-load,0,ease('hip'+s,hip,22),0,s*ease('out'+s,wide));part(thigh,6,0,-.513,0,ease('shin'+s,shin,24));if(slam&&c===1)part(fore,7,0,-.42,0,0,s*(slam*2-1),0,3*slam)
+}
 if(v.vnIdle>t){let d=min(1,(v.vnIdle-t)*2,(6-v.vnIdle+t)*2);part(body,7,.32,.724,0,1.54,0,0,d*.52);part(body,1,.32,.724+.52*d,0,0,.91,0,.57*d)}}
 if(car||v.vnDash>t||v.vnBurst>t)for(let i=0;i<14;i++)part(o,7,car?(i%2?1.17:-1.17):.68*sin(i),.71+.28*cos(i),car?-1.72:0,.42*sin(t*10+i),car?(i%2?-1:1)*(.75+.25*sin(i+t)):i*2.4,t*8,car?1.05:2.4)
 while(o.bits.length>k)destroy(o.bits.pop())}
