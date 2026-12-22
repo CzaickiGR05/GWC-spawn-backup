@@ -22,7 +22,7 @@ import {hand as grasp} from 'lib/hands'
 import {sound} from 'lib/sound'
 let salvo=null,gripping=true
 let all=[],targets=[],fish,gun,barrel,delay=0,combo=0,lock=0,freeze=0,ult=0,ammo=6,load=0
-function make(n,x,y,z){let t=spawn({tackle:n,at:[x >950?4:1,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:n!==2,...(n===2?{'physics/body':{shape:'box',kinematic:true}}:{})});all.push(t);return t}
+function make(n,x,y,z){let t=spawn({tackle:n,at:[x< -1500?7:x >950?4:1,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:n!==2,...(n===2?{'physics/body':{shape:'box',kinematic:true}}:{})});all.push(t);return t}
 function remove(t){if(t){destroy(t);all=all.filter(a=>a!==t)}}
 function fx(t,life,fn){t.lifeFX=life;t.tickFX=fn;return t}
 function label(a,text){let t=spawn({at:[a.x >950?4:1,a.x,a.y+1.5,a.z],text,style:'font:bold 54px sans-serif;color:#ffe899;text-shadow:0 3px 5px black'});all.push(t);fx(t,.88,(u,d)=>u.at.y+=d)}
@@ -164,7 +164,7 @@ if(time.now-(p.castTime??-5)<.52&&!raise){let w=Math.sin((time.now-p.castTime)*6
 let power=false
 if(input.ultimate&&v.charge>=100&&!ult){
  p.umLeft=75;v.charge=0;ult=2.05;act(shooter,'throw');p.dramatic=0
- if(a.x>950){let foe=targetRealm(p);if(foe)dest=foe.at}if(!target&&fish){target=fish;dest=fish.at}
+ if(a.x>950||a.space===7){let foe=targetRealm(p);if(foe)dest=foe.at}if(!target&&fish){target=fish;dest=fish.at}
  if(a.x<950&&!target){let reach=14;dest={x:a.x+x*reach,y:a.z+z*reach< -36?-.87:.68,z:a.z+z*reach}}
  if(box)dest={x:dest.x,y:dest.y,z:dest.z};salvo={target,box,dest};audio(q?'cdn/sfx-heavy-ship-horn-over-rattling-anchor-chain.mp3':'cdn/sfx-fast-metallic-whirling-whoosh-cinematic-riser.mp3',p,1.35)
  let sx=a.x,sy=a.y+.6,sz=a.z
@@ -197,7 +197,7 @@ if(ult>0&&salvo){
 if(!q&&!power&&(load>0||(!ammo&&!input.fight)))return
 if(!power&&(delay>0||!input.fire&&!input.fight))return
 let strike=input.fight&&!power,damage=power?150:q?39:16
-if(a.x>950){let foe=targetRealm(p);if(power)realmHit(p,dest.x,dest.y+1,dest.z,6,150,true,true,true);else if(strike)realmHit(p,a.x+x,a.y,a.z+z,2.1,26,combo===1,false);else if(foe)realmHit(p,foe.at.x,foe.at.y+1,foe.at.z,.48,damage,q,false)}if(power){}else if(strike){audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;act(shooter,rigOf(p).swings[combo]);p.lastSwing=clock;delay=.32;
+if(a.x>950||a.space===7){let foe=targetRealm(p);if(power)realmHit(p,dest.x,dest.y+1,dest.z,6,150,true,true,true);else if(strike)realmHit(p,a.x+x,a.y,a.z+z,2.1,26,combo===1,false);else if(foe)realmHit(p,foe.at.x,foe.at.y+1,foe.at.z,.48,damage,q,false)}if(power){}else if(strike){audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;act(shooter,rigOf(p).swings[combo]);p.lastSwing=clock;delay=.32;
  if(!q&&combo%2===0){let lamp=make(15,hand.x,hand.y,hand.z);lamp.color=[1,.035,92];lamp.rotation=[k,h,0];lamp['light/lamp']={angle:.74,intensity:39,range:11,castShadow:false};fx(lamp,.31,(u,d)=>{u.rotation.y=h+(u.lifeFX-.15)*5;u.light.lamp.intensity=39*Math.sin(u.lifeFX*10)})}damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:.23;if(!q){const hitSpot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box)
  if(hitSpot){dest=hitSpot;box=target=null}
  p.roundsLeft=--ammo;p.shotAt=time.now;gun.worn.rotation=[raise?-.04:.39,0,0];gun.muzzle={strength:1,seed:clock*17}}audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',[hand.x >950?4:1,hand.x,hand.y,hand.z],1.1);if(q){let spot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box);if(spot){dest=spot;target=null}p.shotAt=time.now;let dx=dest.x-hand.x,dy=dest.y-hand.y,dz=dest.z-hand.z,r=Math.hypot(dx,dy,dz),span=Math.max(.087,Math.min(.34,r/88)),bolt=make(16,hand.x,hand.y,hand.z);bolt.rotation=[Math.atan2(dy,Math.hypot(dx,dz)),Math.atan2(-dx,-dz),0];if(spot?.caught){let victim=spot.caught,wait=span+.16,life=wait+Math.min(2.65,.49+r/12),hook={owner:p,start:time.now+wait,end:time.now+life};victim.hooked=hook;victim.down=Math.max(victim.down,hook.end+1.35);delay=life

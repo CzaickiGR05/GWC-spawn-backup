@@ -4,6 +4,8 @@ export function prepareValley(){return import('./valleyBuild.js').then(m=>{scene
 export function realmOn(on){scene?.realmOn(on)}
 export function site(p,dt){return scene?.site(p,dt)}
 export function readSite(p,s,tell){scene?.readSite(p,s,tell)}
-export function realmHit(p,X,Y,Z,r,n,strong,um,fire=false,only=null){return scene?.realmHit(p,X,Y,Z,r,n,strong,um,fire,only)||false}
-export function targetRealm(p){return scene?.targetRealm(p)}
-export function foes(){return scene?.foes()||[]}
+export function realmHit(p,X,Y,Z,r,n,strong,um,fire=false,only=null){if(p.at.space===7)return wound(p,X,Y,Z,r,n,strong,um,only);return scene?.realmHit(p,X,Y,Z,r,n,strong,um,fire,only)||false}
+export function targetRealm(p){if(p.at.space===7)return aimMob(p);return scene?.targetRealm(p)}
+export function foes(){if(mainCamera?.at.space===7)return mob();return scene?.foes()||[]}
+
+import {mob,wound,aimMob} from './riot'

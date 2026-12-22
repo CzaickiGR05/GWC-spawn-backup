@@ -1,0 +1,27 @@
+import {sound} from 'lib/sound'
+import {hurt} from './trauma'
+import {raycast} from 'lib/ray'
+export const schema='bool',local=true
+const {hypot,sin,cos,min,max}=Math, gang=[],taunts=['cdn/value.cc1b55fd99e349bf5ccefe08624a4c499d089adde39e028eb0eac55fb3af811f.mp3','cdn/value.8a9192478e74612900f226609e71094dd5cc48beb4559bf36f902e5c756ed9af.mp3','cdn/value.13e5468021cd7a1d53f4554f5cf14c8d8e67e84e0b84ac127723c2f890393654.mp3'],pain=['cdn/sfx-man-short-punched-in-stomach-grunt.mp3','cdn/sfx-male-rough-pain-yelp.mp3','cdn/sfx-male-knockout-low-groan.mp3','cdn/sfx-man-heavy-last-breath-collapse.mp3']
+export function mob(){return gang.filter(o=>o.at&&!o.valeDead)}
+function remove(o){for(let b of o.parts)destroy(b);if(o.at)destroy(o);gang.splice(gang.indexOf(o),1)}
+function enter(p,i){let a=p.at,r=p.rotation.y+i*2.4,D=5+i*.83,x=a.x-sin(r)*D,z=a.z-cos(r)*D,hit=raycast([7,x,a.y+1,z],[0,-1,0],6,p);if(!hit||Math.abs(hit.y-a.y+.9)>1.4)return
+let o=spawn({at:[7,x,hit.y+.01,z],rotation:[0,r+Math.PI,0],size:[1,1,1],passable:true,jewel:20,riot:true});gang.push(o);o.floorY=o.at.y;o.parts=[];o.valeHP=64;o.valeNext=time.now+1;o.phase=i;o.slot=i;o.valeWind=0
+function part(k,t,x,y){let b=spawn({convict:k+i%3*5,at:[t,x,y,0],passable:true,rotation:[0,0,0]});o.parts.push(b);return b}
+part(0,o,0,0);for(let s of [-1,1]){part(2,part(1,o,s*.291,1.404),0,-.335);part(4,part(3,o,s*.13,.89),0,-.424)}}
+export function wound(p,X,Y,Z,R,N,strong,um,only){let hit=false,t=time.now;for(let o of mob()){let a=o.at;if(only?only!==o:hypot(a.x-X,max(0,Math.abs(a.y+.91-Y)-.76),a.z-Z)>R+.32)continue;if(!(N>0))continue;hit=true;let n=Math.max(1,N);o.valeHP-=n;o.hitAt=t;o.valeWind=0;o.valeNext=t+.66;o.punch=0;let dead=o.valeHP<=0;if(dead){o.valeDead=true;o.fall=t;p.riotCount=(p.riotCount||0)+1;if(p.riotCount===10)page.moment('Ten down at Ryker’s',8,2)}
+p.riotDamage=(p.riotDamage||0)+n;if(!um)p.voyage.charge=min(100,p.voyage.charge+min(6,n*.19));if(dead||!(o.grunt>t)){sound(pain[(dead?2:0)+(n>45||Math.random()>.55?1:0)],o,{gain:.83,rate:.83+Math.random()*.34});o.grunt=t+.33;spawn({at:[7,a.x,a.y+2,a.z],ends:t+.53,text:dead?(n>45?'DOWN':'KO'):'−'+Math.round(n),style:'font:900 30px Arial;color:#fff2bf;text-shadow:0 2px 4px #000;'})}}
+return hit}
+export function aimMob(p){let c=mainCamera,a=c.at,r=c.rotation.y,k=c.rotation.x,best=Infinity,out;for(let o of mob()){let x=o.at.x-a.x,y=o.at.y+1-a.y,z=o.at.z-a.z,l=hypot(x,y,z),dot=(y*sin(k)-(x*sin(r)+z*cos(r))*cos(k))/l,d=l*(1-dot);if(l<85&&dot>.92&&d<best){best=d;out=o}}return out}
+export function step(dt){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=p.at,t=time.now;if(!v.inGame||a.space!==7||Math.abs(a.x+2280)>272||Math.abs(a.z+930)>201||v.hp<=0){while(gang.length)remove(gang[0]);p.riotActive=false;continue}if(v.mode!==3||p.fittingRoom||v.seat||p.fallState)return
+if(p.walk.move.forward||p.walk.move.right||v.fire.held||v.fight.held||v.ultimate.pressed||v.umR.held)p.riotActive=true
+if(gang.length<10&&!(p.nextCon>t)){enter(p,(p.conId=(p.conId||0)+1)%10);p.nextCon=t+.34}
+let live=mob().filter(o=>!(o.silkStop>t||o.baggedUntil>t||o.hitAt>t-.35)),dist=o=>hypot(o.at.x-a.x,o.at.z-a.z);live.sort((a,b)=>dist(a)-dist(b));let active=live.filter(o=>o.valeWind>t||o.punch>t);for(let o of live)if(active.length<2&&!active.includes(o))active.push(o)
+if(live.length&&p.riotActive&&!(p.barkAt>t)){let i=p.riotVoice=(1+(p.riotVoice||0))%3;sound(taunts[i],live[0],{group:'voice',gain:1.1});p.barkAt=t+5+Math.random()*4}
+for(let o of [...gang]){let b=o.at;if(!b||dist(o)>38||Math.abs(b.y-a.y)>8||o.fall<t-2.1){remove(o);continue}let D=dist(o)||.01,r=Math.atan2(b.x-a.x,b.z-a.z),ready=active.includes(o),down=o.valeDead,stun=!live.includes(o),walk=0
+if(!down){o.rotation.y=r;if(o.silkAir){let q=o.silkAir,u=(t-q.start)/q.span;b.y=o.floorY+q.height*sin(Math.PI*min(1,u));if(u>=1)o.silkAir=null}
+if(!stun&&p.riotActive){let gap=ready?1.21:3.1+o.slot*.17,step=min(4.7,max(-2,(D-gap)*4)),side=ready?0:1.28*sin(t*.66+o.slot);let dx=-sin(r)*step+cos(r)*side,dz=-cos(r)*step-sin(r)*side;for(let u of live)if(u!==o){let x=b.x-u.at.x,z=b.z-u.at.z,L=hypot(x,z)||.001;if(L<.94){dx+=x/L*(.94-L)*8;dz+=z/L*(.94-L)*8}}
+walk=min(1,hypot(dx,dz)*.48);if(walk>.02&&!o.valeWind){let x=b.x+dx*dt,z=b.z+dz*dt,f=raycast([7,x,b.y+.55,z],[0,-1,0],1.25,p);if(f){b.x=x;b.z=z;b.y=o.floorY=f.y+.01}}
+if(!ready)o.valeWind=0;else if(o.valeWind&&t>=o.valeWind){o.punch=t+.32;o.valeWind=0;o.valeNext=t+2.36;if(D<2.05&&Math.abs(b.y+.9-a.y)<1.24){hurt(p,6,'PRISON RIOT',-sin(r),-cos(r),.2);sound('cdn/sfx-heavy-swing-whoosh-thud.mp3',p)}}else if(!o.valeWind&&D<1.85&&t>o.valeNext)o.valeWind=t+.59}
+}else{o.rotation.x=-min(1,(t-o.fall)*2.9)*1.53;b.y=o.floorY+.2*min(1,(t-o.fall)*3)}
+let hit=max(0,1-(t-(o.hitAt??-5))*4);o.phase+=dt*10;let swing=sin(o.phase)*walk,punch=max(0,(o.punch||0)-t)/.32;o.parts[0].rotation.x=.22*hit-(o.valeWind?.24:.08)*(!down);for(let i=0;i<2;i++){let j=1+4*i,k=i?1:-1,s=k*swing;o.parts[j].rotation.x=down?.22:i?(o.valeWind?-.76:.56+1.1*punch):.64+.38*s;o.parts[j].rotation.z=k*(.2+.24*hit);o.parts[j+1].rotation.x=down?.14:1.25*(1-punch);o.parts[j+2].rotation.x=.66*s+.12;o.parts[j+3].rotation.x=-.16-.69*max(0,-s)}}}}

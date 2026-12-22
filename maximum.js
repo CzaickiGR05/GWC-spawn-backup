@@ -42,7 +42,7 @@ if(j.ammo==null)j.ammo=14;
 if(p.fallState||v.seat){cancel(j);return}
 if(hypot(m.x,m.z)>.35||p.shoulder||j.super>t||j.slash>t||j.load>t||input.fire||input.fight||input.trick||input.ultimate||m.airborne){j.idle=0;j.em=0}else j.idle=(j.idle||0)+dt;if(j.idle>15)j.idle=0
 if(j.load&&j.load<=t){j.load=0;j.ammo=14}
-let list=a.space===4?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[];if(fish)list.push(fish);for(let u of near(p,100,'motorArt'))list.push(u)
+let list=(a.space===4||a.space===7)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[];if(fish)list.push(fish);for(let u of near(p,100,'motorArt'))list.push(u)
 function hit(u,n,um=false){let b=boxes.find(o=>o.t===u),q=u.at,x=q.x-a.x,z=q.z-a.z,l=hypot(x,z)||1;if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}else if(u===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6);u.white.pain=1}else if(u.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u);if(u.at&&u.jewel!==22){u.at.x+=x/l*(um?7:.6);u.at.z+=z/l*(um?7:.6);u.valeNext=t+1.4}}else rebound(p,{thing:u,x:q.x,y:q.y+.7,z:q.z,nx:-x/l,ny:.13,nz:-z/l},[x/l,0,z/l],um);if(!um)v.charge=min(100,v.charge+12);j.hitUntil=t+.18;if(!um)sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',p,{gain:.4,rate:1.37})}
 
 if(j.super>t){if(!j.slam&&j.super-t<.79){j.slam=true;let center=[a.space,a.x,a.y-.67,a.z];spawn({poolFX:5,at:center,passable:true,ends:t+.76});sparks(center,true);circle(p,14,14,.3);p.impactTime=t;spawn({passable:true,at:[a.space,a.x,a.y+1,a.z],color:[.64,.26,324],"light/lamp":{intensity:750,range:22,castShadow:false},ends:t+.29});sound('cdn/sfx-heavy-metal-ground-slam.mp3',p,{rate:.67});for(let u of list)if(hypot(u.at.x-a.x,u.at.y-a.y,u.at.z-a.z)<36)hit(u,190,true)}return}

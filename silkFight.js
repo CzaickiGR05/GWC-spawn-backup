@@ -8,7 +8,7 @@ const {max,min,abs,hypot,sin,cos,atan2}=Math
 let slow=0
 on('frame',(now,dt)=>{if(slow>0&&(slow-=dt)<=0&&time.scale>.24&&time.scale<.26)time.scale=1})
 export function endSilk(p){if(!p.silkKit)return;p.silkKit=null;p.spSafe=p.spSenseUntil=p.spActionUntil=p.spBusyUntil=0}
-function fx(kind,a,size,span,r=0,k=0){return spawn({at:[a.x>950?4:1,a.x,a.y,a.z],size,rotation:[k,r,0],passable:true,silkFX:{kind},ends:time.now+span})}
+function fx(kind,a,size,span,r=0,k=0){return spawn({at:[a.x< -1500?7:a.x>950?4:1,a.x,a.y,a.z],size,rotation:[k,r,0],passable:true,silkFX:{kind},ends:time.now+span})}
 function thread(a,b,w=.15,span=.14){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;fx(0,{x:a.x+x*.5,y:a.y+y*.5,z:a.z+z*.5},[w,w,hypot(x,y,z)],span,atan2(x,z),-atan2(y,hypot(x,z)))}
 function point(o,head=false){let a=o.at;return {x:a.x,y:a.y+(o.jewel>=20?(head?2:1.34)*o.size.x:o.motorArt!==undefined?1.28:o.white?.32:0),z:a.z}}
 function dist(a,b){return hypot(a.x-b.x,a.y-b.y,a.z-b.z)}
@@ -24,7 +24,7 @@ function danger(p,list){let a=p.at,t=time.now
  for(let f of near(a,3.2,'fx/emit'))if(f.fx.emit.fire>.54&&!f.burning)return f
 }
 export function silkFight(p,dt,input,boxes,fish,remove){
- const t=time.now,a=p.at,v=p.voyage,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,X=-sin(r),Z=-cos(r),s=p.silkKit||(p.silkKit={ammo:10,next:0,regen:0,pose:0,end:0,dodge:0,chain:0,last:-2}),list=a.space===4?foes():boxes.filter(b=>b.t?.at).map(b=>b.t)
+ const t=time.now,a=p.at,v=p.voyage,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,X=-sin(r),Z=-cos(r),s=p.silkKit||(p.silkKit={ammo:10,next:0,regen:0,pose:0,end:0,dodge:0,chain:0,last:-2}),list=(a.space===4||a.space===7)?foes():boxes.filter(b=>b.t?.at).map(b=>b.t)
  if(fish)list.push(fish)
  const gw=v.hero===14
  function stage(k,d){return spawn({at:[a.space,a.x,a.y-.89,a.z],size:[3.125,3.125,3.125],rotation:[0,p.rotation.y,0],passable:true,encore:k,ends:t+d})}

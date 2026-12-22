@@ -14,7 +14,7 @@ function reset(j){j.swing=j.em=j.drive=j.aim=j.vault=j.idle=j.dash=j.shot=j.rele
 export function smash(p,dt,input,boxes,fish,remove){
  const v=p.voyage,a=p.at,m=p.motion.move,t=time.now,j=p.gamma||(p.gamma={}),r=mainCamera.rotation.y,k=mainCamera.rotation.x
  if(p.fallState||v.seat){reset(j);return}
- let list=a.space===4?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[]
+ let list=(a.space===4||a.space===7)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[]
  if(fish)list.push(fish)
  for(let u of near(p,95,'motorArt'))list.push(u)
  function hit(u,n,um=false){let b=boxes.find(o=>o.t===u),q=u.at;if(!q)return false
