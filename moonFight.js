@@ -79,8 +79,8 @@ export function vengeance(p,dt,input,boxes,fish,remove){
  const x=a.x-.39*sin(r)+.17*j.side*cos(r),y=a.y+.38,z=a.z-.39*cos(r)-.17*j.side*sin(r),X=o.x+d[0]*dist-x,Y=o.y+d[1]*dist-y,Z=o.z+d[2]*dist-z,L=hypot(X,Y,Z)||1
  let rot=[atan2(Y,hypot(X,Z)),atan2(-X,-Z),.24*j.side],dur=min(.48,max(.038,L/106)),at0=[a.space,x,y,z]
  let blade=spawn({crescent:1,at:at0,passable:true,size:[.81,.81,.81],rotation:rot,ends:t+dur}),wake=spawn({crescent:5,at:at0,rotation:rot,passable:true,ends:t+dur})
- j.flights=j.flights||[];j.flights.push({start:t,dur,blade,wake})
- blade.fly=(q)=>{let point=[a.space,x+q*X,y+q*Y,z+q*Z];blade.at=point;blade.rotation.x=rot[0]+1.5;blade.rotation.y=rot[1]+q*L*1.54;wake.at=point;wake.size=[1,1,min(3.35,L*q)]}
+ j.flights=j.flights||[];const flight={start:t,dur};j.flights.push(flight)
+ flight.fly=(q)=>{let point=[a.space,x+q*X,y+q*Y,z+q*Z];blade.at=point;blade.rotation.x=rot[0]+1.5;blade.rotation.y=rot[1]+q*L*1.54;wake.at=point;wake.size=[1,1,min(3.35,L*q)]}
  // The reticle selects on release; damage lands with the leading edge.
- blade.land=()=>{if(a.space!==at0[0])return;if(target?.at&&list.includes(target)&&!(target===fish&&!v.boss))hit(target,39);else if(surface&&dist===surface.distance)rebound(p,surface,d);if(target||surface)burst([a.space,x+X,y+Y,z+Z],.58)}
+ flight.land=()=>{if(a.space!==at0[0])return;if(target?.at&&list.includes(target)&&!(target===fish&&!v.boss))hit(target,39);else if(surface&&dist===surface.distance)rebound(p,surface,d);if(target||surface)burst([a.space,x+X,y+Y,z+Z],.58)}
 }

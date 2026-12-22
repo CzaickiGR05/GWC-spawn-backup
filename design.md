@@ -281,3 +281,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 
 2026-12-22 — Batch 2 adds two Void uniforms, Comics and Standalone in slots 12–21 after the original eleven. Wearable cel ink follows the individual rig including its weapons. Keep busts in the same medium as play.
 2026-12-22 — Batch 3 appends eight Standalone looks plus the unlocked GWCOG PoolPool at slot 30. Keep its original unlock hook behind the disabled economy. TV animation, comic ink and PBR finishes follow the rig into portraits and free roam.
+
+2026-12-22 — Moon Knight, appended as hero 9, MCU / Iconic only. All Free Roam destinations. Midnight Sons; no assigned VU, Giza and one five-level series are profile stubs. Savi balance picks: 185 HP, run 6.9 m/s, hold jump in descent for a 14.7 m/s glide; tap Shift to counter through an attack (1.17 s recharge), hold to sprint. F chain: 24+24 / 48 / 86. Darts 39. At 100%, Khonshu Embodied hits once at 1.45 s within 34 m; boss cap 15% max and nonlethal above 5%. Emotes 1–4 and 12s idle gauntlet check.
