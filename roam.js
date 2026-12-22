@@ -99,7 +99,7 @@ pinsNear(p,p.player===me&&m===3&&!p.inquiry&&v.inGame)
 if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(!p.inquiry||v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3)visitor(p);if(m===3&&a.x> -1500&&a.x<950&&v.hero<2)remarks(p);if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.x>950?site(p,dt):null;if(m===3&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  let door=neighborhood(p,m,tell);if(door)near=door;
  if(m===3&&!v.seat&&!p.deck&&v.destination===3){let X=a.x+3000,Z=a.z,Y=a.y;let gate=(name,x,y,z,r)=>({nyDoor:true,name,lift:[7,x-3000,y,z],r});
- if(Y<5&&Math.hypot(X+1410,Z+522)<10)near={nyDoor:true,name:'Inspect  •  Empty foundation',note:'Westview   /   A house was planned here. Only the foundation remains.'}
+ if(Y<5&&Math.hypot(X+1410.35,Z+515.2)<5)near={nyDoor:true,name:'Inspect  •  Vision residence',note:'2800 Sherwood Drive   /   Wanda & Vision   •   Westview, NJ'}
  if(Y<5&&Math.hypot(X+1540,Z+134)<4)near={nyDoor:true,name:'Inspect  •  Steel hatch',note:'S.H.I.E.L.D.   /   ZOLA ARCHIVE     •     Underground access sealed'}
  if(Y>140&&near?.nyDoor)near=null
  if(a.space===6){near=null;if(Z> -521)near=gate('Elevator  •  Library',-17.38,1.88,-570,Math.PI);if(Y<19){p.at=[6,-3000,26,-536];p.motion.move.vy=0}}
