@@ -6,10 +6,11 @@ export const buffers={broadcast50:data}
 let ready=false,prev=null,age=10,mix=0,show=false,air,wall
 on('gpu',()=>{ready=true})
 function field(x,y,z){let a=Math.abs(x+4280)/250,b=Math.abs(z+575)/325;return Math.max(b,a+b*.5)+Math.max(y,0)*.00065-1}
+export function insideWestview(a){return a.space===7&&a.y<=220&&field(a.x,a.y,a.z)<=0}
 export function step(dt){for(let p of having('voyage','player'))if(p.player===me){let v=p.voyage,a=v.seat?.at||p.at,live=a.space===7&&v.inGame
 if(live&&!wall)wall=spawn({hexField:true,at:[7,-4280,0,-575],passable:true})
 if(!live&&wall){destroy(wall);wall=null}
-let pos=[a.x,a.y,a.z],inside=live&&field(...pos)<=0&&a.y<=220,change=inside!==show,travel=!prev||Math.hypot(a.x-prev[0],a.z-prev[2])>65
+let pos=[a.x,a.y,a.z],inside=live&&insideWestview(a),change=inside!==show,travel=!prev||Math.hypot(a.x-prev[0],a.z-prev[2])>65
 if(change){show=inside;age=0;data[3]=0;if(live){sound('tubeSwitch',null,{gain:.54});if(!travel){let lo=0,hi=1,q;for(let i=0;i<9;i++){let t=(lo+hi)/2;q=pos.map((n,j)=>prev[j]+(n-prev[j])*t);if((field(...q)<=0&&q[1]<=220)===inside)hi=t;else lo=t}data.set(q,4);data[3]=1}}}
 prev=live?pos:null;age+=dt;mix=!live?0:travel&&inside?1:Math.max(0,Math.min(1,mix+(show?1:-1)*dt/.6));data[0]=mix;data[1]=age;data[2]=live?1:0;if(ready&&(age<2||change||mix>0))gpu.writeBuffer(data)
 p.tubeLevel=mix;if(mix&&v.mode===3){if(!air)air=sound('tubeTown',null,{loop:true,gain:.01});air.gain=.32*mix}else if(air){air.stop(.12);air=null}
