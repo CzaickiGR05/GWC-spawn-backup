@@ -17,9 +17,19 @@ function tank(x,z,s){rot(x,.35,z,0,0,0,()=>{g.scale(s,s,s);cyl(D,0,0,0,7.4,1);cy
 function rack(x,z,L,a=0){rot(x,0,z,0,a,0,()=>{for(let i=0;i<=L;i+=12){for(let s of [-1,1])box(G,i,0,s*1.17,.39,6,.39);box(G,i,6,0,.47,.29,3);for(let j of [-1,0,1])pipe(j?M:Y,i,6.94,j,.26,.5)}for(let s of [-1,1]){for(let y of [5,6.2])box(G,L/2,y,s*1.22,L,.17,.17);for(let i=0;i<L/2;i++)rot(i*2+1,5.6,s*1.22,0,0,i%2?.54:-.54,()=>box(G,0,-.066,0,2.38,.132,.14))}for(let i of [-1,0,1])pipe(M,0,6.95,i,L,.39)})}
 for(let [x,z] of [[-70,-97],[31,-44],[30,-98],[-121,-184],[108,-145],[87,-148]]){box(W,x,.35,z,18,7,13);box(G,x,5.82,z,18.7,1.53,13.7);box(D,x,7.36,z,17,.24,12);box(B,x,3.4,z+6.52,17,1.67,.1);for(let i=-8;i<=8;i+=2)box(M,x+i,3.38,z+6.63,.15,1.78,.17);for(let i=-1;i<=1;i++){cyl(M,x+5*i,7.6,z,2,.65);cyl(D,x+5*i,8.25,z,1.74,.08);for(let k=0;k<6;k++)rot(x+5*i,8.36,z,0,k*pi/3,0,()=>box(M,.84,0,0,1.45,.13,.33))}}
 // primary boiler house, fluted cladding, turbine gallery
-box(W,-8,0,-258,114,86,80);box(M,-8,86,-258,115,1.3,81);box(D,-8,87.31,-258,112,.4,78);mark(-33,56,-217.6,5.42)
-for(let s of [-1,1]){box(M,-8+s*56,0,-217.7,2,86,1);for(let j=0;j<40;j++)box(M,-8+s*57,j*2,-258,.33,.27,80)}
-for(let j=0;j<10;j++){let x=-59+j*11.4;box(G,x,0,-217,10,17,3);box(D,x,0,-215,8,10,2);for(let a=0;a<13;a++)box(M,x,.7+a*.67,-213.9,7.6,.54,.36);for(let k=0;k<2;k++){cyl(M,x-5+k*1.6,5,-211,.66,20);pipe(M,x-5+k*1.6,25,-218,7,.65,false)}}
+// Bent boiler house: a shallow circular curtain over a skewed footprint.
+function front(x){return -228+.005*(x+8)**2-.19*(x+8)}
+function panel(x,y,z){return [x,y,front(x)+z]}
+for(let j=0;j<76;j++){
+ let a=-65+1.5*j,b=a+1.5
+ for(let [k,y,h,d] of [[W,.15,86,0],[M,86,87.42,.55],[D,87.42,87.77,-.4]]){
+ c(k);let row=t=>[panel(a,t,d),panel(b,t,d),panel(b,t,-69),panel(a,t,-69)];join(row(y),row(h));g.quad(...row(h));g.quad(...row(y))}
+ if(j%4===0)box(M,a,0,front(a),.12,85,.18)
+ for(let y=2;y<86;y+=2){c([.737,.013,247]);g.quad(panel(a,y,.11),panel(b,y,.11),panel(b,y+.094,.11),panel(a,y+.094,.11))}
+}
+for(let x of [-65,49]){box(M,x,0,front(x),1.9,87,2);for(let i=0;i<34;i++)box(M,x,2*i+16,front(x)-34,.27,.24,68)}
+rot(-33,56,front(-33)+1.1,0,.415,0,()=>mark(0,0,0,5.42))
+for(let j=0;j<10;j++){let x=-59+j*11.4;rot(x,0,front(x),0,Math.atan(.19-.01*(x+8)),0,()=>{box(G,0,0,1,10,17,3);box(D,0,0,3,8,10,2);for(let a=0;a<13;a++)box(M,0,.7+a*.67,4.1,7.6,.54,.36);for(let k=0;k<2;k++){cyl(M,-5+k*1.6,5,7,.66,20);pipe(M,-5+k*1.6,25,-1,8,.65,false)}})}
 for(let j=0;j<6;j++){let x=56+j*14;box(D,x,0,-258,14,42,66);box(G,x,36,-258,14,4,67);cyl(M,x,0,-223,1.22,51);pipe(M,x,51,-223,14,1.22);for(let a=0;a<16;a++)box(M,x,12+a*1.35,-225,13,.38,.64);rot(x,18,-216,.51,0,0,()=>box(M,0,-16,0,2,32,2))}
 for(let i=0;i<12;i++)cyl(i%2?R:W,147,10.66*i,-270,7-i*.244,10.66,7-(i+1)*.244,64)
 for(let y of [18,64,124,128])cyl(D,147,y,-270,8-y*.023,.57);cyl(D,147,128.57,-270,4.18,.26)
