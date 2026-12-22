@@ -5,4 +5,8 @@ export let pass=[[0,65],[0,47],[4,37],[12,30]];for(let i=0;i<4;i++){let s=i%2?-1
 function ease(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
 export function coastZ(x){return 169.6-95*ease((x-153)/221)+108*ease((x-403)/252)-124*ease((x-682)/298)+62*ease((x-1020)/245)}
 export function coastY(x){return 6+56*ease((x-130)/450)-30*ease((x-590)/340)-30*ease((x-938)/340)}
-export function alpine(x,z){let h=wild(x,z);if(x<100||z< -80||z>390)return h;let d=Math.abs(z-coastZ(x));let f=ease((d-15)/58);h=h*f+coastY(x)*(1-f);if(x>1230){let t=ease((x-1230)/60)*ease((123-Math.abs(z-120))/45);h=h*(1-t)+t*Math.max(-16,Math.min(2,2-(x-1380)*1.4))}return h}
+function interior(x,z){let h=wild(x,z);if(x<100||z< -80||z>390)return h;let d=Math.abs(z-coastZ(x));let f=ease((d-15)/58);h=h*f+coastY(x)*(1-f);if(x>1230){let t=ease((x-1230)/60)*ease((123-Math.abs(z-120))/45);h=h*(1-t)+t*Math.max(-16,Math.min(2,2-(x-1380)*1.4))}return h}
+
+// Island perimeter in valley metres. Preserve the quay and its dredged harbor.
+export function coastMargin(x,z){let a=Math.atan2(z/1240,x/1490),r=Math.hypot(x/1490,z/1240);return 1260*(1-r+.063*Math.sin(3*a+.63)+.05*Math.cos(5*a-.3)+.034*Math.sin(9*a+1)+.017*Math.cos(17*a)) + 11*Math.sin(.042*x+.019*z)+6*Math.cos(.057*z-.031*x)}
+export function alpine(x,z){if(Math.abs(x)>1850||Math.abs(z)>1630)return -32;let d=coastMargin(x,z);if(x>1180&&Math.abs(z-120)<310)d=Math.max(d,Math.min(1580-x,310-Math.abs(z-120)));if(d< -120)return -32;let h=interior(x,z);if(d>225)return h;let cliff=ease(.45+.38*Math.sin(x*.009+z*.004)+.28*Math.cos(z*.013-x*.006));let shelf=d*(.095+.84*cliff);let bluff=(9+cliff*54)*(1+.18*Math.sin(x*.048+z*.016)+.09*Math.cos(z*.064));let land=h+bluff*ease((225-d)/149)*ease((965-Math.abs(x))/350);return Math.max(-32,Math.min(land,shelf))}

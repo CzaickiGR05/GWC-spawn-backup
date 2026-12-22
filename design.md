@@ -267,3 +267,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Marvel is one continuous world including both shores and a shared ocean. The two transit views are map detail tabs, no simulation handoff.
 
 2026-12-22 — M defaults to a single Marvel overview with regional detail retained. East gate road from Doomstadt descends to a Latverian ocean harbor.
+
+2026-12-22 — Latveria is now an island with a closed coastline. Preserve the east port and show the same shoreline on the Marvel overview.

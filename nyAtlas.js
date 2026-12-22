@@ -3,7 +3,7 @@ import {column} from './land/ground'
 import {owls,MarvelWorldManager} from './marvel'
 import {unthread} from './aerial'
 import {sound} from 'lib/sound'
-import {coastZ,pass} from './crownRoad'
+import {alpine,coastZ,pass} from './crownRoad'
 let wide=true,guide,pin,route,root,buttons=[],sel=0,key=''
 export function neighborhood(p,m,tell){let a=p.voyage.seat?.at||p.at;if(m!==3||a.x> -1500){if(pin)destroy(pin);pin=null;if(guide)destroy(guide);guide=null;return}let best,dist=1e6
 for(let o of owls){let d=Math.hypot(a.x-o.x,a.z-o.z-17,o.i===49?a.y-781:0);if(d<dist){best=o;dist=d}}
@@ -20,7 +20,7 @@ function box(style,text='',code){let b=spawn({style:'position:absolute;display:f
 let X=u=>w/2+(u+375)*S,Y=z=>h/2+(z+64)*S
 function rect(u,z,a,b,c){box(`left:${X(u)}px;top:${Y(z)}px;width:${a*S}px;height:${b*S}px;background:${c}`)}
 let lat=sel>=50;if(wide){S=Math.min(w*.96/9940,(h-176)/5100);X=u=>w/2+(u+3330)*S;Y=z=>h/2+z*S
-for(let z=-2470;z<2470;z+=32){let x=1380+45*Math.sin(z*.014)+23*Math.sin(z*.031)+105*Math.cos(z*.004);if(Math.abs(z-120)<80)x=1380;let left= -6000-x;rect(left,z,x*2,33,'#25514e');for(let u=-1240;u<1240;u+=32){let r=Math.hypot(u,(z+40)*.59);if(r<250||r>765)continue;let n=Math.sin(u*.031+z*.017)+Math.cos(z*.043)+.38*Math.sin(u*.084-z*.073);let h=Math.min(212,r-204)*Math.min(1,Math.max(0,(740-r)/300))*(.68+.143*n);if(h>32)rect(u-6000,z,33,33,h>164?'#74918e':h>120?'#537575':h>78?'#416968':'#305b59')}}
+for(let z=-1610;z<1610;z+=32){let start=null;for(let x=-1850;x<=1870;x+=16){let on=alpine(x,z)>-1.35;if(on&&start===null)start=x;if(!on&&start!==null){rect(start-6008,z,x-start,33,'#25514e');start=null}}for(let u=-1240;u<1240;u+=32){let r=Math.hypot(u,(z+40)*.59);if(r<250||r>765)continue;let n=Math.sin(u*.031+z*.017)+Math.cos(z*.043)+.38*Math.sin(u*.084-z*.073);let h=Math.min(212,r-204)*Math.min(1,Math.max(0,(740-r)/300))*(.68+.143*n);if(h>32)rect(u-6000,z,33,33,h>164?'#74918e':h>120?'#537575':h>78?'#416968':'#305b59')}}
 for(let u=-550;u<550;u+=20)rect(u-6000,249,21,28,'#0d3449');
 rect(-6110,60,220,154,'#cbb693');rect(-6056,-330,112,99,'#91a9ad');rect(-4650,49,93,136,'#f7d690');for(let j=0;j<1350;j+=24){let dz=coastZ(j+24)-coastZ(j);box(`left:${X(j-6000)}px;top:${Y(coastZ(j))}px;width:${Math.hypot(24,dz)*S+1}px;height:3px;background:#ffcd85;transform-origin:0 0;transform:rotate(${Math.atan2(dz,24)}rad)`)}
 for(let [u,z,t] of [[-6000,-887,'LATVERIA'],[-4650,380,'PORT'],[-3240,40,'OCEAN'],[-110,-1800,'NEW YORK']])box(`left:${X(u)}px;top:${Y(z)}px;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:1px;font-size:${w<700?9:13}px;color:#e6d6b2`,t)
