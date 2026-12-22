@@ -18,7 +18,7 @@ bed('cdn/value.fabf58731cdecc2a5c36ec39711c5d2ce1d346085d0afb392a0734abc19a806e.
 for(let x of [140,215,290,365,425]){bed(hiss,x,-.7,265,1.4,48);bed(gulls,x,5,253,.8,42)}
 function fade(d,r){let u=Math.max(0,Math.min(1,1-d/r));return u*u*(3-2*u)}
 export function step(dt){if(purgeBeds){for(const o of having('sound/loop'))if(superseded.has(o.sound.loop.name)){o.sound.loop.gain=0;destroy(o)}purgeBeds=false}
-let t=time.now;for(let p of having('voyage','player'))if(p.player===me){let a=p.voyage.seat?.at||p.deck?.boat?.at||p.at,x=a.x,z=a.z,live=x<950&&p.voyage.mode===3&&!p.fittingRoom&&p.voyage.inGame&&(a.space===1||a.space===7)
+let t=time.now;for(let p of having('voyage','player'))if(p.player===me){let a=p.voyage.seat?.at||p.deck?.boat?.at||p.at,x=a.x,z=a.z,live=x> -7000&&x<950&&p.voyage.mode===3&&!p.fittingRoom&&p.voyage.inGame&&(a.space===1||a.space===7)
  let ny=x< -1500,d=live?(ny?cityShore(x,z):saltDistance(x,z)):1000,dist=Math.hypot(d,Math.max(0,a.y-2)),surf=fade(dist,38)/(1+.043*dist),town=fade(Math.hypot(x-392,z-156),76)
  // Inland sounds come in gusts with real silence between them.
  let breeze=fade(Math.abs((t+6)%24-12),7),street=fade(Math.abs((t+1)%31-15.5),10)
