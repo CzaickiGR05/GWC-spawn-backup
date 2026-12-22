@@ -1,3 +1,4 @@
+import {exert} from './exertion'
 import {wander,boardVoice} from './wander'
 import {chatter} from "./battleTalk"
 import {silent} from "./friday"
@@ -104,7 +105,7 @@ function reaction(p,k){if(p.voyage.hero===17)return silent(p,k);if(p.voyage.hero
 import {startCase,investigate} from './firstLight'
 import {startCove,cove} from "./cove"
 import {pinsNear} from './crests'
-export function roam(p,dt,n,photos){playRoam(p,dt,n,photos);peterPose(p);if(boardVoice(p)&&who)hush();starkRadio(p,dorsal);wander(p,!!who||[p.voyage.one,p.voyage.two,p.voyage.three,p.voyage.four].some(k=>k.pressed))}
+export function roam(p,dt,n,photos){playRoam(p,dt,n,photos);exert(p,dt,!!who);peterPose(p);if(boardVoice(p)&&who)hush();starkRadio(p,dorsal);wander(p,!!who||[p.voyage.one,p.voyage.two,p.voyage.three,p.voyage.four].some(k=>k.pressed))}
 import {unthread as detachWeb} from './aerial'
 import {neighborhood} from './nyAtlas'
 function playRoam(p,dt,n,photos){if(wheel(p,n)){if(who)hush();if(p.relay)veilHUD(p);return}if(p.fittingRoom){skinStep(p,dt,n);return}let v=p.voyage,a=p.at,m=v.mode;let second=a.x>270,bx=second?326:211,mission=LevelManager.missions[second?1:0];let show=p.player===me&&m===3&&!p.inquiry&&a.space===1&&Math.hypot(a.x-bx,a.z-266)<60
@@ -159,7 +160,7 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
    tell('Deep water   /   Get Brody to shore')
  }
  if(a.x> -1500&&borderHunt(p,dt,wet))return
- let fishPoint=null;if(v.boss)for(let f of having("tackle","at"))if(f.tackle===1)fishPoint=[1,f.at.x,Math.max(.4,f.at.y),f.at.z];let was=v.boss,full=v.charge>=100;fightStep(p,dt,{...f,fire:(v.hero?v.fire.held:v.fire.pressed)||f.fire,reload:!v.umR.held&&v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:((v.hero===3||v.hero===14||v.hero===16||v.hero===17)?v.spDodge.pressed:v.trick.pressed)||f.trick,ultimate:v.ultimate.pressed||v.umL.held&&v.umR.held&&full||f.ultimate,bell:button&&near===bell});if(a.x<950&&was&&!v.boss){page.moment('Amity Harbor is clear',9,3);tell('HARBOR CLEAR   /   Ring again for a rematch');drop([1,0,1,-32],500,fishPoint)}if(a.x<950&&!was&&v.boss){page.moment('Something took the bait',2,6);tell('Keep firing   •   Jump the lunge!')}
+ let fishPoint=null;if(v.boss)for(let f of having("tackle","at"))if(f.tackle===1)fishPoint=[1,f.at.x,Math.max(.4,f.at.y),f.at.z];if(f.fight)p.effortTap=time.now;let was=v.boss,full=v.charge>=100;fightStep(p,dt,{...f,fire:(v.hero?v.fire.held:v.fire.pressed)||f.fire,reload:!v.umR.held&&v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:((v.hero===3||v.hero===14||v.hero===16||v.hero===17)?v.spDodge.pressed:v.trick.pressed)||f.trick,ultimate:v.ultimate.pressed||v.umL.held&&v.umR.held&&full||f.ultimate,bell:button&&near===bell});if(a.x<950&&was&&!v.boss){page.moment('Amity Harbor is clear',9,3);tell('HARBOR CLEAR   /   Ring again for a rematch');drop([1,0,1,-32],500,fishPoint)}if(a.x<950&&!was&&v.boss){page.moment('Something took the bait',2,6);tell('Keep firing   •   Jump the lunge!')}
  chatter(p,p.enemyHitAt===time.now||a.space===1&&was>v.boss,!!who)
  if(full&&v.charge===0)page.moment(p.liberty?.team>time.now?'Avengers... Assemble.':v.hero===17?'Sleeping Bag Killer':v.hero===16?'Venom-Mobile':v.hero===15?'Disintegrative Pumpkin Bombs':v.hero===14?'Drum Solo':v.hero===13?'Odinforce Blessing':v.hero===12?'Gamma Lab Accident':v.hero===11?'Arc Reactor Explosion':v.hero===10?'Electrified Penalty':v.hero===9?'Khonshu Embodied':v.hero===8?'Galactipool':v.hero===7?'Flying-Wing Crash':v.hero===6?'Planet Splitting Force':v.hero===5?'Sentinel Command':v.hero===4?'Unibeam':(v.hero===3||v.hero===14||v.hero===16)?'Web Blossom':v.hero===2?'3 Powerup Gates':v.hero?'USS Indianapolis':'Smile, you son of a…',3,5);if(v.hp<=0){fightStep(p,dt,{});page.moment('Too close to the edge',4,2)}
 }
