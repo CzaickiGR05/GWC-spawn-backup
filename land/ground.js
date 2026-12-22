@@ -52,15 +52,16 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
  let heights=Math.min(z+1150,-618-z,82-Math.abs(x+108+.29*(z+670))-.066*(-z-670))
  let brook=Math.min(z-388+.11*(x-292),x-57-.00082*(z-804)**2,1070-z+.04*(x-418),852-x-.63*(z-440),x-309-.61*(z-470)+350)
  let neck=Math.min(x-325,478-x,z-347,1050-z)
- let coney=Math.min(x-212,704-x,1140-z-.12*(x-394),z-1040+.14*(x-410))
+ let coney=Math.min(x+198,1375-x,z-993+.05*(x-400),1228-z-.000065*(x-395)**2,x+226-.93*Math.abs(z-1095),1435-x-1.62*Math.abs(z-1037))
  let staten=Math.min(290-Math.abs(x+605+.86*(z-1100))-.0016*(z-1100)**2,1550-z,z-726+.11*(x+480),-242-x-.18*(z-720),x+1118)
  let queens=Math.min(x-651,1390-x-.078*(z-180),z+471-.55*(x-886),804-z-.34*(1110-x),1370-x-.66*(z-520),x-525+.62*(z-180))
- let spit=Math.min(x-572,1330-x,39-Math.abs(z-1080+.31*(x-630)+14*Math.sin(.014*x)))
+ let spit=Math.min(x-628,1350-x,41-Math.abs(z-1370+.225*(x-630)+14*Math.sin(.014*x)))
  let marsh=Math.max(88-Math.hypot(x-863,(z-848)*.76),56-Math.hypot(x-1017,z-792),44-Math.hypot(x-744,z-933))
  return Math.max(Math.max(bronx,sound,heights,brook,coney,staten,queens,spit,marsh)+wav,neck)
 }
 export function column(x,z,space){
  if(space===7){let u=x+3000,d=avenues(u,z);if(z< -680&&u>390&&u<1460&&z> -1210){let a=u-720,b=z+930,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),159-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+6*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13)+4*Math.cos(a*.026-b*.031))*.26))}
+ if(u> -228&&z>940){let edge=outerNY(u,z);let r=z-1218+.000065*(u-395)**2;return Math.min(.31-.083*sat((z-1128)/17)-1.1*sat((r+22)/36),Math.max(-9,edge*.23))}
  let coast=harborEdge(u,z)
  if(z< -670||z>385&&(u>130||z>565)||u>800||u< -492){let e=outerNY(u,z);coast=Math.max(coast,e)
  if(outerZone(u,z)){
@@ -125,7 +126,11 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 fn fragment(c:VertexOutput)->Lit{
- if(u32(camera.space)==7u){if(c.at.y< -.6){return Lit(vec3f(.01,.095,.15),c.at,c.normal,.2,.14,vec3f(.01,.05,.085));}let p=c.at.xz+vec2f(3000.,0.);if(p.y< -680.&&p.y> -1210.&&p.x>390.){let q=p-vec2f(720.,-930.);let a=ground(c,2,5.);let t=ground(c,1,5.);let lane=min(min(abs(q.y),abs(abs(q.y)-189.)),abs(abs(q.x)-90.));let d=min(lane,abs(abs(q.x)-264.));let edge=max(abs(q.x)-269.,abs(q.y)-196.);var col=vec3f(.058,.087,.041)*(.74+.63*grained(p*.005).r);if(d<8.&&edge<0.){col=vec3f(.09)*(.74+.53*grained(p*.004).r);if(abs(d-5.7)<.12||d<.1&&fract((q.x+q.y)/8.)<.54){col=vec3f(.69,.52,.23);}if(d>6.){col+=vec3f(.13);}}if(q.x>320.||c.at.y<.14){col=vec3f(.124)*(.7+.65*grained(p*.003).r);}return Lit(col,c.at,t.normal,.89,0.,col*.06);}if(p.y< -677.||p.y>462.||p.x< -492.||p.x>1124.||p.x>806.&&p.y< -228.||p.x>733.&&p.y>351.){
+ if(u32(camera.space)==7u){if(c.at.y< -.6){return Lit(vec3f(.01,.095,.15),c.at,c.normal,.2,.14,vec3f(.01,.05,.085));}let p=c.at.xz+vec2f(3000.,0.);if(p.y< -680.&&p.y> -1210.&&p.x>390.){let q=p-vec2f(720.,-930.);let a=ground(c,2,5.);let t=ground(c,1,5.);let lane=min(min(abs(q.y),abs(abs(q.y)-189.)),abs(abs(q.x)-90.));let d=min(lane,abs(abs(q.x)-264.));let edge=max(abs(q.x)-269.,abs(q.y)-196.);var col=vec3f(.058,.087,.041)*(.74+.63*grained(p*.005).r);if(d<8.&&edge<0.){col=vec3f(.09)*(.74+.53*grained(p*.004).r);if(abs(d-5.7)<.12||d<.1&&fract((q.x+q.y)/8.)<.54){col=vec3f(.69,.52,.23);}if(d>6.){col+=vec3f(.13);}}if(q.x>320.||c.at.y<.14){col=vec3f(.124)*(.7+.65*grained(p*.003).r);}return Lit(col,c.at,t.normal,.89,0.,col*.06);}if(p.y>940.&&p.x> -228.){
+let tar=ground(c,2,5.);let sand=ground(c,0,3.);let n=grained(p*.004);let lawn=ground(c,1,3.);var col=sand.color*(.89+.26*n.g);var norm=sand.normal;
+if(p.y<1104.&&p.x> -107.&&p.x<1177.){let dx=abs(fract((p.x+40.)/80.)*80.-40.);let d=min(min(abs(p.y-1050.),abs(p.y-986.)),dx);col=(vec3f(.05,.086,.024)+lawn.color*.23)*(.7+.61*n.r);if(p.x> -80.&&p.x<1120.&&p.y>978.&&p.y<1092.&&d<9.&&c.at.y>.08){col=tar.color*.6;norm=tar.normal;if(d>6.){col=vec3f(.31)*(.84+tar.color.r);}else if(abs(d-.14)<.072){col=vec3f(.87,.54,.07);}}if(p.y>=1090.||p.x>225.&&p.x<613.&&p.y>1059.){col=vec3f(.33,.3,.26)*(.74+.48*n.g);if(min(fract(p.x/2.),fract(p.y/2.))<.021){col*=.72;}}}
+return Lit(col,c.at,norm,.91,0.,col*.08);}
+if(p.y< -677.||p.y>462.||p.x< -492.||p.x>1124.||p.x>806.&&p.y< -228.||p.x>733.&&p.y>351.){
  let lawn=ground(c,1,4.);let road=ground(c,2,4.);let sand=ground(c,0,4.);let n=grained(p*.005);var col=(vec3f(.044,.092,.023)+lawn.color*vec3f(.16,.29,.12))*(.61+.83*n.r);let D=abs(fract((p+40.)/80.)*80.-40.);let d=min(D.x,D.y);
  let cityGrid=(p.x>160.&&p.x<558.&&p.y>465.&&p.y<968.)||(p.y< -1375.&&p.x>346.&&p.x<820.)||(p.x>1140.&&p.x<1280.&&p.y>80.&&p.y<486.)||(p.x< -444.&&p.x> -710.&&p.y>956.&&p.y<1174.);
  if(p.y>1090.&&p.x>130.||p.y>790.&&p.x>674.&&c.at.y<.38){col=sand.color;}

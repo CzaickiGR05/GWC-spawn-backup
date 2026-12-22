@@ -7,7 +7,9 @@ function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,a
 function tree(x,z,t=1,y=0){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[7,x,y,z],size:[t,t,t]})}
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 import {prison} from './prison'
-export function build(){
+import {strand} from './strand'
+export function build(){strand(box,sign,tree)
+
 for(let j=0;j<3;j++){let o=owls[41+j];spawn({ny:true,spireNY:j+1,at:[7,o.x,0,o.z],passable:false});sign(o.x,7.3,o.z+30.54,o.name.toUpperCase(),111)}
 for(let i=-5;i<=0;i++)for(let j=-4;j<=6;j++){
  if(!(i< -2&&j>=-4&&j<=4||j===5&&i>=-3&&i<=0||j===6&&i===-2)||i>=-4&&j>=0&&j<=2||i===-3&&j===3)continue
@@ -43,7 +45,7 @@ for(let [x0,x1,z0,z1,n] of [[200,520,520,920,5],[360,760,-1640,-1400,8],[1160,12
  box(u,h/2,w,24,h,22,seed%3===0?steel:brick,1);box(u,h+.2,w,24.55,.44,22.55,dark);box(u+3,h+1,w,6,1.66,5,steel);box(u,1.84,w+11.15,3,3.2,.4,dark);box(u,3.55,w+12,4,.22,2.3,cream);tree(u+10,w+12,.87)
  }
  }}
-for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;if(!outerZone(x,z)||outerNY(x,z)<9||z< -680&&z> -1210&&x>390||x>175&&x<580&&z>450&&z<1170||z< -1375&&x>320&&x<820||x< -444&&x> -730&&z>956&&z<1210||x>1130&&z>70&&z<510)continue
+for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;if(z>939&&x> -228||!outerZone(x,z)||outerNY(x,z)<9||z< -680&&z> -1210&&x>390||x>175&&x<580&&z>450&&z<1170||z< -1375&&x>320&&x<820||x< -444&&x> -730&&z>956&&z<1210||x>1130&&z>70&&z<510)continue
  let y=column(x-3000,z,7);if(y>.2&&Math.sin(x*.053)+Math.sin(z*.041)>-.39)tree(x-3000,z,.93+(j%12)*.105,y-.35)}
 for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],passable:true})
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
@@ -117,7 +119,7 @@ if(i===3)for(let j=0;j<10;j++)sign(x,H-15-j*5,z+16.7,'DAILYBUGLE'[j],426,'#ff503
 if([8,34,35,16,32].includes(i))for(let s of [-1,1]){for(let j=0;j<26;j++)f(s*(4+j*.9),1.65,22,.115,3.2,.115,dark);for(let y of [1,2.7])f(s*15.5,y,22,24,.12,.12,dark)}
 if([16,24,25,10,8,34].includes(i)){for(let j=0;j<4;j++)f(0,.39+j*.12,19-j*.68,7,.17,.75,cream,3,0,0,true);for(let s of [-1,1]){tree(x+s*6,z+20,.67);f(s*3,2.9,18,.34,.71,.34,[.93,.12,78])}}
 if([15,19,17,23].includes(i)){f(0,5,18,17,2.1,4,accent);sign(x,5,z+20.1,o.label,87);for(let j=-12;j<=12;j++)f(j*.65,4.1,20.09,.22,.22,.22,[.99,.148,86])}
-if(i===31){for(let j=0;j<31;j++){let h=8+4*Math.cos(j*.44);f(j*1.82-27,h/2,-21,.3,h,.5,brick);f(j*1.82-27,h,-21,2.7,.47,2,red,3,0,-.76*Math.sin(j*.44),true)}for(let j=0;j<52;j++)f(0,.39,25+j*.44,54,.14,.41,brick)}
+if(i===31){for(let j=0;j<31;j++){let h=8+4*Math.cos(j*.44);f(j*1.82-27,h/2,-21,.3,h,.5,brick);f(j*1.82-27,h,-21,2.7,.47,2,red,3,0,-.76*Math.sin(j*.44),true)}}
 
 if(i===13||i===23||i===20)sign(x,H+1,z+14,i===13?'H S K':o.label,148,'#ff7066')
 if(i===24){for(let j=0;j<3;j++)f(-10,5+j*4,16.3,7,.3,.6,cream);sign(x,3,z+16.69,'20',49)}
