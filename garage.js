@@ -84,7 +84,7 @@ if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(!canDrive(p,t)||t.ruin
 if(k)gas*=1-(t.grounded||0);gas*=1-(t.harm||0)*.006;
 let water=k?0:surf(t,dt,speed)
 if(!k){speed*=Math.exp(-dt*water*(.77+.076*abs(speed)));slide*=Math.exp(-dt*water*3);gas*=Math.max(0,1-water*.66-t.flood);if(t.flood>=.56){leave(p,t);t.wreck=true;t.passable=true;p.at=[(b.x< -1500?7:b.x>950?4:1),b.x-1.7*cos(a),-1.05,b.z+1.7*sin(a)];return true}}
-let dirt=t.motorArt===26?(t.loose=roadEdge(b)):k||b.y>deck-2?0:t.motorArt===24&&b.x< -3810?clamp((highway(b.x+3000,b.z)[0]-5)*.65,0,1):clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
+let dirt=b.x< -1500&&b.z>3000&&!k?(t.loose=clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)):t.motorArt===26?(t.loose=roadEdge(b)):k||b.y>deck-2?0:t.motorArt===24&&b.x< -3810?clamp((highway(b.x+3000,b.z)[0]-5)*.65,0,1):clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
 let before=t.gear,yaw;[speed,slide,steer,yaw]=drive(t,dt,speed,slide,steer,gas,turn,hand,dirt,water,k);
 if(!k){rut(t);plow(t,speed)}t.roadV=speed;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,t.motorArt,t,false)
 if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*2.5;t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{let loss=pedImpact(t,x,z,a,speed,slide,byId.get(t.motorArt));speed*=loss;slide*=loss;b.x=x;b.z=z;t.rotation.y=a; }
