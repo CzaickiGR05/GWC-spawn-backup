@@ -1,4 +1,4 @@
-import {links,highway,crossings} from './linksNY'
+import {links,highway,crossings,parkway} from './linksNY'
 import {kitchen} from './kitchen'
 import {column,outerZone,outerNY} from './land/ground'
 import {owls} from './marvel'
@@ -48,14 +48,18 @@ for(let i=1;i<=930;i++){
  let y=column(u-3000,z,7);if(y>.32&&Math.sin(z*.09+u*.064)+Math.cos(u*.13-z*.02)>-.44)tree(u-3000,z,.65+(i*.3589%1)*1.13,y-.34)
 }
 // Low walk-ups, relief parks and wooded margins across the outer boroughs.
-for(let [x0,x1,z0,z1,n] of [[200,520,520,920,5],[360,760,-1640,-1400,8],[1160,1240,120,440,4],[-680,-520,1000,1160,2]]){
+for(let [x0,x1,z0,z1,n] of [[200,520,520,920,5],[360,760,-1640,-1400,8],[1160,1240,120,440,4]]){
  for(let x=x0;x<=x1;x+=80)for(let z=z0;z<=z1;z+=80){if(outerNY(x,z)<53||highway(x,z)[0]<31)continue
  for(let dx of [-16,16])for(let dz of [-17,17]){let seed=Math.abs(Math.floor(Math.sin(x*23+dx+z+dz*7)*20219)),h=4.61+3.35*(1+seed%n),u=x+dx-3000,w=z+dz
  if(seed%8===0)continue
  spawn({ny:true,districtNY:Math.round((h-4.61)/3.35),at:[7,u,0,w],passable:true});box(u,h/2,w,24,h,22,seed%3===0?steel:brick,1);box(u,h+.2,w,24.55,.44,22.55,dark);box(u+3,h+1,w,6,1.66,5,steel);box(u,1.84,w+11.15,3,3.2,.4,dark);box(u,3.55,w+12,4,.22,2.3,cream);tree(u+10,w+12,.87)
  }
  }}
-for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;if(z>939&&x> -228||!outerZone(x,z)||outerNY(x,z)<9||z< -680&&z> -1210&&x>390||x>175&&x<580&&z>450&&z<1170||z< -1375&&x>320&&x<820||x< -444&&x> -730&&z>956&&z<1210||x>1130&&z>70&&z<510)continue
+// Street-facing Staten Island terraces, setting out along the contour instead of lots on axes.
+let homes=[]
+for(let [a,b,c,d] of parkway){let r=Math.atan2(b-d,c-a),C=Math.cos(r),S=Math.sin(r);for(let side of [1,-1]){let x=(a+c)/2+side*30*S,z=(b+d)/2+side*30*C;if(outerNY(x,z)<30||highway(x,z)[0]<28||homes.some(([u,v])=>Math.hypot(u-x,v-z)<36)||Math.sin(x*12)<-.54)continue;homes.push([x,z]);let R=r+(side>0?Math.PI:0),n=1+Math.floor(Math.abs(Math.sin(z*8))*2.9),h=4.61+n*3.35;spawn({ny:true,districtNY:n,at:[7,x-3000,0,z],rotation:[0,R,0],passable:true});box(x-3000,h/2,z,24,h,22,n===1?cream:brick,1,R);box(x-3000,h,z,24.48,.41,22.43,dark,3,R);box(x-3000+Math.sin(R)*11,1.7,z+Math.cos(R)*11,3,3.25,.35,dark,3,R);box(x-3000+Math.sin(R)*15,.3,z+Math.cos(R)*15,3.2,.12,8.4,steel,3,R);tree(x-3000-15*C,z+15*S,1.21)}}
+for(let j=0;j<3200;j++){let x=-1050+800*(j*.61803399%1),z=737+775*(j*.386173%1);if(outerNY(x,z)<6||highway(x,z)[0]<17||homes.some(([a,b])=>Math.hypot(a-x,b-z)<18)||Math.cos(x*.04+z*.027)+Math.sin(z*.063)<.27)continue;tree(x-3000,z,.64+.97*(j*.1763%1),column(x-3000,z,7)-.37)}
+for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;if(z>939&&x> -228||!outerZone(x,z)||outerNY(x,z)<9||z< -680&&z> -1210&&x>390||x>175&&x<580&&z>450&&z<1170||z< -1375&&x>320&&x<820||x>1130&&z>70&&z<510)continue
  let y=column(x-3000,z,7);if(y>.2&&highway(x,z)[0]>15&&Math.sin(x*.053)+Math.sin(z*.041)>-.39)tree(x-3000,z,.93+(j%12)*.105,y-.35)}
 for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],passable:true})
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
@@ -153,7 +157,7 @@ function quay(a,b,x,z){let n=Math.round(Math.hypot(x-a,z-b)/4);for(let j=0;j<n;j
 
 // Narrows suspension towers and cable fans
 for(let x of [-200,40]){let X=x-3000;for(let side of [-1,1]){let z=880+side*12;box(X,31,z,5,91,4,steel);box(X,77,z,.75,1,.75,red);for(let i=0;i<30;i++){let a=i*8,x0=X-120+a,y=31+44*(1-Math.abs(a-120)/120)**2,Y=31+44*(1-Math.abs(a-112)/120)**2,g=highway(x0+3000,880)[1];box(x0+4,(y+Y)/2,z,Math.hypot(8,Y-y)+.12,.65,.65,steel,3,0,Math.atan2(Y-y,8));box(x0,(g+y)/2,z,.19,y-g,.19,dark)}}box(X,8,880,5,2,26,steel);for(let h of [35,52,72])box(X,h,880,4,2,24,steel)}
-for(let [x,z,name] of [[-480,1009,'BROOKLYN   ↑   NARROWS'],[320,407,'BROOKLYN   /   CONEY ISLAND'],[294,-599,'THE BRONX'],[1110,1090,'ROCKAWAY']]){box(x-3010,4,z,.32,8,.32,steel);box(x-3006,8,z,9,.3,.32,steel);sign(x-3006,7,z+.32,name,52)}
+for(let [x,z,name] of [[320,407,'BROOKLYN   /   CONEY ISLAND'],[294,-599,'THE BRONX'],[1110,1090,'ROCKAWAY']]){box(x-3010,4,z,.32,8,.32,steel);box(x-3006,8,z,9,.3,.32,steel);sign(x-3006,7,z+.32,name,52)}
 quay(-451,-367,-451,365)
 for(let [a,b] of [[-452,-132],[-108,28],[52,188],[212,372]]){quay(131,a,131,b);quay(269,Math.max(-212,a),269,b)}
 quay(269,-212,589,-212);quay(611,-212,691,-212);quay(691,-212,691,-72);quay(691,204,691,372)
