@@ -1,72 +1,72 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1122,
-  "updatedAt": "2026-12-22T19:25:32.747Z",
-  "summary": "Gannon’s World Collider joins Amity, Artisans Valley and Marvel free roam through voyage.js. Marvel space 7 adds a relocated California coast, curved PCH, residential Canyon Road and detailed coastal sites; city.js rebuild revision is 91.",
+  "basedOnSpecVersion": 1131,
+  "updatedAt": "2026-12-22T19:36:54.269Z",
+  "summary": "Gannon’s World Collider connects Amity, Artisans Valley and Marvel free roam through voyage.js. Marvel space 7 includes California coast, Malibu/PCH and a detailed Stark Mansion estate with connected glass, interior, garage and basement lab geometry.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity harbor/coast and Brody cases; islandBuild.js builds island things, land/ground.js supplies terrain and water.",
+    "space 1 - Amity harbor/coast and Brody cases; islandBuild.js creates island things, land/ground.js supplies terrain and water.",
     "space 2 - title/player staging; voyage.js starts players at [2,0,900,0] before deployment.",
     "space 3 - cast-card previews; select.js draws selection/profile UI and fitting.js stages live performer previews.",
-    "space 4 - Artisans Valley; valleyBuild.js creates props, gates, balloon and enemies around x=1200, separate from Amity.",
+    "space 4 - Artisans Valley; valleyBuild.js creates props, gates, balloon and enemies around x=1200.",
     "space 5 - outfit fitting studio; fitting.js stages live rigs, plinth and studioWall for portraits and turntables.",
-    "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault at [6,-3000,25,-560], with irisGate doors linking to space 7.",
-    "space 7 - Marvel New York, western island, Latveria, Giza and California; city.js builds coast/sites and Jersey, westernShore(), plateau() and launch(); land/ground.js supplies terrain.",
-    "space 7 California - four Marvel atlas pins 53–56 (one-based 54–57): Tony Stark’s Mansion, Malibu Beaches, Stark Industries and Arc Reactor Facility; I-80 joins PCH around Malibu headland and Canyon Road."
+    "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault at [6,-3000,25,-560], irisGate doors link space 7.",
+    "space 7 - Marvel New York, western island, Latveria, Giza and California; city.js builds regional scenes and land/ground.js supplies terrain.",
+    "space 7 California - pins 53–56 (one-based 54–57) cover Stark Mansion, Malibu Beaches, Stark Industries and Arc Reactor Facility; PCH/I-80, Canyon Road and the expanded mansion estate share this coast."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. select.js/skins.js draw panels; pad.js and hero HUDs draw play UI.",
-    "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map including Malibu; showroom.js fleet; garage.js controls; firstLight.js case UI.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. select.js/skins.js panels; pad.js and hero HUDs draw play UI.",
+    "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map and Malibu routes; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js has 12 cast entries; Iron Monger (11) uses foundry.js, monger.js and castSteel.js. california.js/canyon.js draw coastal sites, houses, shops and road filler from property fields.",
+    "Characters/models - catalog.js lists 12 cast entries; Iron Monger (11) uses foundry.js, monger.js, castSteel.js. California properties use california.js/canyon.js; pointDume.js builds Stark Mansion estate geometry.",
     "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; Iron Monger wardrobe uses cached 3D studio portraits. Example: cdn/value.c0edee4f414ef397c70b5a00ad7e0891bdd85677f5f2b4b592256f19988e88ba.webp.",
-    "Sounds - titles.js regional score, sound/mix.js vehicle engines and hero combat; california.js fades surf, freeway rumble and reactor hum by camera position. Example: cdn/sfx-pacific-surf-coastal-breeze-loop.mp3.",
-    "Effects/materials - impacts.js traces surfaces; poolFX.js sparks/arcs; flux.js reactor arcs, bootWash.js thrust. California caRock/caSteel use cdn/texture-weathered-golden-desert-limestone.png.pbr.json and cracked asphalt; ground.js maps beach, scrub, roads, lawn, court.",
-    "Repeated play parts - walk.js movement/swim and hero-specific movement; combat.js routes Monger attacks to siege.js; aerial.js Peter traversal; garage.js vehicle/board and road-edge checks; handling.js/chassis.js dynamics; traffic.js cars."
+    "Sounds - titles.js regional score; Malibu loop is cdn/music-driving-with-the-top-down-umyn71n4.mp3, attenuated by eye.malibuMusic. sound/mix.js handles engines/combat; california.js fades surf, freeway and reactor sounds.",
+    "Effects/materials - impacts.js surface traces; poolFX.js sparks/arcs, flux.js reactor arcs, bootWash.js thrust. caRock/caSteel in california.js use golden limestone and cracked-asphalt PBR; canyon.js adds grained shading.",
+    "Repeated play parts - walk.js movement/swim and hero variants; combat.js→siege.js Monger attacks; aerial.js Peter traversal; garage.js vehicle/road checks; handling.js/chassis.js dynamics; traffic.js cars."
   ],
   "roots": [
-    "world.yml - ordered tools: shared environment, arrival, garage, traffic, collision/effects and performer presentation; monger is followed by california, the final tool.",
-    "you.yml - per-player tool/start chain including walk.js and voyage.js; starts in staging space 2 with player/body and camera state.",
+    "world.yml - ordered tools: shared environment, arrival, garage before traffic, collision/effects and performer presentation; monger.js then california.js are the last tools.",
+    "you.yml - per-player tool/start chain including walk.js and voyage.js; begins in staging space 2 with player/body and camera state.",
     "world.config.yaml - game title, description, cover and world metadata.",
-    "voyage.js - player-owned destination, hero, mode and travel root; dynamically imports city.js, latveria.js, islandBuild.js or prepares realm/valleyBuild.js.",
+    "voyage.js - per-player destination, hero, mode and travel root; dynamically imports city.js, latveria.js, islandBuild.js or prepares realm/valleyBuild.js.",
     "islandBuild.js / valleyBuild.js / city.js / latveria.js - Amity, Artisans and Marvel scenes; city.js calls California coastBuild(), Jersey and other region builders; land/ground.js routes space 7 terrain.",
-    "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast entry points; nyAtlas.js is Marvel’s map interface, including California routes and pins.",
+    "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast entry points; nyAtlas.js is Marvel’s map interface with California routes and pins.",
     "rogers.js imports campaign.js to extend Captain America records; printRun.js selects avatar rendering from each skin’s visualOverride.shaderProfile.",
-    "catalog.js imports foundry.js/stane for cast entry 11; combat.js→siege.js handles its fight, walk.js→monger.js movement, and fitting.js→forge() its preview."
+    "catalog.js imports foundry.js/stane for cast entry 11; combat.js→siege.js fight, walk.js→monger.js movement, fitting.js→forge() preview."
   ],
   "shared": [
     "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases consume it; imports character profiles including foundry.js.",
     "fleet.js - vehicle records and browse/allowed/purge; WLA id 24, Primavera id 26, Sports Inside Van id 30; motorArt.js, garage.js, showroom.js consume it.",
-    "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and iron.js resolve looks; moonRig.js and gridRig.js resolve visualOverride cuts.",
+    "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and iron.js resolve looks; moonRig.js/gridRig.js resolve visualOverride cuts.",
     "spiderProfile.js / dragonProfile.js / ironProfile.js / doomProfile.js / summers.js / rogers.js / spector.js / gridHero.js / foundry.js - character appearance, skin categories/cuts and shader finishes; campaign.js extends Captain records.",
     "printRun.js - local schema u8 maps shaderProfile to avatar comic/print treatment; actors.js, fitting.js and liberty.js assign edition; avatar/art.js consumes it.",
     "fitting.js - preview rigs, bust cache, cleanup, turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; Monger uses monger.js forge().",
     "linksNY.js, pacific.js and land/ground.js - NYC crossings and California routeZ/west terrain plus shared ground masks; city.js, jersey.js, garage.js and nyAtlas.js consume them.",
-    "california.js / canyon.js - coastBuild() invokes canyon.village(); schema u8 property meshes and site builders share pacific.west()/routeZ(), with california surfaces and sound fades."
+    "california.js / canyon.js / pointDume.js - coastBuild invokes canyon.village; California property meshes include estate(g) from pointDume.js; pacific.west/routeZ align sites, terrain and road."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds, staneHours and nyFound; initializes staging and moves players/cars; New York cityRev is 91.",
+    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds, staneHours and nyFound; manages transitions and refreshes Marvel city at cityRev 94.",
     "city.js / latveria.js / giza.js / california.js / canyon.js - create or clear ny-tagged Marvel scene things; city build calls coastBuild() before Jersey, westernShore(), plateau() and launch().",
-    "pacific.js - exports routeZ(x) for westbound I-80/PCH alignment and west(x,z) for California ground height, headland and return bend; land/ground.js, garage.js, nyAtlas.js, california.js and canyon.js use them.",
-    "california.js - schema u8 coastal site geometry, caRock/caSteel surfaces, shader, coastBuild() and camera-position audio step; coastGlass.js draws Stark workshop/reactor hall glass.",
-    "canyon.js - schema u8 mesh keyed by canyon; village() scatters houses, shops, trees, lamps, benches and street details along residential Canyon Road and the California fringe.",
-    "land/ground.js - shared surfaces/textures and column terrain; routes space 7 west-coast height through pacific.west(), blends the moved NJ terrain, and shades California ground, roads and campus.",
-    "marvel.js - owls atlas registry includes California sites at indices 53–56; nyAtlas.js presents map/waypoints and roam.js adds Hall of Armor and Sector 16 inspection text.",
-    "garage.js - vehicle roadEdge() recognizes California PCH/interstate and Stark campus drive; jersey.js places added New Jersey foliage outside roads and clear sightlines."
+    "pacific.js - routeZ(x) aligns I-80/PCH; west(x,z) supplies California coast/headland/return-bend height; land/ground.js, garage.js, nyAtlas.js, california.js and canyon.js consume them.",
+    "california.js - schema u8 coastal site meshes, caRock/caSteel surfaces, shader, coastBuild() and camera-position audio step; invokes pointDume.estate() for Mansion geometry and places coastGlass.",
+    "pointDume.js - estate(g, helpers) draws the Stark Mansion exterior, connected salon glazing, interior, pool, motor court, garage and recessed Hall of Armor suit displays; no property schema.",
+    "coastGlass.js - schema u8 blended architectural glazing mesh; coastGlass===1 draws the curved Mansion salon wall and skylight, ===2 the second coastal glass structure.",
+    "canyon.js - schema u8 mesh keyed by canyon; village() scatters shops, homes, trees, lamps, benches and street details along Canyon Road, excluding the Mansion footprint.",
+    "land/ground.js - shared surfaces/textures and column terrain; routes space 7 west-coast height through pacific.west(), blends moved NJ terrain and shades California ground, paths and roads."
   ],
   "flows": [
-    "world.yml ordered tools → environment, arrival, garage before traffic, irisGate, effects and performer presentation; monger then california are the last tools.",
+    "world.yml ordered tools → environment, arrival, garage before traffic, irisGate, effects and performer presentation; monger.js then california.js are appended last.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and iron.js draws armor.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits; hero 11 is Iron Monger.",
-    "voyage.js stages in space 2 and selects destination → Amity space 1, Artisans space 4, Marvel regions in space 7; seated vehicle space follows the player.",
-    "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js, latveria.js or islandBuild.js; city.js build refreshes at cityRev 91.",
-    "city.js invokes california.coastBuild() → california.js calls canyon.village(), then creates coastal sites/roads/glass in space 7; canyon.js spawns property-tagged shops, homes and filler along the corridor.",
-    "land/ground.js.column(space 7) → pacific.west(x,z) for coast and headland terrain; California ground shader blends shoreline, residential plots, paths and road markings.",
-    "pacific.routeZ(x) → california.js/canyon.js place along I-80/PCH and nyAtlas.js draws the route; marvel.js owls supply four California destinations and atlas travel coordinates.",
-    "california.js step reads mainCamera.at → fades Pacific surf, freeway rumble and reactor hum by California region, shoreline and Arc Reactor Facility proximity.",
-    "roam.js reads player position near Sector 16/Hall of Armor → renders inspection prompts; atlas pin 56 is Arc Reactor Facility and foundry.js stane.owl uses pin 57 one-based.",
-    "combat.js routes hero 11 to siege.js → writes p.steel actions and spawns castSteel bullets/blades, flux reactor rings and bootWash thrust; monger.js updates the forge rig.",
-    "walk.js routes hero 11 to monger.stomp() → p.steel movement/jet pose; fitting.js calls forge() for space 5 preview; garage.js denies standard vehicles to Monger."
+    "voyage.js stages space 2 and selects destination → Amity space 1, Artisans space 4, Marvel regions space 7; seated vehicle space follows the player.",
+    "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js, latveria.js or islandBuild.js; Marvel scene rebuilds when cityRev differs from 94.",
+    "city.js invokes california.coastBuild() → california.js calls canyon.village(), places coastal sites/roads/glass; california.js mesh calls pointDume.estate() for site 1.",
+    "land/ground.js.column(space 7) → pacific.west(x,z) shapes California coast/headland terrain; ground shader blends shoreline, residential plots, paths and road markings.",
+    "pacific.routeZ(x) → california.js/canyon.js place along I-80/PCH; nyAtlas.js draws routes and marvel.js owls supply California destinations/atlas coordinates.",
+    "california.js step reads mainCamera.at → fades Pacific surf, freeway rumble and reactor hum by coastal region, shoreline and Arc Reactor Facility proximity.",
+    "titles.js reads player place → transitions Marvel score into Malibu music near the coast; eye.js owns malibuMusic range and titles.js reads its value to scale the loop.",
+    "roam.js reads player position near Hall of Armor/Sector 16 → renders inspection prompts; Hall prompt now centers near Mansion at x −6474,z 738.",
+    "combat.js routes hero 11 to siege.js → writes p.steel actions and spawns castSteel bullets/blades, flux reactor rings and bootWash thrust; walk.js uses monger.stomp()."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; controls/movement vary by hero; hero 11 uses monger.stomp(), hero 9 lunarStep.js stalk/glide.",
@@ -76,19 +76,19 @@
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
     "garage.js, fleet.js, motorArt.js, vehicles/wla.js, vehicles/primavera.js, vehicles/broadcast.js, handling.js, chassis.js and traffic.js - models/handling vary; traffic follows lane loops; WLA phases, Primavera variator and van gearing vary.",
-    "city.js, gardenState.js, coppice.js, latveria fief/quay, giza.js, california.js and canyon.js - skyline, boroughs, landmarks, Giza, coastal terrain, curved PCH, Canyon Road, shops and site geometry vary by property/index."
+    "city.js, gardenState.js, coppice.js, Latveria fief/quay, giza.js, california.js, canyon.js and pointDume.js - skyline, landmarks, coast, roads and Mansion architecture vary by property/index."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
     "tailoring.js"
   ],
   "migrationNotes": [
-    "Amity remains space 1, Artisans space 4 near x≈1200, Marvel New York/Latveria/Giza/California share space 7; Giza plateau near x=−5200,z=6000; fitting studio space 5, staging space 2.",
-    "voyage.js rebuild revision is cityRev 91; destination routing in voyage.js, roam.js, city.js, latveria.js, land/ground.js and nyAtlas.js uses ny/harbor/realm scene tags.",
-    "marvel.js pins 0–56 retain order; California remains indices 53–56, with waypoint doors in space 7; foundry.js pinId 57 is one-based Arc Reactor Facility.",
-    "pacific.js routeZ() and west() define the moved California coast; builders pass shifted coordinates (x+400,z−240), while land/ground.js and nyAtlas.js translate matching map/terrain coordinates.",
-    "California PCH now turns around the western headland and returns to Canyon Road; canyon.village() is called from california.coastBuild(), not a world tool; keep both property builders on the same pacific terrain.",
-    "world.yml order matters: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch; california is appended after monger."
+    "Amity remains space 1, Artisans space 4 near x≈1200, Marvel New York/Latveria/Giza/California share space 7; Giza plateau near x=−5200,z=6000; fitting studio space 5 and staging space 2.",
+    "voyage.js Marvel rebuild revision is cityRev 94; destination routing in voyage.js, roam.js, city.js, latveria.js, land/ground.js and nyAtlas.js uses ny/harbor/realm scene tags.",
+    "marvel.js pin order remains 0–56; California sites occupy indices 53–56, with destination waypoint doors in space 7; foundry.js pinId 57 is one-based Arc Reactor Facility.",
+    "pacific.js routeZ()/west() define California coast; builders use shifted coordinates (x+400,z−240), with matching terrain and nyAtlas.js map translation.",
+    "california.js k=1 Mansion site centers at local x −6840,z 964 (world x −6440,z 724); pointDume estate and coastGlass===1 share this datum, while canyon.js omits nearby filler.",
+    "world.yml tool order matters: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch; california.js remains last after monger.js."
   ],
-  "basedOnManifest": "863ad1d62653c99484afbcba8d8bacba3b2f357e0fe0d7c97362cac127fcb1d6"
+  "basedOnManifest": "28f8a99443f18a8ad25086e640e74c2d2b224f091fa5ecd5804417d581576eec"
 }
