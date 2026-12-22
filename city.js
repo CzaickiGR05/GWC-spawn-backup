@@ -8,8 +8,17 @@ function tree(x,z,t=1){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passab
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 import {prison} from './prison'
 export function build(){prison(box,sign,tree);
-for(let i=-49;i<=91;i++)for(let j=-13;j<=13;j++)for(let s of [-1,1]){let x=(i+.5)*2.8,z=j*18+s*2.78;if(Math.hypot(x,z)<134||Math.abs(x)<12||Math.abs(x-168)<9||Math.abs(Math.abs(z)-100)<11||Math.abs(z)<11)continue;let n=Math.abs(Math.sin(i*533+j*877+s*31)*7951);if(n%1<.126)spawn({ny:true,passable:false,taxi:Math.floor(n)%5,rotation:[0,s>0?0:Math.PI,0],at:[7,x-2160,.28,z+60]})}
-for(let i=-3;i<=6;i++)for(let j=-6;j<=6;j++){let x=i*39.2,z=j*36;if(Math.hypot(x,z)<138||!i||!j||Math.abs(j)===3)continue;box(x-2160,5.7,z+60,.21,11,.21,dark);box(x-2160,11.2,z+60,4,.19,.26,steel);for(let s of [-1,1])box(x-2160+s*1.74,11.07,z+60,.94,.16,.61,cream);box(x-2160,.76,z+60,.72,.96,.72,[.85,.14,78]);if(i%2===0)sign(x-2160,5,z+60.19,'P  '+(j<0?'N':'S')+Math.abs(j),76)}
+for(let j=0;j<7;j++)for(let k=-3;k<3;k++){
+ let R=142+j*18,D=Math.PI/6,N=Math.round(R*D/2.8)
+ for(let i=3;i<N-3;i++)for(let side of [-1,1]){
+ let n=Math.abs(Math.sin((k+4)*1347+i*533+j*877+side*31)*7951);if(n%1>=.126||Math.abs(i+.5-N/2)<1.1&&j%2===0)continue
+ let angle=(k+(i+.5)/N)*D,r=R+side*2.78
+ spawn({ny:true,passable:false,taxi:Math.floor(n)%5,rotation:[0,Math.PI/2-angle+(side>0?0:Math.PI),0],at:[7,r*Math.cos(angle)-2160,.28,r*Math.sin(angle)+60]})}
+ if(j%2)continue
+ let a=(k+.5)*D,x=R*Math.cos(a)-2160,z=R*Math.sin(a)+60
+ box(x,5.7,z,.21,11,.21,dark);box(x,11.2,z,4,.19,.26,steel);for(let side of [-1,1])box(x+side*1.74,11.07,z,.94,.16,.61,cream);box(x,.76,z,.72,.96,.72,[.85,.14,78]);sign(x,5,z+.19,'P  '+String.fromCharCode(68+k)+(1+j/2),76)
+}
+for(let i=0;i<160;i++){let x=-12-130*((i*.618034)%1),z=Math.sin(i*71)*246;if(Math.hypot(x,z)>140&&Math.abs(z+180)>15&&Math.abs(z-140)>15)tree(x-2160,z+60,1.04+.38*Math.sin(i))}
 for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],passable:true})
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
 spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
