@@ -1,9 +1,11 @@
+import {equipped} from './outfits'
+import {wade} from './wade'
 import {reachBar} from './scooterPose'
 import {state,cancel} from './mercAction'
 import {remarks,quiet} from './asides'
 const {sin,cos,PI,min,max,abs,hypot}=Math
 function ease(n){let a=min(1,max(0,n));return a*a*(3-2*a)}
-export function mannequin(at,r){let root=spawn({fitting:true,passable:true,at,rotation:[0,r,0]});root.bits=[];pose(root);return root}
+export function mannequin(at,r,skin){let root=spawn({fitting:true,passable:true,at,rotation:[0,r,0]});root.bits=[];root.cut=skin?.visualOverride?.poolCut||0;pose(root);return root}
 function pose(root,p,dt){
  const v=p?.voyage,m=p?.motion?.move,t=time.now,j=p?.merc||{},act=p?j.action:'rest'
  const seat=act==='ride',scoot=seat&&v.seat?.motorArt===26,yaw=scoot?v.seat.barYaw||0:0,bike=seat&&v.seat?.motorArt===24,swim=act==='swim',air=act==='air'||act==='vault',run=act==='stride'||swim?min(1,hypot(m.x,m.z)/6):0,phase=j.phase||0,step=sin(phase)*run
@@ -12,11 +14,12 @@ function pose(root,p,dt){
  const blink=act==='blink'?ease((j.blinkPose-t)/.17):0
  let stride=step,strafe=0
  if(gun&&m&&!m.airborne){let yaw=p.rotation.y;stride=-sin(phase)*(m.x*sin(yaw)+m.z*cos(yaw))*.126;strafe=sin(phase)*(m.x*cos(yaw)-m.z*sin(yaw))*.115}
+ const suitId=root.cut||0
  let n=0
  function part(parent,k,x,y,z,a=0,b=0,d=0,w=1,h=1,l=1){
-  let o=root.bits[n++]
-  if(!o){o=spawn({mercPart:k,passable:true,rotation:[0,0,0],at:[parent,x*S,y*S,z*S]});root.bits.push(o)}
-  if(o.mercPart!==k)o.mercPart=k
+  let o=root.bits[n++],model=k+20*(k===10?0:suitId)
+  if(!o){o=spawn({mercPart:model,passable:true,rotation:[0,0,0],at:[parent,x*S,y*S,z*S]});root.bits.push(o)}
+  if(o.mercPart!==model)o.mercPart=model
   // Track only a single target per bone. Interpolate through the shortest arc,
   // never mix two live animations (or interpolate across a weapon reparent).
   if(!scoot&&p&&dt>0&&k<=7&&o.at.parent===parent&&act!=='cosmic'&&act!=='roll'&&!spin&&root.lastAction!=='cosmic'&&root.lastAction!=='roll'){
@@ -63,7 +66,9 @@ function pose(root,p,dt){
 export function step(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.poolRig
  if(!v.inGame||v.hero!==8||p.crossing){if(o){if(p.player===me)quiet();for(let u of o.bits)destroy(u);destroy(o);p.poolRig=null;p.merc=null}continue}
- if(!o)o=p.poolRig=mannequin([p,0,-.9,0],0)
+ const skin=equipped(p,wade)
+ if(!o)o=p.poolRig=mannequin([p,0,-.9,0],0,skin)
+ o.cut=skin.visualOverride.poolCut||0
  let j=p.merc||(p.merc={}),m=p.motion.move;if(p.player===me)remarks(p,j,dt)
  j.phase=(j.phase||0)+dt*min(15,hypot(m.x,m.z)*2.38);o.at=v.seat?.motorArt===26?[v.seat,0,.805,.18]:[p,0,-.9,0]
  j.action=state(p,j,time.now)

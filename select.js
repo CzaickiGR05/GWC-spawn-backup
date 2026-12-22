@@ -42,7 +42,7 @@ export function clearSelection(){
  }
 }
 let reclaimed=null
-on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?(!bust(8,cast[8].skins[0])?cast[8].skins[0]:!bust(7,cast[7].skins[0])?cast[7].skins[0]:!bust(6,cast[6].skins[0])?cast[6].skins[0]:bust(4,cast[4].skins[0])?equipped(p,cast[3]):cast[4].skins[0]):null);if(m===1||m===2){reclaimed=false;return}if(!reclaimed||root){clearSelection();reclaimed=true}}})
+on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?(!bust(8,equipped(p,cast[8]))?equipped(p,cast[8]):!bust(7,cast[7].skins[0])?cast[7].skins[0]:!bust(6,cast[6].skins[0])?cast[6].skins[0]:bust(4,cast[4].skins[0])?equipped(p,cast[3]):cast[4].skins[0]):null);if(m===1||m===2){reclaimed=false;return}if(!reclaimed||root){clearSelection();reclaimed=true}}})
 export function select(p,nav,photos=[]){
  if(!swept){
    hide()
@@ -97,7 +97,7 @@ export function select(p,nav,photos=[]){
  }
  const offset=Math.floor(Math.max(0,all.indexOf(idx))/cap)*cap,visible=all.slice(offset,offset+cap)
  const landmark=idx>=2?null:idx===1?'cdn/value.d21ee2494b15106421b031aaea70770ac7bde001e10bc4a8641c6d9a4edb4012.webp':photos[idx]
- p.showOwl=details&&!world&&idx===0;const sig=[!world&&!!bust(8,cast[8].skins[0]),!world&&bust(idx,equipped(p,cast[idx])),photos.length,landmark,"lineup3",cursor,directory,items.length,pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig&&root?.style)return null
+ p.showOwl=details&&!world&&idx===0;const sig=[!world&&!!bust(8,equipped(p,cast[8])),!world&&bust(idx,equipped(p,cast[idx])),photos.length,landmark,"lineup3",cursor,directory,items.length,pointer.touch,v.ok.label,v.back.label,v.search.label,x,y,w,h,mode,idx,query,details,search,v.gannoidsBalance,v.inGame,message,!world&&unlocked(p,idx)].join('|');if(last===sig&&root?.style)return null
  hide();last=sig
  const hero=!world?cast[idx]:null,locked=hero&&!unlocked(p,idx)
  const tall=portrait,u=Math.min(w/(tall?390:1080),h/(tall?770:620)),f=n=>`font-size:${Math.max(10,n*u)}px;`,rowStyle='display:flex;align-items:center;',green='color:'+(world?'#f5ba60':'#ecc885')+';font-weight:700;letter-spacing:.2em;',soft=pill+'background:#ffffff18;border:1px solid #ffffff26;',hot=pill+'background: #ce3624;border:2px solid #ffc382;',gap=16*u
