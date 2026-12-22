@@ -36,6 +36,7 @@ let seed=81;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
 for(let j=0;j<1520;j++){let x=-1760+rnd()*950,z=-1030+rnd()*1280;if(Math.abs(x+1280)<166&&z< -328&&z> -870||Math.abs(x+1480)<117&&z> -180&&z<0||highway(x,z)[0]<16||Math.sin(x*.043)+Math.cos(z*.032)<-.45)continue;let y=column(x-3000,z,7);if(y<.1||x< -1280&&Math.abs(z+200)<24)continue;let t=.82+rnd()*1.46;spawn({ny:true,borough:j%5,at:[7,x-3000,y-.22,z],size:[t,t,t],passable:false})}
 
 function plant(x,z,k,t,y){spawn({ny:true,coppice:k,at:[7,x-3000,y,z],size:[t,t*(.88+.28*rnd()),t],rotation:[0,rnd()*6.28,0],passable:k>=4})}
+for(let i=0;i<680;i++){let x=-1630-rnd()*480,z=-625+rnd()*870;if(Math.abs(z-(-200+405*(1-Math.cos(Math.PI*(-x-1510)/1330))))<29||rnd()>(2110+x)/390||Math.sin(x*.041)+Math.cos(z*.039)<-.48)continue;let y=column(x-3000,z,7);if(y>.3)plant(x,z,i%4,.78+rnd()*.84,y-.16)}
 // Leave the parade ground, the town lots and both sight lines open.
 function edge(x,z){if(x< -1280&&Math.abs(z+200)<23)return;if(Math.abs(x+1280)<162&&z< -350&&z> -861||Math.abs(x+1480)<117&&z> -174&&z< -9||highway(x,z)[0]<13)return
 let y=column(x-3000,z,7);if(y<.16)return

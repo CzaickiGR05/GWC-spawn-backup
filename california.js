@@ -19,7 +19,7 @@ text(-6382,46,782.42,'STARK',415,0,'transparent','#123143');text(-6370,53,712.4,
 for(let z of [760,805,877,932])for(let x of [-6554,-6288])put(8,x,z)
 for(let i=0;i<38;i++){let x=-6650-i*7;if(Math.abs(x+6840)<23||i%3!==0)continue;put(8,x,906+12*Math.sin(i),35, .7+i%5*.1,i,false)}
 for(let i=0;i<20;i++){let x=-6720-i*13;if(Math.abs(x+6750)<10)continue;put(10,x,1006+6*Math.sin(i*4),4,1+i%4*.35,i,false)}
-for(let i=0;i<370;i++){let x=-5000-i*3.04,z=240+routeZ(x+400)+(i%2?-1:1)*(32+(i*67%117)),y=west(x+400,z-240);if(y<0||x< -6010&&z>590||Math.abs(x+6240)<36||Math.abs(z-240-routeZ(x+400))<54)continue;put(x> -5420?9:10,x,z,y-1,x> -5420?.8+i%5*.34:.46+i%7*.36,i,false)}
+for(let i=0;i<370;i++){let x=-5000-i*3.04,z=240+routeZ(x+400)+(i%2?-1:1)*(32+(i*67%117)),y=west(x+400,z-240);if(x> -5160||y<0||x< -6010&&z>590||Math.abs(x+6240)<36||Math.abs(z-240-routeZ(x+400))<54)continue;put(x> -5420?9:10,x,z,y-1,x> -5420?.8+i%5*.34:.46+i%7*.36,i,false)}
 for(let x of [-4830,-5320,-5730,-6100,-6640]){let z=240+routeZ(x+400)+(x===-6640?22:0),y=west(x+400,z-240);put(11,x,z,y,1,0,false);text(x+.36,y+7,z,x===-6640?'  PACIFIC COAST HWY   •   MALIBU  ':x===-6100?'  STARK INDUSTRIES   ↗  ':'  I-80    WEST     ↑    CALIFORNIA  ',63,Math.PI/2,'#126049')}
 for(let i of [-1,1])spawn({ny:true,passable:true,at:[7,-6440+i*6,39,739],color:[.92,.09,70],'light/lamp':{range:24,intensity:62,castShadow:false}})
 for(let s of [-1,1])spawn({ny:true,passable:true,at:[7,-5970+7*s,42,445],color:[.85,.13,213],'light/lamp':{range:26,intensity:460,castShadow:false}})
@@ -36,7 +36,7 @@ for(let j=0;j<36;j++){b(wood,-28,.027,j*.85,4,.05,.79)}b(sand,-36,-1.2,15,23,1.7
 for(let i=0;i<16;i++){b(wood,-17+i*.42,2.94,1,.26,5.93,.4);b(D,18,-4.7,21+i*.81,.14,6,.14)}
 b(sand,0,.053,19,21,.09,10);for(let j=0;j<5;j++){o(wood,-4+j*2,.6,21,.39,.2);line(B,[-4+j*2,6,20],[-4+j*2,4,20],.029);o(light,-4+j*2,3.74,20,.41,.37,.22)}
 b(W,-3,-.2,9,50,.4,40);b(W,25,-.2,2,6,.4,26);b(W,25,-.2,32,6,.4,6);b(W,29,-.2,15,2,.4,40);b(D,22.1,.47,20,.15,.9,15);b(Y,25,.025,30,4,.03,.24);o(W,0,-.39,25,22,.4);o(W,0,6,12,27,.65);o(W,0,6.65,12,26,.26,25);o(W,0,11,10,20,.6);o(G,0,7,10,17,4);for(let i=0;i<48;i++){let a=A*i/48;line(B,[17*S(a),7,10+17*C(a)],[17*S(a),11,10+17*C(a)],.11);if(i>21&&i<27||i<4||i>44)continue;let x=22*S(a),z=12+22*C(a);line(D,[x,0,z],[x,6,z],.11);g.save();g.translate(x,3,z);turn(a,()=>{b(G,0,2.33,0,2.92,1.34,.1);b(G,0,-2.6,0,2.92,.8,.1);b(G,1.27,0,0,.24,6,.1)});g.restore()}
-for(let i=-4;i<=4;i++){let x=i*4;line(W,[x*.79,-18,34-.025*x*x],[x,-8,42-.025*x*x],.84);b(D,x,-2,38-.031*x*x,3,1.2,4)}
+for(let i=-4;i<=4;i++){let x=i*4;line(W,[x*.79,-19,38-.025*x*x],[x,-8,45-.025*x*x],1.12);b(D,x,-2,38-.031*x*x,3,1.2,4)}
 b(W,-36,-.23,15,24,.44,38);b(U,-38,.03,16,16,.12,30);b(B,0,1.1,6,9,2.2,1);for(let j=0;j<5;j++){b(W,-9+j*4.5,.46,17,3.8,.92,1.7,.19);b(T,-9+j*4.5,.93,16.4,3.8,1,.42,.13)}b(D,0,.27,21,9,.54,2,.18);for(let s of sides){b(T,14*s,1,11,1.6,2,8,.12);for(let j=0;j<9;j++)b(B,14*s,3,7+j,1.35,2,.13);o(W,s*9,.02,13,1,1.7,.72);for(let i=0;i<15;i++)line(P,[s*9,1.6,13],[s*9+S(i),3+S(i*4),13+C(i)],.12)};b(B,0,1.3,5.45,6,1.8,.1);
 // ramp along eastern edge to the undercroft
 b(D,2,-8.23,29,49,.45,22);b(B,0,-4,18,47,8,.45);b(W,-24,-4,29,.7,8,22);for(let i=0;i<50;i++)b(D,25,-.16*i-.14,28.8-i*.23,5,.3,.26);for(let i=0;i<6;i++){b(Y,-19+i*6,-7.98,29,.11,.02,12);b(B,-16+i*6,-5,19,4,6,1);b(L,-16+i*6,-2.3,19.55,3,.07,.12);b(D,-16+i*6,-6.8,21,3,2.4,1);b(U,-16+i*6,-5,21,2.8,1,.09);for(let n=0;n<5;n++)b(L,-17+i*6,-5.32+n*.14,21.06,.54+n*.12,.024,.03);b(L,-16+i*6,-.56,26,3,.1,.31)}return}
@@ -61,7 +61,7 @@ if(k===5){for(let j=0;j<184;j++){let z=j*.49,y=-j*.177;b(W,0,y,z,4,.23,.51);for(
 if(k===6){for(let s of sides){for(let i=0;i<12;i++){b(D,s*21.61,7,i*5-27,.32,14,.33);b(G,s*21.54,11,i*5-27,.14,2.39,4.55);b(D,i*3.55-19,7,s*28.15,.28,14,.29)}for(let j=0;j<11;j++)b(B,0,1+j,s*28.26,35,.078,.17);b(Y,s*17.6,5,28.4,.24,10,.24)}for(let i=0;i<10;i++){b(B,0,20,i*6-27,6,.52,2.4);b(G,0,20.29,i*6-27,5.64,.13,2)}b(W,0,7,0,43,14,56);b(D,0,6,28,35,12,.2);for(let i=0;i<18;i++){let a=i*PI/18;b(D,21*C(a),14+6*S(a),0,4,1.4,57)}return}
 if(k===7){for(let j=0;j<20;j++)turn(j*A/20,()=>{b(D,0,26.71,7.78,.11,1.52,.11);b(B,0,1,7.91,.7,2,.68)});ring(B,27.42,7.78,.088);o(B,0,26,0,3,.64);for(let i=0;i<34;i++)b(Y,0,.74*i,8.2,1.36,.09,.17);for(let s of sides)b(B,s*.68,13,8.18,.1,26,.14);o(D,0,0,0,8,26);for(let i=0;i<6;i++)ring(W,i*5,8,.25);line(R,[0,25,0],[0,25,30],.6);return}
 if(k===8||k===9){o(T,0,0,0,.46,12,.21,9);for(let i=0;i<15;i++)turn(i*2.4,()=>{if(k===9)o(P,0,2+i*.62,0,3.6-i*.21,4,0,9);else{paint(P);let h=13+S(i);g.tri([0,12,0],[-.73,h,2],[.73,h,2]);g.tri([-.73,h,2],[.73,h,2],[0,h-2,5])}});return}
-if(k===10){for(let i=0;i<6;i++){paint(T);let ps=[];for(let j=0;j<9;j++)for(let s of sides){let a=j*A/9;ps.push([4*S(i)+C(a)*(3+S(j*4))+s*.7,s*(4+2*C(i))+S(j*3),4*C(i)+S(a)*3])}g.hull(ps);paint(P);g.sphere([4*S(i),4+2*C(i),4*C(i)],[1.8,.54,1.47],9)}return}
+if(k===10){for(let i=0;i<6;i++){paint(T);let ps=[];for(let j=0;j<9;j++)for(let s of sides){let a=j*A/9;ps.push([4*S(i)+C(a)*(3+S(j*4))+s*1.6,s*(3+2*C(i))+S(j*3+i)*1.8,4*C(i)+S(a)*3+s*1.2])}g.hull(ps);paint(P);g.sphere([4*S(i),4+2*C(i),4*C(i)],[1.8,.54,1.47],9)}return}
 for(let s of sides)b(D,0,4,s*16,.33,8,.33);b(D,0,7,0,.52,.61,32)
 },surfaces,undefined,l)}
 let sounds
