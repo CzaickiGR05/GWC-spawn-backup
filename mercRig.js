@@ -19,7 +19,7 @@ function pose(root,p,dt){
  function part(parent,k,x,y,z,a=0,b=0,d=0,w=1,h=1,l=1){
   let o=root.bits[n++],model=k+20*(k===10?0:suitId)
   // Independent torn sleeves, lenses and mismatched pauldrons.
-  if((suitId===20||suitId===21||suitId===26)&&(k===3||k===4||k===5)&&(k===5?oSide:x)>0)model+=600
+  if((suitId===20||suitId===21||suitId===22||suitId===26)&&(k===3||k===4||k===5)&&(k===5?oSide:x)>0)model+=600
   if(!o){o=spawn({mercPart:model,passable:true,rotation:[0,0,0],at:[parent,x*S,y*S,z*S]});root.bits.push(o)}
   if(o.mercPart!==model)o.mercPart=model
   // Track only a single target per bone. Interpolate through the shortest arc,

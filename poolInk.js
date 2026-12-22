@@ -20,7 +20,7 @@ export const printing=`
       let brush=sin((scaleMM.x+scaleMM.z*.71+scaleMM.y*.62)*.61);
       inks=mix(inks,darkInk,smoothstep(.43,.6,brush)*(1.-smoothstep(3.,8.,pixWidth))*.87);
     }
-    if(tailor==25. && c.color.r>.125){
+    if(tailor==25. && bone!=3. && c.color.r>.125){
       let refInk=reflect(-vInk,nInk);
       let horizon=refInk.y+.11*sin(4.*refInk.x);
       let skyInk=mix(vec3f(.058,.074,.115),vec3f(.55,.73,.97),smoothstep(-.21,.13,horizon));
