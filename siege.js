@@ -1,3 +1,4 @@
+import {prisonRay} from './riot'
 import {foes,realmHit} from './realm'
 import {alarm,bystander} from './reactions'
 import {raycast} from 'lib/ray'
@@ -66,7 +67,7 @@ export function siege(p,dt,input,boxes,fish,remove){
  if(!j.pending&&!input.fire||j.next>t)return
  let rocket=!input.fire||((j.count||0)+1)%10===0;j.pending=false;j.count=(j.count||0)+1;j.next=t+.075;j.side=rocket?-1:1;j.aim=t+.29;v.charge=min(100,v.charge+1)
  tone(rocket?'cdn/sfx-rocket-launch.mp3':'cdn/sfx-heavy-machine-gun-single-shot.mp3',p,.48)
- const o=mainCamera.at,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],h=castRim(p,o,d,114),surface=h?{...h}:null
+ const o=mainCamera.at,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],wall=castRim(p,o,d,114),h=prisonRay(o,d,wall?.distance||114)||wall,surface=h?{...h}:null
  let dist=h?h.distance:114,target
  for(let u of list){let q=u.at;if(!q)continue
   let x=q.x-o.x,y=q.y-o.y+(u.jewel===22?1.63:u.jewel!==undefined?.81:0),z=q.z-o.z,l=x*d[0]+y*d[1]+z*d[2],radius=u===fish?2.3:u.jewel===22?1.62:u.jewel!==undefined?.88:.62
