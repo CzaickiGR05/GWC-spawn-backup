@@ -17,7 +17,7 @@ function shell(c,points){ink(c);g.hull(points)}
 function panel(c,path,y,h,shrink=.97){let x=0,z=0;for(let a of path){x+=a[0]/path.length;z+=a[1]/path.length}shell(c,path.flatMap(([u,v])=>[[u,y,v],[x+(u-x)*shrink,y-h,z+(v-z)*shrink]]))}
 function beam(c,x,y,z,X,Y,Z,w,h){let a=Math.atan2(X-x,Z-z);at((x+X)/2,(y+Y)/2,(z+Z)/2,a,()=>{g.rotate(-Math.atan2(Y-y,Math.hypot(X-x,Z-z)),0,0);b(c,0,0,0,w,h,Math.hypot(X-x,Y-y,Z-z))})}
 if(k===1){ // deck and stair cut
-function slab(x,z,w,d){g.save();g.surface('carrierTar',8);g.box([x-w/2,-1,z-d/2],[x+w/2,0,z+d/2]);g.restore()}
+function slab(x,z,w,d){g.save();g.surface('carrierTar',8);ink(M);g.box([x-w/2,-1,z-d/2],[x+w/2,0,z+d/2]);g.restore()}
 // tapered launch bow and offset recovery stern
 slab(10,3,80,274);slab(-42,3,16,274);slab(-32,-47,4,174);slab(-32,105,4,70)
 let stations=[[-176,-36,31],[-134,-50,50],[140,-50,50],[176,-31,43]]
@@ -29,7 +29,7 @@ for(let j=0;j<Z-z-6;j+=9){let q=x+(X-x)*(j+4)/(Z-z);b(B,q,.04,z+j+4,.24,.09,.79)
 for(let x of [-31,-26,22,27]){beam(M,x,-1,-170,x,-1,-192,.65,.62);rod(L,[x,-1,-191],[x,-1,-199],.18)}
 for(let x of [-3,3]){b(D,x,.014,-82,.74,.02,179);b(L,x,.03,-82,.14,.014,179)}
 for(let j=-16;j<=16;j++){for(let x of [-29,29]){if(x>0&&Math.abs(j)<5||x<0&&j>=-2&&j<=7)continue;b(A,x,.02,j*9,5,.027,.15);b(W,x,.02,j*9,1,.03,.23)} }
-for(let [x,z,a,len] of [[-6,0,.104,342],[17,-74,0,196]])at(x,0,z,a,()=>{for(let s of [-1,1]){b(W,10*s,.018,0,.32,.028,len);b(A,11*s,.021,0,.16,.034,len);for(let j=0;j<8;j++)b(W,s*(2+j),.024,len/2-8,.52,.03,11)}for(let j=-len/2;j<len/2-32;j+=9)b(W,0,.022,j,.36,.028,5);number(-3,len/2-23,6);number(3,len/2-23,x<0?7:4)})
+for(let [x,z,a,len] of [[-6,0,.104,342],[15,-82,0,176]])at(x,0,z,a,()=>{for(let s of [-1,1]){b(W,10*s,.018,0,.32,.028,len);b(A,11*s,.021,0,.16,.034,len);for(let j=0;j<8;j++)b(W,s*(2+j),.024,len/2-8,.52,.03,11)}for(let j=-len/2;j<len/2-32;j+=9)b(W,0,.022,j,.36,.028,5);number(-3,len/2-23,6);number(3,len/2-23,x<0?7:4)})
 for(let s of [-1,1]){stripes(-32+s*2.65,.032,55,30);rail(-32+2*s,0,40,30);for(let j=0;j<15;j++)b(B,-32+1.95*s,-.9-j,41+2*j,.13,.11,1.2)}
 for(let j=0;j<80;j++)b(M,-32,-15.65+.1956*j,40.1875+.375*j,4,.391,.38)
 for(let x of [-44,-21])stripes(x,.03,-7,24);b(M,-32.5,.019,-7,22,.035,23);for(let j=0;j<12;j++)b(D,-32,.041,-18+2*j,21,.02,.043);ring(A,-32,.062,-7,8,.054)
