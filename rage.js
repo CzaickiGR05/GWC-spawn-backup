@@ -1,4 +1,4 @@
-import {quake,exert} from './gamma'
+import {quake,exert,merged} from './gamma'
 import {foes,realmHit} from './realm'
 import {alarm,bystander} from './reactions'
 import {raycast} from 'lib/ray'
@@ -30,7 +30,7 @@ export function smash(p,dt,input,boxes,fish,remove){
  function wave(d,n,front=false,um=false){for(let u of new Set(list)){let q=u.at;if(!q)continue;let x=q.x-a.x,z=q.z-a.z;if(hypot(x,q.y-a.y,z)<d&&(!front||-x*sin(r)-z*cos(r)>.33*hypot(x,z))){if(um&&j.done.has(u))continue;if(um)j.done.add(u);if(hit(u,n,um)){p.impactTime=t-.24;tone('cdn/sfx-heavy-body-thud-on-dirt.mp3',p)}}}}
  if(j.shards)j.shards=j.shards.filter(({chip,d,now,pos})=>{let e=t-now;if(!chip.at||e>.52)return false;chip.at=[a.space,pos[0]+sin(d)*e*6,pos[1]+e*(3+sin(5*d)*2-11*e),pos[2]+cos(d)*e*6];chip.rotation.y=e*19;return true})
  if(j.landed){j.landed=false;wave(8,55)}
- if(input.ultimate&&v.charge>=100&&!(j.ult>t)){reset(j);exert(p,2);j.done=new Set();j.ult=t+2.1;j.beat=t+.35;j.count=0;v.charge=0;p.umLeft=75;p.spSafe=j.ult;tone('cdn/sfx-deep-guttural-monster-roar.mp3',p,1);return}
+ if(input.ultimate&&v.charge>=100&&!(j.ult>t)){reset(j);exert(p,2);j.done=new Set();j.ult=t+2.1;j.beat=t+.35;j.count=0;v.charge=0;p.umLeft=75;p.spSafe=j.ult;if(!merged(p))tone('cdn/sfx-deep-guttural-monster-roar.mp3',p,1);return}
  if(j.ult>t){if(t>=j.beat&&j.count<3){j.beat+=.7;let d=14+11*j.count++;quake(p,d);wave(d,220,false,true)}return}
  if(input.fight||input.fire||input.trick)j.em=0
  if((input.trick||v.spDodge.pressed)&&!(j.cd>t)){exert(p,1);j.clap=t+.7;j.boom=t+.35;j.cd=t+2;p.spSafe=t+.8}

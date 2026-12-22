@@ -309,3 +309,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 Hulk slot 12 • First Assembly only, 2.6 m, no vehicles. My picks: 520 HP, 1.15s full leap, 3 pulses over 2.1 s with one damage budget per target. Culver and 20 LBO levels metadata only.
 2026-12-22 Hulk batch 1: slots 2–10 MCU, 11 Standalone. Keep original First Assembly mesh path, 2.6 m collision, camera and vehicle exclusion across cuts.
 2026-12-22 Hulk: momentum-driven charge animation, voiced effort and third-hit smash. Jump into a wall, move to haul up or across by hand, release to drop, jump to kick off.
+
+2026-12-22 • Hulk voice follows equipped skin instead of one shared voice. Diner through Hawaiian use Bruce for gestures, idle shoulder stretch and combat; other five stay Savage.
