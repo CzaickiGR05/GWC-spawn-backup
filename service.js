@@ -43,7 +43,7 @@ function add(on,shape){if(!parts[on]){parts[on]=[];a.also.push({on,blend:0,matte
 function ball(on,x,y,z,u,v,w,tone,matter='metal'){add(on,{shape:'ball',at:mm([x,y,z]),r:mm([u,v,w]),tone,matter})}
 function spike(on,p,q,r,tone,end=2,matter='metal'){add(on,{shape:'tube',at:mm(p),to:mm(q),r:[r*.001,end*.001],tone,matter})}
 let bill=a.marks[0].shapes,H='head';a.marks=a.marks.slice(0,2);top.tone=top.collarTone=blue;legs.tone=n===4?'#815837':n===5||n===8?iron:blue;boots.tone=n<2||n===8?red:n===2?steel:n===9?gold:iron;hands.tone=n===0||n===8?red:n===2?steel:iron;hands.edgeWide=3
-if(helm)for(let q of a.also)if(q.on===H){q.matter=n?'metal':'rubber';for(let s of q.shapes){if(['#172336','#143e86','#154878','#182841','#20212a','#1f3044','#2d4054'].includes(s.tone))s.tone=blue;if(s.tone==='#d0cbc1'||s.tone==='#f7dd95'){s.tone=n===7?green:white;if(n===7||n===5)s.matter='glow'}}}
+if(n===5){let base=JSON.parse(buildService(2));a.also=base.also;a.hair=null}if(helm)for(let q of a.also)if(q.on===H){q.matter=n?'metal':'rubber';for(let s of q.shapes){if(['#172336','#143e86','#154878','#182841','#20212a','#1f3044','#2d4054'].includes(s.tone))s.tone=blue;if(s.tone==='#d0cbc1'||s.tone==='#f7dd95'){s.tone=n===7?green:white;if(n===7||n===5)s.matter='glow'}}}
 let line=(d,line,width,matter='metal')=>bill.push({d,line,width,matter}),fill=(d,fill,matter='metal')=>bill.push({d,fill,matter})
 if(n>=2&&n!==3){bill.length=0;a.marks[1].shapes=[{d:'M15 13L50 46L85 13M50 46V99',line:iron,width:6}];let star='M50 15L55 28H70L58 37L63 51L50 42L37 51L42 37L30 28H45Z';fill('M12 42L50 53L88 42L78 100H22Z',n===2?steel:n===4?'#65643e':iron);for(let y=58;y<99;y+=12){line(`M23 ${y}l27 5 27 -5`,n===2?iron:'#454553',3);if(n===2)line(`M43 ${y}h14`,cyan,5,'glow')}
 if(n===6||n===9)for(let y=14;y<50;y+=6)line(`M13 ${y}l`+'4 3 4 -3 '.repeat(9),n===6?'#9ac7de':'#596581',1.7)
@@ -70,4 +70,12 @@ if(n===7)for(let j=0;j<3;j++){spike(arm,[s*52,18,j*47-41],[s*(161-j*24),101+j*27
 spike(wrist,[0,-76,0],[0,-238,0],76,n===8?red:n===2?steel:blue,54);for(let j=0;j<2;j++)ball(wrist,0,-100-j*89,0,77-j*8,21,77-j*8,n===1?white:trim)
 if(n===8){ball(wrist,0,-147,61,49,49,21,steel);ball(wrist,0,-147,79,37,37,10,cyan,'glow')}
 ball(shin,0,-126,46,64,149,49,n===9||n===2?trim:blue);ball(shin,0,-17,81,61,66,28,trim);if([2,5,7].includes(n))ball(shin,0,-20,109,39,9,7,lit,'glow')}
-return JSON.stringify(a)}
+for(let q of a.also){if(q.on==='hips'&&q.shapes.length>6)q.shapes.length=3
+if(q.on==='head'&&q.shapes[0]?.shape==='curve'&&q.shapes.length>=12)q.shapes=q.shapes.slice(0,12)
+for(let v of q.shapes)if(v.matter===q.matter)delete v.matter}
+let pack=()=>JSON.stringify(a,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v)
+if(pack().length>8100){a.also=a.also.filter(q=>q.on!=='hips'||n===9);a.marks.length=1}
+if(pack().length>8100){for(let q of a.also)if(q.on==='chest'||q.on.endsWith('Arm')&&q.shapes.length>7)q.shapes.length=6}
+if(pack().length>8100)a.also=a.also.filter(q=>!q.on.endsWith('Forearm'))
+if(pack().length>8100)a.also=a.also.filter(q=>!q.on.endsWith('Shin'))
+return pack()}
