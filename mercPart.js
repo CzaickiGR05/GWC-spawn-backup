@@ -101,8 +101,8 @@ if(i===2){
  // Tailored rear tie and the double crown seams.
  shell(H,[[83,22,18,99],[101,30,25,104],[116,27,23,110],[132,16,14,115],[145,4,5,124]],12)
  for(let s of pair){
-  let drag=head.slice(1,13).map(([y,x,d,o])=>[s*x*.485,y,o-d*.886]);drag.push([s*32,140,-35],[s*36,148,7],[s*36,137,53]);
-  for(let [y,x,d,o] of head.slice(3,13).reverse())drag.push([s*x*.49,y,o+d*.884])
+  let drag=head.slice(1,13).map(([y,x,d,o=0])=>[s*x*.485,y,o-d*.886]);drag.push([s*32,140,-35],[s*36,148,7],[s*36,137,53]);
+  for(let [y,x,d,o=0] of head.slice(3,13).reverse())drag.push([s*x*.49,y,o+d*.884])
   seam(H,drag,1.85)
   // Curved, recessed eye well. Scaled loops create a broad brow, cheek and inner lid.
   const cut=[[10,13,-116],[17,35,-114],[29,68,-109],[39,80,-101],[65,87,-80],[73,83,-70],[83,45,-69],[89,12,-60],[86,-9,-67],[76,-26,-80],[53,-49,-102],[46,-49,-106],[24,-25,-115],[13,-5,-118]]
