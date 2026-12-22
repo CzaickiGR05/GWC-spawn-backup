@@ -1,12 +1,10 @@
 import {raycast} from 'lib/ray'
 import {foes,realmHit} from './realm'
 import {sound} from 'lib/sound'
-import {insideWestview} from './hexField'
+export {jab} from './asides'
 import {scatter} from './fracture'
 import {rebound} from './rebound'
 const {sin,cos,min,max,hypot}=Math
-const lines=["Hey there! Yeah, you holding the controller. Don't drop me off a roof.","Maximum effort! Somebody clip that!","Really? That's the button you pressed?","Oh, that was brutal—and we're still keeping a T-rating!","Whoa, did we just drop the budget to 1950s cable?"]
-export function jab(p,k){let j=p.merc||(p.merc={});j.em=time.now+2.55;j.face=k;j.idle=0;if(j.caption)destroy(j.caption);j.caption=spawn({style:'position:absolute;bottom:16%;left:50%;transform:translateX(-50%);width: min(560px,84%);background:#120e18ed;border-left:5px solid #c41d37;padding:12px;text-align:center;font:700 16px Arial;color:#fff0ce;',text:lines[k],ends:time.now+3.9})}
 function cast(p,y,d,l,offset=0){let a=p.at;return raycast([a.space,a.x+d[0]*offset,a.y+y,a.z+d[2]*offset],d,l,o=>o===p||o.passable===true)}
 export function acrobat(p,m,dt,x,z,jump,r){let j=p.merc||(p.merc={}),t=time.now,s=sin(r),c=cos(r),X=x*c-z*s,Z=-x*s-z*c,L=hypot(X,Z),d=L?[X/L,0,Z/L]:[-s,0,-c],speed=p.shoulder?3.5:p.voyage.dash.held?10.8:7.6
 let g=1-Math.exp(-dt*16);m.x+=(X*speed-m.x)*g;m.z+=(Z*speed-m.z)*g
@@ -16,8 +14,7 @@ if(j.em>t||j.idle>12)p.rotation.y=r+Math.PI;else if(j.aim>t||j.slash>t||p.should
 }
 function circle(p,k,size,seconds){let a=p.at,o=spawn({at:[a.space,a.x,a.y-.67,a.z],mercPart:k,passable:true,size:[size,.9,size],ends:time.now+seconds});return o}
 export function maximum(p,dt,input,boxes,fish,remove){let j=p.merc||(p.merc={}),v=p.voyage,t=time.now,a=p.at,r=mainCamera.rotation.y,k=mainCamera.rotation.x,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],f=[-sin(r),0,-cos(r)],m=p.motion.move
-if(j.ammo==null)j.ammo=14;if(j.hp>v.hp)j.regen=t+2.4;if(v.hp<100&&t>=(j.regen||0))v.hp=min(100,v.hp+12*dt);j.hp=v.hp
-let inside=insideWestview(a);if(inside&&!j.inside)jab(p,4);j.inside=inside
+if(j.ammo==null)j.ammo=14;
 if(hypot(m.x,m.z)>1||input.fire||input.fight||input.trick||input.ultimate||m.airborne){j.idle=0;j.em=0}else j.idle=(j.idle||0)+dt;if(j.idle>15)j.idle=0
 if(j.load&&j.load<=t){j.load=0;j.ammo=14}
 let list=a.space===4?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[];if(fish)list.push(fish);for(let u of near(p,100,'motorArt'))list.push(u)

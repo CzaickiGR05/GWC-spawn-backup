@@ -1,7 +1,8 @@
+import {remarks,quiet} from './asides'
 const {sin,cos,PI}=Math
 export function mannequin(at,r){let root=spawn({fitting:true,passable:true,at,rotation:[0,r,0]});root.bits=[];pose(root);return root}
 function pose(root,p){let n=0,v=p?.voyage,m=p?.motion?.move,t=time.now,j=p?.merc||{},seat=!!v?.seat,run=m&&!seat?Math.min(1,Math.hypot(m.x,m.z)/5):0,air=m?.airborne&&!seat,phase=j.phase||0,step=sin(phase)*run,em=j.em>t?j.face:-1,look=em>=0||j.idle>12,slash=j.slash>t,sw=slash?1-(j.slash-t)/.43:0,cut=sin(sw*PI),gun=j.aim>t||j.load>t,fire=Math.max(0,1-(t-(j.shot||-10))/.17),cosmic=j.super>t?1-(j.super-t)/1.65:0,grow=cosmic?Math.min(1,cosmic*4,(1-cosmic)*3):0,S=1+grow*4,roll=j.roll>t?1-(j.roll-t)/.54:0
-function part(parent,k,x,y,z,a=0,b=0,d=0,w=1,h=1,l=1){let o=root.bits[n];if(!o){o=spawn({mercPart:k,passable:true,rotation:[0,0,0],at:[parent,x*S,y*S,z*S]});root.bits.push(o)}n++;o.at=[parent,x*S,y*S,z*S];o.rotation=[a,b,d];o.size=[w*S,h*S,l*S];return o}
+function part(parent,k,x,y,z,a=0,b=0,d=0,w=1,h=1,l=1){let o=root.bits[n];if(!o){o=spawn({mercPart:k,passable:true,rotation:[0,0,0],at:[parent,x*S,y*S,z*S]});root.bits.push(o)}n++;if(o.mercPart!==k)o.mercPart=k;o.at=[parent,x*S,y*S,z*S];o.rotation=[a,b,d];o.size=[w*S,h*S,l*S];return o}
 let crouch=sin(roll*PI),slam=cosmic?Math.min(1,Math.max(0,(cosmic-.46)*10))*grow:0
 let torso=part(root,1,em===1?.07*sin(t*12):0,.9+.044*Math.abs(step)-.25*crouch-.32*slam,0,-.12*run-.6*(em===3?1:0)-.89*slam-roll*2*PI,slash&&j.combo===1?sw*2*PI:.07*step,em===1?.14*sin(t*12):0)
 let head=part(torso,2,0,.694+.004*sin(t*3),-.007,.08*run+(em===3?.4:0),em===2?.49*sin(t*12):.045*sin(t),look?.18:0)
@@ -16,4 +17,4 @@ if(gun)part(fore,9,0,-.316,-.016,-1.57+recoil*.31+(j.load>t?(j.load-t)*7.85:0));
 let point=(em===1||em===3&&s===1||look&&em<0&&s===1)?.26:.001;part(fore,16,0,-.41,-.04,0,0,0,point,point*21,point)}
 let h=cosmic?1:.0001;part(head,10,0,0,0,0,0,0,h,h,h)
 }
-export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.poolRig;if(!v.inGame||v.hero!==8||p.crossing){if(o){for(let u of o.bits)destroy(u);destroy(o);p.poolRig=null;p.merc=null}continue}if(!o)o=p.poolRig=mannequin([p,0,-.9,0],0);let j=p.merc||(p.merc={}),m=p.motion.move;j.phase=(j.phase||0)+dt*Math.min(15,Math.hypot(m.x,m.z)*2.38);o.at=[p,0,-.9,0];o.rotation.y=j.em>time.now||j.idle>12?mainCamera.rotation.y+PI-p.rotation.y:0;pose(o,p)}}
+export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.poolRig;if(!v.inGame||v.hero!==8||p.crossing){if(o){if(p.player===me)quiet();for(let u of o.bits)destroy(u);destroy(o);p.poolRig=null;p.merc=null}continue}if(!o)o=p.poolRig=mannequin([p,0,-.9,0],0);let j=p.merc||(p.merc={}),m=p.motion.move;if(p.player===me)remarks(p,j,dt);j.phase=(j.phase||0)+dt*Math.min(15,Math.hypot(m.x,m.z)*2.38);o.at=[p,0,-.9,0];o.rotation.y=j.em>time.now||j.idle>12?mainCamera.rotation.y+PI-p.rotation.y:0;pose(o,p)}}
