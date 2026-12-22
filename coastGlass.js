@@ -1,0 +1,4 @@
+export const schema='u8',bounds=65
+export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha',operation:'add'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha',operation:'add'}},depthWriteEnabled:false}
+export const shader=`fn fragment(c:VertexOutput)->vec4f{let v=normalize(camera.at-c.at);let f=pow(1.-abs(dot(v,c.normal)),3.);return vec4f(vec3f(.12,.43,.61)+sky(reflect(-v,c.normal))*.38,.17+.45*f);}`
+export function mesh(m,l,t){function pt(i,r,h){let a=i*Math.PI/24;return [Math.sin(a)*r,h,Math.cos(a)*r]}function strip(r,y,s,z,door=false){for(let i=0;i<48;i++){if(door&&(i>=21&&i<=26||i<4||i>44))continue;let a=pt(i,r,y),b=pt(i+1,r,y),c=pt(i+1,s,z),d=pt(i,s,z);for(let v of [a,b,c,a,c,d])m.vertex(...v)}}if(t.coastGlass===1)strip(22,0,22,6,true);else{strip(.01,31,21,26);strip(8,7,8.6,10);strip(8.6,10,8,14)}}

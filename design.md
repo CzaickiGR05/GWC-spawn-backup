@@ -294,3 +294,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • SuperPro keeps Iconic first. Coach completes Standalone; GWCOG Green Bay Packer and Miami Dolphin share his five-hour hook, open with economy off.
 2026-12-22 • Iron Monger, 3.05 m, Standalone 2008 only. No vehicles. My tuning: 450 HP, 34m reactor radius, one hit per target under the existing boss rule. Arc Reactor Facility and five Victory Timeline levels are metadata only.
 2026-12-22 • Iron Monger 2–7 share 2008 movement and vehicle exclusion. Corporate Kaiju uses dry voice originals. Future economy hook: my pick of five free-roam hours to match SuperPro, bypassed today.
+
+2026-12-22 — California in Marvel space 7. West from NJ via the interstate to PCH; pins 54–57 mansion, beach, HQ and Sector 16. Two E inspections only; Iron Will remains stubbed. Stane's location now active, driving restrictions unchanged.
