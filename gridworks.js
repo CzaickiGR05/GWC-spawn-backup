@@ -11,7 +11,7 @@ function box(k,x,y,z,w,h,d){c(k);let r=t=>[[x-w/2,t,z-d/2],[x+w/2,t,z-d/2],[x+w/
 function cyl(k,x,y,z,r,h,R=r,n=32){c(k);let row=(t,s)=>Array.from({length:n},(_,i)=>[x+s*Math.sin(i*2*pi/n),t,z+s*Math.cos(i*2*pi/n)]),a=row(y,r),b=row(y+h,R);join(a,b);for(let i=1;i<n-1;i++){g.tri(b[0],b[i],b[i+1]);g.tri(a[0],a[i],a[i+1])}}
 function pipe(k,x,y,z,L,r,across=true){rot(x,y,z,across?0:pi/2,0,across?-pi/2:0,()=>cyl(k,0,0,0,r,L,r,12))}
 // porcelain enamel logotype and diamond grid
-function mark(x,y,z,s){rot(x,y,z,0,0,0,()=>{g.scale(s,s,s);for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(Math.abs(i)+Math.abs(j)<=2&&(i+j)%2===0)rot(i*.53,j*.77,0,0,0,-.48,()=>box(G,-2*Math.cos(.48),-1,0,.43,.62,.13));box(G,6.66,-1.89,0,12.77,.16,.13)})}
+function mark(x,y,z,s){rot(x,y,z,0,0,0,()=>{g.scale(s,s,s);for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(Math.abs(i)+Math.abs(j)<=2&&(i+j)%2===0)rot(i*.53,j*.77,0,0,0,-.48,()=>box(G,-2*Math.cos(.48),-1,0,.43,.62,.13));})}
 // hemispherical storage vessels, welded courses and regulators
 function tank(x,z,s){rot(x,.35,z,0,0,0,()=>{g.scale(s,s,s);cyl(D,0,0,0,7.4,1);cyl(W,0,1,0,7,5,7,56);for(let j=0;j<15;j++){let a=j*pi/32,b=(j+1)*pi/32;cyl(W,0,6+7*Math.sin(a),0,7*Math.cos(a),7*(Math.sin(b)-Math.sin(a)),7*Math.cos(b),56)}for(let y of [1,5.4,6])cyl(M,0,y,0,7.09,.135);for(let j=0;j<24;j++)rot(0,0,0,0,j*pi/12,0,()=>box(M,0,1,7,.042,5,.04));cyl(G,0,12.67,0,2.3,1.35);for(let i=-1;i<=1;i++){cyl(M,i,14,0,.42,2.4);cyl(D,i,16.4,0,.53,.36)}cyl(M,-4,0,6.3,.25,5);pipe(M,-4,5,6.3,2,.26);box(G,0,2.3,6.98,5.8,.22,.16)})}
 function rack(x,z,L,a=0){rot(x,0,z,0,a,0,()=>{for(let i=0;i<=L;i+=12){for(let s of [-1,1])box(G,i,0,s*1.17,.39,6,.39);box(G,i,6,0,.47,.29,3);for(let j of [-1,0,1])pipe(j?M:Y,i,6.94,j,.26,.5)}for(let s of [-1,1]){for(let y of [5,6.2])box(G,L/2,y,s*1.22,L,.17,.17);for(let i=0;i<L/2;i++)rot(i*2+1,5.6,s*1.22,0,0,i%2?.54:-.54,()=>box(G,0,-.066,0,2.38,.132,.14))}for(let i of [-1,0,1])pipe(M,0,6.95,i,L,.39)})}
@@ -23,9 +23,9 @@ function panel(x,y,z){return [x,y,front(x)+z]}
 for(let j=0;j<76;j++){
  let a=-65+1.5*j,b=a+1.5
  for(let [k,y,h,d] of [[W,.15,86,0],[M,86,87.42,.55],[D,87.42,87.77,-.4]]){
- c(k);let row=t=>[panel(a,t,d),panel(b,t,d),panel(b,t,-69),panel(a,t,-69)];join(row(y),row(h));g.quad(...row(h));g.quad(...row(y))}
- if(j%4===0)box(M,a,0,front(a),.12,85,.18)
- for(let y=2;y<86;y+=2){c([.737,.013,247]);g.quad(panel(a,y,.11),panel(b,y,.11),panel(b,y+.094,.11),panel(a,y+.094,.11))}
+ c(k);let row=t=>[panel(a,t,d),panel(b,t,d),panel(b,t,-69),panel(a,t,-69)];let A=row(y),L=row(h);for(let i of [0,1,2,3]){if(i===1&&j!==75||i===3&&j!==0)continue;let e=(i+1)%4;g.quad(A[i],A[e],L[e],L[i])}g.quad(...L);g.quad(...A)}
+ if(a>=-26&&a<34){c(G);g.quad(panel(a,48,.74),panel(b,48,.74),panel(b,48.7,.74),panel(a,48.7,.74))}
+ 
 }
 for(let x of [-65,49]){box(M,x,0,front(x),1.9,87,2);for(let i=0;i<34;i++)box(M,x,2*i+16,front(x)-34,.27,.24,68)}
 rot(-33,56,front(-33)+1.1,0,.415,0,()=>mark(0,0,0,5.42))
