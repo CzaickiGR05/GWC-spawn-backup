@@ -7,8 +7,8 @@ export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)
 export function build(){spawn({ny:true,passable:false,at:[1,-2800,-41.35,0],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-2;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(i===33){spawn({ny:true,hudson:true,passable:false,at:[1,x,0,z]});let seed=912;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
-for(let j=0;j<590;j++){let a=rnd()*342-256,b=rnd()*249-125;if((a< -200||b< -79||b>104&&a< -18||a>77)&&b> -97+Math.sin(a*.036)*9&&a> -248&&b<120)tree(x+a,z+b,1+rnd()*1.53)}
-for(let j=0;j<31;j++){let a=-123+rnd()*83,b=18+rnd()*38;if(j<9||j%4===1)tree(x+a,z+b,.61+rnd()*.63)}continue}
+for(let j=0;j<1330;j++){let a=rnd()*342-256,b=rnd()*249-125;if((a< -200||b< -79||b>104&&a< -18||a>77)&&b> -97+Math.sin(a*.036)*9&&a> -248&&b<120)tree(x+a,z+b,1+rnd()*1.53)}
+for(let [a,b] of [[-59,37],[-86,56],[-110,22],[19,33]])spawn({ny:true,borough:6,passable:true,at:[1,x+a,.55,z+b],size:[1.38,1.38,1.38]});for(let j=0;j<31;j++){let a=-123+rnd()*83,b=18+rnd()*38;if(j<9||j%4===1)tree(x+a,z+b,.61+rnd()*.63)}continue}
 if(v< -5&&u<0)continue
 if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
 let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?34+seed%8*9:10+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick

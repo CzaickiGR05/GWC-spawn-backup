@@ -20,7 +20,7 @@ let curve=[];for(let i=0;i<=32;i++){let t=i*pi/64;curve.push([-3-31*Math.cos(t),
 box(G,-1,.18,-10,35,7,32);box(D,2,6,-10,44,1.4,34)
 for(let [c,y,h] of [[S,7,1],[W,8,1],[G,9,11.3],[W,20.3,1.8],[S,22.1,.35]])slab(c,curve,y,h)
 for(let i=0;i<32;i++){let [x,z]=curve[i],[a,b]=curve[i+1];line(S,x,z,a,b,.18,14.5,.13);box(D,x,8.77,z,.13,11.8,.16)}
-box(W,7.5,7,12,21,15.2,.46);emblem(3,17.6,12.26,2.02)
+for(let x=-2;x<18;x+=2.5)box(S,x,7,12.24,.024,15,.017);box(W,7.5,7,12,21,15.2,.46);emblem(3,17.6,12.26,2.02)
 // folding east wing, dark diagonal window
 for(let [y,h,c] of [[.2,6,D],[6.2,1,S],[7.2,13,G],[20.2,.7,W]])box(c,32,y,-11,29,h,38)
 function face(c,...points){paint(c);g.quad(...points.map(([x,y])=>[x,y,12.21]))}
@@ -43,9 +43,13 @@ for(let x of [0,7]){box(S,x,.31,96,.5,1.1,.5);box(R,x,1.4,96,5.9,.17,.17);for(le
 function road(points,w=10){for(let k=0;k<points.length-1;k++){let [x,z]=points[k],[a,b]=points[k+1];line(A,x,z,a,b,w,.31,.06);disk(A,x,z,w/2,.31,.06);let n=Math.floor(Math.hypot(a-x,b-z)/6);for(let i=0;i<n;i++){let X=x+(a-x)*i/n,Z=z+(b-z)*i/n;line(W,X,Z,X+(a-x)*.42/n,Z+(b-z)*.42/n,.11,.378)}}}
 road([[40,130],[40,113],[9,84],[-19,75],[-100,75],[-142,48],[-142,9],[-123,-5]]);road([[3,86],[3,111],[39,122]]);road([[-19,75],[19,71],[37,63],[49,49],[51,20],[51,-45],[-41,-45],[-44,-6],[-64,0],[-143,9]]);road([[-11,76],[-14,49]],6)
 for(let i=0;i<22;i++){let x=-142+i*7;box(S,x,.3,81,.16,5,.16);box(S,x,5.3,80.5,.26,.13,1.19);box(L,x,5.24,80.08,.23,.06,.46)}
+for(let [x,z] of [[-59,37],[-86,56],[-110,22],[19,33]]){disk(S,x,z,4,.31,.25);disk(D,x,z,3.65,.55,.07);line(S,x,z,x+11,z+16,1.5,.32,.04)}
+for(let i=0;i<17;i++){let a=i*.088;line(S,-15+20*Math.cos(a),39+20*Math.sin(a),-15+20*Math.cos(a+.088),39+20*Math.sin(a+.088),1,.31,1.15);line(W,-15+20*Math.cos(a),39+20*Math.sin(a),-15+20*Math.cos(a+.088),39+20*Math.sin(a+.088),1.08,1.46,.11)}
+for(let i=0;i<6;i++)box(S,-15,.3,59-i*.49,7,.15*(i+1),.5);
+for(let i=0;i<4;i++)box(S,-15,.4,19+i*.49,8,.2*(i+1),.5);
 box(S,-12,.21,19,39,.2,26);disk(D,-15,39,19,.29,.78);disk(A,-15,39,18.7,1.07,.13);arc(W,-15,39,17,.4,1.21);arc(Y,-15,39,14,.22,1.22);arc(S,-15,39,15,.07,1.22);
 for(let i=0;i<32;i++){let t=i*pi/16;arc(i%4?L:Y,-15,39,17.7,.38,1.24,t,t+.039)}
 // parked swept wing interceptor
- g.save();g.translate(-15,1.23,39);g.rotate(0,-.46,0);let prev;for(let [z,w,h,y] of [[13,.24,.18,2],[8,2.3,1.12,2.35],[4,3.5,1.64,2.5],[-3,4.2,1.55,2.4],[-10,2.41,.93,2.3]]){let row=[[-w,y,z],[-w*.55,y+h,z],[w*.55,y+h,z],[w,y,z],[w*.48,y-h,z],[-w*.48,y-h,z]];if(prev)join(A,prev,row);else lid(D,row);prev=row}lid(D,prev);box(G,0,3.49,5.35,3,.8,4.4)
+ g.save();g.translate(-15,1.23,39);g.rotate(0,-.46,0);let prev;for(let [z,w,h,y] of [[13,.24,.18,2],[8,2.3,1.12,2.35],[4,3.5,1.64,2.5],[-3,4.2,1.55,2.4],[-10,2.41,.93,2.3]]){let row=[[-w,y,z],[-w*.55,y+h,z],[w*.55,y+h,z],[w,y,z],[w*.48,y-h,z],[-w*.48,y-h,z]];if(prev)join(A,prev,row);else lid(D,row);prev=row}lid(D,prev);let canopy;for(let [z,w,h] of [[9,.64,3.46],[6,1.6,4.68],[3,1.55,4.54],[1,1.4,4]]){let a=[[-w,3,z],[-w*.64,h,z],[w*.64,h,z],[w,3,z]];if(canopy)join(G,canopy,a);else lid(G,a);lid(D,a);canopy=a}for(let s of [-1,1]){slab(D,[[2*s,3],[5*s,2],[6*s,-5],[2*s,-8]],3,.38);slab(R,[[6*s,.8],[12*s,-4.3],[7*s,-1.22]],2.94,.08);box(K,s*4,1.7,-8,1.95,1.42,.68);box(S,s*4,3.41,-3,.23,.1,6)}
 for(let s of [-1,1]){slab(S,[[2*s,6],[14*s,-5],[13*s,-8],[2*s,-5]],2.48,.39);slab(D,[[3*s,4],[12*s,-5],[4*s,-3]],2.9,.18);box(D,s*4,1.55,-3,2.4,1.77,10);box(K,s*4,1.72,2,2,.95,.21);box(D,s*2,0,-4,.46,1.67,1.12);paint(S);g.quad([s*4,3,-8],[s*4,3,-3],[s*7,8,-9],[s*7,8,-11]);box(L,s*13.6,2.8,-5,.23,.15,.26)}box(K,0,0,6,.46,1.6,.8);g.restore()
 })}
