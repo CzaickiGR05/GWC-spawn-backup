@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1182,
-  "updatedAt": "2026-12-22T20:25:44.079Z",
-  "summary": "Gannon’s World Collider links Jaws/Amity, Artisans Valley and Marvel free roam through voyage.js. Marvel space 7 includes New York, Latveria, Giza and California; Thor is hero 13 with a standard avatar rig and separate flight/combat kit.",
+  "basedOnSpecVersion": 1215,
+  "updatedAt": "2026-12-22T20:53:12.990Z",
+  "summary": "Gannon’s World Collider links Jaws/Amity, Artisans Valley and Marvel free roam through voyage.js. Marvel space 7 now includes Jersey’s I-80 junction, alongside New York, Latveria, Giza and California; Thor’s flight, combat and expanding skin sets share heir.js performer rigs.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and Brody cases; islandBuild.js creates island things, land/ground.js supplies terrain and water.",
@@ -11,17 +11,17 @@
     "space 4 - Artisans Valley; valleyBuild.js creates props, gates, balloon and enemies around x=1200.",
     "space 5 - outfit fitting studio; fitting.js stages live rigs, plinth and studioWall for portraits and turntables.",
     "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault at [6,-3000,25,-560], irisGate doors link space 7.",
-    "space 7 - Marvel New York, western island, Latveria, Giza and California; city.js builds regional scenes and land/ground.js supplies terrain.",
-    "space 7 California - pins 53–56 cover Stark Mansion, Malibu Beaches, Stark Industries and Arc Reactor Facility; PCH/I-80, Canyon Road and Mansion estate share this coast."
+    "space 7 - Marvel New York, western island, Latveria, Giza, California and Jersey; city.js builds regional scenes, jersey.js places Jersey and land/ground.js supplies terrain.",
+    "space 7 Jersey - jersey.js builds Westview/Lehigh and roadside scenery; land/ground.js shapes the widening Westview junction where I-80 meets Jersey roads."
   ],
   "kit": [
     "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. select.js/skins.js panels; pad.js and hero HUDs draw play UI.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js has 14 cast; Thor hero 13 uses odinson.js and actors.js rig heir.js; thunder.js fits uru.js gear and forkBolt.js bolts. Hulk 12 uses gamma rig/cut parts.",
+    "Characters/models - catalog.js has 14 cast; Thor 13 uses odinson.js and actors.js rig heir.js; 27 looks compose from base plus nineRealms.js, bifrost.js and totality.js; thunder.js mounts uru.js gear. Hulk 12 uses gamma rig/cuts.",
     "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; banner.js lists Hulk thumbnails. Photo-card/live-rig selection style; Thor thumbnail: cdn/value.a9c4eaa46257c5a0ebb4da2059b079f4eea6ed04945e6588066ebc575dc67fc1.webp.",
-    "Sounds - titles.js regional score; Malibu loop cdn/music-driving-with-the-top-down-umyn71n4.mp3 uses eye.malibuMusic. sound/mix.js engines/combat; thunder.js voices and odinFight.js storm/metal impacts.",
-    "Effects/materials - impacts.js traces, poolFX.js arcs, flux.js reactor arcs, bootWash.js thrust; breakers.js surf shader, gammaBody.js Hulk material, california.js caRock/caSteel; uru.js and forkBolt.js build Thor’s gear/lightning.",
+    "Sounds - titles.js regional score; Malibu loop cdn/music-driving-with-the-top-down-umyn71n4.mp3 uses eye.malibuMusic. sound/mix.js engines/combat; thunder.js flight wind uses cdn/sfx-soft-airy-wind-gusts-high-above-distant-city-streets-no-whistling-loop.mp3.",
+    "Effects/materials - impacts.js traces, poolFX.js arcs, flux.js reactor arcs, bootWash.js thrust; breakers.js surf shader, gammaBody.js Hulk material, california.js caRock/caSteel; uru.js/forkBolt.js Thor weapons/lightning.",
     "Repeated play parts - walk.js movement/swim and hero routes; combat.js dispatches hero attacks; Thor uses thunder.ascend/odinFight.strike, Peter aerial.js, vehicles garage.js/handling.js/chassis.js, traffic.js."
   ],
   "roots": [
@@ -31,51 +31,51 @@
     "voyage.js - per-player destination, hero, mode and travel root; dynamically imports city.js, latveria.js, islandBuild.js or prepares realm/valleyBuild.js.",
     "islandBuild.js / valleyBuild.js / city.js / latveria.js - Amity, Artisans and Marvel scenes; city.js calls California coastBuild(), Jersey and other regional builders; land/ground.js routes space 7 terrain.",
     "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast entry points; nyAtlas.js is Marvel’s map interface with California routes and pins.",
-    "rogers.js imports campaign.js to extend Captain America records; printRun.js selects avatar rendering from each skin’s visualOverride.shaderProfile.",
-    "catalog.js imports banner.js for Hulk (cast index 12) and odinson.js for Thor (index 13); combat.js routes Thor to odinFight.js, walk.js to thunder.js."
+    "rogers.js imports campaign.js to extend Captain America records; printRun.js maps each skin visualOverride.shaderProfile to local avatar rendering.",
+    "catalog.js imports banner.js for Hulk (cast index 12) and odinson.js for Thor (index 13); odinson.js composes nineRealms.js, bifrost.js and totality.js skin records."
   ],
   "shared": [
     "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; imports banner.js for Hulk and odinson.js for Thor.",
     "fleet.js - vehicle records and browse/allowed/purge; WLA id 24, Primavera id 26, Sports Inside Van id 30; motorArt.js, garage.js, showroom.js consume it.",
     "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and hero rigs resolve looks; gamma.js/gammaBody.js use visualOverride.",
     "spiderProfile.js / dragonProfile.js / ironProfile.js / doomProfile.js / summers.js / rogers.js / spector.js / gridHero.js / foundry.js / banner.js - character appearance, skin categories/cuts and shader finishes.",
-    "printRun.js - local schema u8 maps shaderProfile to avatar comic/print treatment; actors.js, fitting.js and liberty.js assign edition; avatar/art.js consumes it.",
+    "printRun.js - local u8 schema maps shaderProfile to avatar print treatment; actors.js, fitting.js and liberty.js assign edition; avatar/art.js consumes it, including Thor cel_animated cuts.",
     "fitting.js - preview rigs, bust cache, cleanup and turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; Thor index 13 resolves to heir.js.",
-    "linksNY.js, pacific.js and land/ground.js - NYC crossings and California routeZ/west terrain plus shared ground masks; city.js, jersey.js, garage.js and nyAtlas.js consume them.",
-    "california.js / canyon.js / pointDume.js / breakers.js - coastBuild invokes canyon.village and places ocean surf; property meshes include Mansion estate, pool and cliff-facing coast."
+    "linksNY.js and land/ground.js - NYC/Jersey road links, Westview junction, California routeZ/west terrain and shared ground masks; city.js, jersey.js, garage.js and nyAtlas.js consume them.",
+    "nineRealms.js / bifrost.js / totality.js - Thor skin catalogs and visualOverride.modelRef cuts; odinson.js merges these records and thunder.js reads thorCut for regalia."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds, staneHours, hulkHours and nyFound; transitions and refreshes Marvel city at cityRev 99.",
-    "city.js / latveria.js / giza.js / california.js / canyon.js - create or clear ny-tagged Marvel scene things; city build calls coastBuild() before Jersey, westernShore(), plateau() and launch().",
+    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds, thorHours, staneHours, hulkHours and nyFound; transitions refresh Marvel city at cityRev 101.",
+    "city.js / latveria.js / giza.js / california.js / canyon.js / jersey.js - create or clear ny-tagged Marvel scene things; city build calls coastBuild(), plateau(), westernShore(), jersey() and launch().",
     "pacific.js - routeZ(x) aligns I-80/PCH; west(x,z) supplies California coast/headland/return-bend height; land/ground.js, garage.js, nyAtlas.js, california.js and canyon.js consume them.",
+    "land/ground.js - exports terrain surfaces, textures, roadsD/pathsD and column(); space 7 terrain and shader blend road, coast, Jersey junction and ground materials.",
+    "jersey.js - jersey() spawns space 7 Jersey roadside/building things and labels, using land/ground.column() and linksNY.highway().",
     "california.js - schema u8 coastal site meshes, caRock/caSteel surfaces, shader, coastBuild() and camera-position audio step; invokes pointDume.estate() and spawns breakers.",
     "pointDume.js - estate(g, helpers) draws Stark Mansion exterior, salon glazing/interior, pool, motor court, garage and Hall of Armor; stair descends into lab, cliff transitions to ocean.",
-    "breakers.js - schema bool blended ocean-breaker shader, bounds 170, 1300 instances and no pointer events; california.js spawns it at [7,-6440,0,767].",
-    "gamma.js - green() builds Hulk rig and step poses it; bound() writes movement/animation to p.gamma; roar()/exert()/merged() manage gestures and voice; step accumulates hulkHours in mode 3.",
-    "thunder.js / uru.js / forkBolt.js - Thor flight, storm/regalia state and sounds; uru.js renders gear attached to heir.js bones, forkBolt.js renders local lightning segments; odinFight.js handles attacks."
+    "thunder.js / uru.js / forkBolt.js - Thor flight, storm/regalia state, flight sounds and weapon mounts; uru.js fits gear to heir.js bones, forkBolt.js renders local lightning segments; odinFight.js handles attacks."
   ],
   "flows": [
     "world.yml ordered tools → environment, arrival, garage before traffic, irisGate, effects and performer presentation; gamma.js, thunder.js then california.js are appended last.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and iron.js draws armor.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits; Thor is hero 13.",
     "voyage.js stages space 2 and selects destination → Amity space 1, Artisans space 4, Marvel regions space 7; seated vehicle space follows the player.",
-    "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js, latveria.js or islandBuild.js; Marvel city rebuilds when cityRev differs from 99.",
-    "city.js invokes california.coastBuild() → california.js calls canyon.village(), places coastal sites/roads/glass and breakers; california.js mesh calls pointDume.estate() for site 1.",
-    "land/ground.js.column(space 7) → pacific.west(x,z) shapes California coast/headland terrain; ground shader blends shoreline, residential plots, paths and road markings.",
+    "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js, latveria.js or islandBuild.js; Marvel city rebuilds when cityRev differs from 101.",
+    "city.js invokes california.coastBuild() → california.js calls canyon.village(), places coastal sites/roads/glass and breakers; city.js also invokes jersey.jersey() for space 7 Jersey.",
+    "land/ground.js.column(space 7) → pacific.west(x,z) shapes California coast/headland terrain; ground shader also shapes Jersey roads and Westview junction.",
     "pacific.routeZ(x) → california.js/canyon.js place along I-80/PCH; nyAtlas.js draws routes and marvel.js owls supply California destinations/atlas coordinates.",
     "california.js step reads mainCamera.at → fades Pacific surf, freeway rumble and reactor hum by coastal region, shoreline and Arc Reactor Facility proximity.",
     "titles.js reads player place → transitions Marvel score into Malibu music near the coast; eye.js owns malibuMusic range and titles.js reads its value to scale the loop.",
-    "catalog.js cast[13] from odinson.js → select.js/fitting.js/pad.js; actors.js resolves heir.js as Thor’s performer rig, while thunder.js mounts uru.js gear to its bones.",
-    "walk.js hero 13 → thunder.ascend writes flight/movement and p.storm; follow.js reads p.storm.glide plus eye.thorChase for camera framing. combat.js hero 13 → odinFight.strike, which calls thunder.bolt/speak and writes storm attacks."
+    "catalog.js cast[13] from odinson.js → select.js/fitting.js/pad.js; actors.js resolves heir.js as Thor performer rig, while thunder.js mounts uru.js gear and skin-specific regalia.",
+    "thunder.js writes voyage.thorHours during Thor free roam; totality.js hook.eligible reads it for Eclipse Warden; printRun.js and avatar/art.js read the equipped skin shader profile for avatar treatment."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; hero paths vary; Thor hero 13 uses thunder.ascend(), Hulk 12 gamma.bound(), Monger 11 monger.stomp().",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn, inspection and seat vary by destination/hero/health/targets; fittingRoom suspends roam for skinStep.",
     "firstLight.js and cove.js - Brody Amity cases vary by inquiry state: patrol/VHF/shark-watch sweeps and evidence in First Light; evacuation, cove search and raft recovery in case 2.",
     "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js, maximum.js, moonFight.js, gridFight.js, siege.js, rage.js and odinFight.js - hero attacks vary; Thor throws/recalls Uru weapons and uses storm strikes/Odinforce.",
+    "thunder.js / odinson.js - Thor flight, axe throw/recall, storm and regalia animations vary by movement, attack, equipped weaponLoadout and thorCut; nineRealms.js, bifrost.js and totality.js supply skin appearances.",
     "gamma.js/gammaBody.js - Hulk rig pose varies with movement, air, cling, attack/gesture and skin gammaCut; gammaInk.js handles cuts 11–20, gammaFinal.js cuts 21–28.",
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
-    "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
     "garage.js, fleet.js, motorArt.js, vehicles/wla.js, vehicles/primavera.js, vehicles/broadcast.js, handling.js, chassis.js and traffic.js - models/handling vary; traffic follows lane loops; WLA phases, Primavera variator and van gearing vary."
   ],
   "probableOrphans": [
@@ -83,12 +83,12 @@
     "tailoring.js"
   ],
   "migrationNotes": [
-    "Amity remains space 1, Artisans space 4 near x≈1200, Marvel New York/Latveria/Giza/California share space 7; Giza plateau near x=−5200,z=6000; fitting studio space 5 and staging space 2.",
-    "voyage.js Marvel rebuild revision is cityRev 99; destination routing in voyage.js, roam.js, city.js, latveria.js, land/ground.js and nyAtlas.js uses ny/harbor/realm scene tags.",
+    "Amity remains space 1, Artisans space 4 near x≈1200, Marvel New York/Latveria/Giza/California/Jersey share space 7; Giza plateau near x=−5200,z=6000; fitting studio space 5 and staging space 2.",
+    "voyage.js Marvel rebuild revision is cityRev 101; destination routing in voyage.js, roam.js, city.js, latveria.js, land/ground.js and nyAtlas.js uses ny/harbor/realm scene tags.",
     "marvel.js pin order remains 0–56; California sites occupy indices 53–56, with destination waypoint doors in space 7; foundry.js pinId 57 is one-based Arc Reactor Facility.",
     "pacific.js routeZ()/west() define California coast; builders use shifted coordinates (x+400,z−240), with matching terrain and nyAtlas.js map translation.",
     "california.js k=1 Mansion site centers at local x −6840,z 964 (world x −6440,z 724); pointDume estate and coastGlass===1 share this datum; cliff and breakers replace the beach at the ocean-facing edge.",
-    "Cast indices: Hulk 12 and Thor 13; Thor’s standard avatar performer rig is actors.js rigs[13]=heir from heir.js, while thunder.js owns flight, regalia and weapon state."
+    "Cast indices: Hulk 12 and Thor 13; Thor performer rig actors.js rigs[13]=heir from heir.js; odinson.js slots 1–27 combine baseline, MCU, What If, Comics, Standalone, Rivals and GWCOG skins; totality.js hook checks voyage.thorHours."
   ],
-  "basedOnManifest": "f8dc551d2f8ab19fd20d0176392be898cf2a6d1f0476fe4c1a2216569f8f6169"
+  "basedOnManifest": "272f0929b805d77110bf78330ddcad41c2cadbf1048e3b0be2746ada9ba979de"
 }
