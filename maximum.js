@@ -51,7 +51,7 @@ if(input.ultimate&&v.charge>=100){cancel(j);p.shoulder=p.touchAim=false;p.umLeft
 if(v.spDodge.pressed)j.press=t
 let tap=v.spDodge.released&&j.press!=null&&t-j.press<.22
 if(v.spDodge.released)j.press=null
-if((input.trick||tap||v.spDodge.pressed&&hypot(m.x,m.z)<.35)&&!(j.blink>t)){
+if((input.trick||tap||v.spDodge.pressed&&hypot(m.x,m.z)<.35&&hypot(p.walk.move.forward,p.walk.move.right)<.1)&&!(j.blink>t)){
  let l=8
  for(let y of [-.54,.1,.61])for(let w of [-.22,.22]){
   let q=raycast([a.space,a.x+cos(r)*w,a.y+y,a.z-sin(r)*w],f,8.5,p);if(q)l=min(l,max(0,q.distance-.44))
@@ -64,7 +64,7 @@ if((input.trick||tap||v.spDodge.pressed&&hypot(m.x,m.z)<.35)&&!(j.blink>t)){
 if(j.blinkPose>t){if(input.fight)j.queue=true;return}
 if(input.fight&&j.slash>t&&j.slash-t<.34)j.queue=true
 if((input.fight||j.queue)&&!(j.slash>t)){
- let combo=j.slash>t-.58?(j.combo+1)%3:0
+ let combo=j.combo!=null&&j.slash>t-.58?(j.combo+1)%3:0
  cancel(j);p.shoulder=p.touchAim=false;j.combo=combo;j.slash=t+.43;j.contact=t+.185;p.rotation.y=r
  if(j.combo===2)j.lunge=t+.16
  v.charge=min(100,v.charge+4);sound('cdn/sfx-metal-disc-fast-whoosh.mp3',p,{rate:1.43-j.combo*.17,gain:.52})
