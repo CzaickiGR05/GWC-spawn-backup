@@ -334,3 +334,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • Thor 12–16 MCU Stormbreaker, 17–19 What If animated and 20–21 Comics inked Mjolnir. Use Vanaheim waves for unhelmeted long hair.
 
 2026-12-22 • Hot Dog: replace rigid chest-only bun with foam on chest, waist and hips to bend with Thor.
+
+2026-12-22 • Thor final slots 22–27. Eclipse Warden uses Stormbreaker, other five Mjolnir. My pick: 5 Thor hours like Hulk for future economy; open now.

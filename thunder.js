@@ -28,9 +28,9 @@ export function regalia(b,j,skin,dt,p){
  let target=fly?-.32+.42*g+flow*(.08*sin(t*5)+.16*lift-.23*brake):-s*.36-.13-.05*sin(t*4);b.drape=(b.drape??target)+(target-(b.drape??target))*(1-Math.exp(-7*dt))
  let C=R.place(R.rig.bones.chest),H=R.place(R.rig.bones.head)
  const cut=skin.visualOverride?.thorCut,half=cut===7||cut===8
- let cloak=mount(cut===18?21:cut===11?22:cut>=19?23:cut===4||cut===17?18:cut?17:8,'chest',half?-.12:0,.625-C[1]*b.size.y,.219-C[2]*b.size.y,max(-.63,min(.12,b.drape)),fluid*(.068*bank+.026*sway),.022*sin(t*3)+fluid*(.083*bank+.04*sin(t*4)),![2,5,9,10,12,13,15].includes(cut))
+ let cloak=mount(cut===22?25:cut===25?26:cut===26?27:cut===18?21:cut===11?22:cut>=19?23:cut===4||cut===17?18:cut?17:8,'chest',half?-.12:0,.625-C[1]*b.size.y,.219-C[2]*b.size.y,max(-.63,min(.12,b.drape)),fluid*(.068*bank+.026*sway),.022*sin(t*3)+fluid*(.083*bank+.04*sin(t*4)),![2,5,9,10,12,13,15,23,24].includes(cut))
  if(half&&!seat)cloak.size=[.54,.83,1]
- mount(cut===8?(gold?20:19):gold?10:9,'head',0,((cut===18)?.797:.735)-H[1]*b.size.y,-.004,0,0,0,glow||cut===8||cut===18)
+ mount(cut===25?28:cut===26?29:cut===8?(gold?20:19):gold?10:9,'head',0,((cut===18||cut>=25)?.797:.735)-H[1]*b.size.y,-.004,0,0,0,glow||cut===8||cut===18||cut>=25)
  if(cut===12)mount(24,"head",0,.956-H[1]*b.size.y,-.165,0,0,0,true)
  const draw=j.windup?min(1,max(0,1-(j.windup-t)/j.draw)):0,load=sin(draw*PI),send=shot?max(0,1-(t-j.release)/.4):0,reach=shot?.back?1:0,settle=min(1,max(0,(t-(j.caught??-2))/.34)),kick=sin(PI*Math.sqrt(settle))*(1-settle),recover=1-settle
  const busy=!!(shot||j.windup||recover>0),action=busy&&!raise&&!h,carry=!busy&&!raise&&!fly&&!h&&!stow,run=carry?s:0
@@ -62,7 +62,7 @@ export function regalia(b,j,skin,dt,p){
  pose(b,side+'UpperLeg',-.12*g+i*(.21-.15*g)+flow*(.36*brake+.13*i*sway+.15*bank*i+.14*lift+(right?.19:0)*(1-g)),0,i*(.11+flow*(.16*turn+.13*brake)),f);pose(b,side+'LowerLeg',-.46+.29*g+i*(.26-.16*g)-flow*(.36*brake+.19*push+.11*i*wave+.16*turn),0,0,f)}
  if(p&&(fly||twirl||raise||gold||j.power>t)&&!(j.next>t)){j.next=t+.052;let a=p.at,r=p.rotation.y,top={space:a.space,x:a.x+.4*cos(r),y:a.y+(raise?1.53:.43),z:a.z-.4*sin(r)};bolt(top,{x:a.x+.65*sin(55*t)+sin(r)*(fly?3:0),y:a.y+.62*cos(t*51),z:a.z+.5+cos(r)*(fly?3:0)},gold,.24);if(raise&&e!==0)bolt(top,{...top,y:a.y+36},gold,1.4)}
 }
-export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.prince;if(p.player===me)gust(p,v.hero===13&&v.inGame&&!p.crossing&&!v.seat&&p.storm?.fly);if(o){for(let bit of o.bits)destroy(bit);destroy(o);p.prince=null}if(v.hero!==13||!v.inGame||p.crossing){p.storm=null;continue}let b=p.performer;if(!b?.avatar)continue;let j=p.storm||(p.storm={}),m=p.motion.move;j.speed=min(1,hypot(m.x,m.z)/7);j.idle=j.speed||j.em>time.now||j.fly||j.shot||j.swing>time.now||j.raise>time.now?0:(j.idle||0)+dt;if(j.idle>14)j.idle=0;j.stow=m.swims&&!j.fly&&!j.shot;regalia(b,j,equipped(p,thor),dt,p)}}
+export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.prince;if(p.player===me)gust(p,v.hero===13&&v.inGame&&!p.crossing&&!v.seat&&p.storm?.fly);if(o){for(let bit of o.bits)destroy(bit);destroy(o);p.prince=null}if(v.hero===13&&v.mode===3&&v.inGame)v.thorHours+=dt/3600;if(v.hero!==13||!v.inGame||p.crossing){p.storm=null;continue}let b=p.performer;if(!b?.avatar)continue;let j=p.storm||(p.storm={}),m=p.motion.move;j.speed=min(1,hypot(m.x,m.z)/7);j.idle=j.speed||j.em>time.now||j.fly||j.shot||j.swing>time.now||j.raise>time.now?0:(j.idle||0)+dt;if(j.idle>14)j.idle=0;j.stow=m.swims&&!j.fly&&!j.shot;regalia(b,j,equipped(p,thor),dt,p)}}
 let wind=null,fast=false,lastBank=0
 function gust(p,active){
  if(!active){if(wind){wind.stop(.23);wind=null;fast=false;sound('cdn/sfx-low-swirling-whoosh-quick-fabric-snap.mp3',null,{rate:.81,gain:.39})}return}
