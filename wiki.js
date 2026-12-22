@@ -15,7 +15,7 @@ export function channels(){let art=new OffscreenCanvas(1440,132),g=art.getContex
  if(i===4){ring(0,0,40);for(let j=0;j<5;j++)dot(23*Math.sin(j*1.257),-23*Math.cos(j*1.257),8);path(0,40,46,40)}
  if(i===5){ring(0,0,30);g.beginPath();g.ellipse(0,0,56,13,-.6,0,Math.PI*2);g.stroke();dot(-34,-30,6)}
  if(i<5){g.lineWidth=3;for(let j=0;j<12;j++){let x=69+j*10;path(x,-5,x,j%4?4:12)}}g.restore()}
- const row=spawn({style:'display:none'});art.convertToBlob().then(blob=>{const url=URL.createObjectURL(blob);if(row.style!==undefined)row.style=`position:absolute;left:7%;top:4%;width:min(64vw,78vh);height:8vh;background:url('${url}') no-repeat left center/contain;pointer-events:none`});return row}
+ const row=spawn({style:'display:none'});art.convertToBlob().then(blob=>{const url=URL.createObjectURL(blob);if(row.style!==undefined)row.style=`position:absolute;right:5%;top:3%;width:min(49vw,78vh);height:7vh;background:url('${url}') no-repeat left center/contain;pointer-events:none`});return row}
 // Etched brass compass or collider rings. Decorative layer only.
 export function dial(sea,place){const ink=sea?'#f9cc81':'#82efff',parts=[];const add=(style,text='')=>parts.push(spawn({style:'position:absolute;pointer-events:none;'+style,text}))
 for(let i of [0,2,6,13,15,29,40])add(`inset:${i}%;border:${i===6?'3px dashed':'1px solid'} ${ink};border-radius:50%;`)
