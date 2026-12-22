@@ -63,12 +63,12 @@
 - spiderman_spider_kid • Spider-Kid • /cdn/253bc9e9-dda1-499e-9edf-9f6f0e8fd7df-u1tlj1adv.webp
 - spiderman_1602 • 1602 • /cdn/b0d20acb-8a0e-45fe-a167-5073c9ce896d-u8dvpdgle.webp
 - spiderman_poison • Poison • /cdn/63ef9670-5da4-4df9-bd67-b5e72fcbd17d-u8wmsctez.webp
-- spiderman_super_stories • Super Stories • /cdn/4b069aae-9d02-4013-8308-737e8083f3a5-u7nnthxjm.webp
-- spiderman_personalized_dvd • Personalized DVD • /cdn/9fc4beee-7084-4664-a611-a1201766bbf2-u0hougo7n.webp
-- spiderman_marvel_tokon • Marvel Tokon • /cdn/03225206-8e80-478d-8be6-2a6cf1ae27e9-u0p1hjbja.webp
-- spiderman_reilly_classic • Classic • /cdn/d503945b-d46e-46e8-a981-599e948e1811-u85hzuz6z.webp
-- spiderman_reilly_carnage • Carnage • /cdn/ac5dd9df-a2e4-491a-a261-ffda8728ea9c-u7zj8n3rh.webp
-- spiderman_reilly_chasm • Chasm • /cdn/d3c74df4-a5d2-4edf-b67e-5898925583d7-u19n7faie.webp
+- spiderman_super_stories • Super Stories • /cdn/d503945b-d46e-46e8-a981-599e948e1811-u85hzuz6z.webp
+- spiderman_personalized_dvd • Personalized DVD • /cdn/ac5dd9df-a2e4-491a-a261-ffda8728ea9c-u7zj8n3rh.webp
+- spiderman_marvel_tokon • Marvel Tokon • /cdn/d3c74df4-a5d2-4edf-b67e-5898925583d7-u19n7faie.webp
+- spiderman_reilly_classic • Classic • /cdn/4b069aae-9d02-4013-8308-737e8083f3a5-u7nnthxjm.webp
+- spiderman_reilly_carnage • Carnage • /cdn/9fc4beee-7084-4664-a611-a1201766bbf2-u0hougo7n.webp
+- spiderman_reilly_chasm • Chasm • /cdn/03225206-8e80-478d-8be6-2a6cf1ae27e9-u0p1hjbja.webp
 - spiderman_comics_spiderverse_uk • UK • /cdn/bf2d34e2-c842-49b8-a21a-3fbaaafb5992-u6tlys6rw.webp
 - spiderman_comics_spiderverse_spiders_man • Spiders-Man • /cdn/ccba21b0-bf51-447c-b469-567964bbc675-u0w6dpkru.webp
 - spiderman_comics_spiderverse_aracnido • Aracnido • /cdn/a3e5d95b-b10d-43ad-867f-86f33fbfb642-u65rl1vyi.webp
