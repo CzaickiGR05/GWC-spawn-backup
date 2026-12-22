@@ -22,7 +22,7 @@ function ring(a,r,d=[0,1,0]){let q=Math.atan2(d[0],d[2]),last;for(let i=0;i<=22;
 function pop(a){for(let i=0;i<10;i++)line(a,add(a,[sin(i*7),cos(i*4),sin(i*5)],.49),.029);spawn({passable:true,at:[mainCamera.at.space,a.x,a.y,a.z],color:[.68,.25,22],'fx/emit':{dust:3,out:5,glow:4,lasts:.26},ends:time.now+.12})}
 function zap(p,rate=1){sound('cdn/sfx-punchy-sci-fi-energy-cannon-blast-sharp-crack-low-thump.mp3',p,{rate,gain:.7})}
 export function steps(p,m,dt,x,z,jump,r){let j=state(p),t=time.now,a=p.at,h=sin(r),c=cos(r),air=m.airborne,hold=p.walk.jump.held||p.touchWing
-let speed=j.um>t?0:j.draw!=null?3:7.8,f=speed*z,l=speed*x
+let speed=j.um>t?0:j.draw!=null?3:p.voyage.dash.held?11:7.8,f=speed*z,l=speed*x
 if(j.slide>t){l=j.lr*17;f=j.lr?-4:-17;let q={x:a.x,y:a.y-.81,z:a.z};line(q,add(q,[h*f-c*l,0,c*f+h*l],.065),.068,.16)}else if(j.um>t)f=-.83
 m.x=l*c-h*f;m.z=-l*h-c*f;m.step=.51
 if(!air){if(jump){m.vy=8.8;j.take=t}j.hop=false}else{m.vy-=14*dt;if(jump&&!j.hop&&!j.slam){m.vy=max(m.vy,4);j.hop=true;j.brake=t+.32;zap(p,1.36)}if(!j.slam&&(j.brake>t||hold&&m.vy<0)){m.vy=max(-3,m.vy);j.cushion=true;j.tap=t+.15;let b={x:a.x-h*.39,y:a.y+.63,z:a.z-c*.39};line(b,raycast([a.space,b.x,b.y,b.z],[0,-1,0],18,p)||add(b,[0,-1,0],18),.12,.04)}
@@ -42,7 +42,7 @@ if(input.ultimate&&v.charge>=100&&t>=j.um){j.um=t+2.5;j.done=new Set();j.lock=j.
 if(j.um>t){path(o,u,1,1.13,false,false,true);return}
 if(j.wave){j.wave=false;for(let z of list)if(z.at&&dist(z.at,a)<6)hit(z,86)}
 if(input.fight&&t-j.last>.26){j.combo=t-j.last<1?(j.combo+1)%3:0;j.last=t;zap(p,1.3);if(p.motion.move.airborne){j.slam=true;line(o,add(o,[0,-1,0],7),.22)}else{for(let z of list)if(z.at&&dist(z.at,a)<(j.combo===2?6:2.6))hit(z,[32,46,78][j.combo]);if(j.combo===2)for(let i=-6;i<=6;i++)line(o,add(o,[-sin(r+i*.14),0,-cos(r+i*.14)],5))}}
-let hold=v.spDodge.held||p.touchDash;if((hold||input.trick)&&j.lock==null&&j.draw==null)j.lock=t
+let hold=v.trick.held||p.touchDash;if((hold||input.trick)&&j.lock==null&&j.draw==null)j.lock=t
 if(j.lock!=null){let long=t-j.lock>.29;if(long&&t>=j.bank)path(o,u,3,hold?.023:.18,hold,true,false);if(!hold){if(!long&&t>=j.slide+.42){j.slide=t+.32;j.lr=Math.sign(p.walk.move.right);p.spSafe=t+.39;line(o,add(o,[-sin(r),-.65,-cos(r)],2.6),.14);zap(p)}else if(long&&t>=j.bank){j.bank=t+4;zap(p,.78);v.charge=min(100,v.charge+7)}j.lock=null}return}
 if(input.fire&&j.draw==null)j.draw=t;if(input.fire&&j.draw!=null&&t-j.draw>=.4){
  let pulse=t>=(j.pulse||0);if(pulse){j.pulse=t+.24;zap(p,.92);v.charge=min(100,v.charge+2)}
