@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1276,
-  "updatedAt": "2026-12-22T22:01:41.780Z",
-  "summary": "Gannon’s World Collider routes Amity, Artisans Valley and Marvel free roam through voyage.js, with cast, mission and economy data in catalog.js. Jason Voorhees is now cast index 17, with his own rig, hockey gear, skins and combat controller alongside the existing hero families.",
+  "basedOnSpecVersion": 1289,
+  "updatedAt": "2026-12-22T22:28:29.624Z",
+  "summary": "Gannon’s World Collider routes Amity, Artisans Valley and Marvel free roam through voyage.js, with cast, mission and economy data in catalog.js. The 18-character roster now has a local Ryker’s Island riot for combat testing, and selection adds franchise paging with L1/R1.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and Brody cases; islandBuild.js creates island things, land/ground.js supplies terrain and water.",
@@ -11,26 +11,26 @@
     "space 4 - Artisans Valley; valleyBuild.js creates props, gates, balloon and enemies around x=1200.",
     "space 5 - outfit fitting studio; fitting.js stages live rigs, plinth and studioWall for portraits and turntables.",
     "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault at [6,-3000,25,-560], irisGate doors link space 7.",
-    "space 7 - Marvel New York, western island, Latveria, Giza, California and Jersey; regional builders place scenes, land/ground.js supplies terrain.",
+    "space 7 - Marvel New York, Ryker’s Island riot near [−2280,−930], western island, Latveria, Giza, California and Jersey; regional builders and land/ground.js supply scenes/terrain.",
     "space 7 Jersey - jersey.js builds Westview/Lehigh and roadside scenery; land/ground.js shapes the Westview junction where I-80 meets Jersey roads."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. select.js/skins.js panels; pad.js and hero HUDs draw play UI.",
-    "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. chrome.js capKey/hint/heading draw ivory/navy prompts and GWC headings; select.js/skins.js panels.",
+    "Screens - titles.js title/settings; select.js world/cast/profile and franchise directory; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js has 18 cast; Jason is index 17 with Part 3 plus six lakeCuts.js skins; friday.js builds his rig and hockey.js draws its local u8 parts.",
-    "Pictures - character/skin busts are staged by fitting.js; Jason outfit thumbnail assets in friday.js/lakeCuts.js are cut-out portrait photos. Example: cdn/value.720c5dee61e06a764bb8f78362948d84d0279e648c73c8635cc1e6a45e5b01cb.webp.",
-    "Sounds - titles.js regional score; sound/mix.js engines/combat; ghost.js, osborn.js and eddie.js character voices; Jason's horror sting: cdn/f13-ki-ki-ki-ma-ma-ma-horror-vocal-c6loyba8.mp3.",
-    "Effects/materials - encore.js/aerial.js/silkArc.js web effects; eddie.js/inkburst.js strands/ooze; hockey.js/lakeCuts.js Jason gear/wear shader; hive.js/nightwear.js Venom cut shaders and tailoring.",
-    "Repeated play - combat.js delegates hero attacks; cleave.js owns Jason's machete/knife/stalk/ultimate actions; durability.js centralizes health/injury normalization; lib/land/light/water render shared environments."
+    "Characters/models - catalog.js has 18 cast; Jason is index 17 with seven looks, friday.js builds his rig and hockey.js draws local-u8 gear. convict.js meshes Ryker inmates from local u8 convict parts.",
+    "Pictures - character/skin busts are staged by fitting.js; costume cards use cut-out portrait photography. Example: cdn/value.720c5dee61e06a764bb8f78362948d84d0279e648c73c8635cc1e6a45e5b01cb.webp.",
+    "Sounds - titles.js regional score; sound/mix.js engines/combat; character scripts supply voices. riot.js uses three taunts, four inmate pain/fall sounds, and cdn/sfx-heavy-swing-whoosh-thud.mp3.",
+    "Effects/materials - encore.js/aerial.js/silkArc.js web effects; eddie.js/inkburst.js strands/ooze; hockey.js/lakeCuts.js Jason gear shader; hive.js/nightwear.js Venom cut shaders; convict.js orange inmate uniforms.",
+    "Repeated play - combat.js delegates hero attacks; cleave.js owns Jason's machete/knife/stalk/ultimate; riot.js maintains ten melee inmates/two attack slots and their hits; durability.js normalizes health/injury; lib/land/light/water render environments."
   ],
   "roots": [
-    "world.yml - ordered tools: encore, ny, environment libraries, arrival/garage/traffic, scene/combat tools, spiderStage, performer rigs, osborn, eddie, friday, california; order is runtime order.",
+    "world.yml - ordered tools: encore, ny, environment libraries, arrival/garage/traffic, scene/combat tools, spiderStage, rigs, osborn/eddie/friday, riot, california; order is runtime order.",
     "you.yml - player's own walk.js and voyage.js state, with hero selection and per-player controls/movement.",
     "walk.js - player movement, jump/swim and hero-specific movement hooks; lib/motion resolves collision and motion.",
     "voyage.js - per-player game/session state and route through staging, selection, deployment and free roam.",
     "land/ground.js - shared terrain, surfaces, textures and space-specific ground column; lib/land/light/water provide world rendering.",
-    "titles.js, select.js and pad.js - title, cast and HUD interface roots; wiki.js supplies shared visual primitives.",
+    "titles.js, select.js and pad.js - title, cast and HUD interface roots; wiki.js supplies shared visual primitives and chrome.js shared prompts/headings.",
     "spiderBody.js / iron.js / eddie.js / friday.js and character rigs - performer meshes; actors.js resolves rigs and fitting.js stages previews.",
     "city.js and regional builders - Marvel regional scene creation; islandBuild.js and valleyBuild.js build the other main destinations."
   ],
@@ -38,57 +38,57 @@
     "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; cast[17] is Jason from friday.js.",
     "fleet.js - vehicle records and browse/allowed/purge; WLA id 24, Primavera id 26, Sports Inside Van id 30; motorArt.js, garage.js, showroom.js consume it.",
     "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and hero rigs resolve looks; osborn.js, eddie.js and friday.js query equipped variants.",
-    "fitting.js - preview rigs, bust cache, cleanup and turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; Jason uses friday.js killer rig.",
+    "fitting.js - preview rigs, bust cache, cleanup and turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; imports chrome.js prompts.",
     "spiderBody.js - local spiderBody mesh and pose rows; imports maryJanes.tailor65 and ghost catalog; spiderStage.js and combat/traversal controllers feed pose and gwenFlow.",
     "osborn.js / oscorp.js / pumpkin.js - Green Goblin rig/flight/voice, OsCorp model/material and bomb logic; fitting.js, roam.js, combat.js consume these helpers.",
     "eddie.js / aerial.js / silkArc.js - Venom rig/voices and shared web traversal; aerial creates hand-attached threads, silkArc renders them, eddie.js updates pose and calls threads().",
     "friday.js / lakeCuts.js / hockey.js - Jason skin catalog, rig and shared local-u8 hockey equipment mesh; cleave.js, combat.js, fitting.js, roam.js and catalog.js connect the character."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls and hero hours; Jason adds jEm, jUntil, jCombo, jSwing, jMorph, jBag, jThrow; fire now binds PadRT.",
+    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls and hero hours; Jason adds jEm, jUntil, jCombo, jSwing, jMorph, jBag, jThrow; fire binds PadRT.",
     "catalog.js - cast array and character metadata; cast[14] Ghost Spider, cast[15] Green Goblin, cast[16] Venom, cast[17] Jason; economy switch applies unlock state to character and eligible skin records.",
-    "friday.js - jason character metadata/skin rig and step(); writes the local killer body bits from pose, equipped jCut, travel, attacks and seat state.",
-    "lakeCuts.js - six Jason skin records (IDs, names, thumbnailAsset, visualOverride.jCut); hockey.js reads cut/part IDs and applies cut-specific wear/material styling.",
-    "hockey.js - local u8 property mesh for Jason equipment; encoded part IDs plus 16 * cut select model pieces and appearance; friday.js creates/places the parts.",
+    "friday.js - Jason character metadata/skin rig and step(); writes local killer body bits from pose, equipped jCut, travel, attacks and seat state.",
+    "lakeCuts.js and hockey.js - six Jason skin records and local u8 gear mesh; encoded part IDs plus 16 * cut select model pieces and appearance; friday.js creates/places parts.",
     "cleave.js - hero-17 machete strikes, knife throw, Stalker Shift, sleeping-bag ultimate and related attack/effect things; combat.js supplies targets and input.",
+    "riot.js / convict.js - local riot tool creates inmate bodies/parts, tracks valeHP, valeWind, attack/fall state; per-player riotActive, riotCount and riotDamage track engagement/results.",
     "osborn.js / oscorp.js / pumpkin.js - Goblin rig/skin cut, local model part IDs and hero-15 attack effects; fitting.js, roam.js and combat.js consume them.",
     "eddie.js / hive.js / nightwear.js - Eddie rig pose and body bits; eddie.js writes symbiote IDs as part + 16*cut, reads equipped vnCut and increments voyage.vnHours in mode 3."
   ],
   "flows": [
-    "world.yml ordered tools → encore first, then environment/arrival/garage/traffic, scene/combat tools, spiderStage, performer rigs, osborn, eddie, friday, california; tool order is runtime order.",
+    "world.yml ordered tools → encore, environment/arrival/garage/traffic, scene/combat tools, spiderStage, performer rigs, osborn, eddie, friday, riot, california; riot runs before california.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter/Ghost Spider; iron.js draws armor.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits; cast indices 14–17 are Gwen/Goblin/Venom/Jason.",
     "voyage.js stages space 2 and selects destination → Amity space 1, Artisans space 4, Marvel regions space 7; seated vehicle space follows the player.",
     "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js, latveria.js or islandBuild.js; Marvel city rebuilds when cityRev differs from 101.",
     "catalog.js cast[14] → select.js/fitting.js/roam.js; ghost.js supplies Gwen emotes, spiderBody.js draws her with gwenFlow and maryJanes.tailor65() suit geometry.",
-    "catalog.js cast[15] norm → fitting.js/select.js/roam.js; osborn.js creates rig and reads outfits.equipped(p,norm), then writes gobCut-driven oscorp part IDs for oscorp.js.",
-    "catalog.js cast[16] → eddie.js Venom rig; hive.js appends 16 outfits to SPUMC, with the last six supplied by nightwear.js; fitting.js caches wardrobe busts and skins.js refreshes changed thumbnails.",
-    "eddie.js reads outfits.equipped(p,venom).visualOverride.vnCut and writes symbiote IDs part+16*cut → symbiote.js reads IDs and uses hive.js/nightwear.js shaders and tailor functions.",
-    "catalog.js cast[17] → select.js/fitting.js/roam.js; friday.js reads equipped jCut and creates the Jason rig; hockey.js renders its part + 16*cut local-u8 gear.",
-    "combat.js routes hero 17 input/targets → cleave.js updates j* attack state, damage, charge and effects; friday.js reads jMorph/jBag and poses the killer body; pad.js labels Shift, knife and Sleeping Bag Killer.",
-    "voyage.js PadRT fires; Jason uses PadX for melee and PadB for Stalker Shift/dodge; L2+R2 at full charge invokes ultimate through roam.js/duty.js, suppressing simultaneous fire."
+    "catalog.js cast[15]/[16]/[17] → osborn.js, eddie.js, friday.js rigs; equipped gobCut/vnCut/jCut selects Goblin, Venom and Jason body/gear variants for fitting and play.",
+    "eddie.js writes symbiote IDs part+16*vnCut → symbiote.js reads IDs and uses hive.js/nightwear.js shaders/tailoring; friday.js creates Jason rig and hockey.js renders part+16*jCut.",
+    "combat.js and hero controllers → realm.js/riot.js target lists and wound routing; riot.js creates local inmate bodies using convict.js and detects aim/body hits before scenery.",
+    "riot.js runs for the local player in mode 3 near Ryker’s; it creates/replaces inmates, limits active attackers to two and routes punches to player health; rage.js/savage.js/cleave.js use prisonRay for inmate-first hits.",
+    "select.js uses chrome.js capKey/hint/heading; franchise directory groups catalog records, L1/R1 cycle franchise pages, and same-world character swaps return to the pause position.",
+    "voyage.js PadRT fires; ultimate is L1+R1; L2+R2 aims/fires; Jason uses PadX melee and PadB Stalker Shift/dodge, with simultaneous fire suppressed for ultimate."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; hero paths vary; Thor 13 uses thunder.ascend(), Hulk 12 gamma.bound(), Monger 11 monger.stomp(), Jason 17 sinks into ground and stalk-walks.",
+    "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; Thor 13 uses thunder.ascend(), Hulk 12 gamma.bound(), Monger 11 monger.stomp(), Jason 17 has heavy jump/fall and sinks only in water.",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn, inspection and seat vary by destination/hero/health/targets; fittingRoom suspends roam for skinStep.",
     "combat.js and hero-specific controllers - hero attacks vary; Peter 3 and Ghost Spider 14 use spider web combat, Thor uses Odinforce, Green Goblin 15 pumpkin.terror(), Venom 16 savage(), Jason 17 cleave().",
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, melee/web shots/dodge, poses and finishers; Gwen has gwenFlow animation and maryJanes suit geometry.",
     "osborn.js / pumpkin.js - Green Goblin flight and grounded movement, disc dash, melee combos, pumpkin bomb/razor bat throws, blast sizes, charge and taunts vary by input and flight state; equipped gobCut varies appearance.",
     "eddie.js / hive.js / nightwear.js / symbiote.js - Venom shares traversal/combat pose and 17 outfit cuts; black/ivory web appearance and cut-specific sculpts, materials and tailoring vary by vnCut.",
     "friday.js / cleave.js / lakeCuts.js - Jason stalking, machete combo, thrown knives, Stalker Shift, sleeping-bag finisher and pose vary with controls/state; seven skin cuts vary hockey gear and wear.",
-    "firstLight.js and cove.js - Brody Amity cases vary by inquiry state: patrol/VHF/shark-watch sweeps and evidence in First Light; evacuation, cove search and raft recovery in case 2."
+    "riot.js / convict.js - Ryker's local orange inmate melee crowd spawns up to ten, replenishes fallen goons, assigns two attack slots, tracks 64-HP enemies and routes many hero attacks for combat testing."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
     "tailoring.js"
   ],
   "migrationNotes": [
-    "Amity remains space 1, Artisans Valley space 4 near x≈1200, Marvel New York/Latveria/Giza/California/Jersey share space 7; Giza plateau near x=−5200,z=6000; fitting studio space 5 and staging space 2.",
-    "world.yml runs encore before ny and osborn after thunder/gamma, then eddie and friday, before california; spiderStage precedes spiderBody, so traversal and combat pose resolution depend on this ordering.",
+    "Amity remains space 1, Artisans Valley space 4 near x≈1200, Marvel New York/Latveria/Giza/California/Jersey/Ryker's share space 7; Giza plateau near x=−5200,z=6000; fitting studio space 5 and staging space 2.",
+    "world.yml runs encore before ny and osborn after thunder/gamma, then eddie and friday, then riot before california; spiderStage precedes spiderBody, so traversal and combat pose resolution depend on ordering.",
     "voyage.js Marvel rebuild revision remains cityRev 101; destination routing in voyage.js, roam.js, city.js, latveria.js, land/ground.js and nyAtlas.js uses ny/harbor/realm scene tags.",
     "Cast indices end Spider-Gwen 14, Green Goblin 15, Venom 16 and Jason 17; fitting.js portraitSession uses cast metadata; Goblin skins use gobCut 1–20 and oscorp IDs part + 32*gobCut.",
     "Venom symbiote.js schema is u16: eddie.js encodes each part as base part + 16*vnCut; hockey.js similarly uses u8 part + 16*jCut for Jason gear. Preserve both encodings.",
-    "Jason's voyage j* fields are shared per-player combat state; PadRT fires, PadB is Stalker Shift/dodge, and L2+R2 at full charge must resolve as ultimate rather than a shot."
+    "Ultimate is L1+R1; L2+R2 aims/fires. Jason's PadRT fires, PadX melee and PadB Stalker Shift/dodge. Riot is local to each player near Ryker's at x≈−2280,z≈−930; attackers are capped at two."
   ],
-  "basedOnManifest": "f79593b0a18276002c5135440944abd8ee59ab1154e514155692a8d7fc880791"
+  "basedOnManifest": "c07374fcd32ca49f70718b7670f24b3484dd028b186020a53c4ffe842fc63180"
 }
