@@ -46,19 +46,19 @@ export function step(own, dt) {
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
   if (own.voyage.hero!==2 && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
   const turn = mainCamera?.rotation?.y || 0, sin = Math.sin(turn), cos = Math.cos(turn);
-  const pace=own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
+  const pace=own.voyage.hero===17?(own.voyage.jBag>time.now?0:own.shoulder?.34:hand.slow.held?.92:.62):own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
   const vx = go.x + (wx - go.x) * gain, vz = go.z + (wz - go.z) * gain;
   // within a centimeter a second of what the stick asks they go as it asks
   go.x = Math.abs(wx - vx) < .01 ? wx : vx; go.z = Math.abs(wz - vz) < .01 ? wz : vz;
   // a key let go of early is a short jump
-  if (wants > 0 && stood > 0) { go.vy = LEAP; wants = 0; stood = 0; }
+  if (wants > 0 && stood > 0) { go.vy = own.voyage.hero===17?5.65:LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
   if(own.voyage.hero===2){go.step=go.airborne?.18:.78;soar(own,go,dt,hand.jump)}
   }
   const fell = go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const oldX=own.at.x,oldZ=own.at.z;
-  move(own, dt);
+  go.y=own.voyage.hero===17?-3:0;move(own, dt);
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if(own.voyage.hero>=4&&(own.voyage.hover||own.armor?.shot>time.now||own.armor?.beam>time.now||own.armor?.strike>time.now||own.armor?.ward))own.rotation.y=mainCamera.rotation.y; if(spider){afterWeave(own,go,fell);resolve(own)}
   else if(own.voyage.hero>=8){}else if(own.voyage.hero===7)dropIn(own,fell);else if(own.voyage.hero===6)landed(own,fell);else if(own.voyage.hero>=4)grounded(own,fell);else if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)

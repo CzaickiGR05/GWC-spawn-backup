@@ -39,6 +39,7 @@ if(balloon?.at)balloon.at.y=24+.54*sin(t);for(let [X,Z,name] of points)if(hypot(
 for(let o of units){let k=o.jewel,b=o.at;if(o.valeDead||!b||k<19||!o.valeNest)continue;let dx=a.x-b.x,dz=z-b.z,d=hypot(dx,dz)||.01
 if(k>=23){let dy=a.y-b.y,l=hypot(d,dy);o.rotation.y+=dt*5;o.rotation.z=.4*sin(t*11);if(l<1.25){sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);v.hp=min(100,v.hp+(k===24?25:3));v.charge=min(100,v.charge+6);destroy(o)}else if(l<12){let f=min(1,dt*13/l);b.x+=dx*f;b.z+=dz*f;b.y+=dy*f}continue}
 let [X,Z,Y]=o.valeNest;if(k===19){o.rotation.x=0;o.rotation.y=sin(X*7)*2+.09*sin(t+X);b.y=Y+.014*sin(t*4+Z);act(o,k,t,false,false);continue}if(k===22&&!arena){act(o,k,t,false,false);continue}if(k===22)v.boss=o.valeHP/5
+if(o.baggedUntil>t)continue
 if(o.silkAir){let j=o.silkAir,u=min(1,(t-j.start)/j.span);b.y=j.floor+4*u*(1-u)*j.height;if(u>=1)o.silkAir=null}
 if(o.silkStop>t||o.silkAir){o.valeWind=0;act(o,k,t,false,false);o.rotation.x+=.14*sin((o.silkStop-t)*17);continue}
 let angry=d<15&&abs(b.y-a.y)<5,step=angry?3:1;if(angry)alert=true;else{dx=X+1200+3*sin(t*.5)-b.x;dz=Z-b.z;d=hypot(dx,dz)||.01}

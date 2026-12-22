@@ -356,3 +356,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Venom Flow controls stride, torso and idle expression. Independent coils, claw pulls, follow-through and four gestures; traversal physics unchanged.
 2026-12-22 • Standalone slots 2–11 use the original Venom rig, attacks and vehicles. Anti-Venom alone casts ivory swing/zip strands.
 2026-12-22 • Venom final slots 12–17, six cosmetic variants. Cozy Carnivore unlocked with economy off, five Venom roam hours otherwise (matching Goblin). No traversal changes.
+2026-12-22 • Friday the 13th cast 17. Part 3 only, OWL and eight chapters stubbed. My picks: 310 HP, 11m Shift, three ground slams, one boss-capped payout.
