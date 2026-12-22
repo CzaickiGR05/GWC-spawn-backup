@@ -94,7 +94,12 @@ fn water(w:Water)->vec4f{
   let glint=pow(max(0.,dot(reflect(way/max(.01,dist),w.normal),normalize(vec3f(.21,.49,-1.)))),96.);
   let slate=litSea.rgb*vec3f(.28,.37,.54)+litSea.a*(vec3f(.009,.019,.044)+vec3f(.42,.64,.92)*glint);
   let mist=1.-exp(-max(0.,dist-80.)*.00138);
-  return vec4f(mix(litSea.rgb,mix(slate,vec3f(.196,.275,.398)*litSea.a,mist),dusk),litSea.a);
+  let seaFar=max(0.,dist-55.);
+  let seaSun=max(0.,dot(way/max(.01,dist),sunDirection()));
+  let seaHorizon=mix(vec3f(.32,.55,.84),vec3f(1.,.84,.63),pow(seaSun,12.));
+  let airSea=1.-exp(-seaFar*(.00032+.00036*smoothstep(110.,570.,seaFar)));
+  let daySea=mix(litSea.rgb,seaHorizon*litSea.a,airSea);
+  return vec4f(mix(daySea,mix(slate,vec3f(.196,.275,.398)*litSea.a,mist),dusk),litSea.a);
  }
  let spill=voyage_surfStain(eye_own(camera.thing));
  if(spill>0. && spill<21. && u32(camera.space)==1u && voyage_story(eye_own(camera.thing))==2.){
