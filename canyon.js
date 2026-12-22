@@ -4,7 +4,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u8',bounds=54
 export const shader=material({}).replace('return Painted_(',`let uvCA=vec2f(c.at.x+c.at.z,c.at.y);let patchCA=grained(uvCA*.071);color*=.88+.18*patchCA.x+.07*grained(uvCA*2.).y;if(c.metalness>.36){let ref=reflect(normalize(c.at-camera.at),normal);color=color*.38+mix(vec3f(.027,.039,.032),vec3f(.24,.41,.53),smoothstep(-.14,.37,ref.y+.16*patchCA.x));}else{color*=.91+.09*fract(c.at.y*4.);color*=.7+.3*smoothstep(35.,36.3,c.at.y);}return Painted_(`.replace('c.metalness','metalness'))
 export function village(){let seed=12;function r(){seed=seed*16807%2147483647;return seed/2147483647}
-function put(k,x,z,a=0,s=1){x+=400;z-=240;let y=west(x,z);if(y<.5)return;spawn({ny:true,canyon:k,at:[7,x,y,z],rotation:[0,a,0],size:[s,s,s],passable:k>=10,...k<10?{'physics/body':{kinematic:true,shape:'mesh'}}:{}})}
+function put(k,x,z,a=0,s=1){if(Math.abs(x+6840)<65&&z>914&&z<1019)return;x+=400;z-=240;let y=west(x,z);if(y<.5)return;spawn({ny:true,canyon:k,at:[7,x,y,z],rotation:[0,a,0],size:[s,s,s],passable:k>=10,...k<10?{'physics/body':{kinematic:true,shape:'mesh'}}:{}})}
 for(let i=0;i<380;i++){let x=-6930-r()*338,z=540+r()*454,d=x< -7050?Math.hypot(x+7050,z-773):Math.abs(z-773);if(Math.abs(d-87)<24||x> -7050&&z<942)continue;put(i%6===0?12:11,x,z,r()*6,.65+r()*2)}
 for(let j=0;j<30;j++){let a=j*Math.PI/29;put(15,-7050-99*Math.sin(a),773+99*Math.cos(a),-a);if(j%3===1)put(10,-7050-109*Math.sin(a),773+109*Math.cos(a),a,.7+r()*.44)}
 for(let i=0;i<16;i++){let x=-6610-i*28;if(Math.min(Math.abs(x+6710),Math.abs(x+6950))<17)continue;let z=850+30*Math.sin((-x-6580)*.014),a=.38*Math.cos((-x-6580)*.014);put(i%4+5,x,z-32,a);if(i<5||i>10)put(i%4,x,z+37,a+Math.PI);put(10,x-8,z-18,a,.68+r()*.42)}
