@@ -59,7 +59,7 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  let h=raycast(origin,[x/d,y/d,z/d],max(.01,d-.55),p);if(h&&h.thing!==o)continue
  winner=o;score=rank}return winner}
  if(s.ammo<10&&t>=s.regen){s.ammo++;s.regen=t+.11}
- if(t>=s.end)s.pose=0
+ if(t>=s.end||gw&&s.pose===19&&t>s.start+.19&&(input.fire||input.fight||s.buffer>t))s.pose=0
  if(input.fight)s.buffer=t+.24
  if(input.ultimate&&v.charge>=100&&s.pose!==20){action(20,gw?3.72:1.22);s.bosses=new Set();v.charge=0;p.umLeft=75;s.volley=0;s.buffer=0;p.spSafe=t+(gw?3.72:1.17);s.base=a.y;s.turn=p.rotation.y;sound('cdn/sfx-rushing-air-spin-rapid-elastic-web-whips-crescendo-impact.mp3',p)}
  else if(input.trick&&t>=s.dodge&&s.pose!==20){action(19,gw?.39:.52);if(gw)stage(3,.22);s.dodge=t+.73;p.spSafe=t+.43;s.buffer=0;let f=p.walk.move.forward,h=p.walk.move.right;if(!f&&!h)h=1;let d=hypot(f,h);s.dx=(X*f-Z*h)/d;s.dz=(Z*f+X*h)/d
@@ -76,8 +76,8 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  if(gw&&s.pose===20){m.x=m.z=m.vy=0;p.rotation.y=s.turn
  let age=t-s.start-.55
  if(age>=0){if(!s.volley)s.kit=stage(0,3.12)
- for(let w of s.waves||[])if(w.at){let r=1+(t-w.birth)*25;w.size=[r,3,r]}
- while(s.volley<=24&&age>=s.volley*.125){let i=s.volley++,final=i===24,w=stage(1,final?.67:.36);w.birth=t;(s.waves??=[]).push(w)
+ 
+ while(s.volley<=24&&age>=s.volley*.125){let i=s.volley++,final=i===24,w=stage(1,final?.67:.36);w.birth=t;w.crash=final
  sound(final?'cdn/sfx-loud-punk-crash-cymbal-and-kick-drum.mp3':i%4===0?'cdn/sfx-punchy-rock-kick-drum-single-hit.mp3':i%2===0||i>18?'cdn/sfx-tight-punk-snare-drum-hit.mp3':'cdn/sfx-short-closed-hi-hat.mp3',p,{gain:final?1:.65,rate:i>18?1.32-i*.015:1})
  for(let o of list){if(!o.at||o.valeDead||dist(a,point(o))>(final?19:14))continue
  if(o.white||o.jewel===22){if(!s.bosses.has(o)){s.bosses.add(o);impact(o,3)}continue}

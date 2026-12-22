@@ -39,7 +39,7 @@ fn fragment(c:VertexOutput)->Lit{
  let style=spiderBody_ink(c.thing);
  if(spiderBody_cut(c.thing)==101.){
  var col=vec3f(.009,.006,.021);let p=c.cloth.xyz;let l=dot(faceForward(n,-eye,n),normalize(vec3f(-.7,.8,-.3)));let edge=abs(dot(n,eye));
- if(tag==1.||tag==5.){col=vec3f(.94,.96,1.);}
+ if(tag==1.&&p.y>1.52&&p.z<-.06){col=vec3f(.68,.72,.89);}else if(tag==1.||tag==5.){col=vec3f(.94,.96,1.);}
  if(tag==4.){col=vec3f(.005,.54,.55);}
  if(tag==2.||tag==3.){let a=select(p.x+p.z*.67,atan2(p.x,p.z+.001)*.14,tag==3.);let u=a*22.+3.*p.y;let q=fract(vec2f(u,p.y*22.+.2*sin(fract(u)*3.14)));col=mix(vec3f(.94,.004,.17),vec3f(.04,.96,1.),1.-smoothstep(.022,.063,min(q.x,q.y)));}
  let dots=length(fract((c.pixel.xy+vec2f(c.pixel.y,-c.pixel.x)*.4)/4.)-.5);if(tag!=5.){col*=mix(vec3f(.48,.49,.72),vec3f(1.),smoothstep(-.24,-.15,l))*(1.-.16*step(dots,.24)*step(l,.32));if(edge<.21){col+=select(vec3f(.45,.01,.23),vec3f(.0,.32,.37),n.x>0.)*(1.-edge*4.7);} }
@@ -94,7 +94,7 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  function grid(n,l,F){let last;for(let j=0;j<=l;j++){let row=[];for(let i=0;i<=n;i++){row.push(F(i/n,j/l));if(i*j){let A=last[i-1],B=last[i],C=row[i],D=row[i-1];if(K&&(A[4]!==B[4]||A[4]!==C[4]||A[4]!==D[4])){let t=F((i-.5)/n,(j-.5)/l)[4];g.quad(...[A,B,C,D].map(p=>[p[0],p[1],p[2],p[3],t]))}else g.quad(A,B,C,D)}}last=row}}
  let kit=K&&K!==101?sewing(K,grid):null
  // Hermite lofts through measured cross-sections: height, width, depth, sagittal offset, skin joint, x offset
- function loft(rows,x,N,material,ribs=0,step=.04,shape=null){let L=rows.length-1;if(K===101){ribs=0;let j=rows[0][4];if(j===0){rows=rows.map(([y,w,d,z,b])=>[y,w*(y<1?1:y<1.23?.69:.82),d*.78,z,b]);material=(y,s,c)=>y>1.27+.17*Math.abs(s)?1:Math.abs(s)>.88&&y>1.04?2:0}else if(j===2)material=()=>1;else if(j<9){rows=rows.map(([y,w,d,z,b])=>[y,w*.86,d*.85,z,b]);material=(y,s,c)=>y<.026||y<.056&&c>.7?1:y<.126?4:0}else if(j<15){rows=rows.map(([y,w,d,z,b])=>[y,w*.74,d*.74,z,b,-.023*Math.sign(x)]);material=y=>y<1.039?2:1}else x-=.023*Math.sign(x)}else if(K){[material,ribs]=kit.pattern(rows,material,ribs)}
+ function loft(rows,x,N,material,ribs=0,step=.04,shape=null){let L=rows.length-1;if(K===101){ribs=0;let j=rows[0][4];if(j===0){N=112;rows=rows.map(([y,w,d,z,b])=>[y,w*(y<1?1:y<1.23?.69:.82),d*.78,z,b]);material=(y,s,c)=>y>1.27+.17*Math.abs(s)?1:Math.abs(s)>.88&&y>1.04?2:0}else if(j===2)material=()=>1;else if(j<9){rows=rows.map(([y,w,d,z,b])=>[y,w*.86,d*.85,z,b]);material=(y,s,c)=>y<.026||y<.056&&c>.7?1:y<.126?4:0}else if(j<15){rows=rows.map(([y,w,d,z,b])=>[y,w*.74,d*.74,z,b,-.023*Math.sign(x)]);material=y=>y<1.039?2:1}else x-=.023*Math.sign(x)}else if(K){[material,ribs]=kit.pattern(rows,material,ribs)}
  function point(a,t,e=0,col=null){let j=min(L-1,Math.floor(t)),u=t-j,r=rows[j],b=rows[j+1];function v(i){let A=r[i]||0,B=b[i]||0;return A+(B-A)*u*u*(3-2*u)+.5*u*(1-u)*((1-u)*(B-(rows[max(j-1,0)][i]||0))+u*(A-(rows[min(j+2,L)][i]||0)))}let y=v(0),h=v(1),d=v(2),s=sin(a),c=cos(a),k=shape?shape(y,s,c):0;return [x+v(5)+(h+e+k)*s,y,v(3)-(d+e+k)*c,r[4]+(b[4]-r[4])*u,col===2&&K?(K===2?21:K===3?2:6):col??material(y,s,c)]}
  if(K===70&&rows[0][4]!==2&&N>=28){for(let j=0;j<L*4;j++){let a=j*2.399,t=(j+.5)/4,[x,y,z,b]=point(a,t,.005);grid(7,4,(u,v)=>[x+.006*cos(T*u)*sin(PI*v),y+.009*cos(PI*v),z+.006*sin(T*u)*sin(PI*v),b,24]);for(let d of [-1,1])for(let i of [-1,0,1])grid(2,1,(u,v)=>[x+.016*u*d*cos(a)+.007*sin(PI*u)*sin(a),y+i*(.003+.007*u)+.002*v,z+.016*u*d*sin(a)-.007*sin(PI*u)*cos(a),b,22])}}
  grid(N,L*2,(u,t)=>point(T*u,t*L,K===70&&rows[0][4]!==2?.006*sin(135*u+773*t):0));if(ribs){let w=K>=75||K===63||K===64?.00103:K>=31?(K===33?.0022:.00117):K===27?.003:K===21?.0021:K>=22&&K!==28?.00184:K===17?.0035:K===16||K===18?.0021:K>=11?.0012:.00165,web=K===31||K===33?19:K===27?19:K===21?2:K===13?17:K===18?2:K>=11?22:2
@@ -107,9 +107,9 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  let face=loft([[1.548,.001,.001,-.091,2],[1.558,.043,.052,-.075,2],[1.578,.062,.075,-.052,2],[1.605,.075,.091,-.035,2],[1.636,.084,.103,-.029,2],[1.667,.088,.1,-.024,2],[1.701,.09,.102,-.021,2],[1.729,.085,.097,-.018,2],[1.755,.068,.08,-.017,2],[1.773,.041,.048,-.017,2],[1.78,.001,.001,-.017,2]],0,56,red,18,.027,(y,s,c)=>[1,3,4,5,22,36].includes(K)?sculpt(y,s,c):c>0?.012*Math.exp(-s*s*34-((y-1.642)/.022)**2):0)
  for(let S of [-1,1]){
  if(K===101){
- for(let [size,e,col] of [[1,.004,0],[.86,.008,5]])grid(25,10,(u,v)=>face(S*(.68+(u-.5)*1.16*size),4.61+1.28*u*u+size*(v-.5)*2.32*sin(PI*u)**.7,e,col))
+ for(let [size,e,col] of [[1,.004,0],[.86,.008,5]])grid(25,10,(u,v)=>face(S*(.68+(u-.5)*1.16*size),4.61+1.45*u*u+size*(v-.5)*2.7*sin(PI*u)**.7,e,col))
  // hood: oval opening swept back into a soft crown
- for(let layer of [0,1])grid(45,24,(u,v)=>{let a=u*PI,c=cos(a),w=cos(v*PI*.5),f=(1-c)/2,R=w*(1-.035*layer);return [S*sin(a)*(.143+.043*f+.026*sin(v*PI))*R,1.633+c*.166*R-.023*f*w,-.175+.35*sin(v*PI*.5)+.052*f*w-.008*layer,25+2*f*w,layer?3:1]})
+ for(let layer of [0,1])grid(45,24,(u,v)=>{let a=u*PI,c=cos(a),w=cos(v*PI*.5),f=(1-c)/2,R=w*(1-.035*layer);return [S*sin(a)*(.083+.111*f+.019*sin(v*PI))*R,1.635+c*.168*R-.002*f*w,-.176+.32*sin(v*PI*.5)+.111*f*w-.008*layer,25+2*f*w,layer?3:1]})
  for(let i=0;i<5;i++)grid(10,2,(u,v)=>[S*.088+(u-.5)*.054,.067+.009*i+.004*v,-.147+i*.019-.011*sin(PI*u),S===1?5:8,1])
  }
  if(!K||K===2||K===3&&S<0||K===6||K===7||K===9)
@@ -150,6 +150,8 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(scoot){k=0;tilt=spin=roll=twist=lift=run=0;bend=-.25;look=.23}
  const gw=b.spiderBody.cut===101&&!seat,solo=(t*3.72-.55),hop=min(1,t*6),idle=gw&&!k&&!air&&!sw&&speed<.1
  b.quiet=idle?(b.quiet||0)+dt:0;let pointe=b.quiet>12?sin(PI*min(1,(b.quiet-12)%14/2)):0
+ if(gw&&air&&!k&&g.vy<3&&b.upGwen){b.spinStart=time.now;b.upGwen=false}if(gw&&g.vy>5)b.upGwen=true
+ if(gw&&air&&!k&&time.now-b.spinStart<.55)spin=T*(time.now-b.spinStart)/.55
  if(gw){if(k===1||k===2){bend=.34;roll=.24;look=-.25}if(k===3||k===10||k===19){spin=r;tilt=0;roll=.19*h;bend=.13;lift=.11*h}if(k===4)tilt=-2.8;if(duck){lift=-.28*duck;bend=-.69*duck}if(k>=11&&k<=16){let j=(k-11)%3;spin=j===2?0:r;roll=.24*h;lift=[.09,-.28,.41][j]*h;bend=-.26*h}if(k===20){spin=T*hop;tilt=0;roll=.09*sin(solo*17);bend=-.24;lift=.69*sin(PI*hop)}if(k===22)tilt=lift=0;lift+=.11*pointe}
  const old=b.prev,current=b.prev=[],tight=k>=11&&k<=20,rate=tight?42:k===3||k===10||k===22?36:k===5||k===8?31:k?22:19
  b.lastPose=k
