@@ -25,7 +25,7 @@ town(7,-1565,-968);town(8,-1480,-966);town(9,-1545,-890);town(11,-1650,-662)
 town(16,-1532,-480);townLabel(-1532,2.35,-479.7,'Welcome to\nWESTVIEW',590,0,'#ffedbf','#22524a',58)
 for(let z of [-412,-715,-878])townLabel(-1529,2.56,-350-34*Math.round((-350-z)/34)+.25,'SPEED\nLIMIT\n35',95,0,'#151920','#fffef1',24)
 camp(16,-1774,221);baseLabel(-1774,2.35,221.3,'UNITED STATES ARMY\nCAMP LEHIGH ARMY BASE\n✦      ★      ✦\n78TH INFANTRY DIVISION\nBIRTHPLACE OF CAPTAIN AMERICA',607,0,'#163454','#eddaae',31)
-camp(15,-1777,220);camp(17,-1751,219);camp(18,-1820,104);camp(19,-1845,171);camp(20,-1677,102);camp(21,-1760,155);spawn({ny:true,ensign:true,at:[7,-4480,20,-85],passable:true})
+camp(15,-1777,220);camp(17,-1751,219);camp(18,-1820,104);camp(19,-1845,171);camp(20,-1677,102);camp(21,-1760,155);spawn({ny:true,ensign:true,at:[7,-4479.88,21,-85],size:[6,6,6],passable:true})
 put(16,-1293,-211);label(-1293,2.35,-210.7,'↑  WESTVIEW\n←  CAMP LEHIGH',600,0,'#fff5d7','#21513e',46)
 spawn({ny:true,at:[7,-4540,5.7,-134],passable:true,color:[.97,.065,78],'light/lamp':{intensity:145,range:13,castShadow:false}})
 for(let side of [-1,1])for(let j=0;j<38;j++){let z=-506-j*12;if(Math.min(Math.abs(z+640),Math.abs(z+820),Math.abs(z+940))<16)continue;let x=-1520+side*(44+6*Math.sin(j));spawn({ny:true,borough:j%5,passable:false,at:[7,x-2760,.18,z+140],size:[1.55,1.65,1.55]})}
