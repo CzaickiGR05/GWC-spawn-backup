@@ -3,7 +3,7 @@ export {attributes} from 'lib/mesh'
 export const schema='bool',bounds=112
 export const surfaces={viaductTar:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
 export const shader=material(surfaces).replace('return Painted_(color,',`if(c.material.x<.71&&abs(normal.y)>.8){
-let p=c.at.xz+vec2f(3000.,0.);let q=max(vec2f(abs(p.x)-27.,p.y-102.5),vec2f(0.));let d=abs(length(q)-13.);let w=3.8+5.2*(1.-smoothstep(50.,76.,p.y));let tar=surface(viaductTar,c,4.);let coat=metroStreet(c.at,p,vec2f(d,max(10.01,p.y-40.)),tar.color,tar.normal,w);return Painted_(coat.color,c.at,coat.normal,.84,0.,coat.emissive,1.,false);}
+let p=c.at.xz+vec2f(3000.,0.);let q=max(vec2f(abs(p.x)-27.,p.y-102.5),vec2f(0.));let d=abs(length(q)-13.);let w=3.8+5.2*(1.-smoothstep(50.,76.,p.y));var flatRoad=c;flatRoad.normal=vec3f(0.,1.,0.);let tar=surface(viaductTar,flatRoad,4.);let k=clamp((p.y-48.5)/54.,0.,1.);let roadN=normalize(vec3f(0.,1.,-.787*k*(1.-k))+.38*(tar.normal-vec3f(0.,1.,0.)));let coat=metroStreet(c.at,p,vec2f(d,p.y-40.),tar.color,roadN,w);return Painted_(coat.color,c.at,coat.normal,.84,0.,coat.emissive,1.,false);}
 let v=grained(c.at.xz*.013+c.at.y*.002);color*=.68+.43*v.x+.22*grained(c.at.xz*.16).y;return Painted_(color,`)
 export function mesh(m){build(m,g=>{
 const iron=[.39,.049,176],lip=[.53,.058,168],black=[.27,.027,194],stone=[.69,.031,83],road=[.366,.009,242],gold=[.82,.137,81],white=[.9,.015,85]
