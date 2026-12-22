@@ -72,7 +72,7 @@ for(let o of v.hero===5?[foot]:[foot,hand]){let k=!seat&&(v.hover||e===2||j.dash
 if(p.player===me){if(v.hover&&!p.jetSound)p.jetSound=sound('cdn/sfx-high-tech-turbine-armored-rocket-hover-wind-loop.mp3',null,{loop:true,gain:.24});if(p.jetSound){p.jetSound.rate=.9+jet*.64;if(!v.hover){p.jetSound.stop(.2);p.jetSound=null}}}
 }}
 function state(p){return p.armor||(p.armor={heat:0,last:-5,chain:0,shots:[],next:0,side:1})}
-export function thrust(p,m,d,x,z,jump,r){let j=state(p),t=time.now,v=p.voyage,h=p.walk.jump,air=m.airborne,k=mainCamera.rotation.x;j.pitch=k;j.bank=-x*.56
+export function thrust(p,m,d,x,z,jump,r){let j=state(p),t=time.now,v=p.voyage,h=p.walk.jump,air=m.airborne,k=mainCamera.rotation.x;if(p.at.x< -4850&&p.at.x> -8640&&v.hero===4&&v.hover&&Math.abs(mainCamera.eye.look.tilt)<.21)k=0;j.pitch=k;j.bank=-x*.56
 if(v.hero===5)return glide(p,j,m,d,x,z,jump,r)
 if(jump){if(t-j.last<.39&&air){v.hover=!v.hover;j.last=-5;m.vy=0;sound('cdn/sfx-jet-ignition-booming-whoosh.mp3',p)}else{j.last=t;if(!air||m.swims){m.vy=8.6;j.hop=t+.3;sound('cdn/sfx-short-pneumatic-thruster.mp3',p)}}}
 let boost=v.hover&&z>.28&&(v.rt.held||v.dash.held)&&!v.lt.held&&!v.ultimate.held&&!(j.beam>t);if(!boost&&v.jet>.6)j.brake=t+.55;v.jet+=((boost?1:0)-v.jet)*(1-Math.exp(-d*(boost?4:9)));j.burn=boost?min(1,(j.burn||0)+d*.43):0;let top=88+254*j.burn**3,speed=v.hover?12:v.hero===5?4.2:5.4,f=z*speed+v.jet*top*cos(k),l=x*speed,g=1-Math.exp(-d*9)
