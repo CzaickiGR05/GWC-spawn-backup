@@ -354,3 +354,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Venom swing and zip strands now follow each posed palm at draw time instead of fixed shoulder offsets. White webs unchanged.
 2026-12-22 • Venom ranged hits spray flecks and splat against the aimed surface, receding after impact. No damage change.
 2026-12-22 • Venom Flow controls stride, torso and idle expression. Independent coils, claw pulls, follow-through and four gestures; traversal physics unchanged.
+2026-12-22 • Standalone slots 2–11 use the original Venom rig, attacks and vehicles. Anti-Venom alone casts ivory swing/zip strands.
