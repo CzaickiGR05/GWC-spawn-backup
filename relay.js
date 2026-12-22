@@ -18,7 +18,7 @@ function remember(v){
  r[0]=first
 }
 function can(p){const v=p.voyage;return v.inGame&&v.mode===3&&v.hp>0&&LevelManager.canChange(p)&&!p.inquiry&&!p.crossing&&!p.showroom&&!p.fittingRoom&&!p.fallState&&!p.taken&&!p.finalShot&&!p.exiting}
-function playable(p,i){return unlocked(p,i)&&(!p.voyage.seat&&!p.deck||cast[i]?.humanoid===true&&cast[i].canDrive!==false)}
+function playable(p,i){return unlocked(p,i)&&(!p.voyage.seat&&!p.deck||p.voyage.seat?.motorArt===26||cast[i]?.humanoid===true&&cast[i].canDrive!==false)}
 function listFor(p){const list=[],r=p.voyage.recentCast
  for(let j=1;j<6;j++){let i=r[j]-1;if(i>=0&&i!==p.voyage.hero&&!list.includes(i)&&playable(p,i))list.push(i)}
  // New players can build their history without going through a second menu.
