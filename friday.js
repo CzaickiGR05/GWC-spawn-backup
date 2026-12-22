@@ -11,13 +11,13 @@ function part(parent,id,x,y,z,r=0,u=0,b=0){let l=o.bits[i]||(o.bits[i]=spawn({ho
 let speed=m?hypot(m.x,m.z):0,h=min(1,speed/3),ride=!!v.seat;o.phase=(o.phase||0)+speed*dt*3.4;let a=sin(o.phase)*h
 let em=v.jUntil>t?v.jEm:0,E=em?sin((v.jUntil-t)*1.208):0,um=v.jBag>t,slam=um?(1-cos((v.jBag-t)*9.52))*.5:0,hit=v.jSwing>t?sin((v.jSwing-t)*4.83):0,c=v.jCombo,throwing=v.jThrow>t?sin((v.jThrow-t)*6.54):0
 if(!o.rest||h>.02||em||hit||um||throwing||ride)o.rest=t;let idle=min(1,max(0,t-o.rest-12)*.65),wipe=em===2||em===4?E:0,tilt=em===3?(E>.6?-.52:0):em===1?.5*E:.262*idle
-let body=part(o,0,0,ride?.46:.89+.038*a*a-.16*slam,0,-.045-.09*h-.62*slam-.29*hit,.12*a+hit*(c===1?-.65:.9),-.043*a)
+let body=part(o,0,0,ride?.46:.89+.038*a*a-.16*slam,0,-.045-.09*h-.29*slam-.29*hit,.12*a+hit*(c===1?-.65:.9),-.043*a)
 part(body,1,0,.831,-.084,-.065+.04*sin(t*2),idle*(p?.player===me?max(-1.45,min(1.45,Math.atan2(sin(mainCamera.rotation.y+3.14-p.rotation.y),cos(mainCamera.rotation.y+3.14-p.rotation.y)))):1),tilt)
 for(let s of [-1,1]){let right=s===1,attack=right?(c===1?0:c===2?2.94:1.64):c===1?1.6:0
 let arm=part(body,2,s*.265,.521,0,ride?1.18:um?2.84-2*slam:-.31*a*s+.08+attack*hit+(right?2.33*throwing:0)+wipe*.83,0,s*(.14+.12*h+(c===0?.86*hit:0)-.51*wipe))
 let fore=part(arm,3,0,-.292,0,.19+.15*h+(em===1&&right?1.57*E:0)+wipe*(.57+.22*sin(t*6))+.47*hit)
 if(right){if(ride||um||throwing)part(body,6,.219,.082,0,-1.44);else part(fore,6,0,-.364,0,-.38+.72*hit+.51*wipe,.36+1.05*wipe+(c===0?hit*1.54:0))}
 let thigh=part(body,4,.108*s,0,0,ride?1.54:.59*a*s+.13*h+(m?.airborne?.65:0),0,s*.079);part(thigh,5,0,-.396,0,ride?-1.42:-.16*h-.55*max(0,-s*cos(o.phase))*h-(m?.airborne?.94:0))}
-if(um)part(body,9,0,.99-.98*slam,-.46,((p.at.space===4?1.26:1.86)*slam))
+if(um)part(body,9,0,.99-.29*slam,-.46,-(p.at.space===4?1.32:1.52)*slam)
 while(o.bits.length>i)destroy(o.bits.pop())}
 export function step(dt){for(let p of having('voyage','player')){let v=p.voyage,o=p.killer;if(v.hero!==17||!v.inGame||p.crossing||v.jMorph>time.now){if(o){for(let b of o.bits)destroy(b);destroy(o);p.killer=null}continue}if(!o)o=p.killer=killer([p,0,-.9,0],0);pose(o,p,dt)}}
