@@ -70,7 +70,7 @@ export function column(x,z,space){
  let ridge=sat(e/32)*sat((Math.abs(z)-470)/160)*sat((Math.abs(u-400)-42)/56+sat((880-z)/130));let relief=(z>620&&u< -230?17:5)*(1+.44*Math.sin(u*.026)+.37*Math.cos(z*.033+u*.012));
  let built=(u>142&&u<569&&z>443&&z<982)||(z< -1350&&u>312&&u<830)||(u>1115&&u<1300&&z>60&&z<510)
  let bluff=(u< -230&&z>640?1.55:1)*relief+1.7*Math.sin(u*.073+z*.058)+1.4*Math.cos(z*.091-u*.038)
- let grade=sat((gap-(u< -230?45:13))/(u< -230?32:46)),urban=built?0:sat((Math.abs(z)-476)/160)
+ let edgeB=Math.min(Math.max(142-u,u-569,443-z,z-982),Math.max(312-u,u-830,z+1350),Math.max(1115-u,u-1300,60-z,z-510));let grade=sat((gap-(u< -230?45:13))/(u< -230?32:46)),urban=sat(edgeB/67)*sat((Math.abs(z)-476)/160)
  return Math.min(.31+grade*grade*(3-2*grade)*urban*sat((e-5)/44)*Math.max(.4,bluff),Math.max(-9,coast*.29))}}
  if(u>=76&&z< -449&&u<235){let q=z+560,t=sat((q-49)/58),d=Math.abs(u-160+40*t*t*(3-2*t)),bank=sat((d-13)/13)*sat((q-44)/13)*sat((111-q)/16)+sat((-q-24)/22)+sat((Math.abs(u-160)-36)/16)*sat((44-q)/12)*sat((q+24)/13);return Math.min(.31-.13*sat((q-85)/26)*sat(10-d)+bank*(2.7+1.39*Math.sin(u*.187+q*.105)+.93*Math.cos(q*.19)),Math.max(-8,coast*.62))}
  if(u>=-77&&u<76&&z< -449){let q=z+560,w=Math.abs(u),t=sat((q-50)/55),lane=Math.abs(w-40*t*t*(3-2*t)),fringe=sat((lane-11)/10)*sat((q-50)/13)*sat((111-q)/10)*sat((75-w)/12);return Math.min(.31-.13*sat((q-90)/21)*sat(10-Math.abs(w-40))+fringe*(1.12+.74*Math.sin(u*.22+q*.13)),Math.max(-8,coast*.62))}
