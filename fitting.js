@@ -1,3 +1,4 @@
+import {strap} from "./strap"
 import {edition} from './printRun'
 import {suit} from './iron'
 import {spawnSpider} from './spiderBody'
@@ -109,7 +110,7 @@ function model(slot,i,skin,point,height,turn){
  slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
  if(i===7&&!slot.shield)slot.shield=spawn({buckler:true,at:[slot.mount,-.37,1.12,-.23],rotation:[0,.54,0],passable:true})
  if(!slot.performer)slot.performer=spawn({...(loftOf(skin)?{loft:loftOf(skin)}:{}),printRun:edition(skin),brine:!!skin.visualOverride?.drenched,fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
- let b=slot.performer;b.avatar.grounded=true
+ let b=slot.performer;b.avatar.grounded=true;if(i===7&&slot.shield)strap(slot.shield,b)
  pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',i===1?.123:-.024,.06*Math.sin(time.now*.74),.016,.62)
  }
  return [5,x,base,z]

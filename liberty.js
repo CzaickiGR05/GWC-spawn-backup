@@ -1,3 +1,4 @@
+import {strap} from "./strap"
 import {pose} from 'lib/motion'
 import {raycast} from 'lib/ray'
 import {sound} from 'lib/sound'
@@ -52,5 +53,5 @@ if(b?.avatar&&!seat&&!p.fallState)stance(b,j,t,h)
 let arm=j.guard||team||j.crash>t||j.until>t&&j.e!==1,back=seat||h>.75&&!arm&&t-j.last>1&&j.draw==null,low=j.low||j.land>t,slam=t-j.last<.37&&j.combo===2,fly=j.fly&&!seat
 let q=fly?j.fly.o:team?j.star:seat?null:low?pt(a,r,0,-.79,.12):back?pt(a,r,0,.43,-.23):arm?pt(a,r,-.05,.35,.55):pt(a,r,-.32,.24+(slam?.54:0),.19+(t-j.last<.32?.35:0))
 let at=seat&&b?.at?[b,0,.56,.155]:loc(q||a),rot=seat?[0,PI,0]:fly?[1.4,0,t*23]:low?[PI/2,r,0]:[team?.35:0,r+(back?PI:arm?0:.77),0]
-if(back&&!seat&&b?.at){at=[b,0,.35,.22];rot=[0,PI,0]}if(!j.disc?.at)j.disc=spawn({buckler:true,passable:true,at,rotation:rot});j.disc.at=at;j.disc.rotation=rot
+if(back&&!seat&&b?.at){at=[b,0,.35,.22];rot=[0,PI,0]}if(!j.disc?.at)j.disc=spawn({buckler:true,passable:true,at,rotation:rot});if(!fly&&!team&&!low&&!seat&&!j.guard&&!(j.crash>t)&&strap(j.disc,b,back))continue;if(j.disc.bone!==undefined)delete j.disc.bone;j.disc.at=at;j.disc.rotation=rot
 }}
