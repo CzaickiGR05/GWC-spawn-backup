@@ -5,7 +5,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u8',bounds=420
 export const surfaces={tura:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',basaltG:'cdn/texture-charcoal-blue-grey-roof-slate-shingles.png.pbr.json'}
 export const shader=material(surfaces).replace('return Painted_(',`if(giza(c.thing)==1.){let q=c.at.xz-vec2f(-5200.,6000.);let i=floor((c.at.y-12.+.001)/.68);let p=select(q.y,q.x,abs(q.y)>abs(q.x));let u=p/1.72+.577*i;let v=fract((c.at.y-12.)/.68);let seam=min(abs(fract(u)-.5)*1.72,min(v,1.-v)*.68);color=(color+.12)*vec3f(1.22,.96,.68)*(.88+.12*sin(floor(u+.5)*31.+i*52.)-.54*exp(-seam*42.));}return Painted_(`)
-export function plateau(){function put(giza,x,y,z,s=1,a=0){spawn({ny:true,giza,at:[7,x-5200,y,z+6000],rotation:[0,a,0],size:[s,s,s],passable:false})}
+export function plateau(){function put(giza,x,y,z,s=1,a=0){spawn({ny:true,giza,at:[7,x-5200,y,z+6000],rotation:[0,a,0],size:[s,s,s],passable:false,"physics/body":{kinematic:true,shape:"mesh"}})}
 put(1,0,12,0);put(2,0,12,0);put(3,0,12,0);put(4,0,12,0)
 for(let s of [-1,1]){for(let z of [123,102,80,58,36])fire(s*(z===123?7:4),1,z);for(let [x,y,z] of [[6,0,-6],[10,3,-16],[16,2,10],[19,3.4,-6],[9,5,-23]])fire(x*s,y,z);for(let z of [137,151,166])put(6,s*16,12,z,1.24)}
 function fire(x,y,z){put(5,x,y+12,z);spawn({ny:true,passable:true,at:[7,x-5200,13.56+y,z+6000],color:[.88,.17,68],'fx/emit':{fire:1.3,glow:2,push:[0,1,0],lasts:.78},'light/lamp':{range:17,intensity:165,castShadow:false}})}
@@ -31,7 +31,7 @@ if(k===5){cyl(B,0,-.65,0,.48,1.54,.23);cyl(B,0,.8,0,.25,.46,.78);cyl(G,0,1.23,0,
 if(k===6){for(let i=0;i<8;i++)cyl(i%3?L:D,0,i*.96,0,1.19-i*.047,.95,1.13-i*.047);cyl(L,0,7.6,0,.9,.84,1.55);box(D,0,8.56,0,3,.4,3)}if(k===8){for(let i=0;i<6;i++)box(D,sin(i),i*.19,cos(i),2-i*.17,.64,1.55,.21)}
 },surfaces,undefined,l)}
 let air,echo,coal,rim
-export function step(dt){let p=mainCamera?.eye?.own,a=p?.at,inside=a?.space===7&&Math.hypot(a.x+5200,a.z-6000)<1660
+export function step(dt){for(let hero of having("voyage","motion/move")){let b=hero.at;if(b.space!==7||hero.voyage.seat)continue;let u=Math.abs(b.x+5200),v=b.z-6000,r=Math.max(u,Math.abs(v));if(r>117||v>0&&u<11&&b.y<36||b.y<49&&r<64)continue;let floor=13.58+.68*Math.min(199,Math.floor((116-r)/.57));if(r<=116&&b.y<floor&&b.y>floor-3){b.y=floor;hero.motion.move.vy=Math.max(0,hero.motion.move.vy)}}let p=mainCamera?.eye?.own,a=p?.at,inside=a?.space===7&&Math.hypot(a.x+5200,a.z-6000)<1660
  if(!inside&&!air)return
  if(!air){air=sound('cdn/sfx-soft-dry-desert-wind-loop.mp3',null,{gain:0,loop:true});echo=sound('cdn/sfx-deep-vast-echoing-stone-temple-room-tone-loop.mp3',null,{gain:0,loop:true});coal=sound('cdn/sfx-crackling-campfire-loop.mp3',null,{gain:0,loop:true})}
  let f=inside?Math.min(1,Math.max(0,(6119-a.z)/14),Math.max(0,(6116-a.y-a.z)/6),Math.max(0,(112-Math.abs(a.z-6000)-a.y*.65+20)/8),Math.max(0,(116-Math.abs(a.x+5200)-a.y*.8)/8)):0
