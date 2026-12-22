@@ -5,8 +5,32 @@ let w=a.wear;for(let [i,k] of w.entries())Object.assign(k,{tone:[blue,blue,brown
 w[3].close='laces';w[1].close='zip';w[1].closeTone=dark
 function part(on,matter){let shapes=[];a.also.push({on,matter,blend:0,shapes});return (at,size,tone,turn=[0,0,0],mirror=false,shape='box')=>shapes.push({shape,at,...(shape==='box'?{size,round:.002}:{r:size}),tone,turn,mirror})}
 let h=part('head','metal'),l=part('head','leather'),c=part('chest','leather'),b=part('hips','leather'),s=part('chest','metal')
-h([0,.055,-.008],[.111,.115,.127],blue,[],false,'ball');h([0,.034,.08],[.099,.022,.037],blue,[],false,'ball');h([.093,0,0],[.017,.059,.079],blue,[],true,'ball');h([.111,.009,0],[.004,.011,.043],metal,[29,0,0],true);h([.111,.025,-.013],[.003,.005,.028],white,[15,0,0],true)
-h([.011,.074,.117],[.006,.028,.003],metal,[-12,0,22],true);h([0,.067,.119],[.012,.003,.003],metal);l([.078,-.049,.045],[.009,.061,.006],brown,[-30,3,9],true);l([.045,-.111,.072],[.05,.012,.009],brown,[0,19,15],true);l([.08,-.066,.065],[.013,.008,.012],metal,[],true)
+// SSR pressed shell, eye welts and leather suspension. Dimensions in mm.
+const ink='#121922',shell='#1f3044',welt='#2d4054',hide='#42261f',piping='#6a4433',paint='#d0cbc1'
+const mm=p=>p.map(x=>x*.001)
+function patch(at,r,col,mirror=true,turn=[0,0,0],matter='leather'){a.also[0].shapes.push({shape:'ball',at:mm(at),r:mm(r),tone:col,mirror,turn,matter})}
+function cord(points,r,col,matter='leather',mirror=true){a.also[0].shapes.push({shape:'curve',points:points.map(mm),r:[r*.001,r*.001],tone:col,mirror,matter})}
+patch([0,44,-12],[105,103,130],shell,false)
+patch([0,4,-55],[99,84,83],shell,false)
+patch([85,18,-15],[20,63,91],shell)
+patch([89,-23,-12],[13,45,39],hide)
+cord([[57,11,88],[73,51,65],[76,97,8],[74,87,-88],[62,-41,-111]],2,ink)
+// eye opening stitched into the cheek guards
+const eye=[[0,-18,112],[12,5,109],[41,13,103],[64,0,91],[74,-19,79],[53,-37,92],[20,-29,106],[0,-18,112]]
+cord(eye,10,shell);cord(eye.map(([x,y,z])=>[x,y-6,z+5]),3,ink)
+cord([[0,-17,119],[19,5,115],[40,7,112],[60,-2,102],[70,-17,90]],3,welt)
+cord([[51,-35,91],[76,-31,70],[92,-21,44],[95,14,28]],10,shell)
+patch([79,9,54],[17,38,37],shell,true,[0,28,0])
+// helmet stencil
+h([.01,.062,.119],[.0058,.024,.002],paint,[-12,4,22],true);h([0,.054,.121],[.014,.004,.002],paint);h([0,.082,.115],[.006,.004,.002],paint)
+for(let i=0;i<3;i++)cord([[106,32-i*7,21-i*3],[107,55-i*10,13-i*2],[107,54-i*10,-8],[105,51-i*10,-29+i*7]],4-i*.65,paint,'cloth')
+// double layer yoke and chin cup
+cord([[95,-13,30],[89,-47,44],[74,-81,48],[51,-99,76],[24,-111,96],[0,-112,99]],9,hide)
+cord([[96,-18,-23],[92,-55,12],[74,-81,48]],8,hide)
+cord([[100,-18,34],[94,-47,48],[79,-78,52],[52,-95,82],[21,-106,101]],1.6,piping)
+patch([0,-110,96],[35,15,13],hide,false)
+for(let n of [-1,1])l([.057+n*.005,-.094+n*.003,.076-n*.005],[.002,.011,.008],'#948879',[0,46,-21],true)
+patch([97,-34,23],[4,5,5],metal,true,[0,0,0],'metal')
 for(let i=-2;i<=2;i++)c([i*.044,-.128,.084-i*i*.003],[.022,.14,.009],i%2?red:white,[11,i*8,0]);for(let i=0;i<5;i++){let q=i*1.256637;s([Math.sin(q)*.026,.073+Math.cos(q)*.026,.123],[.011,.03,.004],metal,[0,0,-72*i]);s([Math.sin(q)*.051,.073+Math.cos(q)*.051,.123],[.005,.013,.004],metal,[0,0,-72*i])}
 c([.128,.131,.014],[.024,.016,.105],brown,[0,0,0],true);c([.118,.042,.069],[.022,.114,.01],brown,[-10,25,-6],true);c([0,-.008,.128],[.02,.212,.009],brown,[0,0,-38]);c([-.073,-.104,.14],[.024,.02,.004],metal,[0,0,-38]);c([-.073,-.104,.145],[.018,.013,.003],brown,[0,0,-38]);for(let i=0;i<2;i++){let x=.078+i*.064,z=.135-i*.04;b([x,.036,z],[.03,.045,.021],brown,[0,25+i*23,0],true);b([x,.05,z+.018],[.031,.019,.009],'#714433',[0,25+i*23,0],true);b([x,.04,z+.028],[.004,.004,.004],metal,[],true)}b([0,.04,.15],[.038,.028,.009],metal)
 export const soldier={height:1.88,width:.64,person:JSON.stringify(a,(k,v)=>typeof v==='number'?Math.round(v*10000)/10000:v)}
