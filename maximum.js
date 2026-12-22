@@ -38,7 +38,7 @@ export function acrobat(p,m,dt,x,z,jump,r){
  if(j.aim>t||j.slash>t||p.shoulder||j.super>t){p.rotation.y=r;p.faceAimUntil=t+.12}
 }
 function circle(p,k,size,seconds){let a=p.at,o=spawn({at:[a.space,a.x,a.y-.67,a.z],mercPart:k,passable:true,size:[size,.9,size],ends:time.now+seconds});return o}
-export function maximum(p,dt,input,boxes,fish,remove){let j=p.merc||(p.merc={}),v=p.voyage,t=time.now,a=p.at,r=mainCamera.rotation.y,k=mainCamera.rotation.x,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],f=[-sin(r),0,-cos(r)],m=p.motion.move
+export function maximum(p,dt,input,boxes,fish,remove){let j=p.merc||(p.merc={}),v=p.voyage,t=time.now,a=p.at,r=p.strikeYaw??mainCamera.rotation.y,k=mainCamera.rotation.x,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],f=[-sin(r),0,-cos(r)],m=p.motion.move
 if(j.ammo==null)j.ammo=14;
 if(p.fallState||v.seat){cancel(j);return}
 if(hypot(m.x,m.z)>.35||p.shoulder||j.super>t||j.slash>t||j.load>t||input.fire||input.fight||input.trick||input.ultimate||m.airborne){j.idle=0;j.em=0}else j.idle=(j.idle||0)+dt;if(j.idle>15)j.idle=0

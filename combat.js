@@ -1,3 +1,4 @@
+import {guide} from './closeFight'
 import {earnUM} from './umRate'
 import {cleave} from "./cleave"
 import {savage} from './savage'
@@ -37,7 +38,7 @@ import {siege} from './siege'
 import {linebacker} from './gridFight'
 export function fightStep(p,dt,input){
 let v=p.voyage,q=v.hero,a=p.at
-if(v.mode<3||v.hp<=0){endSilk(p);p.roar?.stop(.1);p.roar=null;p.power=p.gates=0;p.fireState=null;p.weaponQuiet=0;if(gun&&q<2){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
+if(v.mode<3||v.hp<=0){p.closeLink=null;endSilk(p);p.roar?.stop(.1);p.roar=null;p.power=p.gates=0;p.fireState=null;p.weaponQuiet=0;if(gun&&q<2){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
 if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
 p.weaponClock=(p.weaponClock||0)+dt
 let clock=p.weaponClock,last=p.lastSwing??-2
@@ -54,6 +55,7 @@ if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(fish.silkStop>time.now?0:l
  if(b<3)fish.warnFX=false;if(b>=3.6&&!fish.warnFX){fish.warnFX=true;label(f,'⚠   LUNGE');audio('cdn/sfx-huge-ocean-splash.mp3',[1,f.x,.35,f.z],1.65)}
 if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35);if(a.z< -30&&Math.abs(a.x)<4&&a.y<2){hurt(p,25,'SHARK STRIKE',1,5,3)}}
 if(lock>0&&q&&barrel){let t=6-lock,u=Math.min(1,t/.53);barrel.at=[1,barrel.fromX*(1-u)+(f.x+2.6)*u,barrel.fromY*(1-u)+(-.81+.15*Math.sin(clock*5))*u+Math.sin(u*Math.PI)*2,barrel.fromZ*(1-u)+f.z*u];barrel.rotation=[u*7.52+.2*Math.sin(t*4),t,.3*Math.cos(t*6)];line(f,barrel.at,11,.046,.05);if(t>=.53&&!barrel.splashed){barrel.splashed=true;strikeAt('water',{x:f.x+2.6,y:-1.34,z:f.z,nx:0,ny:1,nz:0},false)}}}
+guide(p,input)
 if(q>=3){if(gun){remove(gun);gun=null}if(barrel){remove(barrel);barrel=null}
  if(q===17)cleave(p,dt,input,targets,fish,remove);else if(q===16)savage(p,dt,input,targets,fish,remove);else if(q===15)terror(p,dt,input,targets,fish,remove);else if(q===13)stormStrike(p,dt,input,targets,fish,remove);else if(q===12)smash(p,dt,input,targets,fish,remove);else if(q===11)siege(p,dt,input,targets,fish,remove);else if(q===10)linebacker(p,dt,input,targets,fish,remove);else if(q===9)vengeance(p,dt,input,targets,fish,remove);else if(q===8)maximum(p,dt,input,targets,fish,remove);else if((q===7||q===4)&&shieldFu(p,dt,input,targets,fish,remove)){}else if(q===6)optic(p,dt,input,targets,fish,remove);else if(q>=4&&q!==14)weapons(p,dt,input,targets,fish,remove);else silkFight(p,dt,input,targets,fish,remove)
  if(fish&&!v.boss){lastDive(fish);fish=null}return}
@@ -64,7 +66,7 @@ if(!q){
  else if(ammo<6&&(input.reload||(!ammo&&delay<=0))&&ult<=0){load=1.55;audio('cdn/sfx-metallic-cylinder-click-open-brass-cases-rattling-and-clack-shut.mp3',p)}
  p.roundsLeft=ammo;p.loadingGun=load>0
 }
-let cam=mainCamera,h=cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.32||input.fight&&delay<=0&&!load&&!ult,n=melee?(q?13:(clock-last<.32?combo:clock-last<1?combo+1:0)%2?18:8):ult>0&&!q?5:q?6:load>0?12:5
+let cam=mainCamera,h=p.strikeYaw??cam.rotation.y,k=cam.rotation.x,x=-Math.sin(h),z=-Math.cos(h),hand={x:a.x-z*.24+x*.43,y:a.y+(v.panic?.14:.38)+Math.sin(k)*.39,z:a.z+x*.24+z*.43},melee=clock-last<.32||input.fight&&delay<=0&&!load&&!ult,n=melee?(q?13:(clock-last<.32?combo:clock-last<1?combo+1:0)%2?18:8):ult>0&&!q?5:q?6:load>0?12:5
 if(input.fire||input.fight||input.trick||input.ultimate)p.faceAimUntil=time.now+.42
 const shooter=actor(p),raise=(p.shoulder||input.fire||time.now-(p.shotAt??-5)<.34)&&!melee&&!load&&!input.fight
 clearIdle(shooter)

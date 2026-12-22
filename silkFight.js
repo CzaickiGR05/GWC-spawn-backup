@@ -25,7 +25,7 @@ function danger(p,list){let a=p.at,t=time.now
  for(let f of near(a,3.2,'fx/emit'))if(f.fx.emit.fire>.54&&!f.burning)return f
 }
 export function silkFight(p,dt,input,boxes,fish,remove){
- const t=time.now,a=p.at,v=p.voyage,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,X=-sin(r),Z=-cos(r),s=p.silkKit||(p.silkKit={ammo:10,next:0,regen:0,pose:0,end:0,dodge:0,chain:0,last:-2}),list=(a.space===4||a.space===7)?foes():boxes.filter(b=>b.t?.at).map(b=>b.t)
+ const t=time.now,a=p.at,v=p.voyage,m=p.motion.move,c=mainCamera,r=p.strikeYaw??c.rotation.y,k=c.rotation.x,X=-sin(r),Z=-cos(r),s=p.silkKit||(p.silkKit={ammo:10,next:0,regen:0,pose:0,end:0,dodge:0,chain:0,last:-2}),list=(a.space===4||a.space===7)?foes():boxes.filter(b=>b.t?.at).map(b=>b.t)
  if(fish)list.push(fish)
  const gw=v.hero===14
  function stage(k,d){return spawn({at:[a.space,a.x,a.y-.89,a.z],size:[3.125,3.125,3.125],rotation:[0,p.rotation.y,0],passable:true,encore:k,ends:t+d})}
@@ -67,7 +67,7 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  sound('cdn/sfx-heavy-swing-whoosh-thud.mp3',p,{gain:.4,rate:1.32})
  if(p.spSenseUntil>t&&s.threat?.at){let o=s.threat;thread(wrist(p,false),point(o,true),.23,.26);impact(o,2);p.spSafe=t+.68;if(time.scale===1){time.scale=.25;slow=.35}sound('cdn/sfx-elastic-whip-snap-sticky-thwip.mp3',p)}}
  else if(s.buffer>t&&(!s.pose||s.pose===17||s.pose===18)){
- s.buffer=0;let air=m.airborne&&!m.swims;s.chain=t-s.last<.88&&air===s.air?(s.chain+1)%3:0;s.air=air;s.last=t;action((air?14:11)+s.chain,[.25,.31,.39][s.chain]);s.victim=pick(true);s.turn=r;if(s.victim){let b=s.victim.at;s.turn=atan2(a.x-b.x,a.z-b.z)}sound('cdn/sfx-baton-air-swoosh-whack.mp3',p,{gain:.55,rate:1.38-.12*s.chain})}
+ s.buffer=0;let air=m.airborne&&!m.swims;s.chain=t-s.last<.88&&air===s.air?(s.chain+1)%3:0;s.air=air;s.last=t;action((air?14:11)+s.chain,[.25,.31,.39][s.chain]);s.victim=p.closeLink?.end>t?p.closeLink.target:pick(true);s.turn=r;if(s.victim){let b=s.victim.at;s.turn=atan2(a.x-b.x,a.z-b.z)}sound('cdn/sfx-baton-air-swoosh-whack.mp3',p,{gain:.55,rate:1.38-.12*s.chain})}
  else if(input.fire&&s.ammo&&t>=s.next&&(!s.pose||s.pose===17||s.pose===18)){
  action(s.left?18:17,.18);s.next=t+.132;s.ammo--;s.regen=t+.64;s.pitch=k;p.shotAt=t;p.faceAimUntil=t+.2
  let o=pick(false),z=c.at,dir=[X*cos(k),sin(k),Z*cos(k)],h=o?null:catchSilk(p,z,dir,46),b=o?point(o):h||{x:z.x+dir[0]*46,y:z.y+dir[1]*46,z:z.z+dir[2]*46};thread(wrist(p,s.left),b);s.left=!s.left;if(h)stick(a.space,h,dir);else if(o?.tackle===2||o?.jewel===16||o?.jewel===17){let mark=catchSilk(p,z,dir,dist(z,b)+.2);if(mark?.thing===o)stick(a.space,mark,dir)}impact(o,1);sound('cdn/sfx-elastic-whip-snap-sticky-thwip.mp3',p,{gain:.47,rate:s.left?1.12:1.04})}

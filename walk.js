@@ -1,3 +1,4 @@
+import {footwork} from './closeFight'
 import {ascend} from './thunder'
 import {bound} from './gamma'
 import {stalk} from './lunarStep'
@@ -44,7 +45,7 @@ export function step(own, dt) {
   if(own.voyage.hero===15)surf(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===13)ascend(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===12)bound(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===11)stomp(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if((own.voyage.hero===9||own.voyage.hero===10))stalk(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===8)acrobat(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===7)rush(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===6){steps(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if((own.voyage.hero===4||own.voyage.hero===5)){thrust(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if(own.voyage.hero===16&&Math.max(own.voyage.vnCar,own.voyage.vnDash)>time.now){let r=mainCamera.rotation.y,h=own.voyage.vnCar>time.now?32:27;own.rotation.y=r;go.x=-h*Math.sin(r);go.z=-h*Math.cos(r);go.vy=Math.min(0,go.vy)-30*dt;own.voyage.spPose=0}else if(spider){wants=stood=0;weave(own,go,dt,right,forward,!!pad?.pressed()||hand.jump.pressed,mainCamera?.rotation?.y||0)}else{
   if (pad?.pressed() || hand.jump.pressed) wants = LATE; else if (wants > 0) wants -= dt;
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
-  if (own.voyage.hero!==2 && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
+  if (!(own.closeLink?.end>time.now) && own.voyage.hero!==2 && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
   const turn = mainCamera?.rotation?.y || 0, sin = Math.sin(turn), cos = Math.cos(turn);
   const pace=own.voyage.hero===17?(own.voyage.jBag>time.now?0:own.shoulder?.34:hand.slow.held?.92:.62):own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
   const vx = go.x + (wx - go.x) * gain, vz = go.z + (wz - go.z) * gain;
@@ -57,11 +58,12 @@ export function step(own, dt) {
   }
   const fell = go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
-  const oldX=own.at.x,oldZ=own.at.z;
+  footwork(own,dt);const oldX=own.at.x,oldZ=own.at.z;
   if(own.voyage.hero===17&&go.swims){go.y=-3;own.sunkWalk=true}else if(own.sunkWalk){go.y=0;own.sunkWalk=false}move(own, dt);
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if(own.voyage.hero>=4&&(own.voyage.hover||own.armor?.shot>time.now||own.armor?.beam>time.now||own.armor?.strike>time.now||own.armor?.ward))own.rotation.y=mainCamera.rotation.y; if(spider){afterWeave(own,go,fell);resolve(own)}
   else if(own.voyage.hero>=8){}else if(own.voyage.hero===7)dropIn(own,fell);else if(own.voyage.hero===6)landed(own,fell);else if(own.voyage.hero>=4)grounded(own,fell);else if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)
+  if(own.closeLink?.end>time.now)own.rotation.y=own.closeLink.face
   if(!me.god){for(let t of near(own,1.55,'locals')){
    let x=own.at.x-t.at.x,z=own.at.z-t.at.z,r=Math.hypot(x,z),gap=t.motion?.limp?.85:.68
    if(r<.001||r>1.36||Math.abs(own.at.y-t.at.y)>1.32)continue

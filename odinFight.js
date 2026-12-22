@@ -8,7 +8,7 @@ import {scatter} from './fracture'
 import {rebound} from './rebound'
 import {raycast} from 'lib/ray'
 const {sin,cos,hypot,min,max}=Math
-export function strike(p,dt,input,boxes,fish,remove){let v=p.voyage,a=p.at,t=time.now,j=p.storm||(p.storm={}),r=mainCamera.rotation.y,k=mainCamera.rotation.x,small=equipped(p,thor).weaponLoadout==='mjolnir',gold=j.ult>t
+export function strike(p,dt,input,boxes,fish,remove){let v=p.voyage,a=p.at,t=time.now,j=p.storm||(p.storm={}),r=p.strikeYaw??mainCamera.rotation.y,k=mainCamera.rotation.x,small=equipped(p,thor).weaponLoadout==='mjolnir',gold=j.ult>t
 if(p.fallState||v.seat){j.fly=false;j.windup=0;j.shot=null;return}
 const crash=()=>sound('cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',p,{rate:1.24}),whip=()=>sound('cdn/sfx-metal-disc-fast-whoosh.mp3',p,{rate:small?1.2:.77}),hand=()=>{let reach=j.fly?.67+.49*(j.glide||0):.5;return {space:a.space,x:a.x+.39*cos(r)-reach*sin(r),y:a.y+.36,z:a.z-.39*sin(r)-reach*cos(r)}}
 function wave(o,d,n,chain,done=new Set()){let list=(a.space===4||a.space===7)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[];if(fish)list.push(fish);for(let u of near([a.space,o.x,o.y,o.z],d+14,'motorArt'))list.push(u)

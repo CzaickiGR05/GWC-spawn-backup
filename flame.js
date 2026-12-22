@@ -5,7 +5,7 @@ import {sound} from 'lib/sound'
 import {smash,scatter} from './fracture'
 import {trip} from './reactions'
 import {raycast} from 'lib/ray'
-export function flame(p,dt,input,targets,fish,remove){let v=p.voyage,a=p.at,t=time.now,f=p.fireState||(p.fireState={heat:0,next:0,shots:[]}),c=mainCamera,r=c.rotation.y,x=-Math.sin(r),z=-Math.cos(r),D=[x*Math.cos(c.rotation.x),Math.sin(c.rotation.x),z*Math.cos(c.rotation.x)]
+export function flame(p,dt,input,targets,fish,remove){let v=p.voyage,a=p.at,t=time.now,f=p.fireState||(p.fireState={heat:0,next:0,shots:[]}),c=mainCamera,r=p.strikeYaw??c.rotation.y,x=-Math.sin(r),z=-Math.cos(r),D=[x*Math.cos(c.rotation.x),Math.sin(c.rotation.x),z*Math.cos(c.rotation.x)]
 function spark(pos,n,size,life){return spawn({drake:n,at:pos,size:[size,size,size],rotation:[0,r,0],passable:true,ends:t+life})}
 if(input.ultimate&&!p.power&&!(p.gates>0)&&v.charge>=100){v.charge=0;p.gateYaw=r;p.gates=1.5;p.umLeft=75;f.cap=15;f.start=t;sound('cdn/sfx-magic-portal-rising-whoosh.mp3',p)}
 if(p.gates>0){let i=Math.floor((1.5-p.gates)*2);if(f.i!==i){f.i=i;spark([a.space,a.x+x*4,a.y+.48,a.z+z*4],9,1,.85)}if((p.gates-=dt)<=0){p.power=10;f.i=-1}}

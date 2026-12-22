@@ -12,7 +12,7 @@ function burst(at,n=1){spawn({at,crescent:6,rotation:[.14,time.now*3,0],size:[n,
 function tone(name,p,gain=.54,rate=1){sound(name,p,{gain,rate})}
 function reset(j){j.swing=j.em=j.drive=j.aim=j.vault=j.idle=j.dash=j.shot=j.release=j.contact=j.repeat=0;j.queue=j.glide=false}
 export function vengeance(p,dt,input,boxes,fish,remove){
- const v=p.voyage,a=p.at,m=p.motion.move,t=time.now,j=p.luna||(p.luna={}),r=mainCamera.rotation.y,k=mainCamera.rotation.x
+ const v=p.voyage,a=p.at,m=p.motion.move,t=time.now,j=p.luna||(p.luna={}),r=p.strikeYaw??mainCamera.rotation.y,k=mainCamera.rotation.x
  if(p.fallState||v.seat){reset(j);return}
  let list=(a.space===4||a.space===7)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[]
  if(fish)list.push(fish)
