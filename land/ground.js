@@ -126,7 +126,7 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 }
 
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
-fn metroStreet(siteAt:vec3f,p:vec2f,D:vec2f,baseTar:vec3f,roadNorm:vec3f)->Lit{let d=min(D.x,D.y);var a=baseTar*.52+vec3f(.025);if(d>9.){a=vec3f(.32,.311,.29)*(.87+baseTar.r);if(min(fract(p.x/2.),fract(p.y/2.))<.016){a*=.68;}}else if(max(D.x,D.y)>10.){if(abs(d-.16)<.078){a=vec3f(.93,.51,.04);}if(d>8.6||abs(d-4.4)<.09&&fract((p.x+p.y)/6.)<.52||max(D.x,D.y)<13.&&fract(d*.82)<.55&&!(p.x>132.&&p.x<268.)){a=vec3f(.82);}}let grime=grained(p*.0027);let fineNY=grained(p*.023);let tracks=abs(abs(d-4.35)-1.02);a*=.88+.48*grime.x+.26*fineNY.y-.28*(1.-smoothstep(.09,.42,tracks))-.32*exp(-abs(d-8.9)*1.8);let drain=length(fract((p+vec2f(1.,5.))/20.)*20.-10.);if(drain<.48&&d<8.){a=vec3f(.044+.02*sin(drain*118.));}if(d>9.&&min(fract(p.x/2.),fract(p.y/2.))<.018){a*=.59;}return Lit(a,siteAt,roadNorm,.84,0.,a*.09);}
+
 fn fragment(c:VertexOutput)->Lit{
  if(u32(camera.space)==7u){if(c.at.y< -.6){return Lit(vec3f(.01,.095,.15),c.at,c.normal,.2,.14,vec3f(.01,.05,.085));}let p=c.at.xz+vec2f(3000.,0.);if(p.x< -760.&&p.x> -1100.&&p.y>390.&&p.y<680.){let q=p+vec2f(930.,-510.);let u=q-vec2f(36.,12.);let v=ground(c,1,3.);let f=length(vec2f((q.x+.27*q.y)/139.,q.y/100.));let lawn=vec3f(.059,.14,.036)*(.66+v.color.g*1.51);let walk=abs(f-.85)<.035||length(u)<47.||abs(u.y)<4.&&u.x<0.||abs(u.x)<4.&&u.y>0.;let cL=select(lawn,vec3f(.38,.344,.28)*(.68+v.color.r),walk);return Lit(cL,c.at,v.normal,.9,0.,cL*.07);}if(p.y< -680.&&p.y> -1210.&&p.x>390.){let q=p-vec2f(720.,-930.);let a=ground(c,2,5.);let t=ground(c,1,5.);let lane=min(min(abs(q.y),abs(abs(q.y)-189.)),abs(abs(q.x)-90.));let d=min(lane,abs(abs(q.x)-264.));let edge=max(abs(q.x)-269.,abs(q.y)-196.);var col=vec3f(.058,.087,.041)*(.74+.63*grained(p*.005).r);if(d<8.&&edge<0.){col=vec3f(.09)*(.74+.53*grained(p*.004).r);if(abs(d-5.7)<.12||d<.1&&fract((q.x+q.y)/8.)<.54){col=vec3f(.69,.52,.23);}if(d>6.){col+=vec3f(.13);}}if(q.x>320.||c.at.y<.14){col=vec3f(.124)*(.7+.65*grained(p*.003).r);}return Lit(col,c.at,t.normal,.89,0.,col*.06);}if(p.y>940.&&p.x> -228.){
 let tar=ground(c,2,5.);let sand=ground(c,0,3.);let n=grained(p*.004);let lawn=ground(c,1,3.);var col=sand.color*(.89+.26*n.g);var norm=sand.normal;
@@ -136,10 +136,10 @@ if(p.y< -677.||p.y>462.||p.x< -492.||p.x>1124.||p.x>806.&&p.y< -228.||p.x>733.&&
  let lawn=ground(c,1,4.);let road=ground(c,2,4.);let sand=ground(c,0,4.);let n=grained(p*.005);var col=(vec3f(.044,.092,.023)+lawn.color*vec3f(.16,.29,.12))*(.61+.83*n.r);let D=abs(fract((p+40.)/80.)*80.-40.);let d=min(D.x,D.y);
  let cityGrid=(p.x>160.&&p.x<558.&&p.y>465.&&p.y<968.)||(p.y< -1375.&&p.x>346.&&p.x<820.)||(p.x>1140.&&p.x<1280.&&p.y>80.&&p.y<486.)||(p.x< -444.&&p.x> -710.&&p.y>956.&&p.y<1174.);
  if(p.y>1090.&&p.x>130.||p.y>790.&&p.x>674.&&c.at.y<.38){col=sand.color;}
- if(cityGrid&&d<10.&&c.at.y>.14){return metroStreet(c.at,p,D,road.color,road.normal);}
+ if(cityGrid&&d<10.&&c.at.y>.14){return metroStreet(c.at,p,D,road.color,road.normal,9.);}
  if(c.at.y<.01){col=vec3f(.173,.143,.094)*(.54+n.g);}return Lit(col,c.at,lawn.normal,.9,0.,col*.06);}
 if((p.x< -209.&&p.x> -452.&&abs(p.y)<372.)||(p.y>370.&&p.y<452.&&p.x> -292.&&p.x<52.)||(p.y>444.&&p.y<529.&&p.x> -202.&&p.x< -36.)){
- let asp=ground(c,2,4.);return metroStreet(c.at,p,abs(fract(p/80.)*80.-40.),asp.color,asp.normal);}
+ let asp=ground(c,2,4.);return metroStreet(c.at,p,abs(fract(p/80.)*80.-40.),asp.color,asp.normal,9.);}
 if((p.y>373.&&p.x<200.)||(p.x>161.&&p.x<232.&&p.y< -145.&&p.y> -406.)||(p.x>689.&&p.y> -211.&&p.y<365.&&length(p-vec2f(840.,60.))>259.&&!(p.x<850.&&min(abs(p.y+120.),abs(p.y-200.))<8.))||(p.x>240.&&p.x<690.&&p.y>415.&&p.y<429.+7.*sin(p.x*.05))){
 let grass=ground(c,1,3.);let n=grained(p*.004);var col=(vec3f(.042,.09,.021)+grass.color*vec3f(.17,.28,.1))*(.67+n.g*.75);if(p.y>376.&&p.x<180.&&abs(length((p+vec2f(64.,-375.))*vec2f(.91,1.))-115.)<2.6){col=vec3f(.31,.27,.2)*(.73+n.r*.5);}if(c.at.y<.02){col=vec3f(.14,.123,.085)*(.42+n.r);}return Lit(col,c.at,grass.normal,.93,0.,col*.05);}
 if(p.x>689.&&p.y> -211.&&p.y<331.){
@@ -209,7 +209,7 @@ if(e>0.){col=vec3f(.32,.311,.29)*(.87+s.color.r);if(min(fract(p.x/2.),fract(p.y/
 else{if(crossD>6.5){if(abs(dst-.16)<.078&&w>3.){col=vec3f(.93,.51,.04);}if(e> -.37||w>7.&&abs(dst-w*.49)<.09&&fract((p.x+p.y)/6.)<.52){col=vec3f(.82);}}
 if(q.y>123.&&q.y<127.&&fract(q.x*.86)<.52){col=vec3f(.81);}if(abs(q.y-122.)<.19){col=vec3f(.82);}let tracks=abs(abs(dst-select(w*.5,w*.49,w>7.))-1.02);col*=1.-.28*(1.-smoothstep(.09,.42,tracks))-.32*exp(-abs(e+.1)*1.8);if(e> -.74&&e< -.16&&fract((p.x+p.y)/19.)<.046){col=vec3f(.033+.024*sin((p.x+p.y)*71.));}}
 col*=.88+.48*grime.x+.26*fine.y;return Lit(col,c.at,s.normal,.84,0.,col*.09);}
-let m=grained(p*.004);let stripe=.94+.06*sin(p.x*.68+p.y*.19);let grass=(vec3f(.044,.094,.025)+t.color*vec3f(.16,.29,.12))*(.84+m.x*.37)*stripe;return Lit(grass,c.at,t.normal,.92,0.,grass*.06);}return metroStreet(c.at,p,D,s.color,s.normal);}
+let m=grained(p*.004);let stripe=.94+.06*sin(p.x*.68+p.y*.19);let grass=(vec3f(.044,.094,.025)+t.color*vec3f(.16,.29,.12))*(.84+m.x*.37)*stripe;return Lit(grass,c.at,t.normal,.92,0.,grass*.06);}return metroStreet(c.at,p,D,s.color,s.normal,9.);}
  if(u32(camera.space)==4u){let p=c.at.xz-vec2f(1200.,0.);let s=ground(c,3,3.);let b=ground(c,4,4.);let path=min(abs(p.x-2.*sin(p.y*.12)),abs(p.y-.15*p.x+2.*sin(p.x*.14)));let t=max(1.-smoothstep(13.,14.,length(p)),1.-smoothstep(2.,3.,path+s.height));let green=vec3f(.088,.39,.028)*(.69+s.color.g+s.height*.47+.22*sin(p.x*.5));return Lit(mix(mix(vec3f(.38,.19,.105),green,smoothstep(.49,.81,c.normal.y)),vec3f(.62,.4,.21)*(.48+b.color.r),t),c.at,normalize(mix(s.normal,b.normal,t)+c.normal),.83,0.,vec3f(0.));}
  let ray9=camera.at-c.at;
  let view9=normalize(ray9);

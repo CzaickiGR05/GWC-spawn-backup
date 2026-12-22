@@ -143,6 +143,7 @@ fn shoreWear(p:vec3f)->f32{
  let b=sin(dot(v,vec2f(-1.55,1.97))+.82*sin(v.x*2.4));
  return .47*a+.33*b+.2*sin(dot(v,vec2f(6.6,4.4))+a+b);
 }
+fn metroStreet(siteAt:vec3f,p:vec2f,D:vec2f,baseTar:vec3f,roadNorm:vec3f,width:f32)->Lit{let d=min(D.x,D.y);var a=baseTar*.52+vec3f(.025);if(d>width){a=vec3f(.32,.311,.29)*(.87+baseTar.r);if(min(fract(p.x/2.),fract(p.y/2.))<.016){a*=.68;}}else if(max(D.x,D.y)>10.){if(abs(d-.16)<.078){a=vec3f(.93,.51,.04);}if(d>width-.4||width>6.&&abs(d-4.4)<.09&&fract((p.x+p.y)/6.)<.52||max(D.x,D.y)<13.&&fract(d*.82)<.55&&!(p.x>132.&&p.x<268.)){a=vec3f(.82);}}let grime=grained(p*.0027);let fineNY=grained(p*.023);let tracks=abs(abs(d-width*.48)-1.02);a*=.88+.48*grime.x+.26*fineNY.y-.28*(1.-smoothstep(.09,.42,tracks))-.32*exp(-abs(d-width+.1)*1.8);let drain=length(fract((p+vec2f(1.,5.))/20.)*20.-10.);if(drain<.48&&d<8.){a=vec3f(.044+.02*sin(drain*118.));}if(d>width&&min(fract(p.x/2.),fract(p.y/2.))<.018){a*=.59;}return Lit(a,siteAt,roadNorm,.84,0.,a*.09);}
 fn lit(s: Lit) -> vec4f {
  if(u32(camera.space)==5u){
  let n=s.normal;let key=max(0.,dot(n,normalize(vec3f(-.7,.8,.9))));let fill=max(0.,dot(n,normalize(vec3f(.7,.05,.32))));let edge=pow(1.-clamp(dot(n,normalize(camera.at-s.at)),0.,1.),3.);
