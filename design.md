@@ -332,3 +332,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Instead of separate long styles, all unhelmeted long-haired Thor skins share Vanaheim Battle hair per creator.
 
 2026-12-22 • Thor 12–16 MCU Stormbreaker, 17–19 What If animated and 20–21 Comics inked Mjolnir. Use Vanaheim waves for unhelmeted long hair.
+
+2026-12-22 • Hot Dog: replace rigid chest-only bun with foam on chest, waist and hips to bend with Thor.
