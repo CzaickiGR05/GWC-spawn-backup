@@ -16,7 +16,7 @@ function turn(x,y,z,a,fn){g.save();g.translate(x,y,z);g.rotate(0,a,0);fn();g.res
 function beam(c,x,y,z,X,Y,w,d){g.save();g.translate(x,y,z);g.rotate(0,0,Math.atan2(x-X,Y-y));block(c,0,0,0,w,Math.hypot(X-x,Y-y),d);g.restore()}
 function windowBay(x,y,z,n=3,h=2.85){let w=n*.87;for(let i=0;i<=n;i++)block(i&&i<n?trim:pale,x-w/2+.87*i,y,z+.17,i&&i<n?.105:.19,h,.22);for(let Y of [y,y+h,y+h*.63])block(trim,x,Y-.068,z+.17,w+.38,.136,.31);block(pale,x,y-.22,z+.18,w+.59,.16,.44);block(trim,x,y+h+.095,z+.13,w+.56,.135,.42)}
 function batt(x,y,z,w,d){for(let [i,t] of [[0,.36],[.25,.67],[.4,.42]])block(trim,x,y+i,z,w+t,.17,d+t);for(let s of [-1,1]){for(let j=0;j<=10;j++)block(stone,x+(w-.86)*(j/10-.5),y+.55,z+s*(d-.65)/2,.86,.95,.67);for(let j=1;j<8;j++)block(stone,x+s*(w-.72)/2,y+.55,z+(d-.65)*(j/8-.5),.72,.95,.77)}}
-function gable(x,y,z,w,h,d){let tri=Z=>[[x-w/2,y,Z],[x,y+h,Z],[x+w/2,y,Z]],a=tri(z+d/2),b=tri(z-d/2);paint(stone);if(w>12){cap(a);cap(b)}else{for(let side of [-1,1]){let Y=w>6?2.62:1.94;let u=w/2*(1-Y/h);let Z=z+side*d/2;g.tri([x-u,y+Y,Z],[x+u,y+Y,Z],[x,y+h,Z]);if(side===-1)g.quad([x-w/2,y,Z],[x+w/2,y,Z],[x+u,y+Y,Z],[x-u,y+Y,Z])}}g.restore();paint(roof);for(let i=0;i<2;i++)g.quad(a[i],a[i+1],b[i+1],b[i]);g.restore();for(let s of [-1,1])beam(iron,x,y+h,z+d/2,x+s*w*.51,y-.1,.28,.41);block(iron,x,y+h,z,.29,.2,d+.32)}
+function gable(x,y,z,w,h,d){let tri=Z=>[[x-w/2,y,Z],[x,y+h,Z],[x+w/2,y,Z]],a=tri(z+d/2),b=tri(z-d/2);paint(stone);if(w>12){if(x===0)cap(a)}else{for(let side of [-1,1]){let Y=w>6?2.62:1.94;let u=w/2*(1-Y/h);let Z=z+side*d/2;g.tri([x-u,y+Y,Z],[x+u,y+Y,Z],[x,y+h,Z]);if(side===-1)g.quad([x-w/2,y,Z],[x+w/2,y,Z],[x+u,y+Y,Z],[x-u,y+Y,Z])}}g.restore();paint(roof);for(let i=0;i<2;i++)g.quad(a[i],a[i+1],b[i+1],b[i]);g.restore();for(let s of [-1,1])beam(iron,x,y+h,z+d/2,x+s*w*.51,y-.1,.28,.41);block(iron,x,y+h,z,.29,.2,d+.32)}
 // keep and gatehouse
 batt(0,20.42,-4,14,27);batt(0,10.8,10,16,9);windowBay(0,13.64,9.52,4,4.12);windowBay(0,5.83,14.53,6,3.6)
 for(let s of [-1,1]){for(let z of [-17.4,9.4]){block(trim,s*6.86,10.8,z,.44,9.8,.5);block(stone,s*6.63,20.6,z,1.36,1.86,1.28);block(trim,s*6.63,22.4,z,1.47,.17,1.39)}
@@ -25,7 +25,7 @@ block(stone,s*3.45,0,15.7,1.14,5,2.51);block(trim,s*2.91,0,16.9,.36,3.15,.43);bl
 block(stone,0,4.64,15.71,8.2,.63,2.64);block(trim,0,5.17,15.7,8.68,.26,3.22)
 for(let i=-16;i<16;i++){let x=i*.18,y=3.04+1.23*(1-(i/16)**2),Y=3.04+1.23*(1-((i+1)/16)**2);beam(trim,x,y,15.75,x+.18,Y,.37,2.7);block(stone,x+.09,(y+Y)/2+.1,15.76,.182,4.78-(y+Y)/2,2.48);if(i%3===0)block(trim,x,5.39,17.11,.17,.77,.17)}block(trim,0,6.1,17.11,6.47,.16,.24)
 for(let s of [-1,1]){
-turn(19*s,0,-2,pi/2,()=>gable(0,10.95,0,24.2,5.86,24.8));gable(23*s,10.78,-2,10.27,5.7,30.7);windowBay(23*s,11.27,13.36,3,1.86)
+turn(19*s,0,-2,s*pi/2,()=>gable(0,10.95,0,24.2,5.86,24.8));gable(23*s,10.78,-2,10.27,5.7,30.7);windowBay(23*s,11.27,13.36,3,1.86)
 for(let j of [-1,1])beam(iron,23*s,15.38,13.42,23*s+j*3.8,11,.21,.29)
 for(let i=-2;i<=2;i++)block(iron,23*s+i*.69,13.45,13.41,.11,2.6-Math.abs(i)*.65,.16)
 for(let y of [1.91,6.46]){for(let x of [12,16,29.6])windowBay(x*s,y,9.51,2);windowBay(23*s,y,13.01,4);windowBay(23*s,y,-17.14,4);turn(s*31.26,0,-2,s*pi/2,()=>{for(let i=-2;i<=2;i++)windowBay(i*4.25,y,0,3)});turn(s*13,0,-13.56,pi,()=>windowBay(0,y,0,4))}
