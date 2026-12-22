@@ -58,8 +58,8 @@ export function step(own, dt) {
   }
   const fell = go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
-  footwork(own,dt);const oldX=own.at.x,oldZ=own.at.z;
-  if(own.voyage.hero===17&&go.swims){go.y=-3;own.sunkWalk=true}else if(own.sunkWalk){go.y=0;own.sunkWalk=false}move(own, dt);
+  const priorStep=footwork(own,dt);const oldX=own.at.x,oldZ=own.at.z;
+  if(own.voyage.hero===17&&go.swims){go.y=-3;own.sunkWalk=true}else if(own.sunkWalk){go.y=0;own.sunkWalk=false}move(own, dt);if(priorStep){go.x=priorStep[0];go.z=priorStep[1]}
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if(own.voyage.hero>=4&&(own.voyage.hover||own.armor?.shot>time.now||own.armor?.beam>time.now||own.armor?.strike>time.now||own.armor?.ward))own.rotation.y=mainCamera.rotation.y; if(spider){afterWeave(own,go,fell);resolve(own)}
   else if(own.voyage.hero>=8){}else if(own.voyage.hero===7)dropIn(own,fell);else if(own.voyage.hero===6)landed(own,fell);else if(own.voyage.hero>=4)grounded(own,fell);else if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)

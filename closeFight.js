@@ -35,5 +35,5 @@ export function guide(p,input){
 export function footwork(p,dt){let l=p.closeLink,m=p.motion.move
  if(!l?.waiting||!l.target.at||m.airborne||l.fire<=time.now||dt<=0)return
  let d=hypot(p.at.x-l.target.at.x,p.at.z-l.target.at.z),speed=min(13,max(0,d-1.45)/max(dt,l.fire-time.now))
- m.x=-sin(l.angle)*speed;m.z=-cos(l.angle)*speed
+ const prior=[m.x,m.z];m.x=-sin(l.angle)*speed;m.z=-cos(l.angle)*speed;return prior
 }
