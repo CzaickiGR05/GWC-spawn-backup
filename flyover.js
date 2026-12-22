@@ -1,7 +1,7 @@
 import {build,material} from 'lib/mesh'
 import {crossings} from './linksNY'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=610
+export const schema='u8',bounds=690
 export const surfaces={spanTar:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
 export const shader=material(surfaces).replace('return Painted_(color,',`if(normal.y>.85&&color.r<.035){let p=c.at.xz+vec2f(3000.,0.);var flat=c;flat.normal=vec3f(0.,1.,0.);let t=surface(spanTar,flat,4.);let D=min(abs(p.x-294.),min(abs(p.x-1110.),abs(p.x-960.)));let E=min(min(abs(p.y-880.),abs(p.y+1050.)),min(abs(p.y+120.),min(abs(p.y-40.),abs(p.y-200.))));let tar=metroStreet(c.at,p,vec2f(min(D,E),80.),t.color,normalize(normal+.34*(t.normal-flat.normal)),9.);return Painted_(tar.color,c.at,tar.normal,.84,0.,tar.emissive,1.,false);}return Painted_(color,`)
 export function mesh(m,l,t){build(m,g=>{
