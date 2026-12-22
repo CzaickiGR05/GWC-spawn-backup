@@ -417,3 +417,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Doom refers to himself in third person, including captions, roster, entry, combat and ambient dialogue.
 
 2026-12-22 • Nonverbal character sounds: alternate paired exertion, hurt, defeat and breathing takes with varied pitch. Death overrides hurt, quiet breathing yields to dialogue. Jason and Weapon XI use breath alone.
+
+2026-12-22 • Jason Standalone slots 8–13: Goes to Hell, X, Freddy Vs. Jason, Remake, NES, Savini. Original seven and dynamic weapon retained. X pieces 12–15 identify right arm and left leg armor.
