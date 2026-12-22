@@ -41,7 +41,7 @@ b.roll=(b.roll||0)+(bank*fly-(b.roll||0))*k
 // The pitch axis points local +Y down the velocity vector. Roll about +Y, never across it.
 let ford=seat?.motorArt===16,nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
 if(seat){k=1;e=0;brake=0;blast=false;b.roll=0}
-if(mark===140||mark>=150){fly*=.21;tilt=0;if(seat)j.ward=false}
+if(mark===140||mark>=150){fly*=.21;tilt=0;if(seat){j.ward=false;j.start=null}}
 if(dt>0&&v.hero===4)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)
 axis.at=seat?[seat,boat?0:ford?-.347:nyCar?-.315:buggy?-.42:-.39,boat?4.26:ford?.844:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
 b.at=[axis,0,0,0];b.rotation=[tilt,b.roll+twist+.34*land,.034*weight-.11*land];ease(b.head,land*(.69+.42*min(1,max(0,(1.06-remain)*4)))+fly*1.06+(e===1?.16:0)-tilt*.82,-.32*land-.14*b.roll-twist*.94,e===3?.3:-.027*weight,k)
@@ -122,11 +122,10 @@ if(v.hero===5){
  for(let s=-1;s<=1;s++){let q={x:a.x+cos(r)*s*2.45-sin(r)*4,y:a.y+(s?1:2.45)+sin(t*4+s)*.18,z:a.z-sin(r)*s*2.45-cos(r)*4};let o=j.guards?.[s+1];if(!o?.at){j.guards??=[];o=j.guards[s+1]=suit([a.space,q.x,q.y,q.z],r,140);o.size=[1.21,1.21,1.21];o.head.alloy=1411;for(let l of o.links){l.arm.rotation.x=1.44;l.wing.alloy=1416;l.wing.size=[1,1,1];l.wing.at=[o,l.s*.34,.54,0]}o.bits.push(spawn({sigil:2,at:[o,0,0,0],size:[.83,1.23,.83],passable:true}));burst(q,1)}o.at=[a.space,q.x,q.y,q.z];o.ends=j.command;for(let bit of o.bits)bit.ends=j.command
  if(shoot){let dest=foe[(j.volley+s)%foe.length]?.o.at||{x:a.x-sin(r)*12+cos(r)*s*3,y:a.y-.7,z:a.z-cos(r)*12-sin(r)*s*3};magic(q,dest,.094);magic({...dest,y:dest.y+15},dest,.16);burst(dest,2.3)}if(age>2.91&&!o.flash){o.flash=true;burst(q,1.7)}}
  if(shoot)for(let u of foe)if(!j.hit.has(u.o)){impact(u.o,180,true);j.hit.add(u.o)}return}
- let hold=v.trick.held||p.touchDash||v.dash.held&&!(v.hover&&p.walk.move.forward>.28)
- if(v.hover&&v.dash.held&&!hold&&!j.ward)j.start=null
- if(hold&&j.start==null&&!(j.wardCD>t))j.start=t
- if(j.start!=null){if(t-j.start>.19){j.ward=true;if(!j.shield?.at)j.shield=spawn({at:[p,0,0,0],sigil:2,passable:true,size:[1.39,1.39,1.39]});j.shield.ends=t+.06}
- if(!hold||t-j.start>4){if(j.ward){area(6,50);j.ward=false;j.wardCD=t+4}else{j.blinked=true;j.dash=t+.115;p.spSafe=t+.36;j.f=p.walk.move.forward*35;j.l=p.walk.move.right*35||(!j.f?35:0);burst(a,1);sound('cdn/sfx-short-pneumatic-thruster.mp3',p)}j.start=null}}
+ let hold=v.trick.held||p.touchDash
+ if(hold&&!j.ward&&j.start==null&&!(j.wardCD>t))j.start=t
+ if(j.start!=null&&!j.ward){if(t-j.start>=.19){j.ward=true;j.fieldEnd=t+5;j.start=null;seal(p,0,1.3)}else if(!hold){j.blinked=true;j.dash=t+.115;p.spSafe=t+.36;j.f=p.walk.move.forward*35;j.l=p.walk.move.right*35||(!j.f?35:0);burst(a,1);sound('cdn/sfx-short-pneumatic-thruster.mp3',p)}j.start=null}}
+ if(j.ward){if(t<(j.fieldEnd||0)){if(!j.shield?.at)j.shield=spawn({at:[p,0,0,0],sigil:2,passable:true,size:[1.39,1.39,1.39]});j.shield.ends=t+.06}else{area(6,50);j.ward=false;j.wardCD=t+4;j.start=null}}
  if(j.contact&&t>=j.contact){j.contact=0;seal(p,-.72,j.chain===2?4:1.45);if(j.chain===2)area(5,65);else for(let u of targets)if(u.dist<3.5){impact(u.o,j.chain?49:34);burst(u.o.at,.71)}}
  if(input.fight&&j.strike>t)j.queue=t+.43
  if(j.ward||j.slam||t<j.next)return

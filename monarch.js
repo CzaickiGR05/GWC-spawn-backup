@@ -4,14 +4,14 @@ export function glide(p,j,m,d,x,z,jump,r){let v=p.voyage,t=time.now,h=p.walk.jum
  if(j.slam){m.x=-34*sin(j.heading);m.z=-34*cos(j.heading);m.vy=-34;return}
  if(jump&&!(j.command>t)){if(t-j.last<.4&&m.airborne){v.hover=!v.hover;j.last=-5;m.vy=0;seal(p,-.8,1.04);sound('cdn/sfx-mystic-resonant-green-magic-whoosh.mp3',p)}else{j.last=t;if(!m.airborne||m.swims){m.vy=9;j.hop=t+.34;seal(p,-.82,.66)}}}
  let rush=v.hover&&z>.28&&(v.rt.held||v.dash.held)&&!v.lt.held&&!v.ultimate.held&&!j.ward&&!(j.command>t);v.jet+=((rush?1:0)-v.jet)*(1-exp(-d*(rush?3:10)))
- let speed=j.command>t?0:j.ward?2:v.hover?9:4.1,forward=z*speed+v.jet*53*cos(k),side=x*speed,g=1-exp(-d*(v.hover?6:13))
+ let speed=j.command>t?0:j.ward?2:v.hover?9:v.dash.held?7.6:4.1,forward=z*speed+v.jet*53*cos(k),side=x*speed,g=1-exp(-d*(v.hover?6:13))
  if(j.dash>t){forward=j.f;side=j.l;g=1;seal(p,0,.53,true)}else if(j.blinked){g=1;j.blinked=false;seal(p,0,.85,true)}else if(j.strike>t){side=0;forward=j.strike-t<.16?4:0}
  m.x+=(side*cos(r)-forward*sin(r)-m.x)*g;m.z+=(-side*sin(r)-forward*cos(r)-m.z)*g
  if(v.hover){let y=j.command>t?(j.command-t>2.5?2:0):(h.held||p.touchWing?12:v.downJet.held?-12:0)+v.jet*53*sin(k);m.vy+=(y-m.vy)*(1-exp(-d*12))+9.81*d;if(!m.airborne&&y<=0&&!(j.command>t))v.hover=false}else if(m.airborne)m.vy-=10*d
 }
 export function seal(p,y,r,vertical=false){spawn({at:[p.at.space,p.at.x,p.at.y+y,p.at.z],rotation:[vertical?1.57:0,p.rotation.y,0],size:[r,1,r],sigil:3,passable:true,ends:time.now+.29})}
 export function pose(p,b,j,d){let v=p.voyage,m=p.motion.move,t=time.now,a=b.axis,h=hypot(m.x,m.z),hover=v.hover,fly=v.jet,dive=j.slam,cast=j.command>t,spell=j.shot>t,ward=j.ward,e=j.until>t?j.emote:0
- let w=b.monarchStride=(b.monarchStride||0)+((!hover&&!m.airborne?min(1,h/3):0)-(b.monarchStride||0))*(1-exp(-12*d)),ph=b.beat=(b.beat||0)+d*w*(4+min(h,5)*.99),step=sin(ph)*w
+ let w=b.monarchStride=(b.monarchStride||0)+((!hover&&!m.airborne?min(1,h/3):0)-(b.monarchStride||0))*(1-exp(-12*d)),ph=b.beat=(b.beat||0)+d*w*(4+min(h,7.6)*.99),step=sin(ph)*w
  let flex=a.iron.doomMotion.value,weight=cos(ph-.22)*w*flex,breath=sin(t*2.17+.21*sin(t*.7))*flex,idle=(1-w)*(hover||hitBusy()?0:1),air=m.airborne&&!hover&&!dive
  function hitBusy(){return cast||ward||spell||dive||j.strike>t||e||airborne()}
  function airborne(){return m.airborne}
