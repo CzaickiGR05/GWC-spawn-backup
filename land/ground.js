@@ -157,7 +157,7 @@ fn fragment(c:VertexOutput)->Lit{
  if(fract(x*.11)<.48&&((abs(a-5.)<.095&&stripe>5.96)||(abs(a-9.)<.095&&stripe>9.96))){col=line;}
  let verge=mix(mix(dirt,grassNJ,smoothstep(.86,2.06,rim)),grassNJ,finish);
  col=mix(col,verge,smoothstep(-edge,edge,rim));let off=smoothstep(.2,1.7,rim);
- return Lit(col,c.at,normalize(mix(mix(tar.normal,lawn.normal,off),c.normal,grade)),mix(.86,.84,grade),col*mix(.07,.083,off)*(1.-grade));}
+ return Lit(col,c.at,normalize(mix(mix(tar.normal,lawn.normal,off),c.normal,grade)),mix(.86,.84,grade),0.,col*mix(.07,.083,off)*(1.-grade));}
  if(u32(camera.space)==7u&&x<=-4680.&&x> -7398.&&z<2840.&&(x<=-4910.||a<=21.)){
  let sand=ground(c,0,4.);let stone=ground(c,2,6.);let grassCA=ground(c,1,6.);let f=grained(c.at.xz*.018);let flat=smoothstep(.63,.94,c.normal.y);
  var col=mix((stone.color+.11)*vec3f(1.42,.69,.36),(grassCA.color+.07)*mix(vec3f(.47,.77,.39),vec3f(1.54,1.02,.35),smoothstep(.08,.78,t+.17*(f.x-.5))),flat*(.6+.4*f.x));
