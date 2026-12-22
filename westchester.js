@@ -36,7 +36,7 @@ for(let side of [-1,1])block(stone,14.8*s+side*2.15,10.9,7.12,.22,1.85,5.51);gab
 }
 block(iron,0,20,0,.128,7.34,.128,12)
 // approach
-block(path,0,.28,15.49,5.65,.63,2.46);for(let i=0;i<5;i++)block(path,0,.3,18.95-i*.51,7.14,.12+i*.125,.53)
+block(path,0,.28,15.52,5.65,.63,2.42);block(trim,0,5.41,15.71,8.1,.18,2.52);block(stone,0,10.61,11.95,11.05,.32,5.1);for(let i=0;i<5;i++)block(path,0,.3,18.95-i*.51,7.14,.12+i*.125,.53)
 for(let s of [-1,1]){
 for(let x of [7,18,29])for(let z of [23,34]){let X=x*s;block(leaf,X,.29,z,8,.42,7);for(let j of [-1,1]){block(leaf,X+j*3.79,.55,z,.61,.53,7);block(leaf,X,.55,z+j*3.19,7.23,.53,.63)}for(let [r,y,h] of [[1.91,.7,.45],[1.59,1.15,.53],[1.21,1.68,.57],[.86,2.25,.53],[.48,2.78,.39]])block(leaf,X,y,z,r,h,r,16)}
 for(let z of [21,29,39]){let X=s*3.48;block(iron,X,.31,z,.36,.61,.36,12);block(iron,X,.85,z,.11,3.15,.11,12);block(light,X,3.96,z,.34,.65,.34,8);for(let h of [3.9,4.57])block(iron,X,h,z,.53,.09,.53,8);block(iron,X,4.65,z,.21,.24,.21,8)}
