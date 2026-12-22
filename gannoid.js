@@ -6,7 +6,7 @@ import {build} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u32',local=true,pointerEvents='none'
 let last=-9,total=0,note=0,toast=null
-export function drop(at,amount,from=null){
+export function drop(at,amount,from=null){if(!ENABLE_GANNOIDS_ECONOMY)return
 
  let n=amount===500?10:Math.min(6,amount),phase=time.now*7
  for(let i=0;i<n;i++){
@@ -20,7 +20,7 @@ function collect(t,p){if(!add(p,t.gannoid))return
  total+=t.gannoid
  if(gap>.05||!note){sound('cdn/value.4aeef92871057e8c1410d5b4744a054029bbe3ba1561fbb82e74d4c19714d294.mp3',null,{gain:.23,rate:1+Math.min(.76,note++*.092)})}
  last=time.now
- if(!ENABLE_GANNOIDS_ECONOMY&&t.at.x>=-1500){destroy(t);return}
+ if(!ENABLE_GANNOIDS_ECONOMY){destroy(t);return}
  if(toast)destroy(toast)
  toast=spawn({text:`+${total}   GANNOIDS     /     ${p.voyage.gannoidsBalance}`,style:`position:absolute;top:18%;left:50%;transform:translateX(-50%);background:#0a192cd9;border-bottom:2px solid #ffca52;padding:8px 17px;font:bold 14px Arial;letter-spacing:1px;color:#ffe18b;white-space:nowrap;pointer-events:none;`,ends:time.now+1.6})
  destroy(t)}
@@ -56,7 +56,7 @@ let region=0
 export function trails(p){let id=p.voyage.inGame?district(p.at.x):0;if(region===id)return;region=id;if(!id)return
 function gold(x,z,y){y=(y??Math.max(.04,column(x,z,id===3?7:x>950?4:1)))+.69;let a=[id===2?4:id===3?7:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
 if(id===3){
- for(let o of owls){for(let i=-2;i<=2;i++)gold(o.x+i*4,o.z+26,.31)
+ if(ENABLE_GANNOIDS_ECONOMY)for(let o of owls){for(let i=-2;i<=2;i++)gold(o.x+i*4,o.z+26,.31)
  if([1,2,3,4,5,6,7,20,24,25].includes(o.i))for(let j=0;j<6;j++)gold(o.x-6,o.z+19,9+(o.h-8)*j/5)}
  for(let z of [-120,40,200])for(let j=0;j<16;j++)gold(-2875+10*j,z,.18)
  for(let i=0;i<17;i++){let u=i/16;gold(-2950+30*u,-80*u,168+24*Math.sin(Math.PI*u)+10*u);gold(-2960,40+15*i,126-55*u)}
