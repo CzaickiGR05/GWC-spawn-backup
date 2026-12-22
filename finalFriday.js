@@ -1,7 +1,7 @@
 export const finale=[
  ['goes_to_hell','Jason Goes to Hell','1993','The mask has sunk into the flesh.'],['x','Jason X','2001','Nanites rebuilt what the cold left behind.'],['freddy_vs_jason','Freddy Vs. Jason','2003','Heavy canvas over a shredded black shirt.'],['remake','Remake','2009','Quilted field coat and muddy cargo pants.'],['nes','NES','1989','Eight bits. One life left.'],['savini','Savini','2017','Forged below. Still wearing the chains.']
 ].map(([id,name,year,description],i)=>{let shaderProfile=i===4?'cel_comic':'pbr_realistic';return {id:'jason_'+id,name,slot:i+8,category:'Standalone',categoryId:'Standalone',isDefault:false,isUnlocked:true,description,firstAppearance:name+', '+year,shaderProfile,visualOverride:{shaderProfile,jCut:i+7}}})
-const black=[.108,0,0],cyan=[.898,.154,183],purple=[.51,.265,322],rust=[.394,.067,48],iron=[.281,.027,54],silver=[.842,.013,254],fire=[.73,.19,48],flesh=[.451,.069,46],red=[.46,.16,25]
+const black=[.108,0,0],cyan=[.898,.154,183],purple=[.51,.265,322],rust=[.394,.067,48],iron=[.281,.027,54],silver=[.65,.013,254],fire=[.73,.19,48],flesh=[.451,.069,46],red=[.46,.16,25]
 export function pixels(k,box){
  function block(c,x,y,z,w,h,d){box(black,x,y,z,w+.014,h+.014,d,0);box(c,x,y,z,w,h,d+.009,0)}
  if(!k){block(purple,0,.283,0,.231,.347,.149);block(purple,0,.625,0,.097,.102,.091);box(black,0,.28,-.161,.013,.315,.006,0);box(black,0,.04,0,.25,.017,.167,0);for(let i=0;i<5;i++)box(black,.034,.145+i*.082,-.163,.012,.012,.006,0)}
@@ -13,13 +13,13 @@ export function pixels(k,box){
 }
 export const finish=`
 if(cutJ==11.){let band=select(.63,1.,dot(normal,vec3f(.45,.8,-.29))>.22);let ink=select(vec3f(.002),select(vec3f(.43,.006,.79),vec3f(.001,1.,.91),c.color.g>.2),c.color.b>.05);return Painted_(vec3f(0.),c.at,normal,1.,0.,ink*band,1.,false);}
-if(cutJ==8.&&metalness>.4){let vj=reflect(normalize(c.at-camera.at),normal);color+=vec3f(.72,.82,.93)*pow(abs(sin(7.*vj.y+vj.x*2.)),14.);}
+if(cutJ==8.&&metalness>.4){let vj=reflect(normalize(c.at-camera.at),normal);color=color*.42+vec3f(.49,.56,.66)*pow(abs(sin(7.*vj.y+vj.x*2.)),14.);}
 if(cutJ==10.&&piece<4.&&piece!=1.&&color.r<.1){let stitch=fract(vec2f(q.x+q.z,q.x+q.z)+vec2f(q.y,-q.y));color*=.55+.45*smoothstep(.01,.23,min(fract(stitch.x*13.),fract(stitch.y*13.)));}
 if(cutJ==12.&&c.emissive.r>.1){return Painted_(color,c.at,normal,.56,0.,c.emissive*(.85+.15*sin(camera.time*6.+q.y*25.)),1.,false);}`
 export function last(g,k,j,S,D,H,L,W,e,p,box,plate){
  const sides=[-1,1],{sin,cos}=Math
  function metal(fn){g.save();g.metalness(.84);g.roughness(.21);fn();g.restore()}
- function glow(fn){g.save();g.emissive(j===8?red:fire,j===8?15:3);fn();g.restore()}
+ function glow(fn){g.save();g.emissive(j===8?red:fire,j===8?6:3);fn();g.restore()}
  if(k===1){
  if(j===7||j===10||j===9){for(let i=0;i<29;i++){let a=i*.145-2,x=sin(a)*.118,z=.026+.112*cos(a);p(iron,[[x*.68,.114,z*.72],[x,.041,z],[x*1.09,-.107+.035*sin(i*8),z+.026],[x*1.14,-.21+.048*sin(i*5),z+.058]],[.011,.014,.008,.001])}}
  if(j===7){for(let s of sides)for(let i=0;i<14;i++){let a=i*.244;e(i%3?flesh:[.56,.079,47],s*(.047+.073*sin(a)),.14*cos(a),-.036,.041+.011*sin(i*7),.043,.055);if(i%3===0)p(rust,[[s*.092,.12*cos(a),-.074],[s*.14,.103*cos(a),-.068],[s*.146,.11*cos(a)-.032,-.05]],.006)}}
