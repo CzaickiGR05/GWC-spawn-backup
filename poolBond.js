@@ -31,7 +31,7 @@ export function bond(k){
     const [y,x1,x2,z1,z2,bow]=cuts[j],next=[]
     for(let q=0;q<=8;q++){
      const t=q/8
-     next.push([s*(x1+(x2-x1)*t),y,z1+(z2-z1)*t-4*bow*t*(1-t)])
+     next.push([s*(x1+(x2-x1)*t),y,z1-1+(z2-z1)*t-4.9*bow*t*(1-t)])
      if(j&&q){k.c(j<3||q===8?pearl:milk);g.quad(row[q-1],row[q],next[q],next[q-1])}
     }
     row=next
