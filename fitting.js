@@ -1,3 +1,4 @@
+import {capKey,hint,heading} from './chrome'
 import {killer} from "./friday"
 import {beast} from './eddie'
 import {regalia} from './thunder'
@@ -145,7 +146,7 @@ export function spin(s,dt){
  let next=s.queue[0]
  if(next){
  if(bust(i,next)||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
- let spot=locate(bx,by,(i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?([20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:i===7?.84:.65)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
+ let spot=locate(bx,by,(i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?([20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:i===7?.84:.81)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?([20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:i===13?1.67:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+dt
