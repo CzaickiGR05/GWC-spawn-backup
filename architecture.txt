@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1215,
-  "updatedAt": "2026-12-22T20:53:12.990Z",
-  "summary": "Gannon’s World Collider links Jaws/Amity, Artisans Valley and Marvel free roam through voyage.js. Marvel space 7 now includes Jersey’s I-80 junction, alongside New York, Latveria, Giza and California; Thor’s flight, combat and expanding skin sets share heir.js performer rigs.",
+  "basedOnSpecVersion": 1234,
+  "updatedAt": "2026-12-22T21:11:58.800Z",
+  "summary": "Gannon’s World Collider connects Jaws/Amity, Artisans Valley and Marvel free roam through voyage.js. Its 16-person cast now includes Spider-Gwen and Green Goblin, with Gwen sharing Peter’s traversal system but using her own suit and animation variation; Norman has his own goblin rig, glider and pumpkin-bomb combat.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and Brody cases; islandBuild.js creates island things, land/ground.js supplies terrain and water.",
@@ -18,64 +18,64 @@
     "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. select.js/skins.js panels; pad.js and hero HUDs draw play UI.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js has 14 cast; Thor 13 uses odinson.js and actors.js rig heir.js; 27 looks compose from base plus nineRealms.js, bifrost.js and totality.js; thunder.js mounts uru.js gear. Hulk 12 uses gamma rig/cuts.",
-    "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; banner.js lists Hulk thumbnails. Photo-card/live-rig selection style; Thor thumbnail: cdn/value.a9c4eaa46257c5a0ebb4da2059b079f4eea6ed04945e6588066ebc575dc67fc1.webp.",
-    "Sounds - titles.js regional score; Malibu loop cdn/music-driving-with-the-top-down-umyn71n4.mp3 uses eye.malibuMusic. sound/mix.js engines/combat; thunder.js flight wind uses cdn/sfx-soft-airy-wind-gusts-high-above-distant-city-streets-no-whistling-loop.mp3.",
-    "Effects/materials - impacts.js traces, poolFX.js arcs, flux.js reactor arcs, bootWash.js thrust; breakers.js surf shader, gammaBody.js Hulk material, california.js caRock/caSteel; uru.js/forkBolt.js Thor weapons/lightning.",
-    "Repeated play parts - walk.js movement/swim and hero routes; combat.js dispatches hero attacks; Thor uses thunder.ascend/odinFight.strike, Peter aerial.js, vehicles garage.js/handling.js/chassis.js, traffic.js."
+    "Characters/models - catalog.js has 16 cast; Spider-Gwen is 14 with ghost.js and spiderBody.js, sharing Peter’s traversal rig with Gwen animation; Green Goblin is 15 with osborn.js, oscorp.js and pumpkin.js.",
+    "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; photo-card/live-rig selection style, user-supplied cdn/value portraits; Ghost Spider portrait: cdn/value.71c8480252e2b0395fb4ee78bba25fcda58a4a08674c87b3cbec9559e7ce5a67.webp.",
+    "Sounds - titles.js regional score; sound/mix.js engines/combat; ghost.js and osborn.js provide character voices; pumpkin.js bomb throw laugh: cdn/value.2ca929d6cb1242f0001648cd7c281852671067a63849b79b6e38da4e650ed640.mp3.",
+    "Effects/materials - pumpkin.js bomb blasts spawn oscorp shockwave meshes, fire/smoke/glow; encore.js draws silk-fight effects; oscorp.js Green Goblin glider/armor material and mesh.",
+    "Repeated play - combat.js delegates hero attacks; pumpkin.js owns Green Goblin pumpkin bombs, razor bats, blast and swoop; durability.js centralizes health/injury normalization."
   ],
   "roots": [
-    "world.yml - ordered tools: environment, arrival, garage before traffic, collision/effects and performer presentation; gamma.js, thunder.js and california.js are last.",
-    "you.yml - per-player tool/start chain including walk.js and voyage.js; begins in staging space 2 with player/body and camera state.",
-    "world.config.yaml - game title, description, cover and world metadata.",
-    "voyage.js - per-player destination, hero, mode and travel root; dynamically imports city.js, latveria.js, islandBuild.js or prepares realm/valleyBuild.js.",
-    "islandBuild.js / valleyBuild.js / city.js / latveria.js - Amity, Artisans and Marvel scenes; city.js calls California coastBuild(), Jersey and other regional builders; land/ground.js routes space 7 terrain.",
-    "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast entry points; nyAtlas.js is Marvel’s map interface with California routes and pins.",
-    "rogers.js imports campaign.js to extend Captain America records; printRun.js maps each skin visualOverride.shaderProfile to local avatar rendering.",
-    "catalog.js imports banner.js for Hulk (cast index 12) and odinson.js for Thor (index 13); odinson.js composes nineRealms.js, bifrost.js and totality.js skin records."
+    "world.yml - ordered tools: encore, ny, lib/land, lib/light, lib/clouds, profiles, environmental libraries, arrival/garage/traffic, scene/combat tools, spiderStage, character rigs, osborn, california.",
+    "you.yml - player's own walk.js and voyage.js state, with hero selection and per-player controls/movement.",
+    "walk.js - player movement, jump/swim and hero-specific movement hooks; lib/motion resolves collision and motion.",
+    "voyage.js - per-player game/session state and route through staging, selection, deployment and free roam.",
+    "land/ground.js - shared terrain, surfaces, textures and space-specific ground column; lib/land/light/water provide world rendering.",
+    "titles.js, select.js and pad.js - title, cast and HUD interface roots; wiki.js supplies shared visual primitives.",
+    "spiderBody.js / iron.js / character rigs - performer meshes; actors.js resolves the rig catalog and fitting.js stages portrait previews.",
+    "city.js and regional builders - Marvel regional scene creation; islandBuild.js and valleyBuild.js build the other main destinations."
   ],
   "shared": [
-    "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; imports banner.js for Hulk and odinson.js for Thor.",
+    "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; appends Ghost Spider 14 and Green Goblin 15 from ghost.js and osborn.js.",
     "fleet.js - vehicle records and browse/allowed/purge; WLA id 24, Primavera id 26, Sports Inside Van id 30; motorArt.js, garage.js, showroom.js consume it.",
-    "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and hero rigs resolve looks; gamma.js/gammaBody.js use visualOverride.",
-    "spiderProfile.js / dragonProfile.js / ironProfile.js / doomProfile.js / summers.js / rogers.js / spector.js / gridHero.js / foundry.js / banner.js - character appearance, skin categories/cuts and shader finishes.",
-    "printRun.js - local u8 schema maps shaderProfile to avatar print treatment; actors.js, fitting.js and liberty.js assign edition; avatar/art.js consumes it, including Thor cel_animated cuts.",
-    "fitting.js - preview rigs, bust cache, cleanup and turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; Thor index 13 resolves to heir.js.",
+    "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and hero rigs resolve looks; spiderProfile.js/ghost.js and osborn.js supply new cast skins.",
+    "fitting.js - preview rigs, bust cache, cleanup and turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; Green Goblin index 15 uses osborn.goblin().",
+    "spiderBody.js - local Peter/Gwen performer mesh and pose rows; imports maryJanes.tailor65 and ghost catalog; spiderStage.js and combat/traversal controllers feed pose and gwenFlow.",
+    "osborn.js / oscorp.js / pumpkin.js - Green Goblin catalog-facing rig/flight/voice helpers, OsCorp model/material and combat bomb logic; fitting.js, roam.js, combat.js use them.",
     "linksNY.js and land/ground.js - NYC/Jersey road links, Westview junction, California routeZ/west terrain and shared ground masks; city.js, jersey.js, garage.js and nyAtlas.js consume them.",
     "nineRealms.js / bifrost.js / totality.js - Thor skin catalogs and visualOverride.modelRef cuts; odinson.js merges these records and thunder.js reads thorCut for regalia."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds, thorHours, staneHours, hulkHours and nyFound; transitions refresh Marvel city at cityRev 101.",
-    "city.js / latveria.js / giza.js / california.js / canyon.js / jersey.js - create or clear ny-tagged Marvel scene things; city build calls coastBuild(), plateau(), westernShore(), jersey() and launch().",
-    "pacific.js - routeZ(x) aligns I-80/PCH; west(x,z) supplies California coast/headland/return-bend height; land/ground.js, garage.js, nyAtlas.js, california.js and canyon.js consume them.",
-    "land/ground.js - exports terrain surfaces, textures, roadsD/pathsD and column(); space 7 terrain and shader blend road, coast, Jersey junction and ground materials.",
-    "jersey.js - jersey() spawns space 7 Jersey roadside/building things and labels, using land/ground.column() and linksNY.highway().",
-    "california.js - schema u8 coastal site meshes, caRock/caSteel surfaces, shader, coastBuild() and camera-position audio step; invokes pointDume.estate() and spawns breakers.",
-    "pointDume.js - estate(g, helpers) draws Stark Mansion exterior, salon glazing/interior, pool, motor court, garage and Hall of Armor; stair descends into lab, cliff transitions to ocean.",
-    "thunder.js / uru.js / forkBolt.js - Thor flight, storm/regalia state, flight sounds and weapon mounts; uru.js fits gear to heir.js bones, forkBolt.js renders local lightning segments; odinFight.js handles attacks."
+    "catalog.js - cast array and character metadata; cast[14] Ghost Spider, cast[15] Green Goblin; imports ghost.js and osborn.js and sets their unlock states.",
+    "spiderBody.js - local spiderBody mesh/schema (gwenFlow, poses1967, ink, cut, rows), spawnSpider() and actor pose animation; Gwen uses gwenFlow and shared traversal framing.",
+    "ghost.js - Ghost Spider greet() emote and voice clips; maryJanes.js tailor65() builds Gwen-specific suit geometry for spiderBody.js.",
+    "osborn.js - Green Goblin catalog norm, mock() voice/emote, mount()/surf()/goblin()/step() rig and glider movement; fitting.js and roam.js invoke its performer helpers.",
+    "oscorp.js - local oscorp mesh and shader/material for Goblin body and bomb blast stages; pumpkin.js spawns oscorp variants for blasts.",
+    "pumpkin.js - terror() hero-15 combat: bomb/bat launch, hit/blast damage, sound, charge, flight swoop and local effect things; combat.js passes input and targets.",
+    "pad.js / select.js / skins.js - HUD and selection/wardrobe presentation; fitting.js owns preview body/bust staging and portraitSession."
   ],
   "flows": [
-    "world.yml ordered tools → environment, arrival, garage before traffic, irisGate, effects and performer presentation; gamma.js, thunder.js then california.js are appended last.",
-    "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and iron.js draws armor.",
-    "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits; Thor is hero 13.",
+    "world.yml ordered tools → encore first, then environment/arrival/garage/traffic, scene and combat tools, spiderStage, performer rigs, osborn, california; tool order is runtime order.",
+    "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and Ghost Spider; iron.js draws armor.",
+    "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits; cast indices 14/15 are Gwen/Goblin.",
     "voyage.js stages space 2 and selects destination → Amity space 1, Artisans space 4, Marvel regions space 7; seated vehicle space follows the player.",
     "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js, latveria.js or islandBuild.js; Marvel city rebuilds when cityRev differs from 101.",
+    "catalog.js cast[14] → select.js/fitting.js/roam.js; ghost.js supplies Gwen emotes, spiderBody.js draws her with gwenFlow and maryJanes.tailor65() suit geometry.",
+    "catalog.js cast[15] → select.js/fitting.js/roam.js; osborn.js supplies goblin rig/flight and mock emotes; oscorp.js draws model, pumpkin.js handles combat.",
+    "roam.js hero 14 → greet() from ghost.js; hero 15 → mock() from osborn.js; combat.js calls pumpkin.terror() for hero 15 inputs/targets and uses durability.js normalized health values.",
     "city.js invokes california.coastBuild() → california.js calls canyon.village(), places coastal sites/roads/glass and breakers; city.js also invokes jersey.jersey() for space 7 Jersey.",
     "land/ground.js.column(space 7) → pacific.west(x,z) shapes California coast/headland terrain; ground shader also shapes Jersey roads and Westview junction.",
-    "pacific.routeZ(x) → california.js/canyon.js place along I-80/PCH; nyAtlas.js draws routes and marvel.js owls supply California destinations/atlas coordinates.",
     "california.js step reads mainCamera.at → fades Pacific surf, freeway rumble and reactor hum by coastal region, shoreline and Arc Reactor Facility proximity.",
-    "titles.js reads player place → transitions Marvel score into Malibu music near the coast; eye.js owns malibuMusic range and titles.js reads its value to scale the loop.",
-    "catalog.js cast[13] from odinson.js → select.js/fitting.js/pad.js; actors.js resolves heir.js as Thor performer rig, while thunder.js mounts uru.js gear and skin-specific regalia.",
-    "thunder.js writes voyage.thorHours during Thor free roam; totality.js hook.eligible reads it for Eclipse Warden; printRun.js and avatar/art.js read the equipped skin shader profile for avatar treatment."
+    "titles.js reads player place → transitions Marvel score into Malibu music near the coast; eye.js owns malibuMusic range and titles.js reads its value to scale the loop."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; hero paths vary; Thor hero 13 uses thunder.ascend(), Hulk 12 gamma.bound(), Monger 11 monger.stomp().",
+    "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; hero paths vary; Thor 13 uses thunder.ascend(), Hulk 12 gamma.bound(), Monger 11 monger.stomp().",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn, inspection and seat vary by destination/hero/health/targets; fittingRoom suspends roam for skinStep.",
+    "combat.js and hero-specific controllers - hero attacks vary; Peter 3 and Ghost Spider 14 use silkFight.js/pumpkin-independent web combat, Thor uses Odinforce, Green Goblin 15 uses pumpkin.terror().",
+    "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, melee/web shots/dodge, poses and finishers; Gwen has gwenFlow idle/run/air animation and maryJanes suit geometry.",
+    "osborn.js / pumpkin.js - Green Goblin flight and grounded movement, disc dash, melee combos, pumpkin bomb/razor bat throws, blast sizes, charge and voiced taunts vary by input and flight state.",
     "firstLight.js and cove.js - Brody Amity cases vary by inquiry state: patrol/VHF/shark-watch sweeps and evidence in First Light; evacuation, cove search and raft recovery in case 2.",
-    "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js, maximum.js, moonFight.js, gridFight.js, siege.js, rage.js and odinFight.js - hero attacks vary; Thor throws/recalls Uru weapons and uses storm strikes/Odinforce.",
-    "thunder.js / odinson.js - Thor flight, axe throw/recall, storm and regalia animations vary by movement, attack, equipped weaponLoadout and thorCut; nineRealms.js, bifrost.js and totality.js supply skin appearances.",
     "gamma.js/gammaBody.js - Hulk rig pose varies with movement, air, cling, attack/gesture and skin gammaCut; gammaInk.js handles cuts 11–20, gammaFinal.js cuts 21–28.",
-    "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "garage.js, fleet.js, motorArt.js, vehicles/wla.js, vehicles/primavera.js, vehicles/broadcast.js, handling.js, chassis.js and traffic.js - models/handling vary; traffic follows lane loops; WLA phases, Primavera variator and van gearing vary."
   ],
   "probableOrphans": [
@@ -84,11 +84,11 @@
   ],
   "migrationNotes": [
     "Amity remains space 1, Artisans space 4 near x≈1200, Marvel New York/Latveria/Giza/California/Jersey share space 7; Giza plateau near x=−5200,z=6000; fitting studio space 5 and staging space 2.",
-    "voyage.js Marvel rebuild revision is cityRev 101; destination routing in voyage.js, roam.js, city.js, latveria.js, land/ground.js and nyAtlas.js uses ny/harbor/realm scene tags.",
-    "marvel.js pin order remains 0–56; California sites occupy indices 53–56, with destination waypoint doors in space 7; foundry.js pinId 57 is one-based Arc Reactor Facility.",
-    "pacific.js routeZ()/west() define California coast; builders use shifted coordinates (x+400,z−240), with matching terrain and nyAtlas.js map translation.",
-    "california.js k=1 Mansion site centers at local x −6840,z 964 (world x −6440,z 724); pointDume estate and coastGlass===1 share this datum; cliff and breakers replace the beach at the ocean-facing edge.",
-    "Cast indices: Hulk 12 and Thor 13; Thor performer rig actors.js rigs[13]=heir from heir.js; odinson.js slots 1–27 combine baseline, MCU, What If, Comics, Standalone, Rivals and GWCOG skins; totality.js hook checks voyage.thorHours."
+    "world.yml runs encore before ny and osborn after thunder/gamma, before california; spiderStage precedes spiderBody, so traversal and combat pose resolution depend on this ordering.",
+    "voyage.js Marvel rebuild revision remains cityRev 101; destination routing in voyage.js, roam.js, city.js, latveria.js, land/ground.js and nyAtlas.js uses ny/harbor/realm scene tags.",
+    "Cast indices now end Spider-Gwen 14 and Green Goblin 15; spiderBody handles heroes 3/14, while fitting.js portraitSession uses index 14 for Gwen and 15 for Green Goblin.",
+    "spiderBody.js adds gwenFlow to local schema; spawnSpider initializes it and Gwen-specific pose easing/limb poses depend on hero 14 while Peter remains hero 3.",
+    "Green Goblin flight state is p.gob/voyage.gobFly and pumpkin combat effects use oscorp property variants; preserve those fields across roam.js, osborn.js and pumpkin.js."
   ],
-  "basedOnManifest": "272f0929b805d77110bf78330ddcad41c2cadbf1048e3b0be2746ada9ba979de"
+  "basedOnManifest": "a8de47b551262e078a52cf161f60cd2ad9d3780733b484327fce3cc2668cddaa"
 }
