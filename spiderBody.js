@@ -1,3 +1,4 @@
+import {tailor65} from './maryJanes'
 import {ghost} from './ghost'
 import {reachBar} from './scooterPose'
 import {ink8} from './eighth'
@@ -37,11 +38,20 @@ fn keep(c:VertexOutput)->bool{
 fn fragment(c:VertexOutput)->Lit{
  let tag=select(c.cloth.w,round(c.cloth.w),spiderBody_cut(c.thing)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
  let style=spiderBody_ink(c.thing);
- if(spiderBody_cut(c.thing)==101.){
+ if(spiderBody_cut(c.thing)>=101.){
  var col=vec3f(.009,.006,.021);let p=c.cloth.xyz;let l=dot(faceForward(n,-eye,n),normalize(vec3f(-.7,.8,-.3)));let edge=abs(dot(n,eye));
  if(tag==1.&&p.y>1.52&&p.z<-.06){col=vec3f(.68,.72,.89);}else if(tag==1.||tag==5.){col=vec3f(.94,.96,1.);}
  if(tag==4.){col=vec3f(.005,.54,.55);}
  if(tag==2.||tag==3.){let a=select(p.x+p.z*.67,atan2(p.x,p.z+.001)*.14,tag==3.);let u=a*22.+3.*p.y;let q=fract(vec2f(u,p.y*22.+.2*sin(fract(u)*3.14)));col=mix(vec3f(.94,.004,.17),vec3f(.04,.96,1.),1.-smoothstep(.022,.063,min(q.x,q.y)));}
+ let code=spiderBody_cut(c.thing);
+ if(code==105.&&tag==3.){col=vec3f(.033,.001,.022);}
+ if(tag==6.){col=vec3f(.84,.45,.326);}if(tag==7.){col=vec3f(.89,.003,.14);}
+ if(tag==8.||tag==12.||tag==16.){col=select(vec3f(.98,.69,.31),vec3f(.69,.38,.14),tag==12.);if(code==102.){col=mix(vec3f(.96,.123,.25),col,smoothstep(1.46,1.57,p.y));}}
+ if(tag==9.){col=vec3f(.015,.21,.36);}if(tag==10.){col=vec3f(.15,.056,.022);}if(tag==11.){col=vec3f(.53,.084,.078);}
+ if(tag==13.){let q=fract(p.xy*23.);col=vec3f(.026,.034,.068)+vec3f(.11,.12,.14)*step(min(q.x,q.y),.13);}
+ if(tag==14.){col=vec3f(.24,.039,.36);}if(tag==15.||tag==17.){col=vec3f(.017,.27,.105)*select(1.,1.43,tag==17.);}if(tag==18.){col=vec3f(.56,.76,.96);}if(tag==19.&&fract(p.y*35.)<.27){col=vec3f(.92);}if(tag==20.){col=vec3f(.065,.034,.044);}
+ if(code>=107.){return Lit(col,c.at,n,.68,0.,col*.14);}
+ if(code>=104.&&edge<.13){col*=.09;}if((code==104.||code==105.)&&tag==0.){col+=vec3f(.11,.076,.23)*pow(max(0.,dot(reflect(-eye,n),normalize(vec3f(-.6,.8,.3)))),12.);}
  let dots=length(fract((c.pixel.xy+vec2f(c.pixel.y,-c.pixel.x)*.4)/4.)-.5);if(tag!=5.){col*=mix(vec3f(.48,.49,.72),vec3f(1.),smoothstep(-.24,-.15,l))*(1.-.16*step(dots,.24)*step(l,.32));if(edge<.21){col+=select(vec3f(.45,.01,.23),vec3f(.0,.32,.37),n.x>0.)*(1.-edge*4.7);} }
  return Lit(vec3f(0.),c.at,eye,1.,0.,col);}
  if(spiderBody_cut(c.thing)>=71.){return eighth(c,n,eye,tag,spiderBody_cut(c.thing));}
@@ -92,9 +102,14 @@ const {sin,cos,PI,abs,min,max}=Math,T=2*PI
 export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  g.scale(.25,.25,.25);g.smooth(1.15)
  function grid(n,l,F){let last;for(let j=0;j<=l;j++){let row=[];for(let i=0;i<=n;i++){row.push(F(i/n,j/l));if(i*j){let A=last[i-1],B=last[i],C=row[i],D=row[i-1];if(K&&(A[4]!==B[4]||A[4]!==C[4]||A[4]!==D[4])){let t=F((i-.5)/n,(j-.5)/l)[4];g.quad(...[A,B,C,D].map(p=>[p[0],p[1],p[2],p[3],t]))}else g.quad(A,B,C,D)}}last=row}}
- let kit=K&&K!==101?sewing(K,grid):null
+ let kit=K&&K<101?sewing(K,grid):null
  // Hermite lofts through measured cross-sections: height, width, depth, sagittal offset, skin joint, x offset
- function loft(rows,x,N,material,ribs=0,step=.04,shape=null){let L=rows.length-1;if(K===101){ribs=0;let j=rows[0][4];if(j===0){N=112;rows=rows.map(([y,w,d,z,b])=>[y,w*(y<1?1:y<1.23?.69:.82),d*.78,z,b]);material=(y,s,c)=>y>1.27+.17*Math.abs(s)?1:Math.abs(s)>.88&&y>1.04?2:0}else if(j===2)material=()=>1;else if(j<9){rows=rows.map(([y,w,d,z,b])=>[y,w*.86,d*.85,z,b]);material=(y,s,c)=>y<.026||y<.056&&c>.7?1:y<.126?4:0}else if(j<15){rows=rows.map(([y,w,d,z,b])=>[y,w*.74,d*.74,z,b,-.023*Math.sign(x)]);material=y=>y<1.039?2:1}else x-=.023*Math.sign(x)}else if(K){[material,ribs]=kit.pattern(rows,material,ribs)}
+ function loft(rows,x,N,material,ribs=0,step=.04,shape=null){let L=rows.length-1;if(K>=101){ribs=0;let j=rows[0][4];if(j===0){N=112;rows=rows.map(([y,w,d,z,b])=>[y,w*(y<1?1:y<1.23?.69:.82),d*.78,z,b]);material=(y,s,c)=>y>1.27+.17*Math.abs(s)?1:Math.abs(s)>.88&&y>1.04?2:0}else if(j===2)material=()=>1;else if(j<9){rows=rows.map(([y,w,d,z,b])=>[y,w*.86,d*.85,z,b]);material=(y,s,c)=>y<.026||y<.056&&c>.7?1:y<.126?4:0}else if(j<15){rows=rows.map(([y,w,d,z,b])=>[y,w*.74,d*.74,z,b,-.023*Math.sign(x)]);material=y=>y<1.039?2:1}else x-=.023*Math.sign(x)
+ if(K===105)material=y=>j<9&&j>2&&y<.06?7:j>=9&&y<.82?5:0
+ if(K===102&&j===2)material=()=>6
+ if(K===102&&j>=9&&j<15)material=y=>y>.88&&y<.92?0:y<1.039?2:1
+ if(K===103||K>=106){material=(y,s,c)=>j===2?6:j===0?y>1.49?6:K===103&&c>.55&&y>1.295+.22*abs(s)?abs(s)<.071?0:18:K===107&&y>1?19:K===108&&y>1.365+.14*s*s?6:0:j<9?K===103&&y>.48?6:K===106&&y>.48?20:0:y<(K===108?1.107:.85)?6:K===107?1:K===106?15:0}
+ }else if(K){[material,ribs]=kit.pattern(rows,material,ribs)}
  function point(a,t,e=0,col=null){let j=min(L-1,Math.floor(t)),u=t-j,r=rows[j],b=rows[j+1];function v(i){let A=r[i]||0,B=b[i]||0;return A+(B-A)*u*u*(3-2*u)+.5*u*(1-u)*((1-u)*(B-(rows[max(j-1,0)][i]||0))+u*(A-(rows[min(j+2,L)][i]||0)))}let y=v(0),h=v(1),d=v(2),s=sin(a),c=cos(a),k=shape?shape(y,s,c):0;return [x+v(5)+(h+e+k)*s,y,v(3)-(d+e+k)*c,r[4]+(b[4]-r[4])*u,col===2&&K?(K===2?21:K===3?2:6):col??material(y,s,c)]}
  if(K===70&&rows[0][4]!==2&&N>=28){for(let j=0;j<L*4;j++){let a=j*2.399,t=(j+.5)/4,[x,y,z,b]=point(a,t,.005);grid(7,4,(u,v)=>[x+.006*cos(T*u)*sin(PI*v),y+.009*cos(PI*v),z+.006*sin(T*u)*sin(PI*v),b,24]);for(let d of [-1,1])for(let i of [-1,0,1])grid(2,1,(u,v)=>[x+.016*u*d*cos(a)+.007*sin(PI*u)*sin(a),y+i*(.003+.007*u)+.002*v,z+.016*u*d*sin(a)-.007*sin(PI*u)*cos(a),b,22])}}
  grid(N,L*2,(u,t)=>point(T*u,t*L,K===70&&rows[0][4]!==2?.006*sin(135*u+773*t):0));if(ribs){let w=K>=75||K===63||K===64?.00103:K>=31?(K===33?.0022:.00117):K===27?.003:K===21?.0021:K>=22&&K!==28?.00184:K===17?.0035:K===16||K===18?.0021:K>=11?.0012:.00165,web=K===31||K===33?19:K===27?19:K===21?2:K===13?17:K===18?2:K>=11?22:2
@@ -106,8 +121,8 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  let body=loft([[.827,.044,.061,0,0],[.874,.133,.099,.014,0],[.94,.156,.11,.014,0],[1,.147,.103,.006,.12],[1.064,.146,.098,0,.36],[1.121,.152,.104,0,.61],[1.177,.165,.109,0,.85],[1.235,.183,.116,0,1],[1.27,.196,.12,0,1],[1.294,.205,.13,-.006,1],[1.345,.216,.133,-.006,1],[1.39,.22,.116,0,1],[1.427,.208,.093,0,1],[1.453,.155,.081,.005,1],[1.485,.086,.071,0,1.18],[1.526,.062,.062,-.01,1.53],[1.592,.062,.065,-.017,2]],0,64,(y,s,c)=>+(y>.984&& (y<1.05+.035*s*s||y>1.47||c>.62-.29*Math.max(0,(y-1.22)*5)+.22*Math.max(0,(1.22-y)*6))),24,.042,(y,s,c)=>c>0&&y>1.05&&y<1.4?.014*sin(PI*(y-1.05)/.35)*min(1,abs(s)*9)*max(0,c)*(.8+.45*cos((y-1.32)*98)):0)
  let face=loft([[1.548,.001,.001,-.091,2],[1.558,.043,.052,-.075,2],[1.578,.062,.075,-.052,2],[1.605,.075,.091,-.035,2],[1.636,.084,.103,-.029,2],[1.667,.088,.1,-.024,2],[1.701,.09,.102,-.021,2],[1.729,.085,.097,-.018,2],[1.755,.068,.08,-.017,2],[1.773,.041,.048,-.017,2],[1.78,.001,.001,-.017,2]],0,56,red,18,.027,(y,s,c)=>[1,3,4,5,22,36].includes(K)?sculpt(y,s,c):c>0?.012*Math.exp(-s*s*34-((y-1.642)/.022)**2):0)
  for(let S of [-1,1]){
- if(K===101){
- for(let [size,e,col] of [[1,.004,0],[.86,.008,5]])grid(25,10,(u,v)=>face(S*(.68+(u-.5)*1.16*size),4.61+1.45*u*u+size*(v-.5)*2.7*sin(PI*u)**.7,e,col))
+ if(K===101||K===104||K===105){
+ for(let [size,e,col] of [[1,.004,K===104?7:0],[.86,.008,5]])grid(25,10,(u,v)=>face(S*(.68+(u-.5)*1.16*size),4.61+1.45*u*u+size*(v-.5)*2.7*sin(PI*u)**.7,e,col))
  // hood: oval opening swept back into a soft crown
  for(let layer of [0,1])grid(45,24,(u,v)=>{let a=u*PI,c=cos(a),w=cos(v*PI*.5),f=(1-c)/2,R=w*(1-.035*layer);return [S*sin(a)*(.083+.111*f+.019*sin(v*PI))*R,1.635+c*.168*R-.002*f*w,-.176+.32*sin(v*PI*.5)+.111*f*w-.008*layer,25+2*f*w,layer?3:1]})
  for(let i=0;i<5;i++)grid(10,2,(u,v)=>[S*.088+(u-.5)*.054,.067+.009*i+.004*v,-.147+i*.019-.011*sin(PI*u),S===1?5:8,1])
@@ -126,7 +141,7 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  loft([[1.469,.0001,.0001,0,a,0],[1.45,.047,.057,0,a,-.004*S],[1.41,.069,.084,0,a],[1.348,.07,.081,0,a],[1.299,.058,.068,.004,a],[1.236,.059,.071,0,a],[1.174,.051,.061,0,a],[1.115,.042,.044,0,a+.5],[1.071,.046,.055,0,a+1],[1.024,.049,.058,-.006,a+1],[.983,.045,.051,-.005,a+1],[.91,.034,.04,0,a+1],[.848,.027,.034,0,a+1.5],[.80,.026,.045,0,a+2],[.766,.021,.042,0,a+2],[.752,.012,.032,0,a+2]],.204*S,32,(y,s,c)=>+(y>1.36||y<.992+.029*c||s*S>.12),10,.036)
  for(let i=0;i<5;i++){let b=(S===1?15:20)+i,y=i===4?.821:.774,r=i===4?.014:.011,d=i===4?.066:.096-.012*abs(i-1);loft([[y,r,r,(i===4?-.03:(i-1.5)*.021),b],[y-d*.4,r,r,(i===4?-.03:(i-1.5)*.021),b],[y-d*.82,r*.88,r*.86,(i===4?-.03:(i-1.5)*.021),b],[y-d,.004,.003,(i===4?-.03:(i-1.5)*.021),b]],S*(i===4?.18:.204),10,red,0,.03,null)}
  }
- kit?.trim(body,face)
+ if(K>101)tailor65(K,grid,face,body);kit?.trim(body,face)
  })}
 function dot(a,x,y,z){return a[0]*x+a[1]*y+a[2]*z+a[3]}
 function bone(P,x,y,z,u=0,v=0,w=0,X=0,Y=0,Z=0){let A=cos(u),B=sin(u),C=cos(v),D=sin(v),E=cos(w),F=sin(w),M=[[C*E+D*B*F,-C*F+D*B*E,D*A,0],[A*F,A*E,-B,0],[-D*E+C*B*F,D*F+C*B*E,C*A,0]];return P.map(p=>{let r=M[0].map((_,i)=>p[0]*M[0][i]+p[1]*M[1][i]+p[2]*M[2][i]);r[3]=dot(p,x+X,y+Y,z+Z)-dot(r,x,y,z);return r})}
@@ -148,7 +163,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  // bone chain so a change in footing never stretches a limb or splits a wrist.
  const scoot=seat?.motorArt===26,bar=scoot?seat.barYaw||0:0
  if(scoot){k=0;tilt=spin=roll=twist=lift=run=0;bend=-.25;look=.23}
- const gw=b.spiderBody.cut===101&&!seat,solo=(t*3.72-.55),hop=min(1,t*6),idle=gw&&!k&&!air&&!sw&&speed<.1
+ const gw=b.spiderBody.cut>=101&&!seat,solo=(t*3.72-.55),hop=min(1,t*6),idle=gw&&!k&&!air&&!sw&&speed<.1
  b.quiet=idle?(b.quiet||0)+dt:0;let pointe=b.quiet>12?sin(PI*min(1,(b.quiet-12)%14/2)):0
  if(gw&&air&&!k&&g.vy<3&&b.upGwen){b.spinStart=time.now;b.upGwen=false}if(gw&&g.vy>5)b.upGwen=true
  if(gw&&air&&!k&&time.now-b.spinStart<.55)spin=T*(time.now-b.spinStart)/.55
@@ -191,10 +206,11 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  for(let i=0;i<5;i++){let curl=shot?(i===1||i===2?1.66:.03):k===21&&i<2||k===24&&(i===0||i===4)?0:fist;B[(s===1?15:20)+i]=bone(hand,s*(i===4?.18:.204),i===4?.821:.774,(i===4?-.03:(i-1.5)*.021),0,0,-s*curl)}
  if(p)b[s===1?'rightCel':'leftCel']=hand.map(row=>dot(row,x,.844,0))
  }
- if(b.spiderBody.cut===101){let f=b.gust=(b.gust||0)+(min(1,speed/17+(air?.31:0))-(b.gust||0))*(1-Math.exp(-dt*6));for(let j=0;j<3;j++)B[25+j]=bone(B[2],0,1.67,0,-j*f*.126,.043*j*f*sin(m),.027*j*sin(m))}
+ if(b.spiderBody.cut>=101){let f=b.gust=(b.gust||0)+(min(1,speed/17+(air?.31:0))-(b.gust||0))*(1-Math.exp(-dt*6));for(let j=0;j<3;j++)B[25+j]=bone(B[2],0,1.67,0,-j*f*.126,.043*j*f*sin(m),.027*j*sin(m))}
  if(b.spiderBody.cut===56){let wind=min(1,speed*.062+(air?.39:0));let f=b.stream=(b.stream||0)+(wind-(b.stream||0))*(1-Math.exp(-dt*7));for(let j=0;j<4;j++){let u=j/3;B[25+j]=bone(C,0,1.46,.139,-u*(.09+.94*f+.078*sin(m-j)),.095*u*cos(m-j),u*.14*sin(m-j))}}
  if(b.spiderBody.cut===22){let goal=min(1,speed*.075+(air?.34:0)),f=b.flutter=(b.flutter||0)+(goal-(b.flutter||0))*(1-Math.exp(-dt*6));for(let j=0;j<4;j++)B[25+j]=bone(C,0,1.45,.127,-j*(.091+.25*f+.042*sin(m-j)),0,.04*sin(m-j)*j)}
  if([32,36,37].includes(b.spiderBody.cut)){let u=b.spiderBody.cut===32,r=b.spiderBody.cut===36,f=b.flutter=(b.flutter||0)+(min(1,speed*.08+(air?.47:0))-(b.flutter||0))*(1-Math.exp(-dt*7));for(let j=0;j<4;j++)B[25+j]=bone(u?C:P,0,u?1.44:.99,.129,-j*(.026+(r?.17:.34)*f+.024*sin(m-j)),0,.032*sin(m-j)*j);if(!u&&!r)B[28]=bone(B[2],0,1.73,0,-.29*f+.051*sin(m),.096*cos(m),.046*sin(m))}
+ if(b.spiderBody.cut===105)for(let j=0;j<4;j++)B[28+j]=bone(P,0,.97,-.136,-j*(.29+.41*b.gust),0,.22*j*sin(m-j))
  if(seat?.motorArt===8||seat?.motorArt===16)for(let i=25;i<B.length;i++)if(B[i]&&!(i===28&&b.spiderBody.cut===37))B[i]=bone(C,0,1.44,.13,-.12).map((r,j)=>r.map((v,d)=>d===1?v*.55:d===3?v+.648*r[1]:v));let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
 }
 export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{poses1967:{value:8,min:4,max:24},ink:Math.max(0,finishes.indexOf(skin?.visualOverride?.shaderProfile)),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
