@@ -1,3 +1,4 @@
+import {cue,pickTone} from './menuTone'
 import {capKey,hint,heading} from './chrome'
 import {bust,portraitSession} from './fitting'
 import {openSkins} from './skins'
@@ -55,6 +56,7 @@ export function select(p,nav,photos=[]){
  if(mode!==v.mode){directory=false;filter='';mode=v.mode;idx=mode===1?v.hero:Math.max(0,v.destination-1);buttons=[];search=details=false;message='';input.text=''}
  let key=buttons.find(pair=>pair[1].press.pressed)?.[0]
  if(key===undefined)for(const n of (search?['pause','ok']:['pause','back','search','info','ok','world','left','right','up','down']))if(nav[n]){key=n;break}
+ pickTone(key,nav)
  const world=mode===2,items=world?worlds:cast
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.95,small=w<600
  if(search&&filter!==input.text.trim().toLowerCase()){filter=input.text.trim().toLowerCase();cursor=0}
@@ -82,7 +84,7 @@ export function select(p,nav,photos=[]){
  if(typeof key==='string'&&key.startsWith('bio')){idx=Number(key.slice(3));key='info'}
  if(typeof key==='number'){idx=key;key=world?'ok':'preview'}
  if(!world&&!directory&&!details&&!search&&all.length&&(key==='skins'||v.skins.pressed)){hide();openSkins(p,idx);return null}
- if(key!=null){message='';sound('cdn/sfx-short-soft-mechanical-menu-tick.mp3',undefined,{gain:.32,rate:key==='ok'?1.35:1})
+ if(key!=null){message='';pickTone(key)
  if(details){if(key==='up'||key==='down'){if(profileScroll)profileScroll.scroll.y+=key==='up'?-80:80}else details=false}
  else if(key==='pause'&&v.inGame)return 'resume'
  else if(key==='search'||(search&&(key==='back'||key==='pause'))){search=!search;input.text='';input.textInput.focused=search}

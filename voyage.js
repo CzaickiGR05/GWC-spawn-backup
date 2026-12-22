@@ -1,3 +1,4 @@
+import {cue,pickTone} from './menuTone'
 import {trails} from "./gannoid"
 import {realmOn,prepareValley} from "./realm"
 import {photos} from './stills'
@@ -8,7 +9,7 @@ export const starts={partner:['KeyT'],downJet:['KeyC','PadLB'],spPerch:['Mouse1'
 let init=false,banked=false
 export function step(p,dt){if(p.player!==me)return;let v=p.voyage;listen(v);if(!init){v.story=0;v.singlePerspective=false;v.mode=0;v.inGame=false;v.boss=0;v.destination=0;p.at=[2,0,900,0];init=true}let n={};for(let k of ['ok','back','up','down','left','right','pause','search','info'])n[k]=v[k].pressed;if(v.mode===1||v.mode===2){n.list=v.browse.pressed;n.prev=v.pageLeft.pressed;n.next=v.pageRight.pressed}if(v.mode===1||v.mode===2||v.mode===4||v.mode===5){let X=p.walk.move.right,Y=p.walk.move.forward,stick=Math.max(Math.abs(X),Math.abs(Y));if(!banked&&stick>.67){n[Math.abs(X)>Math.abs(Y)?X>0?'right':'left':Y>0?'up':'down']=true;banked=true}if(stick<.33)banked=false}for(const stick of having("input/control")){let c=stick.input.control;if(v.mode!==3){if(c.x>=0){stick.savedX=c.x;c.x=-3}}else if(c.x<0)c.x=stick.savedX??.22}if(!v.destination&&v.mode===1&&!v.inGame)v.mode=2;
 
-if(v.inGame&&p.at.space===1&&p.at.x>950)p.at=[4,p.at.x,p.at.y,p.at.z];if(transfer(p))return;if(v.mode!==0||v.inGame)roam(p,dt,n,photos);
+if(v.inGame&&p.at.space===1&&p.at.x>950)p.at=[4,p.at.x,p.at.y,p.at.z];if(transfer(p))return;let before=v.mode,show=!!p.showroom;if(v.mode!==0||v.inGame)roam(p,dt,n,photos);if(before===3&&(v.mode!==3||!show&&p.showroom))cue(1);else if(before>=4&&v.mode===3)cue(2);
 title(p,dt,n);
 if(!v.inGame&&v.mode<3){if(v.mode!==1)v.destination=0;p.motion.move.vy=0;if(p.at.space!==2||p.at.y<899.98)p.at=[2,0,900,0]}
 if(!transfer(p)){soundtrack(v,p);trails(p)}}
