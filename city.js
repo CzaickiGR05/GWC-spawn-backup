@@ -1,3 +1,4 @@
+import {jersey} from "./jersey"
 import {newsroom} from './pressRoom'
 import {links,highway,crossings,parkway} from './linksNY'
 import {kitchen} from './kitchen'
@@ -10,7 +11,7 @@ function tree(x,z,t=1,y=0){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,pa
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 import {prison} from './prison'
 import {strand} from './midwayNY'
-export function build(){
+export function build(){jersey()
 spawn({ny:true,libertyHarbor:true,at:[7,-3894,0,522],passable:false});
 for(let i=0;i<124;i++){let a=i*2.39996,r=.54+.215*(i*.618%1),z=Math.cos(a)*r*100,x=Math.sin(a)*r*139-.27*z;if(Math.hypot(x-36,z-12)>53&&Math.abs(z-12)>8&&Math.abs(x-36)>8)tree(x-3930,z+510,.83+i%7*.12)}
 for(let i=0;i<21;i++){let z=603+3*i;box(-3894,.31,z,8,.44,3.01,steel);for(let s of [-1,1]){box(-3894+s*3.8,-1,z,.23,5,.23,dark);box(-3894+s*3.8,1.47,z,.12,.13,3.01,cream)}}box(-3894,.31,668,44,.44,10,steel);sign(-3894,3.8,600,'L I B E R T Y   I S L A N D',81)
@@ -60,7 +61,7 @@ for(let [x0,x1,z0,z1,n] of [[200,520,520,920,5],[360,760,-1640,-1400,8],[1160,12
 let homes=[]
 for(let [a,b,c,d] of parkway){let r=Math.atan2(b-d,c-a),C=Math.cos(r),S=Math.sin(r);for(let side of [1,-1]){let x=(a+c)/2+side*30*S,z=(b+d)/2+side*30*C;if(outerNY(x,z)<30||highway(x,z)[0]<28||homes.some(([u,v])=>Math.hypot(u-x,v-z)<36)||Math.sin(x*12)<-.54)continue;homes.push([x,z]);let R=r+(side>0?Math.PI:0),n=1+Math.floor(Math.abs(Math.sin(z*8))*2.9),h=4.61+n*3.35;spawn({ny:true,districtNY:n,at:[7,x-3000,0,z],rotation:[0,R,0],passable:true});box(x-3000,h/2,z,24,h,22,n===1?cream:brick,1,R);box(x-3000,h,z,24.48,.41,22.43,dark,3,R);box(x-3000+Math.sin(R)*11,1.7,z+Math.cos(R)*11,3,3.25,.35,dark,3,R);box(x-3000+Math.sin(R)*15,.3,z+Math.cos(R)*15,3.2,.12,8.4,steel,3,R);tree(x-3000-15*C,z+15*S,1.21)}}
 for(let j=0;j<3200;j++){let x=-1050+800*(j*.61803399%1),z=737+775*(j*.386173%1);if(outerNY(x,z)<6||highway(x,z)[0]<17||homes.some(([a,b])=>Math.hypot(a-x,b-z)<18)||Math.cos(x*.04+z*.027)+Math.sin(z*.063)<.27)continue;tree(x-3000,z,.64+.97*(j*.1763%1),column(x-3000,z,7)-.37)}
-for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;if(z>939&&x> -228||!outerZone(x,z)||outerNY(x,z)<9||z< -680&&z> -1210&&x>390||x>175&&x<580&&z>450&&z<1170||z< -1375&&x>320&&x<820||x>1130&&z>70&&z<510)continue
+for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;if(x< -830&&z<370||z>939&&x> -228||!outerZone(x,z)||outerNY(x,z)<9||z< -680&&z> -1210&&x>390||x>175&&x<580&&z>450&&z<1170||z< -1375&&x>320&&x<820||x>1130&&z>70&&z<510)continue
  let y=column(x-3000,z,7);if(y>.2&&highway(x,z)[0]>15&&Math.sin(x*.053)+Math.sin(z*.041)>-.39)tree(x-3000,z,.93+(j%12)*.105,y-.35)}
 for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],passable:true})
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
@@ -160,7 +161,7 @@ function quay(a,b,x,z){let n=Math.round(Math.hypot(x-a,z-b)/4);for(let j=0;j<n;j
 // Narrows suspension towers and cable fans
 for(let x of [-200,40]){let X=x-3000;for(let side of [-1,1]){let z=880+side*12;box(X,31,z,5,91,4,steel);box(X,77,z,.75,1,.75,red);for(let i=0;i<30;i++){let a=i*8,x0=X-120+a,y=31+44*(1-Math.abs(a-120)/120)**2,Y=31+44*(1-Math.abs(a-112)/120)**2,g=highway(x0+3000,880)[1];box(x0+4,(y+Y)/2,z,Math.hypot(8,Y-y)+.12,.65,.65,steel,3,0,Math.atan2(Y-y,8));box(x0,(g+y)/2,z,.19,y-g,.19,dark)}}box(X,8,880,5,2,26,steel);for(let h of [35,52,72])box(X,h,880,4,2,24,steel)}
 for(let [x,z,name] of [[320,407,'BROOKLYN   /   CONEY ISLAND'],[294,-599,'THE BRONX'],[1110,1090,'ROCKAWAY']]){box(x-3010,4,z,.32,8,.32,steel);box(x-3006,8,z,9,.3,.32,steel);sign(x-3006,7,z+.32,name,52)}
-quay(-451,-367,-451,365)
+quay(-451,-367,-451,-212);quay(-451,-188,-451,365)
 for(let [a,b] of [[-452,-132],[-108,28],[52,188],[212,372]]){quay(131,a,131,b);quay(269,Math.max(-212,a),269,b)}
 quay(269,-212,589,-212);quay(611,-212,691,-212);quay(691,-212,691,-72);quay(691,204,691,372)
 quay(428,-371,428,-351);quay(757,-371,757,-351)
