@@ -14,7 +14,7 @@ patch([0,41,-12],[104,101,130],shell,false)
 patch([0,4,-55],[99,84,83],shell,false)
 patch([86,7,-15],[13,52,61],shell)
 patch([89,-50,-12],[13,45,39],hide)
-patch([0,5,73],[83,34,42],shell,false)
+patch([0,0,73],[83,37,42],shell,false)
 // eye opening stitched into the cheek guards
 const eye=[[0,-18,112],[12,5,109],[41,13,103],[64,0,91],[74,-19,79],[53,-37,92],[20,-29,106],[0,-18,112]]
 cord(eye,8,shell);cord(eye.map(([x,y,z])=>[x,y-6,z+5]),3,ink)
