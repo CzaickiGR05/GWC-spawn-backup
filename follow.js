@@ -15,8 +15,8 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  const m=p.motion.move
  cling+=((p.weaving?.wall?1:0)-cling)*(1-Math.exp(-dt*10))
  wind+=(((v.hero===3||v.hero===14)&&!p.shoulder?Math.min(1,Math.max(0,(Math.hypot(m.x,m.vy,m.z)-8)/30)):0)-wind)*(1-Math.exp(-dt*6))
- const asgard=v.hero===13?p.storm:null,flight=asgard?.glide||0
- if(v.hero===13)wind=.75*flight;else if((v.hero!==3&&v.hero!==14))wind=v.hero>=4?v.jet:0
+ const asgard=v.hero===15?p.gob:v.hero===13?p.storm:null,flight=asgard?.glide||0
+ if(v.hero===15)wind=flight;else if(v.hero===13)wind=.75*flight;else if((v.hero!==3&&v.hero!==14))wind=v.hero>=4?v.jet:0
  c.camera=.205*wind+wide*(1-.25*zoom-.13*cinema+.12*boom)
  const left=v.hero===9?(p.luna?.ult||0)-time.now:0,moon=Math.max(0,Math.min(1,(2.85-left)*2,left*1.7)),glide=v.hero===9?p.moonRig?.open||0:0
  c.camera+=(1.15-c.camera)*moon+.05*glide
