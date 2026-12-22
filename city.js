@@ -8,7 +8,11 @@ function tree(x,z,t=1,y=0){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,pa
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 import {prison} from './prison'
 import {strand} from './midwayNY'
-export function build(){strand(box,sign,tree)
+export function build(){
+spawn({ny:true,libertyHarbor:true,at:[7,-3324,0,562],passable:false});
+for(let i=0;i<124;i++){let a=i*2.39996,r=.54+.215*(i*.618%1),z=Math.cos(a)*r*100,x=Math.sin(a)*r*139-.27*z;if(Math.hypot(x-36,z-12)>53&&Math.abs(z-12)>8&&Math.abs(x-36)>8)tree(x-3360,z+550,.83+i%7*.12)}
+for(let i=0;i<21;i++){let z=643+3*i;box(-3324,.31,z,8,.44,3.01,steel);for(let s of [-1,1]){box(-3324+s*3.8,-1,z,.23,5,.23,dark);box(-3324+s*3.8,1.47,z,.12,.13,3.01,cream)}}box(-3324,.31,708,44,.44,10,steel);sign(-3324,3.8,640,'L I B E R T Y   I S L A N D',81)
+strand(box,sign,tree)
 
 for(let j=0;j<3;j++){let o=owls[41+j];spawn({ny:true,spireNY:j+1,at:[7,o.x,0,o.z],passable:false});sign(o.x,7.3,o.z+30.54,o.name.toUpperCase(),111)}
 for(let i=-5;i<=0;i++)for(let j=-4;j<=6;j++){
@@ -42,7 +46,7 @@ for(let [x0,x1,z0,z1,n] of [[200,520,520,920,5],[360,760,-1640,-1400,8],[1160,12
  for(let x=x0;x<=x1;x+=80)for(let z=z0;z<=z1;z+=80){if(outerNY(x,z)<53)continue
  for(let dx of [-16,16])for(let dz of [-17,17]){let seed=Math.abs(Math.floor(Math.sin(x*23+dx+z+dz*7)*20219)),h=4.61+3.35*(1+seed%n),u=x+dx-3000,w=z+dz
  if(seed%8===0)continue
- box(u,h/2,w,24,h,22,seed%3===0?steel:brick,1);box(u,h+.2,w,24.55,.44,22.55,dark);box(u+3,h+1,w,6,1.66,5,steel);box(u,1.84,w+11.15,3,3.2,.4,dark);box(u,3.55,w+12,4,.22,2.3,cream);tree(u+10,w+12,.87)
+ spawn({ny:true,districtNY:Math.round((h-4.61)/3.35),at:[7,u,0,w],passable:true});box(u,h/2,w,24,h,22,seed%3===0?steel:brick,1);box(u,h+.2,w,24.55,.44,22.55,dark);box(u+3,h+1,w,6,1.66,5,steel);box(u,1.84,w+11.15,3,3.2,.4,dark);box(u,3.55,w+12,4,.22,2.3,cream);tree(u+10,w+12,.87)
  }
  }}
 for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;if(z>939&&x> -228||!outerZone(x,z)||outerNY(x,z)<9||z< -680&&z> -1210&&x>390||x>175&&x<580&&z>450&&z<1170||z< -1375&&x>320&&x<820||x< -444&&x> -730&&z>956&&z<1210||x>1130&&z>70&&z<510)continue
