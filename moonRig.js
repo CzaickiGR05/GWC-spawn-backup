@@ -20,7 +20,7 @@ function animate(root,p,dt){
  let crouch=guard?.19:ult?.288*slam:air?0:.155*land+(heavy?.172:.074)*cut,breath=(.006*sin(t*2.34)+.002*sin(t*4.51))*(1-pace),bar=scoot?ride.barYaw||0:0
  let n=0
  function part(parent,k,x,y,z,a=0,b=0,c=0,size=1,fx=0){let o=root.bits[n++]
-  if(!o){o=spawn({...(fx?{crescent:fx}:{moonPart:(root.cut===16&&x<0&&k===4?3:root.cut===16&&parent.moonPart===163&&k===5?8:k)+10*root.cut}),at:[parent,x,y,z],passable:true,rotation:[a,b,c]});root.bits.push(o)}
+  if(!o){o=spawn({...(fx?{crescent:fx}:{moonPart:(root.cut===16&&x>0&&k===4?3:root.cut===16&&parent.moonPart===163&&k===5?8:k)+10*root.cut}),at:[parent,x,y,z],passable:true,rotation:[a,b,c]});root.bits.push(o)}
   if(fx&&o.crescent!==fx)o.crescent=fx
   if(dt&&k&&!scoot&&!spin&&o.at.parent===parent){let fade=1-exp(-dt*(slash||shoot||guard?46:19)),r=o.rotation,lerp=(x,y)=>x+atan2(sin(y-x),cos(y-x))*fade;a=lerp(r.x,a);b=lerp(r.y,b);c=lerp(r.z,c)}
   o.at=[parent,x,y,z];o.rotation=[a,b,c];if(fx)o.size=[size,size,size];else if(k===1)o.size=[1.064,1,1.055];else if(k===4||k===5)o.size=[1.088,1,1.08];return o
