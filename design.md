@@ -292,3 +292,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • SuperPro slot 11, Iconic only. My picks: 250 HP, .46s blitz, 2.4s recovery, 34m Electrified Penalty, Q at 100. Five hours for future GWCOG. Van and stadium stubbed.
 2026-12-22 • Sports Inside Van active, fleet 30, free with SuperPro. Heavy three-speed V8, soft springs, wide steering and broadcast dial.
 2026-12-22 • SuperPro keeps Iconic first. Coach completes Standalone; GWCOG Green Bay Packer and Miami Dolphin share his five-hour hook, open with economy off.
+2026-12-22 • Iron Monger, 3.05 m, Standalone 2008 only. No vehicles. My tuning: 450 HP, 34m reactor radius, one hit per target under the existing boss rule. Arc Reactor Facility and five Victory Timeline levels are metadata only.

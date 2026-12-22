@@ -9,7 +9,7 @@ import {gesture} from './lunarLines'
 const {sin,cos,min,max,hypot,atan2,PI}=Math
 function burst(at,n=1){spawn({at,crescent:6,rotation:[.14,time.now*3,0],size:[n,n,n],passable:true,ends:time.now+.088})}
 function tone(name,p,gain=.54,rate=1){sound(name,p,{gain,rate})}
-function reset(j){j.swing=j.em=j.drive=j.aim=j.vault=j.idle=j.dash=j.shot=j.release=j.contact=j.repeat=0;j.queue=j.glide=false}
+function reset(j){j.swing=j.em=j.drive=j.aim=j.vault=j.idle=j.dash=j.shot=j.release=j.contact=j.repeat=0;j.pending=j.queue=j.glide=false}
 export function siege(p,dt,input,boxes,fish,remove){
  const v=p.voyage,a=p.at,m=p.motion.move,t=time.now,j=p.steel||(p.steel={}),r=mainCamera.rotation.y,k=mainCamera.rotation.x
  if(p.fallState||v.seat){reset(j);return}
