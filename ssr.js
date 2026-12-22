@@ -9,12 +9,12 @@ let h=part('head','metal'),l=part('head','leather'),c=part('chest','leather'),b=
 const ink='#121922',shell='#1f3044',welt='#2d4054',hide='#42261f',piping='#6a4433',paint='#d0cbc1'
 const mm=p=>p.map(x=>x*.001)
 function patch(at,r,col,mirror=true,turn=[0,0,0],matter='leather'){a.also[0].shapes.push({shape:'ball',at:mm(at),r:mm(r),tone:col,mirror,turn,matter})}
-function cord(points,r,col,matter='leather',mirror=true){a.also[0].shapes.push({shape:'curve',points:points.map(([x,y,z])=>mm([x,y-35,z-3])),r:[r*.001,r*.001],tone:col,mirror,matter})}
+function cord(points,r,col,matter='leather',mirror=true){a.also[0].shapes.push({shape:'curve',points:points.map(([x,y,z])=>mm([x,y-39,z-3])),r:[r*.001,r*.001],tone:col,mirror,matter})}
 patch([0,41,-12],[104,101,130],shell,false)
 patch([0,4,-55],[99,84,83],shell,false)
 patch([82,11,-15],[18,57,81],shell)
 patch([89,-50,-12],[13,45,39],hide)
-patch([0,7,73],[83,33,42],shell,false)
+patch([0,-4,73],[83,36,42],shell,false)
 // eye opening stitched into the cheek guards
 const eye=[[0,-18,112],[12,5,109],[41,13,103],[64,0,91],[74,-19,79],[53,-37,92],[20,-29,106],[0,-18,112]]
 cord(eye,8,shell);cord(eye.map(([x,y,z])=>[x,y-6,z+5]),3,ink)
@@ -23,12 +23,12 @@ cord([[51,-35,91],[76,-31,70],[92,-21,44],[95,14,28]],10,shell)
 patch([74,-32,49],[16,39,35],shell,true,[0,-28,0])
 // helmet stencil
 h([.01,.059,.118],[.0058,.024,.002],paint,[-12,4,22],true);h([0,.051,.121],[.014,.004,.002],paint);h([0,.079,.114],[.006,.004,.002],paint)
-for(let i=0;i<3;i++)h([.108,.023-i*.009,-.013],[.005,.0036,.025-i*.005],paint,[6,0,0],true);h([.109,.009,.011],[.005,.017,.004],paint,[-34,0,0],true)
+for(let i=0;i<3;i++)h([.128,.023-i*.009,-.013],[.012,.0036,.025-i*.005],paint,[6,0,0],true);h([.128,.009,.011],[.012,.017,.004],paint,[-34,0,0],true)
 // double layer yoke and chin cup
 cord([[95,-13,30],[89,-47,44],[74,-81,48],[51,-99,76],[24,-111,96],[0,-112,99]],9,hide)
 cord([[96,-18,-23],[92,-55,12],[74,-81,48]],8,hide)
 cord([[100,-18,34],[94,-47,48],[79,-78,52],[52,-95,82],[21,-106,101]],1.6,piping)
-patch([0,-154,96],[35,15,13],hide,false)
+patch([0,-161,96],[35,15,13],hide,false)
 for(let n of [-1,1])l([.061+n*.005,-.141+n*.003,.08-n*.005],[.002,.011,.008],'#948879',[0,46,-21],true)
 patch([97,-62,23],[4,5,5],metal,true,[0,0,0],'metal')
 for(let i=-2;i<=2;i++)c([i*.044,-.128,.084-i*i*.003],[.022,.14,.009],i%2?red:white,[11,i*8,0]);for(let i=0;i<5;i++){let q=i*1.256637;s([Math.sin(q)*.026,.073+Math.cos(q)*.026,.123],[.011,.03,.004],metal,[0,0,-72*i]);s([Math.sin(q)*.051,.073+Math.cos(q)*.051,.123],[.005,.013,.004],metal,[0,0,-72*i])}
