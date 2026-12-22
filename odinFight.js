@@ -15,7 +15,7 @@ function zap(origin,range,again){for(let u of list){let q=u.at;if(!q||done.has(u
 function ring(d){crash();for(let i=0;i<19;i++){let end=f=>({space:a.space,x:a.x+d*sin(f*.331),y:a.y-.56,z:a.z+d*cos(f*.331)});bolt(end(i),end(i+1),gold,.53);if(i%3===0)bolt(a,end(i),gold,.58)}}
 if((input.ultimate||v.ultimate.pressed)&&v.charge>=100&&!gold){j.ult=t+15;j.limit=15;p.umLeft=75;j.raise=t+.86;v.charge=0;gold=true;ring(9);j.shot=null;j.swing=j.contact=0}
 if((input.trick||v.spDodge.pressed)&&!(j.cd>t)&&!j.shot){j.cd=t+3;j.power=t+6;j.raise=t+.46;ring(7);wave(a,7,54,true);if(!gold)v.charge=min(100,v.charge+10)}
-if(j.raise>t){if(gold)for(let i=0;i<6;i++){let o={space:a.space,x:a.x+.65*sin(i),y:a.y-.8,z:a.z+.65*cos(i)};bolt(o,{...o,y:o.y+65},true,2)}return}
+if(j.raise>t){if(gold)for(let i=0;i<6;i++){let o={space:a.space,x:a.x+.65*sin(i),y:a.y-.8,z:a.z+.65*cos(i)};bolt(o,{...o,y:o.y+65},true,.46)}return}
 if(input.fight)j.queue=true
 if(!j.shot&&!(j.swing>t)&&!(j.catch>t)){if(j.queue){j.queue=false;j.combo=j.swing>t-.89?(j.combo+1)%3:0;j.duration=[.52,.64,.8][j.combo]*(small?.82:1)*(gold?.7:1);j.swing=t+j.duration;j.contact=t+j.duration*.5;whip()}else if(input.fire){let pos=hand(),f=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],origin=mainCamera.at,end={x:origin.x+f[0]*51,y:origin.y+f[1]*51,z:origin.z+f[2]*51};j.shot={pos,r,end,done:new Set(),chain:j.power>t};j.power=0;j.aim=t+1.4;whip();if(!gold)v.charge=min(100,v.charge+6)}}
 if(j.contact&&t>=j.contact){j.contact=0;let d=[3.6,5,9][j.combo];wave(a,d,55+23*j.combo,j.power>t);j.power=0;ring(d);if(!gold)v.charge=min(100,v.charge+9)}
