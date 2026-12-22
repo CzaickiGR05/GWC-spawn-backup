@@ -9,3 +9,6 @@ tour.forEach(([name,id,firstAppearance,description],i)=>steve.skins.push({id,nam
 
 const tourBusts=["cdn/value.5d0efdf633903c2dd1c04ab3630cf05312076ae2d1c4d179a13a94d2fa069241.webp", "cdn/value.7aa1040149a29b4986e98176f26f04fdc303ea2886e8acc1f6f4720d084e077b.webp", "cdn/value.8d0bc09f37ae2349adbc3d43cd07f80ea5348d874647e2bc4a88478e495448de.webp", "cdn/value.d6318f8422d38480310261751e7497bd88438104a839ac564fe3cb9d7e4c67bb.webp", "cdn/value.07d2b80d913abfdfc1e230586dd47c8ee7d30d762253a079f7040a7501613380.webp", "cdn/value.1f4efbaaeef168c67b1b634a4aef1b3c64d4c4aee78da6f2a916a38565975375.webp", "cdn/value.753c126fa9d2903a1b8cd0f81ade6c07659931f72725c5ad0146e743adc659a3.webp", "cdn/value.e8c8156dee8ea69809ac23043d8d1f3cd694f605317ada3ec33ae0efec325e3b.webp", "cdn/value.dd0a0fffca90459b5b943f27ef7abb57531229e551b705fe7a868f0a0febda33.webp", "cdn/value.4cf2d9451b4e021ca66042851786232734d854fd54abecbf1484639b3efc4423.webp"]
 tourBusts.forEach((src,i)=>steve.skins[i+1].thumbnailAsset=src)
+
+import {campaign} from "./campaign"
+campaign(steve)

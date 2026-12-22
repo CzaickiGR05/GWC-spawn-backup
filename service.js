@@ -1,7 +1,7 @@
 import {soldier} from './ssr'
 const serviceLooks=new Map()
 export function service(k){let prior=serviceLooks.get(k);if(prior&&prior.cut===buildService&&prior.base===soldier.person)return prior.person;let person=buildService(k);serviceLooks.set(k,{cut:buildService,base:soldier.person,person});return person}
-function buildService(k){
+function buildService(k){if(k>=21)return legend(k-21)
 let a=JSON.parse(soldier.person),[pants,shirt,,boot,belt,glove]=a.wear,[cap,clip,bags,mask]=a.also,stage=k===1,retro=k===3,stealth=k===4,age=k===5,nomad=k===6,mail=k===7,time=k===8,elder=k===9,cowl=stage||retro,open=stealth||nomad||k>=8
 let blue=['','#143e86','#172336','#154878','#1b3245','#182d49','#1b2029','#182841','#20212a','#242f43','#947853'][k],red=nomad?'#39383b':age||cowl||time?'#ac2334':'#602231',cream=stage?'#fff0ce':nomad?'#595659':'#cdcac4',silver=stage?cream:'#d5d9df',dark='#101621',leather=stealth?'#242731':stage?'#942237':retro?'#773c29':'#462d25'
 a.also=[];a.marks=[];let w=a.wear=[pants,shirt];pants.tone=shirt.tone=shirt.collarTone=blue;shirt.seamTone=dark
@@ -23,7 +23,7 @@ else{
 boot.tone=leather;glove.tone=age||nomad||cowl?leather:dark;glove.fingerless=age||nomad;glove.top=cowl?'forearm':'wrist';glove.edgeTone=stage||age?red:dark;w.push(boot,glove)
 if(!stage&&!time){belt.tone=leather;w.push(belt);for(let s of bags.shapes)if(stealth)s.tone=dark;a.also.push(bags)}
 function band(on,tone,wide){w.push({kind:'band',on,tone,wide,matter:'leather'})}
-if(cowl){shirt.sleeve=.34;shirt.panel={at:'sleeves',tone:stage?cream:'#aeb6c1',edgeTone:blue};glove.cuffs=false;glove.edge='band';glove.edgeWide=6;if(retro){band('wrist',red,.047);pants.panel={at:'racing',tone:'#74849c'}}else{boot.edge='band';boot.edgeTone='#b03549'}}else{pants.seams='knees';pants.panel={at:'knees',tone:dark,edgeTone:age?red:blue};if(nomad){shirt.sleeve=.342;shirt.cuff='turned'}else if(!time)band('arm',stealth||age?silver:red,age?.073:.038);band('wrist',age?red:time?silver:leather,.065);if(age)band('thigh',red,.02)}
+if(cowl){shirt.sleeve=.34;shirt.panel={at:'sleeves',tone:stage?cream:'#aeb6c1',edgeTone:blue};glove.cuffs=false;glove.edge='band';glove.edgeWide=3;if(retro){band('wrist',red,.047);pants.panel={at:'racing',tone:'#74849c'}}else{boot.edge='band';boot.edgeTone='#b03549'}}else{pants.seams='knees';pants.panel={at:'knees',tone:dark,edgeTone:age?red:blue};if(nomad){shirt.sleeve=.342;shirt.cuff='turned'}else if(!time)band('arm',stealth||age?silver:red,age?.073:.038);band('wrist',age?red:time?silver:leather,.065);if(age)band('thigh',red,.02)}
 let bib=[],fill=(d,fill,matter='leather')=>bib.push({d,fill,matter}),line=(d,line,width,matter='leather')=>bib.push({d,line,width,matter});a.marks.push({on:'chest',size:.49,at:[0,-.45],shapes:bib});let back=[];a.marks.push({on:'back',size:.46,shapes:back})
 if(time){shirt.sleeve=.34;shirt.panel={at:'sleeves',tone:silver,edgeTone:red};shirt.collarTone=red;pants.panel={at:'sides',tone:silver,edgeTone:red};boot.tone=silver;boot.like='armored boot';glove.tone=silver;glove.top='forearm';fill('M8 7H92L87 37L55 60H45L13 37Z','#e4e4e6','metal');line('M10 36L44 61H56L90 36M15 9L50 19L85 9',red,3,'metal');line('M13 59L45 74H55L87 59','#aab1bc',6);line('M56 38L63 24L65 39M59 34H68',dark,1.8);back.push(...bib.slice(0,3))}
 else{
@@ -33,6 +33,41 @@ if(mail){bags.shapes.splice(3,3);let rows='';for(let y=18;y<51;y+=4)rows+='M20 '
 if(stealth)line('M9 29H38M10 39H38M62 29H91M62 39H90',silver,5,'metal');else if(!stage)line('M12 17L50 36L88 17',age?red:retro?silver:dark,retro?3:1.8)
 let star=stage?'M50 12L56 27H73L59 37L64 53L50 43L36 53L41 37L27 27H44Z':'M50 19L54 30L66 30L56 37L60 49L50 42L40 49L44 37L34 30L46 30Z';line(star,age?red:stage?blue:dark,4);fill(star,nomad?'#101117':silver,stage||nomad?'knit':'metal');if(nomad)line('M27 26L40 31M61 42L74 49M32 51L42 41','#736b60',.7);else if(!stage)fill('M50 34V19L54 30ZM50 34L66 30L56 37ZM50 34L60 49L50 42ZM50 34L40 49L44 37ZM50 34L34 30L46 30Z','#8d97a4','metal')
 if(!cowl){let d='M26 4L21 48M74 4L79 48';line(d,dark,9);line(d,leather,7);line(d,stealth?'#414752':'#755448',.7);line('M19 21H28V26H19ZM72 21H81V26H72Z','#969597',1.1,'metal')}
-if(age||mail)for(let on of ['leftArm','rightArm'])a.marks.push({on,size:.105,side:'outside',shapes:[{d:'M50 7A43 43 0 1 1 49 7Z',fill:red,line:silver,width:4},{d:'M24 80L60 20V80M37 59H75',line:silver,width:10}]})
+if(age||mail)for(let on of ['leftArm','rightArm'])a.marks.push({on,size:.105,side:on==='leftArm'?'left':'right',shapes:[{d:'M50 7A43 43 0 1 1 49 7Z',fill:red,line:silver,width:4},{d:'M24 80L60 20V80M37 59H75',line:silver,width:10}]})
 }}
 return JSON.stringify(a,(key,value)=>key==='mirror'&&!value?undefined:value)}
+function legend(n){let a=JSON.parse(buildService([1,3,2,2,6,8,7,2,7,6][n])),[legs,top,boots,belt,hands]=a.wear
+let blue=['#344b73','#3059ce','#235184','#202537','#495326','#143771','#5286ac','#231d31','#168bc4','#374760'][n],iron='#262434',steel='#b6c6d4',red='#b12436',gold='#aa7944',cyan='#67f7ff',green='#55ff37',white='#efe9da',lit=n===7?green:cyan,helm=n!==4&&n!==9
+let parts={},mm=v=>v.map(x=>x*.001)
+function add(on,shape){if(!parts[on]){parts[on]=[];a.also.push({on,blend:0,matter:'metal',shapes:parts[on]})}parts[on].push(shape)}
+function ball(on,x,y,z,u,v,w,tone,matter='metal'){add(on,{shape:'ball',at:mm([x,y,z]),r:mm([u,v,w]),tone,matter})}
+function spike(on,p,q,r,tone,end=2,matter='metal'){add(on,{shape:'tube',at:mm(p),to:mm(q),r:[r*.001,end*.001],tone,matter})}
+let bill=a.marks[0].shapes,H='head';a.marks=a.marks.slice(0,2);top.tone=top.collarTone=blue;legs.tone=n===4?'#815837':n===5||n===8?iron:blue;boots.tone=n<2||n===8?red:n===2?steel:n===9?gold:iron;hands.tone=n===0||n===8?red:n===2?steel:iron;hands.edgeWide=3
+if(helm)for(let q of a.also)if(q.on===H){q.matter=n?'metal':'rubber';for(let s of q.shapes){if(['#172336','#143e86','#154878','#182841','#20212a','#1f3044','#2d4054'].includes(s.tone))s.tone=blue;if(s.tone==='#d0cbc1'||s.tone==='#f7dd95'){s.tone=n===7?green:white;if(n===7||n===5)s.matter='glow'}}}
+let line=(d,line,width,matter='metal')=>bill.push({d,line,width,matter}),fill=(d,fill,matter='metal')=>bill.push({d,fill,matter})
+if(n>=2&&n!==3){bill.length=0;a.marks[1].shapes=[{d:'M15 13L50 46L85 13M50 46V99',line:iron,width:6}];let star='M50 15L55 28H70L58 37L63 51L50 42L37 51L42 37L30 28H45Z';fill('M12 42L50 53L88 42L78 100H22Z',n===2?steel:n===4?'#65643e':iron);for(let y=58;y<99;y+=12){line(`M23 ${y}l27 5 27 -5`,n===2?iron:'#454553',3);if(n===2)line(`M43 ${y}h14`,cyan,5,'glow')}
+if(n===6||n===9)for(let y=14;y<50;y+=6)line(`M13 ${y}l`+'4 3 4 -3 '.repeat(9),n===6?'#9ac7de':'#596581',1.7)
+line('M10 20L50 39L90 20M13 42L50 54L87 42',n===4?'#242614':iron,5);line('M10 20L50 39L90 20',n===5?steel:blue,2)
+if(n!==9){line(star,iron,5);fill(star,n===4?'#292815':n===7?green:white,n===5||n===7?'glow':'metal');if(n===7)line('M50 15L63 51L30 28H70L37 51Z','#cfff72',2,'glow');else if(n!==5&&n!==4)fill('M50 33V15L55 28ZM50 33L70 28L58 37ZM50 33L37 51L42 37Z',steel)}
+if(n===5){line('M23 52L31 98M77 52L69 98',red,4);line('M21 12L29 16M71 16L79 12M17 43L29 49M71 49L83 43',cyan,2,'glow')}}
+if(n===0){hands.edgeTone=red;top.panel.tone=white;belt.tone=iron}
+if(n===1){top.sleeve=.57;delete top.panel;line('M19 4L25 46M81 4L75 46',iron,7);a.wear.push({kind:'band',on:'thigh',tone:iron,wide:.05})}
+if(n===2){ball(H,0,-116,81,78,66,51,'#8392a1');ball(H,0,-139,125,37,4,6,iron);top.panel={at:'sleeves',tone:steel};top.matter='metal'}
+if(n===3){a.skin.tone='#72908e';a.head.cheeks=.05;ball(H,0,-134,108,48,43,22,'#290f17');ball(H,0,-93,125,14,14,9,'#161119');for(let i=-4;i<=4;i++)for(let y of [-112,-156])ball(H,i*9,y,130-i*i*.47,4,7,4,'#bfa77e','bone');line('M23 11L38 34L29 30L38 47M76 52L70 70L63 67','#57232a',4,'cloth');top.sleeve=.15}
+if(n===4){a.move.jiggle=.45;a.wear.push({kind:'cape',hem:.58,front:.05,flare:.22,tone:'#0b563c',edge:'band',edgeTone:gold,matter:'cloth'});line('M77 11L22 64',gold,2);ball('rightArm',0,-14,0,107,102,124,gold);ball('rightArm',0,-24,112,16,39,10,'#e0b778')}
+if(n===6){a.beard={like:'full beard',tone:'#573427',length:.038};top.sleeve=.09;delete top.panel}
+if(n===7){a.skin.tone='#b9a3ae';for(let i=0;i<8;i++)for(let s of [-1,1])ball('chest',s*(85+i*17),80+i*9,116-i*6,13,i%2?8:14,9,'#524861')}
+if(n===9){a.hair={like:'parted waves',tone:'#d5a761',long:.85};delete a.beard;legs.hem='short';legs.tone='#482c29';boots.like='sandals';boots.top='ankle';top.sleeve=.12;top.panel={at:'sleeves',tone:red};for(let i=-2;i<=2;i++)spike('hips',[38*i,10,142],[44*i,-202+Math.abs(i)*30,164],23,'#562e26',21,'leather');ball('hips',0,27,154,69,47,17,gold)}
+for(let s of [-1,1]){let side=s===1?'left':'right',arm=side+'Arm',wrist=side+'Forearm',shin=side+'Shin';if([1,2,3,5,7].includes(n))ball(H,34*s,-57,107,25,n===1?14:7,12,n===3?'#ffe65a':lit,'glow');if([0,6,7,8].includes(n))for(let j=0;j<3;j++)spike(H,[88*s,9-12*j,4],[s*((n===6||n===7?162:131)-9*j),(n===6||n===7?182:73)-23*j,-45],15,n===6?blue:n===7?iron:white)
+if(n===6)spike(H,[85*s,-30,52],[70*s,-181,59],21,blue,6)
+if(n===3&&s<0)spike(arm,[0,-39,0],[0,-302,0],79,blue,55,'cloth')
+if(n===0||n===3||n===4)continue
+let trim=n===9?gold:n===7?iron:steel
+ball(arm,0,-36,0,106,97,119,trim);ball(arm,0,-19,0,109,99,120,n===9&&s<0?gold:blue)
+if(n===6||n===9){ball(arm,0,-39,115,53,53,18,trim);for(let j=0;j<8;j++)ball(arm,34*Math.cos(j*.785),-39+34*Math.sin(j*.785),131,7,7,5,iron)}
+if(n===9&&s<0){for(let j of [-1,1]){spike(arm,[j*48,43,53],[j*115,137,26],33,gold);ball(arm,j*34,-16,121,22,14,12,iron)}ball(arm,0,-58,120,39,47,22,gold)}
+if(n===7)for(let j=0;j<3;j++){spike(arm,[s*52,18,j*47-41],[s*(161-j*24),101+j*27,j*65-41],32,iron);ball(arm,40*s,-6,j*31+50,12,13,14,green,'glow');spike(shin,[35*s,-110+j*58,25],[96*s,-71+j*58,46],17,iron)}
+spike(wrist,[0,-76,0],[0,-238,0],76,n===8?red:n===2?steel:blue,54);for(let j=0;j<2;j++)ball(wrist,0,-100-j*89,0,77-j*8,21,77-j*8,n===1?white:trim)
+if(n===8){ball(wrist,0,-147,61,49,49,21,steel);ball(wrist,0,-147,79,37,37,10,cyan,'glow')}
+ball(shin,0,-126,46,64,149,49,n===9||n===2?trim:blue);ball(shin,0,-17,81,61,66,28,trim);if([2,5,7].includes(n))ball(shin,0,-20,109,39,9,7,lit,'glow')}
+return JSON.stringify(a)}
