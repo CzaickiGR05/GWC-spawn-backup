@@ -7,7 +7,15 @@ function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,a
 function tree(x,z,t=1,y=0){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[7,x,y,z],size:[t,t,t]})}
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 import {prison} from './prison'
-export function build(){prison(box,sign,tree);
+export function build(){
+for(let j=0;j<3;j++){let o=owls[41+j];spawn({ny:true,spireNY:j+1,at:[7,o.x,0,o.z],passable:false});sign(o.x,7.3,o.z+30.54,o.name.toUpperCase(),111)}
+for(let i=-5;i<=0;i++)for(let j=-4;j<=6;j++){
+ if(!(i< -2&&j>=-4&&j<=4||j===5&&i>=-3&&i<=0||j===6&&i===-2)||i>=-4&&j>=0&&j<=2||i===-3&&j===3)continue
+ let x=-3000+80*i,z=j*80
+ for(let d of [-1,1]){let h=11+3.35*(Math.abs(i*73+j*113+17*d)%36),a=x+d*15
+ box(a,h/2,z,27,h,48,d===1?steel:brick,1);box(a,h,z,27.45,.7,48.5,cream);box(a,h+3,z-8,10,6,13,dark);box(a,2.4,z+24,6,4.5,1,dark);box(a,4.75,z+25,8,.35,3,cream);tree(a+6,z+26,1.4)}
+}
+prison(box,sign,tree);
 for(let j=0;j<7;j++)for(let k=-3;k<3;k++){
  let R=142+j*18,D=Math.PI/6,N=Math.round(R*D/2.8)
  for(let i=3;i<N-3;i++)for(let side of [-1,1]){
@@ -24,7 +32,7 @@ for(let i=1;i<=930;i++){
  let t=i*.61803399%1,l=i*.433801%1,u=-212+t*345,z=380+165*l
  if(i>485){u=186+t*26;z=-352+192*l}
  if(i>564){let r=264+l*22;u=840+r*Math.sin(t*Math.PI);z=60+r*Math.cos(t*Math.PI)}
- if(i<=485&&Math.abs(Math.hypot((u+64)*.91,z-375)-115)<5)continue
+ if(i<=485&&z<530)continue;if(i<=485&&Math.abs(Math.hypot((u+64)*.91,z-375)-115)<5)continue
  let y=column(u-3000,z,7);if(y>.32&&Math.sin(z*.09+u*.064)+Math.cos(u*.13-z*.02)>-.44)tree(u-3000,z,.65+(i*.3589%1)*1.13,y-.34)
 }
 // Low walk-ups, relief parks and wooded margins across the outer boroughs.
@@ -41,7 +49,7 @@ for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],pas
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
 spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=u===5&&v===5?1080:v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
-if(u< -2||i===13){if(v>=0&&v<=2)kitchen(x,z,box,sign,tree);continue}
+if(i>=41)continue;if(u< -2||i===13){if(v>=0&&v<=2)kitchen(x,z,box,sign,tree);continue}
 if(u===4&&v===0){for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(j*k)tree(x+j*11,z+k*10,1.46);continue}
 if(u===7&&v===-3){let x=-2400,z=-240;spawn({ny:true,gridworks:true,passable:false,at:[7,x,0,z]});function logo(a,h,b,size,text='OSCORP'){spawn({ny:true,at:[7,x+a,h,z+b],passable:true,rotation:[0,0,0],style:`font:600 ${size}px Georgia;color:#123d38;white-space:nowrap`,text})}for(let j=0;j<6;j++){let a=4+(j-2.5)*10.3;spawn({ny:true,at:[7,x+a,57,z-227+.005*(a+8)**2-.19*(a+8)],passable:true,rotation:[0,Math.atan(.19-.01*(a+8)),0],style:'font:600 1370px Georgia;color:#123d38',text:'OSCORP'[j]})}for(let j=0;j<3;j++){logo(-112+j*36,9,-39.35,210);logo(-112+j*36,14,-40.1,86,'4 • '+(j+6))}logo(59,9,-51.35,210);sign(x+20,4,z+8,'OSCORP   /   ENERGY   •   04',72);for(let j=0;j<44;j++){let a=j*41%270-145;if(Math.abs(a)>31)tree(x+a,z+5+j%7,1+j%4*.3)}continue}
 if(i===36){spawn({ny:true,lodestone:true,passable:false,at:[7,x,0,z]});let seed=434;function roll(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -134,8 +142,8 @@ for(let j=0;j<6;j++){let x=-2860+24*j;box(x,3.3,Z,.16,6,.16,dark);box(x,6.3,Z-si
 }
 // Raised quay parapets, inboard of the tide line. Local +Z faces the river.
 function quay(a,b,x,z){let n=Math.round(Math.hypot(x-a,z-b)/4);for(let j=0;j<n;j++){let t=(j+.5)/n;spawn({ny:true,quay:true,passable:false,at:[7,-3000+a+(x-a)*t,.24,b+(z-b)*t],rotation:[0,Math.atan2(b-z,x-a),0]})}}
-for(let [a,b] of [[-452,-52],[212,372]])quay(-211,a,-211,b)
-quay(-211,-51,-371,-51);quay(-371,-51,-371,211);quay(-371,211,-211,211);quay(-211,372,131,372)
+
+quay(-451,-367,-451,365)
 for(let [a,b] of [[-452,-132],[-108,28],[52,188],[212,372]]){quay(131,a,131,b);quay(269,Math.max(-212,a),269,b)}
 quay(269,-212,589,-212);quay(611,-212,691,-212);quay(691,-212,691,-72);quay(691,204,691,372)
 quay(428,-371,428,-351);quay(757,-371,757,-351)
