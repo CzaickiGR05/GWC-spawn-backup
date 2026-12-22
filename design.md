@@ -368,3 +368,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 
 2026-12-22 • Standing creator rule supersedes prior full-charge exception: ALL DualSense UMs use L1 + R1, even if future briefs say L2 + R2. L2 + R2 always aims and fires.
 2026-12-22 • No glide for Jason. Use his grounded walk and normal gravity instead of lunar movement.
+
+2026-12-22 • Six-menu polish. Scenic world captures, selected cast and shader metadata, pause controls page, bumper UM prompts and district clusters. Existing cached portraits retained.
