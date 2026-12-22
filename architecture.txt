@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 946,
-  "updatedAt": "2026-12-22T03:50:24.937Z",
-  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel New York with free-roam heroes, missions and vehicles. voyage.js routes players; New York’s Westview Hex now has a field effect/music transition, Jersey coppice growth, and the fleet adds Captain America’s WLA.",
+  "basedOnSpecVersion": 970,
+  "updatedAt": "2026-12-22T04:22:11.670Z",
+  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel free roam with missions, playable heroes and vehicles. voyage.js routes players; Marvel New York and Latveria now share one continuous space 7 landscape, with the helicarrier above New York and a western road to Latveria’s port.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and Brody cases; islandBuild.js builds island things, land/ground.js supplies terrain and water.",
@@ -11,62 +11,62 @@
     "space 4 - Artisans Valley; valleyBuild.js creates props, gates, balloon and enemies around x=1200, separate from Amity.",
     "space 5 - outfit fitting studio; fitting.js stages live rigs, plinth and studioWall for portraits and turntables.",
     "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault at [6,−3000,25,−560], with irisGate doors linking to space 7.",
-    "space 7 - Marvel New York centered near x=−3000; Manhattan landmarks, boroughs, Jersey/Westview and Camp Lehigh, bridges, Shea, Grand Central, Liberty Island, Ryker’s and Bugle.",
-    "space 7 - hexField.js draws the Westview Hex; jersey.js places woodland/coppice around New Jersey roads, town and Camp Lehigh, and scales ensign.js flag at [-4479.88,21,-85]."
+    "space 7 - Marvel New York around x=−3000: Manhattan, boroughs, Jersey/Westview, Camp Lehigh, bridges, Shea, Grand Central, Liberty Island, Ryker’s, Bugle and the airborne helicarrier.",
+    "space 7 - continuous western Marvel region around x=−9000: Latveria, Castle Doom, Doomstadt, alpine terrain, mountain road, river/coast and eastern fishing port; ocean/flight corridor joins New York."
   ],
   "kit": [
     "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js draws HUD/pause, hero labels, visor and shield states.",
-    "Screens - titles.js title/settings and regional music; select.js world/cast/profile; skins.js collection; pad.js HUD/pause; chart.js map, nyAtlas.js city atlas; showroom.js fleet; garage.js controls; firstLight.js/cove.js cases.",
+    "Screens - titles.js title/settings and regional music; select.js world/cast/profile; skins.js collection; pad.js HUD/pause; chart.js map, nyAtlas.js 52-pin Marvel world/detail atlas; showroom.js fleet; garage.js controls; firstLight.js/cove.js cases.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js lists playable heroes; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw rigs. motorArt.js dispatches vehicles/wla.js; coppice.js draws Jersey foliage; ensign.js draws the camp flag.",
+    "Characters/models - catalog.js lists playable heroes; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw rigs. motorArt.js dispatches vehicles; arsenal.js/flagship.js build the helicarrier; fief.js/quayEast.js build Latveria.",
     "Pictures - printRun.js/avatar/art.js render cel, painterly and monochrome finishes; pressRoom.js draws Daily Bugle pages on OffscreenCanvas. Example: cdn/value.42d96e76a46392ae36abd94a0c24d377b44939eec9d28939ad3e9531a28b9236.webp.",
-    "Sounds - titles.js selects regional score including Westview’s cdn/wandavision-a-newlywed-couple-song-nkz04lyl.mp3; coastline.js district beds; garage.js WLA idle/shift/pop; irisGate.js X-door sounds.",
-    "Effects/materials - land/ground.js routes beach, grass, road, Jersey terrain and limestone; hexField.js draws Westview’s scarlet seam/ripple field; gardenState.js PBR town materials; alloy.js armor/shield impacts.",
+    "Sounds - titles.js selects regional score including Westview’s cdn/wandavision-a-newlywed-couple-song-nkz04lyl.mp3; coastline.js district beds; sound/mix.js synthesizes WLA exhaust/shift/pop and carrierHum; Latveria reuses its hashed ambient MP3.",
+    "Effects/materials - land/ground.js routes beach, grass, road, Jersey and Latveria terrain; fief.js/quayEast.js use royalStone, royalSlate and port materials; hexField.js scarlet seam/ripple fades into haze; gardenState.js town PBR, alloy.js impacts.",
     "Repeated play parts - walk.js movement/swim; aerial.js Peter traversal; combat.js/silkFight.js attacks; liberty.js Captain guard/parry/throw; garage.js vehicle drive/boarding; traffic.js civilian cars; irisGate.js proximity doors."
   ],
   "roots": [
     "world.yml ordered tools 1/2: ny, lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/light/indirect, lib/fog, lib/sound, arrival, garage, traffic.",
-    "world.yml ordered tools 2/2: irisGate, fracture, coach, damage, burning, chassis, portraitBody, spiderStage, iron, liberty, scorch, spiderBody, groundedShade, breeze, span, neighbors, coastline, follow, hexField (appended).",
+    "world.yml ordered tools 2/2: irisGate, fracture, coach, damage, burning, chassis, portraitBody, spiderStage, iron, liberty, scorch, spiderBody, groundedShade, breeze, span, neighbors, coastline, follow, flagship, hexField.",
     "you.yml - per-player tool/start chain including walk.js and voyage.js; starts in staging space 2 with player/body and camera state.",
     "world.config.yaml - game title, description, cover and world metadata.",
-    "voyage.js - player-owned destination, hero, mode and travel root; dynamically imports city.js for New York, islandBuild.js for Amity, or prepares/activates Artisans realm and valleyBuild.js.",
-    "islandBuild.js / valleyBuild.js / city.js - Amity, Artisans and New York scene construction; city.js calls jersey.js for Westview/Camp Lehigh; land/ground.js routes terrain.",
-    "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast interface entry points.",
+    "voyage.js - player-owned destination, hero, mode and travel root; dynamically imports city.js for New York, latveria.js for Latveria, islandBuild.js for Amity, or prepares Artisans realm/valleyBuild.js.",
+    "islandBuild.js / valleyBuild.js / city.js / latveria.js - Amity, Artisans and Marvel scene builders; city.js calls jersey() and westernShore(); land/ground.js routes shared space 7 terrain.",
+    "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast interface entry points; nyAtlas.js is Marvel’s map interface.",
     "rogers.js imports campaign.js to extend Captain America records; printRun.js selects avatar rendering from each skin’s visualOverride.shaderProfile."
   ],
   "shared": [
     "catalog.js - cast/world records, economy, unlock/buy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases use it; imports rogers.js Steve and summers.js Cyclops.",
-    "fleet.js - vehicle records and browse/allowed/purge; adds wlaVU and motorArt id 24 for Captain America’s 1942 Harley-Davidson WLA; garage.js/showroom.js consume it.",
+    "fleet.js - vehicle records and browse/allowed/purge; WLA is vehicle id 24 and motorArt id 24; garage.js/showroom.js consume it.",
     "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and iron.js resolve looks; service.js supplies Captain service variants.",
-    "spiderProfile.js - Peter skin categories/cuts and shader finish names; spiderBody.js reads finishes and outfits.js resolves equipped appearance; spider.vu describes Spider-Mobile.",
-    "dragonProfile.js / ironProfile.js / doomProfile.js / summers.js / rogers.js - Spyro, Iron, Doom, Cyclops and Captain appearance records; campaign.js extends Captain records.",
+    "spiderProfile.js / dragonProfile.js / ironProfile.js / doomProfile.js / summers.js / rogers.js - character appearance, skin categories/cuts and shader finishes; campaign.js extends Captain records.",
     "printRun.js - local schema u8 maps shaderProfile to avatar comic/print treatment; actors.js, fitting.js and liberty.js assign edition; avatar/art.js consumes it.",
     "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, roam.js uses portraitSession.",
-    "linksNY.js and land/ground.js - New York roads/crossings and shared terrain/water/road masks, Jersey land and surfaces; city.js, jersey.js, chassis.js, traffic.js, garage.js, nyAtlas.js and builders import them."
+    "linksNY.js and land/ground.js - New York roads/crossings and shared terrain/water/road masks, Jersey and Latveria land/surfaces; city.js, jersey.js, chassis.js, traffic.js, garage.js, nyAtlas.js and builders import them.",
+    "sound/mix.js - shared procedural sound registry; twinPipe.js supplies the phase-locked WLA exhaust, while flagship.js requests carrierHum; lib/sound consumes sounds by name."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds and nyFound; initializes staging and moves players/cars between spaces; New York cityRev is 69.",
-    "city.js - creates/clears ny-tagged New York things including jersey(), boroughs, landmark/site interiors, stadium, bridges, roadsides, water and skyline; voyage.js rebuilds at cityRev 69.",
-    "jersey.js - New York Westview/Camp Lehigh sites, gardenState/borough props, coppice woodland, signs and roadsides; positions use space 7 and x coordinates relative to −3000.",
-    "coppice.js - u8-indexed Jersey plants; mesh builds tree, thicket and wild-grass forms from coppice value; jersey.js places them around roads, town and base.",
-    "hexField.js - hexField schema/pipeline/buffers and Westview boundary; step spawns/removes the field and detects players inside; mesh/shader render scarlet seams and ripple.",
-    "fleet.js / vehicles/wla.js / motorArt.js - fleet id 24 selects the 1942 Harley model; motorArt meshes vehicle variants; garage.js drives, places, boards and manages their sounds.",
-    "pressRoom.js - pressRoom schema mesh, newspaper OffscreenCanvas texture, newsroom(X,Z) interior placement and fittings; copyDesk.js draws desk variants using its fittings/materials.",
-    "traffic.js - local civilian/police traffic and drivers; take(t,p) handles vehicle entry/theft; garage.js and chassis.js handle player driving and pavement contact."
+    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds and nyFound; initializes staging and moves players/cars between spaces; New York cityRev is 77.",
+    "city.js / latveria.js - create/clear ny-tagged Marvel scene things; city.js builds New York plus westernShore(), jersey() and launch(); latveria.js builds the western region and port.",
+    "jersey.js / coppice.js - New York Westview/Camp Lehigh sites, gardenState/borough props, indexed plants, signs and roadsides; space 7 positions use x coordinates around −3000.",
+    "fief.js - u8-indexed Latverian architectural models and royal surfaces; crownRoad.js supplies alpine terrain and the mountain pass; quayEast.js adds the road-end port, harbor and lighthouse.",
+    "flagship.js - u8 local carrier property, launch(), step(), pipeline, shader and mesh; spawns/draws the helicarrier above New York and manages nearby carrierHum; arsenal.js draws its hull/runway parts.",
+    "hexField.js - schema/pipeline/buffers and Westview boundary; step spawns/removes the field and detects players inside; mesh/shader render scarlet seams and ripple.",
+    "fleet.js / vehicles/wla.js / motorArt.js / garage.js - fleet id 24 selects the 1942 Harley; motorArt meshes vehicles, garage drives/places/boards them and manages sounds; traffic.js owns civilian traffic and take(t,p).",
+    "pressRoom.js - pressRoom schema mesh, newspaper OffscreenCanvas texture, newsroom(X,Z) interior placement and fittings; copyDesk.js draws desk variants using its fittings/materials."
   ],
   "flows": [
-    "world.yml ordered tools → shared environment, arrival, garage then traffic, irisGate, effects and performer presentation; keep garage before traffic and portraitBody before spiderStage; hexField runs last.",
+    "world.yml ordered tools → shared environment, arrival, garage then traffic, irisGate, effects and performer presentation; keep garage before traffic and portraitBody before spiderStage; flagship runs before hexField.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and iron.js draws armor.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits.",
-    "voyage.js stages in space 2 and selects destination from player/seat position → Amity space 1, Artisans space 4, New York space 7; seated vehicle space is updated too.",
-    "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js for New York or islandBuild.js for Amity; valley preparation activates realm/valleyBuild.js.",
-    "city.js calls jersey() then builds New York landmarks, interiors and roads; jersey.js spawns gardenState/borough props, coppice foliage and signs for Westview/Camp Lehigh.",
-    "city.js registers sites from marvel.js owls → nyAtlas.js discovers them into voyage.nyFound; Westview and Camp Lehigh are indexed as sites 45/46, with map markers and travel doors.",
-    "city.js places flyover instances from linksNY.crossings; flyover.js reads each crossing route, while chassis.js uses linksNY.spanAt and land/ground.js for road/bridge pavement.",
+    "voyage.js stages in space 2 and selects destination from player/seat position → Amity space 1, Artisans space 4, New York/Latveria in space 7; seated vehicle space follows the player.",
+    "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js, latveria.js or islandBuild.js; valley preparation activates realm/valleyBuild.js.",
+    "city.js builds New York and calls westernShore() from latveria.js, jersey() and flagship.launch(); both Marvel regions use ny-tagged things in space 7.",
+    "city.js registers sites from marvel.js owls → nyAtlas.js discovers them into voyage.nyFound; Westview/Camp Lehigh and Castle Doom/Doomstadt are among 52 map pins.",
+    "city.js places flyover instances from linksNY.crossings; flyover.js reads each crossing route, while chassis.js uses linksNY.spanAt, land/ground.js and flightZone.js runway/deck.",
     "city.js places Shea Stadium and bleacher tiers → shea.js draws stadium and bleachers.js renders tiered seating at [7,−2160,0,60].",
-    "land/ground.js.column(space 7) shapes New Jersey ground, roads and coastline → jersey.js samples column for buildings and coppice plants; terrain shader paints the region and materials.",
-    "hexField.js insideWestview(a) reads space 7 player/seat position; field state drives its mesh/shader, while titles.js reads insideWestview to switch ambient music to the Westview song.",
-    "garage.js reads fleet.js records → motorArt.js builds vehicles; runningLight.js electrics and instruments.js dial handle lights/instruments, handling.js/chassis.js integrate motion and contact."
+    "land/ground.js.column(space 7) shapes Jersey/New York ground and the western alpine region → jersey.js samples land for buildings/plants; Latveria road/shore use crownRoad.js and quayEast.js.",
+    "hexField.js insideWestview(a) reads space 7 player/seat position; its mesh/shader draws the field and titles.js reads insideWestview for Westview music; look.js materials supply the atmospheric treatment.",
+    "garage.js reads fleet.js records → motorArt.js builds vehicles; runningLight.js/instruments.js handle vehicle presentation, handling.js/chassis.js motion/contact, and sound/mix.js/twinPipe.js synthesize WLA engine changes."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary by player.",
@@ -75,21 +75,20 @@
     "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js and valleyBuild.js - hero attacks vary; Captain shield throw charges, rebounds, responds to water and catches back to hand.",
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
-    "garage.js, fleet.js, motorArt.js, vehicles/wla.js, handling.js, chassis.js and traffic.js - player/civilian vehicles vary by model and handling; traffic follows lane loops and can be entered or stolen.",
-    "city.js, gardenState.js, coppice.js and New York meshes - skyline, borough homes, Jersey greenery/sites, Shea tiers, bridges, Grand Central, Liberty Island, Ryker’s and Bugle vary by property/index and placement."
+    "garage.js, fleet.js, motorArt.js, vehicles/wla.js, handling.js, chassis.js and traffic.js - player/civilian vehicles vary by model and handling; traffic follows lane loops and can be entered or stolen; WLA engine phases respond to throttle/gear.",
+    "city.js, gardenState.js, coppice.js, Latveria fief/quay and Marvel meshes - skyline, borough homes, Jersey greenery/sites, landmarks, bridges, port and helicarrier vary by property/index and placement."
   ],
   "probableOrphans": [
-    "look.js",
     "geometry/scatter.js",
     "tailoring.js"
   ],
   "migrationNotes": [
-    "Keep Amity in space 1, Artisans in space 4 near x≈1200, New York including Westview/Camp Lehigh in space 7 near x≈−3000; fitting studio remains space 5 and player staging space 2.",
-    "voyage.js New York cityRev is 69; clear outgoing ny/harbor/realm things before loading another destination. city.js, land/ground.js, nyAtlas.js, roam.js and voyage.js share New York routing.",
-    "New York site coordinates come from marvel.js owls; Westview/Camp Lehigh occupy indices 45/46. Landmark doors, nyAtlas discovery tokens and roam.js navigation depend on indices and placements.",
+    "Amity remains space 1, Artisans space 4 near x≈1200, New York and Latveria share continuous space 7; Latveria is west near x≈−9000, with ocean/flight corridor; fitting studio space 5, staging space 2.",
+    "voyage.js New York cityRev is 77; clear outgoing ny/harbor/realm things before loading a destination. city.js, latveria.js, land/ground.js, nyAtlas.js, roam.js and voyage.js share Marvel routing.",
+    "marvel.js owls has 52 atlas pins; Westview/Camp Lehigh and Latverian Castle Doom/Doomstadt indices/placements feed discovery, markers and travel doors. Preserve site indices and region coordinates.",
     "Xavier’s campus interior and irisGate doors use space 6; its exterior is space 7. Preserve the paired animated-door placement and elevator/bookcase transitions.",
-    "world.yml tool order is significant: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch and spiderBody after them; hexField is appended.",
-    "Jersey plants and roads share space 7 coordinates; coppice values encode variants; vehicle id 24 is the WLA and garage.js has motorcycle-specific seating, speedometer and sound handling."
+    "world.yml order matters: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch, spiderBody after them, flagship before hexField.",
+    "Jersey plants/roads share space 7 coordinates; Latveria uses x offset −9000, crownRoad.js pass/coast contours and quayEast.js port; coppice values encode variants. WLA is vehicle id 24 with synthesized twinPipe exhaust."
   ],
-  "basedOnManifest": "dd9e86160480727788acc98ef0b4b02a75816064e9ee8ebbdbc1887fffdf0f4a"
+  "basedOnManifest": "f2fc912a0a3c3556205d1f8ccfefbb45e1abcfea0bd970be7bfabfac081d54cb"
 }
