@@ -401,3 +401,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Aerial melee across the roster. Hulk retains Smash; other 17 get dedicated dives with landing damage and signature effects, leaving grounded melee unchanged. My picks: 3–10m impacts, 53–120 base, outer falloff.
 
 2026-12-22 • Five reusable combat lines shuffled per speaker, plus separate Smart Hulk delivery. Jason silent. My pick: 10–18s minimum spacing between quips, only prompted by combat actions.
+
+2026-12-22 • Center local gun reports across worlds. Recreate removed lockdown loops when returning from roster and raise combat score level.

@@ -7,12 +7,14 @@ export function yardSound(p,inside,dt){
  const t=time.now,v=p.voyage
  if(!inside){if(horn){horn.stop(.75);drums?.stop(.8);pa?.stop(.35);horn=drums=pa=null}p.yardMix=0;return}
  const live=v.mode===3&&!p.fittingRoom
+ if(horn&&!horn.of?.sound?.loop){horn.stop(.04);horn=null}
+ if(drums&&!drums.of?.sound?.loop){drums.stop(.04);drums=null}
  if(!horn){horn=sound(siren,null,{loop:true,group:'sfx',gain:.01});next=t+2.8}
  if(live&&t>=next&&!pa?.playing){pa=sound(orders[line++%orders.length],null,{group:'voice',gain:.87});next=t+20+line%3*3;p.barkAt=t+7}
  const fighting=p.riotActive&&!v.seat
  if(fighting&&!drums)drums=sound(fight,null,{loop:true,group:'music',gain:.01})
  let mix=p.yardMix||0;mix+=(Number(!!fighting)-mix)*Math.min(1,dt*2);p.yardMix=mix
  const duck=live?pa?.playing?.52:1:.23
- if(drums)drums.gain=.46*mix*duck
+ if(drums)drums.gain=.74*mix*duck
  horn.gain=(.12+.055*Math.sin(t*.68))*duck
 }
