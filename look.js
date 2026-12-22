@@ -149,7 +149,7 @@ fn lit(s: Lit) -> vec4f {
  return vec4f(s.color*(vec3f(.48,.55,.67)+vec3f(1.43,1.26,1.07)*key+vec3f(.27,.34,.44)*fill)+s.emissive+edge*mix(vec3f(.065,.13,.16),vec3f(.41,.23,.095),smoothstep(-.2,.6,n.x))*(.3+.7*smoothstep(-.32,.6,n.y)),1.);
  }
  if(u32(camera.space)==4u){let rim=pow(1.-clamp(dot(s.normal,normalize(camera.at-s.at)),0.,1.),3.);return vec4f(mix(matteOf(s.color,s.at,s.normal)*vec3f(.86,.85,.83)+s.emissive+rim*vec3f(.12,.08,.06),vec3f(.49,.41,.84),smoothstep(50.,230.,distance(s.at,camera.at))*.74),1.);}
- var wear=0.;if(!hudsonSky()){wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;}
+ var wear=0.;if(u32(camera.space)==7u){let uv=s.at.xz+s.at.y*vec2f(.376,.913);wear=((grained(uv*.012).r-.5)*.18+(grained(uv*.119).g-.5)*.12-.12*exp(-abs(s.at.y-.3)*1.95))*smoothstep(.28,.72,s.roughness);}else if(!hudsonSky()){wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;}
  let aged=s.color*(vec3f(1.)+vec3f(.84,1.,1.11)*wear*s.roughness);
   // glints and the sky in it, asked ahead of its matte light: none, all rough, no metal
   if (s.roughness < 1. || s.metalness != 0.) { return vec4f(hazed(specular(s.at, s.normal, s.roughness, mix(vec3f(.04), aged, s.metalness)) + matteOf(aged * (1. - s.metalness), s.at, s.normal) + s.emissive, s.at), 1.); }
