@@ -1,0 +1,13 @@
+const p='pbr_realistic',w='cel_what_if',r='cel_rivals_stylized'
+const cuts=[
+['1990 Film','1990_film',3,p,2500,'Captain America (1990 Film)','1990 cult-classic practical suit—smooth matte navy cowl with sculpted rubber wings, sewn off-white star, and classic red cuffs.'],
+['Disk Wars','disk_wars',3,'cel_anime_tokon',3500,'Marvel Disk Wars: The Avengers (2014 Anime Series)','Sharp Japanese anime tactical armor featuring glossy cobalt pauldrons, built-in brow visor, and high-contrast red-and-white cuffs.'],
+['Civil Warrior','civil_warrior',3,p,6500,'Marvel Contest of Champions (2016)','Forged in memory of Tony Stark—brushed-steel Arc-Tech power armor and a blazing Arc-Reactor-powered Vibranium shield.'],
+['Zombie','what_if_zombie',4,w,3800,"Marvel’s What If...? (2021)",'Turned during the quantum-virus outbreak—glowing yellow undead eyes, torn tactical navy, and a grime-streaked Vibranium shield.'],
+['1602','what_if_1602',4,w,4500,"Marvel’s What If...? Season 2 (2023)",'1602 Sherwood outlaw—bearded, olive leather doublet, emerald half-cape, bronze pauldron, and ornate gold-filigree heater shield.'],
+['New Stark City','future_rev_new_stark_city',5,p,5200,'Marvel Future Revolution (2021)','High-tech New Stark City cyber-armor featuring glowing cyan eyes, luminous chest star, and a holographic hexagonal energy shield.'],
+['Midgardia','future_rev_midgardia',5,p,5500,'Marvel Future Revolution (2021)','Asgardian-forged Midgardia battle mail—tall winged steel helm, full beard, Norse knotwork medallions, and icy-blue scales.'],
+['Dark Dimension','future_rev_dark_dimension',5,p,6500,'Marvel Future Revolution (2021)','Corrupted by Dormammu’s Dark Dimension—horned blackened-iron plate, glowing toxic-green pentagram chest, and chained pauldrons.'],
+['Default','rivals_default',6,r,5000,'Marvel Rivals (2024)','High-energy 2099-infused hero-shooter armor—faceted cerulean chest plate, protruding silver wings, and glowing cyan wrist emitters.'],
+['Gladiator','rivals_gladiator',6,r,6500,'Marvel Rivals (2024)','Planet Hulk arena champion—long blonde hair, horned bronze skull pauldron, scaled chest plate, and spiked iron gladiator buckler.']]
+export function campaign(hero){for(let [i,label] of ['Standalone','What If','Future Revolution','Rivals'].entries())hero.skinCategories.push({label,id:label.toLowerCase().replace(' ','_'),sortOrder:i+3});for(let [i,[name,id,n,shaderProfile,gannoidsValue,firstAppearance,description]] of cuts.entries()){let cat=hero.skinCategories.find(c=>c.sortOrder===n);hero.skins.push({name,id:'captain_america_'+id,categoryId:cat.id,subcategoryLabel:cat.label,isUnlocked:true,isDefault:false,description,firstAppearance,gannoidsValue,shaderProfile,visualOverride:{shaderProfile,service:21+i,shield:4+i}})}}
