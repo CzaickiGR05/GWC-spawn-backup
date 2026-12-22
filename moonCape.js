@@ -7,7 +7,7 @@ function bend(a,i,target,w,h){
 }
 export function drape(root,torso,p,dt,spread=0){
  if(!root.cloak){
-  root.cloak=spawn({moonCape:{},at:[torso,0,.49,.103],passable:true,color:[.795,.012,87]})
+  root.cloak=spawn({moonCape:{},at:[torso,0,.49,.103],passable:true,color:root.cut>=3?[.96,.015,229]:[.795,.012,87]})
   root.bits.push(root.cloak);root.foldState=new Float32Array(8)
  }
  const k=root.cloak.moonCape,m=p?.motion?.move,a=root.foldState
