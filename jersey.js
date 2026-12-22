@@ -34,4 +34,21 @@ label(-1292.7,2.35,-200,'WESTVIEW  →     |     ←  LEHIGH',618,Math.PI/2,'#ff
 baseLabel(-1820,5.5,112.61,'STORAGE   •   107',456,0,'#faf0d8','#324432',42)
 let seed=81;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
 for(let j=0;j<1520;j++){let x=-1760+rnd()*950,z=-1030+rnd()*1280;if(Math.abs(x+1280)<166&&z< -328&&z> -870||Math.abs(x+1480)<117&&z> -180&&z<0||highway(x,z)[0]<16||Math.sin(x*.043)+Math.cos(z*.032)<-.45)continue;let y=column(x-3000,z,7);if(y<.1)continue;let t=.82+rnd()*1.46;spawn({ny:true,borough:j%5,at:[7,x-3000,y-.22,z],size:[t,t,t],passable:false})}
+
+function plant(x,z,k,t,y){spawn({ny:true,coppice:k,at:[7,x-3000,y,z],size:[t,t*(.88+.28*rnd()),t],rotation:[0,rnd()*6.28,0],passable:k>=4})}
+// Leave the parade ground, the town lots and both sight lines open.
+function edge(x,z){if(Math.abs(x+1280)<162&&z< -350&&z> -861||Math.abs(x+1480)<117&&z> -174&&z< -9||highway(x,z)[0]<13)return
+let y=column(x-3000,z,7);if(y<.16)return
+let t=.71+rnd()*.94
+if(rnd()<.44)plant(x,z,Math.floor(rnd()*4),t,y-.19)
+else spawn({ny:true,borough:Math.floor(rnd()*5),at:[7,x-3000,y-.29,z],size:[t,t*1.27,t],passable:false})
+if(rnd()<.49)plant(x,z,4+Math.floor(rnd()*4),.8+rnd(),y-.1)}
+for(let j=0;j<490;j++){let x=-1690+rnd()*840,z=-960+rnd()*1140;for(let i=0;i<7;i++)edge(x+rnd()*37-18,z+rnd()*37-18)}
+for(let side of [-1,1]){
+for(let i=0;i<110;i++)edge(-1280+side*(19+rnd()*42),-350+rnd()*404)
+for(let i=0;i<48;i++)edge(-1480+side*(112+rnd()*21),-175+rnd()*176)
+for(let i=0;i<90;i++)edge(-1590+rnd()*226,-85+side*(84+rnd()*25))
+for(let i=0;i<93;i++)edge(-1280+side*(60+rnd()*84),-369-rnd()*469)
+for(let [a,b,c,d] of [[-1080,-200,-1280,-200],[-1280,-358,-1280,70],[-1280,70,-1480,70],[-1480,70,-1480,-7]]){
+let len=Math.hypot(c-a,d-b);for(let i=0;i<len;i+=1+rnd()*2){let off=side*(7.8+rnd()*5),x=a+((c-a)*i+(d-b)*off)/len,z=b+((d-b)*i-(c-a)*off)/len;if(highway(x,z)[0]<7.7||Math.hypot(x+1292,z+340)<6||Math.hypot(x+1293,z+206)<13)continue;plant(x,z,off*side>10&&rnd()<.6?4+i%4|0:8+Math.floor(rnd()*2),.64+rnd()*.58,.2)}}}
 }
