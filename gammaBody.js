@@ -1,7 +1,7 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u16',local=true,bounds=32
-export const shader=material().replace('return Painted_(',`let grainG=fract(sin(dot(floor(c.at*490.),vec3f(19.4,41.6,30.7)))*1347.9);color*=.85+.3*grainG;if(floor(gammaBody(c.thing)/64.)==10.&&color.g>color.b){let dirt=grained(c.at.xy*7.+c.at.z*3.).x;color=mix(color,vec3f(.071,.043,.023),smoothstep(.49,.76,dirt+grainG*.09)*.82);}if(gammaBody(c.thing)%64.>30.&&color.g>color.b*1.6){color+=vec3f(.03,.94,.08)*pow(1.-abs(dot(normal,normalize(camera.at-c.at))),2.);}return Painted_(`)
+export const shader=material().replace('return Painted_(',`let grainG=fract(sin(dot(floor(c.at*490.),vec3f(19.4,41.6,30.7)))*1347.9);color*=.85+.3*grainG;if(floor(gammaBody(c.thing)/64.)==10.&&color.g>color.b){let dirt=grained(c.at.xy*7.+c.at.z*3.).x;color=mix(color,vec3f(.071,.043,.023),smoothstep(.27,.58,dirt+grainG*.09)*.82);}if(gammaBody(c.thing)%64.>30.&&color.g>color.b*1.6){color+=vec3f(.03,.94,.08)*pow(1.-abs(dot(normal,normalize(camera.at-c.at))),2.);}return Painted_(`)
 export function mesh(m,l,t){build(m,g=>{let cut=t.gammaBody>>6,k=t.gammaBody%32,s=k%2?1:-1,G=[.487,.079,122],D=[.442,.077,121],P=[.241,.017,323],H=[.167,.022,47],V=[.457,.072,127],L=[.65,.106,122];g.scale(.001,.001,.001);g.roughness(.74)
 function e(c,x,y,z,w,h,d,a=0,b=0){g.color(...c);g.save();g.translate(x,y,z);g.rotate(a,0,b);g.sphere([0,0,0],[w,h,d],24);g.restore()}
 function line(c,p,r){g.color(...c);g.tube(p,r,8)}

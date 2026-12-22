@@ -1,4 +1,4 @@
-import {quake} from './gamma'
+import {quake,exert} from './gamma'
 import {foes,realmHit} from './realm'
 import {alarm,bystander} from './reactions'
 import {raycast} from 'lib/ray'
@@ -30,15 +30,15 @@ export function smash(p,dt,input,boxes,fish,remove){
  function wave(d,n,front=false,um=false){for(let u of new Set(list)){let q=u.at;if(!q)continue;let x=q.x-a.x,z=q.z-a.z;if(hypot(x,q.y-a.y,z)<d&&(!front||-x*sin(r)-z*cos(r)>.33*hypot(x,z))){if(um&&j.done.has(u))continue;if(um)j.done.add(u);if(hit(u,n,um)){p.impactTime=t-.24;tone('cdn/sfx-heavy-body-thud-on-dirt.mp3',p)}}}}
  if(j.shards)j.shards=j.shards.filter(({chip,d,now,pos})=>{let e=t-now;if(!chip.at||e>.52)return false;chip.at=[a.space,pos[0]+sin(d)*e*6,pos[1]+e*(3+sin(5*d)*2-11*e),pos[2]+cos(d)*e*6];chip.rotation.y=e*19;return true})
  if(j.landed){j.landed=false;wave(8,55)}
- if(input.ultimate&&v.charge>=100&&!(j.ult>t)){reset(j);j.done=new Set();j.ult=t+2.1;j.beat=t+.35;j.count=0;v.charge=0;p.umLeft=75;p.spSafe=j.ult;tone('cdn/sfx-deep-guttural-monster-roar.mp3',p,1);return}
+ if(input.ultimate&&v.charge>=100&&!(j.ult>t)){reset(j);exert(p,2);j.done=new Set();j.ult=t+2.1;j.beat=t+.35;j.count=0;v.charge=0;p.umLeft=75;p.spSafe=j.ult;tone('cdn/sfx-deep-guttural-monster-roar.mp3',p,1);return}
  if(j.ult>t){if(t>=j.beat&&j.count<3){j.beat+=.7;let d=14+11*j.count++;quake(p,d);wave(d,220,false,true)}return}
  if(input.fight||input.fire||input.trick)j.em=0
- if((input.trick||v.spDodge.pressed)&&!(j.cd>t)){j.clap=t+.7;j.boom=t+.35;j.cd=t+2;p.spSafe=t+.8}
+ if((input.trick||v.spDodge.pressed)&&!(j.cd>t)){exert(p,1);j.clap=t+.7;j.boom=t+.35;j.cd=t+2;p.spSafe=t+.8}
  if(j.boom&&t>=j.boom){j.boom=0;quake(p,16,true);wave(17,81,true);v.charge=min(100,v.charge+6);for(let i=-3;i<=3;i++){let f=[-sin(r+i*.2),0,-cos(r+i*.2)],h=raycast(a,f,14,p);if(h)rebound(p,h,f,true)}}
  if(j.clap>t)return
  if(input.fight)j.queue=true
- if(j.queue&&!(j.swing>t)&&!j.pending){j.queue=false;j.combo=j.swing>t-.9?(j.combo+1)%3:0;j.duration=[.58,.74,.92][j.combo];j.swing=t+j.duration;j.contact=t+j.duration*.51;v.charge=min(100,v.charge+6);tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.67,.65)}
+ if(j.queue&&!(j.swing>t)&&!j.pending){j.queue=false;j.combo=j.swing>t-.9?(j.combo+1)%3:0;exert(p,j.combo);j.duration=[.58,.74,.92][j.combo];j.swing=t+j.duration;j.contact=t+j.duration*.51;v.charge=min(100,v.charge+6);tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.67,.65)}
  if(j.contact&&t>=j.contact){j.contact=0;wave([4,5,9][j.combo],65+40*j.combo,!j.combo);if(j.combo)quake(p,j.combo*4)}
- if(input.fire&&!(j.aim>t)&&!(j.swing>t)){j.pending=true;j.aim=t+.91;j.release=t+.53;tone('cdn/sfx-rock-crumble.mp3',p)}
+ if(input.fire&&!(j.aim>t)&&!(j.swing>t)){exert(p,0);j.pending=true;j.aim=t+.91;j.release=t+.53;tone('cdn/sfx-rock-crumble.mp3',p)}
  if(j.pending&&t>=j.release){j.pending=false;v.charge=min(100,v.charge+4);let from=[a.space,a.x+.7*cos(r),a.y+1,a.z-.7*sin(r)],dir=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],h=raycast(mainCamera.at,dir,140,p),dest=dir.map((d,i)=>[mainCamera.at.x,mainCamera.at.y,mainCamera.at.z][i]+d*(h?.distance||140)),dur=hypot(...dest.map((d,i)=>d-from[i+1]))/78,rock=spawn({at:from,gammaBody:12,passable:true,ends:t+dur+.1});(j.fx||=[]).push(now=>{if(!rock.at)return false;let q=min(1,(now-t)/dur),pos=dest.map((d,i)=>from[i+1]*(1-q)+d*q);rock.at=[from[0],...pos];rock.rotation=[q*11,q*6,0];if(q<1)return true;if(h)rebound(p,h,dir,true);rock.size=[.001,.001,.001];for(let i=0;i<14;i++){let d=i*2.4,l=.09+.09*cos(i*4)**2,chip=spawn({at:[from[0],...pos],gammaBody:12,size:[l,l,l],passable:true,rotation:[d,d,0],ends:now+.53});(j.shards||=[]).push({chip,d,now,pos})}for(let u of list)if(u.at&&hypot(u.at.x-pos[0],u.at.y-pos[1],u.at.z-pos[2])<4)hit(u,105);spawn({at:[from[0],...pos],passable:true,ends:now+.15,'fx/emit':{dust:18,out:5,lasts:.41},color:[.6,.04,60]});tone('cdn/sfx-rock-crumble.mp3',rock);return false})}
 }
