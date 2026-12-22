@@ -1,5 +1,3 @@
-import {pose} from 'lib/motion'
-import {hand as fingers} from 'lib/hands'
 import {ink8} from './eighth'
 import {ink7} from './seventh'
 import {ink6} from './sixth'
@@ -136,12 +134,10 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  const old=b.prev,current=b.prev=[],tight=k>=11&&k<=20,rate=tight?42:k===3||k===10||k===22?36:k===5||k===8?31:k?22:19
  b.lastPose=k
  function ease(list){return list.map(value=>{let i=current.length,last=old?.[i]??value,d=value-last,linear=i===6
- if(b.retroCut===29){let n=linear?value:Math.round(value*14)/14;current.push(n);return n}
+ if(b.spiderBody.cut===29){let n=linear?value:Math.round(value*14)/14;current.push(n);return n}
  let delta=linear?d:Math.atan2(sin(d),cos(d)),limit=linear?6:i===0||i===1?24:32
  let move=delta*(1-Math.exp(-rate*dt)),n=last+min(limit*dt,max(-limit*dt,move));current.push(n);return n})}
  ;[tilt,spin,roll,bend,twist,look,lift]=ease([tilt,spin,roll,bend,twist,look,lift])
- if(b.avatar){b.rotation=[tilt,k===6||k===7?v.spYaw:p.rotation.y,roll];b.rotation.y+=spin;b.at.y+=lift
- pose(b,'chest',bend,twist,0,1);pose(b,'head',look+(k===24?.12*sin(27*t):0),k===23?.7*sin(18*t):-twist*.74,k===21?.19:0,1)}
  let P=B[0]=bone(I,0,.94,0,tilt,spin,roll,0,lift),C=B[1]=bone(P,0,1.074,0,bend,twist,0);B[2]=bone(C,0,1.55,-.019,look+(k===24?.12*sin(27*t):0),k===23?.7*sin(18*t):-twist*.74,k===21?.19:0)
  for(let s of [1,-1]){let a=s===1?9:12,l=s===1?3:6,x=s*.204,U=-.23+s*q*run*.92,F=.37+.85*run,W=.19+.06*run,Y=0,L=.09-s*q*run*.91,K=-.15-run*max(0,s*cos(m))*1.22,H=.084,R=0,J=0,fist=.27,shot=false
  if(air&&!k){U=-.61+s*.61;W=.99;L=.61+s*.86;K=-1.09;H=.37}
@@ -160,23 +156,42 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===24){U=.75+.17*sin(25*t);F=.98;W=.31;fist=1.41}
  if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8||seat.motorArt===16){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
  ;[U,F,W,Y,L,K,H,R,J,fist]=ease([U,F,W,Y,L,K,H,R,J,fist])
- if(b.avatar){let side=s>0?'right':'left',weight=k||air?1:.32;pose(b,side+'UpperArm',U,Y,s*(W-.85),weight);pose(b,side+'LowerArm',F,0,J,weight);pose(b,side+'Hand',R,shot?-s*1.42:0,0,weight);pose(b,side+'UpperLeg',L,0,s*H,weight);pose(b,side+'LowerLeg',K,0,0,weight);pose(b,side+'Foot',-L-K-.14*run,-s*.14,0,weight);let grip=shot?2:fist>1?1:0;if(grip!==b[side+'Grip']){b[side+'Grip']=grip;fingers(b,side,shot?{index:[0,0],middle:[1,1],ring:[1,1],little:[0,0]}:grip?{index:[1,1],middle:[1,1],ring:[1,1],little:[1,1]}:null)}}
  let leg=B[l]=bone(P,s*.088,.938,0,L,0,s*H),shin=B[l+1]=bone(leg,s*.088,.507,0,K);B[l+2]=bone(shin,s*.088,.097,0,-L-K-.14*run,-s*.14)
  let arm=B[a]=bone(C,x,1.398,0,U,Y,s*W),fore=B[a+1]=bone(arm,x,1.115,0,F,0,J),hand=B[a+2]=bone(fore,x,.848,0,R,shot?-s*1.42:0)
  for(let i=0;i<5;i++){let curl=shot?(i===1||i===2?1.66:.03):k===21&&i<2||k===24&&(i===0||i===4)?0:fist;B[(s===1?15:20)+i]=bone(hand,s*(i===4?.18:.204),i===4?.821:.774,(i===4?-.03:(i-1.5)*.021),0,0,-s*curl)}
  if(p)b[s===1?'rightCel':'leftCel']=hand.map(row=>dot(row,x,.844,0))
  }
- if(b.avatar)return
  if(b.spiderBody.cut===56){let wind=min(1,speed*.062+(air?.39:0));let f=b.stream=(b.stream||0)+(wind-(b.stream||0))*(1-Math.exp(-dt*7));for(let j=0;j<4;j++){let u=j/3;B[25+j]=bone(C,0,1.46,.139,-u*(.09+.94*f+.078*sin(m-j)),.095*u*cos(m-j),u*.14*sin(m-j))}}
  if(b.spiderBody.cut===22){let goal=min(1,speed*.075+(air?.34:0)),f=b.flutter=(b.flutter||0)+(goal-(b.flutter||0))*(1-Math.exp(-dt*6));for(let j=0;j<4;j++)B[25+j]=bone(C,0,1.45,.127,-j*(.091+.25*f+.042*sin(m-j)),0,.04*sin(m-j)*j)}
  if([32,36,37].includes(b.spiderBody.cut)){let u=b.spiderBody.cut===32,r=b.spiderBody.cut===36,f=b.flutter=(b.flutter||0)+(min(1,speed*.08+(air?.47:0))-(b.flutter||0))*(1-Math.exp(-dt*7));for(let j=0;j<4;j++)B[25+j]=bone(u?C:P,0,u?1.44:.99,.129,-j*(.026+(r?.17:.34)*f+.024*sin(m-j)),0,.032*sin(m-j)*j);if(!u&&!r)B[28]=bone(B[2],0,1.73,0,-.29*f+.051*sin(m),.096*cos(m),.046*sin(m))}
  if(seat?.motorArt===8||seat?.motorArt===16)for(let i=25;i<B.length;i++)if(B[i]&&!(i===28&&b.spiderBody.cut===37))B[i]=bone(C,0,1.44,.13,-.12).map((r,j)=>r.map((v,d)=>d===1?v*.55:d===3?v+.648*r[1]:v));let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
 }
 export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{poses1967:{value:8,min:4,max:24},ink:Math.max(0,finishes.indexOf(skin?.visualOverride?.shaderProfile)),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
-export function step(dt){for(let p of having('voyage','player','at')){let v=p.voyage,b=p.performer;if(p.spSkin){destroy(p.spSkin);p.spSkin=null}
- if(v.hero!==3||!v.inGame||!b?.avatar||p.deck||v.seat||p.crossing)continue
- b.retroCut=equipped(p,spider).visualOverride.cut||0;b.exposure=(b.exposure||0)+dt
- if(b.retroCut!==29||b.lastPose!==v.spPose||b.exposure>=.125){animate(b,p,b.exposure);b.savedAngle=[b.rotation.x,b.rotation.y,b.rotation.z];b.savedHeight=b.at.y-p.at.y;b.exposure=0}else if(b.savedAngle){b.rotation=b.savedAngle;b.at.y+=b.savedHeight}
- for(let side of [1,-1]){let [X,A,Z]=b[side===1?'rightCel':'leftCel']||[0,1,0],y=b.rotation.y;p[side===1?'spRight':'spLeft']={x:p.at.x+X*cos(y)+Z*sin(y),y:p.at.y-.9+A,z:p.at.z+Z*cos(y)-X*sin(y)}}
- if(p.player===me)threads(p)
-}}
+export function step(){
+ for(let p of having('voyage','player','at')){
+  let v=p.voyage,b=p.spSkin
+  if(v.hero!==3||!v.inGame||!p.at.space||p.deck){if(b){destroy(b);p.spSkin=null}continue}
+  let skin=equipped(p,spider);if(b?.spiderBody)b.spiderBody.ink=Math.max(0,finishes.indexOf(skin.visualOverride.shaderProfile));if(b?.spiderBody&&b.spiderBody.cut!==(skin.visualOverride?.cut||0))b.spiderBody.cut=skin.visualOverride?.cut||0
+  if(!b?.spiderBody){b=p.spSkin=spawnSpider([p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z],p.rotation.y,skin);b.driver=p}
+ }
+ for(let b of having('spiderBody')){if(b.spiderBody.cut===72){if(!b.hellfire)b.hellfire=true}else if(b.hellfire)delete b.hellfire;if(b.driver&&!b.driver.voyage)destroy(b)}
+}
+on('frame',(now,elapsed)=>{
+ const dt=min(.067,elapsed)*time.scale
+ for(let b of having('spiderBody')){
+  const p=b.driver,v=p?.voyage
+  if(!v||v.hero!==3||!p.at||!v.inGame||p.deck)continue
+  const seat=v.seat,wall=v.spPose===6||v.spPose===7,goal=seat?0:wall?v.spYaw:p.rotation.y
+  const diff=goal-b.rotation.y,turn=Math.atan2(sin(diff),cos(diff)),rate=v.spPose>=11&&v.spPose<=20?46:25
+  b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
+  b.riding=!!seat
+  b.at=seat?.motorArt===16?[seat,-.347,-.071,.123]:seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
+  const retro=b.spiderBody.cut===29,hold=1/(b.spiderBody.poses1967.value||8),elapsedPose=(b.exposure||0)+dt
+  const state=v.spPose+100*(+!!p.motion.move.airborne)+200*(+!!seat)
+  if(!retro||state!==b.celState||elapsedPose>=hold){
+   animate(b,p,retro?elapsedPose:dt);b.exposure=retro&&state===b.celState?elapsedPose%hold:0;b.celState=retro?state:null
+  }else b.exposure=elapsedPose
+  for(let side of [1,-1]){let [X,A,Z]=b[side===1?'rightCel':'leftCel'],y=b.rotation.y;p[side===1?'spRight':'spLeft']={x:b.at.x+X*cos(y)+Z*sin(y),y:b.at.y+A,z:b.at.z+Z*cos(y)-X*sin(y)}}
+  if(p.player===me)threads(p)
+ }
+})

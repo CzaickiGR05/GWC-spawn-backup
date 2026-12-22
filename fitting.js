@@ -92,15 +92,18 @@ const proofs={
  "brody_patrol": "cdn/value.6bcb5f21029daaa0a9cd21d823bd188104d4a1df753fed43fcea6eea0404f4bc.webp",
  "brody_summer": "cdn/value.1ea8c9fe7282654fce063047c6bbaea466414619c425b4499c006603c6079b3a.webp"
 }
-export function bust(i,s){if(i===3||i===5)return cache.get(s)||s.thumbnailAsset||proofs[s.id]||stock[i];return s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
+export function bust(i,s){return s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 function drop(actor){if(!actor)return;if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
 function model(slot,i,skin,point,height,turn){
- const person=i===2||i===4?null:costume(rigs,i,skin)
+ const person=i>=2&&i!==6?null:costume(rigs,i,skin)
  if(slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
- if(i===4){if(!slot.performer)slot.performer=suit([5,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[5,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
+ if(i>=4&&i!==6){if(!slot.performer)slot.performer=suit([5,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[5,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3){
+ if(!slot.performer?.at&&typeof spawnSpider==="function")slot.performer=spawnSpider([5,x,base,z],turn,skin)
+ if(slot.performer){slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}
+ }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
  else {let r=rigs[i],center=base+r.height/2
  if(!slot.mount)slot.mount=spawn({fitting:true,passable:true,at:[5,x,base,z],rotation:[0,turn,0]})
  slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
@@ -146,7 +149,7 @@ export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_do
  if(typeof spawnSpider!=="function"||!skin||bust(idx,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
  let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94
  if(!sitter){
- const d=.68*h/(l*2*Math.tan(.24)),body=idx!==4?spawn({fitting:true,passable:true,at:[3,0,49.01,5-d],rotation:[0,Math.PI-.29,0],printRun:edition(skin),avatar:{person:costume(rigs,idx,skin),grounded:true},size:[rigs[idx].width,rigs[idx].height,rigs[idx].width]}):iron?suit([3,0,49.4,5-d],Math.PI-.29,skin.visualOverride?.mark):spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
+ const d=.68*h/(l*2*Math.tan(.24)),body=idx===6?spawn({fitting:true,passable:true,at:[3,0,49.01,5-d],rotation:[0,Math.PI-.29,0],printRun:edition(skin),avatar:{person:costume(rigs,idx,skin),grounded:true},size:[rigs[idx].width,rigs[idx].height,rigs[idx].width]}):iron?suit([3,0,49.4,5-d],Math.PI-.29,skin.visualOverride?.mark):spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
  if(!body)return
  sitter={skin,body,wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
  }
