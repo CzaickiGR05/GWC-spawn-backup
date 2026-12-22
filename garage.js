@@ -1,9 +1,11 @@
+import {routeZ} from './pacific'
 import {runway,deck} from './flightZone'
 import {rev} from './twinPipe'
 import {burble} from './variator'
 import {coastZ} from './crownRoad'
 function roadEdge(b){
  if(b.y>deck-2)return 0
+ if(b.x<=-4280&&b.x> -7250&&b.z<2600&&(abs(b.z-routeZ(b.x))<16||b.x< -6100&&b.z>460&&b.z<1042))return 0
  if(b.x< -7000){
   let x=b.x+9000,z=b.z
   // Paved pass, stone town and harbour apron. Past the hard shoulder gravel cuts lateral grip.

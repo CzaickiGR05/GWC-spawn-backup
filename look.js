@@ -48,8 +48,9 @@ fn skyEase(t: f32) -> f32 { return t * (t * (3. - 2. * t)); }
 fn glowed(seen: vec3f, off: f32) -> vec3f { return mix(seen + (.92 * skyWarm - .92 * seen) * exp(-off / .05), skyGlow, exp(-off / .016)); }
 fn firstHour()->bool{return u32(camera.space)==1u && voyage_story(eye_own(camera.thing))==1.;}
 fn gizaSun()->f32{return select(0.,1.-smoothstep(1160.,1680.,distance(camera.at.xz,vec2f(-5200.,6000.))),hudsonSky());}
-fn westernDusk()->f32{return smoothstep(4980.,8140.,-camera.at.x);}
-fn sky(direction: vec3f) -> vec3f {let day=marvelDay(direction);if(gizaSun()>0.){let m=distance(direction,normalize(vec3f(-.76,.32,-.61)));return mix(day,mix(vec3f(1.6,.88,.38),vec3f(.15,.41,.68),smoothstep(-.04,.58,direction.y))+vec3f(1.,.58,.21)*(exp(-m*6.)+4.*(1.-smoothstep(.035,.039,m))),gizaSun());}if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
+fn sunsetCA()->f32{return select(0.,smoothstep(5380.,6080.,-camera.at.x)*(1.-smoothstep(7040.,7410.,-camera.at.x))*smoothstep(110.,490.,camera.at.z)*(1.-smoothstep(1350.,1780.,camera.at.z)),hudsonSky());}
+fn westernDusk()->f32{return (1.-sunsetCA())*smoothstep(4980.,8140.,-camera.at.x);}
+fn sky(direction: vec3f) -> vec3f {let day=mix(marvelDay(direction),mix(vec3f(1.42,.89,.47),vec3f(.09,.38,.84),smoothstep(-.02,.44,direction.y))+vec3f(2.,1.23,.5)*exp(-7.*distance(direction,normalize(vec3f(-.6,.26,.8)))),sunsetCA());if(gizaSun()>0.){let m=distance(direction,normalize(vec3f(-.76,.32,-.61)));return mix(day,mix(vec3f(1.6,.88,.38),vec3f(.15,.41,.68),smoothstep(-.04,.58,direction.y))+vec3f(1.,.58,.21)*(exp(-m*6.)+4.*(1.-smoothstep(.035,.039,m))),gizaSun());}if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
 fn marvelNight(direction:vec3f)->vec3f {
  let d=direction;let m=length(d-normalize(vec3f(.21,.49,-1.)));let uv=d.xz/(abs(d.y)+.15)*.038+vec2f(camera.time*.0008,0.);let haze=grained(uv).x+.45*grained(uv*3.).x+.21*grained(uv*9.).x;let base=mix(vec3f(.31,.39,.54),vec3f(.018,.036,.102),smoothstep(-.05,.72,d.y));return base*(.82+haze*.6)+vec3f(.68,.87,1.)*(.25*exp(-m*5.)+3.*(1.-smoothstep(.112,.115,m)))*(1.-.89*smoothstep(.04,.51,haze));}
 fn marvelDay(direction:vec3f)->vec3f{
@@ -102,7 +103,7 @@ fn water(w:Water)->vec4f{
   let seaSun=max(0.,dot(way/max(.01,dist),sunDirection()));
   let seaHorizon=mix(vec3f(.32,.55,.84),vec3f(1.,.84,.63),pow(seaSun,12.));
   let airSea=1.-exp(-seaFar*(.00032+.00036*smoothstep(110.,570.,seaFar)));
-  let daySea=mix(litSea.rgb,seaHorizon*litSea.a,airSea);
+  let foamCA=smoothstep(.79,.99,sin(w.at.z*.83+camera.time*1.9+grained(w.at.xz*.053).r*3.))*(1.-smoothstep(1090.,1125.,w.at.z));let daySea=mix(litSea.rgb,seaHorizon*litSea.a,airSea)+sunsetCA()*litSea.a*(vec3f(0.,.18,.15)+vec3f(.68)*foamCA)*(1.-airSea);
   return vec4f(mix(daySea,mix(slate,vec3f(.196,.275,.398)*litSea.a,mist),dusk),litSea.a);
  }
  let spill=voyage_surfStain(eye_own(camera.thing));
@@ -201,7 +202,7 @@ ${profile.grade}
 fn tonemap(c:vec3f)->vec3f{let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
 fn bloom(c:vec3f)->vec3f{return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
-fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon;if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,scene(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
+fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,scene(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
  if(lunarGod_count()>0u){let god=lunarGod_k(0u);let epoch=lunarGod(god);let dark=smoothstep(0.,.44,epoch)*(1.-smoothstep(2.15,2.85,epoch));let r2=uv-.5;let farD=smoothstep(9.,38.,depth(uv));let lightness=dot(c,vec3f(.23,.68,.09));let dusk=mix(c,vec3f(lightness),.58)*mix(vec3f(.55,.76,.99),vec3f(.044,.089,.206),farD);c=mix(c,dusk,dark*min(1.,.84+dot(r2,r2)*1.7));}
  let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}if(u32(camera.space)==4u){let l=dot(c,vec3f(.23,.68,.09));let vivid=mix(vec3f(l),c,1.095);let glow=vec3f(.033,.018,.068)*(1.-smoothstep(.01,.48,l));return max(vec3f(0.),vivid*vec3f(1.01,.975,1.02)+glow+vec3f(.025,.009,.0)*smoothstep(.55,1.,l));}if(u32(camera.space)==7u){return sitcom50(c,uv);}if(u32(camera.space)!=1u){return c;}
  // Clean digital finish for Marvel. Skip both coastal film emulation and animated grain.
