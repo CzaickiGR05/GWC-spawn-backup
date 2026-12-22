@@ -1,10 +1,29 @@
 import {runway,deck} from './flightZone'
 import {rev} from './twinPipe'
+import {burble} from './variator'
+import {coastZ} from './crownRoad'
+function roadEdge(b){
+ if(b.y>deck-2)return 0
+ if(b.x< -7000){
+  let x=b.x+9000,z=b.z
+  // Paved pass, stone town and harbour apron. Past the hard shoulder gravel cuts lateral grip.
+  if(abs(x)<151&&z>-270&&z<240||x>1220&&abs(z-120)<84)return 0
+  return x<0?1:clamp((abs(z-coastZ(x))-4.5)*.5,0,1)
+ }
+ if(b.x>=-1500)return clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
+ let u=b.x+3000,z=b.z,gap=highway(u,z)[0]
+ if(u< -810&&z<790){if(abs(u+1480)<34&&abs(z+85)<42)return 0
+  let ring=Math.hypot(abs(u+1280)-130,abs(z+590)-90)-9
+  return clamp((Math.min(gap,ring)-5.25)*.6,0,1)
+ }
+ if(gap<10||b.y>1.2&&abs(u)<48&&z>47&&z<195)return 0
+ return clamp((roadsD(b.x,z)-3.63)/1.15,0,1)
+}
 import {strikes} from "./treads"
 import {take} from "./traffic"
 import {highway} from './linksNY'
 import {cast as drivers} from "./catalog"
-function canDrive(p,t){if(t?.motorArt===24)return true;let hero=drivers[p.voyage.hero];return (hero?.canDrive??hero?.humanoid)===true}
+function canDrive(p,t){if(t?.motorArt===24||t?.motorArt===26)return true;let hero=drivers[p.voyage.hero];return (hero?.canDrive??hero?.humanoid)===true}
 import {electrics} from './runningLight'
 import {floatHull} from './seakeeping'
 import {pedImpact} from './reactions'
@@ -54,18 +73,18 @@ for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (k?[.32,1.6,3,5,8]:[.55
 if(placing&&!reason)for(let v=-l;v<=l;v+=.6){if(raycast([(x< -1500?7:x>950?4:1),x+s*v-c*w,h+1-v*pitch-w*roll,z+c*v+s*w],[c,roll,-s],2*w,skip)){reason='Space blocked';break}}
 for(let o of near([(x< -1500?7:x>950?4:1),x,h,z],k?10:7,'cape'))if(o.cape>=21&&o.cape<=23){let dx=o.at.x-x,dz=o.at.z-z;if(abs(dx*c-dz*s)<w+.16&&abs(dx*s+dz*c)<l+.16)reason='Tree in the way'}
 return [h,pitch,roll]}
-function sit(p,t){if(!canDrive(p,t))return;if(!t.traffic)remember(p,t.motorArt);p.climb=0;p.exiting=false;p.voyage.seat=t;speed=slide=steer=vy=0;t.crankRPM=840;t.gear=t.yawRate=0;kind=byId.get(t.motorArt).sea?1:0;p.shoulder=false;p.motion.move.x=p.motion.move.z=0;mainCamera.eye.look.turn=t.rotation.y;mainCamera.eye.look.tilt=0;engine=sound(t.motorArt===24?'wlaIdle':t.motorArt===16?'cdn/sfx-1932-ford-flathead-v8-hot-rod-deep-lumpy-burbling-exhaust-idle-loop.mp3':kind?'cdn/sfx-marine-diesel-trawler-engine-idling-loop.mp3':'cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',t,{loop:true,gain:.52});sound(t.motorArt===24?'wlaShift':'cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t);clear()}
-function leave(p,t){t.paths=[];t.boarding=false;t.roadV=0;quiet();parkDial();p.climb=undefined;p.exiting=false;let a=t.rotation.y;for(let side of [-1,1]){let d=side*(kind?2.6:1.58),x=t.at.x+d*cos(a),z=t.at.z-d*sin(a),hit=raycast([(x< -1500?7:x>950?4:1),x,t.at.y+2.6,z],[0,-1,0],6,t);if(hit&&hit.y>t.at.y+1.55)continue;p.at=[(x< -1500?7:x>950?4:1),x,Math.max(-1.32,hit?.y??column(x,z,(x< -1500?7:x>950?4:1)))+.96,z];break}p.voyage.seat=null;p.motion.move.vy=0;engine?.stop(.4);rumble?.stop(.15);screech?.stop(.15);rumble=screech=null;t.passable=false;t.turnInput=0;t.yawRate=0;hide()}
+function sit(p,t){if(!canDrive(p,t))return;if(!t.traffic)remember(p,t.motorArt);p.climb=0;p.exiting=false;p.voyage.seat=t;speed=slide=steer=vy=0;t.crankRPM=t.motorArt===26?1640:840;t.clutch=0;t.gear=t.yawRate=0;kind=byId.get(t.motorArt).sea?1:0;p.shoulder=false;p.motion.move.x=p.motion.move.z=0;mainCamera.eye.look.turn=t.rotation.y;mainCamera.eye.look.tilt=0;engine=sound(t.motorArt===26?'scooterSingle':t.motorArt===24?'wlaIdle':t.motorArt===16?'cdn/sfx-1932-ford-flathead-v8-hot-rod-deep-lumpy-burbling-exhaust-idle-loop.mp3':kind?'cdn/sfx-marine-diesel-trawler-engine-idling-loop.mp3':'cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',t,{loop:true,gain:.52});sound(t.motorArt===26?'cdn/sfx-vintage-dashboard-toggle-switch-click.mp3':t.motorArt===24?'wlaShift':'cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t);clear()}
+function leave(p,t){t.paths=[];t.boarding=false;t.roadV=0;quiet();parkDial();p.climb=undefined;p.exiting=false;let a=t.rotation.y;for(let side of [-1,1]){let d=side*(kind?2.6:t.motorArt===26?.92:1.58),x=t.at.x+d*cos(a),z=t.at.z-d*sin(a),hit=raycast([(x< -1500?7:x>950?4:1),x,t.at.y+2.6,z],[0,-1,0],6,t);if(hit&&hit.y>t.at.y+1.55)continue;p.at=[(x< -1500?7:x>950?4:1),x,Math.max(-1.32,hit?.y??column(x,z,(x< -1500?7:x>950?4:1)))+.96,z];break}p.voyage.seat=null;p.motion.move.vy=0;engine?.stop(.4);rumble?.stop(.15);screech?.stop(.15);rumble=screech=null;t.passable=false;t.turnInput=0;t.yawRate=0;hide()}
 export function garage(p,dt,n){if(!p.clearedOldBerth){p.clearedOldBerth=true;for(let boat of having("motorArt","at"))if(boat.motorArt===1&&boat.at.x===5&&boat.at.z===-18&&!boat.visit&&p.voyage.seat!==boat){if(owned[1]===boat)owned[1]=null;destroy(boat)}}hide();let v=p.voyage,g=p.voyage,t=g.seat;if(p.deck&&(!p.deck.boat?.at||p.deck.boat.ruined||p.fallState||v.hp<=0||v.mode!==3)){unboard(p)}if(!t||t.ruined||p.exiting||v.use.pressed||cancel.press.pressed||g.open.pressed||n.pause||v.mode!==3||v.hp<=0)parkDial();if(v.mode!==3||v.hp<=0){if(p.showroom)close(p);clear();if(t)leave(p,t);if(!v.inGame&&owned.length){for(let o of owned)if(o?.at)destroy(o);owned=[]}return false}let open=g.open.pressed&&!(v.hero===3&&!t&&!p.deck&&v.spPerch.pressed&&(p.spHasPerch||p.spPerchUsed===time.now))||v.hero===3&&v.spGarage.pressed||menu.press.pressed,ok=n.ok||accept.press.pressed,use=v.use.pressed||cancel.press.pressed
 if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(!canDrive(p,t)||t.ruined||p.fallState){leave(p,t);return true}if(use||open||n.pause){if(Math.hypot(speed,slide)>.16){dismount(p,t);return true}p.exiting=true}
  if(p.exiting||p.climb<1){p.climb=clamp((p.climb??1)+(p.exiting?-1:1)*dt/(t.motorArt===1?1.55:1.02),0,1);speed=slide=0
  t.boarding=p.climb<.76&&p.climb>.04; if(p.exiting&&p.climb<=0){leave(p,t);return true}
- if(p.climb<1){p.at=t.motorArt===24?[t,0,.85,.18]:[t,t.motorArt===1?0:-.45,t.motorArt===1?4.4:1.055,t.motorArt===1?1.79:.095];return true}}
+ if(p.climb<1){p.at=t.motorArt===26?[t,0,.805,.18]:t.motorArt===24?[t,0,.85,.18]:[t,t.motorArt===1?0:-.45,t.motorArt===1?4.4:1.055,t.motorArt===1?1.79:.095];return true}}
  let a=t.rotation.y,b=t.at,k=byId.get(t.motorArt).sea,gas=clamp(p.walk.move.forward+(v.rt.held?1:0)-(v.lt.held?1:0),-1,1),hand=g.brake.held,turn=p.walk.move.right,old=speed
 if(k)gas*=1-(t.grounded||0);gas*=1-(t.harm||0)*.006;
 let water=k?0:surf(t,dt,speed)
 if(!k){speed*=Math.exp(-dt*water*(.77+.076*abs(speed)));slide*=Math.exp(-dt*water*3);gas*=Math.max(0,1-water*.66-t.flood);if(t.flood>=.56){leave(p,t);t.wreck=true;t.passable=true;p.at=[(b.x< -1500?7:b.x>950?4:1),b.x-1.7*cos(a),-1.05,b.z+1.7*sin(a)];return true}}
-let dirt=k||b.y>deck-2?0:t.motorArt===24&&b.x< -3810?clamp((highway(b.x+3000,b.z)[0]-5)*.65,0,1):clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
+let dirt=t.motorArt===26?(t.loose=roadEdge(b)):k||b.y>deck-2?0:t.motorArt===24&&b.x< -3810?clamp((highway(b.x+3000,b.z)[0]-5)*.65,0,1):clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
 let before=t.gear,yaw;[speed,slide,steer,yaw]=drive(t,dt,speed,slide,steer,gas,turn,hand,dirt,water,k);
 if(!k){rut(t);plow(t,speed)}t.roadV=speed;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,t.motorArt,t,false)
 if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*2.5;t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{let loss=pedImpact(t,x,z,a,speed,slide,byId.get(t.motorArt));speed*=loss;slide*=loss;b.x=x;b.z=z;t.rotation.y=a; }
@@ -76,15 +95,16 @@ if(!k){dirt*=1-water;settle(t,dt,speed,old,yaw);t.shock=Math.max(0,(t.shock||0)-
 let strain=skid(t,speed,slide,yaw,hand,gas*old< -4,water)
 if(!rumble){rumble=sound('cdn/sfx-car-tires-rolling-gravel-dirt-crunch-loop.mp3',t,{gain:0,loop:true})}if(strain>0&&!screech){screech=sound('cdn/sfx-rubber-tires-skidding-on-asphalt-loop.mp3',t,{gain:.3,loop:true})}
 rumble.gain=dirt*clamp(abs(speed)*.067,0,.8);rumble.rate=.68+abs(speed)*.04;if(screech){screech.gain=strain*.68;screech.rate=.81+strain*.16+Math.min(.28,abs(speed)*.012);if(!strain){screech.stop(.055);screech=null}}
-if((dirt>.15||strain>.42)&&abs(speed)>2&&time.now>(t.spray||0)){t.spray=time.now+.045;for(let side of [-1,1]){let X=b.x+cos(a)*side*.89+sin(a)*1.53,Z=b.z-sin(a)*side*.89+cos(a)*1.53,Y=pavement(X,Z);if(dirt>.15)for(let i=0;i<4;i++)spawn({passable:true,at:[(X< -1500?7:X>950?4:1),X,Y+.1,Z],rotation:[i,side,a],color:[.63+i*.048,.058,78],size:[.029,.048,.035],strikeFX:{shape:0,life:.48,speed:[sin(a)*3+side*Math.random(),1+Math.random()*2,cos(a)*3+side*Math.random()]},ends:time.now+.48});spawn({passable:true,at:[(X< -1500?7:X>950?4:1),X,Y+.14,Z],color:dirt>.15?[.75,.045,78]:[.67,.01,230],'fx/emit':{dust:.32,out:.76,push:[sin(a),.35,cos(a)],lasts:.62},ends:time.now+.09})}}
+if((dirt>.15||strain>.42)&&abs(speed)>2&&time.now>(t.spray||0)){t.spray=time.now+.045;for(let side of (t.motorArt===26?[0]:[-1,1])){let axle=t.motorArt===26?.66:1.53,X=b.x+cos(a)*side*.89+sin(a)*axle,Z=b.z-sin(a)*side*.89+cos(a)*axle,Y=pavement(X,Z,b.y);if(dirt>.15)for(let i=0;i<4;i++)spawn({passable:true,at:[(X< -1500?7:X>950?4:1),X,Y+.1,Z],rotation:[i,side,a],color:[.63+i*.048,.058,78],size:[.029,.048,.035],strikeFX:{shape:0,life:.48,speed:[sin(a)*3+side*Math.random(),1+Math.random()*2,cos(a)*3+side*Math.random()]},ends:time.now+.48});spawn({passable:true,at:[(X< -1500?7:X>950?4:1),X,Y+.14,Z],color:dirt>.15?[.75,.045,78]:[.67,.01,230],'fx/emit':{dust:.32,out:.76,push:[sin(a),.35,cos(a)],lasts:.62},ends:time.now+.09})}}
 }
-if(engine&&t.motorArt===24)engine.gain=rev(t,speed,gas,dt);else if(engine)engine.rate=k?.82+abs(speed)*.048+abs(gas)*.16:t.rpm;let e=mainCamera.eye.look,delta=a-e.turn;e.turn+=Math.atan2(sin(delta),cos(delta))*dt*Math.min(4,abs(speed)*.54);p.rotation.y=0;p.at=t.motorArt===24?[t,0,.85,.18]:[t,k?0:-.45,k?4.4:1.055,k?1.79:.095];instrument(byId.get(t.motorArt).dial,speed,t,water,dt);if(pointer.touch||abs(speed)<1.3||t.fuse)chip(cancel,v.use.label+(Math.hypot(speed,slide)*2.237>=exitTune.garage.bailMPH.value?' Bail':' Exit'),pointer.touch?'81%':'50%',pointer.touch?'52%':'89%');return true}
+if(engine&&t.motorArt===26)burble(t,engine,speed,gas,dt);else if(engine&&t.motorArt===24)engine.gain=rev(t,speed,gas,dt);else if(engine)engine.rate=k?.82+abs(speed)*.048+abs(gas)*.16:t.rpm;let e=mainCamera.eye.look,delta=a-e.turn;e.turn+=Math.atan2(sin(delta),cos(delta))*dt*Math.min(4,abs(speed)*.54);p.rotation.y=0;p.at=t.motorArt===26?[t,0,.805,.18]:t.motorArt===24?[t,0,.85,.18]:[t,k?0:-.45,k?4.4:1.055,k?1.79:.095];instrument(byId.get(t.motorArt).dial,speed,t,water,dt);if(pointer.touch||abs(speed)<1.3||t.fuse)chip(cancel,v.use.label+(Math.hypot(speed,slide)*2.237>=exitTune.garage.bailMPH.value?' Bail':' Exit'),pointer.touch?'81%':'50%',pointer.touch?'52%':'89%');return true}
 if(sending&&ghost){if(advance(ghost,dt)){
 let b=ghost.at,r=ghost.rotation;purge(kind,null);let ride=spawn({motorArt:kind,at:[(b.x< -1500?7:b.x>950?4:1),b.x,b.y,b.z],rotation:[r.x,r.y,r.z],passable:false});owned[kind]=ride;remember(p,kind);clear()}return true}
 if(p.showroom){let id=catalog(p,n);if(id!==null){kind=id;ghost=spawn({hologram:kind,at:[1,0,0,0],passable:true,rotation:[0,0,0],color:[.74,.24,145]})}return true}
 if(open||ghost&&(n.back||swap.press.pressed||g.switcher.pressed)){clear();show(p,p.at.y<20&&column(p.at.x,p.at.z,(p.at.x< -1500?7:p.at.x>950?4:1))<-1.4);return true}
-if(ghost){if(n.pause||cancel.press.pressed){clear();return true}ghost.hologram=kind;let a=mainCamera.eye.look.turn,d=(byId.get(kind).sea?11:5.7)-clamp(mainCamera.eye.look.tilt*3,-4,1.3),x=p.at.x-sin(a)*d,z=p.at.z-cos(a)*d,[y,r,b]=check(x,z,a,kind,null,true);if(!allowed(p,kind))reason='Unlock '+(kind?'Quint':'Brody');ghost.at=[(x< -1500?7:x>950?4:1),x,Math.max(-1.31,y,kind&&reason?column(x,z,(x< -1500?7:x>950?4:1)):y),z];ghost.rotation=[r,a,b];ghost.color=reason?[.68,.235,26]:[.8,.24,147];chip(line,reason||'Clear to deploy','50%','66%',reason?'#a32732':'#137347');chip(swap,(pointer.touch?'':g.switcher.label+' ')+byId.get(kind).name,'26%','76%');chip(accept,v.ok.label+' Deploy','59%','76%');chip(cancel,'×','80%','76%');if(ok&&!reason){sending=true;begin(ghost,byId.get(kind).sea);hide()}return true}
+if(ghost){if(n.pause||cancel.press.pressed){clear();return true}ghost.hologram=kind;let a=mainCamera.eye.look.turn,d=(byId.get(kind).sea?11:kind===26?3.45:5.7)-clamp(mainCamera.eye.look.tilt*3,-4,1.3),x=p.at.x-sin(a)*d,z=p.at.z-cos(a)*d,[y,r,b]=check(x,z,a,kind,null,true);if(!allowed(p,kind))reason='Unlock '+drivers[byId.get(kind).hero].name;ghost.at=[(x< -1500?7:x>950?4:1),x,Math.max(-1.31,y,kind&&reason?column(x,z,(x< -1500?7:x>950?4:1)):y),z];ghost.rotation=[r,a,b];ghost.color=reason?[.68,.235,26]:[.8,.24,147];chip(line,reason||'Clear to deploy','50%','66%',reason?'#a32732':'#137347');chip(swap,(pointer.touch?'':g.switcher.label+' ')+byId.get(kind).name,'26%','76%');chip(accept,v.ok.label+' Deploy','59%','76%');chip(cancel,'×','80%','76%');if(ok&&!reason){sending=true;begin(ghost,byId.get(kind).sea);hide()}return true}
 if(pointer.touch)chip(menu,(pointer.touch?'':g.open.label+'  ')+'VU',canvas.width<520?'63%':'50%','4%');for(let o of near(p,9,'motorArt'))if((o.motorArt===1||canDrive(p,o))&&!o.coast&&!o.ruined&&(o.traffic||allowed(p,o.motorArt))&&(!o.passable||o.harbor)){let wet=o.motorArt===1&&(p.motion.move.swims||p.at.y<o.at.y+.85),a=o.rotation.y,dx=p.at.x-o.at.x,dz=p.at.z-o.at.z,ux=dx*cos(a)-dz*sin(a),uz=dx*sin(a)+dz*cos(a)
+ if(o.motorArt===26&&Math.hypot(ux,Math.max(0,abs(uz)-.68))>2.15)continue
  if(o.motorArt!==1&&(Math.abs(p.at.y-o.at.y)>2.4||Math.hypot(Math.max(0,Math.abs(ux)-1.06),Math.max(0,Math.abs(uz)-2.47))>1.55))continue
  if(wet&&Math.hypot(ux-2.36,uz-4.1)>3.52){chip(line,'Ladder • rear right side','50%','73%');continue}
  chip(cancel,v.use.label+(o.driver?' Steal car':o.traffic?' Drive car':wet?' Climb ladder':' Board '+byId.get(o.motorArt).name),'50%','69%');if(use){let ride=o;if(o.traffic){take(o,p);o.passable=true}else if(o.harbor){purge(o.motorArt,o);ride=spawn({motorArt:o.motorArt,at:[(o.at.x< -1500?7:o.at.x>950?4:1),o.at.x,o.at.y,o.at.z],rotation:[0,o.rotation.y,0],passable:true});owned[o.motorArt]=ride;destroy(o)}else {purge(o.motorArt,o);o.passable=true}if(ride.motorArt===1){ride.visit=true;p.deck={boat:ride,x:.16,z:4.53,steps:0};if(wet)p.deck.rungs=0;mainCamera.eye.look.turn=ride.rotation.y+(wet?1.57:0);mainCamera.eye.look.tilt=-.09;return explore(p,dt,false,false)}sit(p,ride);return true}break}return false}
@@ -107,7 +127,7 @@ function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,s
  if(p.at.parent)p.at=[(t.at.x< -1500?7:t.at.x>950?4:1),t.at.x+side*c*2,t.at.y+1.6,t.at.z-side*s*2]
  let threshold=exitTune.garage.bailMPH.value/2.237,force=clamp((v-threshold)/7,0,1),u=slide+side*(.67+1.73*force),x=u*c-speed*s,z=-speed*c-u*s
  if(!sea){t.bailDoor=time.now+.45;if(t.panels?.[0])t.panels[0].passable=true}
- sound(t.motorArt===24?'wlaShift':'cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t)
+ sound(t.motorArt===26?'cdn/sfx-vintage-dashboard-toggle-switch-click.mp3':t.motorArt===24?'wlaShift':'cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t)
  if(v>=threshold){if(!sea){
  // Exit aft of the swept hinge arc, carrying lateral drift away from the rocker.
  const gap=2.27+.26*force,back=.85
@@ -172,5 +192,10 @@ const honkButton=spawn({style:'display:none',press:{},text:'HORN'})
 let honk,honking
 function signal(p){let v=p.voyage,t=v.mode===3&&v.hp>0?v.seat:null
  honkButton.style=t&&pointer.touch?'position:absolute;bottom:23%;right:calc(env(safe-area-inset-right) + 15px);border-radius:50%;width:62px;height:62px;background:#122536db;border:2px solid #ffd699;color:white;font:bold 13px Arial;display:flex;align-items:center;justify-content:center;&:active{background:#bb601c}':'display:none'
+ if(t?.motorArt===26&&!t.ruined){
+  if(honk){honk.stop(.08);honk=honking=null}
+  if((v.horn.pressed||honkButton.press.pressed)&&time.now>=(t.meepAt||0)){sound('scooterHorn',t,{gain:1.18});t.meepAt=time.now+.38}
+  return
+ }
  if(!t||t.ruined||!(v.horn.held||honkButton.press.held)){if(honk){honk.stop(.13);honk=null;honking=null}return}
  if(honking!==t){honk?.stop(.08);honking=t;honk=sound(t.motorArt===16?'cdn/sfx-classic-1930s-car-ahooga-horn-loop.mp3':t.motorArt===1?'cdn/sfx-deep-sustained-fishing-boat-air-horn-foghorn-steady-blast-loop.mp3':'cdn/sfx-vintage-american-truck-dual-tone-electric-car-horn-sustained-steady-honk-loop.mp3',t,{loop:true,gain:1.35})}}
