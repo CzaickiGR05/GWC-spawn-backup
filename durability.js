@@ -1,4 +1,4 @@
 // Keep save data, healing and swap damage normalized. Columns: max HP, blast, fall, other impact, launch.
-export const buildsHP=[[100,1,1,1,1],[120,.95,.9,.89,.93],[135,.69,.46,.91,.84],[155,.79,0,.72,.75],[220,.48,0,.56,.41],[240,.42,0,.5,.34],[145,.82,.85,.81,.83]]
+export const buildsHP=[[100,1,1,1,1],[120,.95,.9,.89,.93],[135,.69,.46,.91,.84],[155,.79,0,.72,.75],[220,.48,0,.56,.41],[240,.42,0,.5,.34],[145,.82,.85,.81,.83],[190,.6,0,.61,.49]]
 export function points(v){return Math.ceil(v.hp*buildsHP[v.hero][0]/100)}
 export function injury(v,n,cause){let [max,blast,fall,impact]=buildsHP[v.hero];return n*100/max*(cause==='BLAST'?blast:cause==='HARD FALL'||cause==='BAILOUT'?fall:impact)}
