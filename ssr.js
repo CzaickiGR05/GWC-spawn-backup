@@ -10,12 +10,12 @@ const ink='#121922',shell='#1f3044',welt='#2d4054',hide='#42261f',piping='#6a443
 const mm=p=>p.map(x=>x*.001)
 function patch(at,r,col,mirror=true,turn=[0,0,0],matter='leather'){a.also[0].shapes.push({shape:'ball',at:mm(at),r:mm(r),tone:col,mirror,turn,matter})}
 function cord(points,r,col,matter='leather',mirror=true){a.also[0].shapes.push({shape:'curve',points:points.map(([x,y,z])=>mm([x,y-9,z])),r:[r*.001,r*.001],tone:col,mirror,matter})}
-patch([0,44,-12],[105,103,130],shell,false)
+patch([0,21,-12],[104,105,130],shell,false)
 patch([0,4,-55],[99,84,83],shell,false)
-patch([83,12,-15],[18,57,81],shell)
+patch([81,-7,-15],[18,57,81],shell)
 patch([89,-23,-12],[13,45,39],hide)
 cord([[57,42,88],[73,69,65],[76,99,8],[74,86,-88],[62,2,-100]],2,ink)
-patch([0,22,73],[83,27,42],shell,false)
+patch([0,15,73],[83,27,42],shell,false)
 // eye opening stitched into the cheek guards
 const eye=[[0,-18,112],[12,5,109],[41,13,103],[64,0,91],[74,-19,79],[53,-37,92],[20,-29,106],[0,-18,112]]
 cord(eye,8,shell);cord(eye.map(([x,y,z])=>[x,y-6,z+5]),3,ink)
@@ -23,8 +23,8 @@ cord([[0,-17,119],[19,5,115],[40,7,112],[60,-2,102],[70,-17,90]],3,welt)
 cord([[51,-35,91],[76,-31,70],[92,-21,44],[95,14,28]],10,shell)
 patch([74,-5,49],[16,39,35],shell,true,[0,-28,0])
 // helmet stencil
-h([.01,.062,.119],[.0058,.024,.002],paint,[-12,4,22],true);h([0,.054,.121],[.014,.004,.002],paint);h([0,.082,.115],[.006,.004,.002],paint)
-for(let i=0;i<3;i++)cord([[109,38-i*6,19-i*3],[109,58-i*9,12-i*2],[109,57-i*9,-8],[108,55-i*9,-29+i*7]],4-i*.65,paint,"cloth")
+h([.01,.046,.118],[.0058,.024,.002],paint,[-12,4,22],true);h([0,.038,.121],[.014,.004,.002],paint);h([0,.066,.114],[.006,.004,.002],paint)
+for(let i=0;i<3;i++)cord([[106,36-i*6,19-i*3],[105,57-i*9,12-i*2],[105,56-i*9,-8],[105,54-i*9,-29+i*7]],4-i*.65,paint,"cloth")
 // double layer yoke and chin cup
 cord([[95,-13,30],[89,-47,44],[74,-81,48],[51,-99,76],[24,-111,96],[0,-112,99]],9,hide)
 cord([[96,-18,-23],[92,-55,12],[74,-81,48]],8,hide)
