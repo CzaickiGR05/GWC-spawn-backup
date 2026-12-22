@@ -1,3 +1,4 @@
+import {soldier} from "./ssr"
 import {edition} from './printRun'
 import {leader} from './leader'
 import {equipped,costume} from './outfits'
@@ -35,10 +36,10 @@ export const rigs=[
  {person:brody,height:1.82,width:.59,grip:-.047,swings:['slash','stab','chop']},
  {person:quint,height:1.76,width:.65,grip:-.057,swings:['chop','slash','stab']}
 ]
-rigs[6]=leader
+rigs[6]=leader;rigs[7]=soldier
 export function rigOf(p){return rigs[p.voyage.hero]}
 import {rig,animate} from './wings'
-export function dress(p,hero){if(hero>=3&&hero!==6){p.performer=null;return null}if(hero===2)return rig(p)
+export function dress(p,hero){if(hero>=3&&hero<6){p.performer=null;return null}if(hero===2)return rig(p)
  const r=rigs[hero],look=equipped(p,cast[hero]),person=costume(rigs,hero,look,!!p.voyage.seat)
  let b=p.performer
  if(!b||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==person){
@@ -51,7 +52,7 @@ export function actor(p){return dress(p,p.voyage.hero)}
 export function syncActors(){
  for(const p of having('voyage','player','at')){
  if(!p.voyage.inGame&&p.voyage.mode!==3){p.performer=null;continue}
- if(p.voyage.hero>=3&&p.voyage.hero!==6){p.performer=null;continue}
+ if(p.voyage.hero>=3&&p.voyage.hero<6){p.performer=null;continue}
  if(p.voyage.hero===2){animate(p);continue}
  if(p.performer){const a=p.performer,h=bodies.rest(a)?.rig?.bones?.head;if(!p.voyage.hero&&equipped(p,cast[0]).isDefault&&!p.motion.move.swims&&!p.deck&&p.voyage.hp>0&&h!=null){if(!a.wisp)a.wisp=h+1
  if(time.now>=(a.nextCurl||0)&&!p.voyage.seat&&!p.fallState&&a.at.space===1){
