@@ -1,3 +1,4 @@
+import {grip} from './scooterPose'
 import {cast} from './catalog'
 import {equipped} from './outfits'
 import {ports} from './ports'
@@ -11,6 +12,20 @@ export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=
  b.at=v.seat?.motorArt===24?[v.seat,0,1.15,.15]:[p.previewSkin?5:a.x >950?4:1,a.x,a.y-p.size.y*.5+.407+.018*sin(t*3)+s*.034*sin(u*2)+j*.86+(hit&&f.combo===2?.46*sin(hit*3):0),a.z];b.rotation=[p.rush?-.48:v.hit*.3,r+(hit&&f.combo===1?hit*6.283:0),k===1?e*6.283:.05*s*sin(u)-.17*p.walk.move.right]
  function finish(o,n){let alt=style.edition&&n!==7&&n!==8?style.edition*20+n:0;if(alt){if(o.dragonCut!==alt)o.dragonCut=alt}else if(o.dragonCut)delete o.dragonCut;let ink=palette?.scales;if(ink){if(!o.dyeScales)o.dyeScales={tone:ink};else o.dyeScales.tone=ink}else if(o.dyeScales)delete o.dyeScales}
  finish(b,0);let i=0;function part(n,parent,x,y,z,A=0,H=0,Z=0,w=1){let o=b.bits[i];if(!o||o.drake!==n){if(o)destroy(o);o=b.bits[i]=spawn({drake:n,passable:true,at:[parent,x,y,z],rotation:[0,0,0],size:[1,1,1]})}i++;o.at=[parent,x,y,z];o.rotation=[A,H,Z];o.size=parts?.[n]===false?[.001,.001,.001]:[w,1,1];finish(o,n);return o}
+ if(v.seat?.motorArt===26){
+  let seat=v.seat,yaw=seat.barYaw||0
+  b.at=[seat,0,1.025,.18];b.rotation=[-.13,0,.18*yaw]
+  let head=part(1,b,0,.465,-.37,.12+.024*sin(4*t),yaw*.63,-yaw*.11)
+  part(2,head,0,-.17,-.137);part(4,b,0,0,.29,-.09+.035*sin(4*t),-.32*yaw+.09*sin(3*t))
+  for(let d of [-1,1]){
+   let [x,z]=grip(yaw,d),dx=x-d*.16,dz=z+.045,dy=.045,L=hypot(dx,dy,dz)
+   let paw=part(3,b,.16*d,.045,-.225,Math.atan2(hypot(dx,dz),dy)-.12,Math.atan2(-dx,-dz));paw.size=[1,L/.344,1]
+   let rear=part(3,b,.154*d,-.067,.125,1.12,0,0);rear.size=[1,1.2,1]
+   let foot=part(3,seat,.132*d,.775,-.135,-.08);foot.size=[1,1.27,1]
+   part(5+(d<0?10:0),b,.13*d,.146,-.12,0,-d*1.17,d*(.39+.05*sin(6*t)),.63)
+  }
+  let fly=part(7,b,-.61,.54+.09*sin(5*t),.32,0,.47*sin(t*4));fly.color=[.88,.17,86];part(8,fly,0,.036,.046,0,0,.69*sin(76*t));return
+ }
  if(k===0&&e>.81&&p.ringTime!==p.emTime){p.ringTime=p.emTime;spawn({drake:13,at:[a.x >950?4:1,a.x-.96*sin(r),a.y+.04,a.z-.96*cos(r)],rotation:[0,r,0],passable:true,ends:t+.65})}
  let head=part(1,b,0,.475-.19*(p.rush?1:0),-.385,-.06-.48*(hit&&f.combo===0?hit:0)+.12*(k===3?e:0)*sin(26*t),.13*sin(2*t)+rest*.68,e&&k===2?.23:0)
  part(2,head,0,-.17,-.137,f.fire?-.66:-.17*e-.35*rest);part(4,b,0,0,.29,.08*sin(t*3),.29*sin(t*4))

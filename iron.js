@@ -1,3 +1,4 @@
+import {reachBar} from './scooterPose'
 import {stance} from "./optic"
 import {doom} from './doomProfile'
 import {pose,glide,seal} from './monarch'
@@ -48,12 +49,13 @@ let diff=Math.atan2(sin(yaw-q),cos(yaw-q)),turn=b.prevYaw==null?0:Math.atan2(sin
 let bank=max(-.82,min(.82,turn*.27+(j.bank||0)*.55)),brake=max(0,min(1,((j.brake||0)-t)*3)),lean=v.hover&&!seat?(1-fly)*min(1,h/14):0
 b.roll=(b.roll||0)+(bank*fly-(b.roll||0))*k
 // The pitch axis points local +Y down the velocity vector. Roll about +Y, never across it.
-let bike=seat?.motorArt===24,ford=seat?.motorArt===16,nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
+let scoot=seat?.motorArt===26,bar=scoot?seat.barYaw||0:0,bike=seat?.motorArt===24,ford=seat?.motorArt===16,nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
 if(seat){k=1;e=0;brake=0;blast=false;b.roll=0}
 if(mark===140||mark>=150){fly*=.21;tilt=0;if(seat){j.ward=false;j.start=null}}
 if(dt>0&&v.hero===4)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)
-axis.at=bike?[seat,0,.87,.18]:seat?[seat,boat?0:ford?-.347:nyCar?-.315:buggy?-.42:-.39,boat?4.26:ford?.844:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
+axis.at=scoot?[seat,0,.92,.18]:bike?[seat,0,.87,.18]:seat?[seat,boat?0:ford?-.347:nyCar?-.315:buggy?-.42:-.39,boat?4.26:ford?.844:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=scoot?[0,0,0]:seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
 b.at=[axis,0,0,0];b.rotation=[tilt,b.roll+twist+.34*land,.034*weight-.11*land];ease(b.head,land*(.69+.42*min(1,max(0,(1.06-remain)*4)))+fly*1.06+(e===1?.16:0)-tilt*.82,-.32*land-.14*b.roll-twist*.94,e===3?.3:-.027*weight,k)
+if(scoot){land=0;b.rotation=[-.19,0,bar*.16];b.head.rotation=[.17,bar*.6,-bar*.1]}
 for(let {s,arm,hand,leg,foot,wing,flap} of b.links){let shot=!seat&&j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0)+fly*(1.57-pitch):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*sin(phase-.21)*gait*.57-.16*flex-fly*.12+land*(s>0?.78:-1.06)+s*b.roll*.15+.26*brake
 let lift=max(0,s*cos(phase+.4)),knee=flex*(.14+1.05*lift*lift+.16*max(0,-s*sin(phase))),swing=s*stride*.635
 let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
@@ -62,6 +64,8 @@ let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
  ease(hand,bike?.99:up?1.64:ford?1.28+s*.31*(seat.turnInput||0):seat?.68:shot?0:.19+land*(s>0?.19:1.27)-.08*fly+flex*(.27-.18*s*sin(phase-.55)),e===4||e===3?s*1.15:0,0,k)
  ease(leg,bike?1.34:seat?1.55:swing+.51*knee-tilt+land*(s>0?.66:2.61)+tuck+s*b.roll*.08,-twist*1.32+land*(s>0?-.25:.69),bike?s*.23:s*.045*fly-.033*weight,stepK)
  ease(foot,seat?nyCar?-.82:-1.25:-knee-land*(s>0?1.12:1.96)-tuck*1.42,0,0,stepK)
+ if(scoot){let [a,y,e]=reachBar(seat,s,.92,-.19,bar*.16,.3,.506,.312,.402)
+ arm.rotation=[a,y,0];hand.rotation=[e,0,0];leg.rotation=[1.36,0,s*.014-bar*.16];foot.rotation=[-1.25,0,0]}
  if(land>0){
   leg.at=[p,s*.119,.013-.431*land,0];leg.rotation=[land*(s>0?-.43:1.53),land*(s>0?-.35:.82),0];foot.rotation=[land*(s>0?-1.04:-2.01),0,0];leg.plant=true
  }else if(leg.plant){leg.at=[b,s*.119,0,0];leg.plant=false}

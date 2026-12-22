@@ -1,3 +1,4 @@
+import {grip} from './scooterPose'
 import {soldier} from "./ssr"
 import {edition} from './printRun'
 import {leader} from './leader'
@@ -60,20 +61,21 @@ export function syncActors(){
  spawn({hazeTip:{seed:time.now%19},passable:true,at:[1,x,a.at.y+.653,z],ends:time.now+1.13})
  }}else if(a.wisp)delete a.wisp}
  const b=actor(p);if(p.deck){b.at=[2,0,-2000,0];continue}expression(p,b);let seat=p.voyage?.seat;if(seat||b.riding){
- const u=seat?(p.climb??1):0, f=u*u*(3-2*u),w=seat?1:0,turn=seat?.turnInput||0,bike=seat?.motorArt===24,ford=seat?.motorArt===16,boat=byId.get(seat?.motorArt)?.sea,lift=Math.sin(Math.PI*f);b.riding=!!seat
- for(let bone of ['hips','spine','chest'])pose(b,bone,bone==='chest'?.08:0,0,turn*.03,w)
- pose(b,'head',-.055,-turn*.28,0,w)
+ const u=seat?(p.climb??1):0, f=u*u*(3-2*u),w=seat?1:0,turn=seat?.turnInput||0,scoot=seat?.motorArt===26,bar=scoot?seat.barYaw||0:0,bike=seat?.motorArt===24,ford=seat?.motorArt===16,boat=byId.get(seat?.motorArt)?.sea,lift=Math.sin(Math.PI*f);b.riding=!!seat
+ for(let bone of ['hips','spine','chest'])pose(b,bone,bone==='chest'?(scoot?-.17:.08):0,0,scoot?bar*.055:turn*.03,w)
+ pose(b,'head',scoot?.145:-.055,scoot?bar*.59:-turn*.28,0,w)
  for(let side of ['left','right']){let d=side==='left'?-1:1
- pose(b,side+'UpperLeg',1.54*f+d*.51*lift,-d*.105,0,w);pose(b,side+'LowerLeg',-1.13*f-.6*lift,0,0,w)
+ pose(b,side+'UpperLeg',(scoot?1.27:1.54)*f+d*.51*lift,-d*.105,0,w);pose(b,side+'LowerLeg',(scoot?-1.38:-1.13)*f-.6*lift,0,0,w)
  pose(b,side+'UpperArm',1.05-d*turn*.32,0,-d*.68,w)
  pose(b,side+'LowerArm',1.06,d*.04,0,w)
  pose(b,side+'Hand',-.25,0,0,w)
- if(b[side+'Rim']){hand(b,side,null);b[side+'Rim']=null}
+ if(scoot&&u>.86){if(!b[side+'Rim']){hand(b,side,{index:[.9,1],middle:[1,1],ring:[1,1],little:[1,1]});b[side+'Rim']=true}}
+ else if(b[side+'Rim']){hand(b,side,null);b[side+'Rim']=null}
  }
- if(seat&&u>.86){const rig=bodies.rest(b)?.rig;if(rig){if(!b.drivingClip){const H=b.size.y;b.drivingClip=motion(rig,boat?'helm reach':'driver reach',1,(m,t,k)=>{for(let d of [-1,1]){let name=d===1?'rightHand':'leftHand',a=d*.29-(k*2-1)*.56,r=boat?.32:.20;if(bike){m.ik(name,d*.355,.255/H,-.51);m.pole(name,d*.48,.01,-.22);let foot=d===1?'rightFoot':'leftFoot';m.ik(foot,d*.21,-.49/H,-.29);m.pole(foot,d*.38,-.14,-.5);continue}m.ik(name,d*r*Math.cos(a),((boat?.07:ford?.28:.335)+d*r*Math.sin(a))/H,boat?-.55:ford?-.46:-.435);m.pole(name,d*.32,.02,-.15)}},{loop:true,keys:2,blends:9})}
- play(b,b.drivingClip,{blend:(turn+1)*.5,fade:.09,here:true})}}
+ if(seat&&u>.86){const rig=bodies.rest(b)?.rig;if(rig){if(!b.drivingClip){const H=b.size.y;b.drivingClip=motion(rig,scoot?'scooter grips':boat?'helm reach':'driver reach',1,(m,t,k)=>{for(let d of [-1,1]){let name=d===1?'rightHand':'leftHand',a=d*.29-(k*2-1)*.56,r=boat?.32:.20;if(scoot){let [x,z]=grip((2*k-1)*.75,d),foot=d===1?'rightFoot':'leftFoot';m.ik(name,x/H,.14/H,(z-.118)/H);m.pole(name,d*.48/H,.05,-.1);m.ik(foot,d*.13/H,-.54/H,-.31/H);m.pole(foot,d*.14/H,-.04,-.34);continue}if(bike){m.ik(name,d*.355,.255/H,-.51);m.pole(name,d*.48,.01,-.22);let foot=d===1?'rightFoot':'leftFoot';m.ik(foot,d*.21,-.49/H,-.29);m.pole(foot,d*.38,-.14,-.5);continue}m.ik(name,d*r*Math.cos(a),((boat?.07:ford?.28:.335)+d*r*Math.sin(a))/H,boat?-.55:ford?-.46:-.435);m.pole(name,d*.32,.02,-.15)}},{loop:true,keys:2,blends:9})}
+ play(b,b.drivingClip,{blend:scoot?Math.max(0,Math.min(1,.5+bar/1.5)):(turn+1)*.5,fade:.09,here:true})}}
  else if(b.drivingClip){stop(b,b.drivingClip,p.fallState?.bail?0:.08);b.drivingClip=null}
- if(seat){b.avatar.grounded=false;b.at=bike?[seat,-.74*(1-f),.86+.36*lift,.18]:[seat,boat?-1.96*(1-f):(ford?-.347:-.45)-1.13*(1-f),boat?2.29+2.11*f+.48*lift:ford?.91-.07*f+.62*lift:seat.taxi!==undefined?.91-.38*f+.21*lift:.91+.145*f+.86*lift,boat?3.45-1.66*f:.095];b.rotation=[-.27*lift,-1.48*(1-f),.15*lift];continue}}
+ if(seat){b.avatar.grounded=false;b.at=scoot?[seat,-.74*(1-f),.895+.36*lift,.18]:bike?[seat,-.74*(1-f),.86+.36*lift,.18]:[seat,boat?-1.96*(1-f):(ford?-.347:-.45)-1.13*(1-f),boat?2.29+2.11*f+.48*lift:ford?.91-.07*f+.62*lift:seat.taxi!==undefined?.91-.38*f+.21*lift:.91+.145*f+.86*lift,boat?3.45-1.66*f:.095];b.rotation=[-.27*lift,-1.48*(1-f),.15*lift];continue}}
  const fall=p.fallState
  if(fall?.bail&&(!fall.free||b.bracing)){
   const w=fall.free?0:1;b.bracing=!!w
