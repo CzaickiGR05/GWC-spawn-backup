@@ -1,3 +1,5 @@
+import {firstGear} from './ignitionLines'
+import {deckLines} from './deckLines'
 import {cast} from './catalog'
 import {equipped} from './outfits'
 import {merged} from './gamma'
@@ -12,7 +14,7 @@ export function wander(p,busy){
  if(busy||v.fire.held||v.fight.pressed||p.bark?.playing||p.applauseAt>t||p.fallState||v.hit>.1||p.enemyHitAt>t-5||p.riotActive||p.valeCombat>t||v.boss||p.gamma?.vocal?.playing||p.gamma?.taunt?.playing){if(j.voice?.playing)stop(j);j.next=t+3;return}
  if(t<j.next||j.voice?.playing)return
  const book=j.books[key]??={count:{},seen:{}}
- let i=s.hp<43&&b.hp>=43?12:s.hp===100&&b.hp<100?14:b.air&&!s.air&&b.vy< -8?16:b.wet&&!s.wet?18:s.g>b.g?20:ride&&!b.ride?22:s.ready&&!b.ready?30:s.speed>8&&b.speed<=8?28:t>j.visit?(r-1)*4:t>j.rest?24:null
+ let i=s.hp<43&&b.hp>=43?12:s.hp===100&&b.hp<100?14:b.air&&!s.air&&b.vy< -8?16:b.wet&&!s.wet?18:s.g>b.g?20:ride?.traffic&&!b.ride?22:s.ready&&!b.ready?30:s.speed>8&&b.speed<=8?28:t>j.visit?(r-1)*4:t>j.rest?24:null
  if(i==null||i<0||book.seen[i]>t)return
  const span=i<12||i===24?4:2,n=book.count[i]??0,[line,file]=library[key*32+i+n%span]
  book.count[i]=n+1;book.seen[i]=t+(i===20?75:36);if(i<12)j.visit=t+140
@@ -567,3 +569,19 @@ const library=[
 ["Gamma stable.", "cdn/value.2bd5a340755ad5e3187465b60cef7c5ba5ad19f9c4373ac4385b5af142cc93c5.mp3"],
 ["All set.", "cdn/value.515e041d1f4ad57eabeafd7d3500351c015177a74db9130ed71a7b1e8f30225f.mp3"]
 ]
+
+export function boardVoice(p){
+ const v=p.voyage,t=time.now,h=v.hero,ride=v.seat||p.deck?.boat,j=p.ignition??={}
+ if(!v.inGame||v.hp<=0||j.hero!==h||h===8&&equipped(p,cast[h]).disableVoiceLines){stop(j);j.ride=null;j.hero=h;if(!v.inGame||v.hp<=0||h===8&&equipped(p,cast[h]).disableVoiceLines)return false}
+ if(!ride){j.ride=null;return false}
+ if(v.mode!==3||ride===j.ride||ride.traffic)return false
+ j.ride=ride
+ const key=h===12&&merged(p)?18:h,entry=(firstGear[key]||deckLines[key])?.[ride.motorArt]
+ if(!entry)return false
+ const [line,file]=entry
+ stop(j);if(p.ramble){stop(p.ramble);p.ramble.next=t+7}
+ p.bark?.stop(.06);p.visitorVoice?.stop(.06);p.nextCue=t+7;p.travelCue=t+15
+ j.voice=p.bark=sound(file,null,{group:'voice',rate:key===12?.84:key===16?.78:1});j.line=line;j.end=t+4.3
+ j.caption=spawn({text:cast[h].name.toUpperCase()+'   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:j.end})
+ return true
+}

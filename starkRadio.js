@@ -176,7 +176,7 @@ export function starkRadio(p,fin){
  const s={r,hp:v.hp,ride,jet:v.jet>.83,land:j.land>t,slam:j.slam,wet:p.motion.move.swims,fin:!!fin,heat:j.heat>.84,g:v.gannoidsBalance,beam:j.beam>t,lock:j.start!=null&&t-j.start>.32,ready:v.charge>=100,tower:r===3&&a.y>174&&a.y<190&&Math.hypot(a.x+2972,a.z)<34}
  let b=old;old=s
  if(!b||b.r!==r){cut();visit=t+9;next=t+1;return}
- if(j.voice?.playing||j.until>t){cut();next=t+3;return}
+ if(ride&&!ride.traffic||p.ignition?.voice?.playing||j.voice?.playing||j.until>t){cut();next=t+3;return}
  if(t<next||track?.playing||p.fallState)return
  let id=s.beam&&!b.beam?'beam':s.hp<43&&b.hp>=43?'hurt':s.fin&&!b.fin&&r===1?'fin':s.slam&&!b.slam?'slam':s.lock&&!b.lock?'lock':s.heat&&!b.heat?'heat':s.land&&!b.land?'land':s.jet&&!b.jet?'jet':s.ready&&!b.ready?'ready':!s.wet&&b.wet?'wet':s.tower&&!b.tower?'tower':s.g>b.g?'gold':null
  if(ride){if(ride!==b.ride)p.rideComment=t+(ride.traffic?2.4:1);if(!(t>=p.rideComment))return;p.rideComment=Infinity;id=ride.motorArt===1?'boat':ride.motorArt===8?'buggy':ride.traffic||ride.motorArt===16?'car':'blazer'}

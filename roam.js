@@ -1,4 +1,4 @@
-import {wander} from './wander'
+import {wander,boardVoice} from './wander'
 import {chatter} from "./battleTalk"
 import {silent} from "./friday"
 import {snack} from './eddie'
@@ -104,7 +104,7 @@ function reaction(p,k){if(p.voyage.hero===17)return silent(p,k);if(p.voyage.hero
 import {startCase,investigate} from './firstLight'
 import {startCove,cove} from "./cove"
 import {pinsNear} from './crests'
-export function roam(p,dt,n,photos){playRoam(p,dt,n,photos);peterPose(p);starkRadio(p,dorsal);wander(p,!!who||[p.voyage.one,p.voyage.two,p.voyage.three,p.voyage.four].some(k=>k.pressed))}
+export function roam(p,dt,n,photos){playRoam(p,dt,n,photos);peterPose(p);if(boardVoice(p)&&who)hush();starkRadio(p,dorsal);wander(p,!!who||[p.voyage.one,p.voyage.two,p.voyage.three,p.voyage.four].some(k=>k.pressed))}
 import {unthread as detachWeb} from './aerial'
 import {neighborhood} from './nyAtlas'
 function playRoam(p,dt,n,photos){if(wheel(p,n)){if(who)hush();if(p.relay)veilHUD(p);return}if(p.fittingRoom){skinStep(p,dt,n);return}let v=p.voyage,a=p.at,m=v.mode;let second=a.x>270,bx=second?326:211,mission=LevelManager.missions[second?1:0];let show=p.player===me&&m===3&&!p.inquiry&&a.space===1&&Math.hypot(a.x-bx,a.z-266)<60
@@ -169,7 +169,7 @@ const heardExtra=[]
 const aboard=['cdn/value.d32239fa4283a54b7293db17dd134c72f40b17a22016f967eb85130e32357746.mp3', 'cdn/value.da1b995ea9d5fd5bc1e0826c2e04f50b9f2c10408f0e335e87be87e31507bebe.mp3', 'cdn/value.7bff8382174a6088a758dbc4f21a28a43523a3f4c348f088fd2552550ba72d5b.mp3', 'cdn/value.06efd14672332836474d89bc14167503218a4dfa0db5cd5fc6a71fbbecd2969d.mp3']
 function remarks(p){if(p.voyage.hero>=5)return;
  let ride=p.voyage.seat||p.deck?.boat,previous=p.lastBoard;p.lastBoard=ride
- if(ride&&ride!==previous&&ride.motorArt!==undefined){p.nextCue=time.now+6;let id=p.voyage.hero*2+ride.motorArt;speak(p,alternate(p,12+id,aboard[id]));return}
+ if(ride?.traffic&&ride!==previous&&ride.motorArt!==undefined){p.nextCue=time.now+6;let id=p.voyage.hero*2+ride.motorArt;speak(p,alternate(p,12+id,aboard[id]));return}
 
  let v=p.voyage,now=time.now,old=p.cueState,wet=p.motion.move.swims||p.at.y< -1.06
  let state=p.cueState={hero:v.hero,hp:v.hp,boss:v.boss,wet,fin:!!dorsal,load:p.loadingGun,tether:p.castTime,money:v.gannoidsBalance,deep:wet?(old?.deep||now):0,aim:p.shoulder}

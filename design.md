@@ -409,3 +409,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Only confirmed enemy damage triggers combat quips. No queued line after a miss, even during an ongoing fight.
 
 2026-12-22 • 32 ambient clips per other speaker, Smart Hulk separate; Jason and Weapon XI silent. Match Stark’s seven-second spacing and world visits with travel, recovery and downtime triggers.
+
+2026-12-22 • Each speaking driver reacts to the specific VU once per entry, including Orca boarding rather than helm takeover. Non-drivers have deck lines. Jason and Weapon XI stay silent.
