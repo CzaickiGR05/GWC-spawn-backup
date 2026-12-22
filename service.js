@@ -11,11 +11,11 @@ for(let q of [cap,mask])for(let s of q.shapes){if(['#1f3044','#2d4054'].includes
 a.also.push(cap,mask)}
 if(k===10){
 // Loose damp forelock tapers across the brow, with two finer strands separating from it.
-let shapes=[];a.also.push({on:'head',matter:'hair',blend:0,shapes})
+a.hair.part='right';let shapes=[];a.also.push({on:'head',matter:'hair',blend:0,shapes})
 function lock(points,tone){shapes.push({shape:'curve',tone,points:points.map(([x,y,z])=>[x/1000,y/1000,z/1000]),r:points.map(p=>p[3]/1000)})}
-lock([[-52,74,57,9],[-36,69,84,11],[-10,56,103,9],[15,45,111,6],[24,25,115,4],[18,4,119,2]],'#503326')
-lock([[-43,72,72,6],[-23,67,97,6],[7,56,109,5],[26,39,111,4],[30,20,112,2]],'#694936')
-lock([[-38,62,78,5],[-18,52,99,4],[6,42,111,3],[17,27,117,2],[15,17,118,2]],'#452c22')
+lock([[-52,87,58,12],[-36,78,87,14],[-10,56,103,9],[15,45,111,6],[24,25,115,4],[18,4,119,2]],'#38241b')
+lock([[-43,94,68,10],[-23,78,97,10],[7,56,109,5],[26,39,111,4],[30,20,112,2]],'#493023')
+lock([[-38,81,78,8],[-18,52,99,4],[6,42,111,3],[17,27,117,2],[15,17,118,2]],'#452c22')
 a.wear=[{kind:'legs',hem:'ankle',fit:.32,crease:true,tone:'#a18a66',matter:'cloth'},{kind:'top',hem:.99,fit:.01,sleeve:.157,neck:'crew',tone:'#eadfca',matter:'knit',edge:'rib',edgeTone:'#d5c6ad'}]}
 else if(elder){a.wear=[{...pants,fit:.26,hem:'ankle'},{kind:'top',collar:'shirt',tone:'#e4e6ed',collarTone:'#c4cadb',neck:'crew',sleeve:'long',matter:'cloth'},{kind:'top',fit:.17,open:.24,sleeve:'long',collar:'stand',tone:blue,close:'zip',closeTone:silver,matter:'knit'},{kind:'top',fit:.37,hem:.92,open:1.38,collar:'stand',cuff:'rib',sleeve:'long',close:'zip',closeTone:'#776045',tone:'#c3ab83',matter:'cloth'},{kind:'shoes',like:'dress shoes',tone:leather,matter:'leather'}];let grid='';for(let i=0;i<101;i+=9)grid+=`M${i} 0V100M0 ${i}H100`;a.marks.push({on:'chest',size:.12,at:[0,.45],shapes:[{d:grid,line:'#495369',width:1.5}]})}
 else{
