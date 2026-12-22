@@ -1,72 +1,72 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 864,
-  "updatedAt": "2026-12-22T02:36:45.831Z",
-  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel New York with free-roam heroes, missions and vehicles. voyage.js owns per-player routing; New York now builds in separate space 7, while Amity stays in 1 and Artisans in 4.",
+  "basedOnSpecVersion": 921,
+  "updatedAt": "2026-12-22T03:21:45.897Z",
+  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel New York with free-roam heroes, missions and vehicles. voyage.js owns per-player routing; New York builds in space 7 from modular terrain, street and landmark systems, while Amity stays in 1 and Artisans in 4.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity harbor/coast and Brody cases at [1,211,266] and [1,326,266]; islandBuild.js builds the island and its things.",
+    "space 1 - Amity harbor/coast and Brody cases; islandBuild.js builds island things, land/ground.js supplies terrain and water.",
     "space 2 - title/player staging; voyage.js starts players at [2,0,900,0] before deployment.",
     "space 3 - cast-card previews; select.js draws selection/profile UI and fitting.js stages live performer previews.",
     "space 4 - Artisans Valley; valleyBuild.js creates props, gates, balloon and enemies around x=1200, separate from Amity.",
     "space 5 - outfit fitting studio; fitting.js stages live rigs, plinth and studioWall for portraits and turntables.",
-    "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault.js at [6,−3000,25,−560], with animated irisGate doors linking to space 7.",
-    "space 7 - Marvel New York, grid of 80 m blocks centered near [7,−3000,0,0]; 41 destinations, Hell’s Kitchen, Baxter, Oscorp plant, Brotherhood base, Hudson Compound and Xavier’s campus.",
-    "space 7 - New York water, quay parapets, terrain, roads, buildings, traffic and coast audio are built separately from Amity; city.js clears this space’s ny things on transfer."
+    "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault at [6,−3000,25,−560], with irisGate doors linking to space 7.",
+    "space 7 - Marvel New York, grid centered near [7,−3000,0,0]; landmarks, Hell’s Kitchen, borough neighborhoods, bridges, Liberty Island, Ryker’s, Shea Stadium and Grand Central.",
+    "space 7 - New York water, coastline, terrain, roads, flyovers, buildings and traffic; city.js clears ny-tagged things on transfer. Daily Bugle newsroom interior is at its skyscraper site."
   ],
   "kit": [
     "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js draws HUD/pause, hero labels, visor and shield states.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js collection; pad.js HUD/pause; chart.js map, nyAtlas.js city atlas; showroom.js fleet; garage.js controls; firstLight.js/cove.js cases.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js lists 8 playable heroes; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw rigs. New York meshes include baxter.js, gridworks.js, lodestone.js, westchester.js and academy.js.",
-    "Pictures - Captain’s skins use photographed turntable thumbnails; printRun.js/avatar/art.js render cel, painterly and monochrome finishes. Example: cdn/value.42d96e76a46392ae36abd94a0c24d377b44939eec9d28939ad3e9531a28b9236.webp.",
-    "Sounds - titles.js region score; coastline.js spatial district beds for Amity/New York; iron.js/monarch.js jets and strides; irisGate.js X-door slide/latch, e.g. cdn/sfx-short-sliding-metal-glass-door.mp3.",
-    "Effects/materials - land/ground.js terrain/surfaces; alloy.js armor; liberty.js/rebound.js shield impacts; lodestone.js weathered stone, rusted steel, mossy concrete and ivy; academy.js oak/parquet/rug; hudson.js steel/glass/concrete.",
+    "Characters/models - catalog.js lists 8 playable heroes; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw rigs. New York meshes include shea.js, terminalNY.js, libertyHarbor.js, flatiron.js, spireNY.js and flyover.js.",
+    "Pictures - printRun.js/avatar/art.js render cel, painterly and monochrome finishes; pressRoom.js draws Daily Bugle front pages on an OffscreenCanvas. Example: cdn/value.42d96e76a46392ae36abd94a0c24d377b44939eec9d28939ad3e9531a28b9236.webp.",
+    "Sounds - titles.js region score; coastline.js spatial district beds; iron.js/monarch.js jets and strides; irisGate.js X-door slide/latch; city.js New York water uses cdn/sfx-light-splashing-brook-water-trickling-over-stones-loop.mp3.",
+    "Effects/materials - land/ground.js routes beach, grass, road and limestone surfaces; flyover.js/parkAve.js use cracked-asphalt PBR; pressRoom.js walnut/parquet PBR; alloy.js armor and shield impact effects.",
     "Repeated play parts - walk.js movement/swim; aerial.js Peter traversal; combat.js/silkFight.js attacks; liberty.js Captain guard/parry/throw/ram/ultimates; garage.js vehicles; irisGate.js proximity doors."
   ],
   "roots": [
-    "world.yml - ordered tools 1/2: ny, lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/light/indirect, lib/fog, lib/sound, arrival, garage, traffic.",
-    "world.yml - ordered tools 2/2: irisGate, fracture, coach, damage, burning, chassis, portraitBody, spiderStage, iron, liberty, scorch, spiderBody, groundedShade, breeze, span, neighbors, coastline, follow.",
+    "world.yml ordered tools 1/2: ny, lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/light/indirect, lib/fog, lib/sound, arrival, garage, traffic.",
+    "world.yml ordered tools 2/2: irisGate, fracture, coach, damage, burning, chassis, portraitBody, spiderStage, iron, liberty, scorch, spiderBody, groundedShade, breeze, span, neighbors, coastline, follow.",
     "you.yml - per-player tool/start chain including walk.js and voyage.js; starts in staging space 2 with player/body and camera state.",
     "world.config.yaml - game title, description, cover and world metadata.",
-    "voyage.js - player-owned destination, hero, mode and travel root; dynamically imports city.js for New York and islandBuild.js for Amity, or prepares/activates Artisans realm and valleyBuild.js.",
-    "islandBuild.js / valleyBuild.js / city.js - Amity, Artisans and New York scene construction; land/ground.js routes terrain; New York construction is dynamically loaded only for destination 3.",
+    "voyage.js - player-owned destination, hero, mode and travel root; dynamically imports city.js for New York, islandBuild.js for Amity, or prepares/activates Artisans realm and valleyBuild.js.",
+    "islandBuild.js / valleyBuild.js / city.js - Amity, Artisans and New York scene construction; land/ground.js routes terrain; New York is dynamically built for destination 3.",
     "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast interface entry points.",
-    "rogers.js imports campaign.js to extend Captain America records; printRun.js selects avatar rendering from each skin's visualOverride.shaderProfile."
+    "rogers.js imports campaign.js to extend Captain America records; printRun.js selects avatar rendering from each skin’s visualOverride.shaderProfile."
   ],
   "shared": [
     "catalog.js - cast/world records, economy, unlock/buy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases use it; imports rogers.js Steve and summers.js Cyclops.",
     "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and iron.js resolve looks; service.js supplies Captain service variants.",
     "spiderProfile.js - Peter skin categories/cuts and shader finish names; spiderBody.js reads finishes and outfits.js resolves equipped appearance; spider.vu describes Spider-Mobile.",
-    "dragonProfile.js - Spyro level and edition appearance records; wings.js resolves edition/palette while dragonCut.js renders cut geometry and shader.",
-    "ironProfile.js / doomProfile.js / summers.js / rogers.js - Iron, Doom, Cyclops and Captain skin records; rogers.js defines Steve’s chapters and appearance catalog, extended by campaign.js.",
-    "campaign.js - appends Captain skin categories and variants; rogers.js assigns records and thumbnails, service.js draws service IDs.",
+    "dragonProfile.js / ironProfile.js / doomProfile.js / summers.js / rogers.js - Spyro, Iron, Doom, Cyclops and Captain appearance records; campaign.js extends Captain records.",
     "printRun.js - local schema u8 maps shaderProfile to avatar comic/print treatment; actors.js, fitting.js and liberty.js assign edition; avatar/art.js consumes it.",
-    "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, roam.js uses portraitSession."
+    "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, roam.js uses portraitSession.",
+    "linksNY.js - New York road/parkway/highway/crossing geometry; city.js, chassis.js, nyAtlas.js and flyover.js share its routes and crossings.",
+    "land/ground.js - terrain, road/path masks, coastal boundary and PBR textures; city.js, chassis.js, traffic.js, garage.js, nyAtlas.js, combat/collision helpers and Amity/Artisans builders import it."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds and nyFound; initializes staging, moves players/cars between spaces and owns transition state.",
-    "city.js - creates/destroys ny-tagged New York scene things in space 7, including mapped sites, terrain-adjacent props, water, parapets, lights and traffic lanes; cityRev gates rebuilds.",
-    "irisGate.js - i8 schema and step animate each X corridor door from nearby player position; mesh draws the moving door and step plays slide/latch sounds.",
-    "firstLight.js and cove.js - per-player case stages, timers, props, people, audio and camera; LevelManager stores cleared/lastAmity; pad.js and duty.js render/check cases.",
-    "catalog.js and character profiles - cast/world/mission definitions, economy/unlocks, skin cuts and edition/vehicle metadata; rogers.js owns Steve identity and skin records.",
-    "realm.js/valleyBuild.js - realm props and enemy valeNest/valeHP/valeWind/valeNext/valeDead/valeLit; valleyBuild updates voyage boss/hp/charge on combat.",
-    "walk.js on you.yml - player movement/jump/swim and surface state; writes motion.move/footfalls; optic.js, aerial.js, iron.js and liberty.js supply hero traversal.",
-    "actors.js/leader.js, ssr.js, wings.js, iron.js and spiderBody.js - human, Captain, Spyro, powered armor and Peter performer rigs; city.js places academy.js/westchester.js and new site meshes."
+    "city.js - creates/clears ny-tagged New York things: boroughs, landmark/site interiors, stadium, bridges, roadsides, water and skyline; voyage.js rebuilds at cityRev 61.",
+    "land/ground.js - exports New York/Amity/Artisans terrain and water queries, road/path masks, coastal bounds and shared surface textures; consumers use column/lies/roadsD and outerNY.",
+    "pressRoom.js - pressRoom schema mesh, newspaper OffscreenCanvas texture, newsroom(X,Z) interior placement and fittings; copyDesk.js draws desk variants using its fittings/materials.",
+    "shea.js / bleachers.js - Shea Stadium mesh and scoreboard texture; city.js places the stadium and four bleacher tiers at [7,−2160,0,60].",
+    "voyage.js - destination 3 transfer and cityRev rebuild; city.js scene construction uses marvel.js owls and NY-specific landmark mesh properties.",
+    "traffic.js - local civilian/police traffic and drivers; take(t,p) handles vehicle entry/theft; garage.js and chassis.js handle player driving and pavement contact.",
+    "roam.js / nyAtlas.js - navigation gates, discovered destination token nyFound, map labels and destination proximity; voyage.js owns nyFound on each player."
   ],
   "flows": [
     "world.yml ordered tools → shared environment, arrival, garage then traffic, irisGate, effects and performer presentation; keep garage before traffic and portraitBody before spiderStage.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and iron.js draws armor.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits.",
-    "voyage.js sets staging space 2 and detects destination from position → transfers Amity in space 1, Artisans in 4, New York from space 1 to 7; updates a seated vehicle’s space too.",
-    "voyage.js unloads city/realm/harbor things before destination load → dynamic import builds city.js for New York or islandBuild.js for Amity; valley preparation activates realm/valleyBuild.js.",
-    "city.js calls kitchen(x,z,box,sign,tree) for Hell’s Kitchen blocks and spawns baxter/fourCourt/fourWater, gridworks, lodestone, tankWest and quay by site/block → their mesh properties draw the structures.",
-    "city.js places irisGate:side and mindVault at Xavier’s campus → irisGate.step reads nearby players and animates paired doors in space 6; opened route connects the school interior to New York space 7.",
-    "city.js registers New York sites from marvel.js owls → nyAtlas.js maps and discovers destinations into voyage.nyFound; roam.js uses door/gate proximity to route navigation.",
-    "land/ground.js routes terrain by space → Amity island, Artisans vale and New York space 7 use separate terrain/water; city.js builds the New York water plane and quay; traffic.js lanes run in space 7.",
+    "voyage.js stages in space 2 and selects destination from player/seat position → Amity space 1, Artisans space 4, New York space 7; seated vehicle space is updated too.",
+    "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js for New York or islandBuild.js for Amity; valley preparation activates realm/valleyBuild.js.",
+    "city.js calls kitchen() for Hell’s Kitchen, prison() for Ryker’s, newsroom() for the Daily Bugle, and spawns Shea/borough/landmark mesh properties at New York sites.",
+    "city.js places flyover instances from linksNY.crossings; flyover.js reads each crossing route, while chassis.js uses linksNY.spanAt and land/ground.js for road/bridge pavement.",
+    "city.js places Shea Stadium and bleacher tiers → shea.js draws stadium and bleachers.js renders tiered seating from its u8 property.",
+    "city.js registers sites from marvel.js owls → nyAtlas.js discovers them into voyage.nyFound; roam.js uses door/gate proximity to route navigation, including Bugle elevators.",
+    "land/ground.js routes terrain by space → Amity island, Artisans vale and New York space 7 have separate terrain/coast; city.js builds New York water and quay; traffic.js runs lanes there.",
     "roam.js routes Amity case triggers → firstLight.js/cove.js advance cases; Artisans realm.site() handles valley destinations and combat.",
-    "walk.js calls aerial.weave() for Peter, iron.thrust() for heroes 4/5, optic steps for Cyclops, liberty.rush()/dropIn() for Captain → hero traversal and landing.",
-    "voyage.activeSkinIds → outfits.js resolves skin; Captain visualOverride.service → service.js rebuilds person from ssr.js; fitting.js/liberty.js mount shield variant and printRun.js edition."
+    "walk.js calls aerial.weave() for Peter, iron.thrust() for heroes 4/5, optic steps for Cyclops, liberty.rush()/dropIn() for Captain → hero traversal and landing."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary by player.",
@@ -75,8 +75,8 @@
     "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js and valleyBuild.js - hero attacks vary; Captain shield throw charges, rebounds, responds to water and catches back to hand.",
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
-    "garage.js, fleet.js, motorArt.js, handling.js, chassis.js and traffic.js - Blazer, Orca, Spider-Mobile, Ford Roadster, civilian cars and NYC taxis vary by body/handling; traffic follows lane loops.",
-    "city.js and New York meshes - Marvel sites vary by owl index: mapped landmarks, Hell’s Kitchen blocks, Oscorp energy plant, Baxter plaza, overgrown Brotherhood base and gated Xavier’s campus."
+    "garage.js, fleet.js, motorArt.js, handling.js, chassis.js and traffic.js - player cars, civilian cars and NYC taxis vary by body/handling; traffic follows lane loops and can be entered or stolen.",
+    "city.js and New York meshes - skyline, borough homes, Shea tiers, bridges, Grand Central, Liberty Island, Ryker’s and Bugle interior vary by property/index and site placement."
   ],
   "probableOrphans": [
     "look.js",
@@ -85,11 +85,11 @@
   ],
   "migrationNotes": [
     "Keep Amity in space 1, Artisans in space 4 near x≈1200, New York in space 7 near x≈−3000; fitting studio remains space 5 and player staging space 2.",
-    "New York transfer currently increments cityRev to 31; city.js, voyage.js, land/ground.js, nyAtlas.js and roam.js must agree on space 7 and destination routing. Clear outgoing ny/harbor/realm things before loading another world.",
-    "New York grid uses 80 m cells centered x=−3000; marvel.js owls indices identify locations, with Baxter 1, Oscorp plant 30, Xavier’s 34, Brotherhood base 36 and Hell’s Kitchen 13 plus expanded surrounding blocks.",
-    "Xavier’s campus is at z=−560; school interior and irisGate doors use space 6, New York exterior is space 7; preserve the paired animated door placement and elevator/bookcase transitions.",
-    "world.yml tool order is significant: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch and spiderBody after them; city/island/valley construction is dynamically loaded.",
-    "city.js tags New York scene objects ny for cleanup; traffic and coastline run with the New York space, terrain and water. Maintain separate space coordinates so Amity and New York are never built together."
+    "voyage.js cityRev is 61; clear outgoing ny/harbor/realm things before loading another destination. city.js, land/ground.js, nyAtlas.js, roam.js and voyage.js share New York routing.",
+    "New York site coordinates come from marvel.js owls; landmark doors, nyAtlas discovery tokens and roam.js navigation depend on those indices and placements.",
+    "Xavier’s campus interior and irisGate doors use space 6; its exterior is space 7. Preserve the paired animated-door placement and elevator/bookcase transitions.",
+    "world.yml tool order is significant: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch and spiderBody after them; scene builders are dynamic imports.",
+    "New York structures use ny tags for transfer cleanup; terrain, roads, coastline and traffic share space 7 coordinates. linksNY crossings are also read by flyover.js and chassis.js."
   ],
-  "basedOnManifest": "ead113a5a81bebfd645e2f7e1eb1e538351463d8ee0ca336bc1c3544a79e9bb2"
+  "basedOnManifest": "7595cba0fe6bbcd1602ee2eb1a0a64855af53fee9a3e6d9f1ba6f2d73491aa75"
 }
