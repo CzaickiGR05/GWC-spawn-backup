@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1033,
-  "updatedAt": "2026-12-22T17:39:24.781Z",
-  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel free roam. voyage.js routes missions, heroes and vehicles; Wade's modular costume geometry and the Primavera scooter extend the shared character and vehicle systems.",
+  "basedOnSpecVersion": 1038,
+  "updatedAt": "2026-12-22T17:41:50.251Z",
+  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel free roam. voyage.js routes missions, heroes and vehicles; Wade's modular costume geometry, skin fitting and cached portrait assets extend the shared character and vehicle systems.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and Brody cases; islandBuild.js builds island things, land/ground.js supplies terrain and water.",
@@ -14,18 +14,17 @@
     "space 7 - Marvel New York around x=−3000 and western island near x=−9000: boroughs, Jersey/Westview, Latveria, bridges, terrain, port and helicarrier."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js draws HUD/pause and Wade ammo/blink/ultimate; instruments.js parkDial/instrument.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js HUD/pause and Wade ammo/blink/ultimate; instruments.js parkDial/instrument.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js has nine cast entries; actors.js/leader.js, ssr.js, spiderBody.js, wings.js, iron.js draw rigs. Wade uses mercRig.js/mercPart.js + pool* costume modules; motorArt.js draws vehicles/primavera.js.",
-    "Pictures - fitting.js caches live-rig busts for select.js/skins.js/pad.js; avatar/art.js comic/print styles. Wade portrait: cdn/value.4045cfe8555760ab28e08e3812d54a4eb38387e4aefeb686531f97397cc67223.webp.",
+    "Characters/models - catalog.js lists nine cast entries; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw rigs. Wade: mercRig.js + mercPart.js and pool* costume cuts; motorArt.js/vehicles draw vehicles.",
+    "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; wade.js holds 448×392 fitted-mesh portraits for skins/HUD; cdn/value.c43d9b1915aad8b75cbf1d24be237076f15547461194c229b3d055f395b318c0.webp.",
     "Sounds - titles.js regional score, sound/mix.js WLA/carrier and scooter engine; variator.js throttle whine/beep; maximum.js SFX; asides.js voice-caption pairs. Example: cdn/sfx-short-soft-mechanical-menu-tick.mp3.",
     "Effects/materials - impacts.js surface trace; poolFX.js sparks, blade arcs and Galactipool ring; land/ground.js terrain; fief.js/quayEast.js royalStone/royalSlate; hexField.js ripple; alloy.js materials.",
     "Repeated play parts - walk.js movement/swim; aerial.js Peter traversal; combat.js hero attacks; maximum.js Wade attacks; garage.js drive/board; handling.js/chassis.js vehicle dynamics; traffic.js cars."
   ],
   "roots": [
-    "world.yml tools ordered: ny, lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/light/indirect, lib/fog, lib/sound, arrival, garage, traffic.",
-    "world.yml tools continue: irisGate, fracture, coach, damage, burning, chassis, portraitBody, spiderStage, iron, liberty, scorch, spiderBody, groundedShade, breeze, span, neighbors, coastline, follow, flagship, hexField, mercRig.",
+    "world.yml ordered tools list - environment, arrival, garage/traffic, irisGate, effects and performer presentation; garage before traffic, portraitBody before spiderStage, flagship before hexField, mercRig last.",
     "you.yml - per-player tool/start chain including walk.js and voyage.js; starts in staging space 2 with player/body and camera state.",
     "world.config.yaml - game title, description, cover and world metadata.",
     "voyage.js - player-owned destination, hero, mode and travel root; dynamically imports city.js, latveria.js, islandBuild.js or prepares realm/valleyBuild.js.",
@@ -51,7 +50,7 @@
     "flagship.js - u8 local carrier property, launch(), step(), pipeline, shader and mesh; spawns/draws helicarrier above New York and manages carrierHum; arsenal.js draws hull/runway parts.",
     "hexField.js - schema/pipeline/buffers and Westview boundary; step spawns/removes the field and detects players inside; mesh/shader render scarlet seams and ripple.",
     "fleet.js / vehicles/primavera.js / motorArt.js / garage.js - fleet id 26 selects Primavera scooter geometry; garage drives/places/boards; chassis.js and handling.js integrate vehicle motion.",
-    "maximum.js writes p.merc combat/action state and voyage hp/charge, moves Wade and spawns hit/projectile FX; mercRig.js animates local body parts; poolFX.js draws temporary effect things."
+    "maximum.js writes p.merc combat/action state and voyage hp/charge, moves Wade and spawns hit/projectile FX; mercRig.js poses local body parts; poolFX.js draws temporary effects; suit 22 now uses torn-part variants."
   ],
   "flows": [
     "world.yml ordered tools → shared environment, arrival, garage then traffic, irisGate, effects and performer presentation; garage before traffic, portraitBody before spiderStage, flagship before hexField; mercRig last.",
@@ -65,7 +64,7 @@
     "city.js places Shea Stadium and bleacher tiers → shea.js draws stadium and bleachers.js renders tiers at [7,−2160,0,60].",
     "land/ground.js.column(space 7) shapes Jersey/New York and western alpine terrain → jersey.js samples land; Latveria road/shore use crownRoad.js and quayEast.js.",
     "maximum.js writes Wade merc/voyage combat fields and spawns FX → mercRig.js reads action for pose; mercPart.js assembles pool* costume cuts; pad.js reads ammo/blink/charge.",
-    "fleet.js id 26 selects Primavera geometry; garage inputs → handling.js/chassis.js motion and coach.js body; runningLight.js reads vehicle state; variator.js/sound/mix.js provide engine audio."
+    "wade.js assigns each Wade skin its poolCut and thumbnailAsset → mercPart.js assembles the cut; fitting.js bust/cache supplies skins.js grid and pad.js HUD portraits."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary; Wade movement uses maximum.js acrobat().",
@@ -89,5 +88,5 @@
     "world.yml order matters: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch, spiderBody after them; mercRig last.",
     "Scooter is fleet id 26 / Primavera dial; vehicles/primavera.js, garage.js, handling.js, chassis.js, runningLight.js, variator.js and sound/mix.js share its geometry, movement, lights and engine audio."
   ],
-  "basedOnManifest": "82adfa52c6995f85ef9cda15750729b5380db0ec819c40413114c9b5a000df6b"
+  "basedOnManifest": "9e1990242f76072f3d9c35cc78a1739ada45368b09450c992934dd0ae6ab9fee"
 }
