@@ -1,0 +1,24 @@
+import {sound} from 'lib/sound'
+const {sin,cos,hypot,min,max,exp,PI}=Math
+export function forge(at,yaw){let o=spawn({at,rotation:[0,yaw,0],fitting:true,passable:true});o.bits=[];pose(o,{},0);return o}
+function pose(o,j,dt,p){let t=time.now,n=0,speed=j.speed||0,walk=sin(j.phase||0)*speed,jet=j.jet,dash=j.dash>t,fire=j.aim>t,ult=j.ult>t,em=j.em>t?j.sign:-1,h=j.swing>t?sin(PI*(j.swing-t)/j.duration):0,slam=h&&j.combo>0?h:0,lean=dash?-.68:slam?-.88*slam:jet?-.24:-.05*speed
+function bit(parent,k,x,y,z,a=0,b=0,c=0,size=1){let u=o.bits[n++],id=k+(j.ice?64:0);if(!u){u=spawn({castSteel:id,passable:true,at:[parent,x,y,z],rotation:[a,b,c]});o.bits.push(u)}u.castSteel=id;u.at=[parent,x,y,z];u.rotation=[a,b,c];if(k>=9)u.size=[size,size,size];return u}
+let body=bit(o,1,0,1.27+.048*Math.abs(walk)-.25*slam-(j.land>t?.12*sin((j.land-t)*10):0),0,lean,h&&!slam?sin((j.swing-t)*8):0)
+bit(body,2,0,1.55,-.102,-lean*.8,em===2?.6*sin(t*10):0,em===3?.11*sin(t*17):0)
+bit(body,10,0,.585,-.55,0,0,0,ult?min(4,(2.85-j.ult+t)*1.4):.001)
+o.spin=(o.spin||0)+dt*(fire||em===0?min(45,10+150*(t-(j.wind||0))):0)
+for(let s of [-1,1]){let up=bit(body,3,s*.655,.723,0,fire?1.39+(j.pitch||0):slam?2.84*slam:em===1?1.25:dash?.76:h&&s===1?1.68:-.13-s*.53*walk,em===1?s*.76:fire?s*.16:0,s*(fire?.03:.27)),arm=bit(up,s>0?4:5,0,-.385,0,fire?.18:em===1?.66:.41);if(s>0)bit(arm,6,.187,-.102,0,0,o.spin)
+let thigh=bit(body,7,s*.263,-.055,0,.21+s*.75*walk-lean+.43*slam,0,s*.21),shin=bit(thigh,8,0,-.53,0,-.36-.65*max(0,-walk*s)-.84*slam);bit(shin,9,0,-.68,.185,0,0,0,jet||dash?.86+.15*sin(t*60):.001)} }
+export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.forge,own=p.player===me;if(v.hero!==11||!v.inGame||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.forge=p.steel=null;p.radio?.stop(.1);if(own)p.size=[.6,1.8,.6]}continue}
+if(own&&p.size.y<3)p.size=[1.2,3.05,1.2];if(!o)o=p.forge=forge([p,0,-1.525,0],0)
+let j=p.steel||(p.steel={}),m=p.motion.move,t=time.now;j.speed=min(1,hypot(m.x,m.z)/5);j.phase=(j.phase||0)+dt*j.speed*7
+if(j.em>t&&own)o.rotation.y=mainCamera.rotation.y+PI-p.rotation.y;else o.rotation.y=0
+pose(o,j,dt,p);if(j.shells)j.shells=j.shells.filter(f=>{let u=t-f.t;if(!f.shell.at)return false;f.shell.at=[p.at.space,f.x+u*3*cos(f.r),f.y+u-7*u*u,f.z-u*3*sin(f.r)];f.shell.rotation.x=u*26;return true});if(j.flights)j.flights=j.flights.filter(f=>{let q=(t-f.start)/f.dur;if(q>=1){if(v.mode===3)f.land();return false}f.fly(q);return true})}}
+export function stomp(p,m,dt,x,z,jump,r){let j=p.steel||(p.steel={}),t=time.now,d=j.dash>t,g=1-exp(-dt*6),a=p.at
+if(jump&&!m.airborne)m.vy=9
+let jet=m.airborne&&(p.walk.jump.held||p.touchWing)&&a.y<920
+if(jet&&!j.jet)sound('cdn/sfx-heavy-jet-ignition-roar.mp3',p);j.jet=jet
+if(a.y>860&&!j.ice)sound('cdn/sfx-short-warning-beep.mp3',p);j.ice=a.y>860
+if(jet)m.vy+=(16-m.vy)*g+9.81*dt;else if(m.airborne)m.vy=max(-24,m.vy-5*dt)
+if(m.vy< -7)j.hard=t+.16;if(!m.airborne&&j.hard>t){p.impactTime=t-.21;j.land=t+.31;j.hard=0;sound('cdn/sfx-heavy-metal-ground-slam.mp3',p)}
+let speed=jet?24:5.1;m.x+=((x*cos(r)-z*sin(r))*speed-m.x)*g;m.z+=((-x*sin(r)-z*cos(r))*speed-m.z)*g;if(d){m.x=-24*sin(j.yaw);m.z=-24*cos(j.yaw)}if(j.ult>t)m.x=m.z=0;if(d||p.shoulder||j.swing>t||jet){p.rotation.y=r;p.faceAimUntil=t+.1}}
