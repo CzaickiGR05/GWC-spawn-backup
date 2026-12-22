@@ -131,7 +131,7 @@ export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
  let {cx,cy,sw,sh,bx,by,bw}=s.layout,i=s.i,dragon=i===2,z=s.zoom
  let k=Math.max((dragon?1.83:2.32)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
- if(i===11)k*=2.23;let focus=i===11?1.62+.84*z:(dragon?.69:.98)+z*(dragon?.19:.50),pos=locate(cx,cy,k)
+ if(i===11)k*=1.92;let focus=i===11?1.62+.84*z:(dragon?.69:.98)+z*(dragon?.19:.50),pos=locate(cx,cy,k)
  if(dragon){pos[0]+=Math.sin(s.angle)*z*.46;pos[2]+=Math.cos(s.angle)*z*.46}
  s.cameraAt=[5,-pos[0],50-pos[1]+60,-pos[2]]
  s.cameraAt[2]+=focus;let at=model(s.actor,i,s.skin,[0,60+focus,0],focus,s.angle),r=dragon?2.53:1.94

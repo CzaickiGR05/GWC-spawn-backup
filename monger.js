@@ -2,9 +2,9 @@ import {sound} from 'lib/sound'
 const {sin,cos,hypot,min,max,exp,PI}=Math
 export function forge(at,yaw){let o=spawn({at,rotation:[0,yaw,0],fitting:true,passable:true});o.bits=[];pose(o,{},0);return o}
 function pose(o,j,dt,p){let t=time.now,n=0,speed=j.speed||0,walk=sin(j.phase||0)*speed,jet=j.jet,dash=j.dash>t,fire=j.aim>t,ult=j.ult>t,em=j.em>t?j.sign:-1,h=j.swing>t?sin(PI*(j.swing-t)/j.duration):0,slam=h&&j.combo>0?h:0,lean=dash?-.68:slam?-.88*slam:jet?-.24:-.05*speed
-function bit(parent,k,x,y,z,a=0,b=0,c=0,size=1){let u=o.bits[n++],id=k+(j.ice?64:0);if(!u){u=spawn({castSteel:id,passable:true,at:[parent,x,y,z],rotation:[a,b,c]});o.bits.push(u)}u.castSteel=id;u.at=[parent,x,y,z];u.rotation=[a,b,c];if(k>=9)u.size=[size,size,size];return u}
+function bit(parent,k,x,y,z,a=0,b=0,c=0,size=1){let u=o.bits[n++],id=k+(j.ice?64:0);if(!u){u=spawn({castSteel:id,passable:true,at:[parent,x,y,z],rotation:[a,b,c]});o.bits.push(u)}u.castSteel=id;u.at=[parent,x,y,z];u.rotation=[a,b,c];if(k===1)u.size=[1.18,1.28,1.18];if(k>=9)u.size=[size,size,size];return u}
 let body=bit(o,1,0,1.27+.048*Math.abs(walk)-.25*slam-(j.land>t?.12*sin((j.land-t)*10):0),0,lean,h&&!slam?sin((j.swing-t)*8):0)
-bit(body,2,0,1.55,-.102,-lean*.8,em===2?.6*sin(t*10):0,em===3?.11*sin(t*17):0)
+bit(body,2,0,1.21,-.154,-lean*.8,em===2?.6*sin(t*10):0,em===3?.11*sin(t*17):0)
 bit(body,10,0,.585,-.55,0,0,0,ult?min(4,(2.85-j.ult+t)*1.4):.001)
 o.spin=(o.spin||0)+dt*(fire||em===0?min(45,10+150*(t-(j.wind||0))):0)
 for(let s of [-1,1]){let up=bit(body,3,s*.655,.723,0,fire?1.39+(j.pitch||0):slam?2.84*slam:em===1?1.25:dash?.76:h&&s===1?1.68:-.13-s*.53*walk,em===1?s*.76:fire?s*.16:0,s*(fire?.03:.27)),arm=bit(up,s>0?4:5,0,-.385,0,fire?.18:em===1?.66:.41);if(s>0)bit(arm,6,.187,-.102,0,0,o.spin)
