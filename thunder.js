@@ -35,6 +35,11 @@ export function regalia(b,j,skin,dt,p){
  let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&twirl&&!fly?t*21:raise?-3:fly&&!action&&!h?-2.68+.65*g:action?-1.91-.96*draw-.89*recover:carry?-1.73-.11*beat*run:-1.62+h*1.42,carry?-1.29:0,carry?-.41:.06,!shot)
  if(shot&&!seat){delete axe.bone;let a=shot.pos;axe.at=[a.space,a.x,a.y,a.z];axe.rotation=[small?t*23:(t-(j.release??t))*PI*6,shot.r,0];axe.size=[1,1,1]}
  const lead=fly&&!action&&!raise&&!h&&!stow
+ if(fly){if(!b.portWing){let H=b.size.y;b.portWing=motion(R.rig,'Asgardian counterbalance',1,(m,t,k)=>{
+ m.ik('leftHand',(-.48-.33*k)/H,(-.12+.32*k)/H,(.14+.08*k)/H);m.pole('leftHand',-.52,.08,.19)
+ },{loop:true,keys:2,blends:9})}
+ play(b,b.portWing,{blend:min(1,.12+.56*turn+.38*brake+.13*(1-g)+.08*sway),fade:.11,here:true});b.wingOut=true}
+ else if(b.wingOut){stop(b,b.portWing,.09);b.wingOut=false}
  if(lead){if(!b.stormReach){let H=b.size.y;b.stormReach=motion(R.rig,'Storm reach',1,(m,t,k)=>{let a=k*.14;m.ik('rightHand',.33/H,(.52+.8*sin(a))/H,-.87*cos(a)/H);m.pole('rightHand',.45,.1,-.04)},{loop:true,keys:2,blends:11})}
  play(b,b.stormReach,{blend:g,fade:.09,here:true});b.leading=true}
  else if(b.leading){stop(b,b.stormReach,.065);b.leading=false}
@@ -50,7 +55,7 @@ export function regalia(b,j,skin,dt,p){
  else if(right&&carry)angle=.03+.16*beat*run
  let free=fly&&!action&&!raise&&!h?flow:0
  angle+=free*(right?-.09*brake+.034*wave+.06*lift:.49*(1-g)+.99*brake+.25*sway-.19*push)
- pose(b,side+'UpperArm',angle,right?1.35*(q-.5)*h:0,right&&free?-.28+.07*turn:right&&carry?.69+.08*run:right&&action?.58+.56*load-.32*send-.25*reach:i*(.31+.26*h+(right?.18*turn:.32*turn)+free*(right?.17*(1-g)+.32*brake:.29+.46*brake+.14*wave)),right&&free?0:right&&!stow?1:w);pose(b,side+'LowerArm',right&&free?.1:right&&action?.1+1.51*load+.69*kick:right&&carry?.32+.14*run:.24+.44*h+free*(right?.24*(1-g)-.13*g:.22+.16*wave),0,0,right&&free?0:right&&!stow?1:w)
+ pose(b,side+'UpperArm',angle,right?1.35*(q-.5)*h:0,right&&free?-.28+.07*turn:right&&carry?.69+.08*run:right&&action?.58+.56*load-.32*send-.25*reach:i*(.31+.26*h+(right?.18*turn:.32*turn)+free*(right?.17*(1-g)+.32*brake:.29+.46*brake+.14*wave)),(!right&&fly||right&&free)?0:right&&!stow?1:w);pose(b,side+'LowerArm',right&&free?.1:right&&action?.1+1.51*load+.69*kick:right&&carry?.32+.14*run:.24+.44*h+free*(right?.24*(1-g)-.13*g:.22+.16*wave),0,0,(!right&&fly||right&&free)?0:right&&!stow?1:w)
  pose(b,side+'UpperLeg',-.12*g+i*(.21-.15*g)+flow*(.36*brake+.13*i*sway+.15*bank*i+.14*lift+(right?.19:0)*(1-g)),0,i*(.11+flow*(.16*turn+.13*brake)),f);pose(b,side+'LowerLeg',-.46+.29*g+i*(.26-.16*g)-flow*(.36*brake+.19*push+.11*i*wave+.16*turn),0,0,f)}
  if(p&&(fly||twirl||raise||gold||j.power>t)&&!(j.next>t)){j.next=t+.052;let a=p.at,r=p.rotation.y,top={space:a.space,x:a.x+.4*cos(r),y:a.y+(raise?1.53:.43),z:a.z-.4*sin(r)};bolt(top,{x:a.x+.65*sin(55*t)+sin(r)*(fly?3:0),y:a.y+.62*cos(t*51),z:a.z+.5+cos(r)*(fly?3:0)},gold,.24);if(raise&&e!==0)bolt(top,{...top,y:a.y+36},gold,1.4)}
 }
