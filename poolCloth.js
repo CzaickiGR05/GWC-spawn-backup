@@ -47,7 +47,7 @@ export function cloth(kit){
    let wrinkle=sin(11*a+y*.021)+.6*sin(17*a-y*.014)
    if(y<260){h+=(training?9:4)*sin(3*a+.46)+3*wrinkle;if(training)h+=abs(s)*12}
    if(y===443&&training)h-=s*s*24
-   if(y>485&&training)h-=max(0,q)**8*(y-485)*.55
+   if(y>485&&training)h-=max(0,q)**8*(y-485)*.4
    let pleat=(y<260?4:2)*wrinkle*(training?1:.64)*s*s
    return [x+pleat*s,h,q>0?face(x,y,pleat*q)[2]:-q*(d-13-22*f+pleat)]
   },near?48:32)
@@ -57,10 +57,10 @@ export function cloth(kit){
  if(training){
   seam(coal,prev,7,7)
   // Circular ink laid against the convex jersey, not a rigid medallion.
-  const mark=(x,y)=>face(x,335+y,3.8)
+  const mark=(x,y)=>face(x,335+y,4.5)
   const arc=r=>ring(a=>mark(r*sin(a),r*cos(a)),near?48:32)
   strip(ink,arc(75),arc(100),.79)
-  for(let s of pair){const bar=u=>path(16,t=>{let x=(t-.5)*110;return mark(x+u,s*(x-u))});strip(coal,bar(-10),bar(10),.79)}
+  for(let s of pair){const bar=u=>path(16,t=>{let x=(t-.5)*112;return face(x+u,335+s*(x-u),6+s*.6)});strip(ink,bar(-10),bar(10),.79)}
   for(let s of pair)seam(ink,[[s*96,523,-36],[s*141,508,-68],[s*186,482,-71],[s*186,446,-115],[s*190,426,-131]],2.2)
   return
  }
@@ -90,12 +90,12 @@ export function cloth(kit){
   }
  }
  for(let [y,w,d] of [[505,116,121],[513,123,124],[522,126,125],[531,119,118],[538,125,125],[550,122,122],[557,112,116],[564,119,119],[576,112,117],[584,102,110],[582,88,92]]){
-  let row=ring(a=>[w*sin(a),y-31*cos(a)+6*sin(2*a+y*.034),-d*cos(a)-8]);if(y!==505)strip(y===538||y===564?H:R,prev,row,.87);prev=row
+  let row=ring(a=>[w*sin(a),y-31*cos(a)+6*sin(2*a+y*.034),-d*cos(a)-8-15*max(0,1-(y-505)/50)]);if(y!==505)strip(y===538||y===564?H:R,prev,row,.87);prev=row
  }
  // Curved sling and crimped cartridge loops. Brass heads stand proud of individual oxidised cases.
  const route=[[164,500,71],[164,514,25],[161,519,-34],[155,498,-97],[145,468,-146],[130,430,-168],[110,391,-179],[84,346,-178],[54,304,-165],[20,261,-155],[-15,217,-150],[-57,173,-140],[-99,130,-121],[-150,98,-89]]
  function sample(t,u,z=0){let j=min(route.length-2,Math.floor(t)),p=route[j],q=route[j+1],d=t-j,a=.24+.6*t/13
-  return [p[0]+d*(q[0]-p[0])+u*cos(a),p[1]+d*(q[1]-p[1])-u*sin(a),p[2]+d*(q[2]-p[2])-z]}
+  return [p[0]+d*(q[0]-p[0])+u*cos(a),p[1]+d*(q[1]-p[1])-u*sin(a),p[2]+d*(q[2]-p[2])-z+u*(.30*max(0,1-abs(t-4)/3)-.71*max(0,(t-10)/3))]}
  const side=u=>path(26,t=>sample(13*t,u));strip(U,side(-35),side(35));for(let s of pair){seam(B,side(s*35),3);if(near)seam(L,side(s*30),1.4)}
  for(let j=0;j<30;j++){
   let t=3.3+j*.326
