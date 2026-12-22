@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1256,
-  "updatedAt": "2026-12-22T21:35:42.351Z",
-  "summary": "Gannon’s World Collider connects Amity, Artisans Valley and Marvel free roam through voyage.js. Venom is cast index 16: eddie.js supplies his SPUMC rig, shared spider traversal/webs and savage.js combat; symbiote.js renders his tendrils and effects.",
+  "basedOnSpecVersion": 1262,
+  "updatedAt": "2026-12-22T21:43:25.067Z",
+  "summary": "Gannon’s World Collider links Amity, Artisans Valley and Marvel free roam via voyage.js. Venom is cast 16; hive.js/nightwear.js add 16 cuts to SPUMC, rendered by eddie.js/symbiote.js with aerial web effects.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and Brody cases; islandBuild.js creates island things, land/ground.js supplies terrain and water.",
@@ -18,10 +18,10 @@
     "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. select.js/skins.js panels; pad.js and hero HUDs draw play UI.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js has 17 cast; Venom index 16, eddie.js SPUMC rig, actors/fitting.js previews; symbiote.js draws his organic body parts. Green Goblin remains 15 with 21 skins.",
-    "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; photo-card/live-rig selection style, uploaded portraits. Venom SPUMC portrait: cdn/value.f4736eb648abd86fa20cf3173a3c49a76bb31059eecca12c45b6f887deca6d89.webp.",
+    "Characters/models - catalog.js has 17 cast; Venom is index 16 with 17 looks (SPUMC plus 16 variants) from hive.js/nightwear.js; eddie.js rig, symbiote.js cut meshes.",
+    "Pictures - Venom outfits use cached 3D bust portraits and thumbnailAsset photos in hive.js/nightwear.js; fitting.js stages rigs. Example: cdn/value.a9b1904e5e40799e867ef4ba11cfa5b34c32f8f329c5252a93fa04b2b4bb615d.webp.",
     "Sounds - titles.js regional score; sound/mix.js engines/combat; ghost.js, osborn.js and eddie.js character voices. Venom portrait voice: cdn/value.6ec3c11d6e985baf508392f0313b719c02605311e87e5cf9a46c41f73bfc2c9f.mp3.",
-    "Effects/materials - encore.js silk effects; aerial.js/silkArc.js draw web lines; eddie.js/inkburst.js make Venom strands, wet splats and ooze; symbiote.js is black organic mesh/shader; pumpkin.js blasts remain.",
+    "Effects/materials - encore.js silk effects; aerial.js/silkArc.js draw web lines, ivory for Anti-Venom; eddie.js/inkburst.js make strands, wet splats and ooze; hive.js/nightwear.js provide cut shaders and outfit tailoring via symbiote.js.",
     "Repeated play - combat.js delegates hero attacks; savage.js owns Venom tendril lash, glob, combos and Venom-Mobile ultimate; durability.js centralizes health/injury normalization."
   ],
   "roots": [
@@ -35,24 +35,24 @@
     "city.js and regional builders - Marvel regional scene creation; islandBuild.js and valleyBuild.js build the other main destinations."
   ],
   "shared": [
-    "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; cast[16] is venom from eddie.js.",
+    "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; cast[16] is Venom and includes hive.js outfit records.",
     "fleet.js - vehicle records and browse/allowed/purge; WLA id 24, Primavera id 26, Sports Inside Van id 30; motorArt.js, garage.js, showroom.js consume it.",
-    "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and hero rigs resolve looks; osborn.js uses equipped() for Goblin cut selection.",
-    "fitting.js - preview rigs, bust cache, cleanup and turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; Venom uses eddie.beast().",
+    "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and hero rigs resolve looks; osborn.js and eddie.js query equipped variants.",
+    "fitting.js - preview rigs, bust cache, cleanup and turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; portrait thumbnails are cached per skin.",
     "spiderBody.js - local spiderBody mesh and pose rows; imports maryJanes.tailor65 and ghost catalog; spiderStage.js and combat/traversal controllers feed pose and gwenFlow.",
     "osborn.js / oscorp.js / pumpkin.js - Green Goblin rig/flight/voice, OsCorp model/material and bomb logic; fitting.js, roam.js, combat.js consume these helpers.",
     "eddie.js / aerial.js / silkArc.js - Venom rig/voices and shared web traversal; aerial creates hand-attached threads, silkArc renders them, eddie.js updates pose and calls threads().",
-    "linksNY.js and land/ground.js - NYC/Jersey road links, Westview junction, California routeZ/west terrain and shared ground masks; city.js, jersey.js, garage.js and nyAtlas.js consume."
+    "hive.js / nightwear.js / symbiote.js - Venom variant catalog, cuts/shading and tailoring; eddie.js imports hive skins and symbiote.js imports hive finish/tailor plus nightwear coat/shade."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds, gobHours, gobFly, thorHours, staneHours, hulkHours and nyFound; Marvel rebuild revision cityRev 101.",
+    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, vnHours and other hero hours, activeSkinIds, gobHours, gobFly, thorHours, staneHours, hulkHours and nyFound; Marvel rebuild revision cityRev 101.",
     "catalog.js - cast array and character metadata; cast[14] Ghost Spider, cast[15] Green Goblin, cast[16] Venom; economy switch applies unlock state to character and eligible skin records.",
     "osborn.js - norm and Goblin rig/flight/voice helpers; goblin() initializes cut from visualOverride.gobCut, step() updates rig cut from equipped skin and accumulates voyage.gobHours in free roam.",
     "goblinCuts.js / goblinFinal.js - cuts and finalCuts skin records (IDs, categories, slot, shaderProfile, thumbnailAsset, visualOverride.gobCut); sculpt()/finish() build variant parts.",
     "oscorp.js - local u16 oscorp mesh; values encode model part plus 32 * gobCut; shader styles cut materials and mesh() delegates cut IDs to sculpt()/finish().",
     "pumpkin.js - terror() hero-15 combat: bomb/bat launch, hit/blast damage, sound, charge, flight swoop and local effect things; combat.js passes input and targets.",
-    "pad.js / select.js / skins.js - HUD and selection/wardrobe presentation; fitting.js owns preview body/bust staging and portraitSession.",
-    "eddie.js - Venom beast rig, pose parts, gait/emotes/voice state and landing effects; consumes voyage spider pose fields, calls aerial threads() and inkburst ooze()."
+    "pad.js / select.js / skins.js - HUD and selection/wardrobe presentation; fitting.js owns preview body/bust staging and portraitSession; skins.js rebuilds an open Venom wardrobe when thumbnail records change.",
+    "eddie.js / hive.js / nightwear.js - Eddie rig pose and body bits; eddie.js writes symbiote IDs as part + 16*cut, reads equipped vnCut and increments voyage.vnHours in mode 3; skin records set cut and five-hour eligibility."
   ],
   "flows": [
     "world.yml ordered tools → encore first, then environment/arrival/garage/traffic, scene/combat tools, spiderStage, performer rigs, osborn, eddie, california; tool order is runtime order.",
@@ -62,11 +62,11 @@
     "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js, latveria.js or islandBuild.js; Marvel city rebuilds when cityRev differs from 101.",
     "catalog.js cast[14] → select.js/fitting.js/roam.js; ghost.js supplies Gwen emotes, spiderBody.js draws her with gwenFlow and maryJanes.tailor65() suit geometry.",
     "catalog.js cast[15] norm → fitting.js/select.js/roam.js; osborn.js creates rig and reads outfits.equipped(p,norm), then writes gobCut-driven oscorp part IDs for oscorp.js.",
-    "catalog.js cast[16] venom → fitting.js/select.js/roam.js; eddie.beast() builds SPUMC rig, eddie.step() reads voyage hero/pose and calls aerial.threads() for connected black webs.",
-    "combat.js hero 16 → savage.js tendril attacks, hit/stun, ooze and Venom-Mobile charge; inkburst.js spawns droplets/splashes, symbiote.js draws body and effect parts.",
-    "goblinCuts.js and goblinFinal.js skin records → norm.skins; skins.js selects category/skin and outfit state, fitting.js builds a preview with the same cut-aware Goblin model.",
-    "roam.js hero 14 → greet() from ghost.js; hero 15 → mock() from osborn.js; combat.js calls pumpkin.terror() for hero 15 and savage() for hero 16; durability.js normalizes health.",
-    "city.js invokes california.coastBuild() → california.js calls canyon.village(), places coastal sites/roads/glass and breakers; city.js builds Jersey; land/ground.js column(space 7) uses pacific.west(x,z) for California/Jersey terrain."
+    "catalog.js cast[16] → eddie.js Venom rig; hive.js appends 16 outfits to SPUMC, with the last six supplied by nightwear.js; fitting.js caches wardrobe busts and skins.js refreshes changed thumbnails.",
+    "eddie.js reads outfits.equipped(p,venom).visualOverride.vnCut and writes symbiote IDs part+16*cut → symbiote.js reads IDs and uses hive.js/nightwear.js shaders and tailor functions for the corresponding body variant.",
+    "voyage.js declares vnHours; eddie.js adds dt/3600 while Venom is in mode 3 → nightwear.js marks Cozy Carnivore eligible at five hours; catalog.js economy controls GWC-origin unlocks.",
+    "aerial.js reads Venom beast cut and writes silkArc.ivory for Anti-Venom → silkArc.js draws pale ivory web strands; otherwise Venom's black strands or ordinary shared web lines render.",
+    "combat.js hero 16 → savage.js tendril attacks, hit/stun, ooze and Venom-Mobile charge; inkburst.js spawns droplets/splashes, symbiote.js draws body and effect parts."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; hero paths vary; Thor 13 uses thunder.ascend(), Hulk 12 gamma.bound(), Monger 11 monger.stomp().",
@@ -74,7 +74,7 @@
     "combat.js and hero-specific controllers - hero attacks vary; Peter 3 and Ghost Spider 14 use spider web combat, Thor uses Odinforce, Green Goblin 15 uses pumpkin.terror(), Venom 16 savage().",
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, melee/web shots/dodge, poses and finishers; Gwen has gwenFlow animation and maryJanes suit geometry.",
     "osborn.js / pumpkin.js - Green Goblin flight and grounded movement, disc dash, melee combos, pumpkin bomb/razor bat throws, blast sizes, charge and taunts vary by input and flight state; equipped gobCut varies appearance.",
-    "eddie.js / aerial.js / savage.js - Venom shares web swing/zip/wall traversal; pose drives coil, bounds, wind-up strikes and voice gestures; black lines attach to wrists, glob shots splatter and ooze shrinks.",
+    "eddie.js / hive.js / nightwear.js / symbiote.js - Venom shares traversal/combat pose and 17 outfit cuts; black/ivory web appearance and cut-specific sculpts, materials and tailoring vary by vnCut.",
     "firstLight.js and cove.js - Brody Amity cases vary by inquiry state: patrol/VHF/shark-watch sweeps and evidence in First Light; evacuation, cove search and raft recovery in case 2.",
     "garage.js, fleet.js, motorArt.js, vehicles/wla.js, vehicles/primavera.js, vehicles/broadcast.js, handling.js, chassis.js and traffic.js - models/handling vary; traffic follows lane loops; WLA phases, Primavera variator and van gearing vary."
   ],
@@ -87,8 +87,8 @@
     "world.yml runs encore before ny and osborn after thunder/gamma, then eddie, before california; spiderStage precedes spiderBody, so traversal and combat pose resolution depend on this ordering.",
     "voyage.js Marvel rebuild revision remains cityRev 101; destination routing in voyage.js, roam.js, city.js, latveria.js, land/ground.js and nyAtlas.js uses ny/harbor/realm scene tags.",
     "Cast indices end Spider-Gwen 14, Green Goblin 15 and Venom 16; fitting.js portraitSession uses cast metadata; Goblin skins use gobCut 1–20 and oscorp IDs part + 32*gobCut.",
-    "gobHours is per-player voyage state; osborn.js increments it in hero 15/mode 3 free roam and goblinFinal.unlock.eligible checks five hours for DaGoblin; catalog economy gates isGwcogOriginal skins.",
-    "Venom shares spider pose fields and aerial web flow; eddie.js destroys its body bits when not active, calls threads only on the local player, and symbiote meshes render by property ID."
+    "Venom symbiote.js schema is u16: eddie.js encodes each part as base part + 16*vnCut; retain this stride alongside hive.js/nightwear.js shader dispatch and cut styling.",
+    "voyage.vnHours is accumulated by eddie.js only in mode 3; nightwear.js sets the Cozy Carnivore GWC-origin unlock threshold at five hours, and hive.js exports the ten earlier standalone variants."
   ],
-  "basedOnManifest": "8eda61776e96dafdae8f5c75fe126e281b3f82024a3e9977a9e36c4bb6b71965"
+  "basedOnManifest": "4a47971e591ae4ec67f80d6cffe42ce6272dd868926afa257ed218c073f4e782"
 }
