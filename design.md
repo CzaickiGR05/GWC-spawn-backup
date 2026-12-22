@@ -249,3 +249,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • Doom: Shift sprints on foot (my pick 7.6) or boosts in flight, no longer triggers ward. Tap G/Circle for blink; hold briefly for 5 seconds of protection even after release, then 4s recharge.
 2026-12-22 • Cyclops visor begins on press and stops on release, no release shot. Connected burns replace bullet decals, cooling per material. G bank shots and ultimate share the trail.
 2026-12-22 • Scott Standard 12–20 after Legacy Virus. Dormant picks 2000–5500, Cancerverse and Grootlactus highest. Shared Scott rig, seated hems and actual studio captures.
+
+2026-12-22 • Captain America / Avengers. SSR Field only. My tuning: 190 HP, auto sprint 12 m/s, parry .21s. Shift / Circle guards and forward rams, directional tap rolls. Click or hold .4s to throw, F combos or drops, Q crashes, T / L3 spends full UM for a partner call as Steve or Tony. Boss single pulse limited to 15% and never lethal above 5%. Lehigh, WLA and all 25 levels metadata only.
