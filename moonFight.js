@@ -1,0 +1,86 @@
+import {foes,realmHit} from './realm'
+import {alarm,bystander} from './reactions'
+import {raycast} from 'lib/ray'
+import {scatter} from './fracture'
+import {rebound,castRim} from './rebound'
+import {sound} from 'lib/sound'
+import {invoke} from './lunarGod'
+import {gesture} from './lunarLines'
+const {sin,cos,min,max,hypot,atan2,PI}=Math
+function burst(at,n=1){spawn({at,crescent:6,rotation:[.14,time.now*3,0],size:[n,n,n],passable:true,ends:time.now+.088})}
+function tone(name,p,gain=.54,rate=1){sound(name,p,{gain,rate})}
+function reset(j){j.swing=j.em=j.drive=j.aim=j.vault=j.idle=j.dash=j.shot=j.release=j.contact=j.repeat=0;j.queue=j.glide=false}
+export function vengeance(p,dt,input,boxes,fish,remove){
+ const v=p.voyage,a=p.at,m=p.motion.move,t=time.now,j=p.luna||(p.luna={}),r=mainCamera.rotation.y,k=mainCamera.rotation.x
+ if(p.fallState||v.seat){reset(j);return}
+ let list=a.space===4?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[]
+ if(fish)list.push(fish)
+ for(let u of near(p,95,'motorArt'))list.push(u)
+ function hit(u,n,um=false){let b=boxes.find(o=>o.t===u),q=u.at;if(!q)return false
+  let x=q.x-a.x,z=q.z-a.z,l=hypot(x,z)||1
+  if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}
+  else if(u===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6);u.white.pain=1;if(um)u.silkStop=t+1.6}
+  else if(u.jewel!==undefined){if(!realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u))return false
+   if(u.at&&!u.valeDead){u.valeWind=0;u.valeNext=t+(um?2.3:1.05);u.stung=t+(um?1.48:.3);if(u.jewel!==22){let force=um?7.5:.54;u.at.x+=force*x/l;u.at.z+=force*z/l}}
+  }else rebound(p,{thing:u,x:q.x,y:q.y+.69,z:q.z,nx:-x/l,ny:.1,nz:-z/l},[x/l,0,z/l],um)
+  if(!um&&u.jewel===undefined)v.charge=min(100,v.charge+9)
+  j.hit=t+.16;return true
+ }
+ const at=(y=0)=>[a.space,a.x,a.y+y,a.z]
+ if(input.ultimate&&v.charge>=100&&!(j.ult>t)){
+  reset(j);p.shoulder=p.touchAim=false;v.charge=0;p.umLeft=75;j.yaw=p.rotation.y=r;j.ult=t+2.85;j.strike=t+1.45;p.spSafe=j.ult
+  invoke(p,r);tone('cdn/sfx-eerie-cosmic-choir-rising-bass-crescendo.mp3',p,.89);return
+ }
+ if(j.ult>t){if(j.strike&&t>=j.strike){j.strike=0;p.impactTime=t;tone('cdn/sfx-heavy-metal-ground-slam.mp3',p,1,.64);tone('cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',p,.72,1.1)
+   for(let u of new Set(list)){let q=u.at;if(q&&hypot(q.x-a.x,q.y-a.y,q.z-a.z)<34)hit(u,165,true)}
+  }return}
+ let moving=hypot(m.x,m.z)>.28||m.airborne||m.swims
+ if(moving||p.shoulder||input.fire||input.fight||j.swing>t||j.dash>t||j.aim>t){j.idle=j.em=0}else if(!(j.em>t)){j.idle=(j.idle||0)+dt;if(j.idle>=12)gesture(p,4)}
+ if(v.spDodge.pressed)j.pressed=t
+ const tap=v.spDodge.released&&j.pressed!=null&&t-j.pressed<.23
+ if(v.spDodge.released)j.pressed=null
+ if((tap||input.trick||v.spDodge.pressed&&!moving&&hypot(p.walk.move.right,p.walk.move.forward)<.1)&&!(j.cd>t)){
+  reset(j);j.pressed=null;p.shoulder=p.touchAim=false;j.dash=t+.265;j.yaw=p.rotation.y=r;j.cd=t+1.17;p.spSafe=t+.42;j.guards=new Set();j.contact=0
+  tone('cdn/sfx-low-swirling-whoosh-quick-fabric-snap.mp3',p,.8);burst(at(),.92)
+ }
+ function radial(n,range,spin,guard){const f=[-sin(j.yaw),0,-cos(j.yaw)];let landed=false
+  for(let u of list){let q=u.at;if(!q||guard&&j.guards.has(u))continue;let x=q.x-a.x,z=q.z-a.z,y=q.y-a.y,l=hypot(x,y,z);if(l>range||!spin&&x*f[0]+z*f[2]<-.35)continue
+   const stop=l>.46&&raycast(a,[x/l,y/l,z/l],l-.4,p)?.thing
+   if(stop&&stop!==u&&stop.at?.parent!==u)continue
+   if(hit(u,n)){landed=true;if(guard)j.guards.add(u)}
+  }
+  if(landed){p.impactTime=t-.29;burst([a.space,a.x+f[0],a.y+.25,a.z+f[2]],1.48);tone('cdn/sfx-heavy-body-thud-on-dirt.mp3',p,.89,.86);tone('cdn/sfx-metallic-impact-snap.mp3',p,.55,1.1);j.stop=t+.036}
+  else if(!guard){let h=raycast(at(.13),f,1.88,p);if(h)rebound(p,h,f,j.combo===2)}
+ }
+ if(j.dash>t){radial(25,1.96,false,true);if(input.fight)j.queue=true;return}
+ if(input.fight&&j.swing>t)j.queue=true
+ if((input.fight||j.queue)&&!(j.swing>t)){
+  let combo=j.swing>t-.65?(j.combo+1)%3:0;reset(j);p.shoulder=p.touchAim=false;j.yaw=p.rotation.y=r;j.combo=combo;j.duration=[.48,.57,.68][combo];j.swing=t+j.duration;j.contact=t+[.163,.29,.389][combo];j.repeat=combo===0?t+.32:0;j.drive=t+(combo===2?.15:.091);v.charge=min(100,v.charge+5)
+  tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.65,1.27-combo*.195)
+ }
+ if(j.contact&&t>=j.contact||j.repeat&&t>=j.repeat){let second=!j.contact;if(second){j.repeat=0;tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.48,1.5)}else j.contact=0
+  let c=j.combo;radial([24,48,86][c],c===1?3.48:3.17,c===1,false)
+  for(let s of (c?[-1,1]:[second?1:-1]))spawn({crescent:3,at:at(.28),passable:true,rotation:[c===2?-.34:0,j.yaw+(c===1?s*1.47:0),s*[.51,.07,1.32][c]],size:[1.6,1.4,1.67],ends:t+.102})
+  if(c===2){burst([a.space,a.x-sin(j.yaw)*1.18,a.y-.72,a.z-cos(j.yaw)*1.18],2);tone('cdn/sfx-heavy-metal-ground-slam.mp3',p,.56,1.32)}
+ }
+ if(j.swing>t)return
+ if(p.shoulder||j.aim>t)j.pitch=k
+ if(input.fire&&!(j.next>t)){j.next=t+.219;j.aim=t+.57;j.pitch=k;j.side=j.side===1?-1:1;j.shot=t;j.release=t+.088;p.rotation.y=r;j.em=j.idle=0;v.charge=min(100,v.charge+2)}
+ if(!j.release||t<j.release)return
+ j.release=0;tone('cdn/sfx-fast-blade-throw-whistle.mp3',p,.59,1.27+j.side*.09)
+ const o=mainCamera.at,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],h=castRim(p,o,d,114),surface=h?{...h}:null
+ let dist=h?h.distance:114,target
+ for(let u of list){let q=u.at;if(!q)continue
+  let x=q.x-o.x,y=q.y-o.y+(u.jewel===22?1.63:u.jewel!==undefined?.81:0),z=q.z-o.z,l=x*d[0]+y*d[1]+z*d[2],radius=u===fish?2.3:u.jewel===22?1.62:u.jewel!==undefined?.88:.62
+  if(surface?.thing===u||surface?.thing?.at?.parent===u){target=u;break}
+  if(u.motorArt===undefined&&l>.2&&l<dist&&hypot(x-l*d[0],y-l*d[1],z-l*d[2])<radius){target=u;dist=l}
+ }
+ if(a.space===1){alarm(a.x,a.z,false);let person=bystander(p,o,d,dist);if(person){dist=hypot(person.x-o.x,person.y-o.y,person.z-o.z);j.hit=t+.18;target=null}}
+ const x=a.x-.39*sin(r)+.17*j.side*cos(r),y=a.y+.38,z=a.z-.39*cos(r)-.17*j.side*sin(r),X=o.x+d[0]*dist-x,Y=o.y+d[1]*dist-y,Z=o.z+d[2]*dist-z,L=hypot(X,Y,Z)||1
+ let rot=[atan2(Y,hypot(X,Z)),atan2(-X,-Z),.24*j.side],dur=min(.48,max(.038,L/106)),at0=[a.space,x,y,z]
+ let blade=spawn({crescent:1,at:at0,passable:true,size:[.81,.81,.81],rotation:rot,ends:t+dur}),wake=spawn({crescent:5,at:at0,rotation:rot,passable:true,ends:t+dur})
+ j.flights=j.flights||[];j.flights.push({start:t,dur,blade,wake})
+ blade.fly=(q)=>{let point=[a.space,x+q*X,y+q*Y,z+q*Z];blade.at=point;blade.rotation.x=rot[0]+1.5;blade.rotation.y=rot[1]+q*L*1.54;wake.at=point;wake.size=[1,1,min(3.35,L*q)]}
+ // The reticle selects on release; damage lands with the leading edge.
+ blade.land=()=>{if(a.space!==at0[0])return;if(target?.at&&list.includes(target)&&!(target===fish&&!v.boss))hit(target,39);else if(surface&&dist===surface.distance)rebound(p,surface,d);if(target||surface)burst([a.space,x+X,y+Y,z+Z],.58)}
+}
