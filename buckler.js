@@ -3,7 +3,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u8',local=true,shader=material()
 export function mesh(m,lod,t){let k=t.buckler;build(m,g=>{let S=[.81,.012,240],R=[.46,.19,23],B=[.34,.118,259],p=(r,t,d=0)=>[r*Math.sin(t),r*Math.cos(t),-.09+.64*r*r+d];g.metalness(.65);g.roughness(.38)
 if(k===3)R=[.38,.055,247];if(k===4){S=[.5,.016,212];R=[.305,.045,21];B=[.25,.045,248];g.roughness(.59)}
-if(k===2){g.save();g.rotate(0,0,-1.570796);
+if(k===2){g.save();g.rotate(0,0,1.570796);
 let pt=(x,y,z=0)=>[x,y,-.072+.68*x*x+z],w=y=>.312*(1-.96*Math.pow(Math.max(0,(-y-.01)/.39),2)),Y=[.325,.31,.104,.09,.025,-.055,-.115,-.17,-.225,-.27,-.312,-.35,-.38,-.4];
 for(let j=1;j<Y.length;j++)for(let i=0;i<9;i++){
 let x=i*2/9-1,a=Y[j-1],b=Y[j],v=(f,y,z)=>pt(f*w(y),y,z),u=x+2/9;
