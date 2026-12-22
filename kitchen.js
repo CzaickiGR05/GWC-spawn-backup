@@ -3,7 +3,7 @@ export function kitchen(x,z,box,sign,tree){
 const iron=[.28,.022,245],sand=[.71,.056,69],red=[.55,.16,28],cream=[.87,.038,89],jade=[.38,.058,166],glass=[.38,.061,229]
 const f=(a,y,b,w,h,d,c=iron,k=3,solid=true,r=0)=>box(x+a,y,z+b,w,h,d,c,k,0,r,solid)
 const label=(a,y,b,t,size=48,color='#ffe0a4')=>sign(x+a,y,z+b,t,size,color)
-let id=(-x-3160)/80+3*z/80
+let id=x===-3160?0:(-x-3160)/80+3*z/80
 function row(a,b,w,H,n){let brick=[.43+n%4*.043,.073+n%3*.012,27+n%5*5];f(a,H/2,b-9,w,H,18,brick,1);f(a,H,b-9,w+.52,.62,18.54,iron);f(a,H-.62,b+.12,w,.24,.47,sand);f(a,H+.56,b-.08,w,.72,.32,brick);f(a-2,H+1,b-12,2,2,2,brick,1)
 if(b<0)return
 let aw=[jade,red,iron][n%3];f(a,2,b+.12,w-.26,3.5,.39,iron);for(let s of [-1,1]){f(a+s*w*.284,2.1,b+.34,w*.325,2.45,.14,glass,2);f(a+s*1.1,1.95,b+.41,.18,3.5,.29,sand);f(a+s*.24,1.63,b+.56,.061,.62,.12,cream)}f(a,4,b+.51,w-.24,.73,1.14,aw);f(a,3.64,b+1.14,w-.23,.15,.15,cream)
