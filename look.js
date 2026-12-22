@@ -7,7 +7,7 @@ export const textures = { grain: { source: grain, size: [128, 128], format: "rgb
 const lunarMix=new Float32Array(4)
 export const buffers={lunarMix}
 on('frame',()=>{let strength=0;for(let p of having('voyage','player'))if(p.player===me&&p.voyage.hero===9&&p.voyage.mode===3){let left=(p.luna?.ult||0)-time.now;strength=Math.max(0,Math.min(1,2.4*(2.85-left),1.4*left))}
- if(strength!==lunarMix[0]){lunarMix[0]=strength;gpu.writeBuffer(lunarMix)}})
+ if(strength>0||lunarMix[0]>0){lunarMix[0]=strength;gpu.writeBuffer(lunarMix)}})
 export const shader = `
 var<uniform> lunarMix:vec4f;
 

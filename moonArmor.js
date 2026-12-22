@@ -41,7 +41,10 @@ export function armor(g,k){
  }
  if(k===1){
   let at=body(S,[[-85,97,92,12],[-63,156,111,12],[-24,173,118,6],[14,160,113,4],[70,157,109],[132,164,116],[206,183,123],[255,201,130],[281,205,133],[318,210,144,-4],[368,214,147,-4],[417,212,135],[449,219,119],[473,201,97],[493,135,83],[520,80,74],[584,69,68]],30)
-  for(let i=0;i<8;i++)bind(at,38+i*28,41,30+i*1.5,1.54+i*.045,tone(L,-.04-.04*cos(i*4)))
+  // Deep overlapping cowl at the neck and sloping trapezius.
+  let collar=body(D,[[454,208,112],[474,212,109],[503,152,103],[531,118,92],[562,104,92],[578,86,80]],26)
+  for(let i=0;i<6;i++)bind(collar,467+i*19,33,-15,1.2+i*.53,tone(L,-.095-.041*sin(i*2)),2)
+  for(let i=0;i<8;i++)bind(at,38+i*28,41,32+i*1.5,.11+i*.045,tone(L,-.04-.04*cos(i*4)))
   for(let i=0;i<5;i++)bind(at,279+i*35,51,-25,.2+i,S)
   for(let i=0;i<4;i++)bind(at,505+i*18,24,10,i*1.3,i%2?S:D)
   // Sternum fan. Project a full sunburst from the bezel onto the pectorals,
@@ -51,27 +54,29 @@ export function armor(g,k){
    for(let i=0;i<20;i++){
     let a=tone(L,.023*sin(i*7+s)-.022-(i>11?.077:0))
     function ray(u,v,h){let q=i+v*1.095,t=q*PI/20,rad=78+u*(reach[i]*(1-v)+reach[i+1]*v-78),bend=.072*sin(PI*u)*sin(2*t+.3)+.012*sin(u*7+i+s)
-     let x=rad*sin(t+bend),y=351+rad*cos(t+bend)
-     let p=at(s*x/210,y,6+h+6*sin(PI*u)+5*Math.max(0,sin(t)*sin(PI*u)))
+     let x=rad*sin(t+bend)*(1+.31*u),y=351+rad*cos(t+bend)*(1-.31*u*(i<10?1:0))
+     let p=at(s*Math.asin(Math.min(.974,x/212)),y,8+h+9*sin(PI*u)+7*Math.max(0,sin(t)*sin(PI*u)))
      let b=Math.max(0,1-u*2.2);p[2]=p[2]*(1-b)+(-162-h)*b;return p
     }
     strip(a,9,ray,1.3)
     if(i%3!==0)thread(i%2?S:E,Array.from({length:7},(_,j)=>ray(.24+.115*j,.78,6.6)),[.4,.8,1,1.2,1,.7,.35])
    }
   }
-  disc(K,351,96,-144,23);rim(P,351,92,-168,4);disc(D,351,86,-166,4);disc(K,351,82,-169,2.2)
+  disc(K,351,96,-144,23);rim(P,351,92,-168,4);disc(D,351,86,-166,4);disc([.314,.012,264],351,82,-169,2.2)
   rim(B,351,89,-171,2.4);rim(P,351,76,-171,1)
+  g.emissive(.94,.034,220,.11)
   // Forged crescent with thin polished bevels, tapering toward the clasp.
-  patch(42,5,(u,v,j)=>{let t=(u-.5)*3.91,w=sin(PI*u),r=85-w*[0,1,5,19,24,24][j];return [-r*cos(t),351+r*sin(t),-171-w*[0,6,9,8,4,0][j]]},(i,j)=>c([P,P,G,i%9===2?G:B,G,P][j]))
+  patch(42,5,(u,v,j)=>{let t=(u-.5)*3.91,w=sin(PI*u),r=85-w*[0,1,5,19,24,24][j];return [r*cos(t),351+r*sin(t),-171-w*[0,6,9,8,4,0][j]]},(i,j)=>c([P,P,G,i%9===2?G:B,G,P][j]))
   for(let s of [-1,1]){
-   for(let j=-1;j<=1;j++)strip(j?L:S,5,(u,v,h)=>{let x=(j+v-.48)*17+6*(u-.5);return [x,351+s*(70+38*u),-177-h+22*u**5+x*x*.001]})
+   g.emissive(0,0,0,0);for(let j=-1;j<=1;j++)strip(j?L:S,5,(u,v,h)=>{let x=(j+v-.48)*17+6*(u-.5);return [x,351+s*(70+38*u),-177-h+22*u**5+x*x*.001]})
   }
   for(let i=0;i<6;i++)bind(at,-22+12*i,20,10+4*sin(i),i*.39,i===5?D:tone(S,.06*cos(i*3)),6+i*.83)
   bind(at,42,8,12,1.9,P,13,.55)
   disc(K,10,34,-123,17);rim(P,10,32,-140,4);rim(B,10,30,-144,3);rim(G,10,29,-146,1);rim(P,10,26,-141,1.6)
  }
  if(k===4){
-  let at=body(D,[[-344,24,30],[-318,46,48],[-286,48,54],[-243,53,63],[-190,60,74],[-143,62,75],[-101,66,70],[-66,78,80],[-25,85,86],[12,80,77],[43,61,62],[63,28,36],[69,8,9]])
+  let at=body(S,[[-344,24,30],[-318,46,48],[-286,48,54],[-243,53,63],[-190,60,74],[-143,62,75],[-101,66,70],[-66,78,80],[-25,85,86],[12,80,77],[43,61,62],[63,28,36],[69,8,9]])
+  for(let i=0;i<3;i++)bind(at,38+i*10,22,17-i*4,i*.6,tone(L,-i*.032),4)
   for(let i=0;i<9;i++)bind(at,-299+24*i,32,15,i*.41+.25,tone(S,.071*sin(i*5)))
   for(let i=0;i<6;i++)bind(at,-93+24*i,40,23-i*2,i*.57,tone(L,-.05+.04*sin(i*4)),4,1.24)
  }
