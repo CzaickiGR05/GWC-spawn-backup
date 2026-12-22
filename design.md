@@ -248,3 +248,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • Cyclops Shift only sprints (my pick: 11 m/s vs 7.8). G or Circle taps slide, holds to bank, replacing Shift overlap.
 2026-12-22 • Doom: Shift sprints on foot (my pick 7.6) or boosts in flight, no longer triggers ward. Tap G/Circle for blink; hold briefly for 5 seconds of protection even after release, then 4s recharge.
 2026-12-22 • Cyclops visor begins on press and stops on release, no release shot. Connected burns replace bullet decals, cooling per material. G bank shots and ultimate share the trail.
+2026-12-22 • Scott Standard 12–20 after Legacy Virus. Dormant picks 2000–5500, Cancerverse and Grootlactus highest. Shared Scott rig, seated hems and actual studio captures.
