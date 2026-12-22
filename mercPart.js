@@ -1,3 +1,7 @@
+import {summer} from './poolSummer'
+import {ronin} from './poolRonin'
+import {future} from './poolFuture'
+import {neon} from './poolNeon'
 import {printing,writhe} from './poolInk'
 import {panels} from './poolPanels'
 import {corps} from './poolCorps'
@@ -35,7 +39,7 @@ export const shader=material().replace('c.at = afloat(toWorld(v.at, k), k);',wri
     let fog1 = sin(grainP.x+sin(grainP.y*2.5)+grainP.z)*sin(grainP.y*.68+grainP.x*.67+sin(grainP.z));
     let fog2 = sin(thread.x*.133 + sin(thread.z*.081)*3.)*sin(thread.y*.126+sin(thread.x*.086)*2.);
     let dust = clamp(.5 + fog1*.25 + fog2*.12 + marbling*.084 + grain*.32,0.,1.);
-    if(tailor==1.){
+    if(tailor==28.){color*=1.+fade*fine*.29;roughness=select(.64,.26,color.r<.035);}else if(tailor==1.){
       let ash = mix(vec3f(.007,.008,.01),vec3f(.105,.109,.114),dust*dust);
       color = mix(color*.76,ash,select(.17,.46,roughness>.59));roughness=.94;
     } else if(tailor==4.){
@@ -74,6 +78,11 @@ if(id>=11){
  if(id===15||id===18||id===16){T=jet;U=B;L=[.327,.03,250];R=id===15?soft:jet;H=id===15?[.434,.047,237]:shadow;C=soft;if(id===16&&i===5)K=soft}
  if(id===17){if(i===1||i===5){R=[.877,.179,91];H=[.642,.159,64]}else if(i!==2){R=jet;H=B}T=[.615,.115,56];L=[.772,.118,68]}
  if(id===18){if(i===2){K=[.951,.015,230];F=soft};if(i===1){T=soft;U=[.509,.026,231];L=W}}
+ if(id===22){R=[.548,.214,348];H=[.311,.127,339];T=[.895,.015,65];U=[.65,.018,56]}
+ if(id===23){R=[.159,.024,260];K=R;T=R;U=B;L=F;H=B}
+ if(id===25){R=soft;H=R;F=R;if(i!==2){B=R;K=R;T=R;L=R;U=R}}
+ if(id===27){R=[.49,.185,25];T=[.321,.054,48]}
+ if(id===28){R=[.522,.197,22];T=jet;U=B;L=K}
  if(id===20){R=[.603,.223,3];H=[.348,.117,0]}
  if(id===19||id===29||id===27){if(i===1)H=shadow;if(i===7){K=R;B=H;H=R;F=R}}
 }
@@ -107,6 +116,10 @@ function ribbon(a,rows,trim=F,r=1.6){let sides=pair.map(s=>rows.map(([x,y,z,w,h=
 }
 g.scale(.001,.001,.001);g.smooth(.82)
 const kit={g,id,i,side,W,near,c,b,e,line,seam,shell,ribbon,pin,plate,pair,R,H,C,K,B,F,T,U,L,M,G,gold,nickel,ink,scarlet}
+if(id===29&&summer(kit))return
+if((id===21||id===22)&&ronin(kit))return
+if((id===24||id===26)&&future(kit))return
+if((id===23||id===25||id===27||id===28)&&neon(kit))return
 if(id===11||id===12){if(corps(kit))return}
 if(id===16&&bond(kit))return
 if(id===19&&major(kit))return
@@ -162,13 +175,13 @@ if(i===1){
  // Saddle leather: backing, lips, gusseted flap pockets and snaps.
  shell(U,[[6,187,133],[12,193,139],[84,190,137],[92,184,131]])
  for(let y of [13,79])shell(T,[[y,193,140],[y+6,193,140]])
- for(let s of pair){for(let [x,y,z,w,h,a] of [[87,47,-125,58,98,.48],[152,45,-85,63,111,.89],[182,44,-25,53,97,1.37],[150,46,87,69,97,2.22],[67,46,132,92,98,2.82]]){
+ if(id!==22&&id!==25)for(let s of pair){for(let [x,y,z,w,h,a] of [[87,47,-125,58,98,.48],[152,45,-85,63,111,.89],[182,44,-25,53,97,1.37],[150,46,87,69,97,2.22],[67,46,132,92,98,2.82]]){
   g.save();g.translate(s*x,y,z);g.rotate(0,-s*a,0)
   b(U,0,0,0,w,h,52,7);b(T,0,0,-13,w-5,h-8,38,6);b(T,0,h*.28,-11,w+3,h*.5,53,6);b(L,0,h*.07,-38,w-6,4,3,1);pin(0,h*.16,-39,G);g.restore()
  }}
  if(army){b(G,0,49,-146,104,65,14,5);b(K,0,49,-154,86,49,7);b(G,0,49,-159,12,48,5);return}
  if(id===15||id===17)return
- let mark=id===18?W:id===10?scarlet:R
+ let mark=id===25?G:id===18?W:id===10?scarlet:R
  for(let [a,r,z] of [[G,55,-137],[M,51,-146],[mark,47,-151],[B,37,-157]])line(a,[0,51,z],[0,51,z-8],r,r,24)
  b(mark,0,51,-166,10,79,6,2);for(let s of pair){g.save();g.translate(s*19,54,-169);g.rotate(0,0,s*.31);e(M,0,0,0,10,5,2,10);g.restore()}
 }

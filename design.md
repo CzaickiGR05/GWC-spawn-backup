@@ -280,3 +280,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Creator expands Wade’s 2016-only wardrobe. Preserve slot 1; append ten PBR skins across Earth-10005, Earth-41578 and Void Deadpool Corps. Use the same fitted parts for portraits and play. Weapon XI alone silences Wade dialogue and captions, retaining physical emotes and gameplay sounds.
 
 2026-12-22 — Batch 2 adds two Void uniforms, Comics and Standalone in slots 12–21 after the original eleven. Wearable cel ink follows the individual rig including its weapons. Keep busts in the same medium as play.
+2026-12-22 — Batch 3 appends eight Standalone looks plus the unlocked GWCOG PoolPool at slot 30. Keep its original unlock hook behind the disabled economy. TV animation, comic ink and PBR finishes follow the rig into portraits and free roam.

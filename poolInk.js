@@ -20,7 +20,16 @@ export const printing=`
       let brush=sin((scaleMM.x+scaleMM.z*.71+scaleMM.y*.62)*.61);
       inks=mix(inks,darkInk,smoothstep(.43,.6,brush)*(1.-smoothstep(3.,8.,pixWidth))*.87);
     }
-    let painted=mix(darkInk,inks,contour);
+    if(tailor==25. && c.color.r>.125){
+      let refInk=reflect(-vInk,nInk);
+      let horizon=refInk.y+.11*sin(4.*refInk.x);
+      let skyInk=mix(vec3f(.058,.074,.115),vec3f(.55,.73,.97),smoothstep(-.21,.13,horizon));
+      let windowInk=pow(max(0.,dot(refInk,normalize(vec3f(-.34,.23,.91)))),20.);
+      inks=skyInk*(.22+.65*abs(horizon)) + vec3f(1.24)*windowInk+vec3f(.62,.76,.91)*(1.-smoothstep(.033,.092,abs(horizon-.22)))+.29*step(.88,lInk);
+    }
+    if(tailor==27.){inks=c.color.rgb*select(.34,1.1,lInk>.035)+c.emissive;}
+    if(tailor==23.){inks+=c.emissive;}
+    let painted=mix(darkInk,inks,contour)+select(vec3f(0.),.39*c.emissive,tailor==23.);
     return Painted_(painted*.058,c.at,nInk,.96,0.,painted,1.,true);
   }
 `
