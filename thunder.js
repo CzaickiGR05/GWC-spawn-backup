@@ -27,7 +27,7 @@ export function regalia(b,j,skin,dt,p){
  const draw=j.windup?min(1,max(0,1-(j.windup-t)/j.draw)):0,load=sin(draw*PI),send=shot?max(0,1-(t-j.release)/.4):0,reach=shot?.back?1:0,settle=min(1,max(0,(t-(j.caught??-2))/.34)),kick=sin(PI*Math.sqrt(settle))*(1-settle),recover=1-settle
  const busy=!!(shot||j.windup||recover>0),action=busy&&!raise&&!h,carry=!busy&&!raise&&!fly&&!h&&!stow,run=carry?s:0
  j.stride=(j.stride||0)+dt*(6+6*s);let beat=sin(j.stride)
- let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&(fly||twirl)?t*21:raise?-3:fly?-2.87+.53*g:action?-1.91-.96*draw-.89*recover:carry?-1.99-.12*beat*run:-1.62+h*1.42,carry?-.9:0,carry?-.18:.06,!shot)
+ let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&(fly||twirl)?t*21:raise?-3:fly?-2.87+.53*g:action?-1.91-.96*draw-.89*recover:carry?-1.73-.11*beat*run:-1.62+h*1.42,carry?-1.29:0,carry?-.41:.06,!shot)
  if(shot&&!seat){delete axe.bone;let a=shot.pos;axe.at=[a.space,a.x,a.y,a.z];axe.rotation=[small?t*23:0,shot.r,0];axe.size=[1,1,1]}
  if(seat)return
  if(b.fist!==(!shot&&!stow)){b.fist=!shot&&!stow;hand(b,'right',b.fist?{index:[1,1],middle:[1,1],ring:[1,1],little:[1,1]}:null)}
@@ -38,7 +38,7 @@ export function regalia(b,j,skin,dt,p){
  for(let i of [-1,1]){let side=i===1?'right':'left',right=i===1,angle=right?(raise?2.79:shot?1.52:fly?2.72+.29*g:h?(j.combo===2?2.9-2.3*q:j.combo===1?2.6*q:1.39):twirl?.5:.02):fly?-.43-.28*g:.48
  if(action)angle=right?.12+1.42*draw-.94*load+(shot?1.12+.48*send+.42*reach:0)+1.44*recover-.84*kick:.19+.98*load-.83*send+.5*kick
  else if(right&&carry)angle=.03+.16*beat*run
- pose(b,side+'UpperArm',angle,right?1.35*(q-.5)*h:0,right&&carry?.56+.05*run:right&&action?.58+.56*load-.32*send-.25*reach:i*(.31+.26*h+(right?0:.43*Math.abs(bank))),right&&!stow?1:w);pose(b,side+'LowerArm',right&&action?.1+1.51*load+.69*kick:right&&carry?.32+.14*run:.24+.44*h,0,0,right&&!stow?1:w)
+ pose(b,side+'UpperArm',angle,right?1.35*(q-.5)*h:0,right&&carry?.69+.08*run:right&&action?.58+.56*load-.32*send-.25*reach:i*(.31+.26*h+(right?0:.43*Math.abs(bank))),right&&!stow?1:w);pose(b,side+'LowerArm',right&&action?.1+1.51*load+.69*kick:right&&carry?.32+.14*run:.24+.44*h,0,0,right&&!stow?1:w)
  pose(b,side+'UpperLeg',-.12*g+i*(.21-.15*g),0,i*.11,f);pose(b,side+'LowerLeg',-.46+.29*g+i*(.26-.16*g),0,0,f)}
  if(p&&(fly||twirl||raise||gold||j.power>t)&&!(j.next>t)){j.next=t+.052;let a=p.at,r=p.rotation.y,top={space:a.space,x:a.x+.4*cos(r),y:a.y+(raise?1.53:.43),z:a.z-.4*sin(r)};bolt(top,{x:a.x+.65*sin(55*t)+sin(r)*(fly?3:0),y:a.y+.62*cos(t*51),z:a.z+.5+cos(r)*(fly?3:0)},gold,.24);if(raise&&e!==0)bolt(top,{...top,y:a.y+36},gold,1.4)}
 }
