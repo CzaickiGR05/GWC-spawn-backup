@@ -349,3 +349,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 
 2026-12-22 • Spyro visibility: his body and flame effects follow the active space instead of guessing Amity or Artisans by x coordinate.
 2026-12-22 • Venom 16, SPUMC only. Peter traversal and custom symbiote poses. My tuning: 385 HP, lunge heals 4% per hit, 3.6s Venom-Mobile at 32 m/s. Boss UM cap 15% above 5%. No new VU.
+
+2026-12-22 • Venom-Mobile reference: gaping grille, teeth above and below, eye lamps and curling tongue.

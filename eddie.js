@@ -9,7 +9,7 @@ export function beast(at,yaw){let o=spawn({at,rotation:[0,yaw,0],passable:true,f
 const {sin,cos,min,max,hypot}=Math
 function pose(o,p){let t=time.now,v=p?.voyage||{},m=p?.motion?.move||{},a=v.spPose,k=0,wall=a===6||a===7,swing=a===1||a===2,air=m.airborne,car=v.vnCar>t,em=v.vnUntil>t?v.vnEm:0,run=min(1,hypot(m.x||0,m.z||0)/7),w=wall?sin(v.spPhase*6.28):run*sin(t*10),hit=max(0,min(1,(v.vnHit-t||0)*2)),slam=sin(hit*3.14),duck=a===25?.43:max(0,(o.land||0)-t)*1.2+(v.vnCombo===2?.34*slam:0)
 function part(parent,id,x,y,z,r=0,u=0,b=0,d=1){let l=o.bits[k]||(o.bits[k]=spawn({symbiote:id,passable:true}));k++;l.symbiote=id;l.at=[parent,x,y,z];l.rotation=[r,u,b];l.size=[d,d,d];return l}
-if(car)part(o,10,0,.8,0)
+if(car){part(o,10,0,.8,0);part(o,11,0,.65,-2.36,.12*sin(t*8),.21*sin(t*5))}
 else{let lean=wall?-1.51:a===4?-2.34:swing?.44-.54*v.spPhase:air?-.68:-.15-.31*run-duck,body=part(o,0,0,1.065-duck+.02*sin(3*t),0,lean,.22*w+slam*(v.vnCombo===0?1.4:.2),swing?v.spLean:0),head=part(body,1,0,.98,-.189,-lean*.62,em===3?.48*sin(t*10):0,em===1?.54:0);part(head,2,0,-.13,-.21,.23*sin(6*t),.33*sin(4*t),.32*cos(6*t),em===1?1.7:1)
 for(let s of [-1,1]){let reach=a===5||swing&&(s===1?a===1:a===2),arm=part(body,3,.444*s,.661,0,reach?2.76:wall?1.4+w*s:em===2?1.7:s*w*.75+.18+slam*1.86+(v.vnFire>t?1.3:0),0,s*(em===2?1.37:reach?.24:.39+(air?.72:0))),fore=part(arm,4,0,-.416,0,reach?.21:.55+.29*w*s);let thigh=part(o,5,.164*s,1-duck,0,wall?1.52+w*s:.34+duck*2+s*w+(air?.68+s*.49:0),0,s*(wall?.96:.19+duck));part(thigh,6,0,-.513,0,-.57-duck*2-(air?.87:0)-.48*w*s);if(slam&&v.vnCombo===1)part(fore,7,0,-.42,0,0,s*(slam*2-1),0,3*slam)}
 if(v.vnIdle>t){let d=min(1,(v.vnIdle-t)*2,(6-v.vnIdle+t)*2);part(body,7,.32,.724,0,1.54,0,0,d*.52);part(body,1,.32,.724+.52*d,0,0,.91,0,.57*d)}}
