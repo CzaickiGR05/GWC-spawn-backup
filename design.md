@@ -313,3 +313,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • Hulk voice follows equipped skin instead of one shared voice. Diner through Hawaiian use Bruce for gestures, idle shoulder stretch and combat; other five stay Savage.
 
 2026-12-22 • Hulk Batch 2 appends slots 12–21. Comics and Punk use ink shading, New Ultimate and Maestro PBR. Same rig, Savage voice.
+
+2026-12-22 — Hulk 22–29 append five Standalone, two Rivals and Ruined Titan. My pick: same dormant five-hour GWCOG threshold as Stane; unlocked now. All eight use savage voice, original skeleton and vehicle exclusion.
