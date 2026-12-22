@@ -38,10 +38,10 @@ for(let x=-190;x<-65;x+=12)box(W,x,.35,-9,.12,.03,21)
 // operations, waterside labs and security gate
 function office(x,z,w,d,h,c){box(D,x,.13,z,w,h,d);box(G,x,1,z,w+.2,h-2,d+.2);for(let y=0;y<h;y+=4){box(c,x,y+.6,z,w+.65,.66,d+.65);for(let j=2;j<w;j+=4)box(c,x-w/2+j,y+.4,z+d/2,.24,4,.36)}box(c,x,h,z,w+1,.53,d+1);box(A,x,h+.52,z,w-.7,.13,d-.7);for(let j=5;j<w-2;j+=12)plant(x-w/2+j,z,h+.65)}
 office(66,-18,20,68,9,S);office(34,-64,79,22,10,D);office(-27,95,44,14,5,R);office(-23,96,17,11,10,R);office(-162,71,66,24,8,D);office(-178,36,33,17,5,D);office(-113,87,29,28,6,S);office(64,52,17,44,7,S)
-for(let x of [0,7]){box(S,x,.31,96,.5,1.1,.5);box(R,x,1.4,96,5.9,.17,.17);for(let j=-2;j<=2;j++)box(W,x+j,1.39,96,.42,.2,.19)}
+for(let x of [0,7]){box(S,x,.31,96,.5,1.1,.5);box(R,x,1.4,96,.17,5.9,.17);for(let j=-2;j<=2;j++)box(W,x,1.39+j*.53,96,.22,.2,.22)}
 // curved vehicle loop with inset lane lines
-function road(points,w=10){for(let k=0;k<points.length-1;k++){let [x,z]=points[k],[a,b]=points[k+1];line(A,x,z,a,b,w,.31,.06);disk(A,x,z,w/2,.31,.06);let n=Math.floor(Math.hypot(a-x,b-z)/6);for(let i=0;i<n;i++){let X=x+(a-x)*i/n,Z=z+(b-z)*i/n;line(W,X,Z,X+(a-x)*.42/n,Z+(b-z)*.42/n,.11,.378)}}}
-road([[40,130],[40,113],[9,84],[-19,75],[-100,75],[-142,48],[-142,9],[-123,-5]]);road([[3,86],[3,111],[39,122]]);road([[-19,75],[19,71],[37,63],[49,49],[51,20],[51,-45],[-41,-45],[-44,-6],[-64,0],[-143,9]]);road([[-11,76],[-14,49]],6)
+// asphalt and markings continue directly on the terrain
+for(let x of [11,49]){box(D,x,.22,102,.15,6,.15);box(S,x,6,101,.21,.16,2);box(L,x,5.89,100.25,.35,.1,.68)}
 for(let i=0;i<22;i++){let x=-142+i*7;box(S,x,.3,81,.16,5,.16);box(S,x,5.3,80.5,.26,.13,1.19);box(L,x,5.24,80.08,.23,.06,.46)}
 for(let [x,z] of [[-59,37],[-86,56],[-110,22],[19,33]]){disk(S,x,z,4,.31,.25);disk(D,x,z,3.65,.55,.07);line(S,x,z,x+11,z+16,1.5,.32,.04)}
 for(let i=0;i<17;i++){let a=i*.088;line(S,-15+20*Math.cos(a),39+20*Math.sin(a),-15+20*Math.cos(a+.088),39+20*Math.sin(a+.088),1,.31,1.15);line(W,-15+20*Math.cos(a),39+20*Math.sin(a),-15+20*Math.cos(a+.088),39+20*Math.sin(a+.088),1.08,1.46,.11)}
