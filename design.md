@@ -411,3 +411,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • 32 ambient clips per other speaker, Smart Hulk separate; Jason and Weapon XI silent. Match Stark’s seven-second spacing and world visits with travel, recovery and downtime triggers.
 
 2026-12-22 • Each speaking driver reacts to the specific VU once per entry, including Orca boarding rather than helm takeover. Non-drivers have deck lines. Jason and Weapon XI stay silent.
+
+2026-12-22 • Keep Goblin and his selected armor visible through boarding, driving and dismounts; stow only the glider.
