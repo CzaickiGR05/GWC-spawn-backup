@@ -1,3 +1,4 @@
+import {links,highway} from './linksNY'
 import {kitchen} from './kitchen'
 import {column,outerZone,outerNY} from './land/ground'
 import {owls} from './marvel'
@@ -48,14 +49,14 @@ for(let i=1;i<=930;i++){
 }
 // Low walk-ups, relief parks and wooded margins across the outer boroughs.
 for(let [x0,x1,z0,z1,n] of [[200,520,520,920,5],[360,760,-1640,-1400,8],[1160,1240,120,440,4],[-680,-520,1000,1160,2]]){
- for(let x=x0;x<=x1;x+=80)for(let z=z0;z<=z1;z+=80){if(outerNY(x,z)<53)continue
+ for(let x=x0;x<=x1;x+=80)for(let z=z0;z<=z1;z+=80){if(outerNY(x,z)<53||highway(x,z)[0]<31)continue
  for(let dx of [-16,16])for(let dz of [-17,17]){let seed=Math.abs(Math.floor(Math.sin(x*23+dx+z+dz*7)*20219)),h=4.61+3.35*(1+seed%n),u=x+dx-3000,w=z+dz
  if(seed%8===0)continue
  spawn({ny:true,districtNY:Math.round((h-4.61)/3.35),at:[7,u,0,w],passable:true});box(u,h/2,w,24,h,22,seed%3===0?steel:brick,1);box(u,h+.2,w,24.55,.44,22.55,dark);box(u+3,h+1,w,6,1.66,5,steel);box(u,1.84,w+11.15,3,3.2,.4,dark);box(u,3.55,w+12,4,.22,2.3,cream);tree(u+10,w+12,.87)
  }
  }}
 for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;if(z>939&&x> -228||!outerZone(x,z)||outerNY(x,z)<9||z< -680&&z> -1210&&x>390||x>175&&x<580&&z>450&&z<1170||z< -1375&&x>320&&x<820||x< -444&&x> -730&&z>956&&z<1210||x>1130&&z>70&&z<510)continue
- let y=column(x-3000,z,7);if(y>.2&&Math.sin(x*.053)+Math.sin(z*.041)>-.39)tree(x-3000,z,.93+(j%12)*.105,y-.35)}
+ let y=column(x-3000,z,7);if(y>.2&&highway(x,z)[0]>15&&Math.sin(x*.053)+Math.sin(z*.041)>-.39)tree(x-3000,z,.93+(j%12)*.105,y-.35)}
 for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],passable:true})
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
 spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
@@ -156,6 +157,10 @@ for(let j=0;j<6;j++){let x=-2860+24*j;box(x,3.3,Z,.16,6,.16,dark);box(x,6.3,Z-si
 // Raised quay parapets, inboard of the tide line. Local +Z faces the river.
 function quay(a,b,x,z){let n=Math.round(Math.hypot(x-a,z-b)/4);for(let j=0;j<n;j++){let t=(j+.5)/n;spawn({ny:true,quay:true,passable:false,at:[7,-3000+a+(x-a)*t,.24,b+(z-b)*t],rotation:[0,Math.atan2(b-z,x-a),0]})}}
 
+for(let [a,b,c,d,h] of links){let n=Math.ceil(Math.hypot(c-a,d-b)/3.9),angle=Math.atan2(b-d,c-a);for(let j=0;j<n;j++){let t=(j+.5)/n,u=a+t*(c-a),z=b+t*(d-b),y=.21+(h||0)*Math.sin(t*Math.PI)**2;if(!h)continue;for(let side of [-1,1]){let X=u-3000+side*10.3*Math.sin(angle),Z=z+side*10.3*Math.cos(angle);spawn({ny:true,quay:true,passable:false,at:[7,X,y,Z],rotation:[0,angle,0]});if(j%7===2){box(X,y+3,Z,.17,6,.17,dark);box(X,y+6,Z,.6,.32,.65,cream)}}}}
+// Narrows suspension towers and cable fans
+for(let x of [-200,40]){let X=x-3000;for(let side of [-1,1]){let z=880+side*12;box(X,31,z,5,91,4,steel);box(X,77,z,.75,1,.75,red);for(let i=0;i<30;i++){let a=i*8,x0=X-120+a,y=31+44*(1-Math.abs(a-120)/120)**2,Y=31+44*(1-Math.abs(a-112)/120)**2,g=highway(x0+3000,880)[1];box(x0+4,(y+Y)/2,z,Math.hypot(8,Y-y)+.12,.65,.65,steel,3,0,Math.atan2(Y-y,8));box(x0,(g+y)/2,z,.19,y-g,.19,dark)}}for(let h of [35,52,72])box(X,h,880,4,2,24,steel)}
+for(let [x,z,name] of [[-480,1009,'BROOKLYN   ↑   NARROWS'],[320,407,'BROOKLYN   /   CONEY ISLAND'],[294,-599,'THE BRONX'],[1110,1090,'ROCKAWAY']]){box(x-3010,4,z,.32,8,.32,steel);box(x-3006,8,z,9,.3,.32,steel);sign(x-3006,7,z+.32,name,52)}
 quay(-451,-367,-451,365)
 for(let [a,b] of [[-452,-132],[-108,28],[52,188],[212,372]]){quay(131,a,131,b);quay(269,Math.max(-212,a),269,b)}
 quay(269,-212,589,-212);quay(611,-212,691,-212);quay(691,-212,691,-72);quay(691,204,691,372)
