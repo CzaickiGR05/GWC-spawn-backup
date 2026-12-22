@@ -7,12 +7,12 @@ let body=bit(o,1,0,1.27+.048*Math.abs(walk)-.25*slam-(j.land>t?.12*sin((j.land-t
 bit(body,2,0,1.53,-.194,-lean*.8,em===2?.6*sin(t*10):0,em===3?.11*sin(t*17):0)
 bit(body,10,0,.75,-.67,0,0,0,ult?min(4,(2.85-j.ult+t)*1.4):.001)
 o.spin=(o.spin||0)+dt*(fire||em===0?min(45,10+150*(t-(j.wind||0))):0)
-for(let s of [-1,1]){let up=bit(body,3,s*.716,.971,0,fire?1.39+(j.pitch||0):slam?2.84*slam:em===1?1.25:dash?.76:h&&s===1?1.68:-.13-s*.53*walk,em===1?s*.76:fire?s*.16:0,s*(fire?.03:.27)),arm=bit(up,s>0?4:5,0,-.385,0,fire?.18:em===1?.66:.41);if(s>0)bit(arm,6,.187,-.102,0,0,o.spin)
+for(let s of [-1,1]){let up=bit(body,3,s*.716,.971,0,fire?1.39+(j.pitch||0):slam?2.84*slam:em===1?1.25+.19*sin(t*8):dash?.76:h&&s===1?1.68:-.13-s*.53*walk,em===1?s*(.82+.24*sin(t*8)):fire?s*.16:0,s*(fire?.03:.27)),arm=bit(up,s>0?4:5,0,-.385,0,fire?.18:em===1?.66:.41);if(s>0)bit(arm,6,.187,-.102,0,0,o.spin)
 let thigh=bit(body,7,s*.263,-.055,0,.21+s*.75*walk-lean+.43*slam,0,s*.21),shin=bit(thigh,8,0,-.53,0,-.36-.65*max(0,-walk*s)-.84*slam);bit(shin,9,0,-.68,.185,0,0,0,jet||dash?.86+.15*sin(t*60):.001)} }
 export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.forge,own=p.player===me;if(v.hero!==11||!v.inGame||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.forge=p.steel=null;p.radio?.stop(.1);if(own)p.size=[.6,1.8,.6]}continue}
 if(own&&p.size.y<3)p.size=[1.2,3.05,1.2];if(!o)o=p.forge=forge([p,0,-1.525,0],0)
 let j=p.steel||(p.steel={}),m=p.motion.move,t=time.now;j.speed=min(1,hypot(m.x,m.z)/5);j.phase=(j.phase||0)+dt*j.speed*7
-if(j.em>t&&own)o.rotation.y=mainCamera.rotation.y+PI-p.rotation.y;else o.rotation.y=0
+if(j.em>t&&j.sign===2&&own&&!(j.steam>t)){j.steam=t+.25;spawn({at:[p,.99,1,0],passable:true,ends:t+.2,"fx/emit":{mist:3,out:2,lasts:.5}})}if(j.em>t&&own)o.rotation.y=mainCamera.rotation.y+PI-p.rotation.y;else o.rotation.y=0
 pose(o,j,dt,p);if(j.shells)j.shells=j.shells.filter(f=>{let u=t-f.t;if(!f.shell.at)return false;f.shell.at=[p.at.space,f.x+u*3*cos(f.r),f.y+u-7*u*u,f.z-u*3*sin(f.r)];f.shell.rotation.x=u*26;return true});if(j.flights)j.flights=j.flights.filter(f=>{let q=(t-f.start)/f.dur;if(q>=1){if(v.mode===3)f.land();return false}f.fly(q);return true})}}
 export function stomp(p,m,dt,x,z,jump,r){let j=p.steel||(p.steel={}),t=time.now,d=j.dash>t,g=1-exp(-dt*6),a=p.at
 if(jump&&!m.airborne)m.vy=9
