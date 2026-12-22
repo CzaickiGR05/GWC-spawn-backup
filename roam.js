@@ -103,8 +103,8 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
  if(a.space===6){near=null;if(Z> -521)near=gate('Elevator  •  Library',-17.38,1.88,-570,Math.PI);if(Y<19){p.at=[6,-3000,26,-536];p.motion.move.vy=0}}
  else if(Y<5&&Math.abs(Math.abs(X+14)-3.38)<1.69&&Math.abs(Z+572)<2.45)near={nyDoor:true,name:'Pull hidden volume  •  Cerebro',lift:[6,-3000,26,-519],r:0}
  else if(Math.abs(Math.abs(X)-6)<2.2&&Math.abs(Z+568)<2.3&&Y>5)near=Y<10?gate('Elevator  •  Tower',0,11.9,-568,Math.PI):gate('Elevator  •  Gallery',5.72,6.55,-567,Math.PI)
- if(Y<5&&Math.hypot(X,Z-17)<5)near=gate('Elevator  •  Penthouse',20.6,168.22,6,-Math.PI/2)
- if(Y>167&&Y<171&&X>18.5&&X<24&&Math.abs(Z-6)<2.4)near=gate('Elevator  •  Street',0,1.25,20,Math.PI)
+ if(Y<5&&Math.hypot(X,Z-17)<5)near=gate('Elevator  •  Penthouse',20.6,182.22,6,-Math.PI/2)
+ if(Y>181&&Y<185&&X>18.5&&X<24&&Math.abs(Z-6)<2.4)near=gate('Elevator  •  Street',0,1.25,20,Math.PI)
  } if(show&&Math.hypot(a.x-bx,a.z-266)<=4)near={mission:true,name:v.hero?'Requires Brody':!LevelManager.ready(p,mission)?'Complete First Light first':'Start '+mission.name};if(m===3&&v.hp<=0){
   if(!p.deathClock){p.reviveStop=closestStop(p);p.deathClock=0;garage(p,dt,n);holster(p);fightStep(p,dt,{});draw(p,null,true);finalTake(p)}
   p.deathClock+=dt;tumble(p,dt);if(p.taken)devour(p,dt)

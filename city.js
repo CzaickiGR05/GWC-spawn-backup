@@ -7,7 +7,7 @@ function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,a
 function tree(x,z,t=1,y=0){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[7,x,y,z],size:[t,t,t]})}
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 import {prison} from './prison'
-import {strand} from './strand'
+import {strand} from './midwayNY'
 export function build(){strand(box,sign,tree)
 
 for(let j=0;j<3;j++){let o=owls[41+j];spawn({ny:true,spireNY:j+1,at:[7,o.x,0,o.z],passable:false});sign(o.x,7.3,o.z+30.54,o.name.toUpperCase(),111)}
@@ -75,8 +75,8 @@ spawn({ny:true,entryBay:true,passable:true,at:[7,x,[16,24,25,10,8].includes(i)?.
 if(!o)continue}
 if(i===1){spawn({ny:true,fourCourt:true,at:[7,x,.31,z+25],passable:false});spawn({ny:true,fourWater:true,at:[7,x,.31,z+25],passable:true,"sound/source":{name:"cdn/sfx-light-splashing-brook-water-trickling-over-stones-loop.mp3",gain:.48,rate:1.05}});spawn({ny:true,baxter:true,at:[7,x,0,z],passable:false});sign(x,5.98,z+18.49,"B A X T E R   •   B U I L D I N G",44);for(let s of [-1,1])for(let a of [-21,22])tree(x+s*25,z+a);continue}
 if(i===0){
-spawn({ny:true,penthouse:true,at:[7,x,167,z],passable:false})
-for(let [a,y,b,hue,I] of [[26,5,2,69,38],[29,4,7,74,26],[21,2,-3,66,16],[23,3,6,84,16],[26,7,-10,202,29],[31,6,-4,190,21],[28,3,-8,80,22]])spawn({ny:true,at:[7,x+a,167+y,z+b],passable:true,color:[.96,.068,hue],'light/lamp':{intensity:I,range:9,castShadow:false}})
+spawn({ny:true,penthouse:true,at:[7,x,181,z],passable:false})
+for(let [a,y,b,hue,I] of [[26,5,2,69,38],[29,4,7,74,26],[21,2,-3,66,16],[23,3,6,84,16],[26,7,-10,202,29],[31,6,-4,190,21],[28,3,-8,80,22]])spawn({ny:true,at:[7,x+a,181+y,z+b],passable:true,color:[.96,.068,hue],'light/lamp':{intensity:I,range:9,castShadow:false}})
 spawn({ny:true,stark:true,at:[7,x,0,z],passable:false})
 }
 if(i!==9&&i!==0){let w=i===3?15:36;

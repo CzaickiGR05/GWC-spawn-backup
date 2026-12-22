@@ -173,7 +173,7 @@ export function starkRadio(p,fin){
  const v=p.voyage,j=p.armor||{},t=time.now,r=v.destination,ride=v.seat||p.deck?.boat,a=ride?.at||p.at
  if(v.hero!==4||!v.inGame||v.hp<=0||p.crossing){cut();old=null;return}
  if(v.mode!==3||p.fittingRoom||p.relay||p.showroom){cut();return}
- const s={r,hp:v.hp,ride,jet:v.jet>.83,land:j.land>t,slam:j.slam,wet:p.motion.move.swims,fin:!!fin,heat:j.heat>.84,g:v.gannoidsBalance,beam:j.beam>t,lock:j.start!=null&&t-j.start>.32,ready:v.charge>=100,tower:r===3&&a.y>160&&a.y<176&&Math.hypot(a.x+2972,a.z)<34}
+ const s={r,hp:v.hp,ride,jet:v.jet>.83,land:j.land>t,slam:j.slam,wet:p.motion.move.swims,fin:!!fin,heat:j.heat>.84,g:v.gannoidsBalance,beam:j.beam>t,lock:j.start!=null&&t-j.start>.32,ready:v.charge>=100,tower:r===3&&a.y>174&&a.y<190&&Math.hypot(a.x+2972,a.z)<34}
  let b=old;old=s
  if(!b||b.r!==r){cut();visit=t+9;next=t+1;return}
  if(j.voice?.playing||j.until>t){cut();next=t+3;return}

@@ -1,10 +1,10 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=360
+export const schema='bool',bounds=400
 export const shader=material().replace('return Painted_(color,',`let eyeB=normalize(c.at-camera.at);let rayB=reflect(eyeB,c.normal);let glossB=smoothstep(-.45,.52,rayB.y+.033*sin(rayB.x*34.));
 if(color.b>color.r*3. && color.r<.06){let pB=vec2f(select(c.at.x,c.at.z,abs(c.normal.x)>.7),c.at.y);let uvB=pB/vec2f(2.18,3.24);let tileB=fract(uvB);let kB=fract(sin(dot(floor(uvB),vec2f(17.7,89.3)))*311.9);let edgeB=min(tileB,1.-tileB);let skyB=mix(vec3f(.014,.053,.11),vec3f(.09,.29,.49),glossB);color=skyB*vec3f(.22,.29,.37)*(.68+.28*kB+.23*smoothstep(.76,.84,tileB.y));if(edgeB.x<.018||edgeB.y<.017){color*=.27;}}else{color*=.87+.18*glossB+.07*grained(c.at.xy*.02).x;}
 return Painted_(color,`)
-export function mesh(m){build(m,g=>{
+export function mesh(m){build({vertex(x,y,z,...a){m.vertex(x,y+12*Math.min(1,Math.max(0,(y-12)/85)),z,...a)}},g=>{
  const pi=Math.PI,glass=[.42,.103,245],silver=[.856,.018,89],edge=[.683,.037,236],deep=[.29,.039,235],chrome=[.685,.074,226],ink=[.322,.044,222],lit=[.93,.061,207]
  function paint(c){g.color(...c);g.roughness(c===glass?.16:.32);g.metalness(c===glass?.22:.37);g.emissive(...c,c===lit?1.27:c===glass?.34:.067)}
  function join(a,b){for(let j=0;j<a.length;j++){let k=(j+1)%a.length;g.quad(a[j],a[k],b[k],b[j])}}
