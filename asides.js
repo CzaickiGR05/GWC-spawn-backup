@@ -12,7 +12,7 @@ let speaker,caption,until=0
 export function quiet(){speaker?.stop(.07);speaker=null;if(caption&&until>time.now)destroy(caption);caption=null}
 export function jab(p,k){
  let j=p.merc||(p.merc={}),[text,len,src]=takes[k]
- if(k<4){if(j.super>time.now||p.fallState||p.voyage.seat)return;cancel(j);p.shoulder=false;p.touchAim=false}
+ if(k<4){if(j.super>time.now||p.fallState||p.voyage.seat||p.voyage.fire.held||p.voyage.focusGun.held||p.voyage.lt.held)return;cancel(j);p.shoulder=false;p.touchAim=false}
  quiet();speaker=sound(src,null,{group:'voice',gain:1});until=time.now+len+.1
  if(k<4){j.em=time.now+Math.min(4,len);j.face=k;j.emStart=time.now;j.idle=0}
  else j.surprise=time.now+1.2

@@ -3,7 +3,7 @@ import {remarks,quiet} from './asides'
 const {sin,cos,PI,min,max,abs,hypot}=Math
 function ease(n){let a=min(1,max(0,n));return a*a*(3-2*a)}
 export function mannequin(at,r){let root=spawn({fitting:true,passable:true,at,rotation:[0,r,0]});root.bits=[];pose(root);return root}
-function pose(root,p){
+function pose(root,p,dt){
  const v=p?.voyage,m=p?.motion?.move,t=time.now,j=p?.merc||{},act=p?j.action:'rest'
  const seat=act==='ride',bike=seat&&v.seat?.motorArt===24,swim=act==='swim',air=act==='air'||act==='vault',run=act==='stride'||swim?min(1,hypot(m.x,m.z)/6):0,phase=j.phase||0,step=sin(phase)*run
  const em=act==='emote'?j.face:-1,look=em>=0||act==='aside',slash=act==='slash',sw=slash?1-(j.slash-t)/.43:0,cut=sin(sw*PI),sweep=ease((sw-.12)/.56),spin=slash&&j.combo===1,heavy=slash&&j.combo===2
@@ -16,6 +16,13 @@ function pose(root,p){
   let o=root.bits[n++]
   if(!o){o=spawn({mercPart:k,passable:true,rotation:[0,0,0],at:[parent,x*S,y*S,z*S]});root.bits.push(o)}
   if(o.mercPart!==k)o.mercPart=k
+  // Track only a single target per bone. Interpolate through the shortest arc,
+  // never mix two live animations (or interpolate across a weapon reparent).
+  if(p&&dt>0&&k<=7&&o.at.parent===parent&&act!=='cosmic'&&act!=='roll'&&!spin&&root.lastAction!=='cosmic'&&root.lastAction!=='roll'){
+   let rate=slash||gun?46:act==='air'||act==='vault'||act==='blink'?33:24,amount=1-Math.exp(-dt*rate)
+   let r=o.rotation,blend=(now,next)=>now+Math.atan2(sin(next-now),cos(next-now))*amount
+   a=blend(r.x,a);b=blend(r.y,b);d=blend(r.z,d)
+  }
   o.at=[parent,x*S,y*S,z*S];o.rotation=[a,b,d];o.size=[w*S,h*S,l*S];return o
  }
  let crouch=sin(roll*PI),slam=cosmic?ease((cosmic-.42)*9)*grow:0,breath=.006*sin(t*2.8)*(1-run),shake=em===3?sin(t*22):0,shim=em===1?sin(t*11):0,hurt=act==='hurt'?1:0
@@ -43,7 +50,7 @@ function pose(root,p){
   let knee=seat?(bike?-1.58:-1.22):swim?-.31:air?-1-.41*vault:-.16-.86*max(0,-stride*s)-1.93*crouch-1.78*slam-.52*cut-1.33*blink
   let leg=part(torso,6,.108*s,-.038,0,thigh,0,strafe*s+s*(bike?.185:.06+.19*cut+.22*slam));part(leg,7,0,-.408,0,knee)
   let draw=slash?min(1,sw*9,(1-sw)*9):0
-  if(draw>.04)part(fore,8,0,-.416,0,(heavy?1.04:spin?.13:.48)*cos(sw*PI),0,s*(spin?.07:.13),1,draw,1)
+  if(draw>.04)part(fore,8,0,-.416,0,(heavy?1.04:spin?.13:.48)*cos(sw*PI)+(1-draw)*1.87,0,s*(spin?.07:.13))
   else part(torso,15,s*.25,.542,.157,0,0,-s*.605)
   if(gun)part(fore,9,0,-.316,-.016,-1.57+recoil*.31+(j.load>t?(j.load-t)*7.854:0));else part(leg,9,s*.104,-.087,0,-PI*.5)
   const finger=point?1:.001;part(fore,16,0,-.394,-.041,0,0,0,.52*finger,5.2*finger,2*finger)
@@ -63,5 +70,5 @@ export function step(dt){for(let p of having('player','voyage')){
  if(j.action==='swim'||j.action==='stride'||j.action==='air')j.em=0
  let face=j.action==='emote'||j.action==='aside' ,yaw=face?mainCamera.rotation.y+PI+.16-p.rotation.y:0
  let diff=yaw-o.rotation.y;if(!face&&j.action!=="rest"&&j.action!=="stride")o.rotation.y=0;else o.rotation.y+=Math.atan2(sin(diff),cos(diff))*(1-Math.exp(-dt*(face?15:27)))
- pose(o,p)
+ pose(o,p,dt);o.lastAction=j.action
 }}
