@@ -133,13 +133,13 @@ let tar=ground(c,2,5.);let sand=ground(c,0,3.);let n=grained(p*.004);let lawn=gr
 if(p.y<1104.&&p.x> -107.&&p.x<1177.){let dx=abs(fract((p.x+40.)/80.)*80.-40.);let d=min(min(abs(p.y-1050.),abs(p.y-986.)),dx);col=(vec3f(.05,.086,.024)+lawn.color*.23)*(.7+.61*n.r);if(p.x> -80.&&p.x<1120.&&p.y>978.&&p.y<1092.&&d<9.&&c.at.y>.08){col=tar.color*.6;norm=tar.normal;if(d>6.){col=vec3f(.31)*(.84+tar.color.r);}else if(abs(d-.14)<.072){col=vec3f(.87,.54,.07);}}if(p.y<1104.&&(p.y>=1090.||p.x>225.&&p.x<613.&&p.y>1059.)){col=vec3f(.33,.3,.26)*(.74+.48*n.g);if(min(fract(p.x/2.),fract(p.y/2.))<.021){col*=.72;}}}
 return Lit(col,c.at,norm,.91,0.,col*.08);}
 if(p.y< -677.||p.y>462.||p.x< -492.||p.x>1124.||p.x>806.&&p.y< -228.||p.x>733.&&p.y>351.){
- let lawn=ground(c,1,4.);let road=ground(c,2,4.);let sand=ground(c,0,4.);let n=grained(p*.005);var col=(vec3f(.044,.092,.023)+lawn.color*vec3f(.16,.29,.12))*(.61+.83*n.r);let D=abs(fract((p+40.)/80.)*80.-40.);let d=min(D.x,D.y);
+ let lawn=ground(c,1,4.);let avenueSample=surface(road,c,4.);let sand=ground(c,0,4.);let n=grained(p*.005);var col=(vec3f(.044,.092,.023)+lawn.color*vec3f(.16,.29,.12))*(.61+.83*n.r);let D=abs(fract((p+40.)/80.)*80.-40.);let d=min(D.x,D.y);
  let cityGrid=(p.x>160.&&p.x<558.&&p.y>465.&&p.y<968.)||(p.y< -1375.&&p.x>346.&&p.x<820.)||(p.x>1140.&&p.x<1280.&&p.y>80.&&p.y<486.)||(p.x< -444.&&p.x> -710.&&p.y>956.&&p.y<1174.);
  if(p.y>1090.&&p.x>130.||p.y>790.&&p.x>674.&&c.at.y<.38){col=sand.color;}
- if(cityGrid&&d<10.&&c.at.y>.14){return metroStreet(c.at,p,D,road.color,road.normal,9.);}
+ if(cityGrid&&d<10.&&c.at.y>.14){return metroStreet(c.at,p,D,avenueSample.color,avenueSample.normal,9.);}
  if(c.at.y<.01){col=vec3f(.173,.143,.094)*(.54+n.g);}return Lit(col,c.at,lawn.normal,.9,0.,col*.06);}
 if((p.x< -209.&&p.x> -452.&&abs(p.y)<372.)||(p.y>370.&&p.y<452.&&p.x> -292.&&p.x<52.)||(p.y>444.&&p.y<529.&&p.x> -202.&&p.x< -36.)){
- let asp=ground(c,2,4.);return metroStreet(c.at,p,abs(fract(p/80.)*80.-40.),asp.color,asp.normal,9.);}
+ let asp=surface(road,c,4.);return metroStreet(c.at,p,abs(fract(p/80.)*80.-40.),asp.color,asp.normal,9.);}
 if((p.y>373.&&p.x<200.)||(p.x>161.&&p.x<232.&&p.y< -145.&&p.y> -406.)||(p.x>689.&&p.y> -211.&&p.y<365.&&length(p-vec2f(840.,60.))>259.&&!(p.x<850.&&min(abs(p.y+120.),abs(p.y-200.))<8.))||(p.x>240.&&p.x<690.&&p.y>415.&&p.y<429.+7.*sin(p.x*.05))){
 let grass=ground(c,1,3.);let n=grained(p*.004);var col=(vec3f(.042,.09,.021)+grass.color*vec3f(.17,.28,.1))*(.67+n.g*.75);if(p.y>376.&&p.x<180.&&abs(length((p+vec2f(64.,-375.))*vec2f(.91,1.))-115.)<2.6){col=vec3f(.31,.27,.2)*(.73+n.r*.5);}if(c.at.y<.02){col=vec3f(.14,.123,.085)*(.42+n.r);}return Lit(col,c.at,grass.normal,.93,0.,col*.05);}
 if(p.x>689.&&p.y> -211.&&p.y<331.){
@@ -173,7 +173,7 @@ let outside=max(lo-p,p-hi);
 if(outside.y>9.&&!(p.y< -440.&&p.x> -160.&&p.x<160.)&&!(p.y< -200.&&abs(p.x-600.)<40.)){D.x=80.;}
 if(outside.x>9.&&!(p.x>= -240.&&p.x<= -200.&&p.y>= -49.&&p.y<=209.)&&!(p.x>120.&&p.x<280.&&min(abs(p.y+120.),min(abs(p.y-40.),abs(p.y-200.)))<12.)){D.y=80.;}
 if(outside.x>12.){D.x=80.;}if(outside.y>12.){D.y=80.;}
-let d=min(D.x,D.y);let s=ground(c,2,4.);let t=ground(c,1,4.);if(abs(p.x)<76.&&p.y< -472.){let q=p+vec2f(0.,560.);let w=abs(q.x);let walk=(w<2.65&&q.y>14.)||(w<34.&&q.y>17.&&q.y<40.);let drive=w<4.6&&q.y>39.;let turf=ground(c,0,3.);let grassColor=vec3f(.059,.116,.022)*(.68+turf.color.g*2.2+.08*sin(floor(q.x/3.)*3.14+1.57));let rock=vec3f(.31,.277,.227)*(.66+t.color.r*1.36);return Lit(select(grassColor,rock,walk||drive),c.at,turf.normal,.94,0.,vec3f(0.));}if(p.x< -77.&&p.y< -430.){let q=p+vec2f(160.,560.);let width=6.+3.*smoothstep(108.,130.,q.y);var lane=accessLane(q,vec2f(40.,140.),vec2f(40.,108.),width,vec4f(1e4));var crossD=1e4;
+let d=min(D.x,D.y);let s=surface(road,c,4.);let t=ground(c,1,4.);if(abs(p.x)<76.&&p.y< -472.){let q=p+vec2f(0.,560.);let w=abs(q.x);let walk=(w<2.65&&q.y>14.)||(w<34.&&q.y>17.&&q.y<40.);let drive=w<4.6&&q.y>39.;let turf=ground(c,0,3.);let grassColor=vec3f(.059,.116,.022)*(.68+turf.color.g*2.2+.08*sin(floor(q.x/3.)*3.14+1.57));let rock=vec3f(.31,.277,.227)*(.66+t.color.r*1.36);return Lit(select(grassColor,rock,walk||drive),c.at,turf.normal,.94,0.,vec3f(0.));}if(p.x< -77.&&p.y< -430.){let q=p+vec2f(160.,560.);let width=6.+3.*smoothstep(108.,130.,q.y);var lane=accessLane(q,vec2f(40.,140.),vec2f(40.,108.),width,vec4f(1e4));var crossD=1e4;
 lane=accessLane(q,vec2f(40.,108.),vec2f(38.,103.),6.,lane);
 lane=accessLane(q,vec2f(38.,103.),vec2f(32.,97.),6.,lane);
 lane=accessLane(q,vec2f(32.,97.),vec2f(12.,84.),6.,lane);
