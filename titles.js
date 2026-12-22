@@ -36,12 +36,14 @@ function valleySounds(p,active){
  if(time.now>birdsAt){birdsAt=time.now+14+Math.random()*17
  birdCall=sound('cdn/sfx-two-brief-bright-finch-chirps-isolated.mp3',[4,a.x+Math.random()*10-5,a.y+4,a.z-4],{gain:.15,rate:.9+Math.random()*.25,loop:false})}
 }
+const malibuDrive='cdn/music-driving-with-the-top-down-umyn71n4.mp3'
+let coastMix=-1
 const betrayed='cdn/music-betrayed-avengers-doomsday-soundtrack-i0rjvihv.mp3'
 let blendWest=-1,scoreTick=-1,tracks=[],last='';export function soundtrack(v,p){let playing=v.inGame&&v.mode>=3&&v.mode!==7,place=v.seat?.at||p.deck?.boat?.at||p.at,here=place.x>950
 let state=v.story?'off':!playing?'score':here?'garden':insideWestview(place)?'westview':place.space===7||place.space===6||place.space===1&&place.x< -1500?'marvel_new_york':v.boss>0?'attackShore':'amityLoop'
 valleySounds(p,state==='garden'&&v.mode===3)
 // Stop any old world loop left by a live edit, including a detached music handle.
-for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n===betrayed?'marvel_new_york':n===newlyweds?'westview':n.includes('hub-base-track-quiet-npbk0hzg')?'marvel_new_york':n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
+for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n===malibuDrive||n===betrayed?'marvel_new_york':n===newlyweds?'westview':n.includes('hub-base-track-quiet-npbk0hzg')?'marvel_new_york':n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
 let motor=n.includes('engine-idl')||n.includes('engine-idle');let orphan=motor&&(!l.of?.at||l.of!==v.seat&&(!l.of.traffic||l.of.stolen||!l.of.engine))
 let stale=n.includes('medieval-fantasy-battle-drums')||orphan||n.includes('shimmering-magic-hum')||state==='score'&&n.startsWith('cdn/')&&owner!=='score'||state!=='garden'&&n.includes('gentle-waterfall')||state==='garden'&&(n.includes('engine-')||n.includes('summer-breeze-pine')||n.includes('gentle-waterfall'))||!v.story&&(n.includes('panicked-beach')||n.includes('chrissies-death')||n.includes('main-title-beach')||n.includes('detective-noir'))
 if(stale||owner&&owner!==state){l.gain=0;destroy(o)}}
@@ -50,10 +52,15 @@ function balance(){
  let dt=Math.min(.1,Math.max(0,time.now-scoreTick));scoreTick=time.now
  if(blendWest<0)blendWest=target
  else blendWest+=Math.max(-dt*.32,Math.min(dt*.32,target-blendWest))
- tracks[0].gain=.34*Math.cos(blendWest*Math.PI/2);tracks[1].gain=.29*Math.sin(blendWest*Math.PI/2)
+ const coastTarget=place.space===7?Math.max(0,Math.min(1,(-place.x-5490)/180,(place.x+7010)/120,(place.z-80)/160,(1430-place.z)/250)):0
+ coastMix=coastMix<0?coastTarget:coastMix+Math.max(-dt*.65,Math.min(dt*.65,coastTarget-coastMix))
+ if(coastMix>0&&tracks.length===2)tracks.push(sound(malibuDrive,null,{loop:true,gain:0,group:'music'}))
+ const inland=Math.cos(coastMix*Math.PI/2)
+ tracks[0].gain=.34*Math.cos(blendWest*Math.PI/2)*inland;tracks[1].gain=.29*Math.sin(blendWest*Math.PI/2)*inland
+ if(tracks[2]){tracks[2].gain=.31*Math.sin(coastMix*Math.PI/2);if(coastMix===0)tracks.pop().stop(0)}
 }
-if(last===state){if(state==='marvel_new_york'){if(tracks.length===2&&tracks.every(t=>t.playing!==false)){balance();return}}else if(state==='off'||tracks.length===1&&tracks[0].playing!==false)return}
-blendWest=-1;let previous=last;last=state;for(let s of tracks){s.gain=0;s.stop(0)};tracks=[];function add(name,gain,group,where=null){tracks.push(sound(name,where,{loop:true,gain,group}))}if(state==='score'){add('cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',.47,'music')}else{
+if(last===state){if(state==='marvel_new_york'){if(tracks.length>=2&&tracks.every(t=>t.playing!==false)){balance();return}}else if(state==='off'||tracks.length===1&&tracks[0].playing!==false)return}
+coastMix=-1;blendWest=-1;let previous=last;last=state;for(let s of tracks){s.gain=0;s.stop(0)};tracks=[];function add(name,gain,group,where=null){tracks.push(sound(name,where,{loop:true,gain,group}))}if(state==='score'){add('cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',.47,'music')}else{
  if(state==='garden'){add('cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3',.48,'music')}
  if(state==='westview')add(newlyweds,.36,'music')
  if(state==='marvel_new_york'){add('cdn/hub-base-track-quiet-npbk0hzg.mp3',0,'music');add(betrayed,0,'music');balance()}
