@@ -5,7 +5,9 @@ const {sin,cos,PI,min,max,hypot}=Math
 export function bolt(a,b,gold,w=.32){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,d=hypot(x,y,z);if(d<.05)return;spawn({forkBolt:2*Math.floor(time.now*43%5)+Number(!!gold),at:[a.space,a.x,a.y,a.z],rotation:[Math.asin(y/d),Math.atan2(-x,-z),0],size:[w,w,d],ends:time.now+.105,passable:true})}
 export function speak(p,k){let j=p.storm||(p.storm={});j.sign=k;j.em=time.now+2.55;sound(['cdn/value.3bf15eb75920ae36ba5ff644c0f9f98edbcdd0d37a9f0003ebb98532e557dacd.mp3','cdn/value.c81dc34b850732a2da89612d9ff54bcd4c1024e0bf509fe01b4ae086f2b1fedf.mp3','cdn/value.732a419704cddd547bd8891541ee4932e28b13629405b3a4f090a9c2232bc7e5.mp3','cdn/value.3b1529c6b9064e0d8978c82420eea8f9e57f2f7efbebfdd80865dccffb2b6679.mp3'][k],p,{group:'voice',rate:.89})}
 export function ascend(p,m,dt,x,z,jump,r){let j=p.storm||(p.storm={}),t=time.now,h=p.walk.jump.held||p.touchWing;if(!m.airborne){j.fly=false;if(jump){m.vy=13;j.launch=t}}else if(jump){j.fly=!j.fly;j.launch=j.fly?t:Infinity}else if(h&&(j.launch===undefined||t-j.launch>.23))j.fly=true
-let f=j.fly,u=1-Math.exp(-dt*(f?6:13)),speed=f?33:7.6;if(f){m.vy+=((p.voyage.downJet.held?-19:h?16:Math.sin(mainCamera.rotation.x)*z*29)-m.vy)*u+dt*9.81;if(p.at.y>925)m.vy=-6}else if(m.airborne)m.vy-=dt*6;m.x+=((x*cos(r)-z*sin(r))*speed-m.x)*u;m.z+=((-x*sin(r)-z*cos(r))*speed-m.z)*u;if(f||j.swing>t||j.aim>t){p.rotation.y=r;p.faceAimUntil=t+.12}}
+let f=j.fly,u=1-Math.exp(-dt*(f?6:13)),speed=f?(mainCamera.eye.thorSpeed?.value||58):7.6;let turn=Math.atan2(sin(r-(j.yaw??r)),cos(r-(j.yaw??r)));j.yaw=r
+j.roll=(j.roll||0)+((f?max(-1,min(1,turn/max(.001,dt)*.45-x*.8)):0)-(j.roll||0))*(1-Math.exp(-dt*6))
+if(f){m.vy+=((p.voyage.downJet.held?-31:h?28:sin(mainCamera.rotation.x+.14)*z*speed*.84)-m.vy)*u+dt*9.81;if(p.at.y>925)m.vy=-6}else if(m.airborne)m.vy-=dt*6;m.x+=((x*cos(r)-z*sin(r))*speed-m.x)*u;m.z+=((-x*sin(r)-z*cos(r))*speed-m.z)*u;if(f||j.swing>t||j.aim>t){p.rotation.y=r;p.faceAimUntil=t+.12}}
 import {pose} from 'lib/motion'
 import {bodies} from 'lib/bodies'
 import {hand} from 'lib/hands'
@@ -14,19 +16,23 @@ export function regalia(b,j,skin,dt,p){
  let t=time.now,seat=p?.voyage.seat,small=skin.weaponLoadout==='mjolnir',gold=j.ult>t,fly=j.fly&&!seat,s=j.speed||0,e=j.em>t?j.sign:-1,raise=j.raise>t||e===0||e===1,q=j.swing>t?1-(j.swing-t)/j.duration:0,h=sin(PI*q),twirl=j.idle>12&&j.idle<13.15,shot=j.shot,stow=j.stow&&!shot,glow=gold||raise||h>.4
  let n=0; b.bits??=[]
  function mount(k,bone,x,y,z,rx,ry,rz,visible){let o=b.bits[n];if(!o)o=b.bits[n]=spawn({uru:k,passable:true,at:[b,0,0,0],rotation:[0,0,0]});n++;o.uru=k;o.at=[b,x,y,z];o.bone=R.rig.bones[bone];o.rotation=[rx,ry,rz];let d=visible&&!seat?1:.0001;o.size=[d,d,d];return o}
- let target=fly?-.44:-s*.36-.13-.05*sin(t*4);b.drape=(b.drape??target)+(target-(b.drape??target))*(1-Math.exp(-7*dt))
+ let cruise=fly?min(1,hypot(p.motion.move.x,p.motion.move.z)/47):0
+ let u=1-Math.exp(-dt*6);j.glide=(j.glide||0)+(cruise-(j.glide||0))*u
+ let g=j.glide,bank=j.roll||0
+ if(!seat&&p){b.rotation.x=g*(-1.19+.53*Math.atan2(p.motion.move.vy,48));b.rotation.z=bank*.48}
+ let target=fly?-.39+.68*g:-s*.36-.13-.05*sin(t*4);b.drape=(b.drape??target)+(target-(b.drape??target))*(1-Math.exp(-7*dt))
  let C=R.place(R.rig.bones.chest),H=R.place(R.rig.bones.head)
  mount(8,'chest',0,.625-C[1]*b.size.y,.148-C[2]*b.size.y,b.drape,0,.037*sin(t*3),true)
  mount(gold?10:9,'head',0,.735-H[1]*b.size.y,-.004,0,0,0,glow)
- let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&(fly||twirl)?t*21:raise?-3:fly?-2.87:-1.62+h*1.42,0,.06,!shot)
+ let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&(fly||twirl)?t*21:raise?-3:fly?-2.87+.53*g:-1.62+h*1.42,0,.06,!shot)
  if(shot&&!seat){delete axe.bone;let a=shot.pos;axe.at=[a.space,a.x,a.y,a.z];axe.rotation=[small?t*23:0,shot.r,0];axe.size=[1,1,1]}
  if(seat)return
  if(b.fist!==(!shot&&!stow)){b.fist=!shot&&!stow;hand(b,'right',b.fist?{index:[1,1],middle:[1,1],ring:[1,1],little:[1,1]}:null)}
- let f=fly?1:0,w=raise||shot||twirl||fly?1:h,lean=fly?-.65*s:e===3?.13*sin(t*15):j.combo===2?-.36*h:0
- pose(b,'chest',lean,j.combo===1?(small?q*PI*2:-1.35*h):.93*h,0,max(w,e===3?1:0));pose(b,'head',-lean*.69,e===2?.44*sin(10*t):0,0,max(w,e===2||e===3?1:0))
- for(let i of [-1,1]){let side=i===1?'right':'left',right=i===1,angle=right?(raise?2.79:shot?1.52:fly?2.61:h?(j.combo===2?2.9-2.3*q:j.combo===1?2.6*q:1.39):twirl?.5:.02):fly?-.5:.48
- pose(b,side+'UpperArm',angle,right?1.35*(q-.5)*h:0,i*(.31+.26*h),right&&!stow?max(.81,w):w);pose(b,side+'LowerArm',.24+.44*h,0,0,right&&!stow?max(.78,w):w)
- pose(b,side+'UpperLeg',-.47*s+i*.23,0,i*.11,f);pose(b,side+'LowerLeg',-.59+i*.31,0,0,f)}
+ let f=fly?1:0,w=raise||shot||twirl||fly?1:h,lean=fly?-.06*g:e===3?.13*sin(t*15):j.combo===2?-.36*h:0
+ pose(b,'chest',lean,j.combo===1?(small?q*PI*2:-1.35*h):.93*h,0,max(w,e===3?1:0));pose(b,'head',-lean*.69+.85*g,e===2?.44*sin(10*t):0,0,max(w,e===2||e===3?1:0))
+ for(let i of [-1,1]){let side=i===1?'right':'left',right=i===1,angle=right?(raise?2.79:shot?1.52:fly?2.72+.29*g:h?(j.combo===2?2.9-2.3*q:j.combo===1?2.6*q:1.39):twirl?.5:.02):fly?-.43-.28*g:.48
+ pose(b,side+'UpperArm',angle,right?1.35*(q-.5)*h:0,i*(.31+.26*h+(right?0:.43*Math.abs(bank))),right&&!stow?max(.81,w):w);pose(b,side+'LowerArm',.24+.44*h,0,0,right&&!stow?max(.78,w):w)
+ pose(b,side+'UpperLeg',-.12*g+i*(.21-.15*g),0,i*.11,f);pose(b,side+'LowerLeg',-.46+.29*g+i*(.26-.16*g),0,0,f)}
  if(p&&(fly||twirl||raise||gold||j.power>t)&&!(j.next>t)){j.next=t+.052;let a=p.at,r=p.rotation.y,top={space:a.space,x:a.x+.4*cos(r),y:a.y+(raise?1.53:.43),z:a.z-.4*sin(r)};bolt(top,{x:a.x+.65*sin(55*t)+sin(r)*(fly?3:0),y:a.y+.62*cos(t*51),z:a.z+.5+cos(r)*(fly?3:0)},gold,.24);if(raise&&e!==0)bolt(top,{...top,y:a.y+36},gold,1.4)}
 }
 export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.prince;if(o){for(let bit of o.bits)destroy(bit);destroy(o);p.prince=null}if(v.hero!==13||!v.inGame||p.crossing){p.storm=null;continue}let b=p.performer;if(!b?.avatar)continue;let j=p.storm||(p.storm={}),m=p.motion.move;j.speed=min(1,hypot(m.x,m.z)/7);j.idle=j.speed||j.em>time.now||j.fly||j.shot||j.swing>time.now||j.raise>time.now?0:(j.idle||0)+dt;if(j.idle>14)j.idle=0;j.stow=m.swims&&!j.fly&&!j.shot;regalia(b,j,equipped(p,thor),dt,p)}}
