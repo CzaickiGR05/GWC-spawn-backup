@@ -346,3 +346,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 Standing Osborn shifts between staggered feet, breathing in a guarded crouch and looking across the street before his idle toss.
 2026-12-22 • Standalone 2–11 append to 2002; outfit parts use the same rig, no static glider or weapons. Only Hobgoblin and Mutant X carry capes.
 2026-12-22 • Green Goblin final 12–16 Standalone, 17–20 Harry, 21 DaGoblin. Same combat and flight. My pick: 5 hours as Green Goblin like Thor if economy returns; free now. Kobold shares the linked cape.
+
+2026-12-22 • Spyro visibility: his body and flame effects follow the active space instead of guessing Amity or Artisans by x coordinate.
