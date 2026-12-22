@@ -13,10 +13,10 @@ function cast(a,x,y,z,dx,dy,dz,r){return raycast([a.space,x,y,z],[dx,dy,dz],r,ig
 function point(h){return {x:h.x,y:h.y,z:h.z}}
 function cords(s,r,l){s.right=r;s.left=l}
 function line(p,t,b,wrist,i){
- if(!b){if(t)destroy(t);return null}
+ if(p.voyage.hero===16&&!!b!==!!t)for(let j=0;j<7;j++)spawn({at:[p.at.space,p.at.x+.45*cos(j),p.at.y+.55+.08*j,p.at.z+.45*sin(j)],symbiote:8,size:[.17,.17,.17],ends:time.now+.22,passable:true});if(!b){if(t)destroy(t);return null}
  let a=p.at,u=p.rotation.y,x=wrist?.x??a.x+i*.34*cos(u),y=wrist?.y??a.y+.76,z=wrist?.z??a.z-i*.34*sin(u)
  if(!t)t=spawn({at:[a.space,x,y,z],silkArc:{},passable:true})
- t.at=[a.space,x,y,z];t.silkArc.from=[x,y,z];t.silkArc.to=[b.x,b.y,b.z];return t
+ t.at=[a.space,x,y,z];t.silkArc.black=p.voyage.hero===16;t.silkArc.from=[x,y,z];t.silkArc.to=[b.x,b.y,b.z];return t
 }
 export function threads(p){let s=p.weaving;if(!s)return
  s.r=line(p,s.r,s.right,p.spRight,1);s.l=line(p,s.l,s.left,p.spLeft,-1)
