@@ -403,3 +403,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Five reusable combat lines shuffled per speaker, plus separate Smart Hulk delivery. Jason silent. My pick: 10–18s minimum spacing between quips, only prompted by combat actions.
 
 2026-12-22 • Center local gun reports across worlds. Recreate removed lockdown loops when returning from roster and raise combat score level.
+
+2026-12-22 • Spyro sustained fire shares one plume and traces static obstructions once per pulse in the current world. Riot hits skip distant targets before vertical tests.
