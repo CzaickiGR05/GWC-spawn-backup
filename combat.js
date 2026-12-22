@@ -27,6 +27,7 @@ function audio(name,where,gain=.89){sound(name,where,{gain})}
 import {weapons} from './iron'
 import {silkFight,endSilk} from './silkFight'
 import {flame} from './flame'
+import {linebacker} from './gridFight'
 export function fightStep(p,dt,input){
 let v=p.voyage,q=v.hero,a=p.at
 if(v.mode<3||v.hp<=0){endSilk(p);p.roar?.stop(.1);p.roar=null;p.power=p.gates=0;p.fireState=null;p.weaponQuiet=0;if(gun&&q<2){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
@@ -47,7 +48,7 @@ if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(fish.silkStop>time.now?0:l
 if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35);if(a.z< -30&&Math.abs(a.x)<4&&a.y<2){hurt(p,25,'SHARK STRIKE',1,5,3)}}
 if(lock>0&&q&&barrel){let t=6-lock,u=Math.min(1,t/.53);barrel.at=[1,barrel.fromX*(1-u)+(f.x+2.6)*u,barrel.fromY*(1-u)+(-.81+.15*Math.sin(clock*5))*u+Math.sin(u*Math.PI)*2,barrel.fromZ*(1-u)+f.z*u];barrel.rotation=[u*7.52+.2*Math.sin(t*4),t,.3*Math.cos(t*6)];line(f,barrel.at,11,.046,.05);if(t>=.53&&!barrel.splashed){barrel.splashed=true;strikeAt('water',{x:f.x+2.6,y:-1.34,z:f.z,nx:0,ny:1,nz:0},false)}}}
 if(q>=3){if(gun){remove(gun);gun=null}if(barrel){remove(barrel);barrel=null}
- if(q===9)vengeance(p,dt,input,targets,fish,remove);else if(q===8)maximum(p,dt,input,targets,fish,remove);else if((q===7||q===4)&&shieldFu(p,dt,input,targets,fish,remove)){}else if(q===6)optic(p,dt,input,targets,fish,remove);else if(q>=4)weapons(p,dt,input,targets,fish,remove);else silkFight(p,dt,input,targets,fish,remove)
+ if(q===10)linebacker(p,dt,input,targets,fish,remove);else if(q===9)vengeance(p,dt,input,targets,fish,remove);else if(q===8)maximum(p,dt,input,targets,fish,remove);else if((q===7||q===4)&&shieldFu(p,dt,input,targets,fish,remove)){}else if(q===6)optic(p,dt,input,targets,fish,remove);else if(q>=4)weapons(p,dt,input,targets,fish,remove);else silkFight(p,dt,input,targets,fish,remove)
  if(fish&&!v.boss){lastDive(fish);fish=null}return}
 if(q===2){if(gun){remove(gun);gun=null}flame(p,dt,input,targets,fish,remove);if(fish&&!v.boss){lastDive(fish);fish=null}return}
 if(barrel&&(!fish||lock<=0||!q)){remove(barrel);barrel=null}

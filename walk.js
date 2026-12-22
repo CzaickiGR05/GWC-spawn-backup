@@ -38,7 +38,7 @@ export function step(own, dt) {
   // two keys held push no harder than one, and `slow` held makes a full push a soft one: a walk where a hand has keys and no soft push
   go.hands=false;go.step=own.at.space===7&&own.at.z>3000?.74:own.at.x>366&&own.at.x<374&&own.at.z>139&&own.at.z<151?.445:own.at.x> -9&&own.at.x< -4&&own.at.z> -17&&own.at.z< -15.5?.46:own.at.x<-.85&&own.at.x> -3.1&&own.at.z< -14&&own.at.z> -19?.52:.32;const hand = own.walk, push = (own.voyage.panic?(own.voyage.story===2?1.45:2.6):1)*  Math.max(1, Math.hypot(hand.move.right, hand.move.forward)) * 1, right = hand.move.right / push, forward = hand.move.forward / push;
   if (pointer.touch && !asked) { asked = true; import("./pad.js").then((file) => { pad = file; }); }
-  if(own.voyage.hero===9)stalk(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===8)acrobat(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===7)rush(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===6){steps(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if(own.voyage.hero>=4){thrust(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if(spider){wants=stood=0;weave(own,go,dt,right,forward,!!pad?.pressed()||hand.jump.pressed,mainCamera?.rotation?.y||0)}else{
+  if(own.voyage.hero>=9)stalk(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===8)acrobat(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===7)rush(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===6){steps(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if(own.voyage.hero>=4){thrust(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if(spider){wants=stood=0;weave(own,go,dt,right,forward,!!pad?.pressed()||hand.jump.pressed,mainCamera?.rotation?.y||0)}else{
   if (pad?.pressed() || hand.jump.pressed) wants = LATE; else if (wants > 0) wants -= dt;
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
   if (own.voyage.hero!==2 && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
@@ -83,7 +83,7 @@ export function step(own, dt) {
       const pitch=(dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
       if(change&&materialUnderfoot){lastStep?.stop(.063);own.stepBlend=materialUnderfoot+' to '+kind}
       materialUnderfoot=kind;own.stepSurface=kind;lastContact=time.now;foot=stride
-      lastStep=sound(strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
+      lastStep=sound(own.voyage.hero===10?(kind==='grass'?'cdn/sfx-short-grassy-turf-crunch.mp3':'cdn/sfx-football-cleats-clack-on-concrete.mp3'):strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
       if(dragon&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)){
         scuff?.stop(.034);scuff=sound(strikes.claw,null,{group:'sfx',gain:strength*.42,rate:pitch*.92})
       }
