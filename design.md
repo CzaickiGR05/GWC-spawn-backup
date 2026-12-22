@@ -375,3 +375,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Character Select: L1/R1 cycle franchises alongside up/down. Free roam swaps retain pause position and facing in the same world. Fresh starts and world changes use regular arrivals. Gameplay L1+R1 remains ultimate.
 
 2026-12-22 • Hide new inmates behind the camera with clear approach checks. My UM rate pick is 25% for all gains, unchanged activation and cost.
+
+2026-12-22 • Retain prison floor height before line-of-sight check and re-ground existing inmates.
