@@ -6,7 +6,9 @@ function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=true){return spawn({ny:tru
 function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,at:[7,x,y,z],rotation:[0,0,0],style:`white-space:nowrap;font:1000 ${font}px Arial;color:${color};background:#0d2030;padding:16px 30px;text-shadow:0 0 9px ${color}`,text})}
 function tree(x,z,t=1){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[7,x,0,z],size:[t,t,t]})}
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
-export function build(){spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
+export function build(){
+spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
+spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(u< -2||i===13){if(v>=0&&v<=2)kitchen(x,z,box,sign,tree);continue}
 if(u===4&&v===0){for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(j*k)tree(x+j*11,z+k*10,1.46);continue}
@@ -26,16 +28,21 @@ for(let j=0;j<1330;j++){let a=rnd()*342-256,b=rnd()*249-125;if((a< -200||b< -79|
 for(let [a,b] of [[-59,37],[-86,56],[-110,22],[19,33]])spawn({ny:true,borough:6,passable:true,at:[7,x+a,.55,z+b],size:[1.38,1.38,1.38]});for(let j=0;j<31;j++){let a=-123+rnd()*83,b=18+rnd()*38;if(j<9||j%4===1)tree(x+a,z+b,.61+rnd()*.63)}continue}
 if(v< -5&&u<0)continue
 if(!o&&!(m&&v>=-5&&v<=4||u>=4&&v>=-2||m&&v<-5))continue
-let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?34+seed%8*9:10+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick
-if(park||v<-5){for(let j=0;j<21;j++)tree(x+Math.sin(j*31)*26,z+Math.cos(j*18)*26,1+j%3*.42);if(!o)continue}
+let f=(a,y,b,w,h,d,...args)=>box(x+a,y,z+b,w,h,d,...args),seed=Math.abs(9*u+17*v+u*v),H=o?.h||(m?47+seed%8*14:14+seed%4*4),tower=H>=50&&i!==3,mat=tower?i===5?dark:i===4?[.38,.084,166]:glass:[8,10,34,35].includes(i)?cream:brick
+if(park||v<-5){for(let j=0;j<21;j++)tree(x+Math.sin(j*31)*26,z+Math.cos(j*18)*26,1+j%3*.42);if(i!==9&&i!==0){if(i===3||i===31||i===19)for(let s of [-1,1]){f(s*22.8,2.29,-1,10.25,4.44,21,dark);f(s*22.8,4.51,-1,10.55,.32,21.4,cream)}
+spawn({ny:true,entryBay:true,passable:true,at:[7,x,.31,z+16.53]})}
+if(!o)continue}
 if(i===1){spawn({ny:true,fourCourt:true,at:[7,x,.31,z+25],passable:false});spawn({ny:true,fourWater:true,at:[7,x,.31,z+25],passable:true,"sound/source":{name:"cdn/sfx-light-splashing-brook-water-trickling-over-stones-loop.mp3",gain:.48,rate:1.05}});spawn({ny:true,baxter:true,at:[7,x,0,z],passable:false});sign(x,5.98,z+18.49,"B A X T E R   •   B U I L D I N G",44);for(let s of [-1,1])for(let a of [-21,22])tree(x+s*25,z+a);continue}
 if(i===0){
 spawn({ny:true,penthouse:true,at:[7,x,167,z],passable:false})
 for(let [a,y,b,hue,I] of [[26,5,2,69,38],[29,4,7,74,26],[21,2,-3,66,16],[23,3,6,84,16],[26,7,-10,202,29],[31,6,-4,190,21],[28,3,-8,80,22]])spawn({ny:true,at:[7,x+a,167+y,z+b],passable:true,color:[.96,.068,hue],'light/lamp':{intensity:I,range:9,castShadow:false}})
 spawn({ny:true,stark:true,at:[7,x,0,z],passable:false})
 }
-if(i!==9&&i!==0){let w=i===3?10:36;f(0,H/2,0,w,H,32,mat,tower?2:1,0,0,true);f(0,H,0,w+.6,.4,32.6,steel);for(let s of [-1,1]){if(i===3)f(s*9,H/2,-3,9,H,28,brick,1,-s*.36,0,true);if(tower)f(s*17,H*.5,16,1.7,H+3,1.8,i===6?red:i===7?green:cream);if(!o||v>=-5&&u!==3&&i!==31)f(s*23,H*.31,-8,10,H*.62,29,seed%2?brick:steel,1,0,0,true)}
-if(!tower&&H>12){for(let y=4;y<H;y+=3.5){f(10,y,16.7,6,.15,1.6,dark);f(10,y+1,17.46,6,.12,.12,dark);f(10,y+1.7,17,5,.23,.52,dark,3,0,.78)}}
+if(i!==9&&i!==0){let w=i===3?15:36;
+H=.31+4.3+Math.max(0,Math.round((H-4.61)/(tower?3.85:3.35)))*(tower?3.85:3.35);
+if(i!==3&&i!==31&&i!==19){for(let s of [-1,1]){let top=.31+4.3+Math.round((H*.56-4.61)/3.35)*3.35;f(s*22.8,top/2,-6,10.35,top,32,seed%2?brick:steel,1);f(s*22.8,top,-6,10.6,.42,32.3,cream);}}
+f(0,H/2,0,w,H,32,mat,tower?2:1,0,0,true);f(0,H,0,w+.6,.4,32.6,steel);for(let s of [-1,1]){if(i===3)f(s*9,H/2,-3,9,H,28,brick,1,-s*.36,0,true);if(tower)f(s*17,H*.5,16,1.7,H+3,1.8,i===6?red:i===7?green:cream);}
+if(!tower&&H>12){for(let y=4.61;y<H-2;y+=3.35){f(10,y,16.7,6,.15,1.6,dark);f(10,y+1,17.46,6,.12,.12,dark);f(10,y+1.7,17,5,.23,.52,dark,3,0,.78)}}
 }
 for(let s of [-1,1]){tree(x+20*s,z+24);f(s*28,4,28,.28,8,.28,dark,3,0,0,true);f(s*28,8,29,1,.36,3,cream)}
 if(v>=-5&&!park){
@@ -50,12 +57,15 @@ prop(2,-28,.31,-28,Math.PI);sign(x-28,4.22,z-27.74,(m?'W '+(48-v*10):''+(70+u))+
 prop(4,22,.31,-28);prop(4,-28,.31,13,1.57)
 if(seed%3===0||i===0){prop(1,-10,.31,28);sign(x-9,1.91,z+29.36,m?'Subway   ● 1  ● 2  ● 3':'Subway   ● 7',28,'#ffffff')}else prop(3,-12,.31,28)
 if(i<0||i===13||i===23)prop(5,0,.31,-25)
+if(i!==0){f(0,2.29,-19.42,49.1,4.44,7.18,brick,3);f(0,4.51,-19.42,49.55,.32,7.8,cream);}
 for(let j=-2;j<=2;j++){let n=(seed+j+35)%5;prop(6+n,j*10,.31,-23,Math.PI);spawn({ny:true,passable:true,at:[7,x+j*10,4.13,z-24.32],rotation:[0,Math.PI,0],style:'white-space:nowrap;font:900 55px Arial;color:#fff4dd;background:#192834;padding:4px 19px',text:['99¢   SLICE','GROCERY   &   DELI','DRY CLEANERS','ESPRESSO','BAGELS'][n]})}
 for(let side of [-1,1]){let n=(seed+(side+1))%5;prop(6+n,side*28,.31,-6,side*1.571);prop(6+(n+2)%5,side*28,.31,4,side*1.571);tree(x+side*23,z-26,1.15);for(let j=0;j<3;j++)spawn({ny:true,passable:true,taxi:(seed+j)%5,rotation:[0,side>0?3.14:0,0],at:[7,x+side*32.46,.18,z-16+j*9]})}
 }
+if(i!==9&&i!==0){if(i===3||i===31||i===19)for(let s of [-1,1]){f(s*22.8,2.29,-1,10.25,4.44,21,dark);f(s*22.8,4.51,-1,10.55,.32,21.4,cream)}
+spawn({ny:true,entryBay:true,passable:true,at:[7,x,.31,z+16.53]})}
 if(!o)continue
 let accent=[0,1,2,14,22].includes(i)?steel:i===4||i===19?green:red
-f(0,2,16.23,5,4,.5,dark);for(let s of [-1,1]){f(2.8*s,2,16.7,.56,4,.58,cream);f(s*.64,1.56,16.56,.08,1.2,.08,cream)}f(0,4,17,10,.46,3,accent);sign(x,4.7,z+18.54,i===0?"AVENGERS   TOWER":o.label,Math.min(122,1970/o.label.length));if(i>0&&i<8||i===22)sign(x,H-8,z+16.6,o.label,i===0?1250:i===3?115:350,i===4?'#59ffa7':'#fff1d1')
+f(0,2,16.23,5,4,.5,dark);for(let s of [-1,1]){f(2.8*s,2,16.7,.56,4,.58,cream);}f(0,4,17,10,.46,3,accent);sign(x,4.7,z+18.54,i===0?"AVENGERS   TOWER":o.label,Math.min(122,1970/o.label.length));if(i>0&&i<8||i===22)sign(x,H-8,z+16.6,o.label,i===0?1250:i===3?115:350,i===4?'#59ffa7':'#fff1d1')
 if(i===4||i===6){for(let j=-4;j<=4;j++)f(j*3.8,H*.52,16.4,.51,H*.91,.68,i===4?[.5,.13,164]:red);f(0,H+2,0,36,4,32,dark,3,0,.17);f(-11,H+12,0,.6,25,.6,cream,3,0,0,true)}
 if(i===5){for(let s of [-1,1])for(let j=1;j<=4;j++)f(s*(3+j*2.6),12,17,1.7,24,2,dark);sign(x,8,z+18.3,'FISK TOWER',135)}
 if(i===1)for(let s of [-1,1])f(s*15,H*.52,0,4,H*1.05,34,cream,3,0,0,true)
@@ -96,7 +106,7 @@ function quay(a,b,x,z){let n=Math.round(Math.hypot(x-a,z-b)/4);for(let j=0;j<n;j
 for(let [a,b] of [[-452,-52],[212,372]])quay(-211,a,-211,b)
 quay(-211,-51,-371,-51);quay(-371,-51,-371,211);quay(-371,211,-211,211);quay(-211,372,131,372)
 for(let [a,b] of [[-452,-132],[-108,28],[52,188],[212,372]]){quay(131,a,131,b);quay(269,Math.max(-212,a),269,b)}
-quay(269,-212,589,-212);quay(611,-212,691,-212);quay(691,-212,691,372)
+quay(269,-212,589,-212);quay(611,-212,691,-212);quay(691,-212,691,-72);quay(691,204,691,372)
 quay(428,-371,428,-351);quay(757,-371,757,-351)
 for(let axis=0;axis<2;axis++)for(let x of axis?[-280,-200,-120,-40,40,120,200,280]:[-3120,-3040,-2960,-2640,-2560,-2480,-2400])for(let s of [-1,1]){
 let west=axis&&[40,120].includes(x)?160:0;let start=axis?-3195-west:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310)+west:x< -2800?760:539
