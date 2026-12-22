@@ -29,7 +29,7 @@ for(let j=0;j<9;j++){box(W,0,5.84,4-j*1.53,11.8,.16,1.33);box(L,0,5.8,4-j*1.53,8
 function seat(x,z,r){g.save();g.translate(x,0,z);g.rotate(0,r,0);disk(D,0,0,.32,.42,.08);disk(S,0,0,.054,.5,.4);box(ink,0,.87,0,.71,.16,.62);box(ink,0,.96,-.3,.72,.75,.12);for(let s of [-1,1]){box(S,s*.34,1,0,.042,.23,.06);box(D,s*.34,1.22,0,.07,.05,.45)}g.restore()}
 function bench(x,z,w,d,c=S){for(let a of [-1,1])for(let b of [-1,1])box(D,x+a*(w/2-.11),.4,z+b*(d/2-.12),.085,.92,.085);box(c,x,1.31,z,w,.11,d);box(D,x,.62,z,w-.15,.07,d-.18)}
 // rosewood strategy library
-for(let i=0;i<40;i++)box(i%3?oak:wal,6.2+i*.256,.39,-1.5,.251,.035,14.8)
+for(let i=0;i<40;i++)box(i%3?oak:wal,6.2+i*.256,.41,-1.5,.251,.04,14.8)
 for(let i=0;i<13;i++){box(wal,6.5+i*.78,.41,-8.81,.77,5.56,.17);box(oak,16.25,.4,-8.3+i*1.12,.18,5.6,1.1)}
 for(let j=0;j<14;j++)for(let i=0;i<10;i++)box(L,6.73+i*.98,5.77,5-j, .81,.09,.8)
 disk(wal,11.8,-2,.71,.42,.78);disk(oak,11.8,-2,2.18,1.19,.16);disk(linen,11.8,-2,1.77,1.35,.035)
