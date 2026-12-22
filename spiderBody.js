@@ -124,7 +124,7 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  if(K===101||K===104||K===105){
  for(let [size,e,col] of [[1,.004,K===104?7:0],[.86,.008,5]])grid(25,10,(u,v)=>face(S*(.68+(u-.5)*1.16*size),4.61+1.45*u*u+size*(v-.5)*2.7*sin(PI*u)**.7,e,col))
  // hood: oval opening swept back into a soft crown
- for(let layer of [0,1])grid(45,24,(u,v)=>{let a=u*PI,c=cos(a),w=cos(v*PI*.5),f=(1-c)/2,R=w*(1-.035*layer);return [S*sin(a)*(.083+.111*f+.019*sin(v*PI))*R,1.635+c*.168*R-.002*f*w,-.176+.32*sin(v*PI*.5)+.111*f*w-.008*layer,25+2*f*w,layer?3:1]})
+ for(let layer of [0,1])grid(45,24,(u,v)=>{let a=u*PI,c=cos(a),w=cos(v*PI*.5),f=(1-c)/2,R=w*(1-.035*layer);return [S*sin(a)*(.083+.111*f+.019*sin(v*PI))*R,1.635+c*.168*R-.002*f*w,-.176+.32*sin(v*PI*.5)+.111*f*w-.008*layer,25+2*f*w,K===105?0:layer?3:1]})
  for(let i=0;i<5;i++)grid(10,2,(u,v)=>[S*.088+(u-.5)*.054,.067+.009*i+.004*v,-.147+i*.019-.011*sin(PI*u),S===1?5:8,1])
  }
  if(!K||K===2||K===3&&S<0||K===6||K===7||K===9)

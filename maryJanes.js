@@ -12,7 +12,7 @@ export function tailor65(K,grid,face,body){
  let big=K<107?1:.83
  oval(s*.083,1.634,-.023,.018,.028,.013,6)
  grid(19,9,(u,v)=>face(s*(.147+.565*u),4.57+.14*u+(v-.5)*.8*big*sin(PI*u)**.62,.003,5))
- for(let [r,c,e] of [[.009,9,0],[.006,0,.002],[.002,5,.004]])oval(.034*s+(c===5?.003:0),1.656+(c===5?.003:0),-.122-e,r*big,r*big,.004,c)
+ for(let [r,c,e] of [[.009,9,0],[.006,0,.002],[.002,5,.004]])oval(.037*s+(c===5?.003:0),1.657+(c===5?.003:0),-.122-e,r*big,r*big,.004,c)
  grid(18,3,(u,v)=>face(s*(.14+.67*u),4.6+.22*u+.39*big*sin(PI*u)**.65+.135*v,.006,0))
  grid(18,3,(u,v)=>face(s*(.14+.67*u),5.26+.23*sin(PI*u)+.17*u+.19*v,.004,10))
  if(school&&s>0)oval(.05,1.679,-.111,.0025,.006,.003,5)
@@ -26,8 +26,8 @@ export function tailor65(K,grid,face,body){
  if(webb)curl(8,2,32,v=>[.02*sin(v*7),1.758-.34*v,.076+.112*sin(2.7*v),.044*(1-v**5)])
  if(classic)grid(26,3,(u,v)=>[.121*cos(u*PI),1.677+.131*sin(u*PI),-.048+.034*v,2,0])
  if(K===102){for(let j=0;j<2;j++)grid(42,9,(u,v)=>[sin(T*u)*(.148-.036*v),1.424+.062*v+.036*cos(T*u),-.115*cos(T*u)+.087*(1-v),1,j?2:1].map((x,i)=>i===1?x+j*.012:x));return}
- if(school||classic)grid(64,6,(u,v)=>{let r=.15+.065*v+.006*sin(18*T*u);return [r*sin(T*u),1.01-.318*v,-r*.78*cos(T*u),0,school?13:14]})
- if(classic||webb)for(let s of [-1,1]){grid(27,20,(u,v)=>{let a=.34+u*2.803,r=.188-.045*sin(v*PI)+.056*v*v;return [s*r*sin(a),1.431-v*(webb?.66:.83),-r*.77*cos(a),Math.min(1,1.55-2*v+.39),classic?15:1]});grid(8,12,(u,v)=>[s*(.061+.084*u*(1-v)),1.45-.37*v,-.15+.033*u,1,classic?17:1])}
+ if(school||classic)grid(64,6,(u,v)=>{let r=.185+.043*v+.006*sin(18*T*u);return [r*sin(T*u),1.01-.318*v,-r*.78*cos(T*u),0,school?13:14]})
+ if(classic||webb)for(let s of [-1,1]){grid(27,20,(u,v)=>{let a=.34+u*2.803,r=.195-.032*sin(v*PI)+.104*v*v;return [s*r*sin(a),1.431-v*(webb?.66:.83),-r*.77*cos(a),Math.min(1,1.55-2*v+.39),classic?15:1]});grid(8,12,(u,v)=>[s*(.061+.084*u*(1-v)),1.45-.37*v,-.15+.033*u,1,classic?17:1])}
  if(school)for(let s of [-1,1])grid(9,9,(u,v)=>[s*(.01+.072*u+.024*v),1.478-.091*v+.031*u,-.093-.024*v,1,18])
  if(raimi)for(let i=-11;i<=11;i++)oval(.008*i,1.366+.00062*i*i,-.116+.00027*i*i,.004,.004,.004,5,1)
 }
