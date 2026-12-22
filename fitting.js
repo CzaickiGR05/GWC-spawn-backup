@@ -109,7 +109,7 @@ function model(slot,i,skin,point,height,turn){
  const person=i>=8&&i!==13||i>=2&&i<6?null:costume(rigs,i,skin)
  if(slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
- if(i>=8&&i!==13){if(!slot.performer)slot.performer=(i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([5,x,base,z],turn,skin);slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([5,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[5,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3){
+ if(i>=8&&i!==13&&i!==14){if(!slot.performer)slot.performer=(i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([5,x,base,z],turn,skin);slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([5,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[5,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3||i===14){
  if(!slot.performer?.at&&typeof spawnSpider==="function")slot.performer=spawnSpider([5,x,base,z],turn,skin)
  if(slot.performer){slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}
  }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
@@ -154,7 +154,7 @@ export function spin(s,dt){
 // Photograph the full mesh at close range behind the opaque cast directory.
 // Its existing 0.48 rad lens in studio 3 also supplies the quick-change wheel.
 let sitter=null
-export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_doom_'),iron=skin?.id?.startsWith('cyclops_')||victor||skin?.id?.startsWith('iron_man_'),idx=skin?.id?.startsWith("thor_")?13:skin?.id?.startsWith("mk_")?9:skin?.id?.startsWith("dp_")?8:skin?.id?.startsWith('captain_america_')?7:skin?.id?.startsWith('cyclops_')?6:victor?5:iron?4:3;
+export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_doom_'),iron=skin?.id?.startsWith('cyclops_')||victor||skin?.id?.startsWith('iron_man_'),idx=skin?.id?.startsWith("spider_gwen_")?14:skin?.id?.startsWith("thor_")?13:skin?.id?.startsWith("mk_")?9:skin?.id?.startsWith("dp_")?8:skin?.id?.startsWith('captain_america_')?7:skin?.id?.startsWith('cyclops_')?6:victor?5:iron?4:3;
  if(sitter&&(!skin||sitter.skin!==skin||bust(idx,skin))){for(let o of sitter.body.bits||[])destroy(o);destroy(sitter.body);destroy(sitter.wall);sitter=null}
  if(typeof spawnSpider!=="function"||!skin||bust(idx,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
  let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94

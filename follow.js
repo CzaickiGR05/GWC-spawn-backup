@@ -14,9 +14,9 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  const phase=p.dramatic,boom=Math.max(0,1-(time.now-(p.impactTime??-8))/.52)**2,cinema=phase==null?0:Math.sin(phase*.766)
  const m=p.motion.move
  cling+=((p.weaving?.wall?1:0)-cling)*(1-Math.exp(-dt*10))
- wind+=((v.hero===3&&!p.shoulder?Math.min(1,Math.max(0,(Math.hypot(m.x,m.vy,m.z)-8)/30)):0)-wind)*(1-Math.exp(-dt*6))
+ wind+=(((v.hero===3||v.hero===14)&&!p.shoulder?Math.min(1,Math.max(0,(Math.hypot(m.x,m.vy,m.z)-8)/30)):0)-wind)*(1-Math.exp(-dt*6))
  const asgard=v.hero===13?p.storm:null,flight=asgard?.glide||0
- if(v.hero===13)wind=.75*flight;else if(v.hero!==3)wind=v.hero>=4?v.jet:0
+ if(v.hero===13)wind=.75*flight;else if((v.hero!==3&&v.hero!==14))wind=v.hero>=4?v.jet:0
  c.camera=.205*wind+wide*(1-.25*zoom-.13*cinema+.12*boom)
  const left=v.hero===9?(p.luna?.ult||0)-time.now:0,moon=Math.max(0,Math.min(1,(2.85-left)*2,left*1.7)),glide=v.hero===9?p.moonRig?.open||0:0
  c.camera+=(1.15-c.camera)*moon+.05*glide
@@ -24,4 +24,4 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  const h=raycast(point,dir,len+.21,p),reach=h?Math.max(.26,h.distance-.2):len
  arm=Math.min(len,reach,arm+dt*(11+32*giant+21*moon))
  
- c.rotation=[t+(phase!=null?.19*cinema:0)+boom*.05*Math.sin(now*72)+(v.hero===3?0:.034)*Math.max(0,1-(time.now-(p.shotAt??-5))/.145)**2+.017*v.hit*Math.sin(now*52),a+boom*.024*Math.cos(now*63),-.055*cinema+.064*(asgard?.roll||0)*flight];c.at=[p.at.space,point[1]+dir[0]*arm,Math.max(-1.04,point[2]+dir[1]*arm),point[3]+dir[2]*arm]}})
+ c.rotation=[t+(phase!=null?.19*cinema:0)+boom*.05*Math.sin(now*72)+((v.hero===3||v.hero===14)?0:.034)*Math.max(0,1-(time.now-(p.shotAt??-5))/.145)**2+.017*v.hit*Math.sin(now*52),a+boom*.024*Math.cos(now*63),-.055*cinema+.064*(asgard?.roll||0)*flight];c.at=[p.at.space,point[1]+dir[0]*arm,Math.max(-1.04,point[2]+dir[1]*arm),point[3]+dir[2]*arm]}})
