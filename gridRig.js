@@ -1,10 +1,12 @@
+import {equipped} from './outfits'
+import {pro} from './gridHero'
 import {reachBar} from './scooterPose'
 
 
 import {raycast} from 'lib/ray'
 const {sin,cos,exp,hypot,min,max,abs,PI,atan2}=Math
 function smooth(x){x=min(1,max(0,x));return x*x*(3-2*x)}
-export function quarterback(at,yaw,skin){let root=spawn({at,rotation:[0,yaw,0],fitting:true,passable:true});root.cut=skin?.visualOverride?.moonCut||0;root.bits=[];root.open=0;animate(root,null,0);return root}
+export function quarterback(at,yaw,skin){let root=spawn({at,rotation:[0,yaw,0],fitting:true,passable:true});root.cut=skin?.visualOverride?.gridCut||0;root.bits=[];root.open=0;animate(root,null,0);return root}
 function animate(root,p,dt){
  let m=p?.motion.move,v=p?.voyage,j=p?.grid||{},t=time.now,ride=v?.seat,scoot=ride?.motorArt===26,bike=ride?.motorArt===24,swim=!ride&&m?.swims,air=!ride&&!swim&&m?.airborne,hurt=p?.fallState
  let guard=!ride&&j.dash>t,ult=!ride&&j.ult>t?2.85-j.ult+t:0,slash=!ride&&j.swing>t,heavy=slash&&j.combo===2,spin=slash&&j.combo===1,shoot=!ride&&(j.aim>t||p?.shoulder)&&!guard&&!slash&&!ult
@@ -18,7 +20,7 @@ function animate(root,p,dt){
  let crouch=guard?.19:ult?.288*slam:air?0:.155*land+(heavy?.172:.074)*cut,breath=(.006*sin(t*2.34)+.002*sin(t*4.51))*(1-pace),bar=scoot?ride.barYaw||0:0
  let n=0
  function part(parent,k,x,y,z,a=0,b=0,c=0,size=1,fx=0){let o=root.bits[n++]
-  if(!o){o=spawn({gridPad:k,at:[parent,x,y,z],passable:true,rotation:[a,b,c]});root.bits.push(o)}
+  if(!o){o=spawn({gridPad:k+16*root.cut+(x>0||parent.rightSide?128:0)*(root.cut?1:0),at:[parent,x,y,z],passable:true,rotation:[a,b,c]});o.rightSide=x>0||parent.rightSide;root.bits.push(o)}
   if(fx&&o.crescent!==fx)o.crescent=fx
   if(dt&&k&&!scoot&&!spin&&o.at.parent===parent){let fade=1-exp(-dt*(slash||shoot||guard?46:19)),r=o.rotation,lerp=(x,y)=>x+atan2(sin(y-x),cos(y-x))*fade;a=lerp(r.x,a);b=lerp(r.y,b);c=lerp(r.z,c)}
   o.at=[parent,x,y,z];o.rotation=[a,b,c];if(fx)o.size=[size,size,size];else if(k===1)o.size=[1.064,1,1.055];else if(k===4||k===5)o.size=[1.088,1,1.08];return o
@@ -51,8 +53,8 @@ function animate(root,p,dt){
 export function step(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.gridRig,own=p.player===me
  if(v.hero!==10||!v.inGame||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.gridRig=null;p.grid=null;if(own)p.gridVoice?.stop(.1)}continue}
- let skin={visualOverride:{}};if(own&&v.mode===3)v.gridHours+=dt/3600
- if(o&&o.cut!==(skin.visualOverride.moonCut||0)){for(let b of o.bits)destroy(b);destroy(o);o=null}
+ let skin=equipped(p,pro);if(own&&v.mode===3)v.gridHours+=dt/3600
+ if(o&&o.cut!==(skin.visualOverride.gridCut||0)){for(let b of o.bits)destroy(b);destroy(o);o=null}
  if(!o)o=p.gridRig=quarterback([p,0,-.9,0],0,skin)
  o.at=v.seat?.motorArt===26?[v.seat,0,.805,.18]:[p,0,-.9,0]
  let m=p.motion.move,j=p.grid||(p.grid={}),t=time.now
