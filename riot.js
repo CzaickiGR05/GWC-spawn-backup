@@ -14,9 +14,9 @@ const yaw=c.rotation.y,fx=-sin(yaw),fz=-cos(yaw)
 let r,x,z,hit
 for(let k=0;k<12;k++){
  r=yaw+Math.PI+1.14*sin(i*2.4+k*1.74+time.now*.8)
- let D=13+(i*5+k*3)%10
+ let D=14+(i*7+k*3)%23
  x=a.x-sin(r)*D;z=a.z-cos(r)*D
- if((x-c.at.x)*fx+(z-c.at.z)*fz> -2.8||gang.some(g=>g.at&&hypot(g.at.x-x,g.at.z-z)<2))continue
+ if((x-c.at.x)*fx+(z-c.at.z)*fz> -2.8||gang.some(g=>g.at&&hypot(g.at.x-x,g.at.z-z)<1.03))continue
  let floor=raycast([7,x,110,z],[0,-1,0],110,p)
  if(!floor||Math.abs(floor.y-.31)>.13)continue
  const floorY=floor.y
@@ -34,18 +34,23 @@ return hit}
 export function aimMob(p){let c=mainCamera,a=c.at,r=c.rotation.y,k=c.rotation.x,best=Infinity,out;for(let o of mob()){let x=o.at.x-a.x,y=o.at.y+1-a.y,z=o.at.z-a.z,l=hypot(x,y,z),dot=(y*sin(k)-(x*sin(r)+z*cos(r))*cos(k))/l,d=l*(1-dot);if(l<85&&dot>.92&&d<best){best=d;out=o}}return out}
 export function step(dt){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=p.at,t=time.now;if(!v.inGame||a.space!==7||Math.abs(a.x+2280)>272||Math.abs(a.z+930)>201||v.hp<=0){yardSound(p,false,dt);while(gang.length)remove(gang[0]);p.riotActive=false;continue}yardSound(p,true,dt);if(v.mode!==3||p.fittingRoom||v.seat||p.fallState)return
 if(p.walk.move.forward||p.walk.move.right||v.fire.held||v.fight.held||v.ultimate.pressed||v.umR.held)p.riotActive=true
-if(gang.length<30&&!(p.nextCon>t)){enter(p,(p.conId=(p.conId||0)+1)%30);p.nextCon=t+.19}
+if(gang.length<250&&!(p.nextCon>t)){for(let j=0;j<4&&gang.length<250;j++)enter(p,(p.conId=(p.conId||0)+1)%250);p.nextCon=t+.095}
 let live=mob().filter(o=>!(o.silkStop>t||o.baggedUntil>t||o.hitAt>t-.35)),dist=o=>hypot(o.at.x-a.x,o.at.z-a.z);live.sort((a,b)=>dist(a)-dist(b));let active=live.filter(o=>o.valeWind>0||o.punch>t)
 for(let o of live)if(active.length<2&&!active.includes(o)&&!(o.valeNext>t)&&!(p.riotRest>t))active.push(o)
 if(live.length&&p.riotActive&&!(p.barkAt>t)){let i=p.riotVoice=(1+(p.riotVoice||0))%3;sound(taunts[i],live[0],{group:'voice',gain:1.1});p.barkAt=t+5+Math.random()*4}
-for(let o of [...gang]){let b=o.at;if(!b||dist(o)>85||(!o.silkAir&&!o.valeDead&&o.floorY>1.5)||o.fall<t-2.1){remove(o);continue}let D=dist(o)||.01,r=Math.atan2(b.x-a.x,b.z-a.z),ready=active.includes(o),down=o.valeDead,stun=!live.includes(o),walk=0
+const cells=new Map(),cell=(x,z)=>Math.floor(x/1.1)*8192+Math.floor(z/1.1)
+for(let o of live){const id=cell(o.at.x,o.at.z);let list=cells.get(id);if(!list)cells.set(id,list=[]);list.push(o);o.inMob=t}
+const offsets=[-8193,-8192,-8191,-1,0,1,8191,8192,8193]
+for(let o of [...gang]){let b=o.at;if(!b||dist(o)>85||(!o.silkAir&&!o.valeDead&&o.floorY>1.5)||o.fall<t-2.1){remove(o);continue}let D=dist(o)||.01,r=Math.atan2(b.x-a.x,b.z-a.z),ready=active.includes(o),down=o.valeDead,stun=o.inMob!==t,walk=0
 if(stun){o.valeWind=0;o.punch=0;}if(!down){o.rotation.y=r;if(o.silkAir){let q=o.silkAir,u=(t-q.start)/q.span;b.y=o.floorY+q.height*sin(Math.PI*min(1,u));if(u>=1)o.silkAir=null}
 if(!o.silkAir&&!o.baggedUntil&&!o.groundVerified){
  const ground=raycast([7,b.x,b.y+.45,b.z],[0,-1,0],5,p)
  if(ground){b.y=o.floorY=ground.y+.01;o.groundVerified=true}
 }
-if(!stun&&p.riotActive){let gap=ready?1.21:3.05+(o.slot%10)*.23,step=min(4.7,max(-2,(D-gap)*4)),side=ready?0:1.28*sin(t*.66+o.slot);let dx=-sin(r)*step+cos(r)*side,dz=-cos(r)*step-sin(r)*side;for(let u of live)if(u!==o){let x=b.x-u.at.x,z=b.z-u.at.z,L=hypot(x,z)||.001;if(L<.94){dx+=x/L*(.94-L)*8;dz+=z/L*(.94-L)*8}}
-walk=min(1,hypot(dx,dz)*.48);if(walk>.02&&!o.valeWind){let x=b.x+dx*dt,z=b.z+dz*dt,f=raycast([7,x,b.y+.55,z],[0,-1,0],1.25,p);if(f){b.x=x;b.z=z;b.y=o.floorY=f.y+.01}}
+if(!stun&&p.riotActive){let gap=ready?1.21:2.95+Math.sqrt(o.slot/250)*6.9,step=min(4.7,max(-2,(D-gap)*4)),side=ready?0:1.28*sin(t*.66+o.slot);let dx=-sin(r)*step+cos(r)*side,dz=-cos(r)*step-sin(r)*side;const bin=cell(b.x,b.z);for(let offset of offsets){let around=cells.get(bin+offset);if(!around)continue;for(let u of around)if(u!==o){let x=b.x-u.at.x,z=b.z-u.at.z,L=hypot(x,z)||.001;if(L<.94){dx+=x/L*(.94-L)*8;dz+=z/L*(.94-L)*8}}}
+walk=min(1,hypot(dx,dz)*.48);if(walk>.02&&!o.valeWind&&!o.silkAir){let x=b.x+dx*dt,z=b.z+dz*dt
+ if(!(o.floorCheck>t)){let f=raycast([7,x,b.y+.55,z],[0,-1,0],1.25,p);o.floorCheck=t+.085+.012*(o.slot%6);o.canStep=!!f&&Math.abs(f.y-.31)<.16;if(o.canStep)b.y=o.floorY=f.y+.01}
+ if(o.canStep){b.x=x;b.z=z}}
 if(!ready||Math.abs(b.y+.9-a.y)>=1.24)o.valeWind=0;else if(o.valeWind&&t>=o.valeWind){let heavy=o.heavy
  o.punch=t+(heavy?.49:.21);o.valeWind=0;o.valeNext=t+(heavy?3.1:1.6);p.riotRest=t+(heavy?1.4:.85)
  if(D<(heavy?2.32:1.94)&&Math.abs(b.y+.9-a.y)<1.24){
@@ -57,7 +62,7 @@ if(!ready||Math.abs(b.y+.9-a.y)>=1.24)o.valeWind=0;else if(o.valeWind&&t>=o.vale
  if(o.heavy)sound(pain[1],o,{gain:.44,rate:.69})
  }}
 }else{o.rotation.x=-min(1,(t-o.fall)*2.9)*1.53;b.y=o.floorY+.2*min(1,(t-o.fall)*3)}
-let hit=max(0,1-(t-(o.hitAt??-5))*4);o.phase+=dt*10;let swing=sin(o.phase)*walk,punch=max(0,(o.punch||0)-t)/(o.heavy?.49:.21)
+let hit=max(0,1-(t-(o.hitAt??-5))*4);o.phase+=dt*10;if(!ready&&!down&&!hit&&o.poseNext>t)continue;o.poseNext=t+1/30;let swing=sin(o.phase)*walk,punch=max(0,(o.punch||0)-t)/(o.heavy?.49:.21)
  let wind=o.valeWind?min(1,1-(o.valeWind-t)/(o.heavy?.98:.31)):0,raise=min(1,wind*2.5),strike=min(1,punch*2),slam=o.heavy&&!down
  o.parts[0].rotation.x=.22*hit+.08*(!down)+(slam?-.26*raise+.44*strike:.13*strike)
  o.parts[0].rotation.y=slam?0:(o.lead?1:-1)*(.36*raise-.32*strike)
