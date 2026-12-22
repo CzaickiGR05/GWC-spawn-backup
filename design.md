@@ -298,3 +298,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — California in Marvel space 7. West from NJ via the interstate to PCH; pins 54–57 mansion, beach, HQ and Sector 16. Two E inspections only; Iron Will remains stubbed. Stane's location now active, driving restrictions unchanged.
 2026-12-22 — Shorter interstate by request: move the California sites together 400 m east and 240 m north. Broader foothills, residential canyon road, PCH shops and beach bungalows; same pin numbers.
 2026-12-22 — Replace abrupt western Malibu road cutoff with a continuous headland bend returning to Canyon Road. Redetail residential, retail and all four coastal sites at street and flight scales.
+2026-12-22 — Blend the interstate into Lehigh turf beyond the fence. Grade the entire Stark campus at 35.21 m instead of letting hills lift the buildings; both signs and roof letters use dimensional strokes on solid backings.

@@ -13,6 +13,8 @@ let y=.21+35*ease(t/1040)+.012*d*s(t*.006)*ease(t/240)*ease((1310-t)/240),rug=1+
 let ridge=ease(t/350)*ease((a-24)/170)*(1-ease((t-1020)/210)*ease((z-240)/150))
 y+=ridge*rug*(16+70*ease((t-550)/490))+ease((a-120)/210)*ease(t/350)*(1-ease((z-170)/210))*rug*62
 y+=ease((a-52)/39)*ease((t-1270)/200)*ease((550-z)/71)*ease((Math.min(abs(x+6310),abs(x+6550))-12)/56)*rug*12
+let campus=ease((205-abs(x+6020))/51)*ease((217-abs(z-540))/56)
+y+=(35.21-y)*campus
 x-=400;z+=240
 if(z>900){let beach=2.2-.046*(z-1040)+.35*s(x*.064),lip=959+6*s(x*.042)+3*c(x*.14)+ease((abs(x+6720)-180)/140)*22*s(x*.023);let cut=ease((z-lip)/48),road=ease((56-abs(x+6580))/38);y+=(beach-y)*(cut+(ease((z-900)/144)-cut)*road)}
 if(z<670)y+=(35.21-y)*ease((50-abs(x+6240))/33)*ease((z-435)/58)
