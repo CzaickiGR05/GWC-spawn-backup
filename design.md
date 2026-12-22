@@ -306,3 +306,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Clear shrubs from the pool; replace solid turquoise slab with recessed swimming water and full-width entry steps.
 2026-12-22 — Shift pool 16 m west beyond Hall wall and carry lab ceiling and beams through to the bays.
 2026-12-22 — Water reaches the mansion cliff. Erode the beach out to either side; shift rock arch and beach pin east onto remaining sand.
+2026-12-22 Hulk slot 12 • First Assembly only, 2.6 m, no vehicles. My picks: 520 HP, 1.15s full leap, 3 pulses over 2.1 s with one damage budget per target. Culver and 20 LBO levels metadata only.
