@@ -16,6 +16,12 @@ export function exert(p,dt,talking){
  function play(k,gain,delay){
   let i=j.last[k]===undefined?Math.floor(Math.random()*2):1-j.last[k];j.last[k]=i
   j.clip?.stop(.055);j.kind=k;j.next=t+delay;j.idle=t+18+Math.random()*19
+  j.servo?.stop(.05)
+  if(key===11){
+   j.servo=sound(breaths[11][k+i],null,{gain:gain*.58,rate:.87+.08*Math.random()})
+   j.clip=sound(breaths[4][k+i],null,{gain,rate:.91+.08*Math.random(),group:'voice'})
+   return
+  }
   j.clip=sound(breaths[bank][k+i],null,{gain,rate:rate*(.94+.12*Math.random()),group:'voice'})
  }
  if(v.hp<=0){if(loss>0){p.bark?.stop(.05);p.armor?.voice?.stop(.06);play(4,.88,2)}return}
