@@ -133,8 +133,8 @@ fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}re
 
 fn fragment(c:VertexOutput)->Lit{
  if(u32(camera.space)==7u){
- if(c.at.y< -.6 && c.at.x> -3228. && c.at.z>940.){
-  let shore=ground(c,0,3.);let drift=grained(c.at.xz*.004);
+ if(c.at.x> -3228. && (c.at.z>1123. || (c.at.z>940. && c.at.y< -.6))){
+  let shore=surface(beach,c,3.);let drift=grained((c.at.xz+vec2f(3000.,0.))*.004);
   let wet=1.-smoothstep(-1.29,-.61,c.at.y+.09*(drift.x-.5));
   let deep=1.-smoothstep(-6.,-1.9,c.at.y);
   let grains=shore.color*(.89+.26*drift.g)*mix(vec3f(1.),vec3f(.48,.44,.4),wet);
