@@ -17,7 +17,7 @@ function box(style,text='',code){let b=spawn({style:'position:absolute;display:f
 let X=u=>w/2+(u-235)*S,Y=z=>h/2+(z+57)*S
 function rect(u,z,a,b,c){box(`left:${X(u)}px;top:${Y(z)}px;width:${a*S}px;height:${b*S}px;background:${c}`)}
 for(let [u,z,a,b] of [[-213,-466,348,842],[265,-223,437,678],[-224,-640,444,210],[200,-365,81,88],[225,-330,126,20],[328,-331,22,135],...[40,200,-120].map(t=>[110,t-11,181,22])])rect(u,z,a,b,'#437082')
-for(let i=-2;i<=8;i++)for(let j=-7;j<=5;j++)if((i<2&&j<5&&j>=-5)||(i>=4&&j>=-2)||(j<=-6&&i<=2))rect(i*80-34,j*80-34,68,68,j<=-6||i>=-1&&i<=0&&j>=-3&&j<=-2?'#316455':'#183748')
+rect(-415,-656,335,218,'#316455');for(let i=-2;i<=8;i++)for(let j=-7;j<=5;j++)if(!(i<0&&j<=-6)&&((i<2&&j<5&&j>=-5)||(i>=4&&j>=-2)||(j<=-6&&i<=2)))rect(i*80-34,j*80-34,68,68,j<=-6||i>=-1&&i<=0&&j>=-3&&j<=-2?'#316455':'#183748')
 for(let [u,z,t] of [[-45,-463,'MANHATTAN'],[465,-260,'QUEENS'],[473,315,'BROOKLYN'],[370,-553,'WESTCHESTER'],[225,117,'EAST RIVER']])box(`left:${X(u)}px;top:${Y(z)}px;transform:translate(-50%,-50%);font-size:11px;color:#a1dbe1`,t)
 for(let a of owls){let d=Math.min(29,S*70);box(`left:${X(a.x+3000)-d/2}px;top:${Y(a.z)-d/2}px;width:${d}px;height:${d}px;border-radius:50%;background:${a===o?'#ea442d':v.nyFound.includes('|'+a.i+'|')?'#197c87':'#061924'};border:2px solid ${a===o?'white':'#ffcb87'};font-size:${Math.min(12,d*.52)}px;cursor:pointer;&:hover{background:#ed4627}`,String(a.i+1),a.i)}
 let a=v.seat?.at||p.at;box(`left:${X(a.x+3000)-5}px;top:${Y(a.z)-5}px;width:10px;height:10px;background:#5ff;border-radius:50%;pointer-events:none;`)
