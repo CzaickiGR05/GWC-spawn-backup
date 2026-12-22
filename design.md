@@ -379,3 +379,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Retain prison floor height before line-of-sight check and re-ground existing inmates.
 
 2026-12-22 • Ryker’s siren, filtered guard orders and combat score. My mix lowers the siren and music under announcements.
+
+2026-12-22 • Flight no longer clears Ryker’s by altitude. My horizontal leash is 85 m; scan from above the roofs and accept only yard height.
