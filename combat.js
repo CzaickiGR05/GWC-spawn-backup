@@ -1,3 +1,4 @@
+import {shieldFu} from "./liberty"
 import {optic} from "./optic"
 import {realmHit,targetRealm} from "./realm"
 import {ports} from './ports'
@@ -41,7 +42,7 @@ if(fish){let f=fish.at,b=fish.ageFX%7;fish.ageFX+=dt*(fish.silkStop>time.now?0:l
 if(b<4)fish.biteFX=false;if(l>.86&&!fish.biteFX){fish.biteFX=true;spray(f,10,35);if(a.z< -30&&Math.abs(a.x)<4&&a.y<2){hurt(p,25,'SHARK STRIKE',1,5,3)}}
 if(lock>0&&q&&barrel){let t=6-lock,u=Math.min(1,t/.53);barrel.at=[1,barrel.fromX*(1-u)+(f.x+2.6)*u,barrel.fromY*(1-u)+(-.81+.15*Math.sin(clock*5))*u+Math.sin(u*Math.PI)*2,barrel.fromZ*(1-u)+f.z*u];barrel.rotation=[u*7.52+.2*Math.sin(t*4),t,.3*Math.cos(t*6)];line(f,barrel.at,11,.046,.05);if(t>=.53&&!barrel.splashed){barrel.splashed=true;strikeAt('water',{x:f.x+2.6,y:-1.34,z:f.z,nx:0,ny:1,nz:0},false)}}}
 if(q>=3){if(gun){remove(gun);gun=null}if(barrel){remove(barrel);barrel=null}
- if(q===6)optic(p,dt,input,targets,fish,remove);else if(q>=4)weapons(p,dt,input,targets,fish,remove);else silkFight(p,dt,input,targets,fish,remove)
+ if((q===7||q===4)&&shieldFu(p,dt,input,targets,fish,remove)){}else if(q===6)optic(p,dt,input,targets,fish,remove);else if(q>=4)weapons(p,dt,input,targets,fish,remove);else silkFight(p,dt,input,targets,fish,remove)
  if(fish&&!v.boss){lastDive(fish);fish=null}return}
 if(q===2){if(gun){remove(gun);gun=null}flame(p,dt,input,targets,fish,remove);if(fish&&!v.boss){lastDive(fish);fish=null}return}
 if(barrel&&(!fish||lock<=0||!q)){remove(barrel);barrel=null}
