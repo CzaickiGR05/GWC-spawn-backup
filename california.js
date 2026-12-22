@@ -3,7 +3,7 @@ import {iron} from './ironProfile'
 import {estate} from './pointDume'
 import {build,material} from 'lib/mesh'
 import {west,routeZ} from './pacific'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export {attributes} from 'lib/mesh'
 export const schema='u8',bounds=250
 export const surfaces={caRock:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',caSteel:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}

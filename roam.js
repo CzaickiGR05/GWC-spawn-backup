@@ -29,7 +29,7 @@ import {cast,LevelManager,worlds} from './catalog'
 import {select} from './select'
 import {dress,actor} from './actors'
 import {act} from 'lib/avatar/acts'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {drop} from './gannoid'
 let refreshed=-1
 let pose=0,dorsal=null,fear=0,passed=false

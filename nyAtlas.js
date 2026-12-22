@@ -5,7 +5,7 @@ import {links} from './linksNY'
 import {column} from './land/ground'
 import {owls,MarvelWorldManager} from './marvel'
 import {unthread} from './aerial'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {alpine,coastZ,pass} from './crownRoad'
 let wide=true,guide,pin,route,root,buttons=[],sel=0,key=''
 export function neighborhood(p,m,tell){let a=p.voyage.seat?.at||p.at;if(m!==3||a.x> -1500){if(pin)destroy(pin);pin=null;if(guide)destroy(guide);guide=null;return}let best,dist=1e6

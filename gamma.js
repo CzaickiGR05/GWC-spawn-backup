@@ -1,6 +1,6 @@
 import {banner} from './banner'
 import {equipped} from './outfits'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {raycast} from 'lib/ray'
 const {sin,cos,PI,max,min,hypot}=Math
 export function green(at,yaw,skin){let o=spawn({at,rotation:[0,yaw,0],passable:true,fitting:true});o.cut=skin?.visualOverride?.gammaCut||0;o.bits=[];pose(o,{});return o}

@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 import {column} from './land/ground'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export {attributes} from 'lib/mesh'
 export const schema='u8',bounds=420
 export const surfaces={tura:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',basaltG:'cdn/texture-charcoal-blue-grey-roof-slate-shingles.png.pbr.json'}

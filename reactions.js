@@ -1,11 +1,11 @@
-import {sound as surfAudio} from 'lib/sound'
+import {sound as surfAudio} from './heroMix'
 import {level as tideAt} from 'lib/water'
 import {pavement} from './chassis'
 import {raycast} from 'lib/ray'
 import {bleed} from './spatter'
 import {pose,limp,knock} from 'lib/motion'
 const {sin,cos,min,max,hypot}=Math
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 let lastCry=-10
 function panic(t,x,z,close){
  let now=time.now,first=!(t.afraid>now)

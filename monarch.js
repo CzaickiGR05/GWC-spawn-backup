@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const {sin,cos,min,max,hypot,exp}=Math
 export function glide(p,j,m,d,x,z,jump,r){let v=p.voyage,t=time.now,h=p.walk.jump,k=mainCamera.rotation.x;j.pitch=k
  if(j.slam){m.x=-34*sin(j.heading);m.z=-34*cos(j.heading);m.vy=-34;return}

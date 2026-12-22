@@ -1,6 +1,6 @@
 import {earnUM} from './umRate'
 import {vale} from './vale'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {drop} from './gannoid'
 import {hurt} from './trauma'
 import {levels} from './dragonProfile'

@@ -1,7 +1,7 @@
 import {equipped} from './outfits'
 import {wade} from './wade'
 import {cancel} from './mercAction'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {insideWestview} from './hexField'
 const takes=[
  ["Hey there! Yeah, you holding the controller. Don't drop me off a roof.",5.4,'cdn/value.f95d68e5a14d37c8ac7ab9a0319fd1bc3da9280a5855d47f0e5436a7a763dc6b.mp3'],

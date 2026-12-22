@@ -1,7 +1,7 @@
 export const schema={deathSeconds:'range'}
 const timing=spawn({lastShot:{deathSeconds:{value:4,min:1,max:9}}})
 export function duration(){return timing.lastShot.deathSeconds.value}
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {worlds} from './catalog'
 import {raycast} from 'lib/ray'
 const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>clamp(x)**2*(3-2*clamp(x))

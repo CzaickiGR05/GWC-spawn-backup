@@ -2,7 +2,7 @@ import {pavement} from './chassis'
 import {raycast} from 'lib/ray'
 import {mounts} from './fittings'
 import {sculpt} from './motorArt'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export {attributes,surfaces,textures,shader} from './motorArt'
 export const schema='u8',local=true,bounds=4
 export function mesh(m,l,t){sculpt(m,t.coach<6?0:1,true,t.coach,t.traffic)}

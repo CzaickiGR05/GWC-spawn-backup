@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export const schema='bool'
 export const local=true
 export let surge=0

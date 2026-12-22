@@ -1,6 +1,6 @@
 import {port} from './quayEast'
 import {alpine,coastZ} from './crownRoad'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export function build(){function add(fief,x,y,z,a=0,s=1){return spawn({ny:true,fief,at:[7,x-9000,y,z],size:[s,s,s],rotation:[0,a,0],passable:false})}
 function lamp(x,y,z,r=13){spawn({ny:true,passable:true,at:[7,x-9000,y,z],color:[.83,.14,64],'light/lamp':{castShadow:false,range:r,intensity:r*11}})}
 port(add,lamp);let land=add(1,0,0,0);land.engine=sound('cdn/value.59c23d6a0741bbb946d316178813221969ee9baff04d8d19bfecfed993aaa0a4.mp3',[7,-9000,35,0],{loop:true,gain:.16,rate:.67});add(2,0,6,137);add(3,0,102,-280)

@@ -23,7 +23,7 @@ import {radio} from './coveRadio'
 import {LevelManager} from './catalog'
 import {people} from './locals'
 import {column} from './land/ground'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const H=(x,z)=>column(x,z,1),posts=[326,356,296],groups=[310,335,353,332,314,295,318,342,359,338,316,301],lane=[[303,277],[316,284],[328,278],[341,289],[329,298],[315,295],[327,285]]
 function voice(s,i){let [name,line,url]=radio[i];s.audio?.stop(.08);s.audio=sound(url,null,{group:'voice'});s.sub.text=name+'    /    '+line;s.until=s.t+4.9}
 function add(s,o){let t=spawn(o);s.props.push(t);return t}

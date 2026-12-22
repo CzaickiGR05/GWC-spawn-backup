@@ -4,7 +4,7 @@ import {bleed} from './spatter'
 import {demolition} from './fracture'
 import {move} from 'lib/motion/move'
 import {limp,knock} from 'lib/motion'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export const schema='range'
 const launch=spawn({trauma:{value:1,min:.5,max:1.65}})
 export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero===7&&defend(p,n,cause,x,z))return;if(v.hero===5&&p.armor?.ward)return;if(v.hero>=3&&(p.spSafe>time.now||v.hero!==6&&cause==='HARD FALL'))return;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return

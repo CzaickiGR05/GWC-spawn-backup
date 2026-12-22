@@ -1,6 +1,6 @@
 import {stane} from './foundry'
 import {equipped} from './outfits'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const {sin,cos,hypot,min,max,exp,PI}=Math
 export function forge(at,yaw,skin){let o=spawn({at,rotation:[0,yaw,0],fitting:true,passable:true});o.cut=skin?.visualOverride?.steelCut||0;o.bits=[];pose(o,{},0);return o}
 function pose(o,j,dt,p){let t=time.now,n=0,air=j.lift||0,bank=j.bank||0,drive=j.surge||0,fall=j.drop||0,speed=j.speed||0,walk=sin(j.phase||0)*speed,jet=j.jet,dash=j.dash>t,fire=j.aim>t,ult=j.ult>t,em=j.em>t?j.sign:-1,h=j.swing>t?sin(PI*(j.swing-t)/j.duration):0,slam=h&&j.combo>0?h:0,lean=fire?0:dash?-.68:slam?-.88*slam:air*(-.07-.49*drive+.13*fall+.021*sin(t*3))-.05*speed

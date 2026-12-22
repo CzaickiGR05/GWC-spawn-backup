@@ -1,7 +1,7 @@
 import {owls} from './marvel'
 import {ENABLE_GANNOIDS_ECONOMY,add} from './catalog'
 import {column} from './land/ground'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {build} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u32',local=true,pointerEvents='none'

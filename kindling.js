@@ -1,6 +1,6 @@
 import {surface} from './impacts'
 import {raycast} from 'lib/ray'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export const schema='bool',local=true
 // Seconds of fuel per patch. Only two hops; spent patches cannot back-light.
 const fuel={wood:13,canvas:7,grass:4,brush:6}

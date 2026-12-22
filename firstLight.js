@@ -3,7 +3,7 @@ import {messages} from './dispatch'
 import {LevelManager} from './catalog'
 import {people} from './locals'
 import {column} from './land/ground'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 let H=(x,z)=>column(x,z,1),sites=[[220,266,'Striped shirt'],[232,266,'Blood in the sand'],[245,266,'Bite arc & tooth'],[256,266,'Beach radio']]
 function call(s,i){let [path,line]=calls[i];if(!path)return;s.audio?.stop(.07);s.audio=sound(path,null,{group:'voice',gain:1});s.caption=(i<10?'COAST GUARD':i===10||i===11||i===17||i===18?'DISPATCH':i===14?'BATHER':i===16?'FISHERMAN':'BRODY')+'   /   '+line;s.until=s.time+3.8}
 function say(s,i){s.audio?.stop(.08);let [who,line,name]=messages[i];s.caption=who+'    /    '+line;s.until=s.time+4.8;s.audio=sound(name,null,{group:'voice'})}

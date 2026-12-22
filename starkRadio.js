@@ -166,7 +166,7 @@ const bank={
   ]
  ]
 }
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 let track,caption,old,next=0,visit=0,seen={},counts={}
 function cut(){track?.stop(.07);track=null;if(caption)destroy(caption);caption=null}
 export function starkRadio(p,fin){

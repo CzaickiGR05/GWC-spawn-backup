@@ -48,7 +48,7 @@ import {purge,browse,pick,label,many,allowed,byId} from './fleet'
 import {raycast} from 'lib/ray'
 import {column,roadsD} from './land/ground'
 import {unlocked} from './catalog'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {settle,pavement} from './chassis'
 const sin=Math.sin,cos=Math.cos,abs=Math.abs,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 let rumble,screech,ghost,kind=0,owned=[],engine,speed=0,slide=0,steer=0,vy=0,reason='',bump=0

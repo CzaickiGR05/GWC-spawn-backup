@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export const schema={power:'f32'},local=true,pointerEvents='none'
 export function mesh(m){function v(i,j){let a=i*Math.PI/12,b=j*Math.PI/10;m.vertex(.5*Math.cos(a)*Math.sin(b),.5*Math.cos(b),.5*Math.sin(a)*Math.sin(b))}for(let i=0;i<24;i++)for(let j=0;j<10;j++){v(i,j);v(i+1,j);v(i,j+1);v(i,j+1);v(i+1,j);v(i+1,j+1)}}
 export const shader=`fn keep(c:VertexOutput)->bool{return runningLight_power(c.thing)>0.;} fn fragment(c:VertexOutput)->vec4f{let k=c.thing;return vec4f(tint(k)*runningLight_power(k),1.);}`

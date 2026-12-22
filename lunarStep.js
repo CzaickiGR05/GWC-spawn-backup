@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {raycast} from 'lib/ray'
 const {sin,cos,exp,hypot,sqrt,min,max}=Math
 export function stalk(p,m,dt,x,z,jump,yaw){

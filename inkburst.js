@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const {sin,cos,min,max,atan2,hypot}=Math
 export const schema={birth:"time",duration:"f32"}
 export const local=true

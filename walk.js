@@ -13,7 +13,7 @@ import {print} from './sandbank'
 import {hurt} from './trauma'
 import {stomp} from './monger'
 let lastStep,materialUnderfoot='',lastContact=-10,scuff
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {pose} from 'lib/motion'
 let foot=0
 // A player's hand on their person (you.yml), and the step that walks them. The stick walks their person the way this device's camera looks, at a walk under a soft push and a run under a full one. This file says where they want to go and how that feels: how quickly they set off and stop, and how a jump goes. The mover takes them there over the land and whatever stands on it, in this step.

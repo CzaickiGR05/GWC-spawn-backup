@@ -26,7 +26,7 @@ function drawl(a,b,line){
 }
 export function dialogue(line,w,mouth,rough=false){
  const a=speaker(),voice={ready:false,stopped:false,stop(t){this.stopped=true;if(this.src){this.vol.gain.setTargetAtTime(0,a.currentTime,.009);this.src.stop(a.currentTime+t)}this.echo?.stop(t)}}
- if(chamber(w)){voice.echo=sound(line,mouth,{group:'cavern',gain:1.1});voice.ready=true;return voice}
+ if(chamber(w)){voice.echo=sound(line,null,{group:'cavern',gain:1.1});voice.ready=true;return voice}
  if(!buffers.has(line))buffers.set(line,files.bytes(line).then(b=>a.decodeAudioData(new Uint8Array(b).buffer)))
  buffers.get(line).then(buffer=>{
   if(voice.stopped)return
@@ -34,16 +34,15 @@ export function dialogue(line,w,mouth,rough=false){
   const src=voice.src=a.createBufferSource(),pan=voice.pan=a.createStereoPanner(),vol=voice.vol=a.createGain()
   if(voice.onBeat){let samples=buffer.getChannelData(0),step=Math.round(buffer.sampleRate/25),c='';for(let j=0;j<samples.length;j+=step){let e=0;for(let k=j;k<Math.min(samples.length,j+step);k+=4)e+=samples[k]**2;c+=Math.min(9,Math.round(Math.sqrt(e*4/step)*53))}voice.onBeat(c+'00')}
   src.buffer=buffer;src.voice=true;vol.voice=true;vol.gain.value=.75
-  src.connect(pan);pan.connect(vol);vol.connect(a.destination)
+  pan.channelCount=1;pan.channelCountMode="explicit";src.connect(pan);pan.connect(vol);vol.connect(a.destination)
   src.onended=()=>{src.disconnect();pan.disconnect();vol.disconnect()}
   aimVoice(voice,w);src.start();voice.ready=true
  }).catch(()=>{if(!voice.stopped){voice.echo=sound(line,null,{group:'voice'});voice.ready=true}})
  return voice
 }
 export function aimVoice(v,w){
- if(w?.at?.space===2||w?.riding){if(v.pan){v.pan.pan.value=0;v.vol.gain.value=.76}return}
- if(!v.pan||!w?.at||!mainCamera?.at)return
- const cam=mainCamera,c=cam.rotation.y,r=w.rotation.y,x=w.at.x-.105*Math.sin(r)-cam.at.x,z=w.at.z-.105*Math.cos(r)-cam.at.z,y=w.at.y+w.size.y*.399-cam.at.y,d=Math.max(.2,Math.hypot(x,y,z)),now=v.vol.context.currentTime
- v.pan.pan.setTargetAtTime((x*Math.cos(c)-z*Math.sin(c))/d,now,.025)
- v.vol.gain.setTargetAtTime(.81*Math.min(1,3.6/d),now,.04)
+ // Local performer only. A shoulder camera must not pan the player's speech.
+ if(!v.pan)return
+ v.pan.pan.value=0
+ v.vol.gain.value=.76
 }

@@ -1,6 +1,6 @@
 import {thor} from './odinson'
 import {equipped} from './outfits'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const {sin,cos,PI,min,max,hypot}=Math
 export function bolt(a,b,gold,w=.32){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z,d=hypot(x,y,z);if(d<.05)return;spawn({forkBolt:2*Math.floor(time.now*43%5)+Number(!!gold),at:[a.space,a.x,a.y,a.z],rotation:[Math.asin(y/d),Math.atan2(-x,-z),0],size:[w,w,d],ends:time.now+.105,passable:true})}
 export function speak(p,k){let j=p.storm||(p.storm={});j.sign=k;j.em=time.now+2.55;sound(['cdn/value.3bf15eb75920ae36ba5ff644c0f9f98edbcdd0d37a9f0003ebb98532e557dacd.mp3','cdn/value.c81dc34b850732a2da89612d9ff54bcd4c1024e0bf509fe01b4ae086f2b1fedf.mp3','cdn/value.732a419704cddd547bd8891541ee4932e28b13629405b3a4f090a9c2232bc7e5.mp3','cdn/value.3b1529c6b9064e0d8978c82420eea8f9e57f2f7efbebfdd80865dccffb2b6679.mp3'][k],p,{group:'voice',rate:.89})}

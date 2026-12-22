@@ -5,7 +5,7 @@ import {smash} from './fracture'
 import {surface,strikeAt} from './impacts'
 import {flick} from './breeze'
 import {strikes} from './treads'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const {sin,cos,hypot,abs,min,max,atan2}=Math
 // Stop on the water skin, plaza inlays and otherwise passable tree trunks too.
 export function catchSilk(p,a,d,far,burst=false){

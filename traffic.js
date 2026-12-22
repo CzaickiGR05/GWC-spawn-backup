@@ -3,7 +3,7 @@ let reply,alternates=[0,0,0,0],dialog
 function line(i){if(!jack[i])return;let [who,text,url]=jack[i];dialog?.stop(.1);dialog=sound(url,null,{group:"voice"});spawn({text:(who==="B"?"BRODY":who==="Q"?"QUINT":who==="P"?"SPIDER-MAN":"DRIVER")+"   /   "+text,style:"position:absolute;bottom:18%;left:50%;transform:translateX(-50%);font:bold 16px Arial;color:#ffedc9;background:#051727db;padding:8px 14px;max-width:70%;",ends:time.now+(i>3?2:3.5)})}
 import {loop} from './geography'
 import {settle,pavement} from './chassis'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {people} from './locals'
 import {act} from 'lib/avatar/acts'
 export const schema='u8',local=true

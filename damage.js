@@ -3,7 +3,7 @@ import {stress} from './coach'
 import {shock} from './trauma'
 import {dent} from './puncture'
 import {burstNear} from './blowout'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {byId} from './fleet'
 export const schema={burn:'f32',wear:'f32'},local=true
 export function wound(t,n,z,side=0,y=1,panel=null){if(!t?.at||t.motorArt===undefined||t.ruined)return

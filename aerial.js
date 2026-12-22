@@ -1,6 +1,6 @@
 import {raycast} from 'lib/ray'
 import {approach,climb} from './facade'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const {min,max,sin,cos,hypot,atan2,exp}=Math
 const clamp=(n,a,b)=>max(a,min(b,n)), unit=n=>clamp(n,0,1)
 const twang='cdn/sfx-short-sharp-elastic-whip-thwip-snap.mp3', surge='cdn/sfx-fast-single-swirling-air-swish.mp3'

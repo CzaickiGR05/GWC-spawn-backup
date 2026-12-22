@@ -5,7 +5,7 @@ import {equipped} from './outfits'
 import {collider} from './wiki'
 import {backdrop,coastUI,glass,pill} from './wiki'
 import {LevelManager,worlds,cast,ENABLE_GANNOIDS_ECONOMY,unlocked,buy} from './catalog'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const portraits=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp','cdn/value.5140b201d7dc5bf455ff32b56f536396de7b9b62d45ffcf7e708ba417da850f4.webp']
 export const schema='bool'
 export const local=true

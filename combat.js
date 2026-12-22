@@ -21,7 +21,7 @@ import {pose} from 'lib/motion'
 import {actor,rigOf} from './actors'
 import {act} from 'lib/avatar/acts'
 import {hand as grasp} from 'lib/hands'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 let salvo=null,gripping=true
 let all=[],targets=[],fish,gun,barrel,delay=0,combo=0,lock=0,freeze=0,ult=0,ammo=6,load=0
 function make(n,x,y,z){let t=spawn({tackle:n,at:[x< -1500?7:x >950?4:1,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:n!==2,...(n===2?{'physics/body':{shape:'box',kinematic:true}}:{})});all.push(t);return t}

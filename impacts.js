@@ -4,7 +4,7 @@ import {smash} from './fracture'
 import {tireShot} from './blowout'
 import {hitRide} from './damage'
 import {level} from 'lib/water'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {raycast} from 'lib/ray'
 import {lies} from './land/ground'
 const palette={wood:[.74,.1,72],grass:[.5,.1,115],sand:[.84,.074,81],road:[.39,.01,260],stone:[.65,.013,250],metal:[.91,.15,73],glass:[.88,.06,204],water:[.94,.036,215]}

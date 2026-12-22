@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {saltDistance} from './geography'
 // Retire all previous raw ambience handles on a live upgrade, including positional ones.
 const superseded=new Set(['cdn/sfx-small-waves-folding-onto-sand-surf-foam-hiss-loop.mp3', 'cdn/sfx-distant-gulls-calling-over-quiet-harbor-air-loop.mp3', 'cdn/sfx-summer-breeze-pine-forest-birds-loop.mp3', 'cdn/sfx-gentle-small-town-wind-rustling-flags-distant-street-life-loop.mp3', 'cdn/sfx-gentle-sea-sloshing-against-pier-pillars-loop.mp3', 'cdn/sfx-wooden-boat-hull-creaking-ropes-straining-waves-lapping-loop.mp3'])

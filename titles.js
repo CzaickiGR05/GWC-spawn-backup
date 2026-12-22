@@ -3,7 +3,7 @@ import {insideWestview} from './hexField'
 const newlyweds='cdn/wandavision-a-newlywed-couple-song-nkz04lyl.mp3'
 import {collider,channels} from './wiki'
 import {ignite,surge} from './arrival'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const center='display:flex;align-items:center;justify-content:center;'
 let titleView=null
 // Retire detached controls left on screens already open during the title redesign.

@@ -1,7 +1,7 @@
 import {cast,unlocked,LevelManager} from './catalog'
 import {equipped} from './outfits'
 import {bust} from './fitting'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {dress} from './actors'
 import {leaveKit} from './combat'
 

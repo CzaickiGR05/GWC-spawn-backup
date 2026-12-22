@@ -9,7 +9,7 @@ import {level} from "lib/water"
 import {shockWind} from "./breeze"
 import {crater} from "./sandbank"
 import {raycast} from 'lib/ray'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {foes,realmHit} from './realm'
 import {scatter,smash} from './fracture'
 import {drop} from './gannoid'

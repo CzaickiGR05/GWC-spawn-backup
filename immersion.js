@@ -1,5 +1,5 @@
 import {level} from 'lib/water'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {pavement} from './chassis'
 export function surf(t,dt,speed){let b=t.at,a=t.rotation.y,s=Math.sin(a),c=Math.cos(a),y=level(1,b.x,b.z);if(!(y<0&&y>-2))y=-1.35
 if(b.y>12&&b.x< -1500){t.depth=0;t.flood=0;return 0}let depth=y-pavement(b.x,b.z),wet=Math.min(1,Math.max(0,depth/.95));t.depth=depth

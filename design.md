@@ -393,3 +393,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Cyclops now damages enemies along each drawn segment rather than selecting a single victim. Retain pulse timing and one hit per enemy per ricochet or ultimate.
 
 2026-12-22 • Original shared melee assist. My picks: 3.8m target search, up to 1.8m grounded step, stick bias, brief facing hold. Preserve individual moves and camera control.
+
+2026-12-22 • Center sounds attached to the local player and local dialogue instead of panning to the offset shoulder view. Keep environmental and inmate audio spatial.

@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const ko=['cdn/sfx-male-knockout-low-groan.mp3','cdn/sfx-young-man-short-winded-oof-gasp.mp3','cdn/sfx-gruff-man-knocked-out-pained-ugh-grunt.mp3','cdn/sfx-man-dazed-descending-moan-short.mp3']
 const hard=['cdn/sfx-man-heavy-last-breath-collapse.mp3','cdn/sfx-deep-hoarse-man-long-painful-groan.mp3','cdn/sfx-man-sharp-pained-cry-fading-breath.mp3','cdn/sfx-raspy-male-strained-final-exhale.mp3']
 let last=[-1,-1],next=0

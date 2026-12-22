@@ -1,7 +1,7 @@
 import {hive} from './hive'
 import {equipped} from './outfits'
 import {ooze} from './inkburst'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {threads,unthread} from './aerial'
 const biography="Formed from the chaotic fusion of disgraced investigative journalist Eddie Brock and a carnivorous alien symbiote cast out by its own hive, this uneasy partnership operates as a brutal 'Lethal Protector.' While the symbiote grants immense strength, shapeshifting tendrils, and rapid regeneration, it also brings an insatiable hunger that Eddie desperately tries to curb with chocolate and tater tots. Together on the run, host and parasite bicker nonstop while battling deadlier symbiotes and cosmic hunters."
 const shaderProfile='pbr_realistic',category='Standalone',activeSkinId='venom_spumc'

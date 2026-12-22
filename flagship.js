@@ -1,5 +1,5 @@
 import {cx,cz,deck} from './flightZone'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export const schema='u8',local=true,pointerEvents='none',bounds=500
 export function launch(){function add(arsenal,x=0,y=0,z=0,a=0){return spawn({ny:true,arsenal,at:[7,cx+x,deck+y,cz+z],rotation:[0,a,0],passable:arsenal===3})}
 function fx(flagship,x,y,z){return spawn({ny:true,flagship,passable:true,at:[7,cx+x,deck+y,cz+z]})}

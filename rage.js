@@ -6,7 +6,7 @@ import {alarm,bystander} from './reactions'
 import {raycast} from 'lib/ray'
 import {scatter} from './fracture'
 import {rebound,castRim} from './rebound'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {invoke} from './lunarGod'
 import {gesture} from './lunarLines'
 const {sin,cos,min,max,hypot,atan2,PI}=Math

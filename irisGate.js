@@ -1,5 +1,5 @@
 import {build,material} from 'lib/mesh'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export {attributes} from 'lib/mesh'
 export const schema='i8',shader=material()
 export function step(t,dt){

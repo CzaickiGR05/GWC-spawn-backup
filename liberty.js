@@ -6,7 +6,7 @@ import {wings} from "./feathers"
 import {strap} from "./strap"
 import {pose} from 'lib/motion'
 import {raycast} from 'lib/ray'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {foes,realmHit} from './realm'
 import {smash,scatter} from './fracture'
 import {drop} from './gannoid'

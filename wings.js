@@ -3,7 +3,7 @@ import {grip} from './scooterPose'
 import {cast} from './catalog'
 import {equipped} from './outfits'
 import {ports} from './ports'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const {sin,cos,min,max,hypot}=Math
 export function rig(p){let b=p.performer;if(b?.drake===0)return b
  b=spawn({drake:0,at:[1,0,0,0],size:[1,1,1],rotation:[0,0,0],passable:true});p.performer=b;b.driver=p;b.bits=[];return b}

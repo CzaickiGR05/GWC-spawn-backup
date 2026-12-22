@@ -1,5 +1,5 @@
 import { spread } from "./kindling"
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export const schema='bool',local=true
 let crackle
 export function step(dt){spread(dt);for(let p of having('player','voyage'))if(p.player===me){

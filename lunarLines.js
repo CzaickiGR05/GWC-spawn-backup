@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const words=[
  ['MARC','Keep moving. The night belongs to Khonshu.',3.5,'cdn/value.073d3d129371bbd9e16507cb04ccb0f007890378f3997f6647a718e91c52c97d.mp3'],
  ['MARC',"Justice is served—and Steven didn't even have to see it.",4.1,'cdn/value.5810e0b3623c764e27dad7049059f01d67553be9b317eee0a1c7ba76ddee899b.mp3'],

@@ -1,5 +1,5 @@
 import {earnUM} from './umRate'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {raycast} from 'lib/ray'
 import {mock,mount} from './osborn'
 import {foes,realmHit} from './realm'

@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 function hub(t,i){let a=t.rotation.y,c=Math.cos(a),s=Math.sin(a),x=i%2?.89:-.89,z=i<2?-1.53:1.53
 return [1,t.at.x+x*c+z*s,t.at.y+(t.rims?.[i]?.at?.y??.405)+x*Math.sin(t.rotation.z)-z*Math.sin(t.rotation.x),t.at.z+z*c-x*s]}
 function pop(t,i){if(t.flats&(1<<i))return

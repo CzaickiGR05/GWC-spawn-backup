@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const fight='cdn/music-industrial-action-thriller-heavy-metallic-percussion-driving-distorted-bass-tense-staccato-strings-prison-riot-loop.mp3'
 const siren='cdn/sfx-outdoor-prison-lockdown-siren-distant-slow-rising-falling-mechanical-alarm-loop.mp3'
 const orders=['cdn/value.12b920d46bb5d62b66116bb497c107fe01dc3f74d6ba4618216643f6843d6be6.mp3','cdn/value.d2e5287b1ae60a787da7b06701c4c9fcaf0b377c31c2c6fd805d02f68a83f92a.mp3']

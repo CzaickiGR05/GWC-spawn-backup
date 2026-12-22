@@ -1,4 +1,4 @@
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 const barks=[
  ["Hey everyone! Friendly neighborhood Spider-Man, reporting in.",3.9,"cdn/value.c93819fac4443628796fa7010a75e3eac13fc8c51888be7bac25d96fa714c656.mp3"],
  ["Yeah! Now that's how you stick a landing!",3.5,"cdn/value.effbcea17780e72c187ac5f6fdd779e3d62d3c1e47553de49aa849b20cb47aa7.mp3"],

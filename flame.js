@@ -1,7 +1,7 @@
 import {earnUM} from './umRate'
 import {realmHit} from "./realm"
 import { kindle } from "./kindling"
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {smash,scatter} from './fracture'
 import {trip} from './reactions'
 import {raycast} from 'lib/ray'

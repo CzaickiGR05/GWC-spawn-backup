@@ -1,7 +1,7 @@
 import {collapse,tumble} from "./yardFalls"
 import {yardSound} from "./yardSound"
 import {earnUM} from './umRate'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 import {hurt} from './trauma'
 import {raycast} from 'lib/ray'
 export const schema='bool',local=true

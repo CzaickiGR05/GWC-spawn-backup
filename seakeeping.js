@@ -1,6 +1,6 @@
 import {logWash} from './wash'
 import {level} from 'lib/water'
-import {sound} from 'lib/sound'
+import {sound} from './heroMix'
 export const schema={swell:'range'}
 const tune=spawn({seakeeping:{swell:{value:1,min:.4,max:1.65}}})
 const {sin,cos,abs,min,max,exp}=Math
