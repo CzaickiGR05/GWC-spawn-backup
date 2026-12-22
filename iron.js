@@ -124,7 +124,7 @@ if(v.hero===5){
  if(shoot)for(let u of foe)if(!j.hit.has(u.o)){impact(u.o,180,true);j.hit.add(u.o)}return}
  let hold=v.trick.held||p.touchDash
  if(hold&&!j.ward&&j.start==null&&!(j.wardCD>t))j.start=t
- if(j.start!=null&&!j.ward){if(t-j.start>=.19){j.ward=true;j.fieldEnd=t+5;j.start=null;seal(p,0,1.3)}else if(!hold){j.blinked=true;j.dash=t+.115;p.spSafe=t+.36;j.f=p.walk.move.forward*35;j.l=p.walk.move.right*35||(!j.f?35:0);burst(a,1);sound('cdn/sfx-short-pneumatic-thruster.mp3',p)}j.start=null}}
+ if(j.start!=null&&!j.ward){if(t-j.start>=.19){j.ward=true;j.fieldEnd=t+5;j.start=null;seal(p,0,1.3)}else if(!hold){j.blinked=true;j.dash=t+.115;p.spSafe=t+.36;j.f=p.walk.move.forward*35;j.l=p.walk.move.right*35||(!j.f?35:0);burst(a,1);sound('cdn/sfx-short-pneumatic-thruster.mp3',p)j.start=null}}
  if(j.ward){if(t<(j.fieldEnd||0)){if(!j.shield?.at)j.shield=spawn({at:[p,0,0,0],sigil:2,passable:true,size:[1.39,1.39,1.39]});j.shield.ends=t+.06}else{area(6,50);j.ward=false;j.wardCD=t+4;j.start=null}}
  if(j.contact&&t>=j.contact){j.contact=0;seal(p,-.72,j.chain===2?4:1.45);if(j.chain===2)area(5,65);else for(let u of targets)if(u.dist<3.5){impact(u.o,j.chain?49:34);burst(u.o.at,.71)}}
  if(input.fight&&j.strike>t)j.queue=t+.43
