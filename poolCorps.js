@@ -23,7 +23,10 @@ export function corps(kit){
   const rows=[[-128,50,-108,49],[-109,65,-95,80],[-75,81,-69,111],[-41,92,-39,125],[-7,102,-16,124],[30,106,-10,123],[58,103,-16,107],[76,96,-27,85],[91,77,-47,57],[99,48,-65,29],[101,18,-77,11]]
   let prev
   for(let [y,w,o,d] of rows){let pts=[];for(let j=-12;j<=12;j++){let a=j*PI/24;pts.push([w*sin(a),y-18*(1-cos(a)),o-d*cos(a)])}
-   if(prev){c(hide);g.roughness(.485);for(let j=0;j<24;j++)g.quad(prev[j],prev[j+1],pts[j+1],pts[j])}prev=pts
+   pts.unshift([-w*.74,y-5,0]);pts.push([w*.74,y-5,0]);
+   if(prev){c(hide);g.roughness(.485);for(let j=0;j<26;j++)g.quad(prev[j],prev[j+1],pts[j+1],pts[j])}
+   else {c(ox);for(let j=0;j<26;j++)g.tri(pts[j],pts[j+1],[0,-131,-62])}
+   prev=pts
   }
   seam(ox,prev,2)
   for(let s of pair){seam(ox,rows.map(([y,w,o,d])=>[w*s,y-18,o]),3);seam(s<0?ox:wax,rows.map(([y,w,o,d])=>[3*s,y,o-d]),1.45)
