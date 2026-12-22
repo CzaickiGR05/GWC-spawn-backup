@@ -48,8 +48,8 @@ function pose(root,p,dt){
   if(cosmic){a=2.92-1.85*slam;e=.12;d=s*.38}
   if(scoot){[a,b,e]=reachBar(v.seat,s,.937,lean,yaw*.16,.246,.421,.295,.33);d=0}
   let arm=part(torso,4,s*.246,.421,0,a,b,d),fore=part(arm,5,0,-.295,0,e,f,g)
-  let thigh=scoot?1.415:seat?(bike?1.49:1.57):swim?.19*s*sin(t*9):air?.69+.5*s+vault*.71:stride*s*.95+.12+1.41*crouch+2.15*slam+.39*cut+blink*.85
-  let knee=scoot?-1.31:seat?(bike?-1.58:-1.22):swim?-.31:air?-1-.41*vault:-.16-.86*max(0,-stride*s)-1.93*crouch-1.78*slam-.52*cut-1.33*blink
+  let thigh=scoot?1.38:seat?(bike?1.49:1.57):swim?.19*s*sin(t*9):air?.69+.5*s+vault*.71:stride*s*.95+.12+1.41*crouch+2.15*slam+.39*cut+blink*.85
+  let knee=scoot?-1.275:seat?(bike?-1.58:-1.22):swim?-.31:air?-1-.41*vault:-.16-.86*max(0,-stride*s)-1.93*crouch-1.78*slam-.52*cut-1.33*blink
   let leg=part(torso,6,.108*s,-.038,0,thigh,0,scoot?s*.03-yaw*.16:strafe*s+s*(bike?.185:.06+.19*cut+.22*slam));part(leg,7,0,-.408,0,knee)
   let draw=slash?min(1,sw*9,(1-sw)*9):0
   if(draw>.04)part(fore,8,0,-.416,0,(heavy?1.04:spin?.13:.48)*cos(sw*PI)+(1-draw)*1.87,0,s*(spin?.07:.13))
