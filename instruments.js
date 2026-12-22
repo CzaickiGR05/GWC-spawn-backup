@@ -2,6 +2,7 @@
 let cluster=null
 const hidden='display:none',abs='position:absolute;',center='display:flex;justify-content:center;align-items:center;'
 function build(id){
+ if(id==='primavera')return primavera()
  const ford=id==='deuce',web=id==='web',boat=id==='pilot',ink=boat?'#132e38':'#fff1cf',metal=id==='wla'?'#dbcc99':ford?'#f6cc74':web?'#1ccaff':boat?'#c99c54':'#abb4b8',max=boat?30:100,start=boat?-125:-120,arc=-2*start,parts=[]
  function add(style,text=''){let item=spawn({style:abs+style,text});parts.push(item);return item}
  function label(x,y,size,text,extra=''){return add(`left:${x-45}px;top:${y-10}px;width:90px;height:20px;${center}font:bold ${size}px ${boat?'Georgia':'Arial'};color:${ink};${extra}`,text)}
@@ -34,8 +35,37 @@ export function instrument(id,speed,t,water,dt){
  c.needle.style=c.base+`transform:rotate(${c.start+c.arc*Math.min(1,value/c.max)}deg);`
  for(let i=0;i<c.arrows.length;i++){
  let light=t.blink===i*2-1
- c.arrows[i].style=abs+`top:116px;left:${42+96*i}px;width:20px;height:20px;${center}font:bold 17px Arial;color:${light?'#78ff91;text-shadow:0 0 6px #2dff70':'#29453a'};`
+ c.arrows[i].style=abs+`top:${id==='primavera'?135:116}px;left:${id==='primavera'?31+118*i:42+96*i}px;width:20px;height:20px;${center}font:bold 17px Arial;color:${light?'#78ff91;text-shadow:0 0 6px #2dff70':'#29453a'};`
  }
- c.status.text=speed<-.18?(boat?'ASTERN':'R'):boat?(value<.2?'STOP':'AHEAD'):'D'+((t.gear||0)+1)
+ if(id==='primavera')c.status.text=(speed<-.18?'R ':'CVT ')+Math.round(value).toString().padStart(2,'0')
+ else c.status.text=speed<-.18?(boat?'ASTERN':'R'):boat?(value<.2?'STOP':'AHEAD'):'D'+((t.gear||0)+1)
  return t.fuse?'FIRE · EXIT':t.flood>.04?'FLOODING':t.flatCount?(t.flatCount===1?'FLAT TIRE':t.flatCount+' FLAT TIRES'):t.harm>35?'DAMAGED':water>.05?'WADING':''
+}
+
+// Enamel scooter nacelle, spun chrome bezel and a recessed LCD under the hub.
+function primavera(){
+ const parts=[],ink='#102f40',red='#c31530',chrome='linear-gradient(144deg,#647b89,#fcffff 19%,#92aab3 30%,#46566a 43%,#dafbff 54%,white 66%,#81919c 84%,#284359)'
+ function panel(style,text=''){const b=spawn({style:abs+style,text});parts.push(b);return b}
+ function ring(inset,bg,extra=''){panel(`inset:${inset}px;border-radius:50%;background:${bg};${extra}`)}
+ function print(x,y,size,text,color=ink,extra=''){return panel(`left:${x-30}px;top:${y-10}px;width:60px;height:20px;${center}font:900 ${size}px Arial;color:${color};${extra}`,text)}
+ ring(0,'linear-gradient(145deg,#ffad96,#e81932 24%,#7b071a 69%,#fa3b41)','border:2px solid #43101b;box-shadow:0 5px 14px #0009,inset 1px 2px #ffffff70;')
+ ring(7,chrome,'border:1px solid #460818;')
+ ring(13,'radial-gradient(circle,#fffdf2 44%,#ecead9 72%)','border:2px solid #172833;box-shadow:inset 0 4px 6px #24374888;')
+ ring(49,'linear-gradient(#fffef5,#eee8d6)','border:1px solid #b2b6ac;')
+ const start=-114,arc=228,max=60
+ for(let i=0;i<=30;i++){
+  const angle=start+i*arc/30,a=angle*Math.PI/180,major=i%5===0,col=i>=24?red:ink,w=major?4:1.6
+  panel(`left:${100-w/2}px;top:19px;width:${w}px;height:${major?10:6}px;border-radius:1px;transform-origin:50% 81px;transform:rotate(${angle}deg);background:${col};`)
+  if(major)print(100+Math.sin(a)*60,100-Math.cos(a)*60,16,''+(i*2),col)
+ }
+ // Small tricolore inlay above the spindle.
+ panel('left:84px;top:68px;width:32px;height:5px;border:1px solid #84786a80;background:linear-gradient(90deg,#008260 33%,white 33% 67%,#dd1426 67%);border-radius:4px;')
+ print(100,82,11,'MPH',ink,'letter-spacing:2px;padding-left:2px;')
+ panel('left:52px;top:133px;width:96px;height:34px;border-radius:9px 9px 18px 18px;background:#142c37;border:2px solid #93a7a9;box-shadow:0 2px white;')
+ const status=print(100,150,15,'','#b7f4e3','font:bold 17px monospace;white-space:pre;letter-spacing:1px;')
+ const arrows=[panel('','◀'),panel('','▶')]
+ const needle=panel(''),base=abs+'left:98px;top:22px;width:4px;height:102px;transform-origin:50% 78px;background:linear-gradient(90deg,#e30e1a,#ff4531 60%,#9d0d21);border-radius:60% 60% 3px 3px;box-shadow:1px 2px 2px #240c0a55;'
+ ring(89,chrome,'box-shadow:0 2px 3px #0b1c2955;');ring(92,ink);ring(96,red)
+ ring(15,'linear-gradient(155deg,#ffffff36,transparent 42%,#ffffff15 43%,transparent 68%)')
+ return {id:'primavera',root:spawn({style:hidden,children:parts}),start,arc,max,status,needle,base,arrows}
 }
