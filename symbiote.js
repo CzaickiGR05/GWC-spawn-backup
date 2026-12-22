@@ -1,16 +1,16 @@
 import {tailor,finish} from './hive'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',local=true,bounds=12
-export const shader=material().replace('return Painted_(',`${finish}if(color.r<.045){color+=vec3f(.11,.16,.24)*pow(1.-abs(dot(normal,normalize(camera.at-c.at))),3.);}else if(color.r<.51){color*=.8+.2*sin(camera.time*4.+c.at.y*8.);}return Painted_(`)
+export const schema='u16',local=true,bounds=12
+export const shader=material().replace('struct VertexOutput {','struct VertexOutput { vnLocal: vec3f,').replace('c.flat = false;', 'c.vnLocal=v.at; c.flat = false;').replace('return Painted_(',`${finish}if(color.r<.045){color+=vec3f(.11,.16,.24)*pow(1.-abs(dot(normal,normalize(camera.at-c.at))),3.);}else if(color.r<.51){color*=.8+.2*sin(camera.time*4.+c.at.y*8.);}return Painted_(`)
 export function mesh(m,l,t){build(m,g=>{let k=t.symbiote%16,n=Math.floor(t.symbiote/16),B=[.19,.043,265],W=[.98,.01,90],V=[.69,.037,233],R=[.52,.209,18],ss=[-1,1];g.metalness(.32);g.roughness(.17);g.smooth(1)
 function e(x,y,z,a,b,c,q=B){g.color(...q);g.sphere([x,y,z],[a,b,c],24)}function p(a,r,c=B){g.color(...c);g.tube(a,r,12)}function vein(x,y,z,s){if(n)return;let a=[x,y,z];for(let i=0;i<7;i++){let b=[a[0]+s*(.013+.02*Math.sin(i*2)),y-i*.046-.04,z+.015*Math.cos(i*3)];p([a,b],[.006,.004],V);if(i%2)p([a,[a[0]-s*.041,a[1]-.049,z]],[.005,.001],V);a=b}}
-if(n){if(n===5)B=[.943,.016,91];if(n===9)B=[.342,.109,151];if(n===10){B=[.418,.028,248];W=[.73,.019,248];g.metalness(.72)}if(n===2&&k!==1)g.scale(.85,1,.88);if(n===6)g.scale(1.17,1,1.12);if([3,10].includes(n))g.scale(1.09,1,1.08);tailor(g,n,k,e,p,B,W,R)}
+if(n){if(n===11){B=[.43,.018,143];W=[.78,.06,76];R=[.34,.13,21]}if(n===12)B=[.34,.076,183];if(n===13){B=[.31,.029,263];g.roughness(.76)}if(n===14)B=[.12,.012,275];if(n===15)B=[.218,.046,266];if(n>=13&&n<=15&&k!==1)g.scale(1.1,1,1.09);if(n===5)B=[.943,.016,91];if(n===9)B=[.342,.109,151];if(n===10){B=[.418,.028,248];W=[.73,.019,248];g.metalness(.72)}if(n===2&&k!==1)g.scale(.85,1,.88);if(n===6)g.scale(1.17,1,1.12);if([3,10].includes(n))g.scale(1.09,1,1.08);tailor(g,n,k,e,p,B,W,R)}
 if(k===0){e(0,.08,0,.241,.219,.185);e(0,.444,0,.276,.367,.198);e(0,.791,-.075,.18,.24,.201);for(let s of ss){e(.19*s,.612,0,.287,.24,.239);e(.19*s,.605,-.134,.24,.169,.136);for(let i=0;i<4;i++)e(.084*s,.44-i*.087,-.152,.111,.075,.062);vein(.12*s,.754,-.265,s);vein(.16*s,.79,.226,s);p([[0,.78,.11],[s*.26,.71,.24],[s*.45,.71,.12]],.008,V)}}
 if(k===1&&n!==1&&n!==7){e(0,.045,0,.168,.205,.183);e(0,-.143,-.065,.148,.126,.137);e(0,-.108,-.16,.141,.116,.068,[.09,.03,8]);for(let s of ss){for(let i=0;i<10;i++){let f=i/10,x=s*(.01+.139*f),z=-.218+.086*f*f,y=.074*f*f;p([[x,y-.027,z],[x*.95,y-.08-.032*(i%3===0),z-.019]],[.009,.001],W);p([[x,y-.207,z],[x,y-.153,z-.023]],[.009,.001],W)}if(n)continue;g.roughness(.53);p([[s*.013,.024,-.185],[s*.064,.06,-.171],[s*.11,.112,-.126],[s*.143,.195,-.038]],[.009,.047,.045,.001],W);for(let i=0;i<4;i++)p([[s*.081,.066,-.15],[s*.155,.078+i*.021,-.087]],[.028,.001],W)}}
-if(k===2&&![1,4,6,7,8].includes(n))p([[0,0,0],[.04,-.024,-.136],[.159,-.006,-.188],[.208,.043,-.144],[.181,.106,-.106]],[.041,.034,.03,.018,.002],R)
+if(k===2&&n<11&&![1,4,6,7,8].includes(n))p([[0,0,0],[.04,-.024,-.136],[.159,-.006,-.188],[.208,.043,-.144],[.181,.106,-.106]],[.041,.034,.03,.018,.002],R)
 if(k===3||k===5){let w=k===3?.176:.191;e(0,-.037,0,w,.174,w);e(0,-.226,0,w*.85,.242,w*.8);for(let s of ss)vein(s*.053,.03,-.139,-s)}
-if(k===4||k===6){e(0,-.18,0,.136,.273,.131);let foot=k===6;e(0,-.429,foot?-.081:0,.119,.099,foot?.19:.109);for(let i=-2;i<=2;i++)p([[i*.045,-.45,-.062],[i*.058,foot?-.465:-.591,foot?-.218:-.086],[i*.066,foot?-.511:-.644,foot?-.32:-.183]],[.037,.026,.002]);if(!foot)vein(0,-.01,-.123,1)}
+if(k===4||k===6){e(0,-.18,0,.136,.273,.131);let foot=k===6;e(0,-.429,foot?-.081:0,.119,.099,foot?.19:.109);if(!foot||n!==16)for(let i=-2;i<=2;i++)p([[i*.045,-.45,-.062],[i*.058,foot?-.465:-.591,foot?-.218:-.086],[i*.066,foot?-.511:-.644,foot?-.32:-.183]],[.037,.026,.002]);if(!foot)vein(0,-.01,-.123,1)}
 if(k===12){
  g.color(...B);g.roughness(.12);e(0,0,0,.48,.41,.067)
  for(let i=0;i<17;i++){

@@ -355,3 +355,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Venom ranged hits spray flecks and splat against the aimed surface, receding after impact. No damage change.
 2026-12-22 • Venom Flow controls stride, torso and idle expression. Independent coils, claw pulls, follow-through and four gestures; traversal physics unchanged.
 2026-12-22 • Standalone slots 2–11 use the original Venom rig, attacks and vehicles. Anti-Venom alone casts ivory swing/zip strands.
+2026-12-22 • Venom final slots 12–17, six cosmetic variants. Cozy Carnivore unlocked with economy off, five Venom roam hours otherwise (matching Goblin). No traversal changes.
