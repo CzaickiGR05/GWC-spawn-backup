@@ -10,6 +10,7 @@ export function pathsD(x,z){let d=1000;d=Math.min(d,lineD(x,z,41,10,70,109));d=M
 function sat(t){return Math.max(0,Math.min(1,t))}
 export function column(x,z,space){
  if(space===1&&x< -1500){let u=x+3000,d=Math.min(Math.abs((u+1600)%80-40),Math.abs((z+1600)%80-40)),coast=Math.max(Math.min(u+213,135-u,z+466,376-z),Math.min(u-265,702-u,z+223,455-z),Math.min(u+224,220-u,z+640,-430-z),Math.min(u-200,281-u,z+365,-277-z),Math.min(u-225,351-u,z+330,-310-z),Math.min(u-328,350-u,z+331,-196-z),Math.min(u-110,291-u,11-Math.abs(z-40)),Math.min(u-110,291-u,11-Math.abs(z-200)),Math.min(u-110,291-u,11-Math.abs(z+120)))
+ if(Math.abs(u)<76&&z< -472)return Math.min(.31,Math.max(-8,coast*.62))
  if(u< -77&&z< -430){let a=u+160,b=z+560;coast=Math.max(coast,Math.min(a+262+8*Math.sin(b*.078),b+105-9*Math.sin(a*.036),130-b-8*Math.sin(a*.067),85-a));return Math.min(.31-.13*sat((b-115)/15)*sat(10-Math.abs(a-40)),Math.max(-8,coast*.42))}
  return Math.min(.18+.13*sat(d-9),Math.max(-8,coast*.62))}
  if(space===4)return Math.hypot(x-1200,z)>240?-5000:vale(x-1200,z)
@@ -65,7 +66,7 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 fn fragment(c:VertexOutput)->Lit{
- if(c.at.x< -1500.){if(c.at.y< -.6){return Lit(vec3f(.01,.095,.15),c.at,c.normal,.2,.14,vec3f(.01,.05,.085));}let p=c.at.xz+vec2f(3000.,0.);if(p.y>426.&&p.x>265.){let sand=ground(c,0,2.);return Lit(sand.color,c.at,sand.normal,.87,0.,vec3f(.05));}let D=abs(fract(p/80.)*80.-40.);let d=min(D.x,D.y);let s=ground(c,2,4.);let t=ground(c,1,4.);if(p.x< -77.&&p.y< -430.){let q=p+vec2f(160.,560.);let width=6.+3.*smoothstep(108.,130.,q.y);var lane=accessLane(q,vec2f(40.,140.),vec2f(40.,108.),width,vec4f(1e4));var crossD=1e4;
+ if(c.at.x< -1500.){if(c.at.y< -.6){return Lit(vec3f(.01,.095,.15),c.at,c.normal,.2,.14,vec3f(.01,.05,.085));}let p=c.at.xz+vec2f(3000.,0.);if(p.y>426.&&p.x>265.){let sand=ground(c,0,2.);return Lit(sand.color,c.at,sand.normal,.87,0.,vec3f(.05));}let D=abs(fract(p/80.)*80.-40.);let d=min(D.x,D.y);let s=ground(c,2,4.);let t=ground(c,1,4.);if(abs(p.x)<76.&&p.y< -472.){let q=p+vec2f(0.,560.);let w=abs(q.x);let walk=(w<2.65&&q.y>14.)||(w<34.&&q.y>17.&&q.y<40.);let drive=w<4.6&&q.y>39.;let turf=ground(c,0,3.);let grassColor=vec3f(.059,.116,.022)*(.68+turf.color.g*2.2+.08*sin(floor(q.x/3.)*3.14+1.57));let rock=vec3f(.31,.277,.227)*(.66+t.color.r*1.36);return Lit(select(grassColor,rock,walk||drive),c.at,turf.normal,.94,0.,vec3f(0.));}if(p.x< -77.&&p.y< -430.){let q=p+vec2f(160.,560.);let width=6.+3.*smoothstep(108.,130.,q.y);var lane=accessLane(q,vec2f(40.,140.),vec2f(40.,108.),width,vec4f(1e4));var crossD=1e4;
 lane=accessLane(q,vec2f(40.,108.),vec2f(38.,103.),6.,lane);
 lane=accessLane(q,vec2f(38.,103.),vec2f(32.,97.),6.,lane);
 lane=accessLane(q,vec2f(32.,97.),vec2f(12.,84.),6.,lane);
