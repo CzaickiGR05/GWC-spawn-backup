@@ -326,3 +326,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Stormbreaker throw and recall spin on local Z instead of Y by request.
 2026-12-22 — Final throw axis choice is X, replacing Z. Held weapons do not spin in flight.
 2026-12-22 — I-80 meets Jersey through rounded corners and a gradual lane and pavement taper. My pick: 203 m widening, matching bike grip and a roadside direction sign.
+2026-12-22 — Thor extends his flight grip further and Uru throw and recall speed account for flight speed so he cannot outrun the return.

@@ -35,9 +35,9 @@ export function regalia(b,j,skin,dt,p){
  let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&twirl&&!fly?t*21:raise?-3:fly&&!action&&!h?-2.68+.65*g:action?-1.91-.96*draw-.89*recover:carry?-1.73-.11*beat*run:-1.62+h*1.42,carry?-1.29:0,carry?-.41:.06,!shot)
  if(shot&&!seat){delete axe.bone;let a=shot.pos;axe.at=[a.space,a.x,a.y,a.z];axe.rotation=[small?t*23:(t-(j.release??t))*PI*6,shot.r,0];axe.size=[1,1,1]}
  const lead=fly&&!action&&!raise&&!h&&!stow
- if(lead){if(!b.uruReach){let H=b.size.y;b.uruReach=motion(R.rig,'Uru leading hand',1,(m,t,k)=>{let a=k*.30;m.ik('rightHand',.34/H,(.53+.79*sin(a))/H,-.78*cos(a)/H);m.pole('rightHand',.45,.1,-.04)},{loop:true,keys:2,blends:11})}
- play(b,b.uruReach,{blend:g,fade:.09,here:true});b.leading=true}
- else if(b.leading){stop(b,b.uruReach,.065);b.leading=false}
+ if(lead){if(!b.stormReach){let H=b.size.y;b.stormReach=motion(R.rig,'Storm reach',1,(m,t,k)=>{let a=k*.14;m.ik('rightHand',.33/H,(.52+.8*sin(a))/H,-.87*cos(a)/H);m.pole('rightHand',.45,.1,-.04)},{loop:true,keys:2,blends:11})}
+ play(b,b.stormReach,{blend:g,fade:.09,here:true});b.leading=true}
+ else if(b.leading){stop(b,b.stormReach,.065);b.leading=false}
  if(seat)return
  if(b.fist!==(!shot&&!stow)){b.fist=!shot&&!stow;hand(b,'right',b.fist?{index:[1,1],middle:[1,1],ring:[1,1],little:[1,1]}:null)}
  let f=air,w=raise||shot||twirl||fly||action?1:h,lean=fly?-.06*g:e===3?.13*sin(t*15):j.combo===2?-.36*h:0
