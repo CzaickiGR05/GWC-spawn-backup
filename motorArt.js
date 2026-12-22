@@ -1,3 +1,4 @@
+import {scooter,scooterBar,scooterWheel} from './vehicles/primavera'
 import {wla} from './vehicles/wla'
 import {ford} from './vehicles/ford_flathead_roadster_1932'
 import {buggy} from './vehicles/spider_mobile'
@@ -12,6 +13,16 @@ export const textures={stampVU:{source:stamp}},shader=material(surfaces,textures
 export function mesh(m,l,t){sculpt(m,t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
 let Y=[.736,.147,76],W=[.943,.01,90],D=[.18,.008,255],A=[.81,.013,245],R=[.53,.21,24],B=[.38,.066,225],M=[.48,.089,48],L=[.62,.135,34],P=Math.PI,C=Math.cos,S=Math.sin
+if(k===27)return scooterWheel(g)
+if(k===28){g.translate(0,0,.50);return scooterBar(g)}
+if(k===26){
+ g.save();scooter(g);g.restore()
+ if(!body){
+  g.save();scooterBar(g);g.restore()
+  for(let z of [-.66,.66]){g.save();g.translate(0,.235,z);scooterWheel(g);g.restore()}
+ }
+ return
+}
 if(k===24||k===25)return wla(g,k,body)
 if(civil>=10){
  if(part<0)return
