@@ -11,6 +11,8 @@ for(let i=0;i<11;i++){let x=-6605-i*32;if(Math.abs(x+6840)<60||Math.abs(x+6750)<
 for(let i=0;i<8;i++)put(i%3+1,-6320-i*46,606+12*Math.sin(i),r()*.6-.3)
 for(let i=0;i<12;i++)put(9,-6350-i*29,1039+6*Math.sin(i),.1*Math.sin(i))
 for(let i=0;i<38;i++){let x=-6600-i*11;if(Math.min(Math.abs(x+6710),Math.abs(x+6950))<14)continue;put(13,x,692+19*Math.sin(x*.018)-12,r()*6,.72+r()*.3);if(i%3===0)put(14,x,850+30*Math.sin((-x-6580)*.014)-11.3,0)}
+for(let j=0;j<180;j++){let x=-6610-r()*417,z=741+r()*104;if(Math.min(Math.abs(x+6710),Math.abs(x+6950))<11||z>850+30*Math.sin((-x-6580)*.014)-51)continue;put(j%4?11:12,x,z,r()*6,.6+r()*.9)}
+for(let j=0;j<90;j++){let x=-6610-r()*410;if(Math.min(Math.abs(x+6840),Math.abs(x+6750))>25)put(j%4?11:10,x,900+r()*22,r()*6,.45+r()*.62)}
 for(let i=0;i<950;i++){let x=-4920-r()*2110,z=routeZ(x+400)+240+(r()-.5)*830;if(Math.abs(z-240-routeZ(x+400))<32||x< -6030&&z>570&&z<980||z>1012||Math.abs(x+6240)<25)continue;put(i%4?11:12,x,z,r()*6,.48+r()*1.6)}
 for(let i=0;i<100;i++){let x=-6200-r()*820;if(Math.abs(x+6750)>9&&Math.abs(x+6580)>32)put(11,x,969+r()*24,r()*6,.6+r())}
 }
