@@ -28,8 +28,17 @@ if(!hit)return
 let o=spawn({at:[7,x,hit.y+.01,z],rotation:[0,r+Math.PI,0],size:[1,1,1],passable:true,jewel:20,riot:true});gang.push(o);o.floorY=o.at.y;o.groundVerified=true;o.parts=[];o.valeHP=64;o.valeNext=time.now+1;o.phase=i;o.slot=i;o.valeWind=0
 function part(k,t,x,y){let b=spawn({convict:k+i%3*5,at:[t,x,y,0],passable:true,rotation:[0,0,0]});o.parts.push(b);return b}
 part(0,o,0,0);for(let s of [-1,1]){part(2,part(1,o,s*.291,1.404),0,-.335);part(4,part(3,o,s*.13,.89),0,-.424)}}
+// Keep one readout per victim, even across overlapping explosions.
+let labels=[]
+function showHit(p,o,n,dead,t){
+ const a=o.at,dist=g=>hypot(g.at.x-p.at.x,g.at.y+.9-p.at.y,g.at.z-p.at.z)
+ labels=labels.filter(e=>{if(e.until<=t)return false;if(e.o===o||!e.o.at){destroy(e.tag);return false}return true})
+ if(labels.length>=3){labels.sort((l,r)=>dist(l.o)-dist(r.o));if(dist(o)>=dist(labels[2].o))return;destroy(labels.pop().tag)}
+ const tag=spawn({at:[7,a.x,a.y+2,a.z],ends:t+.53,text:dead?(n>45?'DOWN':'KO'):'−'+Math.round(n),style:'font:900 30px Arial;color:#fff2bf;text-shadow:0 2px 4px #000;'})
+ labels.push({o,tag,until:t+.53})
+}
 export function wound(p,X,Y,Z,R,N,strong,um,only){let hit=false,t=time.now;for(let o of mob()){let a=o.at;if(only?only!==o:hypot(a.x-X,max(0,Math.abs(a.y+.91-Y)-.76),a.z-Z)>R+.32)continue;if(!(N>0))continue;hit=true;let n=Math.max(1,N);o.valeHP-=n;o.hitAt=t;o.valeWind=0;o.valeNext=t+.66;o.punch=0;let dead=o.valeHP<=0;if(dead){o.valeDead=true;o.fall=t;p.riotCount=(p.riotCount||0)+1;if(p.riotCount===10)page.moment('Ten down at Ryker’s',8,2)}
-p.riotDamage=(p.riotDamage||0)+n;if(!um)earnUM(p.voyage,min(6,n*.19));if(dead||!(o.grunt>t)){sound(pain[(dead?2:0)+(n>45||Math.random()>.55?1:0)],o,{gain:.83,rate:.83+Math.random()*.34});o.grunt=t+.33;spawn({at:[7,a.x,a.y+2,a.z],ends:t+.53,text:dead?(n>45?'DOWN':'KO'):'−'+Math.round(n),style:'font:900 30px Arial;color:#fff2bf;text-shadow:0 2px 4px #000;'})}}
+p.riotDamage=(p.riotDamage||0)+n;if(!um)earnUM(p.voyage,min(6,n*.19));if(dead||!(o.grunt>t)){sound(pain[(dead?2:0)+(n>45||Math.random()>.55?1:0)],o,{gain:.83,rate:.83+Math.random()*.34});o.grunt=t+.33;showHit(p,o,n,dead,t)}}
 return hit}
 export function aimMob(p){let c=mainCamera,a=c.at,r=c.rotation.y,k=c.rotation.x,best=Infinity,out;for(let o of mob()){let x=o.at.x-a.x,y=o.at.y+1-a.y,z=o.at.z-a.z,l=hypot(x,y,z),dot=(y*sin(k)-(x*sin(r)+z*cos(r))*cos(k))/l,d=l*(1-dot);if(l<85&&dot>.92&&d<best){best=d;out=o}}return out}
 export function step(dt){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=p.at,t=time.now;if(!v.inGame||a.space!==7||Math.abs(a.x+2280)>272||Math.abs(a.z+930)>201||v.hp<=0){yardSound(p,false,dt);while(gang.length)remove(gang[0]);p.riotActive=false;continue}yardSound(p,true,dt);if(v.mode!==3||p.fittingRoom||v.seat||p.fallState)return
