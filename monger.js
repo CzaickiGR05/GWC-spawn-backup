@@ -1,14 +1,14 @@
 import {sound} from 'lib/sound'
 const {sin,cos,hypot,min,max,exp,PI}=Math
 export function forge(at,yaw){let o=spawn({at,rotation:[0,yaw,0],fitting:true,passable:true});o.bits=[];pose(o,{},0);return o}
-function pose(o,j,dt,p){let t=time.now,n=0,speed=j.speed||0,walk=sin(j.phase||0)*speed,jet=j.jet,dash=j.dash>t,fire=j.aim>t,ult=j.ult>t,em=j.em>t?j.sign:-1,h=j.swing>t?sin(PI*(j.swing-t)/j.duration):0,slam=h&&j.combo>0?h:0,lean=dash?-.68:slam?-.88*slam:jet?-.24:-.05*speed
+function pose(o,j,dt,p){let t=time.now,n=0,speed=j.speed||0,walk=sin(j.phase||0)*speed,jet=j.jet,dash=j.dash>t,fire=j.aim>t,ult=j.ult>t,em=j.em>t?j.sign:-1,h=j.swing>t?sin(PI*(j.swing-t)/j.duration):0,slam=h&&j.combo>0?h:0,lean=fire?0:dash?-.68:slam?-.88*slam:jet?-.24:-.05*speed
 function bit(parent,k,x,y,z,a=0,b=0,c=0,size=1){let u=o.bits[n++],id=k+(j.ice?64:0);if(!u){u=spawn({castSteel:id,passable:true,at:[parent,x,y,z],rotation:[a,b,c]});o.bits.push(u)}u.castSteel=id;u.at=[parent,x,y,z];u.rotation=[a,b,c];if(k===2)u.size=[1.13,1.13,1.13];if(k===1)u.size=[1.18,1.28,1.18];if(k>=9)u.size=[size,size,size];return u}
-let body=bit(o,1,0,1.27+.048*Math.abs(walk)-.25*slam-(j.land>t?.12*sin((j.land-t)*10):0),0,lean,h&&!slam?sin((j.swing-t)*8):0)
+let body=bit(o,1,0,fire?1.27:1.27+.048*Math.abs(walk)-.25*slam-(j.land>t?.12*sin((j.land-t)*10):0),0,lean,h&&!slam?sin((j.swing-t)*8):0)
 bit(body,2,0,1.53,-.194,-lean*.8,em===2?.6*sin(t*10):0,em===3?.11*sin(t*17):0)
 bit(body,10,0,.75,-.67,0,0,0,ult?min(4,(2.85-j.ult+t)*1.4):.001)
 o.spin=(o.spin||0)+dt*(fire||em===0?min(45,10+150*(t-(j.wind||0))):0)
-for(let s of [-1,1]){let up=bit(body,3,s*.716,.971,0,fire?1.39+(j.pitch||0):slam?2.84*slam:em===1?1.25+.19*sin(t*8):dash?.76:h&&s===1?1.68:-.13-s*.53*walk,em===1?s*(.82+.24*sin(t*8)):fire?s*.16:0,s*(fire?.03:.27)),arm=bit(up,s>0?4:5,0,-.385,0,fire?.18:em===1?.66:.41);if(s>0)bit(arm,6,.187,-.102,0,0,o.spin)
-let thigh=bit(body,7,s*.263,-.055,0,.21+s*.75*walk-lean+.43*slam,0,s*.21),shin=bit(thigh,8,0,-.53,0,-.36-.65*max(0,-walk*s)-.84*slam);bit(shin,9,0,-.68,.185,0,0,0,jet||dash?.86+.15*sin(t*60):.001)} }
+for(let s of [-1,1]){let up=bit(body,3,s*.716,.971,0,fire?PI/2+(j["elev"+s]??j.pitch??0):slam?2.84*slam:em===1?1.25+.19*sin(t*8):dash?.76:h&&s===1?1.68:-.13-s*.53*walk,em===1?s*(.82+.24*sin(t*8)):fire?(j["turn"+s]||0):0,s*(fire?0:.27)),arm=bit(up,s>0?4:5,0,-.385,0,fire?0:em===1?.66:.41);if(s>0)bit(arm,6,.187,-.102,0,0,o.spin);if(fire&&j.flash>t&&j.side===s)spawn({at:[arm,s*.187,s>0?-.77:-.52,0],castSteel:10,size:[.55,.55,.55],passable:true,ends:t+.012})
+let thigh=bit(body,7,s*.263,-.055,0,.21+s*.75*walk-lean+.43*slam,0,s*.21),shin=bit(thigh,8,0,-.53,0,-.36-.65*max(0,-walk*s)-.84*slam);let bell=bit(shin,9,0,-.68,.185,0,0,0,jet||dash?.86+.15*sin(t*60):.001);if((jet||dash)&&p){spawn({wash:{birth:t,seed:t*37+s,core:true},at:[bell,0,-.18,0],ends:t+.02,passable:true});if(!(bell.next>t)){bell.next=t+.048;let r=p.rotation.y,a=p.at,x=s*.5,z=.47;spawn({at:[a.space,a.x+x*cos(r)+z*sin(r),a.y-1.78,a.z+z*cos(r)-x*sin(r)],wash:{birth:t,seed:t*47+s,core:false},passable:true,ends:t+1.05,"fx/emit":{mist:1.5,glow:3,out:6,push:[0,-6,0],lasts:.12},color:[.96,.03,60]})}}} }
 export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.forge,own=p.player===me;if(v.hero!==11||!v.inGame||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.forge=p.steel=null;p.radio?.stop(.1);if(own)p.size=[.6,1.8,.6]}continue}
 if(own&&p.size.y<3)p.size=[1.2,3.05,1.2];if(!o)o=p.forge=forge([p,0,-1.525,0],0)
 let j=p.steel||(p.steel={}),m=p.motion.move,t=time.now;j.speed=min(1,hypot(m.x,m.z)/5);j.phase=(j.phase||0)+dt*j.speed*7

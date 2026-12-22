@@ -62,6 +62,7 @@ export function siege(p,dt,input,boxes,fish,remove){
  if(p.shoulder||j.aim>t)j.pitch=k
  if(input.fire&&!(j.aim>t)){j.wind=t;j.next=t+.18;j.pending=true;tone('cdn/sfx-minigun-barrels-spinning-up.mp3',p)}
  if(input.fire)j.aim=t+.36
+ if(j.aim>t||j.pending){p.rotation.y=r;j.pitch=k}
  if(!j.pending&&!input.fire||j.next>t)return
  let rocket=!input.fire||((j.count||0)+1)%10===0;j.pending=false;j.count=(j.count||0)+1;j.next=t+.075;j.side=rocket?-1:1;j.aim=t+.29;v.charge=min(100,v.charge+1)
  tone(rocket?'cdn/sfx-rocket-launch.mp3':'cdn/sfx-heavy-machine-gun-single-shot.mp3',p,.48)
@@ -73,11 +74,16 @@ export function siege(p,dt,input,boxes,fish,remove){
   if(u.motorArt===undefined&&l>.2&&l<dist&&hypot(x-l*d[0],y-l*d[1],z-l*d[2])<radius){target=u;dist=l}
  }
  if(a.space===1){alarm(a.x,a.z,false);let person=bystander(p,o,d,dist);if(person){dist=hypot(person.x-o.x,person.y-o.y,person.z-o.z);j.hit=t+.18;target=null}}
- const x=a.x-.95*sin(r)+.82*j.side*cos(r),y=a.y+.5,z=a.z-.95*cos(r)-.82*j.side*sin(r),X=o.x+d[0]*dist-x,Y=o.y+d[1]*dist-y,Z=o.z+d[2]*dist-z,L=hypot(X,Y,Z)||1
+ // Solve in shoulder space, including lateral offset of each bore.
+ let s=j.side,dx=o.x+d[0]*dist-a.x,dz=o.z+d[2]*dist-a.z,dy=o.y+d[1]*dist-a.y-.716
+ let side=dx*cos(r)-dz*sin(r)-s*.716,forward=-dx*sin(r)-dz*cos(r),reach=max(.2,hypot(side,forward)),offset=s*(rocket?.184:.187)
+ let turn=atan2(-side,forward)+Math.asin(offset/reach),pitch=atan2(dy,Math.sqrt(reach*reach-offset*offset)),yaw=r+turn,len=rocket?.886:1.148
+ j['turn'+s]=turn;j['elev'+s]=pitch;j.flash=t+.036
+ const x=a.x+s*.716*cos(r)+offset*cos(yaw)-len*sin(yaw)*cos(pitch),y=a.y+.716+len*sin(pitch),z=a.z-s*.716*sin(r)-offset*sin(yaw)-len*cos(yaw)*cos(pitch),X=o.x+d[0]*dist-x,Y=o.y+d[1]*dist-y,Z=o.z+d[2]*dist-z,L=hypot(X,Y,Z)||1
  let rot=[atan2(Y,hypot(X,Z)),atan2(-X,-Z),.24*j.side],dur=min(.48,max(.038,L/(rocket?86:340))),at0=[a.space,x,y,z]
- spawn({castSteel:10,at:at0,passable:true,ends:t+.048,size:[.56,.56,.56]});let shell=spawn({castSteel:11,at:at0,passable:true,rotation:rot,ends:t+.54});j.shells=j.shells||[];j.shells.push({shell,t,x,y,z,r});let blade=spawn({castSteel:rocket?10:12,at:at0,passable:true,size:[.81,.81,.81],rotation:rot,ends:t+dur}),wake=spawn({crescent:5,at:at0,rotation:rot,passable:true,ends:t+dur})
+ if(!rocket){let shell=spawn({castSteel:11,at:at0,passable:true,rotation:rot,ends:t+.54});j.shells=j.shells||[];j.shells.push({shell,t,x,y,z,r})}let blade=spawn({castSteel:rocket?10:12,at:at0,passable:true,size:[.81,.81,.81],rotation:rot,ends:t+dur}),wake=spawn({crescent:5,at:at0,rotation:rot,passable:true,ends:t+dur})
  j.flights=j.flights||[];const flight={start:t,dur};j.flights.push(flight)
- flight.fly=(q)=>{if(!blade.at||!wake.at)return;let point=[a.space,x+q*X,y+q*Y,z+q*Z];blade.at=point;blade.rotation.z=q*L*1.54;wake.at=point;wake.size=[1,1,min(3.35,L*q)]}
+ flight.fly=(q)=>{if(!blade.at||!wake.at)return;let point=[a.space,x+q*X,y+q*Y,z+q*Z];blade.at=point;blade.size.z=min(.81,q*L);blade.rotation.z=q*L*1.54;wake.at=point;wake.size=[1,1,min(3.35,L*q)]}
  // The reticle selects on release; damage lands with the leading edge.
  flight.land=()=>{if(a.space!==at0[0])return;if(target?.at&&list.includes(target)&&!(target===fish&&!v.boss))hit(target,rocket?62:14);else if(surface&&dist===surface.distance)rebound(p,surface,d);if(rocket){tone('cdn/sfx-heavy-explosion.mp3',[a.space,x+X,y+Y,z+Z]);for(let u of list)if(u!==target&&u.at&&hypot(u.at.x-x-X,u.at.y-y-Y,u.at.z-z-Z)<5)hit(u,47);burst([a.space,x+X,y+Y,z+Z],3)}if(target||surface)burst([a.space,x+X,y+Y,z+Z],.58)}
 }
