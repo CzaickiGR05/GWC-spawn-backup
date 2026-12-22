@@ -87,7 +87,7 @@ function alternate(p,i,first){return choose(p,first,variants[i])}
 import {peterSays,peterPose} from './parker'
 import {emote} from './wings'
 import {royal,quip} from './iron'
-function reaction(p,k){if(p.voyage.hero===7){salute(p,k,tell);return}if(p.voyage.hero===6){command(p,k,tell);return}if(p.voyage.hero===5){royal(p,k,tell);return}if(p.voyage.hero===4){quip(p,k,tell);return}if(p.voyage.hero===3){peterSays(p,k);return}if(p.voyage.hero===2){emote(p,k);return}p.idleBlock=time.now+4;act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(p,16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(p,k))}
+function reaction(p,k){p.applauseAt=time.now+2.65;if(p.voyage.hero===7){salute(p,k,tell);return}if(p.voyage.hero===6){command(p,k,tell);return}if(p.voyage.hero===5){royal(p,k,tell);return}if(p.voyage.hero===4){quip(p,k,tell);return}if(p.voyage.hero===3){peterSays(p,k);return}if(p.voyage.hero===2){emote(p,k);return}p.idleBlock=time.now+4;act(actor(p),['hello','cheer','no','laugh'][k]);speak(p,p.voyage.hero?alternate(p,16+k,'cdn/value.15b6eb248dd91778d9ce2caed1f7d03c008b7b2f9cce905d125e6c5d809fa682.mp3'):take(p,k))}
 import {startCase,investigate} from './firstLight'
 import {startCove,cove} from "./cove"
 import {pinsNear} from './crests'
