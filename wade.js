@@ -4,7 +4,26 @@ export const wade={id:'deadpool',humanoid:true,name:'Deadpool',title:'The Merc w
 // The cut number travels with the costume, never the tab or filtered grid index.
 const film='Deadpool & Wolverine (2024)',sequel='Deadpool 2 (2018)',origin='X-Men Origins: Wolverine (2009)'
 // 448 x 392 photographs of the fitted game meshes, cached for the grid and HUD.
-const portraits=['cdn/value.4045cfe8555760ab28e08e3812d54a4eb38387e4aefeb686531f97397cc67223.webp', 'cdn/value.2448257535213c13741d8465865cc4024981796c4f804688ce66313200e7ff71.webp', 'cdn/value.4e8d773e39118474d38f304bcc61332789f09669aea5a8eab6c44a86954fe384.webp', 'cdn/value.f617100268d446d7ac75061cde66ded5beba9dff47941648ce670726ecab6b80.webp', 'cdn/value.c05e4bd40de25d4c76a25e9bc5bd5851edb15ba8553aba9ba1d9bedc7395d295.webp', 'cdn/value.50140e7935299f4c2d038a5b64d2869fec04897a4351fcb4ff4d1167d2a64742.webp', 'cdn/value.238e1d28cdda66180f8d2c6a9a023183ebf32b6324c719cf0d41407dc6392bab.webp', 'cdn/value.24dc7951fd70a9fd603728599f7c3527587660e154971f5d5e726295db4fe5fb.webp', 'cdn/value.3ea81baaa4ec06766da62e84e7af969fec6b1980f9fbe67f87745a99fb2790a1.webp', 'cdn/value.776a20457490d701c5a78a1eb1a371cbd52295316ad220bfb2890823bc3eed87.webp']
+const portraits=['cdn/value.4045cfe8555760ab28e08e3812d54a4eb38387e4aefeb686531f97397cc67223.webp', 'cdn/value.2448257535213c13741d8465865cc4024981796c4f804688ce66313200e7ff71.webp', 'cdn/value.4e8d773e39118474d38f304bcc61332789f09669aea5a8eab6c44a86954fe384.webp', 'cdn/value.f617100268d446d7ac75061cde66ded5beba9dff47941648ce670726ecab6b80.webp', 'cdn/value.c05e4bd40de25d4c76a25e9bc5bd5851edb15ba8553aba9ba1d9bedc7395d295.webp', 'cdn/value.50140e7935299f4c2d038a5b64d2869fec04897a4351fcb4ff4d1167d2a64742.webp', 'cdn/value.238e1d28cdda66180f8d2c6a9a023183ebf32b6324c719cf0d41407dc6392bab.webp', 'cdn/value.24dc7951fd70a9fd603728599f7c3527587660e154971f5d5e726295db4fe5fb.webp', 'cdn/value.3ea81baaa4ec06766da62e84e7af969fec6b1980f9fbe67f87745a99fb2790a1.webp', 'cdn/value.776a20457490d701c5a78a1eb1a371cbd52295316ad220bfb2890823bc3eed87.webp',
+ 'cdn/value.c43d9b1915aad8b75cbf1d24be237076f15547461194c229b3d055f395b318c0.webp',
+ 'cdn/value.2426e1e57d42eca2fead85aabd8763ad021c5745af1d5dc17fbf97622f8871f6.webp',
+ 'cdn/value.812fe40a1948aad2ece03a094b628fb43ba1aed99901a8b4b9663c1fb54d8a6b.webp',
+ 'cdn/value.916227d2807a41ec848a36ae8c2b873312fc36d82c2d37aaf1860ab9cc7bc3ea.webp',
+ 'cdn/value.56d7fc01e9df7294b480b34c1231e3e6eca05507e303589c029c75edc358efc8.webp',
+ 'cdn/value.ca314872ea905eac351f68beed412f997a73359147ea8e1a3b70eb5f14ce0117.webp',
+ 'cdn/value.f8001eca694a0d43021b5e9a0e665ad0610f4ff313d4feb5b9a7d0c266739d51.webp',
+ 'cdn/value.b7627a96f9a08b2e4c57eb453cf81186e03771c4e588f046c73c95647c3e5703.webp',
+ 'cdn/value.3a5b24c9ad87efc68beaa1d9b7eac029de3787e70a9014042bb22c5d358784ef.webp',
+ 'cdn/value.2430f385729189f68432cb275c91891a5bb405e3947957a6b454ea2d2aa24117.webp',
+ 'cdn/value.942d970b92b04e49b9be699b7564bed54a553d2b88e0328b01013d17ebb2f627.webp',
+ 'cdn/value.6b0b14b93b4ce990921417b5546b3cacc1c3222bf5b00e509a8b2b64c9b3af5f.webp',
+ 'cdn/value.af7bf84cec6e2bc9f570d659afbbb8295b4bd023dbb87ba9d10b87bfd1551807.webp',
+ 'cdn/value.4c36f8897787fe018ef4abacd0cab15f27f899963b8261236790330c150fceaf.webp',
+ 'cdn/value.d5f74a18bed891e30b7d6fddb2b175a8e4bf423a068f89936c33f4674f909bb8.webp',
+ 'cdn/value.414a9363c7619560af6c920992cb269f9f2ca33c369340bd17dea117d0f2ff8e.webp',
+ 'cdn/value.e4a75ef6ed3abf743a1829c6034cb5022e1150216f2307ded43a874f160aa76c.webp',
+ 'cdn/value.6eaa6a017f768213ba98f85139bc510d8f0cccc8d9a98dd1164f7fdba014d44f.webp',
+ 'cdn/value.e6bcf20567eab266f58f212bd1c961422291c903e2a697e2511720651548ec96.webp']
 const batch=[
  ['dp_e10005_dusty','Dusty',0,sequel,'Ash in the weave, soot in every seam. The red light on that restraint means the power dampener is armed.'],
  ['dp_e10005_tva_fresh','TVA Fresh',0,film,'Straight from the TVA tailor. Bright crimson panels, sharper seams and not a scratch on the new hardware.'],
