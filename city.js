@@ -9,9 +9,9 @@ export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)
 import {prison} from './prison'
 import {strand} from './midwayNY'
 export function build(){
-spawn({ny:true,libertyHarbor:true,at:[7,-3324,0,562],passable:false});
-for(let i=0;i<124;i++){let a=i*2.39996,r=.54+.215*(i*.618%1),z=Math.cos(a)*r*100,x=Math.sin(a)*r*139-.27*z;if(Math.hypot(x-36,z-12)>53&&Math.abs(z-12)>8&&Math.abs(x-36)>8)tree(x-3360,z+550,.83+i%7*.12)}
-for(let i=0;i<21;i++){let z=643+3*i;box(-3324,.31,z,8,.44,3.01,steel);for(let s of [-1,1]){box(-3324+s*3.8,-1,z,.23,5,.23,dark);box(-3324+s*3.8,1.47,z,.12,.13,3.01,cream)}}box(-3324,.31,708,44,.44,10,steel);sign(-3324,3.8,640,'L I B E R T Y   I S L A N D',81)
+spawn({ny:true,libertyHarbor:true,at:[7,-3894,0,522],passable:false});
+for(let i=0;i<124;i++){let a=i*2.39996,r=.54+.215*(i*.618%1),z=Math.cos(a)*r*100,x=Math.sin(a)*r*139-.27*z;if(Math.hypot(x-36,z-12)>53&&Math.abs(z-12)>8&&Math.abs(x-36)>8)tree(x-3930,z+510,.83+i%7*.12)}
+for(let i=0;i<21;i++){let z=603+3*i;box(-3894,.31,z,8,.44,3.01,steel);for(let s of [-1,1]){box(-3894+s*3.8,-1,z,.23,5,.23,dark);box(-3894+s*3.8,1.47,z,.12,.13,3.01,cream)}}box(-3894,.31,668,44,.44,10,steel);sign(-3894,3.8,600,'L I B E R T Y   I S L A N D',81)
 strand(box,sign,tree)
 
 for(let j=0;j<3;j++){let o=owls[41+j];spawn({ny:true,spireNY:j+1,at:[7,o.x,0,o.z],passable:false});sign(o.x,7.3,o.z+30.54,o.name.toUpperCase(),111)}
@@ -22,6 +22,11 @@ for(let i=-5;i<=0;i++)for(let j=-4;j<=6;j++){
  box(a,h/2,z,27,h,48,d===1?steel:brick,1);box(a,h,z,27.45,.7,48.5,cream);box(a,h+3,z-8,10,6,13,dark);box(a,2.4,z+24,6,4.5,1,dark);box(a,4.75,z+25,8,.35,3,cream);tree(a+6,z+26,1.4)}
 }
 prison(box,sign,tree);
+// Central Park mall and reservoir
+for(let i=1;i<1030;i++){let a=i*.618034%1*132-66,b=i*.41713%1*292-146,D=Math.hypot(a/46,(b+86)/39),k=Math.abs(a-9*Math.sin(b*.048));if(D<1.25||Math.abs(Math.abs(a)-54+5*Math.sin(b*.063))<4||Math.abs(b-10*Math.cos(a*.063))<4||k<5&&b> -48||Math.abs(b+86)<4&&Math.abs(a)>43||Math.hypot(a+17,b-56)<28||Math.hypot(a-40,b+40)<14)continue;tree(a-3040,b-200,.57+.94*(i*.137%1),column(a-3040,b-200,7)-.31)}
+for(let j=0;j<11;j++)for(let side of [-1,1]){let b=14+12*j,a=9*Math.sin(b*.048)+side*4.4,x=a-3040,z=b-200;tree(x,z,1.28);box(x,.89,z+4,.63,.14,2.33,brick);for(let d of [-.85,.85])box(x,.57,z+4+d,.51,.62,.11,dark);box(x+side*.31,1.2,z+4,.09,.58,2.3,brick);box(x,2.31,z-4,.116,4.12,.116,dark);box(x,4.51,z-4,.41,.58,.41,cream);box(x,4.84,z-4,.54,.12,.54,dark)}
+sign(-3046,2.45,-50,'CENTRAL PARK   /   THE MALL',55);box(-3046,1.37,-50,.17,2.5,.19,dark)
+
 for(let j=0;j<7;j++)for(let k=-3;k<3;k++){
  let R=142+j*18,D=Math.PI/6,N=Math.round(R*D/2.8)
  for(let i=3;i<N-3;i++)for(let side of [-1,1]){
@@ -55,6 +60,7 @@ for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],pas
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
 spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=u===5&&v===5?1080:v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
+if(u>=-1&&u<=0&&v>=-4&&v<=-1){if(i===9){tree(x,z,6);box(x,11,z,3,22,3,brick);for(let j=0;j<8;j++)box(x+Math.sin(j*2)*8,19+j*2,z+Math.cos(j*2)*8,7,7,8,steel,2,j,.44);sign(x,4,z+1.6,o.label,54)}continue}
 if(i===45){spawn({ny:true,parkAve:true,at:[7,x,0,z],passable:false});spawn({ny:true,terminalNY:true,at:[7,x,0,z],passable:false});sign(x,26.14,z+26.72,'G R A N D   C E N T R A L   T E R M I N A L',91,'#f7d691');for(let s of [-1,1]){for(let j=0;j<4;j++){let a=x+s*(20+j*3);box(a,2.61,z+29,.16,4.61,.16,dark);box(a,5,z+29,.48,.68,.48,cream)}tree(x+s*28,z+27)}continue}
 if(i>=41)continue;if(u< -2||i===13){if(v>=0&&v<=2)kitchen(x,z,box,sign,tree);continue}
 if(u===4&&v===0){for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(j*k)tree(x+j*11,z+k*10,1.46);continue}
@@ -156,7 +162,9 @@ quay(269,-212,589,-212);quay(611,-212,691,-212);quay(691,-212,691,-72);quay(691,
 quay(428,-371,428,-351);quay(757,-371,757,-351)
 for(let axis=0;axis<2;axis++)for(let x of axis?[-280,-200,-120,-40,40,120,200,280]:[-3120,-3040,-2960,-2640,-2560,-2480,-2400])for(let s of [-1,1]){
 let west=axis&&[40,120].includes(x)?160:0;let start=axis?-3195-west:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310)+west:x< -2800?760:539
-function run(j,walk){let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?10.65+j%3*.29:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
+if(axis&&x<0&&x!==-40)continue
+if(!axis&&x===-3040){start=-37;len=378}
+function run(j,walk){if(!walk&&!axis&&(x===-3040||x===-2960))return;let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?10.65+j%3*.29:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
 let d=((j*59.57+x*5.283+s*13+900000-s*time.now*speed)%len)+start
 let t=spawn({ny:true,...(walk?{avatar:{person:folk[i],grounded:true},size:[.53,H,.53]}:{taxi:(j+Math.abs(x)+s+6)%6}),at:[7,axis?d:side,walk?.31+H/2:.18,axis?side:d],rotation:[0,a,0],passable:true});t.lane=[x,s,j,axis,start,len,speed]}
 for(let j=0;j<len/79;j++)run(j,false)
