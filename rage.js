@@ -15,7 +15,7 @@ function tone(name,p,gain=.54,rate=1){sound(name,p,{gain,rate})}
 function reset(j){j.swing=j.em=j.drive=j.aim=j.vault=j.idle=j.dash=j.shot=j.release=j.contact=j.repeat=0;j.pending=j.queue=j.glide=false}
 export function smash(p,dt,input,boxes,fish,remove){
  const v=p.voyage,a=p.at,m=p.motion.move,t=time.now,j=p.gamma||(p.gamma={}),r=p.strikeYaw??mainCamera.rotation.y,k=mainCamera.rotation.x
- if(p.fallState||v.seat){reset(j);return}
+ if(p.fallState||v.seat){j.diving=false;j.smashLand=false;reset(j);return}
  let list=(a.space===4||a.space===7)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[]
  if(fish)list.push(fish)
  for(let u of near(p,95,'motorArt'))list.push(u)
@@ -29,11 +29,17 @@ export function smash(p,dt,input,boxes,fish,remove){
   if(!um&&u.jewel===undefined)earnUM(v,9)
   j.hit=t+.16;return true
  }
- function wave(d,n,front=false,um=false){for(let u of new Set(list)){let q=u.at;if(!q)continue;let x=q.x-a.x,z=q.z-a.z;if(hypot(x,q.y-a.y,z)<d&&(!front||-x*sin(r)-z*cos(r)>.33*hypot(x,z))){if(um&&j.done.has(u))continue;if(um)j.done.add(u);if(hit(u,n,um)){p.impactTime=t-.24;tone('cdn/sfx-heavy-body-thud-on-dirt.mp3',p)}}}}
+ function wave(d,n,front=false,um=false){for(let u of new Set(list)){let q=u.at;if(!q)continue;let x=q.x-a.x,z=q.z-a.z;if(hypot(x,q.y-a.y,z)<d&&(!front||-x*sin(r)-z*cos(r)>.33*hypot(x,z))){if(um&&j.done.has(u))continue;if(um)j.done.add(u);if(hit(u,n,um)){p.impactTime=t-.24;if(!(j.smashPose>t))tone('cdn/sfx-heavy-body-thud-on-dirt.mp3',p)}}}}
  if(j.shards)j.shards=j.shards.filter(({chip,d,now,pos})=>{let e=t-now;if(!chip.at||e>.52)return false;chip.at=[a.space,pos[0]+sin(d)*e*6,pos[1]+e*(3+sin(5*d)*2-11*e),pos[2]+cos(d)*e*6];chip.rotation.y=e*19;return true})
+ if(j.smashLand){j.smashLand=false;j.landed=false;wave(12,130);p.impactTime=t;earnUM(v,6);tone('cdn/sfx-heavy-metal-ground-slam.mp3',p,.86,.72);page.moment('HULK SMASH!',{after:2})}
+ if(j.diving)return
  if(j.landed){j.landed=false;wave(8,55)}
  if(input.ultimate&&v.charge>=100&&!(j.ult>t)){reset(j);exert(p,2);j.done=new Set();j.ult=t+2.1;j.beat=t+.35;j.count=0;v.charge=0;p.umLeft=75;p.spSafe=j.ult;if(!merged(p))tone('cdn/sfx-deep-guttural-monster-roar.mp3',p,1);return}
  if(j.ult>t){if(t>=j.beat&&j.count<3){j.beat+=.7;let d=14+11*j.count++;quake(p,d);wave(d,220,false,true)}return}
+ if(input.fight&&m.airborne&&!m.swims){
+  j.diving=true;j.dropStart=t;j.cling=j.em=j.swing=j.contact=j.clap=j.boom=j.aim=j.load=0;j.wind=null;j.pending=j.queue=j.hard=false;j.combo=0
+  p.closeLink=null;m.x*=.1;m.z*=.1;m.vy=3;exert(p,2);tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.8,.53);return
+ }
  if(input.fight||input.fire||input.trick)j.em=0
  if((input.trick||v.spDodge.pressed)&&!(j.cd>t)){exert(p,1);j.clap=t+.7;j.boom=t+.35;j.cd=t+2;p.spSafe=t+.8}
  if(j.boom&&t>=j.boom){j.boom=0;quake(p,16,true);wave(17,81,true);earnUM(v,6);for(let i=-3;i<=3;i++){let f=[-sin(r+i*.2),0,-cos(r+i*.2)],h=raycast(a,f,14,p);if(h)rebound(p,h,f,true)}}

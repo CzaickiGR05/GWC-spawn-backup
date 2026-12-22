@@ -395,3 +395,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Original shared melee assist. My picks: 3.8m target search, up to 1.8m grounded step, stick bias, brief facing hold. Preserve individual moves and camera control.
 
 2026-12-22 • Center sounds attached to the local player and local dialogue instead of panning to the offset shoulder view. Keep environmental and inmate audio spatial.
+
+2026-12-22 • Hulk aerial melee: brief overhead gather, straight dive and one landing quake. My picks: 12 m radius, 130 damage, separate from ordinary hard landing and UM.
