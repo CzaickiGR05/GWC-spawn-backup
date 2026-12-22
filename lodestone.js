@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=154
+export const schema='bool',bounds=244
 export const surfaces={ruin:'cdn/texture-weathered-grey-brown-rough-cut-fieldstone-block-wall-lime-mortar.png.pbr.json',ironOx:'cdn/texture-weathered-dark-rusted-industrial-steel-with-peeling-black-paint.png.pbr.json',cementOx:'cdn/texture-cracked-weathered-mossy-concrete.png.pbr.json',ivyOx:'cdn/texture-small-dense-dark-green-hedge-leaves.png.pbr.json'}
 export const shader=material(surfaces)
 export function mesh(m){build(m,g=>{
@@ -12,6 +12,15 @@ function b(c,x,y,z,w,h,d,n=0,t=1){g.save();color(c);let row=(Y,s)=>Array.from({l
 function arc(c,x,y,z,r,w,d,a=0,end=T,n=80){g.save();color(c);let row=t=>[[0,-1],[w,-1],[w,1],[0,1]].map(([k,s])=>[x+(r+k)*Math.sin(t),y+(r+k)*Math.cos(t),z+s*d/2]);let q=row(a);g.quad(...q);for(let j=1;j<=n;j++){let u=row(a+(end-a)*j/n);join(q,u);q=u}g.quad(...q);g.restore()}
 function plant(x,y,z,w){b(M,x,y,z,w,w*.54,w*.86,9,.58);b(M,x,y+w*.49,z,w*.64,w*.18,w*.59,8,.26)}
 function ivy(x,y,z,width,len){for(let j=0;j<width*2;j++){let X=x+(r()-.5)*width,H=len*(.18+.82*r()),n=Math.ceil(H/.41);for(let k=0;k<n;k++){X+=r()*.36-.18;let w=(1-k/n*.72)*(.58+r()*.71);b(M,X,y-k*.41,z+r()*.29,w,.54,w*.72,6,1.22);if(k===0)plant(X,y,z,w*1.32)}}}
+// Feeder line: crossarms, porcelain and slack cable
+let prev
+for(let z of [110,94,80,66,51,33,16]){
+ let t=Math.min(1,Math.max(0,(z-49)/58)),x=9.6-40*t*t*(3-2*t)+Math.max(0,z-85)*.104
+ b(F,x,.1,z,.45,10,.45,12,.61);b(C,x,.13,z,.79,1.32,.79,8);b(F,x,9,z,4.7,.28,.23);for(let k of [-1,1])turn(x+k*.77,8.36,z,0,0,-k*.88,()=>b(F,0,-1,0,.13,2,.12));
+ for(let k of [-1.94,0,1.94]){for(let i=0;i<4;i++)b(A,x+k,9.27+i*.17,z,.32,.16,.32,10,.6);if(prev){let row=u=>{let X=x+k+(prev[0]-x)*u,Y=9.94-5.1*u*(1-u),Z=z+(prev[1]-z)*u;return [[X-.04,Y,Z],[X,Y+.058,Z],[X+.04,Y,Z],[X,Y-.058,Z]]};g.save();color(D);for(let j=0;j<16;j++)join(row(j/16),row((j+1)/16));g.restore()}}
+ prev=[x,z]
+}
+for(let s of [-1,1])for(let j=0;j<88;j++){let z=50+r()*52,t=(z-49)/58,x=-40*t*t*(3-2*t)+s*(10.8+r()*5);if(x>8&&x<13&&z<59)continue;plant(x,.21,z,.7+r()*2.5);if(j%6===0)b(S,x,.18,z,2.3,1.13,1.72,7,.65)}
 // Reclaimed generator court
 b(C,0,.17,-3,56,.34,35);for(let j=0;j<10;j++)for(let s of [-1,1])b(C,s*1.8,.19,16+j*3.42,3.55,.23+r()*.08,3.36)
 for(let s of [-1,1]){

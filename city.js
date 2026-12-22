@@ -1,3 +1,4 @@
+import {column} from './land/ground'
 import {owls} from './marvel'
 const steel=[.58,.044,236],glass=[.48,.078,235],cream=[.81,.037,81],dark=[.29,.028,252],brick=[.52,.105,36],red=[.59,.21,24],green=[.51,.12,143]
 function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=true){return spawn({ny:true,highrise:k,at:[1,x,y,z],size:[w,h,d],rotation:[0,r,roll],color:c,passable:!solid})}
@@ -7,7 +8,7 @@ export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)
 export function build(){spawn({ny:true,passable:false,at:[1,-2800,-41.35,0],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-2;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(i===36){spawn({ny:true,lodestone:true,passable:false,at:[1,x,0,z]});let seed=434;function roll(){seed=seed*16807%2147483647;return seed/2147483647}
-for(let j=0;j<330;j++){let a=roll()*101-54,b=roll()*125-59;if((Math.abs(a)>30||b< -22||b>19&&Math.abs(a)>8+b*.2)&&Math.abs(b-40)>10&&Math.abs(Math.abs(a)-40)>10)tree(x+a,z+b,1+roll()*1.59)}
+for(let j=0;j<1290;j++){let a=roll()*137-80,b=roll()*184-77,t=Math.max(0,Math.min(1,(b-49)/58)),d=Math.abs(a+40*t*t*(3-2*t));if(b>43?d<14||b>94&&roll()<(b-94)/16:Math.abs(a)<30&&b> -22&&(b<20||Math.abs(a)<8+b*.25))continue;let h=column(x+a,z+b,1),k=.57+roll()*1.92;if(h>.01)spawn({ny:true,borough:j%17===2?6:j%5,at:[1,x+a,h-.31,z+b],size:[k,k,k],passable:true})}
 for(let s of [-1,1]){tree(x+15*s,z-3,2.19);tree(x+26*s,z-1,1.74);for(let j=0;j<13;j++)tree(x+s*(8+roll()*26),z+16+roll()*7,.4+roll()*.79)}
 for(let [a,b] of [[0,-5],[0,-16],[-7,5],[7,5],[-18,4],[18,4]])spawn({ny:true,passable:true,at:[1,x+a,4,z+b],color:Math.abs(a)>10?[.86,.13,60]:[.74,.2,329],'light/lamp':{intensity:64,range:13,castShadow:false}});continue}
 if(i===34){for(let y of [3.87,8.52])for(let a of [-25,-14,0,14,25])spawn({ny:true,passable:true,at:[1,x+a,y,z+(a===0?11:-2)],color:[.95,.076,71],'light/lamp':{intensity:24,range:8,castShadow:false}});function pane(a,b,w,h=2.85,ys=[1.91,6.46],side=false){for(let Y of ys)spawn({ny:true,flightGlass:true,passable:false,at:[1,x+a,Y+h/2,z+b],size:[w,h,.064],rotation:[0,side?1.571:0,0]})}
