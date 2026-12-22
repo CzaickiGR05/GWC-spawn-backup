@@ -167,16 +167,16 @@ export const firstGear={
    "cdn/value.de0e43e0f26efd938e1c466d2c702c4ed3cf1f326950b3079f58b70b92fdc74c.mp3"
   ],
   "26": [
-   "Even this little scooter shall yield to me.",
-   "cdn/value.78151210419650482f3d76649f1a10a2930388a291b48d6711f5d97b6c7ed49d.mp3"
+   "A steed fit for Doom's honor guard.",
+   "cdn/value.65ee26ed2d0f99eb49fa3e2a8e8bde3e7dc256ea2164715888bbc15524537269.mp3"
   ],
   "24": [
-   "A steed fit for my honor guard.",
-   "cdn/value.81ebef5e3371fee27e25fcaadfa03a9f8217ca563c744edc9789f1e843403d64.mp3"
+   "Even this little scooter shall yield to Doom.",
+   "cdn/value.c01128f4e5b227f3ec3a8cadc973e586e28f442f99625c287aa119f51460e99f.mp3"
   ],
   "30": [
-   "Prepare a broadcast to my subjects.",
-   "cdn/value.9f3765d8e250727801ed7b9b17fd68eb0b2f9c1ee5e32891710578c10ba111e5.mp3"
+   "Prepare a broadcast to Doom's subjects.",
+   "cdn/value.9fa10a9c0917528614d518fab67fbb5265784d3453b7e5d53014aa8adc1b9d91.mp3"
   ]
  },
  "6": {
