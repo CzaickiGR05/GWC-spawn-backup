@@ -367,3 +367,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • DualSense firing moves R1 → R2 by request. Swing and jet/glide swap to R1 to clear the trigger. L2 + R2 takes priority at full charge. Driving and menu triggers stay put.
 
 2026-12-22 • Standing creator rule supersedes prior full-charge exception: ALL DualSense UMs use L1 + R1, even if future briefs say L2 + R2. L2 + R2 always aims and fires.
+2026-12-22 • No glide for Jason. Use his grounded walk and normal gravity instead of lunar movement.
