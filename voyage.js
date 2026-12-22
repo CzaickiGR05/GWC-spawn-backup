@@ -16,7 +16,7 @@ if(!transfer(p)){soundtrack(v,p);trails(p)}}
 
 let city,active=-1,buildIsland
 function transfer(p){let v=p.voyage,id=v.inGame?((v.seat?.at||p.deck?.boat?.at||p.at).space===4?2:(v.seat?.at||p.at).x< -1500?3:1):0
- if(active===id&&!p.crossing){if(id===3&&city&&p.cityRev!==19){city.clear();city.build();p.cityRev=19}return false}
+ if(active===id&&!p.crossing){if(id===3&&city&&p.cityRev!==20){city.clear();city.build();p.cityRev=20}return false}
  if(!p.crossing){
   if(city)city.clear();realmOn(false);for(let o of having('harbor'))destroy(o);if(active!==2)for(let o of having('realm'))if(o.realm)destroy(o)
   active=0;if(!id)return false
@@ -27,7 +27,7 @@ function transfer(p){let v=p.voyage,id=v.inGame?((v.seat?.at||p.deck?.boat?.at||
  if(!trip.requested){trip.requested=true;let job=trip.id===3?import('./city.js').then(m=>{city=m}):trip.id===1?import('./islandBuild.js').then(m=>{buildIsland=m.setHarbor}):prepareValley();job.then(()=>trip.ready=true).catch(()=>trip.failed=true)}
  if(trip.failed||v.pause.pressed){destroy(trip.card);p.crossing=null;v.inGame=false;v.mode=0;v.destination=0;p.at=[2,0,900,0];return true}
  if(!trip.ready)return true
- if(trip.id===3){city.build();p.cityRev=19}else if(trip.id===1)buildIsland(true);else realmOn(true);trip.created=true;return true}
+ if(trip.id===3){city.build();p.cityRev=20}else if(trip.id===1)buildIsland(true);else realmOn(true);trip.created=true;return true}
  for(let o of having(trip.id===3?'ny':trip.id===1?'harbor':'realm')){active=trip.id;if(active===1)buildIsland(true);destroy(trip.card);p.crossing=null;return false}return true}
 
 import {groups as buses,output as mixOut} from 'lib/sound/core'
