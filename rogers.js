@@ -12,3 +12,6 @@ tourBusts.forEach((src,i)=>steve.skins[i+1].thumbnailAsset=src)
 
 import {campaign} from "./campaign"
 campaign(steve)
+
+const legends=["cdn/value.89a0f54e835b06706645adf661b7e2e0829fd622024a37e18984ebb5a0dbe87a.webp", "cdn/value.5dd5678af0e176f63263381add48d969b533c1c28f2b8450ccfc65833064945b.webp", "cdn/value.4beaff3e123dd5b003f913359bdb016fd96560851219e6a20f018701534bf252.webp", "cdn/value.7eb28c4c9004b4367f731a3359877e98e8b0933388c85f7dbceef713f63cbc21.webp", "cdn/value.9c5cc20c6528d0b166814e2219fce1095bd6e196fe6fe692f8d215eac5b32c1f.webp", "cdn/value.aaa85270e5a5daf310c81cfdc9c5803f1741ce693ff99343a1a650888da1d7ee.webp", "cdn/value.5e0fdb5b2a967f8e1d349a9b0f065ffe601aab06dbfda2e08cc239bf04be6156.webp", "cdn/value.b856d5486e48393e960425c75ea83398918c23743b84014616d468baea45b252.webp", "cdn/value.7a7599eb6bbdcb3d0f9b507347d7dc238d30a596bc18536977c4efb9528363fe.webp", "cdn/value.6e5d1fa8d977209e1c9c5c024c996fe07cd4c8c6b16982cf7da090871c9ff0af.webp"]
+for(let s of steve.skins)if(s.visualOverride.service>=21)s.thumbnailAsset=legends[s.visualOverride.service-21]
