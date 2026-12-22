@@ -351,3 +351,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Venom 16, SPUMC only. Peter traversal and custom symbiote poses. My tuning: 385 HP, lunge heals 4% per hit, 3.6s Venom-Mobile at 32 m/s. Boss UM cap 15% above 5%. No new VU.
 
 2026-12-22 • Venom-Mobile reference: gaping grille, teeth above and below, eye lamps and curling tongue.
+2026-12-22 • Venom swing and zip strands now follow each posed palm at draw time instead of fixed shoulder offsets. White webs unchanged.
