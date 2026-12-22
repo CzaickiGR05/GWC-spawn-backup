@@ -361,3 +361,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Jason: weighted stride, braced impacts, delayed blade and planted legs. My pick: Jason Weight 1; move speeds and combat windows unchanged.
 
 2026-12-22 • Jason uses chassis-specific hip heights and grip targets instead of a low shared crouch. Driving physics unchanged.
+
+2026-12-22 • Jason Standalone 2–7, six PBR cuts rendered on his live rig. Part 3 stays first, only body pieces vary, never the weapon or controls.
