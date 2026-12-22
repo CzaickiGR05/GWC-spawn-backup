@@ -45,7 +45,7 @@ pose(b,id+'UpperLeg',low?s>0?1.65:.45:kick&&s>0?f*1.7:s*beat*.81+lift*.34,0,s*.1
 pose(b,id+'UpperArm',up?1.37:shield||cross?.94:jab?f*(j.combo===2?2.6:1.5):s<0&&t-j.throw<.36?1.5:-s*beat*.74,shield||cross?s*.7:0,-s*(up?.47:.77),1);pose(b,id+'LowerArm',up?1.48:shield||cross?1.32:jab?.2:.48+h*.74,0,0,1)}}
 export function step(dt){for(let p of having('player','voyage')){let t=time.now,v=p.voyage,cap=v.hero===7&&v.inGame,j=state(p),team=j.team>t&&v.inGame&&j.star&&(cap||v.hero===4),b=p.performer
 if(!team&&j.ally){for(let bit of j.ally.bits||[])destroy(bit);destroy(j.ally);j.ally=null}
-if(!team&&!cap){if(j.disc){destroy(j.disc);j.disc=null}continue}
+if(!team&&!cap){j.fly=null;j.guard=false;j.draw=null;if(j.disc){destroy(j.disc);j.disc=null}continue}
 let a=p.at,r=p.rotation.y,h=min(1,hypot(p.motion.move.x,p.motion.move.z)/10),seat=v.seat
 if(team){if(cap){let q=loc(j.tank);q[3]+=cos(j.r)*.2;q[2]-=.37;q[2]+=max(0,.6-t+j.begin)*5;if(!j.ally)j.ally=suit(q,j.r+PI-.61,0);j.ally.at=q}else{r=j.r+PI+.36;a=pt(j.star,r,0,.02,-.56);if(!j.ally)j.ally=spawn({at:loc(a),rotation:[0,r,0],avatar:{person:soldier,grounded:true},size:[.64,1.88,.64],fitting:true,passable:true});b=j.ally;b.at=loc(a);b.at.y=a.y;h=0}}
 if(b?.avatar&&!seat&&!p.fallState)stance(b,j,t,h)
