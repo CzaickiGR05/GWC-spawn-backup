@@ -39,7 +39,7 @@ function harborEdge(u,z){
  let park=Math.min(u-660,282+east*.65+south*.41-Math.hypot(Math.max(0,u-840),z-60),z+222+south*.52,345-z+south*.7)
  let channel=Math.min(14-Math.abs(u-198-7*S(z*.021)),z+371,-149-z,22-.19*Math.abs(z+252))
  let westGrid=Math.min(u+471+east, -141-u,z+388+south,389+south-z)
- let tip=Math.min(z-285,u+326-.54*(z-381),577-z+south,137-u-.58*(z-360))
+ let tip=Math.min(z-285,u+304-.82*(z-381),577-z+south,137-u-.58*(z-360))
  let shore=Math.max(westGrid,tip,man,battery,west,pier,hills,compound,queens,works,park,channel)+ripple
  let span=Math.min(u-110,291-u,11-Math.min(Math.abs(z-40),Math.abs(z-200),Math.abs(z+120)))
  return Math.max(shore,span)
@@ -60,7 +60,7 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
  return Math.max(Math.max(bronx,sound,heights,brook,coney,staten,queens,spit,marsh)+wav,neck)
 }
 export function column(x,z,space){
- if(space===7){let u=x+3000,d=avenues(u,z);if(u< -204&&u> -539&&z>385&&z<705){let a=u+360,b=z-550;return Math.min(.35,Math.max(-9,(1-Math.hypot((a+.27*b)/139,b/100)+.036*Math.sin(a*.074+b*.03))*22))}if(z< -680&&u>390&&u<1460&&z> -1210){let a=u-720,b=z+930,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),159-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+6*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13)+4*Math.cos(a*.026-b*.031))*.26))}
+ if(space===7){let u=x+3000,d=avenues(u,z);if(u< -208&&u> -539&&z>440&&z<705&&Math.hypot((u+360+.27*(z-550))/139,(z-550)/100)<1.09){let a=u+360,b=z-550;return Math.min(.35,Math.max(-9,(1-Math.hypot((a+.27*b)/139,b/100)+.036*Math.sin(a*.074+b*.03))*22))}if(z< -680&&u>390&&u<1460&&z> -1210){let a=u-720,b=z+930,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),159-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+6*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13)+4*Math.cos(a*.026-b*.031))*.26))}
  if(u> -228&&z>940){let edge=outerNY(u,z);let r=z-1218+.000065*(u-395)**2;return Math.min(.31-.083*sat((z-1128)/17)-1.1*sat((r+22)/36),Math.max(-9,edge*.23))}
  let coast=harborEdge(u,z)
  if(z< -670||z>385&&(u>130||z>565)||u>800||u< -492){let e=outerNY(u,z);coast=Math.max(coast,e)
