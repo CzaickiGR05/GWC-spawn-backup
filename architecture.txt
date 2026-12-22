@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1084,
-  "updatedAt": "2026-12-22T18:21:15.050Z",
-  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel free roam. voyage.js routes heroes, missions and vehicles; NFL SuperPro adds a bespoke gridiron rig and combat, while Giza extends Marvel’s space 7 map.",
+  "basedOnSpecVersion": 1096,
+  "updatedAt": "2026-12-22T18:53:18.452Z",
+  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel free roam. voyage.js routes heroes, missions and vehicles; Iron Monger is now cast index 11 with a bespoke segmented rig, combat, movement and effects alongside the existing roster.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and Brody cases; islandBuild.js builds island things, land/ground.js supplies terrain and water.",
@@ -15,67 +15,67 @@
     "space 7 Giza - Great Pyramid atlas pin index 52 has an Ennead Chamber door at [7,-5200,13.1,6177]; gridiron stadium remains stubbed in gridHero.js."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. select.js/skins.js draw panels; pad.js HUD/pause and SuperPro status.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. select.js/skins.js draw panels; pad.js HUD/pause and hero HUDs.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js has 11 cast entries incl. NFL SuperPro; gridRig.js quarterbacks and gridPad.js assembles numeric body/armor parts by outfit cut. Moon Knight uses moonRig.js/moonCuts.js/moonPart.js; vehicles use motorArt.js/vehicles.",
-    "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; gridHero.js SuperPro skins use cream enamel/forest green/gold or aqua armor/coral sunburst. Icon: cdn/value.1edcc2895b8acf6c765ef1895be57588f9ec17b1f970450347158907ab84489f.webp.",
-    "Sounds - titles.js regional score, sound/mix.js vehicle engines, maximum.js/moonFight.js/gridFight.js combat, lunarLines.js voices; giza.js blends desert wind, stone-temple echo and fire. Example: cdn/sfx-piercing-referee-whistle.mp3.",
-    "Effects/materials - impacts.js surface trace; poolFX.js sparks/arcs; lunarGod.js Khonshu and lunarVeil.js; penalty.js Electrified Penalty; giza.js weathered Tura limestone and charcoal slate; look.js grade; land/ground.js terrain; alloy.js materials.",
-    "Repeated play parts - walk.js movement/swim and lunarStep.js glide; aerial.js Peter traversal; combat.js hero attacks incl. gridFight.js; maximum.js Wade attacks; garage.js drive/board; handling.js/chassis.js dynamics; traffic.js cars."
+    "Characters/models - catalog.js has 12 cast entries; hero 11 Iron Monger uses foundry.js data, monger.js segmented forge rig and castSteel.js indexed metal parts; fitting.js previews it. Grid, Moon Knight and vehicle models remain distinct.",
+    "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; Iron Monger thumbnail is a photo-style portrait asset. Example: cdn/value.8aa03b1d72ee6fdbe87dc0b5ade8a0096c075e3ff56081e821f5846e394a6385.webp",
+    "Sounds - titles.js regional score, sound/mix.js vehicle engines, hero combat and lunarLines.js voices; Iron Monger uses hydraulic, jet, rotary-gun, rocket and ground-slam cues. Example: cdn/sfx-heavy-metal-ground-slam.mp3.",
+    "Effects/materials - impacts.js surface trace; poolFX.js sparks/arcs; lunarGod.js Khonshu; penalty.js Electrified Penalty; castSteel.js weathered metallic segmented armor, flux.js reactor arcs, bootWash.js thruster plumes; land/ground.js terrain.",
+    "Repeated play parts - walk.js movement/swim and hero-specific movement; combat.js routes hero attacks incl. siege.js for Iron Monger; aerial.js Peter traversal; garage.js drive/board; handling.js/chassis.js dynamics; traffic.js cars."
   ],
   "roots": [
-    "world.yml - ordered world tools: environment, arrival, garage, traffic, collision/effects and performer presentation; mercRig, moonRig, lunarGod, giza, gridRig are the final tools in that order.",
+    "world.yml - ordered world tools: environment, arrival, garage, traffic, collision/effects and performer presentation; mercRig, moonRig, lunarGod, giza, gridRig, monger are the final tools in that order.",
     "you.yml - per-player tool/start chain including walk.js and voyage.js; starts in staging space 2 with player/body and camera state.",
     "world.config.yaml - game title, description, cover and world metadata.",
     "voyage.js - player-owned destination, hero, mode and travel root; dynamically imports city.js, latveria.js, islandBuild.js or prepares realm/valleyBuild.js.",
     "islandBuild.js / valleyBuild.js / city.js / latveria.js - Amity, Artisans and Marvel scenes; city.js calls jersey(), westernShore(), plateau() and launch(); land/ground.js routes space 7 terrain.",
     "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast entry points; nyAtlas.js is Marvel’s map interface.",
     "rogers.js imports campaign.js to extend Captain America records; printRun.js selects avatar rendering from each skin’s visualOverride.shaderProfile.",
-    "gridHero.js supplies NFL SuperPro and outfit records; catalog.js adds the hero, combat.js routes hero 10 to gridFight.js, and fitting.js previews gridRig.js."
+    "catalog.js imports foundry.js/stane for cast entry 11; combat.js→siege.js handles its fight, walk.js→monger.js its movement, and fitting.js→forge() its preview."
   ],
   "shared": [
-    "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases consume it; imports rogers.js, summers.js, wade.js, spector.js and gridHero.js.",
+    "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases consume it; imports rogers.js, summers.js, wade.js, spector.js, gridHero.js and foundry.js.",
     "fleet.js - vehicle records and browse/allowed/purge; WLA id 24, Primavera id 26, Sports Inside Van id 30; motorArt.js, garage.js, showroom.js consume it.",
     "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and iron.js resolve looks; moonRig.js and gridRig.js resolve visualOverride cuts.",
-    "spiderProfile.js / dragonProfile.js / ironProfile.js / doomProfile.js / summers.js / rogers.js / spector.js / gridHero.js - appearance, skin categories/cuts and shader finishes; campaign.js extends Captain records.",
+    "spiderProfile.js / dragonProfile.js / ironProfile.js / doomProfile.js / summers.js / rogers.js / spector.js / gridHero.js / foundry.js - character appearance, skin categories/cuts and shader finishes; campaign.js extends Captain records.",
     "printRun.js - local schema u8 maps shaderProfile to avatar comic/print treatment; actors.js, fitting.js and liberty.js assign edition; avatar/art.js consumes it.",
-    "fitting.js - preview rigs, bust cache, cleanup, turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; Moon Knight and SuperPro use their rigs.",
+    "fitting.js - preview rigs, bust cache, cleanup, turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession; Monger uses monger.js forge().",
     "linksNY.js and land/ground.js - New York roads/crossings and shared terrain/water/road masks; city.js, jersey.js, chassis.js, traffic.js, garage.js, nyAtlas.js, giza.js and builders import them.",
     "mercPart.js composes Wade from pool* parts; sound/mix.js registers engine audio; variator.js supplies throttle sounds; vehicles/broadcast.js provides Sports Inside Van model and OffscreenCanvas mark."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds, gridHours and nyFound; initializes staging and moves players/cars; New York cityRev is 81.",
-    "city.js / latveria.js / giza.js - create/clear ny-tagged Marvel scene things; city.js builds New York, calls westernShore(), jersey(), plateau() and launch(); Giza owns giza u8 geometry/audio.",
-    "jersey.js / coppice.js - New York Westview/Camp Lehigh sites, gardenState/borough props, indexed plants, signs and roadsides; space 7 positions use x around −3000.",
+    "city.js / latveria.js / giza.js - create/clear ny-tagged Marvel scene things; city.js builds New York, calls westernShore(), jersey(), plateau() and launch(); Jersey/coppice own site props, indexed plants and roadsides.",
     "fief.js - u8-indexed Latverian architectural models and royal surfaces; crownRoad.js supplies alpine terrain and island pass; quayEast.js adds road-end port, harbor and lighthouse.",
     "flagship.js - u8 local carrier property, launch(), step(), pipeline, shader and mesh; spawns/draws helicarrier above New York and manages carrierHum; arsenal.js draws hull/runway parts.",
     "hexField.js - schema/pipeline/buffers and Westview boundary; step spawns/removes field and detects players inside; mesh/shader render scarlet seams and ripple.",
     "fleet.js / vehicles/broadcast.js / motorArt.js / garage.js - fleet id 30 selects Sports Inside Van geometry; garage drives/places/boards; chassis.js and handling.js integrate its motion.",
-    "gridRig.js owns per-player gridRig and grid pose/action state, instantiates gridPad parts and increments gridHours in free roam; gridPad.js draws u8 parts, penalty.js draws the bool ultimate effect."
+    "gridRig.js owns per-player gridRig and grid pose/action state, instantiates gridPad parts and increments gridHours; Monger uses p.forge body bits and p.steel combat/motion state.",
+    "castSteel.js - u8 local part geometry/material and indexed mesh; monger.js builds the articulated armor, while siege.js spawns its bullets, casings, blades and impact effects."
   ],
   "flows": [
-    "world.yml ordered tools → shared environment, arrival, garage then traffic, irisGate, effects and performer presentation; mercRig, moonRig, lunarGod, giza, gridRig follow in order.",
+    "world.yml ordered tools → shared environment, arrival, garage then traffic, irisGate, effects and performer presentation; mercRig, moonRig, lunarGod, giza, gridRig, monger follow in order.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and iron.js draws armor.",
-    "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits; gridHero.js adds SuperPro at cast index 10.",
+    "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits; hero 11 is Iron Monger.",
     "voyage.js stages in space 2 and selects destination → Amity space 1, Artisans space 4, New York/Latveria/Giza space 7; seated vehicle space follows the player.",
     "voyage.js clears outgoing city/realm/harbor things → dynamic import builds city.js, latveria.js or islandBuild.js; city.js calls giza.plateau() as part of Marvel city build.",
-    "city.js builds New York and calls westernShore() from latveria.js, jersey() and flagship.launch(); both Marvel regions and Giza use ny-tagged things in space 7.",
-    "city.js registers marvel.js owls → nyAtlas.js discovers sites into voyage.nyFound; 53 pins include Great Pyramid of Giza at index 52 and its Ennead Chamber door.",
+    "city.js builds New York and calls westernShore() from latveria.js, jersey.js and flagship.launch(); Marvel regions and Giza use ny-tagged things in space 7; marvel.js owls feed nyAtlas discovery.",
     "city.js places flyover instances from linksNY.crossings; flyover.js reads routes, while chassis.js uses linksNY.spanAt, land/ground.js and flightZone.js runway/deck.",
     "land/ground.js.column(space 7) shapes Jersey/New York and western alpine/desert terrain → jersey.js samples land; Latveria road/shore use crownRoad.js and quayEast.js; giza.js places terrain-following statues.",
-    "combat.js routes hero 10 to gridFight.linebacker() → writes p.grid actions, attack/flight and Electrified Penalty effects; gridRig.js animates them, gridPad.js draws parts and pad.js reads status.",
-    "gridHero.js pro skin visualOverride.gridCut → fitting.js/gridRig.js select matching suit cut; gridRig.js tracks voyage.gridHours in free roam for GWCOG skin eligibility.",
-    "fleet.js id 30 dial broadcast → showroom.js displays van, instruments.js draws ON AIR V8 dial, motorArt.js uses vehicles/broadcast.js model/mark, garage.js/chassis.js/handling.js move and settle it."
+    "combat.js routes hero 11 to siege.js → writes p.steel actions and spawns castSteel bullets/blades, flux reactor rings and bootWash thrust; monger.js step draws forge rig and siege.js applies hits.",
+    "walk.js routes hero 11 to monger.stomp() → p.steel movement/jet pose; monger.js updates p.forge joint parts; fitting.js calls forge() for the space 5 preview.",
+    "combat.js routes hero 10 to gridFight.linebacker() → p.grid actions, attack/flight and Electrified Penalty; gridRig.js animates them, gridPad.js draws parts and pad.js reads status.",
+    "fleet.js id 30 dial broadcast → showroom.js displays van; instruments.js draws ON AIR V8 dial, motorArt.js uses vehicles/broadcast.js model/mark, garage.js/chassis.js/handling.js move and settle it."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary; Moon Knight uses lunarStep.js stalk/glide and Wade uses maximum.js acrobat().",
+    "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary; hero 11 uses monger.stomp() weighty movement, hero 9 lunarStep.js stalk/glide.",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn and seat vary by destination/hero/health/targets; fittingRoom suspends roam for skinStep.",
     "firstLight.js and cove.js - Brody Amity cases vary by inquiry state: patrol/VHF/shark-watch sweeps and evidence in First Light; evacuation, cove search and raft recovery in case 2.",
-    "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js, maximum.js, moonFight.js and gridFight.js - hero attacks vary; Moon Knight darts/crescents/Khonshu and SuperPro blitz, spiral toss, melee and Electrified Penalty share combat routing.",
+    "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js, maximum.js, moonFight.js, gridFight.js and siege.js - hero attacks vary; Monger rotary fire/rockets, hydraulic combos, ram and reactor blast.",
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
-    "garage.js, fleet.js, motorArt.js, vehicles/wla.js, vehicles/primavera.js, vehicles/broadcast.js, handling.js, chassis.js and traffic.js - models/handling vary; traffic follows lane loops; WLA phases, Primavera variator and van gearing respond to throttle.",
+    "garage.js, fleet.js, motorArt.js, vehicles/wla.js, vehicles/primavera.js, vehicles/broadcast.js, handling.js, chassis.js and traffic.js - models/handling vary; traffic follows lane loops; WLA phases, Primavera variator and van gearing respond differently.",
     "city.js, gardenState.js, coppice.js, Latveria fief/quay, giza.js and Marvel meshes - skyline, borough homes, greenery/sites, landmarks, bridges, island port, helicarrier and Giza temple vary by property/index."
   ],
   "probableOrphans": [
@@ -87,8 +87,8 @@
     "voyage.js New York cityRev is 81; destination routing in voyage.js, roam.js, city.js, latveria.js, land/ground.js and nyAtlas.js uses ny/harbor/realm scene tags.",
     "marvel.js owls has 53 atlas pins; Great Pyramid of Giza is index 52 and door [7,-5200,13.1,6177]; retain earlier pin indices/placements and Westview/Camp Lehigh/Castle Doom discovery.",
     "Xavier’s campus interior and irisGate doors use space 6; its exterior is space 7. Preserve paired animated-door placement and elevator/bookcase transitions.",
-    "world.yml order matters: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch; mercRig, moonRig, lunarGod, giza, gridRig are the final tools.",
-    "Scooter is fleet id 26 / Primavera dial; Sports Inside Van is id 30 / broadcast dial; vehicles/broadcast.js, motorArt.js, garage.js, handling.js, chassis.js and runningLight.js share its model, motion and lights. SuperPro GWCOG skin cuts track five free-roam hours."
+    "world.yml order matters: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch; mercRig, moonRig, lunarGod, giza, gridRig, monger are the final tools.",
+    "Iron Monger is catalog cast index 11: durability.js adds 450 HP; monger.js sizes the player 1.2×3.05×1.2 and garage.js denies standard vehicles; foundry.js lists Arc Reactor Facility and five story levels as stubbed metadata."
   ],
-  "basedOnManifest": "7e94ac51f5c5af16109348d61d06a7d2adde317b68fb03dca765281dc1dc7498"
+  "basedOnManifest": "35c113cd77ed6ea531066433d5aaedda924cceaac8077a26b1ec72259968e485"
 }
