@@ -27,8 +27,10 @@ export function regalia(b,j,skin,dt,p){
  if(!seat&&p){b.rotation.x=g*(-1.19+.53*Math.atan2(p.motion.move.vy,48))+flow*(.38*brake-.18*push+.052*wave*air-.08*rest);b.rotation.z=flow*(bank*(.43+.29*g)+.073*sway*air);if(air>.001)b.at.y+=flow*rest*(.073*wave+.022*sin(t*4.2))}
  let target=fly?-.32+.42*g+flow*(.08*sin(t*5)+.16*lift-.23*brake):-s*.36-.13-.05*sin(t*4);b.drape=(b.drape??target)+(target-(b.drape??target))*(1-Math.exp(-7*dt))
  let C=R.place(R.rig.bones.chest),H=R.place(R.rig.bones.head)
- mount(8,'chest',0,.625-C[1]*b.size.y,.219-C[2]*b.size.y,max(-.63,min(.12,b.drape)),fluid*(.068*bank+.026*sway),.022*sin(t*3)+fluid*(.083*bank+.04*sin(t*4)),true)
- mount(gold?10:9,'head',0,.735-H[1]*b.size.y,-.004,0,0,0,glow)
+ const cut=skin.visualOverride?.thorCut,half=cut===7||cut===8
+ let cloak=mount(cut===4?18:cut?17:8,'chest',half?-.12:0,.625-C[1]*b.size.y,.219-C[2]*b.size.y,max(-.63,min(.12,b.drape)),fluid*(.068*bank+.026*sway),.022*sin(t*3)+fluid*(.083*bank+.04*sin(t*4)),![2,5,9,10].includes(cut))
+ if(half&&!seat)cloak.size=[.54,.83,1]
+ mount(cut===8?(gold?20:19):gold?10:9,'head',0,.735-H[1]*b.size.y,-.004,0,0,0,glow||cut===8)
  const draw=j.windup?min(1,max(0,1-(j.windup-t)/j.draw)):0,load=sin(draw*PI),send=shot?max(0,1-(t-j.release)/.4):0,reach=shot?.back?1:0,settle=min(1,max(0,(t-(j.caught??-2))/.34)),kick=sin(PI*Math.sqrt(settle))*(1-settle),recover=1-settle
  const busy=!!(shot||j.windup||recover>0),action=busy&&!raise&&!h,carry=!busy&&!raise&&!fly&&!h&&!stow,run=carry?s:0
  j.stride=(j.stride||0)+dt*(6+6*s);let beat=sin(j.stride)
