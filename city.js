@@ -1,3 +1,4 @@
+import {kitchen} from './kitchen'
 import {column} from './land/ground'
 import {owls} from './marvel'
 const steel=[.58,.044,236],glass=[.48,.078,235],cream=[.81,.037,81],dark=[.29,.028,252],brick=[.52,.105,36],red=[.59,.21,24],green=[.51,.12,143]
@@ -5,8 +6,9 @@ function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=true){return spawn({ny:tru
 function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,at:[1,x,y,z],rotation:[0,0,0],style:`white-space:nowrap;font:1000 ${font}px Arial;color:${color};background:#0d2030;padding:16px 30px;text-shadow:0 0 9px ${color}`,text})}
 function tree(x,z,t=1){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[1,x,0,z],size:[t,t,t]})}
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
-export function build(){spawn({ny:true,passable:false,at:[1,-2800,-41.35,0],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-2;u<=8;u++)for(let v=-7;v<=5;v++){
+export function build(){spawn({ny:true,passable:false,at:[1,-2800,-41.35,0],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
+if(u< -2||i===13){if(v>=0&&v<=2)kitchen(x,z,box,sign,tree);continue}
 if(i===36){spawn({ny:true,lodestone:true,passable:false,at:[1,x,0,z]});let seed=434;function roll(){seed=seed*16807%2147483647;return seed/2147483647}
 for(let j=0;j<1290;j++){let a=roll()*137-80,b=roll()*184-77,t=Math.max(0,Math.min(1,(b-49)/58)),d=Math.abs(a+40*t*t*(3-2*t));if(b>43?d<14||b>94&&roll()<(b-94)/16:Math.abs(a)<30&&b> -22&&(b<20||Math.abs(a)<8+b*.25))continue;let h=column(x+a,z+b,1),k=.57+roll()*1.92;if(h>.01)spawn({ny:true,borough:j%17===2?6:j%5,at:[1,x+a,h-.31,z+b],size:[k,k,k],passable:true})}
 for(let s of [-1,1]){tree(x+15*s,z-3,2.19);tree(x+26*s,z-1,1.74);for(let j=0;j<13;j++)tree(x+s*(8+roll()*26),z+16+roll()*7,.4+roll()*.79)}
@@ -88,7 +90,7 @@ for(let n=0;n<2;n++){let X=-2835+n*70;box(X,-1.11,Z,7.6,3.2,6.5,dark);box(X,.5,Z
 for(let j=0;j<6;j++){let x=-2860+24*j;box(x,3.3,Z,.16,6,.16,dark);box(x,6.3,Z-side*1.4,.17,.18,3,dark);box(x,6.21,Z-side*2.4,.58,.2,1.07,cream)}
 }
 for(let axis=0;axis<2;axis++)for(let x of axis?[-280,-200,-120,-40,40,120,200,280]:[-3120,-3040,-2960,-2640,-2560,-2480,-2400])for(let s of [-1,1]){
-let start=axis?-3195:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310):x< -2800?760:590
+let west=axis&&[40,120].includes(x)?160:0;let start=axis?-3195-west:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310)+west:x< -2800?760:590
 function run(j,walk){let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?10.65+j%3*.29:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
 let d=((j*59.57+x*5.283+s*13+900000-s*time.now*speed)%len)+start
 let t=spawn({ny:true,...(walk?{avatar:{person:folk[i],grounded:true},size:[.53,H,.53]}:{taxi:(j+Math.abs(x)+s+6)%6}),at:[1,axis?d:side,walk?.31+H/2:.18,axis?side:d],rotation:[0,a,0],passable:true});t.lane=[x,s,j,axis,start,len,speed]}
