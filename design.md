@@ -253,3 +253,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • Captain America / Avengers. SSR Field only. My tuning: 190 HP, auto sprint 12 m/s, parry .21s. Shift / Circle guards and forward rams, directional tap rolls. Click or hold .4s to throw, F combos or drops, Q crashes, T / Circle + L2 + R2 spends full UM for a partner call as Steve or Tony. Boss single pulse limited to 15% and never lethal above 5%. Lehigh, WLA and all 25 levels metadata only.
 2026-12-22 • Steve’s carried shield rides the lower left arm, not a world offset: keep the grip through idles. Sprint uses chest mount.
 2026-12-22 • Captain America: release the constant camera-facing lock. Use normal free orbit and face movement outside combat, track aim for guard and throws, keep the chosen direction during ultimates.
+2026-12-22 • Captain America: water no longer acts like a solid ricochet surface. Splash, dip and recall without spending a bounce.
