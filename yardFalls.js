@@ -3,14 +3,14 @@ const ko=['cdn/sfx-male-knockout-low-groan.mp3','cdn/sfx-young-man-short-winded-
 const hard=['cdn/sfx-man-heavy-last-breath-collapse.mp3','cdn/sfx-deep-hoarse-man-long-painful-groan.mp3','cdn/sfx-man-sharp-pained-cry-fading-breath.mp3','cdn/sfx-raspy-male-strained-final-exhale.mp3']
 let last=[-1,-1],next=0
 export function collapse(o,heavy){
- o.tumble=Math.floor(Math.random()*5);o.side=Math.random()<.5?-1:1;o.span=(heavy?.43:.58)+Math.random()*.31
+ o.tumble=Math.floor(Math.random()*5);o.side=Math.random()<.5?-1:1;o.fallDurationSec=(heavy?.43:.58)+Math.random()*.31
  if(next>time.now)return
  next=time.now+.12
  let k=+heavy,i=last[k]=(last[k]+1+Math.floor(Math.random()*3))%4
  sound((heavy?hard:ko)[i],o,{gain:.67+Math.random()*.17,rate:.84+Math.random()*.31})
 }
 export function tumble(o,t){
- const k=o.tumble??0,s=o.side||1,u=Math.min(1,(t-o.fall)/(o.span||.6)),bend=k===3,side=k===2,front=k===1||bend
+ const k=o.tumble??0,s=o.side||1,u=Math.min(1,(t-o.fall)/(o.fallDurationSec||.6)),bend=k===3,side=k===2,front=k===1||bend
  const q=bend?Math.max(0,(u-.38)/.62):u,f=q*q*(2-q),wave=Math.sin(Math.PI*u),buck=bend?Math.min(1,u*3)*(1-f):0
  o.rotation.x=side?.04*f:(front?1:-1)*1.56*f
  o.rotation.z=side?s*1.56*f:k===4?s*.83*wave:s*.08*wave
