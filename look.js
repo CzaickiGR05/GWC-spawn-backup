@@ -89,6 +89,13 @@ struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: 
 var<storage,read> orcaWash:array<f32>;
 fn water(w:Water)->vec4f{
  var litSea=amityWater(w);
+ if(u32(camera.space)==7u){
+  let dusk=westernDusk();let way=w.at-camera.at;let dist=length(way);
+  let glint=pow(max(0.,dot(reflect(way/max(.01,dist),w.normal),normalize(vec3f(.21,.49,-1.)))),96.);
+  let slate=litSea.rgb*vec3f(.28,.37,.54)+litSea.a*(vec3f(.009,.019,.044)+vec3f(.42,.64,.92)*glint);
+  let mist=1.-exp(-max(0.,dist-80.)*.00138);
+  return vec4f(mix(litSea.rgb,mix(slate,vec3f(.196,.275,.398)*litSea.a,mist),dusk),litSea.a);
+ }
  let spill=voyage_surfStain(eye_own(camera.thing));
  if(spill>0. && spill<21. && u32(camera.space)==1u && voyage_story(eye_own(camera.thing))==2.){
  let delta=w.at.xz-vec2f(326.+spill*.09,285.-spill*.1);
@@ -166,7 +173,7 @@ fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(a
  return color*(key+lamps+fill); }
 fn fog(at:vec3f)->vec4f{
  let bank9=1.-smoothstep(1.,25.,at.y);
- if(hudsonSky()){return vec4f(.49,.71,1.,.000009+.000014*bank9);}
+ if(hudsonSky()){return vec4f(mix(vec3f(.49,.71,1.),vec3f(.196,.275,.398),westernDusk()),.000009+.000014*bank9);}
  return vec4f(.74,.84,.95,select(0.,.000006+.000041*bank9,u32(camera.space)==1u));
 }
 fn hazed(color: vec3f, at: vec3f) -> vec3f {

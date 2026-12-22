@@ -28,7 +28,11 @@ let joint=min(abs(q.x-.5*q.y)*205.,q.y*220.);let rim=select(min(joint,min(abs(h)
 let r=distance(p,vec3f(broadcast50[4],broadcast50[5],broadcast50[6]));let ring=exp(-abs(r-broadcast50[1]*29.)*.64)*broadcast50[3]*max(0.,1.-broadcast50[1]);
 let plasma=.48+.16*sin(s*.041+h*.14+t)+.12*sin(h*.55-s*.03-t)+.15*jitter+streak;
 let col=vec3f(.71,.005,.024)*plasma+vec3f(2.7,.28,.21)*(seam+ring*3.);
-return vec4f(col,clamp((.21+.24*plasma+.42*seam+ring)*(1.-.87*broadcast50[0]),.025,.93));}
+let dist=distance(camera.at,p);let air=max(0.,dist-42.);let dusk=westernDusk();
+let fogMix=1.-exp(-air*mix(.00032+.00036*smoothstep(110.,570.,air),.00155,dusk));
+let hue=mix(col,col*vec3f(.44,.52,.82),dusk);
+let mist=mix(vec3f(.32,.55,.84),vec3f(.196,.275,.398),dusk);
+return vec4f(mix(hue,mist,fogMix),exp(-air*.00067)*clamp((.21+.24*plasma+.42*seam+ring)*(1.-.87*broadcast50[0]),.025,.93));}
 fn sitcom50(c:vec3f,uv:vec2f)->vec3f{
 let m=broadcast50[0];let pop=max(0.,1.-broadcast50[1]/.6)*broadcast50[2];if(m+pop<=0.){return c;}
 let px=uv*camera.resolution;let tick=floor(camera.time*24.);let noise=snow50(floor(px*.77)+tick)-.5;let row=snow50(vec2f(floor(px.y*.33),tick))-.5;let v=uv-.5;let shift=vec2f((.015+.022*row)*pop,0.)+v*.025*sin(length(v)*59.-broadcast50[1]*58.)*pop;
