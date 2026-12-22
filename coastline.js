@@ -24,7 +24,7 @@ let t=time.now;for(let p of having('voyage','player'))if(p.player===me){let a=p.
  let breeze=fade(Math.abs((t+6)%24-12),7),street=fade(Math.abs((t+1)%31-15.5),10)
  let levels=ny?[surf*.64,0,0,0]:[surf,d>0?(1-town)*(1-fade(d,31))*breeze:0,town*street,d<0?1-fade(-d,29):0]
  for(let [i,b] of coastalBeds.entries()){
- let w=b.where,target=live?b.gain*(w?fade(Math.hypot(w[1]-x,w[3]-z),b.range)*fade(Math.max(0,d),38):levels[i]):0
+ let w=b.where,target=live?(1-(p.tubeLevel||0))*b.gain*(w?fade(Math.hypot(w[1]-x,w[3]-z),b.range)*fade(Math.max(0,d),38):levels[i]):0
  b.level=live?target+(b.level-target)*Math.exp(-dt*6):0
  if(b.level<.0008){if(b.clip){b.clip.stop(.09);b.clip=null}continue}
  if(!b.clip)b.clip=sound(b.name,w,{loop:true,gain:b.level,group:'sfx'});else b.clip.gain=b.level
@@ -64,7 +64,7 @@ function districts(p,live,x,y,z,dt){
  let weights=[u<200?road*(1-.54*crowd):0,u>=200?road*(1-.7*Math.max(pier,dock)):0,park,woods*land,river*land,rail*(.25+.75*fade(Math.abs(time.now%36-18),10)),pier,dock,court,crowd,roof]
  let playing=[]
  for(let [i,b] of streets.entries()){
- let target=live?b.gain*weights[i]*(i===10?1:1-.96*roof):0
+ let target=live?(1-(p.tubeLevel||0))*b.gain*weights[i]*(i===10?1:1-.96*roof):0
  b.level=live?target+(b.level-target)*Math.exp(-dt*2.7):0
  if(b.level<.003){if(b.clip){b.clip.stop(.14);b.clip=null}continue}
  if(!b.clip||b.clip.playing===false)b.clip=sound(b.name,null,{gain:b.level,loop:true,group:'sfx'});else b.clip.gain=b.level
