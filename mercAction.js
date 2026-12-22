@@ -1,7 +1,7 @@
 // One owner of the whole pose. Timers for a cancelled action must not bring it back.
 export function cancel(j){
  j.aim=j.load=j.em=j.idle=j.roll=j.vault=j.drop=j.want=j.lunge=j.contact=j.queue=j.super=j.blinkPose=0
- j.slash=-10;j.shot=-10;j.pitch=0;j.released=false
+ j.slash=-10;j.shot=-10;j.pitch=0;j.combo=null
 }
 export function state(p,j,t){
  let m=p.motion.move

@@ -37,8 +37,8 @@ function pose(root,p,dt){
   if(swim){a=t*5+s*PI/2;d=s*.58;e=.4}
   if(seat){a=bike?1.32:.98;e=bike?.36:.53;d=s*.03;b=s*(bike?-.08:.08)}
   if(em===0&&s===1){a=.49;d=1.83;e=.32;g=.9+.62*sin(t*14)}
-  if(em===1||em===3&&s===1||look&&em<0&&s===1){a=(em===3?1.86:1.17);e=.49+.15*sin(t*10);d=.05*s;b=.19*s;point=true}
-  if(em===2){a=.84;b=s*.24;e=.78;f=s*1.55;g=-s*.25}
+  if(em===1||em===3&&s===1||look&&em<0&&s===1){a=(em===3?2.18:1.46);e=.42+.13*sin(t*10);d=.05*s;b=.19*s;point=true}
+  if(em===2){a=1.28+.14*s;b=s*.13;e=1.43;f=s*1.49;g=-s*.23}
   if(gun){a=1.29+recoil*.27+(j.pitch||0);b=s*.066;e=.32;d=0}
   if(crouch){a+=1.1*crouch;e+=1.28*crouch}
   if(slash){
@@ -67,7 +67,7 @@ export function step(dt){for(let p of having('player','voyage')){
  j.action=state(p,j,time.now)
  if(j.action==='ride'||j.action==='hurt'){cancel(j);j.press=null}
  if(j.action==='gun'||j.action==='load'||j.action==='slash'||j.action==='cosmic'){j.roll=j.vault=j.drop=0}
- if(j.action==='swim'||j.action==='stride'||j.action==='air')j.em=0
+ if(j.action==='swim'||j.action==='stride'||j.action==='air'||j.action==='gun'||j.action==='load'||j.action==='vault')j.em=j.idle=0
  let face=j.action==='emote'||j.action==='aside' ,yaw=face?mainCamera.rotation.y+PI+.16-p.rotation.y:0
  let diff=yaw-o.rotation.y;if(!face&&j.action!=="rest"&&j.action!=="stride")o.rotation.y=0;else o.rotation.y+=Math.atan2(sin(diff),cos(diff))*(1-Math.exp(-dt*(face?15:27)))
  pose(o,p,dt);o.lastAction=j.action
