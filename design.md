@@ -413,3 +413,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Each speaking driver reacts to the specific VU once per entry, including Orca boarding rather than helm takeover. Non-drivers have deck lines. Jason and Weapon XI stay silent.
 
 2026-12-22 • Keep Goblin and his selected armor visible through boarding, driving and dismounts; stow only the glider.
+
+2026-12-22 • Doom refers to himself in third person, including captions, roster, entry, combat and ambient dialogue.
