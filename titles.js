@@ -57,7 +57,7 @@ function balance(){
  if(coastMix>0&&tracks.length===2)tracks.push(sound(malibuDrive,null,{loop:true,gain:0,group:'music'}))
  const inland=Math.cos(coastMix*Math.PI/2)
  tracks[0].gain=.34*Math.cos(blendWest*Math.PI/2)*inland;tracks[1].gain=.29*Math.sin(blendWest*Math.PI/2)*inland
- if(tracks[2]){tracks[2].gain=.31*Math.sin(coastMix*Math.PI/2);if(coastMix===0)tracks.pop().stop(0)}
+ if(tracks[2]){let level=.85;for(let c of having("eye")){if(c.eye.malibuMusic.max>0)level=c.eye.malibuMusic.value}tracks[2].gain=level*Math.sin(coastMix*Math.PI/2);if(coastMix===0)tracks.pop().stop(0)}
 }
 if(last===state){if(state==='marvel_new_york'){if(tracks.length>=2&&tracks.every(t=>t.playing!==false)){balance();return}}else if(state==='off'||tracks.length===1&&tracks[0].playing!==false)return}
 coastMix=-1;blendWest=-1;let previous=last;last=state;for(let s of tracks){s.gain=0;s.stop(0)};tracks=[];function add(name,gain,group,where=null){tracks.push(sound(name,where,{loop:true,gain,group}))}if(state==='score'){add('cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',.47,'music')}else{
