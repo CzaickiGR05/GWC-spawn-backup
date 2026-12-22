@@ -61,7 +61,7 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
  return Math.max(Math.max(bronx,sound,heights,brook,coney,staten,queens,spit,marsh)+wav,neck)
 }
 export function column(x,z,space){
- if(space===7){let u=x+3000,d=avenues(u,z);let [gap,deck]=highway(u,z);if(gap<11.7&&spanAt(u,z)<.39)return .21;if(u< -810&&u< -926-147*Math.tanh((z-135)/217)&&z<790){let edge=Math.min(u+2110,-1000-u-188*Math.tanh((z-130)/208),z+1440,704-z-.22*(u+1600))+24*Math.sin(z*.023+u*.011)+11*Math.cos(z*.047-u*.029);let pad=Math.min(Math.max(Math.abs(u+1520)-185,Math.abs(z+750)-295),Math.max(Math.abs(u+1760)-120,Math.abs(z-155)-93));let r=sat(Math.min(gap-14,pad)/65);return Math.max(-12,Math.min(edge*.29,.21+r*r*(3-2*r)*(9+4*Math.sin(u*.033+z*.017)+4*Math.cos(z*.036))))}
+ if(space===7){let u=x+3000,d=avenues(u,z);let [gap,deck]=highway(u,z);if(gap<11.7&&spanAt(u,z)<.39)return .21;if(u< -810&&u< -926-147*Math.tanh((z-135)/217)&&z<790){let edge=Math.min(u+1710+.00038*(z+340)**2,-1000-u-188*Math.tanh((z-130)/208),z+985-.00065*(u+1290)**2,212-z-.22*(u+1370))+24*Math.sin(z*.023+u*.011)+11*Math.cos(z*.047-u*.029);let pad=Math.min(Math.max(Math.abs(u+1280)-185,Math.abs(z+610)-295),Math.max(Math.abs(u+1480)-120,Math.abs(z+85)-93));let r=sat(Math.min(gap-14,pad)/65);return Math.max(-12,Math.min(edge*.29,.21+r*r*(3-2*r)*(9+4*Math.sin(u*.033+z*.017)+4*Math.cos(z*.036))))}
  if(u< -760&&u> -1100&&z>390&&z<680&&Math.hypot((u+930+.27*(z-510))/139,(z-550)/100)<1.09){let a=u+930,b=z-510;return Math.min(.35,Math.max(-9,(1-Math.hypot((a+.27*b)/139,b/100)+.036*Math.sin(a*.074+b*.03))*22))}if(z< -680&&u>390&&u<1460&&z> -1210){let a=u-720,b=z+930,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),159-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+6*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13)+4*Math.cos(a*.026-b*.031))*.26))}
  if(u> -228&&z>940){let edge=outerNY(u,z);let r=z-1218+.000065*(u-395)**2;return Math.min(.31-.083*sat((z-1128)/17)-1.1*sat((r+22)/36),Math.max(-9,edge*.23))}
  if(Math.abs(u+40)<70&&Math.abs(z+200)<150){let a=u+40,b=z+200,r=Math.hypot(a/46,(b+86)/39);return .31-5*sat((1-r)*4)+sat((r-1.16)*4)*sat((-b-10)/26)*sat((64-Math.abs(a))/12)*sat((146+b)/14)*sat((Math.hypot(a-40,b+40)-16)/14)*(2+1.23*Math.cos(a*.113+b*.073))}
@@ -144,7 +144,7 @@ fn fragment(c:VertexOutput)->Lit{
  }
  if(c.at.y< -.6){return Lit(vec3f(.01,.095,.15),c.at,c.normal,.2,.14,vec3f(.01,.05,.085));}let p=c.at.xz+vec2f(3000.,0.);var dist=vec2f(80.);${linkWG}
 if(p.x< -812.&&p.x< -926.-147.*tanh((p.y-135.)/217.)&&p.y<790.){
- let q=p+vec2f(1760.,-155.);let town=p+vec2f(1520.,750.);let t=surface(road,c,4.);let lawn=surface(grass,c,4.);let n=grained(p*.006);let d=min(dist.x,length(abs(town-vec2f(0.,20.))-vec2f(130.,90.))-9.);
+ let q=p+vec2f(1480.,85.);let town=p+vec2f(1280.,610.);let t=surface(road,c,4.);let lawn=surface(grass,c,4.);let n=grained(p*.006);let d=min(dist.x,length(abs(town-vec2f(0.,20.))-vec2f(130.,90.))-9.);
  let paint=(vec3f(.068,.106,.025)+lawn.color*.26)*(.7+n.x*.69)*vec3f(1.22,1.,.75);
  if(abs(q.x)<34.&&abs(q.y)<42.){return Lit(t.color*.84,c.at,t.normal,.8,0.,vec3f(.01));}
  if(d<7.4){let tar=t.color*.61;let edge=smoothstep(5.25,5.42,d);var col=mix(tar,vec3f(.29,.24,.18)*(.64+t.color.r+n.g*.24),edge);if(dist.y>5.3&&d==dist.x&&(abs(d-5.)<.078||d<.087&&fract((p.y+p.x)/8.)<.51)){col=select(vec3f(.81,.74,.58),vec3f(.98,.64,.09),d<1.);}
