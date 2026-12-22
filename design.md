@@ -381,3 +381,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Ryker’s siren, filtered guard orders and combat score. My mix lowers the siren and music under announcements.
 
 2026-12-22 • Flight no longer clears Ryker’s by altitude. My horizontal leash is 85 m; scan from above the roofs and accept only yard height.
+
+2026-12-22 • Horde tuning: 30 inmates instead of 10, two attack slots. My picks: alternating hands on 4 damage jabs (.31 s tell), 11 damage two-handed slams (.98 s tell).
