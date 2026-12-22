@@ -257,3 +257,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • MCU wardrobe 11, SSR first and unchanged. Service outfits 1–10 on Steve’s body. USO, STRIKE and Nomad change the shield mesh, never collision. My dormant prices 1500–5500.
 
 2026-12-22 — Batch 3 appended to the eleven available Steve entries. Service cuts 21–30 reserve the missing Batch 2 range. SSR Field remains default. Shield visuals only; throw physics unchanged.
+
+2026-12-22 — Batch 4 adds 9 alternate cuts, Galactic Talon ends Rivals, Marvel Tokon ends Standalone. Missing Batch 2 still reserved.
