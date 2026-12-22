@@ -1,3 +1,4 @@
+import {wander} from './wander'
 import {chatter} from "./battleTalk"
 import {silent} from "./friday"
 import {snack} from './eddie'
@@ -103,7 +104,7 @@ function reaction(p,k){if(p.voyage.hero===17)return silent(p,k);if(p.voyage.hero
 import {startCase,investigate} from './firstLight'
 import {startCove,cove} from "./cove"
 import {pinsNear} from './crests'
-export function roam(p,dt,n,photos){playRoam(p,dt,n,photos);peterPose(p);starkRadio(p,dorsal)}
+export function roam(p,dt,n,photos){playRoam(p,dt,n,photos);peterPose(p);starkRadio(p,dorsal);wander(p,!!who||[p.voyage.one,p.voyage.two,p.voyage.three,p.voyage.four].some(k=>k.pressed))}
 import {unthread as detachWeb} from './aerial'
 import {neighborhood} from './nyAtlas'
 function playRoam(p,dt,n,photos){if(wheel(p,n)){if(who)hush();if(p.relay)veilHUD(p);return}if(p.fittingRoom){skinStep(p,dt,n);return}let v=p.voyage,a=p.at,m=v.mode;let second=a.x>270,bx=second?326:211,mission=LevelManager.missions[second?1:0];let show=p.player===me&&m===3&&!p.inquiry&&a.space===1&&Math.hypot(a.x-bx,a.z-266)<60

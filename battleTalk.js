@@ -1,3 +1,5 @@
+import {equipped} from './outfits'
+import {wade} from './wade'
 import {sound} from "./heroMix"
 import {merged} from "./gamma"
 const takes=[
@@ -95,7 +97,7 @@ const takes=[
 export function chatter(p,action,busy){
  const v=p.voyage,h=v.hero,t=time.now,j=p.banter??={bags:[],next:0}
  if(j.hero!==h){j.voice?.stop(.08);j.hero=h;j.next=t;j.pending=0}
- if(h===17||v.hp<=0||v.seat||p.fallState)return
+ if(h===17||h===8&&equipped(p,wade).disableVoiceLines||v.hp<=0||v.seat||p.fallState)return
  j.pending=0
  if(!action||j.next>t)return
  if(busy||p.bark?.playing||p.gridVoice?.playing||p.gamma?.vocal?.playing||p.gamma?.taunt?.playing||p.applauseAt>t||j.voice?.playing)return
