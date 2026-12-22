@@ -5,11 +5,11 @@ import {unthread} from './aerial'
 import {sound} from 'lib/sound'
 let guide,pin,route,root,buttons=[],sel=0,key=''
 export function neighborhood(p,m,tell){let a=p.voyage.seat?.at||p.at;if(m!==3||a.x> -1500){if(pin)destroy(pin);pin=null;if(guide)destroy(guide);guide=null;return}let best,dist=1e6
-for(let o of owls){let d=Math.hypot(a.x-o.x,a.z-o.z-17,o.i===49?a.y-265:0);if(d<dist){best=o;dist=d}}
+for(let o of owls){let d=Math.hypot(a.x-o.x,a.z-o.z-17,o.i===49?a.y-781:0);if(d<dist){best=o;dist=d}}
 let v=p.voyage,token='|'+best.i+'|';if(dist<35&&!v.nyFound.includes(token)){v.nyFound+=token}
 if(route&&Math.hypot(a.x-route.x,a.z-route.z-17)<8)route=null
 if(route){if(!guide)guide=spawn({style:'position:absolute;left:50%;top:12%;transform:translateX(-50%);background:#071a2add;color:#ffdc94;padding:7px 13px;border-bottom:2px solid #ef5241;font:bold 14px Arial',text:''});let dx=route.x-a.x,dz=route.z+17-a.z,angle=Math.atan2(dx,-dz)+mainCamera.rotation.y;guide.text=['↑','↗','→','↘','↓','↙','←','↖'][(8+Math.round(angle*4/Math.PI))%8]+'   '+route.name+'    '+Math.round(Math.hypot(dx,dz))+' m'}else if(guide){destroy(guide);guide=null}
-let dest=route||best;if(!pin)pin=spawn({at:[7,dest.x,5,dest.z+20],style:'padding:7px 11px;background:#061929de;border-bottom:3px solid #ee5037;color:#ffe3a8;font:bold 14px Arial',text:''});let d=Math.hypot(a.x-dest.x,a.z-dest.z-17);pin.at=[7,dest.x,dest.i===49?270:6,dest.z+20];pin.text=(dest.i===30||dest.i===13||dest.i>=37||dest.i===33||dest.i===36?'◆   ':d<5?'E / △   ':'◆   ')+dest.name+'   '+Math.round(d)+' m';if(best.i!==30&&best.i!==13&&best.i<37&&best.i!==33&&best.i!==34&&best.i!==36&&dist<5&&!v.seat)return {nyDoor:true,name:best.name,x:best.x,z:best.z+17}}
+let dest=route||best;if(!pin)pin=spawn({at:[7,dest.x,5,dest.z+20],style:'padding:7px 11px;background:#061929de;border-bottom:3px solid #ee5037;color:#ffe3a8;font:bold 14px Arial',text:''});let d=Math.hypot(a.x-dest.x,a.z-dest.z-17);pin.at=[7,dest.x,dest.i===49?786:6,dest.z+20];pin.text=(dest.i===30||dest.i===13||dest.i>=37||dest.i===33||dest.i===36?'◆   ':d<5?'E / △   ':'◆   ')+dest.name+'   '+Math.round(d)+' m';if(best.i!==30&&best.i!==13&&best.i<37&&best.i!==33&&best.i!==34&&best.i!==36&&dist<5&&!v.seat)return {nyDoor:true,name:best.name,x:best.x,z:best.z+17}}
 function close(p){if(root)destroy(root);root=null;buttons=[];key='';p.voyage.mode=3}
 export function atlas(p,n){let v=p.voyage,act=buttons.find(b=>b.press.pressed)?.code;if(n.back||n.pause||v.map.pressed||act==='close'){close(p);return -1}
 if(typeof act==='number')sel=act;sel=(sel+owls.length+(n.right||n.down?1:n.left||n.up?-1:0))%owls.length

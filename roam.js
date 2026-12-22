@@ -102,10 +102,10 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
  if(Y<5&&Math.hypot(X+1410.35,Z+515.2)<5)near={nyDoor:true,name:'Inspect  •  Vision residence',note:'2800 Sherwood Drive   /   Wanda & Vision   •   Westview, NJ'}
  if(Y<5&&Math.hypot(X+1540,Z+134)<4)near={nyDoor:true,name:'Inspect  •  Steel hatch',note:'S.H.I.E.L.D.   /   ZOLA ARCHIVE     •     Underground access sealed'}
  if(Y>140&&near?.nyDoor)near=null
- if(a.space===7){if(Y<5&&Math.hypot(X+120,Z-562)<14)near=gate('Board Shuttle to Helicarrier',-130,265,805,-.56)
- if(Math.hypot(X+162,Z-745)<10&&Math.abs(Y-265)<3)near=gate('Elevator  •  Hangar Bay',-162,249.3,745,0)
- if(Math.hypot(X+162,Z-745)<10&&Math.abs(Y-249)<3)near=gate('Elevator  •  Flight Deck',-162,265,745,0)
- if(Math.hypot(X+130,Z-648)<11&&Math.abs(Y-249)<3)near={nyDoor:true,name:'Inspect containment cell',note:'S.H.I.E.L.D.   /   Reinforced glass   •   Cell unoccupied'} }
+ if(a.space===7){if(Y<5&&Math.hypot(X+120,Z-562)<14)near=gate('Board Shuttle to Helicarrier',-130,781,805,-.56)
+ if(Math.hypot(X+162,Z-745)<10&&Math.abs(Y-781)<3)near=gate('Elevator  •  Hangar Bay',-162,765.3,745,0)
+ if(Math.hypot(X+162,Z-745)<10&&Math.abs(Y-765)<3)near=gate('Elevator  •  Flight Deck',-162,781,745,0)
+ if(Math.hypot(X+130,Z-648)<11&&Math.abs(Y-765)<3)near={nyDoor:true,name:'Inspect containment cell',note:'S.H.I.E.L.D.   /   Reinforced glass   •   Cell unoccupied'} }
  if(a.space===6){near=null;if(Z> -521)near=gate('Elevator  •  Library',-17.38,1.88,-570,Math.PI);if(Y<19){p.at=[6,-3000,26,-536];p.motion.move.vy=0}}
  else if(Y<5&&Math.abs(Math.abs(X+14)-3.38)<1.69&&Math.abs(Z+572)<2.45)near={nyDoor:true,name:'Pull hidden volume  •  Cerebro',lift:[6,-3000,26,-519],r:0}
  else if(Math.abs(Math.abs(X)-6)<2.2&&Math.abs(Z+568)<2.3&&Y>5)near=Y<10?gate('Elevator  •  Tower',0,11.9,-568,Math.PI):gate('Elevator  •  Gallery',5.72,6.55,-567,Math.PI)

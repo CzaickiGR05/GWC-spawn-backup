@@ -3,11 +3,11 @@ import {sound} from 'lib/sound'
 export const schema='u8',local=true,pointerEvents='none',bounds=500
 export function launch(){function add(arsenal,x=0,y=0,z=0,a=0){return spawn({ny:true,arsenal,at:[7,cx+x,deck+y,cz+z],rotation:[0,a,0],passable:arsenal===3})}
 function fx(flagship,x,y,z){return spawn({ny:true,flagship,passable:true,at:[7,cx+x,deck+y,cz+z]})}
-for(let [x,y,z,w,h,d] of [[10,-.5,0,80,1,352],[-42,-.5,0,16,1,352],[-32,-.5,-68,4,1,216],[-32,-.5,123,4,1,106],[0,-16.18,0,92,1,346],[35,11.74,-2,28,.5,34]])spawn({ny:true,at:[7,cx+x,deck+y,cz+z],size:[w,h,d],color:[.34,.022,235],"shape/box":true,passable:false});add(1);add(2);add(7);fx(1,35,13.2,-2);fx(2,0,-10,-104);fx(3,0,-265.25,0);fx(4,35,14.5,-2)
+for(let [x,y,z,w,h,d] of [[10,-.5,0,80,1,352],[-42,-.5,0,16,1,352],[-32,-.5,-68,4,1,216],[-32,-.5,123,4,1,106],[0,-16.18,0,92,1,346],[35,11.74,-2,28,.5,34]])spawn({ny:true,at:[7,cx+x,deck+y,cz+z],size:[w,h,d],color:[.34,.022,235],"shape/box":true,passable:false});add(1);add(2);add(7);fx(1,35,13.2,-2);fx(2,0,-10,-104);fx(3,0,-781.25,0);fx(4,35,14.5,-2)
 for(let s of [-1,1])for(let j of [-1,1]){let x=s*79,z=j*102;add(4,x,-6,z);add(3,x,-6,z);fx(5,x,-9,z);for(let h of [-1,1])spawn({ny:true,at:[7,cx+s*55,deck-7,cz+z+h*34],size:[32,7,16],color:[.41,.026,248],'shape/box':true,passable:false})}
 for(let i=0;i<4;i++){add(i%2?5:6,-37,0,-52-i*29,.29);add(6,37,0,61+i*29,-.45);add(5,-19,-15.65,76+22*i,1.57)}
 for(let [x,y,z] of [[0,-6,-104],[0,-10,-64],[0,-6,-19],[0,-6,34],[-25,-6,3],[-26,-7,68],[22,-6,62],[-26,-6,121],[25,-7,-20],[0,-6,94],[35,15,-2],[-32,-6,53]])spawn({ny:true,at:[7,cx+x,deck+y,cz+z],passable:true,color:[.88,.089,226],'light/lamp':{range:31,intensity:2300,castShadow:false}})
-add(8,10,-263.56,-190);add(5,10,-263.56,-190,Math.PI)
+add(8,10,-779.56,-190);add(5,10,-779.56,-190,Math.PI)
 }
 export function step(dt){for(let t of having('arsenal'))if(t.arsenal===3){t.rotation.y+=dt*4.7;let a=mainCamera.at,d=Math.hypot(a.x-t.at.x,a.y-t.at.y,a.z-t.at.z);if(a.space===7&&d<410){if(!t.engine)t.engine=sound('carrierHum',null,{loop:true,gain:.01});t.engine.gain=.23*(1-d/410)**2}else if(t.engine){t.engine.stop(.2);t.engine=null}}}
 export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
