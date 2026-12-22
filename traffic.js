@@ -159,6 +159,6 @@ function cityTraffic(p,car,at,dt){
  if(t.engine){if(!audible){t.engine.stop(.1);t.engine=null}else{t.engine.gain=.1*Math.min(1,(23-d)/14);t.engine.rate=.75+speed*.04}}
  a[axis]-=s*speed*dt;if(a[axis]<start)a[axis]+=len;if(a[axis]>start+len)a[axis]-=len
  t.roadV=t.pace=speed
- if(d<35&&t.motorArt!==undefined&&!t.ruined)settle(t,dt,speed,old,0);else if(!t.ruined){a.y=.18;t.spin=(t.spin||0)-speed*dt/.416}
+ if(d<35&&t.motorArt!==undefined&&!t.ruined){if(a.y<-.3){a.y=pavement(a.x,a.z);t.sink=0}settle(t,dt,speed,old,0)}else if(!t.ruined){a.y=pavement(a.x,a.z);t.spin=(t.spin||0)-speed*dt/.416}
  }
 }
