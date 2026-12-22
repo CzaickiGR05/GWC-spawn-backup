@@ -18,12 +18,12 @@ export function regalia(b,j,skin,dt,p){
  let C=R.place(R.rig.bones.chest),H=R.place(R.rig.bones.head)
  mount(8,'chest',0,.625-C[1]*b.size.y,.148-C[2]*b.size.y,b.drape,0,.037*sin(t*3),true)
  mount(gold?10:9,'head',0,.735-H[1]*b.size.y,-.004,0,0,0,glow)
- let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,fly||twirl?t*(small?21:16):raise?-3:-1.62+h*1.42,0,.06,!shot)
- if(shot&&!seat){delete axe.bone;let a=shot.pos;axe.at=[a.space,a.x,a.y,a.z];axe.rotation=[t*23,shot.r,0];axe.size=[1,1,1]}
+ let axe=stow?mount(small?7:6,'chest',small?.25:0,small?-.24:0,.223,0,0,small?.21:1.1,true):mount(small?7:6,'rightHand',0,-.09,-.015,small&&(fly||twirl)?t*21:raise?-3:fly?-2.87:-1.62+h*1.42,0,.06,!shot)
+ if(shot&&!seat){delete axe.bone;let a=shot.pos;axe.at=[a.space,a.x,a.y,a.z];axe.rotation=[small?t*23:0,shot.r,0];axe.size=[1,1,1]}
  if(seat)return
  if(b.fist!==(!shot&&!stow)){b.fist=!shot&&!stow;hand(b,'right',b.fist?{index:[1,1],middle:[1,1],ring:[1,1],little:[1,1]}:null)}
  let f=fly?1:0,w=raise||shot||twirl||fly?1:h,lean=fly?-.65*s:e===3?.13*sin(t*15):j.combo===2?-.36*h:0
- pose(b,'chest',lean,j.combo===1?q*PI*2:.93*h,0,max(w,e===3?1:0));pose(b,'head',-lean*.69,e===2?.44*sin(10*t):0,0,max(w,e===2||e===3?1:0))
+ pose(b,'chest',lean,j.combo===1?(small?q*PI*2:-1.35*h):.93*h,0,max(w,e===3?1:0));pose(b,'head',-lean*.69,e===2?.44*sin(10*t):0,0,max(w,e===2||e===3?1:0))
  for(let i of [-1,1]){let side=i===1?'right':'left',right=i===1,angle=right?(raise?2.79:shot?1.52:fly?2.61:h?(j.combo===2?2.9-2.3*q:j.combo===1?2.6*q:1.39):twirl?.5:.02):fly?-.5:.48
  pose(b,side+'UpperArm',angle,right?1.35*(q-.5)*h:0,i*(.31+.26*h),right&&!stow?max(.81,w):w);pose(b,side+'LowerArm',.24+.44*h,0,0,right&&!stow?max(.78,w):w)
  pose(b,side+'UpperLeg',-.47*s+i*.23,0,i*.11,f);pose(b,side+'LowerLeg',-.59+i*.31,0,0,f)}
