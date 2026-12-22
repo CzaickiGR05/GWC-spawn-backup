@@ -1,9 +1,10 @@
 import {heir} from './heir'
 const iron='#353943',silver='#c4cbd2',ink='#15161a',red='#a11325',hide='#533728',teal='#377084',cream='#e4e2de'
+export const vanaheimHair={like:'parted waves',long:1,bangs:.5,tone:'#a67b4e',tone2:'#d3ae7a'}
 function tailor(k){
  const a=JSON.parse(heir.person),[pants,boot,mail,top,belt,cuff,rim]=a.wear,heavy=k>=9,arena=k===7||k===8,bronze=k===4,trim=bronze?'#ac8858':silver
  const ball=(tone,at,r,mirror=false)=>({shape:'ball',tone,at,r,mirror}),box=(tone,at,size,z=0,mirror=false)=>({shape:'box',tone,at,size,turn:[0,0,z],mirror}),line=(tone,points,r,mirror=false)=>({shape:'curve',tone,points,r:[r,r],mirror}),add=(name,on,shapes,matter='metal')=>a.also.push({name,on,shapes,matter,blend:0})
- if(!arena&&k!==5)a.hair={like:k===2?'shoulder waves':k===3?'long swept back':heavy?'long waves':'parted waves',long:k===1?.84:heavy?1.15:1,bangs:.5,tone:k===2?'#c49866':'#a67b4e',tone2:'#d3ae7a'}
+ if([2,3,4,6,9,10].includes(k))a.hair=vanaheimHair
  if(k===1||k===7||k===5)a.hair={}
  if(k===2||k===3)a.beard={like:'stubble',length:.009,tone:'#926a45'}
  if(heavy||bronze||k===6)a.beard={like:heavy?'long beard':'full beard',length:heavy?.175:.037,wide:.85,moustache:.93,tone:heavy?'#694628':'#835633'}

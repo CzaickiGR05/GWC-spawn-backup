@@ -329,3 +329,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Thor extends his flight grip further and Uru throw and recall speed account for flight speed so he cannot outrun the return.
 2026-12-22 — Flight keeps Thor’s free hand outside the hip and widens the reach on turns and braking.
 2026-12-22 — Thor MCU 2–9 carry Mjolnir, 10–11 Stormbreaker; preserve Infinity War, fitted avatar and both weapon meshes. Ragnarok keeps one luminous eye.
+2026-12-22 — Instead of separate long styles, all unhelmeted long-haired Thor skins share Vanaheim Battle hair per creator.
