@@ -1,3 +1,4 @@
+import {edition} from './printRun'
 import {suit} from './iron'
 import {spawnSpider} from './spiderBody'
 // A long lens keeps the head-on turntable and the small off-axis portrait camera aligned.
@@ -103,7 +104,7 @@ function model(slot,i,skin,point,height,turn){
  else {let r=rigs[i],center=base+r.height/2
  if(!slot.mount)slot.mount=spawn({fitting:true,passable:true,at:[5,x,base,z],rotation:[0,turn,0]})
  slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
- if(!slot.performer)slot.performer=spawn({...(loftOf(skin)?{loft:loftOf(skin)}:{}),brine:!!skin.visualOverride?.drenched,fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
+ if(!slot.performer)slot.performer=spawn({...(loftOf(skin)?{loft:loftOf(skin)}:{}),printRun:edition(skin),brine:!!skin.visualOverride?.drenched,fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
  let b=slot.performer;b.avatar.grounded=true
  pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',i===1?.123:-.024,.06*Math.sin(time.now*.74),.016,.62)
  }
@@ -145,7 +146,7 @@ export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_do
  if(typeof spawnSpider!=="function"||!skin||bust(idx,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
  let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94
  if(!sitter){
- const d=.68*h/(l*2*Math.tan(.24)),body=idx!==4?spawn({fitting:true,passable:true,at:[3,0,49.01,5-d],rotation:[0,Math.PI-.29,0],avatar:{person:costume(rigs,idx,skin),grounded:true},size:[rigs[idx].width,rigs[idx].height,rigs[idx].width]}):iron?suit([3,0,49.4,5-d],Math.PI-.29,skin.visualOverride?.mark):spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
+ const d=.68*h/(l*2*Math.tan(.24)),body=idx!==4?spawn({fitting:true,passable:true,at:[3,0,49.01,5-d],rotation:[0,Math.PI-.29,0],printRun:edition(skin),avatar:{person:costume(rigs,idx,skin),grounded:true},size:[rigs[idx].width,rigs[idx].height,rigs[idx].width]}):iron?suit([3,0,49.4,5-d],Math.PI-.29,skin.visualOverride?.mark):spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
  if(!body)return
  sitter={skin,body,wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
  }

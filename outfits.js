@@ -1,3 +1,4 @@
+import {lookOf} from './opticWear'
 import {tailored} from './tailoring'
 import {chiefWardrobe,tailor} from './amityKit'
 import {orcaWardrobe,orcaCut} from './orcaKit'
@@ -23,7 +24,7 @@ export function equip(p,hero,skin){p.voyage.activeSkinIds=JSON.stringify({...cho
 // Never reuse a pre-refit performer just because the catalog entry survived an edit.
 const fittedLooks=new WeakMap()
 // JSON rig file, serialized person or an existing cast key. Per-layer overrides by garment name/kind.
-export function costume(rigs,i,skin){if(i===3||i===5)return tailored(i,skin)
+export function costume(rigs,i,skin,seated=false){if(i===6&&skin.visualOverride.opticCut)return lookOf(skin.visualOverride.opticCut,seated);if(i===3||i===5)return tailored(i,skin)
  const v=skin.visualOverride||{},ref=v.modelRef,base=ref==='quint'?rigs[1]:ref==='brody'?rigs[0]:rigs[i]
  let raw=ref&&(ref.endsWith('.json')||ref[0]==='{')?ref:base.person
  if(!v.cut&&!v.materialOverrides&&!v.accessoryToggles||raw[0]!=='{')return raw

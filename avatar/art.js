@@ -568,7 +568,9 @@ ${coat ? SKINCOAT(woven > 1) : ""}  // (asked of every pixel: in a branch of its
   var color = tone * (0.51 + 0.49 * ao) + off * off * select(off, 1.0, isCloth && sheen < 1.5) * sheen * 0.35 * (1.0 - metal) * (0.7 + 0.3 * n.y) * (tone + 0.12) * select(1.0, ao, (c.what.z & 65536u) != 0u);
   var glows = vec3f(0.0); if (glow > 0.0) { glows = tone * (0.95 + 0.75 * clamp(0.5 + 0.5 * dot(n, normalize(vec3f(-0.4, 0.8, 0.45))), 0.0, 1.0) + 0.5 * off * off * off) * glow * 0.9; color *= 1.0 - 0.9 * glow; }
   occlusion(0.5 + 0.5 * ao); soft_(avatarFlesh * soft * (1.0 - min(glow, 1.0)), tone);
-  ${through ? BLENDED : "return avatarPixel(color, glows, c.at, n, rough, metal, k, c.rest, nv, c.pixel.xy);"}
+  ${through ? BLENDED : `let comic=printRun(k);
+ if(comic>0.){let l=dot(n,normalize(vec3f(-.45,.8,.37)));let edge=abs(nv);let hatch=select(1.,.54,comic==2.&&l<.3&&fract((c.pixel.x+c.pixel.y)*.24)<.36);let light=select(select(.059,.49,comic==3.),select(1.13,1.62,l>.72&&comic!=3.),l>.08);let ink=select(.014,light*hatch,edge>.21);return Painted_(color*.08*ink,c.at,n,.85,0.,color*ink+glows,1.,true);}
+ return avatarPixel(color, glows, c.at, n, rough, metal, k, c.rest, nv, c.pixel.xy);`}
 }
 `;
 };

@@ -243,3 +243,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-21 • Optic impacts now dislodge debris, rattle nearby New York panes and scar surfaces on sustained fire, reflected shots and the ultimate; kinetic only.
 2026-12-21 • Cyclops uses the same fitted human body, layered clothing, hair, face and driving rig as the Jaws leads instead of linked armor; temple IK and X harness are Scott-specific.
 2026-12-21 • Future cast use fitted human bodies, not rigid segmented models. Peter and Victor move to the shared human system with separate proportions and retargeted joint motion. Tony keeps armor.
+2026-12-22 • Scott Standard 11 unlocked. My dormant price picks 1500 to 5000. Avatar ink applied only to illustrated outfits; driving folds long layers.

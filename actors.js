@@ -1,3 +1,4 @@
+import {edition} from './printRun'
 import {leader} from './leader'
 import {equipped,costume} from './outfits'
 import {loftOf} from './loft'
@@ -38,11 +39,11 @@ rigs[3]={height:1.8,width:.56};rigs[5]={height:1.89,width:.66};rigs[6]=leader
 export function rigOf(p){return rigs[p.voyage.hero]}
 import {rig,animate} from './wings'
 export function dress(p,hero){if(hero===4){p.performer=null;return null}if(hero===2)return rig(p)
- const r=rigs[hero],look=equipped(p,cast[hero]),person=costume(rigs,hero,look)
+ const r=rigs[hero],look=equipped(p,cast[hero]),person=costume(rigs,hero,look,!!p.voyage.seat)
  let b=p.performer
  if(!b||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==person){
- b=spawn({...(loftOf(look)?{loft:loftOf(look)}:{}),brine:!!look.visualOverride?.drenched,portraitBody:true,passable:true,avatar:{person},at:[p.at.space,p.at.x,p.at.y+(r.height-p.size.y)*.5,p.at.z],size:[r.width,r.height,r.width],rotation:[0,p.rotation.y,0]})
- b.castRig=r;b.outfitVersion=person;b.driver=p;p.performer=b
+ b=spawn({...(loftOf(look)?{loft:loftOf(look)}:{}),brine:!!look.visualOverride?.drenched,portraitBody:true,passable:true,printRun:edition(look),avatar:{person},at:[p.at.space,p.at.x,p.at.y+(r.height-p.size.y)*.5,p.at.z],size:[r.width,r.height,r.width],rotation:[0,p.rotation.y,0]})
+ b.opticLens=look.visualOverride?.opticCut===8;b.castRig=r;b.outfitVersion=person;b.driver=p;p.performer=b
  }
  return b
 }
