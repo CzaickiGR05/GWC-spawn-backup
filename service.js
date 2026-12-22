@@ -1,6 +1,6 @@
 import {soldier} from './ssr'
 const serviceLooks=new Map()
-export function service(k){let prior=serviceLooks.get(k+100);if(prior&&prior.cut===buildService&&prior.base===soldier.person)return prior.person;let person=buildService(k);serviceLooks.set(k+100,{cut:buildService,base:soldier.person,person});return person}
+export function service(k){let prior=serviceLooks.get(k+101);if(prior&&prior.cut===buildService&&prior.base===soldier.person)return prior.person;let person=buildService(k);serviceLooks.set(k+101,{cut:buildService,base:soldier.person,person});return person}
 function buildService(k){if(k>=21)return legend(k-21)
 let a=JSON.parse(soldier.person),[pants,shirt,,boot,belt,glove]=a.wear,[cap,clip,bags,mask]=a.also,stage=k===1,retro=k===3,stealth=k===4,age=k===5,nomad=k===6,mail=k===7,time=k===8,elder=k===9,cowl=stage||retro,open=stealth||nomad||k>=8
 let blue=['','#143e86','#172336','#154878','#1b3245','#182d49','#1b2029','#182841','#20212a','#242f43','#947853'][k],red=nomad?'#39383b':age||cowl||time?'#ac2334':'#602231',cream=stage?'#fff0ce':nomad?'#595659':'#cdcac4',silver=stage?cream:'#d5d9df',dark='#101621',leather=stealth?'#242731':stage?'#942237':retro?'#773c29':'#462d25'
@@ -61,7 +61,7 @@ if(n===9){a.hair={like:'parted waves',tone:'#d5a761',long:.85};delete a.beard;le
 for(let s of [-1,1]){let side=s===1?'left':'right',arm=side+'Arm',wrist=side+'Forearm',shin=side+'Shin';if([1,2,3,5,7].includes(n))ball(H,34*s,1,117,25,n===1?14:7,12,n===3?'#ffe65a':lit,'glow');if([0,6,7,8].includes(n))for(let j=0;j<3;j++)spike(H,[88*s,9-12*j,4],[s*((n===6||n===7?162:131)-9*j),(n===6||n===7?182:73)-23*j,-45],15,n===6?blue:n===7?iron:white)
 if(n===6)spike(H,[85*s,-30,52],[70*s,-181,59],21,blue,6)
 if(n===3&&s<0)spike(arm,[0,-39,0],[0,-302,0],79,blue,55,'cloth')
-if(n===0||n===3||n===4)continue
+if(n===0){spike(H,[94*s,10,0],[149*s,88,-36],17,white);continue}if(n===3||n===4)continue
 let trim=n===9?gold:n===7?iron:steel
 ball(arm,0,-36,0,106,97,119,trim);ball(arm,0,-19,0,109,99,120,n===9&&s<0?gold:blue)
 if(n===6||n===9){ball(arm,0,-39,115,53,53,18,trim);for(let j=0;j<8;j++)ball(arm,34*Math.cos(j*.785),-39+34*Math.sin(j*.785),131,7,7,5,iron)}
@@ -71,7 +71,7 @@ spike(wrist,[0,-76,0],[0,-238,0],76,n===8?red:n===2?steel:blue,54);for(let j=0;j
 if(n===8){ball(wrist,0,-147,61,49,49,21,steel);ball(wrist,0,-147,79,37,37,10,cyan,'glow')}
 ball(shin,0,-126,46,64,149,49,n===9||n===2?trim:blue);ball(shin,0,-17,81,61,66,28,trim);if([2,5,7].includes(n))ball(shin,0,-20,109,39,9,7,lit,'glow')}
 for(let q of a.also){if(q.on==='hips'&&q.shapes.length>6)q.shapes.length=3
-if(q.on==='head'&&q.shapes[0]?.shape==='curve'){q.shapes=q.shapes.slice(0,12);for(let v of q.shapes)if(v.points)for(let p of v.points)p[1]+=.055}
+if([0,6,8].includes(n)&&q.on==='head'&&q.shapes[0]?.shape==='ball'&&q.shapes[0].at[1]===.041)q.shapes=q.shapes.filter(v=>v.at[2]<.07);if(q.on==='head'&&q.shapes[0]?.shape==='curve'){q.shapes=q.shapes.slice(0,12);for(let v of q.shapes)if(v.points)for(let p of v.points)p[1]+=.055}
 for(let v of q.shapes)if(v.matter===q.matter)delete v.matter}
 let pack=()=>JSON.stringify(a,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v)
 if(pack().length>8100){a.also=a.also.filter(q=>q.on!=='hips'||n===9);a.marks.length=1}

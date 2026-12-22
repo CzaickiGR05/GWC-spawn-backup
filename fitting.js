@@ -94,7 +94,7 @@ const proofs={
  "brody_patrol": "cdn/value.6bcb5f21029daaa0a9cd21d823bd188104d4a1df753fed43fcea6eea0404f4bc.webp",
  "brody_summer": "cdn/value.1ea8c9fe7282654fce063047c6bbaea466414619c425b4499c006603c6079b3a.webp"
 }
-export function bust(i,s){return s.thumbnailAsset||s.id&&s.visualOverride?.service>=21&&s.visualOverride?.portrait||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
+export function bust(i,s){return s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
