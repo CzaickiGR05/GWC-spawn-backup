@@ -278,3 +278,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Creator moved Wade's Red Scooter from stubbed to active, no separate purchase. Same fleet, garage and controls; all playable characters including Spyro can ride this VU. My tuning: 1.32 m wheelbase, 0.235 m wheel radius, CVT, ~48 mph on dry level road, 0.51 rad target lean limit. H/L3 plays both horn notes with one tap. Keep X-Force base, team-up and chapters stubbed.
 
 2026-12-22 — Creator expands Wade’s 2016-only wardrobe. Preserve slot 1; append ten PBR skins across Earth-10005, Earth-41578 and Void Deadpool Corps. Use the same fitted parts for portraits and play. Weapon XI alone silences Wade dialogue and captions, retaining physical emotes and gameplay sounds.
+
+2026-12-22 — Batch 2 adds two Void uniforms, Comics and Standalone in slots 12–21 after the original eleven. Wearable cel ink follows the individual rig including its weapons. Keep busts in the same medium as play.

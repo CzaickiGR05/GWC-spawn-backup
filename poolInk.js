@@ -1,10 +1,10 @@
 // Cut 13 onwards is pen and ink, including sidearms, eyes and equipment.
 // Light in the studio follows the portrait camera; in the field it stays in the world.
 export const printing=`
-  if (tailor>=13.) {
-    let nInk=normalize(c.normal);
+  if (tailor>=13. && tailor<=27.) {
+    let nInk=normal;
     let vInk=normalize(camera.at-c.at);
-    let kInk=normalize(select(vec3f(-.48,.78,.45),-.56*camera.right+.86*camera.up-.52*camera.forward,camera.space==5. || camera.space==3.));
+    let kInk=normalize(select(vec3f(-.48,.78,.45),-.56*camera.right+.86*camera.up-.52*camera.forward,u32(camera.space)==5u || u32(camera.space)==3u));
     let lInk=dot(nInk,kInk);
     let edgeInk=abs(dot(nInk,vInk));
     let cutLight=.21+.70*smoothstep(-.01,.035,lInk)+.32*smoothstep(.57,.61,lInk);

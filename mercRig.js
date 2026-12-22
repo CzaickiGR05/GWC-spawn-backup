@@ -15,9 +15,11 @@ function pose(root,p,dt){
  let stride=step,strafe=0
  if(gun&&m&&!m.airborne){let yaw=p.rotation.y;stride=-sin(phase)*(m.x*sin(yaw)+m.z*cos(yaw))*.126;strafe=sin(phase)*(m.x*cos(yaw)-m.z*sin(yaw))*.115}
  const suitId=root.cut||0
- let n=0
+ let oSide=0,n=0
  function part(parent,k,x,y,z,a=0,b=0,d=0,w=1,h=1,l=1){
   let o=root.bits[n++],model=k+20*(k===10?0:suitId)
+  // Independent torn sleeves, lenses and mismatched pauldrons.
+  if((suitId===20||suitId===21||suitId===26)&&(k===3||k===4||k===5)&&(k===5?oSide:x)>0)model+=600
   if(!o){o=spawn({mercPart:model,passable:true,rotation:[0,0,0],at:[parent,x*S,y*S,z*S]});root.bits.push(o)}
   if(o.mercPart!==model)o.mercPart=model
   // Track only a single target per bone. Interpolate through the shortest arc,
@@ -50,6 +52,7 @@ function pose(root,p,dt){
   }
   if(cosmic){a=2.92-1.85*slam;e=.12;d=s*.38}
   if(scoot){[a,b,e]=reachBar(v.seat,s,.937,lean,yaw*.16,.246,.421,.295,.33);d=0}
+  oSide=s
   let arm=part(torso,4,s*.246,.421,0,a,b,d),fore=part(arm,5,0,-.295,0,e,f,g)
   let thigh=scoot?1.38:seat?(bike?1.49:1.57):swim?.19*s*sin(t*9):air?.69+.5*s+vault*.71:stride*s*.95+.12+1.41*crouch+2.15*slam+.39*cut+blink*.85
   let knee=scoot?-1.275:seat?(bike?-1.58:-1.22):swim?-.31:air?-1-.41*vault:-.16-.86*max(0,-stride*s)-1.93*crouch-1.78*slam-.52*cut-1.33*blink
@@ -61,7 +64,7 @@ function pose(root,p,dt){
   const finger=point?1:.001;part(fore,16,0,-.394,-.041,0,0,0,.52*finger,5.2*finger,2*finger)
   part(leg,17,0,0,0,0,s<0?PI:0)
  }
- let h=cosmic?1:.0001;part(head,10,0,0,0,0,0,0,h,h,h)
+ let h=cosmic&&suitId!==24?1:.0001;part(head,10,0,0,0,0,0,0,h,h,h)
 }
 export function step(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.poolRig

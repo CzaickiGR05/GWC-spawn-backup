@@ -39,7 +39,7 @@ function layout(p,s){
  for(let group of sections){let ids=[];s.list.forEach((item,j)=>{if(group.id===null||item.categoryId===group.id)ids.push(j)})
  for(let k=0;k<ids.length;k+=cols)lines.push({ids:ids.slice(k,k+cols),name:group.label,start:k===0})}
  const labelH=grouped?Math.max(19,25*u):0,nameH=quartet?Math.max(24,32*u):tabs&&!portrait?Math.max(21,30*u):0
- if(s.i===8&&grouped&&!portrait){
+ if(s.i===8&&grouped&&!portrait&&lines.length<=5){
    cell=Math.min(cell,Math.max(52,((viewport-2)/lines.length-gap*1.4-labelH-nameH)/.88));padX=(gridW-cell*cols-gap*3)/2
  }
  let rh=cell*.88+gap*1.4+labelH+nameH,rows=Math.max(1,Math.floor(viewport/rh)),max=Math.max(0,lines.length-rows),lineOf=lines.findIndex(g=>g.ids.includes(index))

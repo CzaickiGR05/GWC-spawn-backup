@@ -1,12 +1,18 @@
+import {printing,writhe} from './poolInk'
+import {panels} from './poolPanels'
+import {corps} from './poolCorps'
+import {savage} from './poolSavage'
+import {major} from './poolMajor'
+import {bond} from './poolBond'
 import {face} from './poolFaces'
 import {soldier} from './poolSoldier'
 import {cloth} from './poolCloth'
 import {finish} from './poolDetail'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const local=true,schema='u8',bounds=16,pointerEvents='none'
+export const local=true,schema='u16',bounds=16,pointerEvents='none'
 // Object-space bias weave. Fade out both thread and hide grain before they shimmer.
-export const shader=material().replace('uv: vec2f }','uv: vec2f, warp: vec3f }').replace('c.uv = v.uv;', 'c.uv = v.uv; c.warp = v.at;').replace('return Painted_(',`
+export const shader=material().replace('c.at = afloat(toWorld(v.at, k), k);',writhe).replace('uv: vec2f }','uv: vec2f, warp: vec3f }').replace('c.uv = v.uv;', 'c.uv = v.uv; c.warp = v.at;').replace('return Painted_(',`
   let scaleMM = 1000.0*c.warp;
   let thread = vec3f(scaleMM.x + scaleMM.z*.68,scaleMM.y - scaleMM.z*.57,scaleMM.z);
   let dxm = dpdx(scaleMM); let dym = dpdy(scaleMM);
@@ -21,8 +27,9 @@ export const shader=material().replace('uv: vec2f }','uv: vec2f, warp: vec3f }')
   color *= 1.0 + grain*amount;
   roughness = clamp(roughness+.28*grain*amount,.08,1.0);
   normal = normalize(normal + amount*fade*.074*(vec3f(fine,warpGrain,marbling)));
-  let tailor = floor(mercPart(c.thing)/20.);
-  let bone = mercPart(c.thing)-tailor*20.;
+  let tailor = floor(mercPart(c.thing)/20.)%30.;
+  let bone = mercPart(c.thing)%20.;
+  ${printing}
   if (tailor>0. && bone<8. && bone!=3. && metalness<.4 && roughness>.27){
     let grainP = thread*.032;
     let fog1 = sin(grainP.x+sin(grainP.y*2.5)+grainP.z)*sin(grainP.y*.68+grainP.x*.67+sin(grainP.z));
@@ -37,7 +44,7 @@ export const shader=material().replace('uv: vec2f }','uv: vec2f, warp: vec3f }')
     } else if(tailor==5. && color.r>color.b*4. && color.g>color.b*4.){
       let holes = smoothstep(.53,.94,sin(thread.x*2.05)*sin(thread.y*1.79));
       color *= 1.-holes*.76*(1.-smoothstep(.65,2.7,pixWidth));
-    } else if(tailor==10.||tailor==9.){
+    } else if(tailor==10.||tailor==9.||tailor==11.||tailor==12.){
       color *= .69+dust*.62;
       color += vec3f(.057,.047,.032)*smoothstep(.68,.89,dust);roughness=min(.94,roughness+.1);
     }
@@ -45,7 +52,7 @@ export const shader=material().replace('uv: vec2f }','uv: vec2f, warp: vec3f }')
   return Painted_(`)
 
 export function mesh(m,l,t){build(m,g=>{
-const id=Math.floor(t.mercPart/20),i=t.mercPart%20,army=id===6||id===7,bare=army||id===8,over=id===5||id===9,plain=over||army||id===3,armor=id===8||id===2||id===10,blue=id===4
+const side=t.mercPart>=600?1:-1,id=Math.floor(t.mercPart/20)%30,i=t.mercPart%20,army=id===6||id===7,bare=army||id===8,over=id===5||id===9,plain=over||army||id===3||id>=11,armor=id===8||id===2||id===10,blue=id===4
 let R=[.433,.147,19],H=[.326,.107,17],C=[.48,.149,20],K=[.222,.014,264],B=[.135,.009,258],F=[.28,.014,257],T=[.373,.057,48],U=[.29,.04,45],L=[.46,.058,51],M=[.64,.017,250],G=[.405,.017,250],W=[.98,.008,235],V=[.61,.26,310],A=[.77,.19,212],D=[.31,.138,295],P=[.508,.23,341]
 const gold=[.805,.135,83],scarlet=[.53,.206,23],nickel=[.71,.015,240],ink=[.196,.012,250]
 if(id===1){R=[.33,.01,248];H=[.24,.005,260];C=[.5,.01,70];K=[.204,.011,250]}
@@ -57,6 +64,19 @@ if(id===10){R=[.301,.008,248];H=[.303,.061,22];C=[.425,.065,19];K=[.194,.009,255
 if(army){T=[.19,.008,254];U=[.147,.008,256];L=[.294,.017,245]}
 if(id===8&&i===9){G=gold;K=[.672,.117,75];M=[.916,.096,91]}
 
+if(id>=11){
+ const slate=[.593,.108,237],shadow=[.183,.031,254],soft=[.797,.021,240],jet=[.238,.029,261],ruby=[.591,.241,20],nights=[.101,.012,259]
+ R=ruby;H=[.353,.14,18];B=nights;K=shadow;F=jet;T=[.467,.078,52];L=[.598,.087,58]
+ if(id===11){R=i===4||i===5?jet:[.436,.158,20];H=i===4||i===5?shadow:[.313,.106,21]}
+ if(id===12){R=[.494,.17,22];K=[.256,.018,238]}
+ if(id===13){R=[.555,.215,9];H=[.33,.13,8]}
+ if(id===14){R=[.627,.255,25];T=R;U=H;L=[.731,.175,49];if(i===1||i===4||i===7)K=slate}
+ if(id===15||id===18||id===16){T=jet;U=B;L=[.327,.03,250];R=id===15?soft:jet;H=id===15?[.434,.047,237]:shadow;C=soft;if(id===16&&i===5)K=soft}
+ if(id===17){if(i===1||i===5){R=[.877,.179,91];H=[.642,.159,64]}else if(i!==2){R=jet;H=B}T=[.615,.115,56];L=[.772,.118,68]}
+ if(id===18){if(i===2){K=[.951,.015,230];F=soft};if(i===1){T=soft;U=[.509,.026,231];L=W}}
+ if(id===20){R=[.603,.223,3];H=[.348,.117,0]}
+ if(id===19||id===29||id===27){if(i===1)H=shadow;if(i===7){K=R;B=H;H=R;F=R}}
+}
 const {sin,cos,PI}=Math,pair=[-1,1],near=l<=1
 function c(a){
  if(a===gold||a===nickel||a===G&&id===8&&i===9){g.color(...a);g.metalness(.91);g.roughness(.226);g.emissive(...a,0);return}
@@ -86,7 +106,12 @@ function ribbon(a,rows,trim=F,r=1.6){let sides=pair.map(s=>rows.map(([x,y,z,w,h=
  for(let k=1;k<rows.length;k++)g.quad(sides[0][k-1],sides[1][k-1],sides[1][k],sides[0][k]);for(let p of sides)seam(trim,p,r)
 }
 g.scale(.001,.001,.001);g.smooth(.82)
-const kit={g,id,i,near,c,b,e,line,seam,shell,ribbon,pin,plate,pair,R,H,C,K,B,F,T,U,L,M,G,gold,nickel,ink,scarlet}
+const kit={g,id,i,side,W,near,c,b,e,line,seam,shell,ribbon,pin,plate,pair,R,H,C,K,B,F,T,U,L,M,G,gold,nickel,ink,scarlet}
+if(id===11||id===12){if(corps(kit))return}
+if(id===16&&bond(kit))return
+if(id===19&&major(kit))return
+if(id===20&&savage(kit))return
+if(id>=13&&id<=18&&id!==16)panels(kit)
 if(army&&(i===1||i>=4&&i<=7)){soldier(kit);if(i!==1)return}
 if(bare&&i===2){face(g,id,near);return}
 if(bare&&i===3)return
@@ -142,7 +167,8 @@ if(i===1){
   b(U,0,0,0,w,h,52,7);b(T,0,0,-13,w-5,h-8,38,6);b(T,0,h*.28,-11,w+3,h*.5,53,6);b(L,0,h*.07,-38,w-6,4,3,1);pin(0,h*.16,-39,G);g.restore()
  }}
  if(army){b(G,0,49,-146,104,65,14,5);b(K,0,49,-154,86,49,7);b(G,0,49,-159,12,48,5);return}
- let mark=id===10?scarlet:R
+ if(id===15||id===17)return
+ let mark=id===18?W:id===10?scarlet:R
  for(let [a,r,z] of [[G,55,-137],[M,51,-146],[mark,47,-151],[B,37,-157]])line(a,[0,51,z],[0,51,z-8],r,r,24)
  b(mark,0,51,-166,10,79,6,2);for(let s of pair){g.save();g.translate(s*19,54,-169);g.rotate(0,0,s*.31);e(M,0,0,0,10,5,2,10);g.restore()}
 }
@@ -188,7 +214,7 @@ if(i===5){
 if(i===6){
  shell(R,[[-414,62,67],[-376,69,77],[-332,77,86,-4],[-264,89,99,-3],[-211,97,106],[-150,101,109],[-97,103,111],[-31,99,109,4],[9,94,104,5],[36,70,76]],20,(j,u)=>u>.34&&j>2?H:R)
  for(let s of pair)seam(H,[[s*66,-57,-83],[s*71,-151,-80],[s*63,-233,-82],[s*48,-305,-78],[s*40,-366,-68]],2.1)
- shell(B,[[-222,100,108],[-170,104,113]],20)
+ shell(id===14?K:B,[[-222,100,108],[-170,104,113]],20)
  for(let y of [-219,-179])shell(K,[[y,102,111],[y+6,105,114]],20)
 }
 if(i===7){
