@@ -26,9 +26,14 @@ function indicators(p,t,dt){
  }
 }
 function install(t){direction=phase=straight=litSide=0;if(t.motorArt===26){
- mount(t,0,1.105,-.615,[.128,.128,.012],[.99,.05,84],28,.61,-.106)
- mount(t,0,.685,.92,[.116,.043,.012],red,2.6,1.55,0,Math.PI)
- let pipe=mount(t,.17,.23,.87,[.032,.032,.032],white,1);pipe.runningLight.power=0;pipe['fx/emit']={smoke:.025,push:[0,.18,1.24],out:.04};return
+ mount(t,0,1.105,-.623,[.128,.128,.012],[.99,.05,84],28,.61,-.106)
+ mount(t,0,.685,.936,[.116,.043,.012],red,2.6,1.55,0,Math.PI)
+ let pipe=mount(t,.155,.24,.897,[.032,.032,.032],white,1);pipe.runningLight.power=0;pipe['fx/emit']={smoke:.025,push:[0,.18,1.24],out:.04}
+ for(let s of [-1,1]){
+  mount(t,.191*s,.634,-.591,[.031,.082,.012],[.81,.17,61],1.4,.9,0,-s*.25)
+  mount(t,.168*s,.586,.865,[.029,.05,.012],[.81,.17,61],1.4,1,0,Math.PI)
+ }
+ return
 }if(t.motorArt===24){
  mount(t,0,.874,-.669,[.132,.047,.009],[.98,.075,81],32,.53,-.09)
  mount(t,0,.493,1.127,[.08,.054,.009],red,2.2,1.45,0,Math.PI)
@@ -53,7 +58,13 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
  let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
  if(t.motorArt===26){
   let yaw=t.barYaw||0,lamp=kit[0]
-  lamp.at.x=-.115*Math.sin(yaw);lamp.at.z=-.5-.115*Math.cos(yaw);lamp.rotation.y=yaw
+  lamp.at.x=-.123*Math.sin(yaw);lamp.at.z=-.5-.123*Math.cos(yaw);lamp.rotation.y=yaw
+  let side=Math.abs(t.turnInput||0)>.31?Math.sign(t.turnInput):0
+  if(direction!==side){direction=side;phase=0}
+  let pulse=phase<.316?direction:0;phase=(phase+dt)%.65
+  if(pulse!==litSide)sound('cdn/sfx-vintage-dashboard-toggle-switch-click.mp3',t,{gain:.13,rate:pulse?1.43:1.15})
+  t.blink=litSide=pulse
+  for(let i=3;i<7;i++)set(kit[i],pulse===(i<5?-1:1)?8:0,pulse===(i<5?-1:1)?1.5:0)
   set(lamp,lamps?3.25:0,lamps?78:0)
   set(kit[1],brake?11:lamps?1.85:0,brake?2.1:lamps?.12:0)
   kit[2].fx.emit.smoke=.017+.011*Math.sin(time.now*39)+.04*Math.abs(gas);return

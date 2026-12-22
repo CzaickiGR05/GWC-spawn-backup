@@ -42,7 +42,7 @@ export function scooter(g){
  // front mudguard. Hollow arched section with rolled skirt.
  const fender=[[-933,0,415,415],[-923,47,405,439],[-893,85,402,463],[-839,104,405,495],[-755,109,392,521],[-665,112,370,531],[-593,111,320,526],[-518,103,252,499],[-452,91,234,450],[-434,80,230,389]]
  for(let s of [-1,1])for(let j=1;j<fender.length;j++){
- const pt=([z,w,b,t],i)=>[s*w*Math.sin(i*.15708),b+(t-b)*Math.cos(i*.15708)**.7,z]
+ const pt=([z,w,b,t],i)=>[s*w*Math.sin(i*.15708),b+(t-b)*Math.max(0,Math.cos(i*P/20))**.7,z]
  paint(red);for(let k=0;k<10;k++)g.quad(pt(fender[j-1],k),pt(fender[j],k),pt(fender[j],k+1),pt(fender[j-1],k+1))
  }
  pod(ch,[[-902,0,454,454],[-879,11,457,481],[-813,15,493,532],[-775,12,511,536],[-728,0,525,525]])
