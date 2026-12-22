@@ -308,3 +308,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Water reaches the mansion cliff. Erode the beach out to either side; shift rock arch and beach pin east onto remaining sand.
 2026-12-22 Hulk slot 12 • First Assembly only, 2.6 m, no vehicles. My picks: 520 HP, 1.15s full leap, 3 pulses over 2.1 s with one damage budget per target. Culver and 20 LBO levels metadata only.
 2026-12-22 Hulk batch 1: slots 2–10 MCU, 11 Standalone. Keep original First Assembly mesh path, 2.6 m collision, camera and vehicle exclusion across cuts.
+2026-12-22 Hulk: momentum-driven charge animation, voiced effort and third-hit smash. Jump into a wall, move to haul up or across by hand, release to drop, jump to kick off.
