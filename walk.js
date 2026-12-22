@@ -77,13 +77,20 @@ export function step(own, dt) {
     const dragon=own.voyage.hero===2,landed=fell>SOFT,kind=contact(own)
     const gap=time.now-lastContact,change=kind!==materialUnderfoot
     if((kind==='sand'||kind==='wetSand')&&(own.sandStep=(own.sandStep||0)-travel)<=0){print(own);own.sandStep=.78}
-    foot-=travel
+    const mask=own.voyage.hero===17
+    const stepLength=own.shoulder?.81:hand.slow.held?1.53:1.24
+    if(mask){
+      own.jStride=(own.jStride||0)+travel/stepLength
+      foot=own.jHeel===Math.floor(own.jStride)?1:0
+      if(landed)own.jLand=time.now
+    }else foot-=travel
     if(landed||(foot<=0||change)&&gap>(dragon?.105:.138)){
+      if(mask)own.jHeel=Math.floor(own.jStride)
       const stride=dragon?(own.rush?1.85:1.15):own.shoulder?.89:1.56
       const side=(own.heelCount||0)+1;own.heelCount=side
-      const weight=dragon?.76:own.voyage.hero===1?1.1:1
+      const weight=mask?1.47:dragon?.76:own.voyage.hero===1?1.1:1
       const strength=landed?Math.min(.78,.38+fell*.035):own.shoulder?.24:.385
-      const pitch=(dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
+      const pitch=(mask?.74:dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
       if(change&&materialUnderfoot){lastStep?.stop(.063);own.stepBlend=materialUnderfoot+' to '+kind}
       materialUnderfoot=kind;own.stepSurface=kind;lastContact=time.now;foot=stride
       if(own.voyage.hero===11){let a=own.at; sound('cdn/sfx-heavy-armor-ground-impact.mp3',own,{gain:.46,rate:.71});if(a.space===7&&(a.z>3000||a.y>760))spawn({at:[7,a.x,a.y-1.4,a.z],passable:true,ends:time.now+.16,'fx/emit':{dust:a.z>3000?6:0,glow:a.z>3000?0:5,out:2,lasts:.27},color:[.83,.17,65]})}

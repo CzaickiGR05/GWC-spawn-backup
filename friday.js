@@ -8,16 +8,51 @@ const {sin,cos,min,max,hypot}=Math
 export function killer(at,yaw){let o=spawn({at,rotation:[0,yaw,0],passable:true,fitting:true});o.bits=[];pose(o);return o}
 function pose(o,p,dt=0){let v=p?.voyage||{},t=time.now,m=p?.motion.move,i=0
 function part(parent,id,x,y,z,r=0,u=0,b=0){let l=o.bits[i]||(o.bits[i]=spawn({hockey:id,passable:true}));i++;l.hockey=id;l.at=[parent,x,y,z];l.rotation=[r,u,b];return l}
-let speed=m?hypot(m.x,m.z):0,h=min(1,speed/3),ride=!!v.seat;o.phase=(o.phase||0)+speed*dt*3.4;let a=sin(o.phase)*h
-let em=v.jUntil>t?v.jEm:0,E=em?sin((v.jUntil-t)*1.208):0,um=v.jBag>t,slam=um?(1-cos((v.jBag-t)*9.52))*.5:0,hit=v.jSwing>t?sin((v.jSwing-t)*4.83):0,c=v.jCombo,throwing=v.jThrow>t?sin((v.jThrow-t)*6.54):0
-if(!o.rest||h>.02||em||hit||um||throwing||ride)o.rest=t;let idle=min(1,max(0,t-o.rest-12)*.65),wipe=em===2||em===4?E:0,tilt=em===3?(E>.6?-.52:0):em===1?.5*E:.262*idle
-let body=part(o,0,0,ride?.46:.89+.038*a*a-.16*slam,0,-.045-.09*h-.29*slam-.29*hit,.12*a+hit*(c===1?-.65:.9),-.043*a)
-part(body,1,0,.831,-.084,-.065+.04*sin(t*2),idle*(p?.player===me?max(-1.45,min(1.45,Math.atan2(sin(mainCamera.rotation.y+3.14-p.rotation.y),cos(mainCamera.rotation.y+3.14-p.rotation.y)))):1),tilt)
-for(let s of [-1,1]){let right=s===1,attack=right?(c===1?0:c===2?2.94:1.64):c===1?1.6:0
-let arm=part(body,2,s*.265,.521,0,ride?1.18:um?2.84-2*slam:-.31*a*s+.08+attack*hit+(right?2.33*throwing:0)+wipe*.83,0,s*(.14+.12*h+(c===0?.86*hit:0)-.51*wipe))
-let fore=part(arm,3,0,-.292,0,.19+.15*h+(em===1&&right?1.57*E:0)+wipe*(.57+.22*sin(t*6))+.47*hit)
-if(right){if(ride||um||throwing)part(body,6,.219,.082,0,-1.44);else part(fore,6,0,-.364,0,-.38+.72*hit+.51*wipe,.36+1.05*wipe+(c===0?hit*1.54:0))}
-let thigh=part(body,4,.108*s,0,0,ride?1.54:.59*a*s+.13*h+(m?.airborne?.65:0),0,s*.079);part(thigh,5,0,-.396,0,ride?-1.42:-.16*h-.55*max(0,-s*cos(o.phase))*h-(m?.airborne?.94:0))}
+const ease=(a,b,x)=>{let f=max(0,min(1,(x-a)/(b-a)));return f*f*(3-2*f)}
+const w=mainCamera?.eye?.jasonWeight?.value||1,ride=!!v.seat,air=m?.airborne&&!ride?1:0
+const speed=m?hypot(m.x,m.z):0
+let h=o.pace=(o.pace||0)+(ride?-(o.pace||0):min(1,speed/3)-(o.pace||0))*(1-Math.exp(-dt*13))
+o.phase=p?.jStride!=null?p.jStride*Math.PI:(o.phase||0)+speed*dt*2.52
+const ph=o.phase,step=cos(ph)*h,sway=sin(ph-.12)*h,drop=(.5+.5*cos(2*ph-.68))*h*(1-air)
+let landing=t-(p?.jLand??-10),brace=ease(0,.073,landing)*(1-ease(.073,.4,landing))
+const em=v.jUntil>t?v.jEm:0,et=em?2.6+t-v.jUntil:0,E=ease(0,1.04,et)*(1-ease(1.9,2.6,et)),wipe=em===2||em===4?E:0
+let um=v.jBag>t,cycle=um?(1.98+t-v.jBag)%.66:0,slam=ease(.12,.28,cycle)*(1-ease(.37,.65,cycle))
+let c=v.jCombo,age=v.jSwing>t?.65+t-v.jSwing:0,throwing=v.jThrow>t,ta=throwing?.48+t-v.jThrow:0
+const load=ease(0,.21,age)*(1-ease(.225,.34,age)),cut=ease(.217,.34,age)*(1-ease(.425,.65,age)),thrust=ease(.085,.185,ta)*(1-ease(.245,.48,ta)),wind=ease(0,.09,ta)*(1-ease(.09,.18,ta))
+const attack=load+cut,twist=(c===0?-.69:c===1?.56:-.32)*load+(c===0?.94:c===1?-.76:.37)*cut-.46*wind+.52*thrust
+if(!o.rest||h>.02||em||age||um||throwing||ride)o.rest=t
+const idle=ease(12,13.9,t-o.rest),breath=sin(t*1.46),tilt=em===3?-.49*ease(.27,.345,et)*(1-ease(1.5,2.4,et)):em===1?.46*E:.262*idle
+const sink=.135*slam+.094*brace+(c===2?.108:.055)*cut+.031*load+.033*thrust
+const lean=ride?-.045:-.063-w*(.105*h+.041*drop+.11*brace)-.46*slam-(c===2?.47:.24)*cut+.12*load-.21*thrust+.08*wind+.012*breath
+const yaw=twist-.195*step*w,roll=w*(-.071*sway+.022*drop)+.09*load-.08*cut
+const body=part(o,0,ride?0:.044*sway*w+.05*twist,ride?.46:.884-.045*h-.045*w*drop-sink+.004*breath,ride?0:-.085*cut-.06*slam,lean,yaw,roll)
+let look=idle&&p?.player===me?mainCamera.rotation.y+Math.PI-p.rotation.y:1
+part(body,1,0,.825,-.095,-.115-.62*lean-.075*E, idle*max(-1.45,min(1.45,Math.atan2(sin(look),cos(look))))-.68*yaw,tilt-.7*roll)
+for(let s of [-1,1]){
+ let right=s===1,swing=cos(ph-.43)*h*s
+ let lift=.11-.37*swing+.054*h+.04*breath+.23*air, spread=.19+.054*h+.03*breath,elbow=.21+.17*h+.09*max(0,-swing),turn=0
+ if(right){
+   lift+=c===0?.78*load+1.57*cut:c===2?2.72*load+1.51*cut:-.45*attack
+   turn+=c===0?-.84*load+.57*cut:0
+   spread+=(c===0?.69:.23)*load+.14*cut
+   elbow+=.42*load+.13*cut+1.15*wind
+   lift+=2.16*wind+1.57*thrust+(em===1?.59*E:0)
+   elbow+=em===1?1.05*E:0
+ }else{
+   lift+=c===1?.86*load+1.62*cut:.24*load-.38*cut
+   elbow+=c===1?.96*load:.47*load
+   spread+=.34*attack
+ }
+ lift+=.84*wipe;spread-=.49*wipe;elbow+=wipe*(.62+.21*sin(3*et))
+ let arm=part(body,2,s*.265,.521,0,ride?1.18:um?2.87-1.61*slam:lift,turn,s*spread)
+ let fore=part(arm,3,0,-.292,0,um?.29:elbow)
+ if(right){if(ride||um||throwing)part(body,6,.219,.082,0,-1.44);else part(fore,6,0,-.364,0,-.86+.18*cos(ph-.95)*h+.81*load-.55*cut+.94*wipe+.63*E,.04+.04*breath+1.23*wipe+(c===0?1.28*cut:0))}
+ // Legs pivot under the pelvis, independent of the upper body's cleave.
+ const knee=.14+.14*h+.86*max(0,-s*sin(ph))*h+2.8*sink+.68*air
+ const hip=ride?body:o
+ let thigh=part(hip,4,ride?.108*s:body.at.x+.118*s,ride?0:body.at.y,ride?0:body.at.z-.059*s,ride?1.54:.56*step*s+.5*knee+.18*air+.078*s,0,s*(.087+.09*attack+.1*slam))
+ part(thigh,5,0,-.396,0,ride?-1.42:-knee)
+}
 if(um)part(body,9,0,.99-.29*slam,-.46,-(p.at.space===4?1.32:1.52)*slam)
 while(o.bits.length>i)destroy(o.bits.pop())}
 export function step(dt){for(let p of having('voyage','player')){let v=p.voyage,o=p.killer;if(v.hero!==17||!v.inGame||p.crossing||v.jMorph>time.now){if(o){for(let b of o.bits)destroy(b);destroy(o);p.killer=null}continue}if(!o)o=p.killer=killer([p,0,-.9,0],0);pose(o,p,dt)}}
