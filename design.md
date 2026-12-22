@@ -265,3 +265,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Creator moved Latveria west of New York. Continuous flight past Jersey replaces the eastern coordinate jump. Keep only one region’s scenery active.
 
 2026-12-22 — Marvel is one continuous world including both shores and a shared ocean. The two transit views are map detail tabs, no simulation handoff.
+
+2026-12-22 — M defaults to a single Marvel overview with regional detail retained. East gate road from Doomstadt descends to a Latverian ocean harbor.
