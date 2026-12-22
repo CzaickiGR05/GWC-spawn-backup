@@ -5,12 +5,33 @@ export {jab} from './asides'
 import {scatter} from './fracture'
 import {rebound} from './rebound'
 const {sin,cos,min,max,hypot}=Math
-function cast(p,y,d,l,offset=0){let a=p.at;return raycast([a.space,a.x+d[0]*offset,a.y+y,a.z+d[2]*offset],d,l,o=>o===p||o.passable===true)}
-export function acrobat(p,m,dt,x,z,jump,r){let j=p.merc||(p.merc={}),t=time.now,s=sin(r),c=cos(r),X=x*c-z*s,Z=-x*s-z*c,L=hypot(X,Z),d=L?[X/L,0,Z/L]:[-s,0,-c],speed=p.shoulder?3.5:p.voyage.dash.held?10.8:7.6
-let g=1-Math.exp(-dt*16);m.x+=(X*speed-m.x)*g;m.z+=(Z*speed-m.z)*g
-if(jump){let lip=cast(p,-.24,d,1.25);if(lip&&!cast(p,1.31,d,1.55)){m.vy=8.4;m.step=.56;j.vault=t+.38}else if(!m.airborne||m.swims)m.vy=7.65}if(j.vault>t){m.x=d[0]*5;m.z=d[2]*5;m.step=.68}if(m.airborne)m.vy-=9.5*dt;if(m.vy< -10)j.drop=t+.24;if(!m.airborne&&j.drop>t){j.roll=t+.54;j.drop=0;sound('cdn/sfx-heavy-metal-ground-slam.mp3',p,{gain:.26,rate:1.52})}
-if(j.lunge>t){m.x=-s*14;m.z=-c*14}
-if(j.em>t||j.idle>12)p.rotation.y=r+Math.PI;else if(j.aim>t||j.slash>t||p.shoulder)p.rotation.y=r
+function cast(p,y,d,l,offset=0){let a=p.at;return raycast([a.space,a.x+d[0]*offset,a.y+y,a.z+d[2]*offset],d,l,p)}
+export function acrobat(p,m,dt,x,z,jump,r){
+ const j=p.merc||(p.merc={}),t=time.now,s=sin(r),c=cos(r),X=x*c-z*s,Z=-x*s-z*c,L=hypot(X,Z),d=L?[X/L,0,Z/L]:[-s,0,-c],speed=m.swims?4.4:p.shoulder?3.5:p.voyage.spDodge.held?10.8:7.6
+ let g=1-Math.exp(-dt*16);m.x+=(X*speed-m.x)*g;m.z+=(Z*speed-m.z)*g
+ if(L>.1||jump||p.shoulder||j.slash>t||j.super>t)j.idle=j.em=0
+ if(!m.airborne||m.swims){j.ground=t;j.used=false}
+ if(jump&&!(j.super>t))j.want=t+.14
+ if(j.want>t&&!j.used){
+  let lip=cast(p,-.24,d,1.25)||cast(p,.48,d,1.12)
+  if(lip){let reach=lip.distance+.29,a=p.at,top=raycast([a.space,a.x+d[0]*reach,a.y+1.35,a.z+d[2]*reach],[0,-1,0],1.98,p)
+   if(top&&top.ny>.65&&top.y-a.y<1.13){let rise=top.y-a.y+.9
+    if(rise>.33&&!cast(p,rise-.72,d,reach+.12)&&!cast(p,rise+.68,d,reach+.12)&&!cast(p,.78,[0,1,0],rise+.22)){
+     m.vy=Math.sqrt(2*19.5*(rise+.31));j.vault=t+.52;j.over=d;j.want=0;j.used=true;j.drop=0
+     sound('cdn/sfx-soft-leather-holster-rustle-small-metal-clasp-click.mp3',p,{gain:.38,rate:1.36})
+    }
+   }
+  }
+  if(!j.used&&j.ground>t-.1){m.vy=7.65;j.ground=-1;j.want=0}
+ }
+ if(j.vault>t&&j.over){m.x=j.over[0]*5.2;m.z=j.over[2]*5.2;m.step=.48}
+ if(m.airborne)m.vy-=9.5*dt
+ if(m.swims)j.drop=j.roll=j.vault=0
+ if(m.vy< -10&&!m.swims)j.drop=t+.24
+ if(!m.airborne&&j.drop>t){j.roll=t+.54;j.drop=0;sound('cdn/sfx-heavy-metal-ground-slam.mp3',p,{gain:.26,rate:1.52})}
+ if(j.lunge>t){m.x=-s*14;m.z=-c*14}
+ if(j.super>t){m.x=0;m.z=0}
+ if(j.aim>t||j.slash>t||p.shoulder||j.super>t){p.rotation.y=r;p.faceAimUntil=t+.12}
 }
 function circle(p,k,size,seconds){let a=p.at,o=spawn({at:[a.space,a.x,a.y-.67,a.z],mercPart:k,passable:true,size:[size,.9,size],ends:time.now+seconds});return o}
 export function maximum(p,dt,input,boxes,fish,remove){let j=p.merc||(p.merc={}),v=p.voyage,t=time.now,a=p.at,r=mainCamera.rotation.y,k=mainCamera.rotation.x,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],f=[-sin(r),0,-cos(r)],m=p.motion.move
