@@ -83,7 +83,7 @@ export function siege(p,dt,input,boxes,fish,remove){
  let rot=[atan2(Y,hypot(X,Z)),atan2(-X,-Z),.24*j.side],dur=min(.48,max(.038,L/(rocket?86:340))),at0=[a.space,x,y,z]
  if(!rocket){let shell=spawn({castSteel:11,at:at0,passable:true,rotation:rot,ends:t+.54});j.shells=j.shells||[];j.shells.push({shell,t,x,y,z,r})}let blade=spawn({castSteel:rocket?10:12,at:at0,passable:true,size:[.81,.81,.81],rotation:rot,ends:t+dur}),wake=spawn({crescent:5,at:at0,rotation:rot,passable:true,ends:t+dur})
  j.flights=j.flights||[];const flight={start:t,dur};j.flights.push(flight)
- flight.fly=(q)=>{if(!blade.at||!wake.at)return;let point=[a.space,x+q*X,y+q*Y,z+q*Z];blade.at=point;blade.size.z=min(.81,q*L);blade.rotation.z=q*L*1.54;wake.at=point;wake.size=[1,1,min(3.35,L*q)]}
+ const ax=a.x,ay=a.y,az=a.z;flight.fly=(q)=>{if(!blade.at||!wake.at)return;let carry=rocket?0:1-q,bx=(a.x-ax)*carry,by=(a.y-ay)*carry,bz=(a.z-az)*carry,point=[a.space,x+q*X+bx,y+q*Y+by,z+q*Z+bz];blade.at=point;blade.size.z=min(.81,q*L);blade.rotation.z=q*L*1.54;wake.at=point;wake.size=[1,1,min(rocket?3.35:9,L*q)]}
  // The reticle selects on release; damage lands with the leading edge.
  flight.land=()=>{if(a.space!==at0[0])return;if(target?.at&&list.includes(target)&&!(target===fish&&!v.boss))hit(target,rocket?62:14);else if(surface&&dist===surface.distance)rebound(p,surface,d);if(rocket){tone('cdn/sfx-heavy-explosion.mp3',[a.space,x+X,y+Y,z+Z]);for(let u of list)if(u!==target&&u.at&&hypot(u.at.x-x-X,u.at.y-y-Y,u.at.z-z-Z)<5)hit(u,47);burst([a.space,x+X,y+Y,z+Z],3)}if(target||surface)burst([a.space,x+X,y+Y,z+Z],.58)}
 }
