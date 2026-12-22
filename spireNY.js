@@ -15,7 +15,7 @@ export function mesh(m,l,t){
 }
 export const shader=`struct VertexOutput{at:vec3f,k:f32,uv:vec2f}
 fn vertex(v:VertexInput,t:Thing)->VertexOutput{var o:VertexOutput;o.at=toWorld(v.at,t);o.k=v.stoneNY;o.uv=v.spanNY;return o;}
-fn fragment(c:VertexOutput)->Lit{let uv=c.uv;let id=spireNY(c.thing);let k=c.k;var stone=select(vec3f(.57,.47,.35),vec3f(.57,.56,.52),id>1.5);let v=normalize(camera.at-c.at);let r=reflect(-v,c.normal);let pane=vec3f(.022,.044,.069)+vec3f(.24,.39,.52)*smoothstep(-.35,.64,r.y);var metal=.07;var gloss=.69;var light=vec3f(0.);let f=fract(uv/vec2f(2.48,3.74));let n=fract(sin(dot(floor(uv/vec2f(2.48,3.74)),vec2f(18.12,63.44)))*7452.);
+fn fragment(c:VertexOutput)->Lit{let uv=c.uv;let id=spireNY(c.thing);let k=c.k;var stone=select(vec3f(.57,.47,.35),vec3f(.57,.56,.52),id>1.5);let v=normalize(camera.at-c.at);let r=reflect(-v,c.normal);let pane=vec3f(.022,.044,.069)+vec3f(.24,.39,.52)*smoothstep(-.35,.64,r.y);var metal=.07;var gloss=.69;var light=vec3f(0.);let f=fract(uv/vec2f(2.48,3.74));let n=hash(u32(abs(uv.x)/2.48),u32(uv.y/3.74)).x;
 if(k>.5&&k<1.5&&f.x>.19){stone=vec3f(.115,.104,.09);if(f.y>.2&&f.y<.89&&abs(f.x-.6)>.018){stone=pane*(.29+.33*n);gloss=.19;metal=.48;}}
 if(k>1.5&&k<2.5){stone=pane*(.78+.24*n);if(f.x<.04||f.y<.055){stone*=.31;}gloss=.16;metal=.47;}
 if(k>2.5){stone=vec3f(.57,.62,.68)*(.83+.14*cos(uv.x*9.));metal=.6;gloss=.28;if(k>3.5&&k<4.5&&abs(fract(uv.x/4.)-.5)<.38*(1.-uv.y/8.)){stone=pane*.35;}if(k>4.5){light=vec3f(1.,.72,.43);}}
