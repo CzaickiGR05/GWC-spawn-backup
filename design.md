@@ -370,3 +370,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • No glide for Jason. Use his grounded walk and normal gravity instead of lunar movement.
 
 2026-12-22 • Six-menu polish. Scenic world captures, selected cast and shader metadata, pause controls page, bumper UM prompts and district clusters. Existing cached portraits retained.
+2026-12-22 • Ryker’s endless riot. My tuning: ten orange inmates, two attack slots, 64 HP, 0.59s windup, six base damage. Local to each training session. Three insults and four pain/fall sounds.
