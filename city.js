@@ -9,6 +9,8 @@ export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)
 export function build(){spawn({ny:true,passable:false,at:[1,-2800,-41.35,0],color:[.46,.075,211],size:[2600,80,2600],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(u< -2||i===13){if(v>=0&&v<=2)kitchen(x,z,box,sign,tree);continue}
+if(u===4&&v===-1)continue
+if(i===30){spawn({ny:true,gridworks:true,passable:false,at:[1,x,0,z]});function logo(a,h,b,size){spawn({ny:true,at:[1,x+a,h,z+b],passable:true,rotation:[0,0,0],style:`font:600 ${size}px Georgia;color:#123d38;white-space:nowrap`,text:'OSCORP'})}logo(-.3,30,-53.57,579);for(let j=0;j<3;j++)logo(-81+j*17,4,18.15,118);sign(x+15,2.1,24.3,'OSCORP   /   ENERGY   •   04',46);continue}
 if(i===36){spawn({ny:true,lodestone:true,passable:false,at:[1,x,0,z]});let seed=434;function roll(){seed=seed*16807%2147483647;return seed/2147483647}
 for(let j=0;j<1290;j++){let a=roll()*137-80,b=roll()*184-77,t=Math.max(0,Math.min(1,(b-49)/58)),d=Math.abs(a+40*t*t*(3-2*t));if(b>43?d<14||b>94&&roll()<(b-94)/16:Math.abs(a)<30&&b> -22&&(b<20||Math.abs(a)<8+b*.25))continue;let h=column(x+a,z+b,1),k=.57+roll()*1.92;if(h>.01)spawn({ny:true,borough:j%17===2?6:j%5,at:[1,x+a,h-.31,z+b],size:[k,k,k],passable:true})}
 for(let s of [-1,1]){tree(x+15*s,z-3,2.19);tree(x+26*s,z-1,1.74);for(let j=0;j<13;j++)tree(x+s*(8+roll()*26),z+16+roll()*7,.4+roll()*.79)}
@@ -67,7 +69,7 @@ if([8,34,35,16,32].includes(i))for(let s of [-1,1]){for(let j=0;j<26;j++)f(s*(4+
 if([16,24,25,10,8,34].includes(i)){for(let j=0;j<4;j++)f(0,.39+j*.12,19-j*.68,7,.17,.75,cream,3,0,0,true);for(let s of [-1,1]){tree(x+s*6,z+20,.67);f(s*3,2.9,18,.34,.71,.34,[.93,.12,78])}}
 if([15,19,17,23].includes(i)){f(0,5,18,17,2.1,4,accent);sign(x,5,z+20.1,o.label,87);for(let j=-12;j<=12;j++)f(j*.65,4.1,20.09,.22,.22,.22,[.99,.148,86])}
 if(i===31){for(let j=0;j<31;j++){let h=8+4*Math.cos(j*.44);f(j*1.82-27,h/2,-21,.3,h,.5,brick);f(j*1.82-27,h,-21,2.7,.47,2,red,3,0,-.76*Math.sin(j*.44),true)}for(let j=0;j<52;j++)f(0,.39,25+j*.44,54,.14,.41,brick)}
-if(i===30){for(let s of [-1,1])for(let j=0;j<8;j++)f(s*12,H+2+j*4,0,3,4,3,j%2?cream:red,3,0,0,true)}
+
 if(i===13||i===23||i===20)sign(x,H+1,z+14,i===13?'H S K':o.label,148,'#ff7066')
 if(i===24){for(let j=0;j<3;j++)f(-10,5+j*4,16.3,7,.3,.6,cream);sign(x,3,z+16.69,'20',49)}
 if(i===11||i===21||i===17||i===14||i===33){for(let j=-4;j<=4;j++){f(j*3.65,H*.62,16.35,3.45,H*.61,.5,glass,2);f(j*3.65+1.72,H*.62,16.71,.17,H*.62,.25,i===14?dark:cream)}}
