@@ -93,4 +93,27 @@ for(let i=0;i<32;i++){let t=i*pi/16;arc(i%4?L:Y,-15,39,17.7,.38,1.24,t,t+.039)}
 for(let [px,py,pz] of [[-15,1.23,39],[-112,.47,-52],[-159,.47,-52]]){ g.save();g.translate(px,py,pz);g.rotate(0,-.46,0);let prev;for(let [z,w,h,y] of [[13,.24,.18,2],[8,2.3,1.12,2.35],[4,3.5,1.64,2.5],[-3,4.2,1.55,2.4],[-10,2.41,.93,2.3]]){let row=[[-w,y,z],[-w*.55,y+h,z],[w*.55,y+h,z],[w,y,z],[w*.48,y-h,z],[-w*.48,y-h,z]];if(prev)join(A,prev,row);else lid(D,row);prev=row}lid(D,prev);let canopy;for(let [z,w,h] of [[9,.64,3.46],[6,1.6,4.68],[3,1.55,4.54],[1,1.4,4]]){let a=[[-w,3,z],[-w*.64,h,z],[w*.64,h,z],[w,3,z]];if(canopy)join(G,canopy,a);else lid(G,a);lid(D,a);canopy=a}for(let s of [-1,1]){slab(D,[[2*s,3],[5*s,2],[6*s,-5],[2*s,-8]],3,.38);slab(R,[[6*s,.8],[12*s,-4.3],[7*s,-1.22]],2.94,.08);box(K,s*4,1.7,-8,1.95,1.42,.68);box(S,s*4,3.41,-3,.23,.1,6)}
 for(let s of [-1,1]){slab(S,[[2*s,6],[14*s,-5],[13*s,-8],[2*s,-5]],2.48,.39);slab(D,[[3*s,4],[12*s,-5],[4*s,-3]],2.9,.18);box(D,s*4,1.55,-3,2.4,1.77,10);box(K,s*4,1.72,2,2,.95,.21);box(D,s*2,0,-4,.46,1.67,1.12);paint(S);g.quad([s*4,3,-8],[s*4,3,-3],[s*7,8,-9],[s*7,8,-11]);box(L,s*13.6,2.8,-5,.23,.15,.26)}box(K,0,0,6,.46,1.6,.8);g.restore()}
 
+// Quantum Tunnel • east aviation bay
+ g.save();g.translate(-77.5,.47,-43.5)
+ const gun=[.286,.018,224],rim=[.48,.019,198],rubber=[.162,.007,205],aqua=[.79,.135,185],brass=[.62,.087,75]
+ function rod(c,a,b,r,n=8){let [x,y,z]=b.map((v,i)=>v-a[i]),d=Math.hypot(x,y,z),h=Math.hypot(x,z),u=h?z/h:1,v=h?-x/h:0;function ring(o){return Array.from({length:n},(_,i)=>{let t=i*2*pi/n,l=r*Math.cos(t),k=r*Math.sin(t)/d;return [o[0]+u*l+v*y*k,o[1]+h*k,o[2]+v*l-u*y*k]})}join(c,ring(a),ring(b))}
+ function led(c){paint(c);if(c===aqua)g.emissive(...aqua,1.7)}
+ function tier(c,r,R,y,Y,n=96){let row=(r,y)=>Array.from({length:n},(_,i)=>[r*Math.cos(2*pi*i/n),y,r*Math.sin(2*pi*i/n)]);join(c,row(r,y),row(R,Y))}
+ disk(rubber,0,0,3.45,0,.32);tier(gun,3.4,2.96,.32,1.32);tier(rubber,2.96,4.78,1.32,2.07);tier(rim,4.78,4.88,2.07,2.18);disk(gun,0,0,4.9,2.18,.18);disk(A,0,0,4.62,2.36,.04)
+ for(let r of [1.1,1.24,3.42,4.26,4.55])arc(r===3.42?aqua:rubber,0,0,r,.052,2.415)
+ for(let i=0;i<24;i++){g.save();g.rotate(0,i*pi/12,0);box(rubber,0,2.408,2.38,.022,.012,3.65);box(S,0,2.37,4.74,.21,.025,.12);box(gun,0,1.39,3.5,.68,.62,.64);box(rim,0,1.63,3.84,.48,.13,.07);g.restore()}
+ // Eight caterpillar housings, rams and concentric C poles
+ for(let i=0;i<8;i++){g.save();g.rotate(0,(i+.5)*pi/4,0);box(rubber,0,.03,4.58,1.76,.64,2.91);box(gun,0,.66,4.4,1.44,.22,2.44)
+ for(let j=0;j<12;j++)box(j%3?gun:rim,0,.68,3.35+j*.236,1.83,.09,.17)
+ for(let s of [-1,1]){rod(gun,[s*.55,.69,4.07],[s*.55,2.06,5.57],.23,12);rod(S,[s*.55,1.17,4.59],[s*.55,2.12,5.64],.15);rod(rubber,[s*.53,1,5.32],[s*.53,2,4.28],.16);rod(rim,[s*.83,1.15,4.59],[s*.25,1.15,4.59],.24);box(gun,s*.48,2.05,5.12,.22,.21,2.07)}
+ box(K,0,2.22,5.43,1.58,.16,1.58);box(rim,0,2.39,5.43,1.32,.07,1.39);box(gun,0,2.46,5.55,.51,.23,.68)
+ for(let j=0;j<4;j++){let r=[1.31,1.23,1.1,.78][j],p=t=>[j===1?.15:0,3.88+r*Math.sin(t),5.38+r*Math.cos(t)];for(let k=0;k<42;k++){let a=-1.74+k*.082;rod(j===2?aqua:j===3?rim:gun,p(a),p(a+.082),[.103,.045,.025,.022][j]);if(!j&&k%5===0){rod(S,p(a),p(a+.042),.119);let [x,y,z]=p(a);rod(rim,[x,y,z],[x,y-.33*Math.sin(a),z-.33*Math.cos(a)],.031)}}}
+ box(R,0,2.53,5.91,.28,.1,.09);g.restore()}
+ // suspended matrix of hexagonal coils and tension lines
+ disk(rubber,0,0,2.3,11.85,1.24);disk(gun,0,0,2.6,11.8,.26);for(let j=0;j<3;j++)disk(rim,0,0,2.47,12.18+j*.35,.06)
+ for(let i=-7;i<=7;i++)for(let j=-8;j<=8;j++){let x=(i+.5*(j&1))*.84,z=j*.73,r=Math.hypot(x,z);if(r>6.04)continue;let y=7.21+.033*r*r+.095*Math.sin(i*7+j*29);let ring=(r,y)=>Array.from({length:6},(_,k)=>[x+r*Math.sin(k*pi/3),y,z+r*Math.cos(k*pi/3)]);join(gun,ring(.401,y),ring(.401,y+.17));join(rim,ring(.401,y),ring(.3,y-.054));join(rubber,ring(.3,y-.054),ring(.227,y-.025));let a=ring(.227,y-.024);led((i+j)%4?aqua:S);for(let k=0;k<6;k++)g.tri(a[k],a[(k+1)%6],[x,y+.014,z]);for(let s of [-1,1])rod(K,[x+s*.26,y+.1,z],[x*.36+s*.08,11.91,z*.36],.024,5)}
+ // ramp rises 2.4 m over 6.7 m, flush with the deck
+ let edge=(x,z)=>[x,2.41*(11.3-z)/6.7,z];paint(rim);g.quad(edge(-1.21,4.6),edge(1.21,4.6),edge(1.21,11.3),edge(-1.21,11.3));for(let j=0;j<67;j++){let z=4.6+j*.1;paint(rubber);let f=(x,z)=>{let p=edge(x,z);p[1]+=.009;return p};g.quad(f(-1.12,z),f(1.12,z),f(1.12,z+.041),f(-1.12,z+.041))}
+ for(let s of [-1,1]){rod(S,edge(1.22*s,4.6),edge(1.22*s,11.3),.077);for(let j=0;j<4;j++){let z=5+j*2,p=edge(1.21*s,z);rod(gun,p,[p[0],p[1]+.46,z],.04)}let a=edge(1.21*s,5),b=edge(1.21*s,11);a[1]+=.46;b[1]+=.46;rod(rim,a,b,.041)}
+ g.restore()
 })}
