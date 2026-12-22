@@ -1,6 +1,7 @@
 import {soldier} from './ssr'
-const cache=[]
-export function service(k){if(cache[k])return cache[k]
+const serviceLooks=new Map()
+export function service(k){let prior=serviceLooks.get(k);if(prior&&prior.cut===buildService&&prior.base===soldier.person)return prior.person;let person=buildService(k);serviceLooks.set(k,{cut:buildService,base:soldier.person,person});return person}
+function buildService(k){
 let a=JSON.parse(soldier.person),[pants,shirt,,boot,belt,glove]=a.wear,[cap,clip,bags,mask]=a.also,stage=k===1,retro=k===3,stealth=k===4,age=k===5,nomad=k===6,mail=k===7,time=k===8,elder=k===9,cowl=stage||retro,open=stealth||nomad||k>=8
 let blue=['','#143e86','#172336','#154878','#1b3245','#182d49','#1b2029','#182841','#20212a','#242f43','#947853'][k],red=nomad?'#39383b':age||cowl||time?'#ac2334':'#602231',cream=stage?'#fff0ce':nomad?'#595659':'#cdcac4',silver=stage?cream:'#d5d9df',dark='#101621',leather=stealth?'#242731':stage?'#942237':retro?'#773c29':'#462d25'
 a.also=[];a.marks=[];let w=a.wear=[pants,shirt];pants.tone=shirt.tone=shirt.collarTone=blue;shirt.seamTone=dark
@@ -34,4 +35,4 @@ let star=stage?'M50 12L56 27H73L59 37L64 53L50 43L36 53L41 37L27 27H44Z':'M50 19
 if(!cowl){let d='M26 4L21 48M74 4L79 48';line(d,dark,9);line(d,leather,7);line(d,stealth?'#414752':'#755448',.7);line('M19 21H28V26H19ZM72 21H81V26H72Z','#969597',1.1,'metal')}
 if(age||mail)for(let on of ['leftArm','rightArm'])a.marks.push({on,size:.105,side:'outside',shapes:[{d:'M50 7A43 43 0 1 1 49 7Z',fill:red,line:silver,width:4},{d:'M24 80L60 20V80M37 59H75',line:silver,width:10}]})
 }}
-return cache[k]=JSON.stringify(a,(key,value)=>key==='mirror'&&!value?undefined:value)}
+return JSON.stringify(a,(key,value)=>key==='mirror'&&!value?undefined:value)}
