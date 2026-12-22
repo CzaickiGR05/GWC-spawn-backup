@@ -296,3 +296,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • Iron Monger 2–7 share 2008 movement and vehicle exclusion. Corporate Kaiju uses dry voice originals. Future economy hook: my pick of five free-roam hours to match SuperPro, bypassed today.
 
 2026-12-22 — California in Marvel space 7. West from NJ via the interstate to PCH; pins 54–57 mansion, beach, HQ and Sector 16. Two E inspections only; Iron Will remains stubbed. Stane's location now active, driving restrictions unchanged.
+2026-12-22 — Shorter interstate by request: move the California sites together 400 m east and 240 m north. Broader foothills, residential canyon road, PCH shops and beach bungalows; same pin numbers.
