@@ -2,7 +2,11 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',bounds=460
 export const surfaces={carrierTar:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
-export const shader=material(surfaces)
+// Moving turbine shutters shouldn't strobe across Manhattan. Keep the housing and deck shadows.
+export const shader=material(surfaces)+`
+fn castShadow(c:VertexOutput)->bool {
+ return arsenal(c.thing)!=3. || distance(mainCamera.at,c.at)<180.;
+}`
 export function mesh(m,l,t){build(m,g=>{
 let k=t.arsenal,D=[.245,.023,252],M=[.432,.026,243],L=[.605,.026,224],W=[.92,.013,205],B=[.74,.145,225],A=[.84,.16,78],R=[.63,.22,28],P=Math.PI
 function ink(c){g.color(...c);g.metalness(c===D||c===M||c===L?.54:.12);g.roughness(.47);g.emissive(...c,c===B?2:c===R?1:0)}
