@@ -13,7 +13,7 @@ import {spider,finishes} from './spiderProfile'
 import {build} from 'lib/mesh'
 import {threads} from './aerial'
 export {attributes} from 'lib/mesh'
-export const local=true,schema={poses1967:"range",ink:"u8",cut:"u8",rows:'vec4f[96]'},bounds=5,pointerEvents='none'
+export const local=true,schema={gwenFlow:"range",poses1967:"range",ink:"u8",cut:"u8",rows:'vec4f[96]'},bounds=5,pointerEvents='none'
 export const shader=`
 struct VertexOutput {at:vec3f, normal:vec3f, cloth:vec4f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
@@ -168,12 +168,14 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(gw&&air&&!k&&g.vy<3&&b.upGwen){b.spinStart=time.now;b.upGwen=false}if(gw&&g.vy>5)b.upGwen=true
  if(gw&&air&&!k&&time.now-b.spinStart<.55)spin=T*(time.now-b.spinStart)/.55
  if(gw){if(k===1||k===2){bend=.34;roll=.24;look=-.25}if(k===3||k===10||k===19){spin=r;tilt=0;roll=.19*h;bend=.13;lift=.11*h}if(k===4)tilt=-2.8;if(duck){lift=-.28*duck;bend=-.69*duck}if(k>=11&&k<=16){let j=(k-11)%3;spin=j===2?0:r;roll=.24*h;lift=[.09,-.28,.41][j]*h;bend=-.26*h}if(k===20){spin=T*hop;tilt=0;roll=.09*sin(solo*17);bend=-.24;lift=.69*sin(PI*hop)}if(k===22)tilt=lift=0;lift+=.11*pointe}
+ const flow=gw?(b.spiderBody.gwenFlow.value||0):0,beat=time.now*2.7,arc=sin(beat),sail=k===1||k===2,bank=b.bank65=(b.bank65||0)+((b.turn65||0)-(b.bank65||0))*(1-Math.exp(-dt*6))
+ if(gw){let w=flow*(1-run);if(!k&&!air&&!sw){roll+=.054*w*sin(beat*.56)-.085*flow*q*run;twist+=.12*w*arc+.17*flow*q*run;bend+=.035*w*cos(beat)+.05*run*sin(2*m);lift+=.038*run*flow*sin(m*2-.8)}if(sail||air&&!k){roll+=flow*(.21*arc-.42*bank);bend+=flow*(.18*cos(beat)+.18*(v.spLean||0));twist+=flow*.26*sin(beat-.64)}if(k===19||k===3||k===10)spin=r-.48*sin(r);if(k>=11&&k<=16)twist+=flow*.57*sin(r-.44);look+=flow*.048*sin(beat+.8);roll-=bank*flow*.21}
  const old=b.prev,current=b.prev=[],tight=k>=11&&k<=20,rate=tight?42:k===3||k===10||k===22?36:k===5||k===8?31:k?22:19
  b.lastPose=k
  function ease(list){if(scoot){current.push(...list);return list}return list.map(value=>{let i=current.length,last=old?.[i]??value,d=value-last,linear=i===6
  if(b.spiderBody.cut===29){let n=linear?value:Math.round(value*14)/14;current.push(n);return n}
  let delta=linear?d:Math.atan2(sin(d),cos(d)),limit=linear?6:i===0||i===1?24:32
- let move=delta*(1-Math.exp(-rate*dt)),n=last+min(limit*dt,max(-limit*dt,move));current.push(n);return n})}
+ let move=delta*(1-Math.exp(-rate*dt/(1+flow*(tight?.11:.57)))),n=last+min(limit*dt,max(-limit*dt,move));current.push(n);return n})}
  ;[tilt,spin,roll,bend,twist,look,lift]=ease([tilt,spin,roll,bend,twist,look,lift])
  let P=B[0]=bone(I,0,.94,0,tilt,spin,roll,0,lift),C=B[1]=bone(P,0,1.074,0,bend,twist,bar*.16);B[2]=bone(C,0,1.55,-.019,look+(k===24?.12*sin(27*t):0),scoot?bar*.68:k===23?.7*sin(18*t):-twist*.74,k===21?.19:0)
  for(let s of [1,-1]){let a=s===1?9:12,l=s===1?3:6,x=s*.204,U=-.23+s*q*run*.92,F=.37+.85*run,W=.19+.06*run,Y=0,L=.09-s*q*run*.91,K=-.15-run*max(0,s*cos(m))*1.22,H=.084,R=0,J=0,fist=.27,shot=false
@@ -198,6 +200,8 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===20){U=.55+.47*s*sin(solo*25);F=.76+.42*s*sin(solo*25);W=.32;L=.53;K=-.89;H=.38;shot=false;fist=1.34}
  if(k===21&&s===1){U=1.24;F=1.85;W=.48;J=-.56}if(k===22){U=.65;W=.46;F=1.16;R=.68*sin(29*t);L=.1;K=-.15}if(k===23){U=.89;W=.18;F=.5;J=-s*1.52}if(k===24){U=.4;F=.85}if(pointe){toe=pointe;W+=pointe*1.27;if(s<0){L=pointe;K=-1.75*pointe}}
  }
+ if(gw){if(!k&&!air&&!sw){U+=flow*(.1*sin(beat-.5*s)*(1-run)+run*.25*cos(m)*s);F+=flow*(.15*sin(beat-.6*s-.9)*(1-run)+run*.26*sin(m-.9)*s);W+=.08*flow*cos(beat+s);L+=.09*flow*s*(1-run);K-=.1*flow*(1-run)}
+ if(sail||air&&!k){let held=sail&&s===(k===1?1:-1);if(!held){W+=flow*.38*sin(beat+s);U+=flow*.59*cos(beat+.5*s);F+=flow*.34*(1+sin(beat-.8))}L+=flow*.47*s*sin(beat-.22);K-=flow*.38*(.7+sin(beat-.92+s));H+=flow*.22*cos(beat+s);R+=flow*.26*sin(beat-1)}if(k===19||k===3||k===10)W+=flow*.93*sin(r-.45*s);if(k>=11&&k<=16){U+=flow*.69*s*sin(r-.81);F+=flow*.48*(1-h)}}
  if(seat?.motorArt===24){L=1.33;K=-1.26;H=.33;U=.78;F=.65;W=.36;Y=R=J=0;shot=false;fist=1.22}else if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8||seat.motorArt===16){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
  if(scoot){[U,Y,F]=reachBar(seat,s,1.044,-.25,.16*bar,.204,.324,.283,.331);W=R=J=0;L=1.206;K=-1.33;H=.095;shot=false;fist=1.39}
  ;[U,F,W,Y,L,K,H,R,J,fist]=ease([U,F,W,Y,L,K,H,R,J,fist])
@@ -213,7 +217,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(b.spiderBody.cut===105)for(let j=0;j<4;j++)B[28+j]=bone(P,0,.97,-.136,-j*(.29+.41*b.gust),0,.22*j*sin(m-j))
  if(seat?.motorArt===8||seat?.motorArt===16)for(let i=25;i<B.length;i++)if(B[i]&&!(i===28&&b.spiderBody.cut===37))B[i]=bone(C,0,1.44,.13,-.12).map((r,j)=>r.map((v,d)=>d===1?v*.55:d===3?v+.648*r[1]:v));let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
 }
-export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{poses1967:{value:8,min:4,max:24},ink:Math.max(0,finishes.indexOf(skin?.visualOverride?.shaderProfile)),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
+export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{gwenFlow:{value:1,min:0,max:1.6},poses1967:{value:8,min:4,max:24},ink:Math.max(0,finishes.indexOf(skin?.visualOverride?.shaderProfile)),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
 export function step(){
  for(let p of having('voyage','player','at')){
   let v=p.voyage,b=p.spSkin
@@ -231,7 +235,7 @@ on('frame',(now,elapsed)=>{
   const seat=v.seat,wall=v.spPose===6||v.spPose===7,goal=seat?0:wall?v.spYaw:p.rotation.y
   const diff=goal-b.rotation.y,turn=Math.atan2(sin(diff),cos(diff)),rate=v.spPose>=11&&v.spPose<=20?46:25
   b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
-  b.riding=!!seat
+  b.turn65=max(-1,min(1,turn*2));b.riding=!!seat
   b.at=seat?.motorArt===26?[seat,0,-.03,.18]:seat?.motorArt===24?[seat,0,-.063,.18]:seat?.motorArt===16?[seat,-.347,-.071,.123]:seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
   const retro=b.spiderBody.cut===29,hold=1/(b.spiderBody.poses1967.value||8),elapsedPose=(b.exposure||0)+dt
   const state=v.spPose+100*(+!!p.motion.move.airborne)+200*(+!!seat)
