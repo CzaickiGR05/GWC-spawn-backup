@@ -14,3 +14,16 @@ const album=['cdn/value.e898973e0f741088904f3a8eda596df8db48ea9f60eb780865c83074
  ['standalone_2620bc','2620 BC','Ancient Egypt • 2620 BC','A priest of Khonshu in striped gold and embroidered linen.'],
  ['standalone_2500bc','2500 BC','Ancient Egypt • 2500 BC','A white shield bears the crescent of the moon god.']
 ].forEach(([key,name,firstAppearance,description],i)=>{let category=spector.skinCategories[+(i>1)],shaderProfile=i<2||i===5?'pbr_realistic':'cel_comic';spector.skins.push({id:'mk_'+key,name,category,categoryId:category,firstAppearance,description,slot:i+2,isDefault:false,isUnlocked:true,shaderProfile,thumbnailAsset:album[i],visualOverride:{moonCut:i+1,shaderProfile}})})
+const secondPrint=[]
+;[
+ ['medievil','Medievil','Medieval Europe','Ivory plate, a carved crescent and a long white surcoat.'],
+ ['mesopotamian','Mesopotamian','Ancient Mesopotamia','An incised bone mask and twin sets of strapped claws.'],
+ ['viking','Viking','Viking Age','Steel spectacles, a curtain of mail and winter pelts.'],
+ ['western','Western','American frontier','A silver moon on a wide brim. Twin holsters beneath the duster.'],
+ ['victorian','Victorian','London • 1896','White tie and a frock coat under the gas lamps of London.'],
+ ['roman','Roman','Ancient Rome','A single articulated manica protects the sword arm.'],
+ ['ww2','WW2','World War II','Field gray with matching moons on steel helmet and breastplate.'],
+ ['moon_shade','Moon Shade','Infinity War','A nightmare in torn violet cloth, with twin green lights behind its teeth.'],
+ ['ravonna','Ravonna','Ravonna Renslayer','A bird skull veils the avatar beneath the hood. Bronze scales guard her hips.'],
+ ['3167ad','3167 AD','Earth • 3167 AD','A circuit of living blue light. Twin fins curve above the pauldrons.']
+].forEach(([key,name,firstAppearance,description],i)=>{let shaderProfile='cel_comic';spector.skins.push({id:'mk_standalone_'+key,name,category:'Standalone',categoryId:'Standalone',firstAppearance,description,slot:i+12,isDefault:false,isUnlocked:true,shaderProfile,thumbnailAsset:secondPrint[i],visualOverride:{moonCut:i+11,shaderProfile}})})

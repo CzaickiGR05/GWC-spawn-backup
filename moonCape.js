@@ -1,5 +1,5 @@
 // Gathered pleats & the two principal bending modes of the mantle.
-export const schema={open:'f32',pitch:'f32',draw:'f32',speed:'f32',lift:'f32',lag:'f32',drift:'f32',twist:'f32',shorten:'f32',shield:'f32'}
+export const schema={open:'f32',pitch:'f32',draw:'f32',speed:'f32',lift:'f32',lag:'f32',drift:'f32',twist:'f32',shorten:'f32',shield:'f32',rag:'f32'}
 export const local=true,bounds=5.8,pointerEvents='none'
 const {min,max,sin,cos,hypot}=Math
 function bend(a,i,target,w,h){
@@ -7,11 +7,11 @@ function bend(a,i,target,w,h){
 }
 export function drape(root,torso,p,dt,spread=0){
  if(!root.cloak){
-  root.cloak=spawn({moonCape:{},at:[torso,0,.49,.103],passable:true,color:root.cut>=3?[.96,.015,229]:[.795,.012,87]})
+  root.cloak=spawn({moonCape:{},at:[torso,0,.49,.103],passable:true,color:root.cut===18?[.32,.138,301]:root.cut>=3?[.96,.015,229]:[.795,.012,87]})
   root.bits.push(root.cloak);root.foldState=new Float32Array(8)
  }
  const k=root.cloak.moonCape,m=p?.motion?.move,a=root.foldState
- k.shield=root.cut===10?1:0; k.draw=p?.voyage?.seat||m?.swims?0:1
+ k.rag=root.cut===18||root.cut===19?1:0;k.shield=root.cut===10?1:0; k.draw=p?.voyage?.seat||m?.swims?0:1
  if(!k.draw)return
  const yaw=p?.rotation.y||0,t=time.now,dx=m?.x||0,dz=m?.z||0
  const run=min(1,hypot(dx,dz)/7),lift=min(1.15,run*.9+max(0,-(m?.vy||0))*.043)
@@ -47,7 +47,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let pull=clamp(max(.79*r,f),0.,1.18);
  // Keep the leading fold outside the shoulder blades; the train lifts under drag.
  let angle=.105+.86*pull+.049*d*wave;
- let lengthD=d*(1.279-.154*q-.063*q*q+.022*cos(pleat)+.023*d*wave);
+ let lengthD=d*(1.-moonCape_rag(k)*pow(d,4.)*.18*abs(sin(21.*u)+.42*sin(49.*u)))*(1.279-.154*q-.063*q*q+.022*cos(pleat)+.023*d*wave);
  let x=u*(.239+.164*d+.11*d*pull)+d*d*(wind+.047*wave);
  let down=-lengthD*cos(angle)-.043*q+.012*d*d*ripple+moonCape_shorten(k)*d;
  let back=shoulder+.055*gather+fold+lengthD*sin(angle)+.032*d*wave+.13*r*gather;

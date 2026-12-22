@@ -20,7 +20,7 @@ function animate(root,p,dt){
  let crouch=guard?.19:ult?.288*slam:air?0:.155*land+(heavy?.172:.074)*cut,breath=(.006*sin(t*2.34)+.002*sin(t*4.51))*(1-pace),bar=scoot?ride.barYaw||0:0
  let n=0
  function part(parent,k,x,y,z,a=0,b=0,c=0,size=1,fx=0){let o=root.bits[n++]
-  if(!o){o=spawn({...(fx?{crescent:fx}:{moonPart:k+10*root.cut}),at:[parent,x,y,z],passable:true,rotation:[a,b,c]});root.bits.push(o)}
+  if(!o){o=spawn({...(fx?{crescent:fx}:{moonPart:(root.cut===16&&x<0&&k===4?3:root.cut===16&&parent.moonPart===163&&k===5?8:k)+10*root.cut}),at:[parent,x,y,z],passable:true,rotation:[a,b,c]});root.bits.push(o)}
   if(fx&&o.crescent!==fx)o.crescent=fx
   if(dt&&k&&!scoot&&!spin&&o.at.parent===parent){let fade=1-exp(-dt*(slash||shoot||guard?46:19)),r=o.rotation,lerp=(x,y)=>x+atan2(sin(y-x),cos(y-x))*fade;a=lerp(r.x,a);b=lerp(r.y,b);c=lerp(r.z,c)}
   o.at=[parent,x,y,z];o.rotation=[a,b,c];if(fx)o.size=[size,size,size];else if(k===1)o.size=[1.064,1,1.055];else if(k===4||k===5)o.size=[1.088,1,1.08];return o
@@ -48,7 +48,7 @@ function animate(root,p,dt){
  let draw=slash?u*5.8:shoot&&j.release>t?(t-j.shot)*11.4:cheer?(t-j.spoke)*6:2
  part(torso,0,draw<1?smooth(draw)*.22*(j.side||1):0,.351,-.187-.15*smooth(draw),0,0,t*6,draw<1?.59*sin(draw*PI):.0001,1)
  part(root,0,0,.87,0,0,t*20,0,guard?1:.0001,4)
- if(root.cut===1||root.cut===5){for(let s of [-1,1])part(root,0,s*.86,1.15,.08,.11,s*.09,0,Math.max(.0001,glide),5)}else drape(root,torso,p,dt,glide)
+ if([1,5,12,13,14,15,16,17,20].includes(root.cut)){for(let s of [-1,1])part(root,0,s*.86,1.15,.08,.11,s*.09,0,Math.max(.0001,glide),5)}else drape(root,torso,p,dt,glide)
  if(!p)return
  if(!root.glow){root.glow=spawn({fitting:true,passable:true,at:[torso,0,.56,-.35],color:[.94,.03,212],'light/lamp':{intensity:0,range:1.65,castShadow:false}});root.bits.push(root.glow)}
  if(!(root.check>t)){let q=p.at;root.dark=q.space===6||q.space===7&&q.x< -7000||!ride&&!!raycast([q.space,q.x,q.y+.89,q.z],[0,1,0],12,p);root.check=t+.39}
