@@ -8,8 +8,7 @@ import {smash,scatter} from './fracture'
 import {drop} from './gannoid'
 import {suit} from './iron'
 import {soldier} from './ssr'
-export const schema={shieldMotion:'range'},starts={shieldMotion:{min:.45,max:1.3,value:1}},local=true
-const feel=spawn({liberty:{}})
+import {feel} from "./shieldFeel"
 const {sin,cos,hypot,min,max,PI}=Math
 function state(p){return p.liberty||(p.liberty={last:-5,roll:0,team:0,crash:0})}
 function pt(a,r,x,y,z){return {space:a.space,x:a.x+x*cos(r)-z*sin(r),y:a.y+y,z:a.z-z*cos(r)-x*sin(r)}}
@@ -46,7 +45,7 @@ let f=j.fly;if(f){let l=dt*(f.power?57:39),hand=pt(a,p.rotation.y,-.4,.38,.48);l
 if(j.fly&&dist(prev,f.o)>.025){beam(prev,f.o,f.power?.048:.024,f.back?200:352);if(f.power)beam(pt(prev,r,0,.075,0),pt(f.o,r,0,.075,0),.017,202)}}return true}
 const easeIn=x=>{x=min(1,max(0,x));return x*x*(3-2*x)}
 function delivery(b,j,t,h){
- let strength=feel.liberty.shieldMotion.value, age=t-(j.throw??-10),caught=t-(j.catch??-10),drawing=j.draw!=null
+ let strength=feel.shieldFeel.shieldMotion.value, age=t-(j.throw??-10),caught=t-(j.catch??-10),drawing=j.draw!=null
  let snap=j.snap==null?0:easeIn((t-j.snap)/.085), wind=drawing?easeIn((t-j.draw)/.083)*(1-snap):0
  let charge=drawing?easeIn((t-j.draw)/.4):0,reach=j.fly?.back?1-easeIn((dist(j.fly.o,b.at)-1)/11):0
  let follow=drawing?snap:j.fly?1-easeIn((age-.06)/.44):0
