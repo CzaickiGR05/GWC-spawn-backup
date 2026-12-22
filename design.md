@@ -316,3 +316,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 
 2026-12-22 — Hulk 22–29 append five Standalone, two Rivals and Ruined Titan. My pick: same dormant five-hour GWCOG threshold as Stane; unlocked now. All eight use savage voice, original skeleton and vehicle exclusion.
 2026-12-22 — Thor slot 13. Infinity War only, Stormbreaker; Mjolnir per skin. My tuning: 330 HP, 3s surge cooldown, 33 m/s flight, 15s Odinforce with cumulative 15% boss ceiling above execution threshold.
+2026-12-22 — Thor is unmasked: replace standalone body with standard fitted avatar like Cyclops/Brody. Keep cape, eyes and Uru weapons as attachments.

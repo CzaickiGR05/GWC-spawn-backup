@@ -1,3 +1,4 @@
+import {heir} from './heir'
 import {grip} from './scooterPose'
 import {soldier} from "./ssr"
 import {edition} from './printRun'
@@ -37,10 +38,10 @@ export const rigs=[
  {person:brody,height:1.82,width:.59,grip:-.047,swings:['slash','stab','chop']},
  {person:quint,height:1.76,width:.65,grip:-.057,swings:['chop','slash','stab']}
 ]
-rigs[6]=leader;rigs[7]=soldier
+rigs[13]=heir;rigs[6]=leader;rigs[7]=soldier
 export function rigOf(p){return rigs[p.voyage.hero]}
 import {rig,animate} from './wings'
-export function dress(p,hero){if(hero>=8||hero>=3&&hero<6){p.performer=null;return null}if(hero===2)return rig(p)
+export function dress(p,hero){if(hero>=8&&hero!==13||hero>=3&&hero<6){p.performer=null;return null}if(hero===2)return rig(p)
  const r=rigs[hero],look=equipped(p,cast[hero]),person=costume(rigs,hero,look,!!p.voyage.seat)
  let b=p.performer
  if(!b||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==person){
@@ -53,7 +54,7 @@ export function actor(p){return dress(p,p.voyage.hero)}
 export function syncActors(){
  for(const p of having('voyage','player','at')){
  if(!p.voyage.inGame&&p.voyage.mode!==3){p.performer=null;continue}
- if(p.voyage.hero>=8||p.voyage.hero>=3&&p.voyage.hero<6){p.performer=null;continue}
+ if(p.voyage.hero>=8&&p.voyage.hero!==13||p.voyage.hero>=3&&p.voyage.hero<6){p.performer=null;continue}
  if(p.voyage.hero===2){animate(p);continue}
  if(p.performer){const a=p.performer,h=bodies.rest(a)?.rig?.bones?.head;if(!p.voyage.hero&&equipped(p,cast[0]).isDefault&&!p.motion.move.swims&&!p.deck&&p.voyage.hp>0&&h!=null){if(!a.wisp)a.wisp=h+1
  if(time.now>=(a.nextCurl||0)&&!p.voyage.seat&&!p.fallState&&(a.at.space===1||a.at.space===7)){
@@ -89,5 +90,5 @@ export function syncActors(){
  }
  for(const b of having('drake'))if(b.drake===0&&b.driver?.performer!==b){for(let o of b.bits||[])destroy(o);destroy(b)}
  for(const g of having("rimPoint"))destroy(g)
- for(const b of having('portraitBody'))if(!b.driver?.voyage||b.driver.performer!==b)destroy(b)
+ for(const b of having('portraitBody'))if(!b.driver?.voyage||b.driver.performer!==b){for(let bit of b.bits||[])destroy(bit);destroy(b)}
 }
