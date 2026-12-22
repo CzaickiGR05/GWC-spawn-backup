@@ -10,6 +10,45 @@ export function cuts(g,n,k){
  function band(a,y,w,d,h,z=0){shape(a,[[y-h,w-5,d-4,z],[y-h+5,w,d,z],[y+h-4,w,d,z],[y+h,w-5,d-3,z]])}
  function moon(a,y,z,r,rot=0,l=0){g.save();g.translate(0,y,z);g.rotate(0,0,rot);let p=[],w=[];for(let i=0;i<=30;i++){let t=i/30*4.41-2.205;p.push([r*sin(t),-r*cos(t),0]);w.push(.45+r*.243*sin(i*PI/30))}line(a,p,w,l);g.restore()}
  function teeth(y,z){ball(B,0,y,z,43,39,16);ball([.56,.15,24],0,y-18,z-13,27,12,6);for(let i=-4;i<=4;i++)for(let s of sides)ball(W,i*8,y+s*(26-i*i*.45),z-14,4.6,Math.abs(i)===3?12:6,4)}
+ if(n>=21){
+ const wing=n===21,hunt=n===22,jack=n===23,dark=n===24,man=n===25,retro=dark||man,riv=n===26,bat=n===27,tech=riv||bat,navy=[.322,.104,275],slate=[.356,.054,254],iron=[.414,.029,236],bronze=[.548,.093,65],bone=[.872,.021,84],ice=[.831,.126,213],gem=[.723,.161,161],armor=bat?bone:W,body=wing?navy:jack?T:retro?W:B,metal=hunt||jack?G:wing?S:bat?D:W
+ function panel(a,p,d=7,l=0){c(a,l);g.hull(p.concat(p.map(([x,y,z])=>[x,y,z+d])))}
+ function pair(a,s,p,d,l){panel(a,p.map(([x,y,z])=>[x*s,y,z]),d,l)}
+ if(k===2){
+ shape(jack?G:man?W:B,[[-122,37,53,-37],[-93,69,79,-21],[-33,90,96,-7],[31,100,112],[81,96,106],[127,72,76],[152,18,22]])
+ if(!retro&&!jack){shape(armor,[[78,123,108,17],[118,121,138],[163,87,99],[188,33,51],[191,6,9]])
+ for(let s of sides){let p=[[0,hunt?106:riv?26:78,-162],[66*s,108,-132],[105*s,50,-81],[119*s,-71,-62],[143*s,-163,-37]];line(armor,p,[14,28,36,44,56]);line(armor,[[80*s,89,25],[94*s,-44,58],[105*s,-161,63]],[58,67,72]);line(riv?D:S,p.map(([x,y,z],i)=>[x,y,z-[12,28,36,44,54][i]]),[2,4,6,5,3]);pair(armor,s,[[0,p[0][1],-165],[0,190,-9],[83,124,-120],[94,74,-106]],22)}}
+ if(retro){shape(T,[[-124,34,45,-52],[-101,64,71,-35],[-46,81,95,-13],[-18,70,92,-20]]);line(H,[[-34,-69,-105],[0,-65,-114],[33,-69,-105]],[1,3,1]);ball(T,0,-98,-99,32,20,10)}
+ for(let s of sides){
+ if(jack){pair(G,s,[[46,94,-39],[80,174,-26],[139,289,5],[119,172,14],[91,96,3]],35);pair(R,s,[[63,118,-39],[128,266,-4],[99,155,-15]],9);line(R,[[0,16,-128],[53*s,85,-99],[39*s,143,-67]],7);pair(bronze,s,[[0,15,-138],[72,-1,-92],[39,-118,-119],[0,-121,-171]],32);line(G,[[0,5,-141],[0,-88,-176],[0,-118,-169]],[23,22,9])}
+ if(dark||bat)pair(B,s,[[48,51,-95],[91,bat?136:204,bat?-131:12],[97,32,-34],[71,80,19]],32)
+ if(!jack&&!retro)pair(wing?navy:riv?S:D,s,[[5,-37,-124],[84,9,-79],[56,-94,-88],[18,-117,-100]],15)
+ pair(B,s,[[0,26,-121],[82,52,-78],[69,-19,-97],[16,-26,-122]],18);line(jack?R:wing?navy:tech?iron:B,[[0,15,-127],[48*s,33,-118],[90*s,52,-71]],[6,11,3]);line(jack?gem:wing||hunt?G:riv?ice:W,[[s*14,7,-128],[s*40,13,-125],[s*71,28,-104]],[2,10,1],retro?.3:bat?5:2.6)
+ if(riv)for(let i=0;i<3;i++)line(B,[[s*31,-48-i*14,-119],[s*56,-31-i*14,-106]],3)
+ }
+ if(hunt)ball(W,0,66,-113,26,26,6,.8);if(jack)ball(gem,0,96,-106,14,23,9,.6)
+ if(!jack)line(riv?iron:B,[[0,16,-116],[0,-32,-132],[0,-44,-103]],[9,16,7])
+ }
+ if(k===1){shape(body,[[-104,129,91],[-39,167,114],[83,141,99],[176,146,98],[292,183,122],[407,219,131],[458,193,102],[524,70,68]]);band(body,546,72,70,62)
+ for(let s of sides){ball(body,s*94,367,-84,109,78,62);for(let i=0;i<3;i++){ball(tech?iron:body,53*s,259-i*57,-98+i*6,57,36,29);if(tech)pair(i===0?armor:D,s,[[6,286-i*58,-133],[154-i*11,307-i*58,-76],[126,244-i*57,-86],[7,229-i*56,-135]],14)}
+ if(tech){pair(armor,s,[[3,407,-154],[147,471,-114],[216,395,-82],[158,328,-123],[62,295,-158],[4,309,-166]],29);for(let i=0;i<4;i++)line(iron,[[s*72,282-i*40,-118],[s*152,311-i*42,-78],[s*157,295-i*43,43]],7)}
+ if(!retro&&!jack)for(let i=0;i<(hunt?4:2);i++)line(armor,[[s*177,472+i*13,50],[s*151,484+i*12,-84],[s*97,443+i*16,-126],[0,421+i*17,-154]],[35,31,26,19]);
+ if(jack)for(let i=0;i<9;i++){let t=i*.18;line(i%3?G:bronze,[[s*90*sin(t),514,-87*cos(t)],[s*182*sin(t),414+64*sin(t),-154*cos(t)]],[10,16])}
+ if(wing)for(let i=0;i<10;i++){let x=i*21;line(slate,[[s*x,314+i*6,-148+i*i*.67],[s*x,401,-152+i*i*.69],[s*x,460,-115+i*i*.74]],[11,13,10])}
+ }
+ if(wing)for(let i=0;i<4;i++)line(D,[[-173,341+i*30,-103],[0,315+i*31,-166],[173,341+i*30,-103]],3)
+ if(jack){ball(G,0,407,-152,43,46,12);ball(gem,0,409,-164,32,32,14,.2);for(let i=0;i<6;i++)band(W,21+i*20,177-i*4,127-i*2,14);ball(G,0,55,-131,46,61,15);ball(bronze,0,55,-145,34,48,7)}
+ if(retro){shape(B,[[-111,64,84],[-62,137,116],[18,175,123],[53,165,112]]);moon(D,351,-150,79,4.47);moon(W,351,-157,71,4.47,.36)}
+ if(wing||riv)moon(wing?G:ice,355,-177,wing?47:56,4.52,1.35)
+ if(bat){ball(B,0,353,-165,86,60,8);moon(S,362,-177,51,0);for(let s of sides)pair(G,s,[[0,342,-184],[16,365,-182],[87,387,-182],[46,351,-183],[29,356,-183]],6);line(G,[[-57,365,-186],[-31,335,-186],[0,314,-186],[31,335,-186],[57,365,-186]],[1,6,9,6,1])}
+ if(!jack){let belt=hunt?G:man?W:wing?slate:bat?bronze:D;band(belt,52,165,121,hunt?44:29);for(let i=-4;i<=4;i++){let t=i*.41,x=171*sin(t),z=-123*cos(t),y=wing?23+Math.abs(i)*13:54;g.save();g.translate(x,y,z);g.rotate(0,-t,0);b(belt,0,0,0,28,tech?45:27,15,6);if(tech){b(riv?W:B,0,10,-15,26,24,7);if(bat)moon(bronze,10,-24,13)}g.restore()}if(tech){ball(S,0,54,-145,48,48,12);ball(B,0,54,-157,38,38,7);moon(bat?G:W,54,-167,25,4.5)}}
+ }
+ if(k===4){shape(body,[[-334,59,65],[-234,74,78],[-154,89,91],[-33,98,99],[33,88,86],[71,32,34]]);if(tech||wing||hunt){ball(wing?slate:hunt?G:armor,0,8,0,112,79,111);for(let i=0;i<3;i++)band(wing?slate:hunt?i===1?bronze:G:i===1?iron:armor,-36-i*43,115-i*6,116-i*5,27);for(let i=-3;i<=3;i++)line(hunt?bronze:iron,[[i*24,49,-91+i*i*4],[i*26,-37,-118+i*i*5],[i*22,-119,-105+i*i*4]],3)}}
+ if(k===5){shape(body,[[-282,49,48],[-152,69,64],[-71,79,78],[21,64,64]]);for(let i=0;i<8;i++)band(jack?i%2?B:G:tech&&i%3===0?iron:metal,-43-i*31,86-i*5,86-i*5,17);if(bat)for(let i=0;i<3;i++){let y=-97-i*65;panel(B,[[-11,y,59],[0,y+96,151-i*12],[12,y,58],[0,y-50,51]],9)}let glove=jack?T:tech?B:body;ball(glove,0,-312,0,56,73,56);for(let i=-1.5;i<=1.5;i++)ball(glove,i*24,-350,-24,16,33,27);ball(glove,0,-312,-52,44,23,19)}
+ if(k===6){shape(jack?W:body,[[-437,66,70],[-304,79,83],[-133,103,107],[33,96,97]]);if(tech||jack)for(let i=0;i<6;i++)band(jack?W:i%3?armor:iron,-91-i*42,109-i*5,113-i*5,25)}
+ if(k===7){let boot=dark||hunt?B:bat?D:metal;shape(boot,[[-388,58,62],[-225,68,74],[-103,81,87],[28,67,71]]);for(let i=0;i<7;i++)band(dark?B:tech&&i%3===0?iron:metal,-64-i*41,88-i*4,94-i*4,22);if(tech||hunt){ball(hunt?G:armor,0,-24,-75,81,88,37);panel(hunt?G:armor,[[-59,-94,-79],[0,-132,-111],[59,-94,-79],[0,-336,-74]],32)}ball(boot,0,-363,-55,71,57,136);b(D,0,-406,-57,68,13,124,9)}
+ return
+ }
  if(n>=11){
  const knight=n===11,mes=n===12,norse=n===13,west=n===14,vic=n===15,rome=n===16,war=n===17,shade=n===18,bird=n===19,cy=n===20,coat=west||vic,steel=[.56,.045,244],sand=[.801,.076,76],bone=[.91,.036,85],bronze=[.574,.108,55],purple=[.38,.151,305],azure=[.795,.148,220],lime=[.9,.23,143],flesh=mes?[.423,.073,41]:[.678,.103,49],cloth=mes?sand:shade?purple:cy?D:norse||war||vic?S:W
  function fur(y,r,z=0){for(let i=0;i<28;i++){let t=i*PI/14,x=r*sin(t),d=z-r*.84*cos(t);line(i%3?bone:sand,[[x*.84,y+26,d*.85],[x,y,d],[x*1.09,y-45-28*sin(i*7),d*1.06]],[23,23,1])}}
