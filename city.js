@@ -1,5 +1,5 @@
 import {kitchen} from './kitchen'
-import {column} from './land/ground'
+import {column,outerZone,outerNY} from './land/ground'
 import {owls} from './marvel'
 const steel=[.58,.044,236],glass=[.48,.078,235],cream=[.81,.037,81],dark=[.29,.028,252],brick=[.52,.105,36],red=[.59,.21,24],green=[.51,.12,143]
 function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=true){return spawn({ny:true,highrise:k,at:[7,x,y,z],size:[w,h,d],rotation:[0,r,roll],color:c,passable:!solid})}
@@ -27,10 +27,20 @@ for(let i=1;i<=930;i++){
  if(i<=485&&Math.abs(Math.hypot((u+64)*.91,z-375)-115)<5)continue
  let y=column(u-3000,z,7);if(y>.32&&Math.sin(z*.09+u*.064)+Math.cos(u*.13-z*.02)>-.44)tree(u-3000,z,.65+(i*.3589%1)*1.13,y-.34)
 }
+// Low walk-ups, relief parks and wooded margins across the outer boroughs.
+for(let [x0,x1,z0,z1,n] of [[200,520,520,920,5],[360,760,-1640,-1400,8],[1160,1240,120,440,4],[-680,-520,1000,1160,2]]){
+ for(let x=x0;x<=x1;x+=80)for(let z=z0;z<=z1;z+=80){if(outerNY(x,z)<53)continue
+ for(let dx of [-16,16])for(let dz of [-17,17]){let seed=Math.abs(Math.floor(Math.sin(x*23+dx+z+dz*7)*20219)),h=4.61+3.35*(1+seed%n),u=x+dx-3000,w=z+dz
+ if(seed%8===0)continue
+ box(u,h/2,w,24,h,22,seed%3===0?steel:brick,1);box(u,h+.2,w,24.55,.44,22.55,dark);box(u+3,h+1,w,6,1.66,5,steel);box(u,1.84,w+11.15,3,3.2,.4,dark);box(u,3.55,w+12,4,.22,2.3,cream);tree(u+10,w+12,.87)
+ }
+ }}
+for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;if(!outerZone(x,z)||outerNY(x,z)<9||z< -680&&z> -1210&&x>390||x>175&&x<580&&z>450&&z<1170||z< -1375&&x>320&&x<820||x< -444&&x> -730&&z>956&&z<1210||x>1130&&z>70&&z<510)continue
+ let y=column(x-3000,z,7);if(y>.2&&Math.sin(x*.053)+Math.sin(z*.041)>-.39)tree(x-3000,z,.93+(j%12)*.105,y-.35)}
 for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],passable:true})
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
 spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
-let x=-3000+80*u,z=v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
+let x=-3000+80*u,z=u===5&&v===5?1080:v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(u< -2||i===13){if(v>=0&&v<=2)kitchen(x,z,box,sign,tree);continue}
 if(u===4&&v===0){for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++)if(j*k)tree(x+j*11,z+k*10,1.46);continue}
 if(u===7&&v===-3){let x=-2400,z=-240;spawn({ny:true,gridworks:true,passable:false,at:[7,x,0,z]});function logo(a,h,b,size,text='OSCORP'){spawn({ny:true,at:[7,x+a,h,z+b],passable:true,rotation:[0,0,0],style:`font:600 ${size}px Georgia;color:#123d38;white-space:nowrap`,text})}for(let j=0;j<6;j++){let a=4+(j-2.5)*10.3;spawn({ny:true,at:[7,x+a,57,z-227+.005*(a+8)**2-.19*(a+8)],passable:true,rotation:[0,Math.atan(.19-.01*(a+8)),0],style:'font:600 1370px Georgia;color:#123d38',text:'OSCORP'[j]})}for(let j=0;j<3;j++){logo(-112+j*36,9,-39.35,210);logo(-112+j*36,14,-40.1,86,'4 • '+(j+6))}logo(59,9,-51.35,210);sign(x+20,4,z+8,'OSCORP   /   ENERGY   •   04',72);for(let j=0;j<44;j++){let a=j*41%270-145;if(Math.abs(a)>31)tree(x+a,z+5+j%7,1+j%4*.3)}continue}
