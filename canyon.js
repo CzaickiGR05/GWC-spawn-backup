@@ -10,11 +10,14 @@ for(let i=0;i<16;i++){let x=-6612-i*28,z=692+19*Math.sin(x*.018);for(let s of [-
 for(let i=0;i<11;i++){let x=-6605-i*32;if(Math.abs(x+6840)<60||Math.abs(x+6750)<22)continue;put(i%5,x,936+5*Math.sin(i),.13*Math.sin(i*5));put(10,x+12,935)}
 for(let i=0;i<8;i++)put(i%3+1,-6320-i*46,606+12*Math.sin(i),r()*.6-.3)
 for(let i=0;i<12;i++)put(9,-6350-i*29,1039+6*Math.sin(i),.1*Math.sin(i))
+for(let i=0;i<38;i++){let x=-6600-i*11;if(Math.min(Math.abs(x+6710),Math.abs(x+6950))<14)continue;put(13,x,692+19*Math.sin(x*.018)-12,r()*6,.72+r()*.3);if(i%3===0)put(14,x,850+30*Math.sin((-x-6580)*.014)-11.3,0)}
 for(let i=0;i<950;i++){let x=-4920-r()*2110,z=routeZ(x+400)+240+(r()-.5)*830;if(Math.abs(z-240-routeZ(x+400))<32||x< -6030&&z>570&&z<980||z>1012||Math.abs(x+6240)<25)continue;put(i%4?11:12,x,z,r()*6,.48+r()*1.6)}
 for(let i=0;i<100;i++){let x=-6200-r()*820;if(Math.abs(x+6750)>9&&Math.abs(x+6580)>32)put(11,x,969+r()*24,r()*6,.6+r())}
 }
 export function mesh(m,l,t){build(m,g=>{let k=t.canyon,W=[.91,.021,77],R=[.56,.119,40],T=[.55,.079,61],K=[.32,.024,246],G=[.44,.05,217],P=[.49,.102,129],S=[.72,.11,179],V=[.77,.08,77],{sin,cos,PI}=Math
 function c(a){g.color(...a);g.metalness(a===G?.6:0);g.roughness(a===G?.17:.8)}function b(a,x,y,z,w,h,d){c(a);g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2])}function f(a,x,y,z,w,h,d){c(a);g.sphere([x,y,z],[w,h,d],9)}function line(a,u,v,r){c(a);g.cylinder(u,v,r,r,8)}
+if(k===14){line(K,[0,0,0],[0,5.9,0],.086);line(K,[0,5.9,0],[0,6.3,1.6],.07);b(W,0,6.27,1.8,.42,.17,.9);b(T,0,4,0,.1,1.7,.05);b(S,.47,4,0,.79,1.79,.08);f(V,.47,4.3,.05,.24,.24,.05);return}
+if(k===13){for(let i=0;i<8;i++)f(i%2?P:[.38,.09,136],cos(i)*3,.7,sin(i)*3,2.1,1.2,2);return}
 if(k===10){line(T,[0,-.6,0],[1,11,0],.23);for(let i=0;i<16;i++){g.save();g.translate(1,11,0);g.rotate(0,i*2.4,0);let h=1+sin(i*1.7);c(i%3?P:T);g.tri([0,0,0],[-.6,h,2],[.6,h,2]);g.tri([-.6,h,2],[.6,h,2],[0,h-1.8,4]);g.restore()}return}
 if(k>=11){if(k===12){line(T,[0,-3,0],[0,6,0],.37);for(let i=0;i<6;i++)f(P,2*sin(i),6+sin(i*3),2*cos(i),3,2,3)}else for(let i=0;i<6;i++)f(i%3?P:T,sin(i)*1.4,.4,cos(i)*1.4,1.7,1.3,1.2);return}
 let hut=k===9,shop=k>=5&&!hut,tile=k===0||k===3||k===6,h=hut?3.2:shop?4.6:k===1?4:7.2,w=hut?6:16+k%3*1.6,wall=[W,V,W,[.86,.05,49],K,W,V,W,S,W][k],roof=tile?R:K

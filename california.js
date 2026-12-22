@@ -16,7 +16,7 @@ text(-6382,46,782.42,'STARK',415,0,'transparent','#123143');text(-6370,53,712.4,
 for(let z of [760,805,877,932])for(let x of [-6554,-6288])put(8,x,z)
 for(let i=0;i<38;i++){let x=-6650-i*7;if(Math.abs(x+6840)<23||i%3!==0)continue;put(8,x,906+12*Math.sin(i),35, .7+i%5*.1,i,false)}
 for(let i=0;i<20;i++){let x=-6720-i*13;if(Math.abs(x+6750)<10)continue;put(10,x,1006+6*Math.sin(i*4),4,1+i%4*.35,i,false)}
-for(let i=0;i<370;i++){let x=-5000-i*3.04,z=240+routeZ(x+400)+(i%2?-1:1)*(32+(i*67%117)),y=west(x+400,z-240);if(y<0||x< -6010&&z>590||Math.abs(z-240-routeZ(x+400))<54)continue;put(x> -5420?9:10,x,z,y-1,x> -5420?.8+i%5*.34:.46+i%7*.36,i,false)}
+for(let i=0;i<370;i++){let x=-5000-i*3.04,z=240+routeZ(x+400)+(i%2?-1:1)*(32+(i*67%117)),y=west(x+400,z-240);if(y<0||x< -6010&&z>590||Math.abs(x+6240)<36||Math.abs(z-240-routeZ(x+400))<54)continue;put(x> -5420?9:10,x,z,y-1,x> -5420?.8+i%5*.34:.46+i%7*.36,i,false)}
 for(let x of [-4830,-5320,-5730,-6100,-6640]){let z=240+routeZ(x+400)+(x===-6640?22:0),y=west(x+400,z-240);put(11,x,z,y,1,0,false);text(x+.36,y+7,z,x===-6640?'  PACIFIC COAST HWY   •   MALIBU  ':x===-6100?'  STARK INDUSTRIES   ↗  ':'  I-80    WEST     ↑    CALIFORNIA  ',63,Math.PI/2,'#126049')}
 for(let i of [-1,1])spawn({ny:true,passable:true,at:[7,-6440+i*6,39,739],color:[.92,.09,70],'light/lamp':{range:24,intensity:62,castShadow:false}})
 for(let s of [-1,1])spawn({ny:true,passable:true,at:[7,-5970+7*s,42,445],color:[.85,.13,213],'light/lamp':{range:26,intensity:460,castShadow:false}})

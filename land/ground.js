@@ -145,6 +145,10 @@ fn fragment(c:VertexOutput)->Lit{
  let campus=abs(x+6420.)<151.&&abs(z-800.)<142.;let freeway=abs(x+6240.);let pch=abs(z-850.-30.*sin(max(0.,-x-6580.)*.014));let rd=select(a,pch,x< -6580.);let latCA=select(rd,freeway,x< -6200.&&freeway<rd&&z>470.&&z<960.);let w=select(14.,9.,x< -6580.);
  let drive=abs(x+6840.+13.*sin((z-938.)*.045));
  let sideCA=(abs(z-692.-19.*sin(x*.018))<5.&&x< -6580.&&x> -7040.)||((abs(x+6710.)<5.||abs(x+6950.)<5.)&&z>680.&&z<890.)||(abs(x+6580.)<7.&&z>670.&&z<=850.);
+ if(x< -6585.&&x> -7060.&&z>595.&&z<949.){
+ let block=abs(z-692.-19.*sin(x*.018));let lawnCA=(grassCA.color+.045)*vec3f(.39,.69,.33);col=mix(col,lawnCA,.7+.17*f.x);
+ if(pch<37.||block<11.||abs(x+6710.)<8.||abs(x+6950.)<8.){col=(stone.color+.23)*vec3f(1.09,.99,.84);if(pch<19.&&pch>10.){col*=.54;if(fract((x+z*.22)*.32)<.04){col+=.38;}}if(abs(pch-19.)<.18){col=vec3f(.91,.85,.68);}}
+ if(z>pch+810.&&z>890.&&z<917.){col=mix(col,lawnCA,.6);}}
  if(sideCA||campus||latCA<w||x< -6100.&&((abs(x+6580.)<8.&&z>850.&&z<1042.)||(drive<6.&&z>809.&&z<970.))){col=stone.color*.18+vec3f(.047,.055,.069);if(latCA<w&&!campus){let lane=abs(fract((latCA-1.)/4.)-.5);if(abs(latCA-w+1.)<.112||lane>.476&&fract(select(x,z,freeway<rd&&x< -6200.)*.11)<.48){col=vec3f(.86);}if(abs(latCA-.37)<.112){col=vec3f(1.,.58,.08);}}}
  return Lit(col,c.at,c.normal,.84,0.,vec3f(0.));}}
  if(u32(camera.space)==7u&&c.at.z>2600.){let s=ground(c,0,4.);let r=abs(length(c.at.xz-vec2f(-5200.,6000.))-185.);let dust=grained(c.at.xz*.003);let rip=sin(17.*c.at.z+7.*c.at.x+dust.y*14.);return Lit((s.color+.16)*vec3f(1.05,.67,.32)*(.88+dust.x*.24+.038*rip-.2*(1.-smoothstep(6.,11.,r))-.12*exp(-abs(r-1.)*4.)),c.at,s.normal,.94,0.,vec3f(0.));}
