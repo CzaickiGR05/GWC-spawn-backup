@@ -26,9 +26,11 @@ function danger(p,list){let a=p.at,t=time.now
 export function silkFight(p,dt,input,boxes,fish,remove){
  const t=time.now,a=p.at,v=p.voyage,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,X=-sin(r),Z=-cos(r),s=p.silkKit||(p.silkKit={ammo:10,next:0,regen:0,pose:0,end:0,dodge:0,chain:0,last:-2}),list=a.space===4?foes():boxes.filter(b=>b.t?.at).map(b=>b.t)
  if(fish)list.push(fish)
+ const gw=v.hero===14
+ function stage(k,d){return spawn({at:[a.space,a.x,a.y-.89,a.z],size:[3.125,3.125,3.125],rotation:[0,p.rotation.y,0],passable:true,encore:k,ends:t+d})}
  let threat=danger(p,list)
  if(threat){if(!(p.spSenseUntil>t)&&!(s.dodge>t))sound('cdn/sfx-brief-crystalline-reversed-cymbal-silver-warning-ping.mp3',null,{gain:.48});p.spSenseUntil=t+.065;s.threat=threat}
- if(p.spSenseUntil>t){let h={x:a.x,y:a.y+.69,z:a.z};if(!s.lines?.at)s.lines=fx(1,h,[1.24,1.24,1.24],.12);else{s.lines.at=[a.space,h.x,h.y,h.z];s.lines.ends=t+.085}}
+ if(gw&&p.spSenseUntil>t){stage(3,.06)}else if(p.spSenseUntil>t){let h={x:a.x,y:a.y+.69,z:a.z};if(!s.lines?.at)s.lines=fx(1,h,[1.24,1.24,1.24],.12);else{s.lines.at=[a.space,h.x,h.y,h.z];s.lines.ends=t+.085}}
  function impact(o,kind,hit=0){if(!o?.at||o.valeDead)return
  let um=kind===3,counter=kind===2,web=kind!==0,b=point(o),box=boxes.find(q=>q.t===o),n=um?32:web?2:[10,11,14][hit]
  if(o.jewel>=16){let standard=o.jewel===20||o.jewel===21
@@ -59,8 +61,8 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  if(s.ammo<10&&t>=s.regen){s.ammo++;s.regen=t+.11}
  if(t>=s.end)s.pose=0
  if(input.fight)s.buffer=t+.24
- if(input.ultimate&&v.charge>=100&&s.pose!==20){action(20,1.22);v.charge=0;p.umLeft=75;s.volley=0;s.buffer=0;p.spSafe=t+1.17;s.base=a.y;s.turn=p.rotation.y;sound('cdn/sfx-rushing-air-spin-rapid-elastic-web-whips-crescendo-impact.mp3',p)}
- else if(input.trick&&t>=s.dodge&&s.pose!==20){action(19,.52);s.dodge=t+.73;p.spSafe=t+.43;s.buffer=0;let f=p.walk.move.forward,h=p.walk.move.right;if(!f&&!h)h=1;let d=hypot(f,h);s.dx=(X*f-Z*h)/d;s.dz=(Z*f+X*h)/d
+ if(input.ultimate&&v.charge>=100&&s.pose!==20){action(20,gw?3.72:1.22);s.bosses=new Set();v.charge=0;p.umLeft=75;s.volley=0;s.buffer=0;p.spSafe=t+(gw?3.72:1.17);s.base=a.y;s.turn=p.rotation.y;sound('cdn/sfx-rushing-air-spin-rapid-elastic-web-whips-crescendo-impact.mp3',p)}
+ else if(input.trick&&t>=s.dodge&&s.pose!==20){action(19,gw?.39:.52);if(gw)stage(3,.22);s.dodge=t+.73;p.spSafe=t+.43;s.buffer=0;let f=p.walk.move.forward,h=p.walk.move.right;if(!f&&!h)h=1;let d=hypot(f,h);s.dx=(X*f-Z*h)/d;s.dz=(Z*f+X*h)/d
  sound('cdn/sfx-heavy-swing-whoosh-thud.mp3',p,{gain:.4,rate:1.32})
  if(p.spSenseUntil>t&&s.threat?.at){let o=s.threat;thread(wrist(p,false),point(o,true),.23,.26);impact(o,2);p.spSafe=t+.68;if(time.scale===1){time.scale=.25;slow=.35}sound('cdn/sfx-elastic-whip-snap-sticky-thwip.mp3',p)}}
  else if(s.buffer>t&&(!s.pose||s.pose===17||s.pose===18)){
@@ -71,12 +73,22 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  p.roundsLeft=s.ammo;p.loadingGun=false
  if(!s.pose){if(v.spPose>=11&&v.spPose<=20)v.spPose=0;return}
  let u=(t-s.start)/(s.end-s.start);v.spPose=s.pose;v.spPhase=u;v.spPitch=s.pitch;v.spLean=0;p.spBusyUntil=t+.1
- if(s.pose===20){m.x=m.z=0;m.vy=8.1*cos(u*3.14159);p.rotation.y=s.turn+6.283*u*u*(3-2*u)
+ if(gw&&s.pose===20){m.x=m.z=m.vy=0;p.rotation.y=s.turn
+ let age=t-s.start-.55
+ if(age>=0){if(!s.volley)s.kit=stage(0,3.12)
+ for(let w of s.waves||[])if(w.at){let r=1+(t-w.birth)*25;w.size=[r,3,r]}
+ while(s.volley<=24&&age>=s.volley*.125){let i=s.volley++,final=i===24,w=stage(1,final?.67:.36);w.birth=t;(s.waves??=[]).push(w)
+ sound(final?'cdn/sfx-loud-punk-crash-cymbal-and-kick-drum.mp3':i%4===0?'cdn/sfx-punchy-rock-kick-drum-single-hit.mp3':i%2===0||i>18?'cdn/sfx-tight-punk-snare-drum-hit.mp3':'cdn/sfx-short-closed-hi-hat.mp3',p,{gain:final?1:.65,rate:i>18?1.32-i*.015:1})
+ for(let o of list){if(!o.at||o.valeDead||dist(a,point(o))>(final?19:14))continue
+ if(o.white||o.jewel===22){if(!s.bosses.has(o)){s.bosses.add(o);impact(o,3)}continue}
+ if(o.jewel===20||o.jewel===21){o.silkStop=t+.56;o.valeWind=0;let b=o.at;if(i%4===0)o.silkAir={start:t,span:.49,height:final?3:1.3,floor:o.silkAir?.floor??b.y};let d=hypot(b.x-a.x,b.z-a.z)||1;b.x+=(b.x-a.x)/d*(final?4:.05);b.z+=(b.z-a.z)/d*(final?4:.05);realmHit(p,b.x,b.y+1,b.z,1,final?48:1,true,true,false,o)}else if(final)impact(o,3)
+ }}}}
+ else if(s.pose===20){m.x=m.z=0;m.vy=8.1*cos(u*3.14159);p.rotation.y=s.turn+6.283*u*u*(3-2*u)
  while(u>.21+s.volley*.009&&s.volley<66){let i=s.volley++,az=i*2.4,y=((i*31)%66)/33-1,d=Math.sqrt(1-y*y)*10;let dir=[sin(az)*d*.1,y,cos(az)*d*.1],h=catchSilk(p,a,dir,10,true);if(h)stick(a.space,h,dir,true);thread(wrist(p,i%2),h||{x:a.x+sin(az)*d,y:a.y+y*10,z:a.z+cos(az)*d},.19,.245)}
  if(u>.42&&!s.done){s.done=true;for(let o of list)if(dist(a,point(o))<=(o.white?18:14)){thread(wrist(p,true),point(o),.24,.4);impact(o,3)}}}
- else if(s.pose===19){let speed=11*sin(3.14159*u);m.x=s.dx*speed;m.z=s.dz*speed;m.vy=4*cos(u*3.14159);p.rotation.y=atan2(-s.dx,-s.dz)}
+ else if(s.pose===19){if(gw)stage(2,.081);let speed=11*sin(3.14159*u);m.x=s.dx*speed;m.z=s.dz*speed;m.vy=4*cos(u*3.14159);p.rotation.y=atan2(-s.dx,-s.dz)}
  else if(s.pose>=17)p.rotation.y=r
  else{let o=s.victim,b=o?.at&&point(o);p.rotation.y=s.turn;let speed=b?min(16,max(0,hypot(b.x-a.x,b.z-a.z)-1.23)*16):2;m.x=-sin(s.turn)*speed;m.z=-cos(s.turn)*speed;if(s.air&&b)m.vy=max(-7,min(6,(b.y-a.y)*7))
- if(u>.49&&!s.done){s.done=true;if(b&&dist(a,b)<3.62){impact(o,0,s.chain);if(s.chain===2&&!s.air&&o.silkAir)m.vy=7.5}}}
+ if(u>.49&&!s.done){s.done=true;if(b&&dist(a,b)<3.62){if(gw&&s.chain===1)thread(wrist(p,true),b,.19,.21);impact(o,0,s.chain);if(gw&&s.chain===2&&o.silkAir){o.at.x-=3*sin(s.turn);o.at.z-=3*cos(s.turn)}if(s.chain===2&&!s.air&&o.silkAir)m.vy=7.5}}}
  v.spYaw=p.rotation.y
 }

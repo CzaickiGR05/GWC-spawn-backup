@@ -109,7 +109,7 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  if(K===101){
  for(let [size,e,col] of [[1,.004,0],[.86,.008,5]])grid(25,10,(u,v)=>face(S*(.68+(u-.5)*1.16*size),4.61+1.28*u*u+size*(v-.5)*2.32*sin(PI*u)**.7,e,col))
  // hood: oval opening swept back into a soft crown
- for(let layer of [0,1])grid(45,24,(u,v)=>{let a=u*PI,c=cos(a),w=cos(v*PI*.5),f=(1-c)/2,R=w*(1-.035*layer);return [S*sin(a)*(.143+.043*f+.026*sin(v*PI))*R,1.633+c*.166*R-.023*f*w,-.175+.38*sin(v*PI*.5)+.052*f*w+.004*layer,25+2*f*w,layer?3:1]})
+ for(let layer of [0,1])grid(45,24,(u,v)=>{let a=u*PI,c=cos(a),w=cos(v*PI*.5),f=(1-c)/2,R=w*(1-.035*layer);return [S*sin(a)*(.143+.043*f+.026*sin(v*PI))*R,1.633+c*.166*R-.023*f*w,-.175+.35*sin(v*PI*.5)+.052*f*w-.008*layer,25+2*f*w,layer?3:1]})
  for(let i=0;i<5;i++)grid(10,2,(u,v)=>[S*.088+(u-.5)*.054,.067+.009*i+.004*v,-.147+i*.019-.011*sin(PI*u),S===1?5:8,1])
  }
  if(!K||K===2||K===3&&S<0||K===6||K===7||K===9)
@@ -150,7 +150,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(scoot){k=0;tilt=spin=roll=twist=lift=run=0;bend=-.25;look=.23}
  const gw=b.spiderBody.cut===101&&!seat,solo=(t*3.72-.55),hop=min(1,t*6),idle=gw&&!k&&!air&&!sw&&speed<.1
  b.quiet=idle?(b.quiet||0)+dt:0;let pointe=b.quiet>12?sin(PI*min(1,(b.quiet-12)%14/2)):0
- if(gw){if(k===1||k===2){bend=.34;roll=.24;look=-.25}if(k===3||k===10||k===19){spin=r;tilt=0;roll=.19*h;bend=.13;lift=.11*h}if(k===4)tilt=-2.8;if(duck){lift=-.28*duck;bend=-.69*duck}if(k>=11&&k<=16){let j=(k-11)%3;spin=j===2?0:r-PI*h*h*2;spin=j===2?0:r;roll=.24*h;lift=[.09,-.28,.41][j]*h;bend=-.26*h}if(k===20){spin=T*hop;tilt=0;roll=.09*sin(solo*17);bend=-.24;lift=.69*sin(PI*hop)}if(k===22)tilt=lift=0;lift+=.11*pointe}
+ if(gw){if(k===1||k===2){bend=.34;roll=.24;look=-.25}if(k===3||k===10||k===19){spin=r;tilt=0;roll=.19*h;bend=.13;lift=.11*h}if(k===4)tilt=-2.8;if(duck){lift=-.28*duck;bend=-.69*duck}if(k>=11&&k<=16){let j=(k-11)%3;spin=j===2?0:r;roll=.24*h;lift=[.09,-.28,.41][j]*h;bend=-.26*h}if(k===20){spin=T*hop;tilt=0;roll=.09*sin(solo*17);bend=-.24;lift=.69*sin(PI*hop)}if(k===22)tilt=lift=0;lift+=.11*pointe}
  const old=b.prev,current=b.prev=[],tight=k>=11&&k<=20,rate=tight?42:k===3||k===10||k===22?36:k===5||k===8?31:k?22:19
  b.lastPose=k
  function ease(list){if(scoot){current.push(...list);return list}return list.map(value=>{let i=current.length,last=old?.[i]??value,d=value-last,linear=i===6

@@ -336,3 +336,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • Hot Dog: replace rigid chest-only bun with foam on chest, waist and hips to bend with Thor.
 
 2026-12-22 • Thor final slots 22–27. Eclipse Warden uses Stormbreaker, other five Mjolnir. My pick: 5 Thor hours like Hulk for future economy; open now.
+2026-12-22 • Spider-Gwen, hero 14. Masked only, Chelsea and five Vol. 1 levels stubbed. Shared Peter traversal, separate dancer poses and Earth-65 emotes. My tuning: 150 HP, 14m solo at 100%, 24 eighths then 19m crash; one cumulative boss hit per cast, 15% maximum above 5%.
