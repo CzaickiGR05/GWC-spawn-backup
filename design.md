@@ -261,3 +261,5 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Batch 4 adds 9 alternate cuts, Galactic Talon ends Rivals, Marvel Tokon ends Standalone. Missing Batch 2 still reserved.
 
 2026-12-22 — New York terrain and city occupy space 7 instead of sharing space 1 with Amity. Keep Cerebro in 6 and Artisans in 4. Unload the old destination before building another to avoid cross-world rendering and performance costs.
+
+2026-12-22 — Creator moved Latveria west of New York. Continuous flight past Jersey replaces the eastern coordinate jump. Keep only one region’s scenery active.
