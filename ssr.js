@@ -33,4 +33,6 @@ for(let n of [-1,1])l([.057+n*.005,-.094+n*.003,.076-n*.005],[.002,.011,.008],'#
 patch([97,-34,23],[4,5,5],metal,true,[0,0,0],'metal')
 for(let i=-2;i<=2;i++)c([i*.044,-.128,.084-i*i*.003],[.022,.14,.009],i%2?red:white,[11,i*8,0]);for(let i=0;i<5;i++){let q=i*1.256637;s([Math.sin(q)*.026,.073+Math.cos(q)*.026,.123],[.011,.03,.004],metal,[0,0,-72*i]);s([Math.sin(q)*.051,.073+Math.cos(q)*.051,.123],[.005,.013,.004],metal,[0,0,-72*i])}
 c([.128,.131,.014],[.024,.016,.105],brown,[0,0,0],true);c([.118,.042,.069],[.022,.114,.01],brown,[-10,25,-6],true);c([0,-.008,.128],[.02,.212,.009],brown,[0,0,-38]);c([-.073,-.104,.14],[.024,.02,.004],metal,[0,0,-38]);c([-.073,-.104,.145],[.018,.013,.003],brown,[0,0,-38]);for(let i=0;i<2;i++){let x=.078+i*.064,z=.135-i*.04;b([x,.036,z],[.03,.045,.021],brown,[0,25+i*23,0],true);b([x,.05,z+.018],[.031,.019,.009],'#714433',[0,25+i*23,0],true);b([x,.04,z+.028],[.004,.004,.004],metal,[],true)}b([0,.04,.15],[.038,.028,.009],metal)
-export const soldier={height:1.88,width:.64,person:JSON.stringify(a,(k,v)=>typeof v==='number'?Math.round(v*10000)/10000:v)}
+for(let k of w){delete k.seamTone;if(!k.close)delete k.closeTone;if(!k.collar)delete k.collarTone;if(k!==w[1])delete k.edgeTone}
+for(let q of a.also){if(q===a.also[0])q.matter="leather";for(let s of q.shapes){if(!s.mirror)delete s.mirror;if(!s.turn?.some(Boolean))delete s.turn;if(s.matter===q.matter)delete s.matter;delete s.round}}
+export const soldier={height:1.88,width:.64,person:JSON.stringify(a,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v)}
