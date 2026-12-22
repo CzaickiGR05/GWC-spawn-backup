@@ -9,7 +9,7 @@ function cut(i){
  let hat=[box(h?'#5482b6':t?steel:base,[0,-.068,.108],[.105,.019,.023],0,false),box(w?sun:steel,[.041,-.063,.13],[.046,.008,.008],18)]
  if(!h)hat.push(ball(r?steel:base,[0,-.035,-.012],[.127,.102,.137],false),box(base,[.099,-.131,.062],[.017,.08,.048],-9))
  if(!h&&!t)for(let j=0;j<3;j++)hat.push({shape:'slab',tone:b?j===0?'#ccc474':ink:w?j===1?gold:ink:j===1?'#748497':steel,at:[.144+.014*j,-.004-.031*j,0],size:[r?.16:.112,r?.175:.256-j*.025],turn:[-16,25,r?-45:-16],mirror:true,d:b?'M2 100Q20 50 0 0L99 49Q45 36 88 76Q45 58 68 100Z':'M0 100Q20 40 94 0Q75 96 0 100Z',thick:.018})
- if(d)hat.push(box(steel,[0,-.153,.057],[.103,.097,.081],0,false),box(ink,[0,-.118,.14],[.087,.015,.006],0,false),{...box(ink,[.039,-.157,.14],[.029,.006,.006]),repeat:{n:4,step:[0,-.021,0]}})
+ if(d)hat.push(box(steel,[0,-.153,.083],[.103,.097,.081],0,false),box(ink,[0,-.118,.167],[.087,.015,.006],0,false),{...box(ink,[.039,-.157,.169],[.029,.006,.006]),repeat:{n:4,step:[0,-.021,0]}})
  if(t)hat.push(box(steel,[0,-.012,.126],[.018,.059,.009],0,false),{...ball(ink,[.019,-.065,.133],.006),repeat:{n:4,step:[.023,0,0]}})
  if(b){a.skin.tone='#b0baa9';a.grown=[{kind:'fangs'}];a.face.paint={look:'skull',tone:'#535651'};a.face.mouth.curve=-.87;hat.push(spike([.02,-.047,.105],[.033,.123,.125]))}
  add('crown',hat)
