@@ -44,8 +44,11 @@ fn skyLight(direction: vec3f, off: f32) -> vec3f {
 fn skyEase(t: f32) -> f32 { return t * (t * (3. - 2. * t)); }
 fn glowed(seen: vec3f, off: f32) -> vec3f { return mix(seen + (.92 * skyWarm - .92 * seen) * exp(-off / .05), skyGlow, exp(-off / .016)); }
 fn firstHour()->bool{return u32(camera.space)==1u && voyage_story(eye_own(camera.thing))==1.;}
-fn sky(direction: vec3f) -> vec3f {
- if(camera.at.x< -7000.){let d=direction;let m=length(d-normalize(vec3f(.21,.49,-1.)));let uv=d.xz/(abs(d.y)+.15)*.038+vec2f(camera.time*.0008,0.);let haze=grained(uv).x+.45*grained(uv*3.).x+.21*grained(uv*9.).x;let base=mix(vec3f(.31,.39,.54),vec3f(.018,.036,.102),smoothstep(-.05,.72,d.y));return base*(.82+haze*.6)+vec3f(.68,.87,1.)*(.25*exp(-m*5.)+3.*(1.-smoothstep(.112,.115,m)))*(1.-.89*smoothstep(.04,.51,haze));}
+fn westernDusk()->f32{return smoothstep(4980.,8140.,-camera.at.x);}
+fn sky(direction: vec3f) -> vec3f {let day=marvelDay(direction);if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
+fn marvelNight(direction:vec3f)->vec3f {
+ let d=direction;let m=length(d-normalize(vec3f(.21,.49,-1.)));let uv=d.xz/(abs(d.y)+.15)*.038+vec2f(camera.time*.0008,0.);let haze=grained(uv).x+.45*grained(uv*3.).x+.21*grained(uv*9.).x;let base=mix(vec3f(.31,.39,.54),vec3f(.018,.036,.102),smoothstep(-.05,.72,d.y));return base*(.82+haze*.6)+vec3f(.68,.87,1.)*(.25*exp(-m*5.)+3.*(1.-smoothstep(.112,.115,m)))*(1.-.89*smoothstep(.04,.51,haze));}
+fn marvelDay(direction:vec3f)->vec3f{
  if(u32(camera.space)==5u){return vec3f(.012,.036,.058);}
  if(u32(camera.space)==4u){return wisped(mix(vec3f(1.1,.64,.65),vec3f(.025,.29,.91),smoothstep(-.03,.53,direction.y)),direction,sunOff(direction));}
   if(u32(camera.space)==2u){return vec3f(.001,.003,.011)+vec3f(.006,.014,.052)*exp(-3.*abs(direction.y));}
@@ -146,7 +149,7 @@ fn shoreWear(p:vec3f)->f32{
 }
 fn metroStreet(siteAt:vec3f,p:vec2f,D:vec2f,baseTar:vec3f,roadNorm:vec3f,width:f32)->Lit{let d=min(D.x,D.y);var a=baseTar*.52+vec3f(.025);if(d>width){a=vec3f(.32,.311,.29)*(.87+baseTar.r);if(min(fract(p.x/2.),fract(p.y/2.))<.016){a*=.68;}}else if(max(D.x,D.y)>10.){if(abs(d-.16)<.078){a=vec3f(.93,.51,.04);}if(d>width-.4||width>6.&&abs(d-4.4)<.09&&fract((p.x+p.y)/6.)<.52||max(D.x,D.y)<13.&&fract(d*.82)<.55&&!(p.x>132.&&p.x<268.)){a=vec3f(.82);}}let grime=grained(p*.0027);let fineNY=grained(p*.023);let tracks=abs(abs(d-width*.48)-1.02);a*=.88+.48*grime.x+.26*fineNY.y-.28*(1.-smoothstep(.09,.42,tracks))-.32*exp(-abs(d-width+.1)*1.8);let drain=length(fract((p+vec2f(1.,5.))/20.)*20.-10.);if(drain<.48&&d<8.){a=vec3f(.044+.02*sin(drain*118.));}if(d>width&&min(fract(p.x/2.),fract(p.y/2.))<.018){a*=.59;}return Lit(a,siteAt,roadNorm,.84,0.,a*.09);}
 fn lit(s: Lit) -> vec4f {
- if(camera.at.x< -7000.){let q=s.at;let f=distance(camera.at,q);let haze=1.-exp(-f*(.00097+.0014*exp(-abs(q.y-25.)*.018))*(1.+.3*grained(q.xz*.00018+camera.time*.0003).x));let litV=s.color*(sunlight(q,s.normal)*vec3f(.45,.62,.94)+vec3f(.155,.22,.36)*(.8+.45*s.normal.y)+lamplight(q,s.normal))+s.emissive;return vec4f(mix(litV,vec3f(.196,.275,.398),haze),1.);}
+ if(westernDusk()>0.){let q=s.at;let f=distance(camera.at,q);let haze=1.-exp(-f*(.00097+.0014*exp(-abs(q.y-25.)*.018))*(1.+.3*grained(q.xz*.00018+camera.time*.0003).x));let litV=s.color*(sunlight(q,s.normal)*vec3f(.45,.62,.94)+vec3f(.155,.22,.36)*(.8+.45*s.normal.y)+lamplight(q,s.normal))+s.emissive;return vec4f(mix(hazed(matteOf(s.color,q,s.normal)+s.emissive,q),mix(litV,vec3f(.196,.275,.398),haze),westernDusk()),1.);}
  if(u32(camera.space)==5u){
  let n=s.normal;let key=max(0.,dot(n,normalize(vec3f(-.7,.8,.9))));let fill=max(0.,dot(n,normalize(vec3f(.7,.05,.32))));let edge=pow(1.-clamp(dot(n,normalize(camera.at-s.at)),0.,1.),3.);
  return vec4f(s.color*(vec3f(.48,.55,.67)+vec3f(1.43,1.26,1.07)*key+vec3f(.27,.34,.44)*fill)+s.emissive+edge*mix(vec3f(.065,.13,.16),vec3f(.41,.23,.095),smoothstep(-.2,.6,n.x))*(.3+.7*smoothstep(-.32,.6,n.y)),1.);

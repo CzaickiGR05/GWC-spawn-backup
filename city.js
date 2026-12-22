@@ -12,7 +12,8 @@ function tree(x,z,t=1,y=0){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,pa
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
 import {prison} from './prison'
 import {strand} from './midwayNY'
-export function build(){jersey();launch()
+import {build as westernShore} from './latveria'
+export function build(){westernShore();jersey();launch()
 spawn({ny:true,libertyHarbor:true,at:[7,-3894,0,522],passable:false});
 for(let i=0;i<124;i++){let a=i*2.39996,r=.54+.215*(i*.618%1),z=Math.cos(a)*r*100,x=Math.sin(a)*r*139-.27*z;if(Math.hypot(x-36,z-12)>53&&Math.abs(z-12)>8&&Math.abs(x-36)>8)tree(x-3930,z+510,.83+i%7*.12)}
 for(let i=0;i<21;i++){let z=603+3*i;box(-3894,.31,z,8,.44,3.01,steel);for(let s of [-1,1]){box(-3894+s*3.8,-1,z,.23,5,.23,dark);box(-3894+s*3.8,1.47,z,.12,.13,3.01,cream)}}box(-3894,.31,668,44,.44,10,steel);sign(-3894,3.8,600,'L I B E R T Y   I S L A N D',81)
@@ -66,7 +67,7 @@ for(let j=1;j<8900;j++){let x=j*.61803399%1*2510-1100,z=j*.37711237%1*3320-1730;
  let y=column(x-3000,z,7);if(y>.2&&highway(x,z)[0]>15&&Math.sin(x*.053)+Math.sin(z*.041)>-.39)tree(x-3000,z,.93+(j%12)*.105,y-.35)}
 for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],passable:true})
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
-spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
+spawn({ny:true,passable:false,at:[7,-6200,-41.35,0],color:[.46,.075,211],size:[24000,80,20000],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
 let x=-3000+80*u,z=u===5&&v===5?1080:v*80,o=(owls||[]).find(a=>a.x===x&&a.z===z),i=o?.i??-1,m=u<2,park=m&&u>=-1&&v<=-2&&v>=-3
 if(u>=-1&&u<=0&&v>=-4&&v<=-1){if(i===9){tree(x,z,6);box(x,11,z,3,22,3,brick);for(let j=0;j<8;j++)box(x+Math.sin(j*2)*8,19+j*2,z+Math.cos(j*2)*8,7,7,8,steel,2,j,.44);sign(x,4,z+1.6,o.label,54)}continue}
 if(u===0&&v===2){for(let side of [-1,1])for(let j=0;j<5;j++){let a=x+side*25,b=136+j*12;tree(a,b,1.42);box(a,.44,b,4,.34,5,cream);box(a,.63,b,3.73,.09,4.7,green);box(a-side*4,.77,b,.62,.17,3,brick);for(let s of [-1,1])box(a-side*4,.54,b+s,.5,.39,.21,dark)}continue}

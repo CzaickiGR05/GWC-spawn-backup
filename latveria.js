@@ -2,7 +2,7 @@ import {alpine} from './crownRoad'
 import {sound} from 'lib/sound'
 export function build(){function add(fief,x,y,z,a=0,s=1){return spawn({ny:true,fief,at:[7,x-9000,y,z],size:[s,s,s],rotation:[0,a,0],passable:false})}
 function lamp(x,y,z,r=13){spawn({ny:true,passable:true,at:[7,x-9000,y,z],color:[.83,.14,64],'light/lamp':{castShadow:false,range:r,intensity:r*11}})}
-let land=add(1,0,0,0);land.engine=sound('cdn/value.59c23d6a0741bbb946d316178813221969ee9baff04d8d19bfecfed993aaa0a4.mp3',null,{loop:true,gain:.16,rate:.67});add(2,0,6,137);add(3,0,102,-280)
+let land=add(1,0,0,0);land.engine=sound('cdn/value.59c23d6a0741bbb946d316178813221969ee9baff04d8d19bfecfed993aaa0a4.mp3',[7,-9000,35,0],{loop:true,gain:.16,rate:.67});add(2,0,6,137);add(3,0,102,-280)
 for(let s of [-1,1]){for(let i=0;i<4;i++)for(let j=0;j<9;j++){if(j===3||j===6||i===0&&j>=2&&j<=5)continue;add(4+(i+j)%3,s*(20+i*24),6,76+j*15.6,s<0?1.57:-1.57,.84+.14*Math.sin(i*21+j*7))}
 for(let z=69;z<219;z+=24){add(7,s*8,6,z);lamp(s*8,10,z)}
 for(let [x,z,k] of [[19,-233,8],[48,-243,9],[47,-305,10],[26,-326,9],[21,-268,8]])add(k,s*x,102,z)
