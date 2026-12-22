@@ -25,7 +25,11 @@ function indicators(p,t,dt){
   if(direction===i*2-1)set(kit[1+i*4],on?18:.36,on?5:0)
  }
 }
-function install(t){direction=phase=straight=litSide=0;if(t.motorArt===24){
+function install(t){direction=phase=straight=litSide=0;if(t.motorArt===26){
+ mount(t,0,1.105,-.615,[.128,.128,.012],[.99,.05,84],28,.61,-.106)
+ mount(t,0,.685,.92,[.116,.043,.012],red,2.6,1.55,0,Math.PI)
+ let pipe=mount(t,.17,.23,.87,[.032,.032,.032],white,1);pipe.runningLight.power=0;pipe['fx/emit']={smoke:.025,push:[0,.18,1.24],out:.04};return
+}if(t.motorArt===24){
  mount(t,0,.874,-.669,[.132,.047,.009],[.98,.075,81],32,.53,-.09)
  mount(t,0,.493,1.127,[.08,.054,.009],red,2.2,1.45,0,Math.PI)
  let pipe=mount(t,.17,.18,.977,[.04,.04,.04],white,1);pipe.runningLight.power=0;pipe['fx/emit']={smoke:.04,push:[0,.21,1.3],out:.065};return
@@ -47,6 +51,13 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
  if(t)t.policeCall=siren;if(siren&&!wail)wail=sound('cdn/value.d6836da20c6c441d9457aa86afc872c3c2e6217fc7d11d1ef55cca0f7e318671.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
  if(!t)return
  let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
+ if(t.motorArt===26){
+  let yaw=t.barYaw||0,lamp=kit[0]
+  lamp.at.x=-.115*Math.sin(yaw);lamp.at.z=-.5-.115*Math.cos(yaw);lamp.rotation.y=yaw
+  set(lamp,lamps?3.25:0,lamps?78:0)
+  set(kit[1],brake?11:lamps?1.85:0,brake?2.1:lamps?.12:0)
+  kit[2].fx.emit.smoke=.017+.011*Math.sin(time.now*39)+.04*Math.abs(gas);return
+ }
  if(t.motorArt===24){
   set(kit[0],lamps?5:0,lamps?85:0)
   set(kit[1],brake?10:lamps?1.65:0,brake?2:lamps?.15:0)
