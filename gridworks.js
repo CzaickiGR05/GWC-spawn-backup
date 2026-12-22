@@ -18,12 +18,12 @@ for(let j=-4;j<3;j++)box(W,0,.35,j*7,.16,.02,3)
 // porcelain enamel logotype and diamond grid
 function mark(x,y,z,s){rot(x,y,z,0,0,0,()=>{g.scale(s,s,s);for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(Math.abs(i)+Math.abs(j)<=2&&(i+j)%2===0)rot(i*.53,j*.77,0,0,0,-.48,()=>box(G,-2*Math.cos(.48),-1,0,.43,.62,.13));box(G,6.66,-1.89,0,12.77,.16,.13)})}
 box(W,-4,.34,-70,50,46,32);box(G,-4,.37,-70,50.8,9,32.7);box(M,-4,45,-70,50.6,1.8,32.6);box(D,-4,46.82,-70,48,.24,30)
-for(let j=0;j<44;j++){let y=9+j*.82;for(let s of [-1,1])box(M,-4+s*25,y,-70,.13,.09,32.1);box(M,-4,y,-53.98,50,.044,.06)}
+for(let j=0;j<44;j++){let y=9+j*.82;for(let s of [-1,1])box(M,-4+s*25,y,-70,.13,.09,32.1);box(M,-4,y,-53.94,50,.072,.14)}
 mark(-15,30,-53.81,2.22)
 for(let j=0;j<6;j++){let x=-26+j*8.3;box(D,x,.4,-53.41,6.4,7,.72);for(let k=0;k<14;k++)box(M,x,.71+k*.44,-53,5.84,.28,.14);box(Y,x-3,.35,-52.5,.18,2,.18);cyl(M,x-3,5,-53,.44,11);pipe(M,x-3,16,-53,4,.44)}
 for(let i=0;i<5;i++){let x=-62+i*7;box(D,x,0,-73,6.94,21,25);box(G,x,19,-73,7,1,26);cyl(M,x,5,-59,.74,20);pipe(M,x,25,-59,7,.74);for(let j=0;j<7;j++)box(M,x,10+j,-60.5,6,.33,.26)}
-for(let i=0;i<10;i++)cyl(i%2?R:W,24,7*i,-91,3.31-i*.142,7,3.31-(i+1)*.142,48)
-for(let i of [13,42,67,70])cyl(D,24,i,-91,3.96-i*.02,.45);cyl(D,24,70.45,-91,1.89,.18)
+for(let i=0;i<10;i++)cyl(i%2?R:W,24,7*i,-63,3.31-i*.142,7,3.31-(i+1)*.142,48)
+for(let i of [13,42,67,70])cyl(D,24,i,-63,3.96-i*.02,.45);cyl(D,24,70.45,-63,1.89,.18)
 // hemispherical storage vessels, welded courses and regulators
 function tank(x,z,s){rot(x,.35,z,0,0,0,()=>{g.scale(s,s,s);cyl(D,0,0,0,7.4,1);cyl(W,0,1,0,7,5,7,56);for(let j=0;j<15;j++){let a=j*pi/32,b=(j+1)*pi/32;cyl(W,0,6+7*Math.sin(a),0,7*Math.cos(a),7*(Math.sin(b)-Math.sin(a)),7*Math.cos(b),56)}for(let y of [1,5.4,6])cyl(M,0,y,0,7.09,.135);for(let j=0;j<24;j++)rot(0,0,0,0,j*pi/12,0,()=>box(M,0,1,7,.042,5,.04));cyl(G,0,12.67,0,2.3,1.35);for(let i=-1;i<=1;i++){cyl(M,i,14,0,.42,2.4);cyl(D,i,16.4,0,.53,.36)}cyl(M,-4,0,6.3,.25,5);pipe(M,-4,5,6.3,2,.26);box(G,0,2.3,6.98,5.8,.22,.16)})}
 for(let j=0;j<3;j++){tank(-81+j*17,11,1);tank(-81+j*17,-8,.86);tank(-80+j*13,-45,.74);tank(12+j*6,-36,.39)}
