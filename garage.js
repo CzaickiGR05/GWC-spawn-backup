@@ -34,10 +34,10 @@ function chip(b,text,x,y,col='#061c2eee'){b.style=`position:absolute;left:${x};t
 function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:none'}
 function clear(){sending=false;if(ghost)destroy(ghost);ghost=null}
 function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';k=def.sea;let skip=t=>!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
-for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=!k&&car&&car.at.y>deck-2&&runway(x,z)?deck:k?column(X,Z,(X< -1500?7:X>950?4:1)):pavement(X,Z,car?.at.y??mainCamera.at.y-2);if(k){if(placing&&y> -2.16)reason='Find deeper water';hi=Math.max(hi,y)}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
+for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=!k&&car&&car.at.y>deck-2&&runway(x,z)?deck:k?column(X,Z,(X< -1500?7:X>950?4:1)):pavement(X,Z,car?.at.y??mainCamera.at.y-2);if(k){if(placing&&(y> -2.16||mainCamera.at.y>770&&runway(x,z)))reason='Find deeper water';hi=Math.max(hi,y)}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
 if(!k&&(placing||lo>-.47)&&hi-lo>1.65&&roadsD(x,z)>5.6)reason='Too steep';if(k)h=Math.max(-1.35,hi+.1)
 let pitch=k?0:Math.atan2(front-back,l*2),roll=k?0:Math.atan2(right-left,w*2)
-if(!placing&&!k&&car?.at.y>18&&!runway(x,z))return [h,0,0];if(!k&&x< -1500){
+if(!placing&&!k&&car?.at.y>18&&Math.abs(x+3130)<680&&Math.abs(z-752)<680&&!runway(x,z))return [h,0,0];if(!k&&x< -1500){
  for(let o of near([x< -1500?7:1,x,h,z],7,'taxi')){
  if(o===car||Math.abs(h-o.at.y)>1.85)continue
  let dx=o.at.x-x,dz=o.at.z-z,b=o.rotation.y,C=cos(b),S=sin(b),u=abs(cos(a-b)),v=abs(sin(a-b))
