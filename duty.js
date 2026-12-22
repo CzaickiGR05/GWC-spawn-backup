@@ -3,7 +3,7 @@ import {draw} from './pad'
 export function duty(p,dt){let v=p.voyage,s=p.inquiry,a=p.at,open=v.mode===3&&['search','patrol','block'].includes(s.stage),f=draw(p,null,!open)||{}
 if(!open)return
 let cast=p.castTime,shot=p.shotAt,clock=p.lastSwing,charge=v.charge
-fightStep(p,dt,{fire:!(v.lt.held&&v.rt.held&&v.charge>=100)&&v.fire.pressed||f.fire,reload:v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:v.trick.pressed||f.trick,ultimate:v.ultimate.pressed||v.lt.held&&v.rt.held&&v.charge>=100||f.ultimate})
+fightStep(p,dt,{fire:v.fire.pressed||f.fire,reload:!v.umR.held&&v.reload.pressed||f.reload,fight:v.fight.pressed||f.fight,trick:v.trick.pressed||f.trick,ultimate:v.ultimate.pressed||v.umL.held&&v.umR.held&&v.charge>=100||f.ultimate})
 s.flare=p.castTime!==cast;let gun=p.shotAt!==shot,bat=p.lastSwing!==clock,boom=charge>=100&&v.charge===0
 if(v.hp<=0)s.failure='Brody went down'
 if(Math.hypot(a.x-(v.story===1?235:326),a.z-266)>110)s.failure='Abandoned the scene'

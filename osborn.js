@@ -14,7 +14,7 @@ export function surf(p,m,dt,x,z,jump,r){let j=p.gob||(p.gob={}),t=time.now,h=p.w
 if(!h)j.lock=false
 if(!m.airborne&&!(j.raise>t)){j.fly=false;if(jump){m.vy=12;j.start=t}}else if(jump&&j.fly){j.fly=false;j.lock=true;m.vy=-3}else if(jump||h&&!j.lock&&!(j.start>t-.24))mount(p,j)
 let f=j.fly,d=j.dash>t,u=1-Math.exp(-dt*(d?26:f?6:14)),speed=f?52:9,turn=r-(j.r??r);j.r=r;j.roll=(j.roll||0)+(max(-1,min(1,sin(turn)*.38/dt-x*.8))-(j.roll||0))*(1-Math.exp(-dt*7))
-if(f)m.vy+=((j.raise>t?18:p.voyage.downJet.held?-29:h?26:sin(mainCamera.rotation.x+.17)*z*48)-m.vy)*u+dt*9.81;else if(m.airborne)m.vy-=dt*6
+if(f)m.vy+=((j.raise>t?18:p.voyage.downJet.held&&!p.voyage.umR.held?-29:h?26:sin(mainCamera.rotation.x+.17)*z*48)-m.vy)*u+dt*9.81;else if(m.airborne)m.vy-=dt*6
 if(p.at.y>925)m.vy=-8
 if(d){x=j.dx;z=j.dz;speed=f?68:22}else if(j.hit>t&&!f){z=1;speed=12}
 m.x+=((x*cos(r)-z*sin(r))*speed-m.x)*u;m.z+=((-x*sin(r)-z*cos(r))*speed-m.z)*u;if(d||f||j.swing>t||j.aim>t){p.rotation.y=r;p.faceAimUntil=t+.12}}

@@ -7,7 +7,7 @@ export function speak(p,k){let j=p.storm||(p.storm={});j.sign=k;j.em=time.now+2.
 export function ascend(p,m,dt,x,z,jump,r){let j=p.storm||(p.storm={}),t=time.now,h=p.walk.jump.held||p.touchWing;if(!m.airborne){j.fly=false;if(jump){m.vy=13;j.launch=t}}else if(jump){j.fly=!j.fly;j.launch=j.fly?t:Infinity}else if(h&&(j.launch===undefined||t-j.launch>.23))j.fly=true
 let f=j.fly,u=1-Math.exp(-dt*(f?6:13)),speed=f?(mainCamera.eye.thorSpeed?.value||58):7.6;let turn=Math.atan2(sin(r-(j.yaw??r)),cos(r-(j.yaw??r)));j.yaw=r
 j.roll=(j.roll||0)+((f?max(-1,min(1,turn/max(.001,dt)*.45-x*.8)):0)-(j.roll||0))*(1-Math.exp(-dt*6))
-if(f){m.vy+=((p.voyage.downJet.held?-31:h?28:sin(mainCamera.rotation.x+.14)*z*speed*.84)-m.vy)*u+dt*9.81;if(p.at.y>925)m.vy=-6}else if(m.airborne)m.vy-=dt*6;m.x+=((x*cos(r)-z*sin(r))*speed-m.x)*u;m.z+=((-x*sin(r)-z*cos(r))*speed-m.z)*u;if(f||j.swing>t||j.aim>t){p.rotation.y=r;p.faceAimUntil=t+.12}}
+if(f){m.vy+=((p.voyage.downJet.held&&!p.voyage.umR.held?-31:h?28:sin(mainCamera.rotation.x+.14)*z*speed*.84)-m.vy)*u+dt*9.81;if(p.at.y>925)m.vy=-6}else if(m.airborne)m.vy-=dt*6;m.x+=((x*cos(r)-z*sin(r))*speed-m.x)*u;m.z+=((-x*sin(r)-z*cos(r))*speed-m.z)*u;if(f||j.swing>t||j.aim>t){p.rotation.y=r;p.faceAimUntil=t+.12}}
 import {pose,motion,play,stop} from 'lib/motion'
 import {bodies} from 'lib/bodies'
 import {hand} from 'lib/hands'

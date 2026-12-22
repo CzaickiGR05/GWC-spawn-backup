@@ -79,11 +79,11 @@ function state(p){return p.armor||(p.armor={heat:0,last:-5,chain:0,shots:[],next
 export function thrust(p,m,d,x,z,jump,r){let j=state(p),t=time.now,v=p.voyage,h=p.walk.jump,air=m.airborne,k=mainCamera.rotation.x;if(p.at.x< -4850&&p.at.x> -8640&&v.hero===4&&v.hover&&Math.abs(mainCamera.eye.look.tilt)<.21)k=0;j.pitch=k;j.bank=-x*.56
 if(v.hero===5)return glide(p,j,m,d,x,z,jump,r)
 if(jump){if(t-j.last<.39&&air){v.hover=!v.hover;j.last=-5;m.vy=0;sound('cdn/sfx-jet-ignition-booming-whoosh.mp3',p)}else{j.last=t;if(!air||m.swims){m.vy=8.6;j.hop=t+.3;sound('cdn/sfx-short-pneumatic-thruster.mp3',p)}}}
-let boost=v.hover&&z>.28&&(v.pageRight.held||v.dash.held)&&!v.lt.held&&!v.ultimate.held&&!(j.beam>t);if(!boost&&v.jet>.6)j.brake=t+.55;v.jet+=((boost?1:0)-v.jet)*(1-Math.exp(-d*(boost?4:9)));j.burn=boost?min(1,(j.burn||0)+d*.43):0;let top=88+254*j.burn**3,speed=v.hover?12:v.hero===5?4.2:5.4,f=z*speed+v.jet*top*cos(k),l=x*speed,g=1-Math.exp(-d*9)
+let boost=v.hover&&z>.28&&(v.umR.held&&!v.umL.held||v.dash.held)&&!v.lt.held&&!v.ultimate.held&&!(j.beam>t);if(!boost&&v.jet>.6)j.brake=t+.55;v.jet+=((boost?1:0)-v.jet)*(1-Math.exp(-d*(boost?4:9)));j.burn=boost?min(1,(j.burn||0)+d*.43):0;let top=88+254*j.burn**3,speed=v.hover?12:v.hero===5?4.2:5.4,f=z*speed+v.jet*top*cos(k),l=x*speed,g=1-Math.exp(-d*9)
 if(v.jet>.62&&!(j.streak>t)){j.streak=t+.038;let a=p.at,u=t*117,b={x:a.x+cos(r)*cos(u)*3-sin(r)*7,y:a.y+sin(u)*2.25+sin(k)*7,z:a.z-sin(r)*cos(u)*3-cos(r)*7};line(b,{x:b.x+sin(r)*4,y:b.y-sin(k)*4,z:b.z+cos(r)*4},.011,.047)}
 if(j.dash>t){f=j.f;l=j.l}if(j.beam>t)f=l=0
 m.x+=(l*cos(r)-f*sin(r)-m.x)*g;m.z+=(-l*sin(r)-f*cos(r)-m.z)*g
-if(v.hover){let y=j.command>t?(j.command-t>2.43?2:0):(h.held||p.touchWing?16:v.downJet.held?-16:0)+v.jet*top*sin(k);m.vy+=((j.beam>t?0:y)-m.vy)*g+9.81*d;if(!air&&y<=0)v.hover=false}else if(air)m.vy-=10*d
+if(v.hover){let y=j.command>t?(j.command-t>2.43?2:0):(h.held||p.touchWing?16:v.downJet.held&&!v.umR.held?-16:0)+v.jet*top*sin(k);m.vy+=((j.beam>t?0:y)-m.vy)*g+9.81*d;if(!air&&y<=0)v.hover=false}else if(air)m.vy-=10*d
 if(j.slam)m.vy=-55
 if(v.hover||j.shot>t||j.beam>t)p.rotation.y=r
 }

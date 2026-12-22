@@ -111,7 +111,7 @@ export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at
  if(p.weaving&&p.weaving.space!==a.space)unthread(p)
  let s=p.weaving??(p.weaving={space:a.space,scan:0,release:-2,free:0});cords(s);s.climbing=false;m.wings=0;pose(p,0);v.spLean=0;v.spPitch=mainCamera?.rotation.x||0
  if(!air||p.spZips==null)p.spZips=2
- let run=v.spHold.held||p.spTouchHold,dive=v.spDive.held||p.spTouchDive,perch=v.spPerch.pressed||p.spTouchPerch;p.spTouchPerch=false
+ let run=(v.spHold.held&&!v.umL.held)||p.spTouchHold,dive=v.spDive.held||p.spTouchDive,perch=(v.spPerch.pressed&&!v.umR.held)||p.spTouchPerch;p.spTouchPerch=false
  if(p.spActionUntil>t){let charges=p.spZips;unthread(p);p.spZips=charges;if(air)m.vy-=11*dt;return}
  if(!s.zip&&t>=s.scan)ledge(p,s,x,z,v.spPitch)
  p.spHasPerch=!!s.target&&!s.zip
