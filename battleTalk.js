@@ -96,9 +96,8 @@ export function chatter(p,action,busy){
  const v=p.voyage,h=v.hero,t=time.now,j=p.banter??={bags:[],next:0}
  if(j.hero!==h){j.voice?.stop(.08);j.hero=h;j.next=t;j.pending=0}
  if(h===17||v.hp<=0||v.seat||p.fallState)return
- if(action&&j.next<=t&&!j.pending){j.pending=t+.38+Math.random()*1.35;j.expire=t+5}
- if(!j.pending||t<j.pending)return
- if(t>j.expire){j.pending=0;return}
+ j.pending=0
+ if(!action||j.next>t)return
  if(busy||p.bark?.playing||p.gridVoice?.playing||p.gamma?.vocal?.playing||p.gamma?.taunt?.playing||p.applauseAt>t||j.voice?.playing)return
  const key=h===12&&merged(p)?17:h,bag=j.bags[key]??=[]
  if(!bag.length){for(let i=0;i<5;i++)bag.splice(Math.floor(Math.random()*(i+1)),0,key*5+i);if(bag[4]===j.last)bag.reverse()}

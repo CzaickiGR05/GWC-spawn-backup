@@ -405,3 +405,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Center local gun reports across worlds. Recreate removed lockdown loops when returning from roster and raise combat score level.
 
 2026-12-22 • Spyro sustained fire shares one plume and traces static obstructions once per pulse in the current world. Riot hits skip distant targets before vertical tests.
+
+2026-12-22 • Only confirmed enemy damage triggers combat quips. No queued line after a miss, even during an ongoing fight.
