@@ -56,7 +56,7 @@ function balance(){
  const coastTarget=place.space===7?Math.max(0,Math.min(1,(-place.x-5490)/180,(place.x+7010)/120,(place.z-80)/160,(1430-place.z)/250)):0
  coastMix=coastMix<0?coastTarget:coastMix+Math.max(-dt*.65,Math.min(dt*.65,coastTarget-coastMix))
  if(coastMix>0&&tracks.length===2)tracks.push(sound(malibuDrive,null,{loop:true,gain:0,group:'music'}))
- const inland=Math.cos(coastMix*Math.PI/2)
+ const inland=Math.cos(coastMix*Math.PI/2)*(1-(p.yardMix||0))
  tracks[0].gain=.34*Math.cos(blendWest*Math.PI/2)*inland;tracks[1].gain=.29*Math.sin(blendWest*Math.PI/2)*inland
  if(tracks[2]){let level=.85;for(let c of having("eye")){if(c.eye.malibuMusic.max>0)level=c.eye.malibuMusic.value}tracks[2].gain=level*Math.sin(coastMix*Math.PI/2);if(coastMix===0)tracks.pop().stop(0)}
 }

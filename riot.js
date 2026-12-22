@@ -1,3 +1,4 @@
+import {yardSound} from "./yardSound"
 import {earnUM} from './umRate'
 import {sound} from 'lib/sound'
 import {hurt} from './trauma'
@@ -31,7 +32,7 @@ export function wound(p,X,Y,Z,R,N,strong,um,only){let hit=false,t=time.now;for(l
 p.riotDamage=(p.riotDamage||0)+n;if(!um)earnUM(p.voyage,min(6,n*.19));if(dead||!(o.grunt>t)){sound(pain[(dead?2:0)+(n>45||Math.random()>.55?1:0)],o,{gain:.83,rate:.83+Math.random()*.34});o.grunt=t+.33;spawn({at:[7,a.x,a.y+2,a.z],ends:t+.53,text:dead?(n>45?'DOWN':'KO'):'−'+Math.round(n),style:'font:900 30px Arial;color:#fff2bf;text-shadow:0 2px 4px #000;'})}}
 return hit}
 export function aimMob(p){let c=mainCamera,a=c.at,r=c.rotation.y,k=c.rotation.x,best=Infinity,out;for(let o of mob()){let x=o.at.x-a.x,y=o.at.y+1-a.y,z=o.at.z-a.z,l=hypot(x,y,z),dot=(y*sin(k)-(x*sin(r)+z*cos(r))*cos(k))/l,d=l*(1-dot);if(l<85&&dot>.92&&d<best){best=d;out=o}}return out}
-export function step(dt){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=p.at,t=time.now;if(!v.inGame||a.space!==7||Math.abs(a.x+2280)>272||Math.abs(a.z+930)>201||v.hp<=0){while(gang.length)remove(gang[0]);p.riotActive=false;continue}if(v.mode!==3||p.fittingRoom||v.seat||p.fallState)return
+export function step(dt){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=p.at,t=time.now;if(!v.inGame||a.space!==7||Math.abs(a.x+2280)>272||Math.abs(a.z+930)>201||v.hp<=0){yardSound(p,false,dt);while(gang.length)remove(gang[0]);p.riotActive=false;continue}yardSound(p,true,dt);if(v.mode!==3||p.fittingRoom||v.seat||p.fallState)return
 if(p.walk.move.forward||p.walk.move.right||v.fire.held||v.fight.held||v.ultimate.pressed||v.umR.held)p.riotActive=true
 if(gang.length<10&&!(p.nextCon>t)){enter(p,(p.conId=(p.conId||0)+1)%10);p.nextCon=t+.34}
 let live=mob().filter(o=>!(o.silkStop>t||o.baggedUntil>t||o.hitAt>t-.35)),dist=o=>hypot(o.at.x-a.x,o.at.z-a.z);live.sort((a,b)=>dist(a)-dist(b));let active=live.filter(o=>o.valeWind>0||o.punch>t);for(let o of live)if(active.length<2&&!active.includes(o))active.push(o)

@@ -1,7 +1,7 @@
 import {sound} from 'lib/sound'
 const fight='cdn/music-industrial-action-thriller-heavy-metallic-percussion-driving-distorted-bass-tense-staccato-strings-prison-riot-loop.mp3'
 const siren='cdn/sfx-outdoor-prison-lockdown-siren-distant-slow-rising-falling-mechanical-alarm-loop.mp3'
-const orders=['cdn/value.070495a9f711ff40ef890729ee589138c76eeee115501a7237396612ab8f8173.mp3','cdn/value.1dc0c49899b1d8fe3f69866e358dc799c00ba0898e35b8479ba65907c510d3f6.mp3']
+const orders=['cdn/value.12b920d46bb5d62b66116bb497c107fe01dc3f74d6ba4618216643f6843d6be6.mp3','cdn/value.d2e5287b1ae60a787da7b06701c4c9fcaf0b377c31c2c6fd805d02f68a83f92a.mp3']
 let drums,horn,pa,line=0,next=0
 export function yardSound(p,inside,dt){
  const t=time.now,v=p.voyage
