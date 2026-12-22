@@ -13,7 +13,7 @@ if(roughness<.2){let refl=reflect(normalize(c.at-camera.at),normal);color=color*
 if(partCA<=3.&&roughness>.4){let seamCA=abs(fract(panelCA/vec2f(3.,1.48))-.5);color*=1.-.22*smoothstep(.489,.499,max(seamCA.x,seamCA.y));color*=.62+.38*smoothstep(35.,37.,c.at.y);}
 if(california(c.thing)==3.&&color.b>color.r*2.){color*=1.+.32*sin(camera.time*4.+c.at.y*2.);}return Painted_(`)
 import {village} from './canyon'
-export function coastBuild(){village();
+export function coastBuild(){village();spawn({ny:true,breakers:true,passable:true,at:[7,-6440,0,767]});
 spawn({ny:true,at:[7,-6494,34.03,743],size:[16,2.42,20],color:[.73,.105,198],passable:true,'water/body':{clear:5,waves:[.045,.85],meet:0.1}})
 const rack=iron.skins.filter(s=>s.categoryId==='mcu'&&s.isUnlocked)
 for(let i=0;i<7;i++){
@@ -24,12 +24,12 @@ for(let i=0;i<7;i++){
 function put(california,x,z,y=west(x+400,z-240),s=1,a=0,solid=true){spawn({ny:true,california,at:[7,x+400,y,z-240],rotation:[0,a,0],size:[s,s,s],passable:!solid,...solid?{'physics/body':{kinematic:true,shape:'mesh'}}:{}})}
 function text(x,y,z,t,f=72,r=0,bg='transparent',col='#ffefd3'){spawn({ny:true,passable:true,at:[7,x+400,y,z-240],rotation:[0,r,0],style:`white-space:pre;font:900 ${f}px Arial;letter-spacing:2px;text-align:center;color:${col};background:${bg};padding:6px`,text:t})}
 for(let [k,x,y,z] of [[1,-6840,35.24,964],[2,-6370,35.21,682]])spawn({ny:true,coastGlass:k,at:[7,x+400,y,z-240],passable:false,'physics/body':{kinematic:true,shape:'mesh'}})
-put(1,-6840,964,35.24);put(2,-6430,766);put(3,-6370,682);put(4,-6810,1086,-2);put(5,-6750,944,35.21)
+put(1,-6840,964,35.24);put(2,-6430,766);put(3,-6370,682);put(4,-6690,1086,-2);put(5,-6750,944,35.21)
 for(let x of [-6520,-6470]){put(6,x,710);put(6,x,904)}for(let x of [-6320,-6340])for(let z of [765,795,825])put(7,x,z)
 for(let i=0;i<4;i++)text(-6372.25+i*1.5,37.29,698.56,'TR-'+(i+1),23,0,'transparent','#0e2230')
 for(let z of [760,805,877,932])for(let x of [-6554,-6288])put(8,x,z)
 for(let i=0;i<38;i++){let x=-6650-i*7;if(Math.abs(x+6840)<23||i%3!==0)continue;put(8,x,906+12*Math.sin(i),35, .7+i%5*.1,i,false)}
-for(let i=0;i<20;i++){let x=-6720-i*13;if(Math.abs(x+6750)<10||Math.abs(x+6840)<65)continue;put(10,x,1006+6*Math.sin(i*4),4,1+i%4*.35,i,false)}
+for(let i=0;i<20;i++){let x=-6720-i*13;if(Math.abs(x+6750)<10||Math.abs(x+6840)<118)continue;put(10,x,1006+6*Math.sin(i*4),4,1+i%4*.35,i,false)}
 for(let i=0;i<370;i++){let x=-5000-i*3.04,z=240+routeZ(x+400)+(i%2?-1:1)*(32+(i*67%117)),y=west(x+400,z-240);if(x> -5160||y<0||x< -6010&&z>590||Math.abs(x+6240)<36||Math.abs(z-240-routeZ(x+400))<54)continue;put(x> -5420?9:10,x,z,y-1,x> -5420?.8+i%5*.34:.46+i%7*.36,i,false)}
 for(let x of [-4830,-5320,-5730,-6100,-6640]){let z=240+routeZ(x+400)+(x===-6640?22:0),y=west(x+400,z-240);put(11,x,z,y,1,0,false);text(x+.36,y+7,z,x===-6640?'  PACIFIC COAST HWY   •   MALIBU  ':x===-6100?'  STARK INDUSTRIES   ↗  ':'  I-80    WEST     ↑    CALIFORNIA  ',63,Math.PI/2,'#126049')}
 for(let [x,y,z] of [[-8,4,14],[10,4,25],[-22,3,3],[5,-3,-2],[-4,-3,21],[14,-4,27],[-18,-4,4],[-33,-4,14],[-29,-3,1],[1,-3,0]])spawn({ny:true,passable:true,at:[7,-6440+x,35.24+y,724+z],color:y<0?[.87,.079,218]:[.94,.065,72],'light/lamp':{range:14,intensity:y<0?105:66,castShadow:false}})

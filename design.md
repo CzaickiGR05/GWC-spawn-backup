@@ -305,3 +305,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — From ramp: cars left, workshop right. Stair from salon to workshop. Seven random distinct MCU rigs replace static replicas. Iron Man equips at each bay; others inspect.
 2026-12-22 — Clear shrubs from the pool; replace solid turquoise slab with recessed swimming water and full-width entry steps.
 2026-12-22 — Shift pool 16 m west beyond Hall wall and carry lab ceiling and beams through to the bays.
+2026-12-22 — Water reaches the mansion cliff. Erode the beach out to either side; shift rock arch and beach pin east onto remaining sand.

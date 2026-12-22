@@ -158,6 +158,7 @@ fn fragment(c:VertexOutput)->Lit{
  if(z>pch+810.&&z>890.&&z<917.){col=mix(col,lawnCA,.6);}col=mix(col,oldCA,max(smoothstep(940.,976.,z),max(1.-smoothstep(595.,647.,z),smoothstep(7030.,7095.+scrub*40.,-x))));}
  if(campus){col=vec3f(.14,.15,.166)+stone.color*.1;}
  if(sideCA||campus||latCA<w||x< -6100.&&((abs(x+6580.)<8.&&z>850.&&z<1042.)||(drive<6.&&z>809.&&z<970.))){col=stone.color*.076+vec3f(.046,.055,.066)+select(0.,.078,campus)+.017*grained(c.at.xz*1.5).y;if(latCA<w){let lane=abs(fract((latCA-1.)/4.)-.5);if(abs(latCA-w+1.)<.112||lane>.476&&fract(select(x,z,freeway<rd&&x< -6200.)*.11)<.48){col=vec3f(.86);}if(abs(latCA-.37)<.112){col=vec3f(1.,.58,.08);}}}
+ let pointMask=(1.-smoothstep(50.,113.,abs(x+6840.)))*smoothstep(980.,999.,z);let bands=grained(vec2f(x*.05,c.at.y*.38+x*.024)).x;col=mix(col,vec3f(.31,.205,.145)*(.48+bands+.3*scrub)*(.42+.58*smoothstep(1.,6.,c.at.y)),pointMask);
  return Lit(col,c.at,c.normal,.84,0.,vec3f(0.));}}
  if(u32(camera.space)==7u&&c.at.z>2600.){let s=ground(c,0,4.);let r=abs(length(c.at.xz-vec2f(-5200.,6000.))-185.);let dust=grained(c.at.xz*.003);let rip=sin(17.*c.at.z+7.*c.at.x+dust.y*14.);return Lit((s.color+.16)*vec3f(1.05,.67,.32)*(.88+dust.x*.24+.038*rip-.2*(1.-smoothstep(6.,11.,r))-.12*exp(-abs(r-1.)*4.)),c.at,s.normal,.94,0.,vec3f(0.));}
  if(u32(camera.space)==7u&&c.at.x< -7000.){let v=ground(c,1,4.);let r=ground(c,2,6.);let f=smoothstep(.66,.92,c.normal.y);let q=mix(r.color*.61,v.color*vec3f(.38,.59,.39),f);return Lit(mix(q,vec3f(.63,.71,.76),smoothstep(140.,260.,c.at.y)*f),c.at,c.normal,.9,0.,vec3f(0.));}

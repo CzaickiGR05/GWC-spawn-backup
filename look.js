@@ -104,6 +104,7 @@ fn water(w:Water)->vec4f{
   let seaHorizon=mix(vec3f(.32,.55,.84),vec3f(1.,.84,.63),pow(seaSun,12.));
   let airSea=1.-exp(-seaFar*(.00032+.00036*smoothstep(110.,570.,seaFar)));
   let foamCA=smoothstep(.79,.99,sin(w.at.z*.83+camera.time*1.9+grained(w.at.xz*.053).r*3.))*(1.-smoothstep(850.,885.,w.at.z));let daySea=mix(litSea.rgb,seaHorizon*litSea.a,airSea)+sunsetCA()*litSea.a*(vec3f(0.,.18,.15)+vec3f(.68)*foamCA)*(1.-airSea);
+  let dx=w.at.x+6440.;let beachDist=w.at.z-767.+.0016*dx*dx-2.*sin(dx*.4)-1.8*cos(dx*.23);let foamNoise=grained(w.at.xz*.36+camera.time*.19).y;let wash=(1.-smoothstep(3.,18.,abs(beachDist)+foamNoise*5.+3.*sin(camera.time*1.6+dx*.08)))*(1.-smoothstep(43.,77.,abs(dx)))*(1.-smoothstep(1.,4.,w.at.y));daySea+=wash*vec3f(.86,1.,1.)*smoothstep(.14,.75,foamNoise+.23*sin(beachDist*1.9+camera.time*4.))*litSea.a;
   return vec4f(mix(daySea,mix(slate,vec3f(.196,.275,.398)*litSea.a,mist),dusk),litSea.a);
  }
  let spill=voyage_surfStain(eye_own(camera.thing));
