@@ -11,9 +11,9 @@ if(air){d=s*.58;a=.21}if(seat){a=1;e=.53;d=s*.05}if(em===0&&s===1){a=2.4;d=.72;e
 let arm=part(torso,4,s*.246,.421,0,a,b,d),fore=part(arm,5,0,-.295,0,e,f,g)
 let leg=part(torso,6,.108*s,-.038,0,seat?1.53:air?.78+.53*s:step*s*.9+.14+.9*crouch+.65*slam,0,s*.06),shin=part(leg,7,0,-.408,0,seat?-1.32:air?-1:-.13-.84*Math.max(0,-step*s)-1.54*crouch-.92*slam)
 let draw=slash?Math.min(1,sw*7,(1-sw)*7):0
-if(draw>.08)part(fore,8,0,-.312,0,.23+cut*1.5,0,s*(.58+cut*.7),1,draw,1);else part(torso,8,s*.25,.542,.157,0,0,-s*.605)
+if(draw>.08)part(fore,8,0,-.312,0,.23+cut*1.5,0,s*(.58+cut*.7),1,draw,1);else part(torso,15,s*.25,.542,.157,0,0,-s*.605)
 if(gun)part(fore,9,0,-.316,-.016,-1.57+recoil*.31+(j.load>t?(j.load-t)*7.85:0));else part(torso,9,s*.197,-.087,.016,-1.57)
-let point=(em===1||em===3&&s===1||look&&em<0&&s===1)?.26:.001;part(fore,3,0,-.41,-.04,0,0,0,point,point*21,point)}
+let point=(em===1||em===3&&s===1||look&&em<0&&s===1)?.26:.001;part(fore,16,0,-.41,-.04,0,0,0,point,point*21,point)}
 let h=cosmic?1:.0001;part(head,10,0,0,0,0,0,0,h,h,h)
 }
-export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.poolRig;if(!v.inGame||v.hero!==8||p.crossing){if(o){for(let u of o.bits)destroy(u);destroy(o);p.poolRig=null;p.merc=null}continue}if(!o)o=p.poolRig=mannequin([p,0,-.9,0],0);let j=p.merc||(p.merc={}),m=p.motion.move;j.phase=(j.phase||0)+dt*Math.min(15,Math.hypot(m.x,m.z)*2.38);o.at=[p,0,-.9,0];pose(o,p)}}
+export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.poolRig;if(!v.inGame||v.hero!==8||p.crossing){if(o){for(let u of o.bits)destroy(u);destroy(o);p.poolRig=null;p.merc=null}continue}if(!o)o=p.poolRig=mannequin([p,0,-.9,0],0);let j=p.merc||(p.merc={}),m=p.motion.move;j.phase=(j.phase||0)+dt*Math.min(15,Math.hypot(m.x,m.z)*2.38);o.at=[p,0,-.9,0];o.rotation.y=j.em>time.now||j.idle>12?mainCamera.rotation.y+PI-p.rotation.y:0;pose(o,p)}}

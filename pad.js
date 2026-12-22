@@ -28,7 +28,7 @@ export function draw(p,near,driving=false){track(p);let v=p.voyage,m=v.mode;cons
  p.spTouchHold=sp&&pointer.touch&&keys.focusGun.press.held;p.spTouchDive=sp&&pointer.touch&&webButtons.DIVE.press.held;p.spTouchPerch=sp&&pointer.touch&&webButtons.ZIP.press.pressed
  webTouch.style=sp?'display:block':hide
  keys.fire.text=sp?'WEB':'FIRE'
- p.shoulder=sp?!!(!v.spHold.held&&!p.spTouchHold&&(v.lt.held||v.fire.held||pointer.touch&&keys.fire.press.held)):!!(v.focusGun.held||v.lt.held||pointer.touch&&p.touchAim)
+ p.shoulder=dp&&(v.fire.held||p.merc?.aim>time.now)?true:sp?!!(!v.spHold.held&&!p.spTouchHold&&(v.lt.held||v.fire.held||pointer.touch&&keys.fire.press.held)):!!(v.focusGun.held||v.lt.held||pointer.touch&&p.touchAim)
  keys.focusGun.text=sp?'SWING':p.shoulder?'WIDE':'AIM'
  if(p.shoulder||v.fire.held||v.rt.held||v.hit>.03||v.reload.held||p.loadingGun||v.fight.pressed||v.trick.pressed||v.ultimate.pressed||v.boss>0)p.combatHUD=time.now+3
  const active=p.combatHUD>time.now
