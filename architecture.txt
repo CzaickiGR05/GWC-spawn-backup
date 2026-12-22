@@ -1,48 +1,47 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 980,
-  "updatedAt": "2026-12-22T05:21:59.552Z",
-  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel free roam with missions, heroes and vehicles. voyage.js routes players; New York and island Latveria share continuous space 7. Wade/Deadpool joins the cast with a bespoke animated rig and combat loop.",
+  "basedOnSpecVersion": 994,
+  "updatedAt": "2026-12-22T17:14:20.979Z",
+  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel free roam. voyage.js routes missions, heroes and vehicles; Deadpool’s combat and effects use maximum.js, mercAction.js, asides.js and poolFX.js.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and Brody cases; islandBuild.js builds island things, land/ground.js supplies terrain and water.",
     "space 2 - title/player staging; voyage.js starts players at [2,0,900,0] before deployment.",
-    "space 3 - cast-card previews; select.js draws selection/profile UI and fitting.js stages live performer previews, including Wade’s mannequin rig.",
+    "space 3 - cast-card previews; select.js draws selection/profile UI and fitting.js stages live performer previews.",
     "space 4 - Artisans Valley; valleyBuild.js creates props, gates, balloon and enemies around x=1200, separate from Amity.",
     "space 5 - outfit fitting studio; fitting.js stages live rigs, plinth and studioWall for portraits and turntables.",
     "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault at [6,−3000,25,−560], with irisGate doors linking to space 7.",
-    "space 7 - Marvel New York around x=−3000: Manhattan, boroughs, Jersey/Westview, Camp Lehigh, bridges, Shea, Grand Central, Liberty Island, Ryker’s, Bugle and airborne helicarrier.",
-    "space 7 - western Marvel island around x=−9000: Latveria, Castle Doom, Doomstadt, alpine terrain, mountain road, river/coast and east fishing port; ocean/flight corridor joins New York."
+    "space 7 - Marvel New York around x=−3000 and western island near x=−9000: boroughs, Jersey/Westview, Latveria, bridges, terrain, port and helicarrier."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js draws HUD/pause and hero-specific labels, including Deadpool ammo, blink and ultimate.",
-    "Screens - titles.js title/settings and regional music; select.js world/cast/profile cards; skins.js collection; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js draws hero HUD/pause and Deadpool ammo, blink, ultimate.",
+    "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
     "Characters/models - catalog.js cast has nine entries; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw rigs. Wade uses mercRig.js + mercPart.js; motorArt.js vehicles; flagship.js carrier; fief.js Latverian models.",
-    "Pictures - printRun.js/avatar/art.js render comic, painterly and monochrome finishes; select.js uses photo cards; pressRoom.js draws Bugle pages on OffscreenCanvas. Example cdn/value.42d96e76a46392ae36abd94a0c24d377b44939eec9d28939ad3e9531a28b9236.webp.",
-    "Sounds - titles.js selects regional score; Latveria/New York crossfade uses cdn/music-betrayed-avengers-doomsday-soundtrack-i0rjvihv.mp3; coastline.js beds; sound/mix.js WLA/carrier synths; maximum.js Deadpool weapon, blink and impact sounds.",
-    "Effects/materials - land/ground.js routes beach, grass, road, Jersey and Latveria terrain; fief.js/quayEast.js royalStone/royalSlate; hexField.js scarlet ripple; look.js ocean haze/sea shader; alloy.js materials.",
-    "Repeated play parts - walk.js movement/swim; aerial.js Peter traversal; combat.js/silkFight.js attacks; liberty.js Captain guard/parry/throw; maximum.js Deadpool blades, pistols, blink, vault and Galactipool; garage.js drive/board; traffic.js cars; irisGate.js doors."
+    "Pictures - fitting.js caches live-rig busts for select.js/skins.js/pad.js; avatar/art.js comic/print styles. Wade source: cdn/value.8fd328ce4935a9784a4c9aaaa8187c4c1cbdaacb08b3b86969baaff37e75d798.webp.",
+    "Sounds - titles.js regional score, sound/mix.js WLA/carrier; maximum.js SFX; asides.js five voice-caption pairs. Example: cdn/value.f95d68e5a14d37c8ac7ab9a0319fd1bc3da9280a5855d47f0e5436a7a763dc6b.mp3.",
+    "Effects/materials - impacts.js surface impacts/trace; poolFX.js u8 sparks, blade arcs and Galactipool ring; land/ground.js terrain; fief.js/quayEast.js royalStone/royalSlate; hexField.js scarlet ripple; alloy.js materials.",
+    "Repeated play parts - walk.js movement/swim; aerial.js Peter traversal; combat.js hero attacks; maximum.js Deadpool pistols, blades, blink, vault, ultimate; garage.js drive/board; traffic.js cars; irisGate.js doors."
   ],
   "roots": [
-    "world.yml ordered tools 1/2: ny, lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/light/indirect, lib/fog, lib/sound, arrival, garage, traffic.",
-    "world.yml ordered tools 2/2: irisGate, fracture, coach, damage, burning, chassis, portraitBody, spiderStage, iron, liberty, scorch, spiderBody, groundedShade, breeze, span, neighbors, coastline, follow, flagship, hexField, mercRig.",
+    "world.yml tools ordered: ny, lib/land, lib/light, lib/clouds, profiles, lib/tone, lib/sky, lib/water, lib/sdf, lib/light/indirect, lib/fog, lib/sound, arrival, garage, traffic.",
+    "world.yml tools continue: irisGate, fracture, coach, damage, burning, chassis, portraitBody, spiderStage, iron, liberty, scorch, spiderBody, groundedShade, breeze, span, neighbors, coastline, follow, flagship, hexField, mercRig.",
     "you.yml - per-player tool/start chain including walk.js and voyage.js; starts in staging space 2 with player/body and camera state.",
     "world.config.yaml - game title, description, cover and world metadata.",
     "voyage.js - player-owned destination, hero, mode and travel root; dynamically imports city.js, latveria.js, islandBuild.js or prepares realm/valleyBuild.js.",
-    "islandBuild.js / valleyBuild.js / city.js / latveria.js - Amity, Artisans and Marvel scene builders; city.js calls jersey() and westernShore(); land/ground.js routes shared space 7 terrain.",
+    "islandBuild.js / valleyBuild.js / city.js / latveria.js - Amity, Artisans and Marvel scenes; city.js calls jersey() and westernShore(); land/ground.js routes space 7 terrain.",
     "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast entry points; nyAtlas.js is Marvel’s map interface.",
     "rogers.js imports campaign.js to extend Captain America records; printRun.js selects avatar rendering from each skin’s visualOverride.shaderProfile."
   ],
   "shared": [
-    "catalog.js - cast/world records, economy, unlock/buy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases use it; imports rogers.js, summers.js and wade.js records.",
+    "catalog.js - cast/world records, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases consume it; imports rogers.js, summers.js and wade.js.",
     "fleet.js - vehicle records and browse/allowed/purge; WLA is vehicle id 24 and motorArt id 24; garage.js/showroom.js consume it.",
     "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and iron.js resolve looks; service.js supplies Captain service variants.",
     "spiderProfile.js / dragonProfile.js / ironProfile.js / doomProfile.js / summers.js / rogers.js - character appearance, skin categories/cuts and shader finishes; campaign.js extends Captain records.",
     "printRun.js - local schema u8 maps shaderProfile to avatar comic/print treatment; actors.js, fitting.js and liberty.js assign edition; avatar/art.js consumes it.",
-    "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, roam.js uses portraitSession.",
+    "fitting.js - preview rigs, bust cache, cleanup, turntable; select.js/skins.js/pad.js use busts, skins.js uses spin/cleanup, roam.js uses portraitSession.",
     "linksNY.js and land/ground.js - New York roads/crossings and shared terrain/water/road masks, Jersey and Latveria land/surfaces; city.js, jersey.js, chassis.js, traffic.js, garage.js, nyAtlas.js and builders import them.",
-    "sound/mix.js - shared procedural sound registry; twinPipe.js supplies phase-locked WLA exhaust, flagship.js requests carrierHum; lib/sound consumes sounds by name."
+    "sound/mix.js - shared procedural sound registry; twinPipe.js supplies phase-locked WLA exhaust, flagship.js requests carrierHum; lib/sound consumes sounds by name. mercAction.js centralizes Wade pose state/cancel; asides.js shares captions/voice."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds and nyFound; initializes staging and moves players/cars; New York cityRev is 77.",
@@ -52,7 +51,7 @@
     "flagship.js - u8 local carrier property, launch(), step(), pipeline, shader and mesh; spawns/draws helicarrier above New York and manages carrierHum; arsenal.js draws hull/runway parts.",
     "hexField.js - schema/pipeline/buffers and Westview boundary; step spawns/removes the field and detects players inside; mesh/shader render scarlet seams and ripple.",
     "fleet.js / vehicles/wla.js / motorArt.js / garage.js - fleet id 24 selects the 1942 Harley; garage drives/places/boards; traffic.js owns civilian traffic and take(t,p).",
-    "mercRig.js / mercPart.js - local animated Wade rig and indexed body-part meshes; maximum.js owns p.merc state, writes voyage hp/charge and movement, spawns temporary blade/projectile/impact parts."
+    "maximum.js writes p.merc combat/action state and voyage hp/charge, moves Wade and spawns hit/projectile FX; mercRig.js animates local body parts; poolFX.js draws temporary effect things."
   ],
   "flows": [
     "world.yml ordered tools → shared environment, arrival, garage then traffic, irisGate, effects and performer presentation; garage before traffic, portraitBody before spiderStage, flagship before hexField; mercRig last.",
@@ -66,13 +65,13 @@
     "city.js places Shea Stadium and bleacher tiers → shea.js draws stadium and bleachers.js renders tiers at [7,−2160,0,60].",
     "land/ground.js.column(space 7) shapes Jersey/New York and western alpine terrain → jersey.js samples land; Latveria road/shore use crownRoad.js and quayEast.js.",
     "hexField.js insideWestview(a) reads space 7 player/seat position; mesh/shader draws field and titles.js reads insideWestview for Westview music; look.js supplies ocean treatment.",
-    "combat.js routes hero 8 attacks to maximum.js; it reads fight/aim/reload/ultimate, writes p.merc and voyage hp/charge, spawns mercPart.js; pad.js reads ammo, blink and charge."
+    "combat.js routes hero 8 input to maximum.js → maximum writes p.merc/voyage state, spawns mercPart.js/poolFX.js; mercAction.js cancels poses, mercRig.js reads action state; pad.js reads ammo/blink/charge."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary; Wade acrobatics come from maximum.js.",
+    "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary; Wade movement uses maximum.js acrobat().",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn and seat vary by destination/hero/health/targets; fittingRoom suspends roam for skinStep.",
     "firstLight.js and cove.js - Brody Amity cases vary by inquiry state: patrol/VHF/shark-watch sweeps and evidence in First Light; evacuation, cove search and raft recovery in case 2.",
-    "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js, maximum.js and valleyBuild.js - hero attacks vary; Deadpool alternates pistols, combos katanas, blinks, heals and unleashes Galactipool.",
+    "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js, maximum.js and valleyBuild.js - hero attacks vary; Deadpool pistols, combos, blink, healing and Galactipool use a single pose owner.",
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
     "garage.js, fleet.js, motorArt.js, vehicles/wla.js, handling.js, chassis.js and traffic.js - vehicles vary by model and handling; traffic follows lane loops and can be entered/stolen; WLA engine phases respond to throttle.",
@@ -87,8 +86,8 @@
     "voyage.js New York cityRev is 77; clear outgoing ny/harbor/realm things before loading a destination. city.js, latveria.js, land/ground.js, nyAtlas.js, roam.js and voyage.js share routing.",
     "marvel.js owls has 52 atlas pins; Westview/Camp Lehigh and Latverian Castle Doom/Doomstadt indices/placements feed discovery, markers and travel doors. Preserve indices and region coordinates.",
     "Xavier’s campus interior and irisGate doors use space 6; its exterior is space 7. Preserve paired animated-door placement and elevator/bookcase transitions.",
-    "world.yml order matters: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch, spiderBody after them, flagship before hexField; mercRig is last.",
-    "catalog.js Deadpool is hero index 8; durability.js buildsHP index 8 and fitting.js maps dp_ skins to that rig. Keep indices aligned; maximum.js Wade p.merc/hp/charge state is read by pad.js."
+    "world.yml order matters: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch, spiderBody after them; mercRig last.",
+    "catalog.js Deadpool is hero index 8; durability.js buildsHP index 8 and fitting.js maps dp_ skins to that rig. mercAction.js owns cancellable Wade poses; maximum.js p.merc and voyage hp/charge feed mercRig.js and pad.js."
   ],
-  "basedOnManifest": "f6e549419886b1fab049075148787bd39b8e853e98c2ea79d6dad2c6f1fffba4"
+  "basedOnManifest": "363c0d3535c73f3633449c487fa267fd36bd7d9b2f437566ee6cb5c8e15cfceb"
 }
