@@ -19,7 +19,7 @@ function line(p,t,b,wrist,i){
  t.at=[a.space,x,y,z];t.silkArc.black=p.voyage.hero===16;t.silkArc.from=[x,y,z];t.silkArc.to=[b.x,b.y,b.z];return t
 }
 export function threads(p){let s=p.weaving;if(!s)return
- s.r=line(p,s.r,s.right,p.spRight,1);s.l=line(p,s.l,s.left,p.spLeft,-1)
+ s.r=line(p,s.r,s.right,p.voyage.hero===16?null:p.spRight,1);s.l=line(p,s.l,s.left,p.voyage.hero===16?null:p.spLeft,-1)
 }
 export function unthread(p){let s=p.weaving;if(!s)return
  cords(s);threads(p);if(s.mark)destroy(s.mark);p.weaving=null;p.spHasPerch=false;p.spTouchPerch=p.spTouchHold=p.spTouchDive=false;p.spZips=2
