@@ -20,8 +20,8 @@ function box(style,text='',code){let b=spawn({style:'position:absolute;display:f
 let X=u=>w/2+(u+375)*S,Y=z=>h/2+(z+64)*S
 function rect(u,z,a,b,c){box(`left:${X(u)}px;top:${Y(z)}px;width:${a*S}px;height:${b*S}px;background:${c}`)}
 let lat=sel>=50;if(wide){S=Math.min(w*.96/9940,(h-176)/5100);X=u=>w/2+(u+3330)*S;Y=z=>h/2+z*S
-for(let z=-2470;z<2470;z+=32){let x=1380+45*Math.sin(z*.014)+23*Math.sin(z*.031)+105*Math.cos(z*.004);if(Math.abs(z-120)<80)x=1380;rect(-8150,z,2150+x,33,'#25514e')}
-for(let j=0;j<5;j++)for(let s of [-1,1]){let d=440-j*51;box(`left:${X(-6000)-d*S}px;top:${Y(-40)-1.44*d*S}px;width:${2*d*S}px;height:${2.88*d*S}px;border:1px solid #699387;border-radius:49%`)}
+for(let z=-2470;z<2470;z+=32){let x=1380+45*Math.sin(z*.014)+23*Math.sin(z*.031)+105*Math.cos(z*.004);if(Math.abs(z-120)<80)x=1380;let left= -6000-x;rect(left,z,x*2,33,'#25514e');for(let u=-1240;u<1240;u+=32){let r=Math.hypot(u,(z+40)*.59);if(r<250||r>765)continue;let n=Math.sin(u*.031+z*.017)+Math.cos(z*.043)+.38*Math.sin(u*.084-z*.073);let h=Math.min(212,r-204)*Math.min(1,Math.max(0,(740-r)/300))*(.68+.143*n);if(h>32)rect(u-6000,z,33,33,h>164?'#74918e':h>120?'#537575':h>78?'#416968':'#305b59')}}
+for(let u=-550;u<550;u+=20)rect(u-6000,249,21,28,'#0d3449');
 rect(-6110,60,220,154,'#cbb693');rect(-6056,-330,112,99,'#91a9ad');rect(-4650,49,93,136,'#f7d690');for(let j=0;j<1350;j+=24){let dz=coastZ(j+24)-coastZ(j);box(`left:${X(j-6000)}px;top:${Y(coastZ(j))}px;width:${Math.hypot(24,dz)*S+1}px;height:3px;background:#ffcd85;transform-origin:0 0;transform:rotate(${Math.atan2(dz,24)}rad)`)}
 for(let [u,z,t] of [[-6000,-887,'LATVERIA'],[-4650,380,'PORT'],[-3240,40,'OCEAN'],[-110,-1800,'NEW YORK']])box(`left:${X(u)}px;top:${Y(z)}px;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:1px;font-size:${w<700?9:13}px;color:#e6d6b2`,t)
 }if(lat&&!wide){S=Math.min(w/504,(h-173)/758);X=u=>w/2+(u+6000)*S;Y=z=>h/2+(z+40)*S;function r(x,z,a,b,c){rect(x-6000,z,a,b,c)}
@@ -29,8 +29,8 @@ for(let i=0;i<16;i++)r(-212+Math.abs(i-8)*10,-350+i*42,424-Math.abs(i-8)*20,43,i
 for(let [z,t] of [[-218,'CASTLE DOOM'],[178,'DOOMSTADT']])box(`left:50%;top:${Y(z)}px;transform:translateX(-50%);font-size:11px`,t)}else{
 // Rasterize the actual coastline into merged horizontal map runs.
 let last=new Map()
-for(let z=-1740;z<1620;z+=8){let next=new Map(),start=null
- for(let u=-1770;u<=1470;u+=10){let dry=column(u-3000,z,7)>-.9
+for(let z=-1950;z<1700;z+=8){let next=new Map(),start=null
+ for(let u=-2050;u<=1500;u+=10){let dry=column(u-3000,z,7)>-.9
  if(dry&&start===null)start=u
  if(!dry&&start!==null){let k=start+':'+u,b=last.get(k);if(!b)b={start,z,w:u-start};next.set(k,b);start=null}}
  for(let [k,b] of last)if(!next.has(k))rect(b.start-5,b.z-4,b.w,z-b.z+1.3,'#316455');last=next}
