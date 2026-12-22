@@ -342,3 +342,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 • Gwen Flow adds follow-through, banking, breathing and leg extensions to all eight looks without changing shared web physics.
 
 2026-12-22 • Green Goblin, 15. Only Standalone 2002. My tuning: 205 HP, 52 m/s double jump or hold flight; Space drops, C dives. No glider VU. Shift dash / airborne gun roll, F combo, click lob, tap quickly for bats. 100 UM sends 3 emerald charges with shared boss hit set. Oscorp and Alternate Timeline stubbed.
+2026-12-22 • Ordinary pumpkin drops now get a quiet cackle with a 5.5s gap (my pick) so repeated drops don't stack voices.
