@@ -8,7 +8,7 @@ const center='display:flex;align-items:center;justify-content:center;',abs='posi
 const clamp=(a,b,c)=>Math.max(b,Math.min(c,a))
 const box=(style,text='',children=[])=>spawn({style,text,children})
 const rect=(x,y,w,h)=>`${abs}left:${x}px;top:${y}px;width:${w}px;height:${h}px;`
-const enabled=s=>!economy||s.isUnlocked
+const enabled=(s,p)=>!economy||s.isUnlocked||s.eligible?.(p)
 function tick(ok=false){sound('cdn/sfx-short-soft-mechanical-menu-tick.mp3',null,{gain:ok?.48:.25,rate:ok?1.42:1})}
 function picture(i,skin){let src=bust(i,skin);return src?`background:#173246 url("${src}") center 12%/cover no-repeat;`:'background:linear-gradient(120deg,#14384a,#244556);'}
 function badge(){return box(abs+'bottom:4%;right:4%;height:1.3em;width:1.3em;border-radius:50%;border:1px solid #fff9;background:#ffc675;','',[box(abs+'top:24%;left:18%;width:65%;height:37%;border-left:2px solid #19212a;border-bottom:2px solid #19212a;transform:rotate(-45deg);')])}
@@ -22,7 +22,7 @@ export function openSkins(p,i){let hero=cast[i],cat=hero.skinCategories.map(c=>t
 function layout(p,s){
  if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.99,touch=pointer.touch,mini=h<490||w<760,u=Math.min(w/(portrait?390:1250),h/(portrait?780:740)),f=n=>`font-size:${Math.max(mini?10:11,n*u)}px;`,inset=w*.038,gap=13*u
- const hero=s.hero,skin=s.skin,own=equipped(p,hero),on=own===skin,available=enabled(skin),tabs=s.tabs.length>1,category=hero.skinCategories.find(c=>c.id===skin.categoryId),pad=!!p.voyage.lt.label
+ const hero=s.hero,skin=s.skin,own=equipped(p,hero),on=own===skin,available=enabled(skin,p),tabs=s.tabs.length>1,category=hero.skinCategories.find(c=>c.id===skin.categoryId),pad=!!p.voyage.lt.label
  const top=y+h*.12,bottom=y+h*.882,side=portrait?Math.round(w*.42):Math.min(w*.244,h*.535),gridW=portrait?w-2*inset:Math.min(w*.347,h*.73),gx=x+inset,gy=portrait?y+h*.64:top,gh=bottom-gy,rx=x+w-side-Math.max(inset,Math.min(w*.128,55)),ih=portrait?gy-top-gap:bottom-top,stageL=portrait?gx:gx+gridW,stageR=rx,stageB=top+ih,sw=stageR-stageL,sh=stageB-top
  const cx=(stageL+stageR)*.5,cy=top+sh*.47
  s.layout={cx,cy,sw:sw*.92,sh:sh*.92,bx:gx+gridW*.49,by:gy+gh*.47,bw:Math.min(gridW*.55,gh*.74,h*.32),stageL,stageR,stageB,top,gx,gy,gridW,gh}
@@ -58,7 +58,7 @@ function layout(p,s){
  for(let c=0;c<line.ids.length;c++){
  let j=line.ids[c],t=s.list[j],focused=skin===t,dx=gx+padX+c*(cell+gap),dy=gy+py+labelH+gap*.26
  if(nameH)grid.push(box(rect(dx-gx-gap*.42,dy-gy+cell*.88+3,cell+gap*.84,nameH)+center+f(t.id==="spiderman_fanfilms_goblins_last_stand"?10:quartet?14:12)+`${t.id==='dp_standalone_usm_series'?`font-size:${Math.min(10.8*u,cell*.12,nameH*.318)}px;line-height:1.02;`:s.i>=4?`font-size:${Math.min(13*u,cell/(Math.max(...t.name.split(" ").map(a=>a.length))*.61))}px;`:""}color:${focused?ivory:steel};text-align:center;font-weight:700;`,t.id==="spiderman_fanfilms_goblins_last_stand"?"Goblin’s Last Stand":t.name))
- s.tiles.push({dx,dy,w:cell,h:cell*.88,t});grid.push(button('pick'+j,rect(dx-gx,dy-gy,cell,cell*.88)+picture(s.i,t)+`border:2px solid ${focused?'#ffe2a1':'#91b4cd80'};box-shadow:0 0 0 ${focused?3:1}px ${focused?red:'#071520'};`+f(16),'',[...(!bust(s.i,t)?[box(abs+center+'inset:0;color:#f1cc82;font-weight:900;','◇')]:[]),...(!enabled(t)?[padlock()]:[]),...(own===t?[badge()]:[])]))}
+ s.tiles.push({dx,dy,w:cell,h:cell*.88,t});grid.push(button('pick'+j,rect(dx-gx,dy-gy,cell,cell*.88)+picture(s.i,t)+`border:2px solid ${focused?'#ffe2a1':'#91b4cd80'};box-shadow:0 0 0 ${focused?3:1}px ${focused?red:'#071520'};`+f(16),'',[...(!bust(s.i,t)?[box(abs+center+'inset:0;color:#f1cc82;font-weight:900;','◇')]:[]),...(!enabled(t,p)?[padlock()]:[]),...(own===t?[badge()]:[])]))}
  }
  s.moveGrid=q=>rect(0,-q*rh,gridW,lines.length*rh)
  s.sheet=box(s.moveGrid(s.slide),'',grid)
@@ -110,7 +110,7 @@ export function skinStep(p,dt,n){
   twice=!!chosen&&s.clickedSkin===chosen&&time.now-s.clickedAt<=.45
   s.clickedSkin=twice?null:chosen;s.clickedAt=time.now
  }else if(key||delta||pointer.wheel||pointer.down)s.clickedSkin=null
- if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin)){equip(p,s.hero,s.skin);s.refresh=true;tick(true);spawn({ends:time.now+1.18,style:abs+`top:14%;left:${l.cx}px;transform:translateX(-50%);background:#ffce81;color:#112636;z-index:115;padding:.6em 1.1em;font:900 clamp(11px,1.8vmin,22px) Arial;letter-spacing:.1em;`,text:'EQUIPPED'})}else tick()}
+ if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){equip(p,s.hero,s.skin);s.refresh=true;tick(true);spawn({ends:time.now+1.18,style:abs+`top:14%;left:${l.cx}px;transform:translateX(-50%);background:#ffce81;color:#112636;z-index:115;padding:.6em 1.1em;font:900 clamp(11px,1.8vmin,22px) Arial;letter-spacing:.1em;`,text:'EQUIPPED'})}else tick()}
  if(pointer.touch&&s.max&&overGrid){
  if(s.touchY==null||(!pointer.down&&!s.keys.some(([k,b])=>k.startsWith('pick')&&b.press.held)))s.touchY=y
  s.first=clamp(s.first+(s.touchY-y)/s.rh,0,s.max);s.touchY=y
