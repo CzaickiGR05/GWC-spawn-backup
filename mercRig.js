@@ -1,11 +1,14 @@
+import {state,cancel} from './mercAction'
 import {remarks,quiet} from './asides'
 const {sin,cos,PI,min,max,abs,hypot}=Math
 function ease(n){let a=min(1,max(0,n));return a*a*(3-2*a)}
 export function mannequin(at,r){let root=spawn({fitting:true,passable:true,at,rotation:[0,r,0]});root.bits=[];pose(root);return root}
 function pose(root,p){
- const v=p?.voyage,m=p?.motion?.move,t=time.now,j=p?.merc||{},seat=!!v?.seat,bike=v?.seat?.motorArt===24,swim=m?.swims&&!seat,air=m?.airborne&&!seat&&!swim,run=m&&!seat?min(1,hypot(m.x,m.z)/6):0,phase=j.phase||0,step=sin(phase)*run
- const em=j.em>t&&!seat?j.face:-1,look=em>=0||j.idle>12,slash=j.slash>t&&!seat,sw=slash?1-(j.slash-t)/.43:0,cut=sin(sw*PI),sweep=ease((sw-.12)/.56),spin=slash&&j.combo===1,heavy=slash&&j.combo===2
- const gun=!seat&&!slash&&(j.aim>t||j.load>t),fire=max(0,1-(t-(j.shot??-10))/.17)**2,cosmic=j.super>t&&!seat?1-(j.super-t)/1.65:0,grow=cosmic?ease(min(cosmic*3.8,(1-cosmic)*3)):0,S=1+grow*4,roll=j.roll>t&&!seat&&!gun&&!slash&&!cosmic?1-(j.roll-t)/.54:0,vault=j.vault>t&&!seat?sin(PI*(j.vault-t)/.52):0
+ const v=p?.voyage,m=p?.motion?.move,t=time.now,j=p?.merc||{},act=p?j.action:'rest'
+ const seat=act==='ride',bike=seat&&v.seat?.motorArt===24,swim=act==='swim',air=act==='air'||act==='vault',run=act==='stride'||swim?min(1,hypot(m.x,m.z)/6):0,phase=j.phase||0,step=sin(phase)*run
+ const em=act==='emote'?j.face:-1,look=em>=0||act==='aside',slash=act==='slash',sw=slash?1-(j.slash-t)/.43:0,cut=sin(sw*PI),sweep=ease((sw-.12)/.56),spin=slash&&j.combo===1,heavy=slash&&j.combo===2
+ const gun=act==='gun'||act==='load',fire=max(0,1-(t-(j.shot??-10))/.17)**2,cosmic=act==='cosmic'?1-(j.super-t)/1.65:0,grow=cosmic?ease(min(cosmic*3.8,(1-cosmic)*3)):0,S=1+grow*4,roll=act==='roll'?1-(j.roll-t)/.54:0,vault=act==='vault'?sin(PI*(j.vault-t)/.52):0
+ const blink=act==='blink'?ease((j.blinkPose-t)/.17):0
  let n=0
  function part(parent,k,x,y,z,a=0,b=0,d=0,w=1,h=1,l=1){
   let o=root.bits[n++]
@@ -13,13 +16,14 @@ function pose(root,p){
   if(o.mercPart!==k)o.mercPart=k
   o.at=[parent,x*S,y*S,z*S];o.rotation=[a,b,d];o.size=[w*S,h*S,l*S];return o
  }
- let crouch=sin(roll*PI),slam=cosmic?ease((cosmic-.42)*9)*grow:0,breath=.006*sin(t*2.8)*(1-run),shake=em===3?sin(t*22):0,shim=em===1?sin(t*11):0,hurt=p?.fallState?1:0
- let lean=seat?(bike?-.28:-.04):swim?-1.12*run:gun?-.04:-.165*run-.54*vault-.64*(em===3?1:0)-.87*slam-roll*2*PI-(heavy?.38:.13)*cut+hurt*.45
- let torso=part(root,1,.062*shim,seat?.9:swim?1.12+.035*sin(t*6):.9+breath+.031*abs(step)-.21*crouch-.285*slam-.11*cut+.019*shake,swim?.22*run:0,lean,spin?sweep*2*PI:gun?0:.105*step+(slash?.46*sin(sw*2*PI):0),.118*shim+.14*vault+.035*shake)
+ let crouch=sin(roll*PI),slam=cosmic?ease((cosmic-.42)*9)*grow:0,breath=.006*sin(t*2.8)*(1-run),shake=em===3?sin(t*22):0,shim=em===1?sin(t*11):0,hurt=act==='hurt'?1:0
+ let lean=seat?(bike?-.28:-.04):swim?-1.12*run:gun?-.04:-.165*run-.54*vault-.64*(em===3?1:0)-.87*slam-roll*2*PI-(heavy?.38:.13)*cut+hurt*.45-blink*.63
+ let torso=part(root,1,.062*shim,seat?.9:swim?1.12+.035*sin(t*6):.9+breath+.031*abs(step)-.21*crouch-.285*slam-.11*cut-.21*blink+.019*shake,swim?.22*run:0,lean,spin?sweep*2*PI:gun?0:.105*step+(slash?.46*sin(sw*2*PI):0),.118*shim+.14*vault+.035*shake)
  let head=part(torso,2,0,.694+.002*sin(t*3),-.007,swim?.84*run:gun?.04+(j.pitch||0)*.6:.13*run+(em===3?.55:0)-.48*crouch+(bike?.21:0)+.12*sin(t*9)*Number(em===1),em===2?.49*sin(t*12):.045*sin(t),look?.18+.04*sin(t*4):0)
  for(let s of [-1,1]){let lens=slash||gun?.57:em===2?s===1?1.5:.41:em===3?.42:j.surprise>t?1.82:look?1.42:1;part(head,3,.05*s,.011,-.126,0,-s*.28,.13*s,1,lens,1)}
  for(let s of [-1,1]){
   let a=-.62*step*s-.1,b=0,d=s*.14,e=.29+.65*run,f=0,g=0,recoil=j.side===s?fire:0,point=false
+  if(blink){a=-.84;d=s*.46;e=.16}
   if(air){d=s*(.49+.22*vault);a=.21+.9*vault;e=.26}
   if(swim){a=t*5+s*PI/2;d=s*.58;e=.4}
   if(seat){a=bike?1.32:.98;e=bike?.36:.53;d=s*.03;b=s*(bike?-.08:.08)}
@@ -33,8 +37,8 @@ function pose(root,p){
   }
   if(cosmic){a=2.92-2.17*slam;e=.12;d=s*.38}
   let arm=part(torso,4,s*.246,.421,0,a,b,d),fore=part(arm,5,0,-.295,0,e,f,g)
-  let thigh=seat?(bike?1.49:1.57):swim?.19*s*sin(t*9):air?.69+.5*s+vault*.71:step*s*.95+.12+1.41*crouch+.8*slam+.39*cut
-  let knee=seat?(bike?-1.58:-1.22):swim?-.31:air?-1-.41*vault:-.16-.86*max(0,-step*s)-1.93*crouch-1.17*slam-.52*cut
+  let thigh=seat?(bike?1.49:1.57):swim?.19*s*sin(t*9):air?.69+.5*s+vault*.71:step*s*.95+.12+1.41*crouch+.8*slam+.39*cut+blink*.85
+  let knee=seat?(bike?-1.58:-1.22):swim?-.31:air?-1-.41*vault:-.16-.86*max(0,-step*s)-1.93*crouch-1.17*slam-.52*cut-1.33*blink
   let leg=part(torso,6,.108*s,-.038,0,thigh,0,s*(bike?.185:.06+.19*cut+.22*slam));part(leg,7,0,-.408,0,knee)
   let draw=slash?min(1,sw*9,(1-sw)*9):0
   if(draw>.04)part(fore,8,0,-.416,0,(heavy?1.04:spin?.13:.48)*cos(sw*PI),0,s*(spin?.07:.13),1,draw,1)
@@ -51,7 +55,9 @@ export function step(dt){for(let p of having('player','voyage')){
  if(!o)o=p.poolRig=mannequin([p,0,-.9,0],0)
  let j=p.merc||(p.merc={}),m=p.motion.move;if(p.player===me)remarks(p,j,dt)
  j.phase=(j.phase||0)+dt*min(15,hypot(m.x,m.z)*2.38);o.at=[p,0,-.9,0]
- let face=!v.seat&&(j.em>time.now||j.idle>12),yaw=face?mainCamera.rotation.y+PI+.16-p.rotation.y:0
- let diff=yaw-o.rotation.y;o.rotation.y+=Math.atan2(sin(diff),cos(diff))*(1-Math.exp(-dt*(face?15:27)))
+ j.action=state(p,j,time.now)
+ if(j.action==='ride'||j.action==='hurt'){cancel(j);j.press=0}
+ let face=j.action==='emote'||j.action==='aside' ,yaw=face?mainCamera.rotation.y+PI+.16-p.rotation.y:0
+ let diff=yaw-o.rotation.y;if(!face&&j.action!=="rest"&&j.action!=="stride")o.rotation.y=0;else o.rotation.y+=Math.atan2(sin(diff),cos(diff))*(1-Math.exp(-dt*(face?15:27)))
  pose(o,p)
 }}
