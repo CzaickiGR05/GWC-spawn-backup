@@ -21,10 +21,10 @@ if(time){shirt.sleeve=.34;shirt.panel={at:'sleeves',tone:silver,edgeTone:red};sh
 else{
 if(!stealth){let d='M16 52L50 56L84 52L77 100H23Z';fill(d,cream,'knit');back.push({d,fill:cream});for(let x of [30,50,70]){let path=cowl?`M${x} 54V99`:`M${x} 53l-2 12 3 12 -2 12 1 10`;line(path,red,cowl?10:8);back.push({d:path,line:red,width:8})}}
 if(!cowl){for(let y of [65,79,92])line(`M23 ${y}L41 ${y+2}L50 ${y-1}L59 ${y+2}L77 ${y}`,stealth?dark:'#463e41',.8);back.push({d:'M23 4L50 47L77 4M50 47V100',line:leather,width:7})}
-if(mail){let rows='';for(let y=18;y<51;y+=4)rows+='M20 '+y+'l'+ '3 2 3 -2 '.repeat(10);line(rows,'#587395',.63,'metal');shirt.panel={at:'shoulders',tone:'#344560',edgeTone:red}}
+if(mail){bags.shapes.splice(3,3);let rows='';for(let y=18;y<51;y+=4)rows+='M20 '+y+'l'+ '3 2 3 -2 '.repeat(10);line(rows,'#587395',.63,'metal');shirt.panel={at:'shoulders',tone:'#344560',edgeTone:red}}
 if(stealth)line('M9 29H38M10 39H38M62 29H91M62 39H90',silver,5,'metal');else if(!stage)line('M12 17L50 36L88 17',age?red:retro?silver:dark,retro?3:1.8)
 let star=stage?'M50 12L56 27H73L59 37L64 53L50 43L36 53L41 37L27 27H44Z':'M50 19L54 30L66 30L56 37L60 49L50 42L40 49L44 37L34 30L46 30Z';line(star,age?red:stage?blue:dark,4);fill(star,nomad?'#101117':silver,stage||nomad?'knit':'metal');if(nomad)line('M27 26L40 31M61 42L74 49M32 51L42 41','#736b60',.7);else if(!stage)fill('M50 34V19L54 30ZM50 34L66 30L56 37ZM50 34L60 49L50 42ZM50 34L40 49L44 37ZM50 34L34 30L46 30Z','#8d97a4','metal')
 if(!cowl){let d='M26 4L21 48M74 4L79 48';line(d,dark,9);line(d,leather,7);line(d,stealth?'#414752':'#755448',.7);line('M19 21H28V26H19ZM72 21H81V26H72Z','#969597',1.1,'metal')}
 if(age||mail)for(let on of ['leftArm','rightArm'])a.marks.push({on,size:.105,side:'outside',shapes:[{d:'M50 7A43 43 0 1 1 49 7Z',fill:red,line:silver,width:4},{d:'M24 80L60 20V80M37 59H75',line:silver,width:10}]})
 }}
-return cache[k]=JSON.stringify(a)}
+return cache[k]=JSON.stringify(a,(key,value)=>key==='mirror'&&!value?undefined:value)}
