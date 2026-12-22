@@ -25,6 +25,15 @@ let t=time.now,a=p.at,m=p.motion.move,b=p.starkRig||(p.starkRig=suit([a.space,a.
 if(!b.axis)b.axis=spawn({iron:{},passable:true,rotation:[0,0,0],at:[p,0,0,0]})
 let axis=b.axis,k=1-Math.exp(-dt*axis.iron.flightResponse.value),q=p.rotation.y,h=hypot(m.x,m.z),speed=hypot(h,m.vy)
 if(v.hero===6&&!seat){stance(p,b,dt);continue}if(v.hero===5&&!seat){pose(p,b,j,dt);continue}
+if(v.hero===4&&!seat&&m.swims&&!v.hover&&v.hp>0){
+ let swim=b.swimming=(b.swimming||0)+(min(1,h/2.1)-(b.swimming||0))*(1-Math.exp(-dt*6)),u=b.paddle=(b.paddle||0)+dt*(3+swim*2.6),kick=sin(u*2),blend=1-Math.exp(-dt*19)
+ axis.at=[p,0,.035+.045*kick+.08*swim,0];axis.rotation=[-.12-1.06*swim,0,.19*sin(u)*swim];b.at=[axis,0,0,0];b.rotation=[0,.11*cos(u),.08*sin(u)];ease(b.head,.13+.85*swim,.16*sin(u),0,blend)
+ for(let {s,arm,hand,leg,foot,wing,flap} of b.links){let pull=s*sin(u),reach=(1+pull)*.5
+ if(leg.plant){leg.at=[b,s*.119,0,0];leg.plant=false}
+ ease(arm,.52+.24*pull+swim*(2.82*reach-.74),-.24*s,s*(1.04+.24*cos(u)-swim*(.72+.28*s*cos(u))),blend)
+ ease(hand,.46+.52*swim*(1-reach),s*.17,0,blend);ease(leg,.33-.26*swim+.35*s*kick,0,s*(.19-.13*swim),blend);ease(foot,-.48+.28*swim+.19*s*cos(2*u),0,0,blend);ease(wing,.04,0,0,blend);if(flap)ease(flap,0,0,0,blend)
+ }continue
+}
 let remain=(j.land||0)-t
 if(remain>0&&(seat||m.vy>5&&remain<1.02||v.hover||j.shot>t||blast||h>1.2&&remain<1.04)){remain=min(remain,.28);j.land=t+remain}
 let fall=max(0,min(1,remain/.48)),sink=max(0,min(1,(1.24-remain)/.085));land=fall*fall*(3-2*fall)*sink
