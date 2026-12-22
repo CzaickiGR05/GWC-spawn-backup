@@ -58,13 +58,20 @@ if(reach!==b.reaching){if(b.touchClip)stop(b,b.touchClip,.09);b.reaching=reach
  for(let side of ['left','right'])hand(b,side,reach&&(side==='right'||um)?{index:[0,0],middle:[0,0],ring:[1,1],little:[1,1]}:null)}
 if(low||um)b.at.y-=low?.22:.066
 b.rotation.y+=kick&&!j.slam&&!(j.vault>t)?(t-j.last)*17.45:0
-pose(b,'head',j.cushion?-.74:e===2?.16*sin(t*6):0,e===3?.33*sin(t*7):0,e===4?.16:0,e||j.cushion||tap||um?1:0)
-pose(b,'chest',slide?.41:um?-.17:0,0,0,slide||um?1:0)
+if(m.swims||p.fallState)return
+let speed=hypot(m.x,m.z),air=m.airborne,run=min(1,speed/11),a=1-Math.exp(-dt*15)
+b.stride=(b.stride||0)+(air||slide?0:dt*(6+speed*.72))
+b.pace=(b.pace||0)+(h-(b.pace||0))*a
+let pace=b.pace,beat=sin(b.stride),breath=sin(t*2.35),turn=beat*pace,free=!tap&&!um&&!low&&!kick
+if(!air&&free)b.at.y+=.036*pace*(.3-cos(2*b.stride))+.004*breath*(1-pace)
+pose(b,'head',j.cushion?-.74:e===2?.16*sin(t*6):.024*breath+.09*run,e===3?.33*sin(t*7):free?.11*sin(t*.93)*(1-pace)+.09*turn:0,e===4?.16:0,1)
+pose(b,'chest',slide?.41:um?-.17:-.15*run+.035*breath,free?-.17*turn:0,.048*turn,1)
 for(let s of [-1,1]){let side=s===1?'right':'left',jab=j.combo===0&&t-j.last<.2&&s>0,active=low||um||kick
-pose(b,side+'UpperLeg',kick&&s>0?1.62:low?1.12:.36,0,s*(um?.43:.24),active?1:0)
-pose(b,side+'LowerLeg',low?-1.63:um?-.62:-.11,0,0,active?1:0)
-pose(b,side+'UpperArm',jab?1.55:.89,0,-s*.84,jab||e===2?1:0)
-pose(b,side+'LowerArm',jab?.05:1.56,0,0,jab||e===2?1:0)}}
+let swing=beat*s*pace,fold=max(0,s*cos(b.stride))*pace,reachArm=um||tap&&s>0
+pose(b,side+'UpperLeg',active?(kick&&s>0?1.62:low?1.12:.36):air?.55+s*.44:.06+swing*(.52+.37*run)+.34*fold,0,s*(um?.43:active?.24:.06),1)
+pose(b,side+'LowerLeg',active?(low?-1.63:um?-.62:-.11):air?-1.02+s*.26:-.115-fold*(.68+.87*run),0,0,1)
+pose(b,side+'UpperArm',jab?1.55:e===2?.89:air?.35-s*.43:-.09-.71*swing+.04*breath,0,-s*(air?.36:.78),reachArm?0:1)
+pose(b,side+'LowerArm',jab?.05:e===2?1.56:.24+pace*.94-.22*swing,0,0,reachArm?0:1)}}
 function percussion(p,j,h,u,um,heavy){
  let t=time.now;if(um&&j.thump>t)return;j.thump=t+.105
  let {x,y,z,nx,ny,nz,thing}=h,space=p.at.space,mat=finish(h),wet=mat==='water',hard=mat==='metal'||mat==='glass',power=um?2:heavy?1.35:1
