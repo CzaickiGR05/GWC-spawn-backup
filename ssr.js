@@ -2,7 +2,7 @@ import {leader} from './leader'
 let a=JSON.parse(leader.person),blue='#30465b',brown='#522f23',red='#842b34',white='#d5ccbb',metal='#bcbfc2',dark='#271d1d'
 a.name='Steve Rogers';a.body.wide=1.13;a.body.muscle=.97;a.head.jaw=.98;a.face.age=28;a.skin.tone='#dca480';a.hair=null;a.also=[]
 let w=a.wear;for(let [i,k] of w.entries())Object.assign(k,{tone:[blue,blue,brown,brown,brown,brown,brown,blue][i],trim:dark,closeTone:dark,edgeTone:dark,collarTone:blue,seamTone:'#637688'})
-w[3].close='laces';w[1].close='zip';w[1].closeTone=dark
+w[3].close='laces';delete w[1].close;w[1].closeTone=dark
 function part(on,matter){let shapes=[];a.also.push({on,matter,blend:0,shapes});return (at,size,tone,turn=[0,0,0],mirror=false,shape='box')=>shapes.push({shape,at,...(shape==='box'?{size,round:.002}:{r:size}),tone,turn,mirror})}
 let h=part('head','metal'),l=part('head','leather'),b=part('hips','leather')
 // SSR pressed shell, eye welts and leather suspension. Dimensions in mm.
@@ -32,7 +32,7 @@ patch([0,-181,89],[35,15,13],hide,false)
 for(let n of [-1,1])l([.061+n*.005,-.164+n*.003,.08-n*.005],[.002,.011,.008],'#948879',[0,46,-21],true)
 patch([97,-62,23],[4,5,5],metal,true,[0,0,0],'metal')
 // Sew the entire bib onto the deforming field coat, rather than hanging rigid bars off the chest.
-let bib=[]
+function fieldCoat(){let bib=[]
 function panel(d,fill,matter='leather'){bib.push({d,fill,matter})}
 function tape(d,line,width){bib.push({d,line,width,matter:'leather'})}
 panel('M20 48L50 52L80 48L75 100H25Z','#b8ac98','knit')
@@ -44,7 +44,9 @@ panel('M50 19L54 30L66 30L56 37L60 49L50 42L40 49L44 37L34 30L46 30Z','#ededde',
 panel('M50 34V19L54 30ZM50 34L66 30L56 37ZM50 34L60 49L50 42ZM50 34L40 49L44 37ZM50 34L34 30L46 30Z','#94989c','metal')
 for(let [c,r] of [[dark,8],[hide,7],[piping,.6]])tape('M69 6L22 79',c,r)
 tape('M27 62L34 67M23 69L30 74',metal,1.6)
-a.marks=[{on:'chest',size:.49,at:[0,-.45],shapes:bib},{on:'back',size:.46,shapes:[{d:'M24 5L50 49L76 5M50 49V99',line:brown,width:8,matter:'leather'}]}]
+return [{on:'chest',size:.49,at:[0,-.45],shapes:bib},{on:'back',size:.46,shapes:[{d:'M24 5L50 49L76 5M50 49V99',line:brown,width:8,matter:'leather'}]}]
+}
+a.marks=fieldCoat()
 for(let i=0;i<2;i++){let x=.078+i*.064,z=.135-i*.04;b([x,.036,z],[.03,.045,.021],brown,[0,25+i*23,0],true);b([x,.05,z+.018],[.031,.019,.009],'#714433',[0,25+i*23,0],true);b([x,.04,z+.028],[.004,.004,.004],metal,[],true)}b([0,.04,.15],[.038,.028,.009],metal)
 let crown=a.also[0];let mask=crown.shapes.splice(5);a.also.push({on:"head",matter:"leather",blend:0,shapes:mask})
 for(let k of w){delete k.seamTone;if(!k.close)delete k.closeTone;if(!k.collar)delete k.collarTone;if(k!==w[1])delete k.edgeTone}
