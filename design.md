@@ -304,3 +304,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Correct 12 m displaced glazing, open west lab extension under pool, move Hall and inspection to west end facing ramp with Pacific on left, cars on right.
 2026-12-22 — From ramp: cars left, workshop right. Stair from salon to workshop. Seven random distinct MCU rigs replace static replicas. Iron Man equips at each bay; others inspect.
 2026-12-22 — Clear shrubs from the pool; replace solid turquoise slab with recessed swimming water and full-width entry steps.
+2026-12-22 — Shift pool 16 m west beyond Hall wall and carry lab ceiling and beams through to the bays.

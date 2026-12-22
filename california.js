@@ -14,7 +14,7 @@ if(partCA<=3.&&roughness>.4){let seamCA=abs(fract(panelCA/vec2f(3.,1.48))-.5);co
 if(california(c.thing)==3.&&color.b>color.r*2.){color*=1.+.32*sin(camera.time*4.+c.at.y*2.);}return Painted_(`)
 import {village} from './canyon'
 export function coastBuild(){village();
-spawn({ny:true,at:[7,-6478,34.03,743],size:[16,2.42,20],color:[.73,.105,198],passable:true,'water/body':{clear:5,waves:[.045,.85],meet:0.1}})
+spawn({ny:true,at:[7,-6494,34.03,743],size:[16,2.42,20],color:[.73,.105,198],passable:true,'water/body':{clear:5,waves:[.045,.85],meet:0.1}})
 const rack=iron.skins.filter(s=>s.categoryId==='mcu'&&s.isUnlocked)
 for(let i=0;i<7;i++){
  let skin=rack.splice(Math.floor(Math.random()*rack.length),1)[0],body=suit([7,-6476.45,28.67,738-(i-3)*2.88],-Math.PI/2,skin.visualOverride.mark)
