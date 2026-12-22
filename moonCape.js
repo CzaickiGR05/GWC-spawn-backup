@@ -1,5 +1,5 @@
 // Gathered pleats & the two principal bending modes of the mantle.
-export const schema={open:'f32',pitch:'f32',draw:'f32',speed:'f32',lift:'f32',lag:'f32',drift:'f32',twist:'f32',shorten:'f32',shield:'f32',rag:'f32'}
+export const schema={open:'f32',pitch:'f32',draw:'f32',speed:'f32',lift:'f32',lag:'f32',drift:'f32',twist:'f32',shorten:'f32',shield:'f32',rag:'f32',edition:'f32'}
 export const local=true,bounds=5.8,pointerEvents='none'
 const {min,max,sin,cos,hypot}=Math
 function bend(a,i,target,w,h){
@@ -7,11 +7,11 @@ function bend(a,i,target,w,h){
 }
 export function drape(root,torso,p,dt,spread=0){
  if(!root.cloak){
-  root.cloak=spawn({moonCape:{},at:[torso,0,.49,.103],passable:true,color:root.cut===18?[.32,.138,301]:root.cut>=3?[.96,.015,229]:[.795,.012,87]})
+  root.cloak=spawn({moonCape:{},at:[torso,0,.49,.103],passable:true,color:root.cut===27?[.829,.023,83]:root.cut===18?[.32,.138,301]:root.cut>=3?[.96,.015,229]:[.795,.012,87]})
   root.bits.push(root.cloak);root.foldState=new Float32Array(8)
  }
  const k=root.cloak.moonCape,m=p?.motion?.move,a=root.foldState
- k.rag=root.cut===18||root.cut===19?1:0;k.shield=root.cut===10?1:0; k.draw=p?.voyage?.seat||m?.swims?0:1
+ k.edition=root.cut;k.rag=root.cut===18||root.cut===19?1:0;k.shield=root.cut===10?1:0; k.draw=p?.voyage?.seat||m?.swims?0:1
  if(!k.draw)return
  const yaw=p?.rotation.y||0,t=time.now,dx=m?.x||0,dz=m?.z||0
  const run=min(1,hypot(dx,dz)/7),lift=min(1.15,run*.9+max(0,-(m?.vy||0))*.043)
@@ -47,7 +47,10 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let pull=clamp(max(.79*r,f),0.,1.18);
  // Keep the leading fold outside the shoulder blades; the train lifts under drag.
  let angle=.105+.86*pull+.049*d*wave;
- let lengthD=d*(1.-moonCape_rag(k)*pow(d,4.)*.18*abs(sin(21.*u)+.42*sin(49.*u)))*(1.279-.154*q-.063*q*q+.022*cos(pleat)+.023*d*wave);
+ let ed=moonCape_edition(k);let bat=ed==24.||ed==27.;
+ let arc=sqrt(max(0.,1.-pow(abs(fract(u*4.)*2.-1.),2.)));
+ let scallop=select(0.,arc*pow(d,3.),bat);
+ let lengthD=d*(1.-.138*scallop)*(1.-moonCape_rag(k)*pow(d,4.)*.18*abs(sin(21.*u)+.42*sin(49.*u)))*(1.279-.154*q-.063*q*q+.022*cos(pleat)+.023*d*wave);
  let x=u*(.239+.164*d+.11*d*pull)+d*d*(wind+.047*wave);
  let down=-lengthD*cos(angle)-.043*q+.012*d*d*ripple+moonCape_shorten(k)*d;
  let back=shoulder+.055*gather+fold+lengthD*sin(angle)+.032*d*wave+.13*r*gather;
@@ -57,7 +60,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let h=q*q;let collar=smoothstep(.095,.24,abs(u));
  let bow=mix(shoulder,-.64*q-.55*h*q,collar);
  let chord=(1.-h)*(1.62+.57*q)+.007;
- let flightZ=bow+d*chord+.023*d*(1.-h)*rib;
+ let flightZ=bow+d*chord*(1.-.245*scallop)+.023*d*(1.-h)*rib;
  let flightY=.054*collar+.122*q-.48*d*(1.-h)+.117*sin(3.14*d)*(1.-h)+(.031*rib+.044*ripple*d)*gather*(1.-h)+u*(.23*wind+.05*sin(t*4.-4.*q));
  let sail=vec3f(2.26*u,flightY*cos(pitch)+flightZ*sin(pitch),flightZ*cos(pitch)-flightY*sin(pitch));
  let apron=vec3f(0.,0.,-moonCape_shield(k)*smoothstep(.0,.07,d)*(1.-smoothstep(.29,.53,d))*max(0.,train.z-.056));let pos=mix(train+apron,sail,b)*moonCape_draw(k);
@@ -79,7 +82,16 @@ fn fragment(c:VertexOutput)->Lit{
  let thread=sin(loom.x)*cos(loom.y)+.35*sin(loom.y*2.1);
  let detailF=1.-smoothstep(1.,5.,length(fwidth(loom)));
  let dye=tint(c.thing)*(.92+.069*c.cloth.z+.016*sin(84.*u+sin(d*12.))+.019*sin(d*117.+sin(34.*u)));
- let color=mix(dye,vec3f(.437,.205,.047),gilt)*(1.+thread*.138*detailF);
+ let ed=moonCape_edition(c.thing);
+ var color=mix(dye,vec3f(.437,.205,.047),gilt)*(1.+thread*.138*detailF);
+ if(ed>=21.){
+ let black=vec3f(.009,.012,.021);let silver=vec3f(.43,.53,.63);
+ let lining=select(select(dye,black,ed==24.||ed==25.||ed==27.),silver,ed==21.);
+ let outer=select(dye,lining,c.frontFacing);
+ let stripe=abs(hem-.077-.065*abs(fract(u*3.)-.5));
+ let trim=select(select(silver,black,ed>=24.),vec3f(.56,.32,.055),ed==22.||ed==23.);
+ color=mix(outer,trim,select(gilt,select(0.,1.,stripe<.025||hem<.028),ed==26.))*(1.+thread*.14*detailF);
+ }
  let n=normalize(c.normal+vec3f(thread*.056,.029*cos(loom.y),.012)*detailF);
  return Lit(color,c.at,n,.87-.45*gilt,.59*gilt,color*.061);
 }`

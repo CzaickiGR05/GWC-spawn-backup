@@ -287,3 +287,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Moon Knight batch 1: Iconic stays slot 1. MCU 2–3 and Standalone 4–11 share combat, with light trails replacing the cape on Mister Knight and Cab Driver. Portraits cached from the fitting studio.
 
 2026-12-22 — Standalone slots 12–21: ten comic incarnations. Compact shoulder fins, cape-free glide trails for walkers, asymmetric Roman manica.
+2026-12-22 • Moon Knight final batch: six Standalone comic cuts 22–27 and GWCOG 28 Knightfall Crescent, realistic finish and economy-gated original hook. Earlier slots unchanged. Wider part IDs preserve limbs beyond cut 25.

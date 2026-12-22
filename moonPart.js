@@ -3,7 +3,7 @@ import {armor} from './moonArmor'
 import {hood} from './moonHood'
 import {material,build} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',local=true,bounds=3,pointerEvents='none'
+export const schema='u16',local=true,bounds=3,pointerEvents='none'
 export const shader=material().replace('uv: vec2f }','uv: vec2f, yarn: vec3f }').replace('c.uv = v.uv;', 'c.uv = v.uv; c.yarn = v.at;').replace('return Painted_(',`
  let linenP=c.yarn*1000.;let thread=vec2f(linenP.x+linenP.z*.64,linenP.y-linenP.z*.72);
  let pix=max(length(dpdx(linenP)),length(dpdy(linenP)));
@@ -16,7 +16,7 @@ export const shader=material().replace('uv: vec2f }','uv: vec2f, yarn: vec3f }')
  roughness=clamp(roughness+.12*weave+.07*fleck,.12,1.);
  normal=normalize(normal+vec3f(.065*weave,.046*fleck,.06*weave));
  let cut=floor(moonPart(c.thing)/10.);
- if(cut>=3. && cut!=6.){
+ if(cut>=3. && cut!=6. && cut!=27.){
  let edge=abs(dot(normal,normalize(camera.at-c.at)));let light=dot(normal,normalize(vec3f(-.43,.81,-.31)));
  let hatch=step(.57,sin((c.pixel.x+c.pixel.y)*1.46));
  let value=select(select(.21,.36,hatch>.5),1.23,light>-.08);
