@@ -91,8 +91,15 @@ for(let n=0;n<=72;n++)box(-2872+n*2,.88,Z,.115,1.25,.14,steel)
 for(let n=0;n<2;n++){let X=-2835+n*70;box(X,-1.11,Z,7.6,3.2,6.5,dark);box(X,.5,Z,6,.52,5.4,steel);for(let j=0;j<7;j++)box(X,2+j*6,Z,4.42,.56,4.4,dark);for(let a of [-1,1]){box(X+a*1.3,22,Z-side*2, .33,43,.46,dark);box(X,34,z+a*4,2.1,.52,12,steel,3,0,a*.76)}box(X,43.7,Z,.55,.55,.55,red)}
 for(let j=0;j<6;j++){let x=-2860+24*j;box(x,3.3,Z,.16,6,.16,dark);box(x,6.3,Z-side*1.4,.17,.18,3,dark);box(x,6.21,Z-side*2.4,.58,.2,1.07,cream)}
 }
+// Raised quay parapets, inboard of the tide line. Local +Z faces the river.
+function quay(a,b,x,z){let n=Math.round(Math.hypot(x-a,z-b)/4);for(let j=0;j<n;j++){let t=(j+.5)/n;spawn({ny:true,quay:true,passable:false,at:[7,-3000+a+(x-a)*t,.24,b+(z-b)*t],rotation:[0,Math.atan2(b-z,x-a),0]})}}
+for(let [a,b] of [[-452,-52],[212,372]])quay(-211,a,-211,b)
+quay(-211,-51,-371,-51);quay(-371,-51,-371,211);quay(-371,211,-211,211);quay(-211,372,131,372)
+for(let [a,b] of [[-452,-132],[-108,28],[52,188],[212,372]]){quay(131,a,131,b);quay(269,Math.max(-212,a),269,b)}
+quay(269,-212,589,-212);quay(611,-212,691,-212);quay(691,-212,691,372)
+quay(428,-371,428,-351);quay(757,-371,757,-351)
 for(let axis=0;axis<2;axis++)for(let x of axis?[-280,-200,-120,-40,40,120,200,280]:[-3120,-3040,-2960,-2640,-2560,-2480,-2400])for(let s of [-1,1]){
-let west=axis&&[40,120].includes(x)?160:0;let start=axis?-3195-west:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310)+west:x< -2800?760:590
+let west=axis&&[40,120].includes(x)?160:0;let start=axis?-3195-west:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310)+west:x< -2800?760:539
 function run(j,walk){let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?10.65+j%3*.29:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
 let d=((j*59.57+x*5.283+s*13+900000-s*time.now*speed)%len)+start
 let t=spawn({ny:true,...(walk?{avatar:{person:folk[i],grounded:true},size:[.53,H,.53]}:{taxi:(j+Math.abs(x)+s+6)%6}),at:[7,axis?d:side,walk?.31+H/2:.18,axis?side:d],rotation:[0,a,0],passable:true});t.lane=[x,s,j,axis,start,len,speed]}
