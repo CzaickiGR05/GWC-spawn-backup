@@ -61,7 +61,7 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
  let marsh=Math.max(88-Math.hypot(x-863,(z-848)*.76),56-Math.hypot(x-1017,z-792),44-Math.hypot(x-744,z-933))
  return Math.max(Math.max(bronx,sound,heights,brook,coney,staten,queens,spit,marsh)+wav,neck)
 }
-export function column(x,z,space){if(x< -7000&&space===7)return alpine(x+9000,z);
+export function column(x,z,space){if(space===7&&x> -1570)return -32;if(x< -7000&&space===7)return alpine(x+9000,z);
  if(space===7){let u=x+3000,d=avenues(u,z);let [gap,deck]=highway(u,z);if(gap<11.7&&spanAt(u,z)<.39)return .21;if(u< -810&&u< -926-147*Math.tanh((z-135)/217)&&z<790){let edge=Math.min(u+1710-.00038*(z+340)**2,-1000-u-188*Math.tanh((z-130)/208),z+985-.00065*(u+1290)**2,212-z-.22*(u+1370))+24*Math.sin(z*.023+u*.011)+11*Math.cos(z*.047-u*.029);let pad=Math.min(Math.max(Math.abs(u+1280)-185,Math.abs(z+610)-295),Math.max(Math.abs(u+1480)-120,Math.abs(z+85)-93));let r=sat(Math.min(gap-14,pad)/65);return Math.max(-12,Math.min(edge*.29,.21+r*r*(3-2*r)*(9+4*Math.sin(u*.033+z*.017)+4*Math.cos(z*.036))))}
  if(u< -760&&u> -1100&&z>390&&z<680&&Math.hypot((u+930+.27*(z-510))/139,(z-550)/100)<1.09){let a=u+930,b=z-510;return Math.min(.35,Math.max(-9,(1-Math.hypot((a+.27*b)/139,b/100)+.036*Math.sin(a*.074+b*.03))*22))}if(z< -680&&u>390&&u<1460&&z> -1210){let a=u-720,b=z+930,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),159-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+6*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13)+4*Math.cos(a*.026-b*.031))*.26))}
  if(u> -228&&z>940){let edge=outerNY(u,z);let r=z-1218+.000065*(u-395)**2;return Math.min(.31-.083*sat((z-1128)/17)-1.1*sat((r+22)/36),Math.max(-9,edge*.23))}

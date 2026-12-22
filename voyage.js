@@ -16,6 +16,13 @@ if(!transfer(p)){soundtrack(v,p);trails(p)}}
 
 let city,royal,active=-1,buildIsland
 function transfer(p){let v=p.voyage
+ // Two coordinate charts meet over the open Atlantic. Keep the pilot, camera and momentum.
+ if(v.inGame&&!v.seat&&p.at.space===7&&v.destination===3&&v.mode===3&&p.at.y>2){let a=p.at,x=a.x,z=a.z;let dir=x>=-1515&&x< -1300?1:x< -11015?-1:0
+ if(dir){p.at=[7,x-dir*9500,a.y,z+dir*520];p.oceanFlight=true;for(let c of having('eye'))if(c.eye.own===p){c.at.x-=dir*9500;c.at.z+=dir*520}}
+ }
+ if(p.oceanFlight){let target=p.at.x< -7000?8:3;if(active===target){p.oceanFlight=false}else{if(active===8||active===3){for(let o of having('ny')){o.engine?.stop(.1);destroy(o)}active=-2;return false}
+ if(active===-2){if(target===8&&!royal){if(!p.oceanJob){p.oceanJob=true;import('./latveria.js').then(m=>{royal=m;p.oceanJob=false})}return false}if(target===3&&!city){if(!p.oceanJob){p.oceanJob=true;import('./city.js').then(m=>{city=m;p.oceanJob=false})}return false}if(target===8)royal.build();else{city.build();p.cityRev=74}active=target}p.oceanFlight=false}}
+
  if(v.inGame&&p.at.space===1&&p.at.x< -1500){p.at=[7,p.at.x,p.at.y,p.at.z];let car=v.seat;if(car?.at?.space===1)car.at=[7,car.at.x,car.at.y,car.at.z]}
  let id=v.inGame&&(v.seat?.at||p.at).x< -7000?8:v.inGame?((v.seat?.at||p.deck?.boat?.at||p.at).space===4?2:(v.seat?.at||p.at).x< -1500?3:1):0
  if(active===id&&!p.crossing){if(id===3&&city&&p.cityRev!==74){city.clear();city.build();p.cityRev=74}return false}
