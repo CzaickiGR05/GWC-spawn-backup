@@ -1,77 +1,78 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 801,
-  "updatedAt": "2026-12-22T01:23:07.236Z",
-  "summary": "Gannon’s World Collider spans Amity, Artisans Valley and Marvel New York, with free roam, cases and vehicles. voyage.js routes three worlds and eight heroes; shared character systems now include Captain America's 11 MCU looks, shield variants and environment-reactive shield combat.",
+  "basedOnSpecVersion": 819,
+  "updatedAt": "2026-12-22T01:37:23.333Z",
+  "summary": "Gannon’s World Collider joins Amity, Artisans Valley, and Marvel New York with free roam, vehicles, and eight heroes. voyage.js routes player/world state; shared avatar, combat, city and fitting systems render distinct rigs and scenes, including the Hudson Avengers Compound.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity harbor/coast and cases at [1,211,266] and [1,326,266]; Marvel New York occupies x≈−3000 with 37 destinations, Avengers Tower and its penthouse interior.",
+    "space 1 - Amity harbor/coast and cases at [1,211,266] and [1,326,266]; Marvel New York at x≈−3000 includes 37 destinations, Avengers Tower/penthouse, and Hudson Compound site 33.",
     "space 2 - title/player staging; you.yml starts each player at [2,0,900,0] before deployment.",
     "space 3 - cast-card previews; select.js draws selection/profile UI and fitting.js photographs live performer previews, including Marvel suits.",
-    "space 4 - Artisans Valley; valleyBuild.js creates valley props, gates, balloon and enemies around x≈1200, separate from Amity in space 1.",
-    "space 5 - outfit fitting studio; fitting.js stages live human rigs or Spider-Man, a plinth and studioWall for portraits; preview things are dynamic, with no start-data file."
+    "space 4 - Artisans Valley; valleyBuild.js creates valley props, gates, balloon and enemies around x=1200, separate from Amity in space 1.",
+    "space 5 - outfit fitting studio; fitting.js stages live human rigs or Spider-Man, plinth and studioWall for portraits; preview things are dynamic, with no start-data file."
   ],
   "kit": [
-    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js draws HUD/pause and hero-specific labels, visor and shield states.",
+    "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. pad.js draws HUD/pause, hero-specific labels, visor and shield states.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js collection; pad.js HUD/pause; chart.js map, nyAtlas.js city atlas; showroom.js fleet; garage.js controls; firstLight.js/cove.js cases.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js has 8: Brody, Quint, Spyro, Spider-Man, Iron Man, Doctor Doom, Cyclops, Captain America; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw their distinct rigs.",
-    "Pictures - fitting.js photographs live busts; skin thumbnailAsset entries supply portraits. Captain America default: cdn/value.63db9e2456ebbbfdcde469bad8123bc1ef4a274bf0567cf7b8b78ed0fbb51111.webp.",
+    "Characters/models - catalog.js lists 8 playable heroes; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw their rigs. city.js places Hudson Compound via hudson.js and borough.js trees.",
+    "Pictures - Captain's 32 skins use photographed turntable thumbnails; printRun.js/avatar/art.js render cel, painterly and monochrome finishes. Example: cdn/value.42d96e76a46392ae36abd94a0c24d377b44939eec9d28939ad3e9531a28b9236.webp.",
     "Sounds - titles.js region score; coastline.js district beds; iron.js/monarch.js jets and strides; liberty.js shield, parry, team call and crash, e.g. cdn/sfx-metal-disc-fast-whoosh.mp3.",
-    "Effects/materials - land/ground.js terrain/surfaces; alloy.js shared Iron/Doom/Cyclops armor; liberty.js/rebound.js shield impact response; rimCut.js leaves glass/wood/metal marks; buckler.js shield meshes; sear.js impact.",
-    "Repeated play parts - walk.js movement/swim; aerial.js Peter traversal; combat.js/silkFight.js attacks; liberty.js Captain guard/parry/throw/ram/ultimates and catch; strap.js mounts shield; iron.js/optic.js powered movement."
+    "Effects/materials - land/ground.js terrain and surfaces; alloy.js armor palette; liberty.js/rebound.js shield impacts; rimCut.js marks, buckler.js shield meshes, sear.js impact; hudson.js Compound meshes use glass, steel, concrete and asphalt.",
+    "Repeated play parts - walk.js movement/swim; aerial.js Peter traversal; combat.js/silkFight.js attacks; liberty.js Captain guard/parry/throw/ram/ultimates and catch; strap.js shield mount; iron.js/optic.js powered movement."
   ],
   "roots": [
-    "world.yml - ordered tools: ny, lib/land, lib/light/clouds, profiles, tone/sky/water/sdf/fog/sound, arrival, garage, traffic, fracture/coach/damage/burning/chassis, portraitBody, spiderStage, iron, liberty, scorch, spiderBody and presentation tools.",
+    "world.yml - ordered world tools for New York lanes/environment/sound, arrival, garage/traffic, shared effects and character presentation; tool ordering couples builders and performers.",
     "you.yml - per-player tool/start chain including walk.js and voyage.js; starts in staging space 2 with player/body and camera state.",
     "world.config.yaml - game title, description, cover and world metadata.",
     "voyage.js - player-owned destination, hero, mode and travel root; dynamically imports city.js for New York and islandBuild.js for Amity, or activates Artisans realm/valleyBuild.js.",
     "islandBuild.js / valleyBuild.js / city.js - Amity, Artisans and New York scene construction; geography and land/ground.js supply terrain routing.",
-    "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast interface entry points."
+    "wiki.js, titles.js and select.js - shared visual primitives and title/world/cast interface entry points.",
+    "rogers.js imports campaign.js to extend Captain America records; printRun.js selects avatar rendering from each skin's visualOverride.shaderProfile."
   ],
   "shared": [
     "catalog.js - cast/world records, economy, unlock/buy and LevelManager; select.js, voyage.js, relay.js, fleet.js, crests.js and cases use it; imports rogers.js Steve and summers.js Cyclops.",
     "outfits.js - stable skin IDs and equipped choices; actors.js, wings.js, select.js, skins.js, fitting.js and iron.js resolve looks; service.js supplies Captain service variants.",
     "spiderProfile.js - Peter skin categories/cuts and shader finish names; spiderBody.js reads finishes and outfits.js resolves equipped appearance; spider.vu describes Spider-Mobile.",
     "dragonProfile.js - Spyro level and edition appearance records; wings.js resolves edition/palette while dragonCut.js renders cut geometry and shader.",
-    "ironProfile.js / doomProfile.js / summers.js / rogers.js - Iron, Doom, Cyclops and Captain skin records; opticCut uses opticWear.js; rogers.js defines Steve's 25 chapter levels and 11 MCU skins.",
-    "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, roam.js uses portraitSession; Steve fitting straps a variant shield.",
-    "skins.js - cast skin collection and local selection/layout/input; select.js and roam.js open it, roam.js calls skinStep while fittingRoom exists.",
-    "liberty.js / strap.js / ssr.js / service.js - Captain combat and shield placement, rest-rig mounting, SSR person and cached MCU service uniform rigs."
+    "ironProfile.js / doomProfile.js / summers.js / rogers.js - Iron, Doom, Cyclops and Captain skin records; rogers.js defines Steve's chapters and appearance catalog, extended by campaign.js.",
+    "campaign.js - appends four skin categories and 12 Captain variants; rogers.js assigns those records and photographed thumbnails, service.js draws added service IDs 21–32.",
+    "printRun.js - local schema u8 maps shaderProfile to avatar comic/print treatment; actors.js, fitting.js and liberty.js assign edition to performers; avatar/art.js consumes it.",
+    "fitting.js - preview actors, bust photography/cache, cleanup and turntable spin; skins.js/select.js use bust, skins.js uses spin/cleanup, roam.js uses portraitSession; Steve fitting straps a variant shield."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, activeSkinIds, scottHours and nyFound; routes transfers and opens skins.",
     "firstLight.js and cove.js - per-player case stages, timers, props, people, audio and case camera; LevelManager stores cleared/lastAmity; pad.js and duty.js render/check cases.",
-    "catalog.js and character profiles - cast/world/mission definitions, economy/unlocks, skin cuts and edition/vehicle metadata; rogers.js owns Steve identity, 25 chapters and MCU appearances.",
+    "catalog.js and character profiles - cast/world/mission definitions, economy/unlocks, skin cuts and edition/vehicle metadata; rogers.js owns Steve identity and skin records.",
     "realm.js/valleyBuild.js - realm props and enemy valeNest/valeHP/valeWind/valeNext/valeDead/valeLit; valleyBuild updates voyage boss/hp/charge on combat.",
     "walk.js on you.yml - player movement/jump/swim and surface state; writes motion.move/footfalls; optic.js, aerial.js, iron.js and liberty.js supply hero traversal.",
     "eye.js - local eye.look and eye.own aim/camera link; follow.js positions camera, including fittingRoom cameraAt; combat.js and impacts.js trace mainCamera.",
     "actors.js/leader.js, ssr.js, wings.js and iron.js - human rigs, Captain America, Spyro and powered armor; spiderBody.js owns Peter cut/ink/pose rows; liberty.js animates Steve's shield gestures.",
-    "liberty.js / shieldFeel.js - local p.liberty combat, guard, throw, catch, parry, ram, crash and team states; shieldFeel.shieldMotion range scales throw/catch body motion; pad.js shows shield state."
+    "hudson.js - schema bool mesh for Compound architecture; city.js spawns it at site 33, while borough.js schema u8 mesh renders deterministic tree types including red-maple borough 6."
   ],
   "flows": [
     "world.yml order → New York lanes, environment and sound, arrival, garage then traffic; fracture/coach/damage/burning/chassis, portraitBody, spiderStage, iron, liberty, scorch, spiderBody and presentation tools.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js performers; spiderBody.js draws Peter and iron.js draws armor.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world and cast choice; LevelManager supplies mission definitions, prerequisites and completion bits.",
-    "voyage.js classifies New York at x<−1500 in space 1 → city.js clears/rebuilds ny things and tracks cityRev 10; transfers build Amity or activate Artisans realm/valleyBuild.js.",
+    "voyage.js classifies New York at x<−1500 in space 1 → city.js clears/rebuilds ny things and tracks cityRev 12; transfers build Amity or activate Artisans realm/valleyBuild.js.",
     "catalog.js LevelManager trigger → roam.js starts Amity cases at [1,211,266] or [1,326,266] for Brody; second case requires first cleared.",
     "roam.js routes active inquiry → duty.js checks police-duty failures and draws pad.js; firstLight.js/cove.js use locals, terrain and audio to advance cases and completion.",
-    "land/ground.js routes Artisans terrain to vale.js → valleyBuild.js places props in space 4 near x=1200; Amity remains space 1.",
+    "land/ground.js routes Artisans terrain to vale.js → valleyBuild.js places props in space 4 near x=1200; Amity remains space 1; NY Hudson coordinates route a curved access road and asphalt markings.",
     "roam.js reads player/seat location → realm.site() for Artisans or case triggers for Amity; chart.js maps regions, nyAtlas.js routes/discovers New York and records voyage.nyFound.",
-    "marvel.js registers 37 New York sites → city.js builds exteriors/doors; site 0 creates stark.js tower and penthouse.js interior; nyAtlas.js routes/discovers sites.",
+    "marvel.js registers 37 New York sites → city.js builds exteriors/doors; site 0 creates stark.js tower and penthouse.js interior; site 33 spawns hudson.js, forest trees and borough 6 maples; nyAtlas.js routes/discovers sites.",
     "walk.js calls aerial.weave() for Peter, iron.thrust() for heroes 4/5, optic steps for Cyclops, liberty.rush()/dropIn() for Captain → hero traversal and landing.",
-    "voyage.activeSkinIds → outfits.js resolves skin; Captain visualOverride.service → service.js rebuilds person from ssr.js; fitting.js and liberty.js mount their selected buckler variant.",
-    "liberty.js throws shield → rebound.js classifies surface and strikes props, spawns rimCut marks and impact effects; wet hits submerge/recall without bounce; shieldFeel.shieldMotion scales delivery pose."
+    "voyage.activeSkinIds → outfits.js resolves skin; Captain visualOverride.service → service.js rebuilds person from ssr.js; fitting.js and liberty.js mount selected buckler variant and printRun.js edition.",
+    "liberty.js throws shield → rebound.js classifies surface and strikes props, spawns rimCut marks and impact effects; wet hits submerge/recall without bounce; shieldFeel.shieldMotion scales throw/catch pose delivery."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary by player.",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn and seat vary by destination/hero/health/targets; fittingRoom suspends roam for skinStep.",
     "firstLight.js and cove.js - Brody Amity cases vary by inquiry state: patrol/VHF/shark-watch sweeps and evidence in First Light; evacuation, cove search and raft recovery in case 2.",
-    "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js and valleyBuild.js - hero attacks vary; Captain shield throw now charges, rebounds across surfaces, responds to water and catches back to hand.",
+    "combat.js, actors.js, flame.js, wings.js, iron.js, optic.js, liberty.js and valleyBuild.js - hero attacks vary; Captain shield throw charges, rebounds, responds to water and catches back to hand.",
     "aerial.js, facade.js, spiderStage.js, spiderBody.js and silkFight.js - Peter swing/wall crawl/mantle, melee/web shots/dodge/Web Blossom; pose, movement, suit cuts and finishes vary.",
     "valleyBuild.js/jewel.js - Artisans castle/gates/maze/balloon/forest/pickups/enemies and Bully Captain use jewel-ID models, placements, HP and behaviors.",
     "garage.js, fleet.js, motorArt.js, handling.js, chassis.js and traffic.js - Blazer, Orca, Spider-Mobile, Ford Roadster, civilian cars and NYC taxis vary by body/handling; traffic follows lane loops.",
-    "rogers.js/service.js/ssr.js/buckler.js - Captain's SSR and ten MCU outfits vary uniform, hair and shield style; service.js reconstructs rigs from SSR person; buckler mesh variants include USO, STRIKE and Nomad."
+    "rogers.js/campaign.js/service.js/ssr.js/buckler.js - Captain’s 32 looks vary shader profile, rig/service cut and shield variant; service.js reconstructs person geometry and printRun.js selects illustration treatment."
   ],
   "probableOrphans": [
     "look.js",
@@ -82,9 +83,9 @@
     "Amity is space 1; Artisans is space 4 near x≈1200; outfit turntable is space 5. New York is space 1 near x≈−3000, distinguished by voyage.js x<−1500; preserve coordinate routing.",
     "Amity cases start at [1,211,266] and [1,326,266]; LevelManager.trigger checks assigned Brody and 4 m radius. Mission crests mark actual starts on chart and minimap.",
     "world.yml tool order places garage before traffic, portraitBody before spiderStage, iron before liberty/scorch and spiderBody after them; scene builders and case/duty/skin handlers are dynamic calls.",
-    "Captain is hero index 7. outfits.js/service.js use visualOverride.service 1–10 for MCU person rigs; outfit thumbnails are 3D portrait captures, distinct from fitting's live previews.",
-    "buckler.js schema is u8: variant 1 SSR, 2 USO, 3 STRIKE, 4 Nomad; fitting.js and liberty.js must use the matching equipped skin.visualOverride.shield variant. Shield mesh changes do not change collision.",
-    "liberty.js/rebound.js couples shield impacts to material-specific marks, water recall, nearby props, and effects; shieldFeel.shieldMotion is a local range value consumed by throw/catch pose delivery."
+    "city.js site 33 adds the Hudson Compound at its New York tile; keep cityRev 12 in voyage.js rebuild detection and align hudson.js, city.js trees, land/ground.js asphalt and nyAtlas.js map overlay.",
+    "Captain has original 11 records, campaign.js adds 12 (service 21–32, shields 4–15), rogers.js adds 9 (service 31–39, shields 14–22); service.js routes IDs ≥31 to fourthCut, overlapping campaign IDs 31–32.",
+    "printRun.js maps shader profiles to local u8 editions; actors.js, fitting.js and liberty.js set printRun on performer instances, and avatar/art.js consumes the value for cel, painterly or monochrome rendering."
   ],
-  "basedOnManifest": "eb8df171421109cb5efa4e5bb5cda858364d9c1e341ecb5969ba3906e2181b7d"
+  "basedOnManifest": "324d3cab9f838ba1b0de2ba721b5b61b7db892b6cde721954f7f4572e09c1fa0"
 }
