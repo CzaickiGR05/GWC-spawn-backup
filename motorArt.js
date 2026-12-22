@@ -14,7 +14,7 @@ export const textures={broadcastMark:{source:news},stampVU:{source:stamp}},shade
 export function mesh(m,l,t){sculpt(m,t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
 let Y=[.736,.147,76],W=[.943,.01,90],D=[.18,.008,255],A=[.81,.013,245],R=[.53,.21,24],B=[.38,.066,225],M=[.48,.089,48],L=[.62,.135,34],P=Math.PI,C=Math.cos,S=Math.sin
-if(k===30)return broadcast(g)
+if(k===30){broadcast(g);if(!body)for(let s of [-1,1])for(let z of [-1.53,1.53]){g.save();g.translate(s*.89,.416,z);g.color(.17,.012,249);g.cylinder([-.14,0,0],[.14,0,0],.416,.416,24);g.restore()}return}
 if(k===27)return scooterWheel(g)
 if(k===28){g.translate(0,0,.50);return scooterBar(g)}
 if(k===26){

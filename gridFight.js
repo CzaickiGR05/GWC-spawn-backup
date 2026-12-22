@@ -31,7 +31,7 @@ export function linebacker(p,dt,input,boxes,fish,remove){
   reset(j);j.flights=[];p.shoulder=p.touchAim=false;v.charge=0;p.umLeft=75;j.yaw=p.rotation.y=r;j.ult=t+2.85;j.strike=t+1.45;p.spSafe=j.ult
   tone('cdn/sfx-piercing-referee-whistle.mp3',p,.89);return
  }
- if(j.ult>t||j.strike){if(j.strike&&j.strike-t<.44){let w=max(0,(j.strike-t)/.44);spawn({gridPad:9,at:[a.space,a.x-1.1*sin(r),a.y-.72+w*1.91,a.z-1.1*cos(r)],rotation:[1.4,r,w*4],passable:true,ends:t+.04})}if(j.strike&&t>=j.strike){j.strike=0;for(let i=0;i<16;i++){let a=i*PI/8;spawn({penalty:true,passable:true,at:at(-.85),rotation:[0,a,0],ends:t+.6,'light/lamp':{intensity:19,range:14,castShadow:false},color:[.92,.12,96]})}p.impactTime=t;tone('cdn/sfx-heavy-metal-ground-slam.mp3',p,1,.64);tone('cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',p,.72,1.1)
+ if(j.ult>t||j.strike){if(j.strike&&j.strike-t<.44){let w=max(0,(j.strike-t)/.44);spawn({gridPad:9,at:[a.space,a.x-1.1*sin(r),a.y-.72+w*1.91,a.z-1.1*cos(r)],rotation:[1.4,r,w*4],passable:true,ends:t+.04})}if(j.strike&&t>=j.strike){j.strike=0;for(let i=0;i<16;i++){let a=i*PI/8;spawn({penalty:true,passable:true,at:at(-.85),rotation:[0,a,0],ends:t+.6,'light/lamp':{intensity:2,range:14,castShadow:false},color:[.92,.12,96]})}p.impactTime=t;tone('cdn/sfx-heavy-metal-ground-slam.mp3',p,1,.64);tone('cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',p,.72,1.1)
    for(let u of new Set(list)){let q=u.at;if(q&&hypot(q.x-a.x,q.y-a.y,q.z-a.z)<34)hit(u,165,true)}
   }return}
  let moving=hypot(m.x,m.z)>.28||m.airborne||m.swims
