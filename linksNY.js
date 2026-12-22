@@ -9,7 +9,7 @@ bend([-889,1332],[-1030,1358],[-791,1053],[-718,1006],10)
 bend([-718,1006],[-649,960],[-628,843],[-464,930],8)
 return parkway}
 links.push(...parkway)
-export function highway(x,z){let best=80,H=.21;for(let [a,b,c,d,h] of links){if(x<Math.min(a,c)-65||x>Math.max(a,c)+65||z<Math.min(b,d)-65||z>Math.max(b,d)+65)continue;let u=c-a,v=d-b,t=Math.min(1,Math.max(0,((x-a)*u+(z-b)*v)/(u*u+v*v))),r=Math.hypot(x-a-t*u,z-b-t*v);if(r<best){best=r;H=.21+(h||0)*Math.sin(Math.PI*t)**2}}return [best,H]}
+export function highway(x,z){let best=100,H=.21;for(let [a,b,c,d,h] of links){if(x<Math.min(a,c)-96||x>Math.max(a,c)+96||z<Math.min(b,d)-96||z>Math.max(b,d)+96)continue;let u=c-a,v=d-b,t=Math.min(1,Math.max(0,((x-a)*u+(z-b)*v)/(u*u+v*v))),r=Math.hypot(x-a-t*u,z-b-t*v);if(r<best){best=r;H=.21+(h||0)*Math.sin(Math.PI*t)**2}}return [best,H]}
 function streets(rows){return rows.map(([a,b,c,d])=>`{let v=vec2f(${(c-a).toFixed(2)},${(d-b).toFixed(2)});let q=p-vec2f(${a.toFixed(2)},${b.toFixed(2)});let r=length(q-v*clamp(dot(q,v)/dot(v,v),0.,1.));if(r<dist.x){dist=vec2f(r,dist.x);}else{dist.y=min(dist.y,r);}}`).join('\n')}
 export const linkWG=streets(links.slice(0,-parkway.length))+'if(p.x< -300.&&p.y>810.){'+streets(parkway)+'}'
 export const crossings=[...links.filter(l=>l[4]),...[40,-120,200].map(z=>[129,z,271,z,7.6])]
