@@ -1,0 +1,4 @@
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export const schema='u8',local=true,bounds=190,shader=material()
+export function mesh(m,l,t){build(m,g=>{let a=t.forkBolt%2?[.9,.17,87]:[.78,.16,234],p=[];g.color(...a);g.emissive(...a,5);for(let i=0;i<=16;i++){let r=i&&i<16?.43:0;p.push([r*Math.sin(i*73+t.forkBolt),r*Math.cos(i*21),-i/16])}g.tube(p,.074,6);for(let j of [4,10])g.tube([p[j],[1,.4,-j/16-.05],[.75,.5,-j/16-.11],[1.7,.62,-j/16-.19]],[.051,.036,.03,.003],5)})}
