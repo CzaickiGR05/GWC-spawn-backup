@@ -10,7 +10,7 @@ export function drop(at,amount,from=null){
 
  let n=amount===500?10:Math.min(6,amount),phase=time.now*7
  for(let i=0;i<n;i++){
- let a=phase+6.283*i/n,r=(.78+.44*Math.sin(3.7*i+phase))*(amount===12?2.5:1),x=at[1]+r*Math.cos(a),z=at[3]+r*Math.sin(a),y=Math.max(.04,column(x,z,id===3?7:x>950?4:1))+.42
+ let a=phase+6.283*i/n,r=(.78+.44*Math.sin(3.7*i+phase))*(amount===12?2.5:1),x=at[1]+r*Math.cos(a),z=at[3]+r*Math.sin(a),y=Math.max(.04,column(x,z,x< -1500?7:x>950?4:1))+.42
  let t=spawn({at:from||at,gannoid:Math.floor(amount/n)+(i<amount%n?1:0),passable:true,size:[.41,.41,.41],rotation:[0,a,0],ends:time.now+45})
  t.flight={a,x,y,z,start:from||at,age:0,duration:(from?1.12:.55)+.045*i,height:(from?4:1)+.32*Math.sin(i*5),pull:false}
  }}
