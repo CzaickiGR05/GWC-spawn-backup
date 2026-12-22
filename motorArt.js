@@ -14,6 +14,7 @@ export const textures={broadcastMark:{source:news},stampVU:{source:stamp}},shade
 export function mesh(m,l,t){sculpt(m,t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
 let Y=[.736,.147,76],W=[.943,.01,90],D=[.18,.008,255],A=[.81,.013,245],R=[.53,.21,24],B=[.38,.066,225],M=[.48,.089,48],L=[.62,.135,34],P=Math.PI,C=Math.cos,S=Math.sin
+if(k===31||k===32){let side=k===31?-1:1;g.save();rubberVan(g,side);g.restore();return}
 if(k===30){broadcast(g);if(!body)for(let s of [-1,1])for(let z of [-1.53,1.53]){g.save();g.translate(s*.89,.416,z);g.color(.17,.012,249);g.cylinder([-.14,0,0],[.14,0,0],.416,.416,24);g.restore()}return}
 if(k===27)return scooterWheel(g)
 if(k===28){g.translate(0,0,.50);return scooterBar(g)}
@@ -96,3 +97,4 @@ for(let i=0;i<15;i++)box(M,-1.54+i*.22,1.605,3.87,.211,.048,2.91)
 for(let side of [-1,1]){for(let j=0;j<15;j++){let z=-1.55+j*.27;box(A,side*1.494,2.65,z,.029,.035,.036)}for(let i=0;i<4;i++){let z=-1.5+i*.96;box(D,side*1.448,3.76,z+.45,.036,.05,.87);box(A,side*1.448,2.846,z+.45,.039,.053,.87)}for(let i=0;i<8;i++)rod(A,side*.19,6+i*.32,2.6,0,6+i*.32,2.6,.019);rod(A,side*.99,1.6,4.86,side*.99,1.81,4.86,.062);rod(A,side*.84,1.81,4.86,side*1.14,1.81,4.86,.04);rod(D,side*1.51,1.63,4.5,side*1.81,4.83,5.97,.027,.009);rod(A,side*1.31,5.15,.2,side*1.31,6.44,.2,.014)}
 rod(M,-.5,1.69,2.6,0,9.24,2.6,.109,.066);rod(M,-1.2,7.76,2.6,1.2,7.76,2.6,.049);
 },surfaces,textures)}
+function rubberVan(g,s){g.color(.192,.006,245);g.roughness(.94);g.cylinder([-.145,0,0],[.145,0,0],.416,.416,40);g.color(.778,.02,245);g.metalness(.55);g.cylinder([s*.144,0,0],[s*.165,0,0],.266,.247,32);g.torus([s*.168,0,0],[1,0,0],.219,.014,32);g.cylinder([s*.162,0,0],[s*.19,0,0],.094,.078,18);for(let i=0;i<10;i++){g.color(.25,.015,240);g.sphere([s*.166,.159*Math.sin(i*.6283),.159*Math.cos(i*.6283)],[.009,.03,.03],10)}}
