@@ -363,3 +363,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Jason uses chassis-specific hip heights and grip targets instead of a low shared crouch. Driving physics unchanged.
 
 2026-12-22 • Jason Standalone 2–7, six PBR cuts rendered on his live rig. Part 3 stays first, only body pieces vary, never the weapon or controls.
+
+2026-12-22 • DualSense firing moves R1 → R2 by request. Swing and jet/glide swap to R1 to clear the trigger. L2 + R2 takes priority at full charge. Driving and menu triggers stay put.

@@ -3,7 +3,7 @@ const {sin,cos,min,max,hypot,exp}=Math
 export function glide(p,j,m,d,x,z,jump,r){let v=p.voyage,t=time.now,h=p.walk.jump,k=mainCamera.rotation.x;j.pitch=k
  if(j.slam){m.x=-34*sin(j.heading);m.z=-34*cos(j.heading);m.vy=-34;return}
  if(jump&&!(j.command>t)){if(t-j.last<.4&&m.airborne){v.hover=!v.hover;j.last=-5;m.vy=0;seal(p,-.8,1.04);sound('cdn/sfx-mystic-resonant-green-magic-whoosh.mp3',p)}else{j.last=t;if(!m.airborne||m.swims){m.vy=9;j.hop=t+.34;seal(p,-.82,.66)}}}
- let rush=v.hover&&z>.28&&(v.rt.held||v.dash.held)&&!v.lt.held&&!v.ultimate.held&&!j.ward&&!(j.command>t);v.jet+=((rush?1:0)-v.jet)*(1-exp(-d*(rush?3:10)))
+ let rush=v.hover&&z>.28&&(v.pageRight.held||v.dash.held)&&!v.lt.held&&!v.ultimate.held&&!j.ward&&!(j.command>t);v.jet+=((rush?1:0)-v.jet)*(1-exp(-d*(rush?3:10)))
  let speed=j.command>t?0:j.ward?2:v.hover?9:v.dash.held?7.6:4.1,forward=z*speed+v.jet*53*cos(k),side=x*speed,g=1-exp(-d*(v.hover?6:13))
  if(j.dash>t){forward=j.f;side=j.l;g=1;seal(p,0,.53,true)}else if(j.blinked){g=1;j.blinked=false;seal(p,0,.85,true)}else if(j.strike>t){side=0;forward=j.strike-t<.16?4:0}
  m.x+=(side*cos(r)-forward*sin(r)-m.x)*g;m.z+=(-side*sin(r)-forward*cos(r)-m.z)*g
