@@ -34,10 +34,10 @@ export const rigs=[
  {person:brody,height:1.82,width:.59,grip:-.047,swings:['slash','stab','chop']},
  {person:quint,height:1.76,width:.65,grip:-.057,swings:['chop','slash','stab']}
 ]
-rigs[6]=leader
+rigs[3]={height:1.8,width:.56};rigs[5]={height:1.89,width:.66};rigs[6]=leader
 export function rigOf(p){return rigs[p.voyage.hero]}
 import {rig,animate} from './wings'
-export function dress(p,hero){if(hero>=3&&hero!==6){p.performer=null;return null}if(hero===2)return rig(p)
+export function dress(p,hero){if(hero===4){p.performer=null;return null}if(hero===2)return rig(p)
  const r=rigs[hero],look=equipped(p,cast[hero]),person=costume(rigs,hero,look)
  let b=p.performer
  if(!b||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==person){
@@ -50,14 +50,14 @@ export function actor(p){return dress(p,p.voyage.hero)}
 export function syncActors(){
  for(const p of having('voyage','player','at')){
  if(!p.voyage.inGame&&p.voyage.mode!==3){p.performer=null;continue}
- if(p.voyage.hero>=3&&p.voyage.hero!==6){p.performer=null;continue}
+ if(p.voyage.hero===4){p.performer=null;continue}
  if(p.voyage.hero===2){animate(p);continue}
  if(p.performer){const a=p.performer,h=bodies.rest(a)?.rig?.bones?.head;if(!p.voyage.hero&&equipped(p,cast[0]).isDefault&&!p.motion.move.swims&&!p.deck&&p.voyage.hp>0&&h!=null){if(!a.wisp)a.wisp=h+1
  if(time.now>=(a.nextCurl||0)&&!p.voyage.seat&&!p.fallState&&a.at.space===1){
  a.nextCurl=time.now+.031;let r=a.rotation.y,x=a.at.x-.17*Math.sin(r)-.023*Math.cos(r),z=a.at.z-.17*Math.cos(r)+.023*Math.sin(r)
  spawn({hazeTip:{seed:time.now%19},passable:true,at:[1,x,a.at.y+.653,z],ends:time.now+1.13})
  }}else if(a.wisp)delete a.wisp}
- const b=actor(p);if(p.deck){b.at=[2,0,-2000,0];continue}expression(p,b);let seat=p.voyage?.seat;if(seat||b.riding){
+ const b=actor(p);if(p.deck){b.at=[2,0,-2000,0];continue}if(p.voyage.hero<3||p.motion.move.swims)expression(p,b);let seat=p.voyage?.seat;if(seat||b.riding){
  const u=seat?(p.climb??1):0, f=u*u*(3-2*u),w=seat?1:0,turn=seat?.turnInput||0,ford=seat?.motorArt===16,boat=byId.get(seat?.motorArt)?.sea,lift=Math.sin(Math.PI*f);b.riding=!!seat
  for(let bone of ['hips','spine','chest'])pose(b,bone,bone==='chest'?.08:0,0,turn*.03,w)
  pose(b,'head',-.055,-turn*.28,0,w)
