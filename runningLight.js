@@ -25,7 +25,7 @@ function indicators(p,t,dt){
   if(direction===i*2-1)set(kit[1+i*4],on?18:.36,on?5:0)
  }
 }
-function install(t){direction=phase=straight=litSide=0;if(t.motorArt===26){
+function install(t){direction=phase=straight=litSide=0;if(t.motorArt===30){for(let s of [-1,1]){mount(t,s*.818,1,-2.56,[.28,.32,.02],white,39,.58,-.1);mount(t,s*.91,1.1,2.51,[.14,.36,.02],red,2,1,0,Math.PI)}return}if(t.motorArt===26){
  mount(t,0,1.105,-.623,[.128,.128,.012],[.99,.05,84],28,.61,-.106)
  mount(t,0,.685,.936,[.116,.043,.012],red,2.6,1.55,0,Math.PI)
  let pipe=mount(t,.155,.24,.897,[.032,.032,.032],white,1);pipe.runningLight.power=0;pipe['fx/emit']={smoke:.025,push:[0,.18,1.24],out:.04}
@@ -54,7 +54,7 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
  if(car&&k){flash=!flash;if(!flash)siren=false}
  if(t&&(l||car&&(j||k)))sound('cdn/sfx-vintage-dashboard-toggle-switch-click.mp3',t,{gain:.45})
  if(t)t.policeCall=siren;if(siren&&!wail)wail=sound('cdn/value.d6836da20c6c441d9457aa86afc872c3c2e6217fc7d11d1ef55cca0f7e318671.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
- if(!t)return
+ if(!t)return;if(t.motorArt===30){for(let i of [0,2]){set(kit[i],lamps?4:0,lamps?58:0);set(kit[i+1],v.brake.held?9:1,1)}return}
  let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
  if(t.motorArt===26){
   let yaw=t.barYaw||0,lamp=kit[0]

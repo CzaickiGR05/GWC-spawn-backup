@@ -11,7 +11,7 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  let mask=t.flats||0,front=(mask&1)+((mask>>1)&1),rear=((mask>>2)&1)+((mask>>3)&1),loss=mask?1-rimGrip():0
  let lateral=0
  for(let left=dt;left>0;left-=.008){let d=min(left,.008),s=abs(v),reverse=v*gas<-.05
- rack+=clip(turn-rack,(boat?1.05:(scooter?(turn?3.45:4.35):turn?2.65:3.35)*settings.handling.steering.value)*d)
+ rack+=clip(turn-rack,(t.motorArt===30?1.98:boat?1.05:(scooter?(turn?3.45:4.35):turn?2.65:3.35)*settings.handling.steering.value)*d)
  if(boat){
  let throttle=t.propeller||0,cmd=brake&&s>.25?-sign(v):brake?0:gas
  throttle+=(cmd-throttle)*(1-exp(-d*(cmd*throttle<0?5:2.35)));t.propeller=throttle
@@ -23,8 +23,8 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  let friction=9.1*settings.handling.grip.value*contact*(1-sand*(scooter?.47:t.motorArt===8?.19:.36))*(1-water*.79)
  // Small CVT: centrifugal clutch, no stepped shift interruption. My pick: ~48 mph on level asphalt.
  let clutch=scooter?(t.clutch=(t.clutch||0)+(abs(gas)-(t.clutch||0))*(1-exp(-12*d))):1
- let power=gas*(reverse?(scooter?7.4:8.9):scooter?(gas<0?2.25:4.25/(1+.0034*s*s))*clutch:v<-.1?3.5:(bike?[4.75,3.46,2.21]:ford?[10.1,6.35,4.65]:t.motorArt===8?[7.47,4.51,2.78]:[5.45,3.95,2.78])[gear]*(t.shift>0?.23:1)),long=clip(power,friction)
- let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*(scooter?.54:bike?.43:.56)/(1+(scooter?.011:.0038)*s*s)
+ let power=gas*(reverse?(scooter?7.4:8.9):scooter?(gas<0?2.25:4.25/(1+.0034*s*s))*clutch:v<-.1?3.5:(t.motorArt===30?[4.21,3.11,2.14]:bike?[4.75,3.46,2.21]:ford?[10.1,6.35,4.65]:t.motorArt===8?[7.47,4.51,2.78]:[5.45,3.95,2.78])[gear]*(t.shift>0?.23:1)),long=clip(power,friction)
+ let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*(t.motorArt===30?.436:scooter?.54:bike?.43:.56)/(1+(scooter?.011:.0038)*s*s)
  let frontSlip=(u-w*(scooter?.66:bike?.74:1.39)-v*Math.tan(angle))/max(3.7,s),rearSlip=(u+w*(scooter?.66:bike?.74:1.67))/max(3.7,s)
  let F=-friction*frontLoad*tanh(7.8*frontSlip)*(reverse?.77:1),R=-friction*(1-frontLoad)*tanh((ford?8.5:9.4)*rearSlip)*(ford&&gas>0&&!reverse?.83+.17*min(1,s/26):1)*(brake?.13:1)
  if(mask){

@@ -23,7 +23,7 @@ import {strikes} from "./treads"
 import {take} from "./traffic"
 import {highway} from './linksNY'
 import {cast as drivers} from "./catalog"
-function canDrive(p,t){if(t?.motorArt===24||t?.motorArt===26)return true;let hero=drivers[p.voyage.hero];return (hero?.canDrive??hero?.humanoid)===true}
+function canDrive(p,t){if(t?.motorArt===30||t?.motorArt===24||t?.motorArt===26)return true;let hero=drivers[p.voyage.hero];return (hero?.canDrive??hero?.humanoid)===true}
 import {electrics} from './runningLight'
 import {floatHull} from './seakeeping'
 import {pedImpact} from './reactions'
@@ -97,7 +97,7 @@ if(!rumble){rumble=sound('cdn/sfx-car-tires-rolling-gravel-dirt-crunch-loop.mp3'
 rumble.gain=dirt*clamp(abs(speed)*.067,0,.8);rumble.rate=.68+abs(speed)*.04;if(screech){screech.gain=strain*.68;screech.rate=.81+strain*.16+Math.min(.28,abs(speed)*.012);if(!strain){screech.stop(.055);screech=null}}
 if((dirt>.15||strain>.42)&&abs(speed)>2&&time.now>(t.spray||0)){t.spray=time.now+.045;for(let side of (t.motorArt===26?[0]:[-1,1])){let axle=t.motorArt===26?.66:1.53,X=b.x+cos(a)*side*.89+sin(a)*axle,Z=b.z-sin(a)*side*.89+cos(a)*axle,Y=pavement(X,Z,b.y);if(dirt>.15)for(let i=0;i<4;i++)spawn({passable:true,at:[(X< -1500?7:X>950?4:1),X,Y+.1,Z],rotation:[i,side,a],color:[.63+i*.048,.058,78],size:[.029,.048,.035],strikeFX:{shape:0,life:.48,speed:[sin(a)*3+side*Math.random(),1+Math.random()*2,cos(a)*3+side*Math.random()]},ends:time.now+.48});spawn({passable:true,at:[(X< -1500?7:X>950?4:1),X,Y+.14,Z],color:dirt>.15?[.75,.045,78]:[.67,.01,230],'fx/emit':{dust:.32,out:.76,push:[sin(a),.35,cos(a)],lasts:.62},ends:time.now+.09})}}
 }
-if(engine&&t.motorArt===26)burble(t,engine,speed,gas,dt);else if(engine&&t.motorArt===24)engine.gain=rev(t,speed,gas,dt);else if(engine)engine.rate=k?.82+abs(speed)*.048+abs(gas)*.16:t.rpm;let e=mainCamera.eye.look,delta=a-e.turn;e.turn+=Math.atan2(sin(delta),cos(delta))*dt*Math.min(4,abs(speed)*.54);p.rotation.y=0;p.at=t.motorArt===26?[t,0,.805,.18]:t.motorArt===24?[t,0,.85,.18]:[t,k?0:-.45,k?4.4:1.055,k?1.79:.095];instrument(byId.get(t.motorArt).dial,speed,t,water,dt);if(pointer.touch||abs(speed)<1.3||t.fuse)chip(cancel,v.use.label+(Math.hypot(speed,slide)*2.237>=exitTune.garage.bailMPH.value?' Bail':' Exit'),pointer.touch?'81%':'50%',pointer.touch?'52%':'89%');return true}
+if(t.motorArt===30&&before!==t.gear)sound('cdn/sfx-heavy-mechanical-gear-shift-thunk.mp3',t);if(engine&&t.motorArt===26)burble(t,engine,speed,gas,dt);else if(engine&&t.motorArt===24)engine.gain=rev(t,speed,gas,dt);else if(engine)engine.rate=k?.82+abs(speed)*.048+abs(gas)*.16:t.rpm;let e=mainCamera.eye.look,delta=a-e.turn;e.turn+=Math.atan2(sin(delta),cos(delta))*dt*Math.min(4,abs(speed)*.54);p.rotation.y=0;p.at=t.motorArt===26?[t,0,.805,.18]:t.motorArt===24?[t,0,.85,.18]:[t,k?0:-.45,k?4.4:1.055,k?1.79:.095];instrument(byId.get(t.motorArt).dial,speed,t,water,dt);if(pointer.touch||abs(speed)<1.3||t.fuse)chip(cancel,v.use.label+(Math.hypot(speed,slide)*2.237>=exitTune.garage.bailMPH.value?' Bail':' Exit'),pointer.touch?'81%':'50%',pointer.touch?'52%':'89%');return true}
 if(sending&&ghost){if(advance(ghost,dt)){
 let b=ghost.at,r=ghost.rotation;purge(kind,null);let ride=spawn({motorArt:kind,at:[(b.x< -1500?7:b.x>950?4:1),b.x,b.y,b.z],rotation:[r.x,r.y,r.z],passable:false});owned[kind]=ride;remember(p,kind);clear()}return true}
 if(p.showroom){let id=catalog(p,n);if(id!==null){kind=id;ghost=spawn({hologram:kind,at:[1,0,0,0],passable:true,rotation:[0,0,0],color:[.74,.24,145]})}return true}
@@ -198,4 +198,4 @@ function signal(p){let v=p.voyage,t=v.mode===3&&v.hp>0?v.seat:null
   return
  }
  if(!t||t.ruined||!(v.horn.held||honkButton.press.held)){if(honk){honk.stop(.13);honk=null;honking=null}return}
- if(honking!==t){honk?.stop(.08);honking=t;honk=sound(t.motorArt===16?'cdn/sfx-classic-1930s-car-ahooga-horn-loop.mp3':t.motorArt===1?'cdn/sfx-deep-sustained-fishing-boat-air-horn-foghorn-steady-blast-loop.mp3':'cdn/sfx-vintage-american-truck-dual-tone-electric-car-horn-sustained-steady-honk-loop.mp3',t,{loop:true,gain:1.35})}}
+ if(honking!==t){honk?.stop(.08);honking=t;honk=sound(t.motorArt===30?'cdn/sfx-deep-low-utility-van-horn-sustained-loop.mp3':t.motorArt===16?'cdn/sfx-classic-1930s-car-ahooga-horn-loop.mp3':t.motorArt===1?'cdn/sfx-deep-sustained-fishing-boat-air-horn-foghorn-steady-blast-loop.mp3':'cdn/sfx-vintage-american-truck-dual-tone-electric-car-horn-sustained-steady-honk-loop.mp3',t,{loop:true,gain:1.35})}}
