@@ -1,12 +1,15 @@
-export function routeZ(x){let t=Math.min(1,Math.max(0,(-x-4510)/1730));return -200+525*(1-Math.cos(Math.PI*t))}
+const {sin:s,cos:c,abs:abs}=Math
 function ease(t){t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)}
-export function west(x,z){let d=z-routeZ(x),a=Math.abs(d),s=Math.sin,c=Math.cos,t=-x-4510
-if(t<0&&a>21)return null
-if(t<0)return .21
-let edge=Math.min(7100+x,Math.max(190+42*s(t*.008)-a,Math.min(470-Math.abs(x+6580),530-Math.abs(z-745)))+17*s(.02*z+.012*x))
-if(edge< -90)return -32
-let y=.21+35*ease(t/1150)+.014*d*s(t*.005)*ease(t/280)*ease((1700-t)/300),rug=1+.38*s(x*.028+z*.021)+.23*c(z*.052-x*.017)+.12*s(x*.115+z*.08)
-let mountain=ease(t/150)*ease((a-25)/104)*(1-ease((t-1350)/230)*ease((z-540)/100))
-y+=mountain*rug*(22+60*ease((t-650)/240))
-if(x< -6100&&z>900){let beach=2.2-.046*(z-1040)+.35*s(x*.064),lip=959+6*s(x*.042)+3*c(x*.14);let cut=ease((z-lip)/48),road=ease((56-Math.abs(x+6580))/38);y+=(beach-y)*(cut+(ease((z-900)/144)-cut)*road)}
-if(x< -6200&&x> -6270&&z<670){let u=ease((650-z)/180);y=35.21+u*(y-35.21)*ease((Math.abs(x+6240)-16)/17)}if(Math.abs(x+6750)<5&&z>=944&&z<1037)y=Math.min(y,35.14-(z-944)*.362);if(x>-6870&&x< -6808&&z>976&&z<1013)y=Math.min(y,26.65);return Math.max(-32,Math.min(y,edge*.34))}
+export function routeZ(x){let t=Math.min(1,Math.max(0,(-x-4510)/1330));return -200+405*(1-c(Math.PI*t))}
+export function west(x,z){let d=z-routeZ(x),a=abs(d),t=-x-4510
+if(t<0)return a>21?null:.21
+let ripple=26*s(.015*x+.01*z)+13*c(.032*z-.017*x)+5*s(x*.064+.08*z)
+let edge=Math.min(x+6760+23*s(z*.014),Math.max(420+82*s(t*.005)+125*ease((t-520)/510)-a,Math.min(625-abs(x+6170),740-abs(z-310)))+ripple)
+if(edge< -100)return -32
+let y=.21+35*ease(t/1040)+.012*d*s(t*.006)*ease(t/240)*ease((1310-t)/240),rug=1+.26*s(x*.018+z*.021)+.22*c(z*.035-x*.017)+.12*s(x*.082+z*.067)
+let ridge=ease(t/350)*ease((a-24)/170)*(1-ease((t-1020)/210)*ease((z-240)/150))
+y+=ridge*rug*(16+70*ease((t-550)/490))+ease((a-120)/210)*ease(t/350)*(1-ease((z-170)/210))*rug*62
+x-=400;z+=240
+if(z>900){let beach=2.2-.046*(z-1040)+.35*s(x*.064),lip=959+6*s(x*.042)+3*c(x*.14)+ease((abs(x+6720)-180)/140)*22*s(x*.023);let cut=ease((z-lip)/48),road=ease((56-abs(x+6580))/38);y+=(beach-y)*(cut+(ease((z-900)/144)-cut)*road)}
+if(z<670)y+=(35.21-y)*ease((50-abs(x+6240))/33)*ease((z-435)/58)
+if(abs(x+6750)<5&&z>=944&&z<1037)y=Math.min(y,35.14-(z-944)*.362);if(x>-6870&&x< -6808&&z>976&&z<1013)y=Math.min(y,26.65);return Math.max(-32,Math.min(y,edge*.29))}

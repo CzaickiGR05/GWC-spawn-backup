@@ -63,7 +63,7 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
  return Math.max(Math.max(bronx,sound,heights,brook,coney,staten,queens,spit,marsh)+wav,neck)
 }
 export function column(x,z,space){if(space===7&&z>2600){let a=x+5200,b=z-6000,r=Math.hypot(a,b),edge=1350+95*Math.sin(a*.009+b*.003)+52*Math.cos(.017*b)-r;if(edge< -160)return -32;let f=Math.min(1,Math.max(0,(r-196)/240)),n=Math.sin(a*.018+b*.011+1.4*Math.sin(.012*b))+.6*Math.cos(.028*b-.01*a);return Math.max(-32,Math.min(edge*.2,12+f*(26+15*n+4*Math.sin(a*.05+b*.063))+Math.min(1,Math.max(0,(r-162)/17))*.072*Math.sin(a*.61+b*.32))) }
-if(space===7&&x<=-4280&&x> -7250){let h=west(x,z);if(h!==null)return h}
+if(space===7&&x<=-4280&&x> -7250){let h=west(x,z);if(h!==null&&x>=-6840)return h}
 if(space===7&&x< -5250&&x>= -7000)return -32;if(x< -7000&&space===7)return alpine(x+9000,z);
  if(space===7){let u=x+3000,d=avenues(u,z);let [gap,deck]=highway(u,z);if(gap<11.7&&spanAt(u,z)<.39)return .21;if(u< -810&&u< -926-147*Math.tanh((z-135)/217)&&z<790){let edge=Math.min(u+1710-.00038*(z+340)**2,-1000-u-188*Math.tanh((z-130)/208),z+985-.00065*(u+1290)**2,212-z-.22*(u+1370))+24*Math.sin(z*.023+u*.011)+11*Math.cos(z*.047-u*.029);let pad=Math.min(Math.max(Math.abs(u+1280)-185,Math.abs(z+610)-295),Math.max(Math.abs(u+1480)-120,Math.abs(z+85)-93));let r=sat(Math.min(gap-14,pad)/65);return Math.max(-12,Math.min(edge*.29,.21+r*r*(3-2*r)*(9+4*Math.sin(u*.033+z*.017)+4*Math.cos(z*.036))))}
  if(u< -760&&u> -1100&&z>390&&z<680&&Math.hypot((u+930+.27*(z-510))/139,(z-550)/100)<1.09){let a=u+930,b=z-510;return Math.min(.35,Math.max(-9,(1-Math.hypot((a+.27*b)/139,b/100)+.036*Math.sin(a*.074+b*.03))*22))}if(z< -680&&u>390&&u<1460&&z> -1210){let a=u-720,b=z+930,r=Math.max(Math.min(285-Math.abs(a),216-Math.abs(b),427-Math.abs(a)-Math.abs(b)*.79),159-Math.hypot(a-500,b+50));return Math.min(.31,Math.max(-10,(r+6*Math.sin(a*.052+b*.08)+3*Math.sin(b*.13)+4*Math.cos(a*.026-b*.031))*.26))}
@@ -137,14 +137,15 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
- {let x=c.at.x;let z=c.at.z;let t=clamp((-x-4510.)/1730.,0.,1.);let a=abs(z+200.-525.*(1.-cos(3.141593*t)));
- if(u32(camera.space)==7u&&x<=-4280.&&x> -7250.&&z<2600.&&(x<=-4510.||a<=21.)){
+ {let x=c.at.x-400.;let z=c.at.z+240.;let t=clamp((-x-4910.)/1330.,0.,1.);let a=abs(z-40.-405.*(1.-cos(3.141593*t)));
+ if(u32(camera.space)==7u&&x<=-4680.&&x> -7240.&&z<2840.&&(x<=-4910.||a<=21.)){
  let sand=ground(c,0,4.);let stone=ground(c,2,6.);let grassCA=ground(c,1,6.);let f=grained(c.at.xz*.018);let flat=smoothstep(.63,.94,c.normal.y);
- var col=mix((stone.color+.11)*vec3f(1.42,.69,.36),(grassCA.color+.07)*mix(vec3f(.47,.77,.39),vec3f(1.54,1.02,.35),smoothstep(.14,.45,t)),flat*(.6+.4*f.x));
+ var col=mix((stone.color+.11)*vec3f(1.42,.69,.36),(grassCA.color+.07)*mix(vec3f(.47,.77,.39),vec3f(1.54,1.02,.35),smoothstep(.08,.78,t+.17*(f.x-.5))),flat*(.6+.4*f.x));
  if(z>940.&&c.at.y<6.){col=(sand.color+.12)*vec3f(1.18,.88,.55)*(.57+.43*smoothstep(.1,1.4,c.at.y));}
  let campus=abs(x+6420.)<151.&&abs(z-800.)<142.;let freeway=abs(x+6240.);let pch=abs(z-850.-30.*sin(max(0.,-x-6580.)*.014));let rd=select(a,pch,x< -6580.);let latCA=select(rd,freeway,x< -6200.&&freeway<rd&&z>470.&&z<960.);let w=select(14.,9.,x< -6580.);
  let drive=abs(x+6840.+13.*sin((z-938.)*.045));
- if(campus||latCA<w||x< -6100.&&((abs(x+6580.)<8.&&z>850.&&z<1042.)||(drive<6.&&z>809.&&z<970.))){col=stone.color*.18+vec3f(.047,.055,.069);if(latCA<w&&!campus){let lane=abs(fract((latCA-1.)/4.)-.5);if(abs(latCA-w+1.)<.112||lane>.476&&fract(select(x,z,freeway<rd&&x< -6200.)*.11)<.48){col=vec3f(.86);}if(abs(latCA-.37)<.112){col=vec3f(1.,.58,.08);}}}
+ let sideCA=(abs(z-692.-19.*sin(x*.018))<5.&&x< -6580.&&x> -7040.)||((abs(x+6710.)<5.||abs(x+6950.)<5.)&&z>680.&&z<890.)||(abs(x+6580.)<7.&&z>670.&&z<=850.);
+ if(sideCA||campus||latCA<w||x< -6100.&&((abs(x+6580.)<8.&&z>850.&&z<1042.)||(drive<6.&&z>809.&&z<970.))){col=stone.color*.18+vec3f(.047,.055,.069);if(latCA<w&&!campus){let lane=abs(fract((latCA-1.)/4.)-.5);if(abs(latCA-w+1.)<.112||lane>.476&&fract(select(x,z,freeway<rd&&x< -6200.)*.11)<.48){col=vec3f(.86);}if(abs(latCA-.37)<.112){col=vec3f(1.,.58,.08);}}}
  return Lit(col,c.at,c.normal,.84,0.,vec3f(0.));}}
  if(u32(camera.space)==7u&&c.at.z>2600.){let s=ground(c,0,4.);let r=abs(length(c.at.xz-vec2f(-5200.,6000.))-185.);let dust=grained(c.at.xz*.003);let rip=sin(17.*c.at.z+7.*c.at.x+dust.y*14.);return Lit((s.color+.16)*vec3f(1.05,.67,.32)*(.88+dust.x*.24+.038*rip-.2*(1.-smoothstep(6.,11.,r))-.12*exp(-abs(r-1.)*4.)),c.at,s.normal,.94,0.,vec3f(0.));}
  if(u32(camera.space)==7u&&c.at.x< -7000.){let v=ground(c,1,4.);let r=ground(c,2,6.);let f=smoothstep(.66,.92,c.normal.y);let q=mix(r.color*.61,v.color*vec3f(.38,.59,.39),f);return Lit(mix(q,vec3f(.63,.71,.76),smoothstep(140.,260.,c.at.y)*f),c.at,c.normal,.9,0.,vec3f(0.));}

@@ -5,20 +5,21 @@ export {attributes} from 'lib/mesh'
 export const schema='u8',bounds=250
 export const surfaces={caRock:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',caSteel:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
 export const shader=material(surfaces).replace('return Painted_(',`if(california(c.thing)==3.&&color.b>color.r*2.){color*=1.+.32*sin(camera.time*4.+c.at.y*2.);}return Painted_(`)
-export function coastBuild(){
-function put(california,x,z,y=west(x,z),s=1,a=0,solid=true){spawn({ny:true,california,at:[7,x,y,z],rotation:[0,a,0],size:[s,s,s],passable:!solid,...solid?{'physics/body':{kinematic:true,shape:'mesh'}}:{}})}
-function text(x,y,z,t,f=72,r=0,bg='transparent',col='#ffefd3'){spawn({ny:true,passable:true,at:[7,x,y,z],rotation:[0,r,0],style:`white-space:pre;font:900 ${f}px Arial;letter-spacing:2px;text-align:center;color:${col};background:${bg};padding:6px`,text:t})}
-for(let [k,x,y,z] of [[1,-6840,35.24,976],[2,-6370,35.21,682]])spawn({ny:true,coastGlass:k,at:[7,x,y,z],passable:false,'physics/body':{kinematic:true,shape:'mesh'}})
+import {village} from './canyon'
+export function coastBuild(){village();
+function put(california,x,z,y=west(x+400,z-240),s=1,a=0,solid=true){spawn({ny:true,california,at:[7,x+400,y,z-240],rotation:[0,a,0],size:[s,s,s],passable:!solid,...solid?{'physics/body':{kinematic:true,shape:'mesh'}}:{}})}
+function text(x,y,z,t,f=72,r=0,bg='transparent',col='#ffefd3'){spawn({ny:true,passable:true,at:[7,x+400,y,z-240],rotation:[0,r,0],style:`white-space:pre;font:900 ${f}px Arial;letter-spacing:2px;text-align:center;color:${col};background:${bg};padding:6px`,text:t})}
+for(let [k,x,y,z] of [[1,-6840,35.24,976],[2,-6370,35.21,682]])spawn({ny:true,coastGlass:k,at:[7,x+400,y,z-240],passable:false,'physics/body':{kinematic:true,shape:'mesh'}})
 put(1,-6840,964,35.24);put(2,-6430,766);put(3,-6370,682);put(4,-6810,1086,-2);put(5,-6750,944,35.21)
 for(let x of [-6520,-6470]){put(6,x,710);put(6,x,904)}for(let x of [-6320,-6340])for(let z of [765,795,825])put(7,x,z)
 text(-6382,46,782.42,'STARK',415,0,'transparent','#123143');text(-6370,53,712.4,'SECTOR   16',195);for(let i=0;i<4;i++)text(-6372.25+i*1.5,37.29,698.56,'TR-'+(i+1),23,0,'transparent','#0e2230')
 for(let z of [760,805,877,932])for(let x of [-6554,-6288])put(8,x,z)
-for(let i=0;i<38;i++){let x=-6650-i*7;if(Math.abs(x+6840)<23)continue;put(8,x,906+12*Math.sin(i),35, .7+i%5*.1,i,false)}
+for(let i=0;i<38;i++){let x=-6650-i*7;if(Math.abs(x+6840)<23||i%3!==0)continue;put(8,x,906+12*Math.sin(i),35, .7+i%5*.1,i,false)}
 for(let i=0;i<20;i++){let x=-6720-i*13;if(Math.abs(x+6750)<10)continue;put(10,x,1006+6*Math.sin(i*4),4,1+i%4*.35,i,false)}
-for(let i=0;i<370;i++){let x=-4610-i*4.28,z=routeZ(x)+(i%2?-1:1)*(32+(i*67%117)),y=west(x,z);if(y<0||x< -6010&&z>590||Math.abs(z-routeZ(x))<54)continue;put(x> -5230?9:10,x,z,y-1,x> -5230?.8+i%5*.34:.46+i%7*.36,i,false)}
-for(let x of [-4430,-5020,-5630,-6100,-6640]){let z=routeZ(x)+(x===-6640?22:0),y=west(x,z);put(11,x,z,y,1,0,false);text(x+.36,y+7,z,x===-6640?'  PACIFIC COAST HWY   •   MALIBU  ':x===-6100?'  STARK INDUSTRIES   ↗  ':'  I-80    WEST     ↑    CALIFORNIA  ',63,Math.PI/2,'#126049')}
-for(let i of [-1,1])spawn({ny:true,passable:true,at:[7,-6840+i*6,39,979],color:[.92,.09,70],'light/lamp':{range:24,intensity:62,castShadow:false}})
-for(let s of [-1,1])spawn({ny:true,passable:true,at:[7,-6370+7*s,42,685],color:[.85,.13,213],'light/lamp':{range:26,intensity:460,castShadow:false}})
+for(let i=0;i<370;i++){let x=-5000-i*3.04,z=240+routeZ(x+400)+(i%2?-1:1)*(32+(i*67%117)),y=west(x+400,z-240);if(y<0||x< -6010&&z>590||Math.abs(z-240-routeZ(x+400))<54)continue;put(x> -5420?9:10,x,z,y-1,x> -5420?.8+i%5*.34:.46+i%7*.36,i,false)}
+for(let x of [-4830,-5320,-5730,-6100,-6640]){let z=240+routeZ(x+400)+(x===-6640?22:0),y=west(x+400,z-240);put(11,x,z,y,1,0,false);text(x+.36,y+7,z,x===-6640?'  PACIFIC COAST HWY   •   MALIBU  ':x===-6100?'  STARK INDUSTRIES   ↗  ':'  I-80    WEST     ↑    CALIFORNIA  ',63,Math.PI/2,'#126049')}
+for(let i of [-1,1])spawn({ny:true,passable:true,at:[7,-6440+i*6,39,739],color:[.92,.09,70],'light/lamp':{range:24,intensity:62,castShadow:false}})
+for(let s of [-1,1])spawn({ny:true,passable:true,at:[7,-5970+7*s,42,445],color:[.85,.13,213],'light/lamp':{range:26,intensity:460,castShadow:false}})
 }
 export function mesh(m,l,t){build(m,g=>{let k=t.california,{sin:S,cos:C,PI}=Math,A=2*PI,W=[.91,.017,83],B=[.29,.026,250],G=[.46,.056,214],D=[.57,.022,243],R=[.51,.134,38],L=[.9,.14,210],Y=[.88,.17,86],P=[.44,.103,129],T=[.74,.088,60],U=[.68,.128,199];function paint(c){g.color(...c);g.surface(c===T?'caRock':null,4);g.roughness(c===G||c===U?.13:.56);g.metalness(c===R||c===D?.58:.03);g.emissive(...c,c===L?5:0)}function b(c,x,y,z,w,h,d,r=0){paint(c);g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],r)}function o(c,x,y,z,r,h,q=r,n=48){paint(c);g.cylinder([x,y,z],[x,y+h,z],r,q,n)}function line(c,a,d,r){paint(c);g.cylinder(a,d,r,r,10)}function ring(c,y,r,d,x=0,z=0){paint(c);g.torus([x,y,z],[0,1,0],r,d,64)}function turn(a,f){g.save();g.rotate(0,a,0);f();g.restore()}let sides=[-1,1];
 if(k===1){b(W,-3,-.2,9,50,.4,40);b(W,25,-.2,2,6,.4,26);b(W,25,-.2,32,6,.4,6);b(W,29,-.2,15,2,.4,40);b(D,22.1,.47,20,.15,.9,15);b(Y,25,.025,30,4,.03,.24);o(W,0,-.39,25,22,.4);o(W,0,6,12,27,.65);o(W,0,6.65,12,26,.26,25);o(W,0,11,10,20,.6);o(G,0,7,10,17,4);for(let i=0;i<48;i++){let a=A*i/48;line(B,[17*S(a),7,10+17*C(a)],[17*S(a),11,10+17*C(a)],.11);if(i>21&&i<27||i<4||i>44)continue;let x=22*S(a),z=12+22*C(a);line(D,[x,0,z],[x,6,z],.11);g.save();g.translate(x,3,z);turn(a,()=>{b(G,0,2.33,0,2.92,1.34,.1);b(G,0,-2.6,0,2.92,.8,.1);b(G,1.27,0,0,.24,6,.1)});g.restore()}
@@ -42,4 +43,4 @@ if(k===10){paint(T);g.sphere([0,0,0],[6,7,6],8);paint(P);g.sphere([1,6,0],[4,1.4
 for(let s of sides)b(D,0,4,s*16,.33,8,.33);b(D,0,7,0,.52,.61,32)
 },surfaces,undefined,l)}
 let sounds
-export function step(dt){let a=mainCamera?.at,ca=a?.space===7&&a.x< -6050&&a.x> -7150&&a.z>480&&a.z<1400;if(!ca&&!sounds)return;if(!sounds)sounds=['cdn/sfx-pacific-surf-coastal-breeze-loop.mp3','cdn/sfx-distant-freeway-rumble-loop.mp3','cdn/sfx-deep-electric-reactor-hum-loop.mp3'].map(s=>sound(s,null,{gain:0,loop:true}));let core=ca&&Math.hypot(a.x+6370,a.z-682)<34&&a.y<62,surf=ca?Math.min(1,Math.max(0,(a.z-805)/165)):0;sounds.forEach((s,i)=>s.gain+=((ca?[surf*.47,core?0:.23*(1-surf),core?.54:0][i]:0)-s.gain)*Math.min(1,dt*2))}
+export function step(dt){let a=mainCamera?.at,ca=a?.space===7&&a.x< -5650&&a.x> -6750&&a.z>240&&a.z<1400;if(!ca&&!sounds)return;if(!sounds)sounds=['cdn/sfx-pacific-surf-coastal-breeze-loop.mp3','cdn/sfx-distant-freeway-rumble-loop.mp3','cdn/sfx-deep-electric-reactor-hum-loop.mp3'].map(s=>sound(s,null,{gain:0,loop:true}));let core=ca&&Math.hypot(a.x+5970,a.z-442)<34&&a.y<62,surf=ca?Math.min(1,Math.max(0,(a.z-565)/165)):0;sounds.forEach((s,i)=>s.gain+=((ca?[surf*.47,core?0:.23*(1-surf),core?.54:0][i]:0)-s.gain)*Math.min(1,dt*2))}

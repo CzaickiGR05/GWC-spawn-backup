@@ -48,7 +48,7 @@ fn skyEase(t: f32) -> f32 { return t * (t * (3. - 2. * t)); }
 fn glowed(seen: vec3f, off: f32) -> vec3f { return mix(seen + (.92 * skyWarm - .92 * seen) * exp(-off / .05), skyGlow, exp(-off / .016)); }
 fn firstHour()->bool{return u32(camera.space)==1u && voyage_story(eye_own(camera.thing))==1.;}
 fn gizaSun()->f32{return select(0.,1.-smoothstep(1160.,1680.,distance(camera.at.xz,vec2f(-5200.,6000.))),hudsonSky());}
-fn sunsetCA()->f32{return select(0.,smoothstep(5380.,6080.,-camera.at.x)*(1.-smoothstep(7040.,7410.,-camera.at.x))*smoothstep(110.,490.,camera.at.z)*(1.-smoothstep(1350.,1780.,camera.at.z)),hudsonSky());}
+fn sunsetCA()->f32{return select(0.,smoothstep(4880.,5810.,-camera.at.x)*(1.-smoothstep(7040.,7410.,-camera.at.x))*smoothstep(-160.,285.,camera.at.z)*(1.-smoothstep(1350.,1780.,camera.at.z)),hudsonSky());}
 fn westernDusk()->f32{return (1.-sunsetCA())*smoothstep(4980.,8140.,-camera.at.x);}
 fn sky(direction: vec3f) -> vec3f {let day=mix(marvelDay(direction),mix(vec3f(1.42,.89,.47),vec3f(.09,.38,.84),smoothstep(-.02,.44,direction.y))+vec3f(2.,1.23,.5)*exp(-7.*distance(direction,normalize(vec3f(-.6,.26,.8)))),sunsetCA());if(gizaSun()>0.){let m=distance(direction,normalize(vec3f(-.76,.32,-.61)));return mix(day,mix(vec3f(1.6,.88,.38),vec3f(.15,.41,.68),smoothstep(-.04,.58,direction.y))+vec3f(1.,.58,.21)*(exp(-m*6.)+4.*(1.-smoothstep(.035,.039,m))),gizaSun());}if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
 fn marvelNight(direction:vec3f)->vec3f {
@@ -103,7 +103,7 @@ fn water(w:Water)->vec4f{
   let seaSun=max(0.,dot(way/max(.01,dist),sunDirection()));
   let seaHorizon=mix(vec3f(.32,.55,.84),vec3f(1.,.84,.63),pow(seaSun,12.));
   let airSea=1.-exp(-seaFar*(.00032+.00036*smoothstep(110.,570.,seaFar)));
-  let foamCA=smoothstep(.79,.99,sin(w.at.z*.83+camera.time*1.9+grained(w.at.xz*.053).r*3.))*(1.-smoothstep(1090.,1125.,w.at.z));let daySea=mix(litSea.rgb,seaHorizon*litSea.a,airSea)+sunsetCA()*litSea.a*(vec3f(0.,.18,.15)+vec3f(.68)*foamCA)*(1.-airSea);
+  let foamCA=smoothstep(.79,.99,sin(w.at.z*.83+camera.time*1.9+grained(w.at.xz*.053).r*3.))*(1.-smoothstep(850.,885.,w.at.z));let daySea=mix(litSea.rgb,seaHorizon*litSea.a,airSea)+sunsetCA()*litSea.a*(vec3f(0.,.18,.15)+vec3f(.68)*foamCA)*(1.-airSea);
   return vec4f(mix(daySea,mix(slate,vec3f(.196,.275,.398)*litSea.a,mist),dusk),litSea.a);
  }
  let spill=voyage_surfStain(eye_own(camera.thing));
