@@ -2,7 +2,7 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='bool',bounds=125
 export const surfaces={oakHall:'cdn/texture-deep-walnut-stained-oak-fine-grain.png.pbr.json',parquetHall:'cdn/texture-antique-oak-parquet-diamond-inlay-floor.png.pbr.json',rugHall:'cdn/texture-ornate-wine-red-persian-rug-gold-flowers.png.pbr.json'}
-export const shader=material(surfaces)
+export const shader=material(surfaces).replace('return Painted_(color,',`color+=vec3f(.024,.011,.005);return Painted_(color,`)
 export function mesh(m){build(m,g=>{
 let oak=1,floor=2,rug=3,gold=[.73,.112,78],black=[.21,.023,44],cream=[.8,.047,83],red=[.39,.118,20],green=[.34,.065,155],blue=[.37,.073,251],lamp=[.94,.11,80],glass=[.73,.129,216],stone=[.53,.021,70]
 function b(c,x,y,z,w,h,d,n=0){if(w<=0||h<=0||d<=0)return;g.save();if(typeof c==='number')g.surface(['','oakHall','parquetHall','rugHall'][c],c===1?1.7:3);else {g.color(...c);if(c===lamp||c===glass)g.emissive(...c,c===lamp?2:.7);if(c===gold)g.metalness(.46)}let ring=Y=>Array.from({length:n||4},(_,i)=>[x+w*.5*(n?Math.sin(i*6.283/n):i<2?-1:1),Y,z+d*.5*(n?Math.cos(i*6.283/n):i===1||i===2?1:-1)]);let a=ring(y),t=ring(y+h);for(let i=0;i<a.length;i++){let j=(i+1)%a.length;g.quad(a[i],a[j],t[j],t[i]);if(i>1){g.tri(a[0],a[i-1],a[i]);g.tri(t[0],t[i-1],t[i])}}g.restore()}
@@ -23,10 +23,12 @@ for(let j=-3;j<=3;j++)for(let k=0;k<8;k++)b([blue,glass,gold,green,glass,red][(j
 function partition(x,y,z,w,a){at(x,y,z,a,()=>{for(let s of [-1,1]){b(oak,s*(w/4+.64),0,0,w/2-1.28,4.49,.24);b(gold,s*1.36,0,0,.09,3.29,.34);for(let j=2;j<w/2;j+=1.03)b(black,s*j,0,0,.054,4.35,.29)}b(oak,0,3.2,0,2.62,1.29,.29);b(cream,0,3.16,0,2.96,.11,.4)})}
 for(let s of [-1,1])for(let Y of [.91,5.58]){
 partition(s*9,Y,-2,23,1.5708);for(let j of [-1,1]){for(let X of [14,25])partition(X*s,Y,-2+j*2.33,11,0);b(oak,s*19.4,Y,-2+j*6.87,.21,4.44,9.13)}
-for(let x of [11,17,22,29]){b(gold,x*s,Y+3.64,-2,.53,.06,.53,12);b(lamp,x*s,Y+3.34,-2,.27,.3,.27,12)}
+for(let x of [11,17,22,29]){for(let j of [-1,1]){b(gold,x*s,Y+2.29,-2+j*2.07,.09,.62,.26);b(lamp,x*s,Y+2.72,-2+j*1.96,.32,.29,.32,12)}b(gold,x*s,Y+3.64,-2,.53,.06,.53,12);b(lamp,x*s,Y+3.34,-2,.27,.3,.27,12)}
 for(let i=0;i<4;i++){let x=s*(i%2?25:14),z=i<2?-8.72:4.7;at(x,Y,z,0,()=>{b(rug,0,0,0,7,.03,5.44);chandelier(0,3.02,0);if(Y>2&&i!==0){for(let r of [-1,1]){b(oak,r*3,.09,0,1.86,.37,3.24);b(cream,r*3,.46,0,1.82,.24,3.17);b(s<0?red:blue,r*3,.7,.31,1.81,.09,2.42);b(cream,r*3,.7,-1.2,1.27,.18,.56,12)}table(0,-2.56);books(2,-3.6)}else if(i===0&&s<0&&Y<2){for(let k of [-1,1])books(k*3.38,-3.89);sofa(0,-.77,green);table(0,.34);table(2.6,2.52);b(black,2.6,.8,2.52,1.29,.94,.7);b(blue,2.6,.91,2.14,1,.67,.11)}else if(i===0||i===1){for(let r=-1;r<=1;r++)for(let k=-1;k<=1;k++){table(r*2.44,k*1.94,1.54);b(oak,r*2.44,.22,k*1.94+.86,.62,.31,.61);b(oak,r*2.44,.48,k*1.94+1.17,.62,.56,.09)}b(green,0,1.33,-3.72,5,1.86,.19);for(let k=0;k<6;k++)b(cream,-1.31,1.6+k*.21,-3.61,1.23+.52*Math.sin(k),.033,.02)}else{sofa(0,-1.17,s<0?green:red);table(0,.57);books(3,2.82);at(-4.35,0,0,1.57,()=>fire(0,0));if(i===3)for(let k=0;k<64;k++)b((k+Math.floor(k/8))%2?cream:black,k%8*.092-.36,.84,.21+Math.floor(k/8)*.092,.092,.024,.092);else table(-1,2.8,2.95)}})}
 }
 // tower landing and loft
-b(oak,0,5.58,9.65,18,.11,1);b(oak,0,15.9,-4,13.46,.23,26.45);at(0,10.91,0,0,()=>{b(rug,0,0,0,8,.04,7);table(0,0,3.4);sofa(0,-1.33,green);for(let i=-1;i<=1;i++)books(i*3.21,-12);chandelier(0,3.64,0)})
+for(let s of [-1,1])for(let y of [.91,5.58])at(s*7.49,y,12,0,()=>{table(0,0);sofa(0,-1.5,green);chandelier(0,3,0)})
+for(let y of [.91,5.58])for(let x of [-6,6]){b(oak,x,y,-12.95,.53,4.67,.56);b(gold,x,y+2.36,-12.55,.33,.28,.35);b(lamp,x,y+2.64,-12.55,.25,.52,.25,12)}
+b(oak,0,18.36,-4,13.6,.23,26.45);at(0,10.91,0,0,()=>{b(rug,0,0,0,8,.04,7);table(0,0,3.4);sofa(0,-1.33,green);for(let i=-1;i<=1;i++)books(i*3.21,-12);chandelier(0,3.64,0)})
 for(let s of [-1,1]){for(let x of [14,23])at(x*s,10.91,1,0,()=>{table(0,0);books(0,-4);sofa(0,3,blue)});b(oak,s*6.21,5.58,-9,2.14,3.61,1.13);b(gold,s*6.21,7.25,-8.4,.21,.26,.12);b(oak,s*5.76,10.91,-9,1.49,3.61,1.13)}
 },surfaces)}
