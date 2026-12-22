@@ -1,3 +1,4 @@
+import {earnUM} from './umRate'
 import {vale} from './vale'
 import {sound} from 'lib/sound'
 import {drop} from './gannoid'
@@ -37,7 +38,7 @@ let radius=hypot(x,z);if(radius>110){a.x=1200+x*109.8/radius;a.z=z*109.8/radius}
 if(v.hp<=0){arena=false;if(cap?.at)cap.valeHP=500}
 if(balloon?.at)balloon.at.y=24+.54*sin(t);for(let [X,Z,name] of points)if(hypot(X-x,Z-z)<5.3&&!(arena&&name.startsWith('Challenge')))stop={x:X+1200,z:Z,name,realm:true}
 for(let o of units){let k=o.jewel,b=o.at;if(o.valeDead||!b||k<19||!o.valeNest)continue;let dx=a.x-b.x,dz=z-b.z,d=hypot(dx,dz)||.01
-if(k>=23){let dy=a.y-b.y,l=hypot(d,dy);o.rotation.y+=dt*5;o.rotation.z=.4*sin(t*11);if(l<1.25){sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);v.hp=min(100,v.hp+(k===24?25:3));v.charge=min(100,v.charge+6);destroy(o)}else if(l<12){let f=min(1,dt*13/l);b.x+=dx*f;b.z+=dz*f;b.y+=dy*f}continue}
+if(k>=23){let dy=a.y-b.y,l=hypot(d,dy);o.rotation.y+=dt*5;o.rotation.z=.4*sin(t*11);if(l<1.25){sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);v.hp=min(100,v.hp+(k===24?25:3));earnUM(v,6);destroy(o)}else if(l<12){let f=min(1,dt*13/l);b.x+=dx*f;b.z+=dz*f;b.y+=dy*f}continue}
 let [X,Z,Y]=o.valeNest;if(k===19){o.rotation.x=0;o.rotation.y=sin(X*7)*2+.09*sin(t+X);b.y=Y+.014*sin(t*4+Z);act(o,k,t,false,false);continue}if(k===22&&!arena){act(o,k,t,false,false);continue}if(k===22)v.boss=o.valeHP/5
 if(o.baggedUntil>t){act(o,k,t,false,false);continue}if(o.savedScale){let s=o.savedScale;o.size=[s,s,s];o.baggedUntil=o.savedScale=0}
 if(o.silkAir){let j=o.silkAir,u=min(1,(t-j.start)/j.span);b.y=j.floor+4*u*(1-u)*j.height;if(u>=1)o.silkAir=null}
@@ -52,7 +53,7 @@ if(k===18){if(fire&&!o.valeLit){o.valeLit=true;make({at:[4,b.x,b.y+1.6,b.z],'fx/
 if(k===21&&!strong&&(p.at.x-b.x)*sin(o.rotation.y)+(p.at.z-b.z)*cos(o.rotation.y)>0){sound('cdn/sfx-sharp-metallic-impact-ping-and-ring.mp3',o);continue}
 if(k===21&&strong)o.jewel=20
 if(k===22&&um){if(o.valeHP<=25)n=o.valeHP;else{n=min(n,p.umLeft??75,o.valeHP-1);p.umLeft=(p.umLeft??75)-n}}
-o.stung=time.now+.25;o.valeHP-=n;hit=true;if(!um)v.charge=min(100,v.charge+11);if(k===22)v.boss=max(0,o.valeHP/5);o.rotation.x=.31;spawn({realm:true,passable:true,at:[4,b.x,b.y+1,b.z],'fx/emit':{dust:3,out:3},ends:time.now+.21});sound('cdn/sfx-heavy-swing-whoosh-thud.mp3',o,{gain:.4});if(o.valeHP<=0){o.valeDead=true;for(let piece of o.costume||[])if(piece.at)destroy(piece);if(k===22){arena=false;points=points.filter(q=>!q[2].startsWith('Challenge'));page.moment('Bully Captain defeated',5,3)}if(k===19)put(24,b.x-1200,b.z,b.y+1);else{drop([4,b.x,b.y+1,b.z],40);v.hp=min(100,v.hp+6);if(!um)v.charge=min(100,v.charge+12);sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',o)}destroy(o)}}return hit}
+o.stung=time.now+.25;o.valeHP-=n;hit=true;if(!um)earnUM(v,11);if(k===22)v.boss=max(0,o.valeHP/5);o.rotation.x=.31;spawn({realm:true,passable:true,at:[4,b.x,b.y+1,b.z],'fx/emit':{dust:3,out:3},ends:time.now+.21});sound('cdn/sfx-heavy-swing-whoosh-thud.mp3',o,{gain:.4});if(o.valeHP<=0){o.valeDead=true;for(let piece of o.costume||[])if(piece.at)destroy(piece);if(k===22){arena=false;points=points.filter(q=>!q[2].startsWith('Challenge'));page.moment('Bully Captain defeated',5,3)}if(k===19)put(24,b.x-1200,b.z,b.y+1);else{drop([4,b.x,b.y+1,b.z],40);v.hp=min(100,v.hp+6);if(!um)earnUM(v,12);sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',o)}destroy(o)}}return hit}
 export function targetRealm(p){let best=2,out,c=mainCamera,r=c.rotation.y,k=c.rotation.x;for(let o of units){if(!o.at||o.jewel>=23||o.jewel===22&&!arena)continue;let x=o.at.x-c.at.x,y=o.at.y+1-c.at.y,z=o.at.z-c.at.z,d=hypot(x,y,z),miss=1-((-x*sin(r)-z*cos(r))*cos(k)+y*sin(k))/d;if(d<48&&miss<.026&&miss<best){out=o;best=miss}}return out}
 
 export function foes(){return live?units.filter(o=>o.at&&!o.valeDead&&o.jewel>=16&&o.jewel<=22&&o.jewel!==18&&o.jewel!==19&&(arena||o.jewel!==22)):[]}

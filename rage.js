@@ -1,3 +1,4 @@
+import {earnUM} from './umRate'
 import {prisonRay} from './riot'
 import {quake,exert,merged} from './gamma'
 import {foes,realmHit} from './realm'
@@ -25,7 +26,7 @@ export function smash(p,dt,input,boxes,fish,remove){
   else if(u.jewel!==undefined){if(!realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u))return false
    if(u.at&&!u.valeDead){u.valeWind=0;u.valeNext=t+(um?2.3:1.05);u.stung=t+(um?1.48:.3);if(u.jewel!==22){let force=um?8:j.clap>t||j.combo===2?5:2;u.at.x+=force*x/l;u.at.z+=force*z/l;if(j.combo===2){let start=t,prev=0;(j.fx||=[]).push(now=>{let d=min(1,now-start),y=17*d*(1-d);if(!u.at)return false;u.at.y+=y-prev;prev=y;return d<1})}}}
   }else rebound(p,{thing:u,x:q.x,y:q.y+.69,z:q.z,nx:-x/l,ny:.1,nz:-z/l},[x/l,0,z/l],um)
-  if(!um&&u.jewel===undefined)v.charge=min(100,v.charge+9)
+  if(!um&&u.jewel===undefined)earnUM(v,9)
   j.hit=t+.16;return true
  }
  function wave(d,n,front=false,um=false){for(let u of new Set(list)){let q=u.at;if(!q)continue;let x=q.x-a.x,z=q.z-a.z;if(hypot(x,q.y-a.y,z)<d&&(!front||-x*sin(r)-z*cos(r)>.33*hypot(x,z))){if(um&&j.done.has(u))continue;if(um)j.done.add(u);if(hit(u,n,um)){p.impactTime=t-.24;tone('cdn/sfx-heavy-body-thud-on-dirt.mp3',p)}}}}
@@ -35,11 +36,11 @@ export function smash(p,dt,input,boxes,fish,remove){
  if(j.ult>t){if(t>=j.beat&&j.count<3){j.beat+=.7;let d=14+11*j.count++;quake(p,d);wave(d,220,false,true)}return}
  if(input.fight||input.fire||input.trick)j.em=0
  if((input.trick||v.spDodge.pressed)&&!(j.cd>t)){exert(p,1);j.clap=t+.7;j.boom=t+.35;j.cd=t+2;p.spSafe=t+.8}
- if(j.boom&&t>=j.boom){j.boom=0;quake(p,16,true);wave(17,81,true);v.charge=min(100,v.charge+6);for(let i=-3;i<=3;i++){let f=[-sin(r+i*.2),0,-cos(r+i*.2)],h=raycast(a,f,14,p);if(h)rebound(p,h,f,true)}}
+ if(j.boom&&t>=j.boom){j.boom=0;quake(p,16,true);wave(17,81,true);earnUM(v,6);for(let i=-3;i<=3;i++){let f=[-sin(r+i*.2),0,-cos(r+i*.2)],h=raycast(a,f,14,p);if(h)rebound(p,h,f,true)}}
  if(j.clap>t)return
  if(input.fight)j.queue=true
- if(j.queue&&!(j.swing>t)&&!j.pending){j.queue=false;j.combo=j.swing>t-.9?(j.combo+1)%3:0;exert(p,j.combo);j.duration=[.58,.74,.92][j.combo];j.swing=t+j.duration;j.contact=t+j.duration*.51;v.charge=min(100,v.charge+6);tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.67,.65)}
+ if(j.queue&&!(j.swing>t)&&!j.pending){j.queue=false;j.combo=j.swing>t-.9?(j.combo+1)%3:0;exert(p,j.combo);j.duration=[.58,.74,.92][j.combo];j.swing=t+j.duration;j.contact=t+j.duration*.51;earnUM(v,6);tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.67,.65)}
  if(j.contact&&t>=j.contact){j.contact=0;wave([4,5,9][j.combo],65+40*j.combo,!j.combo);if(j.combo)quake(p,j.combo*4)}
  if(input.fire&&!(j.aim>t)&&!(j.swing>t)){exert(p,0);j.pending=true;j.aim=t+.91;j.release=t+.53;tone('cdn/sfx-rock-crumble.mp3',p)}
- if(j.pending&&t>=j.release){j.pending=false;v.charge=min(100,v.charge+4);let from=[a.space,a.x+.7*cos(r),a.y+1,a.z-.7*sin(r)],dir=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],wall=raycast(mainCamera.at,dir,140,p),h=prisonRay(mainCamera.at,dir,wall?.distance||140)||wall,dest=dir.map((d,i)=>[mainCamera.at.x,mainCamera.at.y,mainCamera.at.z][i]+d*(h?.distance||140)),dur=hypot(...dest.map((d,i)=>d-from[i+1]))/78,rock=spawn({at:from,gammaBody:12,passable:true,ends:t+dur+.1});(j.fx||=[]).push(now=>{if(!rock.at)return false;let q=min(1,(now-t)/dur),pos=dest.map((d,i)=>from[i+1]*(1-q)+d*q);rock.at=[from[0],...pos];rock.rotation=[q*11,q*6,0];if(q<1)return true;if(h&&!h.thing?.riot)rebound(p,h,dir,true);rock.size=[.001,.001,.001];for(let i=0;i<14;i++){let d=i*2.4,l=.09+.09*cos(i*4)**2,chip=spawn({at:[from[0],...pos],gammaBody:12,size:[l,l,l],passable:true,rotation:[d,d,0],ends:now+.53});(j.shards||=[]).push({chip,d,now,pos})}for(let u of list)if(u.at&&hypot(u.at.x-pos[0],u.at.y-pos[1],u.at.z-pos[2])<4)hit(u,105);spawn({at:[from[0],...pos],passable:true,ends:now+.15,'fx/emit':{dust:18,out:5,lasts:.41},color:[.6,.04,60]});tone('cdn/sfx-rock-crumble.mp3',rock);return false})}
+ if(j.pending&&t>=j.release){j.pending=false;earnUM(v,4);let from=[a.space,a.x+.7*cos(r),a.y+1,a.z-.7*sin(r)],dir=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],wall=raycast(mainCamera.at,dir,140,p),h=prisonRay(mainCamera.at,dir,wall?.distance||140)||wall,dest=dir.map((d,i)=>[mainCamera.at.x,mainCamera.at.y,mainCamera.at.z][i]+d*(h?.distance||140)),dur=hypot(...dest.map((d,i)=>d-from[i+1]))/78,rock=spawn({at:from,gammaBody:12,passable:true,ends:t+dur+.1});(j.fx||=[]).push(now=>{if(!rock.at)return false;let q=min(1,(now-t)/dur),pos=dest.map((d,i)=>from[i+1]*(1-q)+d*q);rock.at=[from[0],...pos];rock.rotation=[q*11,q*6,0];if(q<1)return true;if(h&&!h.thing?.riot)rebound(p,h,dir,true);rock.size=[.001,.001,.001];for(let i=0;i<14;i++){let d=i*2.4,l=.09+.09*cos(i*4)**2,chip=spawn({at:[from[0],...pos],gammaBody:12,size:[l,l,l],passable:true,rotation:[d,d,0],ends:now+.53});(j.shards||=[]).push({chip,d,now,pos})}for(let u of list)if(u.at&&hypot(u.at.x-pos[0],u.at.y-pos[1],u.at.z-pos[2])<4)hit(u,105);spawn({at:[from[0],...pos],passable:true,ends:now+.15,'fx/emit':{dust:18,out:5,lasts:.41},color:[.6,.04,60]});tone('cdn/sfx-rock-crumble.mp3',rock);return false})}
 }

@@ -1,3 +1,4 @@
+import {earnUM} from './umRate'
 import {foes,realmHit} from './realm'
 import {alarm,bystander} from './reactions'
 import {raycast} from 'lib/ray'
@@ -23,7 +24,7 @@ export function linebacker(p,dt,input,boxes,fish,remove){
   else if(u.jewel!==undefined){if(!realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u))return false
    if(u.at&&!u.valeDead){u.valeWind=0;u.valeNext=t+(um?2.3:1.05);u.stung=t+(um?1.48:.3);if(u.jewel!==22){let force=um?8:j.dash>t||j.combo===2?5:2;u.at.x+=force*x/l;u.at.z+=force*z/l}}
   }else rebound(p,{thing:u,x:q.x,y:q.y+.69,z:q.z,nx:-x/l,ny:.1,nz:-z/l},[x/l,0,z/l],um)
-  if(!um&&u.jewel===undefined)v.charge=min(100,v.charge+9)
+  if(!um&&u.jewel===undefined)earnUM(v,9)
   j.hit=t+.16;return true
  }
  const at=(y=0)=>[a.space,a.x,a.y+y,a.z]
@@ -55,7 +56,7 @@ export function linebacker(p,dt,input,boxes,fish,remove){
  if(j.dash>t){let front=raycast(at(.03),[-sin(j.yaw),0,-cos(j.yaw)],1.5,p);if(front)rebound(p,front,[-sin(j.yaw),0,-cos(j.yaw)],true);radial(68,1.96,false,true);if(input.fight)j.queue=true;return}
  if(input.fight&&j.swing>t)j.queue=true
  if((input.fight||j.queue)&&!(j.swing>t)){
-  let combo=j.swing>t-.65?(j.combo+1)%3:0;reset(j);p.shoulder=p.touchAim=false;j.yaw=p.rotation.y=r;j.combo=combo;j.duration=[.48,.57,.68][combo];j.swing=t+j.duration;j.contact=t+[.163,.29,.389][combo];j.repeat=0;j.drive=t+(combo===2?.15:.091);v.charge=min(100,v.charge+5)
+  let combo=j.swing>t-.65?(j.combo+1)%3:0;reset(j);p.shoulder=p.touchAim=false;j.yaw=p.rotation.y=r;j.combo=combo;j.duration=[.48,.57,.68][combo];j.swing=t+j.duration;j.contact=t+[.163,.29,.389][combo];j.repeat=0;j.drive=t+(combo===2?.15:.091);earnUM(v,5)
   tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.65,1.27-combo*.195)
  }
  if(j.contact&&t>=j.contact||j.repeat&&t>=j.repeat){let second=!j.contact;if(second){j.repeat=0;tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.48,1.5)}else j.contact=0
@@ -64,7 +65,7 @@ export function linebacker(p,dt,input,boxes,fish,remove){
  }
  if(j.swing>t)return
  if(p.shoulder||j.aim>t)j.pitch=k
- if(input.fire&&!(j.next>t)){j.next=t+.44;j.aim=t+.57;j.pitch=k;j.side=1;j.shot=t;j.release=t+.088;p.rotation.y=r;j.em=j.idle=0;v.charge=min(100,v.charge+2)}
+ if(input.fire&&!(j.next>t)){j.next=t+.44;j.aim=t+.57;j.pitch=k;j.side=1;j.shot=t;j.release=t+.088;p.rotation.y=r;j.em=j.idle=0;earnUM(v,2)}
  if(!j.release||t<j.release)return
  j.release=0;tone('cdn/sfx-fast-blade-throw-whistle.mp3',p,.59,1.27+j.side*.09)
  const o=mainCamera.at,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],h=castRim(p,o,d,114),surface=h?{...h}:null

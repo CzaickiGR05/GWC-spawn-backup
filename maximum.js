@@ -1,3 +1,4 @@
+import {earnUM} from './umRate'
 import {cancel} from './mercAction'
 import {sparks} from './poolFX'
 import {alarm,bystander} from './reactions'
@@ -43,7 +44,7 @@ if(p.fallState||v.seat){cancel(j);return}
 if(hypot(m.x,m.z)>.35||p.shoulder||j.super>t||j.slash>t||j.load>t||input.fire||input.fight||input.trick||input.ultimate||m.airborne){j.idle=0;j.em=0}else j.idle=(j.idle||0)+dt;if(j.idle>15)j.idle=0
 if(j.load&&j.load<=t){j.load=0;j.ammo=14}
 let list=(a.space===4||a.space===7)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[];if(fish)list.push(fish);for(let u of near(p,100,'motorArt'))list.push(u)
-function hit(u,n,um=false){let b=boxes.find(o=>o.t===u),q=u.at,x=q.x-a.x,z=q.z-a.z,l=hypot(x,z)||1;if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}else if(u===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6);u.white.pain=1}else if(u.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u);if(u.at&&u.jewel!==22){u.at.x+=x/l*(um?7:.6);u.at.z+=z/l*(um?7:.6);u.valeNext=t+1.4}}else rebound(p,{thing:u,x:q.x,y:q.y+.7,z:q.z,nx:-x/l,ny:.13,nz:-z/l},[x/l,0,z/l],um);if(!um)v.charge=min(100,v.charge+12);j.hitUntil=t+.18;if(!um)sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',p,{gain:.4,rate:1.37})}
+function hit(u,n,um=false){let b=boxes.find(o=>o.t===u),q=u.at,x=q.x-a.x,z=q.z-a.z,l=hypot(x,z)||1;if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}else if(u===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6);u.white.pain=1}else if(u.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u);if(u.at&&u.jewel!==22){u.at.x+=x/l*(um?7:.6);u.at.z+=z/l*(um?7:.6);u.valeNext=t+1.4}}else rebound(p,{thing:u,x:q.x,y:q.y+.7,z:q.z,nx:-x/l,ny:.13,nz:-z/l},[x/l,0,z/l],um);if(!um)earnUM(v,12);j.hitUntil=t+.18;if(!um)sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',p,{gain:.4,rate:1.37})}
 
 if(j.super>t){if(!j.slam&&j.super-t<.79){j.slam=true;let center=[a.space,a.x,a.y-.67,a.z];spawn({poolFX:5,at:center,passable:true,ends:t+.76});sparks(center,true);circle(p,14,14,.3);p.impactTime=t;spawn({passable:true,at:[a.space,a.x,a.y+1,a.z],color:[.64,.26,324],"light/lamp":{intensity:750,range:22,castShadow:false},ends:t+.29});sound('cdn/sfx-heavy-metal-ground-slam.mp3',p,{rate:.67});for(let u of list)if(hypot(u.at.x-a.x,u.at.y-a.y,u.at.z-a.z)<36)hit(u,190,true)}return}
 if(input.ultimate&&v.charge>=100){cancel(j);p.shoulder=p.touchAim=false;p.umLeft=75;j.super=t+1.65;j.slam=false;j.aim=j.slash=0;v.charge=0;p.spSafe=t+1.65;sound('cdn/sfx-jet-ignition-booming-whoosh.mp3',p,{rate:.61});return}
@@ -67,7 +68,7 @@ if((input.fight||j.queue)&&!(j.slash>t)){
  let combo=j.combo!=null&&j.slash>t-.58?(j.combo+1)%3:0
  cancel(j);p.shoulder=p.touchAim=false;j.combo=combo;j.slash=t+.43;j.contact=t+.185;p.rotation.y=r
  if(j.combo===2)j.lunge=t+.16
- v.charge=min(100,v.charge+4);sound('cdn/sfx-metal-disc-fast-whoosh.mp3',p,{rate:1.43-j.combo*.17,gain:.52})
+ earnUM(v,4);sound('cdn/sfx-metal-disc-fast-whoosh.mp3',p,{rate:1.43-j.combo*.17,gain:.52})
 }
 if(j.contact&&t>=j.contact){
  j.contact=0
@@ -85,7 +86,7 @@ if(j.load>t){j.pitch=k;return}
 if((input.reload&&j.ammo<14)||!j.ammo){j.roll=j.vault=j.em=j.idle=0;j.load=t+.8;j.aim=t+1.08;sound('cdn/sfx-metallic-cylinder-click-open-brass-cases-rattling-and-clack-shut.mp3',p,{rate:1.55});return}
 if(p.shoulder||j.aim>t)j.pitch=k
 if(!input.fire||j.next>t)return
-j.em=j.roll=j.idle=j.vault=0;j.aim=t+.74;j.pitch=k;j.next=t+.165;j.side=j.side===1?-1:1;p.shotAt=j.shot=t;j.ammo--;p.rotation.y=r;v.charge=min(100,v.charge+2)
+j.em=j.roll=j.idle=j.vault=0;j.aim=t+.74;j.pitch=k;j.next=t+.165;j.side=j.side===1?-1:1;p.shotAt=j.shot=t;j.ammo--;p.rotation.y=r;earnUM(v,2)
 sound('cdn/sfx-revolver-shot.mp3',p,{gain:.69,rate:j.side===1?1.04:.98})
 let o=mainCamera.at,q=raycast(o,d,135,p),surface=q?{...q}:null,dist=q?q.distance:135,target=null
 for(let u of list){

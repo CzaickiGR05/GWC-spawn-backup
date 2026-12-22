@@ -1,3 +1,4 @@
+import {earnUM} from './umRate'
 import {reachBar} from './scooterPose'
 import {stance} from "./optic"
 import {doom} from './doomProfile'
@@ -125,9 +126,9 @@ export function quip(p,k,tell){let j=state(p);j.emote=k+1;j.until=time.now+2.6;j
 function line(a,b,w,d=.09){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;spawn({passable:true,at:[a.x>950?4:1,a.x+x/2,a.y+y/2,a.z+z/2],rotation:[-Math.atan2(y,hypot(x,z)),Math.atan2(x,z),0],size:[w,w,hypot(x,y,z)],repulse:true,ends:time.now+d})}
 export function weapons(p,d,input,boxes,fish,remove){let j=state(p),v=p.voyage,t=time.now,a=p.at,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,X=-sin(r)*cos(k),Z=-cos(r)*cos(k),Y=sin(k),origin={x:a.x,y:a.y+.46,z:a.z},end={x:c.at.x+X*90,y:c.at.y+Y*90,z:c.at.z+Z*90},list=(a.space===4||a.space===7)?foes():boxes.filter(b=>b.t?.at).map(b=>b.t);if(fish)list.push(fish);for(let o of near(p,65,'motorArt'))if(o!==v.seat)list.push(o)
 let targets=list.filter(o=>o.at&&!o.valeDead).map(o=>{let x=o.at.x-c.at.x,y=o.at.y-c.at.y+(o.jewel>=20?1:0),z=o.at.z-c.at.z,l=x*X+y*Y+z*Z;return {o,l,h:hypot(x-l*X,y-l*Y,z-l*Z),dist:hypot(a.x-o.at.x,a.y-o.at.y,a.z-o.at.z)}}).sort((a,b)=>a.h-b.h)
-function impact(o,n,um=false){if(!o?.at)return;let b=boxes.find(b=>b.t===o),q=o.at;if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,X,Z,8);drop([1,q.x,q.y,q.z],3);remove(o);b.t=null;b.resp=12}}else if(o===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-min(n/5,12));o.white.pain=1}else if(o.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,o);if(o.jewel===20||o.jewel===21){q.x+=X*2;q.z+=Z*2}}else if(o.motorArt!==undefined){o.roadV=0;if(o.velocity){o.velocity.x+=X*5;o.velocity.z+=Z*5}}if(!um)v.charge=min(100,v.charge+9);sound('cdn/sfx-metallic-impact-snap.mp3',p,{gain:.45})}
+function impact(o,n,um=false){if(!o?.at)return;let b=boxes.find(b=>b.t===o),q=o.at;if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,X,Z,8);drop([1,q.x,q.y,q.z],3);remove(o);b.t=null;b.resp=12}}else if(o===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-min(n/5,12));o.white.pain=1}else if(o.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,o);if(o.jewel===20||o.jewel===21){q.x+=X*2;q.z+=Z*2}}else if(o.motorArt!==undefined){o.roadV=0;if(o.velocity){o.velocity.x+=X*5;o.velocity.z+=Z*5}}if(!um)earnUM(v,9);sound('cdn/sfx-metallic-impact-snap.mp3',p,{gain:.45})}
 if(v.hero===5){
- j.heat=max(0,j.heat-d*.39);v.charge=min(100,v.charge+d*1.5)
+ j.heat=max(0,j.heat-d*.39);earnUM(v,d*1.5)
  let area=(r,n)=>{burst({x:a.x,y:a.y-.64,z:a.z},r*.58);for(let u of targets)if(u.dist<r)impact(u.o,n);sound('cdn/sfx-metallic-impact-snap.mp3',p,{rate:.61})}
  if(j.wave){area(7,85);j.wave=false}
  if(input.ultimate&&v.charge>=100&&!(j.command>t)){v.charge=0;j.command=t+3;j.until=0;j.volley=0;j.next=t+3;j.ward=false;j.start=null;j.slam=false;p.umLeft=75;j.hit=new Set();v.hover=true;m.vy=5;sound('cdn/sfx-rising-electric-whine-then-three-second-energy-laser.mp3',p)}

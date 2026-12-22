@@ -1,3 +1,4 @@
+import {earnUM} from './umRate'
 import {fightStep} from './combat'
 import {draw} from './pad'
 export function duty(p,dt){let v=p.voyage,s=p.inquiry,a=p.at,open=v.mode===3&&['search','patrol','block'].includes(s.stage),f=draw(p,null,!open)||{}
@@ -16,6 +17,6 @@ function hit(q,radius){if(!q)return false;let x=q.x-c.x,y=q.y-c.y,k=q.z-c.z,l=x*
 for(let o of [...(s.people||[]),s.person,s.retreat,s.stage==='patrol'?s.target:null,...near(p,50,'locals')])if(hit(o?.at,.85))s.failure='Civilian struck • relieved of duty'
 if(v.story===1)for(let i=0;i<4;i++)if(!s.photos?.[i]&&hit(s.props[i]?.at,.7))s.failure=i===3?'Radio destroyed':'Evidence destroyed'
 if(s.failure||bat)return
-if(s.fish&&hit(s.fish.at,2.8)){s.repel=s.t+12;note('Shark driven off • 12 seconds');v.charge=Math.min(100,v.charge+20);return}
+if(s.fish&&hit(s.fish.at,2.8)){s.repel=s.t+12;note('Shark driven off • 12 seconds');earnUM(v,20);return}
 s.strikes=(s.strikes||0)+1;if(s.strikes>=3)s.failure='Reckless fire • badge suspended';else{note('Unsafe discharge '+s.strikes+'/3 • lost 20 seconds');if(v.story===1)s.left-=20;else s.deadline=(s.deadline||445)-20}
 }

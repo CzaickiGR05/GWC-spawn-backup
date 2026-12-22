@@ -1,3 +1,4 @@
+import {earnUM} from './umRate'
 import {stick,catchSilk} from './sticky'
 import {foes,realmHit} from './realm'
 import {sound} from 'lib/sound'
@@ -49,7 +50,7 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  }else if(box){if((box.hp-=um?100:web?10:25)<=0){drop([1,b.x,b.y,b.z],3);scatter(b.x,b.y,b.z,X,Z,7);remove(o);box.t=null;box.resp=14;sound('cdn/sfx-wood-crate-smash.mp3',p)}}
  else if(o.white){o.white.pain=1;if(o===fish){if(counter){o.silkStop=t+.75;o.biteFX=true}v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-(web?1.4:5))}else if(counter){o.strike=0;o.stalk=-1.2}}
  else if(counter&&o.roadV)o.roadV=0
- if(!um&&o.jewel===undefined)v.charge=min(100,v.charge+(counter?12:web?6:13))
+ if(!um&&o.jewel===undefined)earnUM(v,(counter?12:web?6:13))
  }
  function action(id,d){s.pose=id;s.start=t;s.end=t+d;s.done=false;s.pitch=0;if(id!==17&&id!==18)p.spActionUntil=s.end}
  function pick(melee){let winner,score=1e5

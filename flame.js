@@ -1,3 +1,4 @@
+import {earnUM} from './umRate'
 import {realmHit} from "./realm"
 import { kindle } from "./kindling"
 import {sound} from 'lib/sound'
@@ -14,7 +15,7 @@ for(let b of targets)if(b.t&&Math.hypot(X-b.x,Y-.5,Z-b.z)<R+.64){hit=true;if((b.
 for(let key of ['cape','strand'])for(let o of near(pos,R,key))if(smash(o,N,x,z))hit=true
 for(let o of near(pos,R,'locals'))if(!o.down){trip(o,X,Z);o.kick=[x*6,4,z*6];o.wounds=(o.wounds||0)+1;hit=true}
 if(fish?.at&&v.boss&&Math.hypot(fish.at.x-X,fish.at.y-Y,fish.at.z-Z)<R+3){hit=true;fish.white.pain=1;if(superShot&&v.boss<=5)v.boss=0;else if(power||superShot){let n=Math.min(f.cap||0,N/10,v.boss-1);if(n>0){f.cap-=n;v.boss-=n}}else v.boss=Math.max(0,v.boss-N/10)}
-if(hit&&!power&&!superShot)v.charge=Math.min(100,v.charge+12)
+if(hit&&!power&&!superShot)earnUM(v,12)
 if(superShot){let ring=spark(pos,12,1,.36);ring.rotation=[0,0,0];sound('cdn/sfx-fiery-shockwave-blast.mp3',pos,{gain:.58})}
 if(superShot)spawn({at:pos,ends:t+.4,passable:true,'fx/emit':{fire:superShot?4:1,smoke:.6,out:R*.34,lasts:.46}})
 }
