@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1058,
-  "updatedAt": "2026-12-22T17:55:13.473Z",
-  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel free roam. voyage.js routes missions, heroes and vehicles; Moon Knight adds an outfit-driven modular rig, glide, combat and Khonshu effects to the shared roster and combat systems.",
+  "basedOnSpecVersion": 1067,
+  "updatedAt": "2026-12-22T18:05:35.695Z",
+  "summary": "Gannon’s World Collider combines Amity, Artisans Valley and Marvel free roam. voyage.js routes missions, heroes and vehicles; Moon Knight uses an outfit-driven modular rig with 27 visual cuts, cape variations, combat and Khonshu effects.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity harbor/coast and Brody cases; islandBuild.js builds island things, land/ground.js supplies terrain and water.",
@@ -17,8 +17,8 @@
     "Interface - wiki.js exports collider, channels, dial, rim, backdrop, coastUI, glass, pill, hudPlate; teal/navy, ivory, brass, coral. select.js/skins.js draw their own panels; pad.js HUD and pause.",
     "Screens - titles.js title/settings; select.js world/cast/profile; skins.js wardrobe; pad.js HUD/pause; chart.js/nyAtlas.js Marvel map; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js lists 10 cast entries; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw rigs. Moon Knight: moonRig.js modular body/cape, moonPart.js cuts; vehicles use motorArt.js/vehicles.",
-    "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; wade.js holds fitted portraits. Moon Knight’s white ceremonial armor, gold crescent and unfolding wraps: cdn/value.1e38a0280b7bf5e7b703cd3c3e6b9d937c36dc0ff509d888479bf3065f62a769.webp.",
+    "Characters/models - catalog.js has 10 cast entries; actors.js/leader.js, ssr.js, spiderBody.js, wings.js and iron.js draw rigs. Moon Knight's moonRig.js/moonCuts.js/moonPart.js assemble outfit cuts; vehicles use motorArt.js/vehicles.",
+    "Pictures - fitting.js bust cache serves select.js/skins.js/pad.js; spector.js stores Moon Knight outfit portraits. Knightfall Crescent: weathered linen, midnight lining; cdn/value.60601994611fed709d99632e34f7e27a74ec0f324189acc6ea13fccfee32a337.webp.",
     "Sounds - titles.js regional score, sound/mix.js vehicle engines, maximum.js and moonFight.js combat SFX, lunarLines.js character voice/captions. Example: cdn/sfx-heavy-canvas-flap.mp3.",
     "Effects/materials - impacts.js surface trace; poolFX.js sparks/arcs; lunarGod.js Khonshu assembly and lunarVeil.js veil; look.js moonlit grade; land/ground.js terrain; fief.js/quayEast.js royal surfaces; alloy.js materials.",
     "Repeated play parts - walk.js movement/swim and lunarStep.js glide; aerial.js Peter traversal; combat.js hero attacks incl. moonFight.js; maximum.js Wade attacks; garage.js drive/board; handling.js/chassis.js dynamics; traffic.js cars."
@@ -50,7 +50,7 @@
     "flagship.js - u8 local carrier property, launch(), step(), pipeline, shader and mesh; spawns/draws helicarrier above New York and manages carrierHum; arsenal.js draws hull/runway parts.",
     "hexField.js - schema/pipeline/buffers and Westview boundary; step spawns/removes field and detects players inside; mesh/shader render scarlet seams and ripple.",
     "fleet.js / vehicles/primavera.js / motorArt.js / garage.js - fleet id 26 selects Primavera geometry; garage drives/places/boards; chassis.js and handling.js integrate motion.",
-    "moonFight.js writes per-player p.luna attack/glide state and spawns crescent effects; moonRig.js owns p.moonRig assembly from equipped cuts; lunarGod.js creates timed lunarGod/lunarVeil things."
+    "moonFight.js writes per-player p.luna attack/glide state and crescent FX; moonRig.js owns p.moonRig parts by equipped cut; moonCape.js draws cape, moonPart.js renders cut parts; lunarGod.js creates timed god/veil things."
   ],
   "flows": [
     "world.yml ordered tools → shared environment, arrival, garage then traffic, irisGate, effects and performer presentation; garage before traffic, portraitBody before spiderStage, flagship before hexField; mercRig, moonRig, lunarGod last.",
@@ -63,8 +63,8 @@
     "city.js places flyover instances from linksNY.crossings; flyover.js reads routes, while chassis.js uses linksNY.spanAt, land/ground.js and flightZone.js runway/deck.",
     "land/ground.js.column(space 7) shapes Jersey/New York and western alpine terrain → jersey.js samples land; Latveria road/shore use crownRoad.js and quayEast.js.",
     "maximum.js writes Wade merc/voyage combat fields and spawns FX → mercRig.js reads action for pose; mercPart.js assembles pool* costume cuts; pad.js reads ammo/blink/charge.",
-    "wade.js assigns Wade poolCut and thumbnailAsset → mercPart.js assembles cuts; fitting.js bust/cache supplies skins.js grid and pad.js HUD portraits.",
-    "catalog.js adds spector as hero 9; combat.js calls moonFight.js, walk.js calls lunarStep.js, fitting.js and moonRig.js assemble equipped cuts; Khonshu invoke spawns lunarGod/lunarVeil read by look.js."
+    "wade.js assigns Wade poolCut and thumbnailAsset → mercPart.js assembles cuts; fitting.js bust/cache supplies skins.js grid and pad.js portraits.",
+    "catalog.js registers spector as hero 9; spector.js skin visualOverride.moonCut → fitting.js/moonRig.js select body and cape cut; moonFight.js state drives pose, glide and crescent FX; Khonshu invoke spawns lunarGod/lunarVeil read by look.js."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - per-player walking, jumping, swimming, floor contact and footfalls; walk.move/jump/slow and controls vary; Moon Knight uses lunarStep.js stalk/glide and Wade uses maximum.js acrobat().",
@@ -86,7 +86,7 @@
     "marvel.js owls has 52 atlas pins; Westview/Camp Lehigh and Latverian Castle Doom/Doomstadt indices/placements feed discovery, markers and travel doors. Preserve indices and region coordinates.",
     "Xavier’s campus interior and irisGate doors use space 6; its exterior is space 7. Preserve paired animated-door placement and elevator/bookcase transitions.",
     "world.yml order matters: garage before traffic, irisGate after traffic, portraitBody before spiderStage, iron before liberty/scorch, spiderBody before mercRig; moonRig then lunarGod follow mercRig.",
-    "Scooter is fleet id 26 / Primavera dial; vehicles/primavera.js, garage.js, handling.js, chassis.js, runningLight.js, variator.js and sound/mix.js share its geometry, movement, lights and engine audio."
+    "Scooter is fleet id 26 / Primavera dial; vehicles/primavera.js, garage.js, handling.js, chassis.js, runningLight.js, variator.js and sound/mix.js share its geometry, movement, lights and audio. Moon Knight skin slots 1–28 map to cut IDs 0–27; moonPart encodes k+10*cut in u16."
   ],
-  "basedOnManifest": "74a81aa2038265d62e91715df384b10fcc68177a4e02c98b84938d932ccb6ff9"
+  "basedOnManifest": "623ece394f01f3723684d62e877c29bd0ed3ec3054ea1fb1c6782622b3329130"
 }
