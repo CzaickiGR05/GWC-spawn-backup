@@ -1,7 +1,7 @@
 // Djehuty, herald of the drowned moon. One local assembly and one veil of light.
 export function invoke(p,yaw){let a=p.at;for(let dusk of [false,true])spawn({...(dusk?{lunarVeil:0}:{lunarGod:0}),at:[a.space,a.x,a.y-.9,a.z],rotation:[0,yaw,0],passable:true,ends:time.now+2.85})}
 export const schema='f32',local=true,bounds=24,pointerEvents='none',attributes={seal:'float32x3'}
-export function step(dt){for(let t of having('lunarGod'))t.lunarGod=2.85+time.now-t.ends;for(let t of having('lunarVeil'))t.lunarVeil=2.85+time.now-t.ends}
+export function step(dt){for(let t of having('lunarGod','ends'))t.lunarGod=2.85+time.now-t.ends;for(let t of having('lunarVeil','ends'))t.lunarVeil=2.85+time.now-t.ends}
 export function mesh(m){
  const S=Math.sin,C=Math.cos;let joint=0
  function strip(rows,col){let last;for(let row of rows){if(last)for(let i=1;i<row.length;i++)for(let [x,y,z,w=0] of [last[i-1],last[i],row[i],row[i],row[i-1],last[i-1]])m.vertex(x,y,z,joint,col,w);last=row}}
@@ -49,11 +49,11 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  var o:VertexOutput;let t=lunarGod(k);let j=v.seal.x;let w=v.seal.z;var p=v.at;
  let lift=smoothstep(.41,1.22,t)*(1.-smoothstep(1.26,1.45,t));let hit=smoothstep(1.28,1.45,t)*(1.-smoothstep(1.5,2.24,t));let rise=1.-smoothstep(.03,.68,t);
  let lean=lift*.16-hit*.33;var dy=lean*smoothstep(2.,4.,p.y);
- if(j==1.){let a=.34-.53*lift+.51*hit;p=vec3f(p.x*cos(a)-p.z*sin(a),p.y+p.x*(.16*lift-.24*hit),p.z*cos(a)+p.x*sin(a));}
+ if(j==1.){let a=.25-.47*lift+.22*hit;p=vec3f(p.x*cos(a)-p.z*sin(a),p.y+p.x*(.16*lift-.24*hit),p.z*cos(a)+p.x*sin(a));}
  if(j==2.||j==3.){let f=select(w,1.,j==3.);dy=mix(lean,1.41*lift,f);p.x-=f*.34*lift;p.z-=f*.3*hit;}
  if(j==4.||j==0.){p+=w*vec3f(.28*sin(8.*w-t*6.),.35*sin(w*11.-t*7.+p.x)+hit*.8,.44*cos(w*7.-t*4.));}
  if(j==5.){dy+=w*lift*.86;p.x+=w*.27*lift;}
  p.y+=dy-rise*4.2+smoothstep(2.1,2.85,t)*1.6;p.x-=1.43;p.z+=1.17;o.at=toWorld(p,k);o.stamp=vec3f(v.seal.y,t,p.y);return o;}
 fn castShadow(c:VertexOutput)->bool{return false;}
-fn keep(c:VertexOutput)->bool{let t=c.stamp.y;let f=fract(52.982*fract(dot(floor(c.pixel.xy),vec2f(.06711,.005837))));return f<(smoothstep(.03,.55,t)-smoothstep(2.,2.85,t))*smoothstep(-.1,1.6,c.stamp.z)*.96;}
+fn keep(c:VertexOutput)->bool{let t=c.stamp.y;let f=fract(52.982*fract(dot(floor(c.pixel.xy),vec2f(.06711,.005837))));return f<(smoothstep(.03,.55,t)-smoothstep(2.,2.85,t))*smoothstep(-.1,1.6,c.stamp.z)*1.;}
 fn fragment(c:VertexOutput)->vec4f{let i=c.stamp.x;let n=c.normal;let rim=pow(1.-abs(dot(n,normalize(camera.at-c.at))),2.);let l=.55+.45*dot(n,normalize(vec3f(.8,1.,.2)));var b=vec3f(.016,.035,.078);if(i>.5){b=vec3f(.33,.58,.81);}if(i>1.5){b=vec3f(1.64,1.61,1.46);}if(i>2.5){b=vec3f(.84,.39,.094);}if(i>3.5){b=vec3f(2.3,1.69,.79);}if(i>4.5){b=vec3f(6.,9.,13.);}return vec4f(b*l+vec3f(.44,.84,1.4)*(rim*1.5+.056+.062*sin(c.at.y*38.-c.stamp.y*9.)),1.);}`
