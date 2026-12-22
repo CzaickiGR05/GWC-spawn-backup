@@ -23,7 +23,7 @@ export function pose(p,b,j,d){let v=p.voyage,m=p.motion.move,t=time.now,a=b.axis
  turn(leg,dive?(s>0?.56:1.24):hover?.21+s*.21-.31*fly:s*.56*step+knee*.51,-twist,s*(ward?.22:.06));turn(foot,dive?(s>0?0:-1.75):hover?-.29+s*.19:-knee,0,0)
  let x=hover?-.52:-s*.32*step-.15,y=0,z=.2,el=.36,curl=0
  if(cast){x=2.28;z=.72;el=.47}else if(dive){x=-.78;z=.74}else if(ward){x=.78;z=.34;el=1.36;curl=-1.12}else if(hit&&(s===j.side||!j.side)){x=j.chain===2?-.52+2.58*snap:1.36;y=s*(1.23-2.36*snap);el=j.chain===1?1.1:.19;z=.22}else if(spell&&s===j.side){x=1.38+(j.pitch||0);el=.27;z=.15}else if(e===1&&s>0){z=1.23;x=-.4}else if(e===2){x=.76;el=.87;curl=-1.58;z=.09}else if(e===3&&s>0){x=1;el=1.51;curl=sin(t*7)*.73}else if(e===4){z=.45;el=.8}
- turn(arm,x,y,s*z);turn(hand,el,0,s*curl)
+ turn(arm,x,y,s*(z-.83));turn(hand,el,0,s*curl)
  if(hover||j.hop>t||dive){let id=bodies.rest(b)?.rig?.bones?.[side+'Foot'];if(id!=null){let flare=b[side+'Jet'];if(!flare?.at)flare=b[side+'Jet']=spawn({alloy:1407,passable:true,bone:id,at:[b,0,-.072,0]});flare.alloy=fly>.45?1408:1407;flare.ends=t+.07}}
  }
 }
