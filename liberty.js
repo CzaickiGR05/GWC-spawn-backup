@@ -15,7 +15,7 @@ function dir(a,b){let l=dist(a,b)||1;return [(b.x-a.x)/l,(b.y-a.y)/l,(b.z-a.z)/l
 function plus(a,d,l){return {space:a.space,x:a.x+d[0]*l,y:a.y+d[1]*l,z:a.z+d[2]*l}}
 function ping(p,rate=1){sound('cdn/sfx-sharp-metallic-impact-ping-and-ring.mp3',p,{rate})}
 function flash(a,n=1){spawn({portraitVoice:true,passable:true,at:loc(a),color:[.81,.16,n>2?49:212],'fx/emit':{glow:6*n,fire:n>2?25:0,smoke:n>2?20:0,dust:9*n,out:6*n,lasts:.5},ends:time.now+.15})}
-function beam(a,b,w,h){let d=dir(a,b),l=dist(a,b);spawn({rally:true,at:loc(plus(a,d,l*.5)),rotation:[-Math.asin(d[1]),Math.atan2(d[0],d[2]),0],color:[.86,.23,h],size:[w,w,l],passable:true,ends:time.now+.09})}
+function beam(a,b,w,h){let d=dir(a,b),l=dist(a,b);spawn({rally:true,at:loc(plus(a,d,l*.5)),rotation:[-Math.asin(d[1]),Math.atan2(d[0],d[2]),0],color:[.72,.21,h%360],size:[w,w,l],passable:true,ends:time.now+.09})}
 function wave(a,r){for(let i=0;i<48;i++)beam(pt(a,i*PI/24,0,0,r),pt(a,(i+1)*PI/24,0,0,r),.12,192+i)}
 export function rush(p,m,dt,x,z,jump,r){let j=state(p),t=time.now,v=p.voyage,a=p.at,held=v.dash.held||v.trick.held||p.touchDash
 if(held&&!j.held){j.start=t;j.parry=t+.21;j.blocked=false}if(!held&&j.held&&t-j.start<.23&&!j.blocked&&hypot(x,z)>.3&&t-j.last>1&&!m.airborne){j.roll=t+.39;j.rx=x;j.rz=z;p.spSafe=t+.36;sound('cdn/sfx-baton-air-swoosh-whack.mp3',p)}j.held=held;j.guard=held&&!j.fly;j.ram=j.guard&&z>.45&&t-j.start>.18
@@ -52,5 +52,5 @@ if(b?.avatar&&!seat&&!p.fallState)stance(b,j,t,h)
 let arm=j.guard||team||j.crash>t||j.until>t&&j.e!==1,back=seat||h>.75&&!arm&&t-j.last>1&&j.draw==null,low=j.low||j.land>t,slam=t-j.last<.37&&j.combo===2,fly=j.fly&&!seat
 let q=fly?j.fly.o:team?j.star:seat?null:low?pt(a,r,0,-.79,.12):back?pt(a,r,0,.43,-.23):arm?pt(a,r,-.05,.35,.55):pt(a,r,-.39,.19+(slam?.54:0),.29+(t-j.last<.32?.35:0))
 let at=seat&&b?.at?[b,0,.56,.155]:loc(q||a),rot=seat?[0,PI,0]:fly?[1.4,0,t*23]:low?[PI/2,r,0]:[team?.35:0,r+(back?PI:arm?0:.77),0]
-if(!j.disc?.at)j.disc=spawn({buckler:true,passable:true,at,rotation:rot});j.disc.at=at;j.disc.rotation=rot
+if(back&&!seat&&b?.at){at=[b,0,.35,.22];rot=[0,PI,0]}if(!j.disc?.at)j.disc=spawn({buckler:true,passable:true,at,rotation:rot});j.disc.at=at;j.disc.rotation=rot
 }}
