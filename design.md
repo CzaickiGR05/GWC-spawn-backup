@@ -320,3 +320,4 @@ First Light extension • my timing: 3 live 100-second sweeps, ten contacts each
 2026-12-22 — Stormbreaker no longer spins in flight, idle, combo or throw/recall. Retain Mjolnir spin.
 2026-12-22 — Faster Thor flight: my pick 58 m/s from 33, banking chase with speed and distance sliders.
 2026-12-22 — Thor carries the weapon outboard while running, winds up and recoils on catch. My tuning: .18 s draw (.11 under Odinforce).
+2026-12-22 — Thor flight pose responds to lift, acceleration, braking and turns. Thor Flow controls motion amplitude independently of speed.
