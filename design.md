@@ -387,3 +387,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Creator raised the Ryker’s cap from 30 to 250. Keep two melee slots, spatially local separation and staggered foot checks.
 
 2026-12-22 • Reduce riot damage clutter. My pick: three nearest recently hit inmates, one label each, no change to damage.
+
+2026-12-22 • My crowd variation: five timed collapses, four knockout voices and four heavy fall voices. Limit overlapping cries during area hits.
