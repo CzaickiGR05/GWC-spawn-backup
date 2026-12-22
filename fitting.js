@@ -150,9 +150,9 @@ export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_do
  if(typeof spawnSpider!=="function"||!skin||bust(idx,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
  let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94
  if(!sitter){
- const d=.68*h/(l*2*Math.tan(.24)),body=idx>=6?spawn({fitting:true,passable:true,at:[3,0,49.01,5-d],rotation:[0,Math.PI-.29,0],printRun:edition(skin),avatar:{person:costume(rigs,idx,skin),grounded:true},size:[rigs[idx].width,rigs[idx].height,rigs[idx].width]}):iron?suit([3,0,49.4,5-d],Math.PI-.29,skin.visualOverride?.mark):spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
+ const d=.68*h/(l*2*Math.tan(.24)),body=idx>=6?spawn({fitting:true,passable:true,at:[3,0,idx===7?49.32:49.01,5-d],rotation:[0,Math.PI-.29,0],printRun:edition(skin),avatar:{person:costume(rigs,idx,skin),grounded:true},size:[rigs[idx].width,rigs[idx].height,rigs[idx].width]}):iron?suit([3,0,49.4,5-d],Math.PI-.29,skin.visualOverride?.mark):spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
  if(!body)return
  sitter={skin,body,wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
  }
- if(++sitter.age>6&&time.now-sitter.start>.28&&!sitter.failed.has(skin))shoot(sitter,skin,w*.5,h*.5,l)
+ if(++sitter.age>6&&time.now-sitter.start>(idx===7?1.65:.28)&&!sitter.failed.has(skin))shoot(sitter,skin,w*.5,h*.5,l)
 }
