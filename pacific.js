@@ -18,6 +18,6 @@ y+=(35.21-y)*campus
 x-=400;z+=240
 if(z>900){let beach=2.2-.046*(z-1040)+.35*s(x*.064),lip=959+6*s(x*.042)+3*c(x*.14)+ease((abs(x+6720)-180)/140)*22*s(x*.023);let cut=ease((z-lip)/48),road=ease((56-abs(x+6580))/38);y+=(beach-y)*(cut+(ease((z-900)/144)-cut)*road)}
 if(z<670)y+=(35.21-y)*ease((50-abs(x+6240))/33)*ease((z-435)/58)
-if(abs(x+6750)<5&&z>=944&&z<1037)y=Math.min(y,35.14-(z-944)*.362);if(x>-6870&&x< -6808&&z>976&&z<1013)y=Math.min(y,26.65);let rr=Math.hypot(x+7050,z-773),inland=x< -7050?rr:abs(z-773)
+if(abs(x+6750)<5&&z>=944&&z<1037)y=Math.min(y,35.14-(z-944)*.362);let mx=x+6840,mz=z-964;if(abs(mx)<65&&mz> -24&&mz<60){let lip=33-.005*mx*mx+1.7*s(mx*.4);let ledge=35.21-33*ease((mz-lip)/19);y+=(ledge-y)*ease((65-abs(mx))/10)*ease((mz+24)/13);if(mx> -22&&mx<33&&mz>13&&mz<46||mx>21&&mx<33&&mz> -4&&mz<=13)y=Math.min(y,26.35)}let rr=Math.hypot(x+7050,z-773),inland=x< -7050?rr:abs(z-773)
 y+=point*(35.21-y)*ease((z-505)/120)*(1-ease((z-888)/64));y+=point*rug*(27*ease((74-inland)/55)+51*ease((inland-112)/106))*ease((956-z)/76)
 return Math.max(-32,Math.min(y,edge*(.29+.31*point)))}
