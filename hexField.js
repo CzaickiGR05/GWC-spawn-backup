@@ -30,7 +30,7 @@ let col=vec3f(.71,.005,.024)*plasma+vec3f(2.7,.28,.21)*(seam+ring*3.);
 return vec4f(col,clamp((.21+.24*plasma+.42*seam+ring)*(1.-.87*broadcast50[0]),.025,.93));}
 fn sitcom50(c:vec3f,uv:vec2f)->vec3f{
 let m=broadcast50[0];let pop=max(0.,1.-broadcast50[1]/.6)*broadcast50[2];if(m+pop<=0.){return c;}
-let px=uv*camera.resolution;let tick=floor(camera.time*24.);let noise=snow50(floor(px*.77)+tick)-.5;let row=snow50(vec2f(floor(px.y*.33),tick))-.5;let shift=vec2f((.015+.022*row)*pop,0.)+v*.025*sin(length(v)*59.-broadcast50[1]*58.)*pop;
+let px=uv*camera.resolution;let tick=floor(camera.time*24.);let noise=snow50(floor(px*.77)+tick)-.5;let row=snow50(vec2f(floor(px.y*.33),tick))-.5;let v=uv-.5;let shift=vec2f((.015+.022*row)*pop,0.)+v*.025*sin(length(v)*59.-broadcast50[1]*58.)*pop;
 let split=vec3f(scene(uv+shift).r,c.g,scene(uv-shift).b);
-let l=dot(c,vec3f(.29,.62,.09));let v=uv-.5;let bw=clamp(1.14*l-.045+.065*sin(3.14*l),.004,1.)*(1.-.64*dot(v,v))+.028*noise+.007*sin(px.y*2.7);
+let l=dot(c,vec3f(.29,.62,.09));let bw=clamp(1.14*l-.045+.065*sin(3.14*l),.004,1.)*(1.-.64*dot(v,v))+.028*noise+.007*sin(px.y*2.7);
 return max(vec3f(0.),mix(mix(c,vec3f(bw),smoothstep(0.,1.,m)),clamp(split,vec3f(0.),vec3f(1.)),pop*.65)+pop*(noise*.51+row*.17+.12));}`
