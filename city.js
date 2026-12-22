@@ -6,7 +6,8 @@ function box(x,y,z,w,h,d,c=steel,k=3,r=0,roll=0,solid=true){return spawn({ny:tru
 function sign(x,y,z,text,font=94,color='#ffe29f'){spawn({ny:true,passable:true,at:[7,x,y,z],rotation:[0,0,0],style:`white-space:nowrap;font:1000 ${font}px Arial;color:${color};background:#0d2030;padding:16px 30px;text-shadow:0 0 9px ${color}`,text})}
 function tree(x,z,t=1){spawn({ny:true,borough:Math.abs(Math.floor(x+z))%5,passable:true,at:[7,x,0,z],size:[t,t,t]})}
 export function clear(){for(let t of having('ny')){t.engine?.stop(.1);destroy(t)}}
-export function build(){
+import {prison} from './prison'
+export function build(){prison(box,sign,tree);
 for(let tier=0;tier<4;tier++)spawn({ny:true,bleachers:tier,at:[7,-2160,0,60],passable:true})
 spawn({ny:true,shea:true,at:[7,-2160,0,60],passable:false});sign(-2160,10,169,'S H E A    S T A D I U M',177)
 spawn({ny:true,passable:false,at:[7,-2800,-41.35,0],color:[.46,.075,211],size:[9200,80,9200],'water/body':{clear:3.8,waves:[.33,.64]}});for(let u=-4;u<=8;u++)for(let v=-7;v<=5;v++){
