@@ -47,7 +47,7 @@ turn(-4.54,1.91,46.84,0,()=>{let oval=(w,h,z)=>Array.from({length:96},(_,i)=>[w*
 function facade(x,z,a,w,holes,y=0,H=10.9){turn(x,y,z,a,()=>{let l=-w/2;for(let [X,n,h=2.85,ys=[1.91,6.46]] of holes){let r=n*.435;block(stone,(l+X-r)/2,0,-.19,X-r-l,H,.38);let t=0;for(let Y of ys){if(Y>t)block(stone,X,t,-.19,r*2,Y-t,.38);t=Y+h}if(t<H)block(stone,X,t,-.19,r*2,H-t,.38);l=X+r}if(w/2>l)block(stone,(l+w/2)/2,0,-.19,w/2-l,H,.38)})}
 facade(0,14.5,0,11,[[0,6,3.6,[0,5.83]]]);facade(0,9.5,0,14,[[0,4,4.12,[2.74]]],10.9,9.6);block(stone,0,10.9,-17.31,14,9.6,.38);block(stone,0,0,-17.31,14,10.9,.38);block(roof,0,20.36,-4,14,.28,27)
 for(let s of [-1,1]){
-block(stone,6.84*s,10.9,-4,.32,9.6,27);block(stone,6.83*s,0,-15.35,.34,10.9,4.3)
+block(stone,6.84*s,10.9,-10.5,.32,9.6,14);block(stone,6.84*s,10.9,4.5,.32,9.6,10);block(stone,6.84*s,14.04,-2,.32,6.46,3);block(stone,6.83*s,0,-15.35,.34,10.9,4.3)
 facade(7.56*s,16.18,0,4.74,[[0,1,2.67,[2.21,6.61]]]);block(stone,9.77*s,0,12.79,.32,10.9,6.78);block(stone,5.3*s,0,15.29,.29,10.9,1.78)
 facade(14*s,9.5,0,8.5,[[-2,2],[2,2]]);facade(29.5*s,9.5,0,3.5,[[.1*s,2]]);facade(23*s,13,0,9.6,[[0,4]]);facade(23*s,-17,pi,9.6,[[0,4]]);facade(12.6*s,-13.5,pi,11.2,[[-.4*s,4]]);facade(29.5*s,-13.5,pi,3.5,[]);facade(31.25*s,-2,s*pi/2,23,[-2,-1,0,1,2].map(i=>[4.25*i,3]));for(let k of [-1,1])for(let z of [-15.25,11.25])block(stone,23*s+k*4.64,0,z,.32,10.9,3.5)
 for(let [X,Z,W,Y,H] of [[23,13.35,2.61,11.27,1.86],[14.8,9.92,1.74,11.33,1.19]]){let x=s*X;block(stone,x,10.75,Z,W,Y-10.75,.18);for(let k of [-1,1]){let w=X===23?5.12:2.36;paint(stone);g.quad([x+k*W/2,10.78,Z],[x+k*w,10.78,Z],[x+k*(X===23?2.8:.87),Y+H+.3,Z],[x+k*W/2,Y+H+.3,Z]);g.restore()}}

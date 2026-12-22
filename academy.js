@@ -29,6 +29,6 @@ for(let i=0;i<4;i++){let x=s*(i%2?25:14),z=i<2?-8.72:4.7;at(x,Y,z,0,()=>{b(rug,0
 // tower landing and loft
 for(let s of [-1,1])for(let y of [.91,5.58])at(s*7.49,y,12,0,()=>{table(0,0);sofa(0,-1.5,green);chandelier(0,3,0)})
 for(let y of [.91,5.58])for(let x of [-6,6]){b(oak,x,y,-12.95,.53,4.67,.56);b(gold,x,y+2.36,-12.55,.33,.28,.35);b(lamp,x,y+2.64,-12.55,.25,.52,.25,12)}
-b(oak,0,18.36,-4,13.6,.23,26.45);at(0,10.91,0,0,()=>{b(rug,0,0,0,8,.04,7);table(0,0,3.4);sofa(0,-1.33,green);for(let i=-1;i<=1;i++)books(i*3.21,-12);chandelier(0,3.64,0)})
+b(oak,0,18.36,-4,13.6,.23,26.45);at(0,10.91,3,0,()=>{b(rug,0,0,0,8,.04,7);table(0,0,3.4);sofa(0,-1.33,green);for(let i=-1;i<=1;i++)books(i*3.21,-15);chandelier(0,3.64,0)})
 for(let s of [-1,1]){for(let x of [14,23])at(x*s,10.91,1,0,()=>{table(0,0);books(0,-4);sofa(0,3,blue)});b(oak,s*6.21,5.58,-9,2.14,3.61,1.13);b(gold,s*6.21,7.25,-8.4,.21,.26,.12);b(oak,s*5.76,10.91,-9,1.49,3.61,1.13)}
 },surfaces)}
