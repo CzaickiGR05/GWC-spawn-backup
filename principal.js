@@ -6,7 +6,7 @@ import {namesNY,inNY} from './cityVoice'
 import {equipped} from './outfits'
 
 // This device hears its own performer, never a network copy of someone else's queue.
-const rank={roam:0,combat:1,world:2,ride:3,emote:4,skin:5,back:6}
+const rank={roam:0,combat:1,world:2,traffic:2,ride:3,emote:4,skin:5,back:6}
 function interval(){return 35+25*Math.random()}
 function state(p){return p.lineDesk??={bags:new Map(),queue:[],active:null,vuAt:-1e6,combatAt:-1e6,alert:-1e6,rest:interval()}}
 // Use the same cheek and jaw controls as the Amity performances. Sample the
@@ -17,7 +17,7 @@ function mouth(a,p){
  const b=p.performer
  if(!a.face){a.face=b;if(!b['avatar/mood'])b['avatar/mood']={on:3}}
  if(a.face!==b||!b['avatar/mood'])return
- if(!curves.has(a.file)){
+ if(!curves.has(a.file)&&typeof speaker()?.decodeAudioData==='function'){
   curves.set(a.file,null)
   files.bytes(a.file).then(bytes=>speaker().decodeAudioData(new Uint8Array(bytes).buffer)).then(buffer=>{
    const samples=buffer.getChannelData(0),stride=Math.round(buffer.sampleRate/25),envelope=[]
@@ -82,6 +82,7 @@ function submit(p,i,kind,key,options){
  if(kind==='ride'&&now-j.vuAt<10)return
  if(kind==='back')clear(j)
  if(kind==='skin'){cut(j);j.queue.length=0}
+ if(kind==='ride'&&j.active?.kind!=='back')cut(j)
  if(j.active&&(j.active.kind==='roam'||kind==='emote'&&j.active.kind==='emote'||rank[kind]>rank[j.active.kind]&&j.active.kind==='combat'))cut(j)
  j.queue=j.queue.filter(a=>a.kind!==kind&&a.kind!=='roam'&&a.expire>=now)
  const item={i,actor,kind,key:actor.id+'/'+kind+'/'+key,options,expire:now+(kind==='world'?10:5)}
@@ -90,6 +91,14 @@ function submit(p,i,kind,key,options){
 export function wardrobeLine(p,i,skin){
  const a=cast[i];if(!a?.isSpeaking){clear(state(p));return}
  submit(p,i,'skin',skin.id,a.dialogue?.skinReactions[skin.id])
+}
+// Retain the original replies to a driver, but play them through the same channel.
+export function driverReply(p,i,text,clip){
+ const d=cast[i]?.dialogue
+ if(!d||!clip||p?.voyage?.hero!==i||!p.voyage.seat?.traffic)return
+ const line=text.replace(/\[.*?\]\s*/g,'')
+ d.clips[line]=clip
+ submit(p,i,'traffic','car',[line])
 }
 export function gestureLine(p,k){let i=p.voyage.hero;submit(p,i,'emote',k,cast[i]?.dialogue?.emotes[signs[k]])}
 export function landed(p){const j=state(p);j.hit=time.now}

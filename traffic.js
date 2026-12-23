@@ -1,8 +1,8 @@
 import {takes as revoice} from './radioEdits'
-import {delivery} from "./delivery"
+import {driverReply} from './principal'
 import {jack} from "./jackLines"
 let reply,alternates=[0,0,0,0],dialog
-function line(i){if(!jack[i])return;let [who,text,url]=jack[i];let owner=mainCamera?.eye?.own;if(who!=="D"&&(owner?.profileLive||owner?.voyage?.hero!==({Q:1,B:0,P:3})[who]))return;dialog?.stop(.1);dialog=sound(revoice["jack"+i]||url,null,{group:"voice",rate:delivery(who==="Q"?1:who==="P"?3:0)});if(mainCamera?.eye?.own?.voyage?.hideDialogue)return;spawn({text:(who==="B"?"BRODY":who==="Q"?"QUINT":who==="P"?"SPIDER-MAN":"DRIVER")+"   /   "+text,style:"position:absolute;bottom:18%;left:50%;transform:translateX(-50%);font:bold 16px Arial;color:#ffedc9;background:#051727db;padding:8px 14px;max-width:70%;",ends:time.now+(i>3?2:3.5)})}
+function line(i){if(!jack[i])return;let [who,text,url]=jack[i];let owner=mainCamera?.eye?.own;if(who!=="D")return driverReply(owner,({Q:1,B:0,P:3})[who],text,revoice["jack"+i]);dialog?.stop(.1);dialog=sound(revoice["jack"+i]||url,null,{group:"voice",rate:1});if(mainCamera?.eye?.own?.voyage?.hideDialogue)return;spawn({text:(who==="B"?"BRODY":who==="Q"?"QUINT":who==="P"?"SPIDER-MAN":"DRIVER")+"   /   "+text,style:"position:absolute;bottom:18%;left:50%;transform:translateX(-50%);font:bold 16px Arial;color:#ffedc9;background:#051727db;padding:8px 14px;max-width:70%;",ends:time.now+(i>3?2:3.5)})}
 import {loop} from './geography'
 import {settle,pavement} from './chassis'
 import {sound} from './heroMix'
