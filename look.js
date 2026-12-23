@@ -297,7 +297,8 @@ fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon*mix(vec3f(1.),vec3f(1.1
        let farEnd=select(smoothstep(9.,85.,dEnd),1.,!(dEnd>0.));
        let fadeEnd=1.-smoothstep(36.,56.+16.*farEnd,endRange);
        let twilight=mix(c,vec3f(.075,.026,.155)*(.38+dot(c,vec3f(.25,.6,.15))),smoothstep(0.,.78,fadeEnd));
-       return twilight*(1.-smoothstep(.14,1.,fadeEnd))*smoothstep(4.,0.,0.) + (c-twilight*(1.-smoothstep(.14,1.,fadeEnd)))*select(1.-smoothstep(5.,10.,dEnd),0.,!(dEnd>0.));
+       let keepNear=select(1.-smoothstep(5.,10.,dEnd),0.,!(dEnd>0.));
+       return mix(twilight*(1.-smoothstep(.14,1.,fadeEnd)),c,keepNear);
      }
    }
  }
