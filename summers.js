@@ -25,3 +25,7 @@ scott.skins.slice(0,7).forEach((s,i)=>{s.quartz=i+1;s.categoryId='standalone';s.
 scott.skins[1].description='Classic navy cowl, gold visor and folded yellow boots.'
 scott.skins[3].description='Navy tactical armor with a yellow-edged asymmetric harness and silver tech visor.'
 scott.skins[5].description='Long-haired Prelate Summers with gold wraparound visor, bandolier and plated left arm.'
+scott.skinCategories.push({id:'gwcog',label:'GWCOG',sortOrder:2})
+scott.skins.push({...scott.gwcog,id:'cyclops_gwcog_sir_optix',categoryId:'gwcog',subcategoryLabel:'GWCOG',isUnlocked:false,isDefault:false,gannoidsValue:0,firstAppearance:'Gannon’s World Collider',description:'Paladin of the ruby dawn. A winged sallet and fluted cobalt plate bear the radiant cross.',eligible:scott.original,visualOverride:{opticCut:0}})
+scott.skins.slice(7,21).forEach((s,j)=>{let i=j+7;s.quartz=i+1;if(i<20){s.categoryId='standalone';s.subcategoryLabel='Standalone'}s.thumbnailAsset=null;s.shaderProfile=i===20?'pbr_realistic':'comic_cel_shaded';s.visualOverride={...s.visualOverride,shaderProfile:s.shaderProfile}})
+scott.skins[7].description='A torn navy cowl and battered gold optics barely conceal the decay underneath.'

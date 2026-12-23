@@ -542,3 +542,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Cap batch four: seven in-place armor rebuilds, four realistic and three inked Rivals, portraits from the same articulated meshes. No attached shields.
 2026-12-23 — Final Cap batch: five Standalone refits plus playable Supremacy Protocol from GWCOG profile, existing 25-LBO condition retained with economy off. Four inked, two PBR. Compact jet wings and rippling mantle.
 2026-12-23 — Scott’s first seven moved to Standalone in place with bespoke quartz rigs and 3D portraits. Doomsday remains default. Combat optics independent.
+2026-12-23 — Scott slots 8–20: standalone comic refits, procedural gear and 3D busts. GWCOG Sir Optix from the profile now occupies slot 21 with five-hour eligibility, available with economy off. No changes to live optics.
