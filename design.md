@@ -576,3 +576,4 @@ Steve uses his existing 165 HP fallback profile for crash and blast damage too.
 2026-12-23 • By request, successful Steve placements cycle dirt, dirt, grass instead of cobblestone; reset when empty. Sword and bow use supplied pixel sheets.
 2026-12-23 • Minecart has no running lights. Uploaded powered rails follow the cart in both directions; the redstone itself glows.
 2026-12-23 • Aerial foliage contact sheds matching leaves from the player for one second after last contact.
+2026-12-23 • Standalone slot 14 Jason Universe uses a dedicated realistic cut on the existing Friday rig, no baked weapons.

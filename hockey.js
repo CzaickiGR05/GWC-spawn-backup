@@ -1,13 +1,14 @@
+import {ward,weather} from './universeWard'
 import {finish,last,pixels} from './finalFriday'
 import {details,wear} from './lakeCuts'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true,bounds=5
-export const shader=material().replace('struct VertexOutput {','struct VertexOutput { cloth: vec3f,').replace('c.flat = false;', 'c.cloth=v.at;c.flat = false;').replace('return Painted_(',`let q=c.cloth;let stain=sin(q.y*43.+sin(q.z*32.)*3.)*sin(q.x*33.+sin(q.y*51.));color*=.91+.12*stain+.077*sin(q.x*953.+q.y*775.+q.z*911.);if(hockey(c.thing)==9.&&color.r>color.g*2.){color*=.12+.43*(abs(floor(q.x*14.)%2.)+abs(floor(q.y*14.)%2.));}${wear}${finish}return Painted_(`)
+export const shader=material().replace('struct VertexOutput {','struct VertexOutput { cloth: vec3f,').replace('c.flat = false;', 'c.cloth=v.at;c.flat = false;').replace('return Painted_(',`let q=c.cloth;let stain=sin(q.y*43.+sin(q.z*32.)*3.)*sin(q.x*33.+sin(q.y*51.));color*=.91+.12*stain+.077*sin(q.x*953.+q.y*775.+q.z*911.);if(hockey(c.thing)==9.&&color.r>color.g*2.){color*=.12+.43*(abs(floor(q.x*14.)%2.)+abs(floor(q.y*14.)%2.));}${wear}${finish}${weather}return Painted_(`)
 export function mesh(m,l,t){build(m,g=>{let j=t.hockey>>4,k=t.hockey%16,S=[.399,.044,120],D=[.283,.012,249],H=[.56,.093,43],L=[.24,.036,53],B=[.09,0,0],W=[.82,.059,82],R=[.45,.17,26],M=[.698,.018,255],ss=[-1,1];g.roughness(.87);g.smooth(1)
 function e(c,x,y,z,a,b,d){g.color(...c);g.sphere([x,y,z],[a,b,d],26)}function p(c,a,r){g.color(...c);g.tube(a,r,14)}function box(c,x,y,z,w,h,d,b=.004){g.color(...c);g.box([x-w,y-h,z-d],[x+w,y+h,z+d],b)}
 let plate=j===8&&k>=12;if(plate)k-=10
-if(j===11)return pixels(k,box)
+if(j===13)return ward(g,k,e,p,box);if(j===11)return pixels(k,box)
 if(j>=7){S=[[.445,.037,249],[.154,.007,272],[.405,.051,69],[.286,.027,57],B,[.228,.009,33]][j-7];D=j===9?[.19,.012,255]:j===10?[.37,.042,88]:S;H=j===7?[.427,.115,34]:j===10?[.57,.074,52]:plate?[.372,.062,46]:j===8&&k===1?[.47,.073,46]:[.156,.012,49];W=j===8?M:j===7?[.784,.038,88]:j===12?[.269,.018,48]:j===9?[.738,.085,85]:[.818,.079,84];if(j===9||j===12||j===8)L=[.15,.008,49];if(j===12||j===8)R=W;if(j===8&&k===1)g.metalness(.79)}else if(j){
 S=[null,[.364,.034,255],[.289,.023,134],[.225,.026,248],[.329,.032,85],[.318,.043,112],[.205,.008,245]][j];D=[null,[.275,.058,258],[.485,.037,56],S,[.309,.018,66],[.26,.022,79],S][j];W=j===5?[.68,.096,87]:j===4?[.822,.062,87]:[.785,.102,81];L=j>=4?[.193,.019,49]:[.178,.015,54];if(j>=4)H=[.243,.041,46];if(k===3&&j===4)H=[.585,.096,62];if(k===3&&j===6)H=L;if(j===6)g.roughness(.183)
 }
