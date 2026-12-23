@@ -485,3 +485,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Underwater drag slows walking, melee and throw timing. Knives decelerate, arc downward and shed bubbles. Lake depths use blue distance scattering.
 2026-12-23 • Jason pushes off only from the bottom, tucks his knees, coasts up against water drag and settles back under capped sinking speed. Regular land jumps unchanged.
 2026-12-23 • Separate rising bubble streams anchored on lakebed seeps, with wider release at mask and boots.
+2026-12-23 • Leaving submerged Jason by wheel or same-world character select places the replacement at the water surface at his exact X/Z, clearing dive and lakebed motion.

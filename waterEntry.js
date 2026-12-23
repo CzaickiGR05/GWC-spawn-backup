@@ -34,3 +34,13 @@ fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{
  return VertexOutput(toWorld(pos,k),v.at.xy,select(vec3f(.63,.85,.96),vec3f(.2,.34,.44),camera.space==9u)*(.45+.65*n.z));}
 fn keep(c:VertexOutput)->bool{let r=dot(c.uv,c.uv);return r<.24&&hash(u32(c.pixel.x),u32(c.pixel.y)).x>smoothstep(.01,.245,r)*.94;}
 fn fragment(c:VertexOutput)->vec4f{return vec4f(c.col*(.87+c.uv.y*.52),1.);}`
+
+export function surfaceSwap(p,from,to){
+ if(from!==17||to===17)return
+ const a=p.at,m=p.motion.move,d=submerged(a.space,a.x,a.y,a.z)
+ if(!(d>0))return
+ a.y+=d
+ m.x=m.z=m.y=m.vy=0;m.airborne=false;m.swims=true
+ p.jLeap=p.dip=p.dropTop=null;p.jOnBed=p.sunkWalk=p.waterDrive=false
+ p.strokeX=a.x;p.strokeZ=a.z
+}

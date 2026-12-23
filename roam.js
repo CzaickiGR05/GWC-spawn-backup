@@ -1,3 +1,4 @@
+import {surfaceSwap} from './waterEntry'
 import {delivery} from './delivery'
 import {exert} from './exertion'
 import {wander,boardVoice} from './wander'
@@ -39,7 +40,7 @@ let refreshed=-1
 let pose=0,dorsal=null,fear=0,passed=false
 const bell={name:'Ring pier bell',x:1.9,z:-33}
 import {clearSelection} from './select'
-export function respawn(p,stop){p.optic=null;p.voyage.hover=false;p.voyage.jet=0;p.armor=null;if(stop){let a=stop.at;if((a[0]===9?4:a[0]===4?2:a[1]< -1500?3:1)!==p.voyage.destination)stop=null}clearHunt(p);if(p.player===me)clearSelection();cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=stop?.at??worlds[(p.voyage.destination||1)-1].spawn;p.rotation.y=stop?.r??0;p.reviveStop=null;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=0;c.eye.look.turn=p.rotation.y}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
+export function respawn(p,stop){p.optic=null;p.voyage.hover=false;p.voyage.jet=0;p.armor=null;if(stop){let a=stop.at;if((a[0]===9?4:a[0]===4?2:a[1]< -1500?3:1)!==p.voyage.destination)stop=null}clearHunt(p);if(p.player===me)clearSelection();cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=stop?.at??worlds[(p.voyage.destination||1)-1].spawn;surfaceSwap(p,stop?.fromHero,p.voyage.hero);p.rotation.y=stop?.r??0;p.reviveStop=null;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=0;c.eye.look.turn=p.rotation.y}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
 const brodyLines=[
  // [subtle natural North Jersey and New York metro accent, understated, friendly] Morning. Everything quiet down here? ...Good, let’s keep it that way.
  "cdn/value.5ce2d68b3a14c78b0fb5c435355ba2d285d3fb07cd96d7bc1ca0398fc3eb37f2.mp3",
@@ -143,7 +144,7 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
  if(!v.inGame||m===3)p.castReturn=null
  else if(!p.castReturn&&(m===4||m===1||m===2)&&!p.at.parent){
   const a=p.at
-  p.castReturn={at:[a.space,a.x,a.y,a.z],r:p.rotation.y,world:a.space===9?4:a.space===4?2:a.space===7||a.space===6?3:1}
+  p.castReturn={fromHero:v.hero,at:[a.space,a.x,a.y,a.z],r:p.rotation.y,world:a.space===9?4:a.space===4?2:a.space===7||a.space===6?3:1}
  }
  if(m===3&&garage(p,dt,n)){draw(p,null,true);holster(p);return}let f=draw(p,near),key=overlay(p,n),go=select(p,{...n,world:v.map.pressed},photos);if(m<3){if(!v.inGame){if(dorsal){destroy(dorsal);dorsal=null}}if(go==='title'){v.mode=0;v.inGame=false;select(p,{},photos)}if(go==='deploy'){fightStep(p,dt,{});v.mode=3;v.inGame=true;v.cool=v.charge=0;dress(p,v.hero);respawn(p,p.castReturn?.world===v.destination?p.castReturn:v.hero===6&&v.destination===3?{at:cast[6].owl.arrival,r:0}:v.hero===4&&v.destination===3?{at:cast[4].owl.arrival,r:-1.57}:null);if(v.hero===8)tell('F • Katanas   /   Click • Dual pistols   /   Shift • Bodyslide   /   Q • Galactipool',5);else if(v.hero===7)tell('Hold Shift to guard • Tap to parry • Hold click for Power Throw • T to Assemble',6);else if(v.hero===4)tell("Double tap Space or Cross to hover   •   Forward + Shift or R1 to jet",5);else if((v.hero===3||v.hero===14||v.hero===16)||v.destination===1||v.destination===2)tell((v.hero===3||v.hero===14||v.hero===16)?(pointer.touch?'Jump, then hold SWING':v.lt.label?'Jump, then hold R1   /   Release and jump to launch':'Space, then hold right click   /   Release and jump to launch'):v.destination===2?'Artisans   •   Explore the valley':'Break crates to charge up. Ring the bell at the pier’s end.',5)}if(go==='resume'){v.destination=p.castReturn?.world??(p.at.space===9?4:p.at.x< -1500?3:p.at.x>950?2:1);v.mode=3};return}
  if(m!==3){if(key===7){hidePause();openSkins(p,v.hero);return}if(key===4){v.mode=6;return}if(key===5||key===6){if(key===6&&!(v.cleared&1))return;p.findCase=key===6?4:5;v.mode=3;overlay(p,{});v.mode=5;return}if(key===0)v.mode=3;if(key>0&&(LevelManager.canChange(p)||p.paddling&&key!==1)){v.mode=[3,1,2,0][key];if(key===3){v.inGame=false;v.destination=0;fightStep(p,dt,{});garage(p,dt,n);draw(p,null);overlay(p,{})}else v.destination=v.destination||1}return}

@@ -1,3 +1,4 @@
+import {surfaceSwap} from './waterEntry'
 import {reveal} from "./colliderShift"
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cast,unlocked,LevelManager} from './catalog'
@@ -60,7 +61,7 @@ function close(p,i){let s=p.relay,v=p.voyage;destroy(s.root);p.relay=null
  if(i==null||i===v.hero||!can(p)||!playable(p,i))return
  leaveKit(p);p.bark?.stop(.08);p.emTime=-99;p.shore=null;p.glide=p.flapped=p.rush=p.touchWing=p.touchDash=p.shoulder=p.touchAim=false
  p.shotAt=p.lastSwing=-10;p.weaponQuiet=6.5;p.restStart=time.now;p.nextCue=time.now+4
- p.spTouchDive=p.spTouchHold=p.spTouchPerch=false;p.spEmote=null;p.spActionUntil=0;v.spPose=0;reveal();v.hero=i;v.panic=!i&&p.motion.move.swims;remember(v);dress(p,i);tick(.82)
+ p.spTouchDive=p.spTouchHold=p.spTouchPerch=false;p.spEmote=null;p.spActionUntil=0;v.spPose=0;surfaceSwap(p,v.hero,i);reveal();v.hero=i;v.panic=!i&&p.motion.move.swims;remember(v);dress(p,i);tick(.82)
 }
 export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,ready=can(p)
  const touch=pointer.touch,diving=v.hero===3&&p.motion.move.airborne&&!v.spSwap.held&&!v.seat&&!p.deck
