@@ -97,7 +97,7 @@ export function aesir(g,k,n){
  function spike(c,p,b,w){set(c);g.cylinder(p,b,w,.8,9)}
  function runes(x,y,z,d){for(let j=0;j<3;j++){let h=y-j*40;line(halo,2.5,[x,h,z],[x,h-29,z]);line(halo,2.5,[x-11,h-4-j*3,z],[x,h-20+j*6,z],[x+11,h-5,z+d])}}
  function rings(c,y,count,step,w,d){for(let j=0;j<count;j++){let h=y+j*step,r=w+d*S(j*pi/count);band(night,h,r,r+6,7);band(c,h+7,r+3,r+10,step-9);if(robot)coin(silver,a*r*.87,h+step*.55,-r*.5,13)}}
- function scales(y,w,d,rows){for(let j=0;j<rows;j++)for(let i=-8;i<=8;i++){let u=(i+j%2*.5)*.18;g.save();g.rotate(0,u,0);pad(night,0,y-j*29,-d,41,43,9,.65);pad(j%2?blue:azure,0,y-j*29,-d-5,37,37,7,.65);g.restore()}}
+ function scales(y,w,d,rows){for(let j=0;j<rows;j++)for(let i=-8;i<=8;i++){let u=(i+j%2*.5)*.18,b=w>150,h=y-j*29,rx=b?249-77*Math.max(0,-h/205):118-20*j/rows,rz=b?191-53*Math.max(0,-h/205):127-18*j/rows;g.save();g.translate(-rx*S(u),h,-rz*C(u));g.rotate(0,u,0);pad(night,0,0,0,b?39:24,b?39:27,11,.69);pad(j%2?blue:azure,0,0,-6,b?35:21,b?35:24,7,.69);g.restore()}}
  if(!k){g.translate(0,-55,0);g.scale(1.09,1.09,1.09)
  if(robot){loft(steel,[[-119,0,0],[-109,62,81],[-47,89,105],[14,105,117],[99,80,88],[128,61,64],[131,0,0]]);pad(night,0,-28,-103,159,119,31);for(let j=0;j<5;j++)pad(steel,0,-21-j*17,-123,139-j*9,10,14);for(let t of sides){pad(black,45*t,18,-119,94,16,16,t*.23);line(silver,7,[93*t,7,-83],[79*t,-68,-94],[36*t,-113,-88])}pad(iron,0,-42,-133,13,98,12)}else{
  loft(face,[[-106,0,0,-48],[-97,47,43,-52],[-64,70,71,-26],[-28,78,92,-6],[4,83,91],[22,85,98],[85,71,75],[117,0,0]])
@@ -121,7 +121,7 @@ export function aesir(g,k,n){
  return}
  if(k===1){let w=van||dead||robot?268:241;loft(plateC,[[-319,163,122],[-194,174,132],[-91,199,151],[19,w,183],[91,w-9,163],[142,159,125],[169,98,91]]);loft(tv?skin:plateC,[[122,105,97],[231,71,71]])
  if(battle)scales(81,190,172,11)
- if(robot)for(let j=0;j<9;j++){let y=92-j*44;loft(steel,[[y,225-j*7,179-j*5],[y-32,224-j*7,181-j*5]])}
+ if(robot)for(let j=0;j<9;j++){let y=92-j*44;let w=282-j*13,d=201-j*7;band(night,y-43,w,d,11);band(steel,y-32,w+2,d+2,32)}
  for(let t of sides){let X=(x,y,z)=>[t*x,y,z];if(battle||robot){oval(red,...X(193,111,13),82,58,141);coin(battle?silver:au,...X(142,67,-165),54);coin(red,...X(142,67,-197),22);continue}
  if(dead){for(let j=0;j<3;j++){let y=72-j*147,z=-168+j*15;coin(sulfur,...X(j?92:151,y,z),40);spike(sulfur,X(j?92:151,y,z-24),X(j?103:169,y+27,z-95),31)}continue}
  if(tv){for(let j=0;j<4;j++)line(tan,5,X(0,-83-j*52,-163+j*9),X(148,-34-j*56,-109));line(hide,19,X(82,147,-95),X(103,51,-167),X(113,-207,-107));continue}
