@@ -124,16 +124,34 @@ export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at
  if(s.rest){if(jump){launch(p,s,x,z,s.rest>t?37:19,14);return}if(s.rest>t||(!forwardInput&&!right&&!air)){pose(p,25);return}s.rest=null}
  if(!run&&s.pivot){s.release=t;s.pivot=null}
  if(air&&jump&&(s.pivot||t-s.release<.3)){launch(p,s,x,z,clamp(hypot(m.x,m.z)+9,25,46),clamp(m.vy+9,12,22));return}
+ // My timing: a tap is still the standard jump; full power in .88s.
+ if(s.springHero!==v.hero||air||m.swims||s.wall)s.coil=null
+ if(!air&&!m.swims&&!s.wall&&(jump||s.coil!=null)){
+  if(s.coil==null){s.coil=t;s.springHero=v.hero;s.id=0;p.spEmote=null}
+  let age=t-s.coil,power=unit((age-.13)/.75)
+  if(p.walk.jump.held||p.touchWing){
+   pose(p,26,.13+.87*power);let stop=exp(-dt*(5+power*14));m.x*=stop;m.z*=stop
+   if(power>=1&&!s.readySpring){s.readySpring=true;cue(twang,v.hero===16?.58:1.4);haptic('soft')}
+   return
+  }
+  s.coil=null;s.readySpring=false;jump=true;s.springPower=power
+ }
  if(wallMove(p,s,x,z,run,jump,dt))return
  if(air&&run&&s.free<=t&&(m.vy>1||m.vy< -3||s.pivot)&&!dive){swing(p,s,x,z,dt);return}
  s.pivot=null
  let dx=x*forwardInput-z*right,dz=z*forwardInput+x*right
  if(!air){let g=1-exp(-dt*(s.id===10?4:12)),pace=m.swims?5:run?12:6.4
  m.x+=(dx*pace-m.x)*g;m.z+=(dz*pace-m.z)*g;s.diving=false
- if(jump){m.vy=12.8;s.free=t+.16;s.id=0;if(run&&hypot(m.x,m.z)<5)forward(m,x,z,9)}
+ if(jump){let force=s.springPower||0;s.springPower=0;m.vy=12.8+force*(v.hero===16?23:v.hero===14?20:21);s.free=t+.16;
+ s.flourish=force>.12;if(s.flourish){s.free=t+.34;s.noWall=t+.28;cue(surge,v.hero===16?.62:v.hero===14?1.35:1);haptic('soft');pose(p,27,0)}s.id=0;if(run&&hypot(m.x,m.z)<5)forward(m,x,z,9)}
  }else if(jump&&p.spZips>0){p.spZips--;forward(m,x,z,32);m.vy=4;s.free=t+.23;beat(s,5,.24);s.twins=[-1,1].map(i=>({x:a.x+x*17-z*i*4,y:a.y+2.7,z:a.z+z*17+x*i*4}));cue(twang,1.32)}
  else if(dive&&m.vy<=0){m.vy=max(-51,m.vy-46*dt);m.x*=exp(-dt*2);m.z*=exp(-dt*2);if(!s.diving)cue(surge,.82);s.diving=true;s.id=0;pose(p,4,-m.vy/42);return}
  else{let speed=max(8,hypot(m.x,m.z)),g=1-exp(-dt*(forwardInput||right?2.3:.22));m.x+=(dx*speed-m.x)*g;m.z+=(dz*speed-m.z)*g;m.vy=max(-51,m.vy-12*dt)}
+ if(s.flourish){
+  if(s.springHero!==v.hero||jump&&air||s.diving||s.pivot||s.zip||s.wall||m.swims||!air&&!jump)s.flourish=false
+  else if(m.vy>10)pose(p,27,unit(1-(m.vy-10)/26))
+  else{let phase=unit((10-m.vy)/20);pose(p,28,phase);if(phase>=1)s.flourish=false}
+ }
  timer(p,s);if(s.id===5&&s.twins)cords(s,...s.twins)
 }
 export function afterWeave(p,m,fell){let s=p.weaving;m.wings=0;if(!s||m.airborne||s.wall||s.rest||s.zip)return

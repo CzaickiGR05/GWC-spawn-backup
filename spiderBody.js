@@ -176,6 +176,9 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(b.spiderBody.cut===29){let n=linear?value:Math.round(value*14)/14;current.push(n);return n}
  let delta=linear?d:Math.atan2(sin(d),cos(d)),limit=linear?6:i===0||i===1?24:32
  let move=delta*(1-Math.exp(-rate*dt/(1+flow*(tight?.11:.57)))),n=last+min(limit*dt,max(-limit*dt,move));current.push(n);return n})}
+ if(k===26){lift=-(gw?.34:.48)*t;bend=-(gw?.51:.86)*t;twist=(gw?.75:-.38)*t;look=.56*t}
+ if(k===27){bend=.16;twist=gw?-.45:.23;roll=gw?.23:-.12;look=.34}
+ if(k===28){let u=t*t*(3-2*t);if(gw){spin=T*u;roll=.47*h;bend=.19*h;twist=-.36*h}else{tilt=-T*u;bend=-.85*h;look=-.32*h;roll=-.23*h}}
  ;[tilt,spin,roll,bend,twist,look,lift]=ease([tilt,spin,roll,bend,twist,look,lift])
  let P=B[0]=bone(I,0,.94,0,tilt,spin,roll,0,lift),C=B[1]=bone(P,0,1.074,0,bend,twist,bar*.16);B[2]=bone(C,0,1.55,-.019,look+(k===24?.12*sin(27*t):0),scoot?bar*.68:k===23?.7*sin(18*t):-twist*.74,k===21?.19:0)
  for(let s of [1,-1]){let a=s===1?9:12,l=s===1?3:6,x=s*.204,U=-.23+s*q*run*.92,F=.37+.85*run,W=.19+.06*run,Y=0,L=.09-s*q*run*.91,K=-.15-run*max(0,s*cos(m))*1.22,H=.084,R=0,J=0,fist=.27,shot=false
@@ -204,6 +207,9 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(sail||air&&!k){let held=sail&&s===(k===1?1:-1);if(!held){W+=flow*.38*sin(beat+s);U+=flow*.59*cos(beat+.5*s);F+=flow*.34*(1+sin(beat-.8))}L+=flow*.47*s*sin(beat-.22);K-=flow*.38*(.7+sin(beat-.92+s));H+=flow*.22*cos(beat+s);R+=flow*.26*sin(beat-1)}if(k===19||k===3||k===10)W+=flow*.93*sin(r-.45*s);if(k>=11&&k<=16){U+=flow*.69*s*sin(r-.81);F+=flow*.48*(1-h)}}
  if(seat?.motorArt===24){L=1.33;K=-1.26;H=.33;U=.78;F=.65;W=.36;Y=R=J=0;shot=false;fist=1.22}else if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8||seat.motorArt===16){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
  if(scoot){[U,Y,F]=reachBar(seat,s,1.044,-.25,.16*bar,.204,.324,.283,.331);W=R=J=0;L=1.206;K=-1.33;H=.095;shot=false;fist=1.39}
+ if(k===26){L=(gw?1.12+s*.46:1.51+s*.22)*t;K=-(gw?1.91:2.14)*t;H=.18+.51*t;U=(gw?-1.03+s*.48:s>0?1.21:-.94)*t;W=.22+(gw?.83:.34)*t;F=.26;fist=.04}
+ if(k===27){U=gw?2.8:s>0?2.85:-.71;W=gw?.25:.49;L=s>0?.98:-.42;K=s>0?-1.27:-.34;F=.22;H=.21;fist=.08}
+ if(k===28){U=gw?.33+s*.81*h:.38+.88*h;F=gw?.15:.42+.94*h;W=gw?1.42:.95-.71*h;L=gw?s*1.41*h:.46+1.78*h;K=gw?-.11:-.61-1.91*h;H=gw?.22+.28*h:.46;fist=.12;R=-.25}
  ;[U,F,W,Y,L,K,H,R,J,fist]=ease([U,F,W,Y,L,K,H,R,J,fist])
  let leg=B[l]=bone(P,s*.088,.938,0,L,0,s*H),shin=B[l+1]=bone(leg,s*.088,.507,0,K);B[l+2]=bone(shin,s*.088,.097,0,-L-K-.14*run-toe,-s*.14)
  let arm=B[a]=bone(C,x,1.398,0,U,Y,s*W),fore=B[a+1]=bone(arm,x,1.115,0,F,0,J),hand=B[a+2]=bone(fore,x,.848,0,R,shot?-s*1.42:0)
