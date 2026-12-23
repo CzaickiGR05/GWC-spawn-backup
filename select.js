@@ -60,7 +60,7 @@ function clearWorldPager(){
  stalePager=false
 }
 let reclaimed=false
-on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?[21,20,3,13,12,7,19,14,15,9,8,6,0,1,4,5,10,11,16,17,18].map(i=>[i,equipped(p,cast[i])]):null);if(m===1||m===2){reclaimed=false;return}if(stalePager)clearWorldPager();if(!reclaimed||root){clearSelection();reclaimed=true}}})
+on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?Array.from(new Set([idx,...(p.prismVisible||[])])).map(i=>[i,equipped(p,cast[i])]):null);if(m===1||m===2){reclaimed=false;return}if(stalePager)clearWorldPager();if(!reclaimed||root){clearSelection();reclaimed=true}}})
 export function select(p,nav,photos=[]){
  if(p.voyage.mode===2){if(root)hide();mode=0;return orrery(p,nav)}
  if(!swept){
@@ -108,7 +108,7 @@ export function select(p,nav,photos=[]){
  if(!search&&!details&&all.length){if(key==='random'||v.reload.pressed){idx=all[Math.floor(Math.random()*all.length)];key=null}
  if((v.lt.held||v.rt.held||pointer.wheel||key==='more')&&time.now>jumpAt){jumpAt=time.now+.2;idx=all[(all.indexOf(idx)+(v.lt.held||pointer.wheel<0?-1:1)*Math.min(cap,Math.max(1,all.length-1))+all.length)%all.length];key=null}
  if(pointer.down&&pointer.x<x+w*.07){const letter=String.fromCharCode(65+Math.floor(((pointer.y-y)/h-.2)*40));idx=all.find(i=>cast[i].name.toUpperCase().startsWith(letter))??idx}
- if(key==='skins'||p.prismStage?.gliding){show(p,idx);glide(p);if(p.fittingRoom){hide();mode=0}return null}}
+ if(key==='skins'||v.skins.pressed&&!v.rt.held||p.prismStage?.gliding){show(p,idx);glide(p);if(p.fittingRoom){hide();mode=0}return null}}
  select.across=span
  if(key!=null){message='';pickTone(key)
  if(details){if(key==='up'||key==='down'){if(profileScroll)profileScroll.scroll.y+=key==='up'?-80:80}else details=false}
@@ -152,9 +152,9 @@ export function select(p,nav,photos=[]){
  modal.push(box(fill+coastUI+center,'',[box('width:88%;height:91%;','',[box(rowStyle+'height:16%;justify-content:space-between;','',[box(f(tall?21:34)+'font-weight:700;',hero.name),button('info',hot+f(16),'Close  ×')]),profileScroll])]))
  }
  if(search){buttons=[];modal.push(finder(w,h,x,y,world,hits,names))}
- if(!details){destroy(panel);buttons=search?buttons.filter(([k])=>["clear","ok","back"].includes(k)):[];
+ if(!details){p.prismVisible=visible;destroy(panel);buttons=search?buttons.filter(([k])=>["clear","ok","back"].includes(k)):[];
  const list=[],pos=(a,b,c,d)=>`position:absolute;left:${a}%;top:${b}%;width:${c}%;height:${d}%;`,add=(k,text,a,b,c,d,style='')=>{let css=pos(a,b,c,d)+center+'text-align:center;overflow:hidden;'+(k!==null?'background:#152f42dc;border:1px solid #62869b77;border-radius:4px;':'')+style;list.push(k===null?box(css,text):button(k,css,text))}
- add(null,'THE PRISM ROSTER',1,1,44,7,'letter-spacing:.12em;color:#b9edff;font-weight:900');add('scope',matrix?'ALL UNIVERSES':universe.toUpperCase()+'  ▾',46,1,30,7);add('search','SEARCH',77,1,22,7)
+ add(null,'',0,tall?53:9,tall?100:50,tall?47:91,'background:#07192b;');add(null,'THE PRISM ROSTER',1,1,44,7,'letter-spacing:.12em;color:#b9edff;font-weight:900');add('scope',matrix?'ALL UNIVERSES':universe.toUpperCase()+'  ▾',46,1,30,7);add('search','SEARCH',77,1,22,7)
  let left=tall?6:6,right=tall?94:43,top=tall?62:21,gh=tall?25:53
  add('prev','‹',left,tall?54:11,8,7);add('next','›',left+right-8,tall?54:11,8,7);add('filters',(cats[sub]+'  /  '+['ALL','★','VU','LBO'][pick]).toUpperCase(),left+8,tall?54:11,right-16,7)
  add(null,'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').join('\n'),0,20,6,65,'white-space:pre;line-height:2.42vh;font-size:2vh;color:#95c1d6')
@@ -162,7 +162,7 @@ export function select(p,nav,photos=[]){
  if(!all.length)add('clear','NO MATCHES   /   RESET',left,top,right,10)
  const a=tall?8:51,b=tall?44:68,d=tall?90:48
  const label=q=>typeof q==='string'?q:q?.name||q?.title||'—'
- if(all.length){add('info',hero.name.toUpperCase()+'  /  '+hero.universe,a,b,d,6,'background:#102437ee;color:#c3efff;');let kit=[hero.primaryMelee,hero.downAirAttack,hero.primaryRanged,hero.uniqueGimmick,hero.ultimateMove,hero.vu||hero.vehicle];add(null,kit.map((k,j)=>['⚔ ','↓ ','◎ ','◇ ','✦ ','▰ '][j]+label(k)).join('   ·   '),a,tall?50:74,d,tall?4:12,'font-size:.86em;background:#071625cf;')}
+ if(all.length){add('info',hero.name.toUpperCase()+'  /  '+hero.universe,a,b,d,6,'background:#102437ee;color:#c3efff;');let kit=[hero.primaryMelee||hero.melee,hero.downAirAttack||"Air strike",hero.primaryRanged||hero.primary,hero.uniqueGimmick||hero.gimmick,hero.ultimateMove||hero.ultimate,hero.vu||hero.vehicle];add(null,kit.map((k,j)=>['⚔ ','↓ ','◎ ','◇ ','✦ ','▰ '][j]+label(k).split(/[(:—]/)[0].slice(0,15)).join('  ·  '),a,tall?50:74,d,tall?4:12,'font-size:.86em;background:#071625cf;')}
  ;['back','star','random','more','skins','ok'].forEach((k,j)=>add(k,['BACK',stars.has(idx)?'★':'☆','RANDOM','MORE','SKINS','DEPLOY'][j],1+j*16.45,89,16,9,j===5?'background:#bceeff;color:#081828;':''))
  if(search)list.push(...modal)
  root=spawn({select:true,style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:100;color:white;font:700 clamp(10px,2.26vmin,21px) Arial;background:linear-gradient(90deg,#041020b3,transparent 65%);`,children:list});if(!search)input.style='display:none';return null}

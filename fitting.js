@@ -188,18 +188,18 @@ export function spin(s,dt){
 // Its existing 0.48 rad lens in studio 3 also supplies the quick-change wheel.
 let sitter=null
 export function portraitSession(list){
- let next=list?.find(([i,t])=>i!==2&&!gallery.has(i+':'+t.id+(i===20?t.shaderProfile:''))&&!pending.has(t))
+ let next=list?.find(([i,t])=>!gallery.has(i+':'+t.id+(i===20?t.shaderProfile:''))&&!pending.has(t))
  if(sitter&&(!list||sitter.done||!pending.has(sitter.skin)&&sitter.skin!==next?.[1])){sitter.closed=true;drop(sitter.actor);destroy(sitter.wall);sitter=null}
- if(!next||mainCamera?.at?.space!==3||!spawnSpider)return
+ if(!next||mainCamera?.at?.space!==5||!spawnSpider)return
  if(sitter&&pending.has(sitter.skin))return
  let [i,skin]=next,w=canvas.width,h=canvas.height,l=Math.min(w,h)*.92
  if(!sitter)sitter={i,skin,directory:true,actor:{},wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
  let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53][i]
  let span=i===21?.72:i===20?.83:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:i===13?1.05:.92
- let d=span*h/(l*2*Math.tan(.24))
- model(sitter.actor,i,skin,[0,50,5-d],height,Math.PI-.22,3)
+ let cam=mainCamera.at;l=Math.min(w*.31,h*.32);let px=w*.25,py=h*(w<h?.73:.42);let spot=locate(px,py,span/l)
+ model(sitter.actor,i,skin,[cam.x+spot[0],cam.y+spot[1]-50,cam.z+spot[2]],height||.93,Math.PI-.22,5)
  let body=sitter.actor.performer
- if(body&&(!body.heroForge||body.forged)&&++sitter.age>9&&time.now-sitter.start>(i===7?1.4:.55))shoot(sitter,skin,w*.5,h*.5,l)
+ if((i===2||body&&(!body.heroForge||body.forged))&&++sitter.age>9&&time.now-sitter.start>(i===7?1.4:.55))shoot(sitter,skin,px,py,l)
 }
 
 import {goblin} from './osborn'
