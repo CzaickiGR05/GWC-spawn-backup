@@ -21,14 +21,14 @@ function gestures(h,{q,r,b,l,u}){
  }}
 const parts={8:['poolRig','mercPart',20,1,2,4,5],9:['moonRig','moonPart',10,1,2,4,5],10:['gridRig','gridPad',16,1,2,4,5],11:['forge','castSteel',16,1,2,3,6],12:['greenRig','gammaBody',32,0,1,2,4],15:['gobRig','oscorp',32,0,1,2,3],16:['beast','symbiote',16,0,1,3,4],17:['killer','hockey',16,0,1,2,3]}
 export function step(){for(let p of having('player','voyage')){
- let idle=p.quiet,h=p.voyage.hero;if(!idle||h===3||h===14)continue
+ if(p.player!==me)continue;let idle=p.quiet,h=p.voyage.hero;if(!idle||h===3||h===14)continue
  let {w,b,l,q,r,u}=idle,D=gestures(h,idle),head=[D[0]+.046*b,D[1]+.16*l,D[2]],chest=[.04*b-(h===15||h===16?.21*q:0),D[3]+.08*l,.046*l]
  function arm(s){let i=s>0?4:7;return [D[i]+.064*b*s,-s*.23*D[i],s*(D[i+2]+.055+.049*b),D[i+1]+.06*l]}
  function move(o,x,y,z){if(!o?.rotation)return;let a=o.rotation;p.unpose.push([o,a.x,a.y,a.z]);o.rotation=[a.x+x*w,a.y+y*w,a.z+z*w]}
  if(h===2){for(let o of p.performer?.bits||[]){let k=o.drake;if(k===1)move(o,.49*q-.31*r,.74*r,.37*q);if(k===4)move(o,.38*q,.62*Math.sin(u*4)*q,0);if([5,6,15,16].includes(k))move(o,.21*r,0,(k>10?-1:1)*(.67*q+.21*q*Math.sin(10*u)))}continue}
  if(h===4||h===5){let o=p.starkRig;if(!o)continue;move(o,...chest);move(o.head,...head);for(let {s,arm:a,hand:f} of o.links){let [x,y,z,e]=arm(s);move(a,x,y,z);move(f,e,0,0)}continue}
- if(parts[h]){let [root,key,n,C,H,A,F]=parts[h],o=p[root];if(!o)continue
- for(let j of o.bits){let id=j[key]%n;if(id===C)move(j,...chest);else if(id===H)move(j,...head);else if(id===A||h===12&&id===3||h===15&&id===27){let [x,y,z]=arm(Math.sign(j.at.x));move(j,x,y,z)}else if(id===F||h===12&&id===5||h===15&&id===4){let s=j.at.space?.at?.x>0?1:-1;move(j,arm(s)[3],0,0)}}continue}
+ if(parts[h]){let [root,key,n,C,H,A,F]=parts[h],o=[p.poolRig,p.moonRig,p.gridRig,p.forge,p.greenRig,null,null,p.gobRig,p.beast,p.killer][h-8];if(!o)continue
+ for(let j of o.bits){let id=[j.mercPart,j.moonPart,j.gridPad,j.castSteel,j.gammaBody,null,null,j.oscorp,j.symbiote,j.hockey][h-8]%n;if(id===C)move(j,...chest);else if(id===H)move(j,...head);else if(id===A||h===12&&id===3||h===15&&id===27){let [x,y,z]=arm(Math.sign(j.at.x));move(j,x,y,z)}else if(id===F||h===12&&id===5||h===15&&id===4){let s=j.at.space?.at?.x>0?1:-1;move(j,arm(s)[3],0,0)}}continue}
  let o=p.performer;if(!o?.avatar)continue
  pose(o,'head',...head,w);pose(o,'chest',...chest,w)
  for(let s of [-1,1]){let side=s>0?'right':'left',[x,y,z,e]=arm(s);pose(o,side+'UpperArm',x,y,z-s*.8,w);pose(o,side+'LowerArm',.23+e,0,0,w)}
