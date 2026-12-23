@@ -78,4 +78,4 @@ for(let s of [-1,1]){
 }
 if(um)part(body,9,0,.99-.29*slam,-.46,-(p.at.space===4?1.32:1.52)*slam)
 while(o.bits.length>i)destroy(o.bits.pop())}
-export function step(dt){for(let p of having('voyage','player')){let v=p.voyage,o=p.killer;if(v.hero!==17||!v.inGame||p.crossing||v.jMorph>time.now){if(o){for(let b of o.bits)destroy(b);destroy(o);p.killer=null}continue}if(!o)o=p.killer=killer([p,0,-.9,0],0);o.cut=equipped(p,jason).visualOverride?.jCut||0;pose(o,p,dt)}}
+export function step(dt){for(let p of having('voyage','player')){let v=p.voyage,o=p.killer;if(v.hero!==17||!v.inGame||p.deck||p.crossing||v.jMorph>time.now){if(o){for(let b of o.bits)destroy(b);destroy(o);p.killer=null}continue}if(!o)o=p.killer=killer([p,0,-.9,0],0);o.cut=equipped(p,jason).visualOverride?.jCut||0;pose(o,p,dt)}}

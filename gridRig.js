@@ -52,7 +52,7 @@ function animate(root,p,dt){
 }
 export function step(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.gridRig,own=p.player===me
- if(v.hero!==10||!v.inGame||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.gridRig=null;p.grid=null;if(own)p.gridVoice?.stop(.1)}continue}
+ if(v.hero!==10||!v.inGame||p.deck||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.gridRig=null;p.grid=null;if(own)p.gridVoice?.stop(.1)}continue}
  let skin=equipped(p,pro);if(own&&v.mode===3)v.gridHours+=dt/3600
  if(o&&o.cut!==(skin.visualOverride.gridCut||0)){for(let b of o.bits)destroy(b);destroy(o);o=null}
  if(!o)o=p.gridRig=quarterback([p,0,-.9,0],0,skin)

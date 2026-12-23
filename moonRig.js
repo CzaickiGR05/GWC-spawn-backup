@@ -56,7 +56,7 @@ function animate(root,p,dt){
 }
 export function step(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.moonRig,own=p.player===me
- if(v.hero!==9||!v.inGame||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.moonRig=null;p.luna=null;if(own)hushMoon()}continue}
+ if(v.hero!==9||!v.inGame||p.deck||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.moonRig=null;p.luna=null;if(own)hushMoon()}continue}
  let skin=equipped(p,spector)
  if(o&&o.cut!==(skin.visualOverride.moonCut||0)){for(let b of o.bits)destroy(b);destroy(o);o=null}
  if(!o)o=p.moonRig=statue([p,0,-.9,0],0,skin)

@@ -68,7 +68,7 @@ function pose(root,p,dt){
 }
 export function step(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.poolRig
- if(!v.inGame||v.hero!==8||p.crossing){if(o){if(p.player===me)quiet();for(let u of o.bits)destroy(u);destroy(o);p.poolRig=null;p.merc=null}continue}
+ if(!v.inGame||v.hero!==8||p.deck||p.crossing){if(o){if(p.player===me)quiet();for(let u of o.bits)destroy(u);destroy(o);p.poolRig=null;p.merc=null}continue}
  const skin=equipped(p,wade)
  if(!o)o=p.poolRig=mannequin([p,0,-.9,0],0,skin)
  o.cut=skin.visualOverride.poolCut||0
