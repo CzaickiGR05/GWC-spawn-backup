@@ -79,7 +79,7 @@ export function submit(p,i,kind,key,options,oneOff){
  const j=state(p),now=time.now
  if(kind==='roam'&&(j.active||j.queue.length))return
  if(kind==='combat'&&(j.combatAt>now||j.active&&j.active.kind!=='roam'))return
- if(kind==='ride'&&now-j.vuAt<10)return
+ if(kind==='ride'&&key!==44&&now-j.vuAt<10)return
  if(kind==='back')clear(j)
  if(kind==='skin'){cut(j);j.queue.length=0}
  if(kind==='ride'&&j.active?.kind!=='back')cut(j)
