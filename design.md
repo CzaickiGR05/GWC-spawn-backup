@@ -589,3 +589,4 @@ Steve uses his existing 165 HP fallback profile for crash and blast damage too.
 2026-12-23 • Scout Standalone slots 2–6 per supplied references, shared movement rig, unchanged Slot 1. No bugle or scenery.
 2026-12-23 Scout emotes are gesture only, no dialogue or captions.
 2026-12-23 • Scout VU stub replaced by BingBong Airplane in existing garage. My pick: 67 km/h rotation; E exits at rest, rudder while moving.
+Scout portraits: discard pre-model captures, key by skin ID and verify the staged outfit before accepting each render.

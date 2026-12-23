@@ -47,7 +47,7 @@ export function clearSelection(){
  }
 }
 let reclaimed=false
-on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?(!bust(15,cast[15].skins[0])?cast[15].skins[0]:!bust(14,cast[14].skins[0])?cast[14].skins[0]:!bust(9,equipped(p,cast[9]))?equipped(p,cast[9]):!bust(8,equipped(p,cast[8]))?equipped(p,cast[8]):!bust(7,equipped(p,cast[7]))?equipped(p,cast[7]):!bust(6,equipped(p,cast[6]))?equipped(p,cast[6]):!bust(13,equipped(p,cast[13]))?equipped(p,cast[13]):!bust(0,equipped(p,cast[0]))?equipped(p,cast[0]):!bust(1,equipped(p,cast[1]))?equipped(p,cast[1]):bust(4,cast[4].skins[0])?equipped(p,cast[3]):cast[4].skins[0]):null);if(m===1||m===2){reclaimed=false;return}if(!reclaimed||root){clearSelection();reclaimed=true}}})
+on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?(!bust(19,equipped(p,cast[19]))?equipped(p,cast[19]):!bust(15,cast[15].skins[0])?cast[15].skins[0]:!bust(14,cast[14].skins[0])?cast[14].skins[0]:!bust(9,equipped(p,cast[9]))?equipped(p,cast[9]):!bust(8,equipped(p,cast[8]))?equipped(p,cast[8]):!bust(7,equipped(p,cast[7]))?equipped(p,cast[7]):!bust(6,equipped(p,cast[6]))?equipped(p,cast[6]):!bust(13,equipped(p,cast[13]))?equipped(p,cast[13]):!bust(0,equipped(p,cast[0]))?equipped(p,cast[0]):!bust(1,equipped(p,cast[1]))?equipped(p,cast[1]):bust(4,cast[4].skins[0])?equipped(p,cast[3]):cast[4].skins[0]):null);if(m===1||m===2){reclaimed=false;return}if(!reclaimed||root){clearSelection();reclaimed=true}}})
 export function select(p,nav,photos=[]){
  if(!swept){
    hide()
