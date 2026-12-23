@@ -1,4 +1,6 @@
 import {miniature} from "./commuter"
+import {badgeRC} from './toyCar'
+let toyBadge;badgeRC().then(u=>{toyBadge=u;sig='' }).catch(()=>{})
 let planeBadge;miniature().then(url=>{planeBadge=url;sig=""}).catch(()=>{})
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
@@ -33,7 +35,7 @@ root=box((first?enter(0,1):'')+`;position:absolute;z-index:80;left:${L}px;top:${
 field.style=`position:absolute;z-index:90;left:${L+16}px;top:${T+56}px;width:${W-32}px;height:40px;background:#081827;border:1px solid #578696;border-radius:3px;padding:9px;color:white;font:16px Arial;`
 if(!q&&!focus)buttons.push([spawn({style:`position:absolute;z-index:91;left:${L+18}px;top:${T+57}px;width:${W-38}px;height:37px;color:#b1cbd8;padding:9px;font:14px Arial;cursor:text`,text:'Search vehicle, character or franchise',press:{}}),'focus'])
 return null}
-function badge(o,box){
+function badge(o,box){if(o.id===44)return box(`width:58px;height:40px;margin-left:5px;background:center/contain no-repeat url("${toyBadge||''}")`,"","go44");
  if(o.id===42&&planeBadge)return box(`width:58px;height:40px;margin-left:5px;background:center/contain no-repeat url("${planeBadge}")`,"","go42")
  const pieces=[],ivory='#f6ebce',glass='#265368',gold='#efaf56',ink='#081825',trim='#91b8c6'
  function part(x,y,w,h,col,r=0,angle=0){pieces.push({style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col};border-radius:${r}px;transform:rotate(${angle}deg)`})}

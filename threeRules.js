@@ -6,7 +6,7 @@ import {damageCrate,damageShark} from './umRate'
 import {realmHit,foes} from './realm'
 import {hurt} from './trauma'
 const {sin,cos,hypot,min,max,abs,atan2}=Math
-export function brave(p,dt,input,boxes,fish,remove){let v=p.voyage,a=p.at,m=p.motion.move,j=p.mog??={},t=time.now,r=mainCamera.rotation.y,k=mainCamera.rotation.x,space=a.space,mob=j.mob??=[],hour=(j.hour=((j.hour??16)+dt/10)%24),night=hour<6
+export function brave(p,dt,input,boxes,fish,remove){let v=p.voyage,a=v.seat?.motorArt===44?v.seat.at:p.at,m=p.motion.move,j=p.mog??={},t=time.now,r=mainCamera.rotation.y,k=mainCamera.rotation.x,space=a.space,mob=j.mob??=[],hour=(j.hour=((j.hour??16)+dt/10)%24),night=hour<6
 function say(i){submit(p,21,'emote',i,[L[i]])}
 function fx(b,n=1,green=false){spawn({at:[space,b.x,b.y,b.z],ends:t+.23,passable:true,color:green?[.72,.2,143]:[.94,.14,82],'fx/emit':{smoke:n*.24,glow:n*2,push:[0,2,0],lasts:.44}})}
 function cue(i,rate=1){sound(['cdn/sfx-soft-cartoon-bubble-pop.mp3','cdn/sfx-tiny-mischievous-creature-giggles.mp3','cdn/sfx-rubber-band-twang.mp3','cdn/sfx-heavy-swing-whoosh-thud.mp3','cdn/sfx-camera-shutter-flash.mp3','cdn/sfx-fizzy-sizzle.mp3'][i],p,{gain:.58,rate})}
@@ -18,7 +18,7 @@ if(j.press&&v.spDodge.held&&t-j.press>.21){j.roll=t+.18;j.heat=0;p.spSafe=t+.17;
 if(j.press&&!v.spDodge.held){if(t-j.press<=.24&&!v.cool){v.cool=6;j.song=t+1.75;j.dry=t+5;ring(a,7);if(night){say(30);j.no=t+1.4}else{say(21);v.hp=min(100,v.hp+17)}for(let b of mob)b.stun=t+3;for(let b of foes())if(b.at&&hypot(b.at.x-a.x,b.at.z-a.z)<7)b.silkStop=t+3;if(fish&&hypot(a.x-fish.at.x,a.z-fish.at.z)<9)fish.silkStop=t+3}j.press=0}
 if(!(j.scan>t)){j.scan=t+.18;j.sun=!night&&hour<19&&dy>0&&!raycast(eye,[dx,dy,dz],95,p);for(let l of near(p,9,'light/lamp')){let x=l.at.x-a.x,y=l.at.y-a.y-.23,z=l.at.z-a.z,d=hypot(x,y,z);if(d>.1&&l.light.lamp.intensity>10*d*d&&!raycast(eye,[x/d,y/d,z/d],d,p))j.sun=true}}
 let bright=j.sun&&!(j.roll>t||j.flash>t);if(bright&&!j.bright&&!(j.warn>t)){say(27+Math.floor(Math.random()*2));j.warn=t+23}j.bright=bright;j.heat=bright?min(1,(j.heat||0)+dt/14):max(0,(j.heat||0)-dt*1.6);if(j.heat===1&&!(j.tick>t)){j.tick=t+2;if(v.hp>20)v.hp=max(20,v.hp-2);fx(a);cue(5);j.no=t+.2}
-let wet=m.swims||a.y<.29&&space===1||space===7&&hypot(a.x+5163,a.z+1504)<76&&a.y<90.59||space===7&&hypot(a.x+5000,a.z+1510)<4&&a.y<90||p.splashAt>t-.5
+let wet=v.seat?.depth>.03||m.swims||a.y<(v.seat?-.45:.29)&&space===1||space===7&&hypot(a.x+5163,a.z+1504)<76&&a.y<90.59||space===7&&hypot(a.x+5000,a.z+1510)<4&&a.y<90||p.splashAt>t-.5
 if(wet&&!(j.dry>t||j.pop>t)&&mob.length<4){say(29);j.no=t+.55;j.pop=t+6;cue(0);fx(a);let count=min(4-mob.length,1+Math.floor(Math.random()*3));for(let i=0;i<count;i++){let b=spawn({at:[space,a.x,a.y+.15,a.z],rotation:[0,0,0],plush:8,passable:true,size:[.34,.34,.34]});Object.assign(b,{born:t,angle:r+i*2.094+3,hits:32,next:t+3,baseY:a.y-.36});mob.push(b)}}
 for(let i=mob.length-1;i>=0;i--){let b=mob[i],u=b.at;if(!u||u.space!==space||hypot(u.x-a.x,u.z-a.z)>50){destroy(b);mob.splice(i,1);continue}let age=t-b.born,x=a.x-u.x,z=a.z-u.z,d=hypot(x,z)||.01
 if(age<1.65){let h=age/1.65;u.x+=sin(b.angle)*dt*1.65;u.z+=cos(b.angle)*dt*1.65;u.y=b.baseY+.42+sin(h*3.14)*.83+.04*sin(t*53);let s=.3+h*.57;b.size=[s,s,s];continue}
