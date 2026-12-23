@@ -8,7 +8,7 @@ export const schema='u16',local=true,bounds=3,pointerEvents='none'
 export const shader=material({}, {},0,{fragment:`if(ingot(c.thing)<3200.){
 let v=c.local*1000.; let r=s.roughness;
 let fiber=sin(v.y*3.1)*cos((v.x+v.z)*2.6);
-let fleck=fract(sin(dot(floor(v*.85),vec3f(1.73,71.23,14.79)))*4231.);
+let fleck=hash(bitcast<u32>(i32(v.x+v.z)),bitcast<u32>(i32(v.y))).x;
 let stain=sin(v.x*.081+v.z*.03+sin(v.y*.04)*2.)*cos(v.y*.057+v.z*.05);
 let close=1.-smoothstep(1.6,4.,distance(camera.at,c.at));
 if(r>.93){s.color*=.44+1.14*fleck+.32*cos((v.x+v.z)*.99)+.12*fiber;}
