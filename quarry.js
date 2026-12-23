@@ -11,6 +11,9 @@ export const shader=`struct VertexOutput{at:vec3f,rock:vec4f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{return VertexOutput(toWorld(v.at,k),v.rock);}
 fn fragment(c:VertexOutput)->Lit{let p=c.at;let k=c.rock.a;let uv=select(select(p.xy,p.zy,abs(c.normal.x)>.6),p.xz,abs(c.normal.y)>.6);let f=floor(uv*16.);let r=hash(u32(i32(f.x)),u32(i32(f.y))).x;var a=c.rock.rgb*(.74+r*.46);if(k==0.&&c.normal.y<.5&&fract(p.y)<.78){a=vec3f(.31,.14,.056)*(.72+.52*r);}if(k==1.||k==2.||k==9.){a*=select(.52,1.,fract(uv.y*4.)>.07)*(.84+.26*fract(sin(f.y)*341.));}if(k==7.){a*=.66+.56*fract(floor(p.y)*.382);}a*=select(.84,1.,min(fract(uv.x),fract(uv.y))>.024);if(k==12.){let molten=floor(uv*16.+vec2f(0.,floor(camera.time*7.)));a*=.5+hash(u32(i32(molten.x)),u32(i32(molten.y))).x;}
 if(k==3.||k==25.){let mortar=fract(uv*vec2f(2.,3.)+vec2f(floor(uv.y*3.)*.5,0.));a*=select(.52,1.,min(mortar.x,mortar.y)>.085);}
+if(k==26.||k==28.||k==31.){let row=floor(f.y/4.);let board=fract((f.x+floor(row*.5)*9.)/26.);a*=(.81+.36*hash(u32(i32(row)),35u).x)*select(1.,.6,board<.038||fract(f.y*.25)==0.);}
+if(k==27.){a*=.56+.74*hash(u32(i32(f.x)),u32(i32(floor(f.y/17.)))).x;}
+if(k==29.||k==30.){let q=floor((f+vec2f(floor(f.y/5.)*3.,floor(f.x/4.)))/vec2f(6.,5.));let n=hash(u32(i32(q.x)),u32(i32(q.y))).x;let m=fract((f+vec2f(floor(f.y/5.)*3.,floor(f.x/4.)))/vec2f(6.,5.));a*=(.52+n*.83)*select(1.,.52,min(m.x,m.y)<.1);if(k==30.&&n+r>1.21){a*=vec3f(.51,.84,.29);}}
 if(k==10.&&r>.96){a=vec3f(.02,.69,.77);}
 let range=distance(camera.at,p);let fog=smoothstep(5.,82.,range);
 // Mist belongs to the surface's biome, not the observer's.
