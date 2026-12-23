@@ -1,4 +1,4 @@
-import {earnUM} from './umRate'
+import {damageCrate,damageShark} from './umRate'
 import {realmHit} from "./realm"
 import { kindle } from "./kindling"
 import {sound} from './heroMix'
@@ -11,11 +11,11 @@ if(input.ultimate&&!p.power&&!(p.gates>0)&&v.charge>=100){v.charge=0;p.gateYaw=r
 if(p.gates>0){let i=Math.floor((1.5-p.gates)*2);if(f.i!==i){f.i=i;spark([a.space,a.x+x*4,a.y+.48,a.z+z*4],9,1,.85)}if((p.gates-=dt)<=0){p.power=10;f.i=-1}}
 p.power=Math.max(0,(p.power||0)-dt);let power=p.power>0
 function blast(X,Y,Z,R,N,superShot=false){let pos=[a.space,X,Y,Z],hit=realmHit(p,X,Y,Z,R,N,N>=70,power||superShot,N===60||N<20||superShot)
-for(let b of targets)if(b.t&&Math.hypot(X-b.x,Y-.5,Z-b.z)<R+.64){hit=true;if((b.hp-=N)<=0){spawn({boon:true,drake:11,at:[a.space,b.x,.88,b.z],passable:true,ends:t+14});scatter(b.x,.6,b.z,x,z,7);remove(b.t);b.t=null;b.resp=14;sound('cdn/sfx-wood-crate-smash.mp3',pos)}}
+for(let b of targets)if(b.t&&Math.hypot(X-b.x,Y-.5,Z-b.z)<R+.64){hit=true;if(damageCrate(v,b,N,power||superShot)<=0){spawn({boon:true,drake:11,at:[a.space,b.x,.88,b.z],passable:true,ends:t+14});scatter(b.x,.6,b.z,x,z,7);remove(b.t);b.t=null;b.resp=14;sound('cdn/sfx-wood-crate-smash.mp3',pos)}}
 if(a.space!==7){for(let key of ['cape','strand'])for(let o of near(pos,R,key))if(smash(o,N,x,z))hit=true
 for(let o of near(pos,R,'locals'))if(!o.down){trip(o,X,Z);o.kick=[x*6,4,z*6];o.wounds=(o.wounds||0)+1;hit=true}
-}if(fish?.at&&v.boss&&Math.hypot(fish.at.x-X,fish.at.y-Y,fish.at.z-Z)<R+3){hit=true;fish.white.pain=1;if(superShot&&v.boss<=5)v.boss=0;else if(power||superShot){let n=Math.min(f.cap||0,N/10,v.boss-1);if(n>0){f.cap-=n;v.boss-=n}}else v.boss=Math.max(0,v.boss-N/10)}
-if(hit&&!power&&!superShot)earnUM(v,12)
+}if(fish?.at&&v.boss&&Math.hypot(fish.at.x-X,fish.at.y-Y,fish.at.z-Z)<R+3){hit=true;fish.white.pain=1;if(superShot&&v.boss<=5)v.boss=0;else if(power||superShot){let n=Math.min(f.cap||0,N/10,v.boss-1);if(n>0){f.cap-=n;damageShark(v,v.boss-(n),power||superShot)}}else damageShark(v,Math.max(0,v.boss-N/10),power||superShot)}
+;
 if(superShot){let ring=spark(pos,12,1,.36);ring.rotation=[0,0,0];sound('cdn/sfx-fiery-shockwave-blast.mp3',pos,{gain:.58})}
 if(superShot)spawn({at:pos,ends:t+.4,passable:true,'fx/emit':{fire:superShot?4:1,smoke:.6,out:R*.34,lasts:.46}})
 }

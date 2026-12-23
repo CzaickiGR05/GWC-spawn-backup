@@ -1,5 +1,5 @@
 import {delivery} from './delivery'
-import {earnUM} from './umRate'
+
 import {grip} from './scooterPose'
 import {cast} from './catalog'
 import {equipped} from './outfits'
@@ -38,7 +38,7 @@ export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=
  for(let pt of ports){let X=pt.x-a.x,Z=pt.z-a.z,L=hypot(X,Z);if(L<6&&L>.1){if(!(p.chimed>t)){sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p);p.chimed=t+12}dart=max(0,sin(min(3.14,(t+12-p.chimed)*2.7)));dx=(X*cos(r)-Z*sin(r))/L;dz=(Z*cos(r)+X*sin(r))/L;break}}
  let closest=5,prize
  for(let type of ['boon','gannoid'])for(let item of near(p,5,type)){let l=hypot(item.at.x-a.x,item.at.y-a.y,item.at.z-a.z);if(l<closest){closest=l;prize=item}}
- if(prize){if(p.flyTo!==prize){p.flyTo=prize;p.zip=t;sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p)}let f=min(1,(t-p.zip)*3),X=prize.at.x-a.x,Z=prize.at.z-a.z;dart=f;dx=X*cos(r)-Z*sin(r)+.65;dz=Z*cos(r)+X*sin(r)+.19;if(f>=1&&prize.boon){v.hp=min(100,v.hp+6);earnUM(v,6);destroy(prize);p.flyTo=null}}
+ if(prize){if(p.flyTo!==prize){p.flyTo=prize;p.zip=t;sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p)}let f=min(1,(t-p.zip)*3),X=prize.at.x-a.x,Z=prize.at.z-a.z;dart=f;dx=X*cos(r)-Z*sin(r)+.65;dz=Z*cos(r)+X*sin(r)+.19;if(f>=1&&prize.boon){v.hp=min(100,v.hp+6);;;destroy(prize);p.flyTo=null}}
  let fly=part(7,b,(v.hp<15?-.34:-.65)+.42*rest+dart*dx+.36*j*cos(t*6),.56+.12*sin(5*t)+j*.59,-.19-.47*rest+dart*dz+j*.4*sin(t*6),0,.47*sin(t*4));fly.color=v.hp>=75?[.88,.17,86]:v.hp>=40?[.65,.21,250]:[v.hp<15?.38:.78,.18,147];part(8,fly,0,.036,.046,0,0,.69*sin(76*t));if(p.voyage.seat)b.at=[2,0,0,0]
 }
 export function travel(p,m,dt,jump){let v=p.voyage,t=time.now,r=mainCamera.rotation.y,fly=p.power>0

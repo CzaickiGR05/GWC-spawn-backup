@@ -1,3 +1,4 @@
+import {earnUM,objectHit} from './umRate'
 import {owls} from './marvel'
 import {ENABLE_GANNOIDS_ECONOMY,add} from './catalog'
 import {column} from './land/ground'
@@ -15,6 +16,7 @@ export function drop(at,amount,from=null){if(!ENABLE_GANNOIDS_ECONOMY)return
  t.flight={a,x,y,z,start:from||at,age:0,duration:(from?1.12:.55)+.045*i,height:(from?4:1)+.32*Math.sin(i*5),pull:false}
  }}
 function collect(t,p){if(!add(p,t.gannoid))return
+ earnUM(p.voyage,Math.min(12,4*t.gannoid))
  let gap=time.now-last
  if(gap>1.4){total=0;note=0}
  total+=t.gannoid

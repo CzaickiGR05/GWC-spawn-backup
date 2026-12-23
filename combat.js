@@ -1,6 +1,6 @@
 import {plunge} from './plunge'
 import {guide} from './closeFight'
-import {earnUM} from './umRate'
+import {damageCrate,damageShark} from './umRate'
 import {cleave} from "./cleave"
 import {savage} from './savage'
 import {terror} from './pumpkin'
@@ -210,8 +210,8 @@ if(a.x>950||a.space===7){let foe=targetRealm(p);if(power)realmHit(p,dest.x,dest.
  let age=life-u.lifeFX,j=Math.min(1,age/span),src={x:p.at.x-z*.24+x*.43,y:p.at.y+.33,z:p.at.z+x*.24+z*.43},X=victim.at.x-src.x,Y=victim.at.y-victim.size.y*.5+.31+(spot.y-victim.at.y+victim.size.y*.5-.31)*Math.max(0,1-age/.44)-src.y,Z=victim.at.z-src.z,R=Math.hypot(X,Y,Z),k=j*Math.max(0,1-.67/Math.max(1,R));u.at=[src.x >950?4:1,src.x+X*k,src.y+Y*k,src.z+Z*k];u.rotation=[Math.atan2(Y,Math.hypot(X,Z)),Math.atan2(-X,-Z),0];line(src,u.at,11,.02,.038)})}
  else fx(bolt,.62,(u,d)=>{let f=Math.min(1,(.62-u.lifeFX)/span)*Math.max(0,1-.73/Math.max(1,r));u.at=[hand.x >950?4:1,hand.x+dx*f,hand.y+dy*f,hand.z+dz*f];if(u.lifeFX>.25)line(hand,u.at,11,.014,.044)})}}
 if(!target)return
-const impact=[dest.x >950?4:1,dest.x,dest.y,dest.z];if(!box||q||strike||power)audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));if(!box&&!power&&!strike&&!q)strikeAt('water',{x:dest.x,y:dest.y,z:dest.z,nx:0,ny:1,nz:0,quiet:true},false);else if(!box||q||strike||power)spray(dest,box?11:10,9);if(!power)earnUM(v,12)
-if(box){if((box.hp-=damage)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{if(fish?.white)fish.white.pain=1;v.boss=power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10);if(!v.boss){label(dest,'HARBOR CLEAR');lastDive(fish);fish=null}}
+const impact=[dest.x >950?4:1,dest.x,dest.y,dest.z];if(!box||q||strike||power)audio(box?'cdn/sfx-thick-wood-plank-hit-sharp-splinters.mp3':'cdn/sfx-heavy-wet-fleshy-thump-water-splatter.mp3',impact,1.05);freeze=.035;label(dest,String(!box&&power?Math.min(v.boss<=5?v.boss*10:(v.boss-1)*10,150).toFixed(0):damage));if(!box&&!power&&!strike&&!q)strikeAt('water',{x:dest.x,y:dest.y,z:dest.z,nx:0,ny:1,nz:0,quiet:true},false);else if(!box||q||strike||power)spray(dest,box?11:10,9);;
+if(box){if(damageCrate(v,box,damage,power)<=0){drop(impact,3);scatter(target.at.x,target.at.y,target.at.z,x,z,power?12:5);remove(target);box.t=null;box.resp=14;audio('cdn/sfx-wood-crate-smash.mp3',impact,1.45)}}else{if(fish?.white)fish.white.pain=1;damageShark(v,power&&v.boss>5?Math.max(1,v.boss-15):Math.max(0,v.boss-damage/10),power);if(!v.boss){label(dest,'HARBOR CLEAR');lastDive(fish);fish=null}}
 }
 // Change performers without ending encounters, refilling ammo or resetting target damage.
 export function leaveKit(p){

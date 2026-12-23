@@ -1,6 +1,6 @@
 import {sound} from './heroMix'
 import {foes,realmHit} from './realm'
-import {earnUM} from './umRate'
+import {damageCrate,damageShark} from './umRate'
 import {raycast} from 'lib/ray'
 import {scatter} from './fracture'
 // radius, strength, descent speed, forward travel speed, turns, hue
@@ -62,9 +62,9 @@ export function plunge(p,input,boxes,fish,remove){let v=p.voyage,h=v.hero,a=p.at
  let x=b.x-a.x,z=b.z-a.z,l=hypot(x,z)||.01
  if(l>radius||Math.abs(b.y-a.y)>3||raycast([a.space,a.x,a.y,a.z],[x/l,0,z/l],max(.01,l-.5),p))continue
  let n=l>radius*.72?Math.round(power*.7):power
- if(o===fish){v.boss=max(0,v.boss-n/6);o.white.pain=1}
+ if(o===fish){damageShark(v,max(0,v.boss-n/6),false);o.white.pain=1}
  else if(o.jewel!==undefined){realmHit(p,b.x,b.y,b.z,2,n,true,false,h===2||h===15,o);if(o.at&&!o.valeDead){if(h===3||h===16)o.silkStop=t+1.6;else o.stung=t+.55}}
- else{let box=boxes.find(s=>s.t===o);if(box&&(box.hp-=n)<=0){scatter(b.x,b.y,b.z,x/l,z/l,8);remove(o);box.t=null;box.resp=12}}
+ else{let box=boxes.find(s=>s.t===o);if(box&&damageCrate(v,box,n,false)<=0){scatter(b.x,b.y,b.z,x/l,z/l,8);remove(o);box.t=null;box.resp=12}}
  }
- earnUM(v,5);return true
+ ;;return true
 }

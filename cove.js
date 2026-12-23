@@ -1,5 +1,5 @@
 import {delivery} from './delivery'
-import {earnUM} from './umRate'
+
 import {act} from 'lib/avatar/acts'
 const cries=['0 crouch, hands nape, lean ahead a little|1.3 hands guard, shake head x3','0 hands up, lean left a little, wave x4|1.5 hands high, lean right','0 right hand ahead point, left hand mouth|1.2 right hand high, wave x4','0 hands guard, crouch a little|1 hands stop, lean back, shake head x3','0 right hand mouth, left hand belly, lean ahead a little|1.3 hands wide, look away']
 function fear(o,j,t,dt,called,a){
@@ -59,7 +59,7 @@ else if(f===1||f===2){
  function send(j){s.evacs[j]=true;for(let m=0;m<3;m++)s.people[3*j+m].run=true}
  if(s.flare)for(let opt of opts)if(!opt[3]&&D(opt)<12)send(opt[2])
  if(ready&&a.z>273||!opts.length){s.penalty=0;s.hold=0;s.limit=Math.min(160,left);phase(3,10);s.crowd?.stop(.35);for(let o of s.people)o.run=true}
- else {let [x,z,j,post]=opts[0];if(ready)head+='\nEnter the surf or continue clearing';if(target(x,z,post?5:3,post?'Guard post':'Family '+(j+1),post?'Sound alarm':'Send inland',post?4.8:4)){ping();if(post){s.alert[j]=true;voice(s,[3,4,18][j])}else{send(j);voice(s,[6,7,8,9][j%4])}earnUM(v,9)} }
+ else {let [x,z,j,post]=opts[0];if(ready)head+='\nEnter the surf or continue clearing';if(target(x,z,post?5:3,post?'Guard post':'Family '+(j+1),post?'Sound alarm':'Send inland',post?4.8:4)){ping();if(post){s.alert[j]=true;voice(s,[3,4,18][j])}else{send(j);voice(s,[6,7,8,9][j%4])};} }
  if(left<0){s.failure='Evacuation window closed';finish(false)}
 }
 else if(f===3){let j=Math.floor(t/15);if(s.sector!==j){s.hold=0;s.sector=j}let [x,z]=lane[Math.min(6,j)],wave=.21*Math.sin(t*3)+.12*Math.cos(t*4.8),left=(s.limit||145)-t-s.penalty;v.panic=p.motion.move.swims;if(t>5.4&&!s.inWater){voice(s,11);s.inWater=true}if(t>30&&!s.warn){voice(s,13);s.warn=true}b.at=[1,324+21*Math.sin(t*.28),-1.84+wave,288+10*Math.sin(t*.56)];b.rotation.y=Math.atan2(5.88*Math.cos(t*.28),5.6*Math.cos(t*.56));if(s.repel>s.t)b.at.y=-6;else if(Math.hypot(a.x-b.at.x,a.z-b.at.z)<4&&t>(s.last??-10)+6){s.penalty+=6;s.last=t;sound('cdn/sfx-huge-ocean-splash.mp3');s.sub.text='Close pass   /   lost 6 seconds';s.until=s.t+2}if(v.panic)a.x+=dt*(.48+.75*Math.sin(t*1.5));s.buoy.at=[1,x,-1.35+wave,z];s.buoy.rotation.z=.21*Math.sin(t*2);head='SURF SEARCH    /    '+Math.ceil(left)+'s    •    '+s.n+' fixes   /   need 4';if(j<6){let d=Math.hypot(a.x-x,a.z-z);if(s.fixed!==j){s.hold=d<5?s.hold+dt:0;target(x,z,1,'Sector '+(j+1)+'  •  '+Math.ceil(15-t%15)+'s','Search',5);if(d<5)act='Stay close   /   '+Math.min(100,Math.floor(s.hold*50))+'%';if(s.hold>=2){s.fixed=j;s.n++;s.mark.text='';s.hold=0;ping();if(j===0||j===3||j===5)voice(s,j===0?12:14)}}else{head+='\nNext buoy in '+Math.ceil(15-t%15)+'s   /   '+(lane[j+1][0]>x?'east':'west');act='Sector logged'}}else if(i<4)return finish(false);else{if(target(x,z,1,'Alex Kintner','Recover',5)){phase(4,15);s.limit=left;s.buoy.at.y=-10;b.at.y=-6}}if(left<=0)finish(false)}

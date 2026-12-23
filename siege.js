@@ -1,5 +1,5 @@
 import {delivery} from './delivery'
-import {earnUM} from './umRate'
+import {damageCrate,damageShark} from './umRate'
 import {prisonRay} from './riot'
 import {foes,realmHit} from './realm'
 import {alarm,bystander} from './reactions'
@@ -21,12 +21,12 @@ export function siege(p,dt,input,boxes,fish,remove){
  for(let u of near(p,95,'motorArt'))list.push(u)
  function hit(u,n,um=false){let b=boxes.find(o=>o.t===u),q=u.at;if(!q)return false
   let x=q.x-a.x,z=q.z-a.z,l=hypot(x,z)||1
-  if(b){if((b.hp-=n)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}
-  else if(u===fish){v.boss=um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6);u.white.pain=1;if(um)u.silkStop=t+1.6}
+  if(b){if(damageCrate(v,b,n,um)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}
+  else if(u===fish){damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6),um);u.white.pain=1;if(um)u.silkStop=t+1.6}
   else if(u.jewel!==undefined){if(!realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u))return false
    if(u.at&&!u.valeDead){u.valeWind=0;u.valeNext=t+(um?2.3:1.05);u.stung=t+(um?1.48:.3);if(u.jewel!==22){let force=um?8:j.dash>t||j.combo===2?5:2;u.at.x+=force*x/l;u.at.z+=force*z/l}}
   }else rebound(p,{thing:u,x:q.x,y:q.y+.69,z:q.z,nx:-x/l,ny:.1,nz:-z/l},[x/l,0,z/l],um)
-  if(!um&&u.jewel===undefined)earnUM(v,9)
+  ;
   j.hit=t+.16;return true
  }
  const at=(y=0)=>[a.space,a.x,a.y+y,a.z]
@@ -54,7 +54,7 @@ export function siege(p,dt,input,boxes,fish,remove){
  if(j.dash>t){let front=raycast(at(.03),[-sin(j.yaw),0,-cos(j.yaw)],1.5,p);if(front)rebound(p,front,[-sin(j.yaw),0,-cos(j.yaw)],true);radial(68,1.96,false,true);if(input.fight)j.queue=true;return}
  if(input.fight&&j.swing>t)j.queue=true
  if((input.fight||j.queue)&&!(j.swing>t)){
-  let combo=j.swing>t-.65?(j.combo+1)%3:0;reset(j);p.shoulder=p.touchAim=false;j.yaw=p.rotation.y=r;j.combo=combo;j.duration=[.71,.94,1.12][combo];j.swing=t+j.duration;j.contact=t+[.32,.51,.64][combo];j.repeat=0;j.drive=t+(combo===2?.15:.091);earnUM(v,5)
+  let combo=j.swing>t-.65?(j.combo+1)%3:0;reset(j);p.shoulder=p.touchAim=false;j.yaw=p.rotation.y=r;j.combo=combo;j.duration=[.71,.94,1.12][combo];j.swing=t+j.duration;j.contact=t+[.32,.51,.64][combo];j.repeat=0;j.drive=t+(combo===2?.15:.091);;
   tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.65,1.27-combo*.195)
  }
  if(j.contact&&t>=j.contact||j.repeat&&t>=j.repeat){let second=!j.contact;if(second){j.repeat=0;tone('cdn/sfx-metal-disc-fast-whoosh.mp3',p,.48,1.5)}else j.contact=0
@@ -67,7 +67,7 @@ export function siege(p,dt,input,boxes,fish,remove){
  if(input.fire)j.aim=t+.36
  if(j.aim>t||j.pending){p.rotation.y=r;j.pitch=k}
  if(!j.pending&&!input.fire||j.next>t)return
- let rocket=!input.fire||((j.count||0)+1)%10===0;j.pending=false;j.count=(j.count||0)+1;j.next=t+.075;j.side=rocket?-1:1;j.aim=t+.29;earnUM(v,1)
+ let rocket=!input.fire||((j.count||0)+1)%10===0;j.pending=false;j.count=(j.count||0)+1;j.next=t+.075;j.side=rocket?-1:1;j.aim=t+.29;;
  tone(rocket?'cdn/sfx-rocket-launch.mp3':'cdn/sfx-heavy-machine-gun-single-shot.mp3',p,.48)
  const o=mainCamera.at,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],wall=castRim(p,o,d,114),h=prisonRay(o,d,wall?.distance||114)||wall,surface=h?{...h}:null
  let dist=h?h.distance:114,target
