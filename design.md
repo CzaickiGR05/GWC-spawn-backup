@@ -549,3 +549,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Thor slots 11–20: six PBR MCU Stormbreaker costumes, three What If and Classic cel-shaded Mjölnir costumes. Existing weapon and cloak mounts; 3D portraits from studio rather than legacy assets.
 
 2026-12-23 — Thor slots 21–27: final seven dedicated bodies with studio portraits. Mjölnir through Herald, Stormbreaker on Eclipse Warden. PBR on 1977 Hulk and Warden; ink and cel shading on the other five.
+
+2026-12-23 · Thor visibility: wider right shoulder aim, elevated chase from hover through cruise, reduced roll while targeting. Tune thorShoulder and thorChase in god mode.
