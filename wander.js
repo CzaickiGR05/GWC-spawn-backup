@@ -10,13 +10,13 @@ function stop(j){j.voice?.stop(.09);if(j.caption&&time.now<j.end)destroy(j.capti
 export function wander(p,busy){
  const v=p.voyage,h=v.hero,t=time.now,r=v.destination,j=p.ramble??={books:{}}
  if(h===4||h===17||v.mode!==3||!v.inGame||v.hp<=0||v.story||p.crossing||p.relay||p.showroom||p.fittingRoom||h===8&&equipped(p,cast[h]).disableVoiceLines){stop(j);j.prev=null;return}
- const key=h===12&&merged(p)?16:h>4?h-1:h,m=p.motion.move,ride=v.seat||p.deck?.boat,b=j.prev,s=j.prev={key,r,hp:v.hp,ride,wet:m.swims,g:v.gannoidsBalance,ready:v.charge>=100,speed:Math.hypot(m.x,m.z),vy:m.vy,air:m.airborne}
+ const key=h===12&&merged(p)?16:h>4?h-1:h,m=p.motion.move,ride=v.seat||p.deck?.boat,b=j.prev,s=j.prev={key,r,hp:v.hp,ride,wet:m.swims,g:v.gannoidsBalance,ready:v.charge>=100,speed:Math.hypot(m.x,m.z),vy:m.vy,air:m.airborne,peak:m.airborne&&!ride&&!v.hover&&!m.swims&&b?.key===key&&b.r===r?Math.max(b.peak??p.at.y,p.at.y):p.at.y}
  if(!b||b.key!==key||r!==b.r){stop(j);j.visit=t+(r===4?2:9);j.next=t+1;j.rest=t+29;return}
  if(s.speed>.4||ride||s.air)j.rest=t+26
  if(busy||v.fire.held||v.fight.pressed||p.bark?.playing||p.applauseAt>t||p.fallState||v.hit>.1||p.enemyHitAt>t-5||p.riotActive||p.valeCombat>t||v.boss||p.gamma?.vocal?.playing||p.gamma?.taunt?.playing){if(j.voice?.playing)stop(j);j.next=t+3;return}
  if(t<j.next||j.voice?.playing)return
  const book=j.books[key]??={count:{},seen:{}}
- let i=s.hp<43&&b.hp>=43?12:s.hp===100&&b.hp<100?14:b.air&&!s.air&&b.vy< -8?16:b.wet&&!s.wet?18:s.g>b.g?20:ride?.traffic&&!b.ride?22:s.ready&&!b.ready?30:s.speed>8&&b.speed<=8?28:t>j.visit?(r===4?32:(r-1)*4):t>j.rest?24:null
+ let i=s.hp<43&&b.hp>=43?12:s.hp===100&&b.hp<100?14:b.air&&!s.air&&!s.wet&&!ride&&b.peak-p.at.y>=7&&b.vy< -13?16:b.wet&&!s.wet?18:s.g>b.g?20:ride?.traffic&&!b.ride?22:s.ready&&!b.ready?30:s.speed>8&&b.speed<=8?28:t>j.visit?(r===4?32:(r-1)*4):t>j.rest?24:null
  if(i==null||i<0||book.seen[i]>t)return
  const span=i===32||i<12||i===24?4:2,n=book.count[i]??0,[line,file]=i===32?lakeVisit[h===12&&key===16?17:h][n%4]:library[key*32+i+n%span]
  book.count[i]=n+1;book.seen[i]=t+(i===20?75:36);if(i<12||i===32)j.visit=t+(r===4?48:140)

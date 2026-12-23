@@ -11,7 +11,7 @@ export function exert(p,dt,talking){
  if(!v.inGame||v.mode!==3||p.crossing||p.fittingRoom||p.showroom){j.hp=v.hp;j.air=false;j.run=0;if(!v.inGame||v.mode!==3)j.clip?.stop(.08);return}
  const key=h===12&&merged(p)?18:h===8&&equipped(p,cast[h]).disableVoiceLines?19:h
  if(j.key!==key){j.clip?.stop(.06);Object.assign(j,{key,hp:v.hp,air:false,run:0,next:0,idle:t+12+Math.random()*10})}
- const [bank,rate]=register[key],speed=Math.hypot(m.x,m.z),loss=j.hp-v.hp,land=j.air&&!m.airborne&&j.vy< -7,leap=!j.air&&m.airborne&&m.vy>3,surface=j.wet&&!m.swims
+ const [bank,rate]=register[key],speed=Math.hypot(m.x,m.z),loss=j.hp-v.hp,land=j.air&&!m.airborne&&j.vy< -11,leap=!j.air&&m.airborne&&m.vy>3,surface=j.wet&&!m.swims
  j.hp=v.hp;j.air=m.airborne;j.vy=m.vy;j.wet=m.swims
  if(talking||speaking()||p.bark?.playing||p.ramble?.voice?.playing||p.visitorVoice?.playing||p.armor?.voice?.playing||p.gridVoice?.playing||p.radio?.playing||p.gamma?.taunt?.playing){quietEffort();j.run=0;return}
  function play(k,gain,delay){
