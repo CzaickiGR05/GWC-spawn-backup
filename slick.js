@@ -5,7 +5,7 @@ import {level} from 'lib/water'
 export const schema={hot:'f32'},local=true,pointerEvents='none',vertexCount=6
 export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
 export const shader=`struct VertexOutput{at:vec3f,q:vec2f}
-fn vertex(v:VertexInput,k:Thing)->VertexOutput{let p=quad(v.vertexIndex);return VertexOutput(toWorld(vec3f(p.x,0.,p.y),k),p*2.);}
+fn vertex(v:VertexInput,k:Thing)->VertexOutput{let p=array<vec2f,6>(vec2f(-.5,-.5),vec2f(.5,-.5),vec2f(.5,.5),vec2f(-.5,-.5),vec2f(.5,.5),vec2f(-.5,.5))[v.vertexIndex%6u];return VertexOutput(toWorld(vec3f(p.x,0.,p.y),k),p*2.);}
 fn fragment(c:VertexOutput)->vec4f{
  let a=atan2(c.q.y,c.q.x+.00001);let d=length(c.q)+.065*sin(5.*a)+.04*cos(9.*a)+.02*sin(16.*a);
  let v=normalize(camera.at-c.at);let sheen=pow(1.-abs(dot(v,c.normal)),2.);
@@ -43,7 +43,12 @@ export function oilStep(dt,wound){if(!dt)return;let now=time.now
  for(let t of having('motorArt','at')){let c=caps[t.motorArt];if(!c||t.traffic||t.ruined)continue
  if(!t.fuelLid)t.fuelLid=spawn({at:[t,...c],filler:true,rotation:[0,-1.571,0],passable:false})
  let f=t.leaking;if(f&&now-f.start<6&&now>=f.next){f.next=now+.055;pour(t,f,now)}}
- for(let o of having('slick','at')){if(o.at.space===9&&!o.lifted){o.at.y+=.035;o.lifted=true}if(!o.litOil)continue
+ for(let o of having('slick','at')){if(o.at.space===9&&!o.deckFit){let a=o.at
+ for(let road of near(a,20,'lakePart','size')){if(road.lakePart!==2)continue
+ let [x,y,z]=inverse(road.rotation,a.x-road.at.x,a.y-road.at.y,a.z-road.at.z)
+ if(Math.abs(x)>road.size.x*.5+.08||Math.abs(z)>road.size.z*.5+.08||Math.abs(y-road.size.y*.5)>.26)continue
+ a.y+=road.size.y*.5-y+.014;o.rotation=[road.rotation.x,road.rotation.y,road.rotation.z];o.deckFit=true;break}
+ if(!o.deckFit){if(!o.lifted)a.y+=.035;o.deckFit=true}}if(!o.litOil)continue
  let a=o.at,age=now-o.litOil,k=Math.min(1,age*3,(o.ends-now)*.72);o.slick.hot=k
  if(o.nextFlame>now)continue;o.nextFlame=now+.16
  for(let j=0;j<4;j++){let theta=j*2.4+age*6,r=j?.67*o.slickRadius*k:0
