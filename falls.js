@@ -5,4 +5,4 @@ let shift=0
 export function hour(){return (16+time.now/45+shift)%24}
 export function wait(){let h=hour();shift+= (h<6?12:h<16?18:25)-h}
 export function light(){let h=hour(),day=h>=6&&h<18.5,u=day?(h-6)/12.5:((h+5.5)%24)/11.5,a=Math.sin(u*Math.PI);return {sun:[-.035-a*(day?1.12:.51),1.5-3*u,0],intensity:day?1.15+2*a:.24}}
-export function wet(x,y,z){return y<.6||y<5.4&&(Math.abs(x+360)<6&&Math.abs(z+144)<10||Math.hypot(x-600,z+141)<4||Math.abs(x-610)<5&&Math.abs(z-120)<3)}
+export function wet(x,y,z){return y<.6||y<5.4&&(Math.abs(x+360)<6&&Math.abs(z+144)<10||Math.hypot(x-600,z+141)<4||Math.hypot((x-608)/3.6,(z-104)/1.85)<.93)}
