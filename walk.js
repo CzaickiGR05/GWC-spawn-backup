@@ -66,6 +66,7 @@ export function step(own, dt) {
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
   if(own.voyage.hero===2){go.step=go.airborne?.18:.78;soar(own,go,dt,hand.jump)}
   }
+  if(own.voyage.hero===18&&own.craft?.fly&&go.airborne){go.x=-sin*12;go.z=-cos*12;go.vy=Math.max(go.vy,-2.1+Math.min(0,mainCamera.rotation.x)*6);own.rotation.y=turn}
   const fell = !own.plunge&&go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const priorStep=footwork(own,dt);const oldX=own.at.x,oldZ=own.at.z;
@@ -124,7 +125,7 @@ export function step(own, dt) {
       if(change&&materialUnderfoot){lastStep?.stop(.063);own.stepBlend=materialUnderfoot+' to '+kind}
       materialUnderfoot=kind;own.stepSurface=kind;lastContact=time.now;foot=stride
       if(own.voyage.hero===11){let a=own.at; sound('cdn/sfx-heavy-armor-ground-impact.mp3',own,{gain:.46,rate:.71});if(a.space===7&&(a.z>3000||a.y>760))spawn({at:[7,a.x,a.y-1.4,a.z],passable:true,ends:time.now+.16,'fx/emit':{dust:a.z>3000?6:0,glow:a.z>3000?0:5,out:2,lasts:.27},color:[.83,.17,65]})}
-lastStep=sound(own.voyage.hero===11?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':own.voyage.hero===10?(kind==='grass'?'cdn/sfx-short-grassy-turf-crunch.mp3':'cdn/sfx-football-cleats-clack-on-concrete.mp3'):strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
+lastStep=sound(own.voyage.hero===18?strikes[kind==="grass"?kind:"stone"]||strikes[kind]:own.voyage.hero===11?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':own.voyage.hero===10?(kind==='grass'?'cdn/sfx-short-grassy-turf-crunch.mp3':'cdn/sfx-football-cleats-clack-on-concrete.mp3'):strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
       if(dragon&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)){
         scuff?.stop(.034);scuff=sound(strikes.claw,null,{group:'sfx',gain:strength*.42,rate:pitch*.92})
       }
