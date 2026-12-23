@@ -60,11 +60,11 @@ function pump(p,j){
   const a=j.queue.shift(),{actor,kind,i}=a
   if(a.expire<now||!actor.isSpeaking||!actor.dialogue)continue
   if(kind!=='skin'&&(v.hero!==i||!v.inGame||v.mode!==3||v.hp<=0||p.fittingRoom||p.showroom||muted(p,i)))continue
-  let bag=a.options.filter(line=>actor.dialogue.clips[line]&&(!namesNY(line)||inNY(p)))
+  let bag=a.options.filter(line=>(a.oneOff||actor.dialogue.clips[line])&&(!namesNY(line)||inNY(p)))
   if(!bag.length&&kind==='world')bag=actor.dialogue.futureWorld.filter(line=>actor.dialogue.clips[line])
   if(!bag.length)continue
   a.text=pick(j,a.key,bag);a.city=namesNY(a.text)
-  quietEffort();a.file=actor.dialogue.clips[a.text]
+  quietEffort();a.file=a.oneOff||actor.dialogue.clips[a.text]
   a.clip=sound(a.file,null,{group:'voice',gain:1.04,rate:actor.voiceProfile.rate})
   a.started=now;j.active=a;if(kind==='roam')j.rest=interval()
   if(kind==='combat')j.combatAt=now+12+6*Math.random()
@@ -73,7 +73,7 @@ function pump(p,j){
  if(j.active)mouth(j.active,p)
  caption(p,j.active)
 }
-function submit(p,i,kind,key,options){
+function submit(p,i,kind,key,options,oneOff){
  if(p.player!==me)return
  const actor=cast[i];if(!actor?.isSpeaking||!actor.dialogue||!options?.length||kind!=='skin'&&muted(p,i))return
  const j=state(p),now=time.now
@@ -85,7 +85,7 @@ function submit(p,i,kind,key,options){
  if(kind==='ride'&&j.active?.kind!=='back')cut(j)
  if(j.active&&(j.active.kind==='roam'||kind==='emote'&&j.active.kind==='emote'||rank[kind]>rank[j.active.kind]&&j.active.kind==='combat'))cut(j)
  j.queue=j.queue.filter(a=>a.kind!==kind&&a.kind!=='roam'&&a.expire>=now)
- const item={i,actor,kind,key:actor.id+'/'+kind+'/'+key,options,expire:now+(kind==='world'?10:5)}
+ const item={i,actor,kind,oneOff,key:actor.id+'/'+kind+'/'+key,options,expire:now+(kind==='world'?10:5)}
  j.queue.push(item);j.queue.sort((a,b)=>rank[b.kind]-rank[a.kind]);pump(p,j)
 }
 export function wardrobeLine(p,i,skin){
@@ -97,8 +97,7 @@ export function driverReply(p,i,text,clip){
  const d=cast[i]?.dialogue
  if(!d||!clip||p?.voyage?.hero!==i||!p.voyage.seat?.traffic)return
  const line=text.replace(/\[.*?\]\s*/g,'')
- d.clips[line]=clip
- submit(p,i,'traffic','car',[line])
+ submit(p,i,'traffic','car',[line],clip)
 }
 export function gestureLine(p,k){let i=p.voyage.hero;submit(p,i,'emote',k,cast[i]?.dialogue?.emotes[signs[k]])}
 export function landed(p){const j=state(p);j.hit=time.now}
