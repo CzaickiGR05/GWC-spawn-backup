@@ -1,3 +1,4 @@
+import {reveal} from "./colliderShift"
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
 import {capKey,hint,heading} from './chrome'
@@ -101,11 +102,11 @@ export function skinStep(p,dt,n){
  if(p.player===me&&p.fittingRoom.i===14&&p.fittingRoom.gwenBatch!==cast[14].skins){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,14);p.fittingRoom.gwenBatch=cast[14].skins}
  if(p.player===me&&p.fittingRoom.i===13&&p.fittingRoom.bustBatch!==thorPhotos){if(p.fittingRoom.tabs.length!==cast[13].skinCategories.length+1){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,13)}p.fittingRoom.bustBatch=thorPhotos;p.fittingRoom.refresh=true}
  const s=p.fittingRoom,v=p.voyage,l=s.layout,key=s.keys.find(([k,b])=>b.press.pressed)?.[0],x=pointer.x,y=pointer.y,dx=x-s.px,dy=y-s.py;s.px=x;s.py=y
- if(key==='back'||n.back||n.pause){cue(2);cleanup(s);destroy(s.root);p.fittingRoom=null;for(let c of having('eye'))if(s.look){c.eye.look.turn=s.look[0];c.eye.look.tilt=s.look[1]}return}
+ if(key==='back'||n.back||n.pause){if(s.swapped)reveal();cue(2);cleanup(s);destroy(s.root);p.fittingRoom=null;for(let c of having('eye'))if(s.look){c.eye.look.turn=s.look[0];c.eye.look.tilt=s.look[1]}return}
  const overGrid=x>=l.gx&&x<=l.gx+l.gridW&&y>=l.gy&&y<=l.gy+l.gh,stage=x>=l.stageL&&x<=l.stageR&&y>=l.top&&y<=l.stageB
  if(s.tabs.length>1){let change=v.pageRight.pressed||v.use.pressed||key==='next'?1:v.pageLeft.pressed||v.ultimate.pressed||key==='prev'?-1:0
  if(change||key?.startsWith('tab')){s.tab=change?(s.tab+change+s.tabs.length)%s.tabs.length:Number(key.slice(3));filter(s);tick()}}
- let delta=n.up?-s.cols:n.down?s.cols:n.left?-1:n.right?1:0
+ let priorSkin=s.skin;let delta=n.up?-s.cols:n.down?s.cols:n.left?-1:n.right?1:0
  if(delta){let i=s.list.indexOf(s.skin),j=i+delta
  if(n.up||n.down){let r=s.lines.findIndex(g=>g.ids.includes(i)),next=s.lines[r+(n.up?-1:1)];j=next?next.ids[Math.min(next.ids.length-1,s.lines[r].ids.indexOf(i))]:i}
  focus(s,s.list[clamp(j,0,s.list.length-1)])}
@@ -120,7 +121,8 @@ export function skinStep(p,dt,n){
   twice=!!chosen&&s.clickedSkin===chosen&&wardrobeTime-s.clickedAt<=.45
   s.clickedSkin=twice?null:chosen;s.clickedAt=wardrobeTime
  }else if(key||delta||pointer.wheel||pointer.down)s.clickedSkin=null
- if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){equip(p,s.hero,s.skin);s.refresh=true;tick(true);if(s.toast)destroy(s.toast);s.toastLeft=1.18;s.toast=spawn({style:abs+`top:14%;left:${l.cx}px;transform:translateX(-50%);background:#ffce81;color:#112636;z-index:115;padding:.6em 1.1em;font:900 clamp(11px,1.8vmin,22px) Arial;letter-spacing:.1em;`,text:'EQUIPPED'})}else tick()}
+ if(priorSkin!==s.skin)reveal(l.cx,true);
+ if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){s.swapped=true;reveal(l.cx);equip(p,s.hero,s.skin);s.refresh=true;tick(true);if(s.toast)destroy(s.toast);s.toastLeft=1.18;s.toast=spawn({style:abs+`top:14%;left:${l.cx}px;transform:translateX(-50%);background:#ffce81;color:#112636;z-index:115;padding:.6em 1.1em;font:900 clamp(11px,1.8vmin,22px) Arial;letter-spacing:.1em;`,text:'EQUIPPED'})}else tick()}
  if(pointer.touch&&s.max&&overGrid){
  if(s.touchY==null||(!pointer.down&&!s.keys.some(([k,b])=>k.startsWith('pick')&&b.press.held)))s.touchY=y
  s.first=clamp(s.first+(s.touchY-y)/s.rh,0,s.max);s.touchY=y

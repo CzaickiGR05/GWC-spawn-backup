@@ -1,3 +1,4 @@
+import {reveal} from "./colliderShift"
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
 import {capKey,hint,heading} from './chrome'
@@ -102,7 +103,7 @@ export function select(p,nav,photos=[]){
  else if(typeof key==='number'){idx=key}
  else if(key==='ok'&&all.length){if(search){search=false;input.textInput.focused=false}
  else if(world){v.destination=idx+1;v.mode=1;return null}
- else if(!world){if(!unlocked(p,idx)){buy(p,idx);if(!unlocked(p,idx))message='Insufficient Gannoids'}else{v.hero=idx;mode=0;hide();return 'deploy'}}}
+ else if(!world){if(!unlocked(p,idx)){buy(p,idx);if(!unlocked(p,idx))message='Insufficient Gannoids'}else{reveal();v.hero=idx;mode=0;hide();return 'deploy'}}}
 
  else if(!world&&row.length&&(key==='up'||key==='down')){let n=select.across||row.length,i=row.indexOf(idx),r=Math.floor(i/n)+(key==='up'?-1:1);if(r>=0&&r*n<row.length)idx=row[Math.min(row.length-1,r*n+i%n)]}
  else if(world&&row.length&&(key==='up'||key==='down'))idx=row[Math.max(0,Math.min(row.length-1,row.indexOf(idx)+(key==='up'?-cols:cols)))]
