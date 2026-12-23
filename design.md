@@ -632,3 +632,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-23 • Gizmo 21, Classic only. Gremlins world, Kingston Falls, RC and ten locked chapters remain metadata. My tuning: 10s per hour, 14s sun tolerance, 20% floor; wet pops up to four rogues. Shift tap heals 17 before midnight, charms and dries; hold rolls. 3s cocoons, Q flash, 15% boss ceiling above 5%.
 2026-12-23 • Classic stays first. Standalone 4, GWCOG 1, all available with economy disabled. My HP pick: 100. Ten levels across two chapters remain stubs.
 2026-12-23 • Corvette RC now a live fleet VU. 1.08m, wheelbase .673m. Tiny flag or height ≤.95m takes cockpit; other drivers skate. Shared tire model and controls. No boost. All speakers get a mount cue.
+2026-12-23 • Bright Light follows actual world illumination, not feeding time. Crystal Lake moonlight never burns; unobstructed nearby lamps and flames still count.

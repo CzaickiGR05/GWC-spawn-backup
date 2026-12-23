@@ -16,7 +16,16 @@ let sun=having('light/sun')[0],rr=sun?.rotation,dy=-sin(rr?.x??-.8),dx=sin(rr?.y
 if(input.trick)j.press=t
 if(j.press&&v.spDodge.held&&t-j.press>.21){j.roll=t+.18;j.heat=0;p.spSafe=t+.17;if(!m.airborne&&hypot(m.x,m.z)<3){m.x=-sin(r)*10;m.z=-cos(r)*10}}
 if(j.press&&!v.spDodge.held){if(t-j.press<=.24&&!v.cool){v.cool=6;j.song=t+1.75;j.dry=t+5;ring(a,7);if(night){say(30);j.no=t+1.4}else{say(21);v.hp=min(100,v.hp+17)}for(let b of mob)b.stun=t+3;for(let b of foes())if(b.at&&hypot(b.at.x-a.x,b.at.z-a.z)<7)b.silkStop=t+3;if(fish&&hypot(a.x-fish.at.x,a.z-fish.at.z)<9)fish.silkStop=t+3}j.press=0}
-if(!(j.scan>t)){j.scan=t+.18;j.sun=!night&&hour<19&&dy>0&&!raycast(eye,[dx,dy,dz],95,p);for(let l of near(p,9,'light/lamp')){let x=l.at.x-a.x,y=l.at.y-a.y-.23,z=l.at.z-a.z,d=hypot(x,y,z);if(d>.1&&l.light.lamp.intensity>10*d*d&&!raycast(eye,[x/d,y/d,z/d],d,p))j.sun=true}}
+// The feeding clock is not the world's sun. Crystal Lake's directional light is moonlight.
+if(space===9){hour=18+(hour%12);hour%=24;night=hour<6}
+if(j.skySpace!==space||!(j.scan>t)){
+ j.skySpace=space;j.scan=t+.1
+ let origin=[space,a.x,a.y+(v.seat?.motorArt===44?.58:.23),a.z],skip=o=>o===p||o===v.seat
+ j.sun=space!==9&&space!==6&&dy>0&&(sun?.light.sun.intensity||0)>1&&!raycast(origin,[dx,dy,dz],150,skip)
+ function visible(l,power,range){let x=l.at.x-origin[1],y=l.at.y-origin[2],z=l.at.z-origin[3],d=hypot(x,y,z);if(d>range||power<4*d*d)return false;if(d<.27)return true;let h=raycast(origin,[x/d,y/d,z/d],d-.22,skip);return !h||h.thing===l}
+ if(!j.sun)for(let l of near(origin,10,'light/lamp')){let lamp=l.light.lamp;if(lamp.intensity>=15&&visible(l,lamp.intensity,min(9,lamp.range||9))){j.sun=true;break}}
+ if(!j.sun)for(let l of near(origin,5,'fx/emit')){let f=l.fx.emit.fire;if(f>.08&&visible(l,120*f,4)){j.sun=true;break}}
+}
 let bright=j.sun&&!(j.roll>t||j.flash>t);if(bright&&!j.bright&&!(j.warn>t)){say(27+Math.floor(Math.random()*2));j.warn=t+23}j.bright=bright;j.heat=bright?min(1,(j.heat||0)+dt/14):max(0,(j.heat||0)-dt*1.6);if(j.heat===1&&!(j.tick>t)){j.tick=t+2;if(v.hp>20)v.hp=max(20,v.hp-2);fx(a);cue(5);j.no=t+.2}
 let wet=v.seat?.depth>.03||m.swims||a.y<(v.seat?-.45:.29)&&space===1||space===7&&hypot(a.x+5163,a.z+1504)<76&&a.y<90.59||space===7&&hypot(a.x+5000,a.z+1510)<4&&a.y<90||p.splashAt>t-.5
 if(wet&&!(j.dry>t||j.pop>t)&&mob.length<4){say(29);j.no=t+.55;j.pop=t+6;cue(0);fx(a);let count=min(4-mob.length,1+Math.floor(Math.random()*3));for(let i=0;i<count;i++){let b=spawn({at:[space,a.x,a.y+.15,a.z],rotation:[0,0,0],plush:8,passable:true,size:[.34,.34,.34]});Object.assign(b,{born:t,angle:r+i*2.094+3,hits:32,next:t+3,baseY:a.y-.36});mob.push(b)}}
@@ -31,5 +40,5 @@ if(j.drop&&!m.airborne){j.drop=false;m.vy=5;ring(a,4);cue(3);for(let b of list)i
 if(input.fight&&m.airborne&&!m.swims){j.drop=true;m.vy=-23}else if(input.fight&&!(j.end>t)){j.combo=t-j.end<.7?(j.combo+1)%3:0;j.end=t+.34;cue(3,1.65);let b=list.sort((x,y)=>dist(x)-dist(y))[0];if(b&&dist(b)<2.75){p.rotation.y=atan2(a.x-b.at.x,a.z-b.at.z);hit(b,[16,23,36][j.combo])}}
 if((input.fire||v.umR.held&&!v.umL.held)&&!(j.arrow>t)){j.arrow=t+.35;cue(2);let dir=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],c=mainCamera.at,origin=[space,c.x,c.y,c.z],wall=raycast(origin,dir,72,p),best=wall?.distance??72,target;for(let b of list){let x=b.at.x-c.x,y=b.at.y+(mob.includes(b)?.3:0)-c.y,z=b.at.z-c.z,d=x*dir[0]+y*dir[1]+z*dir[2];if(d>0&&d<best+1&&hypot(x-dir[0]*d,y-dir[1]*d,z-dir[2]*d)<(b===fish?3:.83)){target=b;best=d}}if(target)hit(target,28);else if(wall?.thing)wall.thing.mogSwitch=t;let length=max(.2,best-1.4),o=spawn({at:eye,rotation:[k,r,0],plush:p.littleRig?.cut===3?16:p.littleRig?.cut===5?17:6,passable:true,ends:t+length/52});(j.shots??=[]).push({o,dir,end:t+length/52})}
 if(j.shots)j.shots=j.shots.filter(({o,dir,end})=>{if(end<=t||!o.at)return false;if(o.plush===16&&!o.jet){o.jet=true;o["fx/emit"]={fire:.24,glow:.2,lasts:.13}}o.at.x+=52*dt*dir[0];o.at.y+=52*dt*dir[1];o.at.z+=52*dt*dir[2];return true})
-if(!j.hud)j.hud=spawn({style:'position:absolute;left:3%;top:19%;background:#081e32ee;border-left:3px solid #ff7549;padding:7px 12px;color:#ffe0ac;font:800 12px Arial;white-space:pre;pointer-events:none',text:''});j.hud.text=`☀  ${bright?Math.round(j.heat*100)+'%':'SHADE'}    ◒  ${wet?'WET':'DRY'}    ◷  ${night?'AFTER MIDNIGHT':hour<18?'DAY':'EVENING'}  ${Math.floor(hour)}:00`
+if(!j.hud)j.hud=spawn({style:'position:absolute;left:3%;top:19%;background:#081e32ee;border-left:3px solid #ff7549;padding:7px 12px;color:#ffe0ac;font:800 12px Arial;white-space:pre;pointer-events:none',text:''});j.hud.text=`☀  ${bright?Math.round(j.heat*100)+'%':'SHADE'}    ◒  ${wet?'WET':'DRY'}    ◷  ${night?'AFTER MIDNIGHT':space===9?'NIGHT':hour<18?'DAY':'EVENING'}  ${Math.floor(hour)}:00`
 }
