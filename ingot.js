@@ -1,3 +1,4 @@
+import {aesir} from "./aesir"
 import {parallels} from "./parallels"
 import {quartz} from "./quartz"
 import {terminal} from "./terminal"
@@ -13,7 +14,7 @@ import {rigs} from './actors'
 export {attributes} from 'lib/mesh'
 export const schema='u16',local=true,bounds=3,pointerEvents='none'
 export const shader=material({}, {},0,{vertex:`if((ingot(c.thing)==9745. || ingot(c.thing)==9793. || ingot(c.thing)==9937.) && v.at.z>.159){let w=smoothstep(.16,.42,v.at.z);c.at+=rotate(vec3f(.046*sin(camera.time*3.+v.at.y*6.),.026*sin(camera.time*4.+v.at.x*7.),.052*cos(camera.time*3.+v.at.y*7.))*w,c.thing);}if(ingot(c.thing)==11649. && v.at.z>.16){let f=smoothstep(.16,.7,v.at.z);c.at+=rotate(vec3f(.072*sin(camera.time*3.+v.at.y*5.),.037*sin(camera.time*4.+v.at.x*8.),.071*cos(camera.time*3.+v.at.y*7.))*f,c.thing);}`,fragment:`let rod=floor(ingot(c.thing)/16.)-701.;
-if(rod==22.){let grey=dot(pbr(s.color,c.at,s.normal,s.roughness,s.metalness,s.emissive),vec3f(.299,.587,.114));let grain=hash(u32(c.pixel.x),u32(c.pixel.y)).x;s.color=vec3f(0.);s.metalness=0.;s.emissive=vec3f(grey*(.92+.16*grain));}
+if(rod>=600. && rod<610.){let uv=c.local*1000.;let grain=hash(bitcast<u32>(i32(uv.x+uv.z)),bitcast<u32>(i32(uv.y))).x-.5;let thread=sin(uv.y*2.8)*cos((uv.x+uv.z)*2.3);s.color*=1.+grain*.17+thread*.09;if(s.roughness>.95){let grid=abs(fract(vec2f(uv.x+uv.z,uv.y)/81.)-.5);s.color*=select(.62,1.55,min(grid.x,grid.y)<.13);if(min(grid.x,grid.y)<.024){s.color+=vec3f(.11,.08,.043);}}else if(s.roughness>.91){let a=abs(fract((uv.x+uv.z)/41.)-.5);let b=abs(fract(uv.y/42.)-.5);if(abs(a-b)<.094||b<.042){s.color=vec3f(.54,.51,.46);}}s.roughness+=grain*.04;}else if(rod==22.){let grey=dot(pbr(s.color,c.at,s.normal,s.roughness,s.metalness,s.emissive),vec3f(.299,.587,.114));let grain=hash(u32(c.pixel.x),u32(c.pixel.y)).x;s.color=vec3f(0.);s.metalness=0.;s.emissive=vec3f(grey*(.92+.16*grain));}
 else if(ingot(c.thing)<3200.){
 let v=c.local*1000.; let r=s.roughness;
 let fiber=sin(v.y*3.1)*cos((v.x+v.z)*2.6);
@@ -37,6 +38,7 @@ let ink=select(1.,.035,edge<.21);s.color=(s.color*tone+vec3f(gleam))*ink;s.emiss
 }else{let p=c.local*880.;let grain=sin(p.x+p.y*.37+p.z)*sin(p.y-p.z*.6);s.color*=1.+grain*.062*(1.-smoothstep(2.,6.,distance(camera.at,c.at)));}`})
 const black='#16151b',steel='#939ca5',gold='#d7a64c',red='#a5232b',snow='#e5e2d7'
 export function mesh(m,l,t){let id=t.ingot,k=id%16,n=Math.floor(id/16)-1,i=Math.floor(n/100),skin=cast[i].skins[n%100],v=skin.visualOverride||{},a=JSON.parse(rawLook(rigs,i,skin)),c=i===7,o=i===6,h=i===13,q=i===1,b=i===0,j=i<2,side=k>=9?1:-1
+if(i===13&&skin.aesir)return build(m,g=>aesir(g,k,skin.aesir-1),{},{},l)
 if(i===6&&skin.quartz>7)return build(m,g=>parallels(g,k,skin.quartz-1),{},{},l)
 if(i===6&&skin.quartz)return build(m,g=>quartz(g,k,skin.quartz),{},{},l)
 if(i===7&&skin.terminal)return build(m,g=>terminal(g,k,skin.terminal),{},{},l)

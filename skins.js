@@ -99,6 +99,7 @@ export function skinStep(p,dt,n){
  if(p.player===me&&p.fittingRoom.i===17&&p.fittingRoom.hero.skins.length!==cast[17].skins.length){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,17)}
  if(p.player===me&&p.fittingRoom.i===16&&p.fittingRoom.hero.skins[11]?.thumbnailAsset!==cast[16].skins[11]?.thumbnailAsset){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,16)}
  if(p.player===me&&p.fittingRoom.i===14&&p.fittingRoom.gwenBatch!==cast[14].skins){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,14);p.fittingRoom.gwenBatch=cast[14].skins}
+ if(p.player===me&&p.fittingRoom.i===13&&p.fittingRoom.hero!==cast[13]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,13)}
  if(p.player===me&&p.fittingRoom.i===13&&p.fittingRoom.bustBatch!==thorPhotos){if(p.fittingRoom.tabs.length!==cast[13].skinCategories.length+1){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,13)}p.fittingRoom.bustBatch=thorPhotos;p.fittingRoom.refresh=true}
  if(p.player===me&&p.fittingRoom.i===6&&p.fittingRoom.hero!==cast[6]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,6)}
  if(p.player===me&&p.fittingRoom.i===7&&p.fittingRoom.hero!==cast[7]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,7)}

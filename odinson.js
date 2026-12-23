@@ -7,3 +7,4 @@ export const thor={id:'thor',name:'Thor',title:'The God of Thunder',realName:'Th
 thor.skins[0].thumbnailAsset='cdn/value.a9c4eaa46257c5a0ebb4da2059b079f4eea6ed04945e6588066ebc575dc67fc1.webp'
 
 for(const skin of thor.skins.slice(11))skin.thumbnailAsset=thorPhotos[skin.slot-2]
+thor.skins.slice(0,10).forEach((s,i)=>{s.aesir=i+1;s.weaponLoadout=i===0||i===9?'stormbreaker':'mjolnir';s.thumbnailAsset=null;s.shaderProfile='pbr_realistic';s.visualOverride={...s.visualOverride,shaderProfile:s.shaderProfile}})
