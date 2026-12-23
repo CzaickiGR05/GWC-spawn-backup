@@ -21,7 +21,7 @@ import {animate} from './wings'
 import {costume} from './outfits'
 import {pose} from 'lib/motion'
 export const schema='bool',local=true
-const cache=new Map([]),pending=new Set()
+const cache=new Map( ),pending=new Set()
 const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp','cdn/value.5140b201d7dc5bf455ff32b56f536396de7b9b62d45ffcf7e708ba417da850f4.webp','cdn/value.251decf6eaae9cbcca050d53e9cce2d6f2ad66506a2844951e4044fd9259eace.webp']
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
 // Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
@@ -167,7 +167,7 @@ export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_do
  if(!body)return
  sitter={skin,body,wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
  }
- if(++sitter.age>6&&time.now-sitter.start>(idx===7?1.65:.28)&&!sitter.failed.has(skin))shoot(sitter,skin,w*.5,h*.5,l)
+ if((!sitter.body.heroForge||sitter.body.forged)&&++sitter.age>6&&time.now-sitter.start>(idx===7?1.65:.28)&&!sitter.failed.has(skin))shoot(sitter,skin,w*.5,h*.5,l)
 }
 
 import {goblin} from './osborn'
