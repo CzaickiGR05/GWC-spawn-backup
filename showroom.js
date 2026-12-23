@@ -1,3 +1,5 @@
+import {miniature} from "./commuter"
+let planeBadge;miniature().then(url=>{planeBadge=url;sig=""}).catch(()=>{})
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
 import {fleet,allowed} from './fleet'
@@ -32,6 +34,7 @@ field.style=`position:absolute;z-index:90;left:${L+16}px;top:${T+56}px;width:${W
 if(!q&&!focus)buttons.push([spawn({style:`position:absolute;z-index:91;left:${L+18}px;top:${T+57}px;width:${W-38}px;height:37px;color:#b1cbd8;padding:9px;font:14px Arial;cursor:text`,text:'Search vehicle, character or franchise',press:{}}),'focus'])
 return null}
 function badge(o,box){
+ if(o.id===42&&planeBadge)return box(`width:58px;height:40px;margin-left:5px;background:center/contain no-repeat url("${planeBadge}")`,"","go42")
  const pieces=[],ivory='#f6ebce',glass='#265368',gold='#efaf56',ink='#081825',trim='#91b8c6'
  function part(x,y,w,h,col,r=0,angle=0){pieces.push({style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col};border-radius:${r}px;transform:rotate(${angle}deg)`})}
  if(o.id===42){part(2,16,53,9,ivory,6);part(4,22,46,2,'#4376de');part(44,7,9,12,'#4376de',2,25);part(16,14,28,4,trim,3);part(18,15,14,6,'#335acc',3);part(16,9,2,17,ink)}else if(o.id===40){
