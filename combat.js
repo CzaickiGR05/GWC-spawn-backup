@@ -1,3 +1,4 @@
+import {sweepVU,contactVU} from './rideContact'
 import {depthCharge} from './depthCharge'
 import {currents} from "./waterForce"
 import {plunge} from './plunge'
@@ -204,7 +205,7 @@ if(ult>0&&salvo){
 }
 if(!q&&!power&&(load>0||(!ammo&&!input.fight)))return
 if(!power&&(delay>0||!input.fire&&!input.fight))return
-let strike=input.fight&&!power,damage=power?150:q?39:16
+let strike=input.fight&&!power,damage=power?150:q?39:16;if(strike)sweepVU(p,{x:a.x+x,y:a.y,z:a.z+z},.77,q?12:6)
 if(a.x>950||a.space===7){let foe=targetRealm(p);if(power)realmHit(p,dest.x,dest.y+1,dest.z,6,150,true,true,true);else if(strike)realmHit(p,a.x+x,a.y,a.z+z,2.1,26,combo===1,false);else if(foe)realmHit(p,foe.at.x,foe.at.y+1,foe.at.z,.48,damage,q,false)}if(power){}else if(strike){audio('cdn/sfx-baton-air-swoosh-whack.mp3',p);combo=clock-last<1?(combo+1)%3:0;act(shooter,rigOf(p).swings[combo]);p.lastSwing=clock;delay=.32;
  if(!q&&combo%2===0){let lamp=make(15,hand.x,hand.y,hand.z);lamp.color=[1,.035,92];lamp.rotation=[k,h,0];lamp['light/lamp']={angle:.74,intensity:39,range:11,castShadow:false};fx(lamp,.31,(u,d)=>{u.rotation.y=h+(u.lifeFX-.15)*5;u.light.lamp.intensity=39*Math.sin(u.lifeFX*10)})}damage=18+combo*6;if(Math.hypot(dest.x-a.x,dest.z-a.z)>(box?2.6:5))return}else{delay=q?.78:.23;if(!q){const hitSpot=trace(p,cam,[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],target,box)
  if(hitSpot){dest=hitSpot;box=target=null}

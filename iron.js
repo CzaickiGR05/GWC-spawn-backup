@@ -1,3 +1,4 @@
+import {sweepVU,contactVU} from './rideContact'
 import {depthCharge} from './depthCharge'
 import {pressure as vuBlast,hitRide as vuHit} from './damage'
 import {delivery} from './delivery'
@@ -132,7 +133,7 @@ export function quip(p,k,tell){let j=state(p);j.emote=k+1;j.until=time.now+2.6;j
 function line(a,b,w,d=.09){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;spawn({passable:true,at:[mainCamera.at.space,a.x+x/2,a.y+y/2,a.z+z/2],rotation:[-Math.atan2(y,hypot(x,z)),Math.atan2(x,z),0],size:[w,w,hypot(x,y,z)],repulse:true,ends:time.now+d})}
 export function weapons(p,d,input,boxes,fish,remove){let j=state(p),v=p.voyage,t=time.now,a=p.at,m=p.motion.move,c=mainCamera,r=p.strikeYaw??c.rotation.y,k=c.rotation.x,X=-sin(r)*cos(k),Z=-cos(r)*cos(k),Y=sin(k),origin={x:a.x,y:a.y+.46,z:a.z},end={x:c.at.x+X*90,y:c.at.y+Y*90,z:c.at.z+Z*90},list=(a.space===4||a.space===7)?foes():boxes.filter(b=>b.t?.at).map(b=>b.t);if(fish)list.push(fish);for(let o of near(p,65,'motorArt'))if(o!==v.seat)list.push(o)
 let targets=list.filter(o=>o.at&&!o.valeDead).map(o=>{let x=o.at.x-c.at.x,y=o.at.y-c.at.y+(o.jewel>=20?1:0),z=o.at.z-c.at.z,l=x*X+y*Y+z*Z;return {o,l,h:hypot(x-l*X,y-l*Y,z-l*Z),dist:hypot(a.x-o.at.x,a.y-o.at.y,a.z-o.at.z)}}).sort((a,b)=>a.h-b.h)
-function impact(o,n,um=false){if(!o?.at)return;if(o.motorArt!==undefined&&um){vuBlast(a.space,o.at.x,o.at.y+.6,o.at.z,5);return}let b=boxes.find(b=>b.t===o),q=o.at;if(b){if(damageCrate(v,b,n,um)<=0){scatter(q.x,q.y,q.z,X,Z,8);drop([1,q.x,q.y,q.z],3);remove(o);b.t=null;b.resp=12}}else if(o===fish){damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-min(n/5,12)),um);o.white.pain=1}else if(o.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,o);if(o.jewel===20||o.jewel===21){q.x+=X*2;q.z+=Z*2}}else if(o.motorArt!==undefined){o.roadV=0;if(o.velocity){o.velocity.x+=X*5;o.velocity.z+=Z*5}};;sound('cdn/sfx-metallic-impact-snap.mp3',p,{gain:.45})}
+function impact(o,n,um=false){if(!o?.at)return;if(o.motorArt!==undefined&&um){vuBlast(a.space,o.at.x,o.at.y+.6,o.at.z,5);return}let b=boxes.find(b=>b.t===o),q=o.at;if(b){if(damageCrate(v,b,n,um)<=0){scatter(q.x,q.y,q.z,X,Z,8);drop([1,q.x,q.y,q.z],3);remove(o);b.t=null;b.resp=12}}else if(o===fish){damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-min(n/5,12)),um);o.white.pain=1}else if(o.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,o);if(o.jewel===20||o.jewel===21){q.x+=X*2;q.z+=Z*2}}else if(o.motorArt!==undefined){contactVU(p,o,n);if(o.velocity){o.velocity.x+=X*5;o.velocity.z+=Z*5}};;sound('cdn/sfx-metallic-impact-snap.mp3',p,{gain:.45})}
 if(v.hero===5){
  j.heat=max(0,j.heat-d*.39);;
  let area=(r,n)=>{burst({x:a.x,y:a.y-.64,z:a.z},r*.58);for(let u of targets)if(u.dist<r)impact(u.o,n);sound('cdn/sfx-metallic-impact-snap.mp3',p,{rate:.61})}

@@ -1,3 +1,4 @@
+import {sweepVU,contactVU} from './rideContact'
 import {damageCrate,damageShark} from './umRate'
 import {stick,catchSilk} from './sticky'
 import {foes,realmHit} from './realm'
@@ -86,10 +87,10 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  }}}}
  else if(s.pose===20){m.x=m.z=0;m.vy=8.1*cos(u*3.14159);p.rotation.y=s.turn+6.283*u*u*(3-2*u)
  while(u>.21+s.volley*.009&&s.volley<66){let i=s.volley++,az=i*2.4,y=((i*31)%66)/33-1,d=Math.sqrt(1-y*y)*10;let dir=[sin(az)*d*.1,y,cos(az)*d*.1],h=catchSilk(p,a,dir,10,true);if(h)stick(a.space,h,dir,true);thread(wrist(p,i%2),h||{x:a.x+sin(az)*d,y:a.y+y*10,z:a.z+cos(az)*d},.19,.245)}
- if(u>.42&&!s.done){s.done=true;for(let o of list)if(dist(a,point(o))<=(o.white?18:14)){thread(wrist(p,true),point(o),.24,.4);impact(o,3)}}}
+ if(u>.42&&!s.done){s.done=true;sweepVU(p,a,14,58);for(let o of list)if(dist(a,point(o))<=(o.white?18:14)){thread(wrist(p,true),point(o),.24,.4);impact(o,3)}}}
  else if(s.pose===19){if(gw)stage(2,.081);let speed=11*sin(3.14159*u);m.x=s.dx*speed;m.z=s.dz*speed;m.vy=4*cos(u*3.14159);p.rotation.y=atan2(-s.dx,-s.dz)}
  else if(s.pose>=17)p.rotation.y=r
  else{let o=s.victim,b=o?.at&&point(o);p.rotation.y=s.turn;let speed=b?min(16,max(0,hypot(b.x-a.x,b.z-a.z)-1.23)*16):2;m.x=-sin(s.turn)*speed;m.z=-cos(s.turn)*speed;if(s.air&&b)m.vy=max(-7,min(6,(b.y-a.y)*7))
- if(u>.49&&!s.done){s.done=true;if(b&&dist(a,b)<3.62){if(gw&&s.chain===1)thread(wrist(p,true),b,.19,.21);impact(o,0,s.chain);if(gw&&s.chain===2&&o.silkAir){o.at.x-=3*sin(s.turn);o.at.z-=3*cos(s.turn)}if(s.chain===2&&!s.air&&o.silkAir)m.vy=7.5}}}
+ if(u>.49&&!s.done){s.done=true;if(!b)sweepVU(p,{x:a.x-sin(s.turn)*1.18,y:a.y,z:a.z-cos(s.turn)*1.18},.86,24+s.chain*12);if(b&&dist(a,b)<3.62){if(gw&&s.chain===1)thread(wrist(p,true),b,.19,.21);impact(o,0,s.chain);if(gw&&s.chain===2&&o.silkAir){o.at.x-=3*sin(s.turn);o.at.z-=3*cos(s.turn)}if(s.chain===2&&!s.air&&o.silkAir)m.vy=7.5}}}
  v.spYaw=p.rotation.y
 }

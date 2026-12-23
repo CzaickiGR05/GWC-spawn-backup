@@ -1,3 +1,4 @@
+import {kickVU} from './loadVU'
 import {raycast} from 'lib/ray'
 import {level} from 'lib/water'
 import {inverse} from './puncture'
@@ -28,7 +29,9 @@ export function stick(space,h,d,burst=false){
  let {x,y,z,nx,ny,nz,thing:o}=h,at=[space,x,y,z],now=time.now
  if(h.wet){if(now>lastWet+.106){strikeAt('water',h,false);lastWet=now}return}
  if(o?.player||o?.pedestrian||o?.locals||o?.portraitBody)return
- let car=o?.motorArt!==undefined,k=o?.jewel,vale=space===4,leaf=k===6||k===13,mat=car?'metal':h.trunk||o?.tackle===2?'wood':vale?h.marble?'marble':leaf?'leaves':k!==undefined||hypot(x-1200,z)<13.3||abs(x-1200)<2.3?'stone':'turf':surface(o,x,y,z)
+ let body=o?.motorArt!==undefined?o:o?.at?.parent?.motorArt!==undefined?o.at.parent:null
+ if(body){let c=Math.cos(body.rotation.y),s=Math.sin(body.rotation.y),u=x-body.at.x,v=z-body.at.z;kickVU(body,u*c-v*s,u*s+v*c,burst?8:4);body.silkBrake=now+1.65}
+ let car=!!body,k=o?.jewel,vale=space===4,leaf=k===6||k===13,mat=car?'metal':h.trunk||o?.tackle===2?'wood':vale?h.marble?'marble':leaf?'leaves':k!==undefined||hypot(x-1200,z)<13.3||abs(x-1200)<2.3?'stone':'turf':surface(o,x,y,z)
  if(now-lastSound>.085){sound(strikes[mat]||strikes.stone,at,{gain:.56,rate:1.18+Math.random()*.22});sound('cdn/sfx-wet-sticky-splat-short.mp3',at,{gain:.35,rate:1.2});lastSound=now}
  flick(space,x,y,z)
  let leafy=leaf||h.trunk||mat==='grass'||mat==='turf'

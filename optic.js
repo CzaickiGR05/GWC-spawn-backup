@@ -1,3 +1,4 @@
+import {sweepVU,contactVU} from './rideContact'
 import {pressure as vuBlast,hitRide as vuHit} from './damage'
 import {delivery} from './delivery'
 import {damageCrate,damageShark} from './umRate'
@@ -77,8 +78,8 @@ if(i+1===count||h?.wet)break;if(!target&&h){let n=[h.nx,h.ny,h.nz],dot=n.reduce(
 let aim=ray(c.at,d,100)||add(c.at,d,100),u=dir(o,aim)
 if(input.ultimate&&v.charge>=100&&t>=j.um){j.contact=false;j.um=t+2.5;j.done=new Set();j.lock=j.draw=null;p.umLeft=75;v.charge=0;sound('cdn/sfx-rising-electric-whine-then-three-second-energy-laser.mp3',p)}
 if(j.um>t){path(o,u,1,1.13,false,false,true);return}
-if(j.wave){j.wave=false;for(let z of list)if(z.at&&dist(z.at,a)<6)hit(z,86)}
-if(input.fight&&t-j.last>.26){j.combo=t-j.last<1?(j.combo+1)%3:0;j.last=t;zap(p,1.3);if(p.motion.move.airborne){j.slam=true;line(o,add(o,[0,-1,0],7),.22)}else{for(let z of list)if(z.at&&dist(z.at,a)<(j.combo===2?6:2.6))hit(z,[32,46,78][j.combo]);if(j.combo===2)for(let i=-6;i<=6;i++)line(o,add(o,[-sin(r+i*.14),0,-cos(r+i*.14)],5))}}
+if(j.wave){j.wave=false;sweepVU(p,a,6,60);for(let z of list)if(z.at&&dist(z.at,a)<6)hit(z,86)}
+if(input.fight&&t-j.last>.26){j.combo=t-j.last<1?(j.combo+1)%3:0;j.last=t;zap(p,1.3);if(p.motion.move.airborne){j.slam=true;line(o,add(o,[0,-1,0],7),.22)}else{sweepVU(p,{x:a.x-sin(r),y:a.y,z:a.z-cos(r)},j.combo===2?5:1.13,15+j.combo*13);for(let z of list)if(z.at&&dist(z.at,a)<(j.combo===2?6:2.6))hit(z,[32,46,78][j.combo]);if(j.combo===2)for(let i=-6;i<=6;i++)line(o,add(o,[-sin(r+i*.14),0,-cos(r+i*.14)],5))}}
 let hold=v.trick.held||p.touchDash;if((hold||input.trick)&&j.lock==null&&j.draw==null)j.lock=t
 if(j.lock!=null){let long=t-j.lock>.29;if(long&&t>=j.bank)path(o,u,3,hold?.023:.18,hold,true,false);if(!hold){if(!long&&t>=j.slide+.42){j.slide=t+.32;j.lr=Math.sign(p.walk.move.right);p.spSafe=t+.39;line(o,add(o,[-sin(r),-.65,-cos(r)],2.6),.14);zap(p)}else if(long&&t>=j.bank){j.bank=t+4;zap(p,.78);;}j.lock=null}return}
 if(input.fire){if(j.draw==null){j.contact=false;j.draw=t;j.pulse=0;j.burn0=null;zap(p,.94)}

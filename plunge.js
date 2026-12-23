@@ -1,3 +1,4 @@
+import {sweepVU,contactVU} from './rideContact'
 import {sound} from './heroMix'
 import {foes,realmHit} from './realm'
 import {damageCrate,damageShark} from './umRate'
@@ -54,7 +55,7 @@ export function plunge(p,input,boxes,fish,remove){let v=p.voyage,h=v.hero,a=p.at
  if(h===15)v.gobFly=false
  if(h===3||h===14){v.spPose=0;if(p.silkKit)p.silkKit.pose=0}
  if((h===4||h===5)&&p.armor)p.armor.slam=p.armor.wave=false
- const [radius,power]=kits[h];mark(p,d,true)
+ const [radius,power]=kits[h];sweepVU(p,a,radius,power);mark(p,d,true)
  sound(h===13?'cdn/sfx-thunder-rolling-through-a-stone-temple.mp3':h===6||h===4?'cdn/sfx-punchy-sci-fi-energy-cannon-blast-sharp-crack-low-thump.mp3':h===8||h===17||h===9?'cdn/sfx-heavy-swing-whoosh-thud.mp3':h===11||h===7||h===10?'cdn/sfx-heavy-metal-ground-slam.mp3':'cdn/sfx-heavy-body-thud-on-dirt.mp3',p,{rate:min(1.35,6/radius),gain:.92})
  spawn({at:[a.space,a.x,a.y-p.size.y*.5+.1,a.z],passable:true,'fx/emit':{dust:radius*4,out:radius,lasts:.37,fire:h===2||h===15?23:0},ends:t+.15})
  let list=a.space===7||a.space===4?foes():boxes.map(b=>b.t);if(fish)list=[...list,fish]

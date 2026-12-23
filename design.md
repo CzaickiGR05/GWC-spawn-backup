@@ -503,3 +503,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • All seven VUs track localized body damage and engine loss. Tire failures at each real wheel; nearby explosions affect exposed vehicles by distance to body, with staggered secondary detonations and local wreckage.
 2026-12-23 • Add camera-independent contact shadows under VUs, aligned to road slope and fading with chassis clearance.
 2026-12-23 • Submerged bombs and missiles drive water plumes, mist, wakes and bubbles rather than flame. Boost blast transients and muffle at depth.
+
+2026-12-23 — VUs react at the struck panel, with lighter non-puncturing web impulses. Roof and deck contact load damped springs by cast mass and foot position; my tuning uses 76 kg for Peter vs 635 for Hulk, softer bike springs and slower hull roll. Unload on jumping off.

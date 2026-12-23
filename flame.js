@@ -1,3 +1,4 @@
+import {sweepVU,contactVU} from './rideContact'
 import {damageCrate,damageShark} from './umRate'
 import {realmHit} from "./realm"
 import { kindle } from "./kindling"
@@ -10,7 +11,7 @@ function spark(pos,n,size,life){return spawn({drake:n,at:pos,size:[size,size,siz
 if(input.ultimate&&!p.power&&!(p.gates>0)&&v.charge>=100){v.charge=0;p.gateYaw=r;p.gates=1.5;p.umLeft=75;f.cap=15;f.start=t;sound('cdn/sfx-magic-portal-rising-whoosh.mp3',p)}
 if(p.gates>0){let i=Math.floor((1.5-p.gates)*2);if(f.i!==i){f.i=i;spark([a.space,a.x+x*4,a.y+.48,a.z+z*4],9,1,.85)}if((p.gates-=dt)<=0){p.power=10;f.i=-1}}
 p.power=Math.max(0,(p.power||0)-dt);let power=p.power>0
-function blast(X,Y,Z,R,N,superShot=false){let pos=[a.space,X,Y,Z],hit=realmHit(p,X,Y,Z,R,N,N>=70,power||superShot,N===60||N<20||superShot)
+function blast(X,Y,Z,R,N,superShot=false){sweepVU(p,{x:X,y:Y,z:Z},R,N*.55);let pos=[a.space,X,Y,Z],hit=realmHit(p,X,Y,Z,R,N,N>=70,power||superShot,N===60||N<20||superShot)
 for(let b of targets)if(b.t&&Math.hypot(X-b.x,Y-.5,Z-b.z)<R+.64){hit=true;if(damageCrate(v,b,N,power||superShot)<=0){spawn({boon:true,drake:11,at:[a.space,b.x,.88,b.z],passable:true,ends:t+14});scatter(b.x,.6,b.z,x,z,7);remove(b.t);b.t=null;b.resp=14;sound('cdn/sfx-wood-crate-smash.mp3',pos)}}
 if(a.space!==7){for(let key of ['cape','strand'])for(let o of near(pos,R,key))if(smash(o,N,x,z))hit=true
 for(let o of near(pos,R,'locals'))if(!o.down){trip(o,X,Z);o.kick=[x*6,4,z*6];o.wounds=(o.wounds||0)+1;hit=true}

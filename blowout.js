@@ -1,3 +1,4 @@
+import {kickVU} from './loadVU'
 import {sound} from './heroMix'
 export function bike(t){return t.motorArt===24||t.motorArt===26}
 function hub(t,i){let a=t.rotation.y,c=Math.cos(a),s=Math.sin(a),r=t.rims?.[bike(t)?i/2:i]?.at,x=r?.x??(bike(t)?0:i%2?.89:-.89),z=r?.z??((i<2?-1:1)*(bike(t)?.7:1.53))
@@ -8,7 +9,7 @@ export function tireHit(t,h,part){if(t.motorArt===1||t.ruined)return false
  return false}
 function pop(t,i){if(t.flats&(1<<i))return
  t.flats=(t.flats||0)|((bike(t)?3:1)<<i);t.flatCount=(t.flatCount||0)+1;t.flat=(t.flat||0)+(bike(t)?0:(i%2?1:-1)*(i<2?1:.55))
- const at=hub(t,i),side=i%2?1:-1,a=t.rotation.y
+ kickVU(t,i%2?1:-1,i<2?-2:2,26);const at=hub(t,i),side=i%2?1:-1,a=t.rotation.y
  if(time.now>(t.lastPop||0)){sound('cdn/sfx-sharp-car-tire-blowout-pop-with-short-air-hiss.mp3',at,{gain:1.8});sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',at,{rate:1.85});t.lastPop=time.now+.08}
  for(let j=0;j<12;j++)spawn({at,passable:true,rotation:[j,j*2,0],size:[.04,.025,.063],color:[.21,.01,80],strikeFX:{shape:5,life:.55,speed:[side*3*Math.cos(a)+Math.sin(j)*2,Math.random()*3,-side*3*Math.sin(a)+Math.cos(j)*2]},ends:time.now+.55})
 }
