@@ -5,6 +5,7 @@ export function mesh(m,l,t){let h=t.diveMark-1;build(m,g=>{
  g.color(null);g.emissive(.84,.1,[52,82,37,215,195,147,24,254,19,85,44,49,145,221,350,112,298,28][h]||190,1.7)
  const pt=(a,r,y=0)=>[r*Math.sin(a),y,r*Math.cos(a)],arc=(a,n,r,y=0)=>g.tube(Array.from({length:25},(_,i)=>pt(a+i*n/24,r,y)),.009,5)
  if(h<0){for(let i=0;i<4;i++)g.cylinder(pt(i*1.57,1),pt(i*1.57,1,1.6),.044,.001,5);return}
+ if(h===18){for(let i=0;i<4;i++){g.rotate(0,Math.PI/2,0);for(let j=-5;j<=5;j++){let z=Math.round(Math.sqrt(64-j*j))/8;g.box([j/8-.059,0,z-.015],[j/8+.059,.01,z+.015])}}return}
  if(h===13){for(let i=0;i<4;i++)g.tube(Array.from({length:13},(_,j)=>pt(i*1.57+j*.12,.34+.08*Math.sin(j*18),j*.11)),.014,6)}
  if(h===8||h===17||h===1){for(let i of h===8?[-1,1]:[1])g.tube([[-.55*i,.55,-.45],[0,.04,-.4],[i*.65,0,-.65]],.027,6)}
  let n=h===3?10:h===16?8:h===7?5:h===5?6:h===6?12:h===11?16:0

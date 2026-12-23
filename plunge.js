@@ -22,7 +22,8 @@ const kits=[
  [5,78,39,6,1,350], // spinning heel
  [7,88,41,7,0,112], // pumpkin bomb
  [6,91,43,3,0,298], // tendrils
- [4,108,31,2,0,28]] // executioner
+ [4,108,31,2,0,28], // executioner
+ [4,82,34,3,0,183]] // Diamond Drop, tuning pick
 const {sin,cos,hypot,min,max,PI}=Math
 function mark(p,d,land){let a=p.at,h=d.id,r=land?kits[h][0]:.52,y=a.y-(land?p.size.y*.5-.08:0)
  spawn({diveMark:land?h+1:0,at:[a.space,a.x,y,a.z],size:[r,r,r],rotation:[0,d.yaw,0],color:[.82,.18,kits[h][5]],passable:true,ends:time.now+(land?.36:.13)})}
@@ -46,12 +47,16 @@ export function plunge(p,input,boxes,fish,remove){let v=p.voyage,h=v.hero,a=p.at
  if(d&&(d.id!==h||d.space!==a.space||v.seat||p.fallState||m.swims)){p.plunge=d=null}
  if(h===12||v.seat||p.fallState||m.swims)return false
  if(!d){if(!input.fight||input.ultimate||!m.airborne||p.at.parent!=null||p.diveCool>t)return false
+ if(h===18){let j=p.craft??={};if(j.burst)return false
+ j.fly=false;j.draw=j.release=j.buffer=j.end=j.hit=j.emEnd=j.toss=0}
  p.closeLink=null;p.strikeYaw=undefined
  d=p.plunge={start:t,space:a.space,id:h,yaw:mainCamera.rotation.y,next:0}
  sound('cdn/sfx-metal-disc-fast-whoosh.mp3',p,{gain:.63,rate:44/kits[h][2]})
  }
  if(m.airborne)return true
  p.plunge=null;p.diveCool=t+.32;p.impactTime=t-.08
+ if(h===18){let j=p.craft??={};j.dropEnd=t+.29;j.chips=true
+ sound('cdn/sfx-sharp-metallic-impact-ping-and-ring.mp3',p,{rate:1.65,gain:.3})}
  if(h===15)v.gobFly=false
  if(h===3||h===14){v.spPose=0;if(p.silkKit)p.silkKit.pose=0}
  if((h===4||h===5)&&p.armor)p.armor.slam=p.armor.wave=false

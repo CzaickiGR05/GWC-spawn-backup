@@ -11,7 +11,9 @@ export function mine(p,dt,input,boxes,fish,remove){let v=p.voyage,a=p.at,m=p.mot
 let blocks=j.blocks=(j.blocks||[]).filter(u=>u.at&&u.ends>t),shots=j.shots??=[],sparks=j.sparks??=[]
 function piece(n,X,Y,Z,life){return spawn({cubeCut:n,at:[a.space,X,Y,Z],rotation:[0,r,0],passable:true,ends:t+life})}
 function burst(b,N){for(let i=0;i<N;i++){let h=i*2.4,d=N>12?5:2;sparks.push({u:piece(17+i%5,b.x,b.y,b.z,.48),x:sin(h)*d,y:d*cos(i*1.7)+1,z:cos(h)*d})}}
-j.sparks=sparks.filter(w=>{let b=w.u.at;if(!b||w.u.ends<=t)return false;b.x+=dt*w.x;b.y+=dt*(w.y-=dt*9);b.z+=dt*w.z;w.u.rotation.z+=dt*6;return true})
+if(j.chips){j.chips=false
+ for(let i=0;i<24;i++){let ang=i*2.4,d=3+i%6,u=piece(i%3?23:22,a.x,a.y-.74,a.z,.39);sparks.push({u,x:sin(ang)*d,y:1.9+i%5*.65,z:cos(ang)*d})}}
+j.sparks=sparks.filter(w=>{let b=w.u.at;if(!b||w.u.ends<=t)return false;b.x+=dt*w.x;b.y+=dt*(w.y-=dt*(w.u.cubeCut>=22?22:9));b.z+=dt*w.z;w.u.rotation.z+=dt*6;return true})
 if(j.toss&&t>=j.toss){j.toss=0;shots.push({u:piece(9,a.x+x*.5,a.y+.4,a.z+z*.5,3),dx:x*3,dy:2,dz:z*3,dirt:true})}
 function dist(u,b){return hypot(u.at.x-b.x,u.at.y+(u.jewel!==undefined?.86:0)-b.y,u.at.z-b.z)}
 function strike(b,d,n,um=false){for(let u of [...list,...near([a.space,b.x,b.y,b.z],d,'motorArt')]){if(!u.at||dist(u,b)>d)continue;let box=boxes.find(q=>q.t===u);if(box){if(damageCrate(v,box,n,um)<=0){remove(u);box.t=null;box.resp=12}}else if(u===fish){if(um&&j.shark)continue;if(um)j.shark=true;damageShark(v,max(0,v.boss-(um?v.boss<=5?v.boss:min(15,v.boss-1):n/10)),um);u.white.pain=1}else if(u.jewel!==undefined){if(um&&u.jewel===22){if(j.boss)continue;j.boss=true}realmHit(p,u.at.x,u.at.y,u.at.z,3,n,true,um,false,u)}else rebound(p,{thing:u,x:b.x,y:b.y,z:b.z,nx:-x,ny:0,nz:-z},[x,0,z],um);p.impactTime=t-.17;cue(p,hit);burst(b,6)}}
