@@ -1,7 +1,9 @@
+import {wear} from './peakWear'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const local=true,schema='u8',shader=material()
 export function mesh(m,l,t){build(m,g=>{let k=t.summitPart,O=[.72,.194,39],T=[.81,.125,83],B=[.42,.118,266],D=[.19,.067,275],G=[.69,.14,135],L=[.39,.078,48],W=[.97,.026,84],A=[.52,.1,128],C=(a)=>g.color(...a),S=(a,x,y,z,r)=>{C(a);g.sphere([x,y,z],r,32)},P=(a,p,r=.011)=>{C(a);g.tube(p,r,10)},X=(a,x,y,z,w,h,d,b=.015)=>{C(a);g.box([x-w,y-h,z-d],[x+w,y+h,z+d],b)},R=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));g.roughness(.82);g.smooth(1)
+if(k>=32)return wear(g,k%32,Math.floor(k/32))
 if(k===1||k===17){S(O,0,0,0,.356);let face=(x,y,d=.003)=>[x,y,-Math.sqrt(.127-x*x-y*y)-d];for(let i of [-1,1]){S([.63,.177,31],...face(i*.16,-.128,-.005),[.048,.036,.026]);for(let h of [0,1]){C(h?D:W);let q=R(24,u=>face(i*.131+Math.cos(u*3.142)*(h?.055:.092),-.042+Math.sin(u*3.142)*(h?.087:.122),h?.012:.006));for(let j=1;j<q.length;j++)g.tri(face(i*.131,-.042,h?.012:.006),q[j-1],q[j])}}
 P(D,R(18,u=>face(.146*u-.076,-.148-.008*Math.sin(u*3.14)+.013*u**9)),.006);if(k===17)return;S(T,0,.341,.024,[.145,.113,.143]);S([.92,.142,89],0,.334,-.047,[.167,.018,.161]);P(A,R(14,u=>[.054*Math.cos(3.14*u),.364+.051*Math.sin(3.14*u),-.117+.022*Math.sin(3.14*u)]),.006);P(A,[[-.067,.364,-.117],[.067,.364,-.117]],.006);for(let i of [-1,1])P(A,[[i*.022,.364,-.118],[i*.022,.345,-.12]],.005)}
 if(k===2||k===3)P(D,R(18,u=>[.17*(u-.5),k===2?.057*Math.sin(3.14*u)-.033*u:.031*Math.cos(3.8*u),.046*(2*u-1)**2]),.013)
