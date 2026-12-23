@@ -111,7 +111,7 @@ import {thorPhotos} from './odinson'
 const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
 export function tileBust(i,s){return s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s)}
-export function bust(i,s){if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
+export function bust(i,s){if(i===3&&s.parkerRefit)return cache.get(s);if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){if(b.heroForge)for(let o of b.shell||[])if(o.at)destroy(o);for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}

@@ -1,3 +1,4 @@
+import {recut,loom} from "./fiveParker"
 import {oneSave,flatSuit} from './oneSave'
 import {defense,alloy} from './incursion'
 import {swingLeg,looseLeg,arcArm} from "./swingLeg"
@@ -41,6 +42,7 @@ fn keep(c:VertexOutput)->bool{
 fn fragment(c:VertexOutput)->Lit{
  let tag=select(c.cloth.w,round(c.cloth.w),spiderBody_cut(c.thing)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
  let style=spiderBody_ink(c.thing);
+ ${loom}
  ${flatSuit}
  ${alloy}
  if(spiderBody_cut(c.thing)>=101.){
@@ -107,9 +109,9 @@ const {sin,cos,PI,abs,min,max}=Math,T=2*PI
 export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  g.scale(.25,.25,.25);g.smooth(1.15)
  function grid(n,l,F){let last;for(let j=0;j<=l;j++){let row=[];for(let i=0;i<=n;i++){row.push(F(i/n,j/l));if(i*j){let A=last[i-1],B=last[i],C=row[i],D=row[i-1];if(K&&(A[4]!==B[4]||A[4]!==C[4]||A[4]!==D[4])){let t=F((i-.5)/n,(j-.5)/l)[4];g.quad(...[A,B,C,D].map(p=>[p[0],p[1],p[2],p[3],t]))}else g.quad(A,B,C,D)}}last=row}}
- let kit=K===97?oneSave(grid):K===96?defense(grid):K&&K<101?sewing(K,grid):null
+ let kit=K>=91&&K<=95?recut(K,grid):K===97?oneSave(grid):K===96?defense(grid):K&&K<101?sewing(K,grid):null
  // Hermite lofts through measured cross-sections: height, width, depth, sagittal offset, skin joint, x offset
- function loft(rows,x,N,material,ribs=0,step=.04,shape=null){let L=rows.length-1;if(K>=101){ribs=0;let j=rows[0][4];if(j===0){N=112;rows=rows.map(([y,w,d,z,b])=>[y,w*(y<1?1:y<1.23?.69:.82),d*.78,z,b]);material=(y,s,c)=>y>1.27+.17*Math.abs(s)?1:Math.abs(s)>.88&&y>1.04?2:0}else if(j===2)material=()=>1;else if(j<9){rows=rows.map(([y,w,d,z,b])=>[y,w*.86,d*.85,z,b]);material=(y,s,c)=>y<.026||y<.056&&c>.7?1:y<.126?4:0}else if(j<15){rows=rows.map(([y,w,d,z,b])=>[y,w*.74,d*.74,z,b,-.023*Math.sign(x)]);material=y=>y<1.039?2:1}else x-=.023*Math.sign(x)
+ function loft(rows,x,N,material,ribs=0,step=.04,shape=null){let L=rows.length-1;kit?.shapeRows?.(rows,x);if(K>=101){ribs=0;let j=rows[0][4];if(j===0){N=112;rows=rows.map(([y,w,d,z,b])=>[y,w*(y<1?1:y<1.23?.69:.82),d*.78,z,b]);material=(y,s,c)=>y>1.27+.17*Math.abs(s)?1:Math.abs(s)>.88&&y>1.04?2:0}else if(j===2)material=()=>1;else if(j<9){rows=rows.map(([y,w,d,z,b])=>[y,w*.86,d*.85,z,b]);material=(y,s,c)=>y<.026||y<.056&&c>.7?1:y<.126?4:0}else if(j<15){rows=rows.map(([y,w,d,z,b])=>[y,w*.74,d*.74,z,b,-.023*Math.sign(x)]);material=y=>y<1.039?2:1}else x-=.023*Math.sign(x)
  if(K===105)material=y=>j<9&&j>2&&y<.06?7:j>=9&&y<.82?5:0
  if(K===102&&j===2)material=()=>6
  if(K===102&&j>=9&&j<15)material=y=>y>.88&&y<.92?0:y<1.039?2:1
@@ -121,10 +123,10 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  for(let i=0;i<ribs;i++){let a=i*T/ribs;for(let j=0;j<L;j++){let p=point(a,j+.5);if(K===3&&p[4]===7||K>=11&&p[4]!==10&&K!==13||p[4]<.5||rows[j][1]<.016)continue;grid(3,2,(q,t)=>point(a+(q*2-1)*w/rows[j][1],j+t,.0005+(K===96?.00175:K>=75||K===63||K===64?0:K>=11?w*1.12:.002)*sin(PI*q),web))}}
  if(K===77)step*=1.32;if(K===50)step*=.57;let dy=rows[L][0]-rows[0][0],M=Math.round(abs(dy)/step);function along(y){let j=0;while(j<L-1&&(rows[j+1][0]-y)*dy<0)j++;return max(0,min(L,j+(y-rows[j][0])/(rows[j+1][0]-rows[j][0])))}
  for(let i=1;i<M;i++)for(let j=0;j<ribs;j++){let y=rows[0][0]+dy*i/M,a=T/ribs;if(K>=11&&K!==13&&point((j+.5)*a,along(y))[4]!==10||K===3&&point((j+.5)*a,along(y))[4]===7||point((j+.5)*a,along(y))[4]<.5)continue;grid(5,3,(t,q)=>point((j+t)*a,along(y+.004*sin(PI*t)+(q*2-1)*w),.0006+(K===96?.00175:K>=75||K===63||K===64?0:K>=11?w*1.12:.002)*sin(PI*q),web))}
- }return point}
+ }kit?.detail?.(rows,point,x);return point}
  let red=()=>1,blue=()=>0
  let body=loft([[.827,.044,.061,0,0],[.874,.133,.099,.014,0],[.94,.156,.11,.014,0],[1,.147,.103,.006,.12],[1.064,.146,.098,0,.36],[1.121,.152,.104,0,.61],[1.177,.165,.109,0,.85],[1.235,.183,.116,0,1],[1.27,.196,.12,0,1],[1.294,.205,.13,-.006,1],[1.345,.216,.133,-.006,1],[1.39,.22,.116,0,1],[1.427,.208,.093,0,1],[1.453,.155,.081,.005,1],[1.485,.086,.071,0,1.18],[1.526,.062,.062,-.01,1.53],[1.592,.062,.065,-.017,2]],0,64,(y,s,c)=>+(y>.984&& (y<1.05+.035*s*s||y>1.47||c>.62-.29*Math.max(0,(y-1.22)*5)+.22*Math.max(0,(1.22-y)*6))),24,.042,(y,s,c)=>c>0&&y>1.05&&y<1.4?.014*sin(PI*(y-1.05)/.35)*min(1,abs(s)*9)*max(0,c)*(.8+.45*cos((y-1.32)*98)):0)
- let face=loft([[1.548,.001,.001,-.091,2],[1.558,.043,.052,-.075,2],[1.578,.062,.075,-.052,2],[1.605,.075,.091,-.035,2],[1.636,.084,.103,-.029,2],[1.667,.088,.1,-.024,2],[1.701,.09,.102,-.021,2],[1.729,.085,.097,-.018,2],[1.755,.068,.08,-.017,2],[1.773,.041,.048,-.017,2],[1.78,.001,.001,-.017,2]],0,56,red,18,.027,(y,s,c)=>[1,3,4,5,22,36].includes(K)?sculpt(y,s,c):c>0?.012*Math.exp(-s*s*34-((y-1.642)/.022)**2):0)
+ let face=loft([[1.548,.001,.001,-.091,2],[1.558,.043,.052,-.075,2],[1.578,.062,.075,-.052,2],[1.605,.075,.091,-.035,2],[1.636,.084,.103,-.029,2],[1.667,.088,.1,-.024,2],[1.701,.09,.102,-.021,2],[1.729,.085,.097,-.018,2],[1.755,.068,.08,-.017,2],[1.773,.041,.048,-.017,2],[1.78,.001,.001,-.017,2]],0,56,red,18,.027,(y,s,c)=>[1,3,4,5,22,36,92,93].includes(K)?sculpt(y,s,c):c>0?.012*Math.exp(-s*s*34-((y-1.642)/.022)**2):0)
  for(let S of [-1,1]){
  if(K===101||K===104||K===105){
  for(let [size,e,col] of [[1,.004,K===104?7:0],[.86,.008,5]])grid(25,10,(u,v)=>face(S*(.68+(u-.5)*1.16*size),4.61+1.45*u*u+size*(v-.5)*2.7*sin(PI*u)**.7,e,col))

@@ -93,6 +93,7 @@ import {thorPhotos} from './odinson'
 let wardrobeTime=0,wardrobeFrame=0
 on("frame",(_,elapsed)=>{wardrobeTime+=Math.min(.065,elapsed)})
 export function skinStep(p,dt,n){
+ if(p.player===me&&p.fittingRoom.i===3&&!p.fittingRoom.refitFive){let s=p.fittingRoom;if(s.hero!==cast[3]){cleanup(s);destroy(s.root);openSkins(p,3);s=p.fittingRoom}s.refitFive=true;s.queue.sort((a,b)=>Number(!!b.parkerRefit)-Number(!!a.parkerRefit));s.refresh=true}
  if(p.player===me&&p.fittingRoom.i===18&&p.fittingRoom.hero!==cast[18]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,18)}
  if(!dt)dt=Math.min(.05,wardrobeTime-wardrobeFrame);wardrobeFrame=wardrobeTime
  if(p.player===me&&p.fittingRoom.i===3&&!p.fittingRoom.onePortrait){let s=p.fittingRoom;if(s.hero.skins.length!==cast[3].skins.length){cleanup(s);destroy(s.root);openSkins(p,3);s=p.fittingRoom}let t=s.hero.skins.find(a=>a.visualOverride?.cut===97);if(t&&!bust(3,t)){s.queue=[t,...s.queue.filter(a=>a!==t)];s.age=0;s.failed.delete(t)}s.onePortrait=true;s.refresh=true}
