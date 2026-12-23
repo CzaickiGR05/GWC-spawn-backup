@@ -478,3 +478,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Leaving skins restores the exact paused camera and clears the equip notice even at zero gameplay speed.
 2026-12-23 • A collider seam splits open on character and outfit swaps, with a shorter flash on skin previews. Runs during pause without blocking inputs.
 2026-12-23 • Equipped status belongs inside the wardrobe. No floating confirmation over gameplay.
+2026-12-23 • Creator rejected screen wipe: depth-tested twin light trails climb around the actual model with a moving lamp and ground ring, in the wardrobe and the world.
