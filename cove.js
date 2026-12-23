@@ -1,3 +1,4 @@
+import {takes as revoice} from './radioEdits'
 import {delivery} from './delivery'
 
 import {act} from 'lib/avatar/acts'
@@ -26,7 +27,7 @@ import {people} from './locals'
 import {column} from './land/ground'
 import {sound} from './heroMix'
 const H=(x,z)=>column(x,z,1),posts=[326,356,296],groups=[310,335,353,332,314,295,318,342,359,338,316,301],lane=[[303,277],[316,284],[328,278],[341,289],[329,298],[315,295],[327,285]]
-function voice(s,i){let [name,line,url]=radio[i];s.audio?.stop(.08);s.audio=sound(url,null,{group:'voice',rate:delivery(name==='QUINT'?1:0)});s.sub.text=name+'    /    '+line;s.until=s.t+4.9}
+function voice(s,i){let [name,line,url]=radio[i];s.audio?.stop(.08);s.audio=sound(revoice['cove'+i]||url,null,{group:'voice',rate:delivery(name==='QUINT'?1:0)});s.sub.text=name+'    /    '+line;s.until=s.t+4.9}
 function add(s,o){let t=spawn(o);s.props.push(t);return t}
 function item(s,k,x,z,y=H(x,z)){return add(s,{at:[1,x,y,z],passable:true,exhibit:k,rotation:[0,0,0]})}
 function home(p){p.voyage.surfStain=0;p.at=[1,326,H(326,266)+1,266];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.caseCam=null;p.voyage.panic=false;for(let e of having('eye')){e.eye.look.turn=-1.57;e.eye.look.tilt=0}}
@@ -41,7 +42,7 @@ export function cove(p,dt,key){let s=p.inquiry,v=p.voyage,a=p.at
 function exit(retry){if(v.hp<=0)v.hp=100;clear(p);if(retry)startCove(p);else LevelManager.end(p,s.win)}
 if(v.mode===4){if(key===0){v.mode=3;s.music.gain=.28;if(s.audio)s.audio.gain=1;if(s.crowd)s.crowd.gain=.22}else if(key===1||key===2)exit(key===1);return}
 if(v.pause.pressed||s.pause.press.pressed){v.mode=4;s.music.gain=.04;if(s.audio)s.audio.gain=0;if(s.crowd)s.crowd.gain=0;return}
-s.t+=dt;if(s.attack&&profiles.amity.gore)v.surfStain=Math.max(.001,s.t-6);let t=s.t-s.start,i=s.n,f=s.phase,click=v.use.pressed||v.ok.pressed||s.action.press.pressed,b=s.fish,head='',act='';if(s.t>s.until)s.sub.text='';p.caseCam=null
+s.t+=dt;if(s.attack&&profiles.amity.gore)v.surfStain=Math.max(.001,s.t-6);let t=s.t-s.start,i=s.n,f=s.phase,click=v.use.pressed||v.ok.pressed||s.action.press.pressed,b=s.fish,head='',act='';if(s.t>s.until||v.hideDialogue)s.sub.text='';p.caseCam=null
 function shot(x,y,z,X,Y,Z,l){p.caseCam={at:[1,x,y,z],r:[Math.atan2(Y-y,Math.hypot(X-x,Z-z)),Math.atan2(x-X,z-Z),0],f:l}}
 function phase(k,line){s.phase=k;s.start=s.t;s.n=0;s.mark.text='';s.stage=k>=1&&k<=4?'search':'end';if(line!=null)voice(s,line)}
 function finish(win){s.win=win;s.crowd?.stop(.3);phase(5,win?16:17);v.panic=false;if(win){LevelManager.complete(p);page.moment('The cove falls silent',6,5)}}
@@ -65,4 +66,4 @@ else if(f===1||f===2){
 else if(f===3){let j=Math.floor(t/15);if(s.sector!==j){s.hold=0;s.sector=j}let [x,z]=lane[Math.min(6,j)],wave=.21*Math.sin(t*3)+.12*Math.cos(t*4.8),left=(s.limit||145)-t-s.penalty;v.panic=p.motion.move.swims;if(t>5.4&&!s.inWater){voice(s,11);s.inWater=true}if(t>30&&!s.warn){voice(s,13);s.warn=true}b.at=[1,324+21*Math.sin(t*.28),-1.84+wave,288+10*Math.sin(t*.56)];b.rotation.y=Math.atan2(5.88*Math.cos(t*.28),5.6*Math.cos(t*.56));if(s.repel>s.t)b.at.y=-6;else if(Math.hypot(a.x-b.at.x,a.z-b.at.z)<4&&t>(s.last??-10)+6){s.penalty+=6;s.last=t;sound('cdn/sfx-huge-ocean-splash.mp3');s.sub.text='Close pass   /   lost 6 seconds';s.until=s.t+2}if(v.panic)a.x+=dt*(.48+.75*Math.sin(t*1.5));s.buoy.at=[1,x,-1.35+wave,z];s.buoy.rotation.z=.21*Math.sin(t*2);head='SURF SEARCH    /    '+Math.ceil(left)+'s    •    '+s.n+' fixes   /   need 4';if(j<6){let d=Math.hypot(a.x-x,a.z-z);if(s.fixed!==j){s.hold=d<5?s.hold+dt:0;target(x,z,1,'Sector '+(j+1)+'  •  '+Math.ceil(15-t%15)+'s','Search',5);if(d<5)act='Stay close   /   '+Math.min(100,Math.floor(s.hold*50))+'%';if(s.hold>=2){s.fixed=j;s.n++;s.mark.text='';s.hold=0;ping();if(j===0||j===3||j===5)voice(s,j===0?12:14)}}else{head+='\nNext buoy in '+Math.ceil(15-t%15)+'s   /   '+(lane[j+1][0]>x?'east':'west');act='Sector logged'}}else if(i<4)return finish(false);else{if(target(x,z,1,'Alex Kintner','Recover',5)){phase(4,15);s.limit=left;s.buoy.at.y=-10;b.at.y=-6}}if(left<=0)finish(false)}
 else if(f===4){s.cover.at=[1,a.x+Math.sin(p.rotation.y)*1.15,Math.max(-1.37,H(a.x,a.z))+.12,a.z+Math.cos(p.rotation.y)*1.15];s.cover.rotation.y=p.rotation.y;head='RETURN TO SHORE    /    '+Math.ceil(s.limit-t)+'s';if(target(326,264,H(326,264)+5,'Center post','Hand over to medics',5))finish(true);else if(t>s.limit)finish(false)}
 else{head=s.win?'02    /    BEACH CLOSED\nAlex Kintner   •   Recovered   /   '+(s.evacs?.filter(Boolean).length||0)+' of 12 groups personally cleared':'02   /   SEARCH SUSPENDED\n'+(s.failure||'The rescue window closed');act=s.win?'Return to Amity   /   E':'Retry   /   E     •     Esc to quit';shot(317+t*.18,2.4,271,326,0,264,.85);if(click&&t>.55)return exit(!s.win)}
-s.heading.text=head;s.action.text=act}
+s.heading.text=head;s.action.text=act;if(v.hideDialogue)s.sub.text=''}

@@ -1,3 +1,4 @@
+import {takes as revoice} from './radioEdits'
 import {calls} from './beachCalls'
 import {messages} from './dispatch'
 import {LevelManager} from './catalog'
@@ -5,8 +6,8 @@ import {people} from './locals'
 import {column} from './land/ground'
 import {sound} from './heroMix'
 let H=(x,z)=>column(x,z,1),sites=[[220,266,'Striped shirt'],[232,266,'Blood in the sand'],[245,266,'Bite arc & tooth'],[256,266,'Beach radio']]
-function call(s,i){let [path,line]=calls[i];if(!path)return;s.audio?.stop(.07);s.audio=sound(path,null,{group:'voice',gain:1});s.caption=(i<10?'COAST GUARD':i===10||i===11||i===17||i===18?'DISPATCH':i===14?'BATHER':i===16?'FISHERMAN':'BRODY')+'   /   '+line;s.until=s.time+3.8}
-function say(s,i){s.audio?.stop(.08);let [who,line,name]=messages[i];s.caption=who+'    /    '+line;s.until=s.time+4.8;s.audio=sound(name,null,{group:'voice'})}
+function call(s,i){let [path,line]=calls[i];if(!path)return;s.audio?.stop(.07);s.audio=sound(revoice['call'+i]||path,null,{group:'voice',gain:1});s.caption=(i<10?'COAST GUARD':i===10||i===11||i===17||i===18?'DISPATCH':i===14?'BATHER':i===16?'FISHERMAN':'BRODY')+'   /   '+line;s.until=s.time+3.8}
+function say(s,i){s.audio?.stop(.08);let [who,line,name]=messages[i];s.caption=who+'    /    '+line;s.until=s.time+4.8;s.audio=sound(revoice['desk'+i]||name,null,{group:'voice'})}
 function box(style,text=''){return spawn({style:'position:absolute;pointer-events:none;'+style,text})}
 function clear(s){for(let o of s.props)destroy(o);s.audio?.stop(.1);s.music.stop(.3)}
 export function startCase(p){let v=p.voyage;if(v.hero!==0||(!v.story&&!LevelManager.trigger(p,1)))return
@@ -47,5 +48,5 @@ else{if(s.retreat){let b=s.retreat.at;b.z-=dt*2;s.retreat.rotation.y=0;b.y=H(b.x
 let angle=Math.atan2(x-a.x,a.z-z)+(mainCamera?.rotation.y||0),dir=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/Math.PI)+8)%8];head+='\nAny clue • radio at east end • '+s.tasks.filter(Boolean).length+'/3 assignments';head+='\n'+dir+'   '+name+'    /    '+Math.ceil(d)+' m';action=d>3.6?'Search the shoreline':s.index===3?''+(s.done?count===3?'File evidence':'Collect remaining photos':'Choose assignment')+'   /   E':'Inspect   /   E';if(!s.marker||s.mark!==s.index){if(s.marker)destroy(s.marker);s.marker=spawn({at:[1,x,y+1.9,z],style:'font:bold 42px Arial;color:#ffd895;text-shadow:0 2px 6px black;',text:'▼'});s.mark=s.index}if(s.marker)s.marker.at.y=y+1.94+.09*Math.sin(s.time*3)
 if(s.index>0&&s.index<3&&s.blocked!==s.index&&d<7){s.blocked=s.index;set('block');say(s,s.index===1?3:6);s.person=spawn({passable:true,exhibit:0,at:[1,x,H(x,z-4)+.88,z-4],rotation:[0,3,0],size:[.55,1.76,.55],avatar:{person:people[s.index===1?1:3],grounded:true}});s.props.push(s.person)}else if(s.index===3&&!s.tooth&&age>4.5){say(s,7);s.tooth=true}else if(click&&d<=3.6){if(s.index===3&&!s.done){set('desk')}else if(s.index===3&&count<3){s.caption='Check the shoreline for more evidence';s.until=s.time+3}else if(s.index===3){s.win=true;LevelManager.complete(p);say(s,8);page.moment('First Light • Case filed',3,5);set('end')}else set('photo')}}}
 if(s.marker&&s.stage!=='search'&&s.stage!=='patrol'){destroy(s.marker);s.props.splice(s.props.indexOf(s.marker),1);s.marker=null}if(s.marker&&!s.props.includes(s.marker))s.props.push(s.marker)
-s.heading.text=head;s.action.text=action;s.sub.text=s.time<s.until?s.caption:'';s.frame.style=s.time<s.flash?'position:absolute;inset:0;background:#fff9;pointer-events:none;':frame}
+s.heading.text=head;s.action.text=action;s.sub.text=!p.voyage.hideDialogue&&s.time<s.until?s.caption:'';s.frame.style=s.time<s.flash?'position:absolute;inset:0;background:#fff9;pointer-events:none;':frame}
 const reports=['Harbor log starts at midnight.','No departures before dawn.','Last ferry docked at eleven.','No distress call overnight.','East buoy broke loose at twelve fifteen.','No screws turning near South Beach.','Lobster boat reports torn net.','Skipper saw a wake against the current.','Lookout reports a dorsal fin.','County requests visual confirmation.']

@@ -43,5 +43,5 @@ export function step(){let now=time.now
  if(!different(takes[index]))return
  hush();let [word,clip]=takes[index];previousClip=clip;previousWords=word;toggle[line]=index===0;heard[line]=now;next=now+(urgent?6:11+Math.random()*6);prior=now+3;stop=now+(line>=16?4.6:3.1);talker=t;t.listener=line<8||line>=12?p:null;t.addressUntil=stop;t.lastRemark=word;if(!t['avatar/mood'])t['avatar/mood']={on:3}
  if(clip)voice=sound(clip,t,{group:'voice',gain:1.38})
- label=spawn({style:'position:absolute;bottom:17%;left:50%;transform:translateX(-50%);max-width:84%;background:#07151ed9;padding:6px 13px;color:#fff9df;font:600 15px Arial;text-align:center;border-radius:3px',text:word})
+ if(!p.voyage.hideDialogue)label=spawn({style:'position:absolute;bottom:17%;left:50%;transform:translateX(-50%);max-width:84%;background:#07151ed9;padding:6px 13px;color:#fff9df;font:600 15px Arial;text-align:center;border-radius:3px',text:word})
  }}
