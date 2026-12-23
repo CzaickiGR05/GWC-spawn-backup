@@ -1,0 +1,33 @@
+import {submerged} from 'lib/water'
+import {sound} from './heroMix'
+import {ringWash} from './wash'
+export const schema={power:'f32',age:'f32'},vertexCount=6,instances=520,bounds=28,pointerEvents='none'
+export function step(t,dt){let e=t.waterEntry;if(!t.startedSplash){t.startedSplash=true;let s=e.power,a=t.at;ringWash(a,s);sound(s<.64?'cdn/sfx-water-splash.mp3':s<1.65?'cdn/sfx-startled-heavy-sea-splash.mp3':'cdn/sfx-huge-ocean-splash.mp3',[a.space,a.x,a.y,a.z],{gain:Math.min(1.25,.28+.38*s),rate:1.28-.17*s})}e.age=1.95-(t.ends-time.now)}
+export function waterMove(p,dt,move){
+ let m=p.motion.move,a=p.at,h=p.size.y,t=time.now,vy=m.vy,old=m.y,depth=submerged(a.space,a.x,a.y,a.z),air=m.airborne
+ if(air&&vy<0&&depth<0){p.dropTop=Math.max(p.dropTop??-Infinity,a.y)}else if(!air||vy>=0)p.dropTop=null
+ let q=p.dip
+ if(q&&(a.space!==q.space||t-q.start>2.2||vy>2&&!m.swims||depth<0||p.voyage.hero===17))q=p.dip=null
+ if(q&&m.swims){let elapsed=t-q.start,down=elapsed<q.duration,sub=depth-h*.5
+ m.y=down?-q.speed*(1-elapsed/q.duration):Math.min(q.speed*.62,Math.max(0,sub*6))
+ if(!down&&sub<.035)p.dip=null}
+ move(p,dt);m.y=old
+ if(!air||vy> -1.5||p.voyage.seat||p.deck||t<(p.nextSplash??0))return
+ let wet=submerged(a.space,a.x,a.y,a.z)
+ if(!(wet>0)||depth>0&&!m.swims)return
+ let top=a.y+wet,fall=Math.max(0,(p.dropTop??top)-top),mass=Math.sqrt(p.size.x*h/1.08),energy=Math.min(42,Math.max(-vy,Math.sqrt(19.6*fall)))
+ let s=Math.min(3.6,mass*(.22+.075*energy)),duration=.24+.095*s
+ p.nextSplash=t+.55;p.dropTop=null
+ spawn({at:[a.space,a.x,top,a.z],passable:true,waterEntry:{power:s},ends:t+1.95})
+ if(p.voyage.hero!==17)p.dip={space:a.space,start:t+Math.min(.22,h*.5/energy),duration,speed:Math.min(16,energy*.67+mass)}
+}
+export const shader=`struct VertexOutput{at:vec3f,uv:vec2f,col:vec3f}
+fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{
+ let s=waterEntry_power(k);let n=hash(i,214u);let a=n.x*6.283185;let dir=vec3f(cos(a),0.,sin(a));let t=waterEntry_age(k)-n.w*.085;
+ let power=sqrt(s);let crown=i<230u;let thrust=power*select(2.9+5.2*n.z,(4.+1.5*sin(7.*a)+n.z)*n.y,crown);let rise=t*(thrust-6.6*t);let radius=.32*power+t*power*select(.55+3.7*n.y,2.4+.55*sin(5.*a)+.6*n.z,crown);
+ let scale=power*select(.012+.048*n.w,.075+.125*n.w,crown)*(1.-smoothstep(.12,1.32,t));
+ let extent=select(0.,scale,t>0.&&rise>-.035&&f32(i%230u)<min(230.,90.+95.*s));
+ let pos=dir*radius+vec3f(0.,rise+.05,0.)+(camera.right*v.at.x+camera.up*v.at.y*select(1.65,2.3,crown))*extent;
+ return VertexOutput(toWorld(pos,k),v.at.xy,select(vec3f(.63,.85,.96),vec3f(.2,.34,.44),camera.space==9u)*(.45+.65*n.z));}
+fn keep(c:VertexOutput)->bool{return dot(c.uv,c.uv)<.245;}
+fn fragment(c:VertexOutput)->vec4f{return vec4f(c.col*(.87+c.uv.y*.52),1.);}`
