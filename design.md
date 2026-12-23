@@ -482,3 +482,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Harpoon, tether and repulsor beams use the active world, not Amity inferred from horizontal position.
 2026-12-23 • Crystal Lake sky integrates fixed-height samples directly, avoiding stale cloud tiles in camera motion. Preserve moon opening and horizon mist.
 2026-12-23 • Jason advances underwater gait by lakebed travel with higher knees and wider arms; releasing movement plants his feet without stopping the descent to the bottom.
+2026-12-23 • Underwater drag slows walking, melee and throw timing. Knives decelerate, arc downward and shed bubbles. Lake depths use blue distance scattering.

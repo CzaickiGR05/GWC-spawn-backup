@@ -282,6 +282,11 @@ fn bloom(c:vec3f)->vec3f{return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,scene(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
  if(lunarGod_count()>0u){let god=lunarGod_k(0u);let epoch=lunarGod(god);let dark=smoothstep(0.,.44,epoch)*(1.-smoothstep(2.15,2.85,epoch));let r2=uv-.5;let farD=smoothstep(9.,38.,depth(uv));let lightness=dot(c,vec3f(.23,.68,.09));let dusk=mix(c,vec3f(lightness),.58)*mix(vec3f(.55,.76,.99),vec3f(.044,.089,.206),farD);c=mix(c,dusk,dark*min(1.,.84+dot(r2,r2)*1.7));}
+ if(u32(camera.space)==9u&&camera.at.y< -1.55){
+ let dist9=depth(uv);let fog9=1.-exp(-.069*max(0.,dist9-2.));
+ let sea9=mix(vec3f(.006,.028,.041),vec3f(.024,.105,.145),1.-uv.y);
+ let near9=sqrt(max(c,vec3f(0.)))*vec3f(.38,.68,.78)+vec3f(.002,.006,.009);
+ return mix(c,mix(near9,sea9,fog9),smoothstep(1.55,3.6,-camera.at.y));}
  let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}if(u32(camera.space)==4u){let l=dot(c,vec3f(.23,.68,.09));let vivid=mix(vec3f(l),c,1.095);let glow=vec3f(.033,.018,.068)*(1.-smoothstep(.01,.48,l));return max(vec3f(0.),vivid*vec3f(1.01,.975,1.02)+glow+vec3f(.025,.009,.0)*smoothstep(.55,1.,l));}if(u32(camera.space)==7u){return sitcom50(c,uv);}if(u32(camera.space)!=1u){return c;}
  // Clean digital finish for Marvel. Skip both coastal film emulation and animated grain.
  if(hudsonSky()){

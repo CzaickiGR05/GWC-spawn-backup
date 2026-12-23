@@ -40,7 +40,7 @@ const ph=o.phase,step=cos(ph)*h,sway=sin(ph-.12)*h,drop=(.5+.5*cos(2*ph-.68))*h*
 let landing=t-(p?.jLand??-10),brace=ease(0,.073,landing)*(1-ease(.073,.4,landing))
 const em=v.jUntil>t?v.jEm:0,et=em?2.6+t-v.jUntil:0,E=ease(0,1.04,et)*(1-ease(1.9,2.6,et)),wipe=em===2||em===4?E:0
 let um=v.jBag>t,cycle=um?(1.98+t-v.jBag)%.66:0,slam=ease(.12,.28,cycle)*(1-ease(.37,.65,cycle))
-let c=v.jCombo,age=v.jSwing>t?.65+t-v.jSwing:0,throwing=v.jThrow>t,ta=throwing?.48+t-v.jThrow:0
+let c=v.jCombo,age=v.jSwing>t?.65+(t-v.jSwing)/(p.swingDrag||1):0,throwing=v.jThrow>t,ta=throwing?.48+(t-v.jThrow)/(p.throwDrag||1):0
 const load=ease(0,.21,age)*(1-ease(.225,.34,age)),cut=ease(.217,.34,age)*(1-ease(.425,.65,age)),thrust=ease(.085,.185,ta)*(1-ease(.245,.48,ta)),wind=ease(0,.09,ta)*(1-ease(.09,.18,ta))
 const attack=load+cut,twist=(c===0?-.69:c===1?.56:-.32)*load+(c===0?.94:c===1?-.76:.37)*cut-.46*wind+.52*thrust
 if(!o.rest||h>.02||em||age||um||throwing||ride)o.rest=t
@@ -67,6 +67,7 @@ for(let s of [-1,1]){
    spread+=.34*attack
  }
  lift+=.84*wipe;spread-=.49*wipe;elbow+=wipe*(.62+.21*sin(3*et))
+ if(m?.swims){spread+=.14+.053*sin(t*1.8+s);lift+=.12*sin(t*1.7+s)-.19*h;elbow+=.13+.06*cos(t*1.8+s)}
  let arm=part(body,2,s*.265,.521,0,ride?1.18:um?2.87-1.61*slam:lift,turn,s*spread)
  let fore=part(arm,3,0,-.292,0,um?.29:elbow)
  if(right){if(ride||um||throwing)part(body,6,.219,.082,0,-1.44);else part(fore,6,0,-.364,0,-.86+.18*cos(ph-.95)*h+.81*load-.55*cut+.94*wipe+.63*E,.04+.04*breath+1.23*wipe+(c===0?1.28*cut:0))}
