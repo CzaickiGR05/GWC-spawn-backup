@@ -7,7 +7,7 @@ import {merged} from './gamma'
 const register=[[0,1],[1,.94],[2,1.08],[3,1.05],[4,1.08],[4,.83],[0,1.08],[5,1.04],[3,.94],[5,.96],[5,1.12],[11,.84],[8,.89],[5,.86],[6,1],[7,.97],[9,.83],[10,.78],[0,.87],[10,1.09]]
 export function exert(p,dt,talking){
  const v=p.voyage,h=v.hero,t=time.now,m=p.motion.move
- if(h===18)return
+ if(h>=18)return
  const j=p.exertion??={last:{}}
  if(!v.inGame||v.mode!==3||p.crossing||p.fittingRoom||p.showroom){j.hp=v.hp;j.air=false;j.run=0;if(!v.inGame||v.mode!==3)j.clip?.stop(.08);return}
  const key=h===12&&merged(p)?18:h===8&&equipped(p,cast[h]).disableVoiceLines?19:h

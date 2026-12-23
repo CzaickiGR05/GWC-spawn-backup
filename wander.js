@@ -12,7 +12,7 @@ export function wander(p,busy){
  const v=p.voyage,h=v.hero,t=time.now,r=v.destination,j=p.ramble??={books:{}}
  const city=inNY(p)
  if(j.cityOnly&&!city){stop(j);j.cityOnly=false;j.line=null}
- if(h===18){stop(j);return false}
+ if(h>=18){stop(j);return false}
  if(h===4||h===17||v.mode!==3||!v.inGame||v.hp<=0||v.story||p.crossing||p.relay||p.showroom||p.fittingRoom||h===8&&equipped(p,cast[h]).disableVoiceLines){stop(j);j.prev=null;return}
  const key=h===12&&merged(p)?16:h>4?h-1:h,m=p.motion.move,ride=v.seat||p.deck?.boat,b=j.prev,s=j.prev={key,r,hp:v.hp,ride,wet:m.swims,g:v.gannoidsBalance,ready:v.charge>=100,speed:Math.hypot(m.x,m.z),vy:m.vy,air:m.airborne,peak:m.airborne&&!ride&&!v.hover&&!m.swims&&b?.key===key&&b.r===r?Math.max(b.peak??p.at.y,p.at.y):p.at.y}
  if(!b||b.key!==key||r!==b.r){stop(j);j.visit=t+(r===4?2:9);j.next=t+1;j.rest=t+29;return}
@@ -580,7 +580,7 @@ const library=[
 
 export function boardVoice(p){
  const v=p.voyage,t=time.now,h=v.hero,ride=v.seat||p.deck?.boat,j=p.ignition??={}
- if(h===18){stop(j);return false}
+ if(h>=18){stop(j);return false}
  if(!v.inGame||v.hp<=0||j.hero!==h||h===8&&equipped(p,cast[h]).disableVoiceLines){stop(j);j.ride=null;j.hero=h;if(!v.inGame||v.hp<=0||h===8&&equipped(p,cast[h]).disableVoiceLines)return false}
  if(j.cityOnly&&!inNY(p)){stop(j);j.cityOnly=false;j.line=null}
  if(!ride){j.ride=null;return false}
