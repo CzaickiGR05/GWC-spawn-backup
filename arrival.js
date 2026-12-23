@@ -1,14 +1,17 @@
 import {sound} from './heroMix'
-export const schema='bool'
-export const local=true
+export const schema='bool',local=true
 export let surge=0
 export function ignite(){surge=.001;sound('cdn/sfx-sci-fi-orchestral-metallic-portal-bass-impact-shimmering-glass-chime.mp3')}
-let age=0,active=false,boom=false
-export function step(dt){let show=false;for(let p of having('voyage','player'))if(p.player===me)show=p.voyage.mode===0||p.voyage.mode===7
- if(!show){active=false;age=surge=0;boom=false;return}
- age+=dt;if(surge>0)surge+=dt
- if(!active){active=true;spawn({arrival:true,voidwall:true,passable:true,at:[2,0,1000,0],size:[150,150,150],ends:time.now+2});for(let i=0;i<5;i++)spawn({arrival:true,passable:true,ends:time.now+2,at:[2,0,1000,0],rotation:[0,0,0],size:[12,12,12],armillary:{index:i}})}
- let blast=Math.max(0,age-4.3);if(blast>0&&!boom){boom=true;sound('cdn/sfx-glassy-sparkle-ethereal-sci-fi-surge-whoosh.mp3',null,{gain:.25})}
- for(let t of having('arrival','voidwall'))t.ends=time.now+.17;
- for(let t of having('arrival','armillary')){t.ends=time.now+.15;let a=t.armillary,i=a.index;a.age=age;a.warp=surge;a.burst=blast;if(i===4)continue;let f=age*.23+surge*3+Math.min(1,blast)*.56;t.rotation=[.3+Math.sin(f+i*1.71)*.88,Math.cos(f*.7+i*1.5)*1.06,i*1.06+f*(i%2?-1:1)]}
+let age=0,x=0,y=0
+const ease=u=>{u=Math.min(1,Math.max(0,u));return u*u*(3-2*u)}
+export function passage(c){let a=1-ease(surge/.42),d=11.4*Math.max(1,1.52*canvas.height/canvas.width),pan=x*.115*a,tilt=y*.085*a
+ c.camera=.95;c.at=[2,d*Math.sin(pan),1000+d*Math.sin(tilt),d*Math.cos(pan)-(d+12)*ease((surge-.34)/.99)];c.rotation=[-tilt,pan,0]}
+export function step(dt){let p;for(let o of having('voyage','player'))if(o.player===me)p=o
+ if(!p||!(p.voyage.mode===0||p.voyage.mode===7||surge>0&&surge<1.95&&p.voyage.mode===2)){age=surge=0;return}
+ const m=p.walk.move,k=1-Math.exp(-dt*5),mouse=!pointer.touch||pointer.down
+ x+=k*((m.right||(mouse?pointer.x*2/canvas.width-1:0))-x);y+=k*((m.forward||(mouse?1-pointer.y*2/canvas.height:0))-y)
+ if(!age){let base={arrival:true,passable:true,at:[2,0,1000,0],size:[12,12,12],ends:time.now+.3};spawn({...base,voidwall:true});spawn({...base,singularity:true});for(let i=0;i<4;i++)spawn({...base,rotation:[0,0,0],armillary:{index:i}})}
+ age+=dt;if(surge)surge+=dt
+ for(let t of having('arrival')){t.ends=time.now+.16;let a=t.armillary;if(!a)continue;let i=a.index;a.age=age;a.warp=surge;a.burst=0;if(i>=3)continue
+ let f=age*(i===1?-.33:.24),u=1-ease(surge/.44);t.rotation=[u*(.4*Math.sin(f+i)+[.46,-.68,.74][i]),u*(.48*Math.cos(f+i)+[.18,-.47,.55][i]),i*1.16+f+surge*surge*2]}
 }
