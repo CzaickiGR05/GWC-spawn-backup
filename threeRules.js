@@ -24,6 +24,7 @@ if(j.skySpace!==space||!(j.scan>t)){
  let origin=[space,a.x,a.y+(v.seat?.motorArt===44?.58:.23),a.z],skip=o=>o===p||o===v.seat
  j.sun=space!==9&&space!==6&&dy>0&&(sun?.light.sun.intensity||0)>1&&!raycast(origin,[dx,dy,dz],150,skip)
  function visible(l,power,range){let x=l.at.x-origin[1],y=l.at.y-origin[2],z=l.at.z-origin[3],d=hypot(x,y,z);if(d>range||power<4*d*d)return false;if(d<.27)return true;let h=raycast(origin,[x/d,y/d,z/d],d-.22,skip);return !h||h.thing===l}
+ if(space===11&&!j.sun)for(let l of having('runningLight')){let car=l.at.space;if(!car?.at||car===v.seat||car.at.space!==11||l.at.z>=0||l.runningLight.power<2)continue;let r=car.rotation.y,X=a.x-car.at.x,Z=a.z-car.at.z,D=-X*sin(r)-Z*cos(r)+l.at.z;if(D>0&&D<8&&abs(X*cos(r)-Z*sin(r)-l.at.x)<.44+D*.38&&abs(car.at.y-a.y)<1.7){j.sun=true;break}}
  if(!j.sun)for(let l of near(origin,10,'light/lamp')){let lamp=l.light.lamp;if(lamp.intensity>=15&&visible(l,lamp.intensity,min(9,lamp.range||9))){j.sun=true;break}}
  if(!j.sun)for(let l of near(origin,5,'fx/emit')){let f=l.fx.emit.fire;if(f>.08&&visible(l,120*f,4)){j.sun=true;break}}
 }

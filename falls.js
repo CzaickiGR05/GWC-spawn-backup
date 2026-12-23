@@ -1,8 +1,8 @@
 export const stops=[['Kingston Falls Town Square',-600,17],['Peltzer House',-840,8],['YMCA',-360,-112],['Movie Theater',-240,8],["Dorry’s Tavern",-840,128],['High School',-600,248],['Department Store',-480,128],['Kingston Bridge',0,0],['Clamp Center',600,-112],["Chinatown & Mr. Wing’s Shop",600,128],["Billy & Kate’s Apartment",960,8],['Midtown Waterfront',840,360]]
 export function coast(x,z){return 1-Math.pow(Math.abs((Math.abs(x)-640)/535),2.6)-Math.pow(Math.abs(z/465),2.6)+Math.sin(x*.024+z*.018)*.067+Math.sin(x*.051-z*.04)*.039}
-export function hill(x,z){let e=coast(x,z);return Math.max(-38,Math.min(e*53,4+(x<0?Math.max(0,Math.min(1,(.48-e)*3))*Math.min(1,Math.abs(z)/110)*(24+14*Math.sin(x*.027)+10*Math.cos(z*.038)):0)))}
+export function hill(x,z){if(Math.abs(x+360)<6&&Math.abs(z+144)<10)return 1;let e=coast(x,z);return Math.max(-38,Math.min(e*53,4+(x<0?Math.max(0,Math.min(1,(.48-e)*3))*Math.min(1,Math.abs(z)/110)*(24+14*Math.sin(x*.027)+10*Math.cos(z*.038)):0)))}
 let shift=0
 export function hour(){return (16+time.now/45+shift)%24}
 export function wait(){let h=hour();shift+= (h<6?12:h<16?18:25)-h}
 export function light(){let h=hour(),day=h>=6&&h<18.5,u=day?(h-6)/12.5:((h+5.5)%24)/11.5,a=Math.sin(u*Math.PI);return {sun:[-.035-a*(day?1.12:.51),1.5-3*u,0],intensity:day?1.15+2*a:.24}}
-export function wet(x,y,z){return y<.6||y<5.4&&(Math.abs(x+360)<6&&Math.abs(z+136)<10||Math.hypot(x-600,z+133)<4||Math.abs(x-610)<5&&Math.abs(z-120)<3)}
+export function wet(x,y,z){return y<.6||y<5.4&&(Math.abs(x+360)<6&&Math.abs(z+144)<10||Math.hypot(x-600,z+141)<4||Math.abs(x-610)<5&&Math.abs(z-120)<3)}
