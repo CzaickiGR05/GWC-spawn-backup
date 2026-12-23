@@ -3,7 +3,7 @@ import {raycast} from 'lib/ray'
 const {sin,cos,min,max,hypot,abs}=Math
 function ripple(space,x,y,z,power,quiet=false){
  if(!Number.isFinite(y)||power<.025)return
- spawn({at:[space,x,y,z],size:[.15,.22,.15],passable:true,'water/wake':{wide:min(5,.29+power*1.64)},waterEntry:{power,quiet},ends:time.now+1.95})
+ spawn({at:[space,x,y,z],size:[1,1,1],passable:true,'water/wake':{wide:min(5,.29+power*1.64)},waterEntry:{power,quiet},ends:time.now+1.95})
 }
 function surface(p,x,z,reach,power,quiet=false){
  let a=p.at,y=level(a.space,x,z);if(!Number.isFinite(y)||abs(y-a.y)>reach)return
@@ -27,7 +27,7 @@ export function currents(p,input){
  if(input.ultimate&&v.charge>=100)surface(p,a.x,a.z,2.8,2.2*mass)
  if(p.impactTime&&p.wetImpact!==p.impactTime){p.wetImpact=p.impactTime;if(t-p.impactTime<.46&&t>(p.nextSplash??0))surface(p,a.x+x*.55,a.z+z*.55,1.8,mass*(t-p.impactTime<.15?1.5:.53))}
  if(!input.fire||input.reload||t<(p.nextJet??0))return
- let beam=[2,4,5,6,11].includes(h),pistol=h===0||h===9
+ let beam=[2,4,5,6,11].includes(h),pistol=h===0||h===8
  p.nextJet=t+(beam?.12:pistol?.16:.31)
  let c=mainCamera,o=c.at,k=c.rotation.x,yaw=c.rotation.y,d=[-sin(yaw)*cos(k),sin(k),-cos(yaw)*cos(k)]
  if(d[1]>=-.003)return
