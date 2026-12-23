@@ -6,7 +6,7 @@ export const schema='bool',local=true
 let active=-1,items=[],trees=new Map,uses=[],rooms=[],prompt,power=true,boat,hidden
 const wood=[.48,.087,57],black=[.26,.02,242],red=[.49,.155,30],gray=[.59,.018,236],white=[.83,.036,86],gold=[.81,.161,74]
 function make(x,y,z,data){let o=spawn({lakeWorld:true,passable:true,at:[9,x,y,z],...data});items.push(o);return o}
-function box(x,y,z,w,h,d,color=wood,k=1,solid=false,a=0,r=0){return make(x,y,z,{size:[w,h,d],color,lakePart:k,rotation:[0,a,r],passable:!solid})}
+function box(x,y,z,w,h,d,color=wood,k=1,solid=true,a=0,r=0){return make(x,y,z,{size:[w,h,d],color,lakePart:k,rotation:[0,a,r],passable:!solid})}
 function sign(x,y,z,text,w=300){make(x,y,z,{rotation:[0,0,0],style:`width:${w}px;background:#242720;color:#ffe4ac;border:4px solid #cdc096;padding:8px;text-align:center;font:900 21px Georgia;letter-spacing:2px`,text})}
 function lamp(x,y,z,intensity=55){return make(x,y,z,{color:gold,'light/lamp':{intensity,range:12,castShadow:false}})}
 function use(o,type){uses.push([o,type]);return o}
@@ -20,7 +20,7 @@ function house(x,z,label,floors=1,c=wood,large=false){let y=lake(x,z),w=large?8:
 function build(i){for(let o of items)destroy(o);items=[];uses=[];rooms=[];active=i;if(i<0)return;let [name,x,z]=sites[i],y=lake(x,z),B=(a,b,c,...args)=>box(x+a,y+b,z+c,...args)
   if(i===6){
  const green=[.39,.045,148],B=(a,b,c,W,H,D,col=green,k=1,s=true)=>box(x+a,y+b,z+c,W,H,D,col,k,s)
- make(x,y,z,{packanack:true}).retuned=4;
+ make(x,y,z,{packanack:true,passable:false}).retuned=5;
  for(let t of [-1,1]){let slope=t<0?.78:-.32;box(x+t*3.2,y+9.42+slope*t*3.2,z,6.5*Math.hypot(1,slope),.17,19,gray,3,true,0,Math.atan(slope))}
  rooms.push([x,z,6,9]);B(0,.47,0,12,.99,18,gray,3);B(0,.965,0,12,.07,18,wood);B(.96,4.46,0,10.08,.16,18,wood);B(-5,4.46,-6,2,.16,6,wood);B(-5,4.46,6,2,.16,6,wood)
  B(-6,2.8,0,.18,3.7,18);B(6,5.93,0,.18,3,18);B(5.9,1.48,0,.2,.96,18);B(2.3,2.7,-3.75,.18,3.4,10.5);B(2.3,2.7,6.25,.18,3.4,5.5);B(2.3,3.94,2.5,.18,1.1,2)
@@ -46,7 +46,7 @@ function build(i){for(let o of items)destroy(o);items=[];uses=[];rooms=[];active
  if([2,5,7].includes(i))house(x+32,z,'HAYLOFT',2,red,true)
  if(i===8)['CRYSTAL LAKE DINER','HOCKETT’S GENERAL STORE','SHERIFF','GAS   •   87','CHURCH'].forEach((a,j)=>house(x+(j<2?j-2:j-1)*16,z+10,a,1,j===0?red:white))
  if(i===9||i===3){for(let j=0;j<42;j++){let a=(j%7-3)*3+(i===3?27:0),b=9-Math.floor(j/7)*4;B(a,.64,b,1,1.28,.32,gray,3,true);B(a,.04,b+1.2,1.2,.09,2,j===38?black:wood)}sign(x,y+1,z+9.2,'JASON VOORHEES',190);for(let s of [-1,1])B(s*3,2,16,.47,4,.5,black);sign(x,y+4,z+16,'ETERNAL PEACE',620)}
- if(i===12||i===0){let a=i?0:45;for(let s of [-2,2])for(let t of [-2,2])B(a+s,10,t,.38,20,.38);B(a,20,0,6,.25,6,wood,1,true);for(let j=0;j<50;j++)B(a,.4*j,2,1,.1,.13);use(B(a,1,2,.1,.1,.1),'climb');use(B(a,21,2,.8,1,.6,gray),'radio');B(a,24,0,.16,8,.16);lamp(x+a,y+24,z)}
+ if(i===12||i===0){let a=i?0:45;for(let s of [-2,2])for(let t of [-2,2])B(a+s,10,t,.38,20,.38);B(a,20,0,6,.25,6,wood,1,true);for(let j=0;j<50;j++)B(a,.4*j,2,1,.1,.13,wood,1,false);use(B(a,1,2,.1,.1,.1,wood,1,false),'climb');use(B(a,21,2,.8,1,.6,gray),'radio');B(a,24,0,.16,8,.16);lamp(x+a,y+24,z)}
  if(i===11){B(0,6,-11,97,15,7,gray,3,true);for(let j=-1;j<=1;j++){B(j*9,7,-7,6,14,2,[.68,.065,221],3);make(x+j*9,y+.4,z-6,{'fx/emit':{mist:3,push:[0,5,2]}})}house(x+27,z+8,'TURBINE  /  03')}
  if(i===13){for(let s of [-1,1])B(0,.15,s,118,.25,.15,black);for(let j=-5;j<=5;j++){B(j*10,2,0,9,3.6,3,j===0?black:red,1,true);for(let a of [-3,3])B(j*10+a,.6,0,1.4,1.4,3.2,black,6)}house(x+22,z+14,'DEPOT')}
  if([0,10].includes(i)){
@@ -65,16 +65,18 @@ function build(i){for(let o of items)destroy(o);items=[];uses=[];rooms=[];active
  if([0,1,4,5,8,14].includes(i)){let a=i===14?1:i===1||i===4?1:i===5?-1:0,b=a?0:i===6?-1:1,X=x+(b?14:0),Z=z+(a?16:0);for(let j=10;j<425;j+=2){let h=lake(X+a*j,Z+b*j);if(h< -4){use(box(X+a*j+2.6*b,-1,Z+b*j+2.6*a,1,.65,4,red,6),'canoe');break}let H=Math.max(-.55,2.25-Math.max(0,j-62)*.065);box(X+j*a,H,Z+j*b,3,.19,i===6?1.995:3,wood,1,true);if(j%6===0)box(X+j*a,H-2,Z+j*b,.34,5,.34)}}
 }
 let stormFX,water,lastCell='',note='',until=0
-function forest(x,z){let a=Math.floor(x/60),b=Math.floor(z/60),cell=a+':'+b;if(lastCell===cell)return;lastCell=cell;let keep=new Set;for(let i=a-3;i<=a+3;i++)for(let j=b-3;j<=b+3;j++){let key=i+':'+j;keep.add(key);if(trees.has(key))continue;let list=[];trees.set(key,list);grove(i,j,(X,Y,Z,s,angle,wet)=>list.push(spawn({lakeWorld:true,passable:true,at:[9,X,Y,Z],size:[s,s,s],rotation:[0,angle,0],lakePart:wet?5:4,color:wood})))
+// Separate solid cores keep needles and low branches soft and leave the roads clear.
+function trunk(x,y,z,s,wet){let h=(wet?7:12)*s;return spawn({lakeWorld:true,passable:false,at:[9,x,y+h*.5,z],size:[.42*s,h,.42*s],rotation:[0,x*.45,0]})}
+function forest(x,z){let a=Math.floor(x/60),b=Math.floor(z/60),cell="solid:"+a+':'+b;if(lastCell===cell)return;lastCell=cell;let keep=new Set;for(let i=a-3;i<=a+3;i++)for(let j=b-3;j<=b+3;j++){let key=i+':'+j;keep.add(key);if(trees.has(key)&&trees.get(key).solidTrees)continue;for(let old of trees.get(key)||[])destroy(old);let list=[];list.solidTrees=true;trees.set(key,list);grove(i,j,(X,Y,Z,s,angle,wet)=>list.push(trunk(X,Y,Z,s,wet),spawn({lakeWorld:true,passable:true,at:[9,X,Y,Z],size:[s,s,s],rotation:[0,angle,0],lakePart:wet?5:4,color:wood})))
  for(let [X,Z,u,v,w] of lines){let n=Math.ceil(Math.hypot(u,v)/5);for(let k=0;k<n;k++){let A=X+u*(k+.5)/n,C=Z+v*(k+.5)/n;if(Math.floor(A/60)!==i||Math.floor(C/60)!==j)continue;let d=Math.hypot(u,v)/n,h=lake(A,C),s=lake(A+u/n,C+v/n)-h;list.push(spawn({lakeWorld:true,passable:true,at:[9,A,h+.025,C],size:[w*2,.05,d+.12],rotation:[-Math.atan2(s,d),Math.atan2(u,v),0],lakePart:2,color:white}))}}}
 for(let [key,list] of trees)if(!keep.has(key)){for(let o of list)destroy(o);trees.delete(key)}}
 export function step(dt){for(let panel of changed("lakeWorld","style"))if(!panel.rotation)panel.rotation=[0,0,0];for(let o of having("lakeWorld","motorArt"))if(o.harbor&&o.motorArt===0){let j=items.indexOf(o);if(j>=0)items.splice(j,1);destroy(o)}let p;for(let t of having('voyage'))if(t.player===me)p=t;let v=p?.voyage,a=v?.seat?.at||p?.deck?.boat?.at||p?.at;woodland(!!v?.inGame&&a.space===9);if(!v?.inGame||a.space!==9){if(water){destroy(water);destroy(stormFX);water=null;build(-1);for(let list of trees.values())for(let o of list)destroy(o);trees.clear();lastCell='';destroy(prompt);weather(-1);hidden=boat=null;if(p)p.paddling=false}return}
- if(!water){stormFX=spawn({lakeWorld:true,downpour:true,at:[9,a.x,a.y,a.z],passable:true});water=spawn({lakeWorld:true,passable:false,at:[9,0,-41.35,0],color:[.36,.04,195],size:[8500,80,8500],'water/body':{clear:1.8,waves:[.21,.46]}});prompt=spawn({style:'display:none',press:{}})}let x=a.x,z=a.z,y=a.y,d=370,i=-1;sites.forEach(([,X,Z],j)=>{let D=Math.hypot(x-X,z-Z);if(D<d){i=j;d=D}});if((i!==active||i===6&&!items.some(o=>o.packanack&&o.retuned===4))&&!boat){build(i);hidden=null;if(!p.deck&&!v.seat&&i===6&&y>0&&y<lake(x,z)+.8&&d<50)p.at.y=lake(x,z)+1}forest(x,z);let inside=rooms.some(([X,Z,w,h])=>Math.abs(x-X)<w&&Math.abs(z-Z)<h);stormFX.at=[9,x,y,z];let amount=mainCamera?.eye?.lakeRain?.value??.36;stormFX.size=[amount,1,1];stormFX.downpour=!inside&&y>0&&amount>0;weather(y< -1.6?10:radius(x,z)>1890?11:lake(x,z)<-1?5:i<0||d>150?12:[0,1,2,3,4,0,0,2,6,7,0,8,9,6,5,4][i],inside,amount);accentsAt(p)
+ if(!water){stormFX=spawn({lakeWorld:true,downpour:true,at:[9,a.x,a.y,a.z],passable:true});water=spawn({lakeWorld:true,passable:false,at:[9,0,-41.35,0],color:[.36,.04,195],size:[8500,80,8500],'water/body':{clear:1.8,waves:[.21,.46]}});prompt=spawn({style:'display:none',press:{}})}let x=a.x,z=a.z,y=a.y,d=370,i=-1;sites.forEach(([,X,Z],j)=>{let D=Math.hypot(x-X,z-Z);if(D<d){i=j;d=D}});if((i!==active||i>=0&&!items.some(o=>o.solidSet))&&!boat){build(i);if(items.length)items[0].solidSet=true;hidden=null;if(!p.deck&&!v.seat&&i===6&&y>0&&y<lake(x,z)+.8&&d<50)p.at.y=lake(x,z)+1}forest(x,z);let inside=rooms.some(([X,Z,w,h])=>Math.abs(x-X)<w&&Math.abs(z-Z)<h);stormFX.at=[9,x,y,z];let amount=mainCamera?.eye?.lakeRain?.value??.36;stormFX.size=[amount,1,1];stormFX.downpour=!inside&&y>0&&amount>0;weather(y< -1.6?10:radius(x,z)>1890?11:lake(x,z)<-1?5:i<0||d>150?12:[0,1,2,3,4,0,0,2,6,7,0,8,9,6,5,4][i],inside,amount);accentsAt(p)
  if(radius(x,z)>2130&&y<1){a.x-=x*.005*dt;a.z-=z*.005*dt}
  prompt.style='display:none';if(v.mode!==3||v.seat||p.deck)return;let D=3,target;for(let pair of uses){let b=pair[0].at,r=Math.hypot(x-b.x,z-b.z,y-b.y);if(r<D){target=pair;D=r}}
  if(hidden){target=[hidden,'leave'];p.at=[9,hidden.at.x,hidden.at.y-.22,hidden.at.z]};if(boat){p.paddling=true;target=[boat,'land'];let r=mainCamera.eye.look.turn,u=boat.at.x-Math.sin(r)*dt*6*p.walk.move.forward,w=boat.at.z-Math.cos(r)*dt*6*p.walk.move.forward;if(lake(u,w)<-1.6){boat.at.x=u;boat.at.z=w}boat.rotation.y=r;p.at=[9,boat.at.x,.1,boat.at.z];p.motion.move.vy=0}
  if(target||time.now<until){prompt.style='position:absolute;bottom:20%;left:50%;transform:translateX(-50%);padding:10px 18px;background:#0b1622df;color:#ffe7bf;border-bottom:2px solid #da5533;font:bold 15px Arial';prompt.text=time.now<until?note:(v.use.label||'E')+'   /   '+target[1].toUpperCase()}
- if(!target||!(v.use.pressed||prompt.press.pressed))return;let [o,k]=target,b=o.at;sound(k==='door'||k==='window'?'cdn/sfx-screeching-porch-hinge-dripping-faucet.mp3':'cdn/sfx-heavy-brass-latch-click.mp3');if(k==='door'||k==='window'){o.opened=!o.opened;o.passable=o.opened;if(o.side)b.z+=o.opened?1.95:-1.95;else b.x+=o.opened?1.95:-1.95}else if(k==='climb')p.at=[9,b.x,b.y+20,b.z-1];else if(k==='radio'){p.at=[9,b.x,b.y-20,b.z+1]}else if(k==='hide'){hidden=o;p.at=[9,b.x,b.y-.22,b.z];o.passable=true}else if(k==='leave'){p.at=[9,b.x+1.3,b.y,b.z];o.passable=false;hidden=null}else if(k==="canoe"){boat=o;p.paddling=true}else if(k==='land'){boat=null;p.paddling=false;p.at=[9,b.x+1,.55,b.z]}else{if(k==='breaker'){power=!power;for(let l of items)if(l.light?.lamp)l.light.lamp.intensity=power?65:0}note=power?k==='phone'?'COUNTY DISPATCH   /   LINE OPEN':'POWER RESTORED':'NO POWER';until=time.now+2}}
+ if(!target||!(v.use.pressed||prompt.press.pressed))return;let [o,k]=target,b=o.at;sound(k==='door'||k==='window'?'cdn/sfx-screeching-porch-hinge-dripping-faucet.mp3':'cdn/sfx-heavy-brass-latch-click.mp3');if(k==='door'||k==='window'){o.opened=!o.opened;o.passable=o.opened;if(o.side)b.z+=o.opened?1.95:-1.95;else b.x+=o.opened?1.95:-1.95}else if(k==='climb')p.at=[9,b.x,b.y+20,b.z-1];else if(k==='radio'){p.at=[9,b.x,b.y-20,b.z+1]}else if(k==='hide'){hidden=o;p.at=[9,b.x,b.y-.22,b.z];o.passable=true}else if(k==='leave'){p.at=[9,b.x+1.3,b.y,b.z];o.passable=false;hidden=null}else if(k==="canoe"){boat=o;p.paddling=true}else if(k==='land'){boat.passable=false;boat=null;p.paddling=false;p.at=[9,b.x+1,.55,b.z]}else{if(k==='breaker'){power=!power;for(let l of items)if(l.light?.lamp)l.light.lamp.intensity=power?65:0}note=power?k==='phone'?'COUNTY DISPATCH   /   LINE OPEN':'POWER RESTORED':'NO POWER';until=time.now+2}}
 
 
 function bankWalk(x,z){
@@ -87,7 +89,7 @@ function bankWalk(x,z){
  plank(15,h-.48,d,2.44,.96,.501)
  for(let t of [-1,1]){plank(15+t*1.22,h-.01,d,.13,.33,.5,wood);if(j%4===0)plank(15+t*1.22,h+.12,d,.145,1.35,.145,wood)}
  }
- for(let t of [-1,1]){let rail=plank(15+t*1.22,3.38,18.5,.13,.12,12.94,oak,false);rail.rotation.x=-.381}
+ for(let t of [-1,1]){let rail=plank(15+t*1.22,3.38,18.5,.13,.12,12.94,oak,true);rail.rotation.x=-.381}
  for(let j=0;j<39;j++){
  let d=26+j*.4,h=.24-.018*Math.min(j,38)
  plank(15,h-.09,d,2.46,.18,.396)
@@ -95,11 +97,11 @@ function bankWalk(x,z){
  }
  use(box(x+17.2,-1,z-40,.95,.66,4,red,6),'canoe')
  for(let [a,d] of [[-11,1],[-14,8],[-7,11],[8,11],[11,16],[19,14],[22,8],[23,-6],[-13,-11],[4,-13],[21,21],[-5,19],[8,21],[25,24]])pine(a,d,1.03)
- function pine(a,d,s){make(x+a,lake(x+a,z-d)-.38,z-d,{rotation:[0,a,0],lakePart:4,color:wood,size:[s,s,s]})}
+ function pine(a,d,s){items.push(trunk(x+a,lake(x+a,z-d)-.38,z-d,s,false));make(x+a,lake(x+a,z-d)-.38,z-d,{rotation:[0,a,0],lakePart:4,color:wood,size:[s,s,s]})}
  for(let n=0;n<200;n++){
  let a=49*Math.sin(78.41*n),d=1+29*Math.cos(n*41.45),X=x+a,Z=z-d,h=lake(X,Z)
  if(road(X,Z)<2||Math.abs(a-15)<3.5||Math.abs(a)<21&&d<10&&d> -16||Math.hypot(a+36,d-19)<10||Math.hypot(a-31,d+4)<9||Math.hypot(a+23,d+26)<8||h<.45)continue
  if(n%3===0)pine(a,d,.58+.62*Math.abs(Math.sin(n*85)))
- else {let k=.34+1.33*Math.abs(Math.cos(n*13));box(X,h-.15,Z,k,k*.81,k*1.25,[.43,.026,88],7,false,n)}
+ else {let k=.34+1.33*Math.abs(Math.cos(n*13));box(X,h-.15,Z,k,k*.81,k*1.25,[.43,.026,88],7,true,n)}
  }
 }
