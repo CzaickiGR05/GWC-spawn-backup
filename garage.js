@@ -216,6 +216,11 @@ const honkButton=spawn({style:'display:none',press:{},text:'HORN'})
 let honk,honking
 function signal(p){let v=p.voyage,t=v.mode===3&&v.hp>0?v.seat:null
  honkButton.style=t&&pointer.touch?'position:absolute;bottom:23%;right:calc(env(safe-area-inset-right) + 15px);border-radius:50%;width:62px;height:62px;background:#122536db;border:2px solid #ffd699;color:white;font:bold 13px Arial;display:flex;align-items:center;justify-content:center;&:active{background:#bb601c}':'display:none'
+ if(t?.motorArt===40&&!t.ruined){
+  if(honk){honk.stop(.08);honk=honking=null}
+  if(v.horn.pressed||honkButton.press.pressed)sound("cdn/harp-gentle-fantasy-instrument-65k8cj8y.mp3",t,{gain:1.2})
+  return
+ }
  if(t?.motorArt===26&&!t.ruined){
   if(honk){honk.stop(.08);honk=honking=null}
   if((v.horn.pressed||honkButton.press.pressed)&&time.now>=(t.meepAt||0)){sound('scooterHorn',t,{gain:1.18});t.meepAt=time.now+.38}
