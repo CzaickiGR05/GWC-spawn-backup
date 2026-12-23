@@ -212,7 +212,7 @@ export function rosterBusts(p,tiles){
  for(let {i,skin,x,y,l} of tiles){let a=lineUp.get(i);if(!a){a={actor:{},i,directory:true,start:time.now,age:0,failed:new Set()};lineUp.set(i,a)}
  let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53][i]||1.5
  let span=i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
- let q=locate(x,y,span/l);model(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],h,Math.PI-.2,5)
+ let q=locate(x,y,span*.8/l);model(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],h,Math.PI-.2,5)
  let body=a.actor.performer;if(!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>1&&++a.age>8){shoot(a,skin,x,y,l);a.age=0;a.start=time.now}
  }
 }
