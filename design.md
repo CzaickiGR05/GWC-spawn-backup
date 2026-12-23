@@ -574,3 +574,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Crash panels only belong to Blazer and Orca. Minecart damage uses its own undercarriage outlets instead of missing vents.
 Steve uses his existing 165 HP fallback profile for crash and blast damage too.
 2026-12-23 • By request, successful Steve placements cycle dirt, dirt, grass instead of cobblestone; reset when empty. Sword and bow use supplied pixel sheets.
+2026-12-23 • Minecart has no running lights. Uploaded powered rails follow the cart in both directions; the redstone itself glows.
