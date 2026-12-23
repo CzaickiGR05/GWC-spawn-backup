@@ -9,7 +9,7 @@ function make(){
  const lightning=layer(`left:0;top:12%;height:76%;width:7.7%;filter:drop-shadow(1px 1px 0 ${ink}) drop-shadow(-1px -1px 0 ${ink});`,[spark])
  const charge=layer('inset:0;')
  const core=layer('inset:12% 1.5%;overflow:hidden;border-radius:.25em;background:#292941;', [charge])
- const rim=layer(`inset:7% 0 7% 9.7%;border:.105em solid #fffef2;outline:.105em solid ${ink};background:${ink};border-radius:.47em;box-shadow:0 .14em .1em #0e0e24a8,inset 0 0 0 .08em #33324b;`,[core])
+ const rim=layer(`inset:7% 0 7% 9.7%;border:.105em solid #fffef2;background:${ink};border-radius:.47em;box-shadow:0 0 0 .095em ${ink},0 .14em .1em #0e0e24a8,inset 0 0 0 .08em #33324b;`,[core])
  const root=layer('display:none',[lightning,rim]);return {root,charge,spark}
 }
 function hide(){if(gauge){destroy(gauge.root);gauge=null}}
