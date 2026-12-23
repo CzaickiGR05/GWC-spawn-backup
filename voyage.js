@@ -18,7 +18,7 @@ if(!transfer(p)){soundtrack(v,p);trails(p)}}
 let city,royal,active=-1,buildIsland
 function transfer(p){let v=p.voyage
  if(v.inGame&&p.at.space===1&&p.at.x< -1500){p.at=[7,p.at.x,p.at.y,p.at.z];let car=v.seat;if(car?.at?.space===1)car.at=[7,car.at.x,car.at.y,car.at.z]}
- let id=v.inGame?(v.destination===4&&((v.seat?.at||p.at).space===9)?4:(v.seat?.at||p.deck?.boat?.at||p.at).space===4?2:(v.seat?.at||p.at).x< -1500?3:1):0
+ let id=v.inGame?(((v.seat?.at||p.at).space===9)?4:(v.seat?.at||p.deck?.boat?.at||p.at).space===4?2:(v.seat?.at||p.at).x< -1500?3:1):0
  if(active===8&&id===3)active=3;if(active===id&&!p.crossing){if(id===3&&p.cityRev!==101){if(!p.unifying){p.unifying=true;import('./city.js').then(m=>{city=m;p.unifying=false;if(active===3){city.clear();city.build();p.cityRev=101}})}}return false}
  if(!p.crossing){
   if(city)city.clear();else if(royal)for(let t of having("ny"))destroy(t);realmOn(false);for(let o of having('harbor'))destroy(o);if(active!==2)for(let o of having('realm'))if(o.realm)destroy(o)
