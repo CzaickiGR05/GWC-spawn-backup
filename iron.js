@@ -63,7 +63,7 @@ let scoot=seat?.motorArt===26,bar=scoot?seat.barYaw||0:0,bike=seat?.motorArt===2
 if(seat){k=1;e=0;brake=0;blast=false;b.roll=0}
 if(mark===140||mark>=150){fly*=.21;tilt=0;if(seat){j.ward=false;j.start=null}}
 if(dt>0&&v.hero===4)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)
-axis.at=seat?.motorArt===40?[seat,0,.94,.18]:scoot?[seat,0,.92,.18]:bike?[seat,0,.87,.18]:seat?[seat,boat?0:ford?-.347:nyCar?-.315:buggy?-.42:-.39,boat?4.26:ford?.844:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=scoot?[0,0,0]:seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
+axis.at=seat?.motorArt===44?[seat,-.119,1.12,.085]:seat?.motorArt===40?[seat,0,.94,.18]:scoot?[seat,0,.92,.18]:bike?[seat,0,.87,.18]:seat?[seat,boat?0:ford?-.347:nyCar?-.315:buggy?-.42:-.39,boat?4.26:ford?.844:nyCar?([2,4].includes(seat.taxi)?.65:.46):buggy?.77:.81,boat?1.79:nyCar?.17:.095]:[p,-.042*weight,.013-.431*land+bob,0];axis.rotation=scoot?[0,0,0]:seat?[nyCar?.12:.045,0,0]:[fly*(pitch-Math.PI/2)-.98*land-.16*lean*cos(diff)+.14*brake*(1-fly),v.hp<=0?-q:diff*fly,v.hp<=0?1.52:.18*lean*sin(diff)]
 b.at=[axis,0,0,0];b.rotation=[tilt,b.roll+twist+.34*land,.034*weight-.11*land];ease(b.head,land*(.69+.42*min(1,max(0,(1.06-remain)*4)))+fly*1.06+(e===1?.16:0)-tilt*.82,-.32*land-.14*b.roll-twist*.94,e===3?.3:-.027*weight,k)
 if(scoot){land=0;b.rotation=[-.19,0,bar*.16];b.head.rotation=[.17,bar*.6,-bar*.1]}
 for(let {s,arm,hand,leg,foot,wing,flap} of b.links){let shot=!seat&&j.shot>t&&(j.side===s||!j.side),up=e===1&&s>0,reach=shot?1.56+(j.pitch||0)+fly*(1.57-pitch):up?1.05:e===3||e===4?1:seat?.87:blast?.25:-s*sin(phase-.21)*gait*.57-.16*flex-fly*.12+land*(s>0?.78:-1.06)+s*b.roll*.15+.26*brake
@@ -75,7 +75,7 @@ let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
  cheer(seat,s,arm,hand)
  ease(leg,bike?1.34:seat?1.55:swing+.51*knee-tilt+land*(s>0?.66:2.61)+tuck+s*b.roll*.08,-twist*1.32+land*(s>0?-.25:.69),bike?s*.23:s*.045*fly-.033*weight,stepK)
  ease(foot,seat?nyCar?-.82:-1.25:-knee-land*(s>0?1.12:1.96)-tuck*1.42,0,0,stepK)
- if(scoot){let [a,y,e]=reachBar(seat,s,.92,-.19,bar*.16,.3,.506,.312,.402)
+ if(seat?.motorArt===44){let z=balance(seat);leg.rotation=[z.leg(s),0,0];foot.rotation=[z.knee(s),0,0];arm.rotation=[.12,0,z.arm(s)];hand.rotation=[.35,0,0]}if(scoot){let [a,y,e]=reachBar(seat,s,.92,-.19,bar*.16,.3,.506,.312,.402)
  arm.rotation=[a,y,0];hand.rotation=[e,0,0];leg.rotation=[1.36,0,s*.014-bar*.16];foot.rotation=[-1.25,0,0]}
  if(land>0){
   leg.at=[p,s*.119,.013-.431*land,0];leg.rotation=[land*(s>0?-.43:1.53),land*(s>0?-.35:.82),0];foot.rotation=[land*(s>0?-1.04:-2.01),0,0];leg.plant=true
@@ -168,3 +168,5 @@ if(input.fight){if(m.airborne||v.hover){v.hover=false;j.slam=true;return}j.chain
 export function royal(p,k,tell){let j=state(p);j.until=time.now+3;j.emote=k+1;if(hasRead(p))return;tell(['Kneel, and perhaps Doom shall consider sparing you.','Inevitability requires no celebration. Only obedience.',"Foolish. Beneath even Latveria’s notice.",'Hmph... amusing, how insects mistake courage for competence.'][k]);p.bark?.stop(.06);p.bark=sound(['cdn/value.42729d0630f8c63e1dcc6f64d1a97e97a23c8b5fe9ca7526d53cf04d630d68d7.mp3', 'cdn/value.a7d4cb73866b7ff3bbc0f22bda62f9cd0a635775ef40fed6e9853d1d15008ed0.mp3', 'cdn/value.79c030af9fe1ba052fab4c9bf9b2beaa5fe5ec99abe95fcb0e3b899bc128f0f0.mp3', 'cdn/value.5b1af4f0d3b0584945f8cedea41681c132dd42251296a3b66f5979e69c002e8d.mp3'][k],p,{group:'voice',rate:delivery(5)})}
 function magic(a,b,w=.046){let x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;spawn({sigil:1,at:[mainCamera.at.space,a.x+x/2,a.y+y/2,a.z+z/2],rotation:[Math.atan2(hypot(x,z),y),Math.atan2(x,z),0],size:[w,hypot(x,y,z),w],passable:true,ends:time.now+.23})}
 function burst(a,r){spawn({sigil:0,at:[mainCamera.at.space,a.x,a.y,a.z],size:[r,1,r],passable:true,ends:time.now+.2});spawn({at:[mainCamera.at.space,a.x,a.y,a.z],passable:true,color:[.84,.19,152],'fx/emit':{glow:5,mist:2,out:4,lasts:.4},ends:time.now+.15})}
+
+import {balance} from './balanceRC'

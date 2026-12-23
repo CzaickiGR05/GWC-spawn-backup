@@ -1,0 +1,1 @@
+export function balance(t){let v=Math.abs(t.roadV||0),kick=v<4&&v>.1?Math.sin(v*3.14):0,lean=Math.max(-.38,Math.min(.38,(t.corner||0)*.035)),flail=Math.abs(t.corner||0)>5?.41*Math.sin(time.now*15):0;return {lean,flail,kick,bend:-.14-1.33*t.rotation.x,leg:s=>s>0?.13:-.46+.62*kick,knee:s=>s>0?-.23:-1.08+.63*kick,arm:s=>s*(.86+flail)+lean}}

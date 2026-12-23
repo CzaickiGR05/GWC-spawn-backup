@@ -30,3 +30,5 @@ if(a.y>860&&!j.ice)sound('cdn/sfx-short-warning-beep.mp3',p);j.ice=a.y>860
 if(jet)m.vy+=(16-m.vy)*g+9.81*dt;else if(m.airborne)m.vy=max(-24,m.vy-5*dt)
 if(m.swims)j.hard=0;else if(m.vy< -7)j.hard=t+.16;if(!m.airborne&&j.hard>t){p.impactTime=t-.21;j.land=t+.31;j.hard=0;sound('cdn/sfx-heavy-metal-ground-slam.mp3',p)}
 let speed=jet?24:5.1;m.x+=((x*cos(r)-z*sin(r))*speed-m.x)*g;m.z+=((-x*sin(r)-z*cos(r))*speed-m.z)*g;if(d){m.x=-24*sin(j.yaw);m.z=-24*cos(j.yaw)}if(j.ult>t)m.x=m.z=0;if(d||p.shoulder||j.swing>t||jet){p.rotation.y=r;p.faceAimUntil=t+.1}}
+
+import {balance} from './balanceRC'
