@@ -2,6 +2,7 @@ const {sin,cos,min,max,hypot,PI}=Math
 export function hiker(at,r){let o=spawn({at,rotation:[0,r,0],passable:true,fitting:true});o.bits=[];pose(o);return o}
 function pose(o,p){let n=0,t=time.now,j=p?.peak||{},m=p?.motion.move,run=m?min(1,hypot(m.x,m.z)/5):0,w=sin(t*12)*run,e=j.emEnd>t?j.em:-1,air=m?.airborne,sw=m?.swims,cl=j.wall,step=cl?sin(t*12):w,cook=j.cook>t,drop=p?.plunge||j.land>t,attack=j.end>t,q=attack?1-(j.end-t)/j.len:0,slam=attack&&j.combo===2,aim=p?.shoulder||j.cast>t,idle=p&&!run&&!air&&!sw&&!cl&&!attack&&!aim&&!cook&&e<0?t%14:0,peek=idle>11,strap=idle>5&&idle<7,cheer=e===1?Math.abs(sin(t*9)):0,laugh=e===3?sin(t*22):0
 function bit(parent,k,x,y,z,a=0,b=0,c=0){let u=o.bits[n++];if(!u){u=spawn({summitPart:k,passable:true,at:[parent,x,y,z],rotation:[a,b,c]});o.bits.push(u)}u.summitPart=k;u.at=[parent,x,y,z];u.rotation=[a,b,c];return u}
+o.rotation.y=cook?-1.22*min(1,(4+t-j.cook)*3,(j.cook-t)*3):0
 let body=bit(o,4,0,.81+.014*sin(t*3)+.046*Math.abs(w)+cheer*.044-(sw?.29:cook||j.land>t?.15:0),0,sw?-.97:cook?-.54:drop?-.32:-run*.15+.06*laugh,attack?.53*sin(PI*q*2):0,sw||p?.coldScout?.044*sin(t*44):0)
 let head=bit(body,1,0,.534,0,peek?.29:sw?.91:aim?(j.pitch||0)*.55:e===0?.1:cook?-.27:0,peek?.42*sin(t*2):0,e===2?.15:0)
 bit(head,2,-.133,e===2?.204:.136,-.314,0,-.4);bit(head,3,.133,.113,-.322,0,.4)
@@ -11,9 +12,10 @@ if(R){if(drop||attack&&!slam)bit(arm,drop||j.combo===0?8:9,0,-.38,0,drop?-.47:0)
 if(!slam)bit(body,7,0,.027+.09*cheer,.237)
 if(cook){let u=4+j.cook*-1+t,boil=u>=.8&&u<2.2,boom=u>=2.2&&u<3.2,recover=u>=3.2,grab=min(1,max(0,(u-3.2)*3)),put=min(1,u*3),hand=o.bits[6],left=o.bits[4];head.summitPart=boil?17:1
 body.rotation.x=boil?.12+.1*sin(t*18):recover?-.22-.16*sin(t*23):-.38
+if(recover){hand.rotation.z=-.76*Math.abs(sin(t*16));bit(hand,15,0,-.14,0)}
 hand.rotation.x=u<.5?-1.7:recover?1.9+.46*sin(t*26):1.21+.22*sin(t*19);left.rotation.x=boil?2.24+.46*sin(t*17):recover?.9:1.1
 if(boil){let spoon=bit(hand,18,0,-.38,0,-1.18,.38*sin(t*19),-.48);bit(left,19,0,-.42,0)}
-let pan=bit(o,11,0,.26+.37*(1-put)+grab*.52,.38*grab-.71*(1-grab),0,0,grab*1.52);pan.size=[.68,.68,.68]
+let pan=bit(o,11,0,.20+.37*(1-put)+grab*.52,.38*grab-.71*(1-grab),0,0,grab*1.52);pan.size=[.68,.68,.68]
 if(u>.32&&u<3.1){let fall=min(1,(u-.32)/.48),s=boom?1+4*(u-2.2):.72;let skull=bit(o,12,.34*(1-fall),.46+(1-fall)*.67+.62*sin(fall*PI)+.033*sin(t*37)+(s-.72)*.58,.32-1.04*fall,.08*sin(t*33),.38*sin(t*16),.12*sin(t*27));skull.size=[s,s*(1+.1*sin(t*27)),s];let jaw=bit(skull,13,0,-s*(boom?.25:.139+.031*cos(t*49)),0);jaw.size=[s,s,s];if(boom){for(let i of [-1,1])bit(skull,20,i*.09*s,.017*s,.14*s);let ring=bit(o,21,0,.16,-.71),d=min(12.5,(u-2.2)*21);ring.size=[d,d,d]}}
 if(boil)for(let i=0;i<9;i++)bit(o,22,.142*sin(i*2.4),.35+.13*((t*4+i*.37)%1)**4,-.71+.142*cos(i*2.4))}
 while(o.bits.length>n)destroy(o.bits.pop())}
