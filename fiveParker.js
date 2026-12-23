@@ -12,7 +12,7 @@ export function recut(k,grid){
  else if(j<15&&y>.86){r=civ?1.14:cel?.85:tech?.95:1.035}
  a[1]*=r;a[2]*=r}}
  function pattern(rows){let j=rows[0][4],arm=j>=9,leg=j>=3&&!arm,head=j===2
- if(civ)return [(y,s,c)=>head||arm&&y<.86||!j&&y>1.505-.041*c+.017*s*s?7:arm?11:leg?y<.022?3:y<.1?13:14:y<.98?14:12,0]
+ if(civ)return [(y,s,c)=>head||arm&&y<.86||!j&&y>1.474-.012*max(c,0)?7:arm?11:leg?y<.022?3:y<.1?13:14:y<.98?14:12,0]
  if(cel)return [(y,s,c)=>leg?y<.146?7:18:head?10:arm?y>1.37||y<1.01||abs(s)>.94?10:17:y<1.02?18:y<1.083||y>1.39||c>.88-max(0,y-1.15)*1.5?10:17,leg||j>=15?0:head?14:arm?8:20]
  return [(y,s,c)=>leg&&y>.34||!j&&y<.99+.075*abs(s)?1:10,j>=15?0:head?16:arm||leg?10:20]}
  function detail(rows,P,x){let j=rows[0][4],L=rows.length-1
@@ -35,7 +35,7 @@ export function recut(k,grid){
  if(S>0)for(let t of [2.32,3.53]){let [x,y,z,b]=panel(.034,t,.006);bead(x,y,z,.009,.009,.004,15,b)}
  grid(12,12,(u,v)=>P(S*(.033+.49*u+.168*(1-v)),12.35+1.93*v+.87*u*(1-v),.014+.004*sin(PI*u),16))
  }}
- if(C){grid(56,6,(u,v)=>P(T*u,13.73+.32*v-.77*cos(T*u),.005,27));for(let i=0;i<2;i++)grid(26,6,(u,v)=>P(u*1.44-.72,3.29+i*.4+.28*v+.26*sin(u*4+i),.002*sin(PI*v),12))}
+ if(C){grid(56,6,(u,v)=>P(T*u,13.72+.29*v-.68*max(0,cos(T*u)),.005,27));for(let i=0;i<2;i++)grid(26,6,(u,v)=>P(u*1.44-.72,3.29+i*.4+.28*v+.26*sin(u*4+i),.002*sin(PI*v),12))}
  else{grid(4,30,(u,v)=>P(.09*(u-.5),3+9.9*v,.002,16));for(let i=4;i<13;i+=1.36){let [x,y,z,b]=P(0,i,.004);bead(x,y,z,.005,.005,.003,15,b)}band(2.53,.54,.007,3);grid(8,4,(u,v)=>P((u-.5)*.32,2.57+.44*v,.009,15))}}
  if(j===9||j===12){grid(36,74,(u,v)=>{let t=1.12+10.42*v,a=T*u;return P(a,t,(C?.014:.009)+(.0005+(C?.004:.002)*max(0,1-abs(t-7)*.51))*sin(5*t+2*cos(a)+sin(a*3)+sin(t*3)),11)});band(11.4,.75,.006,C?27:16);if(!C)for(let i=0;i<3;i++){let [X,Y,Z,B]=P(Math.sign(x)*1.35,10.65+i*.32,.012);bead(X,Y,Z,.004,.005,.005,15,B)}}
  if(j===3||j===6){grid(40,85,(u,v)=>{let a=T*u,t=1.28+13.01*v,r=.006+.003*sin(5*t+3*cos(a)+sin(a*2))*max(0,1-abs(t-7)*.44)+.003*sin(7*t+sin(a)*3)*max(0,t-12)*.5;return P(a,t,r+(C?0:.004*Math.pow(abs(cos(a)),48)),14)});band(13.86,.46,.009,14);grid(3,42,(u,v)=>P(Math.sign(x)*1.57+.034*u,1.7+12.5*v,.01,16))}
