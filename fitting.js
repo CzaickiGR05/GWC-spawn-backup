@@ -126,7 +126,7 @@ function model(slot,i,skin,point,height,turn){
  }
  return [5,x,base,z]
 }
-export function cleanup(s){drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
+export function cleanup(s){if(s.toast){destroy(s.toast);s.toast=null}drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
 function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.height
  createImageBitmap(canvas,{hud:false}).then(im=>{
  const sheet=new OffscreenCanvas(384,336),ctx=sheet.getContext('2d');let sx=im.width/W,sy=im.height/H

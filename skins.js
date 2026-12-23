@@ -120,7 +120,7 @@ export function skinStep(p,dt,n){
   twice=!!chosen&&s.clickedSkin===chosen&&wardrobeTime-s.clickedAt<=.45
   s.clickedSkin=twice?null:chosen;s.clickedAt=wardrobeTime
  }else if(key||delta||pointer.wheel||pointer.down)s.clickedSkin=null
- if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){equip(p,s.hero,s.skin);s.refresh=true;tick(true);spawn({ends:time.now+1.18,style:abs+`top:14%;left:${l.cx}px;transform:translateX(-50%);background:#ffce81;color:#112636;z-index:115;padding:.6em 1.1em;font:900 clamp(11px,1.8vmin,22px) Arial;letter-spacing:.1em;`,text:'EQUIPPED'})}else tick()}
+ if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){equip(p,s.hero,s.skin);s.refresh=true;tick(true);if(s.toast)destroy(s.toast);s.toastLeft=1.18;s.toast=spawn({style:abs+`top:14%;left:${l.cx}px;transform:translateX(-50%);background:#ffce81;color:#112636;z-index:115;padding:.6em 1.1em;font:900 clamp(11px,1.8vmin,22px) Arial;letter-spacing:.1em;`,text:'EQUIPPED'})}else tick()}
  if(pointer.touch&&s.max&&overGrid){
  if(s.touchY==null||(!pointer.down&&!s.keys.some(([k,b])=>k.startsWith('pick')&&b.press.held)))s.touchY=y
  s.first=clamp(s.first+(s.touchY-y)/s.rh,0,s.max);s.touchY=y
@@ -136,3 +136,5 @@ export function skinStep(p,dt,n){
  if(s.strip){s.shift+=(s.tabGoal-s.shift)*(1-Math.exp(-18*dt));s.strip.style=s.track(s.shift);for(let j of [0,1]){let e=s.edges[j];e.baseCss??=e.style;e.style=e.baseCss+((j?s.limit-s.shift:s.shift)<1?'display:none;':'')}}
  spin(s,dt)
 }
+
+on('frame',(_,dt)=>{for(let p of having('voyage')){let s=p.fittingRoom;if(s?.toast&&(s.toastLeft-=dt)<=0){destroy(s.toast);s.toast=null}}})

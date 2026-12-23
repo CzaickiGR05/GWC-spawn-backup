@@ -475,3 +475,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Shorten Crystal Lake visibility with distance extinction on scenery, independent of mist in the sky.
 2026-12-23 • Water and shoreline share distance extinction on Crystal Lake, preserving nearby ripples and reflections.
 2026-12-23 • Distant low fog uses broad stationary banks, with slow drift limited to nearby air to prevent reshaping.
+2026-12-23 • Leaving skins restores the exact paused camera and clears the equip notice even at zero gameplay speed.
