@@ -1,3 +1,4 @@
+import {toyCar} from './toyCar'
 import {airline,plane} from './commuter'
 import {rail} from "./vehicles/rail"
 import {broadcast,news} from './vehicles/broadcast'
@@ -23,7 +24,7 @@ export const textures={bingLogo:{source:airline},broadcastMark:{source:news},sta
  `}).replace('return Painted_(color,',`let scorch=damage_burn(c.thing);let scars=damage_wear(c.thing)*clamp(.48+shoreWear(c.at*5.),0.,1.);color=mix(color,vec3f(.019,.016,.014),max(scorch*.96,scars));return Painted_(color,`)
 export function mesh(m,l,t){if(t.motorArt===40&&t.coaster?.wheel)return;sculpt(m,t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
-if(k===42){g.scale(2,2,2);return plane(g)}
+if(k>=44&&k<=46)return toyCar(g,k,body);if(k===42){g.scale(2,2,2);return plane(g)}
 if(k===40||k===41)return rail(g,k,body)
 let Y=[.736,.147,76],W=[.943,.01,90],D=[.18,.008,255],A=[.81,.013,245],R=[.53,.21,24],B=[.38,.066,225],M=[.48,.089,48],L=[.62,.135,34],P=Math.PI,C=Math.cos,S=Math.sin
 if(k===31||k===32){let side=k===31?-1:1;g.save();rubberVan(g,side);g.restore();return}
