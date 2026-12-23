@@ -1,7 +1,6 @@
 // Remove last frame's additive pose before any of the rigs interpolate.
 export function step(){for(let p of having('voyage','player')){
- for(let [b,x,y,z] of p.unpose||[])if(b.rotation)b.rotation=[x,y,z]
- p.unpose=[];let v=p.voyage,m=p.motion.move,t=time.now,h=v.hero
+ let v=p.voyage,m=p.motion.move,t=time.now,h=v.hero
  if(p.restHero!==h){p.restHero=h;p.restAt=t}
  if(!v.inGame||v.mode!==3||v.seat||p.crossing||p.deck||!m.stands||m.airborne||m.swims||v.hover||v.gobFly||v.hp<=0||Math.hypot(m.x,m.z)>.28||p.walk.jump.held||p.touchWing||v.fire.held||v.fight.held||v.focusGun.held||v.trick.held||v.ultimate.held||v.jUntil>t&&h===17||v.vnUntil>t&&h===16||p.spActionUntil>t)p.restAt=t
  if(v.one.held||v.two.held||v.three.held||v.four.held||v.umL.held&&v.umR.held)p.restWait=t+6

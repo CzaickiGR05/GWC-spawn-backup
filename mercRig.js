@@ -66,7 +66,9 @@ function pose(root,p,dt){
  }
  let h=cosmic&&suitId!==24?1:.0001;part(head,10,0,0,0,0,0,0,h,h,h)
 }
-export function step(dt){for(let p of having('player','voyage')){
+import {perform as restingCast} from './habits'
+export function step(dt){baseCastStep(dt);restingCast([8])}
+function baseCastStep(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.poolRig
  if(!v.inGame||v.hero!==8||p.deck||p.crossing){if(o){if(p.player===me)quiet();for(let u of o.bits)destroy(u);destroy(o);p.poolRig=null;p.merc=null}continue}
  const skin=equipped(p,wade)

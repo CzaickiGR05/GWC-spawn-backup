@@ -54,7 +54,9 @@ let lift=right?knee:0,thigh=bit(o,6,s*.113+.043*shift,.91-.048*rest-.208*f-.048*
 if(o.cut===4)bit(body,19,0,.069,.082,.22*sin(t*3),.26*sin(t*2),0)
 if(o.cut===7||o.cut===9||o.cut===17){let root=body;o.cloth??=[];for(let i=0;i<5;i++){let angle=o.cloth[i]??.13,want=i===0?-.44+lean-.48*f-.25*Math.abs(w):.085+.105*sin(t*4-i*1.24);o.cloth[i]=angle+=(want-angle)*.19;root=bit(root,20+i,0,i?-.241:.53,i?.013:.138,angle,.045*sin(t*3-i),.03*b)}}
 if(f>.003){bit(o,9,0,.034,0,0,0,0,f);for(let s of [-1,1]){bit(o,10,s*.143,-.03,.5,0,0,0,f*(1+.12*sin(t*87+s)+d));bit(o,11,s*.432,.055,-.084,0,0,0,f)}}while(o.bits.length>n)destroy(o.bits.pop())}
-export function step(dt){for(let p of having('player','voyage')){let o=p.gobRig,v=p.voyage;if(v.hero===15&&v.mode===3&&v.inGame)v.gobHours+=dt/3600;if(v.hero!==15||!v.inGame||p.deck||p.crossing){if(o){for(let l of o.bits)destroy(l);destroy(o);p.gobRig=null}p.gob?.loop?.stop(.1);p.gob=null;continue}if(!o)o=p.gobRig=goblin([p,0,-.9,0],0);o.cut=equipped(p,norm).visualOverride.gobCut||0;let j=p.gob||(p.gob={fly:v.gobFly}),m=p.motion.move,s=min(1,hypot(m.x,m.z)/8),t=time.now;if(p.player!==me)j.fly=v.gobFly;else v.gobFly=!!j.fly
+import {perform as restingCast} from './habits'
+export function step(dt){baseCastStep(dt);restingCast([15])}
+function baseCastStep(dt){for(let p of having('player','voyage')){let o=p.gobRig,v=p.voyage;if(v.hero===15&&v.mode===3&&v.inGame)v.gobHours+=dt/3600;if(v.hero!==15||!v.inGame||p.deck||p.crossing){if(o){for(let l of o.bits)destroy(l);destroy(o);p.gobRig=null}p.gob?.loop?.stop(.1);p.gob=null;continue}if(!o)o=p.gobRig=goblin([p,0,-.9,0],0);o.cut=equipped(p,norm).visualOverride.gobCut||0;let j=p.gob||(p.gob={fly:v.gobFly}),m=p.motion.move,s=min(1,hypot(m.x,m.z)/8),t=time.now;if(p.player!==me)j.fly=v.gobFly;else v.gobFly=!!j.fly
 if(v.seat){
  j.loop?.stop(.1);j.loop=null;j.fly=false;j.glide=0;j.rest=t;j.quiet=null
  if(p.player===me)v.gobFly=false

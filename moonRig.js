@@ -54,7 +54,9 @@ function animate(root,p,dt){
  if(!(root.check>t)){let q=p.at;root.dark=q.space===6||q.space===7&&q.x< -7000||!ride&&!!raycast([q.space,q.x,q.y+.89,q.z],[0,1,0],12,p);root.check=t+.39}
  root.glow['light/lamp'].intensity=ride?0:ult?24:guard||slash||draw<1?4:root.dark?1.6:.12
 }
-export function step(dt){for(let p of having('player','voyage')){
+import {perform as restingCast} from './habits'
+export function step(dt){baseCastStep(dt);restingCast([9])}
+function baseCastStep(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.moonRig,own=p.player===me
  if(v.hero!==9||!v.inGame||p.deck||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.moonRig=null;p.luna=null;if(own)hushMoon()}continue}
  let skin=equipped(p,spector)

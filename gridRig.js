@@ -50,7 +50,9 @@ function animate(root,p,dt){
  }
 
 }
-export function step(dt){for(let p of having('player','voyage')){
+import {perform as restingCast} from './habits'
+export function step(dt){baseCastStep(dt);restingCast([10])}
+function baseCastStep(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.gridRig,own=p.player===me
  if(v.hero!==10||!v.inGame||p.deck||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.gridRig=null;p.grid=null;if(own)p.gridVoice?.stop(.1)}continue}
  let skin=equipped(p,pro);if(own&&v.mode===3)v.gridHours+=dt/3600

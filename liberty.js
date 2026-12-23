@@ -80,7 +80,9 @@ pose(b,'head',e===1?.19*sin(t*5):.05,e===3?.36*sin(t*6):0,e===4?.15:0,1);pose(b,
 for(let s of [-1,1]){let id=s>0?'right':'left',lift=max(0,s*cos(14*t))*h,shield=s<0&&guard,up=s>0&&(e===1||j.crash-t>2),cross=e===3||e===4,jab=atk&&(j.fly?s===(j.combo===1?-1:1):s<0)
 pose(b,id+'UpperLeg',low?s>0?1.65:.45:kick&&s>0?f*1.7:s*beat*.81+lift*.34,0,s*.1,1);pose(b,id+'LowerLeg',low?-1.55:-.14-lift*1.25,0,0,1)
 pose(b,id+'UpperArm',up?1.37:shield||cross?.94:jab?f*(j.combo===2?2.6:1.5):s<0&&t-j.throw<.36?1.5:-s*beat*.74,shield||cross?s*.7:0,-s*(up?.47:.77),1);pose(b,id+'LowerArm',up?1.48:shield||cross?1.32:jab?.2:.48+h*.74,0,0,1)}}
-export function step(dt){for(let p of having('player','voyage')){let t=time.now,v=p.voyage,cap=v.hero===7&&v.inGame,j=state(p),team=j.team>t&&v.inGame&&j.star&&(cap||v.hero===4),b=p.performer
+import {perform as restingCast} from './habits'
+export function step(dt){baseCastStep(dt);restingCast([7])}
+function baseCastStep(dt){for(let p of having('player','voyage')){let t=time.now,v=p.voyage,cap=v.hero===7&&v.inGame,j=state(p),team=j.team>t&&v.inGame&&j.star&&(cap||v.hero===4),b=p.performer
 if(!team&&j.ally){for(let bit of j.ally.bits||[])destroy(bit);destroy(j.ally);j.ally=null}
 if(!team&&!cap){j.fly=null;j.guard=false;j.draw=null;j.snap=null;if(j.disc){destroy(j.disc);j.disc=null}continue}
 let a=p.at,r=p.rotation.y,h=min(1,hypot(p.motion.move.x,p.motion.move.z)/10),seat=v.seat
