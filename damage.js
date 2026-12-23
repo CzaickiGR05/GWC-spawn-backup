@@ -1,3 +1,4 @@
+import {panes,crack} from './safetyGlass'
 import {kickVU} from './loadVU'
 import {depthCharge} from './depthCharge'
 import {earnUM,objectHit} from './umRate'
@@ -20,7 +21,7 @@ if(critical||def.w<.6&&y<.8)panelHP.engine=Math.min(1,(panelHP.engine||0)+n/98)
 if(old<1&&panelHP[zoneKey]>=1){let at=[t.at.space,t.at.x,t.at.y+y,t.at.z];sound(zoneKey==='glass'?'cdn/sfx-small-glass-crack-tinkling-shards.mp3':'cdn/sfx-heavy-dull-vehicle-body-collision.mp3',at,{gain:.55})}
 if(!t.damage){t.initialDent=panelHP;t.damage=panelHP}
 if(t.heat>=95&&!t.fuse){t.fuse=time.now+1.65;t.originZ=Math.sign(z)||-1;t.originX=Math.sign(side)||1}}
-export function hitRide(t,h,n){let wheel=t?.rolling!==undefined?t:null;let part=t?.coach!==undefined?t:null;if(part)t=t.at.parent;if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;if(t.ruined||tireHit(t,h,wheel))return true;if(part){let r=t.rotation,c=Math.cos(r.y),s=Math.sin(r.y),x=h.x-t.at.x,z=h.z-t.at.z;dent(part,{x:x*c-z*s,y:h.y-t.at.y,z:x*s+z*c,nx:h.nx*c-h.nz*s,ny:h.ny,nz:h.nx*s+h.nz*c})}else dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);let prior=t.harm||0;wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y,part);if(t.harm>prior)objectHit(t,t.harm-prior);return true}
+export function hitRide(t,h,n){if(t?.safetyGlass){crack(t,n,h);return true}let wheel=t?.rolling!==undefined?t:null;let part=t?.coach!==undefined?t:null;if(part)t=t.at.parent;if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;if(t.ruined||tireHit(t,h,wheel))return true;if(part){let r=t.rotation,c=Math.cos(r.y),s=Math.sin(r.y),x=h.x-t.at.x,z=h.z-t.at.z;dent(part,{x:x*c-z*s,y:h.y-t.at.y,z:x*s+z*c,nx:h.nx*c-h.nz*s,ny:h.ny,nz:h.nx*s+h.nz*c})}else dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);let prior=t.harm||0;wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y,part);if(t.harm>prior)objectHit(t,t.harm-prior);return true}
 // Local engine seams, then secondary fuel/cabin fire outlets. Parent the source, not released smoke.
 const vents={
  0:[[.39,1.34,-1.53],[-.46,1.32,-1.78],[.7,.58,1.94]],
@@ -40,7 +41,7 @@ export function pressure(space,x,y,z,r,strength=168,source=null){
  const dx=x-car.at.x,dz=z-car.at.z,c=Math.cos(car.rotation.y),s=Math.sin(car.rotation.y),u=dx*c-dz*s,v=dx*s+dz*c,h=y-car.at.y
  const d=Math.hypot(Math.max(0,Math.abs(u)-f.w),Math.max(0,Math.abs(v)-f.l),Math.max(0,Math.abs(h-.85)-.85));if(d>=r)continue
  let n=strength*(1-d/r)**1.55*(f.sea?.54:1);if(n<2)continue
- wound(car,n,v,u,Math.min(1,h));if(!source)objectHit(car,n)
+ for(let o of car.windowsVU||[])crack(o,n*.74);wound(car,n,v,u,Math.min(1,h));if(!source)objectHit(car,n)
  if(n>88||car.harm>=100&&n>40){car.heat=120;car.fuse=time.now+.25+d*.085+Math.random()*.29;car.originZ=Math.sign(v)||1;car.originX=Math.sign(u)||1}
  }}
 function blast(t,boat){
@@ -75,7 +76,9 @@ function recoil(t,dt,boat){let k=t.kick;k.age+=dt;
  r.z=k.z+(t.originX||1)*scale*.68*Math.sin(q*3.15)*fall
  r.y=k.turn+scale*.21*Math.min(1,q*1.1)*(t.originX||1)
  if(q>2.6){b.y=k.y;r.x=k.x;r.z=k.z;t.kick=null}}
-export function step(dt){for(let d of having('puncture'))if(!d.at.parent?.at)destroy(d);for(let t of having('motorArt','damage')){if(!dt||!t.heat)continue
+export function step(dt){for(let o of having('safetyGlass'))if(!o.at.parent?.at)destroy(o)
+for(let t of having('motorArt','at')){panes(t);if(t.ruined&&!t.glassOut){t.glassOut=true;for(let o of t.windowsVU||[])crack(o,100)}}
+for(let d of having('puncture'))if(!d.at.parent?.at)destroy(d);for(let t of having('motorArt','damage')){if(!dt||!t.heat)continue
  let boat=byId.get(t.motorArt).sea
  if(t.fuse&&!t.ruined&&time.now>t.fuse)blast(t,boat)
  if(t.kick)recoil(t,dt,boat)

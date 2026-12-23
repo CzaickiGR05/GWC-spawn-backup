@@ -2,8 +2,8 @@ import {sound} from './heroMix'
 import {inverse} from './puncture'
 import {objectHit} from './umRate'
 export const schema={stress:'f32',u:'f32',v:'f32'},local=true
-export function mesh(m){let a=m.vertex(-.5,-.5,0),b=m.vertex(.5,-.5,0),c=m.vertex(.5,.5,0),d=m.vertex(-.5,.5,0);m.tri(a,b,c);m.tri(a,c,d)}
-export const pipeline={blend:'alpha',depthWriteEnabled:false}
+export function mesh(m){for(let i of [0,1,2,0,2,3])m.vertex(i===1||i===2?.5:-.5,i>=2?.5:-.5,0)}
+export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
 export const shader=`
 struct VertexOutput {at:vec3f, panePos:vec2f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{return VertexOutput(toWorld(v.at,k),v.at.xy*vec2f(size_x(k),size_y(k)));}
