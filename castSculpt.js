@@ -10,7 +10,7 @@ const cuts={
 const library=new Map()
 export function sculpt(i,src){
  if(!cuts[i]||!src||src[0]!=='{')return src
- let key=i+':'+src,prior=library.get(key);if(prior)return prior
+ let key=i+':2:'+src,prior=library.get(key);if(prior)return prior
  let a=JSON.parse(src),b=a.body||{},[wide,bulk,muscle,waist,head,thighs,hands]=cuts[i],hero=i>=6
  let dx=wide/(b.wide||1),dz=bulk/(b.bulk||1)
  a.body={...b,wide,bulk,muscle,waist,head,hands,thighs,feet:i===1?1.09:1.035,hips:hero?.32:.38}
@@ -30,8 +30,8 @@ export function sculpt(i,src){
  if(leg){pair('Leg','Thigh panels',leg,[oval(0,-.176,.017,.088,.164,.091,-5),oval(0,-.139,-.029,.087,.138,.078,7),...(!hero?[fold(-.26,.085,.098,-9),fold(-.29,.082,.093,12)]:[])])
  pair('Shin','Calf',boot?.top==='calf'?boot:leg,[oval(0,-.124,-.021,.068,.131,.067,7)])}
  const compact=()=>JSON.stringify(a,(k,v)=>typeof v==='number'?Math.round(v*10000)/10000:v)
- let result=compact()
- while(result.length>8100&&a.also?.length>baseParts){a.also.pop();result=compact()}
- if(result.length>8100){let plain=JSON.parse(src);plain.body=a.body;result=JSON.stringify(plain);if(result.length>8100){plain.body={...b,bulk,wide,waist};result=JSON.stringify(plain);if(result.length>8150)result=src}}
+ let result=compact();const bytes=s=>s.length+(s.match(/[^\x00-\x7f]/g)||[]).length*3
+ while(bytes(result)>8100&&a.also?.length>baseParts){a.also.pop();result=compact()}
+ if(bytes(result)>8100){let plain=JSON.parse(src);plain.body=a.body;result=JSON.stringify(plain);if(bytes(result)>8100){plain.body={...b,bulk,wide,waist};result=JSON.stringify(plain);if(bytes(result)>8150)result=src}}
  library.set(key,result);return result
 }

@@ -44,7 +44,7 @@ export function regalia(b,j,skin,dt,p){
  },{loop:true,keys:2,blends:9})}
  play(b,b.portWing,{blend:min(1,.12+.56*turn+.38*brake+.13*(1-g)+.08*sway),fade:.11,here:true});b.wingOut=true}
  else if(b.wingOut){stop(b,b.portWing,.09);b.wingOut=false}
- if(lead){if(!b.stormReach){let H=b.size.y;b.stormReach=motion(R.rig,'Storm reach',1,(m,t,k)=>{let a=k*.14;m.ik('rightHand',.33/H,(.52+.8*sin(a))/H,-.87*cos(a)/H);m.pole('rightHand',.45,.1,-.04)},{loop:true,keys:2,blends:11})}
+ if(lead){if(!b.stormReach){let H=b.size.y;b.stormReach=motion(R.rig,'Storm reach',1,(m,t,k)=>{let a=k*.14;m.ik('rightHand',.38/H,(.52+.8*sin(a))/H,-.87*cos(a)/H);m.pole('rightHand',.45,.1,-.04)},{loop:true,keys:2,blends:11})}
  play(b,b.stormReach,{blend:g,fade:.09,here:true});b.leading=true}
  else if(b.leading){stop(b,b.stormReach,.065);b.leading=false}
  if(seat)return
