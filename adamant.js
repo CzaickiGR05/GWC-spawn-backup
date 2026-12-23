@@ -1,3 +1,5 @@
+import {dress as limb} from './howlettLimbs'
+import {claws} from './clawSmith'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const local=true,schema={part:'u8',cut:'u8',ink:'u8',hp:'f32',heat:'f32',out:'f32'},bounds=1.55
@@ -135,6 +137,33 @@ export function mesh(m,l,t){build(m,g=>{
  let seed=k*121+22;function rand(){seed=(seed*16807)%2147483647;return seed/2147483647}
  function fur(x,y,z,dx,dy,dz,w){g.tri([x-w,y,z+w],[x+w,y,z-w],[x+dx,y+dy,z+dz])}
  g.smooth(1.08)
+ const cut=t.adamant.cut
+ if(cut>0 && k>=2){
+   const kit={s,both,paint,loft,ball,line,box,shard,range,Y,D,B,N,S,F,H,R,G,M,A,W,I,rand,fur}
+   g.save();limb(g,cut,k,kit);g.restore()
+   // Reuse the stock internal skeleton, including separate floating ribs and spine.
+   if(k===0){for(let i of both){
+ line(M,[[0,.409,-.101],[i*.088,.435,-.102],[i*.162,.449,-.075],[i*.227,.46,-.012]],[.015,.02,.016,.025],10)
+ shard(M,[[i*.03,.438,.106],[i*.202,.447,.065],[i*.17,.369,.096],[i*.087,.276,.104]],.021)
+ for(let n=0;n<10;n++){let y=.417-.023*n,w=.15+.043*sin(n*.37),d=.111+.017*sin(n*.37);line(M,range(14,u=>[i*(.018+w*sin(u*3.04)),y-.045*u+.009*sin(u*6),d*cos(u*3.12)]),.009,7)}
+ }
+ box(M,0,.343,-.122,.02,.081,.014,.011);line(M,[[0,.034,.062],[0,.309,.105],[0,.454,.077],[0,.585,.024]],.025,12)
+ for(let n=0;n<17;n++)ball(M,0,.055+n*.03,n<12?.082+.033*sin(n*.245):.096-(n-12)*.012,.035,.013,.023)
+ }
+   if(k===1){
+ ball(M,0,.16,.004,.091,.096,.099);ball(M,0,.106,-.049,.07,.049,.053)
+ for(let i of both){ball(I,i*.04,.138,-.09,.029,.026,.015);line(M,[[0,.152,-.108],[i*.057,.168,-.096],[i*.078,.128,-.07],[i*.049,.106,-.09]],[.01,.014,.012,.015]);line(M,[[i*.068,.102,-.012],[i*.065,.047,-.04],[i*.026,.026,-.095],[0,.027,-.096]],[.013,.018,.018,.017]);for(let j=0;j<5;j++)box(M,i*(.005+.009*j),.063,-.101+j*j*.0007,.004,.014,.011)}
+ }
+   if(k===2||k===3){
+ line(M,[[0,0,0],[0,-.075,0],[0,-.218,0],[0,-.29,0]],[.047,.023,.019,.035],12);ball(M,0,0,0,.078,.066,.083);ball(M,0,-.283,0,.055,.037,.039)
+ }
+   if(k===4||k===5){for(let i of both)line(M,[[i*.024,0,-.01],[i*.029,-.06,0],[i*.017,-.203,i*.014],[i*.016,-.26,i*.016]],[.027,.017,.012,.023],10)}
+   if(k===6||k===7){
+    for(let j=0;j<4;j++){let z=(j-1.5)*.032;line(M,[[0,0,z*.62],[s*.022,-.1,z],[-s*.019,-.123,z]],[.009,.013,.01])}
+    claws(g,cut,kit)
+   }
+   return
+ }
  if(k===0){
  loft(Y,[[-.041,.146,.099],[.047,.158,.109],[.114,.158,.112],[.19,.178,.118],[.257,.211,.133],[.326,.241,.145],[.413,.245,.135],[.458,.216,.112],[.492,.134,.092],[.53,.088,.085],[.593,.08,.07],[.594,0,0]],36,.93)
  for(let i of both){
