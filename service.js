@@ -6,7 +6,7 @@ let a=JSON.parse(soldier.person),[pants,shirt,,boot,belt,glove]=a.wear,[cap,clip
 let blue=['','#143e86','#172336','#154878','#1b3245','#182d49','#1b2029','#182841','#20212a','#242f43','#947853'][k],red=nomad?'#39383b':age||cowl||time?'#ac2334':'#602231',cream=stage?'#fff0ce':nomad?'#595659':'#cdcac4',silver=stage?cream:'#d5d9df',dark='#101621',leather=stealth?'#242731':stage?'#942237':retro?'#773c29':'#462d25'
 a.also=[];a.marks=[];let w=a.wear=[pants,shirt];pants.tone=shirt.tone=shirt.collarTone=blue;shirt.seamTone=dark
 if(open){a.hair={like:k===10?'side part':nomad?'swept undercut':'side part',tone:elder?'#e2ddd6':nomad?'#664733':k===10?'#55392c':'#ac8259',long:k===10?.51:nomad?1.16:elder?.96:.72,bangs:k===10?.48:.28};if(nomad)a.beard={like:'full beard',length:.035,tone:'#563726'};if(elder){a.face.age=94;a.face.brows.tone='#998678';a.face.mouth.curve=.12;a.skin.tone='#ce997e'}}else{
-cap.shapes.splice(3,1);cap.shapes.push({shape:'ball',at:[0,-.014,.079],r:[.081,.031,.039],tone:blue});for(let i=0;i<3;i++)mask.shapes[8+i].at[0]=.113;
+cap.shapes.splice(3,1);cap.shapes.push({shape:'ball',at:[0,-.014,.079],r:[.081,.031,.039],tone:blue});for(let i=0;i<3;i++)if(mask.shapes[8+i]?.at)mask.shapes[8+i].at[0]=.113;
 if(!cowl){cap.shapes[2].r=[.012,.034,.05];mask.shapes.splice(13,1)}if(cowl){mask.shapes=mask.shapes.slice(0,12);cap.matter=mask.matter='knit';w.push({kind:'band',on:'neck',tone:blue,wide:.097,matter:'knit'})}else{a.also.push(clip);a.head.ears=.77}
 for(let q of [cap,mask])for(let s of q.shapes){if(['#1f3044','#2d4054'].includes(s.tone))s.tone=blue;if(s.tone==='#d0cbc1')s.tone=stage?'#f7dd95':silver}
 a.also.push(cap,mask)}
