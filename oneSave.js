@@ -10,12 +10,12 @@ export function oneSave(grid){return {
  grid(10,2,(u,v)=>face(-.086+.099*u*u+.012*(2*v-1),4.01-.64*u,.002,3))
  }} }
 export const flatSuit=`if(spiderBody_cut(c.thing)==97.){
- let p=c.cloth.xyz;let x=abs(p.x);let orange=vec3f(1.,.129,.009);let violet=vec3f(.052,.006,.098);let ink=vec3f(.003,.001,.005);
+ let p=c.cloth.xyz;let x=abs(p.x);let orange=vec3f(1.52,.092,.006);let violet=vec3f(.052,.006,.098);let ink=vec3f(.003,.001,.005);
  var paint=orange;
  if(tag==8.){let width=.102+.14*smoothstep(1.22,1.45,p.y);let front=p.z<0. && x<width;let top=p.y>1.368-.05*smoothstep(.06,.19,x);paint=select(violet,orange,(front||top)&&p.y>1.001+1.8*x*x);}
  if(tag==9.){paint=select(violet,orange,p.y<.355-.035*p.z);}
  if(tag==10.){paint=select(violet,orange,x>.206-.041*smoothstep(1.27,1.44,p.y)||p.y<.975||p.y>1.385);}
- if(tag==5.){paint=vec3f(1.,.824,.078);}
- if(tag==3.||abs(dot(n,eye))<.205&&tag!=5.){paint=ink;}
+ if(tag==5.){paint=vec3f(1.54,1.18,.082);}
+ if(tag==3.||abs(dot(n,eye))<.245&&tag!=5.){paint=ink;}
  return Lit(vec3f(0.),c.at,eye,1.,0.,paint);
 }`
