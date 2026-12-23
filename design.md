@@ -490,3 +490,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Crystal Lake: matte submerged soil and fixed world-space diffuse light patches on deep silt, no camera-driven highlights.
 2026-12-23 • Underwater Crystal Lake fully obscures distant terrain and the shore above the surface, preserving a soft overhead glow.
 2026-12-23 • Underwater Shift replaces smoke with two bubble bursts and a distance-spaced trail.
+2026-12-23 • Underwater footstep sounds require lakebed contact outside a jump.
