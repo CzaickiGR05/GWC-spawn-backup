@@ -537,3 +537,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Quint only: taper upper trouser and hip volumes under the flared shirt and apron for all four skins.
 
 2026-12-23 — Captain America MCU slots 1–10 only: custom sculpted uniforms and two ages, no baked shields. Preserve independent weapon, existing cuts beyond Passing the Shield, regenerate live portraits.
+2026-12-23 — Captain America second ten: Transformation refit, restore missing Casual and Comics entries without displacing existing indices. PBR for civilians and Secret Avengers; comic ink and halftones for Classic through Cap-Wolf. Live rig portraits only.
