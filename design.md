@@ -608,3 +608,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 - 2026-12-23 • Square sun in Minecraft only. Coaster riders lift both arms on each descent, settling back after the pullout.
 
 - 2026-12-23 • Both Ferris wheels take riders via E / Triangle at the gold lamps. My tuning: one 38-second revolution, look around freely, same input for early exit to the platform.
+
+- 2026-12-23 • Minecraft border returns name Steve’s World instead of Amity Pier; skip Amity border hunt.

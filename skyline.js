@@ -22,5 +22,5 @@ function piece(i,k,at,z){let o=pieces[i];if(!o)pieces[i]=o=spawn({skyline:k,at,r
 export function wheels(on){if(!on){for(let o of pieces)destroy(o);pieces=[];return}let n=0;for(let w of [-1,1]){piece(n++,1,[10,42+w*34,22.4,4.32],w*time.now*tau/period);for(let i=0;i<N;i++)piece(n++,2+i%2,frame(w,i),0)}}
 export function boardWheel(w){let n=Math.round(time.now*N/period),i=(((-n)%N)+N)%N;return spawn({at:frame(w,i),rotation:[0,PI,0],motorArt:40,coaster:{wheel:w,cabin:i,start:time.now},passable:true})}
 export function lift(t){let r=t.coaster;t.at=frame(r.wheel,r.cabin);return time.now-r.start}
-export function vista(c,t){let a=c.eye.look.turn,b=Math.max(-.86,Math.min(.42,c.eye.look.tilt)),d=3.24*cos(b),p=t.at;c.at=[10,p.x+d*sin(a),p.y+1.37-3.24*sin(b),p.z+d*cos(a)];c.rotation=[b,a,0];c.camera=1.02}
+export function vista(c,t){let a=c.eye.look.turn,b=Math.max(-.86,Math.min(.42,c.eye.look.tilt)),d=(3.04+2.8*Math.min(1,(t.at.y-7.72)/10))*cos(b),p=t.at;c.at=[10,p.x+d*sin(a),p.y+1.37-d*Math.tan(b),p.z+d*cos(a)];c.rotation=[b,a,0];c.camera=1.02}
 export {period}
