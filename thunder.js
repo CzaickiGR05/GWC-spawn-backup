@@ -31,8 +31,8 @@ export function regalia(b,j,skin,dt,p){
  const cut=skin.visualOverride?.thorCut,half=cut===7||cut===8
  let cloak=mount(cut===22?25:cut===25?26:cut===26?27:cut===18?21:cut===11?22:cut>=19?23:cut===4||cut===17?18:cut?17:8,'chest',half?-.12:0,.625-C[1]*b.size.y,.219-C[2]*b.size.y,max(-.63,min(.12,b.drape)),fluid*(.068*bank+.026*sway),.022*sin(t*3)+fluid*(.083*bank+.04*sin(t*4)),![2,5,9,10,12,13,15,23,24].includes(cut))
  if(half&&!seat)cloak.size=[.54,.83,1]
- mount(cut===25?28:cut===26?29:cut===8?(gold?20:19):gold?10:9,'head',0,((cut===18||cut>=25)?.793:.735)-H[1]*b.size.y,cut>=25?.009:-.004,0,0,0,glow||cut===8||cut===18||cut>=25)
- if(cut===12)mount(24,"head",0,.956-H[1]*b.size.y,-.165,0,0,0,true)
+ mount(cut===25?28:cut===26?29:cut===8?(gold?20:19):gold?10:9,'head',0,((cut===18||cut>=25)?.793:.735)-H[1]*b.size.y,cut>=25?.009:-.004,0,0,0,(glow||cut===8||cut===18||cut>=25)&&!(skin.aesir===19))
+ if(cut===12&&!skin.aesir)mount(24,"head",0,.956-H[1]*b.size.y,-.165,0,0,0,true)
  const draw=j.windup?min(1,max(0,1-(j.windup-t)/j.draw)):0,load=sin(draw*PI),send=shot?max(0,1-(t-j.release)/.4):0,reach=shot?.back?1:0,settle=min(1,max(0,(t-(j.caught??-2))/.34)),kick=sin(PI*Math.sqrt(settle))*(1-settle),recover=1-settle
  const busy=!!(shot||j.windup||recover>0),action=busy&&!raise&&!h,carry=!busy&&!raise&&!fly&&!h&&!stow,run=carry?s:0
  j.stride=(j.stride||0)+dt*(6+6*s);let beat=sin(j.stride)
