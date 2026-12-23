@@ -1,3 +1,4 @@
+import {dress as face} from './howlettFaces'
 import {dress as limb} from './howlettLimbs'
 import {claws} from './clawSmith'
 import {build,material} from 'lib/mesh'
@@ -138,9 +139,9 @@ export function mesh(m,l,t){build(m,g=>{
  function fur(x,y,z,dx,dy,dz,w){g.tri([x-w,y,z+w],[x+w,y,z-w],[x+dx,y+dy,z+dz])}
  g.smooth(1.08)
  const cut=t.adamant.cut
- if(cut>0 && k>=2){
+ if(cut>0 && k>=1){
    const kit={s,both,paint,loft,ball,line,box,shard,range,Y,D,B,N,S,F,H,R,G,M,A,W,I,rand,fur}
-   g.save();limb(g,cut,k,kit);g.restore()
+   g.save();(k===1?face:limb)(g,cut,k,kit);g.restore()
    // Reuse the stock internal skeleton, including separate floating ribs and spine.
    if(k===0){for(let i of both){
  line(M,[[0,.409,-.101],[i*.088,.435,-.102],[i*.162,.449,-.075],[i*.227,.46,-.012]],[.015,.02,.016,.025],10)
