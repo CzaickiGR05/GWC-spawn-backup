@@ -151,6 +151,12 @@ fn water(w:Water)->vec4f{
  return vec4f(mix(sea,vec3f(.44,.62,.85),mist)*.83,.83);
  }
  let surface=waveFinish(w);
+ if(u32(camera.space)==1u && camera.at.y>0.){
+   let offshore=smoothstep(580.,1010.,distance(w.at.xz,vec2f(140.,90.)));
+   let distant=distance(camera.at,w.at);
+   let horizon=mix(vec3f(.16,.33,.43),skyFoot,1.-exp(-.00086*max(0.,distant-350.)));
+   return mix(surface,vec4f(horizon,1.),offshore);
+ }
  if(u32(camera.space)!=9u){return surface;}
  let far=distance(camera.at,w.at);
  let veil=lakeVeil(far)*smoothstep(2.,22.,far);
