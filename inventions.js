@@ -5,7 +5,7 @@ let prompt,light,on=true,running=0,kind=0
 export function rooms(add,X,Z){
 const place=(x,y,z,o)=>add(X+x,y,Z+z,o)
 place(0,0,0,{hearth:true})
-function solid(x,y,z,w,h,d){place(x,y+h/2,z,{size:[w,h,d],passable:false})}
+function solid(x,y,z,w,h,d){place(x,y+h/2,z,{size:[w,h,d],passable:false,tinsel:24})}
 for(let [x,y,z,w,h] of windows)place(x,y+h/2,z+.11,{frostPane:true,size:[w,h,.035]})
 for(let s of [-1,1])solid(3.32*s,.78,-.1,5.36,4.45,.14)
 solid(-8,0,-4.9,4,3.48,8.88);solid(-1.05,3.68,-4.5,9.87,.25,8.9);solid(4.86,3.68,-7.6,1.98,.25,2.72);solid(4.86,3.68,-.7,1.98,.25,1.4);solid(.1,3.93,-1,7.77,1.95,1.69);solid(0,3.93,-8.13,11.69,1.74,1.18);solid(3.92,3.93,-3.78,.09,.96,4.69);solid(3.92,.78,-3.86,.09,3.05,4.56)
