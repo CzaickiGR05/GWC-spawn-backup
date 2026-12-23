@@ -9,3 +9,4 @@ thor.skins[0].thumbnailAsset='cdn/value.a9c4eaa46257c5a0ebb4da2059b079f4eea6ed04
 for(const skin of thor.skins.slice(11))skin.thumbnailAsset=thorPhotos[skin.slot-2]
 thor.skins.slice(0,10).forEach((s,i)=>{s.aesir=i+1;s.weaponLoadout=i===0||i===9?'stormbreaker':'mjolnir';s.thumbnailAsset=null;s.shaderProfile='pbr_realistic';s.visualOverride={...s.visualOverride,shaderProfile:s.shaderProfile}})
 thor.skins.slice(10,20).forEach((s,j)=>{s.aesir=11+j;s.weaponLoadout=j<6?'stormbreaker':'mjolnir';s.thumbnailAsset=null;s.shaderProfile=j<6?'pbr_realistic':'comic_cel_shaded';s.visualOverride={...s.visualOverride,shaderProfile:s.shaderProfile}})
+thor.skins.slice(20,27).forEach((s,i)=>{s.aesir=21+i;s.shaderProfile=i===3||i===6?'pbr_realistic':'comic_cel_shaded';s.visualOverride={...s.visualOverride,shaderProfile:s.shaderProfile};s.weaponLoadout=i===6?'stormbreaker':'mjolnir';s.thumbnailAsset=null})

@@ -547,3 +547,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 
 2026-12-23 — Pause → Change Skin assembles all custom studio bodies and portrait models directly, rather than waiting for gameplay to resume outside select slots. Dispose each shell with its preview.
 2026-12-23 — Thor slots 11–20: six PBR MCU Stormbreaker costumes, three What If and Classic cel-shaded Mjölnir costumes. Existing weapon and cloak mounts; 3D portraits from studio rather than legacy assets.
+
+2026-12-23 — Thor slots 21–27: final seven dedicated bodies with studio portraits. Mjölnir through Herald, Stormbreaker on Eclipse Warden. PBR on 1977 Hulk and Warden; ink and cel shading on the other five.

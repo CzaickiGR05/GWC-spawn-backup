@@ -13,6 +13,7 @@ export function aesir(g,k,n){
  const Q=n===10,E=n===11,W=n===12,G=n===13,R=n===14,T=n===15,P=n===16,K=n===17,M=n===18,B=n===19,H=Q||E||W
  const sun=[.904,.18,94,.42,.31],au=[.78,.148,79,.31,.72],azure=[.46,.166,260,.32,.59],sky=[.781,.127,231,.42],ice=[.918,.107,212,.27,0,3.4],snow=[.926,.009,247,.36,.21],racing=[.57,.205,24,.32,.49],night=[.16,.024,264,.46],indigo=[.342,.105,269,.74],slate=[.561,.012,253,.83],rune=M?ice:B?sky:E?gun:R?iron:au,trim=R||P||K?au:M?ice:B?sun:Q?snow:iron
  function coin(c,x,y,z,r){oval(black,x,y,z,r+5,r+5,15);oval(c,x,y,z-10,r,r,16);set(c);g.torus([x,y,z-21],[0,0,1],r*.83,3,24)}
+ if(n>=20)return finale()
  if(!k){g.translate(0,-56,0);g.scale(1.09,1.09,1.09)
  loft(skin,[[-105,0,0,-54],[-99,39,36,-56],[-78,64,62,-30],[-46,74,85,-10],[-16,83,97,-2],[8,82,91],[21,83,97],[69,80,88],[104,53,59],[118,0,0]])
  loft(skin,[[-39,6,7,-111],[-32,15,13,-109],[-22,12,14,-110],[18,7,8,-95]])
@@ -88,5 +89,56 @@ export function aesir(g,k,n){
  if(T){oval(skin,0,-45,-31,64,60,119);for(let j=0;j<5;j++)oval(skin,-a*(46-j*24),-78,-154+j*5,16,21,41-j*3);return}
  loft(W?snow:black,[[-99,0,0,-53],[-99,76,145,-53],[-71,77,149,-53]]);loft(B?sun:Q?snow:W?slate:night,[[-72,76,147,-54],[-42,74,141,-56],[-8,65,116,-38],[63,60,76]]);if(W||G)for(let j=0;j<5;j++)pad(W?cream:hide,0,13-j*13,-103-j*12,85,7,9)
  function grid(y,r){for(let j=0;j<4;j++)for(let t of sides)line(ice,3,[-t*75,y-49*j,-r],[t*75,y-115-j*49,-r])}
+ }
+ function finale(){
+ const battle=n===20,robot=n===21,dead=n===22,tv=n===23,van=n===24,her=n===25,ecl=n===26,q=(k-3)%6
+ const steel=[.482,.066,242,.42,.65],bone=[.783,.025,85,.65],ashen=[.686,.016,252,.63],brass=[.592,.092,78,.36,.59],mag=[.467,.174,4,.44],obs=[.225,.024,269,.32,.74],vio=[.61,.15,295,.38,.4,.38],halo=[.81,.162,67,.24,.4,2.1],cyan=[.88,.113,213,.24,.18,1.85],sulfur=[.92,.107,103,.32,0,1.5],coal=[.102,.008,270,.93],storm=[.323,.086,265,.4,.42],blond=[.816,.103,84,.67],fur=[.84,.052,86,.92]
+ let plateC=battle?azure:robot?steel:dead?night:tv?hide:van?navy:her?storm:obs,edge=battle?sky:robot?iron:dead?brass:tv?tan:van?gold:her?sky:halo,face=dead?ashen:skin,locks=dead||ecl?snow:van?fur:blond,arm=battle?sun:dead||tv?face:van?red:plateC,leg=battle?sun:tv?hide:plateC
+ function spike(c,p,b,w){set(c);g.cylinder(p,b,w,.8,9)}
+ function runes(x,y,z,d){for(let j=0;j<3;j++){let h=y-j*40;line(halo,2.5,[x,h,z],[x,h-29,z]);line(halo,2.5,[x-11,h-4-j*3,z],[x,h-20+j*6,z],[x+11,h-5,z+d])}}
+ function rings(c,y,count,step,w,d){for(let j=0;j<count;j++){let h=y+j*step,r=w+d*S(j*pi/count);band(night,h,r,r+6,7);band(c,h+7,r+3,r+10,step-9);if(robot)coin(silver,a*r*.87,h+step*.55,-r*.5,13)}}
+ function scales(y,w,d,rows){for(let j=0;j<rows;j++)for(let i=-8;i<=8;i++){let u=(i+j%2*.5)*.18;g.save();g.rotate(0,u,0);pad(night,0,y-j*29,-d,41,43,9,.65);pad(j%2?blue:azure,0,y-j*29,-d-5,37,37,7,.65);g.restore()}}
+ if(!k){g.translate(0,-55,0);g.scale(1.09,1.09,1.09)
+ if(robot){loft(steel,[[-119,0,0],[-109,62,81],[-47,89,105],[14,105,117],[99,80,88],[128,61,64],[131,0,0]]);pad(night,0,-28,-103,159,119,31);for(let j=0;j<5;j++)pad(steel,0,-21-j*17,-123,139-j*9,10,14);for(let t of sides){pad(black,45*t,18,-119,94,16,16,t*.23);line(silver,7,[93*t,7,-83],[79*t,-68,-94],[36*t,-113,-88])}pad(iron,0,-42,-133,13,98,12)}else{
+ loft(face,[[-106,0,0,-48],[-97,47,43,-52],[-64,70,71,-26],[-28,78,92,-6],[4,83,91],[22,85,98],[85,71,75],[117,0,0]])
+ loft(face,[[-39,9,8,-112],[-30,14,14,-109],[14,7,9,-92]])
+ let beardy=!tv&&!her&&!dead
+ for(let t of sides){let X=(x,y,z)=>[x*t,y,z];oval(face,...X(80,-8,0),13,25,21);oval(dead?night:rose,...X(36,0,-84),dead?30:19,dead?18:7,10,t*.2);oval(ecl?halo:van||her?cyan:snow,...X(35,0,-94),16,5,4,t*.17);if(!ecl&&!van&&!her)oval(black,...X(35,1,-98),5,5,2);line(dead?bone:tan,[4,7,2],X(11,9,-102),X(47,19,-91),X(72,11,-63));if(!robot)for(let j=0;j<12;j++){let x=83+7*S(j*5),z=j*10-33;line(j%3?locks:dead||ecl?silver:gold,[12,20,19,14,8,1],X(43,86,z),X(x,53,z),X(x+11,-37,z+18),X(x+21,-115,z+27),X(x+43,-181,z+42),X(x+68,-239+33*S(j),z+72))}
+ if(beardy){for(let j=0;j<17;j++){let u=j/17;line(locks,[6,12,9,1],X(u*72,-64+u*u*38,-96+45*u*u),X(u*66,-94+u*u*23,-93+36*u*u),X(u*57,-119+u*35,-72),X(u*44,-(van?183:142)+u*45+7*S(j),-60))}line(locks,[6,10,4],X(0,-45,-102),X(25,-52,-102),X(46,-69,-82))}
+ if(her){for(let j=0;j<13;j++)oval(locks,...X(90+6*S(j*3),-51-j*14,-74-j*5),16,18,13,t*S(j*3));pad(mag,...X(92,-201,-134),32,18,29)}
+ if(dead){oval(bone,...X(52,-31,-76),27,16,15);spike(bone,X(33,-51,-102),X(39,-91,-109),9)} }
+ oval(dead?night:hide,0,-61,-96,dead?43:25,dead?13:3,7);if(dead)for(let j=-2;j<=2;j++)spike(snow,[j*11,-68,-105],[j*11,-53,-108],5)
+ }
+ let crown=battle?sun:dead?brass:tv?iron:van?silver:obs
+ if(her){oval(blond,0,83,4,97,58,104);line(night,6,[-85,39,-53],[0,24,-108],[85,39,-53]);return}
+ if(!robot)loft(crown,[[22,104,115],[85,98,106],[128,71,72],[151,0,0]])
+ for(let t of sides){let X=(x,y,z)=>[x*t,y,z];if(!robot){line(crown,[9,15,9],X(0,20,-117),X(76,29,-85),X(83,-59,-60));line(ecl?halo:tv?gun:silver,4,X(0,22,-121),X(41,93,-98),X(29,141,-32))}
+ if(tv){for(let j=0;j<7;j++)oval(silver,...X(99*S(.22*j),41,-115*C(.22*j)),4,4,4);spike(iron,X(94,8,-9),X(133,84,29),23);continue}
+ if(dead){for(let j=0;j<4;j++){let h=211-42*j;plate(brass,X(84,0,-40),X(103,129,-28),X(177,h,10),X(183,h-39,29));line(iron,7,X(88,11,-51),X(135,h-56,-13),X(181,h,8))}spike(brass,X(28,88,-85),X(52,222,-99),23);continue}
+ if(battle){for(let j=0;j<7;j++)for(let i=0;i<4;i++)oval(silver,...X(77+i*7,4-j*17,-69+i*16),8,12,9);line(sun,8,X(0,6,-114),X(38,-17,-104),X(69,2,-83))}
+ for(let j=0;j<6;j++){let h=(robot?157:van?183:217)-j*19,x=(van?208:147)+j*6;line(ecl?obs:van?silver:snow,[9,19,2],X(93,14,-34+j*11),X(120+j*5,66,-17+j*17),X(x,h,44+j*16));if(ecl||j%2===0)line(ecl?halo:iron,3,X(95,16,-48+j*11),X(125+j*5,69,-37+j*17),X(x,h,44+j*16))}
+ if(ecl)for(let j=0;j<3;j++){let x=12+j*31;spike(obs,X(x,74,-88),X(x*1.6,208-j*27,-59),21);line(halo,3,X(x,71,-114+j*10),X(x*1.6,204-j*27,-60))}}
+ return}
+ if(k===1){let w=van||dead||robot?268:241;loft(plateC,[[-319,163,122],[-194,174,132],[-91,199,151],[19,w,183],[91,w-9,163],[142,159,125],[169,98,91]]);loft(tv?skin:plateC,[[122,105,97],[231,71,71]])
+ if(battle)scales(81,190,172,11)
+ if(robot)for(let j=0;j<9;j++){let y=92-j*44;loft(steel,[[y,225-j*7,179-j*5],[y-32,224-j*7,181-j*5]])}
+ for(let t of sides){let X=(x,y,z)=>[t*x,y,z];if(battle||robot){oval(red,...X(193,111,13),82,58,141);coin(battle?silver:au,...X(142,67,-165),54);coin(red,...X(142,67,-197),22);continue}
+ if(dead){for(let j=0;j<3;j++){let y=72-j*147,z=-168+j*15;coin(sulfur,...X(j?92:151,y,z),40);spike(sulfur,X(j?92:151,y,z-24),X(j?103:169,y+27,z-95),31)}continue}
+ if(tv){for(let j=0;j<4;j++)line(tan,5,X(0,-83-j*52,-163+j*9),X(148,-34-j*56,-109));line(hide,19,X(82,147,-95),X(103,51,-167),X(113,-207,-107));continue}
+ if(her){line(sky,[26,45,34],X(169,129,-113),X(117,45,-184),X(0,-112,-171));coin(cyan,...X(133,66,-187),44);continue}
+ for(let j=0;j<4;j++){let y=93-j*83,z=-190+j*12;plate(j%2?plateC:gun,X(0,y-59,z),X(171,y,-129+j*9),X(169,y-68,-122+j*9),X(0,y-127,z+11));line(ecl?vio:gold,5,X(0,y-120,z+7),X(168,y-64,-130+j*9))}
+ if(van){coin(silver,...X(157,64,-164),54);coin(iron,...X(94,-134,-151),35)}else{runes(109*t,23,-173,0);line(halo,4,X(74,134,-136),X(164,71,-157),X(186,0,-125))}}
+ if(her)pad(sky,0,-199,-159,71,201,22);if(ecl){oval(coal,0,22,-202,90,90,24);set(halo);g.torus([0,22,-216],[0,0,1],88,8,54);for(let i=0;i<38;i++){let u=i*pi/19,r=107+13*S(i*14);spike(halo,[86*S(u),22+86*C(u),-217],[r*S(u+.065),22+r*C(u+.065),-214],4)}}return}
+ if(k===2){loft(leg,[[-119,101,98],[-53,186,139],[88,178,131]]);band(battle||robot?sun:her?mag:tv?hide:plateC,3,199,154,79);if(tv)oval(iron,0,38,-158,82,48,23);else if(her)coin(cyan,0,39,-161,49);else if(robot){pad(black,0,58,-158,79,10,9);pad(black,0,34,-158,12,46,10)}else if(battle){for(let t of sides)for(let j=0;j<4;j++)pad(sun,t*74,62-j*12,-153,89-j*12,10,13,t*.24);coin(silver,0,39,-163,32)}
+ if(battle||van||ecl||her)for(let j=-2;j<=2;j++){let x=j*83,z=-163+14*j*j;pad(van?red:edge,x,-87,z,89,246,26,j*.19);pad(plateC,x,-84,z-14,75,223,18,j*.19);if(ecl)runes(x,-24,z-28,0);if(battle)for(let h=0;h<5;h++)pad(blue,x,-14-h*36,z-26,35,35,7,.78)}return}
+ if(q===0){g.translate(-a*16,-19,0);loft(arm,[[-347,61,67],[-236,85,92],[-101,112,119],[0,112,117],[66,55,61],[73,0,0]]);if(robot||battle)rings(arm,-315,8,39,78,44);if(dead||tv)oval(face,0,-172,-47,79,129,58)
+ if(tv||van){for(let j=0;j<52;j++){let u=j*2.4,x=S(u),z=C(u),l=(tv?185:102)+46*S(j*14);line(tv?j%4?fur:cream:j%4?black:gun,[21,24,15,1],[57*x,55,68*z],[119*x,14,125*z],[137*x,-63,139*z],[146*x+15*S(j),-l,148*z])}oval(tv?iron:navy,0,54,0,118,37,129)}
+ if(dead||her||ecl){let count=ecl&&a<0?3:1;for(let j=0;j<count;j++){let y=65-53*j;loft(plateC,[[y-148,147,151],[y-54,128,137],[y,68,74],[y+6,0,0]]);band(ecl?j===0?halo:vio:edge,y-151,149,154,9)}if(dead)for(let j=-2;j<=2;j++)spike(bone,[j*48,30,0],[j*78,137-17*Math.abs(j),-12],25)}return}
+ if(q===1){loft(arm,[[-308,51,57],[-132,88,93],[-24,81,87],[39,59,62]]);if(tv&&a>0)return;let c=battle?a>0?silver:sun:van?silver:tv?hide:plateC;if(robot||battle)rings(c,-289,6,39,65,36);else{loft(c,[[-297,65,71],[-103,106,111],[-75,99,108]]);for(let j=0;j<4;j++)band(edge,-281+j*56,72+j*12,77+j*12,10);if(ecl)runes(0,-124,-108,0);if(van||her)line(iron,9,[-66,-132,-83],[0,-242,-95],[65,-132,-83],[0,-93,-117],[-66,-132,-83])}return}
+ if(q===2){let c=van?silver:her?night:arm;oval(c,0,-34,0,53,71,61);for(let j=0;j<4;j++){let z=j*27-40;line(c,[17,16,13],[0,-48,z],[0,-105,z],[-a*38,-116,z]);if(ecl)line(halo,3,[a*16,-68,z],[a*15,-96,z])}oval(c,-a*39,-46,-44,22,41,28,a*.43);return}
+ if(q===3||q===4){loft(leg,[[-458,72,84],[-291,91,105],[-134,q===3?114:96,119],[-31,105,103],[49,71,74]]);if(robot||battle)rings(leg,-439,10,41,82,33);if(q===3){if(van)scales(-121,102,116,8);return}
+ if(battle)loft(black,[[-147,151,149],[-35,119,118],[17,98,112]])
+ if(!battle&&!robot){loft(leg,[[-449,81,89],[-182,109,124],[-103,113,123]]);oval(leg,0,-46,-88,94,104,48);line(edge,8,[-96,-133,-84],[0,-188,-132],[96,-133,-84]);if(her){set(cyan);g.torus([a*106,-53,0],[1,0,0],43,9,24);g.torus([0,-51,-131],[0,0,1],49,6,24)}if(ecl)runes(0,-201,-126,0)}return}
+ loft(night,[[-99,0,0,-56],[-99,86,157,-56],[-73,89,161,-57]]);loft(leg,[[-76,87,159,-58],[-32,86,152,-55],[6,76,115,-39],[67,69,91]]);for(let j=0;j<3;j++)pad(battle?sun:edge,0,21-j*20,-99-j*29,125,13,34)
  }
 }
