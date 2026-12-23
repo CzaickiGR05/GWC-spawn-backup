@@ -638,3 +638,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-23 — Gremlins: replace the western grid with a square ring and curved residential routes to each landmark. East uses generic NY brick and glass only. Road and map share the same curves. Trace the coast once instead of sampling the whole map on open (soft-lock report).
 
 2026-12-23 • Kingston Cinema moved to the northwest corner by the bank per creator; stop 4 follows it. Marquee: Snow White and the Seven Dwarves.
+2026-12-23 • Superseding northwest corner: cinema left down the street facing the clocktower approach. Peltzer stairs reach Billy’s room; E or triangle operates inventions, light, radio and bed.
