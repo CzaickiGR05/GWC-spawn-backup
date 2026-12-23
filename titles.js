@@ -56,7 +56,7 @@ valleySounds(p,state==='garden'&&v.mode===3)
 for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n===piano?'overworld':n===lakeScore?'crystalLake':n===malibuDrive||n===betrayed?'marvel_new_york':n===newlyweds?'westview':n.includes('hub-base-track-quiet-npbk0hzg')?'marvel_new_york':n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
 let motor=n.includes('engine-idl')||n.includes('engine-idle');let orphan=motor&&(!l.of?.at||l.of!==v.seat&&(!l.of.traffic||l.of.stolen||!l.of.engine))
 let stale=n.includes('medieval-fantasy-battle-drums')||orphan||n.includes('shimmering-magic-hum')||state==='score'&&n.startsWith('cdn/')&&owner!=='score'||state!=='garden'&&n.includes('gentle-waterfall')||state==='garden'&&(n.includes('engine-')||n.includes('summer-breeze-pine')||n.includes('gentle-waterfall'))||!v.story&&(n.includes('panicked-beach')||n.includes('chrissies-death')||n.includes('main-title-beach')||n.includes('detective-noir'))
-if(stale||owner&&owner!==state){l.gain=0;destroy(o)}}
+if(v.mode!==2&&(stale||owner&&owner!==state)){l.gain=0;destroy(o)}}
 function balance(){
  let u=place.space===7?Math.min(1,Math.max(0,(-place.x-5080)/2540)):0,target=u*u*(3-2*u)
  let dt=Math.min(.1,Math.max(0,time.now-scoreTick));scoreTick=time.now

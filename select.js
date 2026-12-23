@@ -1,3 +1,4 @@
+import {orrery} from "./orrery"
 import {reveal} from "./colliderShift"
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
@@ -59,6 +60,7 @@ function clearWorldPager(){
 let reclaimed=false
 on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?[21,20,3,13,12,7,19,14,15,9,8,6,0,1,4,5,10,11,16,17,18].map(i=>[i,equipped(p,cast[i])]):null);if(m===1||m===2){reclaimed=false;return}if(stalePager)clearWorldPager();if(!reclaimed||root){clearSelection();reclaimed=true}}})
 export function select(p,nav,photos=[]){
+ if(p.voyage.mode===2){if(root)hide();mode=0;return orrery(p,nav)}
  if(!swept){
    hide()
    for(const b of having('style'))if(typeof b.style==='string'&&b.style.startsWith('position:absolute;left:')&&b.style.endsWith('background:#102634;'))destroy(b)
