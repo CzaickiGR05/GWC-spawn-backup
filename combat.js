@@ -1,3 +1,4 @@
+import {currents} from "./waterForce"
 import {plunge} from './plunge'
 import {guide} from './closeFight'
 import {damageCrate,damageShark} from './umRate'
@@ -38,6 +39,7 @@ import {flame} from './flame'
 import {siege} from './siege'
 import {linebacker} from './gridFight'
 export function fightStep(p,dt,input){
+if(dt>0)currents(p,input)
 let v=p.voyage,q=v.hero,a=p.at
 if(v.mode<3||v.hp<=0){p.plunge=null;p.closeLink=null;endSilk(p);p.roar?.stop(.1);p.roar=null;p.power=p.gates=0;p.fireState=null;p.weaponQuiet=0;if(gun&&q<2){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
 if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
