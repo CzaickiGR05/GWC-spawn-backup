@@ -1,5 +1,6 @@
 // Millimetre sections above the atlas. Negative Z is the facial plane.
 export function dress(g,cut,k,kit){
+ const {s,both,paint,loft,ball,line,box,shard,range,Y,D,B,N,S,F,H,R,G,M,A,W,I}=kit
  const brown=cut===20,dp=cut===11,hell=cut===18||cut===14,mask=brown||dp||hell,old=false,film=cut===17,wild=false,xlab=false,patch=false,steam=false,snow=false
  const skin=cut===11?[.72,.046,99]:hell?I:cut===13?[.669,.038,82]:S,shade=cut===13?[.32,.035,300]:F,hair=[.143,.02,264],shine=[.28,.034,254],red=R,steel=M,gun=D,lip=dp?[.285,.11,21]:F
  const mm=p=>p.map(a=>a*.001),path=p=>p.map(mm),tube=(c,p,r,n=6)=>line(c,path(p),Array.isArray(r)?mm(r):r*.001,n),orb=(c,...v)=>ball(c,...mm(v)),plate=(c,p,d=3)=>shard(c,path(p),d*.001),block=(c,...v)=>box(c,...mm(v)),shell=(c,p,n=24,w=.8)=>loft(c,path(p),n,w),off=()=>g.emissive(0,0,0,0)
