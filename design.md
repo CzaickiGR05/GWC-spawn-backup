@@ -453,3 +453,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Swing arms now draw in under tension, sweep through release and counterbalance in free flight. My arm swing default is 1, independent of leg swing.
 2026-12-23 • All 18 playable rigs have personal rest gestures atop breathing and gaze shifts. My timing: settle after .42s of standing, repeat at staggered 6.8–9.4s intervals.
 2026-12-23 • Pause and map now stop simulation time while keeping menu controls live.
+2026-12-23 • Cast vertical navigation stays inside franchise. Shoulder buttons, Page Up/Down and explicit franchise controls still switch.
