@@ -4,6 +4,6 @@ export const shader=`fn keep(c:VertexOutput)->bool{return distance(camera.at,mai
 let glazing=vec3f(.023,.046,.084)*(.85+.19*pane+.17*f.y);
 let edge=min(f.x,f.y);let trim=select(vec3f(.007,.011,.018),vec3f(.064,.079,.094),edge>.022);
 let light=select(vec3f(0.),vec3f(.87,.58,.34)*(1.-winterDay()),pane>.84&&fract(uv.y*.5)<.5&&!frame);
-let coord=project(p,blackView_camera);let reflected=blackView(coord.xy).rgb;return Lit(select(glazing*.09,trim,frame),p,n,.65,.05,select(light*.19+reflected*vec3f(.13,.14,.15),vec3f(0.),frame));}`
+let coord=project(p,blackView_camera);let reflected=select(reflection(p,n,.08)*.35,blackView(coord.xy).rgb,distance(camera.at,vec3f(600.,120.,-170.))<147.&&all(abs(coord.xy-.5)<vec2f(.5)));return Lit(select(glazing*.09,trim,frame),p,n,.65,.05,select(light*.19+reflected*vec3f(.13,.14,.15),vec3f(0.),frame));}`
 export const textures={blackView:{size:[768,512],format:'rgba16float'},blackDepth:{size:[768,512],format:'depth32float'}}
 export const passes=[{label:'Clamp mirror',shader:'fragment',target:['blackView','blackDepth'],camera:(v,out)=>{let a=mainCamera?.at;if(a?.space!==11||Math.abs(a.x-600)>105||Math.abs(a.z+170)>105)return;let x=a.x,z=a.z,r=mainCamera.rotation,side=Math.abs(x-600)-31>Math.abs(z+170)-24.5;if(side)x=2*(x>600?631:569)-x;else z=2*(z> -170?(x<581?-151.5:-145.5):-194.5)-z;out.at=[11,x,a.y,z];out.rotation=[r.x,side?-r.y:Math.PI-r.y,0];out.fov=1.56}}]
