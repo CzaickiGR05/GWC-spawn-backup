@@ -287,11 +287,18 @@ fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon*mix(vec3f(1.),vec3f(1.1
    let ride=voyage_seat(visitor);
    let anchor=select(vec2f(at_x(visitor),at_z(visitor)),vec2f(at_x(ride),at_z(ride)),has(ride));
    let endCenter=vec2f(210.,167.);
-   if(distance(anchor,endCenter)<36.){
+   let endRange=distance(anchor,endCenter);
+   if(endRange<72.){
      let dEnd=depth(uv);
      let screenEnd=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);
      let hitEnd=camera.at+normalize(camera.forward+camera.right*screenEnd.x+camera.up*screenEnd.y)*dEnd;
-     if(!(dEnd>0. && hitEnd.y>0. && distance(hitEnd.xz,endCenter)<36.)){return vec3f(0.);}
+     if(!(dEnd>0. && hitEnd.y>0. && distance(hitEnd.xz,endCenter)<36.)){
+       // Distant horizon goes first. Keep the flyer and nearby objects in view.
+       let farEnd=select(smoothstep(9.,85.,dEnd),1.,!(dEnd>0.));
+       let fadeEnd=1.-smoothstep(36.,56.+16.*farEnd,endRange);
+       let twilight=mix(c,vec3f(.075,.026,.155)*(.38+dot(c,vec3f(.25,.6,.15))),smoothstep(0.,.78,fadeEnd));
+       return twilight*(1.-smoothstep(.14,1.,fadeEnd))*smoothstep(4.,0.,0.) + (c-twilight*(1.-smoothstep(.14,1.,fadeEnd)))*select(1.-smoothstep(5.,10.,dEnd),0.,!(dEnd>0.));
+     }
    }
  }
  if(u32(camera.space)==9u&&camera.at.y< -1.55){
