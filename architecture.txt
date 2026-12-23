@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1839,
-  "updatedAt": "2026-12-23T21:11:25.498Z",
-  "summary": "Gannon’s World Collider routes a multi-franchise cast through selection, missions and free roam. Space 11 is Kingston Falls & NYC: holiday.js builds the scene, while falls.js, lanes.js, terrain and local meshes define routes, map and day/night play.",
+  "basedOnSpecVersion": 1861,
+  "updatedAt": "2026-12-23T21:24:28.631Z",
+  "summary": "Gannon’s World Collider routes a multi-franchise cast through selection, missions and free roam. Space 11 is Kingston Falls & NYC: holiday.js builds the Gremlins scene, while falls.js, lanes.js, terrain and local meshes define routes, map and day/night play.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; land/ground.js and regional builders make terrain and scenes.",
@@ -12,7 +12,7 @@
     "space 5 - outfit fitting studio; fitting.js stages rigs, plinth and studioWall for portraits and turntables.",
     "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault and irisGate links to space 7.",
     "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California/Jersey and Alkali Lake; Weapon X bunker near [-5000,100,-1510].",
-    "space 9 - Crystal Lake Island; space 10 - Minecraft Overworld; space 11 - Kingston Falls suburb and NYC/Clamp Center across bridge, built by holiday.js using falls.js terrain and lanes.js routes."
+    "space 9 - Crystal Lake Island; space 10 - Minecraft Overworld; space 11 - Kingston Falls & NYC/Clamp Center across bridge, built by holiday.js from falls.js terrain and lanes.js routes; cinema stop at [-623,-35], Peltzer house at [-840,8]."
   ],
   "kit": [
     "Interface - select.js button() uses kinetic.js touchFX/focusFX; wiki.js supplies shared collider, glass, pill and HUD panels in teal/navy, ivory, brass and coral; chrome.js labels, menuTone.js cues.",
@@ -21,8 +21,8 @@
     "Characters/models - catalog.js lists 22 cast; actors.js resolves rigs, fitting.js previews, heroForge.js/ingot.js build shells; mogRig.js builds Gizmo from plush.js parts; motorArt.js sculpts vehicles.",
     "Pictures - catalog.js world logos and fitting.js live-rig busts/skins cards; Gremlins logo cdn/image-u7jv5lf2g.webp; no generated 2D art, cards use photos or rig captures.",
     "Sounds - heroMix.js/foleyBank.js/exertion.js place voices; voiceCards.js → company.js → linebook.js assigns cast clips; holiday.js loops cdn/music-winter-holiday-bells-celesta-mischievous-strings-loop.mp3 and distant Manhattan traffic.",
-    "Effects/materials - encore.js/aerial.js/silkArc.js combat FX; wash.js/waterEntry.js/pearl.js water; mainStreet.js/maple.js/saltRoad.js use brick, stone, slate, oak and asphalt PBR; tinsel.js draws winter buildings, trees, lights and snow.",
-    "Repeated play parts - combat.js/hero controllers make attacks and pickups; garage.js/chassis.js/handling.js/traffic.js share vehicles; fleet.js adds Corvette RC 44; holiday.js runs Gizmo light/wet rules and local seasonal scene."
+    "Effects/materials - mainStreet.js, maple.js, saltRoad.js and tinsel.js build winter town, roads, lights and snow; new peltzer.js/picturePalace.js/regency.js meshes, clampGlass.js glass shader, rainpool.js wet pool, wreath.js door wreath, yuletide.js tree; PBR brick/stone/slate/oak.",
+    "Repeated play parts - combat.js/hero controllers make attacks and pickups; garage.js/chassis.js/handling.js/traffic.js share vehicles; fleet.js adds Corvette RC 44; holiday.js runs Gizmo light/wet rules, snow and space-11 seasonal scene."
   ],
   "roots": [
     "world.yml - ordered tools start holiday, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU precedes garage/chassis; undercar follows groundedShade; performer rigs blockMan → summitRig → howlettRig → mogRig.",
@@ -37,9 +37,9 @@
     "fitting.js previews/caches busts and turntables; actors.js resolves rigs; heroForge.js/ingot.js build custom meshes; blockMan, summitRig, howlettRig and mogRig supply performer previews.",
     "builder.js / blockMan.js / cubeCut.js / craftPixels.js / blockWear.js / skinCells.js - Steve cast/skins and animated cube rig; item() draws pixel weapons/blocks, equipped blockCut selects skin geometry.",
     "heroMix.js / foleyBank.js / exertion.js place sounds; voiceCards.js → company.js → linebook.js attaches cast profiles, scripts and clips; principal.js plays local queued dialogue; mogVoice.js adds Gizmo.",
-    "alberta.js exports north/lane/fade for land/ground.js, weaponX.js, nyAtlas.js and timberX.js; falls.js exports Kingston Falls stops, coastal hill, hour/light and wet-zone rules to holiday.js, holidayMap.js, profiles.js and threeRules.js.",
+    "alberta.js exports north/lane/fade for land/ground.js, weaponX.js, nyAtlas.js and timberX.js; falls.js exports Kingston Falls stops, hill, hour/light, wet zones, quays and pierDeck to holiday.js, holidayMap.js, profiles.js, threeRules.js and chassis.js.",
     "balanceRC.js computes pose values shared by actors.js, blockMan.js, summitRig.js and monger.js for riders in Corvette RC 44.",
-    "lanes.js exports routes/links/gap shared by holiday.js, holidayMap.js and saltRoad.js; mainStreet.js, maple.js, saltRoad.js and tinsel.js are local space-11 mesh/material properties."
+    "lanes.js exports routes/links/gap shared by holiday.js, holidayMap.js and saltRoad.js; mainStreet.js, maple.js, saltRoad.js, tinsel.js, peltzer.js, picturePalace.js, regency.js and clampGlass.js serve space 11."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing, hideDialogue and Gannoid balance; Wolverine clawTimes[9], clawCue, clawLen relay pose windows to howlettRig.js.",
@@ -49,20 +49,20 @@
     "leafFall.js - local particles, loose motion/expiry; writes player foliageWake and derives leaf color from contact tint.",
     "heroForge.js owns generated shell/frameID/frameRig; blockMan.js owns local p.blockRig and posed cube children; summit.js/summitRig.js own Scout records, local mesh/rig and poses.",
     "mogRig.js owns p.littleRig and plush/movieGear accessory children, selects equipped Gizmo cut and adjusts player size/seat pose; plush.js, movieGear.js and tintLens.js draw those parts.",
-    "holiday.js schema bool/local - builds and removes space-11 holiday entities; scene entities carry holiday, tinsel, mainStreet, maple or saltRoad; falls.js owns route/terrain/daylight/wet calculations."
+    "holiday.js schema bool/local - builds and removes space-11 entities carrying holiday, tinsel, mainStreet, maple or saltRoad; assigns the Peltzer house, wreath/door and cinema; falls.js owns terrain, stops, clock and wet calculations."
   ],
   "flows": [
-    "world.yml → holiday first, then weaponX, coaster, voxelTrip; gripGauge after follow; loadVU before garage/chassis; undercar after groundedShade; performer order blockMan → summitRig → howlettRig → mogRig; lakeWorld then leafFall.",
+    "world.yml → holiday first, then weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU before garage/chassis; undercar after groundedShade; performer order blockMan → summitRig → howlettRig → mogRig; lakeWorld then leafFall.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move; portraitBody syncs actors.js; hero performer tools render bodies.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world/cast; LevelManager supplies missions, prerequisites and completion; cast[18] Steve, [19] Scout, [20] Wolverine, [21] Gizmo.",
     "voyage.js destination 4 → space 9, 5 → space 10, 6 → space 11; space 11 is Kingston Falls & NYC; destination 3 Marvel areas use space 7.",
     "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js; lakeWorld.js builds space 9; voxelTrip.js builds/clears local space 10 entities.",
     "voyage.js crossing clears tagged ny/harbor/realm entities before importing/building; city.js, latveria.js, islandBuild.js or realmOn() creates destination scenes.",
     "catalog.js cast records → select.js/fitting.js/roam.js and rigs; outfits.equipped selects skin; Gizmo index 21 selects gizmo.js, mogRig.js and Corvette RC 44.",
-    "holiday.js → spawn scene props/buildings with mainStreet, maple, saltRoad and tinsel fields; those property meshes draw models, while land/ground.js samples falls.js hill terrain in space 11.",
-    "lanes.js routes/gap → holiday.js road and house placement, holidayMap.js route/stop map, saltRoad.js asphalt mesh; falls.js stops feed map and fast travel.",
-    "profiles.js reads falls.js light/hour for space-11 sun/winter uniforms; holiday.js reads hour for lamps and ambience; threeRules.js reads falls wet/hour for Gizmo bright-light and wet-spawn rules.",
-    "mogRig.js spawns plush and movieGear child parts → plush.js/movieGear.js meshes; tintLens.js and toyPane.js draw accessory lenses and windscreen.",
+    "holiday.js → space-11 props/buildings with mainStreet, maple, saltRoad and tinsel; local meshes peltzer.js, picturePalace.js, regency.js, clampGlass.js, rainpool.js, wreath.js and yuletide.js draw house, cinema, Clamp, pool, wreath and tree.",
+    "lanes.js routes/gap → holiday.js roads/build placement, holidayMap.js map, saltRoad.js asphalt; falls.js stops feed holidayMap.js fast travel and falls.js pierDeck feeds chassis.js pavement().",
+    "falls.js → holiday.js hour for lamps/ambience and wet zones; profiles.js reads falls.js light/hour for winter uniforms; threeRules.js reads wet/hour for Gizmo light and wet-spawn rules.",
+    "flakeX.js imports shelter.js; holiday.js and flakeX.js use sheltered(x,y,z) to suppress snow under Peltzer porch, covered town buildings and Clamp glass roof; shelter.js uses falls.js stops.",
     "garage.js → handling.js drives motorArt 44; balanceRC.js feeds actors.js, blockMan.js, summitRig.js and monger.js passenger poses; voiceCards.js/company.js/linebook.js feed principal.js and rcLines.js."
   ],
   "behaviorFamilies": [
@@ -81,11 +81,11 @@
   ],
   "migrationNotes": [
     "Spaces 1, 4, 7, 9, 10 and new 11 hold world regions; staging space 2, cast preview 3 and fitting studio 5 remain distinct.",
-    "world.yml now starts holiday before weaponX/coaster/voxelTrip; gripGauge follows follow; airscrew precedes breeze; blockMan → summitRig → howlettRig → mogRig; lakeWorld then leafFall precede heroForge/spill/pearl.",
+    "world.yml starts holiday before weaponX/coaster/voxelTrip; gripGauge follows follow; airscrew precedes breeze; blockMan → summitRig → howlettRig → mogRig; lakeWorld then leafFall precede heroForge/spill/pearl.",
     "voyage destination 4 → space 9, 5 → space 10, 6 → space 11; roam respawn/cast-return and voyage transfer distinguish routes from other worlds.",
     "Space 9 ground/routes/map share cunningham.js; space 10 terrain/zones/paths use overworld.js; keep their existing map and chunk couplings intact.",
-    "Space 11 local scene builder is holiday.js; lanes.js is shared by road/build/map, and falls.js supplies terrain, stops, clock and wet zones to scene, lighting and Gizmo rules.",
-    "Gizmo is cast 21; Corvette RC is motorArt 44. balanceRC.js is shared by passenger rigs; Gremlins destination 6/space 11 is playable, not merely the earlier unbuilt level metadata."
+    "Space 11 builder is holiday.js; lanes.js shares roads/routes/map; falls.js supplies terrain, stops, clock, wet zones, quays and pierDeck; chassis.js uses pierDeck for the 4.08 m boardwalk pavement.",
+    "Kingston Cinema is stop 4 at [-623,-35], in the town square’s northwest corner; holidayMap.js offsets its marker. Peltzer house is life-size local peltzer.js; shelter.js excludes covered areas from snow."
   ],
-  "basedOnManifest": "9027f845bcd15bb194ecbe9908147334ce97375087ff7f2a691916365beeb53f"
+  "basedOnManifest": "65ff0a553215b2aac0bae0b0c79aa950f40d38f7c1ff0db8891c38bd2d75e163"
 }
