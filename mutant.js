@@ -1,3 +1,4 @@
+import {strain} from './session20'
 import {sound,effort} from './heroMix'
 import {raycast} from 'lib/ray'
 import {scents} from './wildSense'
@@ -22,6 +23,8 @@ export function mutation(p,dt){
  j.hp=v.hp
  let busy=v.seat||p.fallState||p.plunge||m.airborne||m.swims||p.shoulder||j.emEnd>t||j.surge>t||j.hot>t||j.end>t||j.leap>t||v.hit>.05||hypot(m.x,m.z)>.2
  if(busy){j.rest=0;j.idleEnd=0}else if((j.rest=(j.rest||0)+dt)>9){j.rest=0;j.idle=(j.idle||0)%3+1;j.idleEnd=t+2;if(j.idle===1)j.blades=t+2.12}
+ if(!v.seat&&m.swims&&!(j.breath>t)){j.breath=t+4.5;effort(strain[0],p,{gain:.58})}
+ if(j.idleEnd>t&&j.lastIdle!==j.idleEnd){j.lastIdle=j.idleEnd;if(j.idle!==1)effort(strain[j.idle===2?2:1],p,{gain:.56})}
  if(v.seat)j.blades=0
  const drawn=!v.seat&&(j.blades>t||j.surge>t||j.hot>t||j.grip>t||p.plunge!=null)
  if(drawn&&!j.out)sound(snikt,p,{gain:.75})
