@@ -43,4 +43,4 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let f=smoothstep(94.,147.,d);
  return VertexOutput(root+(v.at-v.foot)*vec3f(f,select(0.,1.,f>0.),f),v.shade);
 }
-fn fragment(c:VertexOutput)->Lit{return Lit(vec3f(.021,.054,.027)*c.shade,c.at,c.normal);}`
+fn fragment(c:VertexOutput)->Lit{let albedo=vec3f(.021,.054,.027)*c.shade; return Lit(albedo, c.at, c.normal, .94, 0., vec3f(0.));}`
