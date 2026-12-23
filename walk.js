@@ -37,6 +37,8 @@ export function step(own, dt) {
   if(!dt || own.voyage.inGame && [4,5].includes(own.voyage.mode))return
   // `go.x`, `go.z`: m/s they go now. The mover takes them on by it in every step until it says 0, and a doorway that turns them turns it
   const go = own.motion.move, spider=(own.voyage.hero===3||own.voyage.hero===14||own.voyage.hero===16)
+  if(own.showroom||own.vuPlacement)own.vuConfirm=true
+  if(own.vuConfirm){wants=0;if(!own.showroom&&!own.vuPlacement&&!own.walk.jump.held&&!own.walk.jump.pressed&&!own.walk.jump.released)own.vuConfirm=false;else if(own.walk.jump.held||own.walk.jump.pressed||own.walk.jump.released){go.x=go.z=0;return}}
   if(own.railLeap){let k=own.railLeap,u=time.now-k.start;if(u<.42&&!own.at.parent&&own.voyage.mode===3){go.x=k.x;go.z=k.z;go.vy=5.1-u*18;return}own.railLeap=null}
   if(own.weaving&&(!spider||own.relay||own.crossing||own.fallState||own.showroom||own.voyage.mode!==3||own.voyage.hp<=0||own.at.parent!==null||own.voyage.seat))unthread(own)
   // Release the previous hold on live players as well as fresh spawns.
