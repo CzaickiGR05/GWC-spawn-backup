@@ -186,5 +186,16 @@ export const profilesById={
   "rate": 0.886,
   "speaker": "Matthew",
   "direction": "deep growl"
+ },
+ "wolverine": {
+  "timbre": "weathered gravel and a dry rasp",
+  "pitch": "low baritone",
+  "age": "weathered middle age",
+  "accent": "subtle western Canadian",
+  "cadence": "clipped, letting the last word hang",
+  "delivery": "blunt sarcasm, quiet warmth with kids, feral growl breaking into a roar in combat",
+  "rate": 0.98,
+  "speaker": "Vane",
+  "direction": "gruff, dry"
  }
 }

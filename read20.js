@@ -1,0 +1,122 @@
+export const script={
+ "skins": {
+  "comics_yellow_blue": [
+   "Yellow spandex... yeah, yeah, laugh it up, bub. Makes it easier for 'em to see me comin'.",
+   "Classic stripes. Never goes outta style—unlike the poor bastards who try to shred it."
+  ]
+ },
+ "worlds": [
+  [
+   "Salt air, tourists, and the smell of blood in the water... great. Just hope I don't sink like an anchor out here.",
+   "Nice quiet beach town. My nose says somethin' big with a lot of teeth is swimmin' off that shore."
+  ],
+  [
+   "Sheep, fresh grass... and dragon breath. Hell of a valley.",
+   "Little purple guy reminds me of Kitty's dragon. Bigger attitude."
+  ],
+  [
+   "New York. Bet I can make it to the mansion before Summers knows I'm back.",
+   "Back on home turf. Wonder if the Professor's still mad about the bike."
+  ],
+  [
+   "Crystal Lake. Smells like an old wound that never closed.",
+   "There's somethin' dead in these woods. And it's walkin'."
+  ],
+  [
+   "Square trees. Bet I could build a cabin here in twenty minutes.",
+   "A whole world made of blocks. Hope those pickaxes come in threes."
+  ]
+ ],
+ "rides": [
+  [
+   "Chief's Blazer. Smells like coffee and salt on the seats.",
+   "Last time I rode in a police truck, I sat in back."
+  ],
+  [
+   "Easy, Orca. You're sittin' a little lower in the water now.",
+   "Quint, you got a bigger life jacket? I weigh three hundred pounds."
+  ],
+  [
+   "You've gotta be kiddin' me... Web-head's buggy? If anyone from the mansion sees me drivin' this, I'm gutting the upholstery.",
+   "Red, blue, and way too flashy. Still beats walkin', I guess."
+  ],
+  [
+   "A flathead Ford. Stark, you and me finally agree on somethin'.",
+   "I remember when these roadsters were new. Shut up."
+  ],
+  [
+   "Cap's old Harley. Used to hear that engine through the shelling.",
+   "Now that's a motorcycle. I'll bring her back, Rogers."
+  ],
+  [
+   "Wade, why's there a second seat? You're not comin'.",
+   "Little red scooter. Hope the springs forgive me."
+  ],
+  [
+   "Sports Inside. You guys cover hockey?",
+   "I'll drive the news van. Point that camera somewhere else."
+  ],
+  [
+   "Mine cart. Steel on steel. Feels familiar.",
+   "Last time I rode one of these, I was lookin' for silver."
+  ],
+  [
+   "Bing Bong? That's what we're callin' the plane?",
+   "Little prop job. Better check the weight limit before takeoff."
+  ]
+ ],
+ "combat": [
+  "I'm the best there is at what I do, bub—and what I do best isn't very nice.",
+  "Come on! Give me a reason to pop the claws!",
+  "Berserker barrage!",
+  "That tickled. My turn.",
+  "Should've stayed down when you had the chance.",
+  "Hope you brought backup, pal—you're gonna need it.",
+  "Six good reasons to back off!",
+  "I can smell the fear on ya."
+ ],
+ "back": [
+  "Ugh... gonna take a hell of a lot more than that to keep me down.",
+  "Healing factor's workin' overtime today... where was I?",
+  "Still breathin'. Bad news for whoever did that.",
+  "There goes another perfectly good shirt."
+ ],
+ "roam": [
+  "Too many strange scents in this place... feels like the whole universe got thrown in a blender.",
+  "Could really go for a cold beer and a quiet bar right about now.",
+  "Chuck's always talkin' about 'peaceful coexistence.' Easy to say when people aren't shootin' at ya.",
+  "Adamantium keeps me standing, sure—doesn't mean my knees don't complain about it.",
+  "Wait a minute... smell that? Trouble's never too far behind me.",
+  "Wonder what the kids back at the school are breakin' while I'm stuck out here.",
+  "Some days I miss Alberta. First snow, before anybody's put a boot in it.",
+  "Promised Jubilee I'd call. Now where'd I put that damn phone?",
+  "Funny. I forget whole years, but I can still smell Mariko's perfume.",
+  "Kid asked me if the claws hurt. Every time."
+ ],
+ "emotes": [
+  [
+   "Yeah, hey. Watch the claws, bub.",
+   "Hey, kid. Good to see ya."
+  ],
+  [
+   "Heh. Now that's what I'm talkin' about!",
+   "Attaboy! That's how we do it up north!"
+  ],
+  [
+   "Quit wasting my time before I lose my patience.",
+   "You're on thin ice, bub."
+  ],
+  [
+   "Hah... yeah, good luck with that, pal.",
+   "Oh, that's rich. Wait till I tell Hank."
+  ]
+ ],
+ "newRide": [
+  "Let's see what this thing does with a little extra weight.",
+  "All right. Where's the seat adjustment?"
+ ],
+ "newWorld": [
+  "Don't know these smells. Better get downwind.",
+  "New territory. I'll scout ahead."
+ ]
+}
