@@ -1,3 +1,4 @@
+import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {routeZ} from './pacific'
 import {runway,deck} from './flightZone'
 import {rev} from './twinPipe'
@@ -53,7 +54,7 @@ import {settle,pavement} from './chassis'
 const sin=Math.sin,cos=Math.cos,abs=Math.abs,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 let rumble,screech,ghost,kind=0,owned=[],engine,speed=0,slide=0,steer=0,vy=0,reason='',bump=0
 const menu=spawn({style:'display:none',press:{}}),swap=spawn({style:'display:none',press:{}}),accept=spawn({style:'display:none',press:{}}),cancel=spawn({style:'display:none',press:{}}),line=spawn({style:'display:none',press:{}})
-function chip(b,text,x,y,col='#061c2eee'){b.style=`position:absolute;left:${x};top:${y};transform:translateX(-50%);border:1px solid #cfe6ff47;border-left:3px solid #f24a3f;background:${col};padding:11px 15px;border-radius:4px;color:#fff6df;box-shadow:0 4px 15px #02111c44;white-space:nowrap;font:bold clamp(12px,1.04vw,18px) Arial;letter-spacing:.04em;cursor:pointer;`;b.text=text}
+function chip(b,text,x,y,col='#061c2eee'){b.style=touchFX+enter()+`;position:absolute;left:${x};top:${y};transform:translateX(-50%);border:1px solid #cfe6ff47;border-left:3px solid #f24a3f;background:${col};padding:11px 15px;border-radius:4px;color:#fff6df;box-shadow:0 4px 15px #02111c44;white-space:nowrap;font:bold clamp(12px,1.04vw,18px) Arial;letter-spacing:.04em;cursor:pointer;`;b.text=text}
 function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:none'}
 function clear(){sending=false;if(ghost)destroy(ghost);ghost=null}
 function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';k=def.sea;let skip=t=>!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null

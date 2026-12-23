@@ -1,3 +1,4 @@
+import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
 import {capKey,hint,heading} from './chrome'
 import {insideWestview} from './hexField'
@@ -18,9 +19,9 @@ function clearOldControls(){
 }
 function makeTitle(){
 const stamp=(text,style)=>spawn({text,style})
-const emblem=spawn({style:'position:absolute;left:7%;top:15%;width:86%;pointer-events:none;color:#fff0cd;',children:[stamp('G A N N O N ’ S','font:900 min(4.7vw,4vh) Arial;letter-spacing:.15em;border-left:1.3em solid #ee482c;padding-left:.7em;margin-bottom:3vh;'),...['WORLD','COLLIDER'].map((text,i)=>stamp(text,`font:1000 min(${i?17:22}vw,${i?20:25}vh)/.87 Arial;letter-spacing:-.04em;transform-origin:left;transform:scaleX(.86);color:${i?'#ff5134':'#fff1ce'};text-shadow:0 .035em #101821,.025em .055em #101821,.045em .075em #de9f4a;`))]})
+const emblem=spawn({style:'position:absolute;left:7%;top:15%;width:86%;pointer-events:none;color:#fff0cd;',children:[stamp('G A N N O N ’ S','font:900 min(4.7vw,4vh) Arial;letter-spacing:.15em;border-left:1.3em solid #ee482c;padding-left:.7em;margin-bottom:3vh;'),...['WORLD','COLLIDER'].map((text,i)=>stamp(text,enter(2+i*3,-1)+`;font:1000 min(${i?17:22}vw,${i?20:25}vh)/.87 Arial;letter-spacing:-.04em;transform-origin:left;transform:scaleX(.86);color:${i?'#ff5134':'#fff1ce'};text-shadow:0 .035em #101821,.025em .055em #101821,.045em .075em #de9f4a;`))]})
 const prompt=spawn({press:{},text:'',style:`position:absolute;left:7%;bottom:11%;background:#fff0ce;border-left:14px solid #ed482c;padding:1em 1.6em;font:900 clamp(14px,2.6vmin,27px) Arial;letter-spacing:.07em;color:#101c27;animation:breathe 3s ease-in-out infinite;@keyframes breathe{0%,100%{box-shadow:5px 5px #e34527}50%{box-shadow:5px 5px #e34527,0 0 32px #ffc88899;transform:scale(1.026)}}&:hover{background:#ffc36a}`})
-const gear=spawn({press:{},style:`position:absolute;right:calc(6% + env(safe-area-inset-right));bottom:11%;display:flex;align-items:center;justify-content:center;gap:.22em;font-size:clamp(14px,2.6vmin,27px);height:3.15em;width:3.15em;border:2px solid #fff0cd;background:#10202b;border-radius:.6em;cursor:pointer;&:hover{background:#bc3826}`,children:[stamp('⚙','color:#fff1cd;font: bold 1.85em Arial;')]})
+const gear=spawn({press:{},style:`position:absolute;right:calc(6% + env(safe-area-inset-right));bottom:11%;display:flex;align-items:center;justify-content:center;gap:.22em;font-size:clamp(14px,2.6vmin,27px);height:3.15em;width:3.15em;border:2px solid #fff0cd;background:#10202b;border-radius:.6em;cursor:pointer;&:hover{background:#bc3826}`,children:[stamp('⚙',touchFX+';color:#fff1cd;font: bold 1.85em Arial;')]})
 const root=spawn({children:[stamp('','position:absolute;inset:0;background:radial-gradient(ellipse at 22% 43%,#071019ce,transparent 65%),linear-gradient(90deg,#08141df2,transparent 86%),linear-gradient(transparent 70%,#071520);'),spawn({style:'position:absolute;inset:0;pointer-events:none;',children:[heading("TITLE")]}),emblem,prompt,gear,spawn({style:'position:absolute;inset:0;pointer-events:none;',children:[channels(),collider()]})],style:'display:none'})
 return {root,prompt,gear}}
 let started=0

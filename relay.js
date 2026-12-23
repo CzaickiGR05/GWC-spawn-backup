@@ -1,3 +1,4 @@
+import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cast,unlocked,LevelManager} from './catalog'
 import {equipped} from './outfits'
 import {bust} from './fitting'
@@ -49,9 +50,9 @@ function show(p,latched){const {list,recent}=listFor(p),n=list.length,[x,y,w,h]=
  let centerButton=box(center(cx,cy)+mid+font+`width:${side*.385}px;height:${side*.385}px;border-radius:50%;background:${ink};border:1px solid #f5c980a1;flex-direction:column;gap:3px;`,'',[s.note,s.title,box(font+'font-size:10px;color:#98b8c6;letter-spacing:.09em;margin-top:4px;',pointer.touch?'CANCEL':pad?'○  BACK':'ESC  BACK')],true);s.cancel=centerButton
  let hint=pointer.touch?'Tap a portrait to swap':pad?'Steer and release L3   •   ✕  Swap':'Point and release X    •    1–'+(n-1)+'  Swap    •    Esc  Back'
  nodes.push(...layers,...faces,centerButton,box(center(cx,cy-side*.55)+font+`color:${gold};font-size:${Math.max(12,15*z)}px;letter-spacing:.19em;text-shadow:0 2px 6px #000;white-space:nowrap;`,'GWC   /   QUICK SWAP'),box(center(cx,cy+side*.55)+font+`font-size:${Math.max(12,14*z)}px;color:${cream};background:${ink};border-radius:19px;padding:8px 15px;white-space:nowrap;`,hint))
- s.root=box(abs+'inset:0;z-index:105;','',nodes);tick(1.22);paint(s)
+ s.root=box(wheelFX+';'+abs+'inset:0;z-index:105;','',nodes);tick(1.22);paint(s)
 }
-function paint(s){s.slots.forEach((o,j)=>{let lit=j===s.index,url=(lit?o.on:o.off).url;o.panel.style=o.base+(url?`background:url("${url}") center/contain no-repeat;`:'');o.face.style=o.image+`border:${lit?3:2}px solid ${lit?gold:'#91b4c2'};box-shadow:0 3px 9px #0007;`})
+function paint(s){s.slots.forEach((o,j)=>{let lit=j===s.index,url=(lit?o.on:o.off).url;o.panel.style=o.base+(url?`background:url("${url}") center/contain no-repeat;`:'');o.face.style=touchFX+(lit?focusFX:'')+';'+o.image+`border:${lit?3:2}px solid ${lit?gold:'#91b4c2'};box-shadow:0 3px 9px #0007;`})
  s.title.text=name(s.list[s.index]);s.note.text=s.index===s.n-1?'CURRENT':s.index<s.recent?'RECENT':'CAST'
 }
 function close(p,i){let s=p.relay,v=p.voyage;destroy(s.root);p.relay=null

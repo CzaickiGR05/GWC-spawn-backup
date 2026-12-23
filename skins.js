@@ -1,3 +1,4 @@
+import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
 import {capKey,hint,heading} from './chrome'
 import {cast,ENABLE_GANNOIDS_ECONOMY as economy} from './catalog'
@@ -22,14 +23,14 @@ export function openSkins(p,i){let hero=cast[i],cat=hero.skinCategories.map(c=>t
  filter(s);tick();layout(p,s);spin(s,0)
 }
 function layout(p,s){
- if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false
+ const first=!s.root;if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.99,touch=pointer.touch,mini=h<490||w<760,u=Math.min(w/(portrait?390:1250),h/(portrait?780:740)),f=n=>`font-size:${Math.max(mini?10:11,n*u)}px;`,inset=w*.038,gap=13*u
  const hero=s.hero,skin=s.skin,own=equipped(p,hero),on=own===skin,available=enabled(skin,p),tabs=s.tabs.length>1,category=hero.skinCategories.find(c=>c.id===skin.categoryId),pad=!!p.voyage.lt.label
  const top=y+h*.12,bottom=y+h*.882,side=portrait?Math.round(w*.42):Math.min(w*.244,h*.535),gridW=portrait?w-2*inset:Math.min(w*.347,h*.73),gx=x+inset,gy=portrait?y+h*.64:top,gh=bottom-gy,rx=x+w-side-Math.max(inset,Math.min(w*.128,55)),ih=portrait?gy-top-gap:bottom-top,stageL=portrait?gx:gx+gridW,stageR=rx,stageB=top+ih,sw=stageR-stageL,sh=stageB-top
  const cx=(stageL+stageR)*.5,cy=top+sh*.47
  s.layout={cx,cy,sw:sw*.92,sh:sh*.92,bx:gx+gridW*.49,by:gy+gh*.47,bw:Math.min(gridW*.55,gh*.74,h*.32),stageL,stageR,stageB,top,gx,gy,gridW,gh}
  const nodes=[]
- function button(key,style,text='',kids=[]){let b=spawn({style:style+'cursor:pointer;&:hover{filter:brightness(1.3)}&:active{transform:scale(.96)}',text,children:kids,press:{}});s.keys.push([key,b]);return b}
+ function button(key,style,text='',kids=[]){let b=spawn({style:touchFX+';'+style+'cursor:pointer;&:hover{filter:brightness(1.3)}&:active{transform:scale(.96)}',text,children:kids,press:{}});s.keys.push([key,b]);return b}
  const label=(str,n=13,c=gold)=>box(cap+f(n)+`color:${c};`,str)
  const count=hero.skins.filter(enabled).length+' / '+hero.skins.length
  nodes.push(box(abs+'inset:0;pointer-events:none;background:linear-gradient(#03121bba,transparent 36%,transparent 68%,#05111adc);'))
@@ -58,7 +59,7 @@ function layout(p,s){
  for(let c=0;c<line.ids.length;c++){
  let j=line.ids[c],t=s.list[j],focused=skin===t,dx=gx+padX+c*(cell+gap),dy=gy+py+labelH+gap*.26
  if(nameH)grid.push(box(rect(dx-gx-gap*.42,dy-gy+cell*.88+3,cell+gap*.84,nameH)+center+f(t.id==="spiderman_fanfilms_goblins_last_stand"?10:quartet?14:12)+`${t.id==='dp_standalone_usm_series'?`font-size:${Math.min(10.8*u,cell*.12,nameH*.318)}px;line-height:1.02;`:s.i>=4?`font-size:${Math.min(13*u,cell/(Math.max(...t.name.split(" ").map(a=>a.length))*.61))}px;`:""}color:${focused?ivory:steel};text-align:center;font-weight:700;`,t.id==="spiderman_fanfilms_goblins_last_stand"?"Goblin’s Last Stand":t.name))
- s.tiles.push({dx,dy,w:cell,h:cell*.88,t});grid.push(button('pick'+j,rect(dx-gx,dy-gy,cell,cell*.88)+picture(s.i,t)+`border:2px solid ${focused?'#ffe2a1':'#91b4cd80'};box-shadow:0 0 0 ${focused?3:1}px ${focused?red:'#071520'};`+f(16),'',[...(!bust(s.i,t)?[box(abs+center+'inset:0;color:#f1cc82;font-weight:900;','◇')]:[]),...(!enabled(t,p)?[padlock()]:[]),...(own===t?[badge()]:[])]))}
+ s.tiles.push({dx,dy,w:cell,h:cell*.88,t});grid.push(button('pick'+j,(first?enter(j):focused?focusFX:'')+';'+rect(dx-gx,dy-gy,cell,cell*.88)+picture(s.i,t)+`border:2px solid ${focused?'#ffe2a1':'#91b4cd80'};box-shadow:0 0 0 ${focused?3:1}px ${focused?red:'#071520'};`+f(16),'',[...(!bust(s.i,t)?[box(abs+center+'inset:0;color:#f1cc82;font-weight:900;','◇')]:[]),...(!enabled(t,p)?[padlock()]:[]),...(own===t?[badge()]:[])]))}
  }
  s.moveGrid=q=>rect(0,-q*rh,gridW,lines.length*rh)
  s.sheet=box(s.moveGrid(s.slide),'',grid)
@@ -87,7 +88,7 @@ function layout(p,s){
  function guide(key,glyph,name,c=ivory){let bits=[hint(glyph,name)];let css=row+'gap:.48em;height:100%;white-space:nowrap;';return key?button(key,css,'',bits):box(css,'',bits)}
  let groups=[guide('equip',touch?'':pad?'✕':'Enter',portrait?'Equip':'Equip Skin','#82c3ff'),guide('back',touch?'':pad?'○':'Esc','Back','#ff7e6e'),guide(null,touch?'':pad?'R':'Drag',touch?'Drag to turn':'Rotate'),...(!touch?[guide(null,pad?'L2 / R2':'Scroll','Zoom')]:[]),...(tabs?[guide('next',touch?'':pad?'L1 / R1':'Q / E',portrait?'Tabs':'Category')]:[])]
  nodes.push(box(rect(x,y+h*.898,w,h*.102)+row+`padding:0 ${inset}px;justify-content:space-between;background:#071722;border-top:1px solid #acccd547;`+f(portrait?13:16),'',groups))
- nodes.push(collider());s.root=box(abs+'inset:0;font-family:Segoe UI,Arial,sans-serif;color:#fff1d3;z-index:110;','',nodes);s.signature=[x,y,w,h,pad,touch].join('/')
+ nodes.push(collider());s.root=box((first?enter(0,1):'')+';'+abs+'inset:0;font-family:Segoe UI,Arial,sans-serif;color:#fff1d3;z-index:110;','',nodes);s.signature=[x,y,w,h,pad,touch].join('/')
 }
 function focus(s,t){if(!t||s.skin===t)return;s.skin=t;if(!bust(s.i,t)&&s.queue[0]!==t){s.queue=[t,...s.queue.filter(a=>a!==t)];s.age=0}s.refresh=true;s.reveal=true;tick()}
 import {thorPhotos} from './odinson'
