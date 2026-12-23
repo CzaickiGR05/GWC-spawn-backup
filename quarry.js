@@ -1,0 +1,12 @@
+import {ground,mat,zone} from './overworld'
+import {colors,structures} from './blocks'
+export const schema='u16',local=true,bounds=180,attributes={rock:'float32x4'}
+const rgb=colors.map(s=>s.match(/../g).map(a=>(parseInt(a,16)/255)**2.2))
+let groups
+export function mesh(m,l,t){let n=t.quarry,X=n%16*36-288,Z=Math.floor(n/16)*36-288
+if(!groups){groups={};structures((x,y,z,w,h,d,k)=>{let i=Math.floor((x+288)/36)+16*Math.floor((z+288)/36);(groups[i]??=[]).push([x-w/2,y,z-d/2,w,h,d,k])})}
+function box(x,y,z,w,h,d,k,top=false){let col=rgb[k],p=(i)=>m.vertex(x-X+(i&1)*w,y+(i>>1&1)*h,z-Z+(i>>2)*d,...col,k),q=(a,b,c,e)=>{p(a);p(b);p(c);p(a);p(c);p(e)};q(2,6,7,3);if(top)return;q(0,1,5,4);q(0,2,3,1);q(4,5,7,6);q(0,4,6,2);q(1,3,7,5)}
+for(let x=X;x<X+36;x++)for(let z=Z;z<Z+36;z++){let y=ground(x,z),k=mat(x,z,y),low=Math.min(y,ground(x-1,z),ground(x+1,z),ground(x,z-1),ground(x,z+1));if(y===24&&k===18)low=24-Math.floor(4+(.5+.5*Math.cos(Math.hypot(x-210,z-167)*.085))*16);box(x,low,z,1,y-low,1,k,low===y)}for(let a of groups[n]||[])box(...a)}
+export const shader=`struct VertexOutput{at:vec3f,rock:vec4f}
+fn vertex(v:VertexInput,k:Thing)->VertexOutput{return VertexOutput(toWorld(v.at,k),v.rock);}
+fn fragment(c:VertexOutput)->Lit{let p=c.at;let k=c.rock.a;let uv=select(select(p.xy,p.zy,abs(c.normal.x)>.6),p.xz,abs(c.normal.y)>.6);let f=floor(uv*16.);let r=fract(sin(dot(f,vec2f(13.17,41.41)))*3417.);var a=c.rock.rgb*(.74+r*.46);if(k==0.&&c.normal.y<.5&&fract(p.y)<.78){a=vec3f(.31,.14,.056)*(.72+.52*r);}if(k==1.||k==2.||k==9.){a*=select(.52,1.,fract(uv.y*4.)>.07)*(.84+.26*fract(sin(f.y)*341.));}if(k==7.){a*=.66+.56*fract(floor(p.y)*.382);}a*=select(.84,1.,min(fract(uv.x),fract(uv.y))>.024);let glow=k==12.||k==15.||k==20.;return Lit(a,p,c.normal,.91,0.,select(vec3f(0.),a*1.25,glow));}`
