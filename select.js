@@ -42,10 +42,10 @@ export function clearSelection(){
  // Old live edits could leave the individual screen layers detached from the menu.
  for(const b of having('style','children')){
  const s=b.style
- if((s==='position:absolute;inset:0;pointer-events:none;'&&b.children.length===2&&b.children[0]?.style?.includes('height:1.15vmin;'))||(s.startsWith('position:absolute;left:')&&s.endsWith('background:#102634;'))||s.startsWith('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;')||(s.startsWith('position:absolute;left:')&&s.includes(';top:')&&b.children.length===5&&b.children[0]?.style?.includes('height:11%;justify-content:space-between;')))destroy(b)
+ if(s===fill+'background:#102634;'||(s==='position:absolute;inset:0;pointer-events:none;'&&b.children.length===2&&b.children[0]?.style?.includes('height:1.15vmin;'))||(s.startsWith('position:absolute;left:')&&s.endsWith('background:#102634;'))||s.startsWith('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;')||(s.startsWith('position:absolute;left:')&&s.includes(';top:')&&b.children.length===5&&b.children[0]?.style?.includes('height:11%;justify-content:space-between;')))destroy(b)
  }
 }
-let reclaimed=null
+let reclaimed=false
 on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?(!bust(15,cast[15].skins[0])?cast[15].skins[0]:!bust(14,cast[14].skins[0])?cast[14].skins[0]:!bust(9,equipped(p,cast[9]))?equipped(p,cast[9]):!bust(8,equipped(p,cast[8]))?equipped(p,cast[8]):!bust(7,cast[7].skins[0])?cast[7].skins[0]:!bust(6,cast[6].skins[0])?cast[6].skins[0]:bust(4,cast[4].skins[0])?equipped(p,cast[3]):cast[4].skins[0]):null);if(m===1||m===2){reclaimed=false;return}if(!reclaimed||root){clearSelection();reclaimed=true}}})
 export function select(p,nav,photos=[]){
  if(!swept){
@@ -132,7 +132,7 @@ export function select(p,nav,photos=[]){
  content=box(center+'height:75%;flex-direction:column;gap:4vh;','',[box(center+`gap:${gutter}px;flex-direction:${portrait?'column':'row'};`,tiles.length?'':'No matches',tiles),box(center+'gap:1em;background:#192935;border-bottom:2px solid #ff593e;padding:.75em;'+f(tall?13:19),'',tiles.length?[button('left',center+'padding:.3em;','‹'),box('font-weight:900;color:#fff1ce;',a.franchise.toUpperCase()),box('color:#c7d8df;',a.name.replace('Marvel — ','')),box('color:#ffba76;',qty+' playable'),button('right',center+'padding:.3em;','›')]:[])])
  }else{
  const span=w*.9-Math.max(0,58-w*.05),count=visible.length,across=Math.max(1,Math.min(count,tall?4:Math.max(7,Math.floor(w/h*3)))),rows=Math.max(1,Math.ceil(count/across)),gap=Math.min(w*.038,h*.019),width=Math.floor(Math.min((span-gap*(across-1))/across,(h*.431-gap*(rows-1))/rows/1.18)),height=Math.floor(width*1.18),gridH=rows*height+(rows-1)*gap,top=Math.floor(h*.453-gridH*.5),start=(span-width*across-gap*(across-1))/2
- const masks=[box(fill+'background:#102634;')]
+ const masks=[]
  select.across=across
  const tiles=visible.map((i,j)=>{
  const line=Math.floor(j/across),n=Math.min(across,count-line*across),left=start+((across-n)*.5+j%across)*(width+gap),cardY=top+line*(height+gap)
@@ -142,7 +142,7 @@ export function select(p,nav,photos=[]){
  const icon=button('bio'+i,center+'position:absolute;right:6%;top:6%;width:2em;height:2em;border-radius:50%;border:1px solid #ffffffac;background:#102029cc;font:italic bold '+Math.max(9,width*.068)+'px Georgia;','i')
  return box(`position:absolute;left:${left}px;top:${cardY-h*.125}px;width:${width}px;height:${height}px;overflow:hidden;border:3px solid ${idx===i?'#ff5234':'#7a878e'};${idx===i?'transform:scale(1.045);box-shadow:0 0 22px #ff432d8c;':''}`+(worn?image(worn,'center top','100% auto')+'background-color:#112332;box-shadow:inset 0 0 12px #8fd4fd36;':(items[i].portrait||portraits[i]?image(items[i].portrait||portraits[i]):'background:#19374b;')),'',[hit,icon])})
  content=box('height:75%;position:relative;','',[box(center+'position:absolute;top:1%;width:100%;height:10%;gap:1em;','',[button('frPrev',center,'',[capKey(pointer.touch?'‹':v.lt.label?'L1':'PgUp')]),button('directory',pageBtn+'border-radius:3em;gap:.8em;','',[...(pointer.touch?[]:[capKey(v.lt.label?'L3':'F')]),box('',(cast[idx]?.universe||'Franchise')+'   ▾')]),button('frNext',center,'',[capKey(pointer.touch?'›':v.lt.label?'R1':'PgDn')])]),...(!all.length?[box(center+'height:85%;','NO MATCHES')]:[]),...tiles,...(all.length?[box(center+`position:absolute;bottom:13%;width:100%;height:13%;flex-wrap:wrap;gap:.6em;text-align:center;`+f(tall?12:17),'',[box('font-weight:900;color:#ffcc87;',hero.name),box('color:#d3e2ea;',[...new Set([hero.universe,hero.subcategory].filter(Boolean))].join(" • ")),box('font-weight:700;',' / '+equipped(p,hero).name)]),box(center+'position:absolute;bottom:1%;width:100%;gap:1em;'+f(16),'',[...pagesUI,button('ok',hot+'padding:.42em 2em;',locked?'UNLOCK    ›':'DEPLOY    ›')])]:[])])
- if(all.length&&!details)windows=masks
+ if(all.length&&!details)windows=[box(fill+'background:#102634;')]
  }
  const foot=box(center+'height:11%;gap:1em;flex-wrap:wrap;'+f(tall?11:16),'',[['ok','Enter','✕',directory||world?'Select':'Deploy'],['back','Backspace','○','Back'],['search','T','△','Search'],...(!directory&&!world&&!search?[['skins','C','R2','Skins'],['info','I','□','Profile']]:[]),...(v.inGame?[['pause','Esc','Options','Resume']]:[])].map(([k,b,d,t])=>button(k,center,'',[hint(v.lt.label?d:b,t)])))
  const panel=box(`position:absolute;left:${x+w*.05}px;top:${y}px;width:${w*.90}px;height:${h}px;`,'',[navBar,box('height:1.5%;'),content,box('height:1.5%;'),foot])
@@ -195,3 +195,6 @@ function finder(w,h,x,y,world,hits,names){
  }else body.push(box(at(L,Y+H+s*4,W,s*2.5)+center+label+'color:#b5ced7;',pointer.touch?'TAP GO TO SEE RESULTS':'ENTER   /   RESULTS      •      ESC   /   BACK'))
  return spawn({press:{},style:fill+'background:radial-gradient(ellipse at 50% 10%,#153849f7,#050f18fa 80%);',children:body})
 }
+// Retire backdrops left by an empty search in a live session.
+let retireDetached=true
+on('frame',()=>{if(retireDetached){retireDetached=false;for(const b of having('style'))if(b.style===fill+'background:#102634;'&&!b.select)destroy(b)}})
