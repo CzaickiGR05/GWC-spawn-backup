@@ -6,6 +6,7 @@ function add(at,data){let o=spawn({voxelTrip:true,at,...data});items.push(o);ret
 export function step(dt){let p=mainCamera?.eye?.own,v=p?.voyage,a=v?.seat?.at||p?.deck?.boat?.at||p?.at;if(!v?.inGame||a?.space!==10){if(items.length){for(let o of items)destroy(o);items=[];last=-1;if(banner)destroy(banner);banner=null;for(let node of [vol,windLevel])if(node){node.gain.cancelScheduledValues(ctx.currentTime);node.gain.value=0}}return}
 if(!items.length){if(p.at.x===42&&p.at.z===62)mainCamera.eye.look.tilt=.22;for(let i=0;i<256;i++)add([10,i%16*36-288,0,Math.floor(i/16)*36-288],{quarry:i,passable:false});add([10,0,-41.35,0],{passable:false,color:[.48,.16,255],size:[1800,80,1800],'water/body':{clear:11,waves:[.08,.16]}});for(let i=0;i<6;i++){let o=add([10,0,6,102],{trader:true,rotation:[0,0,0],passable:true});o.route=i+1}}
 if(!items.hasProps){items.hasProps=true;for(let i=0;i<256;i++)add([10,i%16*36-288,0,Math.floor(i/16)*36-288],{quarry:i+256,passable:false})}
+if(!items.hasLeaves){items.hasLeaves=true;for(let i=0;i<256;i++)add([10,i%16*36-288,0,Math.floor(i/16)*36-288],{quarry:i+512,passable:false})}
 let {x,z}=a,r=Math.hypot(x,z),k=zone(x,z),i=sites.findIndex(([,u,w],j)=>Math.hypot(x-u,z-w)<(j===0?66:35));if(r>306){a.x*=1-dt*.14;a.z*=1-dt*.14}
 for(let o of items)if(o.route){let t=time.now*.3+o.route;o.at.x=Math.sin(t)*12;o.at.z=103+Math.cos(t)*12;o.rotation.y=t-1.57}
 if(i!==last){last=i;until=time.now+3.2}let gate=Math.hypot(x-137,z-104)<5||Math.hypot(x-210,z-167)<5
