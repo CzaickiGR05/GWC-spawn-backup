@@ -636,3 +636,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 
 2026-12-23 • Gremlins (destination 6, space 11). Square debut facing the tree, 12 map pins including Kingston Bridge. My timing: 18 minutes per day. E beside the square benches advances noon → dusk → 1am. Water raises rogues; evade light, draw them to scraps at night, fight or flee. West snow to east wet pavement. No story unlock required.
 2026-12-23 — Gremlins: replace the western grid with a square ring and curved residential routes to each landmark. East uses generic NY brick and glass only. Road and map share the same curves. Trace the coast once instead of sampling the whole map on open (soft-lock report).
+
+2026-12-23 • Kingston Cinema moved to the northwest corner by the bank per creator; stop 4 follows it. Marquee: Snow White and the Seven Dwarves.
