@@ -223,7 +223,7 @@ fn fog(at:vec3f)->vec4f{
  if(u32(camera.space)==9u){// Advect the banks in world space, with finer curls lifted off the lake.
  let q=at.xz-vec2f(.58,.21)*camera.time;
  let wide=grained(q*.00041+at.y*.00031).xy;
- let folds=grained(q*.00124+wide*.007+vec2f(.00045,-.00031)*at.y).yz;
+ let folds=grained(q*.00124+wide*.007+vec2f(.00045,-.00031)*at.y).yx;
  let wisps=grained(q*.0031+folds*.009+vec2f(.0013*at.y,camera.time*.00039)).x;
  let vapor=wide.x*.44+folds.x*.34+wisps*.22;
  let banks=smoothstep(.33,.72,vapor);
