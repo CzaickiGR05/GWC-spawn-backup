@@ -1,3 +1,4 @@
+import {depthCharge} from './depthCharge'
 import {pressure as vuBlast,hitRide as vuHit} from './damage'
 import './pumpkinBurst'
 import {damageCrate,damageShark} from './umRate'
@@ -16,8 +17,9 @@ function blast(o,g){
  hit(o,g?16:6,g?999:61,g)
  const at=[a.space,o.x,o.y+.18,o.z],scale=g?1.45:1,dist=hypot(o.x-a.x,o.y-a.y,o.z-a.z),kick=max(0,1-dist/(32*scale))
  if(kick)p.impactTime=max(p.impactTime??-10,t-.49+.38*kick)
- sound('cdn/sfx-heavy-explosion.mp3',at,{gain:g?.58:.94,rate:.94+Math.random()*.1})
- sound('cdn/sfx-massive-bass-heavy-explosion-and-falling-debris.mp3',at,{gain:g?.51:.68,rate:g?.79:.94})
+ if(depthCharge(a.space,o.x,o.y,o.z,scale))return
+ sound('cdn/sfx-heavy-explosion.mp3',at,{gain:g?.89:1.55,rate:.94+Math.random()*.1})
+ sound('cdn/sfx-massive-bass-heavy-explosion-and-falling-debris.mp3',at,{gain:g?.76:1.18,rate:g?.79:.94})
  for(let i=0;i<8;i++){
   let angle=2.4*i+t,r=i?(.48+Math.random()*.82)*scale:0,w=scale*(i?.82+Math.random()*.76:2.28)
   let puff=spawn({at:[a.space,o.x+cos(angle)*r,o.y+.27+(i?Math.random()*1.2:.17),o.z+sin(angle)*r],passable:true,size:[w,w,w],pumpkinBurst:{age:0,green:g?1:0,seed:Math.random()*30},color:g?[.91,.19,134]:[.9,.14,65],ends:t+1.65})

@@ -1,3 +1,4 @@
+import {depthCharge} from './depthCharge'
 import {currents} from "./waterForce"
 import {plunge} from './plunge'
 import {guide} from './closeFight'
@@ -190,7 +191,7 @@ if(ult>0&&salvo){
  if(ult<.51&&was>=.51){line(hand,dest,q?11:9,.025,.14);audio(q?'cdn/sfx-harpoon-gun-twang.mp3':'cdn/sfx-revolver-shot.mp3',p,1.45);p.shotAt=time.now}
  if(ult>0)return
  ult=0;power=true;p.impactTime=time.now;p.dramatic=null;salvo=null
- shock(dest.x,dest.y,dest.z,7);burstNear(dest.x,dest.y,dest.z,5);for(let t of near([mainCamera.at.space,dest.x,dest.y,dest.z],5,"motorArt"))wound(t,110,-1);let spot=[mainCamera.at.space,dest.x,dest.y+.45,dest.z];audio('cdn/sfx-massive-explosion-boom.mp3',spot,2)
+ shock(dest.x,dest.y,dest.z,7);burstNear(dest.x,dest.y,dest.z,5);for(let t of near([mainCamera.at.space,dest.x,dest.y,dest.z],5,"motorArt"))wound(t,110,-1);if(depthCharge(mainCamera.at.space,dest.x,dest.y,dest.z))return;let spot=[mainCamera.at.space,dest.x,dest.y+.45,dest.z];audio('cdn/sfx-massive-explosion-boom.mp3',spot,2)
  let flash=make(15,...spot.slice(1));flash['light/lamp']={range:15,intensity:130};flash.color=q?[.85,.11,208]:[.87,.17,56];flash['fx/emit']={fire:q?0:9,mist:q?7:1,smoke:q?0:2,glow:.5,out:8,push:[0,6,0],lasts:.24};fx(flash,.36,(u,d)=>u.light.lamp.intensity*=Math.exp(-14*d))
  for(let i=0;i<18;i++){
  let w=i*2.4,r=.6+i*.123,b=make(15,...spot.slice(1)),h=.46+i%5*.15

@@ -1,3 +1,4 @@
+import {depthCharge} from './depthCharge'
 import {earnUM,objectHit} from './umRate'
 import {drop} from './gannoid'
 import {stress} from './coach'
@@ -40,9 +41,10 @@ function blast(t,boat){
  shock(b.x,b.y+1,b.z,11,b.space);t.kick={y:b.y,x:r.x,z:r.z,turn:r.y,vy:boat?1.15:3.25,age:0,bounces:0}
  const distance=b.space!==mainCamera.at.space?Infinity:Math.hypot(mainCamera.at.x-b.x,mainCamera.at.y-b.y,mainCamera.at.z-b.z)
  let level=Math.min(1,16/Math.max(1,distance))
+ if(depthCharge(b.space,b.x,b.y+.3,b.z,1.25)){t.blazing=0;return}
  if(distance<120){
  t.kick.vol=level
- sound('cdn/sfx-cinematic-vehicle-detonation-sharp-crack-sub-bass-fireball-roar-metal-debris-raining-down-long-tail.mp3',null,{gain:level*.84})
+ sound('cdn/sfx-cinematic-vehicle-detonation-sharp-crack-sub-bass-fireball-roar-metal-debris-raining-down-long-tail.mp3',null,{gain:level*1.18})
  sound('cdn/sfx-massive-explosion-boom.mp3',null,{gain:level*.74,rate:1.24,group:'sfx'})
  sound('cdn/sfx-massive-explosion-boom.mp3',null,{gain:level*.77,rate:.48,group:'sfx'})
  sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',[b.space,b.x,b.y+2,b.z],{gain:1.9,rate:1.25})}
@@ -65,11 +67,11 @@ function recoil(t,dt,boat){let k=t.kick;k.age+=dt;
  r.z=k.z+(t.originX||1)*scale*.68*Math.sin(q*3.15)*fall
  r.y=k.turn+scale*.21*Math.min(1,q*1.1)*(t.originX||1)
  if(q>2.6){b.y=k.y;r.x=k.x;r.z=k.z;t.kick=null}}
-export function step(dt){for(let d of having('puncture'))if(!d.at.parent?.at)destroy(d);for(let t of having('motorArt','damage')){if(!dt||!t.heat||t.depth>.7)continue
+export function step(dt){for(let d of having('puncture'))if(!d.at.parent?.at)destroy(d);for(let t of having('motorArt','damage')){if(!dt||!t.heat)continue
  let boat=byId.get(t.motorArt).sea
  if(t.fuse&&!t.ruined&&time.now>t.fuse)blast(t,boat)
  if(t.kick)recoil(t,dt,boat)
- if((t.heat>32||t.harm>55)&&(!t.ruined||t.blazing>time.now)&&time.now>(t.puff||0)){
+ if(!(t.depth>.7)&&(t.heat>32||t.harm>55)&&(!t.ruined||t.blazing>time.now)&&time.now>(t.puff||0)){
  t.puff=time.now+.23
  for(let i=0;i<6;i++){
  if(!t.ruined&&Math.floor(i/2)!==(t.originZ>0?2:0))continue
