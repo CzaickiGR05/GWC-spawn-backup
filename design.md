@@ -587,3 +587,4 @@ Steve uses his existing 165 HP fallback profile for crash and blast damage too.
 2026-12-23 • City arrival lines now require New York coordinates, not just Marvel world membership. Suppress New York references on other maps, in vehicles and emotes.
 2026-12-23 Scout from supplied PEAK reference: Orange Scoutmaster only. The Kiln, airplane and LBO stubbed; five-hour hook. My tuning: four seconds grip, 13 m/s boost, 23/32/59 combo, 44 flare, 72 plunge. Revised skillet at 0/.8/2.2/3.2/4 seconds, 6 m eruption 150 plus three ticks of 8 regular only. Boss caps retained.
 2026-12-23 • Scout Standalone slots 2–6 per supplied references, shared movement rig, unchanged Slot 1. No bugle or scenery.
+2026-12-23 Scout emotes are gesture only, no dialogue or captions.
