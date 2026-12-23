@@ -10,12 +10,13 @@ export const schema={burn:'f32',wear:'f32',engine:'f32',left:'f32',right:'f32',n
 export function wound(t,n,z,side=0,y=1,panel=null){if(!t?.at||t.motorArt===undefined||t.ruined)return
 stress(t,n,z,side,panel);let boat=byId.get(t.motorArt).sea,critical=boat?z>.6&&y<2.3:z<-.75&&y<1.48||z>1.36&&y<1.18
 
-t.harm=Math.min(100,(t.harm||0)+n*.48);t.heat=(t.heat||0)+(critical?n:n*.08);if(!t.damage)t.damage={wear:t.harm/100};else t.damage.wear=t.harm/100
+t.harm=Math.min(100,(t.harm||0)+n*.48);t.heat=(t.heat||0)+(critical?n:n*.08);
 let def=byId.get(t.motorArt),end=z/def.l,zoneKey=y>(boat?3.2:def.w<.6?1.04:1.22)?'glass':end<-.45?'nose':end>.45?'tail':side<0?'left':'right'
-let panelHP=t.damage,old=panelHP[zoneKey]||0
+let panelHP=t.damage||t.initialDent||{};panelHP.wear=t.harm/100;let old=panelHP[zoneKey]||0
 panelHP[zoneKey]=Math.min(1,old+n/(zoneKey==='glass'?32:85))
 if(critical||def.w<.6&&y<.8)panelHP.engine=Math.min(1,(panelHP.engine||0)+n/98)
 if(old<1&&panelHP[zoneKey]>=1){let at=[t.at.space,t.at.x,t.at.y+y,t.at.z];sound(zoneKey==='glass'?'cdn/sfx-small-glass-crack-tinkling-shards.mp3':'cdn/sfx-heavy-dull-vehicle-body-collision.mp3',at,{gain:.55})}
+if(!t.damage){t.initialDent=panelHP;t.damage=panelHP}
 if(t.heat>=95&&!t.fuse){t.fuse=time.now+1.65;t.originZ=Math.sign(z)||-1;t.originX=Math.sign(side)||1}}
 export function hitRide(t,h,n){let wheel=t?.rolling!==undefined?t:null;let part=t?.coach!==undefined?t:null;if(part)t=t.at.parent;if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;if(t.ruined||tireHit(t,h,wheel))return true;if(part){let r=t.rotation,c=Math.cos(r.y),s=Math.sin(r.y),x=h.x-t.at.x,z=h.z-t.at.z;dent(part,{x:x*c-z*s,y:h.y-t.at.y,z:x*s+z*c,nx:h.nx*c-h.nz*s,ny:h.ny,nz:h.nx*s+h.nz*c})}else dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);let prior=t.harm||0;wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y,part);if(t.harm>prior)objectHit(t,t.harm-prior);return true}
 function zone(t,i,boat){
