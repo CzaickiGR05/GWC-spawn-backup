@@ -465,3 +465,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Water entry scales spray, foam, sound and dive with build and fall. Swimmers rise again; Jason keeps sinking.
 2026-12-23 • Rise accelerates from the bottom of the plunge then eases to the moving surface. Moving through water sounds strokes or wading steps.
 2026-12-23 • Water responds to motion, takeoff, low flight, swings, specials, targeted fire and impact beats. Surface-only feedback never awards UM.
+2026-12-23 • Flight pressure pushes water out under jets; faster passes leave paired bow crests along the real path, attenuated by clearance and blocked by solid decks.

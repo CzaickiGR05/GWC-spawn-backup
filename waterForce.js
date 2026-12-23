@@ -1,3 +1,4 @@
+import {airWash} from "./wash"
 import {level} from 'lib/water'
 import {raycast} from 'lib/ray'
 const {sin,cos,min,max,hypot,abs}=Math
@@ -14,13 +15,20 @@ export function currents(p,input){
  let a=p.at,v=p.voyage,m=p.motion.move,t=time.now,h=v.hero,s=a.space
  if(!m||v.mode!==3||v.seat||p.deck||a.parent||!mainCamera||!time.scale)return
  let r=p.strikeYaw??p.rotation.y,x=-sin(r),z=-cos(r),speed=hypot(m.x,m.z),mass=Math.sqrt(p.size.x*p.size.y/1.08),jet=v.hover||v.jet>0||v.gobFly||p.walk.jump.held&&m.airborne&&[4,5,11,13].includes(h)
+ if((m.airborne||jet)&&!m.swims&&(jet||speed>7||p.steel?.jet||h===13)&&t>=(p.airTrace??0)){
+ p.airTrace=t+.045;let y=level(s,a.x,a.z),gap=a.y-y-p.size.y*.39,drive=jet||h===11&&p.steel?.jet||h===13&&Math.abs(m.vy)<3,limit=drive?7:4;
+ if(gap>-.25&&gap<limit){let block=raycast([s,a.x,a.y,a.z],[0,-1,0],a.y-y,p);if(!block||block.y<=y+.12){
+ let u=speed>1?m.x/speed:x,w=speed>1?m.z/speed:z,fast=min(1,speed/23),push=min(1.6,mass*((drive?.64:0)+fast*.71+max(0,-m.vy)*.018))*Math.pow(1-max(0,gap)/limit,1.7);
+ if(push>.035){let span=.4*mass+.18*max(0,gap),offset=min(1.2,.045*speed),X=a.x-u*offset,Z=a.z-w*offset;airWash(s,X,Z,u,w,fast,push,span);
+ if(t>=(p.sprayTick??0)){p.sprayTick=t+.13;for(let side of [-1,1]){let b=side*span*(.72+fast*.48);spawn({at:[s,X+w*b,y,Z-u*b],passable:true,ends:t+.32,"water/wake":{wide:span*(.62+push)},"fx/emit":{mist:push*6,out:push*1.9,push:[w*b*4-u*fast*5,push*1.5,-u*b*4-w*fast*5],lasts:.39}})}}
+ }}}}
  if(t>=(p.waterTick??0)){
  p.waterTick=t+.17;let y=level(s,a.x,a.z),alt=a.y-y
  if(Number.isFinite(y)){
  if(alt<p.size.y*.52&&alt> -1.6){
  if(speed>.48){let w=p.size.x*.52;for(let side of [-1,1]){let k=side*w/speed;ripple(s,a.x+k*m.z-m.x*.058,y,a.z-k*m.x-m.z*.058,min(.44,.042*speed*mass),true)}}
  if(m.vy>1.4&&t>(p.liftWake??0)){p.liftWake=t+.47;ripple(s,a.x,y,a.z,min(1.4,mass*m.vy*.057))}
- }else if(alt>0&&alt<5.6&&(jet||speed>12))surface(p,a.x,a.z,5.6,(jet?.74:.33)*(1-alt/5.6)*mass,true)
+ }
  }}
  if(input.fight&&t>=(p.wetSwing??0)){p.wetSwing=t+.23;let side=p.slashSide=-(p.slashSide||1);for(let k of [-1,0,1]){let angle=r+side*k*.52;surface(p,a.x-sin(angle)*mass, a.z-cos(angle)*mass,p.size.y*.64,.49*mass*(1+k*.21),k!==0)}}
  if(input.trick)surface(p,a.x+x*.6,a.z+z*.6,p.size.y*.68,.67*mass)
