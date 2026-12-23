@@ -1,3 +1,4 @@
+import {hasRead} from './readActive'
 import {delivery} from './delivery'
 import {damageCrate,damageShark} from './umRate'
 import {foes,realmHit} from './realm'
@@ -86,4 +87,4 @@ export function linebacker(p,dt,input,boxes,fish,remove){
  flight.land=()=>{if(a.space!==at0[0])return;if(target?.at&&list.includes(target)&&!(target===fish&&!v.boss))hit(target,39);else if(surface&&dist===surface.distance)rebound(p,surface,d);if(target||surface)burst([a.space,x+X,y+Y,z+Z],.58)}
 }
 const voices=['cdn/value.18a2c529ee9b6629fc3eef5321cdf83388e4fae6168cdc33de16e141fd12f4d3.mp3', 'cdn/value.13c7ecd8afa895ce8aa8c9364a8e2304dedb8e70d08fd0128582275442adb118.mp3', 'cdn/value.9e2c6aadbc3de38ed393c414fc975acff2d5bfa9983e7193d6b8b4a645477ca2.mp3', 'cdn/value.e69eef26d2a97be4eb2c47c26fb84ceec643f282e473c4658c2c7485e9b4d6a8.mp3']
-export function shout(p,k){let j=p.grid||(p.grid={});j.em=time.now+(k===4?2:2.6);j.spoke=time.now;j.sign=k;j.idle=0;if(k<4){p.gridVoice?.stop(.08);p.gridVoice=sound(voices[k],p,{rate:delivery(10),group:'voice'})}}
+export function shout(p,k){let j=p.grid||(p.grid={});j.em=time.now+(k===4?2:2.6);j.spoke=time.now;j.sign=k;j.idle=0;if(k<4&&!hasRead(p)){p.gridVoice?.stop(.08);p.gridVoice=sound(voices[k],p,{rate:delivery(10),group:'voice'})}}

@@ -1,3 +1,4 @@
+import {hasRead} from './readActive'
 import {depthCharge} from './depthCharge'
 import {pressure as vuBlast,hitRide as vuHit} from './damage'
 import {delivery} from './delivery'
@@ -93,5 +94,5 @@ export function siege(p,dt,input,boxes,fish,remove){
  flight.land=()=>{if(a.space!==at0[0])return;if(target?.at&&list.includes(target)&&!(target===fish&&!v.boss))hit(target,rocket?62:14);else if(surface&&dist===surface.distance)rebound(p,surface,d);if(rocket){vuBlast(a.space,x+X,y+Y,z+Z,6);for(let u of list)if(u!==target&&u.at&&hypot(u.at.x-x-X,u.at.y-y-Y,u.at.z-z-Z)<5)hit(u,47);if(depthCharge(a.space,x+X,y+Y,z+Z))return;tone('cdn/sfx-heavy-explosion.mp3',[a.space,x+X,y+Y,z+Z],1.6);burst([a.space,x+X,y+Y,z+Z],3)}if(target||surface)burst([a.space,x+X,y+Y,z+Z],.58)}
 }
 const voices=['cdn/value.b71485298f440d78db18448b0e3f146c7ddb2a98a94cb5b286dc62e5f65a2c8a.mp3', 'cdn/value.c9544c2ddfad77074ebba6371c906bf8bfc73ce962f28602e67efabec7a74d12.mp3', 'cdn/value.bd78204a3f5f9d0b2954499c99ca2eb2b2897825a641665b82b2f558ca941424.mp3', 'cdn/value.7915ef995f17a6a2d0900956d7b2ea51d4805d8ca4c058b69e2569768cbad3f1.mp3']
-export function taunt(p,k){let j=p.steel||(p.steel={});j.em=time.now+[5,3.6,4,5][k];j.sign=k;p.radio?.stop(.08);p.radio=sound((p.forge?.cut===6?cleanStane:voices)[k],p,{rate:delivery(11),group:'voice'});if(p.forge?.cut!==6&&(k===1||k===2))sound(k===1?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':'cdn/sfx-pressure-steam-hiss.mp3',p)}
+export function taunt(p,k){let j=p.steel||(p.steel={});j.em=time.now+[5,3.6,4,5][k];j.sign=k;p.radio?.stop(.08);if(!hasRead(p))p.radio=sound((p.forge?.cut===6?cleanStane:voices)[k],p,{rate:delivery(11),group:'voice'});if(p.forge?.cut!==6&&(k===1||k===2))sound(k===1?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':'cdn/sfx-pressure-steam-hiss.mp3',p)}
 const cleanStane=['cdn/value.6ffa0234e128966852f5529ae719f33400a8a72aeb1ca44f0dadd7f2bfcdb243.mp3','cdn/value.e06b3a606f6f2e233ec54b5976fb52c2c96eecb9e4087b5a734943e97b6a8d6c.mp3','cdn/value.59753bfcf158c2ff5cc7facb1b7c605edca1c1445fdfccc81ce64a77dc556b1f.mp3','cdn/value.0e5c9faae8f2c886800c63f38fad3b57e89b0b938d328215548cc3bc46e97ecd.mp3']

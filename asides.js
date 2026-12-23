@@ -1,3 +1,4 @@
+import {hasRead} from './readActive'
 import {delivery} from './delivery'
 import {equipped} from './outfits'
 import {wade} from './wade'
@@ -19,7 +20,7 @@ export function jab(p,k){
  quiet()
  if(k<4){j.em=time.now+Math.min(4,len);j.face=k;j.emStart=time.now;j.idle=0}
  else j.surprise=time.now+1.2
- if(equipped(p,wade).disableVoiceLines)return
+ if(hasRead(p)||equipped(p,wade).disableVoiceLines)return
  speaker=sound(src,null,{rate:delivery(8),group:'voice',gain:1});until=time.now+len+.1
  caption=spawn({style:`position:absolute;bottom:${pointer.touch?'29%':'16%'};left:50%;transform:translateX(-50%);max-width:78%;background:linear-gradient(100deg,#170c17f5,#081525e8);border-left:5px solid #dc3348;padding:10px 18px;text-align:center;font:700 clamp(14px,1.52vmin,24px)/1.35 Arial;color:#fff0ce;pointer-events:none;`,text,ends:until})
 }

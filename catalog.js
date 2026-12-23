@@ -1,3 +1,4 @@
+import {castVoices} from './company'
 import {scout} from './summit'
 import {builder} from "./builder"
 import {jason} from "./friday"
@@ -25,6 +26,7 @@ for(const skin of venom.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GA
 for(const skin of norm.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 for(const skin of thor.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 for(const skin of banner.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
+castVoices(cast)
 export function unlocked(p,i){return !!cast[i]&&(!ENABLE_GANNOIDS_ECONOMY||cast[i].isUnlocked||!!((i<32?p.voyage.owned:p.voyage.extendedOwned[(i>>>5)-1])&(1<<i)))}
 export function add(p,n){if(!Number.isSafeInteger(n)||n<=0)return false;p.voyage.gannoidsBalance+=n;return true}
 export function spend(p,n){if(!ENABLE_GANNOIDS_ECONOMY||!Number.isSafeInteger(n)||n<=0||p.voyage.gannoidsBalance<n)return false;p.voyage.gannoidsBalance-=n;return true}

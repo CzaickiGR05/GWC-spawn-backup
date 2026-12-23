@@ -1,3 +1,4 @@
+import {hasRead} from './readActive'
 import {delivery} from './delivery'
 import {sound} from './heroMix'
 const barks=[
@@ -13,6 +14,7 @@ let speech=null,expiry=0,region=0
 export function peterSays(p,k){
  const needed=k===5?2:k===4?1:0
  if(needed&&p.voyage.destination!==needed)return
+ if(hasRead(p)){if(k<4)p.spEmote={k,start:time.now,length:[1.54,1.48,2.1,1.74][k]};return}
  region=needed
  const [line,take,file]=barks[k];speech?.stop(.05);p.bark=speech=sound(file,null,{rate:delivery(3),group:'voice'});expiry=time.now+take
  subt.text='SPIDER-MAN   /   '+line
