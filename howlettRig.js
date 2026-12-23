@@ -37,11 +37,12 @@ function pose(o,p,dt){
   else if(drop||land){a=1.03-land*.63;e=.37;wrist=-.88;d=s*.3}
   else if(leap){a=2.14;d=s*.11;e=.19;wrist=-.17}
   else if(cross||brand){let open=brand?clamp((phase-.8)*9):0;a=1.33-.42*open;d=s*(.17+open*.78);b=s*(.46-.99*open);e=1.35-.64*open;g=s*(-1.08+open*1.31);wrist=.15}
-  else if(spin||attack&&(c===2||i===(c===0?1:0))){let X=c===2&&!spin;a=X?1.91-.8*q:spin?1.52+s*.54*sweep:c===1?.72+q*1.52:1.42+.26*stroke;b=X?s*(.13-sweep*.91):spin?s*sweep*1.33:-s*sweep*1.36;d=X?s*.09:s*.28;e=.24+.42*(1-stroke);wrist=-.23}
+  else if(spin||attack&&(cut===19||c===2||i===(c===0?1:0))){let X=c===2&&!spin;a=X?1.91-.8*q:spin?1.52+s*.54*sweep:c===1?.72+q*1.52:1.42+.26*stroke;b=X?s*(.13-sweep*.91):spin?s*sweep*1.33:-s*sweep*1.36;d=X?s*.09:s*.28;e=.24+.42*(1-stroke);wrist=-.23}
   else if(em===1||em===0&&i||idle===1&&i){a=em===1?2.49+.23*wave:idle===1?.56:1.44;d=s*(em===1?.55:em===0?.28*wave:.07);b=s*.3;e=em===1?.38:idle===1?2.02:1.14;g=-s*.36;f=idle===1?.32*wave:0}
   else if(guard||air||em===2){a=air?.05+s*.46:.42-S*.7;d=s*(air?.78:.39);e=air?.58:em===2?1.62:1.06;b=s*.38;g=-s*.28}
+  if(cut===19&&i){for(let n of [7,5,3])if(o.bits[n]){destroy(o.bits[n]);o.bits[n]=null}}else{
   let arm=part(trunk,2+i,s*.246,.46+shrug*.034,0,a,b,d),fore=part(arm,4+i,0,-.29,0,e,f,g)
-  part(fore,6+i,0,-.26,0,wrist,0,0);if(seat)cheer(seat,s,arm,fore)
+  part(fore,6+i,0,-.26,0,wrist,0,0);if(seat)cheer(seat,s,arm,fore)}
   let knee=seat?1.32:sw?.25:air||grip?1.2+s*.48:land*1.25+.13+(guard?.51:0)+run*max(0,-cos(o.step)*s)*1.02
   let thigh=part(hip,8+i,s*.114,0,0,seat?1.46:sw?st*.42:air||grip?.84+s*.72:S*.73+knee*.54-.02,seat?0:-s*.14,s*(seat?.105:guard?.27:.149))
   part(thigh,10+i,0,-.37,0,-knee)
@@ -55,7 +56,7 @@ function relay(p,j){let v=p.voyage,own=p.player===me
  else{let x=v.clawCue;j.combo=x&3;j.em=(x>>2)&3;j.idle=(x>>4)&3;j.out=x&64;j.len=v.clawLen;j.dive=x&128}}
 export function step(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.loganRig
- if(v.hero!==20||!v.inGame||p.crossing||v.seat?.motorArt===42){if(o){for(let u of o.bits)destroy(u);destroy(o);p.loganRig=null;if(p.player===me)scents(p,false)}if(v.hero!==20||!v.inGame)p.feral=null;continue}
+ if(v.hero!==20||!v.inGame||p.crossing||v.seat?.motorArt===42){if(o){for(let u of o.bits)if(u)destroy(u);destroy(o);p.loganRig=null;if(p.player===me)scents(p,false)}if(v.hero!==20||!v.inGame)p.feral=null;continue}
  if(!o)o=p.loganRig=brawler([p,0,-.9,0],0)
  wear(o,equipped(p,logan))
  if(p.player===me)mutation(p,dt)

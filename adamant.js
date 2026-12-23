@@ -1,3 +1,6 @@
+import {dress as mask2} from './feralFaces'
+import {dress as coat2} from './feralCoat'
+import {dress as limb2} from './feralLimbs'
 import {dress as face} from './howlettFaces'
 import {dress as coat} from './howlettCoats'
 import {dress as limb} from './howlettLimbs'
@@ -32,7 +35,7 @@ if(M>.85){
  s.color*=.935+.115*speck+.052*weave;
  if(part>=2.&&part<=5.&&s.color.r>s.color.b*2.){s.color*=.94+.055*sin(92.*uv.x+4.*sin(50.*p.y))+.1*speck;}
  }
- if(adamant_hp(c.thing)<99.99&&part<8.){
+ if(adamant_hp(c.thing)<99.99&&(part<8.||adamant_cut(c.thing)>=11.)){
  let d=loganTear(p,c.thing);
  if(d>0.){let fibre=.64+.25*sin(790.*uv.x+sin(p.y*65.)*3.)+.21*speck;
  var tissue=mix(vec3f(.45,.162,.092),vec3f(.245,.016,.013)*fibre,smoothstep(.023,.113,d));
@@ -100,6 +103,7 @@ if(adamant_ink(c.thing)==1.){
  tone=mix(dark,tone,smoothstep(width-.02,width+.02,rim));
  s.color=tone*.22;s.emissive+=tone*.78;s.metalness=0.;s.roughness=.97;
 }
+if(M>.965 && adamant_cut(c.thing)==13.){let dentin=vec3f(.94,.66,.256)*(.63+.36*normal.y+.1*speck);s.emissive=mix(.52*dentin,s.emissive,adamant_heat(c.thing));s.color=dentin*.55;s.metalness=0.;}
 if(M>.965 && adamant_cut(c.thing)==9.){
  let heat=adamant_heat(c.thing);let v=abs(dot(normalize(camera.at-c.at),normal));
  let plasma=mix(vec3f(1.82,.006,.54),vec3f(4.4,.71,2.28),smoothstep(.31,.96,v));
@@ -113,7 +117,7 @@ fn loganTear(p:vec3f,k:Thing)->f32{
  if(part==0.){gate=min(gate,.266+abs(p.y-.458)*3.7+abs(p.x-.089)*1.1);gate=min(gate,.432+abs(p.y-.291)*1.74+abs(p.x+.096)*1.33);}
  if(part==1.){gate=.564+.39*smoothstep(-.03,.035,p.x)+max(0.,p.y-.2)*3.+.051*sin(33.*p.y);gate=min(gate,.483+abs(p.y-.049)*4.+abs(p.x+.057)*1.32);}
  if(part==4.||part==5.){gate=min(gate,.229+abs(p.y+.118)*1.8+abs(p.z)*1.2);}
- if(part>=6.){gate+=.32;}
+ if(part>=6.){gate+=select(.32,.07,adamant_cut(k)>=11.);}
  let cut=.11+abs(sin(q*37.+part)) * 1.86+.124*(1.+sin(19.*u+part));
  if(part==0.){gate+=.31*smoothstep(.46,.51,p.y)+.31*(1.-smoothstep(.10,.19,p.y));}
  if(part==1.){gate+=.35*smoothstep(.2,.27,p.y);}
@@ -124,7 +128,7 @@ fn keep(c:VertexOutput)->bool{
   let density=fract(52.982*fract(dot(c.pixel.xy,vec2f(.06711,.00584))));
   if(density>.76+.25*adamant_heat(c.thing)){return false;}
  }
- if(c.material.y>.85||adamant_part(c.thing)>=8.||adamant_hp(c.thing)>68.){return true;}
+ if(c.material.y>.85||(adamant_part(c.thing)>=8.&&adamant_cut(c.thing)<11.)||adamant_hp(c.thing)>68.){return true;}
  return loganTear(c.logan,c.thing)<.208;
 }`
 
@@ -142,7 +146,8 @@ export function mesh(m,l,t){build(m,g=>{
  const cut=t.adamant.cut
  if(cut>0){
    const kit={s,both,paint,loft,ball,line,box,shard,range,Y,D,B,N,S,F,H,R,G,M,A,W,I,rand,fur}
-   g.save();(k===0?coat:k===1?face:limb)(g,cut,k,kit);g.restore()
+   g.save();(cut>=11?k===0?coat2:k===1?mask2:limb2:k===0?coat:k===1?face:limb)(g,cut,k,kit);g.restore()
+   if(cut>=11&&k>=8&&k<=11){let y=k>=10?-.36:-.37;line(M,[[0,0,0],[0,y,0]],[.029,.024]);ball(M,0,0,0,.051);ball(M,0,y,0,.043);if(k>=10)line(M,[[0,y,0],[0,y,-.137]],.029)}
    // Reuse the stock internal skeleton, including separate floating ribs and spine.
    if(k===0){for(let i of both){
  line(M,[[0,.409,-.101],[i*.088,.435,-.102],[i*.162,.449,-.075],[i*.227,.46,-.012]],[.015,.02,.016,.025],10)

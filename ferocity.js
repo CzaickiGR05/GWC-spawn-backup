@@ -9,17 +9,17 @@ import {sweepVU} from './rideContact'
 const {sin,cos,min,max,hypot,atan2,abs}=Math
 const slash='cdn/sfx-metal-disc-fast-whoosh.mp3',clang='cdn/sfx-sharp-metallic-impact-ping-and-ring.mp3',slam='cdn/sfx-heavy-swing-whoosh-thud.mp3'
 function cue(p,n,rate=1,gain=.61){sound(n,p,{rate,gain})}
-function fx(a,r,kind,s,life,heat=false,y=0,z=0){spawn({at:[a.space,a.x-sin(r)*z,a.y+y,a.z-cos(r)*z],rotation:[0,r,0],size:[s,s,s],rend:{kind,life,heat},passable:true,ends:time.now+life})}
+function fx(p,r,kind,s,life,heat=false,y=0,z=0){let a=p.at,hand=p.loganRig?.cut===19&&kind!==4?p.loganRig.bits[6]:null;spawn({at:hand?[hand,-.06,-.34,0]:[a.space,a.x-sin(r)*z,a.y+y,a.z-cos(r)*z],rotation:[0,r,0],size:[s,s,s],rend:{kind,life,heat,single:!!hand},passable:true,ends:time.now+life})}
 export function diveCut(p,r,land){const a=p.at,j=p.feral??={};j.blades=time.now+5
- if(!land){fx(a,r,3,.21,.14,false,-.36);return}
- j.land=time.now+.36;fx(a,r,4,4.4,.41,false,.11-p.size.y*.5);fx(a,r,3,1.4,.54,true,-.56);cue(p,clang,.8,.8)}
+ if(!land){fx(p,r,3,.21,.14,false,-.36);return}
+ j.land=time.now+.36;fx(p,r,4,4.4,.41,false,.11-p.size.y*.5);fx(p,r,3,1.4,.54,true,-.56);cue(p,clang,.8,.8)}
 export function stowClaws(p){let j=p.feral;if(!j)return
  j.hot=j.surge=j.end=j.blades=j.leap=j.land=j.emEnd=j.idleEnd=j.grip=j.hit=j.queue=j.hold=j.run=j.recover=j.pounceCd=0;j.target=j.burn=j.lock=null}
 export function ferocity(p,dt,input,boxes,fish,remove){
  const j=p.feral??={},a=p.at,m=p.motion.move,v=p.voyage,t=time.now,c=mainCamera,r=c.rotation.y,k=c.rotation.x
  const held=input.fire||v.umR.held
  if(j.burn)j.burn=j.burn.filter(w=>{let o=w.o,b=o.at;if(!b||o.valeDead||b.space!==a.space||t>w.next+1)return false;if(t>=w.next){realmHit(p,b.x,b.y+1,b.z,2,9,true,true,true,o);w.next=t+.36;w.left--}return w.left>0})
- if(input.trick&&v.cool<=0){j.surge=t+7;v.cool=20;j.blades=t+9;j.idleEnd=j.emEnd=0;cue(p,'cdn/sfx-heavy-swing-whoosh-thud.mp3',.62);fx(a,r,3,.7,.45,true)}
+ if(input.trick&&v.cool<=0){j.surge=t+7;v.cool=20;j.blades=t+9;j.idleEnd=j.emEnd=0;cue(p,'cdn/sfx-heavy-swing-whoosh-thud.mp3',.62);fx(p,r,3,.7,.45,true)}
  let rage=j.surge>t
  if(j.run&&t>j.leap)j.run=0
  if(p.plunge||j.grip>t){j.hold=0;return}
@@ -44,7 +44,7 @@ export function ferocity(p,dt,input,boxes,fish,remove){
  // Temporary movement wish, clipped by the same collision motor as foot travel.
  function dash(h,n){if(dt<=0||n<=0||a.parent)return;let x=m.x,z=m.z,y=m.vy;m.x=-sin(h)*n/dt;m.z=-cos(h)*n/dt;m.vy=0;move(p,dt);m.x=x;m.z=z;m.vy=y}
  function cut(h,type,power,range,finish=false){let huge=type===5,heavy=type>=2,fire=hot,hit=false,dx=-sin(h),dz=-cos(h),n=power*(rage&&!hot?1.35:1)
- fx(a,h,type,huge?4.8:hot?2.17:heavy?1.49:1.29,huge?.61:heavy?.25:.18,fire||rage,huge?.36:.07)
+ fx(p,h,type,huge?4.8:hot?2.17:heavy?1.49:1.29,huge?.61:heavy?.25:.18,fire||rage,huge?.36:.07)
  cue(p,slash,huge?.53:heavy?.87:type?1.57:1.28,hot&&!huge?.37:.63)
  sweepVU(p,{x:a.x+dx*.98,y:a.y,z:a.z+dz*.98},range-.6,n)
  for(let o of list){let b=o.at;if(!b||o.valeDead||b.space!==a.space)continue
@@ -57,10 +57,10 @@ export function ferocity(p,dt,input,boxes,fish,remove){
  else {if(hot&&!boss&&!(o.burningClaw>t)){o.burningClaw=t+3.8;(j.burn??=[]).push({o,next:t+.32,left:3});spawn({at:[o,0,.88,0],passable:true,'fx/emit':{fire:5,smoke:.4,glow:2,out:.65,lasts:.34},ends:t+1.28})}
  realmHit(p,b.x,b.y+lift(o),b.z,2,hot&&boss?75:n,true,hot,fire,o)}
  hit=true}
- if(hit||huge){p.impactTime=t-(heavy?.08:.18);fx(a,h,3,huge?2:heavy?.84:.46,.43,true,.1,1);cue(p,slam,heavy?.81:1.3,hot&&!huge?.32:.81);if(heavy)cue(p,clang,.91);if(finish){j.stop=t+.082;j.recover=j.end+.082}}
+ if(hit||huge){p.impactTime=t-(heavy?.08:.18);fx(p,h,3,huge?2:heavy?.84:.46,.43,true,.1,1);cue(p,slam,heavy?.81:1.3,hot&&!huge?.32:.81);if(heavy)cue(p,clang,.91);if(finish){j.stop=t+.082;j.recover=j.end+.082}}
  }
  if(hot){p.rotation.y=j.heading
- if(!(j.mist>t)){j.mist=t+.091;let h=j.heading+.55*sin(t*21);fx(a,h,3,.23,.32,true,.23,.7);spawn({at:[a.space,a.x-.6*sin(h),a.y+.23,a.z-.6*cos(h)],passable:true,furnaceVeil:true,ends:t+.108})}
+ if(!(j.mist>t)){j.mist=t+.091;let h=j.heading+.55*sin(t*21);fx(p,h,3,.23,.32,true,.23,.7);spawn({at:p.loganRig?.cut===19?[p.loganRig.bits[6],-.06,-.34,0]:[a.space,a.x-.6*sin(h),a.y+.23,a.z-.6*cos(h)],passable:true,furnaceVeil:true,ends:t+.108})}
  if(t>=j.next&&j.pulse<11){let i=j.pulse++,last=i===10;j.next+=i===9?.37:.19;cut(j.heading,last?5:i%2,last?118:17,last?8:3.4);if(last)cue(p,'cdn/sfx-heavy-metal-ground-slam.mp3',.79,.97)}return}
  if(held||release||p.shoulder){let aim=pick(true);j.target=aim?.at||null
  if(release&&!(j.pounceCd>t)){let d=aim?max(0,hypot(a.x-aim.at.x,a.z-aim.at.z)-1.13):8.3;j.heading=aim?face(aim):r;j.travel=d;j.run=max(.17,d/35);j.leap=t+j.run+.19;j.pounceCd=j.leap+.27;j.blades=t+5;j.end=j.queue=j.hit=j.idleEnd=j.emEnd=0;cue(p,slash,.69);if(!m.swims&&!m.airborne)m.vy=3.1}}

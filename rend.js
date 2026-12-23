@@ -1,5 +1,5 @@
 // Swept triple cutting planes, ground fracture and ballistic spark fans.
-export const schema={kind:'u8',life:'f32',age:'f32',heat:'bool'},local=true,pointerEvents='none',bounds=30,instances=60,vertexCount=6
+export const schema={kind:'u8',life:'f32',age:'f32',heat:'bool',single:'bool'},local=true,pointerEvents='none',bounds=30,instances=60,vertexCount=6
 export const pipeline={blend:{color:{srcFactor:'one',dstFactor:'one'},alpha:{srcFactor:'zero',dstFactor:'one'}},depthWriteEnabled:false}
 on('frame',()=>{for(let o of having('rend'))o.rend.age=Math.max(0,1-(o.ends-time.now)/o.rend.life)})
 export const shader=`
@@ -16,7 +16,7 @@ fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{
  u=(j+q.x)/60.;let a=u*6.2831853;let tooth=fract(sin((j+q.x)%60.*23.91)*433.22);
  pos=vec3f(cos(a),0,sin(a))*((.82+.21*tooth)*(1.-fade*fade*(1.-f)*.91)+h*.053)+vec3f(0,.13*tooth*fade,0);
  }else{
- let twin=kind==2.||kind==5.;let group=select(20u,10u,twin);let blade=f32((i/group)%3u)-1.;let signX=select(1.,-1.,twin&&i>=30u);
+ let twin=(kind==2.||kind==5.)&&rend_single(k)==0.;let group=select(20u,10u,twin);let blade=f32((i/group)%3u)-1.;let signX=select(1.,-1.,twin&&i>=30u);
  u=(f32(i%group)+q.x)/f32(group)*min(1.,f*5.+.21);
  let angle=select(select(.13,.94,kind==1.),.74*signX,twin);let way=vec2f(cos(angle),sin(angle));
  let width=sin(3.14159*u);let cut=(u-.5)*2.*select(-1.,1.,kind==1.||signX<0.);
