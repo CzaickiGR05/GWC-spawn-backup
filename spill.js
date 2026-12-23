@@ -16,6 +16,11 @@ export function step(dt){
  n=0
  let a=mainCamera?.at
  if(a&&[1,4,6,7,9].includes(a.space)){
+ // Small warm sources at the actual flash, with a fast decay and no persistent fill.
+ const powder=[.934,.095,72]
+ for(let t of having('poolFX','at'))if(t.poolFX===1&&t.at.space===a.space){let k=Math.min(1,Math.max(0,(t.ends-time.now)/.054));shine(t,0,0,0,powder,2.4*k*k,2.65)}
+ for(let t of having('muzzle','at'))if(t.muzzle.strength>0)shine(t,0,.018,-.159,powder,2.8*t.muzzle.strength**2,2.8)
+ for(let t of having('castSteel','at'))if(t.boreUntil>time.now){let k=(t.boreUntil-time.now)/.04;shine(t,0,0,0,powder,3.7*k*k,3.2)}
  for(let t of having('transfer','hologram','at')){
   if(t.at.space!==a.space)continue
   let u=t.transfer.phase,h=t.transfer.height,f=vuSpec.get(t.hologram),w=f?.w||1,l=f?.l||2.2

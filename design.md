@@ -497,3 +497,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Wardrobe thumbnail size depends on available grid width only, never on skin count or selected category.
 2026-12-23 • Dialogue cuts off active exertion clips and suppresses new ones, even on injury or death.
 2026-12-23 • VU holograms illuminate nearby surfaces in cyan and violet, then fade on the actual deployment sparks in the active world.
+2026-12-23 • Local warm muzzle light for pistols, revolver and rotary gun; decays with the flash in 40–54 ms.

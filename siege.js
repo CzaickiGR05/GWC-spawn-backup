@@ -84,7 +84,7 @@ export function siege(p,dt,input,boxes,fish,remove){
  j['turn'+s]=turn;j['elev'+s]=pitch;j.flash=t+.036
  const x=a.x+s*.716*cos(r)+offset*cos(yaw)-len*sin(yaw)*cos(pitch),y=a.y+.716+len*sin(pitch),z=a.z-s*.716*sin(r)-offset*sin(yaw)-len*cos(yaw)*cos(pitch),X=o.x+d[0]*dist-x,Y=o.y+d[1]*dist-y,Z=o.z+d[2]*dist-z,L=hypot(X,Y,Z)||1
  let rot=[atan2(Y,hypot(X,Z)),atan2(-X,-Z),.24*j.side],dur=min(.48,max(.038,L/(rocket?86:340))),at0=[a.space,x,y,z]
- if(!rocket){let shell=spawn({castSteel:11,at:at0,passable:true,rotation:rot,ends:t+.54});j.shells=j.shells||[];j.shells.push({shell,t,x,y,z,r})}let blade=spawn({castSteel:rocket?10:12,at:at0,passable:true,size:[.81,.81,.81],rotation:rot,ends:t+dur}),wake=spawn({crescent:5,at:at0,rotation:rot,passable:true,ends:t+dur})
+ if(!rocket){let shell=spawn({castSteel:11,at:at0,passable:true,rotation:rot,ends:t+.54});shell.boreUntil=t+.04;j.shells=j.shells||[];j.shells.push({shell,t,x,y,z,r})}let blade=spawn({castSteel:rocket?10:12,at:at0,passable:true,size:[.81,.81,.81],rotation:rot,ends:t+dur}),wake=spawn({crescent:5,at:at0,rotation:rot,passable:true,ends:t+dur})
  j.flights=j.flights||[];const flight={start:t,dur};j.flights.push(flight)
  const ax=a.x,ay=a.y,az=a.z;flight.fly=(q)=>{if(!blade.at||!wake.at)return;let carry=rocket?0:1-q,bx=(a.x-ax)*carry,by=(a.y-ay)*carry,bz=(a.z-az)*carry,point=[a.space,x+q*X+bx,y+q*Y+by,z+q*Z+bz];blade.at=point;blade.size.z=min(.81,q*L);blade.rotation.z=q*L*1.54;wake.at=point;wake.size=[1,1,min(rocket?3.35:9,L*q)]}
  // The reticle selects on release; damage lands with the leading edge.
