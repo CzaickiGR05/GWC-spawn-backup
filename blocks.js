@@ -1,7 +1,7 @@
 import {watchtower} from './watchtower'
 import {platform} from './circuit'
 import {ground,mat,zone,path,rand,sites,sin,cos,floor,hypot,max,abs} from './overworld'
-export const colors='73ad42 815531 bc9056 838384 326128 c59e63 eed894 c55932 f6fbff 32211e 15303a 87312d f65414 271935 babcb6 39e4ec e02c28 68bce2 ece6ab feabd8 8e42e8 ffd435 4aa894 27232b 57bd35 9caba1 482c19 382819 e4ce91 858382 828379 af671f'.split(' ')
+export const colors='73ad42 815531 bc9056 838384 326128 c59e63 eed894 c55932 f6fbff 32211e 15303a 87312d f65414 271935 babcb6 39e4ec e02c28 68bce2 ece6ab feabd8 8e42e8 ffd435 4aa894 27232b 57bd35 9caba1 482c19 382819 e4ce91 858382 828379 af671f 815531'.split(' ')
 export function structures(B){let x,z,y,b=(a,h,c,w,H,d,k)=>B(x+a,y+h,z+c,w,H,d,k),site=i=>{[,x,z]=sites[i];y=ground(x,z)},post=(a,c,h,k)=>b(a,0,c,1,h,1,k)
 for(let [u,v] of [[42,62],[0,67]]){B(u,7,v,9,.3,17,2);for(let i of [-1,1]){B(u+i*4,8,v,.35,.4,17,1);for(let j=-8;j<=8;j+=4)B(u+i*4,4,v+j,.5,4,.5,1)}}
 for(let j=0;j<12;j++){B(-95+j*1.4,4,19,1,1,1,10);B(-95+j*1.4,5,19,.35,.7,.35,15)}

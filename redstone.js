@@ -40,5 +40,5 @@ function lay(t,dt){let b=t.at,a=t.rotation.y,c=cos(a),s=sin(a),r=t.powerPath??={
  }}
 export function step(dt){if(!mainCamera?.at)return;let a=mainCamera.at
  for(let p of having('redstone'))if(!p.cart?.at||p.cart.ruined||p.cart.at.space!==a.space||hypot(a.x-p.cart.at.x,a.z-p.cart.at.z)>95){if(p.cart?.at)p.cart.powerPath=null;destroy(p)}
- for(let t of having('motorArt','at'))if(t.motorArt===40&&!t.ruined&&t.at.space===a.space&&[1,4,7,9].includes(a.space)&&hypot(t.at.x-a.x,t.at.z-a.z)<94)lay(t,dt)
+ for(let t of having('motorArt','at'))if(t.motorArt===40&&!t.ruined&&t.at.space===a.space&&!t.coaster&&[1,4,7,9,10].includes(a.space)&&hypot(t.at.x-a.x,t.at.z-a.z)<94)lay(t,dt)
 }

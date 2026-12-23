@@ -612,3 +612,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 - 2026-12-23 • Minecraft border returns name Steve’s World instead of Amity Pier; skip Amity border hunt.
 
 - 2026-12-23 • The Overworld on Minecraft pause only. Pillager Outpost rebuilt from the supplied tower reference with open lookout, switchback stairs and paired cages.
+
+- 2026-12-23 • All worlds offer all unlocked VUs for summoning, regardless of rider size. Pilot and terrain requirements remain. Minecraft terrain samples Steve’s supplied grass top, side and dirt pixels.
