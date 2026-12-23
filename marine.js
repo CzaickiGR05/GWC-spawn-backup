@@ -1,5 +1,5 @@
 // Six uneven firings per two revolutions, with a wet exhaust and valve chatter.
-let bank
+let bank,current
 export function diesel(c){
  const hz=24000
  if(!bank){bank=c.createBuffer(1,hz*2,hz);const a=bank.getChannelData(0);let seed=937,rand=()=>((seed=seed*16807%2147483647)/2147483647-.5)
@@ -10,12 +10,12 @@ export function diesel(c){
  let tick=(n+.23*Math.sin(f*647))*Math.exp(-320*t)
  a[(start+i+a.length)%a.length]+=amp*(.46*bark*Math.exp(-39*t)+.34*tick)
  }} }
- let src=c.createBufferSource();src.buffer=bank;src.loop=true;src.start();return src
+ let src=c.createBufferSource();src.buffer=bank;src.loop=true;src.start();current={src,c};return src
 }
 export function revBoat(t,motor,v,gas,dt){
  let speed=Math.min(1,Math.abs(v)/13),load=Math.abs(gas),rpm=t.dieselRPM||660
  let target=665+speed*545+load*(430+speed*175)+Math.sin(time.now*7)*6
  t.dieselRPM=rpm+(target-rpm)*(1-Math.exp(-dt*(target>rpm?3.8:1.9)))
- motor.rate=t.dieselRPM/720
+ if(current)current.src.playbackRate.setTargetAtTime(t.dieselRPM/720,current.c.currentTime,.042)
  motor.gain=.34+.12*speed+.29*load
 }
