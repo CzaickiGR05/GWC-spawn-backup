@@ -19,7 +19,7 @@ export function step(dt){
  let id=t.alloy,k=id%10,m=Math.floor(id/10),doom=m>=140&&m<180,cl=[108,115,119,153,158,166,168,180].includes(m)?ruby:doom||m===112?mint:m===135?amber:ice
  if(k===0&&!doom&&m!==180)shine(t,0,.41,-.263,cl,.24,1.85)
  if(k===1)shine(t,0,.037,-.179,cl,m===180?.14:.015,m===180?1.1:.58)
- if((k===7||k===8)&&t.ends>time.now){let big=k===8;shine(t,0,big?-.34:-.12,0,cl,big?2.85:.74,big?5:2.9)}
+ if((k===7||k===8)&&t.ends>time.now){let big=k===8;shine(t,0,big?-.34:-.12,0,cl,big?6.4:2.15,big?6:4.1)}
  }
  for(let t of having('castSteel','at'))if(t.castSteel%16===1)shine(t,0,.77,-.65,ice,.91,3.3)
  for(let t of having('hockey','at'))if(t.hockey===192||t.hockey===193){let face=t.hockey===193;shine(t,0,face?.04:.32,face?-.17:-.23,heat,(face?.1:.31)*(1+.15*Math.sin(time.now*6)),face?1.2:2.1)}
