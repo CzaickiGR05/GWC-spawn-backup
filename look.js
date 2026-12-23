@@ -52,7 +52,7 @@ fn sunsetCA()->f32{return select(0.,smoothstep(4880.,5810.,-camera.at.x)*(1.-smo
 fn westernDusk()->f32{return (1.-sunsetCA())*smoothstep(4980.,8140.,-camera.at.x);}
 // One low moon for the sky and the reflected rays in the lake.
 fn crystalSky(ray:vec3f)->vec3f{
- let moon=normalize(vec3f(.18,.166,-1.));
+ let moon=sunDirection();
  let d=distance(ray,moon);
  let base=mix(vec3f(.098,.161,.251),vec3f(.012,.031,.083),smoothstep(-.08,.62,ray.y));
  let glow=vec3f(.72,.84,1.)*(.44*exp(-8.*d)+.72*exp(-28.*d));
