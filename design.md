@@ -461,3 +461,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Supplement indirect bounce with joint-bound direct spill for small emitters, local FX and collectible pools, and lamp response on waves.
 2026-12-23 • Wardrobe uses real frame time for scrolling and preview controls while gameplay remains paused.
 2026-12-23 • Menu click cooldown follows real elapsed time, not frozen gameplay.
+2026-12-23 • Original menu recordings in pause too, Menu Volume defaults to 135% of original.
