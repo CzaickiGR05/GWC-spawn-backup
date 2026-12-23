@@ -1,5 +1,5 @@
 import {breaths} from './foleyBank'
-import {sound} from './heroMix'
+import {effort as sound,speaking,quietEffort} from './heroMix'
 import {equipped} from './outfits'
 import {cast} from './catalog'
 import {merged} from './gamma'
@@ -13,6 +13,7 @@ export function exert(p,dt,talking){
  if(j.key!==key){j.clip?.stop(.06);Object.assign(j,{key,hp:v.hp,air:false,run:0,next:0,idle:t+12+Math.random()*10})}
  const [bank,rate]=register[key],speed=Math.hypot(m.x,m.z),loss=j.hp-v.hp,land=j.air&&!m.airborne&&j.vy< -7,leap=!j.air&&m.airborne&&m.vy>3,surface=j.wet&&!m.swims
  j.hp=v.hp;j.air=m.airborne;j.vy=m.vy;j.wet=m.swims
+ if(talking||speaking()||p.bark?.playing||p.ramble?.voice?.playing||p.visitorVoice?.playing||p.armor?.voice?.playing||p.gridVoice?.playing||p.radio?.playing||p.gamma?.taunt?.playing){quietEffort();j.run=0;return}
  function play(k,gain,delay){
   let i=j.last[k]===undefined?Math.floor(Math.random()*2):1-j.last[k];j.last[k]=i
   j.clip?.stop(.055);j.kind=k;j.next=t+delay;j.idle=t+18+Math.random()*19
@@ -24,7 +25,7 @@ export function exert(p,dt,talking){
   }
   j.clip=sound(breaths[bank][k+i],null,{gain,rate:rate*(.94+.12*Math.random()),group:'voice'})
  }
- if(v.hp<=0){if(loss>0){p.bark?.stop(.05);p.armor?.voice?.stop(.06);play(4,.88,2)}return}
+ if(v.hp<=0){if(loss>0){play(4,.88,2)}return}
  if(loss>0&&(j.kind!==2||t>=j.next||loss>=20)){play(2,loss>=15?.79:.59,.66);return}
  if(v.seat||p.deck||m.swims||p.fallState||p.inquiry||v.hover){j.run=0;return}
  if(speed>5&&!j.air)j.run=Math.min(6,j.run+dt);else if(speed>1)j.run=Math.max(0,j.run-dt*.4)

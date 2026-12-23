@@ -34,7 +34,7 @@ import {cast,LevelManager,worlds} from './catalog'
 import {select} from './select'
 import {dress,actor} from './actors'
 import {act} from 'lib/avatar/acts'
-import {sound} from './heroMix'
+import {sound,quietEffort} from './heroMix'
 import {drop} from './gannoid'
 let refreshed=-1
 let pose=0,dorsal=null,fear=0,passed=false
@@ -76,6 +76,7 @@ let speech,curve,mouth,who,spokenAt=0
 function hush(){speech?.stop(.04);if(who?.['avatar/mood']){const f=who['avatar/mood'];f.on=0;f.n[0]=0;f.n[2]=0;f.more[0]=0}if(mouth)destroy(mouth);mouth=who=speech=null}
 function speak(p,line){
  if(!line||line===p.lastSpokenClip)return
+ quietEffort()
  (p.voiceHistory||(p.voiceHistory=new Map())).set(line,time.now);p.lastSpokenClip=line
  if(who)hush()
  who=actor(p)

@@ -1,7 +1,7 @@
 import {delivery} from './delivery'
 import {banner} from './banner'
 import {equipped} from './outfits'
-import {sound} from './heroMix'
+import {sound,effort,speaking} from './heroMix'
 import {raycast} from 'lib/ray'
 const {sin,cos,PI,max,min,hypot}=Math
 export function green(at,yaw,skin){let o=spawn({at,rotation:[0,yaw,0],passable:true,fitting:true});o.cut=skin?.visualOverride?.gammaCut||0;o.bits=[];pose(o,{});return o}
@@ -34,7 +34,7 @@ if(!wall||Math.abs(wall.ny)>.45){j.cling=0;j.cool=t+.7;if(z>0){m.vy=11;m.x=-nx*7
 if(s>.09)j.cling=t+1.15;let last=j.pull||0;j.pull=last+dt*6.6*s;let drive=2.3+6.4*sin(j.pull)**2,adj=(.73-wall.distance)*16;m.x=nx*adj+x*nz*drive*.62;m.z=nz*adj-x*nx*drive*.62;m.vy=z*drive+dt*9.81
 if(!last||Math.floor(last/PI)!==Math.floor(j.pull/PI)){sound('cdn/sfx-heavy-body-thud-on-dirt.mp3',p,{gain:.9,rate:.72});p.impactTime=t-.32;let a=p.at,side=cos(j.pull)>0?.53:-.53;spawn({at:[a.space,a.x-nx*wall.distance+nz*side,a.y+1,a.z-nz*wall.distance-nx*side],passable:true,ends:t+.09,'fx/emit':{dust:4,out:2,lasts:.26},color:[.67,.02,68]})}return}}
 let gain=min(1,dt*(air?s?1.65:.04:9)),speed=j.ult>t?0:j.speed||0;m.x+=(f*speed-m.x)*gain;m.z+=(g*speed-m.z)*gain;if(j.swing>t||j.aim>t||j.clap>t||p.shoulder){p.rotation.y=r;p.faceAimUntil=t+.1}}
-export function exert(p,n){let j=p.gamma;if(!j)return;syncVoice(p,j);if(j.smart){if(j.em>time.now)j.em=0;if(j.loud>time.now)return;let k=n===2?6:n===1?7:5;if(n===2){j.joke=!j.joke;if(!j.joke)k=8} speak(p,j,k);return}if(n<2&&j.loud>time.now)return;j.loud=time.now+[.55,1.14,2.45][n];j.vocal?.stop(.07);j.vocal=sound(['cdn/value.da0a57021a1db5e987a640345a937d06c9d251663561766fba9a7f3d36953ff3.mp3','cdn/value.92b460b7a811a05d2cf07e280d838e6e05c1f1aa470d2e751a9b93d95653adc1.mp3','cdn/value.271307c35b146bd45c638e2907b0fbbc1fded97c56fa81a6a635d3a4bed37cbd.mp3'][n],p,{group:'voice',gain:1.2,rate:.71+.045*sin(time.now*9)})}
+export function exert(p,n){let j=p.gamma;if(!j)return;syncVoice(p,j);if(j.smart){if(j.em>time.now)j.em=0;if(j.loud>time.now)return;let k=n===2?6:n===1?7:5;if(n===2){j.joke=!j.joke;if(!j.joke)k=8} speak(p,j,k);return}if(speaking()||n<2&&j.loud>time.now)return;j.loud=time.now+[.55,1.14,2.45][n];j.vocal?.stop(.07);j.vocal=effort(['cdn/value.da0a57021a1db5e987a640345a937d06c9d251663561766fba9a7f3d36953ff3.mp3','cdn/value.92b460b7a811a05d2cf07e280d838e6e05c1f1aa470d2e751a9b93d95653adc1.mp3','cdn/value.271307c35b146bd45c638e2907b0fbbc1fded97c56fa81a6a635d3a4bed37cbd.mp3'][n],p,{group:'voice',gain:1.2,rate:.71+.045*sin(time.now*9)})}
 
 export function merged(p){return equipped(p,banner).voiceProfile==='smart_hulk'}
 function syncVoice(p,j){let smart=merged(p);if(j.smart!==smart){j.smart=smart;j.em=j.loud=j.idle=0;j.vocal?.stop(.06);j.taunt?.stop(.06)}}
