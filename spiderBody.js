@@ -180,6 +180,8 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===26){lift=-(gw?.34:.48)*t;bend=-(gw?.51:.86)*t;twist=(gw?.75:-.38)*t;look=.56*t}
  if(k===27){bend=.16;twist=gw?-.45:.23;roll=gw?.23:-.12;look=.34}
  if(k===28){let u=t*t*(3-2*t);if(gw){spin=T*u;roll=.47*h;bend=.19*h;twist=-.36*h}else{tilt=-T*u;bend=-.85*h;look=-.32*h;roll=-.23*h}}
+ const still=!air&&!seat&&!k&&p?.quiet
+ if(still){let {q,r,w,b,l}=still;twist+=w*(gw?.45*r:-.37*q);look+=w*(gw?.23*r:-.46*q);roll+=w*.08*l;bend+=w*(.049*b-.16*q);lift-=w*.05*q}
  ;[tilt,spin,roll,bend,twist,look,lift]=ease([tilt,spin,roll,bend,twist,look,lift])
  let P=B[0]=bone(I,0,.94,0,tilt,spin,roll,0,lift),C=B[1]=bone(P,0,1.074,0,bend,twist,bar*.16);B[2]=bone(C,0,1.55,-.019,look+(k===24?.12*sin(27*t):0),scoot?bar*.68:k===23?.7*sin(18*t):-twist*.74,k===21?.19:0)
  for(let s of [1,-1]){let a=s===1?9:12,l=s===1?3:6,x=s*.204,U=-.23+s*q*run*.92,F=.37+.85*run,W=.19+.06*run,Y=0,L=.09-s*q*run*.91,K=-.15-run*max(0,s*cos(m))*1.22,H=.084,R=0,J=0,fist=.27,shot=false
@@ -214,6 +216,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===1||k===2){b.lastLine=time.now;b.lineSide=k===1?-1:1;[L,K,H,toe]=swingLeg(v,s,gw?1:0)}
  else if(air&&!sw&&!seat&&(!k||k===3)){let [th,sh,out,pt]=looseLeg(b,g,s,gw?1:0),fold=k===3?.69*h:0;L=th+(2.07-th)*fold;K=sh+(-2.26-sh)*fold;H=out;toe=pt}
  if(!seat&&(sail||air&&!sw&&(!k||k===3))){[U,F,W,Y,R,J]=arcArm(b,v,g,s,gw?1:0)}
+ if(still){let {q,r,w,b,l,u}=still,up=s>0;U+=w*(.08*s*b+(gw?(up?-.36*q:.6*r):up?.99*q:.68*q));W+=w*(.05*l+(gw?(up?1.27*q:.72*r):.15*q));F+=w*(gw?.4*r:up?.88*q:1.04*q);Y+=w*s*(gw?.44*r:.91*q);R+=w*q*.42*Math.sin(9*u);K-=.28*q*w;L+=.17*q*w;fist=.12}
  ;[U,F,W,Y,L,K,H,R,J,fist]=ease([U,F,W,Y,L,K,H,R,J,fist])
  let leg=B[l]=bone(P,s*.088,.938,0,L,0,s*H),shin=B[l+1]=bone(leg,s*.088,.507,0,K);B[l+2]=bone(shin,s*.088,.097,0,-L-K-.14*run-toe,-s*.14)
  let arm=B[a]=bone(C,x,1.398,0,U,Y,s*W),fore=B[a+1]=bone(arm,x,1.115,0,F,0,J),hand=B[a+2]=bone(fore,x,.848,0,R,shot?-s*1.42:0)
