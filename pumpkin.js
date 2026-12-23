@@ -1,3 +1,4 @@
+import './pumpkinBurst'
 import {damageCrate,damageShark} from './umRate'
 import {sound} from './heroMix'
 import {raycast} from 'lib/ray'
@@ -9,7 +10,22 @@ const {sin,cos,min,max,hypot}=Math
 export function terror(p,dt,input,boxes,fish,remove){let v=p.voyage,a=p.at,t=time.now,j=p.gob||(p.gob={}),r=p.strikeYaw??mainCamera.rotation.y,k=mainCamera.rotation.x,s=sin(r),c=cos(r),m=p.motion.move;if(p.fallState||v.seat)return
 let list=(a.space===4||a.space===7)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[];if(fish)list.push(fish)
 function hit(o,d,n,gold=false){for(let u of [...list,...near([a.space,o.x,o.y,o.z],d,'motorArt')]){let q=u.at;if(!q||hypot(q.x-o.x,q.y-o.y,q.z-o.z)>d||gold&&j.done.has(u))continue;if(gold)j.done.add(u);let b=boxes.find(b=>b.t===u),x=q.x-o.x,z=q.z-o.z,l=hypot(x,z)||1;if(b){if(damageCrate(v,b,n,gold)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}else if(u===fish){damageShark(v,v.boss-(v.boss<=5?v.boss:min(15,n/7,v.boss-1)),gold);u.white.pain=1}else if(u.jewel!==undefined){if(gold&&u.jewel!==22)spawn({at:[a.space,q.x,q.y+.8,q.z],oscorp:18,passable:true,ends:t+.33,'fx/emit':{dust:5,push:[0,3,0],lasts:.6},color:[.93,.21,145]});realmHit(p,q.x,q.y,q.z,2,n,true,gold,false,u);if(u.at&&!u.valeDead&&u.jewel!==22){u.at.x+=5*x/l;u.at.z+=5*z/l;u.valeNext=t+1}}else rebound(p,{thing:u,x:q.x,y:q.y+.7,z:q.z,nx:-x/l,ny:.1,nz:-z/l},[x/l,0,z/l],gold);;;p.impactTime=t-.24}}
-function blast(o,g){hit(o,g?16:6,g?999:61,g);sound('cdn/sfx-heavy-explosion.mp3',[a.space,o.x,o.y,o.z],{rate:g?.67:1});for(let i=0;i<5;i++){let d=(i+1)*(g?3:1);spawn({at:[a.space,o.x,o.y+.15*i,o.z],passable:true,oscorp:g?16:17,size:[d,d,d],ends:t+.09+i*.057})}spawn({at:[a.space,o.x,o.y,o.z],passable:true,ends:t+.32,color:g?[.96,.24,141]:[.86,.18,50],'fx/emit':{glow:g?20:9,fire:g?0:5,smoke:2,out:4,lasts:.53}})}
+function blast(o,g){
+ hit(o,g?16:6,g?999:61,g)
+ const at=[a.space,o.x,o.y+.18,o.z],scale=g?1.45:1,dist=hypot(o.x-a.x,o.y-a.y,o.z-a.z),kick=max(0,1-dist/(32*scale))
+ if(kick)p.impactTime=max(p.impactTime??-10,t-.49+.38*kick)
+ sound('cdn/sfx-heavy-explosion.mp3',at,{gain:g?.58:.94,rate:.94+Math.random()*.1})
+ sound('cdn/sfx-massive-bass-heavy-explosion-and-falling-debris.mp3',at,{gain:g?.51:.68,rate:g?.79:.94})
+ for(let i=0;i<8;i++){
+  let angle=2.4*i+t,r=i?(.48+Math.random()*.82)*scale:0,w=scale*(i?.82+Math.random()*.76:2.28)
+  let puff=spawn({at:[a.space,o.x+cos(angle)*r,o.y+.27+(i?Math.random()*1.2:.17),o.z+sin(angle)*r],passable:true,size:[w,w,w],pumpkinBurst:{start:t,green:g?1:0,seed:Math.random()*30},color:g?[.91,.19,134]:[.9,.14,65],ends:t+1.65})
+  if(!i){puff['light/lamp']={intensity:68,range:10*scale,castShadow:false};puff['fx/emit']={fire:g?0:4,smoke:4,out:7,push:[0,4,0],glow:3,lasts:.19}}
+ }
+ for(let i=0;i<42;i++){
+  let angle=i*2.4+t,vel=(5+Math.random()*19)*scale,life=.22+Math.random()*.58,hot=i%4!==0
+  spawn({at,passable:true,rotation:[0,angle,0],color:hot?[.88,.16,60]:[.32,.052,44],size:hot?[.023,.023,.14+Math.random()*.23]:[.082,.055,.097],strikeFX:{shape:hot?1:0,life,speed:[vel*sin(angle),1+Math.random()*12,vel*cos(angle)]},ends:t+life})
+ }
+}
 let shots=j.shots||(j.shots=[])
 function launch(type,i=0){let gun=type===15,g=type===13,b=type===12,speed=g?19:b?36:94,side=gun?i*.27:.35,at=[a.space,a.x+c*side-s*.65,a.y+(gun?-.84:.31),a.z-s*side-c*.65],o=spawn({at,rotation:[k,r,0],passable:true,oscorp:type,ends:t+3}),aim=mainCamera.at,dir=[-s*cos(k),sin(k),-c*cos(k)],target=raycast(aim,dir,68,p),dist=max(6,target?.distance||46),x=aim.x+dir[0]*dist-at[1],y=aim.y+dir[1]*dist-at[2],z=aim.z+dir[2]*dist-at[3],l=hypot(x,y,z);shots.push({o,g,b,gun,x:g?i*14*c-11*s:x/l*speed,y:g?-29:y/l*speed+(b?min(9,l*.26):0),z:g?-i*14*s-11*c:z/l*speed,end:t+(g?1.35:2.6)})}
 if(input.ultimate&&v.charge>=100){v.charge=0;j.done=new Set();p.umLeft=75;mount(p,j);j.raise=t+.58;m.vy=18;j.drop=t+.64;mock(p,4)}
