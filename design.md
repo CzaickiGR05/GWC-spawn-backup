@@ -450,3 +450,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Charged leaps now steer camera-relative after release through descent. My default jump steering response is 11/s; normal jumps unchanged.
 2026-12-23 • Swing legs follow web angle with staggered knee pumps and delayed heels. Peter scissors, Gwen points toes and extends, Venom gathers both legs. Leg swing scales motion only.
 2026-12-23 • Free flight now carries the off-hand leg through release, switching knees and delaying heel motion until the next web. Applies in the gap and through release flips.
+2026-12-23 • Swing arms now draw in under tension, sweep through release and counterbalance in free flight. My arm swing default is 1, independent of leg swing.

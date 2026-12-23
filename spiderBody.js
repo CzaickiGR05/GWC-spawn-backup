@@ -1,4 +1,4 @@
-import {swingLeg,looseLeg} from "./swingLeg"
+import {swingLeg,looseLeg,arcArm} from "./swingLeg"
 import {tailor65} from './maryJanes'
 import {ghost} from './ghost'
 import {reachBar} from './scooterPose'
@@ -213,6 +213,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(k===28){U=gw?.33+s*.81*h:.38+.88*h;F=gw?.15:.42+.94*h;W=gw?1.42:.95-.71*h;L=gw?s*1.41*h:.46+1.78*h;K=gw?-.11:-.61-1.91*h;H=gw?.22+.28*h:.46;fist=.12;R=-.25}
  if(k===1||k===2){b.lastLine=time.now;b.lineSide=k===1?-1:1;[L,K,H,toe]=swingLeg(v,s,gw?1:0)}
  else if(air&&!sw&&!seat&&(!k||k===3)){let [th,sh,out,pt]=looseLeg(b,g,s,gw?1:0),fold=k===3?.69*h:0;L=th+(2.07-th)*fold;K=sh+(-2.26-sh)*fold;H=out;toe=pt}
+ if(!seat&&(sail||air&&!sw&&(!k||k===3))){[U,F,W,Y,R,J]=arcArm(b,v,g,s,gw?1:0)}
  ;[U,F,W,Y,L,K,H,R,J,fist]=ease([U,F,W,Y,L,K,H,R,J,fist])
  let leg=B[l]=bone(P,s*.088,.938,0,L,0,s*H),shin=B[l+1]=bone(leg,s*.088,.507,0,K);B[l+2]=bone(shin,s*.088,.097,0,-L-K-.14*run-toe,-s*.14)
  let arm=B[a]=bone(C,x,1.398,0,U,Y,s*W),fore=B[a+1]=bone(arm,x,1.115,0,F,0,J),hand=B[a+2]=bone(fore,x,.848,0,R,shot?-s*1.42:0)

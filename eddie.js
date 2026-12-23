@@ -1,4 +1,4 @@
-import {swingLeg,looseLeg} from "./swingLeg"
+import {swingLeg,looseLeg,arcArm} from "./swingLeg"
 import {delivery} from './delivery'
 import {hive} from './hive'
 import {equipped} from './outfits'
@@ -47,6 +47,7 @@ for(let s of [-1,1]){
  if(coil){ax=.97*coil;spread=.55;elbow=.17}
  if(a===27){ax=-1.04;spread=.56;elbow=.34}
  if(burst){ax=.32+.61*burst;spread=.55+1.48*burst;elbow=.37+.41*burst;sweep=s*.68*burst}
+ if(!hit&&!fire&&(swing||fall&&!m.swims&&(!a||a===3))){[ax,elbow,spread,sweep]=arcArm(o,v,m,s,2)}
  let arm=part(body,3,.444*s,.661+.035*s*stride*pace+.045*flex,0,ease('lift'+s,ax,reach?32:24),ease('across'+s,sweep),s*ease('wide'+s,spread)),fore=part(arm,4,0,-.416,0,ease('bend'+s,elbow,22),.14*sin(t*5+s),s*.11);o[s===1?'rightPalm':'leftPalm']=fore
  let hip=.31+load*1.9+f*fast+.29*knee*pace,shin=-.55-load*2-.91*pace*rear,wide=.19+load*.87
  if(wall){hip=1.18-.83*climb;shin=-1.27+.42*climb;wide=.89}
