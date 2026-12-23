@@ -539,3 +539,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Captain America MCU slots 1–10 only: custom sculpted uniforms and two ages, no baked shields. Preserve independent weapon, existing cuts beyond Passing the Shield, regenerate live portraits.
 2026-12-23 — Captain America second ten: Transformation refit, restore missing Casual and Comics entries without displacing existing indices. PBR for civilians and Secret Avengers; comic ink and halftones for Classic through Cap-Wolf. Live rig portraits only.
 2026-12-23 — Cap third batch only: restore 1979 at end of registry, seven in-place updates; two realistic, Serials monochrome, five inked. Shield remains independent.
+2026-12-23 — Cap batch four: seven in-place armor rebuilds, four realistic and three inked Rivals, portraits from the same articulated meshes. No attached shields.
