@@ -1,4 +1,4 @@
-import {cheer,handsUp} from './airtime'
+import {cheer as coasterCheer,handsUp} from './airtime'
 import {spector} from './spector'
 import {equipped} from './outfits'
 import {reachBar} from './scooterPose'
@@ -42,7 +42,7 @@ function animate(root,p,dt){
   if(hurt){a=-.55;c=s*.68;e=.39}
   if(ride){a=bike?1.37:1.13;e=bike?.35:.52;c=s*.045;b=s*.09;if(scoot){[a,b,e]=reachBar(ride,s,.937,lean,bar*.16,.244,.435,.308,.35);c=0}}
   let upper=part(torso,4,s*.234,.435,0,a,b,c),fore=part(upper,5,0,-.308,0,e,f,g)
-cheer(ride,s,upper,fore)
+coasterCheer(ride,s,upper,fore)
   let thigh=ride?scoot?1.38:bike?1.51:1.59:swim?.18*s*sin(t*9):air?.85+.51*s+.55*vault-.93*glide:step*s*.934+.14+crouch*5.33+(guard?s*.53:0),bend=ride?scoot?-1.275:bike?-1.59:-1.2:swim?-.39:air?-1.15-.41*vault+.73*glide:-.19-.95*max(0,-step*s)-crouch*6.4
   let leg=part(torso,6,.102*s,-.04,0,thigh-lean*.63,0,s*(bike?.2:ride?.046:.085+cut*.21+slam*.14));part(leg,7,0,-.403,0,bend)
   part(fore,0,0,-.35,-.032,.09,0,roll,max(.0001,w),spin?2:1)

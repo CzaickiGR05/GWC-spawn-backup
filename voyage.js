@@ -38,13 +38,23 @@ function transfer(p){let v=p.voyage
   if(city)city.clear();else if(royal)for(let t of having("ny"))destroy(t);realmOn(false);for(let o of having('harbor'))destroy(o);if(active!==2)for(let o of having('realm'))if(o.realm)destroy(o)
   active=0;if(id===4||id===5){active=id;return false}if(!id)return false
   let card=spawn({style:`position:absolute;inset:0;background:linear-gradient(130deg,#07131e,#13334a);color:#ffe5ae;display:flex;align-items:center;justify-content:center;font:900 clamp(19px,4vmin,52px) Arial;letter-spacing:2px;`,text:id===8?'ENTERING   /   LATVERIA':id===3?'ENTERING   /   NEW YORK':id===2?'ENTERING   /   ARTISANS':'ENTERING   /   AMITY ISLAND'})
-  p.crossing={card,id,created:false};soundtrack(v,p);return true
+  p.crossing={card,id,created:false,cleanStart:true};soundtrack(v,p);return true
  }
- let trip=p.crossing;if(!trip.created){for(let o of having('ny'))return true;for(let o of having('harbor'))return true;for(let o of having('realm'))return true
+ let trip=p.crossing
+ // Cancel even if the previous trip left parts behind before the scene finished.
+ if(trip.failed||v.pause.pressed||trip.building){
+  if(trip.id===3||trip.id===8){for(let o of having('ny'))destroy(o)}
+  else if(trip.id===1){for(let o of having('harbor'))destroy(o)}else realmOn(false)
+  destroy(trip.card);p.crossing=null;active=0;v.inGame=false;v.mode=0;v.destination=0;p.at=[2,0,900,0];return true
+ }
+ if(!trip.created){
+ // A trip interrupted in coastBuild can still be open on a live device.
+ if(trip.id===3&&!trip.cleanStart){trip.cleanStart=true;trip.requested=false;trip.ready=false;for(let o of having('ny'))destroy(o);return true}
+ for(let o of having('ny'))return true;for(let o of having('harbor'))return true;for(let o of having('realm'))return true
  if(!trip.requested){trip.requested=true;let job=trip.id===8?import('./latveria.js').then(m=>{royal=m}):trip.id===3?import('./city.js').then(m=>{city=m}):trip.id===1?import('./islandBuild.js').then(m=>{buildIsland=m.setHarbor}):prepareValley();job.then(()=>trip.ready=true).catch(()=>trip.failed=true)}
- if(trip.failed||v.pause.pressed){destroy(trip.card);p.crossing=null;v.inGame=false;v.mode=0;v.destination=0;p.at=[2,0,900,0];return true}
  if(!trip.ready)return true
- if(trip.id===8)royal.build();else if(trip.id===3){city.build();p.cityRev=101}else if(trip.id===1)buildIsland(true);else realmOn(true);trip.created=true;return true}
+ trip.building=true
+ if(trip.id===8)royal.build();else if(trip.id===3){city.build();p.cityRev=101}else if(trip.id===1)buildIsland(true);else realmOn(true);trip.building=false;trip.created=true;return true}
  for(let o of having(trip.id===8||trip.id===3?'ny':trip.id===1?'harbor':'realm')){active=trip.id;if(active===1)buildIsland(true);destroy(trip.card);p.crossing=null;return false}return true}
 
 import {groups as buses,output as mixOut} from 'lib/sound/core'
