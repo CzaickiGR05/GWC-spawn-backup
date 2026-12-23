@@ -463,3 +463,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Menu click cooldown follows real elapsed time, not frozen gameplay.
 2026-12-23 • Original menu recordings in pause too, Menu Volume defaults to 135% of original.
 2026-12-23 • Water entry scales spray, foam, sound and dive with build and fall. Swimmers rise again; Jason keeps sinking.
+2026-12-23 • Rise accelerates from the bottom of the plunge then eases to the moving surface. Moving through water sounds strokes or wading steps.

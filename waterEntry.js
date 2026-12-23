@@ -6,15 +6,15 @@ export function step(t,dt){let e=t.waterEntry;if(!t.startedSplash){t.startedSpla
 export function waterMove(p,dt,move){
  let m=p.motion.move,a=p.at,h=p.size.y,t=time.now,vy=m.vy,old=m.y,depth=submerged(a.space,a.x,a.y,a.z),air=m.airborne
  if(air&&vy<0&&depth<0){p.dropTop=Math.max(p.dropTop??-Infinity,a.y)}else if(!air||vy>=0)p.dropTop=null
- let q=p.dip
- if(q&&(a.space!==q.space||t-q.start>2.2||vy>2&&!m.swims||depth<0||p.voyage.hero===17))q=p.dip=null
- if(q&&m.swims){let elapsed=t-q.start,down=elapsed<q.duration,sub=depth-h*.5
- m.y=down?-q.speed*(1-elapsed/q.duration):Math.min(q.speed*.62,Math.max(0,sub*6))
- if(!down&&sub<.035)p.dip=null}
+ let q=p.dip;if(!q&&m.swims&&depth>.17&&p.voyage.hero!==17)q=p.dip={space:a.space,start:t,duration:0,speed:6}
+ if(q&&(a.space!==q.space||t-q.start>3||vy>2&&!m.swims||depth<0||p.voyage.hero===17))q=p.dip=null
+ if(q&&m.swims){let elapsed=t-q.start,down=elapsed<q.duration,sub=depth
+ m.y=down?-q.speed*(1-elapsed/q.duration):Math.min(.45+Math.max(0,elapsed-q.duration)*16,q.speed*.62,Math.max(0,sub*5.2))
+ if(!down&&sub<.035){m.y=0;p.dip=null}}
  let x=p.strokeX??a.x,z=p.strokeZ??a.z;p.strokeX=a.x;p.strokeZ=a.z
  if(q&&m.swims)p.waterDrive=true;else if(p.waterDrive){m.y=0;p.waterDrive=false}
  move(p,dt)
- if((m.swims||depth>.015)&&!m.airborne&&!p.deck&&!p.voyage.seat){let swim=m.swims&&p.voyage.hero!==17,d=Math.hypot(a.x-x,a.z-z);if(d>.12*dt){p.stroke=(p.stroke??0)-d;if(p.stroke<=0&&t>(p.nextStroke??0)){p.stroke=swim?1.35:.8;p.nextStroke=t+(swim?.39:.25);p.paddle=!p.paddle;sound(swim?"cdn/sfx-water-splash.mp3":"cdn/sfx-short-footstep-splash-in-surf.mp3",p,{gain:Math.min(.66,.22+.04*d/dt+.045*h),rate:(p.paddle?1.23:1.08)*Math.sqrt(1.8/h)});ringWash(a,swim?.15:.07)}}}
+ if((m.swims||depth>.015)&&!m.airborne&&!p.deck&&!p.voyage.seat){let swim=m.swims&&p.voyage.hero!==17,d=Math.hypot(a.x-x,a.z-z);if(d>.12*dt&&d<1.5){p.stroke=(p.stroke??0)-d;if(p.stroke<=0&&t>(p.nextStroke??0)){p.stroke=swim?1.35:.8;p.nextStroke=t+(swim?.39:.25);p.paddle=!p.paddle;sound(swim?"cdn/sfx-water-splash.mp3":"cdn/sfx-short-footstep-splash-in-surf.mp3",p,{gain:Math.min(.66,.22+.04*d/dt+.045*h),rate:(p.paddle?1.23:1.08)*Math.sqrt(1.8/h)});ringWash(a,swim?.15:.07)}}}
  if(!air||vy> -1.5||p.voyage.seat||p.deck||t<(p.nextSplash??0))return
  let wet=submerged(a.space,a.x,a.y,a.z)
  if(!(wet>0)||depth>0&&!m.swims)return
@@ -22,7 +22,7 @@ export function waterMove(p,dt,move){
  let s=Math.min(3.6,mass*(.22+.075*energy)),duration=.24+.095*s
  p.nextSplash=t+.55;p.dropTop=null
  spawn({at:[a.space,a.x,top,a.z],passable:true,waterEntry:{power:s},ends:t+1.95})
- if(p.voyage.hero!==17)p.dip={space:a.space,start:t+Math.min(.22,h*.5/energy),duration,speed:Math.min(16,energy*.67+mass)}
+ if(p.voyage.hero!==17)p.dip={space:a.space,start:t,duration,speed:Math.min(16,energy*.67+mass)}
 }
 export const shader=`struct VertexOutput{at:vec3f,uv:vec2f,col:vec3f}
 fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{
