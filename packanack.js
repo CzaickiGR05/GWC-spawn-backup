@@ -24,7 +24,7 @@ export function mesh(m,lod){build(m,g=>{
  if(y>5)b(x,y,s*9,1.15,h,.09,dark)
  b(x,y,s*9.14,.035,h,.06,ivory);b(x,y,s*9.14,1.13,.06,.06,ivory)
  }
- b(2.5,2.24,s*9.04,.2,2.6,.21,ivory);b(4.15,4.4,s*9,3.8,.23,.27,ivory)
+ b(2.5,2.24,s*9.04,.2,2.6,.21,ivory);b(4.15,4.4,s*9,3.8,.23,.32,ivory)
  for(let i=0;i<16;i++)b(2.53+i*.22,4.19,s*9,.09,.26,.17,ivory)
  for(let t of [-1,1]){let slope=t<0?.78:-.32;b(t*3.17,9.4-Math.abs(slope)*3.17,9.57*s,6.5*Math.hypot(1,slope),.23,.18,ivory,Math.atan(slope))}
  }
