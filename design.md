@@ -473,3 +473,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Crystal Lake volumetric fog: drifting moonlit banks with uneven height, low lake wisps and thinning woodland mist.
 2026-12-23 • Upper haze removed after it obscured the moon. Keep light wisps near the surface only.
 2026-12-23 • Shorten Crystal Lake visibility with distance extinction on scenery, independent of mist in the sky.
+2026-12-23 • Water and shoreline share distance extinction on Crystal Lake, preserving nearby ripples and reflections.

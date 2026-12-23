@@ -119,6 +119,14 @@ struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: 
 // Offshore: wind combs the shorter waves across the longer Atlantic swell.
 var<storage,read> orcaWash:array<f32>;
 fn water(w:Water)->vec4f{
+ let surface=waveFinish(w);
+ if(u32(camera.space)!=9u){return surface;}
+ let far=distance(camera.at,w.at);
+ let veil=lakeVeil(far)*smoothstep(2.,22.,far);
+ return vec4f(mix(surface.rgb,vec3f(.022,.046,.082)*surface.a,veil),surface.a);
+}
+fn lakeVeil(d:f32)->f32{return 1.-exp(-.009*d-.000047*d*d);}
+fn waveFinish(w:Water)->vec4f{
  var litSea=amityWater(w);
  if(u32(camera.space)==7u){
   let dusk=westernDusk();let way=w.at-camera.at;let dist=length(way);
@@ -240,7 +248,7 @@ fn hazed(color: vec3f, at: vec3f) -> vec3f {
   let way = at - camera.at; let far = length(way); let to = max(dot(way / max(far, .001), sunDirection()), 0.);
   if(u32(camera.space)==9u){
     // Night air: keep the same extinction without scattering Amity daylight onto distant silhouettes.
-    let veil=1.-exp(-.009*far-.000047*far*far);
+    let veil=lakeVeil(far);
     return fogged(mix(color,vec3f(.022,.046,.082),veil),at);
   }
   if(hudsonSky()){
