@@ -138,7 +138,13 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
- if(u32(camera.space)==9u){let s=ground(c,1,3.);let r=ground(c,2,5.);let f=smoothstep(.55,.84,c.normal.y);return Lit(mix(r.color*.68,s.color*vec3f(.47,.54,.36),f),c.at,normalize(mix(r.normal,s.normal,f)+c.normal),.43,0.,vec3f(0.));}
+ if(u32(camera.space)==9u){let s=ground(c,1,3.);let r=ground(c,2,5.);let f=smoothstep(.55,.84,c.normal.y);var moss=mix(r.color*.68,s.color*vec3f(.47,.54,.36),f);
+ let pk=c.at.xz-vec2f(140.,620.);let beach=ground(c,0,3.);let fleck=grained(c.at.xz*.027).x-.5;
+ let trail=min(abs(pk.x-15.+1.3*sin(pk.y*.25)),abs(pk.x-9.-.18*pk.y)+max(0.,-pk.y));
+ let wear=1.-smoothstep(.6,2.2,trail+fleck*1.2);let bay=(1.-smoothstep(.28,1.48,c.at.y+fleck*.9))*smoothstep(9.,20.,-pk.y);
+ let localBay=1.-smoothstep(36.,58.,length(pk));let dust=max(bay,.62*wear)*localBay;
+ moss=mix(moss,beach.color*vec3f(.59,.48,.36)*(.89+fleck*.29),dust);
+ return Lit(moss,c.at,normalize(mix(mix(r.normal,s.normal,f),beach.normal,dust)+c.normal),.48,0.,vec3f(0.));}
  {let x=c.at.x-400.;let z=c.at.z+240.;let t=clamp((-x-4910.)/1330.,0.,1.);let a=abs(z-40.-405.*(1.-cos(3.141593*t)));
  // Westview junction: local two-lane asphalt fans into three lanes each way.
  let run=-c.at.x-4280.;
