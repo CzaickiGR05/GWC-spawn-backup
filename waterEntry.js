@@ -14,7 +14,7 @@ export function waterMove(p,dt,move){
  let x=p.strokeX??a.x,z=p.strokeZ??a.z;p.strokeX=a.x;p.strokeZ=a.z
  if(q&&m.swims)p.waterDrive=true;else if(p.waterDrive){m.y=0;p.waterDrive=false}
  move(p,dt)
- if((m.swims||depth>.015)&&!m.airborne&&!p.deck&&!p.voyage.seat){let swim=m.swims&&p.voyage.hero!==17,d=Math.hypot(a.x-x,a.z-z);if(d>.12*dt&&d<1.5){p.stroke=(p.stroke??0)-d;if(p.stroke<=0&&t>(p.nextStroke??0)){p.stroke=swim?1.35:.8;p.nextStroke=t+(swim?.39:.25);p.paddle=!p.paddle;sound(swim?"cdn/sfx-water-splash.mp3":"cdn/sfx-short-footstep-splash-in-surf.mp3",p,{gain:Math.min(.66,.22+.04*d/dt+.045*h),rate:(p.paddle?1.23:1.08)*Math.sqrt(1.8/h)});ringWash(a,swim?.15:.07)}}}
+ if((m.swims||submerged(a.space,a.x,a.y-h*.5,a.z)>.015)&&!m.airborne&&!p.deck&&!p.voyage.seat){let swim=m.swims&&p.voyage.hero!==17,d=Math.hypot(a.x-x,a.z-z);if(d>.12*dt&&d<1.5){p.stroke=(p.stroke??0)-d;if(p.stroke<=0&&t>(p.nextStroke??0)){p.stroke=swim?1.35:.8;p.nextStroke=t+(swim?.39:.25);p.paddle=!p.paddle;sound(swim?"cdn/sfx-water-splash.mp3":"cdn/sfx-short-footstep-splash-in-surf.mp3",p,{gain:Math.min(.66,.22+.04*d/dt+.045*h),rate:(p.paddle?1.23:1.08)*Math.sqrt(1.8/h)});ringWash(a,swim?.15:.07)}}}
  if(!air||vy> -1.5||p.voyage.seat||p.deck||t<(p.nextSplash??0))return
  let wet=submerged(a.space,a.x,a.y,a.z)
  if(!(wet>0)||depth>0&&!m.swims)return
