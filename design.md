@@ -470,3 +470,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Swimming lowers the beam origin together with the visor hand.
 2026-12-23 • All three slingers cast web shadows on swing strands, web shots, wraps and sticky fans. Spider sense stays shadowless. Combat threads use the active camera space rather than estimating from longitude.
 2026-12-23 • Crystal Lake light now comes from the existing low moon position; disc, lake reflections and cast shadows share its direction.
+2026-12-23 • Crystal Lake volumetric fog: drifting moonlit banks with uneven height, low lake wisps and thinning woodland mist.
