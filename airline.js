@@ -34,18 +34,19 @@ let ignore=o=>o===p||o===t||o.at?.parent===t
 let blocked=false,crash=false
 // Sweep cockpit and tapered radome along the pitched fuselage, including terrain.
 for(let [x,h,d] of [[0,1.02,5.44],[0,.81,5.14],[0,1.54,4.41],[-.44,1.24,4.53],[.44,1.24,4.53],[-2.17,1.83,2.46],[2.17,1.83,2.46],[-5.46,2.2,.78],[5.46,2.2,.78]]){
+ let nose=abs(x)<1;x*=2;h*=2;d*=2
  let u=x*cos(r.z)-h*sin(r.z),v=(h*cos(r.z)+x*sin(r.z)),reach=d*cos(r.x)-v*sin(r.x),rise=d*sin(r.x)+v*cos(r.x)
  let endX=X+u*cos(a)-reach*sin(a),endZ=Z-u*sin(a)-reach*cos(a),endY=Y+rise
  let ox=b.x+x*cos(a),oz=b.z-x*sin(a),oy=b.y+h
  let line=[endX-ox,endY-oy,endZ-oz],hit=raycast([b.space,ox,oy,oz],line,Math.hypot(...line),ignore)
- let nose=abs(x)<1,ground=nose&&endY<=max(-1.18,pavement(endX,endZ,Y))
+ let ground=nose&&endY<=max(-1.18,pavement(endX,endZ,Y))
  if((hit||ground)&&j.v>0){blocked=true;if(nose&&Math.hypot(j.v,j.vy)>8&&(ground||abs(hit.ny)<.76||r.x<-.095||j.vy< -5))crash=true}
 }
 if(crash){t.heat=130;t.harm=100;t.fuse=time.now-.01;t.originZ=-1;if(!t.damage)t.damage={};t.roadV=t.pace=j.v=j.vy=0;t.airWreck=true;page.moment('N821PK • Nose impact',4,3);return 'N821PK   /   IMPACT'}
 if(blocked){j.v=air?j.v*.96:0;j.slip=0}else{b.x=X;b.z=Z}
 if(!air&&j.v>=18.5){j.air=true;j.rotate=f>.12;j.vy=2.65;page.moment('BingBong takes flight',4,3)}
 if(j.air){b.y+=dt*j.vy;if(b.y<=floor&&j.vy<=0){j.air=j.up=false;j.vy=0;b.y=floor;j.v*=.93;sound('cdn/sfx-car-tires-rolling-gravel-dirt-crunch-loop.mp3',null,{gain:.42,rate:2})?.stop(.34)}}else{j.vy+=dt*((floor-b.y)*132-j.vy*18);b.y+=dt*j.vy}
-t.pace=abs(j.v);t.roadV=j.v;p.at=[t,0,1.28,-3.26];p.rotation.y=0;if(engine){engine.rate=.74+abs(j.v)*.034;engine.gain=.02}
+t.pace=abs(j.v);t.roadV=j.v;p.at=[t,0,2.81,-6.85];p.rotation.y=0;if(engine){engine.rate=.74+abs(j.v)*.034;engine.gain=.02}
 return `${Math.round(abs(j.v)*3.6)} KM/H   •   ${j.air?Math.round(max(0,height))+' M   /   GEAR '+(j.up?'UP':'DOWN')+'   G':'TAXI   /   ROTATE 67 KM/H'}   •   Q E   RUDDER`}
 let ac,drone
 export function turbine(t){if(!t){if(drone){for(let o of drone.os)o.stop();drone=null}return}if(!ac)ac=new AudioContext();if(!drone){let vol=ac.createGain();vol.gain.value=.037;vol.connect(ac.destination);let os=[1,1.023,2,2.04,5,5.1].map((n,i)=>{let o=ac.createOscillator();o.type=i<2?'triangle':'sine';o.connect(vol);o.start();return o});drone={os}}

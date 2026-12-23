@@ -591,3 +591,5 @@ Steve uses his existing 165 HP fallback profile for crash and blast damage too.
 2026-12-23 • Scout VU stub replaced by BingBong Airplane in existing garage. My pick: 67 km/h rotation; E exits at rest, rudder while moving.
 Scout portraits: discard pre-model captures, key by skin ID and verify the staged outfit before accepting each render.
 2026-12-23 • BingBong pitch reversed by request. W held through rotation maintains climb until released, then W dives and S climbs. Speed-dependent lift, bank and stall. My pick: nose crashes above 8 m/s detonate; taxi bumps stop.
+
+2026-12-23 • BingBong doubled from 11 to 22 m to fit Scout; 2.04 m boarding door, full-size gear and cockpit.

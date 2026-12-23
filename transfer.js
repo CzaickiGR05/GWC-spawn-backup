@@ -1,6 +1,6 @@
 import {sound} from './heroMix'
 export const schema={phase:'f32',height:'f32'},local=true
-export function begin(t,sea){t.transfer={phase:.001,height:sea?9.7:t.hologram===26?1.37:2.64};t.color=[.85,.14,210];sound('cdn/sfx-glassy-sparkle-ethereal-sci-fi-surge-whoosh.mp3',null,{gain:.58})}
+export function begin(t,sea){t.transfer={phase:.001,height:sea?9.7:t.hologram===42?7.4:t.hologram===26?1.37:2.64};t.color=[.85,.14,210];sound('cdn/sfx-glassy-sparkle-ethereal-sci-fi-surge-whoosh.mp3',null,{gain:.58})}
 export function advance(t,dt){let u=t.transfer.phase=Math.min(1,t.transfer.phase+dt/.98),b=t.at
  if(u<1)return false
  sound('cdn/sfx-sci-fi-orchestral-metallic-portal-bass-impact-shimmering-glass-chime.mp3',null,{gain:.48,rate:1.32})
