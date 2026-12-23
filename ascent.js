@@ -26,7 +26,7 @@ j.parts=particles.filter(w=>{let b=w.u.at;if(!b||w.u.ends<=t)return false;b.x+=d
 if(j.sizzle)j.sizzle=j.sizzle.filter(w=>{let o=w.o,b=o.at;if(!b||o.valeDead||b.space!==a.space)return false;if(t>=w.next){realmHit(p,b.x,b.y,b.z,1,8,false,true,false,o);w.left--;w.next=t+.38}return w.left>0})
 if(j.chips){burst(a,19);j.chips=false}
 if(!j.wall&&!m.airborne)j.grip=min(4,(j.grip??4)+dt*2);j.pitch=k
-if(input.ultimate&&v.charge>=100&&!j.cook){j.cook=t+4;j.wall=false;j.hit=j.end=j.emEnd=0;v.charge=0;p.umLeft=75;j.stage=0;squeak(0);j.orient=p.rotation.y;cue(p,swish,2.4);cue(p,'cdn/sfx-metal-walkway-rattles.mp3',2.1,.3)}
+if(input.ultimate&&v.charge>=100&&!j.cook){j.cook=t+4;j.wall=false;j.hit=j.end=j.emEnd=0;v.charge=0;p.umLeft=75;j.stage=0;squeak(0);j.orient=mainCamera.rotation.y;cue(p,swish,2.4);cue(p,'cdn/sfx-metal-walkway-rattles.mp3',2.1,.3)}
 if(j.cook){let u=4+t-j.cook,h=j.orient-1.22*min(1,u*3,(4-u)*3),b={x:a.x-.71*sin(h),y:a.y-.48,z:a.z-.71*cos(h)},clank='cdn/sfx-heavy-hydraulic-metal-clank.mp3'
 p.rotation.y=j.orient;function vapor(y,size,life=.45){spawn({at:[a.space,b.x,b.y+y,b.z],passable:true,color:[.72,.29,315],'fx/emit':{mist:5*size,glow:size*1.4,out:size,push:[0,2,0],lasts:life},ends:t+.16})}
 if(u>.26&&!j.stage){j.stage=1;cue(p,clank,1.4)}
@@ -35,7 +35,7 @@ if(u>.8&&u<2.2&&!(j.burn>t)){j.burn=t+.067;for(let i of [-1,1]){let w=spawn({sum
 if(u>1.63&&j.stage===2){j.stage=3;cue(p,'cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',1.65,.41)}
 if(u>=.8&&u<2.2&&!(j.tick>t)){cue(p,ping,.7+u*.61,.16);j.tick=t+.123;vapor(.05,.37);let w=spawn({summitPart:12,at:[a.space,b.x+.13*sin(t*16),b.y,b.z],size:[.15,.15,.15],passable:true,ends:t+.51});particles.push({u:w,x:sin(t*14),y:5,z:cos(t*14)})}
 if(u>=2.2&&j.stage===3){j.stage=4;squeak(1);burst(b,95,true);strike(b,6,150,true);cue(p,'cdn/sfx-heavy-explosion.mp3',.86);cue(p,swish,.48);for(let i=0;i<12;i++){let h=i*2.4;spawn({at:[a.space,b.x+sin(h)*1.4,b.y,b.z+cos(h)*1.4],passable:true,color:[.78,.25,i%2?331:290],'fx/emit':{mist:18,smoke:4,glow:3,out:4,push:[sin(h)*7,4,cos(h)*7],lasts:.84},ends:t+.36})}page.moment('Cooking a Cursed Skull',4,2)}
-if(u>=3.2&&j.stage===4){j.stage=5;squeak(2);cue(p,hiss,1.88,.25);vapor(.1,.7);cue(p,clank,2.1,.28)}if(u>=4)j.cook=0}
+if(u>=3.2&&j.stage===4){j.stage=5;squeak(2);cue(p,hiss,1.88,.25);vapor(.1,.7);cue(p,clank,2.1,.28)}if(u>=4){j.cook=0;j.packed=true}}
 else if(!p.plunge){if(input.trick&&!m.swims){let h=raycast([a.space,a.x,a.y+.14,a.z],[x,0,z],.97,p);if(j.wall)j.wall=false;else if(h&&Math.abs(h.ny)<.49&&(j.grip??4)>.2){j.wall=true;j.dx=x;j.dz=z;j.grip??=4;cue(p,ping)}else if(!m.airborne){m.vy=13;cue(p,ping,1.7);burst(a,8);spawn({summitPart:8,at:[a.space,a.x,a.y-.63,a.z],passable:true,ends:t+.42})}}
 if(input.fight)j.buffer=t+.32
 if(j.buffer>t&&!(j.end>t)){j.combo=j.end>t-.68?(j.combo+1)%3:0;j.len=[.29,.38,.59][j.combo];j.end=t+j.len;j.hit=t+j.len*.52;j.buffer=j.emEnd=0;p.rotation.y=j.yaw=r;cue(p,swish,1.53-.35*j.combo)}
