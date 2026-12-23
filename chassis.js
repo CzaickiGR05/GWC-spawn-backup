@@ -24,20 +24,34 @@ if(t.flats){let f=t.flats;pitch+=.024*(((f>>2)&1)+((f>>3)&1)-(f&1)-((f>>1)&1));r
 let r=t.rotation,b=t.at
 for(let left=dt;left>0;left-=.008){let d=Math.min(left,.008);t.sink+=d*(Math.max(0,15+(y-b.y)*(van?91:scooter?112:ford?139:buggy?104:165)-t.sink*(van?8.9:scooter?10.3:ford?11:buggy?9:13))-15);b.y+=t.sink*d;if(b.y<y-.1){b.y=y-.1;t.sink=Math.max(0,-.14*t.sink)}t.nod=(t.nod||0)+((pitch-r.x)*76-(t.nod||0)*9.4)*d;t.lean=(t.lean||0)+((roll-r.z)*80-(t.lean||0)*9.2)*d;r.x+=t.nod*d;r.z+=t.lean*d}
 if(ford)t.burn=(t.burn||0)-dt*Math.max(0,accel-4)*Math.max(0,1-Math.abs(speed)/7)*3;t.spin-=speed*dt/.416;t.contacts=h;t.recent=time.now}
-export function step(dt){for(let r of having('rolling'))if(!r.at.parent?.at)destroy(r)
+export function step(dt){for(let r of having('rolling')){let f=r.looseWheel;if(!f){if(!r.at.parent?.at)destroy(r);continue}if(f.rest||!dt)continue
+ let a=r.at;f.age+=dt;a.x+=f.x*dt;a.z+=f.z*dt;f.y-=dt*12;a.y+=dt*f.y;let h=pavement(a.x,a.z,a.y)+f.r
+ r.rotation.x+=dt*Math.hypot(f.x,f.z)/f.r
+ if(a.y<h){a.y=h;f.y=Math.max(0,-f.y*.37);f.x*=Math.exp(-dt*2);f.z*=Math.exp(-dt*2);if(f.age>4)f.rest=true}}
+
 for(let t of having('motorArt','at')){if(byId.get(t.motorArt)?.sea){suspension(t,dt);continue}let rims=contacts(t),h=t.contacts
 if(t.wreck){t.flood=Math.min(1,t.flood+dt*.36);settle(t,dt,0,0,0);h=t.contacts;if(t.flood>=1&&Math.abs(t.sink)<.04)t.wreck=false}
 if(!h||time.now-(t.recent||0)>.1){if(!t.parked){h=sample(t);t.contacts=h;t.parked=true;if(Math.abs(t.at.y-h[0])<.65)t.at.y=h.reduce((a,b)=>a+b)/4-.012}}else t.parked=false;suspension(t,dt)
+if(!t.traffic&&t.damage){let bike=t.motorArt===24||t.motorArt===26
+ for(let i=0;i<(bike?2:4);i++){
+ let r=rims[i],back=bike?i:i>=2,side=i%2?1:-1
+ if(!r?.at||!r.at.z||r.lostWheel)continue
+ let zone=back?t.damage.tail:t.damage.nose,fl=t.flats&(1<<(bike?i*2:i))
+ if(!(t.ruined||fl&&zone>.8||zone>=1&&t.damage.wear>.51&&(bike||side===(t.originX||1))))continue
+ let a=t.rotation.y,x=r.at.x,z=r.at.z,c=Math.cos(a),s=Math.sin(a),v=t.roadV||0
+ let o=spawn({rolling:r.rolling,passable:true,at:[t.at.space,t.at.x+x*c+z*s,t.at.y+r.at.y,t.at.z-x*s+z*c],rotation:[r.rotation.x,a,0],ends:time.now+14})
+ o.looseWheel={x:side*c*3-v*s,y:t.ruined?5:1.4,z:-side*s*3-v*c,r:bike?.29:.42,age:0};r.lostWheel=true;r.size=[.0001,.0001,.0001];t.lostAxle=true
+ }}
 if(t.motorArt===26){
  const travel=t.roadV||0,turn=t.barYaw=-(t.turnInput||0)*.54/(1+.011*travel*travel)
  let handle=rims[2];handle.at=[t,0,0,-.5];handle.rotation=[0,turn,0]
  for(let i=0;i<2;i++){
  let z=i?.66:-.66,r=rims[i],sag=(h[2*i]+h[2*i+1])*.5-t.at.y+z*Math.sin(t.rotation.x)
- if(t.flats&(1<<(2*i)))r.size=[1,.68,.68];r.at=[t,0,(t.flats&(1<<(2*i))?.164:.235)+clamp(sag,-.067,.055),z];r.rotation=[t.spin*(.416/.235),i?0:turn,0]
+ if(!r.lostWheel&&t.flats&(1<<(2*i)))r.size=[1,.68,.68];r.at=[t,0,(t.flats&(1<<(2*i))?.164:.235)+clamp(sag,-.067,.055),z];r.rotation=[t.spin*(.416/.235),i?0:turn,0]
  }
  continue
 }
-if(t.motorArt===24){for(let i=0;i<2;i++){let z=i?.74:-.74,r=rims[i];if(t.flats&(1<<(2*i)))r.size=[1,.72,.72];r.at=[t,0,(t.flats&(1<<(2*i))?.252:.35)+clamp((h[i*2]+h[i*2+1])*.5-t.at.y+z*Math.sin(t.rotation.x),-.09,.09),z];r.rotation=[t.spin*1.19,i?0:-(t.turnInput||0)*.42/(1+.015*(t.roadV||0)**2)-t.rotation.z*.11,0]}continue}
+if(t.motorArt===24){for(let i=0;i<2;i++){let z=i?.74:-.74,r=rims[i];if(!r.lostWheel&&t.flats&(1<<(2*i)))r.size=[1,.72,.72];r.at=[t,0,(t.flats&(1<<(2*i))?.252:.35)+clamp((h[i*2]+h[i*2+1])*.5-t.at.y+z*Math.sin(t.rotation.x),-.09,.09),z];r.rotation=[t.spin*1.19,i?0:-(t.turnInput||0)*.42/(1+.015*(t.roadV||0)**2)-t.rotation.z*.11,0]}continue}
 let ford=t.motorArt===16,buggy=t.motorArt===8,input=t.turnInput||0
 for(let i=0;i<4;i++){let [x,z]=wheels[i],r=rims[i],offset=clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),buggy?-.22:-.16,buggy?.24:.17);let down=!!(t.flats&(1<<i));if(buggy){let strut=rims[i+5],height=.49-offset;strut.at=[t,x*.8,.46+offset+height*.5,z];strut.size=[1,height,1]}if(ford){let strut=rims[i+5],y=(down?.268:i<2?.38:.458)+offset;strut.at=[t,x*.68,(y+.34)/2,z*.65];strut.size=[1,Math.hypot(y-.34,z*.7),1];strut.rotation.x=Math.atan2(z*.7,y-.34);r.at=[t,x*1.058,y,z];r.rotation=[t.spin*.416/(i<2?.38:.458)+(i>=2?(t.burn||0):0),i<2?-input*.47:0,0];if(down)r.rolling=i%2?7:6;continue}if(down)r.rolling=i%2?7:6;r.at=[t,buggy?x*1.053:x,(down?.268:buggy?i<2?.437:.481:.405)+offset,z];r.rotation=[down?t.spin*1.52:buggy?t.spin*.416/(i<2?.437:.481):t.spin,i<2?-input*.47:0,0]}
 rims[4].at=ford?[t,-.347,1.116,-.371]:buggy?[t,-.42,1.2,-.484]:[t,-.45,t.taxi!==undefined?.87:1.39,-.37];rims[4].rotation=[0,0,-input*.56]}}
