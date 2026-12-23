@@ -8,7 +8,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u8',bounds=250
 export const surfaces={caRock:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',caSteel:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
 export const shader=material(surfaces).replace('return Painted_(',`let partCA=california(c.thing);let panelCA=vec2f(c.at.x+c.at.z,c.at.y);let fleck=grained(panelCA*.33).x;color*=.91+.11*fleck+.065*grained(panelCA*5.).x;
-if(partCA==1.&&roughness>.38&&color.r>color.b*1.7){let grainCA=grained(vec2f(panelCA.x*1.8,c.at.z*.071+c.at.y*.12));color*=.68+.58*grainCA.y+.11*sin(panelCA.x*56.+grainCA.x*9.);}
+if(partCA==1.&&roughness>.38&&roughness<.85&&color.r>color.b*1.7){let grainCA=grained(vec2f(panelCA.x*1.8,c.at.z*.071+c.at.y*.12));color*=.68+.58*grainCA.y+.11*sin(panelCA.x*56.+grainCA.x*9.);}
 if(roughness<.2){let refl=reflect(normalize(c.at-camera.at),normal);color=color*.46+mix(vec3f(.032,.048,.043),vec3f(.21,.36,.47),smoothstep(-.15,.44,refl.y+.09*fleck));if(normal.y>.8){color+=vec3f(.04,.16,.17)*(.71+.29*sin(c.at.x*3.+camera.time*2.+fleck*6.));}}
 if(partCA<=3.&&roughness>.4){let seamCA=abs(fract(panelCA/vec2f(3.,1.48))-.5);color*=1.-.22*smoothstep(.489,.499,max(seamCA.x,seamCA.y));color*=.62+.38*smoothstep(35.,37.,c.at.y);}
 if(california(c.thing)==3.&&color.b>color.r*2.){color*=1.+.32*sin(camera.time*4.+c.at.y*2.);}return Painted_(`)
