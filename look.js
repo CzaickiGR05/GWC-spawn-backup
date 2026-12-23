@@ -282,6 +282,18 @@ fn bloom(c:vec3f)->vec3f{return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,scene(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
  if(lunarGod_count()>0u){let god=lunarGod_k(0u);let epoch=lunarGod(god);let dark=smoothstep(0.,.44,epoch)*(1.-smoothstep(2.15,2.85,epoch));let r2=uv-.5;let farD=smoothstep(9.,38.,depth(uv));let lightness=dot(c,vec3f(.23,.68,.09));let dusk=mix(c,vec3f(lightness),.58)*mix(vec3f(.55,.76,.99),vec3f(.044,.089,.206),farD);c=mix(c,dusk,dark*min(1.,.84+dot(r2,r2)*1.7));}
+ if(u32(camera.space)==10u){
+   let visitor=eye_own(camera.thing);
+   let ride=voyage_seat(visitor);
+   let anchor=select(vec2f(at_x(visitor),at_z(visitor)),vec2f(at_x(ride),at_z(ride)),has(ride));
+   let endCenter=vec2f(210.,167.);
+   if(distance(anchor,endCenter)<36.){
+     let dEnd=depth(uv);
+     let screenEnd=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);
+     let hitEnd=camera.at+normalize(camera.forward+camera.right*screenEnd.x+camera.up*screenEnd.y)*dEnd;
+     if(!(dEnd>0. && hitEnd.y>0. && distance(hitEnd.xz,endCenter)<36.)){return vec3f(0.);}
+   }
+ }
  if(u32(camera.space)==9u&&camera.at.y< -1.55){
  let raw9=depth(uv);let dist9=select(4000.,min(raw9,4000.),raw9>0.);
  let deep9=smoothstep(2.,32.,-camera.at.y);
