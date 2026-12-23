@@ -1,3 +1,4 @@
+import {balance} from './balanceRC'
 import {cheer,handsUp} from './airtime'
 import {universeSkin} from './universeWard'
 import {finale} from './finalFriday'
@@ -17,7 +18,7 @@ function part(parent,id,x,y,z,r=0,u=0,b=0){let l=o.bits[i]||(o.bits[i]=spawn({ho
 if(v.seat){
  const car=v.seat,k=car.motorArt,bike=k===24,scoot=k===26,boat=k===1,ford=k===16,bug=k===8,taxi=car.taxi!==undefined
  // Pelvis and controls in chassis coordinates. The gameplay capsule rides at its seat marker, not foot level.
- const [x,y,z,pitch]=k===40?[0,.97,.18,-.1]:bike?[0,.919,.21,-.29]:scoot?[0,.91,.18,-.25]:boat?[0,4.27,1.79,-.1]:ford?[-.347,.82,.12,-.11]:bug?[-.42,.886,.068,-.13]:[-.45,taxi?.62:1.013,.125,-.095]
+ const [x,y,z,pitch]=k===44?[-.116,1.106,.1,balance(car).bend]:k===40?[0,.97,.18,-.1]:bike?[0,.919,.21,-.29]:scoot?[0,.91,.18,-.25]:boat?[0,4.27,1.79,-.1]:ford?[-.347,.82,.12,-.11]:bug?[-.42,.886,.068,-.13]:[-.45,taxi?.62:1.013,.125,-.095]
  const body=part(o,0,x-p.at.x,y-p.at.y+.9,z-p.at.z,pitch)
  part(body,1,0,.831,-.084,-pitch-.07)
  for(let side of [-1,1]){
@@ -26,10 +27,10 @@ if(v.seat){
   let dx=gx-x-side*.265,dy=gy-y,dz=gz-z,down=.521-dy*cos(pitch)-dz*sin(pitch),f=dy*sin(pitch)-dz*cos(pitch)
   let a=.292,b=.36,flex=Math.acos(max(-1,min(1,(down*down+dx*dx+f*f-a*a-b*b)/(2*a*b))))
   let arm=part(body,2,side*.265,.521,0,Math.atan2(hypot(dx,f),down)-Math.atan2(b*sin(flex),a+b*cos(flex)),Math.atan2(-dx,f))
-  cheer(car,side,arm,part(arm,3,0,-a,0,flex))
+  if(k===44)arm.rotation=[.12,0,balance(car).arm(side)];cheer(car,side,arm,part(arm,3,0,-a,0,flex))
   if(side===1)part(body,6,.222,.09,.014,-1.55,0,0)
-  let thigh=part(body,4,side*(bike?.15:.116),0,0,(bike?1.12:scoot?1.13:1.57)-pitch,bike?-.265*side:0,0)
-  part(thigh,5,0,-.396,0,bike?-1.18:scoot?-1.12:-1.19)
+  let thigh=part(body,4,side*(bike?.15:.116),0,0,k===44?balance(car).leg(side)-pitch:(bike?1.12:scoot?1.13:1.57)-pitch,bike?-.265*side:0,0)
+  part(thigh,5,0,-.396,0,k===44?balance(car).knee(side):bike?-1.18:scoot?-1.12:-1.19)
  }
  while(o.bits.length>i)destroy(o.bits.pop());return
 }

@@ -1,3 +1,4 @@
+import {balance} from './balanceRC'
 import {hasRead} from './readActive'
 import {cheer,handsUp} from './airtime'
 import {delivery} from './delivery'

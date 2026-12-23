@@ -1,3 +1,4 @@
+import {balance} from './balanceRC'
 import {cheer as coasterCheer,handsUp} from './airtime'
 import {spector} from './spector'
 import {equipped} from './outfits'

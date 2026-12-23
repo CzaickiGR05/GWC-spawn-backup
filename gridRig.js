@@ -1,3 +1,4 @@
+import {balance} from './balanceRC'
 import {cheer as coasterCheer,handsUp} from './airtime'
 import {equipped} from './outfits'
 import {pro} from './gridHero'
