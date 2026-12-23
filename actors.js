@@ -1,4 +1,4 @@
-import {forgeBody} from "./foundry"
+import {forgeBody} from "./heroForge"
 import {heir} from './heir'
 import {grip} from './scooterPose'
 import {soldier} from "./ssr"
@@ -45,8 +45,8 @@ import {rig,animate} from './wings'
 export function dress(p,hero){if(hero>=8&&hero!==13||hero>=3&&hero<6){p.performer=null;return null}if(hero===2)return rig(p)
  const r=rigs[hero],look=equipped(p,cast[hero]),person=costume(rigs,hero,look,!!p.voyage.seat)
  let b=p.performer
- if(!b||!b.foundry||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==person){
- b=spawn({...(loftOf(look)?{loft:loftOf(look)}:{}),brine:!!look.visualOverride?.drenched,portraitBody:true,foundry:forgeBody(hero,look),passable:true,printRun:edition(look),avatar:{person},at:[p.at.space,p.at.x,p.at.y+(r.height-p.size.y)*.5,p.at.z],size:[r.width,r.height,r.width],rotation:[0,p.rotation.y,0]})
+ if(!b||!b.heroForge||b.portraitBody!==true||b.castRig!==r||b.outfitVersion!==person){
+ b=spawn({...(loftOf(look)?{loft:loftOf(look)}:{}),brine:!!look.visualOverride?.drenched,portraitBody:true,heroForge:forgeBody(hero,look),passable:true,printRun:edition(look),avatar:{person},at:[p.at.space,p.at.x,p.at.y+(r.height-p.size.y)*.5,p.at.z],size:[r.width,r.height,r.width],rotation:[0,p.rotation.y,0]})
  b.opticLens=look.visualOverride?.opticCut===8;b.castRig=r;b.outfitVersion=person;b.driver=p;p.performer=b
  }
  return b
