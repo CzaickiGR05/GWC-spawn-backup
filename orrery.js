@@ -13,7 +13,7 @@ const missions=i=>LevelManager.missions.filter(m=>!m.locked&&(i===0?m.character<
 function clear(){if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];music?.stop(.32);playing=-1;music=null;ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null}
 export function orbitCamera(c){if(!sky)return false;let u=Math.min(1,zoom/.47)**2,d=8-u*6.8;c.camera=.91;c.at=[12,0,1000+d*.29+(canvas.width<canvas.height?-.45:0),d];c.rotation=[-.23,0,0];return true}
 on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){clear();return}offset*=Math.exp(-dt*8);let tall=canvas.width<canvas.height
- shards.forEach(o=>{let a=o.slot+offset,b=Math.abs(a),x=6.4*Math.sin(a*.59),s=(tall?.6:1)*(1-.29*Math.min(2,b));o.at=[12,x*(tall?.69:1),1000.17-.11*x+.08*Math.sin(time.now*1.5+a),-b*b*.76];o.rotation.y=.24*Math.sin(time.now*.53)+a*.71;o.size=[s,s,s]})
+ shards.forEach(o=>{let a=o.slot+offset,b=Math.abs(a),x=6.65*Math.sin(a*.54),s=(tall?.6:1)*(1-.29*Math.min(2,b));o.at=[12,x*(tall?.69:1),1000.17-.11*x+.08*Math.sin(time.now*1.5+a),-b*b*.36];o.rotation.y=.24*Math.sin(time.now*.53)+a*.71;o.size=[s,s,s]})
  let tint=[profiles.amity.skyHaze,[.55,.28,1],[.32,.55,.91],[.12,.44,.55],[.27,.73,.95],[.32,.59,.84]][chosen]||[.3,.55,.8],f=1-Math.exp(-dt*6),a=sky.astral,b=a.ink;a.ink=tint.map((v,i)=>[b.x,b.y,b.z][i]*(1-f)+v*f);a.strength=[profiles.amity.intensity,profiles.artisans.intensity,profiles.marvel.intensity,.43,3.15,light().intensity][chosen]*.46+.25;a.grain=chosen===0?profiles.amity.grain:.008
 })
 function choose(i){if(i==null)return;let d=row.indexOf(i)-row.indexOf(chosen);offset=Math.sign(d)*Math.min(1,Math.abs(d));chosen=i;cue(0)}
