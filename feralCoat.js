@@ -28,9 +28,9 @@ export function dress(g,cut,k,kit){
   for(let [y,a,b,r=h] of pattern){let ring=range(n,t=>point(i*(a+(b-a)*t),y,r));if(prev)for(let j=0;j<n;j++)g.quad(prev[j],prev[j+1],ring[j+1],ring[j]);prev=ring}}
  function seam(c,i,L,w=.003,h=.008){color(c);g.tube(L.map(([y,a,r=h])=>point(i*a,y,r)),w,6)}
  function button(c,i,y,a,r=.006,h=.013){stud(c,...point(i*a,y,h),r)}
- const levels=[-.04,.06,.093,.116,.146,.179,.208,.242,.26,.275,.305,.344,.38,.41,.435,.451,.475,.494,.513,.537,.586]
+ const levels=[-.04,.006,.06,.093,.116,.146,.179,.208,.242,.26,.275,.305,.344,.38,.41,.435,.451,.475,.494,.513,.537,.586]
  const neck=cut===11?rot:cut===12?wolf:cut===14?black:cut===13?[.669,.038,82]:S
- for(let i of both){band(base,i,levels.slice(0,-2).map(y=>[y,0,PI]),0,18);band(neck,i,levels.slice(-3).map(y=>[y,0,PI]),0,18)}
+ for(let i of both){band(base,i,levels.slice(1,-2).map(y=>[y,0,PI]),0,18);band(neck,i,levels.slice(-3).map(y=>[y,0,PI]),0,18)}
  loft(neck,[[.578,.079,.072],[.585,.079,.073],[.589,0,0]])
  function belt(c,lo=.006,hi=.083){color(c);loft(c,[[lo,.181,.128],[lo+.006,.204,.148],[hi-.009,.187,.143],[hi,.165,.125]],36,.835)}
  function buckle(c,bg,w=.055,h=.034){plate(c,0,.044,-.154,w,h,.009,.005);plate(bg,0,.044,-.162,w-.01,h-.009,.005);plate(c,.018,.044,-.169,w*.52,.003,.003,.001)}
@@ -56,7 +56,7 @@ export function dress(g,cut,k,kit){
  for(let j=0;j<6;j++)button(cut===17?red:silver,i,.1+j*.05,a*(.48+j*.09)+.06,.007,.025)
  if(cut===17)for(let j=0;j<16;j++)seam(cream,i,[[.13,j*.021],[.38,j*.021],[.45,j*.026]],.002,.009)
  if(cut===13)for(let j=0;j<16;j++)band(olive,i,[[-.115+.06*sin(j*32),.35+j*.17,.36+j*.17],[.09,.22+j*.17,.51+j*.17]],.046)
- if(cut===19&&i===1){ball(black,.235,.442,0,.113,.104,.106);plate(ink,.255,.391,0,.074,.04,.102,.027);line(slate,[[.21,.414,-.108],[.31,.366,-.09],[.33,.39,0]],.009);stud(silver,.28,.398,-.107,.009)}
+ if(cut===19&&i===1){seam(silver,1,[[.08,-.16],[.22,-.04],[.34,.11],[.404,.51]],.005,.038);ball(black,.235,.442,0,.113,.104,.106);plate(ink,.255,.391,0,.074,.04,.102,.027);line(slate,[[.21,.414,-.108],[.31,.366,-.09],[.33,.39,0]],.009);stud(silver,.28,.398,-.107,.009)}
  }
  if(cut===20){band(blue,i,[[.08,0,PI],[.23,.51,2.6],[.351,.97,2.2],[.45,.62,2.57],[.518,.72,2.4]],.009);collar(blue,.54,.1)}
  }
