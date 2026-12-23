@@ -57,7 +57,25 @@ fn crystalSky(ray:vec3f)->vec3f{
  let base=mix(vec3f(.098,.161,.251),vec3f(.012,.031,.083),smoothstep(-.08,.62,ray.y));
  let glow=vec3f(.72,.84,1.)*(.44*exp(-8.*d)+.72*exp(-28.*d));
  let clear=base+glow;
- let banks=clouded(clear,ray);
+ // Integrate fixed world-height slices without temporal tile history.
+ var banks=clear;
+ if(ray.y>.044){
+  let slope=sqrt(ray.y*ray.y+.012);
+  var through=1.;var scatter=vec3f(0.);
+  let wind9=vec3f(mainCamera.time*4.,0.,mainCamera.time*1.4);
+  for(var n=0;n<8;n++){
+   let h=(f32(n)+.5)*.125;
+   let pos=mainCamera.at+ray*((740.+940.*h-mainCamera.at.y)/slope);
+   let q=(pos+wind9+vec3f(h*240.,0.,0.))*vec3f(.00094,.00078,.00094);
+   let grain=cloudNoise(q);
+   let mass=grain.x*.71+grain.y*.18+cloudNoise(q*2.14).y*.11;
+   let thick=smoothstep(.47,.72,mass-.31*abs(h-.38)*abs(h-.38))*sin(h*3.14159);
+   let alpha=1.-exp(-thick*.78/(.45+slope));
+   let lit9=mix(vec3f(.006,.014,.031),vec3f(.091,.15,.235),h*h)+glow*(.17+.59*h);
+   scatter+=through*alpha*lit9;through*=1.-alpha;
+  }
+  banks=scatter+through*clear;
+ }
  let storm=mix(clear,banks,smoothstep(.035,.154,d));
  var disc=vec3f(0.);
  if(d<.052){
