@@ -12,6 +12,13 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{return VertexOutput(toWorld(v.at,
 fn fragment(c:VertexOutput)->Lit{let p=c.at;let k=c.rock.a;let uv=select(select(p.xy,p.zy,abs(c.normal.x)>.6),p.xz,abs(c.normal.y)>.6);let f=floor(uv*16.);let r=hash(u32(i32(f.x)),u32(i32(f.y))).x;var a=c.rock.rgb*(.74+r*.46);if(k==0.&&c.normal.y<.5&&fract(p.y)<.78){a=vec3f(.31,.14,.056)*(.72+.52*r);}if(k==1.||k==2.||k==9.){a*=select(.52,1.,fract(uv.y*4.)>.07)*(.84+.26*fract(sin(f.y)*341.));}if(k==7.){a*=.66+.56*fract(floor(p.y)*.382);}a*=select(.84,1.,min(fract(uv.x),fract(uv.y))>.024);if(k==12.){let molten=floor(uv*16.+vec2f(0.,floor(camera.time*7.)));a*=.5+hash(u32(i32(molten.x)),u32(i32(molten.y))).x;}
 if(k==3.||k==25.){let mortar=fract(uv*vec2f(2.,3.)+vec2f(floor(uv.y*3.)*.5,0.));a*=select(.52,1.,min(mortar.x,mortar.y)>.085);}
 if(k==10.&&r>.96){a=vec3f(.02,.69,.77);}
-let eye=camera.at.xz;let fog=smoothstep(5.,82.,distance(camera.at,p));
-if(eye.x>125.&&eye.y<23.&&eye.y> -96.){a=mix(a,vec3f(.39,.42,.43),fog*.79);}else if(eye.x>119.&&eye.y>23.&&eye.y<116.){a=mix(a,vec3f(.57,.087,.024),fog*.68);}else if(distance(eye,vec2f(-87.,18.))<34.){a=mix(a*.39,vec3f(.01,.12,.15),fog*.79);}else{a=mix(a,vec3f(.42,.56,.76),.38*smoothstep(85.,300.,distance(camera.at,p)));}
+let range=distance(camera.at,p);let fog=smoothstep(5.,82.,range);
+// Mist belongs to the surface's biome, not the observer's.
+let pale=smoothstep(125.,145.,p.x)*smoothstep(-96.,-74.,p.z)*(1.-smoothstep(2.,23.,p.z));
+let heat=smoothstep(119.,145.,p.x)*smoothstep(23.,44.,p.z)*(1.-smoothstep(93.,116.,p.z))*(1.-smoothstep(14.,36.,p.y));
+let deep=1.-smoothstep(21.,34.,distance(p.xz,vec2f(-87.,18.)));
+a=mix(a,vec3f(.39,.42,.43),pale*fog*.79);
+a=mix(a,vec3f(.57,.087,.024),heat*fog*.43);
+a=mix(a,mix(a*.39,vec3f(.01,.12,.15),fog*.79),deep);
+a=mix(a,vec3f(.42,.56,.76),.38*smoothstep(85.,300.,range));
 let glow=k==12.||k==15.||k==20.;return Lit(a,p,c.normal,.91,0.,select(vec3f(0.),a*1.25,glow));}`
