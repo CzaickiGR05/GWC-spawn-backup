@@ -1,5 +1,5 @@
 const shaderProfile='pbr_realistic'
-export const universeSkin={name:'Jason Universe',id:'jason_universe',slot:14,category:'Standalone',categoryId:'Standalone',subcategory:'Standalone',isDefault:false,isUnlocked:true,gannoidsValue:1313,shaderProfile,visualTag:'PBR Realistic',visualOverride:{jCut:13,shaderProfile},description:'A modern, weathered incarnation of the Crystal Lake killer clad in a tattered olive work shirt, grimy tee, and a redesigned, blood-marked hockey mask.'}
+export const universeSkin={name:'Jason Universe',id:'jason_universe',slot:14,firstAppearance:'Jason Universe',category:'Standalone',categoryId:'Standalone',subcategory:'Standalone',isDefault:false,isUnlocked:true,gannoidsValue:1313,shaderProfile,visualTag:'PBR Realistic',visualOverride:{jCut:13,shaderProfile},description:'A modern, weathered incarnation of the Crystal Lake killer clad in a tattered olive work shirt, grimy tee, and a redesigned, blood-marked hockey mask.'}
 export const weather=`if(hockey(c.thing)>=208.&&hockey(c.thing)<214.){
  let mar=sin(q.x*83.+sin(q.y*61.)*2.)*sin(q.y*110.+sin(q.z*81.)*3.);
  let grit=fract(sin(dot(floor(q*790.),vec3f(47.,17.,93.)))*1571.);
