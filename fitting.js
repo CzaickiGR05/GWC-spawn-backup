@@ -21,7 +21,7 @@ import {animate} from './wings'
 import {costume} from './outfits'
 import {pose} from 'lib/motion'
 export const schema='bool',local=true
-const cache=new Map( ),pending=new Set()
+const cache=new Map([]),pending=new Set()
 const stock=['cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp','cdn/value.5140b201d7dc5bf455ff32b56f536396de7b9b62d45ffcf7e708ba417da850f4.webp','cdn/value.251decf6eaae9cbcca050d53e9cce2d6f2ad66506a2844951e4044fd9259eace.webp']
 // Same turntable lens, .94 inspection and 3/4 yaw, cropped 448 × 384 from the 3D stage.
 // Quint: 584 x 511 crops from close inspection with the full rig, never the distant background double.
@@ -151,7 +151,7 @@ export function spin(s,dt){
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?([20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:i===13?1.67:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+dt
- if((!s.photo.performer?.heroForge||s.photo.performer.forged)&&(i!==3||s.photo.performer)&&s.age>(i===3?.52:i===7?1.25:i===8?.26:.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ if((!s.photo.performer?.heroForge||s.photo.performer.forged)&&(i!==3||s.photo.performer)&&s.age>(i===3?.52:i===7?1.35:[0,1,6,13].includes(i)?1.12:i===8?.26:.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
  }
 }
 
