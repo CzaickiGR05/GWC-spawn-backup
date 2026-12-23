@@ -445,3 +445,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Disable character swaps for every occupied driver seat, including stopped vehicles and the Orca helm, and while paddling. Restore on exit.
 2026-12-23 • Orca helm exit goes to the aft deck instead of a vehicle bailout. Hull coasts with the player attached until deliberate disembark or jump. Retaking helm preserves momentum.
 2026-12-23 • UM only grows on confirmed enemy/destructible damage or collected Gannoids. My pickup value: 1% per unit capped at 3% per pickup at default rate.
+2026-12-23 • Gannoid runs across the 16 Crystal Lake sites, back roads, islands and shore use lake terrain and remain collected until leaving this world.

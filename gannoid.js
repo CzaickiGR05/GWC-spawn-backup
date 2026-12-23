@@ -1,3 +1,4 @@
+import {sites,lines,lake} from './cunningham'
 import {earnUM,objectHit} from './umRate'
 import {owls} from './marvel'
 import {ENABLE_GANNOIDS_ECONOMY,add} from './catalog'
@@ -28,11 +29,11 @@ function collect(t,p){if(!add(p,t.gannoid))return
  destroy(t)}
 export function step(t,dt){let f=t.flight;if(!f){destroy(t);return}
  let p;for(let u of having('voyage','player'))if(u.player===me)p=u
- if(!p||!p.voyage.inGame||district((p.voyage.seat?.at||p.at).x)!==district(f.x)){destroy(t);return}if(p.voyage.mode!==3)return
- let b=t.at,c=p.voyage.seat?.at||p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
+ if(!p||!p.voyage.inGame||area(p)!==(t.at.space===9?4:district(f.x))){destroy(t);return}if(p.voyage.mode!==3)return
+ let b=t.at,c=p.voyage.seat?.at||p.deck?.boat?.at||p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
  let turn=mainCamera?Math.atan2(mainCamera.at.x-b.x,mainCamera.at.z-b.z):0
  t.rotation.y=turn+(1-s)*6.28+.55*Math.sin(age*3+f.a);t.rotation.z=.09*Math.cos(f.a+age*4)
- if(f.x< -1500&&v.hp>0){
+ if((b.space===9||f.x< -1500)&&v.hp>0){
  let m=p.motion.move,r=v.jet>.1?7:v.hover||p.weaving?.wall?4:0
  if(r){let u=Math.max(0,Math.min(dt,((c.x-b.x)*m.x+(c.y-b.y)*m.vy+(c.z-b.z)*m.z)/(m.x*m.x+m.vy*m.vy+m.z*m.z+.001)))
  if(Math.hypot(c.x-b.x-u*m.x,c.y-b.y-u*m.vy,c.z-b.z-u*m.z)<r){collect(t,p);return}}
@@ -54,10 +55,21 @@ export function mesh(m){build(m,g=>{
 export const shader=`fn fragment(c:VertexOutput)->vec4f{let n=c.normal;let v=normalize(camera.at-c.at);let r=reflect(-v,n);let a=.5+.5*sin(6.*r.y+3.*r.x+camera.time*3.);let hot=pow(a,16.);let col=mix(vec3f(.65,.18,.008),vec3f(2.45,1.44,.075),.24+.46*a+.30*n.y)+hot*vec3f(2.,2.,.82);return vec4f(fogged(col,c.at),1.);}`
 
 function district(x){return x< -1500?3:x>950?2:1}
+function area(p){const a=p.voyage.seat?.at||p.deck?.boat?.at||p.at;return a.space===9?4:district(a.x)}
 let region=0
-export function trails(p){let id=p.voyage.inGame?district(p.at.x):0;if(region===id)return;region=id;if(!id)return
-function gold(x,z,y){y=(y??Math.max(.04,column(x,z,id===3?7:x>950?4:1)))+.69;let a=[id===2?4:id===3?7:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
-if(id===3){
+export function trails(p){let id=p.voyage.inGame?area(p):0;if(region===id)return;region=id;if(!id)return
+function gold(x,z,y){y=(y??Math.max(.04,column(x,z,id===3?7:x>950?4:1)))+.69;let a=[id===4?9:id===2?4:id===3?7:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
+if(id===4){
+ const used=[]
+ function scatter(x,z){let y=lake(x,z);if(y<-.58||used.some(([a,b])=>(x-a)**2+(z-b)**2<12))return;used.push([x,z]);gold(x,z,y)}
+ for(let [,x,z] of sites){
+  for(let i=0;i<7;i++)scatter(x+3*Math.sin(i*.78),z+36-4*i)
+  for(let side of [-1,1])for(let i=0;i<5;i++)scatter(x+side*(19+i*3.7),z+10+5*Math.cos(i*.63))
+ }
+ for(let [j,[x,z,u,v]] of lines.entries())if(j%3===1){let len=Math.hypot(u,v);for(let i=-2;i<=2;i++){let t=.5+i*4.6/len;scatter(x+u*t-2*v/len,z+v*t+2*u/len)}}
+ for(let [x,z] of [[155,608],[155,602],[155,596],[149,594],[143,594],[137,594],[166,624],[-235,90],[270,-80]])scatter(x,z)
+ for(let i=0;i<24;i++){let a=i*Math.PI/12;for(let r=480;r<905;r+=5){let x=r*Math.cos(a),z=.79*r*Math.sin(a);if(lake(x,z)<.1)continue;for(let j=-2;j<=2;j++)scatter(x+6*Math.cos(a)-j*4*Math.sin(a),z+6*Math.sin(a)+j*4*Math.cos(a));break}}
+}else if(id===3){
  if(ENABLE_GANNOIDS_ECONOMY)for(let o of owls){for(let i=-2;i<=2;i++)gold(o.x+i*4,o.z+26,.31)
  if([1,2,3,4,5,6,7,20,24,25].includes(o.i))for(let j=0;j<6;j++)gold(o.x-6,o.z+19,9+(o.h-8)*j/5)}
  for(let z of [-120,40,200])for(let j=0;j<16;j++)gold(-2875+10*j,z,.18)
