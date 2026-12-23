@@ -12,20 +12,35 @@ export function recut(k,grid){
  else if(j<15&&y>.86){r=civ?1.14:cel?.85:tech?.95:1.035}
  a[1]*=r;a[2]*=r}}
  function pattern(rows){let j=rows[0][4],arm=j>=9,leg=j>=3&&!arm,head=j===2
- if(civ)return [(y,s,c)=>head||arm&&y<.86||!j&&y>1.49-.031*c+.019*s*s?7:arm?11:leg?y<.022?3:y<.1?13:14:y<.98?14:12,0]
+ if(civ)return [(y,s,c)=>head||arm&&y<.86||!j&&y>1.505-.041*c+.017*s*s?7:arm?11:leg?y<.022?3:y<.1?13:14:y<.98?14:12,0]
  if(cel)return [(y,s,c)=>leg?y<.146?7:18:head?10:arm?y>1.37||y<1.01||abs(s)>.94?10:17:y<1.02?18:y<1.083||y>1.39||c>.88-max(0,y-1.15)*1.5?10:17,leg||j>=15?0:head?14:arm?8:20]
  return [(y,s,c)=>leg&&y>.34||!j&&y<.99+.075*abs(s)?1:10,j>=15?0:head?16:arm||leg?10:20]}
  function detail(rows,P,x){let j=rows[0][4],L=rows.length-1
  function band(h,w,d,c){grid(40,6,(u,v)=>P(T*u,h+w*v,d*(.83+.17*sin(PI*v)),c))}
- if(civ&&j===0){for(let side of [-1,1]){
- let start=casual?2.25:.75
- function panel(u,t,e,c){let q=(t-start)/(14-start),a=.23+.19*q+.05*sin(t*.6);return P(side*(a+(PI-a)*u),t,e+.021+.003*sin(u*49+q*6),c)}
- grid(34,31,(u,v)=>panel(u,start+(14-start)*v,0,11));grid(4,32,(u,v)=>panel(.016*u,start+(14-start)*v,.003,casual?15:16))
- grid(8,16,(u,v)=>panel(.111*u,3.35+v*.5,.009,16));
- if(!casual){grid(12,30,(u,v)=>panel(u*(.014+.119*v+(v>.77?-.045:0)),6+7.7*v,.006+.005*sin(PI*u),16));grid(10,9,(u,v)=>P(side*(.065+.44*u),12.2+.89*u+1.16*v,.016,16))}
- }if(!casual)for(let i=4;i<13;i++){let [X,y,z,b]=P(0,i,.003);bead(X,y,z,.005,.005,.003,15,b)}else grid(48,5,(u,v)=>P(T*u,13.28+.36*v-.38*cos(T*u),.004,16))}
- if(civ&&(j===5||j===8)){for(let i=0;i<5;i++)grid(12,2,(u,v)=>P((u-.5)*1.53,2.65+i*.36+.072*v,.003,15))}
- if(civ&&(j===9||j===12))band(11,.75,.003,16)
+ if(civ){
+ const C=casual
+ if(!j){
+ // jacket cut on independent stations; sleeve heads remain on the arm joints
+ let stations=C?[[.93,.186,.136,.39],[.979,.185,.136,.415],[1.016,.195,.144,.42],[1.12,.192,.143,.43],[1.26,.21,.159,.48],[1.365,.224,.164,.49],[1.424,.212,.121,.49],[1.465,.14,.099,.51],[1.49,.091,.089,.64]]:[[.828,.206,.148,.45],[.874,.204,.146,.29],[.968,.196,.14,.21],[1.065,.177,.131,.19],[1.15,.179,.134,.205],[1.28,.213,.162,.39],[1.39,.234,.154,.52],[1.441,.21,.115,.55],[1.481,.093,.086,.59]]
+ function at(y){let i=0;while(i<L-1&&rows[i+1][0]<y)i++;return i+max(0,min(1,(y-rows[i][0])/(rows[i+1][0]-rows[i][0])))}
+ for(let S of [-1,1]){
+ function panel(u,t,e=0,c=11){let i=min(7,Math.floor(t)),v=t-i,[y,w,d,h]=stations[i].map((x,j)=>x+(stations[i+1][j]-x)*v),a=h+u*(PI-h),fold=(C?.004:.0018)*sin(22*a+3*y)*sin(t*.57)+ (C?.004:.001)*sin(12*t+4*a)*max(0,1-abs(t-2)*.52),r=e+fold;return [S*(w+r)*sin(a),y,-(d+r)*cos(a)-.009*cos(a),P(0,at(y))[3],c]}
+ grid(46,54,(u,v)=>panel(u,8*v));grid(4,40,(u,v)=>panel(.016*u,v*8,.003,16));grid(3,40,(u,v)=>panel(0,v*8,-.017*u,3));grid(36,4,(u,v)=>panel(u,0,-.02*v,3));
+ grid(3,38,(u,v)=>panel(.375+.006*u,7.3*v,.0015,16))
+ if(C){grid(40,5,(u,v)=>panel(u,.91*v,.003,27));grid(40,8,(u,v)=>panel(u,7.14+.86*v,.005,27));for(let i=0;i<67;i++)grid(2,2,(u,v)=>panel(.008*u,.114*i+.052*v,.005,15));grid(6,20,(u,v)=>panel(.117+.04*u+.121*v,1.5+1.97*v,.007,16));if(S>0)grid(5,7,(u,v)=>panel(.03*u,1.32+.48*v,.009,15))}
+ else{
+ // separate gorge, return and collar leaf
+ grid(15,32,(u,v)=>panel(u*(.012+.149*v),3.85+2.35*v+.27*u*v,.007+.005*sin(PI*u),16));grid(12,12,(u,v)=>panel(.148*u*(1-.75*v),6.18+1.82*v+.49*u,.009,16));
+ grid(16,7,(u,v)=>panel(.108+.222*u,2.31+.36*v-.075*u,.009,16));if(S<0)grid(14,3,(u,v)=>panel(.09+.15*u,5.45+.102*v+.112*u,.005,16));
+ if(S>0)for(let t of [2.32,3.53]){let [x,y,z,b]=panel(.034,t,.006);bead(x,y,z,.009,.009,.004,15,b)}
+ grid(12,12,(u,v)=>P(S*(.033+.49*u+.168*(1-v)),12.35+1.93*v+.87*u*(1-v),.014+.004*sin(PI*u),16))
+ }}
+ if(C){grid(56,6,(u,v)=>P(T*u,13.73+.32*v-.77*cos(T*u),.005,27));for(let i=0;i<4;i++)grid(26,6,(u,v)=>P(u*1.44-.72,3.29+i*.4+.28*v+.26*sin(u*4+i),.005*sin(PI*v),12))}
+ else{grid(4,30,(u,v)=>P(.09*(u-.5),3+9.9*v,.002,16));for(let i=4;i<13;i+=1.36){let [x,y,z,b]=P(0,i,.004);bead(x,y,z,.005,.005,.003,15,b)}band(2.53,.54,.007,3);grid(8,4,(u,v)=>P((u-.5)*.32,2.57+.44*v,.009,15))}}
+ if(j===9||j===12){grid(36,74,(u,v)=>{let t=1.12+10.42*v,a=T*u;return P(a,t,(C?.014:.009)+(.002+.004*max(0,1-abs(t-7)*.39))*sin(8*t+2*cos(a)+sin(a*3)),11)});band(11.4,.75,.006,C?27:16);if(!C)for(let i=0;i<3;i++){let [X,Y,Z,B]=P(Math.sign(x)*1.35,10.65+i*.32,.012);bead(X,Y,Z,.004,.005,.005,15,B)}}
+ if(j===3||j===6){grid(40,85,(u,v)=>{let a=T*u,t=1.28+13.01*v,r=.006+.006*sin(8*t+2*cos(a))*max(0,1-abs(t-7)*.44)+.005*sin(12*t+sin(a)*3)*max(0,t-12)*.5;return P(a,t,r+(C?0:.004*Math.pow(abs(cos(a)),48)),14)});band(13.86,.46,.009,14);grid(3,42,(u,v)=>P(Math.sign(x)*1.57+.034*u,1.7+12.5*v,.01,16))}
+ if(j===5||j===8){band(.56,.55,.003,C?15:3);for(let i=0;i<5;i++)grid(14,3,(u,v)=>P((u-.5)*1.53,2.65+i*.36+.079*v,.003,C?15:16));grid(22,3,(u,v)=>P((u-.5)*2.48,1.72+.063*v+.55*cos(u*PI*2),.002,16))}
+ }
  if(cel){if(!j){band(2.9,.96,.011,19);band(3.6,.28,.015,18)}if(j===3||j===6){band(12.55,.61,.004,19);for(let i of [5,7,9,11,12])grid(24,5,(u,v)=>P(4*u-2,i+.52*v+.33*sin(3*u+i),.009*sin(PI*v),19));for(let i=-2;i<=2;i++)bead(x+i*.018,.023,-.163+.004*abs(i),.011,.016,.028-i*.003*Math.sign(x),7,j+2)}}
  if(tech&&j<15&&L>6){for(let i=0;i<24;i++){let a=T*i/24,h=.8+((i*7)%5)*.51;for(let m=0;m<3;m++)grid(2,20,(u,v)=>P(a+.025*m+.012*u+.086*min(1,max(0,(v-.36)*13))-.06*min(1,max(0,(v-.78)*15)),h+(L-h-.85)*v,.0016,m?21:20))}
  if(j===9){for(let [h,d] of [[8,.015],[8.45,.021],[9,.019],[11.24,.014],[11.72,.012]])band(h,.4,d,23);grid(28,18,(u,v)=>P(1.54+(u-.5)*(2.9-1.6*v),8.6+3*v,.019-.006*v,23));for(let i=0;i<3;i++)grid(10,10,(u,v)=>P(1.22+i*.32+.075*u,9.3+1.8*v,.021,3))}}
@@ -47,6 +62,7 @@ export const loom=`
  let older=suitCode==92.;var col=vec3f(.012,.014,.021);var rough=.81;
  if(m==7.){col=vec3f(.62,.306,.19);rough=.56;if(older&&p.y>1.54&&p.y<1.612&&p.z<-.079){col*=.64+.25*weave;}}
  if(m==8.||m==24.){col=select(vec3f(.024,.012,.008),vec3f(.083,.039,.022),older)*(.83+.17*sin(p.x*757.+p.y*366.));rough=.51;}
- if(m==9.){col=vec3f(.81,.74,.65);}if(m==20.||m==26.){col=vec3f(.31,.085,.058);}if(m==11.&&older){col=vec3f(.047,.032,.028);}if(m==12.){col=select(vec3f(.026,.027,.032),vec3f(.126,.145,.108),older);rough=select(.48,.92,older);}if(m==13.){rough=select(.19,.62,older);}if(m==16.){col=select(vec3f(.022,.024,.033),vec3f(.068,.059,.049),older);rough=.58;}if(m==15.){col=vec3f(.073,.084,.093);rough=.32;}
+ if(m==9.){col=vec3f(.81,.74,.65);}if(m==20.||m==26.){col=vec3f(.31,.085,.058);}if(m==11.&&older){col=vec3f(.036,.026,.023);}if(m==12.){col=select(vec3f(.026,.027,.032),vec3f(.126,.145,.108),older);rough=select(.48,.92,older);}if(m==13.){rough=select(.19,.62,older);}if(m==16.){col=select(vec3f(.031,.035,.047),vec3f(.068,.059,.049),older);rough=.58;}if(m==15.){col=vec3f(.073,.084,.093);rough=.32;}
+ if(m==27.){col=vec3f(.026,.019,.017)*(.91+.09*sin(1090.*(p.x+p.z)));}if(m==14.){col=select(vec3f(.015,.017,.025),vec3f(.021,.022,.027),older);}if(m==13.&&!older){col=vec3f(.008,.006,.007);rough=.145;}if(m==11.||m==12.||m==14.||m==16.){col*=.965+.035*sin(714.*(p.x+p.z)+sin(p.y*590.))*fade;}
  return Lit(col*(1.-.14*weave),c.at,n,rough,0.,vec3f(0.));}
 `
