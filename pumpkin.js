@@ -18,7 +18,7 @@ function blast(o,g){
  sound('cdn/sfx-massive-bass-heavy-explosion-and-falling-debris.mp3',at,{gain:g?.51:.68,rate:g?.79:.94})
  for(let i=0;i<8;i++){
   let angle=2.4*i+t,r=i?(.48+Math.random()*.82)*scale:0,w=scale*(i?.82+Math.random()*.76:2.28)
-  let puff=spawn({at:[a.space,o.x+cos(angle)*r,o.y+.27+(i?Math.random()*1.2:.17),o.z+sin(angle)*r],passable:true,size:[w,w,w],pumpkinBurst:{start:t,green:g?1:0,seed:Math.random()*30},color:g?[.91,.19,134]:[.9,.14,65],ends:t+1.65})
+  let puff=spawn({at:[a.space,o.x+cos(angle)*r,o.y+.27+(i?Math.random()*1.2:.17),o.z+sin(angle)*r],passable:true,size:[w,w,w],pumpkinBurst:{age:0,green:g?1:0,seed:Math.random()*30},color:g?[.91,.19,134]:[.9,.14,65],ends:t+1.65})
   if(!i){puff['light/lamp']={intensity:68,range:10*scale,castShadow:false};puff['fx/emit']={fire:g?0:4,smoke:4,out:7,push:[0,4,0],glow:3,lasts:.19}}
  }
  for(let i=0;i<42;i++){
