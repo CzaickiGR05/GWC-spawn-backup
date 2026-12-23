@@ -1,11 +1,11 @@
 // This device's camera, a thing of its own that is never sent: first person. follow.js places it each frame, and only its `look` turns it: an aim (the mouse, a pad's right stick, a finger's drag). `own` is the thing it looks out of. Of their own body their view has what a hand of theirs holds (a thing worn on a hand, by lib/hands' `hand`) and that arm, or all but its head by `headless(own, true, true)` of lib/motion/headless: a fist swings; their shadow, a mirror and other players have it whole.
-export const schema = { look: "aim", lakeRain:"range",aimSpeed:"range",meleeReach:"range",umRate:"range",jasonWeight:"range",venomFlow:"range",thorFlow:"range",thorSpeed:"range",thorChase:"range",hulkStride:"range",malibuMusic:"range",aimWalk:"range", own: "thing" };
+export const schema = { look: "aim", lakeRain:"range",aimSpeed:"range",meleeReach:"range",jumpSteering:"range",umRate:"range",jasonWeight:"range",venomFlow:"range",thorFlow:"range",thorSpeed:"range",thorChase:"range",hulkStride:"range",malibuMusic:"range",aimWalk:"range", own: "thing" };
 export const local = true;
 const STEEP = 1.45; // radians it looks up and down at the most, short of straight
 // radians it sees up and down, unless its player set their own: a desk, a phone upright, whose picture is narrow, and one sideways
 const wide = () => me?.fov || (canvas.width < canvas.height ? 1.3 : canvas.height < 480 ? .95 : 1.1);
 // there from the first picture, at eye height where the world begins, before its player's own thing has come
-spawn({ eye: {lakeRain:{min:0,max:1,value:.36},meleeReach:{min:2,max:4.2,value:3.8},umRate:{value:.25,min:.05,max:1},jasonWeight:{min:.45,max:1.45,value:1},venomFlow:{min:.5,max:1.35,value:1},thorFlow:{min:.35,max:1.45,value:1},thorSpeed:{min:33,max:95,value:58},thorChase:{min:.5,max:4,value:1.65},hulkStride:{min:.5,max:1.25,value:1},malibuMusic:{min:0,max:1.5,value:.85},aimWalk:{min:.15,max:1,value:.32},aimSpeed:{min:.2,max:1,value:.52}}, camera: wide(), at: [2, 0, 1000, 10], rotation: [0, 0, 0] });
+spawn({ eye: {lakeRain:{min:0,max:1,value:.36},meleeReach:{min:2,max:4.2,value:3.8},jumpSteering:{value:11,min:3,max:22},umRate:{value:.25,min:.05,max:1},jasonWeight:{min:.45,max:1.45,value:1},venomFlow:{min:.5,max:1.35,value:1},thorFlow:{min:.35,max:1.45,value:1},thorSpeed:{min:33,max:95,value:58},thorChase:{min:.5,max:4,value:1.65},hulkStride:{min:.5,max:1.25,value:1},malibuMusic:{min:0,max:1.5,value:.85},aimWalk:{min:.15,max:1,value:.32},aimSpeed:{min:.2,max:1,value:.52}}, camera: wide(), at: [2, 0, 1000, 10], rotation: [0, 0, 0] });
 export function step(eye,dt) {
   if (!me) return;
   const e = eye.eye, look = e.look;

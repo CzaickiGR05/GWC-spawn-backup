@@ -110,6 +110,7 @@ function wallMove(p,s,x,z,run,jump,dt){let a=p.at,m=p.motion.move,w=s.wall,hand=
 export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at,t=time.now,x=-sin(turn),z=-cos(turn),air=m.airborne&&!m.swims
  if(p.weaving&&p.weaving.space!==a.space)unthread(p)
  let s=p.weaving??(p.weaving={space:a.space,scan:0,release:-2,free:0});cords(s);s.climbing=false;m.wings=0;pose(p,0);v.spLean=0;v.spPitch=mainCamera?.rotation.x||0
+ if(!air||s.springHero!==v.hero||jump||s.wall||s.zip||s.rest||s.pivot)s.springFlight=0
  if(!air||p.spZips==null)p.spZips=2
  let run=(v.spHold.held&&!v.umL.held)||p.spTouchHold,dive=v.spDive.held||p.spTouchDive,perch=(v.spPerch.pressed&&!v.umR.held)||p.spTouchPerch;p.spTouchPerch=false
  if(p.spActionUntil>t){let charges=p.spZips;unthread(p);p.spZips=charges;if(air)m.vy-=11*dt;return}
@@ -137,15 +138,22 @@ export function weave(p,m,dt,right,forwardInput,jump,turn){let v=p.voyage,a=p.at
   s.coil=null;s.readySpring=false;jump=true;s.springPower=power
  }
  if(wallMove(p,s,x,z,run,jump,dt))return
- if(air&&run&&s.free<=t&&(m.vy>1||m.vy< -3||s.pivot)&&!dive){swing(p,s,x,z,dt);return}
+ if(air&&run&&s.free<=t&&(m.vy>1||m.vy< -3||s.pivot)&&!dive){s.springFlight=0;swing(p,s,x,z,dt);return}
  s.pivot=null
  let dx=x*forwardInput-z*right,dz=z*forwardInput+x*right
  if(!air){let g=1-exp(-dt*(s.id===10?4:12)),pace=m.swims?5:run?12:6.4
  m.x+=(dx*pace-m.x)*g;m.z+=(dz*pace-m.z)*g;s.diving=false
  if(jump){let force=s.springPower||0;s.springPower=0;m.vy=12.8+force*(v.hero===16?23:v.hero===14?20:21);s.free=t+.16;
- s.flourish=force>.12;if(s.flourish){s.free=t+.34;s.noWall=t+.28;cue(surge,v.hero===16?.62:v.hero===14?1.35:1);haptic('soft');pose(p,27,0)}s.id=0;if(run&&hypot(m.x,m.z)<5)forward(m,x,z,9)}
+ s.flourish=force>.12;if(s.flourish){s.springFlight=force;s.free=t+.34;s.noWall=t+.28;cue(surge,v.hero===16?.62:v.hero===14?1.35:1);haptic('soft');pose(p,27,0)}s.id=0;if(run&&hypot(m.x,m.z)<5)forward(m,x,z,9)}
  }else if(jump&&p.spZips>0){p.spZips--;forward(m,x,z,32);m.vy=4;s.free=t+.23;beat(s,5,.24);s.twins=[-1,1].map(i=>({x:a.x+x*17-z*i*4,y:a.y+2.7,z:a.z+z*17+x*i*4}));cue(twang,1.32)}
- else if(dive&&m.vy<=0){m.vy=max(-51,m.vy-46*dt);m.x*=exp(-dt*2);m.z*=exp(-dt*2);if(!s.diving)cue(surge,.82);s.diving=true;s.id=0;pose(p,4,-m.vy/42);return}
+ else if(dive&&m.vy<=0){s.springFlight=0;m.vy=max(-51,m.vy-46*dt);m.x*=exp(-dt*2);m.z*=exp(-dt*2);if(!s.diving)cue(surge,.82);s.diving=true;s.id=0;pose(p,4,-m.vy/42);return}
+ else if(s.springFlight){
+  let input=hypot(dx,dz),pace=10+5*s.springFlight,gain=mainCamera?.eye?.jumpSteering?.value??11
+  let weight=1-exp(-dt*(input>.09?gain:.74))
+  m.x+=((input>.09?dx*pace:0)-m.x)*weight;m.z+=((input>.09?dz*pace:0)-m.z)*weight
+  if(input>.09){let yaw=atan2(-dx,-dz)-p.rotation.y;p.rotation.y+=atan2(sin(yaw),cos(yaw))*weight}
+  m.vy=max(-51,m.vy-12*dt)
+ }
  else{let speed=max(8,hypot(m.x,m.z)),g=1-exp(-dt*(forwardInput||right?2.3:.22));m.x+=(dx*speed-m.x)*g;m.z+=(dz*speed-m.z)*g;m.vy=max(-51,m.vy-12*dt)}
  if(s.flourish){
   if(s.springHero!==v.hero||jump&&air||s.diving||s.pivot||s.zip||s.wall||m.swims||!air&&!jump)s.flourish=false
