@@ -519,3 +519,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Crystal Lake sand and soft paths take alternating boot prints and wheel ruts, with a single track for bikes. Wet shoreline prints disappear sooner.
 2026-12-23 — Crystal Lake HUD tracks on foot and aboard VUs with a local north-up shoreline, road and site map.
 2026-12-23 — Shots leave rimmed depressions on sand; larger strikes dig wider holes, sustained hits reuse nearby marks. Minimap terrain drawing spread across ticks.
+2026-12-23 — Cyclops visor trails on sand fuse instead of digging pits. Hot amber cools to reflective blue-green glass lasting 65 seconds.

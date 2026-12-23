@@ -49,3 +49,4 @@ export function pit(h,size=.22,space=mainCamera.at.space){
  recent.push({x,z,space,t:time.now});if(recent.length>32)recent.shift()
  stamp(x,z,x*4+z,size,size*1.15,4,null,space);return true
 }
+export function fuses(h,space){let {x,y,z,thing}=h;return h.ny>.58&&thing?.lakePart===undefined&&thing?.motorArt===undefined&&(space===9?yielding(x,z,y):space===1&&soft(x,z,y))}
