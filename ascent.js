@@ -30,6 +30,7 @@ if(j.cook){let u=4+t-j.cook,h=p.rotation.y,b={x:a.x-.71*sin(h),y:a.y-.48,z:a.z-.
 function vapor(y,size,life=.45){spawn({at:[a.space,b.x,b.y+y,b.z],passable:true,color:[.72,.29,315],'fx/emit':{mist:5*size,glow:size*1.4,out:size,push:[0,2,0],lasts:life},ends:t+.16})}
 if(u>.26&&!j.stage){j.stage=1;cue(p,clank,1.4)}
 if(u>=.8&&j.stage===1){j.stage=2;cue(p,'cdn/sfx-sharp-single-small-plunk-splash.mp3',.78);cue(p,hiss,.87);cue(p,'cdn/sfx-underwater-bubbles.mp3',1.62);cue(p,'cdn/sfx-metal-walkway-rattles.mp3',1.6);vapor(.12,1)}
+if(u>.8&&u<2.2&&!(j.burn>t)){j.burn=t+.067;for(let i of [-1,1]){let w=spawn({summitPart:22,at:[a.space,b.x+.09*i,b.y-.29,b.z],size:[1,3,1],passable:true,ends:t+.16});particles.push({u:w,x:sin(t*33),y:2.2,z:cos(t*39)})}}
 if(u>1.63&&j.stage===2){j.stage=3;cue(p,'cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',1.65,.41)}
 if(u>=.8&&u<2.2&&!(j.tick>t)){cue(p,ping,.7+u*.61,.16);j.tick=t+.123;vapor(.05,.37);let w=spawn({summitPart:12,at:[a.space,b.x+.13*sin(t*16),b.y,b.z],size:[.15,.15,.15],passable:true,ends:t+.51});particles.push({u:w,x:sin(t*14),y:5,z:cos(t*14)})}
 if(u>=2.2&&j.stage===3){j.stage=4;burst(b,95,true);strike(b,6,150,true);cue(p,'cdn/sfx-heavy-explosion.mp3',.86);cue(p,swish,.48);for(let i=0;i<12;i++){let h=i*2.4;spawn({at:[a.space,b.x+sin(h)*1.4,b.y,b.z+cos(h)*1.4],passable:true,color:[.78,.25,i%2?331:290],'fx/emit':{mist:18,smoke:4,glow:3,out:4,push:[sin(h)*7,4,cos(h)*7],lasts:.84},ends:t+.36})}page.moment('Cooking a Cursed Skull',4,2)}
