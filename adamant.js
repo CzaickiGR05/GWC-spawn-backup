@@ -108,7 +108,7 @@ if(adamant_ink(c.thing)==1.){
  s.color=tone*.22;s.emissive+=tone*.78;s.metalness=0.;s.roughness=.97;
 }
 if(adamant_cut(c.thing)==25.){let wear=1.-.01*adamant_hp(c.thing);let gap=abs(sin(39.*uv.x+19.*uv.y+sin(106.*uv.y)+.09*sin(380.*uv.y)));let burnt=smoothstep(.04,.5,wear-gap);let arc=1.-smoothstep(.0,.065,abs(gap-wear*.69));let flash=sin(camera.time*44.+p.y*80.);s.emissive=s.emissive*(1.-burnt)+arc*smoothstep(.01,.28,wear)*mix(vec3f(3.,.44,.012),vec3f(.04,2.,4.),step(.0,flash))*(.5+.5*flash);s.color*=1.-burnt;}
-if(M>.965 && adamant_cut(c.thing)==28.){let v=abs(dot(normalize(camera.at-c.at),normal));s.emissive+=vec3f(3.8,.002,.014)*(.35+pow(1.-v,2.))+adamant_heat(c.thing)*vec3f(6.,2.4,1.3);}
+if(M>.965 && adamant_cut(c.thing)==28.){let v=abs(dot(normalize(camera.at-c.at),normal));s.color=vec3f(.39,.005,.009);s.metalness=.21;s.emissive=vec3f(2.2,.001,.006)*(.64+pow(1.-v,2.))+adamant_heat(c.thing)*vec3f(9.,3.1,1.7);}
 if(M>.965 && adamant_cut(c.thing)==21.){s.emissive*=vec3f(.79,.51,.28);}
 if(M>.965 && adamant_cut(c.thing)==13.){let dentin=vec3f(.94,.66,.256)*(.63+.36*normal.y+.1*speck);s.emissive=mix(.52*dentin,s.emissive,adamant_heat(c.thing));s.color=dentin*.55;s.metalness=0.;}
 if(M>.965 && adamant_cut(c.thing)==9.){
