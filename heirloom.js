@@ -21,7 +21,7 @@ export function doorStep(a,door,dt){
  if(!here){entered=false;latch=false}
  delay-=dt
  if(entered&&delay<=0&&z<-.88)latch=true
- if(latch&&!entered&&(z< -2.1||x>1.1))latch=false
+ if(latch&&!entered&&(z< -1.65||x>1.1||z>-.72))latch=false
  let open=x<2.6&&Math.abs(z)<3.4&&(!here||(!latch&&(entered||x<.9&&z> -1.65)))
  let angle=door.rotation.y+=(open?1.57-door.rotation.y:-door.rotation.y)*Math.min(1,dt*12)
  door.at.x=-840.61+.61*Math.cos(angle);door.at.z=-9.88-.61*Math.sin(angle)
