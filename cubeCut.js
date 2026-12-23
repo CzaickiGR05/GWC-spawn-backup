@@ -1,3 +1,4 @@
+export const local=true
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',shader=material()
