@@ -499,3 +499,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • VU holograms illuminate nearby surfaces in cyan and violet, then fade on the actual deployment sparks in the active world.
 2026-12-23 • Local warm muzzle light for pistols, revolver and rotary gun; decays with the flash in 40–54 ms.
 2026-12-23 • Pumpkin bombs replace stacked neon rings with lit fire, lofted smoke, sparks, debris and near-field punch. Preserve bounce, damage, radius and green ultimate.
+2026-12-23 • Cyclops holds a continuous beam and contact lamp, with sound and debris at first contact only. Damage remains on its own cadence.
