@@ -62,7 +62,17 @@ export const clips={
  "Let's see what this thing does with a little extra weight.": "cdn/value.eb588c16337ad53fbe78f7b146a9449c527347ad9f7fc8fd56abf4be5329ddb9.mp3",
  "All right. Where's the seat adjustment?": "cdn/value.da9d90c5f01783498b3c37ef449b9e3d558e244256c1084c5943afeeef2053d4.mp3",
  "Don't know these smells. Better get downwind.": "cdn/value.c2f95e1d5930c20fdc2397590f33f58999504744a7c8ca160e74a3e022cb829d.mp3",
- "New territory. I'll scout ahead.": "cdn/value.575de1842c75333d3fda1998813a8fd6aa147e2f4e88fe088f0f05b5c7671910.mp3"
+ "New territory. I'll scout ahead.": "cdn/value.575de1842c75333d3fda1998813a8fd6aa147e2f4e88fe088f0f05b5c7671910.mp3",
+ "Brown and tan... felt right the first time I wore it in Japan, still feels right now. Good for hidin' the dirt.": "cdn/value.b793346192041e6f5afb49186cd064e82ecf4279cc926431028f5b7b8b473809.mp3",
+ "Sleeveless yellow, huh? Wade wouldn't shut up 'til I put the mask on—don't get used to it, bub.": "cdn/value.91006d61d784a8e0171dd267d673032e55a186c7dfae489579447772e18ea3bd.mp3",
+ "What the hell am I wearin'...? A logo shirt and sneakers? Somebody's got a sick sense of humor.": "cdn/value.47eb8a9bb9e7aab63208017d949ce9d063b8b134e93426d1a0831847de237dc4.mp3",
+ "Black leather. Yeah, yeah—'what would you prefer, yellow spandex?' Just point me at the fight.": "cdn/value.ebd072b3d1dbdf077f03dc29a1a7a7efad89313cc0a695183548c513bd881ddd.mp3",
+ "Tank top and worn-out jeans... feelin' every damn mile on these bones today. Still got enough left in the tank.": "cdn/value.1b66ce33db53c78001e2937f80df45137d58100d385118d2b36c75e8dae67394.mp3",
+ "Ugh... hate this damn helmet. Brings back memories I spent decades tryin' to drink away.": "cdn/value.ffce9da228bc0de3e10abc07b733e37cdfae33f08c66e656310701298103dad8.mp3",
+ "Name's Patch. Keep the jacket clean, pour me a double, and stay outta my business in Madripoor.": "cdn/value.6f9d8467855745fee03a5d3bb9eff178831d734859d9e6fd760235741f3246df.mp3",
+ "Goggles and a leather vest? Feels like I stepped straight back into the eighteen-hundreds. Works for me.": "cdn/value.0cbfbec4cc82ec3dfeb67eabe35400f21cf661af4fb0fdadd4468c28ee25b688.mp3",
+ "Glowin' claws and a ragged scarf... not my usual style, kid, but they still cut just fine.": "cdn/value.450137dd1074c3ceb503d688db7db05de697cc1ec250afb04d703c7bd5845d50.mp3",
+ "Spikes, scars, and serrated steel... feels like somethin' crawled straight outta the Dark Dimension. Let's get ugly.": "cdn/value.82955aaea32132a1005be3d0bbc24557093f0db52a1edaefb3bdb09db272fcac.mp3"
 }
 export const strain=[
  "cdn/value.1b618f2a08af48be36bffaa14b41c56645ba95adbd9864523d300e89cc492a7e.mp3",

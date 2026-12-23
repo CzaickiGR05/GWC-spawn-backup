@@ -3,7 +3,17 @@ export const script={
   "comics_yellow_blue": [
    "Yellow spandex... yeah, yeah, laugh it up, bub. Makes it easier for 'em to see me comin'.",
    "Classic stripes. Never goes outta style—unlike the poor bastards who try to shred it."
-  ]
+  ],
+  "comics_brown_suit": ["Brown and tan... felt right the first time I wore it in Japan, still feels right now. Good for hidin' the dirt."],
+  "standalone_dp3": ["Sleeveless yellow, huh? Wade wouldn't shut up 'til I put the mask on—don't get used to it, bub."],
+  "standalone_marville": ["What the hell am I wearin'...? A logo shirt and sneakers? Somebody's got a sick sense of humor."],
+  "standalone_xmen_films": ["Black leather. Yeah, yeah—'what would you prefer, yellow spandex?' Just point me at the fight."],
+  "standalone_logan": ["Tank top and worn-out jeans... feelin' every damn mile on these bones today. Still got enough left in the tank."],
+  "standalone_weapon_x": ["Ugh... hate this damn helmet. Brings back memories I spent decades tryin' to drink away."],
+  "standalone_patch": ["Name's Patch. Keep the jacket clean, pour me a double, and stay outta my business in Madripoor."],
+  "standalone_pre_digital": ["Goggles and a leather vest? Feels like I stepped straight back into the eighteen-hundreds. Works for me."],
+  "standalone_mangaverse": ["Glowin' claws and a ragged scarf... not my usual style, kid, but they still cut just fine."],
+  "standalone_dormammuverse": ["Spikes, scars, and serrated steel... feels like somethin' crawled straight outta the Dark Dimension. Let's get ugly."]
  },
  "worlds": [
   [
