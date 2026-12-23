@@ -22,7 +22,7 @@ export function reveal(stage=false,preview=false){
 on('frame',(_,dt)=>{
  const s=active;if(!s)return
  const p=mainCamera?.eye?.own;if(!p?.at)return clear()
- const room=p.fittingRoom,stage=s.stage
+ const room=p.fittingRoom||p.prismStage,stage=s.stage||!!p.prismStage
  if(stage&&!room)return clear()
  let a=p.at,h=stage?room.i:p.voyage.hero
  if(!stage&&a.space===2){if((s.wait=(s.wait||0)+dt)>1)clear();return}

@@ -162,6 +162,7 @@ export function spin(s,dt){
  s.cameraAt=[5,-pos[0],50-pos[1]+60,-pos[2]]
  s.cameraAt[2]+=focus;let at=model(s.actor,i,s.skin,[0,60+focus,0],focus,s.angle),r=dragon?2.53:1.94
  if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
+ if(s.prismatic)return
  if(i===13&&s.asgardBatch!==centeredStudio){s.asgardBatch=centeredStudio;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.refresh=true;s.age=0}
  if((i===6||i===7)&&s.centerRevision!==centeredStudio){
   s.centerRevision=centeredStudio
