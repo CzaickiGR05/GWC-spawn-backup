@@ -117,30 +117,37 @@ export function bust(i,s){if(i===19)return trailPhotos.get(s.id);if(i===3&&s.par
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){if(b.heroForge)for(let o of b.shell||[])if(o.at)destroy(o);for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
-function model(slot,i,skin,point,height,turn){
+function model(slot,i,skin,point,height,turn,space=5){
  const person=i>=8&&i!==13||i>=2&&i<6?null:costume(rigs,i,skin)
  if(slot.performer?.avatar&&!slot.performer.heroForge||slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
- if(i>=8&&i!==13&&i!==14){if(!slot.performer)slot.performer=(i===19?hiker:i===18?playerCube:i===17?killer:i===16?beast:i===15?goblin:i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([5,x,base,z],turn,skin);slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([5,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[5,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3||i===14){
- if(!slot.performer?.at&&typeof spawnSpider==="function")slot.performer=spawnSpider([5,x,base,z],turn,skin)
- if(slot.performer){slot.performer.at=[5,x,base,z];slot.performer.rotation.y=turn}
+ if(i>=8&&i!==13&&i!==14){if(!slot.performer)slot.performer=(i===19?hiker:i===18?playerCube:i===17?killer:i===16?beast:i===15?goblin:i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([space,x,base,z],turn,skin);slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([space,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[space,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3||i===14){
+ if(!slot.performer?.at&&typeof spawnSpider==="function")slot.performer=spawnSpider([space,x,base,z],turn,skin)
+ if(slot.performer){slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}
  }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
  else {let r=rigs[i],center=base+r.height/2
- if(!slot.mount)slot.mount=spawn({fitting:true,passable:true,at:[5,x,base,z],rotation:[0,turn,0]})
- slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
+ if(!slot.mount)slot.mount=spawn({fitting:true,passable:true,at:[space,x,base,z],rotation:[0,turn,0]})
+ slot.mount.at=[space,x,base,z];slot.mount.rotation.y=turn
  if(i===7&&!slot.shield)slot.shield=spawn({buckler:1+(skin.visualOverride.shield||0),at:[slot.mount,-.37,1.12,-.23],rotation:[0,.54,0],passable:true})
  if(!slot.performer)slot.performer=spawn({...(loftOf(skin)?{loft:loftOf(skin)}:{}),printRun:edition(skin),brine:!!skin.visualOverride?.drenched,heroForge:forgeBody(i,skin),fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
  let b=slot.performer;b.avatar.grounded=true;if(!b.forged)forgeOne(b);if(i===13&&!(skin.aesir&&height>1.6))regalia(b,{},skin,0);if(i===7&&!skin.visualOverride.service)wings(b);if(i===7&&slot.shield)strap(slot.shield,b)
  pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',i===1?.123:-.024,.06*Math.sin(time.now*.74),.016,.62)
  }
- return [5,x,base,z]
+ return [space,x,base,z]
 }
 export function cleanup(s){if(s.toast){destroy(s.toast);s.toast=null}drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
+const gallery=new Map()
+export function card(i,skin){return gallery.get(i+':'+skin.id)||bust(i,skin)}
+export function cardRevision(){return gallery.size}
 function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.height
  createImageBitmap(canvas,{hud:false}).then(im=>{
  const sheet=new OffscreenCanvas(384,336),ctx=sheet.getContext('2d');let sx=im.width/W,sy=im.height/H
- ctx.drawImage(im,(x-l*.5)*sx,(y-l*.4375)*sy,l*sx,l*.875*sy,0,0,384,336);im.close();return sheet.convertToBlob({type:'image/webp',quality:.94})
- }).then(file=>{if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
+ ctx.drawImage(im,(x-l*.5)*sx,(y-l*.4375)*sy,l*sx,l*.875*sy,0,0,384,336);im.close();if(s.directory){
+ let v=ctx.getImageData(110,60,164,160).data,lo=765,hi=0
+ for(let n=0;n<v.length;n+=64){let q=v[n]+v[n+1]+v[n+2];lo=Math.min(lo,q);hi=Math.max(hi,q)}
+ if(hi-lo<65){s.start=time.now;return null}
+ }return sheet.convertToBlob({type:'image/webp',quality:.94})
+ }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id,URL.createObjectURL(file));return}if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
@@ -174,16 +181,19 @@ export function spin(s,dt){
 // Photograph the full mesh at close range behind the opaque cast directory.
 // Its existing 0.48 rad lens in studio 3 also supplies the quick-change wheel.
 let sitter=null
-export function portraitSession(skin){let victor=skin?.id?.startsWith('doctor_doom_'),iron=skin?.id?.startsWith('cyclops_')||victor||skin?.id?.startsWith('iron_man_'),idx=skin?.id?.startsWith('scout_')?19:skin?.id?.startsWith("brody")?0:skin?.id?.startsWith("quint")?1:skin?.id?.startsWith("green_goblin_")?15:skin?.id?.startsWith("spider_gwen_")?14:skin?.id?.startsWith("thor_")?13:skin?.id?.startsWith("mk_")?9:skin?.id?.startsWith("dp_")?8:skin?.id?.startsWith('captain_america_')?7:skin?.id?.startsWith('cyclops_')?6:victor?5:iron?4:3;
- if(sitter&&(!skin||sitter.skin!==skin||bust(idx,skin))){for(let o of sitter.body.bits||[])destroy(o);destroy(sitter.body);destroy(sitter.wall);sitter=null}
- if(typeof spawnSpider!=="function"||!skin||bust(idx,skin)||pending.has(skin)||mainCamera?.at?.space!==3)return
- let w=canvas.width,h=canvas.height,l=Math.min(w,h)*.94
- if(!sitter){
- const d=.68*h/(l*2*Math.tan(.24)),body=idx===19?hiker([3,0,48.66,5-d*2.04],Math.PI-.22,skin):idx===15?goblin([3,0,48.38,5-d-.09],Math.PI-.25,skin):idx===9?statue([3,0,48.46,5-d-.21],Math.PI-.26,skin):idx===8?mannequin([3,0,48.46,5-d],Math.PI-.26,skin):(idx<2||idx>=6&&idx!==14)?spawn({fitting:true,passable:true,at:[3,0,skin.lehighRefit?49.34:idx===7?49.04:idx<2?50-rigs[idx].height*.5+.236:49.01,5-d-(skin.lehighRefit?.11:idx===7?.48:0)],rotation:[0,Math.PI-.29,0],printRun:edition(skin),heroForge:forgeBody(idx,skin),avatar:{person:costume(rigs,idx,skin),grounded:true},size:[rigs[idx].width,rigs[idx].height,rigs[idx].width]}):iron?suit([3,0,49.4,5-d],Math.PI-.29,skin.visualOverride?.mark):spawnSpider([3,0,48.46,5-d],Math.PI-.29,skin)
- if(!body)return
- sitter={i:idx,skin,body,wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
- }
- if((!sitter.body.heroForge||sitter.body.forged)&&++sitter.age>6&&time.now-sitter.start>(idx===7?1.65:.28)&&!sitter.failed.has(skin))shoot(sitter,skin,w*.5,h*.5,l)
+export function portraitSession(list){
+ let next=list?.find(([i,t])=>i!==2&&!gallery.has(i+':'+t.id)&&!pending.has(t))
+ if(sitter&&(!list||sitter.done||!pending.has(sitter.skin)&&sitter.skin!==next?.[1])){sitter.closed=true;drop(sitter.actor);destroy(sitter.wall);sitter=null}
+ if(!next||mainCamera?.at?.space!==3||!spawnSpider)return
+ if(sitter&&pending.has(sitter.skin))return
+ let [i,skin]=next,w=canvas.width,h=canvas.height,l=Math.min(w,h)*.92
+ if(!sitter)sitter={i,skin,directory:true,actor:{},wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
+ let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32][i]
+ let span=i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:i===13?1.05:.92
+ let d=span*h/(l*2*Math.tan(.24))
+ model(sitter.actor,i,skin,[0,50,5-d],height,Math.PI-.22,3)
+ let body=sitter.actor.performer
+ if(body&&(!body.heroForge||body.forged)&&++sitter.age>9&&time.now-sitter.start>(i===7?1.4:.55))shoot(sitter,skin,w*.5,h*.5,l)
 }
 
 import {goblin} from './osborn'
