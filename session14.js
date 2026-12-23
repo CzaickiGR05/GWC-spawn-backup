@@ -1,4 +1,4 @@
-export const clips={
+export const clips={"That was a whole beat off.":"cdn/value.dddfe32d9e0ca9b85316eb95e89aa3e455e11b52f33524935eebf6850408f5d9.mp3",
  "Hood up. This mask is my badge.": "cdn/value.dca01715e106d22f03af02e99db718f3ef5505f7b1b7f21178c6f5a1e9fb4ac9.mp3",
  "Missed these high tops. They stick the landing.": "cdn/value.1d095206c0cb959857a2b047c6baa07086805ca0789b7266b12e38f5855bf2e5.mp3",
  "Hood down. Yeah, the pink's permanent.": "cdn/value.0b68a06dcbfac57c2e65a0b1a93711055f85b6745f3bc2a8ce6ebe50ec35fba4.mp3",
