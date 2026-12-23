@@ -1,3 +1,4 @@
+import {airline,plane} from './commuter'
 import {rail} from "./vehicles/rail"
 import {broadcast,news} from './vehicles/broadcast'
 import {scooter,scooterBar,scooterWheel} from './vehicles/primavera'
@@ -11,7 +12,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u16',bounds=22
 let stamp=new OffscreenCanvas(768,512),c=stamp.getContext('2d');c.fillStyle='#f1f0e9';c.fillRect(0,0,768,256);c.fillStyle='#302e28';c.textAlign='center';for(let [t,h,y] of [['AMITY',62,66],['POLICE',102,165],['DEPT.',64,231]]){c.font='bold '+h+'px sans-serif';c.fillText(t,384,y)}c.fillStyle='#87462b';c.fillRect(0,256,768,256);c.fillStyle='#fff1bf';c.font='bold 154px serif';c.fillText('O R C A',384,442)
 export const surfaces={vuGold:'cdn/texture-mustard-gold-car-enamel-paint-faint-swirls-and-wear.png.pbr.json',vuOak:'cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json',vuLeather:'cdn/texture-caramel-brown-grained-worn-leather-vinyl-upholstery.png.pbr.json',vuRubber:'cdn/texture-black-rubber-dusty-fine-grain.png.pbr.json',vuCream:'cdn/texture-warm-off-white-marine-enamel-painted-metal-faint-weathering.png.pbr.json'}
-export const textures={broadcastMark:{source:news},stampVU:{source:stamp}},shader=material(surfaces,textures,.5,{vertex:`
+export const textures={bingLogo:{source:airline},broadcastMark:{source:news},stampVU:{source:stamp}},shader=material(surfaces,textures,.5,{vertex:`
  let id=motorArt(k);let boat=id==1.;let bike=id==24.||id==26.;let p=v.at;
  let l=select(select(2.36,1.03,bike),5.6,boat);let dz=p.z/l;
  let crush=select(damage_left(k),damage_right(k),p.x>0.)*(1.-smoothstep(.32,.64,abs(dz)));
@@ -22,6 +23,7 @@ export const textures={broadcastMark:{source:news},stampVU:{source:stamp}},shade
  `}).replace('return Painted_(color,',`let scorch=damage_burn(c.thing);let scars=damage_wear(c.thing)*clamp(.48+shoreWear(c.at*5.),0.,1.);color=mix(color,vec3f(.019,.016,.014),max(scorch*.96,scars));return Painted_(color,`)
 export function mesh(m,l,t){sculpt(m,t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
+if(k===42)return plane(g)
 if(k===40||k===41)return rail(g,k,body)
 let Y=[.736,.147,76],W=[.943,.01,90],D=[.18,.008,255],A=[.81,.013,245],R=[.53,.21,24],B=[.38,.066,225],M=[.48,.089,48],L=[.62,.135,34],P=Math.PI,C=Math.cos,S=Math.sin
 if(k===31||k===32){let side=k===31?-1:1;g.save();rubberVan(g,side);g.restore();return}

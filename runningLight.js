@@ -44,7 +44,7 @@ function install(t){direction=phase=straight=litSide=0;if(t.motorArt===30){for(l
  mount(t,side*1.026,1.146,-2.163,[.02,.059,.15],amber,2)
  }mount(t,.61,.39,2.56,[.01,.01,.01],white,1)}let tail=kit.at(-1);tail.size=[.115,.115,.17];tail.runningLight.power=0;tail['fx/emit']={smoke:.15,push:[0,.36,2.1],out:.24}}
 function set(b,p,i){b.runningLight.power=p;b.light.lamp.intensity=i}
-export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.seat?.at&&v.seat.motorArt!==40&&!v.seat.ruined?v.seat:null
+export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.seat?.at&&v.seat.motorArt!==42&&v.seat.motorArt!==40&&!v.seat.ruined?v.seat:null
  if(active?.at&&active!==t)active.policeCall=false;if(active!==t||t?.motorArt===24&&kit.length!==3||t&&!t.motorArt&&kit.length!==13){for(let b of kit)destroy(b);kit=[];active=t;flash=siren=false;lamps=true;started=time.now;if(t)install(t)}
  let car=t&&!t.motorArt
  for(let i=0;i<3;i++)switches[i].style=pointer.touch&&t&&(car&&!t.traffic||!i)?`position:absolute;right:calc(env(safe-area-inset-right) + ${14+i*70}px);top:20%;width:66px;text-align:center;padding:12px 0;background:${[lamps,flash,siren][i]?'#ac391d':'#0e2736dd'};color:#ffebbf;border:1px solid #e8be7a;font:bold 11px Arial`:'display:none'
