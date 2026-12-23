@@ -1,3 +1,4 @@
+import {cheer,handsUp} from './airtime'
 import {delivery} from './delivery'
 import {grip} from './scooterPose'
 import {finalCuts,unlock} from './goblinFinal'
@@ -36,7 +37,7 @@ if(j.car){
   let dx=gx-x-side*.254,dy=gy-y,dz=gz-z,down=.49-dy*cos(pitch)-dz*sin(pitch),reach=dy*sin(pitch)-dz*cos(pitch)
   let a=.312,c=.36,flex=Math.acos(max(-1,min(1,(down*down+dx*dx+reach*reach-a*a-c*c)/(2*a*c))))
   let arm=bit(body,o.cut===19&&side<0?27:2,side*.254,.49,0,u*(Math.atan2(hypot(dx,reach),down)-Math.atan2(c*sin(flex),a+c*cos(flex))),Math.atan2(-dx,reach)*u,side*q*.2)
-  bit(arm,side>0&&o.cut>=11?4:3,0,-a,0,flex*u+.42*q)
+  cheer(j.car,side,arm,bit(arm,side>0&&o.cut>=11?4:3,0,-a,0,flex*u+.42*q))
   const bend=(boat?.2:bike||scoot?1.17:1.54)*u+.16*q,shin=(boat?.38:bike?1.29:scoot?1.16:1.19)*u+.32*q
   let thigh=bit(body,6,side*(bike?.155:.115),0,0,bend-pitch,bike?-.27*side:0)
   let leg=bit(thigh,7,0,-.414,0,-shin);bit(leg,8,0,-.405,0,shin-bend,-side*.1)

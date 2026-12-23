@@ -1,3 +1,4 @@
+import {cheer,handsUp} from './airtime'
 import {recut,loom} from "./fiveParker"
 import {oneSave,flatSuit} from './oneSave'
 import {defense,alloy} from './incursion'
@@ -225,6 +226,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(still){let {q,r,w,b,l,u}=still,up=s>0;U+=w*(.08*s*b+(gw?(up?-.36*q:.6*r):up?.99*q:.68*q));W+=w*(.05*l+(gw?(up?1.27*q:.72*r):.15*q));F+=w*(gw?.4*r:up?.88*q:1.04*q);Y+=w*s*(gw?.44*r:.91*q);R+=w*q*.42*Math.sin(9*u);K-=.28*q*w;L+=.17*q*w;fist=.12}
  ;[U,F,W,Y,L,K,H,R,J,fist]=ease([U,F,W,Y,L,K,H,R,J,fist])
  let leg=B[l]=bone(P,s*.088,.938,0,L,0,s*H),shin=B[l+1]=bone(leg,s*.088,.507,0,K);B[l+2]=bone(shin,s*.088,.097,0,-L-K-.14*run-toe,-s*.14)
+ let joy=handsUp(seat,s);if(joy){U+=(2.88-U)*joy;F+=(.28-F)*joy;W+=(.35-W)*joy;Y*=1-joy;J*=1-joy;fist*=1-joy}
  let arm=B[a]=bone(C,x,1.398,0,U,Y,s*W),fore=B[a+1]=bone(arm,x,1.115,0,F,0,J),hand=B[a+2]=bone(fore,x,.848,0,R,shot?-s*1.42:0)
  for(let i=0;i<5;i++){let curl=shot?(i===1||i===2?1.66:.03):k===21&&i<2||k===24&&(i===0||i===4)?0:fist;B[(s===1?15:20)+i]=bone(hand,s*(i===4?.18:.204),i===4?.821:.774,(i===4?-.03:(i-1.5)*.021),0,0,-s*curl)}
  if(p)b[s===1?'rightCel':'leftCel']=hand.map(row=>dot(row,x,.844,0))

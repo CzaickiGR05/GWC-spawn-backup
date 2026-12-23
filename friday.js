@@ -1,3 +1,4 @@
+import {cheer,handsUp} from './airtime'
 import {universeSkin} from './universeWard'
 import {finale} from './finalFriday'
 import {lakeCuts} from './lakeCuts'
@@ -25,7 +26,7 @@ if(v.seat){
   let dx=gx-x-side*.265,dy=gy-y,dz=gz-z,down=.521-dy*cos(pitch)-dz*sin(pitch),f=dy*sin(pitch)-dz*cos(pitch)
   let a=.292,b=.36,flex=Math.acos(max(-1,min(1,(down*down+dx*dx+f*f-a*a-b*b)/(2*a*b))))
   let arm=part(body,2,side*.265,.521,0,Math.atan2(hypot(dx,f),down)-Math.atan2(b*sin(flex),a+b*cos(flex)),Math.atan2(-dx,f))
-  part(arm,3,0,-a,0,flex)
+  cheer(car,side,arm,part(arm,3,0,-a,0,flex))
   if(side===1)part(body,6,.222,.09,.014,-1.55,0,0)
   let thigh=part(body,4,side*(bike?.15:.116),0,0,(bike?1.12:scoot?1.13:1.57)-pitch,bike?-.265*side:0,0)
   part(thigh,5,0,-.396,0,bike?-1.18:scoot?-1.12:-1.19)

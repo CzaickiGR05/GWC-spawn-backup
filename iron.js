@@ -1,3 +1,4 @@
+import {cheer,handsUp} from './airtime'
 import {sweepVU,contactVU} from './rideContact'
 import {depthCharge} from './depthCharge'
 import {pressure as vuBlast,hitRide as vuHit} from './damage'
@@ -70,6 +71,7 @@ let tuck=v.hover?(1-fly)*(.2+s*.09+.19*brake):0
  if(mark>=110){arm.at.x=s*(seat&&(ford||buggy)?.249:.3);let fit=seat&&(ford||buggy)?.83:1;arm.size=[fit,fit,fit];hand.size=[fit,fit,fit];let tucked=seat&&(ford||buggy);foot.size=tucked?[.92,.73,.86]:[1,1,1]}
  ease(arm,bike?.98:ford?.54-s*.23*(seat.turnInput||0):seat?.8-s*.13*(seat.turnInput||0):reach,0,seat?-s*.14:s*(e===2?1.35:e===3?-.51:up?.68:blast?.67:v.hover?.33-.21*fly+.34*brake+s*b.roll*.08:.14+.052*flex+land*(s>0?-.34:.87)),shot?1-(1-k)**2:k)
  ease(hand,bike?.99:up?1.64:ford?1.28+s*.31*(seat.turnInput||0):seat?.68:shot?0:.19+land*(s>0?.19:1.27)-.08*fly+flex*(.27-.18*s*sin(phase-.55)),e===4||e===3?s*1.15:0,0,k)
+ cheer(seat,s,arm,hand)
  ease(leg,bike?1.34:seat?1.55:swing+.51*knee-tilt+land*(s>0?.66:2.61)+tuck+s*b.roll*.08,-twist*1.32+land*(s>0?-.25:.69),bike?s*.23:s*.045*fly-.033*weight,stepK)
  ease(foot,seat?nyCar?-.82:-1.25:-knee-land*(s>0?1.12:1.96)-tuck*1.42,0,0,stepK)
  if(scoot){let [a,y,e]=reachBar(seat,s,.92,-.19,bar*.16,.3,.506,.312,.402)

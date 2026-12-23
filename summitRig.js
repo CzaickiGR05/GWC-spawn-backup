@@ -1,3 +1,4 @@
+import {cheer,handsUp} from './airtime'
 import {equipped} from './outfits'
 import {scout} from './summit'
 const {sin,cos,min,max,hypot,PI}=Math
@@ -10,6 +11,7 @@ let head=bit(body,1,0,.534,0,peek?.29:sw?.91:aim?(j.pitch||0)*.55:e===0?.1:cook?
 bit(head,2,-.133,e===2?.204:.136,-.314,0,-.4);bit(head,3,.133,.113,-.322,0,.4)
 for(let i of [-1,1]){let R=i>0,a=cl?2.35+i*step*.66:sw?1.46+i*1.44*sin(t*7):cook?1.02+i*.42*sin(t*23):drop?R?.47:1.25:attack&&R?slam?2.94-2.44*q:1.38+.56*sin(PI*q):aim&&R?1.67+(j.pitch||0)+(j.cast>t?(j.cast-t)*2:0):R&&(e===0||peek)?2.64:e===1?2.47+cheer*.56:strap?2.12:e===2?.28:step*i*.87,b=attack&&R&&j.combo===1?1.43*cos(PI*q):R&&(e===0||peek)?.51:strap?.55*i:0
 let arm=bit(body,5,.265*i,.147,0,a,b,i*(e===2?-.23:cl?.31:.16));bit(body,6,.121*i,-.32,0,p?.voyage.seat?1.47:cook?.96:air&&!cl&&!sw?.41+i*.56:-step*i*.78)
+cheer(p?.voyage.seat,i,arm)
 if(R){if(drop||attack&&!slam)bit(arm,drop||j.combo===0?8:9,0,-.38,0,drop?-.47:0);else if(aim&&!attack&&!cook)bit(arm,10,0,-.38,0,-1.57);if(slam)bit(arm,7,0,-.56,0)}}
 if(!slam){let pack=bit(body,7,0,.027+.09*cheer,.237);if(o.cut===5)pack.size=[.68,.72,.61];else if(pack.size)pack.size=[1,1,1];if(j.packed&&!cook){let pan=bit(pack,11,0,-.04,.21,1.57);pan.size=[.46,.46,.46]}}
 if(cook){let u=4+j.cook*-1+t,boil=u>=.8&&u<2.2,boom=u>=2.2&&u<3.2,recover=u>=3.2,grab=min(1,max(0,(u-3.2)*3)),put=min(1,u*3),hand=o.bits[6],left=o.bits[4];head.summitPart=(boil?17:1)+32*o.cut
