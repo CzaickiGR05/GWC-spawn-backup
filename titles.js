@@ -26,7 +26,7 @@ function makeTitle(){
  return {root,prompt,gear}}
 let started=0,wasTouch=false
 export function title(p,dt,n){let v=p.voyage,yes=v.mode===0&&!v.inGame;if(!yes){if(coreOverlay)destroy(coreOverlay.root);coreOverlay=null;started=0;return}
- if(!retired){retired=true;for(let b of having('style','children')){if(Array.from(b.children).some(o=>o?.style?.includes('ellipse at 22% 43%')||o?.style?.includes('animation:collidePulse')))destroy(b)}coreOverlay=null}
+ if(!retired){retired=true;for(let b of having("style","text"))if(b.text==="⚙"&&b.style.includes("#fff1cd"))destroy(b);for(let b of having('style','children')){if(Array.from(b.children).some(o=>o?.style?.includes('ellipse at 22% 43%')||o?.style?.includes('animation:collidePulse')))destroy(b)}coreOverlay=null}
  if(coreOverlay&&wasTouch!==pointer.touch){destroy(coreOverlay.root);coreOverlay=null}wasTouch=pointer.touch; if(!coreOverlay){for(let b of having('style')){let s=b.style;if(s.includes('ellipse at 22% 43%')||s.includes('top:15%;width:86%')||s.includes('ellipse,#448acf44')||s.includes('left:7%;bottom:11%')||s.includes('width:3.15em')||s.includes('transform:scaleX(.86);color:')||s.includes('border-left:1.3em solid #ee482c'))destroy(b)}coreOverlay=makeTitle()};const {root,prompt,gear}=coreOverlay;root.style=`position:absolute;inset:0;z-index:25;opacity:${1-Math.min(1,surge*3)};`;started+=dt
  if(!surge&&preferences(v,n,gear.press.pressed||v.settings.pressed||n.pause))return
  if(!surge&&started>.08&&(n.ok||prompt.press.pressed)){cue(3);ignite()}
