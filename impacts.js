@@ -1,3 +1,4 @@
+import {puff} from "./stuffing"
 import {pit} from "./sandbank"
 import {spark as lightOil} from './slick'
 import {scar} from './scars'
@@ -36,7 +37,7 @@ function facing(x,y,z){return [-Math.atan2(y,Math.hypot(x,z)),Math.atan2(x,z),0]
 function wake(x,y,z,width,fall){
  spawn({strikeFX:{shape:2,life:.16,speed:[0,-fall,0]},passable:true,ends:time.now+.16,at:[x >950?4:1,x,y+width*.42,z],size:[width,width,width],'water/wake':{wide:width}})
 }
-export function strikeAt(m,h,mark=true){if(m!=="water")lightOil(h);
+export function strikeAt(m,h,mark=true){if(puff(h))return;if(m!=="water")lightOil(h);
  if(!h.visor&&m!=="water"&&pit(h,h.forceScale>=5?.46:.225)){m="sand";mark=false}
  let {x,y,z,nx,ny,nz}=h,at=[h.space||(x < -1500?7:x >950?4:1),x+nx*.005,y+ny*.005,z+nz*.005],col=palette[m],spark=m==='metal',wet=m==='water',wood=m==='wood',glass=m==='glass',soft=m==='grass'||m==='sand',r=Math.random
  if(!h.quiet)sound(clips[m],at,{gain:1.15,rate:.92+r()*.16})

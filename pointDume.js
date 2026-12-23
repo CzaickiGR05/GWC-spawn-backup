@@ -1,4 +1,3 @@
-import {pepperGift} from './pepperGift'
 // Local z points over the Pacific. All storeys share the cliff datum.
 export function estate(g,{b,o,line,ring,paint,turn,W,B,G,D,R,L,Y,P,T,U,wood,ink,sand,light}){
 const {cos:C,sin:S,PI}=Math,A=2*PI,cream=[.84,.022,73],hide=[.39,.059,47],coal=[.22,.012,245],gold=[.7,.11,70],leaf=[.36,.088,135],red=[.46,.16,28],silver=[.67,.014,242],teal=[.59,.091,200]
@@ -22,7 +21,6 @@ ribbon(1,18,24,23,6.18,-.014);ribbon(-9,-1,33,13,10.04,-.013);ribbon(29,0,16,13,
 for(let [x,z,r,d] of [[-13,3,25,9],[28,3,14,10]]){oval(W,x,6.02,z,r+1,d+1,.6);oval(G,x,6.62,z,r,d,3.55);for(let i=0;i<52;i++){let a=A*i/52;line(ink,[x+r*S(a),6.6,z+d*C(a)],[x+r*S(a),10,z+d*C(a)],.069)}oval(ink,x,10.7,z,3,3,.19);ring(D,10.97,3,.16,x,z)}
 for(let i=0;i<5;i++)at(7,7.33,28,.17*i-.18,()=>b(ink,0,0,5,.48,.13,4.5));oval(W,-9,6,9,3,3,5.08);o(G,-9,11.08,9,2.84,.2);ring(D,11.24,2.84,.14,-9,9)
 for(let s of [-1,1]){b(W,12*s,3.1,-10,18,6,.6);b(wood,12*s,3.07,-9.6,12,5.6,.21);b(G,s*4,3.02,-10.24,2,5.8,.16);b(W,s*19,3.05,-3,.6,6.02,14)}b(W,0,6.18,-3,39,.49,17);b(wood,0,5.88,-3,37,.16,14)
-at(17,.115,7,-1.03,()=>pepperGift(g))
 // Interior: stone under the cylindrical skylight, walnut hearth, conversation pit and bar
 oval(ink,-9,.12,9,2.1,2.1,.16);ring(D,.28,2,.09,-9,9);paint(T);g.hull([[-10,.3,8],[-8,.3,8],[-8,.3,10],[-10,.3,10],[-9.6,4,9.6],[-8.4,3.5,9],[-9.1,4.53,8.5]])
 for(let i=0;i<30;i++)ball(sand,-9+1.48*S(i),.34,9+1.48*C(i),.22,.19,.23)

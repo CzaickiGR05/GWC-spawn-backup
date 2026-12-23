@@ -1,3 +1,4 @@
+import {puff} from "./stuffing"
 import {lake,road} from "./cunningham"
 import {raycast} from "lib/ray"
 import {change} from 'lib/land'
@@ -41,7 +42,7 @@ function beachRut(t){let {x,z,y}=t.at,a=t.rotation.y,l=t.shorePath,id=t.motorArt
  let n=Math.ceil(d/.44);for(let i=0;i<n;i++){let f=(i+.5)/n;stamp(u+(X-u)*f,v+(Z-v)*f,Math.atan2(X-u,Z-v),bike?.166:.327,d/n+.021,2,t)}
  }}
 let recent=[]
-export function pit(h,size=.22,space=mainCamera.at.space){
+export function pit(h,size=.22,space=mainCamera.at.space){if(puff(h))return true;
  if(!h||space!==9&&space!==1||h.ny<.52||h.thing?.lakePart!==undefined||h.thing?.motorArt!==undefined)return false
  let {x,y,z}=h
  if(!(space===9?yielding(x,z,y):soft(x,z,y)))return false
