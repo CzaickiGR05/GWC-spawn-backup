@@ -1,0 +1,5 @@
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export const schema='bool',shader=material({}, {},0),bounds=65
+export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha',operation:'add'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha',operation:'add'}},depthWriteEnabled:false}
+export function mesh(m){build(m,g=>{g.color(.74,.078,206);g.opacity(.32);g.roughness(.1);function q(i,y){return [-4+2*Math.sin(i*.2618),y,2*Math.cos(i*.2618)]}for(let i=0;i<24;i++){if(i>=4&&i<20)g.quad(q(i,-9),q(i+1,-9),q(i+1,-4),q(i,-4));else{g.tri(q(i,-9),q(i+1,-9),q(i+.31,-8.4+.51*Math.sin(i)));g.tri(q(i,-4),q(i+1,-4),q(i+.88,-4.9+.64*Math.sin(i)))}}for(let i=-3;i<5;i+=2){let p=(x,y)=>[x,y,-8+(y+5)*.15];if(i!==1)g.quad(p(i,-5),p(i+2,-5),p(i+2,-1.2),p(i,-1.2));else for(let j=0;j<8;j++)g.tri(p(1+j*.25,-5),p(1.25+j*.25,-5),p(1.4+j*.25,-4.1+.55*Math.sin(j*7)))}g.opacity(.64);for(let j=0;j<8;j++)g.cylinder([-4+Math.sin(j)*3,-9.999,5+j*.22],[-4+Math.sin(j)*3,-9.985,5+j*.22],1.1,1.1,12)})}
