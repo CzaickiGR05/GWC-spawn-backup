@@ -1,0 +1,2 @@
+export const windows=[[-8.91,1.48,-.3,1.52,1.76],[-7.18,1.48,-.3,1.52,1.76],[-4.28,1.48,.37,1.12,1.76],[-3.11,1.48,.37,1.12,1.76],[4.05,1.48,.1,1.12,1.76],...[-.94,.94].map(x=>[x,1.52,.1,.43,1.38]),...[-3.38,0,3.38].map(x=>[x,4.48,.37,.95,1.47])]
+export function siding(b,c,x,y,z,w,h,d){let runs=[[x-w/2,x+w/2]];for(let [X,Y,Z,W,H] of windows)if(y+h>Y&&y<Y+H){let l=X-W/2,r=X+W/2;runs=runs.flatMap(([a,e])=>[[a,Math.min(e,l)],[Math.max(r,a),e]]).filter(([a,e])=>e-a>.001)}for(let [a,e] of runs)b(c,(a+e)/2,y,z,e-a,h,d)}
