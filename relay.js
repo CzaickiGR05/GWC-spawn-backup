@@ -72,8 +72,17 @@ export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,re
  const hover=pointer.x!==s.ox||pointer.y!==s.oy
  let vector=false
  if(hover&&!touch){s.ox=pointer.x;s.oy=pointer.y;vector=Math.hypot(dx,dy)>s.side*.158}
- const m=p.walk.move;if(Math.hypot(m.right,m.forward)>.48){dx=m.right;dy=-m.forward;vector=true}
- for(let pad of navigator.getGamepads?.()||[])if(pad&&Math.hypot(pad.axes[2],pad.axes[3])>.51){dx=pad.axes[2];dy=pad.axes[3];vector=true}
+ // Keep the last intentional direction through the spring's return across center.
+ const m=p.walk.move;let ax=m.right,ay=-m.forward
+ for(let pad of navigator.getGamepads?.()||[])if(pad&&Math.hypot(pad.axes[2],pad.axes[3])>.56){ax=pad.axes[2];ay=pad.axes[3]}
+ const mag=Math.hypot(ax,ay),now=time.now
+ if(mag>.56){
+   const ux=ax/mag,uy=ay/mag,reverse=s.stickAt!=null&&now-s.stickAt<.18&&ux*s.ux+uy*s.uy<-.45
+   if(reverse)s.reverseAt??=now
+   if(!reverse||now-s.reverseAt>=.095){
+     dx=ax;dy=ay;vector=true;s.ux=ux;s.uy=uy;s.stickAt=now;s.reverseAt=null;s.aimed=true
+   }else vector=false
+ }else s.reverseAt=null
  if(vector)index=(Math.round(Math.atan2(dx,-dy)*s.n/tau)+s.n)%s.n
  if(n.left||n.up)index=(index+s.n-1)%s.n;if(n.right||n.down)index=(index+1)%s.n
  if(index!==s.index){s.index=index;tick(1.56)}paint(s)
@@ -81,6 +90,6 @@ export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,re
  if(clicked>=0||j>=0){close(p,s.list[clicked>=0?clicked:j]);return true}
  if(s.cover.press.pressed){let r=Math.hypot(pointer.x-s.cx,pointer.y-s.cy);close(p,r>s.side*.19&&r<s.side*.49?s.list[(Math.round(Math.atan2(pointer.x-s.cx,s.cy-pointer.y)*s.n/tau)+s.n)%s.n]:null);return true}
  if(n.ok||s.latched&&v.quick.pressed){close(p,s.list[s.index]);return true}
- if(!s.latched&&v.quick.released){if(time.now-s.born<.19&&!vector)s.latched=true;else close(p,s.list[s.index])}
+ if(!s.latched&&v.quick.released){if(time.now-s.born<.19&&!vector&&!s.aimed)s.latched=true;else close(p,s.list[s.index])}
  return true
 }

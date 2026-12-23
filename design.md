@@ -428,3 +428,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Crystal Lake now has four voiced reactions per speaking profile including Smart Hulk. First after 2 quiet seconds, rotation every 48s; silent outfits excluded. Dedicated world slot replaces accidental low-health cue.
 
 2026-12-23 • Crystal Lake free roam loops the supplied Friday the 13th waiting lobby track on Music beneath environmental sounds.
+
+2026-12-23 • Character wheel keeps the aimed wedge through quick opposite stick rebound on release. Both sticks can still reverse deliberately after 95 ms.
