@@ -103,7 +103,7 @@ export function select(p,nav,photos=[]){
  const lens=hits.filter(i=>matrix||query||cast[i].universe===universe),cats=['ALL',...new Set(lens.map(i=>matrix?cast[i].universe:cast[i].subcategory).filter(Boolean))]
  if(!search&&!details&&(nav.prev||nav.next||v.ultimate.pressed||v.use.pressed||key==='prev'||key==='next')){sub=(sub+(nav.prev||v.ultimate.pressed||key==='prev'?-1:1)+cats.length)%cats.length;key=null}
  if(sub>=cats.length||query)sub=0
- const all=lens.filter(i=>(!sub||(matrix?cast[i].universe:cast[i].subcategory)===cats[sub])&&(!pick||[false,stars.has(i),!!cast[i].vu,!!cast[i].lbo][pick])),row=all
+ if(matrix)lens.sort((a,b)=>cast[a].universe.localeCompare(cast[b].universe)||cast[a].name.localeCompare(cast[b].name));const all=lens.filter(i=>(!sub||(matrix?cast[i].universe:cast[i].subcategory)===cats[sub])&&(!pick||[false,stars.has(i),!!cast[i].vu,!!cast[i].lbo][pick])),row=all
  if(!all.includes(idx)&&all.length)idx=all[0]
  if(!search&&!details&&all.length){if(key==='random'||v.reload.pressed){idx=all[Math.floor(Math.random()*all.length)];key=null}
  if((v.lt.held||v.rt.held||pointer.wheel||key==='more')&&time.now>jumpAt){jumpAt=time.now+.2;idx=all[(all.indexOf(idx)+(v.lt.held||pointer.wheel<0?-1:1)*Math.min(cap,Math.max(1,all.length-1))+all.length)%all.length];key=null}
@@ -154,7 +154,7 @@ export function select(p,nav,photos=[]){
  if(search){buttons=[];modal.push(finder(w,h,x,y,world,hits,names))}
  if(!details){p.prismVisible=visible;destroy(panel);buttons=search?buttons.filter(([k])=>["clear","ok","back"].includes(k)):[];
  const list=[],pos=(a,b,c,d)=>`position:absolute;left:${a}%;top:${b}%;width:${c}%;height:${d}%;`,add=(k,text,a,b,c,d,style='')=>{let css=pos(a,b,c,d)+center+'text-align:center;overflow:hidden;'+(k!==null?'background:#152f42dc;border:1px solid #62869b77;border-radius:4px;':'')+style;list.push(k===null?box(css,text):button(k,css,text))}
- add(null,'',0,tall?53:9,tall?100:50,tall?47:91,'background:#07192b;');add(null,'THE PRISM ROSTER',1,1,44,7,'letter-spacing:.12em;color:#b9edff;font-weight:900');add('scope',matrix?'ALL UNIVERSES':universe.toUpperCase()+'  ▾',46,1,30,7);add('search','SEARCH',77,1,22,7)
+ add(null,'',0,tall?53:9,tall?100:50,tall?60:110,'background:#07192b;');add(null,'THE PRISM ROSTER',1,1,44,7,'letter-spacing:.12em;color:#b9edff;font-weight:900');add('scope',matrix?'ALL UNIVERSES':universe.toUpperCase()+'  ▾',46,1,30,7);add('search','SEARCH',77,1,22,7)
  let left=tall?6:6,right=tall?94:43,top=tall?62:21,gh=tall?25:53
  add('prev','‹',left,tall?54:11,8,7);add('next','›',left+right-8,tall?54:11,8,7);add('filters',(cats[sub]+'  /  '+['ALL','★','VU','LBO'][pick]).toUpperCase(),left+8,tall?54:11,right-16,7)
  add(null,'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').join('\n'),0,20,6,65,'white-space:pre;line-height:2.42vh;font-size:2vh;color:#95c1d6')
@@ -162,7 +162,7 @@ export function select(p,nav,photos=[]){
  if(!all.length)add('clear','NO MATCHES   /   RESET',left,top,right,10)
  const a=tall?8:51,b=tall?44:68,d=tall?90:48
  const label=q=>typeof q==='string'?q:q?.name||q?.title||'—'
- if(all.length){add('info',hero.name.toUpperCase()+'  /  '+hero.universe,a,b,d,6,'background:#102437ee;color:#c3efff;');let kit=[hero.primaryMelee||hero.melee,hero.downAirAttack||"Air strike",hero.primaryRanged||hero.primary,hero.uniqueGimmick||hero.gimmick,hero.ultimateMove||hero.ultimate,hero.vu||hero.vehicle];add(null,kit.map((k,j)=>['⚔ ','↓ ','◎ ','◇ ','✦ ','▰ '][j]+label(k).split(/[(:—]/)[0].slice(0,15)).join('  ·  '),a,tall?50:74,d,tall?4:12,'font-size:.86em;background:#071625cf;')}
+ if(all.length){add('info',hero.name.toUpperCase()+'  /  '+hero.universe,a,b,d,6,'background:#102437ee;color:#c3efff;');let kit=[hero.primaryMelee||hero.melee,hero.downAirAttack||"Air strike",hero.primaryRanged||hero.primary,hero.uniqueGimmick||hero.gimmick,hero.ultimateMove||hero.ultimate,hero.vu||hero.vehicle];kit.forEach((k,j)=>add(null,['⚔ ','↓ ','◎ ','◇ ','✦ ','▰ '][j]+label(k).split(/[(:—]/)[0],a+(j%3)*d/3,(tall?49:74)+Math.floor(j/3)*(tall?2.48:6),d/3-.3,tall?2.43:5.8,'font-size:.83em;background:#0b2133ed;border:1px solid #719bbc66;border-radius:5px;white-space:nowrap;text-overflow:ellipsis;'+enter(j)))}
  ;['back','star','random','more','skins','ok'].forEach((k,j)=>add(k,['BACK',stars.has(idx)?'★':'☆','RANDOM','MORE','SKINS','DEPLOY'][j],1+j*16.45,89,16,9,j===5?'background:#bceeff;color:#081828;':''))
  if(search)list.push(...modal)
  root=spawn({select:true,style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:100;color:white;font:700 clamp(10px,2.26vmin,21px) Arial;background:linear-gradient(90deg,#041020b3,transparent 65%);`,children:list});if(!search)input.style='display:none';return null}

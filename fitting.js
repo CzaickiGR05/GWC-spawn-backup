@@ -196,7 +196,7 @@ export function portraitSession(list){
  if(!sitter)sitter={i,skin,directory:true,actor:{},wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
  let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53][i]
  let span=i===21?.72:i===20?.83:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:i===13?1.05:.92
- let cam=mainCamera.at;l=Math.min(w*.31,h*.32);let px=w*.25,py=h*(w<h?.73:.42);let spot=locate(px,py,span/l)
+ let cam=mainCamera.at;l=Math.min(w*.28,h*.24);let px=w*.25,py=h*(w<h?.73:.42);let spot=locate(px,py,span/l)
  model(sitter.actor,i,skin,[cam.x+spot[0],cam.y+spot[1]-50,cam.z+spot[2]],height||.93,Math.PI-.22,5)
  let body=sitter.actor.performer
  if((i===2||body&&(!body.heroForge||body.forged))&&++sitter.age>9&&time.now-sitter.start>(i===7?1.4:.55))shoot(sitter,skin,px,py,l)
