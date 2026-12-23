@@ -514,3 +514,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Oil keeps its dark body but catches a blue sky reflection and an iridescent meniscus for visibility on the nighttime causeway.
 2026-12-23 — Center the full oil footprint around the hit and match the asphalt top and slope rather than the collision floor.
 2026-12-23 — Darker oil, thin muted blue reflection around the rim.
+2026-12-23 — Replaced six-second oil gush with short leaks. My caps: scooter 32 cm radius, motorcycle 39 cm, larger VUs 55 cm. Existing pools and ignition areas shrink too.
