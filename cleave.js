@@ -1,3 +1,4 @@
+import {pit} from "./sandbank"
 import {bubbles} from './pearl'
 import {damageCrate,damageShark} from './umRate'
 import {sound} from './heroMix'
@@ -20,7 +21,7 @@ if(p.shoulder)p.rotation.y=r;if(input.fight)j.queue=true;if(j.queue&&v.jSwing<=t
 if(input.fire&&v.jThrow<=t&&v.jSwing<=t){p.throwDrag=drag;v.jThrow=t+.48*drag;v.jUntil=0;p.rotation.y=r;j.release=t+.18*drag;sound('cdn/sfx-metal-disc-fast-whoosh.mp3',p,{gain:wet?.45:1,rate:1/drag})}if(j.release&&t>=j.release){j.release=0;let k=mainCamera.rotation.x,h=raycast(mainCamera.at,[x*cos(k),sin(k),z*cos(k)],62,p),d=h?.distance||62,b=mainCamera.at;if(wet){
  let q=spawn({hockey:7,passable:true,at:[a.space,a.x+x*.62,a.y+.55,a.z+z*.62],rotation:[k,r,0],size:[.57,.57,.57],ends:t+2.1})
  ;(j.darts??=[]).push({q,dx:x*cos(k)*23,dy:sin(k)*23,dz:z*cos(k)*23,next:0});bubbles(q.at,7)
- }else{j.knife=spawn({hockey:7,passable:true,at:[a.space,a.x+x,a.y+.62,a.z+z],rotation:[k,r,0],size:[.57,.57,.57],ends:t+1});j.goal=[b.x+x*cos(k)*d,b.y+sin(k)*d,b.z+z*cos(k)*d];}}
+ }else{if(h)pit(h,.18,a.space);j.knife=spawn({hockey:7,passable:true,at:[a.space,a.x+x,a.y+.62,a.z+z],rotation:[k,r,0],size:[.57,.57,.57],ends:t+1});j.goal=[b.x+x*cos(k)*d,b.y+sin(k)*d,b.z+z*cos(k)*d];}}
  if(j.darts)j.darts=j.darts.filter(u=>{
  const b=u.q.at;if(!b||b.space!==a.space)return false
  let slow=Math.exp(-dt*drag*.94);u.dx*=slow;u.dy=u.dy*slow-dt*5;u.dz*=slow

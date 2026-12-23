@@ -5,7 +5,7 @@ import {column,lies} from './land/ground'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true,shader=material()
-export function mesh(m,l,t){build(m,g=>{let boot=t.sandbank%2===1,shore=t.sandbank>=2
+export function mesh(m,l,t){build(m,g=>{if(t.sandbank===4){for(let i=0;i<24;i++){let point=(j,r,h)=>{let a=j*Math.PI/12,l=r*(1+.1*Math.sin(7*a)+.055*Math.cos(5*a));return [l*Math.cos(a),h,l*Math.sin(a)]};let last;for(let [r,h,v] of [[0,.04,.18],[.18,.05,.24],[.29,.24,.36],[.34,.55,.63],[.46,-.18,.48]]){let a=point(i,r,h),b=point(i+1,r,h);if(last){g.color(v,.045,75);g.quad(last[0],a,b,last[1])}last=[a,b]}}return}let boot=t.sandbank%2===1,shore=t.sandbank>=2
  for(let i=0;i<20;i++){let p=(j,x)=>{let z=j/20-.5,s=boot?Math.sqrt(Math.max(.01,1-z*z*4))*(1-.19*Math.sin(z*11)):1;return [x*s,0,z]};for(let side of [-1,1]){let last;for(let [x,y,v] of [[0,.02,.58],[.21,.03,.61],[.32,.23,.67],[.37,.5,.78],[.5,-.15,.73]]){let a=p(i,x*side),b=p(i+1,x*side);a[1]=b[1]=y+(i%2)*.046;if(last){g.color(shore?(x<.32?.285+(i%4===0?.088:0):x<.4?.58:.42):v,.047,75);g.quad(last[0],a,b,last[1])}last=[a,b]}}}})}
 let marks=[]
 function soft(x,z,y){let h=column(x,z,1);return h> -1.24&&Math.abs(y-h)<.32&&lies(x,h,z)[0]>.53}
@@ -20,12 +20,12 @@ export function yielding(x,z,y){
  if(y< -1.32||road(x,z)<.16||Math.abs(lake(x,z)-y)>.21)return false
  return y<.85||Math.hypot(u,d)<49&&(d>12&&y<1.42||Math.abs(u-15+1.3*Math.sin(d*.25))<1.44||d<0&&Math.abs(u-9+.18*d)<1.5)||x< -830&&Math.abs(z)<400&&y<1.6
 }
-function stamp(x,z,a,w,d,k,t){
- let y=lake(x,z);if(!yielding(x,z,y))return
- let h=raycast([9,x,y+.49,z],[0,-1,0],.93,t)
+function stamp(x,z,a,w,d,k,t,space=9){
+ let y=column(x,z,space);if(!(space===9?yielding(x,z,y):soft(x,z,y)))return
+ let h=raycast([space,x,y+.49,z],[0,-1,0],.93,t)
  if(!h||h.thing?.lakePart!==undefined||Math.abs(h.y-y)>.25||h.ny<.72)return
  let c=Math.cos(a),s=Math.sin(a),pitch=Math.atan2(s*h.nx+c*h.nz,h.ny),roll=Math.asin(Math.max(-1,Math.min(1,s*h.nz-c*h.nx)))
- let m=spawn({sandbank:k,passable:true,at:[9,x,h.y+.012,z],rotation:[pitch,a,roll],size:[w,k===3?.036:.046,d/Math.cos(pitch)],ends:time.now+(y<-.55?22:65)})
+ let m=spawn({sandbank:k,passable:true,at:[space,x,h.y+.012,z],rotation:[pitch,a,roll],size:[w,k===4?Math.min(.095,w*.16):k===3?.036:.046,d/Math.cos(pitch)],ends:time.now+(y<-.55?22:65)})
  marks.push(m);if(marks.length>680){let old=marks.shift();if(old.at)destroy(old)}
 }
 function beachBoot(p){let a=p.rotation.y,s=p.bootSide=-(p.bootSide||1),scale=[11,12].includes(p.voyage.hero)?1.58:p.voyage.hero===16?1.32:1
@@ -40,3 +40,12 @@ function beachRut(t){let {x,z,y}=t.at,a=t.rotation.y,l=t.shorePath,id=t.motorArt
  if(d<.04||d>2)continue
  let n=Math.ceil(d/.44);for(let i=0;i<n;i++){let f=(i+.5)/n;stamp(u+(X-u)*f,v+(Z-v)*f,Math.atan2(X-u,Z-v),bike?.166:.327,d/n+.021,2,t)}
  }}
+let recent=[]
+export function pit(h,size=.22,space=mainCamera.at.space){
+ if(!h||space!==9&&space!==1||h.ny<.52||h.thing?.lakePart!==undefined||h.thing?.motorArt!==undefined)return false
+ let {x,y,z}=h
+ if(!(space===9?yielding(x,z,y):soft(x,z,y)))return false
+ if(recent.some(r=>r.space===space&&time.now-r.t<.7&&Math.hypot(x-r.x,z-r.z)<size*.36))return true
+ recent.push({x,z,space,t:time.now});if(recent.length>32)recent.shift()
+ stamp(x,z,x*4+z,size,size*1.15,4,null,space);return true
+}

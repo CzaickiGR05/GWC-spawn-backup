@@ -1,3 +1,4 @@
+import {pit} from "./sandbank"
 import {kickVU} from './loadVU'
 import {raycast} from 'lib/ray'
 import {level} from 'lib/water'
@@ -28,6 +29,7 @@ let lastWet=-1,lastSound=-1
 export function stick(space,h,d,burst=false){
  let {x,y,z,nx,ny,nz,thing:o}=h,at=[space,x,y,z],now=time.now
  if(h.wet){if(now>lastWet+.106){strikeAt('water',h,false);lastWet=now}return}
+ pit(h,.23,space)
  if(o?.player||o?.pedestrian||o?.locals||o?.portraitBody)return
  let body=o?.motorArt!==undefined?o:o?.at?.parent?.motorArt!==undefined?o.at.parent:null
  if(body){let c=Math.cos(body.rotation.y),s=Math.sin(body.rotation.y),u=x-body.at.x,v=z-body.at.z;kickVU(body,u*c-v*s,u*s+v*c,burst?8:4);body.silkBrake=now+1.65}

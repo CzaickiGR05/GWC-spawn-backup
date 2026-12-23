@@ -1,3 +1,4 @@
+import {pit} from "./sandbank"
 import {sweepVU,contactVU} from './rideContact'
 import {pressure as vuBlast,hitRide as vuHit} from './damage'
 import {delivery} from './delivery'
@@ -115,6 +116,7 @@ function percussion(p,j,h,u,um,heavy,opening=false,silent=false){
  let fresh=!j.scar||dist(h,j.scar)>.49||t>j.scar.expire
  if(fresh)j.scar={x,y,z,expire:t+1.8}
  if(!opening&&thing&&!vuHit(thing,h,um?120:heavy?19:13))smash(thing,um?148:heavy?96:54,u[0],u[2]);if(space===1&&x> -1500&&fresh){shockWind(x,y,z);if(mat==='sand'&&ny>.68)crater(x,y,z)}
+ if(fresh&&!wet)pit(h,um?.82:.46,space)
  if(silent)return
  strikeAt(mat,{x,y,z,nx,ny,nz,thing,space,forceScale:6*power,quiet:j.crack>t},false);if(!(j.crack>t))j.crack=t+.22
  if(!opening)spawn({at:[space,x+nx*.17,y+ny*.17,z+nz*.17],passable:true,portraitVoice:true,color:[.63,.25,24],'light/lamp':{intensity:88*power,range:5*power,castShadow:false},'fx/emit':{dust:wet||hard?0:9*power,mist:wet?18:0,push:[nx*4,ny*4+2,nz*4],out:4*power,lasts:.56},ends:t+.12})
