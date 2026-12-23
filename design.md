@@ -511,3 +511,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 
 2026-12-23 — Shooting the left filler or motorcycle engine leaves a spreading oil slick. A second shot lights the pool; fire heats nearby VUs. My picks: six seconds of leaking, eight of flame.
 2026-12-23 — Preserve up to eight separate impact centers per pane, spreading with total stress.
+2026-12-23 — Oil keeps its dark body but catches a blue sky reflection and an iridescent meniscus for visibility on the nighttime causeway.
