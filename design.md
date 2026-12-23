@@ -561,3 +561,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 · Brand New Day appended to MCU, savage Hulk on the existing joints with weathered olive PBR skin, ripped trousers and automatic studio portrait. First Assembly remains first.
 
 2026-12-23 · Everybody Gets One appended to Standalone on the existing swing rig. Blank orange/indigo panels, outlined yellow lenses, no web ribs or emblems. Automatic 3D studio portrait.
+
+2026-12-23 · Family-Pool appended under Standalone with its own short limb offsets, contour-fitted harness and live expressive eyes. Same weapon bones and actions; automatic 3D portrait.

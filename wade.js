@@ -64,3 +64,5 @@ const summerLook=wade.skins.find(s=>s.id==='dp_gwcog_poolpool')
 summerLook.isGwcogOriginal=true
 summerLook.unlockCondition={type:'GWCOG',label:'GWCOG Original',id:summerLook.id}
 wade.gwcogOriginal={id:summerLook.id,name:summerLook.name,status:'active',unlockCondition:summerLook.unlockCondition}
+
+wade.skins.push({id:'dp_standalone_family_pool',name:'Family-Pool',category:wade.skinCategories[4],categoryId:wade.skinCategories[4],slot:wade.skins.length+1,firstAppearance:'Family Guy',description:'A rounder merc in flat crimson, charcoal pads and the usual twin blades.',isDefault:false,isUnlocked:true,gannoidsValue:0,thumbnailAsset:null,shaderProfile:'comic_cel_shaded',visualOverride:{shaderProfile:'comic_cel_shaded',poolCut:30}})

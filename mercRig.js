@@ -18,6 +18,18 @@ function pose(root,p,dt){
  let oSide=0,n=0
  function part(parent,k,x,y,z,a=0,b=0,d=0,w=1,h=1,l=1){
   let o=root.bits[n++],model=k+20*(k===10?0:suitId)
+  if(suitId===30&&k!==10){
+   model=1200+k+(oSide>0?20:0)
+   if(k===1&&!seat)y-=.085
+   if(k===2){y+=.043;z-=.068}
+   if(k===3){x*=1.54;y=.032;z=-.179;b*=1.45}
+   if(k===4&&!scoot){x*=1.318;y+=.014;d+=oSide*.075}
+   if(k===5&&!scoot)y+=.037
+   if(k===6)x*=1.37
+   if(k===7&&!seat)y+=.085
+   if(k===9&&!gun){x*=1.74;y-=.044}
+   if(k===15){x*=1.23;y+=.034;z+=.129}
+  }
   // Independent torn sleeves, lenses and mismatched pauldrons.
   if((suitId===20||suitId===21||suitId===22||suitId===26)&&(k===3||k===4||k===5)&&(k===5?oSide:x)>0)model+=600
   if(!o){o=spawn({mercPart:model,passable:true,rotation:[0,0,0],at:[parent,x*S,y*S,z*S]});root.bits.push(o)}
