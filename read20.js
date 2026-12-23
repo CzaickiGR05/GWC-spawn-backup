@@ -1,5 +1,29 @@
 export const script={
  "skins": {
+ "standalone_grootlactus": [
+  "Feelin' stiff as old timber... claws are still sharp enough to clear a whole forest, though."
+ ],
+ "standalone_hellverine": [
+  "Dark hood, scorched robes, and a whole lotta brimstone... been to hell before, bub. Wasn't impressed."
+ ],
+ "standalone_poison": [
+  "Creepy white armor crawlin' over my skin... don't know what this thing is, long as it stays outta my head."
+ ],
+ "standalone_nightowl": [
+  "Heavy cloak and shaggy blue fur... feel like I wandered out of somebody's weird fever dream."
+ ],
+ "standalone_von_doom": [
+  "Victor's oversized ego stuffed inside my adamantium bones? Yeah, no thanks—I'm takin' the wheel back, tin-can."
+ ],
+ "standalone_cavillrine": [
+  "Heh... feelin' a little taller, a little broader—and yeah, I'm keepin' the arm-reload move. We're gonna treat you much better than those other guys."
+ ],
+ "standalone_rivals": [
+  "Yellow bomber jacket and a big 'W' on the belt? Flashy... but I gotta admit, the fit ain't half bad."
+ ],
+ "gwcog_darth_claw": [
+  "Dark side, glowing red claws, and a respirator... yeah, bub, I find your lack of survival chances disturbin'."
+ ],
  "standalone_zombie": [
   "Ugh... smell like a week-old morgue and my gut won't stop growlin'. Keep your distance, bub—I ain't feelin' picky."
  ],

@@ -1,4 +1,12 @@
 export const clips={
+ "Feelin' stiff as old timber... claws are still sharp enough to clear a whole forest, though.": "cdn/value.002813be278dbf255e6ddfb344e657ec4401d1418c20f56f6e13af012b947731.mp3",
+ "Dark hood, scorched robes, and a whole lotta brimstone... been to hell before, bub. Wasn't impressed.": "cdn/value.88382bcdf1d15942abba9476f2293cfd69ea01be10d163be1c48f7e11c3a7e2b.mp3",
+ "Creepy white armor crawlin' over my skin... don't know what this thing is, long as it stays outta my head.": "cdn/value.d22d37709e7c0a568be5e8006dbac3245e6f68f957ce126298c198b65021b6fb.mp3",
+ "Heavy cloak and shaggy blue fur... feel like I wandered out of somebody's weird fever dream.": "cdn/value.371900075a456230832d06794998ebf6b3e3a5b3fb6757b675569f773067f8b8.mp3",
+ "Victor's oversized ego stuffed inside my adamantium bones? Yeah, no thanks—I'm takin' the wheel back, tin-can.": "cdn/value.cbd07d9ac41e4767940ea2ccb9377a6953e2a14d22c49600939e1db9f7f82ef6.mp3",
+ "Heh... feelin' a little taller, a little broader—and yeah, I'm keepin' the arm-reload move. We're gonna treat you much better than those other guys.": "cdn/value.7e6add002b03cd8439ec06a5c727af9bc31fe88620bdc3ea75d6dd79dd3432b6.mp3",
+ "Yellow bomber jacket and a big 'W' on the belt? Flashy... but I gotta admit, the fit ain't half bad.": "cdn/value.1d75698fafd6ebc52037622dfd6209e351c93b1c2b1c9bdd098a3b4e070449a3.mp3",
+ "Dark side, glowing red claws, and a respirator... yeah, bub, I find your lack of survival chances disturbin'.": "cdn/value.beb60afadd94f6e2a9ffa5845432802ed609ff778d0477bc003c67c27c42c462.mp3",
  "Ugh... smell like a week-old morgue and my gut won't stop growlin'. Keep your distance, bub—I ain't feelin' picky.": "cdn/value.20f8fbfcf5a0ef49244164b4b93eff250d2e7597a2d82bbd2d565fc32dc64ab0.mp3",
  "*Deep guttural snarl* Hairier than usual, twice as pissed off... full moon's gonna be a problem for whoever gets in my way.": "cdn/value.5ce8eb941e91f4078d6d55fe48ab43072a55dcab5b5105533654b3ce479c1d6c.mp3",
  "God, my hands ache... bone claws, bad luck, and no damn healing factor to speak of. Still ain't goin' down quiet.": "cdn/value.c4b2b430dd9ed572ebc674ab78b057e162cf09e3a3fdf29c4fa476eff50e765b.mp3",
