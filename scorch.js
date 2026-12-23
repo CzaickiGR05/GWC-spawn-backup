@@ -8,6 +8,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{return VertexOutput(toWorld(v.at,
 fn fragment(c:VertexOutput)->vec4f{
  let k=c.thing;let m=scorch_mat(k);let t=scorch_heat(k);let p=c.at;let grain=fract(sin(dot(floor(p*113.),vec3f(17.,39.,27.)))*1137.);
  let x=max(0.,(abs(c.uv.x)-1.)*scorch_span(k)+1.);let d=length(vec2f(x,c.uv.y))+.09*grain+.042*sin(dot(p,vec3f(51.,62.,45.)));
+ if(m==7.){d=length(vec2f(x,c.uv.y))+.018*sin(p.x*29.+p.z*34.)+.012*sin(p.z*52.);}
  if(d>.95){discard;}
  var ash=vec3f(.012,.009,.009)+grain*.018+d*d*.03;var fire=vec3f(4.,.31,.022);
  if(m==1.){ash+=vec3f(.07,.066,.062)*(grain+.2);}
@@ -16,12 +17,13 @@ fn fragment(c:VertexOutput)->vec4f{
  if(m==4.){ash=vec3f(.12,.32,.4)*(.46+grain)+vec3f(.46,.63,.71)*smoothstep(.62,.9,d);fire=vec3f(2.,.59,.33);}
  if(m==5.){ash=vec3f(.19,.085,.024)*(.33+grain);}
  if(m==7.){
- let eye=normalize(camera.at-p);let ripple=sin(p.x*37.+p.z*22.)*.06+sin(p.z*43.-p.x*19.)*.04;
- let n=normalize(c.normal+vec3f(ripple,0.,.07*sin(p.x*26.+p.z*31.)));
- let refl=reflect(-eye,n);let fres=pow(1.-abs(dot(eye,n)),3.);
- let line=pow(.5+.5*sin(refl.x*14.+refl.z*7.+ripple),14.);
- let rim=smoothstep(.54,.9,d);
- let glass=vec3f(.012,.057,.069)+vec3f(.19,.42,.48)*(fres+.48*line+rim*(.25+.65*grain));
+ let eye=normalize(camera.at-p);
+ let bend=sin(p.x*8.+p.z*6.)*.055+.014*sin(p.z*35.);
+ let n=normalize(c.normal+vec3f(bend,0.,.045*sin(p.x*9.-p.z*7.)));
+ let refl=reflect(-eye,n);let fres=pow(1.-abs(dot(eye,n)),4.);
+ let glint=pow(max(0.,cos(10.*refl.x+5.*refl.z+2.*bend)),110.);
+ let edgelight=smoothstep(.87,.92,d)*smoothstep(.12,.8,sin(p.z*6.+p.x*4.+eye.x*5.));
+ let glass=vec3f(.026,.014,.006)*(.8+.26*sin(28.*p.x+14.*p.z+bend*12.))+vec3f(.075,.069,.057)*fres+vec3f(.41,.33,.21)*(glint*.65+edgelight*.36);
  let hot=smoothstep(.06,.98,t);
  let molten=vec3f(3.8,.49,.025)*hot*(.3+grain*.29+exp(-abs(d-.53)*8.))+vec3f(2.,1.4,.26)*hot*hot*hot*(1.-rim);
  return vec4f(fogged(glass+molten,p),1.);}
