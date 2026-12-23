@@ -1,7 +1,7 @@
 import {equipped} from './outfits'
 import {scout} from './summit'
 const {sin,cos,min,max,hypot,PI}=Math
-export function hiker(at,r,skin){let o=spawn({at,rotation:[0,r,0],passable:true,fitting:true});o.cut=skin?.visualOverride?.summitCut||0;o.bits=[];pose(o);return o}
+export function hiker(at,r,skin){let o=spawn({at,rotation:[0,r,0],passable:true,fitting:true});o.cut=skin?.visualOverride?.summitCut||0;o.bits=[];pose(o);o.rotation.y=r;return o}
 function pose(o,p){if(p)o.cut=equipped(p,scout).visualOverride.summitCut||0;let n=0,t=time.now,j=p?.peak||{},m=p?.motion.move,run=m?min(1,hypot(m.x,m.z)/5):0,w=sin(t*12)*run,e=j.emEnd>t?j.em:-1,air=m?.airborne,sw=m?.swims,cl=j.wall,step=cl?sin(t*12):w,cook=j.cook>t,drop=p?.plunge||j.land>t,attack=j.end>t,q=attack?1-(j.end-t)/j.len:0,slam=attack&&j.combo===2,aim=p?.shoulder||j.cast>t,idle=p&&!run&&!air&&!sw&&!cl&&!attack&&!aim&&!cook&&e<0?t%14:0,peek=idle>11,strap=idle>5&&idle<7,cheer=e===1?Math.abs(sin(t*9)):0,laugh=e===3?sin(t*22):0
 function bit(parent,k,x,y,z,a=0,b=0,c=0){if(k<=6||k===19)k+=32*o.cut;let u=o.bits[n++];if(!u){u=spawn({summitPart:k,passable:true,at:[parent,x,y,z],rotation:[a,b,c]});o.bits.push(u)}u.summitPart=k;u.at=[parent,x,y,z];u.rotation=[a,b,c];return u}
 o.rotation.y=cook?-1.22*min(1,(4+t-j.cook)*3,(j.cook-t)*3):0
