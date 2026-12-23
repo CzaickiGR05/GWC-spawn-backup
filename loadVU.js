@@ -12,7 +12,7 @@ export function kickVU(t,u,v,n){if(!t?.at||t.ruined)return
 }
 // Strip the previous additive offsets before normal handling, buoyancy or wreck recoil.
 export function step(dt){if(!dt)return
- for(let t of having('motorArt','at')){let b=t.suspensionVU;if(!b?.applied)continue
+ for(let t of having('motorArt','at')){let b=t.suspensionVU;if(!b?.applied||!t.coast&&!t.traffic&&!t.wreck&&!t.fuse&&!t.visit&&!(time.now-(t.recent??-1)<.12)&&![...having("voyage")].some(p=>p.voyage.seat===t))continue
  t.at.y-=b.y;t.rotation.x-=b.x;t.rotation.z-=b.z;b.applied=false}
 }
 export function suspension(t,dt){if(!dt||t.kick)return
@@ -31,7 +31,8 @@ export function suspension(t,dt){if(!dt||t.kick)return
  let w=mass[p.voyage.hero]||80;kg+=w;x+=w*sat(u/f.w);z+=w*sat(v/f.l)
  }
  if(!kg&&!t.suspensionVU)return
- let b=spring(t),bike=f.w<.6,limit=f.sea?.29:bike?.088:.165,rate=f.sea?.00012:bike?.00061:t.motorArt===30?.00021:.00032
+ let b=spring(t);if(b.applied){t.at.y-=b.y;t.rotation.x-=b.x;t.rotation.z-=b.z;b.applied=false}
+ let bike=f.w<.6,limit=f.sea?.29:bike?.088:.165,rate=f.sea?.00012:bike?.00061:t.motorArt===30?.00021:.00032
  if(kg&&!b.kg){b.vy-=Math.min(2,kg*.006)*(f.sea?.35:1);if(!f.sea)sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t,{gain:Math.min(.65,kg*.0014),rate:kg>250?.72:1.22})}
  b.kg=kg;let depth=limit*Math.tanh(kg*rate/limit),omega=f.sea?5:13
  function axis(key,v,target,max){let q=b[key],w=b[v];for(let l=dt;l>0;l-=.009){let d=Math.min(l,.009);w+=d*((target-q)*omega*omega-omega*1.15*w);q+=w*d;if(Math.abs(q)>max){q=sat(q/max)*max;w*=.2}}b[key]=q;b[v]=w}
