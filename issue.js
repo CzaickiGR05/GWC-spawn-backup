@@ -42,3 +42,21 @@ const black=[.148,.02,274,.6],dark=[.26,.034,253,.68],blue=[.55,.183,249,.56],na
  function tip(j){let r=(j%2?.43:1)*(spy?81:tank?135:104);return [r*S(j*pi/5),12+r*C(j*pi/5),tank?-193:-175]}
  for(let j=0;j<10;j++)plate(spy?iron:white,[0,12,tank?-215:-185],tip(j),tip(j+1));return}
  if(k===2){loft(pants,[[-118,100,80],[-60,165,116],[61,169,122]]);if(plain||ice)return;let c=ops?iron:spy||fire?hide:black;trim(c,21,185,150,63);pad(iron,0,53,-152,78,49,14);if(ops||spy||fire)for(let j=1;j<12;j++){g.save();g.rotate(0,j*pi/6,0);pad(c,0,51,-155,63,84,38);pad(c,0,75,-177,67,33,11);pad(iron,0,64,-185,12,15,5);g.restore()}return}
+ let p=(k-3)%6,a=side
+ if(!p){g.translate(-a*13,-29,0);let c=serum||ice?skin:wolf?fur:classic?white:suit
+ loft(c,[[-341,50,58],[-270,65,73],[-191,81,95],[-123,89,97],[-58,101,105],[-2,85,88],[26,44,52],[31,0,0]],cas?3:1)
+ if(serum||classic)loft(suit,[[-143,94,105],[-75,108,112],[0,93,96],[37,45,48],[39,0,0]])
+ if(classic)scales(105,-19,109,6)
+ if(ice||wolf){loft(ice?navy:white,[[-343,57,66],[-221,85,104],[-114,98,104]],3);trim(ice?red:blue,-127,99,108,18);if(wolf)for(let j=0;j<17;j++){let t=j*.37;line(fur,[15,1],[94*S(t),-78,100*C(t)],[105*S(t),-148-24*S(j),109*C(t)])}}
+ if(tank||fire){let t=fire?gold:metal;g.rotate(0,0,a*.25);for(let j=0;j<3;j++){let y=j*49-142,w=(tank?139:111)+j*6;loft(t,[[y,w, w],[y+39,w-7,w-4],[y+74,w*.65,w*.69],[y+99,0,0]]);trim(tank?iron:gold,y,w+3,w+3,9)}}
+ if(rot)for(let j=-2;j<=2;j++)thorn(a*74,-54,39*j,a)
+ if(spy)for(let j=0;j<2;j++)trim(iron,-88+j*38,105,111,23)
+ }
+ if(p===1){loft(serum?skin:wolf||classic?white:suit,[[-296,42,45],[-224,51,55],[-116,70,79],[-58,76,82],[22,59,67],[48,34,41]],cas||ice?3:1)
+ if(!plain){let c=fire?gold:mitt,w=classic||wolf||tank?106:81;loft(c,[[-299,51,57],[-241,62,65],[-164,74,81],[-95,w,w+5],[-91,72,81]])
+ if(rot||fire)for(let j=0;j<3;j++)line(c,[21,22,1],[a*43,-236+j*49,0],[a*82,-205+j*49,0],[a*137,-151+j*49,25]);if(ops||spy||tank||rot)for(let i=0;i<3;i++)trim(ops?iron:rot?dark:tank?red:hide,-257+i*46,65+i*8,70+i*8,21)} }
+ if(p===2){oval(mitt,0,-33,0,43,63,54);for(let j=0;j<4;j++){let z=j*25-37;line(mitt,[15,14,12],[0,-49,z],[1,-87,z],[-a*9,-106,z]);line(spy?skin:mitt,[13,10],[-a*8,-103,z],[-a*32,-121,z]);if(rot||wolf)line(wolf?bone:dark,[10,1],[-a*28,-116,z],[-a*53,-156,z])}oval(mitt,-a*34,-46,-43,19,44,22,a*.48)}
+ if(p===3){loft(pants,[[-467,64,72],[-360,79,86],[-205,93,107],[-95,104,121],[-21,94,101],[54,0,0]],ice||plain?3:1);if(spy||fire)line(spy?red:black,21,[a*92,-60,-37],[a*89,-219,-37],[a*68,-421,-36]);if(spy||ops&&a>0){trim(spy?hide:dark,-239,99,117,38);if(a>0){pad(spy?hide:black,106,-160,0,62,208,115);pad(iron,136,-116,0,11,42,84)}}}
+ if(p===4){loft(pants,[[-443,55,62],[-234,68,75,9],[-127,78,86,11],[-25,72,81],[31,69,76],[56,31,38]],plain||ice?3:1);if(!plain){let w=classic||wolf?106:89;loft(boot,[[-450,63,71],[-301,71,82],[-182,84,95,9],[-118,w,w+7,10],[-111,75,86,10]]);if(ops||tank||fire||rot)oval(fire?gold:tank?metal:dark,0,-22,-73,72,93,33);for(let j=0;j<3;j++){let y=-380+j*85;if(rot)thorn(a*56,y,-32,a);if(spy||tank||fire){trim(fire?gold:tank?metal:hide,y,75+j*7,86+j*8,fire?74:33);pad(iron,a*(72+7*j),y+12,-15,11,21,35)}}if(ice)for(let i=0;i<9;i++)for(let s of [-1,1])line(hide,5,[s*31,-416+i*28,-77],[-s*31,-387+i*28,-79])}}
+ if(p===5){if(serum){oval(skin,0,-14,-19,57,77,92);oval(skin,0,-56,-74,66,43,121);for(let j=0;j<5;j++)oval(skin,a*(j*25-47),-75,-191+j*6,16-j,21,31-j*3);return}loft(black,[[-99,66,132,-62],[-90,77,149,-62],[-69,76,149,-62]]);loft(fire?gold:boot,[[-71,75,147,-62],[-41,71,145,-62],[-12,67,119,-43],[25,61,87,-15],[56,59,65]]);if(rot)for(let j=-2;j<=2;j++)line(dark,[19,1],[j*22,-56,-177],[j*29,-94,-238])}
+}
