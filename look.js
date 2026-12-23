@@ -228,10 +228,10 @@ fn fog(at:vec3f)->vec4f{
  let vapor=wide.x*.44+folds.x*.34+wisps*.22;
  let banks=smoothstep(.33,.72,vapor);
  let h=at.y+1.34;
- let low=exp(-max(h,0.)/(1.3+4.6*banks))*smoothstep(-2.,.1,h);
+ let low=exp(-max(h,0.)/(.65+1.7*banks))*smoothstep(-2.,.1,h);
  let ribbon=exp(-abs(h-.6-3.5*wide.y-1.3*folds.y)*.84);
  let forest=exp(-max(0.,h-9.)*.057);
- let density=.00072+forest*(.0009+.0066*banks)+low*(.003+.023*banks)+ribbon*.013*banks;
+ let density=(forest*(.00012+.00055*banks)+low*(.0009+.006*banks)+ribbon*.002*banks)*(1.-smoothstep(5.,19.,h));
  return vec4f(mix(vec3f(.21,.32,.47),vec3f(.52,.67,.81),.26+.48*banks),density);}let bank9=1.-smoothstep(1.,25.,at.y);
  if(hudsonSky()){return vec4f(mix(vec3f(.49,.71,1.),vec3f(.196,.275,.398),westernDusk()),.000009+.000014*bank9);}
  return vec4f(.74,.84,.95,select(0.,.000006+.000041*bank9,u32(camera.space)==1u));
