@@ -21,7 +21,7 @@ function repeatOptions(p,v,n){
  }
  if(navTime>=heldNav.next){n[k]=true;heldNav.next=navTime+.061+.126*Math.exp(-1.55*(navTime-heldNav.start-.34))}
 }
-export function step(p,dt){if(p.player!==me)return;let v=p.voyage;listen(v);if(!init){v.story=0;v.singlePerspective=false;v.mode=0;v.inGame=false;v.boss=0;v.destination=0;p.at=[2,0,900,0];init=true}let n={};for(let k of ['ok','back','up','down','left','right','pause','search','info'])n[k]=v[k].pressed;if(v.mode===1||v.mode===2){n.list=v.browse.pressed;n.prev=v.pageLeft.pressed;n.next=v.pageRight.pressed}repeatOptions(p,v,n);for(const stick of having("input/control")){let c=stick.input.control;if(v.mode!==3){if(c.x>=0){stick.savedX=c.x;c.x=-3}}else if(c.x<0)c.x=stick.savedX??.22}if(!v.destination&&v.mode===1&&!v.inGame)v.mode=2;
+export function step(p,dt){if(p.player!==me||p.poolGame)return;let v=p.voyage;listen(v);if(!init){v.story=0;v.singlePerspective=false;v.mode=0;v.inGame=false;v.boss=0;v.destination=0;p.at=[2,0,900,0];init=true}let n={};for(let k of ['ok','back','up','down','left','right','pause','search','info'])n[k]=v[k].pressed;if(v.mode===1||v.mode===2){n.list=v.browse.pressed;n.prev=v.pageLeft.pressed;n.next=v.pageRight.pressed}repeatOptions(p,v,n);for(const stick of having("input/control")){let c=stick.input.control;if(v.mode!==3){if(c.x>=0){stick.savedX=c.x;c.x=-3}}else if(c.x<0)c.x=stick.savedX??.22}if(!v.destination&&v.mode===1&&!v.inGame)v.mode=2;
 
 if(v.inGame&&p.at.space===1&&p.at.x>950)p.at=[4,p.at.x,p.at.y,p.at.z];if(transfer(p)){principal(p,dt);return}let before=v.mode,show=!!p.showroom;if(v.mode!==0||v.inGame)roam(p,dt,n,photos);if(before===3&&(v.mode!==3||!show&&p.showroom))cue(1);else if(before>=4&&v.mode===3)cue(2);
 title(p,dt,n);

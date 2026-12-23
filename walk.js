@@ -35,7 +35,7 @@ const SOFT = 3, HARD = 12; // meters a second a landing is felt from in the hand
 // `wants`, `stood`: what is left of LATE for a press of the jump, and off a floor
 let pad = null, asked = false, wants = 0, stood = 0;
 export function step(own, dt) {
-  if (!me || own.player !== me) return;
+  if (!me || own.player !== me) return;if(own.poolGame){own.motion.move.x=own.motion.move.z=0;return}
   if(!dt || own.voyage.inGame && [4,5].includes(own.voyage.mode))return
   // `go.x`, `go.z`: m/s they go now. The mover takes them on by it in every step until it says 0, and a doorway that turns them turns it
   const go = own.motion.move, spider=(own.voyage.hero===3||own.voyage.hero===14||own.voyage.hero===16)
