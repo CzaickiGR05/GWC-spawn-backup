@@ -105,7 +105,7 @@ if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(!canDrive(p,t)||t.lost
  mainCamera.eye.look.turn=a;mainCamera.eye.look.tilt=-.1
  sound(strikes.wood,null,{gain:.46,rate:.91})
  return explore(p,0,false,false)
- }if(t.motorArt===44){let driftSpeed=speed;leave(p,t);p.motion.move.x=-sin(a)*driftSpeed*.47;p.motion.move.z=-cos(a)*driftSpeed*.47;return true}if(Math.hypot(speed,slide)>.16){dismount(p,t);return true}p.exiting=true}
+ }if(t.motorArt===44){let driftSpeed=speed,a=t.rotation.y;leave(p,t);p.motion.move.x=-sin(a)*driftSpeed*.47;p.motion.move.z=-cos(a)*driftSpeed*.47;return true}if(Math.hypot(speed,slide)>.16){dismount(p,t);return true}p.exiting=true}
  if(p.exiting||p.climb<1){p.climb=clamp((p.climb??1)+(p.exiting?-1:1)*dt/(t.motorArt===1?1.55:1.02),0,1);speed=slide=0
  t.boarding=p.climb<.76&&p.climb>.04; if(p.exiting&&p.climb<=0){leave(p,t);return true}
  if(p.climb<1){p.at=t.motorArt===44?(tiny(p)?[t,0,.41,.11]:[t,-.114,.21+p.size.y*.5,.066]):t.motorArt===40?[t,0,1.04,.17]:t.motorArt===26?[t,0,.805,.18]:t.motorArt===24?[t,0,.85,.18]:[t,t.motorArt===1?0:-.45,t.motorArt===1?4.4:1.055,t.motorArt===1?1.79:.095];return true}}
