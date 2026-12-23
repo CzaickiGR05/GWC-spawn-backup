@@ -20,7 +20,7 @@ function house(x,z,label,floors=1,c=wood,large=false){let y=lake(x,z),w=large?8:
 function build(i){for(let o of items)destroy(o);items=[];uses=[];rooms=[];active=i;if(i<0)return;let [name,x,z]=sites[i],y=lake(x,z),B=(a,b,c,...args)=>box(x+a,y+b,z+c,...args)
   if(i===6){
  const green=[.39,.045,148],B=(a,b,c,W,H,D,col=green,k=1,s=true)=>box(x+a,y+b,z+c,W,H,D,col,k,s)
- make(x,y,z,{packanack:true}).retuned=3;
+ make(x,y,z,{packanack:true}).retuned=4;
  for(let t of [-1,1]){let slope=t<0?.78:-.32;box(x+t*3.2,y+9.42+slope*t*3.2,z,6.5*Math.hypot(1,slope),.17,19,gray,3,true,0,Math.atan(slope))}
  rooms.push([x,z,6,9]);B(0,.47,0,12,.99,18,gray,3);B(0,.965,0,12,.07,18,wood);B(.96,4.46,0,10.08,.16,18,wood);B(-5,4.46,-6,2,.16,6,wood);B(-5,4.46,6,2,.16,6,wood)
  B(-6,2.8,0,.18,3.7,18);B(6,5.93,0,.18,3,18);B(5.9,1.48,0,.2,.96,18);B(2.3,2.7,-3.75,.18,3.4,10.5);B(2.3,2.7,6.25,.18,3.4,5.5);B(2.3,3.94,2.5,.18,1.1,2)
@@ -69,7 +69,7 @@ function forest(x,z){let a=Math.floor(x/60),b=Math.floor(z/60),cell=a+':'+b;if(l
  for(let [X,Z,u,v,w] of lines){let n=Math.ceil(Math.hypot(u,v)/5);for(let k=0;k<n;k++){let A=X+u*(k+.5)/n,C=Z+v*(k+.5)/n;if(Math.floor(A/60)!==i||Math.floor(C/60)!==j)continue;let d=Math.hypot(u,v)/n,h=lake(A,C),s=lake(A+u/n,C+v/n)-h;list.push(spawn({lakeWorld:true,passable:true,at:[9,A,h+.025,C],size:[w*2,.05,d+.12],rotation:[-Math.atan2(s,d),Math.atan2(u,v),0],lakePart:2,color:white}))}}}
 for(let [key,list] of trees)if(!keep.has(key)){for(let o of list)destroy(o);trees.delete(key)}}
 export function step(dt){for(let panel of changed("lakeWorld","style"))if(!panel.rotation)panel.rotation=[0,0,0];for(let o of having("lakeWorld","motorArt"))if(o.harbor&&o.motorArt===0){let j=items.indexOf(o);if(j>=0)items.splice(j,1);destroy(o)}let p;for(let t of having('voyage'))if(t.player===me)p=t;let v=p?.voyage,a=v?.seat?.at||p?.deck?.boat?.at||p?.at;woodland(!!v?.inGame&&a.space===9);if(!v?.inGame||a.space!==9){if(water){destroy(water);destroy(stormFX);water=null;build(-1);for(let list of trees.values())for(let o of list)destroy(o);trees.clear();lastCell='';destroy(prompt);weather(-1);hidden=boat=null;if(p)p.paddling=false}return}
- if(!water){stormFX=spawn({lakeWorld:true,downpour:true,at:[9,a.x,a.y,a.z],passable:true});water=spawn({lakeWorld:true,passable:false,at:[9,0,-41.35,0],color:[.36,.04,195],size:[8500,80,8500],'water/body':{clear:1.8,waves:[.21,.46]}});prompt=spawn({style:'display:none',press:{}})}let x=a.x,z=a.z,y=a.y,d=370,i=-1;sites.forEach(([,X,Z],j)=>{let D=Math.hypot(x-X,z-Z);if(D<d){i=j;d=D}});if((i!==active||i===6&&!items.some(o=>o.packanack&&o.retuned===3))&&!boat){build(i);hidden=null;if(!p.deck&&!v.seat&&i===6&&y>0&&y<lake(x,z)+.8&&d<50)p.at.y=lake(x,z)+1}forest(x,z);let inside=rooms.some(([X,Z,w,h])=>Math.abs(x-X)<w&&Math.abs(z-Z)<h);stormFX.at=[9,x,y,z];let amount=mainCamera?.eye?.lakeRain?.value??.36;stormFX.size=[amount,1,1];stormFX.downpour=!inside&&y>0&&amount>0;weather(y< -1.6?10:radius(x,z)>1890?11:lake(x,z)<-1?5:i<0||d>150?12:[0,1,2,3,4,0,0,2,6,7,0,8,9,6,5,4][i],inside,amount);accentsAt(p)
+ if(!water){stormFX=spawn({lakeWorld:true,downpour:true,at:[9,a.x,a.y,a.z],passable:true});water=spawn({lakeWorld:true,passable:false,at:[9,0,-41.35,0],color:[.36,.04,195],size:[8500,80,8500],'water/body':{clear:1.8,waves:[.21,.46]}});prompt=spawn({style:'display:none',press:{}})}let x=a.x,z=a.z,y=a.y,d=370,i=-1;sites.forEach(([,X,Z],j)=>{let D=Math.hypot(x-X,z-Z);if(D<d){i=j;d=D}});if((i!==active||i===6&&!items.some(o=>o.packanack&&o.retuned===4))&&!boat){build(i);hidden=null;if(!p.deck&&!v.seat&&i===6&&y>0&&y<lake(x,z)+.8&&d<50)p.at.y=lake(x,z)+1}forest(x,z);let inside=rooms.some(([X,Z,w,h])=>Math.abs(x-X)<w&&Math.abs(z-Z)<h);stormFX.at=[9,x,y,z];let amount=mainCamera?.eye?.lakeRain?.value??.36;stormFX.size=[amount,1,1];stormFX.downpour=!inside&&y>0&&amount>0;weather(y< -1.6?10:radius(x,z)>1890?11:lake(x,z)<-1?5:i<0||d>150?12:[0,1,2,3,4,0,0,2,6,7,0,8,9,6,5,4][i],inside,amount);accentsAt(p)
  if(radius(x,z)>2130&&y<1){a.x-=x*.005*dt;a.z-=z*.005*dt}
  prompt.style='display:none';if(v.mode!==3||v.seat||p.deck)return;let D=3,target;for(let pair of uses){let b=pair[0].at,r=Math.hypot(x-b.x,z-b.z,y-b.y);if(r<D){target=pair;D=r}}
  if(hidden){target=[hidden,'leave'];p.at=[9,hidden.at.x,hidden.at.y-.22,hidden.at.z]};if(boat){p.paddling=true;target=[boat,'land'];let r=mainCamera.eye.look.turn,u=boat.at.x-Math.sin(r)*dt*6*p.walk.move.forward,w=boat.at.z-Math.cos(r)*dt*6*p.walk.move.forward;if(lake(u,w)<-1.6){boat.at.x=u;boat.at.z=w}boat.rotation.y=r;p.at=[9,boat.at.x,.1,boat.at.z];p.motion.move.vy=0}
@@ -80,12 +80,14 @@ export function step(dt){for(let panel of changed("lakeWorld","style"))if(!panel
 function bankWalk(x,z){
  let oak=[.53,.053,66],iron=[.31,.025,245];
  const plank=(a,b,d,w,h,l,col=oak,solid=true)=>box(x+a,b,z-d,w,h,l,col,1,solid)
+ for(let i=0;i<6;i++)plank(15,4.74,10.85+i*.3,2.44,.44,.3)
+ for(let i=0;i<5;i++)plank(15,.026,24.63+i*.26,2.44,.38,.26)
  for(let j=0;j<24;j++){
- let d=11.25+j*.5,h=4.8-j*.2
- plank(15,h-.23,d,2.44,.46,.496)
+ let d=12.75+j*.5,h=4.96-j*.2
+ plank(15,h-.48,d,2.44,.96,.501)
  for(let t of [-1,1]){plank(15+t*1.22,h-.01,d,.13,.33,.5,wood);if(j%4===0)plank(15+t*1.22,h+.12,d,.145,1.35,.145,wood)}
  }
- for(let t of [-1,1]){let rail=plank(15+t*1.22,3.22,17,.13,.12,12.94,oak,false);rail.rotation.x=-.381}
+ for(let t of [-1,1]){let rail=plank(15+t*1.22,3.38,18.5,.13,.12,12.94,oak,false);rail.rotation.x=-.381}
  for(let j=0;j<39;j++){
  let d=26+j*.4,h=.24-.018*Math.min(j,38)
  plank(15,h-.09,d,2.46,.18,.396)
