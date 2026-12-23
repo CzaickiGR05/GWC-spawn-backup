@@ -422,3 +422,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Crystal Lake Island: fourth GWC free roam, space 9. My layout scale: 2050 × 1620 m radii, sixteen travel stops, local streaming, E/use for doors, power, hiding and canoe. No mission or win condition.
 
 2026-12-23 • Crystal Lake cars are summon-only. Removed the automatic Blazer at eight stops per creator.
+
+2026-12-23 • Crystal Lake signs use fixed world orientation instead of facing the camera, so lettering stays attached as the view turns.
