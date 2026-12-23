@@ -1,3 +1,4 @@
+import {sites,lines,lake} from "./cunningham"
 import {stamp} from './crests'
 import {worlds,LevelManager} from './catalog'
 import {roads,paths,ponds,coast,spit} from './geography'
@@ -20,8 +21,24 @@ function bake(){ready=true;let sheet=new OffscreenCanvas(2400,1800),g=sheet.getC
  for(let b of having('harbor','waterfront')){let k=b.waterfront;if(k===0||k>=7||k===1||k===2){g.save();g.translate(b.at.x,b.at.z);g.rotate(-b.rotation.y);g.fillStyle=k>=8?'#283e42':'#aa8767';if(k===0)g.fillRect(-2,-18,4,36);else g.fillRect(-4,-3,8,6);g.restore()}}
  g.fillStyle='#ffd679';g.font='bold 16px Arial';for(let m of LevelManager.missions)if(m.start?.[0]===1){let [,x,z]=m.start;g.fillText('★',x-6,z+6);stamp(g,worlds[0],x,z+16,24)}for(let a of ports){g.beginPath();g.arc(a.x,a.z,3.7,0,7);g.fillStyle='#ffbd5d';g.fill();g.strokeStyle='#412719';g.lineWidth=1;g.stroke()}
  sheet.convertToBlob().then(b=>chart=URL.createObjectURL(b))}
-export function track(p){let v=p.voyage;let art=(v.seat?.at||p.at).x>950;if(v.mode!==3||p.relay||p.showroom||!v.inGame){map.style='display:none';return}if(art&&!pending)atlas();if(!art&&!ready){for(let b of having('harbor','waterfront')){bake();break}}if(!(art?garden:chart)){map.style="display:none";return}
+export function track(p){let v=p.voyage;let art=(v.seat?.at||p.at).x>950;if(v.mode!==3||p.relay||p.showroom||!v.inGame){map.style='display:none';return}let rider=v.seat||p.deck?.boat||p;if(rider.at.space===9)return campDial(rider,p);if(art&&!pending)atlas();if(!art&&!ready){for(let b of having('harbor','waterfront')){bake();break}}if(!(art?garden:chart)){map.style="display:none";return}
  const [x,y,w,h]=canvas.safeArea,t=v.seat||p,a=t.at,d=Math.round(Math.max(96,Math.min(194,w*.18,h*.24))),s=d/(art?134:v.seat?238:156),pos=pointer.touch?`right:${canvas.width-x-w+9}px;top:${y+61}px;`:`left:${x+14}px;bottom:${canvas.height-y-h+24}px;`
  map.style=`position:absolute;${pos}width:${d}px;height:${d}px;background:#18475d url("${art?garden:chart}") no-repeat ${d/2-(a.x+(art?-1008:450))*s-2}px ${d/2-(a.z+(art?192:380))*s-2}px / ${(art?384:1200)*s}px ${(art?384:900)*s}px;border-radius:50%;border:2px solid #fff0cd;box-shadow:inset 0 0 12px #001023,0 0 0 3px #062034,0 0 0 5px #cca365,0 0 0 7px #0d2637,0 6px 15px #001523bb;overflow:hidden;pointer-events:none;`
  arrow.style=`position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(${-t.rotation.y}rad);font: bold 18px Arial;color:#ff5236;text-shadow:0 1px 2px black,0 0 3px black;`
+}
+let patch,baking=false
+function paintCamp(a){
+ baking=true
+ let x0=Math.round(a.x)-288,z0=Math.round(a.z)-288,c=new OffscreenCanvas(576,576),g=c.getContext('2d');g.translate(-x0,-z0)
+ for(let x=x0;x<x0+576;x+=2)for(let z=z0;z<z0+576;z+=2){let h=lake(x,z);g.fillStyle=h< -9?'#113549':h< -3?'#164960':h< -1.35?'#296578':h<1?'#c3ac7a':h<3?'#59735d':h<8?'#395d4c':h<16?'#305141':'#223f38';g.fillRect(x,z,2,2)}
+ g.beginPath();for(let [x,z,u,v] of lines){g.moveTo(x,z);g.lineTo(x+u,z+v)}g.lineJoin=g.lineCap='round';g.strokeStyle='#182e35';g.lineWidth=11;g.stroke();g.strokeStyle='#dbc698';g.lineWidth=6;g.stroke()
+ for(let [x,z,w,d] of [[140,620,18,12],[171,624,8,10],[143,674,8,10],[122,675,8,10],[166,675,8,10],[155,594,3,31]]){g.fillStyle='#ead7a2';g.fillRect(x-w/2,z-d/2,w,d);g.strokeStyle='#142b32';g.lineWidth=1;g.strokeRect(x-w/2,z-d/2,w,d)}
+ for(let [name,x,z] of sites){g.fillStyle='#ed704b';g.beginPath();g.moveTo(x,z-6);g.lineTo(x+6,z);g.lineTo(x,z+6);g.lineTo(x-6,z);g.closePath();g.fill();g.strokeStyle='#fff2cb';g.stroke();g.font='bold 11px Arial';g.textAlign='center';g.lineWidth=3;g.strokeStyle='#102430';g.strokeText(name,x,z+20);g.fillStyle='#fff1c8';g.fillText(name,x,z+20)}
+ c.convertToBlob().then(b=>{let old=patch;patch={x0,z0,url:URL.createObjectURL(b)};baking=false;if(old)URL.revokeObjectURL(old.url)})
+}
+function campDial(t,p){let a=t.at;if(!baking&&(!patch||Math.abs(a.x-patch.x0-288)>116||Math.abs(a.z-patch.z0-288)>116))paintCamp(a)
+ if(!patch){map.style='display:none';return}
+ let [x,y,w,h]=canvas.safeArea,d=Math.round(Math.max(90,Math.min(194,w*.19,h*.25))),s=d/(t===p?151:230),pos=pointer.touch?`right:${canvas.width-x-w+10}px;top:${y+62}px;`:`left:${x+14}px;bottom:${canvas.height-y-h+24}px;`
+ map.style=`position:absolute;${pos}width:${d}px;height:${d}px;background:#12354a url("${patch.url}") no-repeat ${d/2-2-(a.x-patch.x0)*s}px ${d/2-2-(a.z-patch.z0)*s}px / ${576*s}px ${576*s}px;border-radius:50%;border:2px solid #fff0cd;box-shadow:inset 0 0 16px #001023,0 0 0 3px #062034,0 0 0 5px #cca365,0 0 0 7px #0d2637;overflow:hidden;pointer-events:none;`
+ arrow.style=`position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(${-t.rotation.y}rad);color:#76ffff;font:bold 18px Arial;text-shadow:0 1px 3px black,-1px -1px 2px black;`
 }

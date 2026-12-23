@@ -517,3 +517,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Replaced six-second oil gush with short leaks. My caps: scooter 32 cm radius, motorcycle 39 cm, larger VUs 55 cm. Existing pools and ignition areas shrink too.
 2026-12-23 — Packanack beach stairs run farther toward the dock, with a raised top landing and a level timber connection at the sand.
 2026-12-23 — Crystal Lake sand and soft paths take alternating boot prints and wheel ruts, with a single track for bikes. Wet shoreline prints disappear sooner.
+2026-12-23 — Crystal Lake HUD tracks on foot and aboard VUs with a local north-up shoreline, road and site map.
