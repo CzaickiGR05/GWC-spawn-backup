@@ -9,6 +9,12 @@ for(let i of [-1,1]){let R=i>0,a=cl?2.35+i*step*.66:sw?1.46+i*1.44*sin(t*7):cook
 let arm=bit(body,5,.265*i,.147,0,a,b,i*(e===2?-.23:cl?.31:.16));bit(body,6,.121*i,-.147,0,p?.voyage.seat?1.47:cook?.96:air&&!cl&&!sw?.41+i*.56:-step*i*.78)
 if(R){if(drop||attack&&!slam)bit(arm,drop||j.combo===0?8:9,0,-.38,0,drop?-.47:0);else if(aim&&!attack&&!cook)bit(arm,10,0,-.38,0,-1.57);if(slam)bit(arm,7,0,-.56,0)}}
 if(!slam)bit(body,7,0,.027+.09*cheer,.237)
-if(cook){let pan=bit(o,11,0,.02,-.69);let skull=bit(pan,12,0,.343+.036*sin(t*24),0,.13*sin(t*11),.42*sin(t*14));bit(skull,13,0,-.134+.035*cos(t*38),0)}
+if(cook){let u=4+j.cook*-1+t,boil=u>=.8&&u<2.2,boom=u>=2.2&&u<3.2,recover=u>=3.2,grab=min(1,max(0,(u-3.2)*3)),put=min(1,u*3),hand=o.bits[7],left=o.bits[5];head.summitPart=boil?17:1
+body.rotation.x=boil?.12+.1*sin(t*18):recover?-.22-.16*sin(t*23):-.38
+hand.rotation.x=u<.5?-1.7:recover?1.9+.46*sin(t*26):1.21+.22*sin(t*19);left.rotation.x=boil?2.24+.46*sin(t*17):recover?.9:1.1
+if(boil){let spoon=bit(hand,18,0,-.38,0,-1.18,.38*sin(t*19),-.48);bit(left,19,0,-.42,0)}
+let pan=bit(o,11,0,.26+.37*(1-put)+grab*.52,.38*grab-.71*(1-grab),0,0,grab*1.52);pan.size=[.68,.68,.68]
+if(u>.32&&u<3.1){let fall=min(1,(u-.32)/.48),s=boom?1+4*(u-2.2):.72;let skull=bit(o,12,.34*(1-fall),.46+(1-fall)*.67+.62*sin(fall*PI)+.033*sin(t*37)+(s-.72)*.58,.32-1.04*fall,.08*sin(t*33),.38*sin(t*16),.12*sin(t*27));skull.size=[s,s,s];let jaw=bit(skull,13,0,-s*(boom?.25:.139+.031*cos(t*49)),0);jaw.size=[s,s,s];if(boom){for(let i of [-1,1])bit(skull,20,i*.09*s,.017*s,.14*s);let ring=bit(o,21,0,.16,-.71),d=min(12.5,(u-2.2)*21);ring.size=[d,d,d]}}
+if(boil)for(let i=0;i<9;i++)bit(o,22,.142*sin(i*2.4),.35+.13*((t*4+i*.37)%1)**4,-.71+.142*cos(i*2.4))}
 while(o.bits.length>n)destroy(o.bits.pop())}
-export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.scoutRig;if(v.hero!==19||!v.inGame||p.crossing){if(o){for(let u of o.bits)destroy(u);destroy(o);p.scoutRig=p.peak=null}continue}if(!o)o=p.scoutRig=hiker([p,0,-.9,0],0);pose(o,p);if(p.player===me&&v.mode===3)v.scoutHours+=dt/3600}}
+export function step(dt){for(let p of having('player','voyage')){let v=p.voyage,o=p.scoutRig;if(v.hero!==19||!v.inGame||p.crossing){if(o){for(let u of o.bits)destroy(u);destroy(o);p.scoutRig=p.peak=null}continue}if(!o)o=p.scoutRig=hiker([p,0,-.9,0],0);p.coldScout=p.motion.move.swims||p.rain>0;pose(o,p);if(p.player===me&&v.mode===3)v.scoutHours+=dt/3600}}
