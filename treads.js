@@ -1,3 +1,4 @@
+import {yielding} from "./sandbank"
 // One dry contact per sound. Ground, raised floors and submerged steps use the same bank.
 export const strikes={
  rubber:"cdn/sfx-single-short-dull-thump-on-inflatable-rubber.mp3",
@@ -27,6 +28,7 @@ export function contact(p){
  const y=hit?.y??sole,o=hit?.thing,k=o?.jewel,c=o?.cape,w=o?.waterfront
  if(y<(vale?.115:-1.32))return 'water'
  if(o?.motorArt!==undefined)return o.motorArt===1?'wood':'metal'
+ if(a.space===9){if(o?.lakePart!==undefined)return o.lakePart===2?"road":o.lakePart===3?"stone":"wood";if(yielding(x,z,sole))return sole<-.42?"wetSand":"sand";return "grass"}
  if(vale){
   if(k===6||k===13)return 'leaves'
   if(k===7||k===9||k===15||k===16||k===17)return 'wood'
