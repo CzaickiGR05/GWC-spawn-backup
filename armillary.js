@@ -1,19 +1,10 @@
 export const schema={index:'u8',age:'f32',warp:'f32',burst:'f32'}
-export const bounds=180
-export const vertexCount=192*6*12
-export const pipeline={blend:{color:{srcFactor:'one',dstFactor:'one'},alpha:{srcFactor:'zero',dstFactor:'one'}},depthWriteEnabled:false}
+export const bounds=180,vertexCount=192*6*12
 export const shader=`
-struct VertexOutput {at:vec3f,uv:vec2f,rgb:vec3f,kind:f32}
+struct VertexOutput{at:vec3f,uv:vec2f,rgb:vec3f,kind:f32}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
-let id=v.vertexIndex/6u;let q=quad(v.vertexIndex%6u);let i=armillary_index(k);let t=armillary_age(k);let w=armillary_warp(k);let b=armillary_burst(k);let wave=exp(-2.*abs(b-1.))*step(.001,b);
-let cold=vec3f(.05,.48,1.);let hot=vec3f(1.,.27,.07);let flare=vec3f(1.,.85,.5);var c=mix(cold,hot,fract(i*.5)*2.);
-if(i<3.5){let tube=f32(id/192u);let s=f32(id%192u)+q.x;let a=s*.032724925;let uv=vec2f(q.x,q.y)*2.-1.;let r=4.9-i*.69+floor(tube*.33333)*.102;let band=tube%3.;let glow=band>1.5;let size=select(.017,.18,glow);let dist=r+uv.y*size;let point=vec3f(cos(a)*dist,sin(a)*dist,.15*sin(a*3.+t+i)+.15*floor(tube/3.));let spark=pow(max(0.,cos(a*3.+i+t*1.4)),24.);let notch=step(.4,fract(s*.25));let col=mix(c,flare,.4*spark)*(1.+3.*w+wave*2.)*(.36+spark*3.);return VertexOutput(toWorld(point/12.,k),vec2f(uv.y,a),col*select(select(.13,notch*1.5,band<.5),.14,glow),1.);}
-let h=hash(id,444u);let theta=h.x*6.283185+t*(.11+h.w*.13);let ray=vec3f(cos(theta),sin(theta),h.y*2.-1.);let uv=q*2.-1.;var center=ray*(h.z*16.);var extent=vec2f(.007+h.w*h.w*h.w*.048);var col=mix(cold,flare,h.y)*(.6+.4*sin(t*2.+h.x*232.));var kind=2.;
-if(id<950u){let m=fract(h.x-t*.34-w);let a=m*9.+t*1.4+3.14159*f32(id%2u);let r=m*8.;center=vec3f(cos(a)*r,sin(a)*r*.42,sin(a*.9)*2.*m)+.28*(h.zyx-.5);extent=vec2f(.09+.11*h.w);col=mix(cold,hot,f32(id%2u))*(1.-m)*.68;}
-if(id>=950u&&id<1120u){center=ray*(5.+5.*h.z)+vec3f(0.,0.,-2.);extent=vec2f(.08,.4)*(.55+h.w);kind=3.;col*=.42;}
-if(id>=1120u&&id<1400u){let u=max(0.,b-.65*h.z);center=ray*(u*(2.+h.z*2.))+vec3f(0.,0.,u*3.);extent=vec2f(.13,.74)*smoothstep(0.,.4,u)*(1.-smoothstep(2.6,4.3,u));kind=3.;col*=2.;}
-if(id==1400u){center=vec3f(0.);extent=vec2f(6.+wave*6.+w*w*45.);col=vec3f(.32,.6,1.1)*(1.+wave*1.5+w*6.);kind=4.;}
-let a=theta+1.57+t*h.y*.2;let offset=mat2x2f(cos(a),sin(a),-sin(a),cos(a))*(uv*extent);return VertexOutput(vec3f(0.,1000.,0.)+center+vec3f(offset,0.),uv,col,kind);
-}
-fn fragment(f:VertexOutput)->vec4f{let r=length(f.uv);var a=pow(max(0.,1.-r),2.);if(f.kind<1.5){a=1.-abs(f.uv.x);}else if(f.kind>3.5){a=pow(max(0.,1.-r),5.)+.45*pow(max(0.,1.-abs(f.uv.y)*18.),4.)*a;}else if(f.kind>2.5){a=select(0.,.25+.7*step(0.,f.uv.x),abs(f.uv.x)+abs(f.uv.y)<1.);}
-return vec4f(f.rgb*a,a);}`
+let id=v.vertexIndex/6u;let q=quad(v.vertexIndex%6u);let i=armillary_index(k);let t=armillary_age(k);let w=armillary_warp(k);
+if(i<3.){let j=id/192u;let s=f32(id%192u)+q.x;let a=s*.032724925;let profile=array<vec2f,13>(vec2f(-.32,-.46),vec2f(-.45,-.35),vec2f(-.45,.32),vec2f(-.38,.44),vec2f(-.33,.44),vec2f(-.3,.39),vec2f(-.24,.44),vec2f(.23,.44),vec2f(.29,.39),vec2f(.32,.44),vec2f(.39,.44),vec2f(.46,.35),vec2f(.46,-.46));let h=profile[j+u32(q.y)];let r=4.3-i*.91+h.x*.79;return VertexOutput(toWorld(vec3f(cos(a)*r,sin(a)*r,h.y*.77)/12.,k),vec2f(a,h.x),vec3f(f32(j),i,s),1.);}
+let h=hash(id,444u);let u=q*2.-1.;let a=h.x*6.283+t*(.038+.11*h.z);let ray=vec2f(cos(a),sin(a));let speed=smoothstep(.33,.83,w)*(1.-smoothstep(.87,1.32,w));let z=h.y*34.-26.;let r=1.6+15.*h.z+.63*sin(a*3.+t+h.w*4.);let b=a+t*.36+h.z*7.;let size=.008+.19*pow(h.w,14.);let shift=mat2x2f(cos(b),sin(b),-sin(b),cos(b))*(u*vec2f(.46,1.))*size;let pos=vec3f(ray*r+shift, z+speed*u.y*5.);let col=mix(vec3f(.16,.73,1.),vec3f(1.,.38,.74),h.z);return VertexOutput(vec3f(0.,1000.,0.)+pos,u,col*(.24+1.8*speed+.74*sin(t*1.6+h.x*54.)),2.);}
+fn fragment(c:VertexOutput)->vec4f{if(c.kind>1.5){if(abs(c.uv.x)+abs(c.uv.y)>1.){discard;}return vec4f(max(vec3f(.014),c.rgb*(.09+.99*step(.0,c.uv.x)+.64*step(.65,c.uv.y))),1.);}
+let t=armillary_age(c.thing);let w=armillary_warp(c.thing);let j=c.rgb.x;let a=c.uv.x;let i=c.rgb.y;let r=c.uv.y;let n=c.normal;let v=normalize(camera.at-c.at);let l=reflect(-v,n);let ang=atan2(c.at.y-1000.,c.at.x);let light=pow(max(0.,cos(ang*3.+i+t*.81+l.z)),8.);let line=pow(max(0.,cos(a*5.+l.x+t*.6)),24.);let edge=1.-abs(dot(v,n));let metal=vec3f(.54,.7,.93)*(.047+.48*light+.19*line+.18*edge*edge);let seam=fract(c.rgb.z*.125);let brush=.94+.06*sin(r*433.+sin(a*87.));var col=metal*brush*select(.19,1.,seam>.018);if(j==1.||j==6.){col*=.33;}if(j==4.||j==8.||j==3.&&seam<.23){col=mix(vec3f(.15,.72,1.),vec3f(.93,.39,1.),.5+.5*sin(a*2.+i))*(.35+3.*light+4.*smoothstep(0.,.48,w));}return vec4f(col+vec3f(.43,.79,1.)*w*w*.6,1.);}`
