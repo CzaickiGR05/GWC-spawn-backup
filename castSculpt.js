@@ -35,3 +35,5 @@ export function sculpt(i,src){
  if(bytes(result)>8100){let plain=JSON.parse(src);plain.body=a.body;result=JSON.stringify(plain);if(bytes(result)>8100){plain.body={...b,bulk,wide,waist};result=JSON.stringify(plain);if(bytes(result)>8150)result=src}}
  library.set(key,result);return result
 }
+// Motion only: no stock face, garments or silhouette under the custom meshes.
+export function carrier(i,src){if(!cuts[i])return src;let key='carrier'+i+src,old=library.get(key);if(old)return old;let {body,move}=JSON.parse(sculpt(i,src));let out=JSON.stringify({name:'Motion '+i,body,move,hide:['head','neck','trunk','arms','legs','hands','feet'],wear:[],hair:null,also:[]});library.set(key,out);return out}
