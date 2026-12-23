@@ -430,3 +430,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Crystal Lake free roam loops the supplied Friday the 13th waiting lobby track on Music beneath environmental sounds.
 
 2026-12-23 • Character wheel keeps the aimed wedge through quick opposite stick rebound on release. Both sticks can still reverse deliberately after 95 ms.
+
+2026-12-23 • Crystal Lake keeps distant low-poly forest tiles to the coast, matching detailed tree positions with overlapping transitions instead of a hard cutoff.
