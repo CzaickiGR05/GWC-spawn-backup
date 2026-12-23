@@ -8,10 +8,15 @@ export const shader=`struct VertexOutput{at:vec3f,q:vec2f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{let p=quad(v.vertexIndex);return VertexOutput(toWorld(vec3f(p.x,0.,p.y),k),p*2.);}
 fn fragment(c:VertexOutput)->vec4f{
  let a=atan2(c.q.y,c.q.x+.00001);let d=length(c.q)+.065*sin(5.*a)+.04*cos(9.*a)+.02*sin(16.*a);
- let v=normalize(camera.at-c.at);let sheen=pow(1.-abs(dot(v,c.normal)),3.);
- let film=.5+.5*cos(vec3f(0.,2.,4.)+d*13.+sin(c.q.x*11.)+v.y*7.);
- let rim=smoothstep(.72,.85,d);let glow=slick_hot(c.thing);
- return vec4f(vec3f(.0015,.002,.003)+(.003+.022*sheen+.02*rim)*film+vec3f(.33,.048,.002)*glow*(1.-rim),.95*(1.-smoothstep(.82,.85,d)));}`
+ let v=normalize(camera.at-c.at);let sheen=pow(1.-abs(dot(v,c.normal)),2.);
+ let waves=sin(9.*c.q.x+sin(7.*c.q.y))*.35+sin(15.*c.q.y+4.*c.q.x)*.19;
+ let film=.5+.5*cos(vec3f(0.,2.,4.)+d*16.+waves*2.+v.y*5.);
+ let rim=smoothstep(.65,.82,d);let glow=slick_hot(c.thing);
+ let band=pow(.5+.5*cos(7.*c.q.x+4.*c.q.y+waves+v.x*3.),5.);
+ let skyTint=vec3f(.042,.084,.135)*(.29+.58*sheen+.68*band+.85*rim);
+ let iridescence=film*vec3f(.089,.05,.115)*(.15+.55*rim+band*.37);
+ let lip=vec3f(.16,.23,.29)*smoothstep(.79,.829,d)*(.44+.56*band);
+ return vec4f(skyTint+iridescence+lip+vec3f(.33,.048,.002)*glow*(1.-rim),.97*(1.-smoothstep(.824,.85,d)));}`
 const caps={0:[-1.006,1.06,1.35],1:[-1.61,1.51,3.38],8:[-.806,.66,1.1],16:[-.76,.94,.65],24:[-.154,.81,-.25],26:[-.215,.596,.54],30:[-1.022,1.06,1.13]}
 export function punctureTank(t,h,direct){let a=t.at,k=t.motorArt,c=caps[k];if(!a||!c||t.traffic||t.oilSpent)return
  let [x,y,z]=inverse(t.rotation,h.x-a.x,h.y-a.y,h.z-a.z)
@@ -27,7 +32,7 @@ function pour(t,f,now){let a=t.at,[u,v,w]=f.point,side=Math.sign(u),r=t.rotation
  spawn({passable:true,at:[space,x,y,z],rotation:[0,0,0],size:[.026,.085,.026],color:[.15,.02,65],strikeFX:{shape:5,life:fall,speed:[side*c*.24/fall,0,-side*s*.24/fall]},ends:now+fall})
  if(now-f.start<fall)return
  let o=f.pool
- if(!o?.at||Math.hypot(X-o.at.x,Z-o.at.z)>.92){o=f.pool=spawn({at:[space,X,h.y+.029,Z],size:[.12,.01,.1],rotation:[Math.atan2(h.nz,h.ny),0,-Math.asin(h.nx)],slick:{},passable:true,ends:now+70});o.slickRadius=.08;o.source=t;return}
+ if(!o?.at||Math.hypot(X-o.at.x,Z-o.at.z)>.92){o=f.pool=spawn({at:[space,X,h.y+.038,Z],size:[.12,.01,.1],rotation:[Math.atan2(h.nz,h.ny),0,-Math.asin(h.nx)],slick:{},passable:true,ends:now+70});o.slickRadius=.08;o.source=t;return}
  o.slickRadius=Math.min(1.53,Math.sqrt(o.slickRadius**2+.026));o.size=[2.36*o.slickRadius,.01,2*o.slickRadius]}
 export function spark(h){let now=time.now
  for(let o of having('slick','at')){let a=o.at;if(o.litOil||a.space!==(h.space||mainCamera.at.space))continue
