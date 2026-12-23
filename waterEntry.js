@@ -11,8 +11,9 @@ export function waterMove(p,dt,move){
  if(q&&m.swims){let elapsed=t-q.start,down=elapsed<q.duration,sub=depth-h*.5
  m.y=down?-q.speed*(1-elapsed/q.duration):Math.min(q.speed*.62,Math.max(0,sub*6))
  if(!down&&sub<.035)p.dip=null}
- let x=a.x,z=a.z
- move(p,dt);m.y=old
+ let x=p.strokeX??a.x,z=p.strokeZ??a.z;p.strokeX=a.x;p.strokeZ=a.z
+ if(q&&m.swims)p.waterDrive=true;else if(p.waterDrive){m.y=0;p.waterDrive=false}
+ move(p,dt)
  if((m.swims||depth>.015)&&!m.airborne&&!p.deck&&!p.voyage.seat){let swim=m.swims&&p.voyage.hero!==17,d=Math.hypot(a.x-x,a.z-z);if(d>.12*dt){p.stroke=(p.stroke??0)-d;if(p.stroke<=0&&t>(p.nextStroke??0)){p.stroke=swim?1.35:.8;p.nextStroke=t+(swim?.39:.25);p.paddle=!p.paddle;sound(swim?"cdn/sfx-water-splash.mp3":"cdn/sfx-short-footstep-splash-in-surf.mp3",p,{gain:Math.min(.66,.22+.04*d/dt+.045*h),rate:(p.paddle?1.23:1.08)*Math.sqrt(1.8/h)});ringWash(a,swim?.15:.07)}}}
  if(!air||vy> -1.5||p.voyage.seat||p.deck||t<(p.nextSplash??0))return
  let wet=submerged(a.space,a.x,a.y,a.z)
@@ -31,5 +32,5 @@ fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{
  let extent=select(0.,scale,t>0.&&rise>-.035&&f32(i%230u)<min(230.,90.+95.*s));
  let pos=dir*radius+vec3f(0.,rise+.05,0.)+(camera.right*v.at.x+camera.up*v.at.y*select(1.65,2.3,crown))*extent;
  return VertexOutput(toWorld(pos,k),v.at.xy,select(vec3f(.63,.85,.96),vec3f(.2,.34,.44),camera.space==9u)*(.45+.65*n.z));}
-fn keep(c:VertexOutput)->bool{let r=dot(c.uv,c.uv);return r<.24&&fract(sin(dot(floor(c.pixel.xy),vec2f(12.9898,78.233)))*43758.54)>smoothstep(.01,.245,r)*.94;}
+fn keep(c:VertexOutput)->bool{let r=dot(c.uv,c.uv);return r<.24&&hash(u32(c.pixel.x),u32(c.pixel.y)).x>smoothstep(.01,.245,r)*.94;}
 fn fragment(c:VertexOutput)->vec4f{return vec4f(c.col*(.87+c.uv.y*.52),1.);}`
