@@ -19,7 +19,7 @@ const airFar = vec3f(.6,.67,.71); const airWarm = vec3f(1.0, 0.3231, 0.1022); co
 fn grained(uv: vec2f) -> vec2f { return textureSampleLevel(grain, repeatSampler, uv, 0.).rg - .5; }
 // how far a unit direction is from the sun's, 0 at it, heights doubled: warm round a low sun, widest at the horizon
 fn sunOff(direction: vec3f) -> f32 { let sun = sunDirection(); return 1. - (dot(direction, sun) + 3. * direction.y * sun.y) * inverseSqrt((1. + 3. * direction.y * direction.y) * (1. + 3. * sun.y * sun.y)); }
-fn environment(direction: vec3f) -> vec3f {
+fn environment(direction: vec3f) -> vec3f {if(u32(camera.space)==9u){return vec3f(.038,.065,.098);}
   if (direction.y <= -.2) { return skyUnder; } // well under the horizon: the ground alone
   return skyLight(direction, sunOff(direction));
 }
@@ -50,7 +50,7 @@ fn firstHour()->bool{return u32(camera.space)==1u && voyage_story(eye_own(camera
 fn gizaSun()->f32{return select(0.,1.-smoothstep(1160.,1680.,distance(camera.at.xz,vec2f(-5200.,6000.))),hudsonSky());}
 fn sunsetCA()->f32{return select(0.,smoothstep(4880.,5810.,-camera.at.x)*(1.-smoothstep(7040.,7410.,-camera.at.x))*smoothstep(-160.,285.,camera.at.z)*(1.-smoothstep(1350.,1780.,camera.at.z)),hudsonSky());}
 fn westernDusk()->f32{return (1.-sunsetCA())*smoothstep(4980.,8140.,-camera.at.x);}
-fn sky(direction: vec3f) -> vec3f {let day=mix(marvelDay(direction),mix(vec3f(1.42,.89,.47),vec3f(.09,.38,.84),smoothstep(-.02,.44,direction.y))+vec3f(2.,1.23,.5)*exp(-7.*distance(direction,normalize(vec3f(-.6,.26,.8)))),sunsetCA());if(gizaSun()>0.){let m=distance(direction,normalize(vec3f(-.76,.32,-.61)));return mix(day,mix(vec3f(1.6,.88,.38),vec3f(.15,.41,.68),smoothstep(-.04,.58,direction.y))+vec3f(1.,.58,.21)*(exp(-m*6.)+4.*(1.-smoothstep(.035,.039,m))),gizaSun());}if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
+fn sky(direction: vec3f) -> vec3f {if(u32(camera.space)==9u){let d=length(direction-normalize(vec3f(.34,.33,-1.)));let n=grained(direction.xz/max(.1,direction.y)*.23+camera.time*.002).x;return vec3f(.043,.09,.154)*(.55+n)+vec3f(1.,.81,.51)*(3.*(1.-smoothstep(.046,.049,d))+.42*exp(-9.*d));}let day=mix(marvelDay(direction),mix(vec3f(1.42,.89,.47),vec3f(.09,.38,.84),smoothstep(-.02,.44,direction.y))+vec3f(2.,1.23,.5)*exp(-7.*distance(direction,normalize(vec3f(-.6,.26,.8)))),sunsetCA());if(gizaSun()>0.){let m=distance(direction,normalize(vec3f(-.76,.32,-.61)));return mix(day,mix(vec3f(1.6,.88,.38),vec3f(.15,.41,.68),smoothstep(-.04,.58,direction.y))+vec3f(1.,.58,.21)*(exp(-m*6.)+4.*(1.-smoothstep(.035,.039,m))),gizaSun());}if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
 fn marvelNight(direction:vec3f)->vec3f {
  let d=direction;let m=length(d-normalize(vec3f(.21,.49,-1.)));let uv=d.xz/(abs(d.y)+.15)*.038+vec2f(camera.time*.0008,0.);let haze=grained(uv).x+.45*grained(uv*3.).x+.21*grained(uv*9.).x;let base=mix(vec3f(.31,.39,.54),vec3f(.018,.036,.102),smoothstep(-.05,.72,d.y));return base*(.82+haze*.6)+vec3f(.68,.87,1.)*(.25*exp(-m*5.)+3.*(1.-smoothstep(.112,.115,m)))*(1.-.89*smoothstep(.04,.51,haze));}
 fn marvelDay(direction:vec3f)->vec3f{
@@ -193,7 +193,7 @@ fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(a
  if(hudsonSky()){return color*(key*vec3f(1.12,1.035,.943)+lamps+fill*vec3f(.99,1.055,1.105));}
  return color*(key+lamps+fill); }
 fn fog(at:vec3f)->vec4f{
- let bank9=1.-smoothstep(1.,25.,at.y);
+ if(u32(camera.space)==9u){return vec4f(.12,.19,.28,.0016+.012*exp(-abs(at.y-1.)*.33));}let bank9=1.-smoothstep(1.,25.,at.y);
  if(hudsonSky()){return vec4f(mix(vec3f(.49,.71,1.),vec3f(.196,.275,.398),westernDusk()),.000009+.000014*bank9);}
  return vec4f(.74,.84,.95,select(0.,.000006+.000041*bank9,u32(camera.space)==1u));
 }

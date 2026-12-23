@@ -62,7 +62,8 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
  let marsh=Math.max(88-Math.hypot(x-863,(z-848)*.76),56-Math.hypot(x-1017,z-792),44-Math.hypot(x-744,z-933))
  return Math.max(Math.max(bronx,sound,heights,brook,coney,staten,queens,spit,marsh)+wav,neck)
 }
-export function column(x,z,space){if(space===7&&z>2600){let a=x+5200,b=z-6000,r=Math.hypot(a,b),edge=1350+95*Math.sin(a*.009+b*.003)+52*Math.cos(.017*b)-r;if(edge< -160)return -32;let f=Math.min(1,Math.max(0,(r-196)/240)),n=Math.sin(a*.018+b*.011+1.4*Math.sin(.012*b))+.6*Math.cos(.028*b-.01*a);return Math.max(-32,Math.min(edge*.2,12+f*(26+15*n+4*Math.sin(a*.05+b*.063))+Math.min(1,Math.max(0,(r-162)/17))*.072*Math.sin(a*.61+b*.32))) }
+import {lake} from '../cunningham'
+export function column(x,z,space){if(space===9)return lake(x,z);if(space===7&&z>2600){let a=x+5200,b=z-6000,r=Math.hypot(a,b),edge=1350+95*Math.sin(a*.009+b*.003)+52*Math.cos(.017*b)-r;if(edge< -160)return -32;let f=Math.min(1,Math.max(0,(r-196)/240)),n=Math.sin(a*.018+b*.011+1.4*Math.sin(.012*b))+.6*Math.cos(.028*b-.01*a);return Math.max(-32,Math.min(edge*.2,12+f*(26+15*n+4*Math.sin(a*.05+b*.063))+Math.min(1,Math.max(0,(r-162)/17))*.072*Math.sin(a*.61+b*.32))) }
 if(space===7&&x<=-4280&&x> -7250){let h=west(x,z);if(h!==null&&x>=-6998){if(x>=-4860&&x<=-4510){let a=Math.abs(z-routeZ(x));let q=sat((a-20)/35),j=sat((-x-4610)/250);if(q>0){let u=x+3000,gap=highway(u,z)[0],pad=Math.min(Math.abs(u+1280)-185,Math.max(Math.abs(u+1480)-120,Math.abs(z+85)-93)),r=sat(Math.min(gap-14,pad)/65);let jersey=.21+r*r*(3-2*r)*(9+4*Math.sin(u*.033+z*.017)+4*Math.cos(z*.036));let coast=sat(Math.min(z+930,200-z)/145);let f=q*q*(3-2*q)*(1-j*j*(3-2*j));let shore=Math.min(1,Math.max(0,(-x-4510)/140));let keep=Math.min(jersey,(-12+coast*30)+shore*16);let end=sat(Math.min(z+1040+22*Math.sin(x*.036),310-z+24*Math.cos(x*.049))/150);return h+(keep-h)*f*end*end*(3-2*end)}}return h}}
 if(space===7&&x< -5250&&x>= -7000)return -32;if(x< -7000&&space===7)return alpine(x+9000,z);
  if(space===7){let u=x+3000,d=avenues(u,z);let [gap,deck]=highway(u,z);if(gap<11.7&&spanAt(u,z)<.39)return .21;if(u< -810&&u< -926-147*Math.tanh((z-135)/217)&&z<790){let edge=Math.min(u+1710-.00038*(z+340)**2,-1000-u-188*Math.tanh((z-130)/208),z+985-.00065*(u+1290)**2,212-z-.22*(u+1370))+24*Math.sin(z*.023+u*.011)+11*Math.cos(z*.047-u*.029);let pad=Math.min(Math.max(Math.abs(u+1280)-185,Math.abs(z+610)-295),Math.max(Math.abs(u+1480)-120,Math.abs(z+85)-93));let bank=Math.abs(z+200)-21;let r=sat(Math.min(gap-14,pad,u< -1280?bank:100)/65);return Math.max(-12,Math.min(edge*.29,.21+r*r*(3-2*r)*(9+4*Math.sin(u*.033+z*.017)+4*Math.cos(z*.036))))}
@@ -137,6 +138,7 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
+ if(u32(camera.space)==9u){let s=ground(c,1,3.);let r=ground(c,2,5.);let f=smoothstep(.55,.84,c.normal.y);return Lit(mix(r.color*.68,s.color*vec3f(.47,.54,.36),f),c.at,normalize(mix(r.normal,s.normal,f)+c.normal),.43,0.,vec3f(0.));}
  {let x=c.at.x-400.;let z=c.at.z+240.;let t=clamp((-x-4910.)/1330.,0.,1.);let a=abs(z-40.-405.*(1.-cos(3.141593*t)));
  // Westview junction: local two-lane asphalt fans into three lanes each way.
  let run=-c.at.x-4280.;

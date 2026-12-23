@@ -79,7 +79,7 @@ export function select(p,nav,photos=[]){
  if(!world&&hits.length&&!groups.has(cast[idx]?.universe))idx=hits[0]
  const all=world?hits:groups.get(cast[idx]?.universe)||[],row=all
  if(all.length&&!all.includes(idx))idx=all[0]
- const cols=world?(portrait?1:3):Math.min(Math.max(2,hits.length),Math.max(2,Math.floor(w*.9/Math.min(320,Math.max(150,h*.32))))),gutter=Math.min(16,h*.019),cw=Math.min(h*.95,(w*.9-gutter*(cols-1))/cols),ch=world?Math.min(h*(portrait?.155:.43),cw*.95):cw*.59,cap=world?3:Math.max(1,all.length)
+ const cols=world?(portrait?1:4):Math.min(Math.max(2,hits.length),Math.max(2,Math.floor(w*.9/Math.min(320,Math.max(150,h*.32))))),gutter=Math.min(16,h*.019),cw=Math.min(h*.95,(w*.9-gutter*(cols-1))/cols),ch=world?Math.min(h*(portrait?.13:.43),cw*.95):cw*.59,cap=world?4:Math.max(1,all.length)
  if(world&&!details&&!directory&&(key==='prev'||key==='next'||nav.prev||nav.next)&&all.length){let n=Math.ceil(all.length/cap);idx=all[((Math.floor(all.indexOf(idx)/cap)+(key==='prev'||nav.prev?-1:1)+n)%n)*cap];key=null}
  if(typeof key==='string'&&key.startsWith('bio')){idx=Number(key.slice(3));key='info'}
  if(typeof key==='number'){idx=key;key=world?'ok':'preview'}
@@ -118,7 +118,7 @@ export function select(p,nav,photos=[]){
  box(center+'height:11%;flex-wrap:wrap;', '',pages.length>batch?letters.map(k=>button('letter:'+k,'font:bold 14px Arial;padding:4px 6px;color:#ffcf83;',k)):[]),
  box(center+'height:10%;gap:1em;', '',pages.length>batch?[button('prev',pageBtn,'‹'),box('',`${from/batch+1} / ${Math.ceil(pages.length/batch)}`),button('next',pageBtn,'›')]:[])])
  }else if(world){
- const tiles=visible.map(i=>button(i,center+`position:relative;width:${cw}px;height:${ch}px;${image(items[i].image||'cdn/value.b55885ac74752b4d12d4b16cfeede5f805ea84079aeac170bc39042f852c53b5.webp')};border:3px solid ${idx===i?'#ff5739':'#63737b'};${idx===i?'transform:scale(1.035);box-shadow:0 0 26px #fe48275c;':''}`,'',[box(fill+'background:linear-gradient(#06142522,#07101b80,#07101bce);'),box(image(items[i].logo,'center','contain')+'position:relative;width:74%;height:60%;filter:drop-shadow(0 4px 6px #0009);')]))
+ const tiles=visible.map(i=>button(i,center+`position:relative;width:${cw}px;height:${ch}px;${i===3?'background:radial-gradient(circle at 60% 22%,#f5dbac 4%,#355061 5%,#101a25 48%,#020609)':image(items[i].image||'cdn/value.b55885ac74752b4d12d4b16cfeede5f805ea84079aeac170bc39042f852c53b5.webp')};border:3px solid ${idx===i?'#ff5739':'#63737b'};${idx===i?'transform:scale(1.035);box-shadow:0 0 26px #fe48275c;':''}`,'',[box(fill+'background:linear-gradient(#06142522,#07101b80,#07101bce);'),i===3?box('position:relative;color:#ff5438;font:italic 1000 '+Math.min(cw*.14,ch*.23)+'px Arial;text-align:center;text-shadow:2px 3px black','FRIDAY THE 13TH'):box(image(items[i].logo,'center','contain')+'position:relative;width:74%;height:60%;filter:drop-shadow(0 4px 6px #0009);')]))
  const a=items[idx],qty=cast.filter(c=>c.universe===a?.franchise).length
  content=box(center+'height:75%;flex-direction:column;gap:4vh;','',[box(center+`gap:${gutter}px;flex-direction:${portrait?'column':'row'};`,tiles.length?'':'No matches',tiles),box(center+'gap:1em;background:#192935;border-bottom:2px solid #ff593e;padding:.75em;'+f(tall?13:19),'',tiles.length?[button('left',center+'padding:.3em;','‹'),box('font-weight:900;color:#fff1ce;',a.franchise.toUpperCase()),box('color:#c7d8df;',a.name.replace('Marvel — ','')),box('color:#ffba76;',qty+' playable'),button('right',center+'padding:.3em;','›')]:[])])
  }else{
