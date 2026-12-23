@@ -1,4 +1,4 @@
-import {harbor} from './harbor'
+import {harbor} from './islandTailoring'
 import {build,material} from 'lib/mesh'
 import {cast} from './catalog'
 import {rawLook} from './outfits'
