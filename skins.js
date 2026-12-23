@@ -94,7 +94,7 @@ import {thorPhotos} from './odinson'
 let wardrobeTime=0,wardrobeFrame=0
 on("frame",(_,elapsed)=>{wardrobeTime+=Math.min(.065,elapsed)})
 export function skinStep(p,dt,n){
- if(p.player===me&&p.fittingRoom.i===20&&!p.fittingRoom.ink80&&p.fittingRoom.skin.id==='comics_yellow_blue'){let s=p.fittingRoom;if(s.actor.performer||s.root){cleanup(s);destroy(s.root);openSkins(p,20)}p.fittingRoom.ink80=true;p.fittingRoom.refresh=true}
+ if(p.player===me&&p.fittingRoom.i===20&&(p.fittingRoom.hero!==cast[20]||p.fittingRoom.tabs.length!==3)){let old=p.fittingRoom;cleanup(old);destroy(old.root);openSkins(p,20)}
  if(p.player===me&&p.fittingRoom.i===3&&!p.fittingRoom.refitFive){let s=p.fittingRoom;if(s.hero!==cast[3]){cleanup(s);destroy(s.root);openSkins(p,3);s=p.fittingRoom}s.refitFive=true;s.queue.sort((a,b)=>Number(!!b.parkerRefit)-Number(!!a.parkerRefit));s.refresh=true}
  if(p.player===me&&p.fittingRoom.i===19&&p.fittingRoom.hero!==cast[19]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,19)}
  if(p.player===me&&p.fittingRoom.i===18&&p.fittingRoom.hero!==cast[18]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,18)}
