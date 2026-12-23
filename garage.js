@@ -181,7 +181,7 @@ function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCam
  if(exit&&p.walk.jump.pressed){
  let side=abs(d.x)>.3?Math.sign(d.x):dx<0?-1:1,c=cos(a),s=sin(a),b=t.at,run=t.coast?.v||0
  unboard(p);p.at=[b.space,b.x+side*2.64*c+d.z*s,b.y+3.03,b.z-side*2.64*s+d.z*c]
- let g=p.motion.move;g.x=side*3.8*c-run*s;g.z=-side*3.8*s-run*c;g.vy=5.1;p.runOff=time.now+.56
+ let g=p.motion.move;g.x=side*3.8*c-run*s;g.z=-side*3.8*s-run*c;g.vy=5.1;p.railLeap={start:time.now,x:g.x,z:g.z};p.runOff=time.now+.56
  sound(strikes.wood,null,{gain:.58,rate:1.16});return true
  }
  if(helm||exit)chip(cancel,p.voyage.use.label+(helm?' Take helm':' Disembark  ·  '+p.walk.jump.label+' Jump off'),'50%','69%');else if(d.z>2.31)chip(line,'Wheelhouse ahead','50%','85%')
