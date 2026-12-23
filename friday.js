@@ -32,11 +32,11 @@ if(v.seat){
  while(o.bits.length>i)destroy(o.bits.pop());return
 }
 const ease=(a,b,x)=>{let f=max(0,min(1,(x-a)/(b-a)));return f*f*(3-2*f)}
-const w=mainCamera?.eye?.jasonWeight?.value||1,ride=!!v.seat,air=m?.airborne&&!ride?1:0
+const w=mainCamera?.eye?.jasonWeight?.value||1,ride=!!v.seat,air=m?.airborne&&!ride?1:p?.jLeap&&m?.swims?ease(0,.24,t-p.jLeap.start)*(.68+.32*ease(-2.3,0,p.jLeap.speed)):0
 const speed=m?hypot(m.x,m.z):0
 let h=o.pace=(o.pace||0)+(ride?-(o.pace||0):min(1,speed/(m?.swims?1.8:3))-(o.pace||0))*(1-Math.exp(-dt*13))
 o.phase=p?.jStride!=null?p.jStride*Math.PI:(o.phase||0)+speed*dt*2.52
-const ph=o.phase,step=cos(ph)*h,sway=sin(ph-.12)*h,drop=(.5+.5*cos(2*ph-.68))*h*(1-air)
+if(p?.jLeap&&m?.swims)h*=1-air;const ph=o.phase,step=cos(ph)*h,sway=sin(ph-.12)*h,drop=(.5+.5*cos(2*ph-.68))*h*(1-air)
 let landing=t-(p?.jLand??-10),brace=ease(0,.073,landing)*(1-ease(.073,.4,landing))
 const em=v.jUntil>t?v.jEm:0,et=em?2.6+t-v.jUntil:0,E=ease(0,1.04,et)*(1-ease(1.9,2.6,et)),wipe=em===2||em===4?E:0
 let um=v.jBag>t,cycle=um?(1.98+t-v.jBag)%.66:0,slam=ease(.12,.28,cycle)*(1-ease(.37,.65,cycle))

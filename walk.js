@@ -1,3 +1,4 @@
+import {bubbles} from './pearl'
 import {waterMove} from "./waterEntry"
 import {descend} from './plunge'
 import {footwork} from './closeFight'
@@ -56,7 +57,10 @@ export function step(own, dt) {
   // within a centimeter a second of what the stick asks they go as it asks
   go.x = Math.abs(wx - vx) < .01 ? wx : vx; go.z = Math.abs(wz - vz) < .01 ? wz : vz;
   // a key let go of early is a short jump
-  if (wants > 0 && stood > 0) { go.vy = own.voyage.hero===17?5.65:LEAP; wants = 0; stood = 0; }
+  if(own.voyage.hero===17&&go.swims){
+    if(wants>0&&own.jOnBed&&!own.jLeap){own.jLeap={speed:4.65,start:time.now};own.jOnBed=false;bubbles(own.at,9,-.73)}
+    wants=stood=0
+  }else if (wants > 0 && stood > 0) { go.vy = own.voyage.hero===17?5.65:LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
   if(own.voyage.hero===2){go.step=go.airborne?.18:.78;soar(own,go,dt,hand.jump)}
   }
@@ -65,11 +69,21 @@ export function step(own, dt) {
   const priorStep=footwork(own,dt);const oldX=own.at.x,oldZ=own.at.z;
   const submergedJason=own.voyage.hero===17&&go.swims
   const plant=submergedJason&&!priorStep&&Math.hypot(right,forward)<.13
-  if(submergedJason){if(plant)go.x=go.z=0;go.y=-3;own.sunkWalk=true}else if(own.sunkWalk){go.y=0;own.sunkWalk=false}waterMove(own,dt,move);
+  const bedY=own.at.y
+  if(submergedJason){
+    if(plant)go.x=go.z=0
+    let leap=own.jLeap
+    if(leap){let resistance=mainCamera.eye.waterDrag.value*.36;leap.speed=Math.max(-2.3,leap.speed+dt*(-3.95-resistance*leap.speed));go.y=leap.speed}
+    else go.y=-3
+    own.sunkWalk=true
+  }else if(own.sunkWalk){go.y=0;own.sunkWalk=false;own.jOnBed=false;own.jLeap=null}
+  waterMove(own,dt,move);
   if(submergedJason&&go.swims){
+    own.jOnBed=go.y<0&&own.at.y-bedY>go.y*dt*.48
+    if(own.jOnBed&&own.jLeap){own.jLeap=null;own.jLand=time.now;bubbles(own.at,7,-.78)}
     if(plant){own.at.x=oldX;own.at.z=oldZ;go.x=go.z=0}
     const length=Math.hypot(own.at.x-oldX,own.at.z-oldZ)
-    if(length<1)own.jStride=(own.jStride||0)+length/.93
+    if(length<1&&!own.jLeap)own.jStride=(own.jStride||0)+length/.93
   }
   if(priorStep){go.x=priorStep[0];go.z=priorStep[1]}
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
