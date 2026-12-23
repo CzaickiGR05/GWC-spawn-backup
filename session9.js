@@ -1,4 +1,4 @@
-export const clips={
+export const clips={"Army issue. I could strip this bike blindfolded.":"cdn/value.6ae3cdd656e2dff2f0ee84f3c4958159f7bb57d5dd2292c8e4144b4dba665915.mp3",
  "That gold moon sits heavy tonight.": "cdn/value.b8ae3f0caa9ffecc8dbab1a3953cbf941a8983395729eec5bf60ce9a1e0cacf5.mp3",
  "I feel the wraps pulling tight. He's here.": "cdn/value.44622dce46f145d0b9fe7452c1562bca5626aedafca6957653d1b2d2902a5543.mp3",
  "Steven, you rolled up the sleeves? Good.": "cdn/value.b873fee3bb1e2c6b1b6736524006ba707b1af10043301dc38a18405d1bdae3fd.mp3",

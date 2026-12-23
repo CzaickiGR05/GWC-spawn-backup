@@ -5,7 +5,7 @@ export const script={skins:{
 "dp_e10005_homemade":["Mom, I cut eyeholes in my good ski mask.","Tracksuit zipper caught a little chin there."],
 "dp_e10005_canadian_tuxedo":["Head to toe denim. I'm getting married in this.","My knuckles are brass. My gloves are jeans."],
 "dp_e10005_xman_training":["The X is permanent. My position isn't.","Yellow mesh. Colossus says it builds character."],
-"dp_e41578_weapon_xi":[],
+"dp_e41578_weapon_xi":["Wait. They're sewing up my best feature.", "One last word before the zipper. Chimichanga."],
 "dp_e41578_vietnam":["Back when I had biceps worth showing.","Gold sword guards on military pay. Explain that."],
 "dp_void_nicepool":["Two gold pistols and a deeply reasonable hairline.","Feel that breeze on my unproblematic face."],
 "dp_void_cowboypool":["This kerchief's for crying at sunsets.","Tip the hat. Mind the bandolier."],

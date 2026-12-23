@@ -1,4 +1,4 @@
-export const clips={
+export const clips={"Wade installed a cup holder. That\u2019s the entire upgrade.":"cdn/value.03d9f41721c68aa4fd8d6c9c67f8d27a4cab6120b1b6d14e59d16a0670cd0adb.mp3",
  "Seven catches me in free fall. Usually.": "cdn/value.e014403b9e4856ad1b68b18ddd9a6efd3860c03ab4f8380c65da56ee7d1e6bc4.mp3",
  "Bare titanium. Let's stay below the frost line.": "cdn/value.18e39dfc09f085cef1bd0a8c8be4ed700ca77234354114249fafb09f4a5ac033.mp3",
  "I remember every rivet on this prototype.": "cdn/value.b8e29ac1439eddb48eba28d19e4af110d64b69076281318d7518b258bb977dac.mp3",

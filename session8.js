@@ -1,4 +1,4 @@
-export const clips={
+export const clips={"Wait. They're sewing up my best feature.": "cdn/value.22f54be44792804183e36f13879dbd8cd3698030a66a2d838139efc3af90236d.mp3", "One last word before the zipper. Chimichanga.": "cdn/value.316f5bc97e0ea3cce5117ddbd9a9c59968f35f196e402ea46e42496ce7b1b78a.mp3",
  "Is this collar supposed to blink?": "cdn/value.2d7c96c59332a8e70298f0cee29a1c32dfd9860ec9c091b62f591daf2cc5b520.mp3",
  "Watch the white eyes. That's where the budget went.": "cdn/value.57805d38e7fd27292dfb2a9753aa9d09299e9f5046920b0e0bba6ecdd3186fa6.mp3",
  "Dry cleaning said the ash was structural.": "cdn/value.481b8cb2d40ba1c6f5b74878e45db8807eef7ba52521a4b046921c1a06f5912f.mp3",

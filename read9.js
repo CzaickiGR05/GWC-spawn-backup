@@ -38,7 +38,7 @@ rides:[
 ["Quint, I'll take the wheel. Watch those barrels.","Orca's low in the water. Keep her steady."],
 ["A dune buggy. Parker, you surprise me.","Spider colors. There goes the tail job."],
 ["Stark's flathead. Hear that idle?","Open roadster. Keep the cape inside."],
-["Military Harley. I know this drill.","Rogers kept this bike in fighting shape."],
+["Military Harley. I know this drill.","Army issue. I could strip this bike blindfolded."],
 ["Wade, why does the seat stick?","Red scooter. Jake, don't laugh."],
 ["Press van. Good cover for surveillance.","Sports crew's got room for evac back here."],
 ["Minecart. Keep your hands off the rim.","Steel box on wheels. Stay low."],

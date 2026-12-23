@@ -78,7 +78,7 @@ export const script={skins:{
 ["Pete, we talked about the buggy.","Web pattern on a dune buggy. Kid's got range."],
 ["There's my baby. Listen to that flathead.","Thirty two Ford. Sometimes I just want a wrench."],
 ["Cap, where do you put the shield?","Wartime Harley. Dad would've loved this."],
-["Wade, why is the seat sticky?","Tiny red scooter. Huge entrance."],
+["Wade installed a cup holder. That’s the entire upgrade.","Tiny red scooter. Huge entrance."],
 ["Sports Inside. Get my good side on the replay.","Entire broadcast booth in a van. Nice."],
 ["Four wheels and a bucket. Steve, you're a minimalist.","Minecart steering's a little rail dependent."],
 ["BingBong, please tell me there's a parachute.","Scout plane. Let's see what those props can do."]

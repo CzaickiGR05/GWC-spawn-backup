@@ -1,4 +1,4 @@
-export const clips={
+export const clips={"That\u2019s a personal foul in any league.":"cdn/value.aca1396068de7283857d8c6d57a17ce3374e16a1423c0034e3594492060e22ea.mp3",
  "Championship pads. Bring on the blitz!": "cdn/value.980cf5e7d416d68f37b24a6a754f966730f346dfbe61b7bf068a1c2ec8026bae.mp3",
  "That armor clicks shut and my knee stops worrying.": "cdn/value.3a1f48c0f30448fef8b595c8d4712733d849c0f73f1b386a05574803bcdf53f4.mp3",
  "Khakis on. Bring it in, freshmen!": "cdn/value.3d13564962ae54ba8ca11e45eff43bb73629e5f16f8e69089a329457bb784054.mp3",
