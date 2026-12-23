@@ -1,3 +1,4 @@
+import {spark} from './slick'
 import {scar} from './scars'
 import {alarm,bystander} from './reactions'
 import {smash} from './fracture'
@@ -34,7 +35,7 @@ function facing(x,y,z){return [-Math.atan2(y,Math.hypot(x,z)),Math.atan2(x,z),0]
 function wake(x,y,z,width,fall){
  spawn({strikeFX:{shape:2,life:.16,speed:[0,-fall,0]},passable:true,ends:time.now+.16,at:[x >950?4:1,x,y+width*.42,z],size:[width,width,width],'water/wake':{wide:width}})
 }
-export function strikeAt(m,h,mark=true){
+export function strikeAt(m,h,mark=true){if(m!=="water")spark(h);
  let {x,y,z,nx,ny,nz}=h,at=[h.space||(x < -1500?7:x >950?4:1),x+nx*.005,y+ny*.005,z+nz*.005],col=palette[m],spark=m==='metal',wet=m==='water',wood=m==='wood',glass=m==='glass',soft=m==='grass'||m==='sand',r=Math.random
  if(!h.quiet)sound(clips[m],at,{gain:1.15,rate:.92+r()*.16})
  function chip(shape,life,color,size,rotation,speed){spawn({strikeFX:{shape,life,speed},passable:true,ends:time.now+life,at,color,size,rotation})}

@@ -508,3 +508,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Damage smoke now follows local engine seams on the seven VUs, spreading to secondary outlets on destruction. Exhaust runs separately at the tailpipes, including the van.
 
 2026-12-23 — Cross confirms vehicle choice and deployment without buffering a jump. Severe axle damage releases wheels; separate laminated and side panes crack and shed shards on overload.
+
+2026-12-23 — Shooting the left filler or motorcycle engine leaves a spreading oil slick. A second shot lights the pool; fire heats nearby VUs. My picks: six seconds of leaking, eight of flame.
