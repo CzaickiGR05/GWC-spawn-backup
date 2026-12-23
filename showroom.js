@@ -32,10 +32,16 @@ field.style=`position:absolute;z-index:90;left:${L+16}px;top:${T+56}px;width:${W
 if(!q&&!focus)buttons.push([spawn({style:`position:absolute;z-index:91;left:${L+18}px;top:${T+57}px;width:${W-38}px;height:37px;color:#b1cbd8;padding:9px;font:14px Arial;cursor:text`,text:'Search vehicle, character or franchise',press:{}}),'focus'])
 return null}
 function badge(o,box){
- if(o.id===40)return box('width:58px;height:40px;margin-left:5px;cursor:pointer;background:url("cdn/value.327d1838db5951e388d2c72aa5d60bb864059a6610addcddc137f2149865a2e8.jpg") center/cover;border-radius:4px','','go40')
  const pieces=[],ivory='#f6ebce',glass='#265368',gold='#efaf56',ink='#081825',trim='#91b8c6'
  function part(x,y,w,h,col,r=0,angle=0){pieces.push({style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col};border-radius:${r}px;transform:rotate(${angle}deg)`})}
- if(o.id===30){part(3,16,52,14,'#225336',3);part(13,6,42,20,'#285940',3);part(14,8,13,9,glass,2);part(30,8,17,17,'linear-gradient(#2673cb 50%,#a4d4ff 50%)',10);part(32,14,13,2,gold);part(2,24,54,3,trim);for(let x of [8,39]){part(x,22,13,13,ink,8);part(x+3,25,7,7,trim,5)}}else if(o.id===26){
+ if(o.id===40){
+  part(9,23,40,5,ink,2)
+  for(let x of [10,36]){part(x,23,12,12,ink,5);part(x+2,25,8,8,trim,4);part(x+4,27,4,4,ink,2)}
+  part(6,9,46,16,'#445362',2);part(7,10,44,12,'linear-gradient(#bfcbd3,#84919c)',1)
+  part(5,6,48,5,'#dce8ef',1);part(7,7,44,3,ink,1);part(6,11,46,2,'#748494')
+  for(let x of [9,47])for(let y of [14,19])part(x,y,2,2,'#455666',1)
+  part(13,14,2,7,'#d6dee3');part(43,14,2,7,'#d6dee3');part(21,16,16,2,'#93a1ad')
+ }else if(o.id===30){part(3,16,52,14,'#225336',3);part(13,6,42,20,'#285940',3);part(14,8,13,9,glass,2);part(30,8,17,17,'linear-gradient(#2673cb 50%,#a4d4ff 50%)',10);part(32,14,13,2,gold);part(2,24,54,3,trim);for(let x of [8,39]){part(x,22,13,13,ink,8);part(x+3,25,7,7,trim,5)}}else if(o.id===26){
  // Step-through profile, chrome-edged shield and swept pontoon.
  const paint='linear-gradient(#ff9390,#f42339 26%,#be0426 78%,#71081e)',chrome='linear-gradient(white,#92adbf 65%,#466078)',black='#091420'
  part(4,34,50,3,'#01091499',2)
