@@ -151,7 +151,7 @@ export function select(p,nav,photos=[]){
  profileScroll=spawn({style:`height:84%;overflow-y:auto;font-size:${Math.max(14,Math.min(21,w/81))}px;`,scroll:{},children:[box(`display:flex;justify-content:space-between;flex-direction:${tall?'column':'row'};`,'',[column([...(landmark?[box(image(landmark)+'width:100%;aspect-ratio:1.78;border-radius:0;margin-bottom:12px;display:flex;align-items:flex-end;padding:14px;text-shadow:0 1px 3px black;',hero.owl)]:[]),bio,facts]),column([kit,looks,levels])])]})
  modal.push(box(fill+coastUI+center,'',[box('width:88%;height:91%;','',[box(rowStyle+'height:16%;justify-content:space-between;','',[box(f(tall?21:34)+'font-weight:700;',hero.name),button('info',hot+f(16),'Close  ×')]),profileScroll])]))
  }
- if(search){buttons=[];modal.push(finder(w,h,x,y,world,hits,names))}
+ if(search){buttons=[];modal.push(finder(tall?w*.85:w,h,x,y,world,hits,names))}
  if(!details){p.prismVisible=visible;destroy(panel);buttons=search?buttons.filter(([k])=>["clear","ok","back"].includes(k)):[];
  const list=[],pos=(a,b,c,d)=>`position:absolute;left:${a}%;top:${b}%;width:${c}%;height:${d}%;`,add=(k,text,a,b,c,d,style='')=>{let css=pos(a,b,c,d)+center+'text-align:center;overflow:hidden;'+(k!==null?'background:#152f42dc;border:1px solid #62869b77;border-radius:4px;':'')+style;list.push(k===null?box(css,text):button(k,css,text))}
  add(null,'',0,tall?53:9,tall?100:50,tall?60:110,'background:#07192b;');add(null,'THE PRISM ROSTER',1,1,44,7,'letter-spacing:.12em;color:#b9edff;font-weight:900');add('scope',matrix?'ALL UNIVERSES':universe.toUpperCase()+'  ▾',46,1,30,7);add('search','SEARCH',77,1,22,7)
@@ -164,7 +164,7 @@ export function select(p,nav,photos=[]){
  const label=q=>typeof q==='string'?q:q?.name||q?.title||'—'
  if(all.length){add('info',hero.name.toUpperCase()+'  /  '+hero.universe,a,b,d,6,'background:#102437ee;color:#c3efff;');let kit=[hero.primaryMelee||hero.melee,hero.downAirAttack||"Air strike",hero.primaryRanged||hero.primary,hero.uniqueGimmick||hero.gimmick,hero.ultimateMove||hero.ultimate,hero.vu||hero.vehicle];kit.forEach((k,j)=>add(null,['⚔ ','↓ ','◎ ','◇ ','✦ ','▰ '][j]+label(k).split(/[(:—]/)[0],a+(j%3)*d/3,(tall?49:74)+Math.floor(j/3)*(tall?2.48:6),d/3-.3,tall?2.43:5.8,'font-size:.83em;background:#0b2133ed;border:1px solid #719bbc66;border-radius:5px;white-space:normal;line-height:1;overflow-wrap:anywhere;'+enter(j)))}
  ;['back','star','random','more','skins','ok'].forEach((k,j)=>add(k,['BACK',stars.has(idx)?'★':'☆','RANDOM','MORE','SKINS','DEPLOY'][j],1+j*16.45,89,16,9,j===5?'background:#bceeff;color:#081828;':''))
- if(search)list.push(...modal)
+ if(search){list.push(...modal);add('back','CLOSE',10,77,30,8);add('ok','RESULTS',43,77,32,8)}
  root=spawn({select:true,style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:100;color:white;font:700 clamp(10px,2.26vmin,21px) Arial;background:linear-gradient(90deg,#041020b3,transparent 65%);`,children:list});if(!search)input.style='display:none';return null}
  const layers=[...windows,collider(),box('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;'),panel,...modal]
  for(const b of layers)b.select=true
