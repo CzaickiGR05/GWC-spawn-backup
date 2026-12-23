@@ -31,5 +31,5 @@ export function perform(ids){for(let p of having('player','voyage')){
  for(let j of o.bits){let id=[j.mercPart,j.moonPart,j.gridPad,j.castSteel,j.gammaBody,null,null,j.oscorp,j.symbiote,j.hockey][h-8]%n;if(id===C)move(j,...chest);else if(id===H)move(j,...head);else if(id===A||h===12&&id===3||h===15&&id===27){let [x,y,z]=arm(Math.sign(j.at.x));move(j,x,y,z)}else if(id===F||h===12&&id===5||h===15&&id===4){let s=j.at.space?.at?.x>0?1:-1;move(j,arm(s)[3],0,0)}}continue}
  let o=p.performer;if(!o?.avatar)continue
  pose(o,'head',...head,w);pose(o,'chest',...chest,w)
- for(let s of [-1,1]){let side=s>0?'right':'left',[x,y,z,e]=arm(s);pose(o,side+'UpperArm',x,y,z-s*.8,w);pose(o,side+'LowerArm',.23+e,0,0,w)}
+ for(let s of [-1,1]){let side=s>0?'right':'left',[x,y,z,e]=arm(s);pose(o,side+'UpperArm',x,y,z-s*([0,1,6,7,13].includes(h)?.69:.8),w);pose(o,side+'LowerArm',.23+e,0,0,w)}
 }}

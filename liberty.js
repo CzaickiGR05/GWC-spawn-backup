@@ -59,12 +59,12 @@ function delivery(b,j,t,h){
  let weight=max(wind,follow,reach,take,snap),swing=(load*.96-thrust*.92+recoil*.64)*strength
  let dip=(load*.071+thrust*.105+recoil*.09)*strength
  b.at.y-=dip;b.rotation.y+=swing*.37
- pose(b,'chest',-.21*h-.26*thrust+.1*load-.15*recoil,swing*.63,-.14*swing,1)
+ pose(b,'chest',-.25*h-.30*thrust+.1*load-.15*recoil,swing*.63,-.14*swing,1)
  pose(b,'head',.12*thrust,-swing*.85,.07*swing,1)
  for(let i of [-1,1]){let side=i<0?'left':'right',disc=i<0
  let arm=disc?1.07*load+1.49*follow+1.37*stretch:.95*load-.68*thrust+.56*take
  let yaw=disc?-1.18*wind+.46*thrust:.24*load-.56*thrust
- pose(b,side+'UpperArm',arm-i*.66*h*cos(t*14)*(1-weight),yaw,-i*(.77-.41*load-.55*thrust-.21*stretch),1)
+ pose(b,side+'UpperArm',arm-i*.66*h*cos(t*14)*(1-weight),yaw,-i*(.68-.34*load-.49*thrust-.17*stretch),1)
  pose(b,side+'LowerArm',disc?.52+.84*wind-.42*follow-.35*stretch+.93*recoil:.67+.46*weight,disc?-.49*wind:0,0,1)
  let plant=(1-h)*weight,step=i*(load-thrust)*.35*(1-h),bend=dip*4.7
  pose(b,side+'UpperLeg',i*sin(t*14)*h*.81+step+bend,-i*.18*plant,i*(.1+.18*plant),1)
