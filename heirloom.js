@@ -15,7 +15,7 @@ export function mesh(m){build(m,g=>{
 let blade,phase=0,t=0,inside=false,entered=false,delay=0,latch=false
 export function mount(place){place(-1.62,2.34,-.31,{heirloom:true,rotation:[0,0,2.42]});blade=place(-1.62,2.34,-.41,{heirloom:true,rotation:[0,0,.72]});phase=t=delay=0;inside=entered=latch=false}
 export function doorStep(a,door,dt){
- const x=Math.abs(a.x+840),z=a.z+10,here=x<5.8&&z> -8.9&&z<-.24&&a.y<7.85
+ const x=Math.abs(a.x+840),z=a.z+16,here=x<5.8&&z> -8.9&&z<-.24&&a.y<7.85
  if(!inside&&here&&x<1&&z> -1.5){entered=true;delay=.66}
  inside=here
  if(!here){entered=false;latch=false}
@@ -24,12 +24,12 @@ export function doorStep(a,door,dt){
  if(latch&&!entered&&(z< -1.65||x>1.1||z>-.72))latch=false
  let open=x<2.6&&Math.abs(z)<3.4&&(!here||(!latch&&(entered||x<.9&&z> -1.65)))
  let angle=door.rotation.y+=(open?1.57-door.rotation.y:-door.rotation.y)*Math.min(1,dt*12)
- door.at.x=-840.61+.61*Math.cos(angle);door.at.z=-9.88-.61*Math.sin(angle)
+ door.at.x=-840.61+.61*Math.cos(angle);door.at.z=-15.88-.61*Math.sin(angle)
  if(entered&&!open&&angle<.045){entered=false;sound('cdn/sfx-wood-front-door-shut-thump.mp3',door,{gain:.65});if(!phase){phase=1;t=0}}
  if(phase===1||phase===3){t+=dt
  let up=phase===3,u=Math.min(1,t/(up?.57:.54)),k=up?1-u*u*(3-2*u):u
  let b=up?0:Math.max(0,t-.54),bounce=.105*Math.abs(Math.sin(b*16))*Math.exp(-b*6)
- blade.at=[11,-841.62-.21*k,6.34-1.487*(up?k:k*k)+bounce,-10.41-.91*k-(up?.42*Math.sin(k*Math.PI):0)]
+ blade.at=[11,-841.62-.21*k,6.34-1.487*(up?k:k*k)+bounce,-16.41-.91*k-(up?.42*Math.sin(k*Math.PI):0)]
  blade.rotation=[1.57*k,.33*k,.72*(1-k)+bounce]
  if(!up&&t>=.54&&t-dt<.54)sound('cdn/sfx-sword-drops-metallic-clatter-on-wood.mp3',blade,{gain:.76})
  if(t>(up?.57:1.13)){phase=up?0:2;if(up)sound('cdn/sfx-metal-latch-click.mp3',blade,{gain:.6})}

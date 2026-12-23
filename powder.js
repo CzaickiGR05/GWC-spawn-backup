@@ -7,16 +7,16 @@ export const schema='bool',local=true,pointerEvents='none'
 const N=432,S=12,field=new Float32Array(N*N),base=new Float32Array(192*192+2),roads=new Map(),marks=new Map(),old=new WeakMap()
 export const buffers={driftCut:field,driftBase:base}
 for(let a of links){let [x,z,u,v,l]=a;for(let i=Math.floor((Math.min(x,x+u*l)-16)/16);i<=Math.floor((Math.max(x,x+u*l)+16)/16);i++)for(let j=Math.floor((Math.min(z,z+v*l)-16)/16);j<=Math.floor((Math.max(z,z+v*l)+16)/16);j++){let k=i*4096+j;if(!roads.has(k))roads.set(k,[]);roads.get(k).push(a)}}
-function height(x,z){if(parking(x,z)||sheltered(x,5,z)||x> -176)return -2;if(Math.abs(x+600)<=35&&Math.abs(z)<=31&&(Math.abs(z)<=2.4||Math.abs(x+600)<=2.4))return 3.93;
+function height(x,z){if(Math.abs(x+840)<2&&z>=-14&&z<=-8)return 3.93;if(parking(x,z)||sheltered(x,5,z)||x> -176)return -2;if(Math.abs(x+600)<=35&&Math.abs(z)<=31&&(Math.abs(z)<=2.4||Math.abs(x+600)<=2.4))return 3.93;
 if(hubs.some(o=>(x-o.x)**2+(z-o.z)**2<246))return 3.93;
 let d=225;for(let [a,b,u,v,l] of roads.get(Math.floor(x/16)*4096+Math.floor(z/16))||[]){let t=Math.max(0,Math.min(l,(x-a)*u+(z-b)*v));d=Math.min(d,(x-a-u*t)**2+(z-b-v*t)**2)}let w=Math.min(1,Math.max(0,(Math.sqrt(d)-11.85)/2.45));return hill(x,z)-.04+w*(.222+.051*Math.sin(x*1.18+z*.52)+.037*Math.cos(z*1.33-x*.4)+.092*Math.max(0,Math.sin(z*.36+x*.24)))}
 // 4 m scrolling cache; the same 1 m height lattice under both meshes.
-let cx,cz,dirty=false,refresh=0
+let cx=null,cz=null,dirty=false,refresh=0
 // My pick: 4 seconds crisp, 12 more to fill in.
 function strength(q){let f=Math.max(0,Math.min(1,(time.now-q.t-4)/12));return q.b*(1-f*f*(3-2*f))}
 function cache(x,z){
  for(let j=z-96;j<z+96;j++)for(let i=x-96;i<x+96;i++){
- if(i>=cx-96&&i<cx+96&&j>=cz-96&&j<cz+96)continue
+ if(cx!==null&&i>=cx-96&&i<cx+96&&j>=cz-96&&j<cz+96)continue
  base[((i%192+192)%192)+192*((j%192+192)%192)]=height(i,j)
  }
  cx=x;cz=z;base[36864]=x;base[36865]=z;gpu.writeBuffer(base);dirty=true

@@ -21,7 +21,7 @@ place(-4,1,-7.29,{'fx/emit':{fire:.41,smoke:.02}})
 for(let [x,y,z,p] of [[-4,1.6,-6.99,7],[-1.55,2,-3.41,6],[-.76,2.63,-6.15,8],[2,2.96,-7.06,8],[0,3,-1,6],[-4.14,5.28,-5.76,9],[3,5.7,-5,6],[1.25,5.44,-2.43,4]])light=place(x,y,z,{color:[.92,.102,69],'light/lamp':{intensity:p,range:5,castShadow:false}})
 on=true;running=0
 }
-export function useHome(p,dt){let a=p.at,x=a.x+840,z=a.z+10,y=a.y-4
+export function useHome(p,dt){let a=p.at,x=a.x+840,z=a.z+16,y=a.y-4
 let t=time.now,bad=p.voyage.hero===21&&hour()<6
 if(stain){if(t>=until){destroy(stain);stain=null}else{stain.at=[a.space,a.x,a.y,a.z];stain.size=[p.size.x,p.size.y,p.size.z];stain.rotation.y=p.rotation.y;stain.zest=Math.min(1,(until-t)/3)}}
 if(a.space===11&&fridge?.at){if(Math.hypot(x-2.98,z+5.31)>2.5||y>3.86)open=false;angle+=((open?-1.59:0)-angle)*Math.min(1,dt*11);fridge.rotation.y=angle;plate.at.y=t<refill?-60:5.599}
@@ -34,4 +34,4 @@ if((p.voyage.use.pressed||prompt.press.pressed)&&running<=0){kind=i;
 if(i===1){until=t+10;if(!stain)stain=spawn({zest:1,at:[11,a.x,a.y,a.z],rotation:[0,p.rotation.y,0],size:[p.size.x,p.size.y,p.size.z],passable:true})}
 if(i===6){running=.47;if(!open||t<refill){open=!open;reply=0;sound('cdn/sfx-fridge-door-rubber-seal-pop-and-rattle.mp3',p)}else if(bad){reply=t+2;msg='Rule 3  •  No food after midnight!';(p.mog??={}).no=t+1.5;submit(p,21,'emote',30,[L[30]])}else{refill=t+35;reply=t+2;let hp=p.voyage.hp;p.voyage.hp=Math.min(100,hp+20);msg='Fried chicken  •  '+(hp<100?'+'+(p.voyage.hp-hp)+' HP':'Full health');sound('cdn/sfx-crunchy-fried-chicken-bite.mp3',p)}return}
 if(i===5)hang();if(i===2){on=!on;light.light.lamp.intensity=on?4:0}if(i===3)wait();running=i===1?1.5:i===0?.91:.28;sound(['cdn/sfx-mechanical-click-egg-cracking-ceramic-bowl.mp3','cdn/sfx-blender-whir-splash.mp3','cdn/sfx-lamp-switch-click.mp3','cdn/sfx-soft-sheets-rustle.mp3','cdn/music-christmas-jazz-radio-jingle.mp3','cdn/sfx-metallic-sword-swish.mp3'][i],p,{gain:.49,loop:false})}
-if(running>0){running-=dt;if(kind===0||kind===1){let j=kind===1;for(let k=0;k<(j?3:1);k++){let t=1-running/.91;if(!j&&t>dt/.91+.0001)break;let obj=spawn({at:[11,j?-837.72:-839.48,j?6.34:6.15,j?-18.14:-17.91],passable:true,flakeX:true,tinsel:8,color:j?[.81,.17,66]:[.98,.02,89],size:j?[.053,.096,.045]:[.1,.13,.1],ends:time.now+.65});obj.spray=[j?(Math.random()-.5)*3:.55,j?3+Math.random()*1.3:.35,j?Math.random()*2.4:0]}}}}
+if(running>0){running-=dt;if(kind===0||kind===1){let j=kind===1;for(let k=0;k<(j?3:1);k++){let t=1-running/.91;if(!j&&t>dt/.91+.0001)break;let obj=spawn({at:[11,j?-837.72:-839.48,j?6.34:6.15,j?-24.14:-23.91],passable:true,flakeX:true,tinsel:8,color:j?[.81,.17,66]:[.98,.02,89],size:j?[.053,.096,.045]:[.1,.13,.1],ends:time.now+.65});obj.spray=[j?(Math.random()-.5)*3:.55,j?3+Math.random()*1.3:.35,j?Math.random()*2.4:0]}}}}

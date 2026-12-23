@@ -1,7 +1,7 @@
 import {stops} from './falls'
 // Envelopes include the glass garden roof and covered porches even when passable.
 export function sheltered(x,y,z){
- if(y<12.2&&x>=-850.4&&x<=-833.5&&z>=-19.6&&z<=-7.23)return true
+ if(y<12.2&&x>=-850.4&&x<=-833.5&&z>=-25.6&&z<=-13.23)return true
  if(y<20&&x>=-650&&x<=-550&&z>=-71&&z<=-50)return true
  if(y<28&&Math.abs(x+533)<16&&Math.abs(z)<22)return true
  if(y<21&&Math.abs(x+804)<12&&Math.abs(z-30)<11)return true
