@@ -123,7 +123,6 @@ export function select(p,nav,photos=[]){
  else if(!world){if(!unlocked(p,idx)){buy(p,idx);if(!unlocked(p,idx))message='Insufficient Gannoids'}else{reveal();v.hero=idx;mode=0;hide();return 'deploy'}}}
 
  else if(!world&&row.length&&(key==='up'||key==='down')){let n=select.across||row.length,i=row.indexOf(idx),r=Math.floor(i/n)+(key==='up'?-1:1);if(r>=0&&r*n<row.length)idx=row[Math.min(row.length-1,r*n+i%n)]}
- else if(world&&row.length&&(key==='up'||key==='down'))idx=row[Math.max(0,Math.min(row.length-1,row.indexOf(idx)+(key==='up'?-cols:cols)))]
  else if(row.length&&(key==='left'||key==='right'))idx=row[(row.indexOf(idx)+(key==='left'?-1:1)+row.length)%row.length]
  }
  if(all.length)show(p,idx);else closeStage();const offset=Math.floor(Math.max(0,all.indexOf(idx))/cap)*cap,visible=all.slice(offset,offset+cap)
