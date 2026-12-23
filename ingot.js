@@ -1,3 +1,4 @@
+import {reel} from './reel'
 import {issue} from './issue'
 import {lehigh} from './lehighTen'
 import {harbor} from './islandTailoring'
@@ -7,7 +8,9 @@ import {rawLook} from './outfits'
 import {rigs} from './actors'
 export {attributes} from 'lib/mesh'
 export const schema='u16',local=true,bounds=3,pointerEvents='none'
-export const shader=material({}, {},0,{fragment:`if(ingot(c.thing)<3200.){
+export const shader=material({}, {},0,{fragment:`let rod=floor(ingot(c.thing)/16.)-701.;
+if(rod==22.){let grey=dot(pbr(s.color,c.at,s.normal,s.roughness,s.metalness,s.emissive),vec3f(.299,.587,.114));let grain=hash(u32(c.pixel.x),u32(c.pixel.y)).x;s.color=vec3f(0.);s.metalness=0.;s.emissive=vec3f(grey*(.92+.16*grain));}
+else if(ingot(c.thing)<3200.){
 let v=c.local*1000.; let r=s.roughness;
 let fiber=sin(v.y*3.1)*cos((v.x+v.z)*2.6);
 let fleck=hash(bitcast<u32>(i32(v.x+v.z)),bitcast<u32>(i32(v.y))).x;
@@ -17,12 +20,12 @@ if(r>.93){s.color*=.44+1.14*fleck+.32*cos((v.x+v.z)*.99)+.12*fiber;}
 else if(r>.84){s.color*=1.+.15*stain+close*(fiber*.14+.23*(fleck-.5));}
 else if(r>.36&&r<.42){let wet=smoothstep(-.55,.55,stain+.38*sin(v.x*.019+v.y*.034));s.color*=.44+.62*wet;s.roughness=.24+.38*wet;}
 else {s.color*=1.+close*(fleck-.5)*.13;}
-}else if(ingot(c.thing)>=11216. && (ingot(c.thing)<11392. || (ingot(c.thing)>=11696. && ingot(c.thing)<11712.) || (ingot(c.thing)>=11824. && ingot(c.thing)<11840.))){
+}else if(ingot(c.thing)>=11216. && (rod==39. || ingot(c.thing)<11408. || (ingot(c.thing)>=11696. && ingot(c.thing)<11712.) || (ingot(c.thing)>=11824. && ingot(c.thing)<11840.))){
 let v=c.local*1000.;let loom=sin(v.y*2.18+v.z)*cos(v.x*2.44-v.z);let grit=hash(bitcast<u32>(i32(v.x+v.z)),bitcast<u32>(i32(v.y))).x-.5;
 let fabric=smoothstep(.56,.77,s.roughness);let wear=sin(v.x*.14+sin(v.y*.04))*sin(v.y*.19+v.z*.13);
 s.color*=1.+(loom*fabric*.19+grit*.19)*(1.-smoothstep(1.,4.,distance(c.at,camera.at)))+wear*.13*fabric;
 s.roughness+=grit*.065;
-}else if(ingot(c.thing)>=11712. && ingot(c.thing)<11824.){
+}else if((ingot(c.thing)>=11712. && ingot(c.thing)<11824.) || rod==12. || rod==14. || rod==15. || rod==23. || rod==29.){
 let N=normalize(s.normal);let V=normalize(camera.at-c.at);let L=normalize(vec3f(.42,.85,-.56));let d=dot(N,L);let edge=abs(dot(N,V));let q=c.local*550.;let dotScreen=sin(q.x+q.z)*cos(q.y-q.z*.36);
 let tone=select(select(.19,.52,d>-.31),1.,d>.12)+select(0.,.24,d>.63)-select(0.,.069,d<.24 && dotScreen>.4);
 let gleam=select(0.,.38,dot(N,normalize(V+L))>.945 && s.roughness<.52);
@@ -30,6 +33,7 @@ let ink=select(1.,.035,edge<.21);s.color=(s.color*tone+vec3f(gleam))*ink;s.emiss
 }else{let p=c.local*880.;let grain=sin(p.x+p.y*.37+p.z)*sin(p.y-p.z*.6);s.color*=1.+grain*.062*(1.-smoothstep(2.,6.,distance(camera.at,c.at)));}`})
 const black='#16151b',steel='#939ca5',gold='#d7a64c',red='#a5232b',snow='#e5e2d7'
 export function mesh(m,l,t){let id=t.ingot,k=id%16,n=Math.floor(id/16)-1,i=Math.floor(n/100),skin=cast[i].skins[n%100],v=skin.visualOverride||{},a=JSON.parse(rawLook(rigs,i,skin)),c=i===7,o=i===6,h=i===13,q=i===1,b=i===0,j=i<2,side=k>=9?1:-1
+if(i===7&&skin.reel)return build(m,g=>reel(g,k,skin.reel),{},{},l)
 if(i===7&&skin.issue)return build(m,g=>issue(g,k,skin.issue-1),{},{},l)
 if(i===7&&n%100<10)return build(m,g=>lehigh(g,k,n%100),{},{},l)
 if(i<2)return build(m,g=>harbor(g,k,q,v.cut),{},{},l)

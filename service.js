@@ -1,7 +1,7 @@
 import {soldier} from './ssr'
 const serviceLooks=new Map()
 export function service(k){let prior=serviceLooks.get(k+101);if(prior&&prior.cut===buildService&&prior.base===soldier.person)return prior.person;let person=buildService(k);serviceLooks.set(k+101,{cut:buildService,base:soldier.person,person});return person}
-function buildService(k){if(k>=11&&k<=19)return soldier.person;if(k>=31)return fourthCut(k-31);if(k>=21)return legend(k-21)
+function buildService(k){if(k>=11&&k<=20)return soldier.person;if(k>=31)return fourthCut(k-31);if(k>=21)return legend(k-21)
 let a=JSON.parse(soldier.person),[pants,shirt,,boot,belt,glove]=a.wear,[cap,clip,bags,mask]=a.also,stage=k===1,retro=k===3,stealth=k===4,age=k===5,nomad=k===6,mail=k===7,time=k===8,elder=k===9,cowl=stage||retro,open=stealth||nomad||k>=8
 let blue=['','#143e86','#172336','#154878','#1b3245','#182d49','#1b2029','#182841','#20212a','#242f43','#947853'][k],red=nomad?'#39383b':age||cowl||time?'#ac2334':'#602231',cream=stage?'#fff0ce':nomad?'#595659':'#cdcac4',silver=stage?cream:'#d5d9df',dark='#101621',leather=stealth?'#242731':stage?'#942237':retro?'#773c29':'#462d25'
 a.also=[];a.marks=[];let w=a.wear=[pants,shirt];pants.tone=shirt.tone=shirt.collarTone=blue;shirt.seamTone=dark
