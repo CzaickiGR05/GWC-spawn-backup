@@ -25,8 +25,8 @@ export const prints=[
  "cdn/value.f5dd7ec894a1971e84f1cf5117c5a090f62cf5b613ad2c38e9549a06dfecee74.webp",
  "cdn/value.92a1a68e1cc09c73d8aae9bb82e8b452b8767b32662509bee5044dad2a8c9477.webp",
  "cdn/value.7955ed90bb894a8cc51377bcdf0384839f8bde2421a379f1b0f4ac2a39a5876a.webp",
+ "cdn/value.d310374bc2b65dc5ca72bca64767c264c29dde97993f5aceae3903b39a641d20.webp",
  "cdn/value.a1a4aaa28accfaf6a1efbc6526708e56dca5416017f6dbdf8c6bcc6f08f7298a.jpg",
- "cdn/value.74baff35afb43bd7829028d40deebecf096d90f0696e5b15eabcb11280d5982f.webp",
  "cdn/value.542cb53d52f693b3acaad64d60498a4a796071f39abea5cb2900ea2218352ce3.webp",
  "cdn/value.94c66916da69bfa4d97006f175ad815b6410a9f810771e214537728e0b66f947.webp"
 ]
