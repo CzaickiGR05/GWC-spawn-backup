@@ -468,3 +468,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Flight pressure pushes water out under jets; faster passes leave paired bow crests along the real path, attenuated by clearance and blocked by solid decks.
 2026-12-23 • Cyclops has a separate swimming visor reach that switches at the waterline.
 2026-12-23 • Swimming lowers the beam origin together with the visor hand.
+2026-12-23 • All three slingers cast web shadows on swing strands, web shots, wraps and sticky fans. Spider sense stays shadowless. Combat threads use the active camera space rather than estimating from longitude.

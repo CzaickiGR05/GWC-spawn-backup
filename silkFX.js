@@ -23,7 +23,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let p=toWorld(v.at,k);let center=toWorld(vec3f(0.),k);
  let q=center+(v.at.x*camera.right+v.at.y*camera.up)*size_y(k)*(.92+.1*sin(camera.time*34.));
  return VertexOutput(mix(p,q,r),select(0.,1.,v.vertexIndex%6u==1u||v.vertexIndex%6u>=4u));}
-fn castShadow(c:VertexOutput)->bool{return false;}
+fn castShadow(c:VertexOutput)->bool{return silkFX_kind(c.thing)!=1.;}
 fn fragment(c:VertexOutput)->vec4f{
  let k=c.thing;let sense=silkFX_kind(k)==1.;let f=abs(c.side-.5)*2.;
  let tintSilk=mix(vec3f(2.,2.25,2.6),select(vec3f(.28,.46,.68),vec3f(.02,.48,3.),sense),f*f);
