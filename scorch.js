@@ -13,7 +13,7 @@ fn fragment(c:VertexOutput)->vec4f{
  d=edgeD;if(d>.95){discard;}
  var ash=vec3f(.012,.009,.009)+grain*.018+d*d*.03;var fire=vec3f(4.,.31,.022);
  if(m==1.){ash+=vec3f(.07,.066,.062)*(grain+.2);}
- if(m==2.){ash=vec3f(.006,.004,.003)*grain+vec3f(.012,.005,.002)*pow(abs(sin(p.y*190.+p.x*32.)),2.);}
+ if(m==2.){ash=vec3f(.0015,.0007,.0004)*grain+vec3f(.003,.001,.0006)*pow(abs(sin(p.y*190.+p.x*32.)),2.);}
  if(m==3.){ash=mix(vec3f(.052,.065,.105),vec3f(.49,.24,.067),smoothstep(.47,.86,d));fire=vec3f(8.,2.,.21);}
  if(m==4.){ash=vec3f(.12,.32,.4)*(.46+grain)+vec3f(.46,.63,.71)*smoothstep(.62,.9,d);fire=vec3f(2.,.59,.33);}
  if(m==5.){ash=vec3f(.19,.085,.024)*(.33+grain);}
@@ -42,7 +42,7 @@ export function trail(p,j,h,i,r,mat){
  if(hypot(dx,dy,dz)>5||abs(dx*nx+dy*ny+dz*nz)>.045)dx=dy=dz=0
  else if(hypot(dx,dy,dz)<r*.57&&last.mark?.at){last.mark.scorch.heat=1;last.mark.ends=t+(mat==='fused'?65:20);last.t=t;return}}
  let len=hypot(dx,dy,dz),angle=len?atan2(dy*cos(pitch)+(dx*sin(yaw)+dz*cos(yaw))*sin(pitch),dx*cos(yaw)-dz*sin(yaw)):0
- let width=2*r,length=len+width*(len||mat==='fused'?1:1.85),off=(abs(ny)<.65?.045:.017)+.003*sin(t*7)
+ let width=2*r,length=len+width*(len||mat==='fused'?1:1.85),off=(abs(ny)<.65?(thing?.packanack?.025:.059):.017)+.003*sin(t*7)
  let mark=spawn({at:[space,x-dx*.5+nx*off,y-dy*.5+ny*off,z-dz*.5+nz*off],rotation:[pitch,yaw,angle],size:[length,width,.025],scorch:{span:length/width,heat:1,mat:Math.max(0,['road','stone','wood','metal','glass','sand','grass','fused'].indexOf(mat))},passable:true,ends:t+(mat==='fused'?65:20)})
  j[id]={x,y,z,nx,ny,nz,t,thing,space,mat,mark}
 }
