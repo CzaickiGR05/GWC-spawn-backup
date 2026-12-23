@@ -457,3 +457,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Cast/world search: large live results with a pad-only keyboard. Triangle opens / applies, Square erases, R1 spaces.
 2026-12-23 • TVA Fresh only: switch both standard pistols to polished gold, in holsters and drawn.
 2026-12-23 • Pause and map suspend movement without zeroing lateral speed, severing swings or dismounting. Resume keeps the same driver and drivetrain.
+2026-12-23 • Hold position, facing and camera separately from stored momentum during pause and map; skip restoring old velocity after travel.
