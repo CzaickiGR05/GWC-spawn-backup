@@ -1,0 +1,10 @@
+const {sin,cos,min,abs}=Math
+export function little(at,r){let o=spawn({at,rotation:[0,r,0],fitting:true,passable:true});o.bits=[];pose(o);return o}
+function pose(o,p){let j=p?.mog||{},t=time.now,m=p?.motion.move,v=p?.voyage,seat=v?.seat,run=m&&!seat?min(1,Math.hypot(m.x,m.z)/5):0,b=sin(t*21)*run,roll=j.roll>t||j.drop,hot=j.flash>t,shield=j.bright||hot,aim=p?.shoulder||j.arrow>t,h=j.end>t?sin((j.end-t)*9):0,em=j.emEnd>t,scale=roll?.001:1
+function bit(i,parent,k,x,y,z,a=0,r=0,d=0,s=scale){let l=o.bits[i]??=spawn({plush:k,passable:true,at:[parent,x,y,z],rotation:[0,0,0],size:[1,1,1]});l.at=[parent,x,y,z];l.rotation=[a,r,d];l.size=[s,s,s];return l}
+let body=bit(0,o,0,0,.257+.02*abs(b)+.005*sin(t*4)+.13*h,0,j.combo===1?h*6.28:j.combo===2?-h:0,0,.05*sin(t*3)),head=bit(1,body,1,0,.291,-.02,.06*sin(t*3),j.no>t?.58*sin(t*24):.18*sin(t*1.6),.08*sin(t*2))
+for(let i=0;i<2;i++){let s=i?1:-1;bit(2+i,head,2,s*.156,0,0,0,i?0:Math.PI,s*(.09*sin(t*5)+.19*b+(shield?-.42:.12*sin(t*31)*Math.max(0,cos(t*2)))))
+bit(4+i,body,3,s*.137,.091,0,shield&&i?2.59:seat||aim?1.55:em||j.song>t?2+.43*sin(t*14):.24+s*b+1.6*h,0,s*(shield&&i?-.31:.28));bit(6+i,body,4,s*.073,-.14,0,seat?1.46:j.combo===2?h*1.9:-s*b);bit(8+i,head,13,s*.076,.014,-.16,0,0,0,shield||sin(t*2)>.997?scale:.001)}
+bit(10,o,8,0,.235,0,t*16,0,0,roll?1:.001);bit(11,o,7,0,0,0,0,0,0,seat?1:.001);bit(12,o,5,-.14,.36,-.227,0,0,0,aim?1:.001);bit(13,o,14,-.15,.4,-.2,0,0,0,hot?1:.001)}
+export function step(){for(let p of having('player','voyage')){let v=p.voyage,o=p.littleRig,own=p.player===me;if(v.hero!==21||!v.inGame||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.littleRig=null}if(own&&p.size.y<.8){p.size=[.6,1.8,.6];p.at.y+=.54;p.motion.move.step=.32}if(p.mog){p.mog.hud&&destroy(p.mog.hud);for(let b of p.mog.mob||[])destroy(b);p.mog=null}continue}
+if(own&&p.size.y!==Math.fround(.72)){p.size=[.43,.72,.43];if(!v.seat)p.at.y-=.54}if(!o)o=p.littleRig=little([p,0,-.36,0],0);o.at=[p,0,v.seat?.09:-.36,v.seat?-.09:0];pose(o,p);if(p.mog?.hud&&(v.mode!==3||v.seat)){destroy(p.mog.hud);p.mog.hud=null}}}

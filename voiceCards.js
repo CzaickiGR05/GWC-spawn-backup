@@ -1,5 +1,5 @@
 // One casting decision per character. A costume never recasts a part.
-export const profilesById={
+export const profilesById={gizmo:{rate:1.46,speaker:'Jessica',direction:'breathy squeaky creature',pitch:'high',timbre:'warbling'},
  "brody": {
   "timbre": "plain, slightly frayed",
   "pitch": "middle",

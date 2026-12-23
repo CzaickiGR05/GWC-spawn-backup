@@ -32,6 +32,7 @@ import {script as part15} from './read15'
 import {clips as reel15} from './session15'
 import {script as part16} from './read16'
 import {clips as reel16} from './session16'
+import {part,reel} from './mogVoice'
 import {script as part20} from './read20'
 import {clips as reel20} from './session20'
 import {attachPart} from './linebook'
@@ -53,7 +54,7 @@ const parts={
   spider_gwen:[part14,reel14],
   green_goblin:[part15,reel15],
   venom:[part16,reel16],
-  wolverine:[part20,reel20]
+  gizmo:[part,reel],wolverine:[part20,reel20]
 }
 export function castVoices(actors){
  for(const actor of actors){

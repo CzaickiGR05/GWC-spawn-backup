@@ -73,7 +73,7 @@ function pump(p,j){
  if(j.active)mouth(j.active,p)
  caption(p,j.active)
 }
-function submit(p,i,kind,key,options,oneOff){
+export function submit(p,i,kind,key,options,oneOff){
  if(p.player!==me)return
  const actor=cast[i];if(!actor?.isSpeaking||!actor.dialogue||!options?.length||kind!=='skin'&&muted(p,i))return
  const j=state(p),now=time.now
