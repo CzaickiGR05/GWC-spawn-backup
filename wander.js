@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {lakeVisit} from './lakeVisit'
 import {firstGear} from './ignitionLines'
 import {deckLines} from './deckLines'
@@ -20,7 +21,7 @@ export function wander(p,busy){
  const span=i===32||i<12||i===24?4:2,n=book.count[i]??0,[line,file]=i===32?lakeVisit[h===12&&key===16?17:h][n%4]:library[key*32+i+n%span]
  book.count[i]=n+1;book.seen[i]=t+(i===20?75:36);if(i<12||i===32)j.visit=t+(r===4?48:140)
  j.rest=t+33;j.next=t+7;p.nextCue=t+7;stop(j);j.line=line;j.end=t+(i===32?5:4.1)
- j.voice=sound(file,null,{group:'voice',rate:key===11?.84:key===15?.78:1})
+ j.voice=sound(file,null,{group:'voice',rate:delivery(h,key===16)})
  j.caption=spawn({text:cast[h].name.toUpperCase()+'   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:j.end})
 }
 
@@ -582,7 +583,7 @@ export function boardVoice(p){
  const [line,file]=entry
  stop(j);if(p.ramble){stop(p.ramble);p.ramble.next=t+7}
  p.bark?.stop(.06);p.visitorVoice?.stop(.06);p.nextCue=t+7;p.travelCue=t+15
- j.voice=p.bark=sound(file,null,{group:'voice',rate:key===12?.84:key===16?.78:1});j.line=line;j.end=t+4.3
+ j.voice=p.bark=sound(file,null,{group:'voice',rate:delivery(h,key===18)});j.line=line;j.end=t+4.3
  j.caption=spawn({text:cast[h].name.toUpperCase()+'   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:j.end})
  return true
 }

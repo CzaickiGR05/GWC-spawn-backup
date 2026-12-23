@@ -436,3 +436,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Packanack replaces shared camp layout with supplied diorama arrangement, asymmetrical green lodge, covered porch and lakeside picnic clearing.
 
 2026-12-23 • Creator: Packanack porch faces the water. North-facing porch with a graded forest bank, timber stairs and a sand cove instead of the square flattened lot.
+
+2026-12-23 • Menu entrances, staggered choices and radial expansion, world-select backdrops captured from the current 4 destinations. Shared per-performer spoken playback tuning for combat, emotes, vehicles and ambient speech; no new recordings, source accents retained.

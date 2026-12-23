@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {speaker,sound} from 'lib/sound'
 import {raycast} from 'lib/ray'
 // A large enclosed space with overhead rock and long return paths.
@@ -26,18 +27,18 @@ function drawl(a,b,line){
 }
 export function dialogue(line,w,mouth,rough=false){
  const a=speaker(),voice={ready:false,stopped:false,stop(t){this.stopped=true;if(this.src){this.vol.gain.setTargetAtTime(0,a.currentTime,.009);this.src.stop(a.currentTime+t)}this.echo?.stop(t)}}
- if(chamber(w)){voice.echo=sound(line,null,{group:'cavern',gain:1.1});voice.ready=true;return voice}
+ if(chamber(w)){voice.echo=sound(line,null,{group:'cavern',gain:1.1,rate:delivery(rough?1:0)});voice.ready=true;return voice}
  if(!buffers.has(line))buffers.set(line,files.bytes(line).then(b=>a.decodeAudioData(new Uint8Array(b).buffer)))
  buffers.get(line).then(buffer=>{
   if(voice.stopped)return
-  if(rough)buffer=drawl(a,buffer,line)
+  const pace=delivery(rough?1:0)
   const src=voice.src=a.createBufferSource(),pan=voice.pan=a.createStereoPanner(),vol=voice.vol=a.createGain()
-  if(voice.onBeat){let samples=buffer.getChannelData(0),step=Math.round(buffer.sampleRate/25),c='';for(let j=0;j<samples.length;j+=step){let e=0;for(let k=j;k<Math.min(samples.length,j+step);k+=4)e+=samples[k]**2;c+=Math.min(9,Math.round(Math.sqrt(e*4/step)*53))}voice.onBeat(c+'00')}
-  src.buffer=buffer;src.voice=true;vol.voice=true;vol.gain.value=.75
+  if(voice.onBeat){let samples=buffer.getChannelData(0),step=Math.round(buffer.sampleRate*pace/25),c='';for(let j=0;j<samples.length;j+=step){let e=0;for(let k=j;k<Math.min(samples.length,j+step);k+=4)e+=samples[k]**2;c+=Math.min(9,Math.round(Math.sqrt(e*4/step)*53))}voice.onBeat(c+'00')}
+  src.playbackRate.value=pace;src.buffer=buffer;src.voice=true;vol.voice=true;vol.gain.value=.75
   pan.channelCount=1;pan.channelCountMode="explicit";src.connect(pan);pan.connect(vol);vol.connect(a.destination)
   src.onended=()=>{src.disconnect();pan.disconnect();vol.disconnect()}
   aimVoice(voice,w);src.start();voice.ready=true
- }).catch(()=>{if(!voice.stopped){voice.echo=sound(line,null,{group:'voice'});voice.ready=true}})
+ }).catch(()=>{if(!voice.stopped){voice.echo=sound(line,null,{group:'voice',rate:delivery(rough?1:0)});voice.ready=true}})
  return voice
 }
 export function aimVoice(v,w){

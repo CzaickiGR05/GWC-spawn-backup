@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {grip} from './scooterPose'
 import {finalCuts,unlock} from './goblinFinal'
 import {cuts} from './goblinCuts'
@@ -8,7 +9,7 @@ const biography="Desperate to save his company's military contracts, Oscorp CEO 
 export const norm={id:'green_goblin',name:'Green Goblin',title:'The Pumpkin Bomber',realName:'Norman Osborn',universe:'Marvel',subcategory:"Marvel > Spidey's Rogues",categoryRow:'Villains',firstAppearance:'Amazing Spider-Man #14, 1964',quote:"In spite of everything you've done for them, eventually they will hate you.",biography,bio:biography,gannoidsValue:12430,isUnlocked:true,humanoid:true,canDrive:true,canDriveVehicles:true,activeSkinId,gwcogUnlock:unlock,skinCategories:[category,'Harry','GWCOG'],skins:[{thumbnailAsset:'cdn/value.c543df2fb56cfba5afd2ac8683981d7ae6a24b09c98556c6aabfce7880b97a95.webp',id:activeSkinId,name:'2002',category,categoryId:category,slot:1,isDefault:true,isUnlocked:true,shaderProfile,visualOverride:{shaderProfile,modelRef:activeSkinId},firstAppearance:'2002',description:'Oscorp prototype • Emerald flight armor'}],owl:{name:'Oscorp Headquarters',status:'stubbed'},vu:null,primary:'Pumpkin Bombs & Razor Bats',melee:'Oscorp Brutality',gimmick:'Glider Swoop',ultimate:'Disintegrative Pumpkin Bombs',lbo:["GWCOG Alternate Timeline;The Pact;Terror in Tandem;Bloodlines;Black Gift;Osborn's End"]}
 norm.skins.push(...cuts,...finalCuts)
 const voices=['cdn/value.4ad662c4510d45d2937e323ae85d6f17605017a95d5b6562e807ff36218adac2.mp3','cdn/value.b8840995323aee04699908aaf13b08d41d7e3134a71a1c816a8b440b70c0c82c.mp3','cdn/value.e4dcefadf16f1404311c80803329fe6ecef6730fe3f49ac9ce1be7d477af5eae.mp3','cdn/value.1948b61f886d5e8253767bf3a9dcdd7db9ea9e979089ab5da96a52c7627cb4f5.mp3','cdn/value.2ca929d6cb1242f0001648cd7c281852671067a63849b79b6e38da4e650ed640.mp3']
-export function mock(p,k){let j=p.gob||(p.gob={});j.k=k;j.em=time.now+2.8;p.bark?.stop(.05);p.bark=sound(voices[k],p,{group:'voice',rate:k===3?1.13:1})}
+export function mock(p,k){let j=p.gob||(p.gob={});j.k=k;j.em=time.now+2.8;p.bark?.stop(.05);p.bark=sound(voices[k],p,{group:'voice',rate:delivery(15)})}
 const {sin,cos,min,max,PI,hypot}=Math
 export function mount(p,j){if(!j.fly){sound('cdn/sfx-sharp-mechanical-latch-click.mp3',p);sound('cdn/sfx-short-jet-ignition-whoosh.mp3',p);j.fly=true}}
 export function surf(p,m,dt,x,z,jump,r){let j=p.gob||(p.gob={}),t=time.now,h=p.walk.jump.held||p.touchWing

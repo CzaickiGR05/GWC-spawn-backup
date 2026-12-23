@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {earnUM} from './umRate'
 import {trail} from './scorch'
 import {pose,motion,play,stop} from 'lib/motion'
@@ -69,7 +70,7 @@ if(input.fire){if(j.draw==null){j.draw=t;j.pulse=0;j.burn0=null;zap(p,.94)}
  let focus=t-j.draw>=.4,w=focus?.17:.094
  if(t>=j.pulse){j.pulse=t+.24;earnUM(v,2);path(o,u,1,w,false,false,false)}else{let h=ray(o,u,100);line(o,h||add(o,u,100),w,.045);if(h)trail(p,j,h,0,w+.044,finish(h))}
 }else if(j.draw!=null){let focus=t-j.draw>=.4;j.draw=null;j.tap=t+.27;j.next=t;earnUM(v,(focus?7:1))}}
-export function command(p,k,tell){let j=state(p);j.em=k+1;j.until=time.now+3;tell(['To me, my X-Men. Stay sharp.','Textbook execution. Just like we drilled in the Danger Room.',"That wasn't the plan. Improvising gets people hurt.","Heh. Looks like we didn't even need Plan B."][k],4);p.bark?.stop(.1);p.bark=sound(['cdn/value.59e5ffd00dd1cadbb7ae986346da9ee3430ddedaf9e67ffccd4682ff1c16cc51.mp3','cdn/value.feb12189e732603aeedf7d59529151f81c4bbb04dc0eca68aeb478ccf97959e3.mp3','cdn/value.b613c63906f36fb291e35892b04e511d45e0eb98637a2cf23f64ad2fc1ec62d6.mp3','cdn/value.61689caa607ccf439b5ff107bc4753ae10f3273715ac210b5eed48a0a418a260.mp3'][k],p,{group:'voice'})}
+export function command(p,k,tell){let j=state(p);j.em=k+1;j.until=time.now+3;tell(['To me, my X-Men. Stay sharp.','Textbook execution. Just like we drilled in the Danger Room.',"That wasn't the plan. Improvising gets people hurt.","Heh. Looks like we didn't even need Plan B."][k],4);p.bark?.stop(.1);p.bark=sound(['cdn/value.59e5ffd00dd1cadbb7ae986346da9ee3430ddedaf9e67ffccd4682ff1c16cc51.mp3','cdn/value.feb12189e732603aeedf7d59529151f81c4bbb04dc0eca68aeb478ccf97959e3.mp3','cdn/value.b613c63906f36fb291e35892b04e511d45e0eb98637a2cf23f64ad2fc1ec62d6.mp3','cdn/value.61689caa607ccf439b5ff107bc4753ae10f3273715ac210b5eed48a0a418a260.mp3'][k],p,{rate:delivery(6),group:'voice'})}
 export function stance(p,b,dt){let j=state(p),m=p.motion.move,t=time.now,h=min(1,hypot(m.x,m.z)/7),w=sin(t*13)*h,um=j.um>t,e=j.until>t?j.em:0,tap=j.tap>t||j.lock!=null||j.draw!=null||e===1||e===3,slide=j.slide>t,kick=j.slam||j.vault>t||j.combo===1&&t-j.last<.36,low=slide||j.land>t
 let rig=bodies.rest(b)?.rig;if(!rig)return
 let reach=um?2:tap?1:0

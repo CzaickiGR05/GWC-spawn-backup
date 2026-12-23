@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {sound} from './heroMix'
 const words=[
  ['MARC','Keep moving. The night belongs to Khonshu.',3.5,'cdn/value.073d3d129371bbd9e16507cb04ccb0f007890378f3997f6647a718e91c52c97d.mp3'],
@@ -12,6 +13,6 @@ export function gesture(p,k){
  if(v.seat||p.fallState||p.shoulder||p.motion.move.airborne||p.motion.move.swims||j.ult>t||j.dash>t||j.swing>t||j.aim>t||v.hp<=0)return
  hushMoon();let [who,line,len,src]=words[k];until=t+len+.12
  j.em=until;j.sign=k;j.spoke=t;j.idle=0
- voice=sound(src,null,{group:'voice',gain:k===4?.72:1,rate:k===3?.87:1})
+ voice=sound(src,null,{group:'voice',gain:k===4?.72:1,rate:k===3?.87:who==='STEVEN'?1:delivery(9)})
  cap=spawn({text:who+'    /    '+line,ends:until,style:`position:absolute;bottom:${pointer.touch?'31%':'16%'};left:50%;transform:translateX(-50%);max-width:78%;background:linear-gradient(105deg,#101826ef,#14253ded);border-left:4px solid #efcc83;padding:11px 18px;text-align:center;font:700 clamp(14px,1.5vmin,23px)/1.38 Arial;color:#f4faff;pointer-events:none`})
 }

@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {exert} from './exertion'
 import {wander,boardVoice} from './wander'
 import {chatter} from "./battleTalk"
@@ -198,7 +199,7 @@ if(h===3){
 if(!(h===2?v.destination===1:h<2&&v.destination===2)||time.now<p.travelCue||v.boss||v.seat||p.fallState||v.hp<=0||p.showroom||p.valeCombat&&v.destination===2||who||p.bark?.playing||p.nextCue>time.now||v.fire.held)return
 let first=0;if(h===1&&p.at.z>35)first=1;if(h===0&&p.at.z>14)first=1;if(h===2&&p.at.z>-14)first=1
 let prev=p.travelLast||(p.travelLast={});if(prev[h]===first)first=1-first;prev[h]=first;p.travelCue=time.now+107+Math.random()*65;p.nextCue=time.now+8
-let line=visitorLines[h][first];if(h===2)p.bark=p.visitorVoice=sound(line,p,{group:'voice'});else speak(p,line)}
+let line=visitorLines[h][first];if(h===2)p.bark=p.visitorVoice=sound(line,p,{group:'voice',rate:delivery(2)});else speak(p,line)}
 
 function clearHunt(p){if(dorsal)destroy(dorsal);dorsal=null;p.taken=false;p.pullUnder=0}
 function borderHunt(p,dt,wet){

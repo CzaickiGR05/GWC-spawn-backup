@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {equipped} from './outfits'
 import {wade} from './wade'
 import {sound} from "./heroMix"
@@ -105,5 +106,5 @@ export function chatter(p,action,busy){
  if(!bag.length){for(let i=0;i<5;i++)bag.splice(Math.floor(Math.random()*(i+1)),0,key*5+i);if(bag[4]===j.last)bag.reverse()}
  j.last=bag.pop();j.pending=0;j.next=t+10+Math.random()*8
  const [line,file]=takes[j.last];j.line=line
- j.voice=p.bark=sound(file,null,{group:'voice',gain:.82,rate:key===16?.78:key===12?.84:key===1?.93:1})
+ j.voice=p.bark=sound(file,null,{group:'voice',gain:.82,rate:delivery(h,key===17)})
 }

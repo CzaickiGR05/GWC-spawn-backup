@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {lakeVisit} from './lakeVisit'
 const bank={
  "fin": [
@@ -184,6 +185,6 @@ export function starkRadio(p,fin){
  if(!id&&t>visit&&!v.fire.held&&!s.beam&&!v.boss){id=['','amity','valley','ny','lake'][r];visit=t+(r===4?48:140)}
  const pool=id==='lake'?lakeVisit[4]:bank[id];if(!id||!pool||seen[id]>t)return
  let n=counts[id]||0;counts[id]=n+1;let [line,file]=pool[n%pool.length];next=t+7;seen[id]=t+(id==='gold'?75:36)
- cut();track=sound(file,null,{group:'voice'});p.lastTony=id
+ cut();track=sound(file,null,{rate:delivery(4),group:'voice'});p.lastTony=id
  caption=spawn({text:'IRON MAN   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:t+(id==='lake'?5:4.1)})
 }

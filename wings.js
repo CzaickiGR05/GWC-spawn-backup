@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {earnUM} from './umRate'
 import {grip} from './scooterPose'
 import {cast} from './catalog'
@@ -50,4 +51,4 @@ export function travel(p,m,dt,jump){let v=p.voyage,t=time.now,r=mainCamera.rotat
  if(!m.swims&&m.stands)p.shore=[p.at.x,p.at.z];if(m.swims){let x=(p.shore?.[0]??0)-p.at.x,z=(p.shore?.[1]??0)-p.at.z,l=hypot(x,z)||1;m.x=8*x/l;m.z=8*z/l;m.vy=5;if(!(p.wetUntil>t))emote(p,4);p.wetUntil=t+3}
 }
 const lines=['Hey! Got any dragons to free or treasure to scorch?',"Now THAT'S how a dragon gets it done!",'Seriously? Even a Gnorc could do better than that.',"Hah! Don't worry, I'll try not to singe the eyebrows.",'Ugh, wet wings—hate this!'],clips=['cdn/value.91342662fda6c084ed6cce9a3369f1ea3e62721b93c4eb12a5521098e3dd2385.mp3','cdn/value.52c1bdb0d8cacdd7e9684bcacf8f6c22cb1cdde3acea92204e77a4152d5bd442.mp3','cdn/value.92ef0ad202f854e9a5dd3e5e223b322ff766efc5c16799f5efb66c71d24087c7.mp3','cdn/value.50b238b1f083a8ecf64b6e65dfe113112085d20c59d9af5f8c7b29d88433c192.mp3','cdn/value.7e1e16c7ac84e3db8786edf96442484c88a6c8e1e8fdcbf455824ce7c140484e.mp3']
-export function emote(p,k){p.emTime=time.now;p.emKind=k;p.bark?.stop(.1);p.bark=sound(clips[k],p,{group:'voice'});spawn({text:lines[k],style:'position:absolute;bottom:19%;left:50%;transform:translateX(-50%);background:#062032df;padding:9px;font:bold 16px Arial;',ends:time.now+3.4})}
+export function emote(p,k){p.emTime=time.now;p.emKind=k;p.bark?.stop(.1);p.bark=sound(clips[k],p,{rate:delivery(2),group:'voice'});spawn({text:lines[k],style:'position:absolute;bottom:19%;left:50%;transform:translateX(-50%);background:#062032df;padding:9px;font:bold 16px Arial;',ends:time.now+3.4})}

@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {sound} from './heroMix'
 const barks=[
  ["Hey everyone! Friendly neighborhood Spider-Man, reporting in.",3.9,"cdn/value.c93819fac4443628796fa7010a75e3eac13fc8c51888be7bac25d96fa714c656.mp3"],
@@ -13,7 +14,7 @@ export function peterSays(p,k){
  const needed=k===5?2:k===4?1:0
  if(needed&&p.voyage.destination!==needed)return
  region=needed
- const [line,take,file]=barks[k];speech?.stop(.05);p.bark=speech=sound(file,null,{group:'voice'});expiry=time.now+take
+ const [line,take,file]=barks[k];speech?.stop(.05);p.bark=speech=sound(file,null,{rate:delivery(3),group:'voice'});expiry=time.now+take
  subt.text='SPIDER-MAN   /   '+line
  subt.style=`position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + ${pointer.touch?'31%':'9%'});border-left:4px solid #e4473c;max-width:67%;width:max-content;padding:9px 14px;background:#051727e6;font:600 clamp(14px,1.17vw,22px)/1.32 Arial;text-align:center;color:#fff5da;pointer-events:none;`
  if(k<4)p.spEmote={k,start:time.now,length:[1.54,1.48,2.1,1.74][k]}

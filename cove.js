@@ -1,3 +1,4 @@
+import {delivery} from './delivery'
 import {earnUM} from './umRate'
 import {act} from 'lib/avatar/acts'
 const cries=['0 crouch, hands nape, lean ahead a little|1.3 hands guard, shake head x3','0 hands up, lean left a little, wave x4|1.5 hands high, lean right','0 right hand ahead point, left hand mouth|1.2 right hand high, wave x4','0 hands guard, crouch a little|1 hands stop, lean back, shake head x3','0 right hand mouth, left hand belly, lean ahead a little|1.3 hands wide, look away']
@@ -25,7 +26,7 @@ import {people} from './locals'
 import {column} from './land/ground'
 import {sound} from './heroMix'
 const H=(x,z)=>column(x,z,1),posts=[326,356,296],groups=[310,335,353,332,314,295,318,342,359,338,316,301],lane=[[303,277],[316,284],[328,278],[341,289],[329,298],[315,295],[327,285]]
-function voice(s,i){let [name,line,url]=radio[i];s.audio?.stop(.08);s.audio=sound(url,null,{group:'voice'});s.sub.text=name+'    /    '+line;s.until=s.t+4.9}
+function voice(s,i){let [name,line,url]=radio[i];s.audio?.stop(.08);s.audio=sound(url,null,{group:'voice',rate:delivery(name==='QUINT'?1:0)});s.sub.text=name+'    /    '+line;s.until=s.t+4.9}
 function add(s,o){let t=spawn(o);s.props.push(t);return t}
 function item(s,k,x,z,y=H(x,z)){return add(s,{at:[1,x,y,z],passable:true,exhibit:k,rotation:[0,0,0]})}
 function home(p){p.voyage.surfStain=0;p.at=[1,326,H(326,266)+1,266];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.caseCam=null;p.voyage.panic=false;for(let e of having('eye')){e.eye.look.turn=-1.57;e.eye.look.tilt=0}}
