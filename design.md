@@ -639,3 +639,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 
 2026-12-23 • Kingston Cinema moved to the northwest corner by the bank per creator; stop 4 follows it. Marquee: Snow White and the Seven Dwarves.
 2026-12-23 • Superseding northwest corner: cinema left down the street facing the clocktower approach. Peltzer stairs reach Billy’s room; E or triangle operates inventions, light, radio and bed.
+2026-12-23 • Peltzer foyer: entering and closing the door knocks the outer sword off its pegs. E / Triangle nearby to rehang, ready for the next entrance.
