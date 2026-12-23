@@ -23,6 +23,6 @@ site(8);for(let s of [-1,1]){b(s*5,0,0,2,17,2,13);b(0,s>0?16:0,0,11,2,2,13);for(
 site(9);for(let i=0;i<10;i++){let u=25*cos(i*.628),v=25*sin(i*.628),h=18+i%4*5;b(u,0,v,4,h,4,13);b(u,h+1,v,2,2,2,20)}
 for(let [u,v,h] of [[210,167,24],[137,104,ground(137,104)]]){B(u,h,v,7,.6,7,13);B(u,h+.6,v,5,.1,5,20);B(u,h,v,1,4,1,23)}
 for(let [u,v,k] of [[-112,185,6],[-173,107,25],[0,-251,22]]){let h=ground(u,v);for(let l=0;l<10;l++)B(u,h+l,v,26-l*2,1,26-l*2,k);for(let s of [-1,1]){B(u+s*9,h,v+9,6,13,6,k);B(u+s*9,h+5,v+12,4,2,1,k===6?7:15);B(u+s*9,h+3,v+12,2,6,1,k===6?7:15)}}
-for(let i=0;i<3300;i++){let u=floor(rand(i,32)*460)-230,v=floor(rand(i,8)*450)-225,h=ground(u,v),k=zone(u,v);if(h<1||hypot(u-137,v-104)<12||path(u,v)||k===9||k===8||k===11||k===7||abs(u-42)<54&&abs(v)<52||sites.some(([,a,c])=>hypot(u-a,v-c)<(a===121?38:26)))continue
+for(let i=0;i<3300;i++){let u=floor(rand(i,32)*460)-230,v=floor(rand(i,8)*450)-225,h=ground(u,v),k=zone(u,v);if(abs(u-42)<20&&v>45&&v<84||h<1||hypot(u-137,v-104)<12||path(u,v)||k===9||k===8||k===11||k===7||abs(u-42)<54&&abs(v)<52||sites.some(([,a,c])=>hypot(u-a,v-c)<(a===121?38:26)))continue
 let H=k===12?16:k===10?3:5+i%5,K=k===4?14:k===13?19:k===3&&i%8===0?16:k===5?4:4;B(u,h,v,1,H,1,k===10?4:k===4?25:1);if(k===10)continue;for(let j=0;j<3;j++){let w=k===5?5-j*2:7-j*2;B(u,h+H-3+j*2,v,w,2,w,K);if(k===5)B(u,h+H-1+j*2,v,w,.25,w,8)}if(k===4||k===12)for(let j=-2;j<=2;j+=2)B(u+j,h+H-7,v+3,1,5,.4,k===4?25:4)}
 }
