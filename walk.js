@@ -79,7 +79,7 @@ export function step(own, dt) {
   if(own.footSpace!==own.at.space){
     own.footSpace=own.at.space;foot=0;lastStep?.stop(.04);scuff?.stop(.04);lastContact=-10;materialUnderfoot=''
   }
-  if(!go.airborne&&!go.swims&&!own.voyage.seat&&!own.deck&&(travel>.0001||fell>SOFT)){
+  if(!(own.nextStroke>time.now)&&!go.airborne&&!go.swims&&!own.voyage.seat&&!own.deck&&(travel>.0001||fell>SOFT)){
     const dragon=own.voyage.hero===2,landed=fell>SOFT,kind=contact(own)
     const gap=time.now-lastContact,change=kind!==materialUnderfoot
     if((kind==='sand'||kind==='wetSand')&&(own.sandStep=(own.sandStep||0)-travel)<=0){print(own);own.sandStep=.78}
