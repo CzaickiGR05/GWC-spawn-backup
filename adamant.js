@@ -34,12 +34,12 @@ if(M>.85){
  }
 }`}).replace('struct VertexOutput {','struct VertexOutput { logan: vec3f,')+`
 fn loganTear(p:vec3f,k:Thing)->f32{
- let part=adamant_part(k);let t=min(.812,1.-adamant_hp(k)*.01);let u=p.x+.64*p.z;
+ let part=adamant_part(k);let t=min(.898,1.-adamant_hp(k)*.01);let u=p.x+.64*p.z;
  let q=p.y+.4*u+.01*sin(u*52.+part)+.002*sin(u*563.);
  let rag=.038*sin(q*240.+13.*u)+.022*sin(581.*p.y+611.*u);
  var gate=.58+.21*sin(23.*u+part*3.)+.19*cos(p.y*31.+.8);
  if(part==0.){gate=min(gate,.266+abs(p.y-.458)*3.7+abs(p.x-.089)*1.1);gate=min(gate,.432+abs(p.y-.291)*1.74+abs(p.x+.096)*1.33);}
- if(part==1.){gate=.545+.33*smoothstep(-.03,.035,p.x)+max(0.,p.y-.2)*3.+.057*sin(33.*p.y);}
+ if(part==1.){gate=.564+.39*smoothstep(-.03,.035,p.x)+max(0.,p.y-.2)*3.+.051*sin(33.*p.y);gate=min(gate,.483+abs(p.y-.049)*4.+abs(p.x+.057)*1.32);}
  if(part==4.||part==5.){gate=min(gate,.229+abs(p.y+.118)*1.8+abs(p.z)*1.2);}
  if(part>=6.){gate+=.32;}
  let cut=.11+abs(sin(q*37.+part)) * 1.86+.124*(1.+sin(19.*u+part));

@@ -11,6 +11,7 @@ function pose(o,p,dt){
  let speed=!seat&&!sw&&!air&&m?hypot(m.x,m.z):0,run=min(1,speed/5),q=clamp(1-((j.end||0)-t)/(j.len||.36)),c=j.combo||0
  let stroke=attack?sin(PI*q):0,sweep=spin?sin(t*25):cos(PI*q),sniff=idle===2?sin((j.idleEnd-t)*9):0,laugh=em===3?sin(t*21):0,shrug=idle===3?cos((j.idleEnd-t)*6.28):0
  let breathe=p?.player ? .012*sin(t*3.7):0
+ o.at.y=p&&seat?.motorArt===8?-.784:p?-.9:o.at.y
  o.step=(o.step||0)+dt*(5+min(10,speed*1.39));let step=sin(o.step)*run,wave=sin(t*6)
  let out=!p?1:seat?0:j.out?1:max(0,(o.out||0)-dt*4.7);o.out=out
  let heat=hot?min(1,phase*6,(1-phase)*10):0,hp=v?.hp??100
