@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1651,
-  "updatedAt": "2026-12-23T07:21:41.233Z",
-  "summary": "Gannon’s World Collider routes a multi-franchise cast from title and character selection into missions and free roam. voyage.js owns per-player sessions; regional builders, custom performer rigs, combat and vehicle systems build the worlds and play. Scout (cast index 19) adds climbing/combat and a flyable commuter plane.",
+  "basedOnSpecVersion": 1669,
+  "updatedAt": "2026-12-23T07:41:45.238Z",
+  "summary": "Gannon’s World Collider routes a multi-franchise cast into missions and free roam. voyage.js owns player sessions; builders, performer rigs, combat and vehicles build the worlds. Minecraft adds Steve’s procedural free-roam Overworld at space 10.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; island/regional builders and land/ground.js build scenes and terrain.",
@@ -11,62 +11,62 @@
     "space 4 - Artisans Valley; valleyBuild.js builds props, gates, balloon and enemies around x=1200.",
     "space 5 - outfit fitting studio; fitting.js stages rigs, plinth and studioWall for portraits and turntables.",
     "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault and irisGate links to space 7.",
-    "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California and Jersey; regional builders and land/ground.js supply scenes/terrain; bunny.js places Pepper's plush at the mansion.",
-    "space 9 - Crystal Lake Island; cunningham.js defines sites/routes/height, lakeWorld.js streams props and lakePines.js forest; map, weather and Orca share geography."
+    "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California and Jersey; regional builders and land/ground.js supply scenes/terrain.",
+    "space 9 - Crystal Lake Island; cunningham.js defines routes/height, lakeWorld.js streams props and lakePines.js forest. space 10 - Minecraft Overworld; voxelTrip.js streams 256 chunks, water and traders; quarry.js draws terrain and blocks."
   ],
   "kit": [
     "Interface - select.js button() uses kinetic.js touchFX/focusFX; wiki.js collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate sets teal/navy, ivory, brass and coral; chrome.js capKey/hint/heading; menuTone.js cues.",
-    "Screens - titles.js title/settings; select.js world/cast/profile and search; skins.js wardrobe; pad.js HUD/pause; chart.js maps; showroom.js fleet; garage.js vehicle controls; firstLight.js case UI.",
+    "Screens - titles.js title/settings; select.js world/cast/profile and search; skins.js wardrobe; pad.js HUD/pause; chart.js maps, including blockMap.js for Minecraft; showroom.js fleet; garage.js vehicle controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js has 20 cast, 4 worlds; actors.js resolves rigs; fitting.js previews; heroForge.js/ingot.js build rigs; summitRig.js/summitPart.js Scout; commuter.js plane; blockMan.js Steve; vehicles/rail.js Minecart.",
-    "Pictures - fitting.js busts, select.js portraits/cards, lakeMap.js routes; Steve pixel_matte: blockWear.js/skinCells.js; live Spider busts; cdn/value.f52328bb2d647cf8718966a6c0abe31daa67f71099c8e0bcfad85d187f542381.webp.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js character voice and exertion; lakeAudio.js beds; menuTone.js cues; marine.js Orca diesel; waterEntry.js splashes; ascent.js Scout effects; cackle.js synthesized chuckle; airline.js synthesized turbine.",
-    "Effects/materials - encore.js/aerial.js/silkArc.js/diveMark.js combat FX; wash.js/waterEntry.js/pearl.js water trails; slick.js oil/fire; safetyGlass.js panes; leafFall.js leaves; fireworkStar.js GPU fireworks; summitPart.js/peakWear.js Scout meshes; land/ground.js surfaces.",
-    "Repeated play - combat.js delegates hero attacks including Steve's mine.js sword/bow/blocks/Elytra; ascent.js handles Scout climb, melee and cursed-skull ultimate; closeFight.js melee; fracture.js/damage.js vehicle impacts; redstone.js powered track."
+    "Characters/models - catalog.js has 20 cast and 5 worlds; actors.js resolves rigs; fitting.js previews; heroForge.js/ingot.js build rigs; summitRig.js/summitPart.js Scout; commuter.js plane; blockMan.js Steve; vehicles/rail.js Minecart; trader.js procedural merchant.",
+    "Pictures - fitting.js busts, select.js portraits/cards, lakeMap.js routes; Steve pixel_matte: blockWear.js/skinCells.js; blockMap.js paints a procedural Overworld map; cdn/value.f52328bb2d647cf8718966a6c0abe31daa67f71099c8e0bcfad85d187f542381.webp.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js character voice and exertion; lakeAudio.js beds; menuTone.js cues; marine.js Orca diesel; waterEntry.js splashes; ascent.js Scout effects; airline.js synthesized turbines; voxelTrip.js synthesized ambient wind, hum and notes.",
+    "Effects/materials - encore.js/aerial.js/silkArc.js/diveMark.js combat FX; wash.js/waterEntry.js/pearl.js water trails; slick.js oil/fire; safetyGlass.js panes; leafFall.js leaves; fireworkStar.js GPU fireworks; quarry.js/blocks.js voxel palette and terrain; voxelTrip.js biome wind, haze and lava effects.",
+    "Repeated play - combat.js delegates hero attacks including Steve's mine.js sword/bow/blocks/Elytra; ascent.js handles Scout climb, melee and cursed-skull ultimate; closeFight.js melee; fracture.js/damage.js vehicle impacts; redstone.js powered rails; voxelTrip.js portals, boundary return and ambient biome events."
   ],
   "roots": [
-    "world.yml tools: bunny, stuffing, fireworkStar first; encore, ny, land/light/clouds, profiles/sound, arrival/loadVU, vehicles/damage; redstone after chassis; airscrew before breeze; summitRig follows blockMan before riot; lakeWorld then leafFall before heroForge/spill/pearl.",
+    "world.yml tools: voxelTrip first, then bunny/stuffing/fireworkStar, shared render/audio and world tools; loadVU before garage/chassis, redstone after chassis, airscrew before breeze, summitRig after blockMan and before riot, lakeWorld then leafFall before heroForge/spill/pearl.",
     "you.yml - player's own person and controls; walk.js/voyage.js provide movement/session state; lib/avatar and lib/motion draw/move player.",
     "voyage.js - per-player session, destination routing/staging, selection, deployment, free roam and respawn; reads catalog.js and calls Gannoid trails.",
     "eye.js - local camera thing and range settings; follow.js positions it; mainCamera.eye.look controls aim; Thor perspective uses eye.thorShoulder and thorChase ranges.",
     "land/ground.js - shared terrain/surfaces and space-specific ground; space 9 delegates height to cunningham.js; lib/land/light/water render it.",
-    "titles.js, select.js, pad.js and chart.js - title, cast, HUD and map entry points; wiki.js/chrome.js provide shared UI, kinetic.js transitions, menuTone.js cues.",
+    "titles.js, select.js, pad.js and chart.js - title, cast, HUD and map entry points; wiki.js/chrome.js provide shared UI, kinetic.js transitions, menuTone.js cues; chart.js delegates Minecraft map to blockMap.js.",
     "spiderBody.js / iron.js / eddie.js / friday.js / blockMan.js / summitRig.js - performers; actors.js resolves rigs, fitting.js previews, heroForge.js builds custom shells.",
-    "city.js and regional builders build Marvel scenes; islandBuild.js, valleyBuild.js and lakeWorld.js construct Amity, Artisans and Crystal Lake."
+    "voxelTrip.js creates space 10's local Minecraft scene and reads overworld.js sites/terrain plus blocks.js structure data; quarry.js renders chunk meshes, blockMap.js paints and displays the map."
   ],
   "shared": [
-    "catalog.js - cast/world metadata, economy switch and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; builder.js adds Steve at cast[18], summit.js Scout at [19].",
+    "catalog.js - cast/world metadata, economy switch and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; builder.js adds Steve at cast[18], summit.js Scout at [19]; Overworld is world 5/space 10.",
     "fleet.js / outfits.js - vehicle registry and stable skin/equipped choices; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them; Minecart motorArt 40, BingBong plane 42.",
     "fitting.js previews rigs, caches/cleans busts and runs turntables; tileBust() selects centered thumbnails, playerCube() previews Steve; actors.js resolves rigs, heroForge.js/ingot.js create custom meshes.",
     "aesir.js / odinson.js / thunder.js / uru.js and quartz.js / parallels.js - Thor and Cyclops skin metadata/geometry dispatch in ingot.js.",
     "builder.js / blockMan.js / cubeCut.js / craftPixels.js / blockWear.js / skinCells.js - Steve cast/skins and animated cube rig; item() draws weapon/block pixel art, equipped blockCut selects skin geometry.",
     "wade.js records Family-Pool poolCut 30 → mercRig.js positions mercPart.js pieces → family.js builds body; fitting.js frames the portrait.",
     "heroMix.js / foleyBank.js / exertion.js - shared sound placement, character voice banks and movement/health exertion; roam.js calls exert().",
-    "redstone.js reads nearby motorArt 40 carts and their powerPath, spawning/updating redstone tile meshes under and ahead of wheels."
+    "overworld.js exports Minecraft sites, deterministic terrain/biome/path helpers; blocks.js uses them to describe structures and colors; quarry.js and blockMap.js render them, voxelTrip.js uses sites/zone/ground."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls and Gannoid balance; scoutHours adds Scout free-roam time; blockLevels stores Steve LBO progress; Jason uses jEm/jUntil/jCombo/jSwing/jMorph/jBag/jThrow.",
-    "catalog.js - cast/world metadata and economy switch; 20 cast records including Steve at index 18 and Scout at 19; worlds include Crystal Lake Island at space 9.",
+    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls and Gannoid balance; scoutHours adds Scout free-roam time; blockLevels stores Steve LBO progress; Jason uses jEm/jUntil/jCombo/jSwing/jMorph/jBag/…",
+    "catalog.js - cast/world metadata and economy switch; 20 cast records including Steve at index 18 and Scout at 19; worlds include Crystal Lake space 9 and Overworld space 10.",
     "friday.js - Jason profile and Standalone skins; universeWard.js adds Jason Universe, slot 14, jCut 13, PBR Realistic look.",
     "spiderProfile.js - Spider-Man skin records; five Parker refits receive cuts 91–95 and parkerRefit; spiderBody.js schema holds gwenFlow, poses1967, ink, cut and rows.",
     "hockey.js - local u8 hockey mesh and shader dispatch; universeWard.js supplies weathered mask/clothes details for Jason Universe pieces.",
     "leafFall.js - local leafFall particles, loose motion and expiry; writes player foliageWake for airborne foliage contact and derives leaf color from contact tint.",
     "heroForge.js owns generated shell/frameID/frameRig; blockMan.js owns local p.blockRig and posed cube children; cubeCut.js draws u8 cubeCut via blockWear.",
-    "summit.js owns Scout cast/skin records; summitPart.js owns local u8 mesh parts; summitRig.js owns local rig bits/scoutRig and poses from p.peak, motion, equipped summitCut and emotes."
+    "summit.js owns Scout cast/skin records; summitPart.js owns local u8 mesh parts; summitRig.js owns local rig bits/scoutRig and poses from p.peak, motion, equipped summitCut and emotes; voxelTrip.js owns local bool scene entities, ambient effects and player voxelNote. quarry.js schema u16 carries chunk index quarry; trader.js schema bool marks merchant models."
   ],
   "flows": [
-    "world.yml → bunny/stuffing/fireworkStar first; loadVU before garage/chassis, undercar after groundedShade, redstone after chassis; airscrew before breeze; summitRig follows blockMan before riot; lakeWorld then leafFall before heroForge/spill/pearl.",
+    "world.yml → voxelTrip first; bunny/stuffing/fireworkStar next; loadVU before garage/chassis, undercar after groundedShade, redstone after chassis; airscrew before breeze; summitRig follows blockMan before riot; lakeWorld then leafFall before heroForge/spill/pearl.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js; hero performer tools render bodies.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world/cast; LevelManager supplies missions, prerequisites and completion; cast[18] Steve, cast[19] Scout.",
-    "voyage.js routes destination 4 to space 9; place.space and vehicle/deck at keep lake active aboard; space 4 is Artisans, Marvel areas use space 7.",
-    "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js build scenes; lakeWorld.js builds/destroys local space 9 content.",
+    "voyage.js routes destination 4 to space 9 and destination 5 to space 10; place.space and vehicle/deck at keep lake active aboard; space 4 is Artisans, Marvel areas use space 7.",
+    "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js build scenes; lakeWorld.js builds/destroys local space 9 content; voxelTrip.js builds/clears local space 10 content.",
     "catalog.js cast/world records → select.js/fitting.js/roam.js and character rigs; equipped gobCut/vnCut/jCut and skin variants choose body and gear; summit.js skin summitCut drives summitRig rendering.",
     "actors.js/fitting.js call heroForge.forgeBody → heroForge.step/forgeOne creates ingot children on rig bones; fitting.js calls blockMan.playerCube for Steve previews and summitRig.hiker for Scout.",
     "builder.js skin records → outfits.equipped → blockMan.js reads blockCut and poses Steve; cubeCut.js uses craftPixels.item() and blockWear.js wraps skinCells.js sheets.",
     "combat.js selects mine.js for hero 18; mine.js creates timed cubeCut blocks, attacks and projectiles; roam.js sends Steve emotes to mine.blockEmote().",
     "walk.js calls ascent.scramble for Scout movement; combat.js calls ascent.trail, which reads p.peak and creates attacks/effects; summitRig.js reads p.peak/motion and emits summitPart bits.",
-    "fleet.js motorArt 40 → motorArt.js calls vehicles/rail.js; garage.js boards/drives cart and chassis.js positions four motorArt 41 wheels; redstone.js adds powered tiles.",
-    "fleet.js motorArt 42 → commuter.js draws BingBong airliner and garage.js/airline.js fly it; airscrew.js adds spinning propellers and propWash; summitRig hides Scout while seated."
+    "fleet.js motorArt 40 → motorArt.js calls vehicles/rail.js; garage.js boards/drives cart and chassis.js positions four motorArt 41 wheels; redstone.js adds powered tiles. fleet.js motorArt 42 → commuter.js and garage.js/airline.js fly BingBong with airscrew/propWash.",
+    "catalog.js Overworld record → voyage.js enters space 10 → voxelTrip.js places chunk-indexed quarry entities; quarry.js renders each chunk using overworld.js ground/mat and blocks.js structures/colors; chart.js calls blockMap.js for map and chart marks."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - player movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason use hero movement hooks; Scout adds wall scramble in ascent.js; closeFight.js assists melee footwork.",
@@ -76,19 +76,19 @@
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and equipped gobCut/vnCut; underwater blasts use depthCharge.",
     "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives, Stalker Shift and sleeping-bag ultimate; lake/finale and Jason Universe cuts vary gear, wear and PBR weathering.",
     "heroForge.js / ingot.js - cast rigs animate custom bone-bound meshes; Thor aesir, Cyclops quartz, Hulk gammaBody/savage and Deadpool mercRig/family dispatch variants; blockMan.js Steve voxel rig; summitRig.js Scout poses/emotes.",
-    "garage.js / airline.js / airscrew.js / motorArt.js - vehicles vary by motorArt and terrain/water; Orca uses diesel/hull probes, Minecart rail wheels/powered tiles, motorArt 42 is a flyable twin-turboprop airliner."
+    "garage.js / airline.js / airscrew.js / motorArt.js - vehicles vary by motorArt and terrain/water; Orca uses diesel/hull probes, Minecart rail wheels/powered tiles, motorArt 42 is a flyable twin-turboprop airliner; voxelTrip.js varies biome effects and portal traversal across Overworld zones."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
     "tailoring.js"
   ],
   "migrationNotes": [
-    "Amity space 1, Artisans space 4, Marvel space 7, Crystal Lake Island space 9; staging space 2, cast preview space 3 and fitting studio space 5 remain distinct.",
-    "world.yml order is coupled: airscrew before breeze, summitRig after blockMan and before riot, lakeWorld then leafFall before heroForge/spill/pearl; preserve tool dependencies.",
-    "voyage destination index 4 maps to space 9; roam.js respawn/cast-return and voyage.js transfer distinguish space 9 before other world routing.",
+    "Amity space 1, Artisans space 4, Marvel space 7, Crystal Lake Island space 9, Minecraft Overworld space 10; staging space 2, cast preview space 3 and fitting studio space 5 remain distinct.",
+    "world.yml order is coupled: voxelTrip runs first; airscrew before breeze, summitRig after blockMan and before riot, lakeWorld then leafFall before heroForge/spill/pearl; preserve tool dependencies.",
+    "voyage destination 4 maps to space 9 and destination 5 to space 10; roam.js respawn/cast-return and voyage.js transfer distinguish these routes from other worlds.",
     "Space 9 ground height, roads/sites/routes and map image share cunningham.js; keep lake(x,z) consistent across land/ground.js, lakeWorld.js, lakeMap.js and Orca hull probes.",
-    "Orca exit preserves coast state; deck walking is p.deck and rail jump unboards into p.railLeap; Minecart is motorArt 40/wheels 41, redstone lays powered tiles; plane is motorArt 42.",
-    "Thor aesir indices 21–27, Spider cuts 91–97 (five Parker refits 91–95), Hulk gammaCut 29, Deadpool poolCut 30, Steve blockCut and Scout summitCut select custom renderers; keep profile IDs aligned."
+    "Space 10 terrain, biome zones and paths are deterministic in overworld.js; blocks.js is the shared structure/color source for quarry.js meshes and blockMap.js map rendering; chunk field quarry is a 16×16 grid of 36 m chunks.",
+    "Orca exit preserves coast state; deck walking is p.deck and rail jump unboards into p.railLeap; Minecart is motorArt 40/wheels 41, redstone lays powered tiles; plane is motorArt 42. Thor aesir 21–27, Spider cuts 91–97, Hulk gammaCut 29, Deadpool poolCut 30, Steve blockCut and Scout summitCut select renderers."
   ],
-  "basedOnManifest": "dc9737ca2868841e2d2bb3f98cd4a5dd341bbeb67a84f373bc18052938a6652a"
+  "basedOnManifest": "4028f2628cad1389b301223e102c7e7ec308b46e4be7fe878c77af95db70b9c0"
 }
