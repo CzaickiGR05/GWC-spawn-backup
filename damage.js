@@ -25,6 +25,7 @@ if(t.heat>=95&&!t.fuse){t.fuse=time.now+1.65;t.originZ=Math.sign(z)||-1;t.origin
 export function hitRide(t,h,n){let cap=t?.filler;if(cap)t=t.at.parent;if(t?.safetyGlass){crack(t,n,h);return true}let wheel=t?.rolling!==undefined?t:null;let part=t?.coach!==undefined?t:null;if(part)t=t.at.parent;if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;if(!t.ruined&&!wheel)punctureTank(t,h,cap);if(t.ruined||tireHit(t,h,wheel))return true;if(part){let r=t.rotation,c=Math.cos(r.y),s=Math.sin(r.y),x=h.x-t.at.x,z=h.z-t.at.z;dent(part,{x:x*c-z*s,y:h.y-t.at.y,z:x*s+z*c,nx:h.nx*c-h.nz*s,ny:h.ny,nz:h.nx*s+h.nz*c})}else dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);let prior=t.harm||0;wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y,part);if(t.harm>prior)objectHit(t,t.harm-prior);return true}
 // Local engine seams, then secondary fuel/cabin fire outlets. Parent the source, not released smoke.
 const vents={
+ 40:[[.52,.32,-.82],[-.54,.32,-.8],[0,.31,.82]],
  0:[[.39,1.34,-1.53],[-.46,1.32,-1.78],[.7,.58,1.94]],
  1:[[-.51,1.69,2.95],[.56,1.68,3.56],[.12,1.75,4.37]],
  8:[[.38,1.04,1.68],[-.41,1.02,1.84],[0,.73,1.18]],
