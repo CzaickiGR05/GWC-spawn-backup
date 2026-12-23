@@ -10,6 +10,6 @@ export function reveal(cx=canvas.width*.5,preview=false){
  for(let i=0;i<9;i++)layer(`${key}:50%;top:${12+i*9+(i*7%5)}%;height:${i%3+1}px;width:${13+i*7%21}%;background:linear-gradient(to ${dir},transparent,${ink},white);box-shadow:0 0 9px ${ink};animation:dash${dir} ${preview?.29:.53}s ${i%4*.019}s ease-out both;@keyframes dash${dir}{from{transform:translateX(0);opacity:1}to{transform:translateX(${sign*193}%);opacity:0}}`)
  }
  layer(`left:50%;top:50%;width:56%;aspect-ratio:1;border:3px solid #ffe7aa;border-left-color:#58e6ef;border-right-color:#ff8251;border-radius:50%;box-shadow:0 0 18px #56ffff80,inset 0 0 15px #ffb96766;animation:pulseShift ${preview?.31:.52}s ease-out both;@keyframes pulseShift{from{transform:translate(-50%,-50%) scale(.28);opacity:1}to{transform:translate(-50%,-50%) scale(2.1);opacity:0}}`)
- live={left:preview?.4:.68,root:spawn({style:`position:absolute;pointer-events:none;z-index:110;left:${cx-span*.5}px;width:${span}px;top:0;bottom:0;transform:skewX(-7deg);overflow:hidden;mask-image:radial-gradient(ellipse closest-side,black 58%,transparent 100%);`,children:bits})}
+ live={left:preview?.4:.68,root:spawn({style:`position:absolute;pointer-events:none;z-index:110;left:${cx-span*.5}px;width:${span}px;top:0;bottom:0;transform:skewX(-7deg);overflow:hidden;border-radius:45%;`,children:bits})}
 }
 on('frame',(_,dt)=>{if(live&&(live.left-=dt)<=0){destroy(live.root);live=null}})
