@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1565,
-  "updatedAt": "2026-12-23T04:57:39.718Z",
-  "summary": "Gannon’s World Collider routes multi-franchise heroes from title and cast selection into missions and free roam. voyage.js coordinates sessions, while bespoke performer rigs, combat, vehicles and streamed regional worlds supply play; Thor now has 27 rigged aesir forms and a tuned flying/aim camera.",
+  "basedOnSpecVersion": 1578,
+  "updatedAt": "2026-12-23T05:36:22.834Z",
+  "summary": "Gannon’s World Collider routes multi-franchise heroes from title and cast selection into missions and free roam. voyage.js coordinates sessions and regional worlds; custom rigs, combat and vehicle systems supply play, with newly appended Spider-Man, Hulk and Deadpool costume variants.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; islandBuild.js, regional builders and land/ground.js build scenes and terrain; Marvel western destinations route to space 7.",
@@ -18,14 +18,14 @@
     "Interface - select.js button() uses kinetic.js touchFX/focusFX; wiki.js collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate sets teal/navy, ivory, brass and coral; chrome.js capKey/hint/heading; menuTone.js cues.",
     "Screens - titles.js title/settings; select.js world/cast/profile cards and search; skins.js wardrobe; pad.js HUD/pause; chart.js route maps; showroom.js fleet; garage.js vehicle controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js lists 18 cast and 4 worlds; actors.js resolves performers, fitting.js previews them; heroForge.js/ingot.js build rig-bound meshes; aesir.js now draws Thor forms 1–27; Cyclops uses quartz.js/parallels.js.",
-    "Pictures - fitting.js captures live performer busts, including Thor aesir and bespoke Cyclops/SSR Field wardrobe busts; select.js uses cut-out portraits/world cards, lakeMap.js paints routes.",
+    "Characters/models - catalog.js lists 18 cast and 4 worlds; actors.js resolves rigs, fitting.js previews; heroForge.js/ingot.js build rig-bound meshes; aesir.js Thor 1–27; Spider cuts 96–97, Hulk gammaCut 29 and Deadpool poolCut 30 add suits.",
+    "Pictures - fitting.js captures live performer busts; select.js uses cut-out portraits/world cards and lakeMap.js paints routes; Hulk’s weathered olive and Spider’s crimson/indigo suit portraits; Family-Pool thumbnail cdn/value.36ec398d2bab25fd0fbf9cae07e2b17671d5d2c6266de3e7de6a9ebbfb0f6889.webp.",
     "Sounds - heroMix.js/foleyBank.js/exertion.js place character voice and exertion; lakeAudio.js supplies lake beds/accents; menuTone.js plays menu cues; marine.js synthesizes Orca diesel; waterEntry.js selects splash sounds.",
     "Effects/materials - encore.js/aerial.js/silkArc.js/diveMark.js combat FX; wash.js/waterEntry.js/pearl.js water trails, splashes and bubbles; slick.js oil/fire; safetyGlass.js cracked panes; land/ground.js surfaces and indirect lighting.",
     "Repeated play - combat.js delegates hero attacks; closeFight.js guides melee, plunge.js aerial hits; fracture.js/damage.js and attacks produce Gannoids; oil leaks ignite, and hits crack vehicle safety glass."
   ],
   "roots": [
-    "world.yml tools in order: encore, ny, lib/land/light/clouds, profiles/tone/sky/water/sdf/light/indirect/fog/sound, arrival, loadVU, garage, traffic, irisGate, fracture, coach, damage, burning, chassis, quiet, performer/world tools, lakeWorld; order establishes dependencies.",
+    "world.yml tools in order: encore, ny, lib/land/light/clouds, profiles/tone/sky/water/sdf/light/indirect/fog/sound, arrival, loadVU, garage, traffic, irisGate, fracture, coach, damage, burning, chassis, quiet, performer/world tools, lakeWorld before heroForge/spill/pearl/intermission.",
     "you.yml - player's own walk.js/voyage.js state, controls, movement and selected performer; walk.js handles jump/swim and lib/motion collision.",
     "voyage.js - per-player session, destination routing/staging, selection, deployment, free roam and respawn; reads catalog.js and calls Gannoid trails.",
     "eye.js - local camera thing and range settings; follow.js positions it; mainCamera.eye.look controls aim; Thor perspective uses eye.thorShoulder and thorChase ranges.",
@@ -37,21 +37,21 @@
   "shared": [
     "catalog.js - cast/world metadata, economy switch and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it.",
     "fleet.js / outfits.js - vehicle registry and stable skin/equipped choices; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them.",
-    "fitting.js - preview rigs, bust caches, cleanup and turntable; tileBust() selects centered custom thumbnails for Thor aesir, Cyclops Comics and Cap SSR Field; select.js/skins.js/pad.js use busts.",
+    "fitting.js - preview rigs, bust caches, cleanup and turntable; tileBust() selects centered custom thumbnails for Thor aesir, Cyclops Comics and SSR Field wardrobe busts; select.js/skins.js/pad.js use busts.",
     "actors.js / heroForge.js / ingot.js - actors selects rig and skin; heroForge creates rig-bone child meshes; ingot dispatches character geometry including aesir.js Thor and Cyclops quartz.js/parallels.js.",
     "aesir.js / odinson.js / thunder.js / uru.js - Thor model forms, skin metadata, rigged cloak/weapon behavior and uru mesh; ingot.js dispatches aesir forms by skin.aesir.",
     "quartz.js / parallels.js - bespoke Cyclops skin geometry, selected by ingot.js from each skin's quartz index; summers.js supplies skin records.",
-    "outfits.js / castSculpt.js - costume JSON and sculpted motion carriers; rig renderers receive custom motion/body data with stock avatar body parts hidden.",
+    "wade.js records Family-Pool poolCut 30 → mercRig.js positions mercPart.js pieces 1200+ → family.js builds its body; fitting.js frames the new Deadpool portrait.",
     "heroMix.js / foleyBank.js / exertion.js - shared sound placement, character voice banks and movement/health-triggered exertion; roam.js calls exert()."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls and Gannoid balance; Jason uses jEm/jUntil/jCombo/jSwing/jMorph/jBag/jThrow; fire binds PadRT.",
     "catalog.js - cast/world metadata and economy switch; worlds include Crystal Lake Island at space 9; cast[17] is Jason Voorhees and cast[7] Captain America.",
-    "summers.js - Scott Summers/Cyclops cast record, biography, skin categories and variant metadata; each Cyclops skin's quartz index selects its custom model form.",
-    "rogers.js - Steve Rogers skin records; standalone, reel, vanguard and terminal fields select refitted Captain America looks, including locked Supremacy Protocol from GWCOG profile.",
-    "friday.js / cleave.js - Jason rig and local body pose plus machete, knives, Stalker Shift and sleeping-bag ultimate; hockey.js reads encoded gear parts.",
+    "summers.js / rogers.js - Cyclops and Captain America skin records, biographies and variant metadata; quartz indices choose Cyclops geometry, Rogers fields select refitted looks.",
+    "banner.js - Hulk skin records including Brand New Day gammaCut 29; gammaBody.js reads encoded edition/cut for custom body mesh and weathered PBR shading.",
+    "wade.js - Deadpool skin records including Family-Pool visualOverride.poolCut 30; mercRig.js creates/poses parts and mercPart.js draws its custom model.",
+    "spiderProfile.js - Spider-Man skin records Incursion Defense cut 96 and Everybody Gets One cut 97; spiderBody.js reads cut and draws incursion.js or oneSave.js geometry/shaders.",
     "heroForge.js - local heroForge performers create ingot child meshes and own shell/frameID/frameRig; ingot.js draws rig-bone bodies, dispatching Thor aesir.js forms by skin.aesir.",
-    "odinson.js / aesir.js - Thor skin records assign aesir indices 1–27, weaponLoadout and shaderProfile; aesir.js draws those body parts and ingot.js shades their custom material bands.",
     "eye.js / follow.js - eye.js owns local camera look and range fields including thorShoulder; follow.js reads Thor glide/lift and those ranges to place and angle the camera."
   ],
   "flows": [
@@ -62,20 +62,20 @@
     "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js build scenes; lakeWorld.js separately builds/destroys local content in space 9.",
     "catalog.js cast/world records → select.js/fitting.js/roam.js and character rigs; equipped gobCut/vnCut/jCut and skin variants choose body and gear.",
     "actors.js/fitting.js call heroForge.forgeBody → heroForge.step/forgeOne creates ingot children on rig bones and records shell/frame state; ingot.js draws the generated parts.",
-    "odinson.js assigns Thor skins aesir indices, weaponLoadout and shaderProfile → ingot.js dispatches aesir.js geometry and applies material shading; fitting.js forges the same body for portraits.",
-    "odinson.js maps Thor's later seven suits to aesir indices 21–27 → aesir.js finale geometry; thunder.js mounts their cloak/head pieces and follows the per-skin cut values.",
-    "fitting.js model() calls forgeOne for every un-forged preview performer; ingot.js draws the generated shell, and fitting.js caches centeredStudio busts for tileBust() → skins.js wardrobe.",
-    "summers.js adds Cyclops skin records with quartz indices → ingot.js dispatches quartz.js for indices 1–7 and parallels.js above 7; both build variant meshes.",
-    "eye.js writes local aim/range settings → follow.js reads look, thorShoulder and thorChase with Thor glide/lift state to update camera position, shoulder offset, distance and rotation."
+    "odinson.js assigns Thor skins aesir indices and weaponLoadout/shaderProfile → ingot.js dispatches and shades aesir.js geometry; fitting.js forges it, including indices 21–27 finale forms.",
+    "fitting.js model() calls forgeOne for un-forged preview performers; ingot.js draws shells, and fitting.js caches centeredStudio busts for tileBust() → skins.js wardrobe.",
+    "summers.js assigns Cyclops quartz indices → ingot.js dispatches quartz.js for 1–7 and parallels.js above 7; both build variant meshes.",
+    "banner.js gammaCut 29 → gammaBody.js selects savage.js anatomy and weather shader for Hulk; wade.js poolCut 30 → mercRig.js offsets mercPart.js pieces rendered by family.js.",
+    "spiderProfile.js writes cuts 96/97 → spiderBody.js calls incursion.js/oneSave.js for custom mesh and shader; fitting.js queues Everybody Gets One's automatic studio bust."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - player movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason use hero movement hooks; closeFight.js assists melee footwork.",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; fittingRoom suspends roam.",
     "combat.js and hero controllers - attacks vary by hero; plunge.js provides aerial melee and signature landings; damage/UM hooks and Gannoid collection vary reward sources.",
-    "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Gwen has gwenFlow and maryJanes suit geometry.",
+    "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Gwen has gwenFlow and maryJanes suit geometry; Spider cuts 96/97 add separate mesh finishes.",
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and equipped gobCut/vnCut; underwater blasts use depthCharge.",
     "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives, Stalker Shift and sleeping-bag ultimate; lake/finale skin cuts vary gear, wear and pixel treatment.",
-    "heroForge.js / ingot.js - cast rigs animate custom bone-bound body meshes; aesir.js now supplies Thor's 27 rigged suit forms, with later seven forms using finale geometry; Cyclops uses quartz.js/parallels.js.",
+    "heroForge.js / ingot.js - cast rigs animate custom bone-bound meshes; aesir.js supplies Thor forms 1–27, quartz.js/parallels.js Cyclops, gammaBody.js/savage.js Hulk cut 29 and mercRig.js/family.js Deadpool cut 30.",
     "garage.js / marine.js / seakeeping.js / damage.js - vehicles vary by motorArt and terrain/water; Orca uses diesel and hull probes; impacts dent, puncture, crack glass, leak oil and ignite pools."
   ],
   "probableOrphans": [
@@ -88,7 +88,7 @@
     "voyage destination index 4 maps to space 9; roam.js respawn/cast-return and voyage.js transfer distinguish space 9 before other world routing.",
     "Space 9 ground height, roads/sites/routes and map image share cunningham.js; keep lake(x,z) consistent across land/ground.js, lakeWorld.js, lakeMap.js and Orca hull probes.",
     "Orca exit preserves coast state; deck walking is p.deck and rail jump unboards into p.railLeap motion. Preserve lake space across deck, seat, dismount and lakeWorld activation.",
-    "Thor aesir skin indices 21–27 dispatch finale geometry in aesir.js; ingot.js shades rods 623/626 and thunder.js sizes cut 26 cloak. eye.thorShoulder and follow.js air/zoom offsets tune airborne camera framing."
+    "Thor aesir indices 21–27 dispatch finale geometry; Spider cuts 96/97 select incursion/oneSave materials, Hulk gammaCut 29 and Deadpool poolCut 30 select custom meshes; keep profile IDs aligned with renderer dispatch."
   ],
-  "basedOnManifest": "30f2a1ea47be6a6fd5c59aeeb1485eef7b436e9756602a2fa59d8cb91e547b12"
+  "basedOnManifest": "982c57b79dc9ecccd0864abd484159a0df15e361c547b3caad698fc53f06cb51"
 }
