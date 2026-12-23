@@ -4,13 +4,13 @@ function entry(key,name,categoryId,gannoidsValue,description){
  const wet=key==='raft'
  return {id:'brody_'+key,name,categoryId,subcategoryLabel:null,isDefault:key===standard,isGwcogOriginal:false,
  firstAppearance:wet?'Jaws 2 (1978)':'Jaws (1975)',description,
- visualOverride:{modelRef:'brody',materialOverrides:null,accessoryToggles:null,cut:key===standard?null:key,drenched:wet},
+ shaderProfile:'pbr_realistic',visualOverride:{shaderProfile:'pbr_realistic',modelRef:'brody',materialOverrides:null,accessoryToggles:null,cut:key===standard?null:key,drenched:wet},
  thumbnailAsset:null,gannoidsValue,isUnlocked:true,unlockCondition:null}
 }
 export const chiefWardrobe={id:'brody',activeSkinId:'brody_default',skinCategories:[{id:standard,label:'Standard',sortOrder:1},{id:tab,label:'Police Uniform',sortOrder:2}],skins:[
- entry(standard,'Bigger Boat',standard,0,'Weathered Orca hunting gear worn out past the shallows—an open work shirt layered over a heavy knit sweater for the open Atlantic.'),
+ entry(standard,'Bigger Boat',standard,0,'Weathered Orca hunting gear worn out past the shallows—an open work shirt layered over a black crewneck for the open Atlantic.'),
  entry('beach','Beach Day',standard,500,'Off-duty beachwear for keeping a nervous eye on the Amity shoreline from the relative safety of dry sand.'),
- entry('raft','Raft Survivor',standard,1000,'Soaked survival gear tied down with salvage rope during a desperate showdown over Cable Junction.'),
+ entry('raft','Raft Survivor',standard,1000,'A salt-streaked olive field jacket soaked through during a desperate showdown over Cable Junction.'),
  entry('patrol','Jacketed',tab,850,"Chief Brody's full Amity Island patrol uniform with his navy department windbreaker for brisk coastal mornings."),
  entry('summer','Jacketless',tab,750,"Summer patrol uniform stripped down to rolled sleeves and a chief's badge for frantic Fourth of July beach watches.")
 ]}

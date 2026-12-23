@@ -1,12 +1,14 @@
+import {harbor,salt} from './harbor'
 import {build,material} from 'lib/mesh'
 import {cast} from './catalog'
 import {rawLook} from './outfits'
 import {rigs} from './actors'
 export {attributes} from 'lib/mesh'
 export const schema='u16',local=true,bounds=3,pointerEvents='none'
-export const shader=material({}, {},0,{fragment:`let p=c.local*880.;let grain=sin(p.x+p.y*.37+p.z)*sin(p.y-p.z*.6);s.color*=1.+grain*.062*(1.-smoothstep(2.,6.,distance(camera.at,c.at)));`})
+export const shader=material({}, {},0,{fragment:`if(ingot(c.thing)<3200.){${salt}}else{let p=c.local*880.;let grain=sin(p.x+p.y*.37+p.z)*sin(p.y-p.z*.6);s.color*=1.+grain*.062*(1.-smoothstep(2.,6.,distance(camera.at,c.at)));}`})
 const black='#16151b',steel='#939ca5',gold='#d7a64c',red='#a5232b',snow='#e5e2d7'
 export function mesh(m,l,t){let id=t.ingot,k=id%16,n=Math.floor(id/16)-1,i=Math.floor(n/100),skin=cast[i].skins[n%100],v=skin.visualOverride||{},a=JSON.parse(rawLook(rigs,i,skin)),c=i===7,o=i===6,h=i===13,q=i===1,b=i===0,j=i<2,side=k>=9?1:-1
+if(i<2)return build(m,g=>harbor(g,k,q,v.cut),{},{},l)
 let tops=a.wear.filter(w=>w.kind==='top'),last=y=>a.wear.filter(w=>w.kind===y).pop(),shirt=tops.at(-1)||{},sleeve=tops.filter(w=>w.sleeve!==0).pop(),coat=shirt.tone||'#292f3d',denim=last('legs')?.tone||coat,shoe=last('shoes')?.tone||black,flesh=a.skin?.tone||'#c18260',hair=a.hair?.tone||(h?'#b0804b':'#39251d'),belt=last('belt')?.tone||'#48332a',glove=last('gloves')?.tone||flesh,cut=v.cut,sz=h?1.15:c?1.1:o?1:q?1.02:.94
 build(m,g=>{
  function col(x){if(typeof x!=='string'||!x.startsWith('#'))x=black;let rgb=[1,3,5].map(z=>Math.pow(parseInt(x.slice(z,z+2)||'30',16)/255,2.2)),[r,u,d]=rgb,L=Math.cbrt(.412*r+.536*u+.052*d),M=Math.cbrt(.212*r+.681*u+.107*d),S=Math.cbrt(.088*r+.282*u+.63*d),A=1.978*L-2.429*M+.451*S,B=.026*L+.783*M-.809*S;g.color(.21*L+.79*M,Math.hypot(A,B),Math.atan2(B,A)*57.296);g.roughness(v.drenched?.25:x===steel?.32:.64);g.metalness(x===steel||x===gold?.63:0)}

@@ -3,9 +3,9 @@ function skin(key,name,price,description){
  const base=key==='default'
  return {id:'quint_'+key,name,categoryId:'default',subcategoryLabel:null,isDefault:base,isGwcogOriginal:false,
   firstAppearance:'Jaws (1975)',description,gannoidsValue:price,isUnlocked:true,unlockCondition:null,thumbnailAsset:null,
-  visualOverride:{modelRef:'quint',cut:base?null:key,materialOverrides:null,accessoryToggles:null}}
+  shaderProfile:'pbr_realistic',visualOverride:{shaderProfile:'pbr_realistic',modelRef:'quint',cut:base?null:key,materialOverrides:null,accessoryToggles:null}}
 }
-export const orcaWardrobe={id:'quint',activeSkinId:'quint_default',skinCategories:[{id:'default',label:'Standard',sortOrder:1}],skins:[
+export const orcaWardrobe={id:'quint',activeSkinId:'quint_default',skinCategories:[{id:'default',label:'Standalone',sortOrder:1}],skins:[
  skin('default','Iconic',0,"Quint's salt-stained Orca hunting gear—weathered cap, open field jacket, and a shark hunter's glare."),
  skin('bandana','Bandanaed Killer',1000,'Cap off, bandana tied, and leather gloves on—Quint stripped down for serious business on the open deck.'),
  skin('cozy','Cozy Sweater',850,"Heavy marled wool and a salt-scuffed work apron worn down at Quint's shack while boiling shark jaws and rigging gear."),
