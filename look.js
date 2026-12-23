@@ -146,6 +146,7 @@ fn water(w:Water)->vec4f{
  let froth=(1.-smoothstep(.05,.48,abs(rim-spill*2.6)))*(1.-smoothstep(.18,1.2,spill));
  litSea=vec4f(mix(mix(litSea.rgb,crimson,stain*.94),vec3f(.91,.94,1.),froth*.82),litSea.a);
  }}
+ if(distance(w.at,camera.at)<42.){let N=normalize(w.normal);let V=normalize(camera.at-w.at);let facing=clamp(dot(N,V),0.,1.);let spillLight=lamplight(w.at,N)*vec3f(.095,.16,.18)+lamplight(w.at,reflect(-V,N))*(.065+.23*pow(1.-facing,4.));litSea=vec4f(litSea.rgb+spillLight*(1.-smoothstep(31.,42.,distance(w.at,camera.at))),litSea.a);}
  if(orcaWash[2]==0. || u32(camera.space)!=u32(orcaWash[2])){return litSea;}
  let uv=(w.at.xz-vec2f(orcaWash[0],orcaWash[1]))*2.5;
  if(any(uv<vec2f(1.))||any(uv>=vec2f(254.))){return litSea;}
