@@ -3,7 +3,7 @@ import {routeZ} from './pacific'
 import {sound} from 'lib/sound'
 import {alkaliLine} from './principal'
 import {hurt} from './trauma'
-import {north,lane,fade} from './alberta'
+import {ramp,lane,fade} from './alberta'
 let doors=[],hint,wind,stage=0
 const at=(x,y,z)=>[7,x-5000,100.21+y,z-1510],add=(x,y,z,obj)=>spawn({ny:true,passable:true,at:at(x,y,z),...obj}),solid={passable:false,'physics/body':{shape:'mesh',kinematic:true}}
 function build(){doors=[];add(0,0,0,{labGlass:true});for(let bunker of [1,2,3])add(0,0,0,{bunker,passable:true})
@@ -16,12 +16,13 @@ for(let [x,y,z] of [[14,4,19],[14,3,11],[14,1,0],[10,-1,-11],[0,-2,-11],[-4,-3,0
 for(let x of [-11,0])add(x,-9.6,11,{"fx/emit":{mist:.18,push:[0,1,0],lasts:1.2}});add(-28,8,23,{'fx/emit':{mist:1,push:[.35,1,0],lasts:3}});add(-163,-13,6,{size:[236,6,165],'water/body':{clear:2,waves:[.05,.8]},color:[.34,.071,218],passable:false});add(0,0,0,{timberX:1});stage=1}
 function plantLevel(X,Z){return column(X,Z,7)}
 function rootTrees(){
- for(let key of ['timberX','california','borough','coppice'])for(let t of changed(key)){
+ for(let key of ['timberX','california','borough','coppice'])for(let t of (firstRoot?having(key):changed(key))){
  let {x,y,z,space}=t.at;if(space!==7||x> -4510||x< -5760||z>120||z< -2270||key==='timberX'&&t.timberX===1||key==='california'&&t.california!==9&&t.california!==10)continue
  let pine=key==='timberX',h=plantLevel(x,z)
- if(h<.05||Math.abs(z-routeZ(x))<23||z< -53&&z> -1460&&Math.abs(x-lane(z))<(z> -215?16:10)||pine&&z> -110-95*(.5+.5*Math.sin(x*32))){destroy(t);continue}
+ if(h<.05||Math.abs(z-routeZ(x))<23||z< -53&&z> -1460&&ramp(x,z)<11||pine&&z> -110-95*(.5+.5*Math.sin(x*32))){destroy(t);continue}
  t.at.y=h-(pine?.85:key==='california'?1:key==='borough'?.29:.18)
- }}
+ }firstRoot=false}
+let firstRoot=true
 export function step(dt){rootTrees();let label='';for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=v.seat?.at||p.at,x=a.x+5000,y=a.y-100.21,z=a.z+1510,d=a.space===7?Math.hypot(x,z):9999;if(a.space===7&&d<1850&&(!having('bunker').length||!doors.length)){for(let t of having('bunker'))destroy(t);build()}else if(stage&&d<1850){for(let j=0;j<35;j++){let Z=stage>1320?-1510+340*Math.sin(stage*367.72):-80-stage*1.35,X=stage>1320?-5000+325*Math.sin(stage*179.55):lane(Z),r=stage++*177.21,b=Math.sin(r)*.5+.5;X+=(j%2?-1:1)*(10+155*b*b);let Y=plantLevel(X,Z);if(Z< -110&&Y>0&&Math.hypot(X+5000,Z+1510)>63&&Math.abs(X-lane(Z))>9&&Math.hypot(X+5163,Z+1504)>97){let s=5+6*Math.abs(Math.sin(r*7));spawn({ny:true,passable:true,at:[7,X,Y-.5,Z],size:[s,s,s],timberX:Z<-850?3:2,rotation:[0,r,0]})}if(stage>1920){stage=0;break}}}
 let cold=fade((1050-d)/790)*fade((y+48)/33);if(Math.abs(x)<24&&Math.abs(z)<16&&y<11)cold=0;if(cold&&!wind)wind=sound('cdn/sfx-soft-cold-mountain-wind-in-pines-loop.mp3',null,{loop:true,gain:0});if(wind)wind.gain=cold*.32;if(cold>.01&&v.mode===3)for(let j=0;j<3*cold;j++)spawn({ny:true,passable:true,at:[7,a.x+Math.random()*26-13,a.y+7*Math.random(),a.z+26*Math.random()-13],size:[.024,.032,.024],color:[1,0,0],'shape/box':true,ends:time.now+4,flakeX:true});
 if(d<32&&y<0&&Math.sin(time.now*9)>.72)add(-15,-6,2,{ends:time.now+.12,color:[.9,.18,65],"fx/emit":{glow:2,out:2,lasts:.16}});if(d>90){p.xVoice=0;p.xTank=false}if(d>75||v.mode!==3)continue
