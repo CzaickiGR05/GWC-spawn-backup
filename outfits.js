@@ -26,7 +26,7 @@ const fittedLooks=new WeakMap()
 // JSON rig file, serialized person or an existing cast key. Per-layer overrides by garment name/kind.
 import {sculpt} from "./castSculpt"
 export function costume(rigs,i,skin,seated=false){return sculpt(i,rawLook(rigs,i,skin,seated))}
-function rawLook(rigs,i,skin,seated){if(i===7&&skin.visualOverride.service)return service(skin.visualOverride.service);if(i===6&&skin.visualOverride.opticCut)return lookOf(skin.visualOverride.opticCut,seated);
+export function rawLook(rigs,i,skin,seated){if(i===7&&skin.visualOverride.service)return service(skin.visualOverride.service);if(i===6&&skin.visualOverride.opticCut)return lookOf(skin.visualOverride.opticCut,seated);
  const v=skin.visualOverride||{},ref=v.modelRef,base=ref==='quint'?rigs[1]:ref==='brody'?rigs[0]:rigs[i]
  let raw=ref&&(ref.endsWith('.json')||ref[0]==='{')?ref:base.person
  if(!v.cut&&!v.materialOverrides&&!v.accessoryToggles||raw[0]!=='{')return raw

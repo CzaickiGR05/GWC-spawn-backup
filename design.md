@@ -528,3 +528,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Lake wall burns darken the actual siding and its grain with a continuous heat path, not separate surface stamps.
 2026-12-23 — Thor lightning casts short-range blue light along live arcs or matching gold with Odinforce. Overlapping strikes share local peak intensity.
 2026-12-23 — Creator reversed earlier standard body styling for Thor and requested a common sculpt for all five. Fit articulated sleeve and leg contours, hardware and silhouettes to each wardrobe, adapt motion clearance and refresh captures.
+2026-12-23 — Replace the five avatar appearances with original hand-built segmented meshes. Hidden motion carrier retains the exact animation joints, equipment and controls.
