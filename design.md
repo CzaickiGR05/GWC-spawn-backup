@@ -555,3 +555,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 · Brody keeps the cigarette without the tip wisp or drifting smoke, by request.
 
 2026-12-23 · Brody: overlap the upper and lower neck across all five cuts so idle turns stay connected without reducing his gestures.
+
+2026-12-23 · Appended Incursion Defense to Raimi, separate metallic cut on the Spider rig, automatic studio bust. Default and saved IDs unchanged.
