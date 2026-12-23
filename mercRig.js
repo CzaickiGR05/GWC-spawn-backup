@@ -28,7 +28,7 @@ function pose(root,p,dt){
    if(k===6)x*=1.37
    if(k===7&&!seat)y+=.085
    if(k===9&&!gun){x*=1.74;y-=.044}
-   if(k===15){x*=1.23;y+=.034;z+=.129}
+   if(k===15){x*=1.23;y+=.018;z+=.082}
   }
   // Independent torn sleeves, lenses and mismatched pauldrons.
   if((suitId===20||suitId===21||suitId===22||suitId===26)&&(k===3||k===4||k===5)&&(k===5?oSide:x)>0)model+=600
