@@ -1,8 +1,8 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',local=true,shader=material()
+export const schema='u8',local=true,shader=material().replace('return Painted_(',`if(plush(c.thing)>=30.){let row=floor(c.local.y*520.);let snow=fract(sin(dot(floor(c.local.xy*480.),vec2f(17.45,83.1))+floor(camera.time*17.))*1134.);let edge=pow(1.-abs(dot(normal,normalize(camera.at-c.at))),3.);color=color*(.6+.38*snow)+vec3f(.074)*step(.82,snow)+(.32*edge+.03)*(.5+.5*cos(vec3f(0.,2.,4.)+row+camera.time*4.));}return Painted_(`)
 export function mesh(m,l,t){build(m,g=>{
-let k=t.plush,B=[.32,.078,44],W=[.935,.035,84],P=[.72,.116,39],D=[.17,.031,31],G=[.43,.111,132],A=[.95,.17,78],S=[-1,1];let ball=(c,x,y,z,a,b=a,d=a)=>{g.color(...c);g.sphere([x,y,z],[a,b,d],22)},line=(c,p,r)=>{g.color(...c);g.tube(p,r,7)}
+let k=t.plush%30,B=[.32,.078,44],W=[.935,.035,84],P=[.72,.116,39],D=[.17,.031,31],G=[.43,.111,132],A=[.95,.17,78],S=[-1,1];let ball=(c,x,y,z,a,b=a,d=a)=>{g.color(...c);g.sphere([x,y,z],[a,b,d],22)},line=(c,p,r)=>{g.color(...c);g.tube(p,r,7)}
 function fur(c,x,y,z,a,b,d,n=450){ball(c,x,y,z,a,b,d);for(let i=1;i<n;i++){let v=2*i/n-1,u=Math.sqrt(1-v*v),j=i*2.4,X=u*Math.cos(j),Z=u*Math.sin(j),p=[x+a*X,y+b*v,z+d*Z];g.color(c[0]+.055*Math.sin(i*44),c[1],c[2]);g.tri([p[0]-.006*Z,p[1],p[2]+.006*X],[p[0]+.006*Z,p[1],p[2]-.006*X],[p[0]+X*.014,p[1]+v*.019-.012,p[2]+Z*.014])}}
 if(!k){fur(B,0,0,0,.155,.192,.127,1400);fur(W,.023,-.02,-.059,.125,.169,.095,900)}
 if(k===1){fur(B,0,0,0,.192,.134,.14,2000);fur(W,.067,.016,-.091,.089,.08,.063,800);fur(W,0,-.074,-.099,.084,.051,.054);ball(P,0,-.041,-.146,.073,.042,.022);ball([.41,.092,29],0,-.013,-.17,.027,.014,.012);line(D,[[-.052,-.049,-.163],[0,-.041,-.17],[.052,-.049,-.163]],.0024)
@@ -10,7 +10,7 @@ for(let s of S){let x=s*.076;ball(P,x,.012,-.13,.056,.044,.031);ball(W,x,.012,-.
 if(k===2){let edge=[[0,.045,0],[.068,.105,0],[.153,.123,.015],[.241,.073,.027],[.198,.069,.021],[.172,-.014,0],[.122,-.062,0],[.045,-.075,0],[0,-.045,0],[0,.045,0]];line(P,edge,.009);for(let i=1;i<edge.length;i++){g.color(.63+.043*i/4,.112,37);g.tri(edge[i-1],edge[i],[.071,.017,.037]);line([.55,.09,28],[[.071,.017,.035],edge[i]],.0018)}}
 if(k===3||k===4){let arm=k===3;if(arm)fur(B,0,-.048,0,.054,.081,.061);fur(W,0,arm?-.112:-.056,0,.061,.067,.057);for(let i=-1;i<=1;i++)ball(P,i*.029,arm?-.169:-.097,-.037-.014*(1-i*i),.018,arm?.035:.019,.033)}
 if(k===5){line(W,[[0,.18,.03],[0,.105,-.035],[0,0,-.056],[0,-.105,-.035],[0,-.18,.03]],.008);line(A,[[0,.18,.03],[0,0,.16],[0,-.18,.03]],.003)}
-if(k===6){line(A,[[0,0,.14],[0,0,-.19]],.009);g.color(...D);g.cylinder([0,0,-.19],[0,0,-.23],.01,0)}
+if(k===16||k===17){g.emissive(.91,.17,k===16?48:204,3);ball(W,0,0,-.21,.033);line(k===16?A:W,[[0,0,.18],[0,0,-.2]],.009)}if(k===6){line(A,[[0,0,.14],[0,0,-.19]],.009);g.color(...D);g.cylinder([0,0,-.19],[0,0,-.23],.01,0)}
 if(k===7){g.color(...B);g.box([-.17,-.34,-.15],[.17,.09,.15],.04)}
 if(k===8)fur(B,0,0,0,.226,.23,.22,1200)
 if(k===9||k===10){let evil=k===10,c=evil?G:B;ball(c,0,.205,0,.148,.2,.113);ball(c,0,.431,0,.203,.141,.147);ball(evil?[.65,.12,99]:W,0,.19,-.081,.1,.146,.059);for(let s of S){g.color(...c);g.hull([[s*.12,.52,0],[s*.414,.62,.023],[s*.22,.37,0],[s*.18,.45,-.07]]);ball(A,s*.081,.45,-.133,.04,.026,.02);ball(D,s*.081,.45,-.147,.013,.016,.01);line(c,[[s*.11,.32,0],[s*.215,.21,-.064],[s*.22,.245,-.17]],.041);ball(c,s*.09,.053,-.028,.068,.059,.086);for(let i=0;i<5;i++){g.color(...W);g.cylinder([s*.021*i,.39,-.14],[s*.021*i,.357,-.147],.009,0,6)}}}
