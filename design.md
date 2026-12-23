@@ -572,3 +572,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Steve’s nine supplied texture sheets replace hand-painted colors, including default face. Keep slim Alex, legacy reflections, outer layers, white eye emission and 3D portrait capture.
 
 2026-12-23 • Crash panels only belong to Blazer and Orca. Minecart damage uses its own undercarriage outlets instead of missing vents.
+Steve uses his existing 165 HP fallback profile for crash and blast damage too.

@@ -7,7 +7,7 @@ export {attributes,surfaces,textures,shader} from './motorArt'
 export const schema='u8',local=true,bounds=4
 export function mesh(m,l,t){sculpt(m,t.coach<6?0:1,true,t.coach,t.traffic)}
 const {sin,cos,min,max,abs}=Math
-function parts(t){if((t.motorArt!==0&&t.motorArt!==1))return [];if(!t.panels)t.panels=(t.motorArt===0?[0,1,2,3,4,5]:[6,7,8,9,10]).map(i=>{let a=mounts[i],p=spawn({coach:i,...(t.traffic?{traffic:t.traffic}:{}),at:[t,a[0]+a[3],a[1]+a[4],a[2]+a[5]],rotation:[0,0,0],passable:false});p.joint={i,q:0,w:0,load:0};return p});return t.panels}
+function parts(t){if(t.motorArt!==0&&t.motorArt!==1)return [];if(!t.panels)t.panels=(t.motorArt===0?[0,1,2,3,4,5]:[6,7,8,9,10]).map(i=>{let a=mounts[i],p=spawn({coach:i,...(t.traffic?{traffic:t.traffic}:{}),at:[t,a[0]+a[3],a[1]+a[4],a[2]+a[5]],rotation:[0,0,0],passable:false});p.joint={i,q:0,w:0,load:0};return p});return t.panels}
 export function stress(t,n,z,x,only){for(let p of parts(t)){let j=p.joint;if(!j||j.free)continue;let i=j.i,a=mounts[i];let force=only?(only===p?n:0):n*(i===6?(z>0?1:.16):i>=7?(z<0?1:.28):i<2?(x*a[0]>0?.82:.35):Math.sign(a[2])===Math.sign(z)?1:.11);j.load+=force;j.w+=force*3/a[6]}}
 function release(t,p,j,a,blast){let b=t.at,r=t.rotation,h=r.y,c=cos(h),s=sin(h),x=p.at.x,z=p.at.z,y=p.at.y,i=j.i
  let f=(blast?10:3.4)*Math.sqrt(19/a[6]),u=f*(x*.75+sin(i*13)*.4),v=f*(z*.39+cos(i*4)*.28)-(t.roadV||0)
@@ -15,7 +15,7 @@ function release(t,p,j,a,blast){let b=t.at,r=t.rotation,h=r.y,c=cos(h),s=sin(h),
  j.flight={x:u*c+v*s,y:f*(blast?1.1:.55),z:v*c-u*s,spin:f*.76,yaw:sin(i+1)*f*.64,roll:cos(i+1)*f*.5,car:t};p.passable=true;p.ends=time.now+18;j.free=true
  if(!blast)sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',p,{rate:1.38,gain:.5})}
 export function step(dt){for(let p of having('coach'))if(p.joint?.free){if(p.joint.flight)flyPanel(p,dt);else destroy(p)}else if(!p.joint?.free&&p.at.parent?.motorArt===undefined)destroy(p)
- for(let t of having('motorArt')){if((t.motorArt!==0&&t.motorArt!==1)&&t.panels?.length){for(let panel of t.panels)if(panel?.at)destroy(panel);t.panels=[]}if(t.motorArt>1||!t.at)continue
+ for(let t of having('motorArt')){if(t.motorArt!==0&&t.motorArt!==1&&t.panels?.length){for(let panel of t.panels)if(panel?.at)destroy(panel);t.panels=[]}if(t.motorArt>1||!t.at)continue
  let list=parts(t),v=t.roadV||0,acc=max(-16,min(16,(v-(t.lastRoad||0))/max(dt,.001)));t.lastRoad=v
  for(let p of list){let j=p.joint;if(!j||j.free||!p.at)continue;let i=j.i,a=mounts[i],door=i<2||i===6,sign=i===0||i===6?-1:1,open=i===6&&!!t.visit||i===0&&(t.boarding||t.bailDoor>time.now),limit=i===2?1.15:i===3?1.59:i>=4&&i<=5?.9:1.32
  if(t.ruined||j.load>=a[8]){release(t,p,j,a,t.ruined);continue}
