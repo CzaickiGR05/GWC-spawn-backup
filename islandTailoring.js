@@ -1,6 +1,6 @@
 // Amity tailoring. Measurements in millimetres from the articulated pivots.
 export function harbor(g,k,q,t){
- const band=t==='bandana',cozy=t==='cozy',town=t==='town',raft=t==='raft',summer=t==='summer',pat=t==='patrol',pol=pat||summer,boat=!q&&!t,beach=t==='beach',short=summer||beach,field=q&&!cozy&&!town,open=boat||pat||q&&!cozy
+ const band=t==='bandana',cozy=t==='cozy',town=t==='town',raft=k!==0&&t==='raft',summer=t==='summer',pat=t==='patrol',pol=pat||summer,boat=!q&&!t,beach=t==='beach',short=summer||beach,field=q&&!cozy&&!town,open=boat||pat||q&&!cozy
  const face=q?'bc7955':'c78a68',shade=q?'94583e':'a96c50',hair=q?'45332b':raft?'241c1a':'402c23',salted='86776a',ink='19191e',navy='203044',metal='b7b4a7',gold='e1b362',cream='e6e1cd',blue='5881a2',tan='c9b790',coat=field?'646346':town?'302e30':cozy?'99958b':boat?'b0b2ac':raft?'5a6047':summer?tan:navy,pants=beach?'b7a27b':town?'454144':q?'29282b':'282c39',glove=band?'734930':boat?'766659':face,shoe=band?'704734':beach?'d3cbb1':'28272a',s=k>=9?1:-1,pi=Math.PI,S=Math.sin,C=Math.cos
  g.scale(.001,.001,.001);g.smooth(1.2)
  function paint(c,r=c===metal||c===gold?.27:c===face?.56:c===coat&&raft?.39:c===coat&&cozy?.97:c==='262c32'?.31:.87){let [x,y,z]=[0,2,4].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2),a=Math.cbrt(.412*x+.536*y+.052*z),b=Math.cbrt(.212*x+.681*y+.107*z),d=Math.cbrt(.088*x+.282*y+.63*z),u=1.978*a-2.429*b+.451*d,v=.026*a+.783*b-.809*d;g.color(.21*a+.79*b,Math.hypot(u,v),Math.atan2(v,u)*180/pi);g.roughness(r);g.metalness(c===metal||c===gold?.78:0)}

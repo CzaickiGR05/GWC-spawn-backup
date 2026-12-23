@@ -531,3 +531,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Replace the five avatar appearances with original hand-built segmented meshes. Hidden motion carrier retains the exact animation joints, equipment and controls.
 
 2026-12-23 — Amity: replace the shared shell on Brody and Quint only with separate facial sculpture, shaped garment layers and realistic PBR across the 5 + 4 existing cuts. Preserve moves, attachment bones, ids and defaults; fresh live bust cache.
+
+2026-12-23 — Raft Survivor now wears the same head, hair and aviators as all Brody outfits instead of a wet bare face. Keep the wet jacket.

@@ -2,7 +2,7 @@
 const tab='police_uniform',standard='default'
 function entry(key,name,categoryId,gannoidsValue,description){
  const wet=key==='raft'
- return {id:'brody_'+key,name,categoryId,subcategoryLabel:null,isDefault:key===standard,isGwcogOriginal:false,
+ return {id:'brody_'+key,headVersion:2,name,categoryId,subcategoryLabel:null,isDefault:key===standard,isGwcogOriginal:false,
  firstAppearance:wet?'Jaws 2 (1978)':'Jaws (1975)',description,
  shaderProfile:'pbr_realistic',visualOverride:{shaderProfile:'pbr_realistic',modelRef:'brody',materialOverrides:null,accessoryToggles:null,cut:key===standard?null:key,drenched:wet},
  thumbnailAsset:null,gannoidsValue,isUnlocked:true,unlockCondition:null}
