@@ -21,9 +21,9 @@ fn fragment(c:VertexOutput)->vec4f{
  let bend=sin(p.x*8.+p.z*6.)*.055+.014*sin(p.z*35.);
  let n=normalize(c.normal+vec3f(bend,0.,.045*sin(p.x*9.-p.z*7.)));
  let refl=reflect(-eye,n);let fres=pow(1.-abs(dot(eye,n)),4.);
- let glint=pow(max(0.,cos(10.*refl.x+5.*refl.z+2.*bend)),110.);
- let edgelight=smoothstep(.87,.92,d)*smoothstep(.12,.8,sin(p.z*6.+p.x*4.+eye.x*5.));
- let glass=vec3f(.026,.014,.006)*(.8+.26*sin(28.*p.x+14.*p.z+bend*12.))+vec3f(.075,.069,.057)*fres+vec3f(.41,.33,.21)*(glint*.65+edgelight*.36);
+ let glint=pow(max(0.,cos(7.*refl.x+4.*refl.z+.6*bend)),110.);
+ let edgelight=smoothstep(.72,.95,d)*.016;
+ let glass=vec3f(.026,.014,.006)*(.8+.26*sin(28.*p.x+14.*p.z+bend*12.))+vec3f(.075,.069,.057)*fres+vec3f(.41,.33,.21)*(glint*.48+edgelight);
  let rim=smoothstep(.54,.9,d);let hot=smoothstep(.06,.98,t);
  let molten=vec3f(3.8,.49,.025)*hot*(.3+grain*.29+exp(-abs(d-.53)*8.))+vec3f(2.,1.4,.26)*hot*hot*hot*(1.-rim);
  return vec4f(fogged(glass+molten,p),1.);}
