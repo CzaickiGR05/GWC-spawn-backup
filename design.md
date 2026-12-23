@@ -488,3 +488,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Leaving submerged Jason by wheel or same-world character select places the replacement at the water surface at his exact X/Z, clearing dive and lakebed motion.
 2026-12-23 • Crystal Lake underwater shifts to dark pine green with depth, retaining dim illumination looking upward at night.
 2026-12-23 • Crystal Lake: matte submerged soil and fixed world-space diffuse light patches on deep silt, no camera-driven highlights.
+2026-12-23 • Underwater Crystal Lake fully obscures distant terrain and the shore above the surface, preserving a soft overhead glow.

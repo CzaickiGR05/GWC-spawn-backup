@@ -283,12 +283,15 @@ fn exposure(luminance:f32)->f32{return .92;}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,scene(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
  if(lunarGod_count()>0u){let god=lunarGod_k(0u);let epoch=lunarGod(god);let dark=smoothstep(0.,.44,epoch)*(1.-smoothstep(2.15,2.85,epoch));let r2=uv-.5;let farD=smoothstep(9.,38.,depth(uv));let lightness=dot(c,vec3f(.23,.68,.09));let dusk=mix(c,vec3f(lightness),.58)*mix(vec3f(.55,.76,.99),vec3f(.044,.089,.206),farD);c=mix(c,dusk,dark*min(1.,.84+dot(r2,r2)*1.7));}
  if(u32(camera.space)==9u&&camera.at.y< -1.55){
- let dist9=depth(uv);let fog9=1.-exp(-.088*max(0.,dist9-2.));
+ let raw9=depth(uv);let dist9=select(4000.,min(raw9,4000.),raw9>0.);
  let deep9=smoothstep(2.,32.,-camera.at.y);
  let lens9=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);
  let ray9=normalize(camera.forward+camera.right*lens9.x+camera.up*lens9.y);
  let lift9=max(0.,ray9.y);
  let bed9=camera.at+ray9*dist9;
+ // Looking out of the water sees only diffuse surface glow, never a far bank or sky cutout.
+ let surface9=smoothstep(-2.25,-1.53,bed9.y)*smoothstep(0.,.05,ray9.y);
+ let fog9=max(surface9,mix(1.-exp(-.088*max(0.,dist9-2.)),1.,smoothstep(12.,27.,dist9)));
  let sea9=mix(vec3f(.0013,.0065,.0048),vec3f(.006,.028,.019),lift9)*mix(1.65,.72,deep9);
  let near9=sqrt(max(c,vec3f(0.)))*vec3f(.123,.295,.185)*mix(1.32,.79,deep9)+vec3f(.00045,.0016,.001);
  // The deep silt has no reflective surface film. Sample its diffuse wash in lake coordinates.
