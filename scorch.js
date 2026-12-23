@@ -4,7 +4,27 @@ export const schema={mat:'u8',heat:'f32',span:'f32'},local=true,pointerEvents='n
 export function step(t,d){t.scorch.heat=Math.max(0,t.scorch.heat-d*.48)}
 export const attributes={trackUV:'float32x2'}
 export function mesh(m){for(let [x,y] of [[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])m.vertex(x*.5,y*.5,0,x,y)}
-export const shader=`struct VertexOutput{at:vec3f,uv:vec2f}
+const chars=new Float32Array(8*33)
+export const buffers={timberBurn:chars}
+let nextChar=0
+function sear(j,id,h,t,r){let old=j[id],{x,y,z}=h
+ let join=old?.wood&&old.t>t-.16&&Math.hypot(old.x-x,old.y-y,old.z-z)<1.6
+ let a=join?old:h,slot=nextChar
+ if(join&&Math.hypot(old.x-x,old.y-y,old.z-z)<.085){chars[old.slot*8+7]=1;old.t=t;return}
+ nextChar=nextChar%32+1;slot=nextChar;chars.set([a.x,a.y,a.z,r,x,y,z,1],slot*8);j[id]={x,y,z,slot,t,wood:true}
+}
+on('frame',(now,dt)=>{let count=0;for(let i=1;i<=32;i++){let k=i*8;if(chars[k+3]>0){chars[k+7]-=dt*time.scale*.62;if(chars[k+7]< -12)chars[k+3]=0;count=i}}
+ if(count||chars[0]){chars[0]=count;gpu.writeBuffer(chars)}})
+export const shader=`var<storage,read> timberBurn:array<vec4f>;
+fn timberAsh(p:vec3f)->vec2f{
+ var result=vec2f(0.);let n=u32(timberBurn[0].x);
+ for(var i=1u;i<=n;i++){
+ let a=timberBurn[2u*i];let b=timberBurn[2u*i+1u];let u=b.xyz-a.xyz;let v=p-a.xyz;
+ let e=v-u*clamp(dot(u,v)/max(.00001,dot(u,u)),0.,1.);let d=dot(e,e);
+ if(a.w>0. && d<a.w*a.w*1.4){let grain=fract(sin(dot(floor(p*120.),vec3f(17.,39.,27.)))*1137.);let w=sqrt(d)/a.w+.15*grain+.055*sin(p.y*79.);let soot=1.-smoothstep(.41,1.08,w);result=max(result,vec2f(soot,soot*max(0.,b.w)*(.34+.66*grain)));}}
+ return result;
+}
+struct VertexOutput{at:vec3f,uv:vec2f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{return VertexOutput(toWorld(v.at,k),v.trackUV);}
 fn fragment(c:VertexOutput)->vec4f{
  let k=c.thing;let m=scorch_mat(k);let t=scorch_heat(k);let p=c.at;let grain=fract(sin(dot(floor(p*113.),vec3f(17.,39.,27.)))*1137.);
@@ -34,6 +54,7 @@ fn fragment(c:VertexOutput)->vec4f{
 const {sin,cos,atan2,hypot,abs}=Math
 export function trail(p,j,h,i,r,mat){
  let {x,y,z,nx,ny,nz,thing}=h,t=time.now,space=p.at.space,id='burn'+i,last=j[id]
+ if(space===9&&Math.abs(ny)<.65&&(thing?.lakePart||thing?.packanack)){sear(j,id,h,t,Math.max(.21,r));return}
  if(Math.abs(ny)<.65){if(thing?.packanack||thing?.lakePart)mat=thing.lakePart===3||thing.lakePart===7?"stone":"wood";r=Math.max(.18,r);let b=mainCamera.at;if((b.x-x)*nx+(b.y-y)*ny+(b.z-z)*nz<0){nx=-nx;ny=-ny;nz=-nz}}
  if(mat==='water'||thing?.broken){j[id]=null;return}
  if(p.voyage.hero===6&&fuses(h,space)){mat='fused';r=Math.max(.118,r*.79)}
@@ -42,7 +63,7 @@ export function trail(p,j,h,i,r,mat){
  if(hypot(dx,dy,dz)>5||abs(dx*nx+dy*ny+dz*nz)>.045)dx=dy=dz=0
  else if(hypot(dx,dy,dz)<r*.57&&last.mark?.at){last.mark.scorch.heat=1;last.mark.ends=t+(mat==='fused'?65:20);last.t=t;return}}
  let len=hypot(dx,dy,dz),angle=len?atan2(dy*cos(pitch)+(dx*sin(yaw)+dz*cos(yaw))*sin(pitch),dx*cos(yaw)-dz*sin(yaw)):0
- let width=2*r,length=len+width*(len||mat==='fused'?1:1.85),off=(abs(ny)<.65?(thing?.packanack?.025:.059):.017)+.003*sin(t*7)
+ let width=2*r,length=len+width*(len||mat==='fused'?1:1.85),off=(abs(ny)<.65?(.004):.017)+.003*sin(t*7)
  let mark=spawn({at:[space,x-dx*.5+nx*off,y-dy*.5+ny*off,z-dz*.5+nz*off],rotation:[pitch,yaw,angle],size:[length,width,.025],scorch:{span:length/width,heat:1,mat:Math.max(0,['road','stone','wood','metal','glass','sand','grass','fused'].indexOf(mat))},passable:true,ends:t+(mat==='fused'?65:20)})
  j[id]={x,y,z,nx,ny,nz,t,thing,space,mat,mark}
 }

@@ -525,3 +525,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Solid camp props, Packanack furniture, rocks, railings, dock supports and pine cores. Keep foliage, ladder prompts, effects and active canoe passable.
 2026-12-23 — Wall trails follow facing normals, sit outside siding and cool into char on timber.
 2026-12-23 — My threshold for landing dialogue is now a hard landing after 7 m or more of descent rather than speed alone. Minor drops no longer trigger landing grunts.
+2026-12-23 — Lake wall burns darken the actual siding and its grain with a continuous heat path, not separate surface stamps.
