@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const local=true,schema={part:'u8',ink:'u8',hp:'f32',heat:'f32',out:'f32'},bounds=1.55
+export const local=true,schema={part:'u8',cut:'u8',ink:'u8',hp:'f32',heat:'f32',out:'f32'},bounds=1.55
 // The cutting field is in bind coordinates. The outer rim frays first;
 // ahead of the moving aperture the exposed fibres run along the muscle.
 export const shader=material(null,null,0,{
@@ -20,7 +20,7 @@ if(M>.85){
  s.emissive+=vec3f(.71,.84,1.)*(.045+.42*glint);s.roughness+=.055*speck;
  if(M>.965){let h=adamant_heat(c.thing);let white=smoothstep(.1,.73,v+.11*sin(47.*p.y+camera.time*24.));s.emissive+=h*mix(vec3f(5.,.63,.04),vec3f(8.,4.1,1.5),white);s.color*=.91+.09*sin(3700.*p.z);}
 }else{
- if(part==0.){let x=abs(p.x);let y=p.y;let a=abs(p.z);let r=select(.192,.175,p.z>0.);
+ if(part==0. && adamant_cut(c.thing)==0.){let x=abs(p.x);let y=p.y;let a=abs(p.z);let r=select(.192,.175,p.z>0.);
  let stripe=min(min(abs(y-.267-.13*x)-.19*x,abs(y-.239+.28*x)-.17*x),abs(y-.169+.36*x)-.142*x);
  if((stripe<0. && x>.009 && y>.073)||(y>.34&&y<.54&&abs(x-.096-.55*(y-.34))<(y-.34)*.28)){s.color=vec3f(.006,.008,.014);s.roughness=.49;}
  }
@@ -35,7 +35,7 @@ if(M>.85){
  tissue*=1.-.78*smoothstep(.145,.214,d);s.color=mix(s.color*.52,tissue,smoothstep(0.,.018,d));s.roughness=.44;s.emissive=vec3f(0.);}
  }
 }
-if(adamant_ink(c.thing)>.5){
+if(adamant_ink(c.thing)==1.){
  // Three flat press colours, a navy keyline and a small shadow-only dot screen.
  let N=normalize(normal);let V=normalize(camera.at-c.at);
  let L=normalize(vec3f(-.56,.87,.27)+.47*V);
@@ -57,6 +57,49 @@ if(adamant_ink(c.thing)>.5){
  let fill=smoothstep(.19,.24,edge);
  print=mix(ink,print,fill);
  s.color=print*.24;s.emissive=s.emissive+print*.76;s.roughness=.99;s.metalness=0.;
+}else if(adamant_ink(c.thing)>1.){
+ let series=adamant_ink(c.thing);
+ let N=normalize(normal);let V=normalize(camera.at-c.at);let L=normalize(vec3f(-.61,.93,.21)+.46*V);
+ let light=dot(N,L);let rim=abs(dot(N,V));let gloss=dot(N,normalize(L+V));
+ let dark=vec3f(.002,.002,.007);let cool=vec3f(.045,.076,.14);
+ let base=s.color;let hard=1.-smoothstep(.3,.8,s.roughness);
+ var tone=base;var width=.195;
+ if(series==2.){
+  // Modern: clean cool shadow shapes against warm contour light.
+  tone=base*mix(vec3f(.27,.29,.46),vec3f(1.06,1.,.95),smoothstep(-.075,.02,light));
+  tone+=base*.18*smoothstep(.56,.63,light)+vec3f(.26,.36,.47)*smoothstep(.94,.98,gloss)*(.23+hard);
+  if(rim<.34 && light<.02){tone+=cool*.76;}width=.145;
+ }else if(series==3.){
+  // Bold 90s: broad ink pools, sharp block highlights, electric blue bounce.
+  tone=mix(dark,base*vec3f(.52,.45,.58),smoothstep(-.28,-.26,light));
+  tone=mix(tone,base*1.13,smoothstep(.17,.19,light));
+  if(light>.73){tone+=vec3f(.18,.16,.11);}if(light<-.12&&rim<.45){tone+=vec3f(.014,.082,.19);}width=.25;
+ }else if(series==4.){
+  // Painted leather and linen: directional brushwork in model space.
+  let stroke=sin(118.*uv.x+39.*uv.y+sin(67.*uv.y)*1.9)*cos(315.*uv.y-59.*uv.x);
+  let value=light+.068*stroke;
+  tone=base*mix(vec3f(.25,.22,.33),vec3f(1.29,1.09,.81),smoothstep(-.66,.63,value));
+  tone+=vec3f(.28,.17,.062)*smoothstep(.78,.91,gloss)*(.36+hard)+cool*(1.-smoothstep(.13,.4,rim));width=.107;
+ }else if(series==5.){
+  // Anime two-tone shadow with a graphic cut of reflected cyan.
+  tone=base*select(vec3f(.39,.52,.71),vec3f(1.16,1.11,1.09),light>.03);
+  if(light<-.41){tone*=.36;}if(light>.71&&gloss>.86){tone+=vec3f(.19,.23,.25);}
+  if(rim<.31&&N.x>.18){tone+=vec3f(.021,.18,.26);}width=.177;
+ }else{
+  // McFarlane: blue-black silhouettes and broken, tapering nib highlights.
+  let nib=sin(238.*(p.y+.47*p.z)+17.*p.x+sin(54.*p.y)*.84);
+  let key=light+.12*nib;
+  tone=mix(dark,base*.39,smoothstep(-.14,-.11,key));tone=mix(tone,base*1.1,smoothstep(.31,.34,key));
+  if(gloss>.88||rim<.39&&N.x<-.38){tone+=vec3f(.064,.106,.17)*(.7+.3*nib);}if(gloss>.959){tone+=vec3f(.39,.5,.64);}width=.215;
+ }
+ if(M>.85){let streak=abs(dot(N,normalize(vec3f(.81,.61,.04))));tone=select(vec3f(.036,.09,.14),vec3f(.48,.73,.89),streak>.34);if(streak>.72||abs(streak-.2)<.07){tone=vec3f(1.65);}}
+ tone=mix(dark,tone,smoothstep(width-.02,width+.02,rim));
+ s.color=tone*.22;s.emissive+=tone*.78;s.metalness=0.;s.roughness=.97;
+}
+if(M>.965 && adamant_cut(c.thing)==9.){
+ let heat=adamant_heat(c.thing);let v=abs(dot(normalize(camera.at-c.at),normal));
+ let plasma=mix(vec3f(1.82,.006,.54),vec3f(4.4,.71,2.28),smoothstep(.31,.96,v));
+ s.emissive=mix(plasma,s.emissive,heat);s.color*=heat;
 }`}).replace('struct VertexOutput {','struct VertexOutput { logan: vec3f,')+`
 fn loganTear(p:vec3f,k:Thing)->f32{
  let part=adamant_part(k);let t=min(.898,1.-adamant_hp(k)*.01);let u=p.x+.64*p.z;
@@ -73,6 +116,10 @@ fn loganTear(p:vec3f,k:Thing)->f32{
  return t-min(gate,cut+.87*max(0.,t-.32))+rag;
 }
 fn keep(c:VertexOutput)->bool{
+ if(c.material.y>.965 && adamant_cut(c.thing)==9. && c.logan.y<-.118){
+  let density=fract(52.982*fract(dot(c.pixel.xy,vec2f(.06711,.00584))));
+  if(density>.76+.25*adamant_heat(c.thing)){return false;}
+ }
  if(c.material.y>.85||adamant_part(c.thing)>=8.||adamant_hp(c.thing)>68.){return true;}
  return loganTear(c.logan,c.thing)<.208;
 }`

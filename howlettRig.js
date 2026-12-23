@@ -4,7 +4,9 @@ import {cheer} from './airtime'
 import {mutation} from './mutant'
 import {scents} from './wildSense'
 const {sin,cos,min,max,hypot,abs,PI}=Math,clamp=n=>min(1,max(0,n))
-export function brawler(at,r,skin=logan.skins[0]){let o=spawn({at,rotation:[0,r,0],passable:true,fitting:true});o.bits=[];o.finish=skin?.shaderProfile||'pbr_realistic';pose(o,null,0);return o}
+const finishes=['pbr_realistic','cel_comic_80s','cel_comic_modern','cel_comic_90s_bold','cel_comic_cosmic_painterly','cel_anime_tokon','cel_comic_mcfarlane']
+function wear(o,skin){o.finish=skin?.shaderProfile||'pbr_realistic';o.cut=skin?.visualOverride?.howlettCut||0}
+export function brawler(at,r,skin=logan.skins[0]){let o=spawn({at,rotation:[0,r,0],passable:true,fitting:true});o.bits=[];wear(o,skin);pose(o,null,0);return o}
 // A root at the soles, pelvis at 78 cm. Alternate support feet; torso leads the cut.
 function pose(o,p,dt){
  let v=p?.voyage,t=time.now,j=p?.feral||{},m=p?.motion.move,seat=v?.seat,sw=m?.swims&&!seat,air=m?.airborne&&!sw&&!seat,down=p?.fallState||v?.hp<=0
@@ -17,8 +19,8 @@ function pose(o,p,dt){
  o.step=(o.step||0)+dt*(5+min(10,speed*1.39));let step=sin(o.step)*run,wave=sin(t*6)
  let out=!p?1:seat?0:j.out?1:max(0,(o.out||0)-dt*4.7);o.out=out
  let heat=hot?min(1,phase*6,(1-phase)*10):0,hp=v?.hp??100
- const ink=o.finish==='cel_comic_80s'?1:0
- function part(parent,k,x,y,z,a=0,b=0,d=0){let u=o.bits[k];if(!u){u=o.bits[k]=spawn({adamant:{part:k,ink,hp,heat,out},at:[parent,x,y,z],rotation:[a,b,d],passable:true})}else{u.at=[parent,x,y,z];u.rotation=[a,b,d];let h=u.adamant;if(h.ink!==ink)h.ink=ink;if(h.hp!==hp)h.hp=hp;if(h.heat!==heat)h.heat=heat;if(h.out!==out)h.out=out}return u}
+ const ink=Math.max(0,finishes.indexOf(o.finish)),cut=o.cut||0
+ function part(parent,k,x,y,z,a=0,b=0,d=0){let u=o.bits[k];if(!u){u=o.bits[k]=spawn({adamant:{part:k,ink,cut,hp,heat,out},at:[parent,x,y,z],rotation:[a,b,d],passable:true})}else{u.at=[parent,x,y,z];u.rotation=[a,b,d];let h=u.adamant;if(h.cut!==cut)h.cut=cut;if(h.ink!==ink)h.ink=ink;if(h.hp!==hp)h.hp=hp;if(h.heat!==heat)h.heat=heat;if(h.out!==out)h.out=out}return u}
  let bent=leap||drop||grip,guard=aim||attack||j.surge>t||hot
  let py=.777+abs(step)*.039-(seat?.075:down?.19:sw?.16:bent?.097:run*.034+land*.19+(guard?.049:0)),bend=down?1.46:sw?-1.12:leap?-.77:drop?-.69:grip?-.38:seat?.085:-.047-run*.21-land*.43+sniff*.046+.037*laugh+.04*shrug+breathe-.16*stroke-(guard?.108:0)
  let yaw=spin?sweep*.7:attack?(c===2?.14:c===0?1:-1)*sweep*.72:idle===1?-.32:em===2?.33:!p?.17:step*.16
@@ -55,7 +57,7 @@ export function step(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.loganRig
  if(v.hero!==20||!v.inGame||p.crossing||v.seat?.motorArt===42){if(o){for(let u of o.bits)destroy(u);destroy(o);p.loganRig=null;if(p.player===me)scents(p,false)}if(v.hero!==20||!v.inGame)p.feral=null;continue}
  if(!o)o=p.loganRig=brawler([p,0,-.9,0],0)
- o.finish=equipped(p,logan).shaderProfile
+ wear(o,equipped(p,logan))
  if(p.player===me)mutation(p,dt)
  relay(p,p.feral??={});pose(o,p,dt)
 }}
