@@ -13,18 +13,20 @@ export function diveCut(p,r,land){const a=p.at,j=p.feral??={};j.blades=time.now+
  if(!land){fx(a,r,3,.21,.14,false,-.36);return}
  j.land=time.now+.36;fx(a,r,4,4.4,.41,false,.11-p.size.y*.5);fx(a,r,3,1.4,.54,true,-.56);cue(p,clang,.8,.8)}
 export function stowClaws(p){let j=p.feral;if(!j)return
- j.hot=j.surge=j.end=j.blades=j.leap=j.land=j.emEnd=j.idleEnd=j.grip=j.hit=j.queue=j.hold=j.run=j.recover=0;j.target=j.burn=j.lock=null}
+ j.hot=j.surge=j.end=j.blades=j.leap=j.land=j.emEnd=j.idleEnd=j.grip=j.hit=j.queue=j.hold=j.run=j.recover=j.pounceCd=0;j.target=j.burn=j.lock=null}
 export function ferocity(p,dt,input,boxes,fish,remove){
  const j=p.feral??={},a=p.at,m=p.motion.move,v=p.voyage,t=time.now,c=mainCamera,r=c.rotation.y,k=c.rotation.x
  const held=input.fire||v.umR.held
  if(j.burn)j.burn=j.burn.filter(w=>{let o=w.o,b=o.at;if(!b||o.valeDead||b.space!==a.space||t>w.next+1)return false;if(t>=w.next){realmHit(p,b.x,b.y+1,b.z,2,9,true,true,true,o);w.next=t+.36;w.left--}return w.left>0})
  if(input.trick&&v.cool<=0){j.surge=t+7;v.cool=20;j.blades=t+9;j.idleEnd=j.emEnd=0;cue(p,'cdn/sfx-heavy-swing-whoosh-thud.mp3',.62);fx(a,r,3,.7,.45,true)}
  let rage=j.surge>t
+ if(j.run&&t>j.leap)j.run=0
  if(p.plunge||j.grip>t){j.hold=0;return}
  let hot=j.hot>t
  if(input.ultimate&&v.charge>=100&&!hot){v.charge=0;j.hot=p.spSafe=t+3;j.blades=t+7;j.emEnd=j.idleEnd=j.queue=j.run=j.leap=j.end=j.hit=j.hold=0;j.pulse=0;j.next=t+.51;j.heading=r;j.bossDone=false;hot=true;p.umLeft=75;cue(p,clang,.67);effort('cdn/sfx-gravelly-adult-man-long-furious-berserker-battle-roar.mp3',p,{gain:1});cue(p,'cdn/sfx-rocket-flare-hiss.mp3',.72,.5)}
  const release=j.hold&&!held&&!hot&&t-j.hold<60
- j.hold=!hot&&held?(j.hold||t):0;j.target=null
+ if(hot&&held)j.blockFire=true;else if(!held)j.blockFire=false
+ j.hold=!hot&&held&&!j.blockFire?(j.hold||t):0;j.target=null
  if(input.fight&&!hot)j.queue=t+.34
  if(!hot&&!release&&!held&&!p.shoulder&&!(j.queue>t||j.end>t||j.run||j.hit))return
  let list=a.space===1?boxes.map(x=>x.t).filter(Boolean):[...foes()];if(fish)list.push(fish)
@@ -60,11 +62,11 @@ export function ferocity(p,dt,input,boxes,fish,remove){
  if(!(j.mist>t)){j.mist=t+.091;let h=j.heading+.55*sin(t*21);fx(a,h,3,.23,.32,true,.23,.7);spawn({at:[a.space,a.x-.6*sin(h),a.y+.23,a.z-.6*cos(h)],passable:true,furnaceVeil:true,ends:t+.108})}
  if(t>=j.next&&j.pulse<11){let i=j.pulse++,last=i===10;j.next+=i===9?.37:.19;cut(j.heading,last?5:i%2,last?118:17,last?8:3.4);if(last)cue(p,'cdn/sfx-heavy-metal-ground-slam.mp3',.79,.97)}return}
  if(held||release||p.shoulder){let aim=pick(true);j.target=aim?.at||null
- if(release&&!(j.retry>t)){let d=aim?max(0,hypot(a.x-aim.at.x,a.z-aim.at.z)-1.13):8.3;j.heading=aim?face(aim):r;j.travel=d;j.run=max(.17,d/35);j.leap=t+j.run+.19;j.retry=j.leap+.27;j.blades=t+5;j.end=j.queue=j.hit=j.idleEnd=j.emEnd=0;cue(p,slash,.69);if(!m.swims&&!m.airborne)m.vy=3.1}}
+ if(release&&!(j.pounceCd>t)){let d=aim?max(0,hypot(a.x-aim.at.x,a.z-aim.at.z)-1.13):8.3;j.heading=aim?face(aim):r;j.travel=d;j.run=max(.17,d/35);j.leap=t+j.run+.19;j.pounceCd=j.leap+.27;j.blades=t+5;j.end=j.queue=j.hit=j.idleEnd=j.emEnd=0;cue(p,slash,.69);if(!m.swims&&!m.airborne)m.vy=3.1}}
  if(j.run){let n=min(j.travel,dt*35);p.rotation.y=j.heading;dash(j.heading,n);j.travel-=n;j.run-=dt;if(j.run<=0||j.travel<=.01){j.run=0;cut(j.heading,2,67,2.95)}return}
  if(j.leap>t)return
  if(j.queue>t&&!(j.end>t||j.recover>t||j.land>t||j.hit)){let o=pick(false);j.lock=o;j.heading=o?face(o):p.strikeYaw??r;j.combo=j.end>t-.6?(j.combo+1)%3:0;j.len=[.32,.34,.5][j.combo]*(rage?.71:1);j.end=t+j.len;j.hit=t+j.len*.41;j.blades=max(j.blades||0,t+5);j.queue=j.emEnd=j.idleEnd=0}
- if(j.end>t||j.hit){let o=j.lock;if(o?.at&&!o.valeDead&&j.hit){j.heading=face(o);dash(j.heading,min(dt*12,max(0,hypot(a.x-o.at.x,a.z-o.at.z)-1.25)))}p.rotation.y=j.heading
+ if(j.end>t||j.hit){let o=j.lock;if(o?.at&&!o.valeDead&&j.hit&&o.at.space===a.space){j.heading=face(o);dash(j.heading,min(dt*12,max(0,hypot(a.x-o.at.x,a.z-o.at.z)-1.25)))}p.rotation.y=j.heading
  if(j.hit&&j.hit<=t){j.hit=0;cut(j.heading,j.combo,[25,32,59][j.combo],j.combo===2?2.68:2.25,j.combo===2)}
  if(j.stop>t)j.end+=dt}
 }
