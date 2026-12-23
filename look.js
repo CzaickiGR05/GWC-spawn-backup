@@ -225,6 +225,11 @@ fn fog(at:vec3f)->vec4f{
 }
 fn hazed(color: vec3f, at: vec3f) -> vec3f {
   let way = at - camera.at; let far = length(way); let to = max(dot(way / max(far, .001), sunDirection()), 0.);
+  if(u32(camera.space)==9u){
+    // Night air: keep the same extinction without scattering Amity daylight onto distant silhouettes.
+    let veil=1.-exp(-airThick*.49*far);
+    return fogged(mix(color,vec3f(.022,.046,.082),veil),at);
+  }
   if(hudsonSky()){
     let skyline=mix(vec3f(.32,.55,.84),vec3f(1.,.84,.63),pow(to,12.));
     let d=max(far-42.,0.);
