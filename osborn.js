@@ -26,7 +26,7 @@ function bit(parent,key,x,y,z,r=0,u=0,v=0,size=1){let l=o.bits[n++];if(!l){l=spa
 o.rotation.z=f*(b*.57+d*PI*2*(j.dx||1));o.rotation.x=f*(j.pitch||0)
 if(j.car){
  const car=j.car,id=car.motorArt,bike=id===24,scoot=id===26,boat=id===1,ford=id===16,bug=id===8,taxi=car.taxi!==undefined
- const [x,y,z,pitch]=bike?[0,.919,.21,-.29]:scoot?[0,.91,.18,-.25]:boat?[0,4.27,1.79,-.1]:ford?[-.347,.82,.12,-.11]:bug?[-.42,.886,.068,-.13]:[-.45,taxi?.62:1.013,.125,-.095]
+ const [x,y,z,pitch]=id===40?[0,.98,.17,-.1]:bike?[0,.919,.21,-.29]:scoot?[0,.91,.18,-.25]:boat?[0,4.27,1.79,-.1]:ford?[-.347,.82,.12,-.11]:bug?[-.42,.886,.068,-.13]:[-.45,taxi?.62:1.013,.125,-.095]
  const u=j.u*j.u*(3-2*j.u),q=1-u,turn=car.turnInput||0
  const body=bit(o,0,x-q*(boat?1.95:bike||scoot?.8:1.17),y+q*(boat?-2:.92-y)+sin(PI*u)*.31,z+q*(boat?1.6:0),pitch,-q*.5)
  bit(body,1,0,.733,-.032,-pitch-.055,.23*turn)

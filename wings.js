@@ -14,7 +14,7 @@ export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=
  b.at=v.seat?.motorArt===24?[v.seat,0,1.15,.15]:[p.previewSkin?5:a.space,a.x,a.y-p.size.y*.5+.407+.018*sin(t*3)+s*.034*sin(u*2)+j*.86+(hit&&f.combo===2?.46*sin(hit*3):0),a.z];b.rotation=[p.rush?-.48:v.hit*.3,r+(hit&&f.combo===1?hit*6.283:0),k===1?e*6.283:.05*s*sin(u)-.17*p.walk.move.right]
  function finish(o,n){let alt=style.edition&&n!==14&&n!==7&&n!==8?style.edition*20+n:0;if(alt){if(o.dragonCut!==alt)o.dragonCut=alt}else if(o.dragonCut)delete o.dragonCut;let ink=palette?.scales;if(ink){if(!o.dyeScales)o.dyeScales={tone:ink};else o.dyeScales.tone=ink}else if(o.dyeScales)delete o.dyeScales}
  finish(b,0);let i=0;function part(n,parent,x,y,z,A=0,H=0,Z=0,w=1){let o=b.bits[i];if(!o||o.drake!==n){if(o)destroy(o);o=b.bits[i]=spawn({drake:n,passable:true,at:[parent,x,y,z],rotation:[0,0,0],size:[1,1,1]})}i++;o.at=[parent,x,y,z];o.rotation=[A,H,Z];o.size=parts?.[n]===false?[.001,.001,.001]:[w,1,1];finish(o,n);return o}
- if(v.seat?.motorArt===26){
+ if(v.seat?.motorArt===26||v.seat?.motorArt===40){
   let seat=v.seat,yaw=seat.barYaw||0
   b.at=[seat,0,1.025,.18];b.rotation=[-.13,0,.18*yaw]
   let head=part(1,b,0,.465,-.37,.12+.024*sin(4*t),yaw*.63,-yaw*.11)
