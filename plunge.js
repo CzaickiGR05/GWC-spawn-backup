@@ -1,3 +1,4 @@
+import {diveCut} from './ferocity'
 import {sweepVU,contactVU} from './rideContact'
 import {sound} from './heroMix'
 import {foes,realmHit} from './realm'
@@ -23,9 +24,9 @@ const kits=[
  [7,88,41,7,0,112], // pumpkin bomb
  [6,91,43,3,0,298], // tendrils
  [4,108,31,2,0,28], // executioner
- [4,82,34,3,0,183],[3.6,72,38,0,0,64]] // Diamond Drop, tuning pick
+ [4,82,34,3,0,183],[3.6,72,38,0,0,64],[4.4,89,42,6,0,46]] // Diamond Drop, tuning pick
 const {sin,cos,hypot,min,max,PI}=Math
-function mark(p,d,land){let a=p.at,h=d.id,r=land?kits[h][0]:.52,y=a.y-(land?p.size.y*.5-.08:0)
+function mark(p,d,land){if(d.id===20)return diveCut(p,d.yaw,land);let a=p.at,h=d.id,r=land?kits[h][0]:.52,y=a.y-(land?p.size.y*.5-.08:0)
  spawn({diveMark:land?h+1:0,at:[a.space,a.x,y,a.z],size:[r,r,r],rotation:[0,d.yaw,0],color:[.82,.18,kits[h][5]],passable:true,ends:time.now+(land?.36:.13)})}
 export function descend(p,m){let d=p.plunge,h=p.voyage.hero;if(!d)return
  if(d.id!==h||d.space!==p.at.space||m.swims||p.voyage.seat){p.plunge=null;return}
@@ -45,10 +46,12 @@ export function descend(p,m){let d=p.plunge,h=p.voyage.hero;if(!d)return
 }
 export function plunge(p,input,boxes,fish,remove){let v=p.voyage,h=v.hero,a=p.at,m=p.motion.move,t=time.now,d=p.plunge
  if(d&&(d.id!==h||d.space!==a.space||v.seat||p.fallState||m.swims)){p.plunge=d=null}
+ if(h===20&&p.feral?.hot>t)return false
  if(h===19&&p.peak?.cook||h===12||v.seat||p.fallState||m.swims)return false
  if(!d){if(!input.fight||input.ultimate||!m.airborne||p.at.parent!=null||p.diveCool>t)return false
  if(h===18){let j=p.craft??={};if(j.burst)return false
  j.fly=false;j.draw=j.release=j.buffer=j.end=j.hit=j.emEnd=j.toss=0}
+ if(h===20){let j=p.feral??={};j.end=j.hit=j.queue=j.run=j.leap=j.hold=j.idleEnd=j.emEnd=0;j.blades=t+5}
  if(h===19&&p.peak){p.peak.wall=false;p.peak.hit=p.peak.end=0}
  p.closeLink=null;p.strikeYaw=undefined
  d=p.plunge={start:t,space:a.space,id:h,yaw:mainCamera.rotation.y,next:0}
@@ -62,13 +65,13 @@ export function plunge(p,input,boxes,fish,remove){let v=p.voyage,h=v.hero,a=p.at
  if(h===15)v.gobFly=false
  if(h===3||h===14){v.spPose=0;if(p.silkKit)p.silkKit.pose=0}
  if((h===4||h===5)&&p.armor)p.armor.slam=p.armor.wave=false
- const [radius,power]=kits[h];sweepVU(p,a,radius,power);mark(p,d,true)
+ const [radius,base]=kits[h],power=h===20&&p.feral?.surge>t?base*1.35:base;sweepVU(p,a,radius,power);mark(p,d,true)
  sound(h===13?'cdn/sfx-thunder-rolling-through-a-stone-temple.mp3':h===6||h===4?'cdn/sfx-punchy-sci-fi-energy-cannon-blast-sharp-crack-low-thump.mp3':h===8||h===17||h===9?'cdn/sfx-heavy-swing-whoosh-thud.mp3':h===11||h===7||h===10?'cdn/sfx-heavy-metal-ground-slam.mp3':'cdn/sfx-heavy-body-thud-on-dirt.mp3',p,{rate:min(1.35,6/radius),gain:.92})
  spawn({at:[a.space,a.x,a.y-p.size.y*.5+.1,a.z],passable:true,'fx/emit':{dust:radius*4,out:radius,lasts:.37,fire:h===2||h===15?23:0},ends:t+.15})
  let list=a.space===7||a.space===4?foes():boxes.map(b=>b.t);if(fish)list=[...list,fish]
  for(let o of list){let b=o?.at;if(!b||o.valeDead||a.space!==b.space)continue
  let x=b.x-a.x,z=b.z-a.z,l=hypot(x,z)||.01
- if(l>radius||Math.abs(b.y-a.y)>3||raycast([a.space,a.x,a.y,a.z],[x/l,0,z/l],max(.01,l-.5),p))continue
+ if(l>radius||Math.abs(b.y-a.y)>3||raycast([a.space,a.x,a.y,a.z],[x/l,0,z/l],max(.01,l-(h===20?.88:.5)),p))continue
  let n=l>radius*.72?Math.round(power*.7):power
  if(o===fish){damageShark(v,max(0,v.boss-n/6),false);o.white.pain=1}
  else if(o.jewel!==undefined){realmHit(p,b.x,b.y,b.z,2,n,true,false,h===2||h===15,o);if(o.at&&!o.valeDead){if(h===3||h===16)o.silkStop=t+1.6;else o.stung=t+.55;if(h===19)o.silkAir={start:t,span:.59,height:1.55}}}
