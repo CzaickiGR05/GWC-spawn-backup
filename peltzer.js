@@ -9,7 +9,12 @@ function bulb(x,y,z,i){let c=[red,gold,snow][Math.abs(i)%3];g.color(...c);g.emis
 function gable(x,y,z,w,h,d){g.color(...white);g.tri([x-w,y,z],[x+w,y,z],[x,y+h,z]);g.color(...wall);g.tri([x-w*.83,y+.06,z+.02],[x+w*.83,y+.06,z+.02],[x,y+h-.1,z+.02]);for(let s of [-1,1]){g.save();g.translate(x,y+h,z-d/2);g.rotate(0,0,-s*Math.atan2(h,w));let l=Math.hypot(w,h)+.09;b(dark,s*l/2,0,0,l,.09,d);b(snow,s*l/2,.09,0,l,.105,d+.08);g.restore()}b(white,x,y-.13,z,w*2,.15,.21)}
 function windowAt(x,y,z,w,h){b(white,x,y-.09,z,w+.22,h+.2,.17);b(dark,x,y,z+.092,w,h,.04);g.emissive(.93,.165,51,1.4);b(warm,x,y+.04,z+.12,w-.1,h-.08,.03);g.emissive(0,0,0,0);for(let s of [-1,1]){g.color(...brown);g.tri([x+s*w*.46,y+h-.04,z+.14],[x+s*w*.19,y+h-.04,z+.14],[x+s*w*.46,y+h*.36,z+.14])}for(let j=1;j<4;j++)b(dark,x,y+h*j/4,z+.16,w,.032,.035);b(dark,x,y,z+.16,.044,h,.05);b(white,x,y+h*.49,z+.19,w,.065,.06);b(snow,x,y-.09,z+.11,w+.31,.07,.28)}
 function roof(x,y,z,w,l,a){g.save();g.translate(x,y,z);g.rotate(a,0,0);b(dark,0,0,0,w,.14,l);b(snow,0,.14,0,w+.06,.16,l+.04);g.restore()}
-for(let [x,w,h,z] of [[0,12,5.23,0],[-8,4,3.48,-.4]]){for(let i=0;i<h;i+=.125){if(x===0&&i<3.02){for(let s of [-1,1])b(wall,s*3.33,i,z,5.34,.126,.14)}else b(wall,x,i,z,w,.126,.14)}for(let s of [-1,1])b(white,x+s*(w/2-.055),0,z+.08,.115,h,.13);b(white,x,h-.12,z,w+.26,.16,.38);for(let s of [-1,1])roof(x,h+1.14,z-4.5+s*2.38,w+.55,5.3,s*.45)}
+for(let [x,w,h,z] of [[0,12,5.23,0],[-8,4,3.48,-.4]]){for(let i=0;i<h;i+=.125){if(x===0&&i<3.02){for(let s of [-1,1])b(wall,s*3.33,i,z,5.34,.126,.14)}else b(wall,x,i,z,w,.126,.14)}for(let s of [-1,1])b(white,x+s*(w/2-.055),0,z+.08,.115,h,.13);b(white,x,h-.12,z,w+.26,.16,.38);for(let s of [-1,1]){
+roof(x,h+1.14,z-4.5+s*2.38,w+.55,5.3,s*.45)
+let X=x+s*w/2;g.color(...wall);g.tri([X,h-.1,z+.25],[X,h+2.43,z-4.5],[X,h-.1,z-9.25]);
+for(let j=0;j<19;j++){let y=j*.125;b(wall,X,h-.044+y,z-4.5,.11,.122,Math.max(.1,9.39-y*4.08))}
+for(let q of [-1,1]){g.save();g.translate(X,h+1.15,z-4.5+q*2.38);g.rotate(.45*q,0,0);b(white,0,-.115,0,.22,.21,5.33);g.restore()}
+}b(snow,x,h+2.37,z-4.5,w+.58,.23,.44)}
 for(let x of [-3.38,0,3.38]){b(white,x,4.32,-.71,1.43,1.92,2.1);windowAt(x,4.48,.37,.95,1.47);gable(x,6.23,.69,.86,.58,3.45)}
 for(let x of [-8.91,-7.18,-4.28,-3.11,4.05])windowAt(x,1.48,x< -6?-.3:x>0?.1:.37,x< -6?1.52:1.12,1.76)
 b(wall,-3.7,1.29,.15,2.65,2.15,.39);gable(-3.7,3.55,.79,1.56,.37,1);for(let x of [-5.27,-2.1]){b(white,x,1.35,.2,.39,1.96,.1);for(let i=0;i<19;i++)b(wall,x,1.4+i*.096,.27,.33,.05,.04)}
