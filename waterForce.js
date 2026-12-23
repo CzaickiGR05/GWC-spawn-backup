@@ -20,7 +20,7 @@ export function currents(p,input){
  if(gap>-.25&&gap<limit){let block=raycast([s,a.x,a.y,a.z],[0,-1,0],a.y-y,p);if(!block||block.y<=y+.12){
  let u=speed>1?m.x/speed:x,w=speed>1?m.z/speed:z,fast=min(1,speed/23),push=min(1.6,mass*((drive?.64:0)+fast*.71+max(0,-m.vy)*.018))*Math.pow(1-max(0,gap)/limit,1.7);
  if(push>.035){let span=.4*mass+.18*max(0,gap),offset=min(1.2,.045*speed),X=a.x-u*offset,Z=a.z-w*offset;airWash(s,X,Z,u,w,fast,push,span);
- if(t>=(p.sprayTick??0)){p.sprayTick=t+.13;for(let side of [-1,1]){let b=side*span*(.72+fast*.48);spawn({at:[s,X+w*b,y,Z-u*b],passable:true,ends:t+.32,"water/wake":{wide:span*(.62+push)},"fx/emit":{mist:push*6,out:push*1.9,push:[w*b*4-u*fast*5,push*1.5,-u*b*4-w*fast*5],lasts:.39}})}}
+ if(t>=(p.sprayTick??0)){p.sprayTick=t+.13;for(let side of [-1,1]){let b=side*span*(.72+fast*.48);spawn({at:[s,X+w*b,y,Z-u*b],passable:true,ends:t+.32,"water/wake":{wide:span*(.62+push)},"fx/emit":{mist:push*.36,out:push*1.9,push:[w*b*4-u*fast*5,push*1.5,-u*b*4-w*fast*5],lasts:.24}})}}
  }}}}
  if(t>=(p.waterTick??0)){
  p.waterTick=t+.17;let y=level(s,a.x,a.z),alt=a.y-y
