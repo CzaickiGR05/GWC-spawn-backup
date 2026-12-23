@@ -10,7 +10,8 @@ export function tavern(add,box,lamp,detail){
  hit(-4.43,0,0,1.1,3.5,.23);hit(1.46,0,0,7.06,3.5,.23);hit(-3,2.6,0,2,1,.24)
  add(X+.12,1.77,Z+.04,{frostPane:true,size:[3.32,1.65,.01]});add(X+3.39,1.77,Z+.04,{frostPane:true,size:[2.16,1.65,.01]})
  for(let [x,y,z,t,f,c] of [[-3,2.92,.23,'DORRY’S',27,'#ffe3a4'],[.12,2.06,.11,'D O R R Y ’ S',14,'#ff5434'],[.12,1.43,.11,'T A V E R N',12,'#ff5434']])add(X+x,y,Z+z,{rotation:[0,0,0],text:t,style:`font:900 ${f}px Georgia;white-space:nowrap;color:${c};text-shadow:0 0 6px #ff5316`})
- for(let x of [-4.18,-1.8,4.7])lamp(X+x,2.18,Z+.62,13,[.93,.104,75]);for(let z of [-3,-8.9])lamp(X,2.46,Z+z,13,[.92,.132,65]);lamp(X-4,2,Z-7,13)
+ function glow(x,y,z,intensity){add(X+x,y,Z+z,{color:[.935,.09,75],'light/lamp':{range:5,intensity,castShadow:false}})}
+ for(let x of [-4.18,-1.8,4.7])glow(x,2.18,.7,1.45);for(let z of [-3,-8.9])glow(0,2.46,z,5);glow(-3.5,2.15,-7,1.3)
  hit(-2.78,0,-7,1,1.13,6);hit(-4.55,0,-7,.66,2.55,6);hit(.65,0,-9.15,2.5,.85,1.42);hit(3.7,0,-10.91,1.62,2,.7)
  for(let z of [-2.6,-5.6])hit(3.82,0,z,1.88,1,2.39)
  // Adjacent tenements frame the pub and a narrow service passage
@@ -22,8 +23,8 @@ export function mesh(m){build(m,g=>{
  function b(c,x,y,z,w,h,d,r=0){paint(c);g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],r)}function rod(c,x,y,z,h,r,R=r){paint(c);g.cylinder([x,y,z],[x,y+h,z],r,R,16)}
  g.surface('pubBrick',2.7);for(let s of [-1,1])b(butter,s*4.9,0,-6,.23,3.5,12);b(butter,0,0,-11.9,10,3.5,.21);b(butter,0,3.5,-6,10,.72,12);g.surface(null,1)
  g.surface('pubOak',2);b(oak,0,.01,-6,10,.064,12);b(dark,0,3.46,-6,10,.1,12);for(let z=-1;z>-12;z-=2)b(oak,0,3.22,z,9.8,.26,.21);g.surface(null,1)
- for(let [x,w,h] of [[-4.44,1.12,3.5],[1.46,7.08,.94]])for(let i=0;i<h/.142;i++)b(butter,x,i*.142,0,w,.14,.32,.009)
- for(let [x,w] of [[-1.85,.49],[2.04,.45],[4.75,.5]])b(butter,x,0,0,w,3.5,.34)
+ for(let [x,w,h] of [[-4.44,1.12,3.5],[1.46,7.08,.94]])for(let i=0;i<h/.142;i++)b([.69,.054,89],x,i*.142,0,w,.14,.32,.009)
+ for(let [x,w] of [[-1.85,.49],[2.04,.45],[4.75,.5]])b([.69,.054,89],x,0,0,w,3.5,.34)
  b(pine,0,2.6,0,10,.97,.34);b(dark,-3,2.59,.18,1.92,.65,.06);for(let y of [2.59,3.22])b(gold,-3,y,.223,1.95,.036,.04)
  for(let x of [-3.93,-2.05]){b(dark,x,0,.14,.16,2.64,.36);for(let y of [.1,2.35,2.51])b(oak,x,y,.15,.26,.12,.45)}
  b(oak,-3.86,.08,-.95,.11,2.48,1.76);b(gold,-3.79,1,-1.63,.09,.31,.06)
