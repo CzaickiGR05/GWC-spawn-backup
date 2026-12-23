@@ -1,3 +1,4 @@
+import {byId as vuSpec} from './fleet'
 // Small moving emitters are below the bounce grid. Attach lights in joint space.
 export const schema='bool',local=true
 const mint=[.85,.185,155],ice=[.9,.092,219],ruby=[.69,.235,23],amber=[.88,.155,79],heat=[.78,.16,46]
@@ -15,6 +16,16 @@ export function step(dt){
  n=0
  let a=mainCamera?.at
  if(a&&[1,4,6,7,9].includes(a.space)){
+ for(let t of having('transfer','hologram','at')){
+  if(t.at.space!==a.space)continue
+  let u=t.transfer.phase,h=t.transfer.height,f=vuSpec.get(t.hologram),w=f?.w||1,l=f?.l||2.2
+  let power=(3+5*w)*Math.min(1,u*8)*(1+.48*Math.sin(u*Math.PI)+.7*u**9)
+  for(let side of [-1,1]){
+   shine(t,side*w,.48+u*h*.27,-side*l*.5,[.84,.145,212],power,4+2*w)
+   shine(t,-side*w,.75+u*h*.65,-side*l*.55,[.68,.22,299],power*.8,4+2*w)
+  }
+ }
+ for(let t of having('strikeFX','at'))if(t.vuFlash&&t.at.space===a.space){let k=Math.max(0,(t.ends-time.now)/.58);shine(t,0,0,0,t.vuFlash,7*k*k,5)}
  for(let t of having('alloy','at')){
  let id=t.alloy,k=id%10,m=Math.floor(id/10),doom=m>=140&&m<180,cl=[108,115,119,153,158,166,168,180].includes(m)?ruby:doom||m===112?mint:m===135?amber:ice
  if(k===0&&!doom&&m!==180)shine(t,0,.41,-.263,cl,.24,1.85)
