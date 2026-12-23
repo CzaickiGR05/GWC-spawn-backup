@@ -34,6 +34,7 @@ function build(i){for(let o of items)destroy(o);items=[];uses=[];rooms=[];active
  }
  if([1,2,3,5,6,7,8,14].includes(i))house(x-36,z-19,['','STORAGE','SARA’S CABIN','FAMILY CRYPT','','FIREWOOD','EQUIPMENT','LAUNDRY','HOLDING CELLS','','','','','','BOATHOUSE'][i])
  if([2,5].includes(i)){B(28,1,12,2,1.4,4,[.4,.12,140]);B(28,2.1,13,2,1,1.5);for(let s of [-1,1])for(let d of [-1,1])B(28+s,1,12+d*1.6,.8,d>0?2:1.3,d>0?2:1.3,black,6)}
+ if(i===4||i===15||i===3){for(let j=0;j<104;j++){let a=j*2.39996,r=11+(j*37%47),u=Math.sin(a)*r,v=Math.cos(a)*r;if(Math.abs(u)<5||Math.abs(v-16)<3)continue;let h=.52+(j%7)*.084;B(u,-.35,v,h,h,h,wood,j%3?5:4);if(j%3===0)B(u,.19,v,1.5,1,2,gray,7)}}
  if(i===4){lamp(x,y+1.7,z-2,17);B(0,1.95,-3.95,1.5,1.4,.1,[.65,.04,63]);for(let j=-4;j<=4;j++){B(.34*j,1.49,-2.5,.14,.42,.14,white);make(x+.34*j,y+1.71,z-2.5,{color:gold,'fx/emit':{fire:.09,glow:.04}})}}
  if([0,5,6].includes(i)){for(let j=-1;j<=1;j++){B(j,1.25,-5.6,1,2.5,1,gray,3);B(j,2.6,-5.5,1,.24,1.2,wood)}B(0,1,-4.9,1.6,1.8,.45,black);make(x,y+.45,z-4.55,{color:gold,'fx/emit':{fire:.3,glow:.16}});for(let s of [-1,1]){B(s*3,.89,0,2,.16,4);for(let a of [-1,1])for(let b of [-1,1])B(s*3+a*.85,.52,b*1.75,.14,.78,.14);for(let a of [-1,1])B(s*3+a*1.3,.56,0,.45,.25,4)}}
  if(i===8){for(let s of [-1,1]){B(39+s*2,1.2,22,1,2,1,red);B(39+s*2,2.4,22,1,.6,1,white)}B(39,4,22,11,.6,7,red)}
