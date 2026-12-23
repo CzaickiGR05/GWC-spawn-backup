@@ -598,3 +598,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 - 2026-12-23 • Minecraft free roam uses the supplied Haggstrom piano loop instead of falling through to Amity.
 
 - 2026-12-23 • Inside The End only, show black void beyond the island instead of ocean, sky and distant terrain.
+
+- 2026-12-23 • Flying toward The End fades the horizon to violet then black, reversing on departure.
