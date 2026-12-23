@@ -23,8 +23,8 @@ let fabric=smoothstep(.56,.77,s.roughness);let wear=sin(v.x*.14+sin(v.y*.04))*si
 s.color*=1.+(loom*fabric*.19+grit*.19)*(1.-smoothstep(1.,4.,distance(c.at,camera.at)))+wear*.13*fabric;
 s.roughness+=grit*.065;
 }else if(ingot(c.thing)>=11712. && ingot(c.thing)<11824.){
-let N=normalize(s.normal);let V=normalize(camera.at-c.at);let L=normalize(vec3f(.42,.85,-.56));let d=dot(N,L);let edge=abs(dot(N,V));let q=c.local*1020.;let dotScreen=sin(q.x+q.z)*cos(q.y-q.z*.36);
-let tone=select(select(.19,.52,d>-.31),1.,d>.12)+select(0.,.24,d>.63)-select(0.,.12,d<.24 && dotScreen>.4);
+let N=normalize(s.normal);let V=normalize(camera.at-c.at);let L=normalize(vec3f(.42,.85,-.56));let d=dot(N,L);let edge=abs(dot(N,V));let q=c.local*550.;let dotScreen=sin(q.x+q.z)*cos(q.y-q.z*.36);
+let tone=select(select(.19,.52,d>-.31),1.,d>.12)+select(0.,.24,d>.63)-select(0.,.069,d<.24 && dotScreen>.4);
 let gleam=select(0.,.38,dot(N,normalize(V+L))>.945 && s.roughness<.52);
 let ink=select(1.,.035,edge<.21);s.color=(s.color*tone+vec3f(gleam))*ink;s.emissive=(s.emissive+s.color*.39)*ink;s.metalness*=.15;
 }else{let p=c.local*880.;let grain=sin(p.x+p.y*.37+p.z)*sin(p.y-p.z*.6);s.color*=1.+grain*.062*(1.-smoothstep(2.,6.,distance(camera.at,c.at)));}`})
