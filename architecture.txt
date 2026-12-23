@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1535,
-  "updatedAt": "2026-12-23T04:01:32.365Z",
-  "summary": "Gannon’s World Collider routes multi-franchise heroes from title and cast selection into missions and free roam. voyage.js coordinates the player session; shared combat, bespoke performer rigs, vehicle damage and streamed regional worlds supply play, including Crystal Lake Island in space 9.",
+  "basedOnSpecVersion": 1542,
+  "updatedAt": "2026-12-23T04:12:07.837Z",
+  "summary": "Gannon’s World Collider routes multi-franchise heroes from title and cast selection into missions and free roam. voyage.js coordinates player sessions; shared combat, bespoke performer rigs, vehicle damage and streamed regional worlds supply play, including Crystal Lake Island in space 9.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; islandBuild.js, regional builders and land/ground.js build scenes and terrain; Marvel western destinations route to space 7.",
@@ -18,14 +18,14 @@
     "Interface - select.js button() uses kinetic.js touchFX/focusFX; wiki.js collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate sets teal/navy, ivory, brass and coral; chrome.js capKey/hint/heading; menuTone.js cues.",
     "Screens - titles.js title/settings; select.js world/cast/profile cards and search; skins.js wardrobe; pad.js HUD/pause; chart.js route maps; showroom.js fleet; garage.js vehicle controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js lists 18 cast and 4 worlds; actors.js resolves performers, fitting.js previews them; heroForge.js and ingot.js build custom rig-bound body meshes, with per-character/skin forms in issue.js, lehighTen.js and islandTailoring.js.",
+    "Characters/models - catalog.js lists 18 cast and 4 worlds; actors.js resolves performers, fitting.js previews them; heroForge.js and ingot.js build rig-bound meshes, with character/skin forms in issue.js, lehighTen.js, terminal.js, vanguard.js and reel.js.",
     "Pictures - fitting.js captures performer busts; select.js uses cut-out portraits and world/logo cards; lakeMap.js paints terrain/routes. Portrait example: cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp.",
     "Sounds - heroMix.js/foleyBank.js/exertion.js place character voice and exertion; lakeAudio.js supplies lake beds/accents; menuTone.js plays menu cues; marine.js synthesizes Orca diesel; waterEntry.js selects splash sounds.",
     "Effects/materials - encore.js/aerial.js/silkArc.js/diveMark.js combat FX; wash.js/waterEntry.js/pearl.js water trails, splashes and bubbles; slick.js oil/fire; safetyGlass.js cracked panes; land/ground.js surfaces and indirect lighting.",
     "Repeated play - combat.js delegates hero attacks; closeFight.js guides melee, plunge.js aerial hits; fracture.js/damage.js and attacks produce Gannoids; oil leaks ignite, and hits crack vehicle safety glass."
   ],
   "roots": [
-    "world.yml tools in order: encore, ny, lib/land/light/clouds, profiles/tone/sky/water/sdf/light/indirect/fog/sound, arrival, loadVU, garage, traffic, irisGate, fracture, coach, damage, burning, chassis, quiet, performer/world tools, lakeWorld, heroForge, spill, pearl, intermission; undercar follows groundedShade.",
+    "world.yml tools in order: encore, ny, lib/land/light/clouds, profiles/tone/sky/water/sdf/light/indirect/fog/sound, arrival, loadVU, garage, traffic, irisGate, fracture, coach, damage, burning, chassis, quiet, performer/world tools, lakeWorld and later steps.",
     "you.yml - player's own walk.js/voyage.js state, controls, movement and selected performer; walk.js handles jump/swim and lib/motion collision.",
     "voyage.js - per-player session, destination routing/staging, selection, deployment, free roam and respawn; reads catalog.js and calls Gannoid trails.",
     "eye.js - local camera thing and range settings; follow.js positions it; mainCamera.eye.look controls aim and menuVolume/lakeRain tune menu audio and lake weather.",
@@ -46,13 +46,13 @@
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls and Gannoid balance; Jason uses jEm/jUntil/jCombo/jSwing/jMorph/jBag/jThrow; fire binds PadRT.",
-    "catalog.js - cast/world metadata and economy switch; worlds include Crystal Lake Island at space 9; cast[17] is Jason Voorhees.",
+    "catalog.js - cast/world metadata and economy switch; worlds include Crystal Lake Island at space 9; cast[17] is Jason Voorhees and cast[7] Captain America.",
+    "rogers.js - Steve Rogers skin records; standalone, reel, vanguard and terminal fields select refitted Captain America looks, including locked Supremacy Protocol from GWCOG profile.",
     "friday.js / cleave.js - Jason rig and local body pose plus machete, knives, Stalker Shift and sleeping-bag ultimate; hockey.js reads encoded gear parts.",
     "heroForge.js - local heroForge performers create ingot child meshes; owns shell/frameID/frameRig and marks a completed forged body; ingot.js draws rig-bone body components.",
     "lakeWorld.js - local lake props, site interactions, weather, canoe and hidden state; reads player seat/deck position to keep space 9 active aboard the Orca; lakePart.js renders lakePart values.",
     "damage.js - local vehicle damage/heat fields; hitRide routes to slick.punctureTank and safetyGlass.crack, while its step advances oil and pane damage.",
-    "safetyGlass.js - local pane schema stress/marks/spots; panes(t) creates vehicle windows and crack(o,n,h) records impact fractures.",
-    "slick.js - local hot oil effects; writes fuel leaks/pools, pool radius and ignition timing, emits fire and applies heat/damage to nearby vehicles."
+    "safetyGlass.js / slick.js - local pane stress/marks/spots and hot oil fields; panes/crack record fractures, slick writes fuel leaks/pools, radius and ignition timing, emits fire and heats nearby vehicles."
   ],
   "flows": [
     "world.yml → loadVU before garage/chassis, undercar after groundedShade, lakeWorld before heroForge/spill/pearl/intermission; ordered tools establish vehicle helpers and lake systems before dependent steps.",
@@ -61,11 +61,11 @@
     "voyage.js routes destination 4 to space 9; place.space and vehicle/deck at keep lake active aboard; space 4 is Artisans, Marvel areas use space 7.",
     "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js build scenes; lakeWorld.js separately builds/destroys local content in space 9.",
     "catalog.js cast/world records → select.js/fitting.js/roam.js and character rigs; equipped gobCut/vnCut/jCut and skin variants choose body and gear.",
-    "actors.js/fitting.js call heroForge.forgeBody → heroForge.step reads avatar rigs, creates ingot children on bones and records shell/frame state; ingot.js draws the custom mesh parts.",
+    "actors.js/fitting.js call heroForge.forgeBody → heroForge.step reads avatar rigs, creates ingot children on bones and records shell/frame state; ingot.js draws custom mesh parts.",
+    "rogers.js marks Captain America skins with service/reel/vanguard/terminal selectors → outfits.js rawLook uses service.js; skins.js prioritizes refits and ingot.js draws reel/vanguard/terminal geometry directly.",
     "outfits.js calls castSculpt.carrier → custom motion/body data is selected for performers; fitting.js and actors.js supply their outfit/rig state.",
     "lakeWorld.js reads voyage player/seat/deck → cunningham.js sites/routes/height, lakePart.js props, downpour.js rain and lakeAudio.js weather; land/ground.js also reads lake(x,z).",
     "walk.js calls waterEntry.waterMove and surfaceSwap; waterEntry writes power/quiet/age splash things and ringWash adds impulses to wash.js trails.",
-    "damage.js hitRide → safetyGlass.crack records marks/stress; damage.js calls slick.punctureTank/oilStep, impacts.js calls slick.spark; slick pools burn and heat nearby vehicles.",
     "combat/hero attacks → rideContact.sweepVU/contactVU → damage.hitRide/wound; loadVU handles character load and kick, chassis applies suspension, undercar draws contact shade."
   ],
   "behaviorFamilies": [
@@ -75,7 +75,7 @@
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Gwen has gwenFlow and maryJanes suit geometry.",
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and equipped gobCut/vnCut; underwater blasts use depthCharge.",
     "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives, Stalker Shift and sleeping-bag ultimate; lake/finale skin cuts vary gear, wear and pixel treatment.",
-    "heroForge.js / ingot.js - cast rigs animate fully custom, bone-bound body meshes; issue.js, lehighTen.js, islandTailoring.js and skin data vary individual costume construction.",
+    "heroForge.js / ingot.js - cast rigs animate fully custom, bone-bound body meshes; issue.js, lehighTen.js, terminal.js, vanguard.js and reel.js provide character-specific refits selected by skin fields.",
     "garage.js / marine.js / seakeeping.js / damage.js - vehicles vary by motorArt and terrain/water; Orca uses diesel and hull probes; impacts dent, puncture, crack glass, leak oil and ignite pools."
   ],
   "probableOrphans": [
@@ -90,5 +90,5 @@
     "Orca exit preserves coast state; deck walking is p.deck and rail jump unboards into p.railLeap motion. Preserve lake space across deck, seat, dismount and lakeWorld activation.",
     "Custom heroForge meshes attach ingot parts to avatar rig bones; keep rig/skin forgeBody ids, local shell cleanup and fitting portrait capture in sync with performer replacement."
   ],
-  "basedOnManifest": "40dbd2663e7d2bfe0b817c03921c082ad2d10c0d2742dde59135baa934481cc0"
+  "basedOnManifest": "8a8fa2a89b5cdf0dd120d3e7d7e1737fff2411f9740177ee643ec7c1ccc0ead8"
 }
