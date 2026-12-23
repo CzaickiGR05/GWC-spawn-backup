@@ -1,3 +1,4 @@
+import {raycast} from 'lib/ray'
 import {oilStep,punctureTank} from './slick'
 import {panes,crack} from './safetyGlass'
 import {kickVU} from './loadVU'
