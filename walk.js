@@ -66,7 +66,7 @@ export function step(own, dt) {
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
   if(own.voyage.hero===2){go.step=go.airborne?.18:.78;soar(own,go,dt,hand.jump)}
   }
-  if(own.voyage.hero===18&&own.craft?.fly&&go.airborne){go.x=-sin*12;go.z=-cos*12;go.vy=Math.max(go.vy,-2.1+Math.min(0,mainCamera.rotation.x)*6);own.rotation.y=turn}
+  if(own.voyage.hero===18&&own.craft?.fly&&go.airborne){let turn=mainCamera.rotation.y,sin=Math.sin(turn),cos=Math.cos(turn);go.x=-sin*12;go.z=-cos*12;go.vy=Math.max(go.vy,-2.1+Math.min(0,mainCamera.rotation.x)*6);own.rotation.y=turn}
   const fell = !own.plunge&&go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const priorStep=footwork(own,dt);const oldX=own.at.x,oldZ=own.at.z;
