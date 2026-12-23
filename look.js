@@ -94,6 +94,12 @@ fn marvelDay(direction:vec3f)->vec3f{
   if(u32(camera.space)==2u){return vec3f(.001,.003,.011)+vec3f(.006,.014,.052)*exp(-3.*abs(direction.y));}
   if(firstHour()){let d=distance(direction,normalize(vec3f(.16,.09,1.)));let haze=mix(vec3f(1.36,.61,.38),vec3f(.089,.14,.27),smoothstep(.0,.38,direction.y));return haze+vec3f(1.,.68,.35)*(.75*exp(-d*4.)+3.*(1.-smoothstep(.018,.021,d)));}
   let off = sunOff(direction); let toSun = dot(direction, sunDirection()); let seen = skyLight(direction, off);
+  if(u32(camera.space)==10u && toSun>.94){
+    let axis=sunDirection();let side=normalize(cross(axis,vec3f(0.,1.,0.)));
+    let q=abs(vec2f(dot(direction,side),dot(direction,cross(side,axis))))/toSun;
+    let edge=max(q.x,q.y);
+    return mix(wisped(seen,direction,off)+vec3f(.48,.36,.15)*exp(-18.*edge),vec3f(6.,5.5,4.1),1.-smoothstep(.081,.083,edge));
+  }
   // the sun's glare, skipped where it adds nought; its disc: the sky's one light over 1.25
   if (toSun > .97) {
     let near = 1. - toSun; let risen = step(-.02, direction.y); let glare = .15 * exp(-near / .0014);
