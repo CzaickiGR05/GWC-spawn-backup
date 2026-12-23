@@ -63,7 +63,15 @@ export function step(own, dt) {
   const fell = !own.plunge&&go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const priorStep=footwork(own,dt);const oldX=own.at.x,oldZ=own.at.z;
-  if(own.voyage.hero===17&&go.swims){go.y=-3;own.sunkWalk=true}else if(own.sunkWalk){go.y=0;own.sunkWalk=false}waterMove(own,dt,move);if(priorStep){go.x=priorStep[0];go.z=priorStep[1]}
+  const submergedJason=own.voyage.hero===17&&go.swims
+  const plant=submergedJason&&!priorStep&&Math.hypot(right,forward)<.13
+  if(submergedJason){if(plant)go.x=go.z=0;go.y=-3;own.sunkWalk=true}else if(own.sunkWalk){go.y=0;own.sunkWalk=false}waterMove(own,dt,move);
+  if(submergedJason&&go.swims){
+    if(plant){own.at.x=oldX;own.at.z=oldZ;go.x=go.z=0}
+    const length=Math.hypot(own.at.x-oldX,own.at.z-oldZ)
+    if(length<1)own.jStride=(own.jStride||0)+length/.93
+  }
+  if(priorStep){go.x=priorStep[0];go.z=priorStep[1]}
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if(own.plunge){}else if(own.voyage.hero>=4&&(own.voyage.hover||own.armor?.shot>time.now||own.armor?.beam>time.now||own.armor?.strike>time.now||own.armor?.ward))own.rotation.y=mainCamera.rotation.y; if(spider){afterWeave(own,go,fell);resolve(own)}
   else if(own.voyage.hero>=8){}else if(own.voyage.hero===7)dropIn(own,fell);else if(own.voyage.hero===6)landed(own,fell);else if(own.voyage.hero>=4)grounded(own,fell);else if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)

@@ -34,7 +34,7 @@ if(v.seat){
 const ease=(a,b,x)=>{let f=max(0,min(1,(x-a)/(b-a)));return f*f*(3-2*f)}
 const w=mainCamera?.eye?.jasonWeight?.value||1,ride=!!v.seat,air=m?.airborne&&!ride?1:0
 const speed=m?hypot(m.x,m.z):0
-let h=o.pace=(o.pace||0)+(ride?-(o.pace||0):min(1,speed/3)-(o.pace||0))*(1-Math.exp(-dt*13))
+let h=o.pace=(o.pace||0)+(ride?-(o.pace||0):min(1,speed/(m?.swims?1.8:3))-(o.pace||0))*(1-Math.exp(-dt*13))
 o.phase=p?.jStride!=null?p.jStride*Math.PI:(o.phase||0)+speed*dt*2.52
 const ph=o.phase,step=cos(ph)*h,sway=sin(ph-.12)*h,drop=(.5+.5*cos(2*ph-.68))*h*(1-air)
 let landing=t-(p?.jLand??-10),brace=ease(0,.073,landing)*(1-ease(.073,.4,landing))
@@ -53,7 +53,7 @@ let look=idle&&p?.player===me?mainCamera.rotation.y+Math.PI-p.rotation.y:1
 part(body,1,0,.825,-.095,-.115-.62*lean-.075*E, idle*max(-1.45,min(1.45,Math.atan2(sin(look),cos(look))))-.68*yaw,tilt-.7*roll)
 for(let s of [-1,1]){
  let right=s===1,swing=cos(ph-.43)*h*s
- let lift=.11-.37*swing+.054*h+.04*breath+.23*air, spread=.19+.054*h+.03*breath,elbow=.21+.17*h+.09*max(0,-swing),turn=0
+ let lift=.11-(m?.swims?.28:.37)*swing+.054*h+.04*breath+.23*air, spread=.19+(m?.swims?.16:.054)*h+.03*breath,elbow=.21+.17*h+.09*max(0,-swing),turn=0
  if(right){
    lift+=c===0?.78*load+1.57*cut:c===2?2.72*load+1.51*cut:-.45*attack
    turn+=c===0?-.84*load+.57*cut:0
@@ -71,7 +71,7 @@ for(let s of [-1,1]){
  let fore=part(arm,3,0,-.292,0,um?.29:elbow)
  if(right){if(ride||um||throwing)part(body,6,.219,.082,0,-1.44);else part(fore,6,0,-.364,0,-.86+.18*cos(ph-.95)*h+.81*load-.55*cut+.94*wipe+.63*E,.04+.04*breath+1.23*wipe+(c===0?1.28*cut:0))}
  // Legs pivot under the pelvis, independent of the upper body's cleave.
- const knee=.14+.14*h+.86*max(0,-s*sin(ph))*h+2.8*sink+.68*air
+ const knee=.14+.14*h+(m?.swims?1.13:.86)*max(0,-s*sin(ph))*h+2.8*sink+.68*air
  const hip=ride?body:o
  let thigh=part(hip,4,ride?.108*s:body.at.x+.118*s,ride?0:body.at.y,ride?0:body.at.z-.059*s,ride?1.54:.56*step*s+.5*knee+.18*air+.078*s,0,s*(.087+.09*attack+.1*slam))
  part(thigh,5,0,-.396,0,ride?-1.42:-knee)
