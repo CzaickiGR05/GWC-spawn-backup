@@ -486,3 +486,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Jason pushes off only from the bottom, tucks his knees, coasts up against water drag and settles back under capped sinking speed. Regular land jumps unchanged.
 2026-12-23 • Separate rising bubble streams anchored on lakebed seeps, with wider release at mask and boots.
 2026-12-23 • Leaving submerged Jason by wheel or same-world character select places the replacement at the water surface at his exact X/Z, clearing dive and lakebed motion.
+2026-12-23 • Crystal Lake underwater shifts to dark pine green with depth, retaining dim illumination looking upward at night.
