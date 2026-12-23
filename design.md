@@ -434,3 +434,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Crystal Lake keeps distant low-poly forest tiles to the coast, matching detailed tree positions with overlapping transitions instead of a hard cutoff.
 
 2026-12-23 • Packanack replaces shared camp layout with supplied diorama arrangement, asymmetrical green lodge, covered porch and lakeside picnic clearing.
+
+2026-12-23 • Creator: Packanack porch faces the water. North-facing porch with a graded forest bank, timber stairs and a sand cove instead of the square flattened lot.
