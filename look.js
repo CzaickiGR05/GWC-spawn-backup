@@ -146,7 +146,7 @@ fn water(w:Water)->vec4f{
  let froth=(1.-smoothstep(.05,.48,abs(rim-spill*2.6)))*(1.-smoothstep(.18,1.2,spill));
  litSea=vec4f(mix(mix(litSea.rgb,crimson,stain*.94),vec3f(.91,.94,1.),froth*.82),litSea.a);
  }}
- if(orcaWash[2]==0. || u32(camera.space)!=1u){return litSea;}
+ if(orcaWash[2]==0. || u32(camera.space)!=u32(orcaWash[2])){return litSea;}
  let uv=(w.at.xz-vec2f(orcaWash[0],orcaWash[1]))*2.5;
  if(any(uv<vec2f(1.))||any(uv>=vec2f(254.))){return litSea;}
  let ix=4u+u32(uv.x)+256u*u32(uv.y);let f=fract(uv);
@@ -158,8 +158,8 @@ fn water(w:Water)->vec4f{
  let fleck=grained((p*27.+bubbles*2.+eddy*4.1)/128.).x;
  let froth=bodyFoam*(1.+eddy.x*.87+bubbles.x*.83+fleck*.57);
  let fizz=smoothstep(.26,.96,froth);
- let under=mix(litSea.rgb,vec3f(.081,.33,.355),.68*smoothstep(.015,.46,froth));
- return vec4f(mix(under,vec3f(.78,.88,.91)*(.92+.27*bubbles.y+.26*fleck),fizz*.87),litSea.a);
+ let moonWash=select(vec3f(1.),vec3f(.18,.27,.38),u32(camera.space)==9u);let under=mix(litSea.rgb,moonWash*vec3f(.081,.33,.355),.68*smoothstep(.015,.46,froth));
+ return vec4f(mix(under,moonWash*vec3f(.78,.88,.91)*(.92+.27*bubbles.y+.26*fleck),fizz*.87),litSea.a);
 }
 fn amityWater(w:Water)->vec4f{
  let base=waterPlain(w);

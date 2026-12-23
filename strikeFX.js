@@ -29,7 +29,7 @@ export function step(t,dt){let f=t.strikeFX,u=f.speed,left=t.ends-time.now
  let wet=f.shape===4,drag=Math.exp(-dt*(wet?1.65:f.shape===1?3:1.2))
  u.x*=drag;u.z*=drag;u.y=u.y*drag-10*dt;t.at.x+=dt*u.x;t.at.y+=dt*u.y;t.at.z+=dt*u.z
  if(wet||f.shape===1){t.rotation.x=-Math.atan2(u.y,Math.hypot(u.x,u.z));if(wet&&u.y<0&&t.at.y<level(1,t.at.x,t.at.z)){
- if(t.size.x>.016&&Math.abs(u.x)+Math.abs(u.z)>1.65&&Math.random()<.32){let a=t.at;spawn({strikeFX:{shape:2,speed:[0,-1.4,0],life:.09},at:[1,a.x,a.y+.055,a.z],size:[.13,.13,.13],passable:true,'water/wake':{wide:.13},ends:time.now+.09})}
+ if(t.size.x>.016&&Math.abs(u.x)+Math.abs(u.z)>1.65&&Math.random()<.32){let a=t.at;spawn({strikeFX:{shape:2,speed:[0,-1.4,0],life:.09},at:[a.space,a.x,a.y+.055,a.z],size:[.13,.13,.13],passable:true,'water/wake':{wide:.13},ends:time.now+.09})}
  destroy(t);return}}
  else {t.rotation.x+=dt*16;t.rotation.y+=dt*8}
  if(left<=0){destroy(t);return}

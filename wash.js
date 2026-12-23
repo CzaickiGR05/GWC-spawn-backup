@@ -7,7 +7,7 @@ export function logWash(t,v,yaw,w,l){
  if(Math.abs(v)<.62||time.now<(t.lastRibbon||0))return
  t.lastRibbon=time.now+.049
  const a=t.rotation.y,c=Math.cos(a),s=Math.sin(a),d=Math.sign(v),power=Math.min(1,Math.abs(v)/11)
- trail.push({time:time.now,x:t.at.x,z:t.at.z,s,c,d,w,l,power,yaw})
+ trail.push({space:t.at.space,time:time.now,x:t.at.x,z:t.at.z,s,c,d,w,l,power,yaw})
 }
 function stamp(x,z,r,v){
  x=(x-field[0])*2.5;z=(z-field[1])*2.5;r*=2.5
@@ -23,8 +23,8 @@ on('frame',()=>{
  while(trail.length&&time.now-trail[0].time>8)trail.shift()
  if(!trail.length&&!dirty)return
  field.fill(0);dirty=!!trail.length
- if(dirty){let last=trail[trail.length-1];field[0]=Math.floor(last.x*.5)*2-51.2;field[1]=Math.floor(last.z*.5)*2-51.2;field[2]=1}
- for(let f of trail){
+ if(dirty){let last=trail[trail.length-1];field[0]=Math.floor(last.x*.5)*2-51.2;field[1]=Math.floor(last.z*.5)*2-51.2;field[2]=last.space}
+ for(let f of trail){if(f.space!==field[2])continue
  let {x,z,s,c,d,power:p,w,l,yaw}=f,a=time.now-f.time,q=a*p,fade=(1-a/8)**1.7*Math.sqrt(p),shift=d*(l*.84+q*.68)
  let wobble=Math.sin(f.time*5.3+a)*.32*p
  stamp(x+s*shift+c*wobble,z+c*shift-s*wobble,1.48+.72*q+.46*p,fade*(.94+.13*Math.sin(f.time*12)))

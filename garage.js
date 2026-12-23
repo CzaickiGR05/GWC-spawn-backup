@@ -174,7 +174,7 @@ function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCam
 function runAground(t,dt,v,yaw,hull){
  let b=t.at,r=t.rotation,s=sin(r.y),c=cos(r.y),rows=[],maxY=-10,lead=0,side=0
  for(let j=-2;j<=2;j++){
- let z=j*hull.l*.39,base=1.18-.93*(.5-.25*j)**2,span=hull.w*.56*(1-(.5-.25*j)**4),l=column(b.x+s*z-c*span,b.z+c*z+s*span,b.x+s*z-c*span< -1500?7:b.x>950?4:1),h=column(b.x+s*z+c*span,b.z+c*z-s*span,b.x+s*z+c*span< -1500?7:b.x>950?4:1),y=Math.max(h,l)+base
+ let z=j*hull.l*.39,base=1.18-.93*(.5-.25*j)**2,span=hull.w*.56*(1-(.5-.25*j)**4),l=column(b.x+s*z-c*span,b.z+c*z+s*span,b.space),h=column(b.x+s*z+c*span,b.z+c*z-s*span,b.space),y=Math.max(h,l)+base
  rows.push([y,z,span]);if(y>maxY){maxY=y;lead=z;side=clamp((h-l)/Math.max(.8,2*span),-.26,.26)}
  }
  let g=clamp((maxY+1.44)/1.24,0,1),old=t.grounded||0,m=abs(v);t.grounded=g
