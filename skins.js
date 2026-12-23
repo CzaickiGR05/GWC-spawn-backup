@@ -26,11 +26,11 @@ export function openSkins(p,i){let hero=cast[i],cat=hero.skinCategories.map(c=>t
 }
 function layout(p,s){
  s.reality=true;const first=!s.root;if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false
- const [x,y,w,h]=canvas.safeArea,portrait=w<h*.99,touch=pointer.touch,mini=h<490||w<760,u=Math.min(w/(portrait?390:1250),h/(portrait?780:740)),f=n=>`font-size:${Math.max(mini?10:11,n*u)}px;`,inset=w*.038,gap=9*u
+ const [x,y,w,h]=canvas.safeArea,portrait=w<h*.99,touch=pointer.touch||portrait,mini=h<490||w<760,u=Math.min(w/(portrait?390:1250),h/(portrait?780:740)),f=n=>`font-size:${Math.max(mini?10:11,n*u)}px;`,inset=w*.038,gap=9*u
  const hero=s.hero,skin=s.skin,own=equipped(p,hero),on=own===skin,available=enabled(skin,p),tabs=s.tabs.length>1,category=hero.skinCategories.find(c=>c.id===skin.categoryId),pad=!!p.voyage.lt.label
- const top=y+h*.12,bottom=y+h*.882,side=portrait?Math.round(w*.41):Math.min(w*.244,h*.535),gridW=portrait?w-2*inset:Math.min(w*.347,h*.73),gx=x+inset,gy=portrait?y+h*.598:top,gh=bottom-gy,rx=x+w-side-Math.max(inset,Math.min(w*.065,32)),ih=portrait?gy-top-gap:bottom-top,stageL=portrait?gx:gx+gridW,stageR=rx,stageB=top+ih,sw=stageR-stageL,sh=stageB-top
+ const top=y+h*.12,bottom=y+h*.899,side=portrait?Math.round(w*.377):Math.min(w*.244,h*.535),gridW=portrait?w-2*inset:Math.min(w*.347,h*.73),gx=x+inset,gy=portrait?y+h*.577:top,gh=bottom-gy,rx=x+w-side-Math.max(inset,Math.min(w*.14,54)),ih=portrait?gy-top-gap:bottom-top,stageL=portrait?gx:gx+gridW,stageR=rx,stageB=top+ih,sw=stageR-stageL,sh=stageB-top
  const cx=(stageL+stageR)*.5,cy=top+sh*.47
- s.layout={cx,cy,sw:sw*.98,sh:sh*.88,bx:gx+gridW*.49,by:gy+gh*.47,bw:Math.min(gridW*.55,gh*.74,h*.32),stageL,stageR,stageB,top,gx,gy,gridW,gh}
+ s.layout={cx,cy,sw:sw*.98,sh:sh*.88,bx:gx+gridW*.49,by:gy+gh*.34,bw:Math.min(gridW*.55,gh*.54,h*.32),stageL,stageR,stageB,top,gx,gy,gridW,gh}
  const nodes=[]
  function button(key,style,text='',kids=[]){let b=spawn({style:touchFX+';'+style+'cursor:pointer;&:hover{filter:brightness(1.3)}&:active{transform:scale(.96)}',text,children:kids,press:{}});s.keys.push([key,b]);return b}
  const label=(str,n=13,c=gold)=>box(cap+f(n)+`color:${c};`,str)
@@ -39,12 +39,12 @@ function layout(p,s){
  nodes.push(box(rect(gx,y,w-inset*2,h*.098)+row+`justify-content:space-between;border-bottom:1px solid #a5e2ff4a;`,'',[
  box('display:flex;flex-direction:column;gap:.32em;','',[box(row+f(portrait?15:25)+'gap:.4em;font-weight:900;letter-spacing:.03em;','',[box('color:white','THE REALITY PRISM'),box('color:#90aabc',portrait?'// SKINS':'// SKIN SELECTION')]),box(f(portrait?12:16)+cap+'color:#97eaff;',hero.name.toUpperCase())]),box(f(portrait?12:18)+cap+'color:#aec1d8;',count)]))
  // Keep row boundaries aligned with real categories. A short row is not padded with fake skins.
- const padX=gridW*.035,cols=4,cell=(gridW-2*padX-gap*(cols-1)-8*u)/cols;let header=!tabs?gap:portrait?Math.max(29,gh*.23):Math.max(35,gh*.108),viewport=gh-header-gap,index=s.list.indexOf(skin)
+ const padX=gridW*.035,cols=4,cell=(gridW-2*padX-gap*(cols-1)-8*u)/cols;let header=!tabs?gap:portrait?Math.max(33,gh*.16):Math.max(35,gh*.108),viewport=gh-header-gap,index=s.list.indexOf(skin)
  let grouped=tabs&&s.tabs[s.tab].id===null,sections=grouped?s.tabs.slice(1):[s.tabs[s.tab]],lines=[]
  for(let group of sections){let ids=[];s.list.forEach((item,j)=>{if(group.id===null||item.categoryId===group.id)ids.push(j)})
  for(let k=0;k<ids.length;k+=cols)lines.push({ids:ids.slice(k,k+cols),name:group.label,start:k===0})}
  const labelH=grouped?Math.max(16,20*u):0,nameH=tabs&&!portrait?Math.max(21,30*u):0
- let rh=cell*.88+gap*1.4+labelH+nameH,rows=Math.max(1,Math.floor(viewport/rh)),max=Math.max(0,lines.length-rows),lineOf=lines.findIndex(g=>g.ids.includes(index))
+ let rh=cell*.88+gap*1.15+labelH+nameH,rows=Math.max(1,Math.floor(viewport/rh)),max=Math.max(0,lines.length-rows),lineOf=lines.findIndex(g=>g.ids.includes(index))
  if(s.reveal){s.first=clamp(s.first,lineOf-rows+1,lineOf);s.reveal=false}s.first=clamp(s.first,0,max);s.max=max;s.rows=rows;s.cols=cols;s.lines=lines;s.lineOf=lineOf
  s.layout.header=header;s.rh=rh;s.slide=clamp(s.slide??s.first,0,max);let bar=[]
  s.strip=null
@@ -84,8 +84,8 @@ function layout(p,s){
  nodes.push(box(rect(stageL,stageB-Math.max(32,33*u),sw,Math.max(32,36*u))+center+'gap:.4em;','',[...(touch?[button('less',center+edge+'width:32px;height:32px;','−')]:[]),reset,...(touch?[button('more',center+edge+'width:32px;height:32px;','+')]:[])]))
  function guide(key,glyph,name,c=ivory){let bits=[hint(glyph,name)];let css=row+'gap:.48em;height:100%;white-space:nowrap;';return key?button(key,css,'',bits):box(css,'',bits)}
  let groups=[guide('equip',touch?'':pad?'✕':'Enter',portrait?'Equip':'Equip Skin','#82c3ff'),guide('back',touch?'':pad?'○':'Esc','Back','#ff7e6e'),guide(null,touch?'':pad?'R':'Drag',touch?'Drag to turn':'Rotate'),...(!touch?[guide(null,pad?'L2 / R2':'Scroll','Zoom')]:[]),...(tabs?[guide('next',touch?'':pad?'L1 / R1':'Q / E',portrait?'Tabs':'Category')]:[])]
- nodes.push(box(rect(x,y+h*.898,w,h*.102)+row+`padding:0 ${inset}px;justify-content:space-between;background:#08101c;border-top:1px solid #acccd547;`+f(portrait?13:16),'',groups))
- s.root=box((first?enter(0,1):'')+';'+abs+'inset:0;font-family:Segoe UI,Arial,sans-serif;color:#edf8ff;z-index:110;','',nodes);s.signature=[x,y,w,h,pad,touch].join('/')
+ if(portrait)groups=[groups[0],groups[1],groups[2]];nodes.push(box(rect(x,y+h*.898,w,h*.102)+row+`padding:0 ${inset}px;justify-content:space-between;background:#08101c;border-top:1px solid #acccd547;`+f(portrait?13:16),'',groups))
+ s.root=box((first?enter(0,1):'')+';'+abs+'inset:0;font-family:Segoe UI,Arial,sans-serif;color:#edf8ff;z-index:110;','',nodes);s.signature=[x,y,w,h,pad,pointer.touch].join('/')
 }
 function focus(s,t){if(!t||s.skin===t)return;s.skin=t;if(!bust(s.i,t)&&s.queue[0]!==t){s.queue=[t,...s.queue.filter(a=>a!==t)];s.age=0}s.refresh=true;s.reveal=true;tick()}
 import {thorPhotos} from './odinson'
@@ -149,6 +149,7 @@ export function skinStep(p,dt,n){
  if(key==='reset'||v.open.pressed||(v.reload.pressed&&!v.pageLeft.pressed)){s.zoom=s.target=s.speed=0;s.angle=Math.PI;tick()}
  if(!s.reality||!s.sheet||s.refresh||s.signature!==[...canvas.safeArea,!!v.lt.label,pointer.touch].join('/'))layout(p,s)
  if(Math.abs(s.first-s.slide)>0){s.slide+=(s.first-s.slide)*(1-Math.exp(-dt*(pointer.touch?26:15)));if(Math.abs(s.slide-s.first)<.001)s.slide=s.first;s.sheet.style=s.moveGrid(s.slide);s.thumb.style=s.moveThumb(s.slide)}
+ if(s.strip&&pointer.touch&&overGrid&&y<l.gy+l.header){if(s.keys.some(([k,b])=>k.startsWith('tab')&&b.press.held)){if(s.swipeX!=null)s.tabGoal=clamp(s.tabGoal+s.swipeX-x,0,s.limit);s.swipeX=x}else s.swipeX=null}else s.swipeX=null
  if(s.strip){s.shift+=(s.tabGoal-s.shift)*(1-Math.exp(-18*dt));s.strip.style=s.track(s.shift);}
  spin(s,dt)
 }
