@@ -1,3 +1,4 @@
+import {pressure as vuBlast,hitRide as vuHit} from './damage'
 import {damageCrate,damageShark} from './umRate'
 import {cancel} from './mercAction'
 import {sparks} from './poolFX'
@@ -98,6 +99,7 @@ for(let u of list){
 let person=null
 if(a.space===1){alarm(a.x,a.z,false);person=bystander(p,o,d,dist)}
 if(person){dist=hypot(person.x-o.x,person.y-o.y,person.z-o.z);j.hitUntil=t+.16}
+else if(surface&&(surface.thing?.motorArt!==undefined||surface.thing?.at?.parent?.motorArt!==undefined)&&surface.distance<=dist+.1)rebound(p,surface,d)
 else if(target)hit(target,49)
 else if(surface)rebound(p,surface,d)
 let x=a.x+f[0]*.85*cos(k)+cos(r)*j.side*.196,y=a.y+.46+.8*sin(k),z=a.z+f[2]*.85*cos(k)-sin(r)*j.side*.196,X=o.x+d[0]*dist-x,Y=o.y+d[1]*dist-y,Z=o.z+d[2]*dist-z

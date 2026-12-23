@@ -11,7 +11,7 @@ function parts(t){if((t.motorArt===30||t.motorArt===26||t.motorArt===24||t.motor
 export function stress(t,n,z,x,only){for(let p of parts(t)){let j=p.joint;if(!j||j.free)continue;let i=j.i,a=mounts[i];let force=only?(only===p?n:0):n*(i===6?(z>0?1:.16):i>=7?(z<0?1:.28):i<2?(x*a[0]>0?.82:.35):Math.sign(a[2])===Math.sign(z)?1:.11);j.load+=force;j.w+=force*3/a[6]}}
 function release(t,p,j,a,blast){let b=t.at,r=t.rotation,h=r.y,c=cos(h),s=sin(h),x=p.at.x,z=p.at.z,y=p.at.y,i=j.i
  let f=(blast?10:3.4)*Math.sqrt(19/a[6]),u=f*(x*.75+sin(i*13)*.4),v=f*(z*.39+cos(i*4)*.28)-(t.roadV||0)
- p.at=[1,b.x+x*c+z*s,b.y+y*cos(r.x)-z*sin(r.x)+x*sin(r.z)+.09,b.z+z*c-x*s];p.rotation.y+=h;p.rotation.x+=r.x;p.rotation.z+=r.z
+ p.at=[b.space,b.x+x*c+z*s,b.y+y*cos(r.x)-z*sin(r.x)+x*sin(r.z)+.09,b.z+z*c-x*s];p.rotation.y+=h;p.rotation.x+=r.x;p.rotation.z+=r.z
  j.flight={x:u*c+v*s,y:f*(blast?1.1:.55),z:v*c-u*s,spin:f*.76,yaw:sin(i+1)*f*.64,roll:cos(i+1)*f*.5,car:t};p.passable=true;p.ends=time.now+18;j.free=true
  if(!blast)sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',p,{rate:1.38,gain:.5})}
 export function step(dt){for(let p of having('coach'))if(p.joint?.free){if(p.joint.flight)flyPanel(p,dt);else destroy(p)}else if(!p.joint?.free&&p.at.parent?.motorArt===undefined)destroy(p)
@@ -37,9 +37,9 @@ function flyPanel(p,dt){let f=p.joint.flight;if(f.rest||dt<=0)return
  let steps=Math.ceil(dt*100),q=dt/steps
  for(let n=0;n<steps;n++){
  let x=b.x+q*f.x,z=b.z+q*f.z,speed=Math.hypot(f.x,f.z)
- if(speed>.3&&raycast([1,b.x,b.y+.05,b.z],[f.x/speed,0,f.z/speed],speed*q+.055,t=>t===f.car||t?.coach!==undefined||t?.rolling!==undefined||t?.at?.parent===f.car||!!t?.player)){f.x*=-.26;f.z*=-.26;x=b.x;z=b.z}
+ if(speed>.3&&raycast([b.space,b.x,b.y+.05,b.z],[f.x/speed,0,f.z/speed],speed*q+.055,t=>t===f.car||t?.coach!==undefined||t?.rolling!==undefined||t?.at?.parent===f.car||!!t?.player)){f.x*=-.26;f.z*=-.26;x=b.x;z=b.z}
  r.x+=f.spin*q;r.z+=f.roll*q;r.y+=f.yaw*q
- let floor=pavement(x,z),hit=raycast([1,x,b.y+.22,z],[0,-1,0],2.5,t=>t===f.car||t?.coach!==undefined||t?.rolling!==undefined||t?.at?.parent===f.car||!!t?.player||!!t?.pedestrian)
+ let floor=pavement(x,z),hit=raycast([b.space,x,b.y+.22,z],[0,-1,0],2.5,t=>t===f.car||t?.coach!==undefined||t?.rolling!==undefined||t?.at?.parent===f.car||!!t?.player||!!t?.pedestrian)
  if(hit&&hit.ny>.55)floor=max(floor,hit.y)
  let extent=abs(cos(r.x))*(abs(sin(r.z))*w+abs(cos(r.z))*h)+abs(sin(r.x))*d
  let water=floor< -1.4&&b.y< -1.3

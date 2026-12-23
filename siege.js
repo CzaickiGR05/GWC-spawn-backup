@@ -1,3 +1,4 @@
+import {pressure as vuBlast,hitRide as vuHit} from './damage'
 import {delivery} from './delivery'
 import {damageCrate,damageShark} from './umRate'
 import {prisonRay} from './riot'
@@ -34,7 +35,7 @@ export function siege(p,dt,input,boxes,fish,remove){
   reset(j);j.flights=[];p.shoulder=p.touchAim=false;v.charge=0;p.umLeft=75;j.yaw=p.rotation.y=r;j.ult=t+2.85;j.strike=t+1.45;p.spSafe=j.ult
   tone('cdn/sfx-rising-electric-reactor-charge.mp3',p,.89);return
  }
- if(j.ult>t||j.strike){if(j.strike&&t>=j.strike){j.strike=0;for(let i=0;i<16;i++){let a=i*PI/8;spawn({flux:true,passable:true,at:at(-1.4),rotation:[0,a,0],ends:t+.6,'light/lamp':{intensity:2,range:14,castShadow:false},color:[.94,.11,228]})}p.impactTime=t;tone('cdn/sfx-heavy-metal-ground-slam.mp3',p,1,.64);tone('cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',p,.72,1.1)
+ if(j.ult>t||j.strike){if(j.strike&&t>=j.strike){j.strike=0;vuBlast(a.space,a.x,a.y,a.z,24,260);for(let i=0;i<16;i++){let a=i*PI/8;spawn({flux:true,passable:true,at:at(-1.4),rotation:[0,a,0],ends:t+.6,'light/lamp':{intensity:2,range:14,castShadow:false},color:[.94,.11,228]})}p.impactTime=t;tone('cdn/sfx-heavy-metal-ground-slam.mp3',p,1,.64);tone('cdn/sfx-thunder-rolling-through-a-stone-temple.mp3',p,.72,1.1)
    for(let u of new Set(list)){let q=u.at;if(q&&hypot(q.x-a.x,q.y-a.y,q.z-a.z)<34)hit(u,165,true)}
   }return}
  if(input.fire||input.fight||hypot(m.x,m.z)>.6)j.em=0
@@ -88,7 +89,7 @@ export function siege(p,dt,input,boxes,fish,remove){
  j.flights=j.flights||[];const flight={start:t,dur};j.flights.push(flight)
  const ax=a.x,ay=a.y,az=a.z;flight.fly=(q)=>{if(!blade.at||!wake.at)return;let carry=rocket?0:1-q,bx=(a.x-ax)*carry,by=(a.y-ay)*carry,bz=(a.z-az)*carry,point=[a.space,x+q*X+bx,y+q*Y+by,z+q*Z+bz];blade.at=point;blade.size.z=min(.81,q*L);blade.rotation.z=q*L*1.54;wake.at=point;wake.size=[1,1,min(rocket?3.35:9,L*q)]}
  // The reticle selects on release; damage lands with the leading edge.
- flight.land=()=>{if(a.space!==at0[0])return;if(target?.at&&list.includes(target)&&!(target===fish&&!v.boss))hit(target,rocket?62:14);else if(surface&&dist===surface.distance)rebound(p,surface,d);if(rocket){tone('cdn/sfx-heavy-explosion.mp3',[a.space,x+X,y+Y,z+Z]);for(let u of list)if(u!==target&&u.at&&hypot(u.at.x-x-X,u.at.y-y-Y,u.at.z-z-Z)<5)hit(u,47);burst([a.space,x+X,y+Y,z+Z],3)}if(target||surface)burst([a.space,x+X,y+Y,z+Z],.58)}
+ flight.land=()=>{if(a.space!==at0[0])return;if(target?.at&&list.includes(target)&&!(target===fish&&!v.boss))hit(target,rocket?62:14);else if(surface&&dist===surface.distance)rebound(p,surface,d);if(rocket){vuBlast(a.space,x+X,y+Y,z+Z,6);tone('cdn/sfx-heavy-explosion.mp3',[a.space,x+X,y+Y,z+Z]);for(let u of list)if(u!==target&&u.at&&hypot(u.at.x-x-X,u.at.y-y-Y,u.at.z-z-Z)<5)hit(u,47);burst([a.space,x+X,y+Y,z+Z],3)}if(target||surface)burst([a.space,x+X,y+Y,z+Z],.58)}
 }
 const voices=['cdn/value.b71485298f440d78db18448b0e3f146c7ddb2a98a94cb5b286dc62e5f65a2c8a.mp3', 'cdn/value.c9544c2ddfad77074ebba6371c906bf8bfc73ce962f28602e67efabec7a74d12.mp3', 'cdn/value.bd78204a3f5f9d0b2954499c99ca2eb2b2897825a641665b82b2f558ca941424.mp3', 'cdn/value.7915ef995f17a6a2d0900956d7b2ea51d4805d8ca4c058b69e2569768cbad3f1.mp3']
 export function taunt(p,k){let j=p.steel||(p.steel={});j.em=time.now+[5,3.6,4,5][k];j.sign=k;p.radio?.stop(.08);p.radio=sound((p.forge?.cut===6?cleanStane:voices)[k],p,{rate:delivery(11),group:'voice'});if(p.forge?.cut!==6&&(k===1||k===2))sound(k===1?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':'cdn/sfx-pressure-steam-hiss.mp3',p)}

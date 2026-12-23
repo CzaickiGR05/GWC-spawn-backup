@@ -1,3 +1,4 @@
+import {pressure as vuBlast,hitRide as vuHit} from './damage'
 import './pumpkinBurst'
 import {damageCrate,damageShark} from './umRate'
 import {sound} from './heroMix'
@@ -9,8 +10,9 @@ import {rebound} from './rebound'
 const {sin,cos,min,max,hypot}=Math
 export function terror(p,dt,input,boxes,fish,remove){let v=p.voyage,a=p.at,t=time.now,j=p.gob||(p.gob={}),r=p.strikeYaw??mainCamera.rotation.y,k=mainCamera.rotation.x,s=sin(r),c=cos(r),m=p.motion.move;if(p.fallState||v.seat)return
 let list=(a.space===4||a.space===7)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[];if(fish)list.push(fish)
-function hit(o,d,n,gold=false){for(let u of [...list,...near([a.space,o.x,o.y,o.z],d,'motorArt')]){let q=u.at;if(!q||hypot(q.x-o.x,q.y-o.y,q.z-o.z)>d||gold&&j.done.has(u))continue;if(gold)j.done.add(u);let b=boxes.find(b=>b.t===u),x=q.x-o.x,z=q.z-o.z,l=hypot(x,z)||1;if(b){if(damageCrate(v,b,n,gold)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}else if(u===fish){damageShark(v,v.boss-(v.boss<=5?v.boss:min(15,n/7,v.boss-1)),gold);u.white.pain=1}else if(u.jewel!==undefined){if(gold&&u.jewel!==22)spawn({at:[a.space,q.x,q.y+.8,q.z],oscorp:18,passable:true,ends:t+.33,'fx/emit':{dust:5,push:[0,3,0],lasts:.6},color:[.93,.21,145]});realmHit(p,q.x,q.y,q.z,2,n,true,gold,false,u);if(u.at&&!u.valeDead&&u.jewel!==22){u.at.x+=5*x/l;u.at.z+=5*z/l;u.valeNext=t+1}}else rebound(p,{thing:u,x:q.x,y:q.y+.7,z:q.z,nx:-x/l,ny:.1,nz:-z/l},[x/l,0,z/l],gold);;;p.impactTime=t-.24}}
+function hit(o,d,n,gold=false){for(let u of [...list,...near([a.space,o.x,o.y,o.z],d,'motorArt')]){let q=u.at;if(u.motorArt!==undefined&&d>=6)continue;if(!q||hypot(q.x-o.x,q.y-o.y,q.z-o.z)>d||gold&&j.done.has(u))continue;if(gold)j.done.add(u);let b=boxes.find(b=>b.t===u),x=q.x-o.x,z=q.z-o.z,l=hypot(x,z)||1;if(b){if(damageCrate(v,b,n,gold)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}else if(u===fish){damageShark(v,v.boss-(v.boss<=5?v.boss:min(15,n/7,v.boss-1)),gold);u.white.pain=1}else if(u.jewel!==undefined){if(gold&&u.jewel!==22)spawn({at:[a.space,q.x,q.y+.8,q.z],oscorp:18,passable:true,ends:t+.33,'fx/emit':{dust:5,push:[0,3,0],lasts:.6},color:[.93,.21,145]});realmHit(p,q.x,q.y,q.z,2,n,true,gold,false,u);if(u.at&&!u.valeDead&&u.jewel!==22){u.at.x+=5*x/l;u.at.z+=5*z/l;u.valeNext=t+1}}else rebound(p,{thing:u,x:q.x,y:q.y+.7,z:q.z,nx:-x/l,ny:.1,nz:-z/l},[x/l,0,z/l],gold);;;p.impactTime=t-.24}}
 function blast(o,g){
+ vuBlast(a.space,o.x,o.y,o.z,g?12:6,g?282:177)
  hit(o,g?16:6,g?999:61,g)
  const at=[a.space,o.x,o.y+.18,o.z],scale=g?1.45:1,dist=hypot(o.x-a.x,o.y-a.y,o.z-a.z),kick=max(0,1-dist/(32*scale))
  if(kick)p.impactTime=max(p.impactTime??-10,t-.49+.38*kick)
