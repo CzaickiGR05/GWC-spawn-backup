@@ -568,3 +568,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Steve keeps his original slot 1. Standalone 2–9 use the same moving rig and studio busts, with three-pixel Alex arms, raised Stampy and Jeb details and eye-only glow for Herobrine. No world or vehicle change.
 2026-12-23 • Default Steve face only: 64 flat cells sampled from the supplied front view, with studio light compensation instead of random pigment shifts.
 2026-12-23 • Minecart VU live (fleet key 40); my tune uses a 1.44 m wheelbase and 60 mph dial. Shared drivetrain, slip and suspension; all drivers allowed for this vehicle only.
+
+2026-12-23 • Steve’s nine supplied texture sheets replace hand-painted colors, including default face. Keep slim Alex, legacy reflections, outer layers, white eye emission and 3D portrait capture.
