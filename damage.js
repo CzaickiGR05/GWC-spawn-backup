@@ -21,10 +21,17 @@ if(old<1&&panelHP[zoneKey]>=1){let at=[t.at.space,t.at.x,t.at.y+y,t.at.z];sound(
 if(!t.damage){t.initialDent=panelHP;t.damage=panelHP}
 if(t.heat>=95&&!t.fuse){t.fuse=time.now+1.65;t.originZ=Math.sign(z)||-1;t.originX=Math.sign(side)||1}}
 export function hitRide(t,h,n){let wheel=t?.rolling!==undefined?t:null;let part=t?.coach!==undefined?t:null;if(part)t=t.at.parent;if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;if(t.ruined||tireHit(t,h,wheel))return true;if(part){let r=t.rotation,c=Math.cos(r.y),s=Math.sin(r.y),x=h.x-t.at.x,z=h.z-t.at.z;dent(part,{x:x*c-z*s,y:h.y-t.at.y,z:x*s+z*c,nx:h.nx*c-h.nz*s,ny:h.ny,nz:h.nx*s+h.nz*c})}else dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);let prior=t.harm||0;wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y,part);if(t.harm>prior)objectHit(t,t.harm-prior);return true}
-function zone(t,i,boat){
- const u=(i%2?1:-1)*(boat?1.27:.73),v=(Math.floor(i/2)-1)*(boat?3.8:1.68),a=t.rotation.y,c=Math.cos(a),s=Math.sin(a)
- return [t.at.space,t.at.x+c*u+s*v,t.at.y+(boat?1.9:1.01)+u*Math.sin(t.rotation.z)-v*Math.sin(t.rotation.x),t.at.z-s*u+c*v]
-}
+// Local engine seams, then secondary fuel/cabin fire outlets. Parent the source, not released smoke.
+const vents={
+ 0:[[.39,1.34,-1.53],[-.46,1.32,-1.78],[.7,.58,1.94]],
+ 1:[[-.51,1.69,2.95],[.56,1.68,3.56],[.12,1.75,4.37]],
+ 8:[[.38,1.04,1.68],[-.41,1.02,1.84],[0,.73,1.18]],
+ 16:[[.42,.97,-1.27],[-.43,.94,-1.46],[.11,.85,1.78]],
+ 24:[[.19,.53,-.18],[-.18,.51,.08],[0,.78,-.25]],
+ 26:[[.16,.47,.47],[-.17,.44,.38],[0,.68,.51]],
+ 30:[[.53,1.39,-1.93],[-.51,1.38,-2.11],[-.88,.56,1.74]]}
+function zone(t,i,boat){return [t,...vents[t.motorArt][i%3]]}
+function outlet(t,i){let [x,y,z]=vents[t.motorArt][i%3],r=t.rotation,c=Math.cos,s=Math.sin,u=x*c(r.z)-y*s(r.z),h=y*c(r.z)+x*s(r.z),v=z*c(r.x)+h*s(r.x);return [t.at.space,t.at.x+u*c(r.y)+v*s(r.y),t.at.y+h*c(r.x)-z*s(r.x),t.at.z+v*c(r.y)-u*s(r.y)]}
 export function pressure(space,x,y,z,r,strength=168,source=null){
  burstNear(x,y,z,r*.59,space)
  for(let car of near([space,x,y,z],r+6,'motorArt')){
@@ -51,10 +58,10 @@ function blast(t,boat){
  sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',[b.space,b.x,b.y+2,b.z],{gain:1.9,rate:1.25})}
  for(let p of having('voyage'))if(p.player===me&&distance<23)p.impactTime=time.now
  for(let i=0;i<96;i++){
- let a=i*2.4,r=3+Math.random()*8,at=zone(t,i%6,boat)
+ let a=i*2.4,r=3+Math.random()*8,at=outlet(t,i)
  spawn({passable:true,at,rotation:[a,a,0],color:i%3?[.87,.19,54]:[.26,.04,60],size:i%3?[.03,.04,.39]:[.24,.18,.13],strikeFX:{shape:i%3?1:5,life:1.4,speed:[Math.sin(a)*r,3+Math.random()*11,Math.cos(a)*r]},ends:time.now+1.4})}
  for(let j=0;j<6;j++){
- let at=zone(t,j,boat)
+ let at=outlet(t,j)
  spawn({damage:{},passable:true,at,color:[.89,.16,60],'light/lamp':{range:12,intensity:21,castShadow:false},'fx/emit':{fire:6,smoke:3,glow:.45,out:6,push:[0,6,0],lasts:1.6},ends:time.now+.42})
  for(let k=0;k<4;k++){let a=j*4+k,sz=boat?4.6:3.35;spawn({damage:{},billow:{seed:a},passable:true,at:[b.space,at[1]+Math.cos(a),at[2]+k*.32,at[3]+Math.sin(a)],size:[sz,sz,sz],ends:time.now+.93})}}
 }
@@ -73,11 +80,11 @@ export function step(dt){for(let d of having('puncture'))if(!d.at.parent?.at)des
  if(t.fuse&&!t.ruined&&time.now>t.fuse)blast(t,boat)
  if(t.kick)recoil(t,dt,boat)
  if(!(t.depth>.7)&&(t.heat>32||t.harm>55)&&(!t.ruined||t.blazing>time.now)&&time.now>(t.puff||0)){
- t.puff=time.now+.23
- for(let i=0;i<6;i++){
- if(!t.ruined&&Math.floor(i/2)!==(t.originZ>0?2:0))continue
- let at=zone(t,i,boat),power=t.ruined?Math.min(1,t.blazing-time.now):.6
- spawn({damage:{},passable:true,at,color:[.79,.19,48],'fx/emit':{fire:t.fuse?3.2*power:0,smoke:.89,out:1.1,push:[.65,3+Math.random()*2,0],lasts:2},ends:time.now+.24})
- if(t.fuse){let w=(boat?2.4:1.6)*power;spawn({damage:{},passable:true,at,billow:{seed:i+time.now},size:[w,w*1.65,w],ends:time.now+.68})}
+ t.puff=time.now+.18
+ let bike=t.motorArt===24||t.motorArt===26,scale=bike?.47:boat?1.32:1
+ for(let i=0;i<(t.ruined?3:bike?1:2);i++){
+ let at=zone(t,i),power=scale*(t.ruined?Math.min(1,t.blazing-time.now):.6)
+ spawn({damage:{},passable:true,at,color:[.79,.19,48],'fx/emit':{fire:t.fuse?3.2*power:0,smoke:1.14*power,out:.31*scale,push:[0,2.1,0],lasts:.46},ends:time.now+.19})
+ if(t.fuse){let w=.78*scale;spawn({damage:{},passable:true,at,billow:{seed:i+time.now},size:[w,w*1.65,w],ends:time.now+.68})}
  }}}
-for(let o of having('billow','damage')){o.billow.phase=1-(o.ends-time.now)/.93;o.at.y+=dt*3}}
+for(let o of having('billow','damage')){o.billow.phase=1-(o.ends-time.now)/.93;o.at.y+=dt*(o.at.parent?1.1:3)}}

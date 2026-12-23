@@ -25,7 +25,7 @@ function indicators(p,t,dt){
   if(direction===i*2-1)set(kit[1+i*4],on?18:.36,on?5:0)
  }
 }
-function install(t){direction=phase=straight=litSide=0;if(t.motorArt===30){for(let s of [-1,1]){mount(t,s*.818,1,-2.56,[.28,.32,.02],white,39,.58,-.1);mount(t,s*.91,1.1,2.51,[.14,.36,.02],red,2,1,0,Math.PI)}return}if(t.motorArt===26){
+function install(t){direction=phase=straight=litSide=0;if(t.motorArt===30){for(let s of [-1,1]){mount(t,s*.818,1,-2.56,[.28,.32,.02],white,39,.58,-.1);mount(t,s*.91,1.1,2.51,[.14,.36,.02],red,2,1,0,Math.PI)}let tail=mount(t,.72,.34,2.57,[.04,.04,.04],white,1);tail.runningLight.power=0;tail['fx/emit']={smoke:.07,push:[0,.17,1.6],out:.08};return}if(t.motorArt===26){
  mount(t,0,1.105,-.623,[.128,.128,.012],[.99,.05,84],28,.61,-.106)
  mount(t,0,.685,.936,[.116,.043,.012],red,2.6,1.55,0,Math.PI)
  let pipe=mount(t,.155,.24,.897,[.032,.032,.032],white,1);pipe.runningLight.power=0;pipe['fx/emit']={smoke:.025,push:[0,.18,1.24],out:.04}
@@ -42,7 +42,7 @@ function install(t){direction=phase=straight=litSide=0;if(t.motorArt===30){for(l
  const amber=[.78,.17,63]
  mount(t,side*.8,.762,-2.439,[.194,.073,.031],amber,3)
  mount(t,side*1.026,1.146,-2.163,[.02,.059,.15],amber,2)
- }mount(t,.61,.39,2.64,[.01,.01,.01],white,1)}let tail=kit.at(-1);tail.size=[.115,.115,.17];tail.runningLight.power=0;tail['fx/emit']={smoke:.15,push:[0,.36,2.1],out:.24}}
+ }mount(t,.61,.39,2.56,[.01,.01,.01],white,1)}let tail=kit.at(-1);tail.size=[.115,.115,.17];tail.runningLight.power=0;tail['fx/emit']={smoke:.15,push:[0,.36,2.1],out:.24}}
 function set(b,p,i){b.runningLight.power=p;b.light.lamp.intensity=i}
 export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.seat?.at&&!v.seat.ruined?v.seat:null
  if(active?.at&&active!==t)active.policeCall=false;if(active!==t||t?.motorArt===24&&kit.length!==3||t&&!t.motorArt&&kit.length!==13){for(let b of kit)destroy(b);kit=[];active=t;flash=siren=false;lamps=true;started=time.now;if(t)install(t)}
@@ -54,7 +54,7 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
  if(car&&k){flash=!flash;if(!flash)siren=false}
  if(t&&(l||car&&(j||k)))sound('cdn/sfx-vintage-dashboard-toggle-switch-click.mp3',t,{gain:.45})
  if(t)t.policeCall=siren;if(siren&&!wail)wail=sound('cdn/value.d6836da20c6c441d9457aa86afc872c3c2e6217fc7d11d1ef55cca0f7e318671.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
- if(!t)return;if(t.motorArt===30){for(let i of [0,2]){set(kit[i],lamps?4:0,lamps?58:0);set(kit[i+1],v.brake.held?9:1,1)}return}
+ if(!t)return;if(t.motorArt===30){if(kit[4]?.fx?.emit)kit[4].fx.emit.smoke=.057+.096*Math.min(1,Math.abs(speed)/16);for(let i of [0,2]){set(kit[i],lamps?4:0,lamps?58:0);set(kit[i+1],v.brake.held?9:1,1)}return}
  let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
  if(t.motorArt===26){
   let yaw=t.barYaw||0,lamp=kit[0]
@@ -74,7 +74,7 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
   set(kit[1],brake?10:lamps?1.65:0,brake?2:lamps?.15:0)
   kit[2].fx.emit.smoke=.035+.014*Math.sin(time.now*44)+.06*Math.abs(gas);return
  }
- if(t.motorArt===16)for(let i of [2,5])kit[i].fx.emit.smoke=.06+.035*Math.sin(time.now*26+i)+.12*Math.abs(gas);if(t.motorArt===8||t.motorArt===16){for(let i of [0,3]){set(kit[i],lamps?3:.3,lamps?106:0);set(kit[i+1],brake?12:1,brake?4:.14)}return}
+ if(t.motorArt===16||t.motorArt===8)for(let i of [2,5])kit[i].fx.emit.smoke=.06+.035*Math.sin(time.now*26+i)+.12*Math.abs(gas);if(t.motorArt===8||t.motorArt===16){for(let i of [0,3]){set(kit[i],lamps?3:.3,lamps?106:0);set(kit[i+1],brake?12:1,brake?4:.14)}return}
  if(car)for(let i of [0,4]){set(kit[i],lamps?7:.5,lamps?125:0);set(kit[i+1],brake?12:lamps?1.65:.45,brake?3:lamps?.2:0);set(kit[i+2],reverse?6:.5,reverse?12:0);let dome=kit[i+3],angle=(time.now*9+i*.39)%(2*Math.PI);dome.rotation.y=angle;if(t.traffic)dome.at.y=-3;let d=mainCamera.at,a=t.at,view=Math.atan2(a.x-d.x,a.z-d.z)-t.rotation.y;let beam=Math.max(0,Math.cos(angle-view))**8;set(dome,flash?2+beam*32:.42,flash?62:0)}
  else {for(let i=0;i<4;i++)set(kit[i],5,1.25);set(kit[4],lamps?9:.6,lamps?430:0)}
  if(car)indicators(p,t,dt)
