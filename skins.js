@@ -40,7 +40,7 @@ function layout(p,s){
  box(row+f(portrait?17:25)+'gap:.35em;','',[box('color:#ff594d;font-style:italic;letter-spacing:-.05em;font-weight:1000;','GWC'),box('letter-spacing:.08em;font-weight:800;','/ SKINS')]),box(f(portrait?13:24)+'font-weight:900;',hero.name),box(row+'gap:1em;','',[...(!portrait?[label('COLLECTION',13,steel)]:[]),box(`color:${gold};font-weight:900;`+f(portrait?14:25),count)])]))
  // Keep row boundaries aligned with real categories. A short row is not padded with fake skins.
  const padX=gridW*.048,cols=4,cell=(gridW-2*padX-gap*(cols-1)-8*u)/cols;let header=portrait?Math.max(29,gh*.23):Math.max(35,gh*.108),viewport=gh-header-gap,index=s.list.indexOf(skin)
- let grouped=tabs&&s.tab===0,sections=grouped?s.tabs.slice(1):[s.tabs[s.tab]],lines=[]
+ let grouped=tabs&&s.tabs[s.tab].id===null,sections=grouped?s.tabs.slice(1):[s.tabs[s.tab]],lines=[]
  for(let group of sections){let ids=[];s.list.forEach((item,j)=>{if(group.id===null||item.categoryId===group.id)ids.push(j)})
  for(let k=0;k<ids.length;k+=cols)lines.push({ids:ids.slice(k,k+cols),name:group.label,start:k===0})}
  const labelH=grouped?Math.max(19,25*u):0,nameH=tabs&&!portrait?Math.max(21,30*u):0
