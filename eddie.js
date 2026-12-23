@@ -1,3 +1,4 @@
+import {swingLeg} from "./swingLeg"
 import {delivery} from './delivery'
 import {hive} from './hive'
 import {equipped} from './outfits'
@@ -53,6 +54,7 @@ for(let s of [-1,1]){
  else if(dive||dash){hip=-.42+s*.37;shin=-.71+s*.29;wide=.28}
  if(coil){hip=.32+1.34*coil;shin=-.55-1.65*coil;wide=.21+.64*coil}
  if(burst){hip=.52+.94*burst;shin=-1.45;wide=.45+.65*burst}
+ if(swing){[hip,shin,wide]=swingLeg(v,s,2)}
  let thigh=part(o,5,.164*s,1-load,0,ease('hip'+s,hip,22),0,s*ease('out'+s,wide));part(thigh,6,0,-.513,0,ease('shin'+s,shin,24));if(slam&&c===1)part(fore,7,0,-.42,0,0,s*(slam*2-1),0,3*slam)
 }
 if(v.vnIdle>t){let d=min(1,(v.vnIdle-t)*2,(6-v.vnIdle+t)*2);part(body,7,.32,.724,0,1.54,0,0,d*.52);part(body,1,.32,.724+.52*d,0,0,.91,0,.57*d)}}
