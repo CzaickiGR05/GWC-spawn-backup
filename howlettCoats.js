@@ -10,7 +10,7 @@ export function dress(g,cut,k,kit){
  function stud(c,x,y,z,r){color(c);g.sphere([x,y,z],[r,r,r*.68],8)}
  function plate(c,x,y,z,w,h,d,r=.003){color(c);g.box([x-w,y-h,z-d],[x+w,y+h,z+d],r)}
  // Superellipse flanks, separated pecs, scapula and rectus under cloth.
- const rows=[[-.04,.155,.107],[.06,.167,.117],[.116,.165,.12],[.19,.184,.126],[.26,.218,.139],[.305,.236,.149],[.355,.247,.153],[.41,.244,.14],[.451,.232,.119],[.475,.207,.102],[.494,.154,.093],[.513,.113,.086],[.537,.089,.08],[.586,.079,.073]]
+ const rows=[[-.11,.213,.145],[-.04,.199,.136],[.06,.167,.117],[.116,.165,.12],[.19,.184,.126],[.26,.218,.139],[.305,.236,.149],[.355,.247,.153],[.41,.244,.14],[.451,.232,.119],[.475,.207,.102],[.494,.154,.093],[.513,.113,.086],[.537,.089,.08],[.586,.079,.073]]
  const relief=bare||cut===1?1:cut===2?.76:formal?.15:.43
  const bell=t=>exp(-t*t)
  function point(a,y,h=0){let j=1;while(j<rows.length-1&&rows[j][0]<y)j++
@@ -20,8 +20,12 @@ export function dress(g,cut,k,kit){
    z+=f*(.036*pec-.018*relief*cleft+.017*relief*bell((m-.049)/.044)*(bell((y-.242)/.034)+bell((y-.179)/.032)+bell((y-.116)/.03))+.009*bell((y-.442-.065*m)/.021))
   }else z-=f*.02*bell((abs(x)-.107)/.069)*bell((y-.38)/.09)
   return [x+h*sx,y,-z-h*cz]}
- function band(c,i,L,h=.005,n=8){color(c);let prev
-  for(let [y,a,b,r=h] of L){let ring=range(n,t=>point(i*(a+(b-a)*t),y,r));if(prev)for(let j=0;j<n;j++)g.quad(prev[j],prev[j+1],ring[j+1],ring[j]);prev=ring}}
+ function band(c,i,L,h=.005,n=8){color(c);let prev,pattern=[]
+  for(let j=0;j<L.length;j++){
+   if(j&&h>0){let [y,a,b]=L[j-1],[u,v,w]=L[j];let steps=Math.ceil((u-y)/.037)
+    for(let m=1;m<steps;m++){let t=m/steps;pattern.push([y+(u-y)*t,a+(v-a)*t,b+(w-b)*t])}}
+   pattern.push(L[j])}
+  for(let [y,a,b,r=h] of pattern){let ring=range(n,t=>point(i*(a+(b-a)*t),y,r));if(prev)for(let j=0;j<n;j++)g.quad(prev[j],prev[j+1],ring[j+1],ring[j]);prev=ring}}
  function seam(c,i,L,w=.003,h=.008){color(c);g.tube(L.map(([y,a,r=h])=>point(i*a,y,r)),w,6)}
  function button(c,i,y,a,r=.006,h=.013){stud(c,...point(i*a,y,h),r)}
  const levels=[-.04,.06,.093,.116,.146,.179,.208,.242,.26,.275,.305,.344,.38,.41,.435,.451,.475,.494,.513,.537,.586]
@@ -61,7 +65,7 @@ export function dress(g,cut,k,kit){
   // Raised two-tone athletic lettering. From the front, +X is screen left.
   const type=['1000101110011100100010111101000','1101101001010010100010100001000','1010101001010010100010100001000','1000101111011100100010111001000','1000101001010100010100100001000','1000101001010010010100100001000','1000101001010010001000111101111']
   for(let j=0;j<7;j++)for(let n=0;n<31;n++)if(type[j][n]==='1'){let a=(15-n)*.043,y=.407-j*.013;band(n<5?W:black,1,[[y-.013,a-.022,a+.022],[y,a-.022,a+.022]],.014,1)}
-  band(black,1,[[.309,.433,.698],[.355,.433,.698],[.41,.433,.698]],.01,4)
+  band(black,1,[[.309,.444,.698],[.355,.444,.698],[.41,.444,.698]],.01,4)
   loft(ink,[[.012,.202,.144],[.079,.19,.137],[.087,.17,.124]])
  }else if(cut===4){
   collar(black,.56,.101);belt(black);xbadge(brass,I,.049)
