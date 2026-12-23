@@ -1,3 +1,4 @@
+import {speaker} from 'lib/sound'
 import {cast,worlds} from './catalog'
 import {signs} from './linebook'
 import {sound,quietEffort} from './heroMix'
@@ -8,8 +9,29 @@ import {equipped} from './outfits'
 const rank={roam:0,combat:1,world:2,ride:3,emote:4,skin:5,back:6}
 function interval(){return 35+25*Math.random()}
 function state(p){return p.lineDesk??={bags:new Map(),queue:[],active:null,vuAt:-1e6,combatAt:-1e6,alert:-1e6,rest:interval()}}
+// Use the same cheek and jaw controls as the Amity performances. Sample the
+// actual clip, without a second audio source or a separate playback clock.
+const curves=new Map()
+function mouth(a,p){
+ if(a.i>1||!p.performer?.portraitBody||p.fittingRoom||p.voyage.hero!==a.i||p.voyage.mode!==3)return
+ const b=p.performer
+ if(!a.face){a.face=b;if(!b['avatar/mood'])b['avatar/mood']={on:3}}
+ if(a.face!==b||!b['avatar/mood'])return
+ if(!curves.has(a.file)){
+  curves.set(a.file,null)
+  files.bytes(a.file).then(bytes=>speaker().decodeAudioData(new Uint8Array(bytes).buffer)).then(buffer=>{
+   const samples=buffer.getChannelData(0),stride=Math.round(buffer.sampleRate/25),envelope=[]
+   for(let k=0;k<samples.length;k+=stride){let power=0;for(let x=k;x<k+stride&&x<samples.length;x+=4)power+=samples[x]*samples[x];envelope.push(Math.min(1,10*Math.sqrt(power/stride)))}
+   curves.set(a.file,envelope)
+  }).catch(()=>{})
+ }
+ const f=b['avatar/mood'],x=(time.now-a.started)*25*a.actor.voiceProfile.rate,n=Math.floor(x),e=curves.get(a.file)
+ const open=e?(e[n]||0)*(1-x+n)+(e[n+1]||0)*(x-n):0
+ f.on=3;f.n[0]=open*.84;f.n[2]=.19*open;f.more[0]=open*.45
+}
 function cut(j){
  const a=j.active;if(!a)return
+ const f=a.face?.['avatar/mood'];if(f){f.on=0;f.n[0]=0;f.n[2]=0;f.more[0]=0}
  a.clip?.stop(0);if(a.label)destroy(a.label);j.active=null
 }
 function clear(j){cut(j);j.queue.length=0;j.arrival=null}
@@ -48,6 +70,7 @@ function pump(p,j){
   if(kind==='combat')j.combatAt=now+12+6*Math.random()
   if(kind==='ride')j.vuAt=now
  }
+ if(j.active)mouth(j.active,p)
  caption(p,j.active)
 }
 function submit(p,i,kind,key,options){
@@ -75,7 +98,7 @@ export function deployed(p){state(p).spawned=true}
 export function principal(p,dt){
  if(p.player!==me)return
  const j=state(p),v=p.voyage,i=v.hero,actor=cast[i],d=actor?.dialogue,now=time.now
- const free=v.inGame&&v.mode===3&&!p.crossing&&!p.fittingRoom&&!p.showroom&&!p.inquiry&&!v.story
+ const free=v.inGame&&v.mode===3&&!p.crossing&&!p.fittingRoom&&!p.showroom&&!p.inquiry&&!v.story&&!p.relay
  if(j.active?.kind==='skin'&&(!v.inGame&&v.mode===0||free&&i!==j.active.i))cut(j)
  if(!free){
   if(j.active?.kind!=='skin')cut(j)
@@ -95,7 +118,7 @@ export function principal(p,dt){
  if(j.afterKO){j.afterKO=false;j.alert=now;submit(p,i,'back','',d.respawnLines)}
  if(j.arrival!=null&&now>=j.arrival){j.arrival=null;submit(p,i,'world',place,d.worldReactions[place]||d.futureWorld)}
  const ride=v.seat||p.deck?.boat||null
- if(j.ride!==ride){j.ride=ride
+ if(j.ride!==ride){j.ride=ride;j.queue=j.queue.filter(a=>a.kind!=='ride')
   if(ride&&!ride.traffic&&!ride.coaster?.wheel){let id=ride.motorArt;submit(p,i,'ride',id,d.vuReactions[id]||d.futureVehicle)}
  }
  const impact=j.hit!=null||p.enemyHitAt!=null&&j.lastHit!==p.enemyHitAt
