@@ -5,7 +5,7 @@ export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-
 export const shader=`struct VertexOutput{at:vec3f,uv:vec2f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{let q=quad(v.vertexIndex);return VertexOutput(toWorld(vec3f(q.x,0.,q.y),k),q*3.2);}
 fn fragment(c:VertexOutput)->vec4f{let q=abs(c.uv);let k=c.thing;let d=length(max(q-vec2f(.53,.59),vec2f(0.)));let body=1.-smoothstep(.04,.88,d);let wheel=1.-smoothstep(.04,.41,length((q-vec2f(undercar_track(k),undercar_axle(k)))*vec2f(1.,1.65)));return vec4f(.0003,.0005,.0008,undercar_strength(k)*min(.93,.66*body+.48*wheel));}`
-export function step(dt){if(!dt)return
+export function step(dt){if(!dt||!mainCamera?.at)return
  for(let o of having('undercar'))if(!o.car?.at)destroy(o)
  for(let t of having('motorArt','at')){
  let b=t.at,f=byId.get(t.motorArt),a=t.rotation.y,o=t.footprint

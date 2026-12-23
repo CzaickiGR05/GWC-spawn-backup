@@ -1,3 +1,4 @@
+import {rail} from "./vehicles/rail"
 import {broadcast,news} from './vehicles/broadcast'
 import {scooter,scooterBar,scooterWheel} from './vehicles/primavera'
 import {wla} from './vehicles/wla'
@@ -21,6 +22,7 @@ export const textures={broadcastMark:{source:news},stampVU:{source:stamp}},shade
  `}).replace('return Painted_(color,',`let scorch=damage_burn(c.thing);let scars=damage_wear(c.thing)*clamp(.48+shoreWear(c.at*5.),0.,1.);color=mix(color,vec3f(.019,.016,.014),max(scorch*.96,scars));return Painted_(color,`)
 export function mesh(m,l,t){sculpt(m,t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
+if(k===40||k===41)return rail(g,k,body)
 let Y=[.736,.147,76],W=[.943,.01,90],D=[.18,.008,255],A=[.81,.013,245],R=[.53,.21,24],B=[.38,.066,225],M=[.48,.089,48],L=[.62,.135,34],P=Math.PI,C=Math.cos,S=Math.sin
 if(k===31||k===32){let side=k===31?-1:1;g.save();rubberVan(g,side);g.restore();return}
 if(k===30){broadcast(g);if(!body)for(let s of [-1,1])for(let z of [-1.53,1.53]){g.save();g.translate(s*.89,.416,z);g.color(.17,.012,249);g.cylinder([-.14,0,0],[.14,0,0],.416,.416,24);g.restore()}return}

@@ -3,8 +3,8 @@ export const schema={grip:'range',steering:'range'}
 const settings=spawn({handling:{grip:{value:1,min:.65,max:1.4},steering:{value:1,min:.6,max:1.4}}})
 const {abs,sign,min,max,tanh,exp}=Math,clip=(x,m)=>max(-m,min(m,x)),slow=(x,n)=>sign(x)*max(0,abs(x)-n)
 export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
- let scooter=t.motorArt===26,bike=t.motorArt===24,ford=t.motorArt===16,w=t.yawRate||0,m=abs(v),gear=t.gear||0
- let h=t.contacts,grade=h?(h[0]+h[1]-h[2]-h[3])/(scooter?2.64:6.12):0
+ let cart=t.motorArt===40,scooter=t.motorArt===26,bike=t.motorArt===24,ford=t.motorArt===16,w=t.yawRate||0,m=abs(v),gear=t.gear||0
+ let h=t.contacts,grade=h?(h[0]+h[1]-h[2]-h[3])/(cart?2.88:scooter?2.64:6.12):0
  let contact=h?min(1,max(0,1-(t.at.y-(h[0]+h[1]+h[2]+h[3])/4-.09)*6)):1
  if(!boat&&!scooter&&!(t.shift>0)){let next=m>[10,19,50][gear]?gear+1:m<[0,7,15][gear]?gear-1:gear;if(next!==gear){gear=next;t.shift=.22}}
  t.gear=gear;t.shift=max(0,(t.shift||0)-dt)
@@ -23,9 +23,9 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  let friction=9.1*settings.handling.grip.value*contact*(1-sand*(scooter?.47:t.motorArt===8?.19:.36))*(1-water*.79)
  // Small CVT: centrifugal clutch, no stepped shift interruption. My pick: ~48 mph on level asphalt.
  let clutch=scooter?(t.clutch=(t.clutch||0)+(abs(gas)-(t.clutch||0))*(1-exp(-12*d))):1
- let power=gas*(reverse?(scooter?7.4:8.9):scooter?(gas<0?2.25:4.25/(1+.0034*s*s))*clutch:v<-.1?3.5:(t.motorArt===30?[4.21,3.11,2.14]:bike?[4.75,3.46,2.21]:ford?[10.1,6.35,4.65]:t.motorArt===8?[7.47,4.51,2.78]:[5.45,3.95,2.78])[gear]*(t.shift>0?.23:1)),long=clip(power,friction)
- let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*(t.motorArt===30?.436:scooter?.54:bike?.43:.56)/(1+(scooter?.011:.0038)*s*s)
- let frontSlip=(u-w*(scooter?.66:bike?.74:1.39)-v*Math.tan(angle))/max(3.7,s),rearSlip=(u+w*(scooter?.66:bike?.74:1.67))/max(3.7,s)
+ let power=gas*(reverse?(scooter?7.4:8.9):scooter?(gas<0?2.25:4.25/(1+.0034*s*s))*clutch:v<-.1?3.5:(cart?[7.4,4.1,2.0]:t.motorArt===30?[4.21,3.11,2.14]:bike?[4.75,3.46,2.21]:ford?[10.1,6.35,4.65]:t.motorArt===8?[7.47,4.51,2.78]:[5.45,3.95,2.78])[gear]*(t.shift>0?.23:1)),long=clip(power,friction)
+ let frontLoad=.54-clip((brake?-6:long)*.015,.14),angle=rack*(t.motorArt===30?.436:scooter?.54:bike?.43:.56)/(1+(cart?.009:scooter?.011:.0038)*s*s)
+ let frontSlip=(u-w*(cart?.72:scooter?.66:bike?.74:1.39)-v*Math.tan(angle))/max(3.7,s),rearSlip=(u+w*(cart?.72:scooter?.66:bike?.74:1.67))/max(3.7,s)
  let F=-friction*frontLoad*tanh(7.8*frontSlip)*(reverse?.77:1),R=-friction*(1-frontLoad)*tanh((ford?8.5:9.4)*rearSlip)*(ford&&gas>0&&!reverse?.83+.17*min(1,s/26):1)*(brake?.13:1)
  if(mask){
  let load=clip(w*v*.037,.19),left=1+load,right=1-load
@@ -34,11 +34,11 @@ export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
  long*=reverse?1-.17*(front+rear):1-.26*rear
  w-=sign(v)*min(1,s/4)*(t.flat||0)*(.34+.06*Math.sin(t.spin*5))*d
  }
- let drag=v*(.025+(scooter?.0022:bike?.0037:.0028)*s+.29*sand)+abs(F*Math.sin(angle))*sign(v)
+ let drag=v*(.025+(cart?.0046:scooter?.0022:bike?.0037:.0028)*s+.29*sand)+abs(F*Math.sin(angle))*sign(v)
  if(mask)drag+=sign(v)*(front+rear)*(.24+.071*s)
  let ax=long-drag-clip(grade,.35)*9.81-w*u
  v=slow(max(scooter?-2.35:-7,v+d*ax),d*((brake?5.3*contact:0)+(!gas?.53:.11)))
- lateral=F+R;u+=(lateral+w*v)*d;w+=((R*(scooter?.66:bike?.74:1.67)-F*(scooter?.66:bike?.74:1.39))/(scooter?.68:bike?.86:2.37)-w*(.37+2.6/(1+s)))*d
+ lateral=F+R;u+=(lateral+w*v)*d;w+=((R*(cart?.72:scooter?.66:bike?.74:1.67)-F*(cart?.72:scooter?.66:bike?.74:1.39))/(cart?.94:scooter?.68:bike?.86:2.37)-w*(.37+2.6/(1+s)))*d
  if(s<2){u*=exp(-d*6);w*=exp(-d*(2-s)*3)}
  t.frontSlip=frontSlip;t.rearSlip=rearSlip
  t.slip=max(ford&&gas>0&&s<7?.23*(1-s/7):0,abs(frontSlip),abs(rearSlip))*min(1,s/4)
