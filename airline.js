@@ -14,5 +14,8 @@ if(stop){j.v=0;j.slip=0}else{b.x+=dx*dt;b.z+=dz*dt}
 let floor=max(-1.18,pavement(b.x,b.z,b.y)),height=b.y-floor
 if(!air&&j.v>=18.5){j.air=true;j.vy=3.6;page.moment('BingBong takes flight',4,3)}
 if(j.air){j.vy+=(j.v*sin(r.x)-j.vy)*dt*2;b.y+=dt*j.vy;if(b.y<=floor&&j.vy<=0){j.air=j.up=false;j.vy=0;b.y=floor;sound('cdn/sfx-car-tires-rolling-gravel-dirt-crunch-loop.mp3',null,{gain:.42,rate:2})?.stop(.34)}}else{j.vy+=dt*((floor-b.y)*132-j.vy*18);b.y+=dt*j.vy}
-t.pace=abs(j.v);t.roadV=j.v;p.at=[t,0,1.28,-3.26];p.rotation.y=0;if(engine){engine.rate=.74+abs(j.v)*.034;engine.gain=.47}
+t.pace=abs(j.v);t.roadV=j.v;p.at=[t,0,1.28,-3.26];p.rotation.y=0;if(engine){engine.rate=.74+abs(j.v)*.034;engine.gain=.02}
 return `${Math.round(abs(j.v)*3.6)} KM/H   •   ${j.air?Math.round(max(0,height))+' M   /   GEAR '+(j.up?'UP':'DOWN')+'   G':'TAXI   /   ROTATE 67 KM/H'}   •   Q E   RUDDER`}
+let ac,drone
+export function turbine(t){if(!t){if(drone){for(let o of drone.os)o.stop();drone=null}return}if(!ac)ac=new AudioContext();if(!drone){let vol=ac.createGain();vol.gain.value=.037;vol.connect(ac.destination);let os=[1,1.023,2,2.04,5,5.1].map((n,i)=>{let o=ac.createOscillator();o.type=i<2?'triangle':'sine';o.connect(vol);o.start();return o});drone={os}}
+let rpm=42+abs(t.roadV||0)*1.42;drone.os.forEach((o,i)=>o.frequency.setTargetAtTime(rpm*[1,1.023,2,2.04,5,5.1][i],ac.currentTime,.16))}

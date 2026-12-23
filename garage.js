@@ -5,7 +5,7 @@ import {runway,deck} from './flightZone'
 import {rev} from './twinPipe'
 import {burble} from './variator'
 import {coastZ} from './crownRoad'
-import {fly} from './airline'
+import {fly,turbine} from './airline'
 function mergeEdge(b){let r=clamp((-b.x-4308)/203,0,1),w=5.34+8.66*r*r*(3-2*r);return clamp((Math.min(abs(b.x+4280)-5.34,abs(b.z+200)-w))*.6,0,1)}
 function roadEdge(b){
  if(b.x<=-4280&&b.x>=-4521&&abs(b.z+200)<21)return mergeEdge(b)
@@ -139,7 +139,7 @@ function drift(t,dt){let f=t.coast;if(!f)return
  if(t.flood>.55)t.wreck=true
  if(t.wreck||Math.hypot(f.v,f.u)<.16){t.coast=null;t.roadV=t.pace=0}
 }
-export function step(dt){for(let p of having('voyage','player'))if(p.player===me){if(!p.voyage.seat&&engine){engine.stop(.12);rumble?.stop(.1);screech?.stop(.1);engine=rumble=screech=null}signal(p);electrics(p,speed,dt)}for(let t of having('motorArt'))if(t.coast){if(t.ruined)t.coast=null;else drift(t,dt)}}
+export function step(dt){for(let p of having('voyage','player'))if(p.player===me){if(!p.voyage.seat&&engine){engine.stop(.12);rumble?.stop(.1);screech?.stop(.1);engine=rumble=screech=null}turbine(p.voyage.seat?.motorArt===42?p.voyage.seat:null);signal(p);electrics(p,speed,dt)}for(let t of having('motorArt'))if(t.coast){if(t.ruined)t.coast=null;else drift(t,dt)}}
 function dismount(p,t){let a=t.rotation.y,s=sin(a),c=cos(a),v=Math.hypot(speed,slide),sea=kind===1
  t.coast={v:speed,u:slide,w:t.yawRate||0};leave(p,t)
  let side=(p.at.x-t.at.x)*c-(p.at.z-t.at.z)*s>0?1:-1
@@ -227,5 +227,5 @@ function signal(p){let v=p.voyage,t=v.mode===3&&v.hp>0?v.seat:null
   if((v.horn.pressed||honkButton.press.pressed)&&time.now>=(t.meepAt||0)){sound('scooterHorn',t,{gain:1.18});t.meepAt=time.now+.38}
   return
  }
- if(!t||t.ruined||!(v.horn.held||honkButton.press.held)){if(honk){honk.stop(.13);honk=null;honking=null}return}
+ if(!t||t.motorArt===42||t.ruined||!(v.horn.held||honkButton.press.held)){if(honk){honk.stop(.13);honk=null;honking=null}return}
  if(honking!==t){honk?.stop(.08);honking=t;honk=sound(t.motorArt===30?'cdn/sfx-deep-low-utility-van-horn-sustained-loop.mp3':t.motorArt===16?'cdn/sfx-classic-1930s-car-ahooga-horn-loop.mp3':t.motorArt===1?'cdn/sfx-deep-sustained-fishing-boat-air-horn-foghorn-steady-blast-loop.mp3':'cdn/sfx-vintage-american-truck-dual-tone-electric-car-horn-sustained-steady-honk-loop.mp3',t,{loop:true,gain:1.35})}}
