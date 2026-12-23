@@ -93,7 +93,7 @@ export function select(p,nav,photos=[]){
  const query=filter,{names,pages,groups,hits}=indexFor(items,query)
  const span=portrait?4:4,cap=portrait?8:12
  if(!details&&!search){
- if(nav.list||key==='scope'){matrix=!matrix;sub=0;key=null}
+ if(nav.list||v.map.pressed||key==='scope'){matrix=!matrix;sub=0;key=null}
  if(key==='star'){if(stars.has(idx))stars.delete(idx);else stars.add(idx);key=null;last=''}
  if(key==='filters'){pick=(pick+1)%4;key=null}
  if(key==='clear'){filter='';input.text='';pick=0;key=null}
