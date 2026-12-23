@@ -11,7 +11,7 @@ export const schema='bool',local=true,shader=material()
 export function mesh(m){build(m,g=>{let a=[[-.5,-.48,-.46],[.49,-.43,-.46],[.4,-.5,.5],[-.5,-.4,.45]],b=a.map(([x,y,z])=>[x*.83,.5-.16*x,z*.92]);g.quad(...a);g.quad(...b);for(let i=0;i<4;i++)g.quad(a[i],a[(i+1)%4],b[(i+1)%4],b[i])})}
 const strength={1:120,2:37,3:15,4:15,5:15,6:145,10:96,13:28,14:75,15:33,16:25,18:10,19:10,20:10,21:116,22:116,23:116,27:24,28:105,29:21,30:32,31:32,32:32,33:36}
 export function breakable(t){return t?.fallen?0:strength[t?.cape]|| (t?.strand>=6?92:t?.strand>=3?148:0)}
-export function smash(t,n,x,z){let hp=breakable(t);if(!hp||t.broken||!(n>0))return false;objectHit(t,n);t.stress=(t.stress||0)+n;if(t.stress<hp)return false
+export function smash(t,n,x,z,credit=true){let hp=breakable(t);if(!hp||t.broken||!(n>0))return false;if(credit)objectHit(t,n);t.stress=(t.stress||0)+n;if(t.stress<hp)return false
  let b=t.at,k=t.cape,metal=k===14||k>=29&&k<=32,tree=k>=21&&k<=23||t.strand>=6||k===28||k===10,rock=t.strand>=3&&!tree,cloth=k>=2&&k<=5,wood=[.53,.078,61],h=tree?6:cloth?2.1:k===6?3.6:1.1,d=Math.hypot(x,z)||1;t.broken=true;drop([1,b.x,b.y+.65,b.z],hp>90?5:2)
  sound(metal?'cdn/sfx-heavy-dull-vehicle-body-collision.mp3':'cdn/sfx-dry-wood-cracking-splintering-break.mp3',[1,b.x,b.y+.6,b.z],{gain:.55})
  let energy=Math.min(13,Math.sqrt(n)*.85),u=x/d,v=z/d
@@ -19,8 +19,8 @@ export function smash(t,n,x,z){let hp=breakable(t);if(!hp||t.broken||!(n>0))retu
  let o=spawn({harbor:true,[k===undefined?'strand':'cape']:k===undefined?t.strand:k,passable:false,at:[1,b.x,b.y+(pole?1.04:tree?.86*q:cloth?.4:.18),b.z],rotation:[.065*v,t.rotation.y,-.065*u],size:[q,t.size.y,t.size.z],ends:time.now+11});o.fallen=true;launch(o,u*impulse,.26*impulse,v*impulse,v*(heavy?1.8:3.1),.3,-u*(heavy?1.8:3.1),.06,metal,heavy?1:.6,true)}
  scatter(b.x,b.y,b.z,u,v,energy,rock,k===16||k===33?13:heavyCount(tree,cloth),t.rotation.y,k===16||k===33)
  destroy(t);return true}
-export function demolition(x,y,z){shockWind(x,y,z);alarm(x,z,true);crater(x,y,z);let count=0;for(let type of ['cape','strand'])for(let t of near([1,x,y,z],6,type)){let dx=t.at.x-x,dz=t.at.z-z;if(smash(t,180-28*Math.hypot(dx,dz),dx,dz)&&++count>=14)return}}
-export function plow(t,v){if(Math.abs(v)<2.5)return;let a=t.rotation.y,s=Math.sin(a),c=Math.cos(a);for(let type of ['cape','strand'])for(let o of near(t,5,type)){if(!breakable(o))continue;let x=o.at.x-t.at.x,z=o.at.z-t.at.z;if(Math.abs(x*c-z*s)>(o.cape===16||o.cape===33?2.5:1.35)||Math.abs(x*s+z*c)>2.68||Math.abs(o.at.y-t.at.y)>2)continue;if(time.now<(o.struck||0))continue;o.struck=time.now+.6;if(smash(o,v*v*1.06,x,z)){t.shock=.6;t.sink=.71}}}
+export function demolition(x,y,z){shockWind(x,y,z);alarm(x,z,true);crater(x,y,z);let count=0;for(let type of ['cape','strand'])for(let t of near([1,x,y,z],6,type)){let dx=t.at.x-x,dz=t.at.z-z;if(smash(t,180-28*Math.hypot(dx,dz),dx,dz,false)&&++count>=14)return}}
+export function plow(t,v){if(Math.abs(v)<2.5)return;let a=t.rotation.y,s=Math.sin(a),c=Math.cos(a);for(let type of ['cape','strand'])for(let o of near(t,5,type)){if(!breakable(o))continue;let x=o.at.x-t.at.x,z=o.at.z-t.at.z;if(Math.abs(x*c-z*s)>(o.cape===16||o.cape===33?2.5:1.35)||Math.abs(x*s+z*c)>2.68||Math.abs(o.at.y-t.at.y)>2)continue;if(time.now<(o.struck||0))continue;o.struck=time.now+.6;if(smash(o,v*v*1.06,x,z,false)){t.shock=.6;t.sink=.71}}}
 
 function heavyCount(tree,cloth){return tree?6:cloth?2:4}
 export function scatter(x,y,z,u,v,e,stone=false,count=8,yaw=0,fence=false){for(let i=0;i<count;i++){
