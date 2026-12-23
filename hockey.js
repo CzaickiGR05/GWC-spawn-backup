@@ -4,7 +4,7 @@ import {details,wear} from './lakeCuts'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true,bounds=5
-export const shader=material().replace('struct VertexOutput {','struct VertexOutput { cloth: vec3f,').replace('c.flat = false;', 'c.cloth=v.at;c.flat = false;').replace('return Painted_(',`let q=c.cloth;let stain=sin(q.y*43.+sin(q.z*32.)*3.)*sin(q.x*33.+sin(q.y*51.));if(hockey(c.thing)<208.||hockey(c.thing)==209.)color*=.91+.12*stain+.077*sin(q.x*953.+q.y*775.+q.z*911.);if(hockey(c.thing)==9.&&color.r>color.g*2.){color*=.12+.43*(abs(floor(q.x*14.)%2.)+abs(floor(q.y*14.)%2.));}${wear}${finish}${weather}return Painted_(`)
+export const shader=material().replace('struct VertexOutput {','struct VertexOutput { cloth: vec3f,').replace('c.flat = false;', 'c.cloth=v.at;c.flat = false;').replace('return Painted_(',`let q=c.cloth;let stain=sin(q.y*43.+sin(q.z*32.)*3.)*sin(q.x*33.+sin(q.y*51.));if(hockey(c.thing)<208.||hockey(c.thing)==209.){color*=.91+.12*stain+.077*sin(q.x*953.+q.y*775.+q.z*911.);}if(hockey(c.thing)==9.&&color.r>color.g*2.){color*=.12+.43*(abs(floor(q.x*14.)%2.)+abs(floor(q.y*14.)%2.));}${wear}${finish}${weather}return Painted_(`)
 export function mesh(m,l,t){build(m,g=>{let j=t.hockey>>4,k=t.hockey%16,S=[.399,.044,120],D=[.283,.012,249],H=[.56,.093,43],L=[.24,.036,53],B=[.09,0,0],W=[.82,.059,82],R=[.45,.17,26],M=[.698,.018,255],ss=[-1,1];g.roughness(.87);g.smooth(1)
 function e(c,x,y,z,a,b,d){g.color(...c);g.sphere([x,y,z],[a,b,d],26)}function p(c,a,r){g.color(...c);g.tube(a,r,14)}function box(c,x,y,z,w,h,d,b=.004){g.color(...c);g.box([x-w,y-h,z-d],[x+w,y+h,z+d],b)}
 let plate=j===8&&k>=12;if(plate)k-=10
