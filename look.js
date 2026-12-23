@@ -19,7 +19,7 @@ const airFar = vec3f(.6,.67,.71); const airWarm = vec3f(1.0, 0.3231, 0.1022); co
 fn grained(uv: vec2f) -> vec2f { return textureSampleLevel(grain, repeatSampler, uv, 0.).rg - .5; }
 // how far a unit direction is from the sun's, 0 at it, heights doubled: warm round a low sun, widest at the horizon
 fn sunOff(direction: vec3f) -> f32 { let sun = sunDirection(); return 1. - (dot(direction, sun) + 3. * direction.y * sun.y) * inverseSqrt((1. + 3. * direction.y * direction.y) * (1. + 3. * sun.y * sun.y)); }
-fn wintersky(d:vec3f)->vec3f{let sun=sunDirection();let n=grained(floor(d.xy*480.+d.z*90.)*.037).x;let day=smoothstep(.02,.5,sun.y);let band=smoothstep(-.08,.55,d.y);let blue=mix(vec3f(1.12,.43,.26),vec3f(.66,.83,1.),day);let night=mix(vec3f(.074,.112,.21),vec3f(.006,.012,.047),band)+smoothstep(.91,.98,n)*.6;return mix(night,mix(blue,vec3f(.093,.29,.59),band),winterDay())+smoothstep(.9995,.99989,dot(sun,d))*3.;}
+var<uniform> winterUniform:vec4f;fn winterDay()->f32{return winterUniform.x;}fn wintersky(d:vec3f)->vec3f{let sun=sunDirection();let n=grained(floor(d.xy*480.+d.z*90.)*.037).x;let day=smoothstep(.02,.5,sun.y);let band=smoothstep(-.08,.55,d.y);let blue=mix(vec3f(1.12,.43,.26),vec3f(.66,.83,1.),day);let night=mix(vec3f(.074,.112,.21),vec3f(.006,.012,.047),band)+smoothstep(.91,.98,n)*.6;return mix(night,mix(blue,vec3f(.093,.29,.59),band),winterDay())+smoothstep(.9995,.99989,dot(sun,d))*3.;}
 fn environment(direction: vec3f) -> vec3f {if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return vec3f(.038,.065,.098);}
   if (direction.y <= -.2) { return skyUnder; } // well under the horizon: the ground alone
   return skyLight(direction, sunOff(direction));
