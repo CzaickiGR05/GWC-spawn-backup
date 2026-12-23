@@ -1,2 +1,14 @@
 const biography='A versatile and remarkably strong survivalist who awakens in a vast, block-based wilderness with nothing but his bare hands and an innate ability to craft. He possesses the unique skill to reshape the world around him, harvesting raw materials to build towering fortresses, intricate machinery, and powerful enchanted equipment. Whether delving into the deepest caverns to face explosive creatures or traversing dimensions to challenge ancient dragons, his journey is one of endless creativity and resilience.'
 export const builder={id:'steve',name:'Steve',title:'Master Builder',realName:'Steve',universe:'Minecraft',subcategory:'Minecraft > Player',categoryRow:'Heroes',firstAppearance:'Minecraft Java Edition pre-Classic rd-132328, 2009',quote:'Punch a tree. Build a world.',bio:biography,biography,gannoidsValue:7195,isUnlocked:true,activeSkinId:'steve_default',skinCategories:['Standalone'],skins:[{slot:1,id:'steve_default',name:'Steve',category:'Standalone',categoryId:'Standalone',shaderProfile:'pixel_matte',firstAppearance:"Minecraft Java Edition pre-Classic rd-132328, 2009",visualOverride:{},isDefault:true,isUnlocked:true,description:'Teal shirt, blue trousers and two empty hands.',thumbnailAsset:"cdn/value.90d39675b3a1889ca5eb08c8cbb146649352633fedea877a92f7281affa3b05f.jpg"}],gwcogOriginal:{status:'pending',unlockCondition:'Complete all character LBO levels',eligible:p=>(p.voyage.blockLevels&31)===31},owl:{status:'stubbed',name:'Woodland Mansion',description:'A massive, dark-oak illager stronghold hidden deep within a dense roofed forest.'},vehicle:'Minecart',vu:{name:'Minecart',status:'stubbed',description:'A rugged iron railcar adapted for off-track Free Roam traversal.'},lbo:[{status:'stubbed',mediaTitle:"GWCOG Average Player's Minecraft Experience",levels:['Breaking the Block','Into the Mines','Defender of the Village','The Inferno of the Nether','The End of the Road'].map((name,i)=>({name,number:i+1,status:'stubbed'}))}],melee:'Diamond Sword • Triple Crit',primary:'Enchanted Bow',gimmick:'Cobblestone / Elytra',ultimate:'Firework Frenzy'}
+
+const extras=[
+ ['Alex','Auburn braid, spruce belt and high gray boots.'],
+ ['Tuxedo','Black tie, white cuffs and a single red pocket square.'],
+ ['CaptainSparklez','Red shades, open jacket and racing stripes.'],
+ ['Herobrine','Two points of white light in the dark.'],
+ ['Stampy','Ginger stripes, snowy paws and a pink nose.'],
+ ['Notch','A broad grin above a ragged brown shirt.'],
+ ['Jeb','Silver beard, oak robes and a crown of leaves.'],
+ ['Zombie','Moss-green skin and a familiar teal shirt.']
+]
+extras.forEach(([name,description],i)=>builder.skins.push({slot:i+2,id:'steve_'+name.toLowerCase(),name,description,category:'Standalone',categoryId:'Standalone',firstAppearance:'Minecraft',shaderProfile:i===3?'pixel_matte_glowing_eyes':'pixel_matte',visualOverride:{blockCut:i+1},isDefault:false,isUnlocked:true,gannoidsValue:0,thumbnailAsset:null}))

@@ -1,3 +1,4 @@
+import {variant} from "./blockWear"
 export const local=true
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
@@ -5,9 +6,10 @@ export const schema='u8',shader=material()
 export function mesh(m,l,t){build(m,g=>{
 let k=t.cubeCut,u=.05625;g.scale(u,u,u);g.roughness(.96)
 let pal={h:[.298,.043,66],s:[.655,.084,48],d:[.51,.085,45],b:[.354,.055,59],w:[.968,0,0],i:[.44,.121,292],t:[.651,.108,192],p:[.462,.156,279],f:[.46,.008,270],c:[.61,.008,260],a:[.84,.144,181],o:[.32,.072,191],r:[.63,.22,27],v:[.61,.21,304],y:[.9,.15,88]}
-function paint(c,j=0){let [a,b,d]=pal[c];g.color(a+j,b,d);if(c==='a'||c==='v'||k>=17)g.emissive(a,b,d,k>=17?3:.35);else g.emissive(a,b,d,.19)}
+function paint(c,j=0){let [a,b,d]=pal[c];if(c==='E'){g.color(1,0,0);g.emissive(1,0,0,1.45);return}g.color(a+j,b,d);if(c==='a'||c==='v'||k>=17&&k<40)g.emissive(a,b,d,k>=17?3:.35);else g.emissive(a,b,d,.19)}
 function box(c,x,y,z,w,h,d){paint(c);g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2])}
 function pixels(w,h,d,fn){for(let a=0;a<4;a++){g.save();g.rotate(0,a*Math.PI/2,0);let W=a%2?d:w,z=-(a%2?w:d)/2;for(let j=0;j<h;j++)for(let i=0;i<W;i++){let x=i-W/2,y=-j;paint(fn(a,i,j),.035*Math.sin(137*i+57*j+3*a));g.quad([x,y,z],[x+1,y,z],[x+1,y-1,z],[x,y-1,z])}g.restore()}for(let y of [0,-h]){paint(fn(2,1,y? h-1:0));g.quad([-w/2,y,-d/2],[w/2,y,-d/2],[w/2,y,d/2],[-w/2,y,d/2])}}
+if(k>=40){variant(g,(k-32)>>3,k%8,pal,pixels,box);return}
 if(k===1){g.translate(0,8,0);pixels(8,8,8,(a,i,j)=>a===0?['hhhhhhhh','hhhhhhhh','hssssssh','ssssssss','swissiws','dssddssd','ssbddbss','dsbbbbsd'][j][i]:a===2?j<7?'h':'s':j<3||j<6&&(a===1?i<4:i>3)?'h':'s')}
 if(k===2)pixels(8,12,4,(a,i,j)=>!a&&(j===0&&i>=2&&i<=5||j===1&&i>=3&&i<=4)?'d':j===11&&i<6?'p':'t')
 if(k===3)pixels(4,12,4,(a,i,j)=>j<4?'t':'s')
