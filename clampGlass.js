@@ -4,4 +4,4 @@ export const shader=`fn fragment(c:VertexOutput)->Lit{let p=c.at;let n=c.normal;
 let glazing=vec3f(.023,.046,.084)*(.85+.19*pane+.17*f.y);
 let edge=min(f.x,f.y);let trim=select(vec3f(.007,.011,.018),vec3f(.064,.079,.094),edge>.022);
 let light=select(vec3f(0.),vec3f(.87,.58,.34)*(1.-winterDay()),pane>.84&&fract(uv.y*.5)<.5&&!frame);
-return Lit(select(glazing,trim,frame),p,n,select(.43,.54,frame),.19,light+glazing*.09);}`
+let reflected=reflection(p,n,.035);return Lit(select(glazing*.09,trim,frame),p,n,.65,.05,select(light*.19+reflected*vec3f(.23,.24,.255),vec3f(0.),frame));}`
