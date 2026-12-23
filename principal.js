@@ -44,7 +44,7 @@ function pump(p,j){
   a.text=pick(j,a.key,bag);a.city=namesNY(a.text)
   quietEffort();a.file=actor.dialogue.clips[a.text]
   a.clip=sound(a.file,null,{group:'voice',gain:1.04,rate:actor.voiceProfile.rate})
-  a.started=now;j.active=a;j.rest=interval()
+  a.started=now;j.active=a;if(kind==='roam')j.rest=interval()
   if(kind==='combat')j.combatAt=now+12+6*Math.random()
   if(kind==='ride')j.vuAt=now
  }
@@ -90,6 +90,7 @@ export function principal(p,dt){
   j.rest=interval();j.arrival=now+2;j.afterKO=false;j.hit=null;j.lastHit=p.enemyHitAt;j.alert=-1e6
  }
  if(!actor?.isSpeaking||!d||v.hp<=0||p.deathClock||p.fallState){clear(j);j.ride=null;return}
+ if(muted(p,i)){j.arrival=null;j.queue.length=0;j.afterKO=false;if(j.active?.kind!=='skin')cut(j);pump(p,j);return}
  pump(p,j)
  if(j.afterKO){j.afterKO=false;j.alert=now;submit(p,i,'back','',d.respawnLines)}
  if(j.arrival!=null&&now>=j.arrival){j.arrival=null;submit(p,i,'world',place,d.worldReactions[place]||d.futureWorld)}
@@ -103,7 +104,7 @@ export function principal(p,dt){
  if(v.hit>.05||v.fire.held||v.fight.held||p.riotActive||p.valeCombat>now||v.boss||p.plunge)j.alert=now
  if(now-j.alert<7){if(j.active?.kind==='roam')cut(j);return}
  const at=ride?.at||p.at
- const moving=Math.hypot(at.x-(j.x??at.x),at.y-(j.y??at.y),at.z-(j.z??at.z))>.007*dt
+ const moving=Math.hypot(at.x-(j.x??at.x),at.y-(j.y??at.y),at.z-(j.z??at.z))>.35*dt
  j.x=at.x;j.y=at.y;j.z=at.z
  if(moving&&dt>0&&!j.active&&!j.queue.length&&!p.vuPlacement){j.rest-=dt;if(j.rest<=0){j.rest=interval();submit(p,i,'roam','',d.ambientFreeRoam)}}
 }

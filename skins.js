@@ -130,7 +130,7 @@ export function skinStep(p,dt,n){
   s.clickedSkin=twice?null:chosen;s.clickedAt=wardrobeTime
  }else if(key||delta||pointer.wheel||pointer.down)s.clickedSkin=null
  if(priorSkin!==s.skin)reveal(true,true);
- if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){const prior=equipped(p,s.hero);s.swapped=true;equip(p,s.hero,s.skin);wardrobeLine(p,s.i,s.skin);
+ if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){const prior=equipped(p,s.hero);s.swapped=true;wardrobeLine(p,s.i,s.skin);equip(p,s.hero,s.skin);
  if(v.mode===1&&prior!==equipped(p,s.hero)){
   cleanup(s);destroy(s.root);p.fittingRoom=null
   for(let c of having('eye'))if(s.look){c.eye.look.turn=s.look[0];c.eye.look.tilt=s.look[1]}

@@ -616,3 +616,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 - 2026-12-23 • All worlds offer all unlocked VUs for summoning, regardless of rider size. Pilot and terrain requirements remain. Minecraft terrain samples Steve’s supplied grass top, side and dirt pixels.
 
 - 2026-12-23 • Minecraft driving: single block terrain lips are wheel ramps, not body impacts. Keep prop collision separate.
+
+2026-12-23 • Situational dialogue. 17 speaking profiles, one cast voice and fixed rate per performer, not per costume. Jason, Steve and Scout have no speech, subtitles or fallback. Wade can react to confirming Weapon XI, then only physical emotes while sealed. Use the world profile key and actual garage ID, never a filtered menu index. Dialogue runs on its player's channel; shuffle per character/event/key. On a new deployment allow 2 s for arrival; 10 s between VU starts; my pick 52% chance on confirmed contact, 12–18 s between combat lines; 35–60 s of active peaceful exploration. Subtitles stored per player under title and pause Settings. Keep existing gestures, mission scripts, nonverbal effort, ride eligibility, handling, UI and progression.
