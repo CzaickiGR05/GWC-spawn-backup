@@ -4,6 +4,7 @@ import {profile} from './profiles'
 const grain = new Uint8Array(128 * 128 * 4);
 for (let i = 0, h = 7; i < grain.length; i++) { h = (Math.imul(h, 1664525) + 1013904223) | 0; grain[i] = h >>> 24; }
 export const textures = { grain: { source: grain, size: [128, 128], format: "rgba8unorm" } };
+export const prismPulses=having('spectrum')
 export const citrusMarks=having('zest')
 export const lunarGod=having('lunarGod')
 export const shader = `
@@ -302,6 +303,25 @@ fn tonemap(c:vec3f)->vec3f{let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.
 fn bloom(c:vec3f)->vec3f{return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,scene(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
+ if(camera.space==5. && prismPulses_count()>0u){
+ let pulse=prismPulses_k(0u);let t=spectrum_phase(pulse);let h=spectrum_height(pulse);
+ let r=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);
+ let ray=normalize(camera.forward+camera.right*r.x+camera.up*r.y);
+ let p=camera.at+ray*depth(uv)-vec3f(0.,60.,0.);
+ let rad=length(p.xz);let ink=spectrum_ink(pulse)>.5;
+ if(p.y<=.003 && p.y> -.22 && rad<1.07){
+ let halo=smoothstep(.62,.71,rad);let dots=step(.36,cos(p.x*272.)*cos(p.z*272.));
+ let sheen=select(.76+.18*cos(rad*1090.)+.2*cos(atan2(p.x,p.z)*6.-camera.time),.44+.65*dots,ink);
+ c=vec3f(.46,.77,1.13)*dot(c,vec3f(.4,.49,.11))*sheen+halo*vec3f(.03,.11,.19)*sheen;
+ }
+ if(t<1.){
+ let plane=h*(1.12-1.24*t);let v=camera.at+ray*(-camera.at.z/ray.z)-vec3f(0.,60.,0.);
+ let d=select(v.y,p.y,rad<.78*h && abs(p.y-h*.5)<.56*h)/h-plane/h;
+ let mask=(1.-smoothstep(.26,.55,abs(v.x)/h))*smoothstep(0.,.11,min(t,1.-t));
+ let a=mask*exp(-abs(d)*16.);let off=vec2f(.009,.006)*a;
+ let split=vec3f(scene(uv+off).r,scene(uv-off*.5).g,scene(uv-off).b);
+ c=mix(c,split,a)+a*mix(vec3f(.48,.1,1.),vec3f(.04,.73,1.),smoothstep(-.04,.04,d))+vec3f(2.4)*mask*exp(-abs(d)*198.);
+ }}
  if(camera.space==11. && citrusMarks_count()>0u){let o=citrusMarks_k(0u);let r=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);let w=camera.at+normalize(camera.forward+camera.right*r.x+camera.up*r.y)*depth(uv)-vec3f(at_x(o),at_y(o),at_z(o));let u=rotate(vec3f(1.,0.,0.),o);let v=vec3f(dot(w,u),w.y,dot(w,vec3f(-u.z,0.,u.x)))/size_y(o);if(v.y> -.445&&v.y<.5&&length(v.xz)<.244){let a=grained(v.xy*4.+v.z*2.).x+.28*grained(v.xy*17.).x;let orange=vec3f(1.5,.34,.008)*(.92+dot(c,vec3f(.3,.5,.2)));c=mix(c,orange,zest(o)*(.31+.67*smoothstep(.33,.64,a)));}}
  if(lunarGod_count()>0u){let god=lunarGod_k(0u);let epoch=lunarGod(god);let dark=smoothstep(0.,.44,epoch)*(1.-smoothstep(2.15,2.85,epoch));let r2=uv-.5;let farD=smoothstep(9.,38.,depth(uv));let lightness=dot(c,vec3f(.23,.68,.09));let dusk=mix(c,vec3f(lightness),.58)*mix(vec3f(.55,.76,.99),vec3f(.044,.089,.206),farD);c=mix(c,dusk,dark*min(1.,.84+dot(r2,r2)*1.7));}
  if(u32(camera.space)==10u){

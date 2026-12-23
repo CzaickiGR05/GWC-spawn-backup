@@ -139,7 +139,7 @@ function model(slot,i,skin,point,height,turn,space=5){
  }
  return [space,x,base,z]
 }
-export function cleanup(s){if(s.toast){destroy(s.toast);s.toast=null}drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
+export function cleanup(s){if(s.beam)destroy(s.beam);if(s.toast){destroy(s.toast);s.toast=null}drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
 const gallery=new Map()
 export function card(i,skin){return gallery.get(i+':'+skin.id+(i===20?skin.shaderProfile:''))||bust(i,skin)}
 export function cardRevision(){return gallery.size}
@@ -160,7 +160,16 @@ export function spin(s,dt){
  if(i===12)k*=1.52;if(i===11)k*=1.92;if(i===16)k*=1.23;if(i===21)k*=.54;let focus=i===21?.36+.16*z:i===20?.86+.48*z:i===17?.98+.75*z:i===16?1.11+.72*z:i===12?1.31+.88*z:i===11?1.62+.84*z:(dragon?.69:.98)+z*(dragon?.19:.50),pos=locate(cx,cy,k)
  if(dragon){pos[0]+=Math.sin(s.angle)*z*.46;pos[2]+=Math.cos(s.angle)*z*.46}
  s.cameraAt=[5,-pos[0],50-pos[1]+60,-pos[2]]
- s.cameraAt[2]+=focus;let at=model(s.actor,i,s.skin,[0,60+focus,0],focus,s.angle),r=dragon?2.53:1.94
+ s.cameraAt[2]+=focus
+ let suit=s.skin,turn=s.angle
+ if(!s.prismatic){
+ s.inspect=Math.max(0,(s.inspect||0)-dt);turn+=.55*Math.sin(Math.PI*s.inspect/.62)
+ s.sweep=Math.min(1,(s.sweep??1)+dt/.52)
+ if(s.sweep<.44&&s.oldLook)suit=s.oldLook
+ if(!s.beam)s.beam=spawn({spectrum:{}})
+ let pulse=s.beam.spectrum;pulse.phase=s.sweep;pulse.height=i===21?.71:i===11?3.12:i===12?2.66:i===16?2.38:i===2?1.26:i===20?1.68:1.98;pulse.ink=/cel|comic|ink|toon|verse/i.test(suit.shaderProfile||'')
+ }
+ let at=model(s.actor,i,suit,[0,60+focus,0],focus,turn),r=dragon?2.53:1.94
  if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
  if(s.prismatic)return
  if(i===13&&s.asgardBatch!==centeredStudio){s.asgardBatch=centeredStudio;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.refresh=true;s.age=0}
