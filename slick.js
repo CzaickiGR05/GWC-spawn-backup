@@ -27,11 +27,11 @@ function pour(t,f,now){let a=t.at,[u,v,w]=f.point,side=Math.sign(u),r=t.rotation
  spawn({passable:true,at:[space,x,y,z],rotation:[0,0,0],size:[.026,.085,.026],color:[.15,.02,65],strikeFX:{shape:5,life:fall,speed:[side*c*.24/fall,0,-side*s*.24/fall]},ends:now+fall})
  if(now-f.start<fall)return
  let o=f.pool
- if(!o?.at||Math.hypot(X-o.at.x,Z-o.at.z)>.92){o=f.pool=spawn({at:[space,X,h.y+.029,Z],size:[.12,.01,.1],rotation:[Math.atan2(h.nz,h.ny),0,-Math.asin(h.nx)],slick:{},passable:true,ends:now+70});o.radius=.08;o.source=t;return}
- o.radius=Math.min(1.53,Math.sqrt(o.radius**2+.026));o.size=[2.36*o.radius,.01,2*o.radius]}
+ if(!o?.at||Math.hypot(X-o.at.x,Z-o.at.z)>.92){o=f.pool=spawn({at:[space,X,h.y+.029,Z],size:[.12,.01,.1],rotation:[Math.atan2(h.nz,h.ny),0,-Math.asin(h.nx)],slick:{},passable:true,ends:now+70});o.slickRadius=.08;o.source=t;return}
+ o.slickRadius=Math.min(1.53,Math.sqrt(o.slickRadius**2+.026));o.size=[2.36*o.slickRadius,.01,2*o.slickRadius]}
 export function spark(h){let now=time.now
  for(let o of having('slick','at')){let a=o.at;if(o.litOil||a.space!==(h.space||mainCamera.at.space))continue
- let [x,y,z]=inverse(o.rotation,h.x-a.x,h.y-a.y,h.z-a.z);if(Math.abs(y)>.23||Math.hypot(x,z*1.18)>o.radius*1.06)continue
+ let [x,y,z]=inverse(o.rotation,h.x-a.x,h.y-a.y,h.z-a.z);if(Math.abs(y)>.23||Math.hypot(x,z*1.18)>o.slickRadius*1.06)continue
  o.litOil=now;o.ends=now+8; sound('cdn/sfx-fiery-dragon-fireball-whoosh.mp3',o,{gain:.81,rate:.79})}}
 export function oilStep(dt,wound){if(!dt)return;let now=time.now
  for(let o of having('filler'))if(!o.at?.parent?.at)destroy(o)
@@ -41,8 +41,8 @@ export function oilStep(dt,wound){if(!dt)return;let now=time.now
  for(let o of having('slick','at')){if(!o.litOil)continue
  let a=o.at,age=now-o.litOil,k=Math.min(1,age*3,(o.ends-now)*.72);o.slick.hot=k
  if(o.nextFlame>now)continue;o.nextFlame=now+.16
- for(let j=0;j<4;j++){let theta=j*2.4+age*6,r=j?.67*o.radius*k:0
+ for(let j=0;j<4;j++){let theta=j*2.4+age*6,r=j?.67*o.slickRadius*k:0
  spawn({damage:{},passable:true,at:[a.space,a.x+r*Math.cos(theta),a.y+.07,a.z+r*.83*Math.sin(theta)],color:[.81,.18,49],...(j?{}:{'light/lamp':{intensity:6*k,range:5,castShadow:false}}),'fx/emit':{fire:1.35*k,smoke:j?.09:.54,out:.4,push:[0,1.55,0],lasts:.52},ends:now+.19})}
- for(let t of near(a,5,'motorArt')){if(t.ruined||t.fuse||Math.abs(t.at.y-a.y)>1.7)continue;let [x,y,z]=inverse(t.rotation,a.x-t.at.x,a.y-t.at.y,a.z-t.at.z),bike=t.motorArt===24||t.motorArt===26;if(Math.hypot(Math.max(0,Math.abs(x)-(bike?.25:1)),Math.max(0,Math.abs(z)-(bike?.85:2.25)))>o.radius)continue
+ for(let t of near(a,5,'motorArt')){if(t.ruined||t.fuse||Math.abs(t.at.y-a.y)>1.7)continue;let [x,y,z]=inverse(t.rotation,a.x-t.at.x,a.y-t.at.y,a.z-t.at.z),bike=t.motorArt===24||t.motorArt===26;if(Math.hypot(Math.max(0,Math.abs(x)-(bike?.25:1)),Math.max(0,Math.abs(z)-(bike?.85:2.25)))>o.slickRadius)continue
  t.heat=(t.heat||0)+4*k;wound(t,1.1,z,x,.52)}
  }}
