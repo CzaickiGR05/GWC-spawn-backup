@@ -1,0 +1,25 @@
+export const script={skins:{
+"superpro_iconic":["Championship pads. Bring on the blitz!","That armor clicks shut and my knee stops worrying."],
+"superpro_high_school_coach":["Khakis on. Bring it in, freshmen!","Hear that whistle? Hustle to the line!"],
+"superpro_gwcog_green_bay_packer":["Green and gold. I can feel that frozen turf.","Save me a spot for the Lambeau Leap!"],
+"superpro_gwcog_miami_dolphin":["Aqua looks good under that Miami sun.","Coral sunburst. Let's chase a perfect season!"]},
+worlds:[
+["Live from Amity, where the beaches need a timeout.","Shark off the pier? Clear the swim lanes!"],
+["That purple dragon's got return man speed!","Artisans Castle. Best grass I've seen all season."],
+["New York! Toughest press room in the league.","Manhattan traffic makes a goal line stand look easy."],
+["Crystal Lake. Those cabins ought to be full of kids.","Hockey mask at summer camp? Something's off."],
+["Steve's got a whole amusement park in blocks!","Square sun. Bet the football takes a funny bounce."]],
+rides:[
+["Chief's Blazer. Let's cover that shoreline.","Plenty of shoulder room in this patrol truck."],
+["Quint, call the depth. I'll steer the Orca.","This fishing boat's seen some hard hits."],
+["Spider buggy! That's a wide stance.","Parker, you ever race this thing at halftime?"],
+["Thirty-two Ford. Listen to those eight cylinders!","Mr. Stark, this roadster belongs in a parade."],
+["Cap's Harley. That's a veteran right there.","Wartime bike. Solid as my old left tackle."],
+["Wade, these handlebars are between my knees.","Little red scooter's got a big game horn!"],
+["Sports Inside, we're rolling! Who's got my notes?","Back in the van. I missed that camera crew."],
+["Minecart's about the size of my locker.","Steel wheels. This sled's built for drills."],
+["BingBong's cleared for the pregame flyover!","Scout, we're taking the broadcast airborne!"]],
+combat:["Read you at the line!","Clean hit! Check the tape.","That's how you close a gap!","No gain on that play!","I saw that one on film.","Whistle hasn't blown!","Try the other shoulder!","That's a highlight right there!"],
+back:["Trainer says I'm good to go!","New set of downs. Let's work.","That knee's held through worse.","Save the stretcher. I'm back in!"],
+roam:["Best stories usually come after you shut the camera off.","I still get butterflies before a live shot.","Coach made us walk the field before every game.","You can tell a lot by how a guy treats the water boy.","That knee used to ache just thinking about a walk like this.","Wonder who got the game ball back home.","If I find a good angle, I'm calling the crew.","A little quiet between crowds is healthy.","I keep a pen on me. Never turn down a kid.","Used to measure everything in yards. Still do.","Somewhere out there a rookie's getting his first start."],
+emotes:[["Hey, champ! How's the family?","Phil Grayfield. Good to meet you!"],["Put six on the board!","That's what we practiced, baby!"],["Flag that all day.","Come on. You're better than that."],["Ha! Run that replay!","Ha ha! Coach would love that one."]],newRide:["Let's take this rookie for a spin!","Got room for a guy in pads?"],newWorld:["Road game! Let's meet the locals.","New territory for Sports Inside!"]}
