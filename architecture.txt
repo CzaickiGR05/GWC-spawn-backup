@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1698,
-  "updatedAt": "2026-12-23T18:54:47.738Z",
-  "summary": "Gannon’s World Collider routes a multi-franchise cast through selection, missions and free roam. voyage.js owns per-player sessions and destination transitions; builders, rigs, combat and vehicles share player/entity state. Space 10 is Minecraft Overworld with a coaster and Ferris wheels.",
+  "basedOnSpecVersion": 1720,
+  "updatedAt": "2026-12-23T19:12:49.847Z",
+  "summary": "Gannon’s World Collider routes a multi-franchise cast through selection, missions and free roam. voyage.js owns per-player sessions and destination transitions; builders, rigs, combat and vehicles share player/entity state. company.js attaches cast-specific dialogue and recorded voices to 17 performers.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; island/regional builders and land/ground.js build scenes and terrain.",
@@ -16,23 +16,23 @@
   ],
   "kit": [
     "Interface - select.js button() uses kinetic.js touchFX/focusFX; wiki.js collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate sets teal/navy, ivory, brass and coral; chrome.js capKey/hint/heading; menuTone.js cues.",
-    "Screens - titles.js title/settings; select.js world/cast/profile/search; skins.js wardrobe; pad.js HUD/pause; chart.js maps and blockMap.js Overworld; showroom.js fleet; garage.js vehicle controls; firstLight.js case UI.",
+    "Screens - titles.js title/settings; select.js world/cast/profile/search; skins.js wardrobe; pad.js HUD/pause; chart.js maps and blockMap.js Overworld; showroom.js fleet; garage.js vehicle controls; firstLight.js case UI; speechSettings.js subtitles.",
     "Mods - no mods/<name> directories or mod catalog in the tree.",
     "Characters/models - catalog.js lists 20 cast; actors.js resolves rigs, fitting.js previews, heroForge.js/ingot.js build shells; blockMan.js Steve, summitRig.js Scout; motorArt.js Minecart, skyline.js Ferris wheels, coaster.js seats riders.",
-    "Pictures - fitting.js busts, select.js portraits/cards, lakeMap.js routes; blockWear.js/skinCells.js pixel_matte Steve skins; blockMap.js procedural pixel-v voxel map; portrait example cdn/value.f52328bb2d647cf8718966a6c0abe31daa67f71099c8…",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js character voice/exertion; lakeAudio.js beds; menuTone.js cues; marine.js Orca diesel; airline.js synthesized turbines; voxelTrip.js Minecraft ambience and Haggstrom music; coaster.js latch/ride …",
-    "Effects/materials - encore.js/aerial.js/silkArc.js combat FX; wash.js/waterEntry.js/pearl.js water; slick.js oil/fire; safetyGlass.js panes; leafFall.js leaves; fireworkStar.js GPU fireworks; quarry.js/blocks.js voxel palettes; look.js ocean …",
-    "Repeated play - combat.js hero attacks incl. Steve mine.js; ascent.js Scout traversal; fracture.js/damage.js vehicle impacts; garage.js/chassis.js vehicle drive; coaster.js Minecart coaster and Ferris-wheel boarding/ride/exit; airtime.js ride poses."
+    "Pictures - fitting.js busts, select.js portraits/cards, lakeMap.js routes; blockWear.js/skinCells.js pixel_matte Steve skins; blockMap.js procedural pixel-v voxel map; portrait capture example cdn/img-1985-u6o7m0jgz.webp.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js place voices and exertion; voiceCards.js assigns stable voice profiles, read0.js–read16.js reactions, session0.js–session16.js recorded clips, company.js attaches 17 cast; sample cdn/value.20c730e94f327e6ef712a82a2430312dea451d85435aa2ad840c9fdab1319839.mp3.",
+    "Effects/materials - encore.js/aerial.js/silkArc.js combat FX; wash.js/waterEntry.js/pearl.js water; slick.js oil/fire; safetyGlass.js panes; leafFall.js leaves; fireworkStar.js GPU fireworks; quarry.js state.",
+    "Repeated play parts - combat.js/hero controllers make attacks and pickups; garage.js/chassis.js/traffic.js share vehicles; Gannoid collection and respawn vary by player, hero and destination."
   ],
   "roots": [
-    "world.yml tools run coaster, voxelTrip, bunny, stuffing, fireworkStar, then shared render/audio and world tools; loadVU precedes garage/chassis, redstone follows chassis, airscrew precedes breeze, summitRig follows blockMan.",
-    "you.yml - player's own person and controls; walk.js/voyage.js provide movement/session state; lib/avatar and lib/motion draw/move player.",
-    "voyage.js - per-player session, destination routing/staging, selection, deployment, free roam and respawn; recovers interrupted destination builds; reads catalog.js and calls Gannoid trails.",
+    "world.yml - tools list and order: coaster and voxelTrip first; loadVU before garage/chassis, undercar after groundedShade, redstone after chassis; airscrew before breeze; blockMan then summitRig; lakeWorld then leafFall.",
+    "you.yml - player property/tool start, including walk, voyage and body; creates movement, session and performer state.",
     "eye.js - local camera thing and range settings; follow.js positions it, imports coaster.chase for coaster seats; mainCamera.eye.look controls aim.",
     "land/ground.js - shared terrain/surfaces and space-specific ground; space 9 delegates height to cunningham.js; lib/land/light/water render it.",
     "titles.js, select.js, pad.js and chart.js - title, cast, HUD and map entry points; wiki.js/chrome.js provide shared UI, kinetic.js transitions, menuTone.js cues; chart delegates Overworld map to blockMap.js.",
     "spiderBody.js / iron.js / eddie.js / friday.js / blockMan.js / summitRig.js - performers; actors.js resolves rigs, fitting.js previews and heroForge.js builds custom shells.",
-    "voxelTrip.js creates space 10 local Minecraft entities from overworld.js and blocks.js; quarry.js draws terrain, blockMap.js map; blocks.js imports watchtower.js and circuit.js."
+    "voxelTrip.js creates space 10 local Minecraft entities from overworld.js and blocks.js; quarry.js draws terrain, blockMap.js map; blocks.js imports watchtower.js and circuit.js.",
+    "voyage.js invokes principal.js each player step for local dialogue queue, captions and interruption; catalog.js attaches voice assets to cast."
   ],
   "shared": [
     "catalog.js - cast/world metadata and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; 20 cast, five worlds, Overworld world 5/space 10.",
@@ -41,18 +41,18 @@
     "aesir.js / odinson.js / thunder.js / uru.js and quartz.js / parallels.js - Thor and Cyclops skin metadata/geometry dispatch in ingot.js.",
     "builder.js / blockMan.js / cubeCut.js / craftPixels.js / blockWear.js / skinCells.js - Steve cast/skins and animated cube rig; item() draws pixel weapons/blocks, equipped blockCut selects skin geometry.",
     "wade.js poolCut 30 → mercRig.js positions mercPart.js pieces → family.js builds Deadpool; fitting.js frames portrait.",
-    "heroMix.js / foleyBank.js / exertion.js - shared sound placement, character voice banks and movement/health exertion; roam.js calls exert().",
+    "heroMix.js / foleyBank.js / exertion.js place sounds; voiceCards.js → company.js → linebook.js attaches cast voice profiles, scripts and clips; principal.js plays local queued dialogue.",
     "overworld.js exports Minecraft sites and deterministic terrain/biome/path helpers; blocks.js structures/colors; quarry.js and blockMap.js render; voxelTrip.js builds sites/zones/ground."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing transition and Gannoid balance; Steve blockLevels and Jason jEm/jUntil/jCombo/jSwing/jMorph/jBag persist here.",
-    "catalog.js - cast/world metadata and economy switch; 20 cast records including Steve [18], Scout [19]; worlds include Crystal Lake space 9 and Overworld space 10.",
-    "friday.js - Jason profile and Standalone skins; universeWard.js adds Jason Universe slot 14, jCut 13 and Realistic look.",
+    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing transition, hideDialogue and Gannoid balance; Steve blockLevels and Jason jEm/jUntil/jCombo/jSwing/jMorph/jBag persist here.",
+    "catalog.js - cast/world metadata and economy switch; 20 cast records including Steve [18], Scout [19]; worlds include Crystal Lake space 9 and Overworld space 10; company.js attaches voice data.",
+    "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader dispatch; universeWard.js adds Jason Universe slot 14, jCut 13 and Realistic look.",
     "spiderProfile.js - Spider-Man skin records; Parker refits use cuts 91–95; spiderBody.js schema holds gwenFlow, poses1967, ink, cut and rows.",
-    "hockey.js - local u8 hockey mesh/shader dispatch; universeWard.js supplies weathered Jason Universe mask/clothes details.",
     "leafFall.js - local particles, loose motion/expiry; writes player foliageWake and derives leaf color from contact tint.",
     "heroForge.js owns generated shell/frameID/frameRig; blockMan.js owns local p.blockRig and posed cube children; summit.js and summitRig.js own Scout records, local mesh/rig and poses.",
-    "coaster.js schema {s,speed,wheel,cabin,start,rider} owns Minecart coaster/Ferris ride progression and seat rider; circuit.js supplies track pose, skyline.js wheel cabins, follow.js camera chase."
+    "coaster.js schema {s,speed,wheel,cabin,start,rider} owns Minecart coaster/Ferris ride progression and seat rider; circuit.js supplies track pose, skyline.js wheel cabins, follow.js camera chase.",
+    "principal.js owns per-player dialogue queue, active clip/timing, place/hero and caption state; linebook.js attaches actor.isSpeaking, actor.voiceProfile and actor.dialogue."
   ],
   "flows": [
     "world.yml → coaster first, voxelTrip next; loadVU before garage/chassis, undercar after groundedShade, redstone after chassis; airscrew before breeze; blockMan then summitRig; lakeWorld then leafFall.",
@@ -60,17 +60,17 @@
     "voyage.js reads controls/catalog.js → titles.js/select.js route world/cast; LevelManager supplies missions, prerequisites and completion; cast[18] Steve, cast[19] Scout.",
     "voyage.js destination 4 → space 9; destination 5 → space 10; place.space and vehicle/deck keep lake active aboard; Marvel areas use space 7.",
     "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js; lakeWorld.js builds space 9; voxelTrip.js builds/clears local space 10 entities.",
-    "voyage.js crossing clears tagged ny/harbor/realm entities (stopping ny.engine) before loading/building destination; city.js, latveria.js, islandBuild.js or realmOn() then creates the scene.",
+    "voyage.js crossing clears tagged ny/harbor/realm entities before importing/building; city.js, latveria.js, islandBuild.js or realmOn() creates the destination scene.",
     "catalog.js cast/world records → select.js/fitting.js/roam.js and rigs; equipped gobCut/vnCut/jCut and skin variants select body/gear; summitCut drives summitRig.",
     "actors.js/fitting.js → heroForge.forgeBody and heroForge.step/forgeOne create ingot children on rig bones; fitting.js calls blockMan.playerCube and summitRig.hiker for previews.",
     "builder.js skin records → outfits.equipped → blockMan.js reads blockCut/poses Steve; cubeCut.js uses craftPixels.item() and blockWear.js wraps skinCells.js sheets.",
     "combat.js dispatches mine.js for Steve and symFight.js savage() for Hulk; each reads player/input/targets and creates timed attacks, projectiles and hit effects.",
     "walk.js calls ascent.scramble for Scout; combat.js calls ascent.trail, which reads p.peak and creates attacks/effects; summitRig.js reads p.peak/motion and emits summitPart bits.",
-    "garage.js calls coaster.ride(); coaster.js boards Minecart/Ferris seats, writes coaster fields/at and player at-parent; circuit.pose drives cart, skyline.lift/vista wheel riders, follow.js calls chase()."
+    "voiceCards.js + read0.js–read16.js + session0.js–session16.js → company.js/castVoices() → linebook.js actor dialogue; voyage.js calls principal.js, which selects local lines/clips, subtitles and lip movement for skin, roam, combat, ride, emote and arrival events."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - player movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason movement hooks; Scout wall scramble in ascent.js; closeFight.js melee footwork.",
-    "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; fittingRoom suspends roam.",
+    "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; principal.js queues matching character speech; fittingRoom suspends roam.",
     "combat.js and hero controllers - attacks vary by hero; plunge.js supplies aerial melee/landings; damage/UM hooks and Gannoid collection vary reward sources; symFight.js owns Hulk savage combat.",
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Spider cuts 91–97 dispatch custom suits/finishes.",
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and gobCut/vnCut; underwater blasts use depthCharge.",
@@ -88,7 +88,7 @@
     "voyage destination 4 maps to space 9 and destination 5 to space 10; roam respawn/cast-return and voyage transfer distinguish routes from other worlds.",
     "Space 9 ground height/routes/map share cunningham.js; keep lake(x,z) consistent across land/ground.js, lakeWorld.js, lakeMap.js and Orca hull probes.",
     "Space 10 terrain/zones/paths are deterministic in overworld.js; blocks.js supplies structures/colors to quarry.js and blockMap.js; quarry chunks are 16×16 blocks of 36 m.",
-    "Crossing recovery in voyage.js drains ny/harbor/realm tagged scene things before rebuilding; stop ny.engine and preserve the async import→ready→build sequence to avoid carrying partial scenery across destinations."
+    "Crossing recovery in voyage.js clears ny/harbor/realm tagged scene things before rebuilding; retain the async import→ready→build sequence to avoid carrying partial scenery across destinations."
   ],
-  "basedOnManifest": "b4e0fb0869c65ea7397459378a988368f6139a2988347ea0850029057665d863"
+  "basedOnManifest": "20af36b048d22fae18c008473fecbc1a82f1dd8c04ad316879bc5f4f1fa268e0"
 }
