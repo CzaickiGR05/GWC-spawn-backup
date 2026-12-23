@@ -32,6 +32,7 @@ const SOFT = 3, HARD = 12; // meters a second a landing is felt from in the hand
 let pad = null, asked = false, wants = 0, stood = 0;
 export function step(own, dt) {
   if (!me || own.player !== me) return;
+  if(!dt || own.voyage.inGame && [4,5].includes(own.voyage.mode))return
   // `go.x`, `go.z`: m/s they go now. The mover takes them on by it in every step until it says 0, and a doorway that turns them turns it
   const go = own.motion.move, spider=(own.voyage.hero===3||own.voyage.hero===14||own.voyage.hero===16)
   if(own.railLeap){let k=own.railLeap,u=time.now-k.start;if(u<.42&&!own.at.parent&&own.voyage.mode===3){go.x=k.x;go.z=k.z;go.vy=5.1-u*18;return}own.railLeap=null}

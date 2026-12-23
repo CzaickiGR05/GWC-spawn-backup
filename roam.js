@@ -138,6 +138,7 @@ if(p.inquiry){duty(p,dt);let k=overlay(p,n);if(v.story===2)cove(p,dt,k);else inv
   return
  }
  if(m===3&&p.fallState&&!v.seat&&tumble(p,dt)){holster(p);draw(p,null);p.shoulder=false;return}
+ if(m===3&&(v.seat||p.deck)&&(n.pause||v.map.pressed)){v.mode=n.pause?4:5;return}
  if(m!==3)garage(p,dt,n);
  if(!v.inGame||m===3)p.castReturn=null
  else if(!p.castReturn&&(m===4||m===1||m===2)&&!p.at.parent){
