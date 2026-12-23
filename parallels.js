@@ -17,7 +17,7 @@ export function parallels(g,k,n){
  if(tree){loft(wood,[[-116,34,38],[-83,47,52],[-6,74,92],[49,83,79],[88,51,49],[91,0,0]],5);for(let j=0;j<14;j++){let x=S(j*1.7),y=153+47*S(j*4),r=C(j*1.7);line(j%3?wood:brass,[19,16,12,7,1],[x*37,-87,r*39],[x*71,19,r*73],[x*75,74,r*72],[x*106,y-34,r*92],[x*123+14,y,r*113]);line(wood,[8,4,.4],[x*82,94,r*79],[x*69,129,r*108],[x*75,153,r*122]);line(brass,2,[x*47,-69,r*57],[x*79,19,r*95])}line(black,2,[-32,-65,-46],[0,-68,-61],[32,-65,-46])}
  else if(kn){loft(steel,[[-123,0,0,-82],[-94,61,71,-39],[-57,94,97,-15],[37,104,115],[91,87,97],[123,51,61],[147,0,0]]);band(blue,15,106,118,32);for(let t of sides){plate(blue,[0,-119,-103],[t*85,-53,-88],[t*102,-11,-72],[0,-18,-127]);line(sun,5,[0,-115,-103],[t*86,-56,-90],[t*99,21,-69]);for(let j=0;j<4;j++){line(black,3,[t*(13+j*11),-37,-128+j*5],[t*(12+j*10),-75+j*4,-117+j*4]);line(sun,[11,14,1],[t*101,3,0],[t*(127+j*4),37+j*13,39],[t*(151+j*3),57+j*21,99])}line(sun,6,[0,38,-121],[0,116,-72],[0,149,0])}}
  else{loft(face,[[-104,0,0,-62],[-99,36,33,-57],[-81,61,61,-29],[-42,77,84,-9],[23,83,94],[84,75,85],[114,0,0]]);oval(face,0,-21,-99,14,22,19);line(black,2,[-28,-60,-86],[0,-58,-99],[28,-60,-86]);if(war){oval(black,0,-88,-87,21,19,7);for(let t of sides){line(black,[5,7,1],[0,-42,-104],[t*24,-46,-95],[t*38,-62,-82]);oval(sun,t*41,1,-94,36,36,10);oval(blood,t*41,1,-104,31,31,9);oval(red,t*35,7,-112,13,13,4);line(sun,3,[0,3,-115],[t*69,4,-98],[t*86,0,8])}g.rotate(0,0,.12);loft(navy,[[34,89,103],[112,98,111,17],[134,0,0,17]]);band(sun,43,94,106,16);oval(black,0,34,-83,91,8,63);return}loft(black,[[-88,78,87,2,1.01],[-19,91,103,0,.89],[12,92,106],[74,83,92],[111,61,65],[134,0,0]])}
- for(let t of sides)for(let [col,r] of [[kn?blue:sun,18],[black,10],[kn?[.628,.24,22,.23,.25,2]:ruby,6]])line(col,r,[0,1,-135+r],[t*58,2,-121+r],[t*94,4,-63+r],[t*98,4,0]);return}
+ for(let t of sides)for(let [col,r] of [[kn?blue:sun,18],[black,10],[kn?[.628,.24,22,.23,.25,2]:ruby,6]])line(col,r,[0,1,-142+r*1.45],[t*58,2,-129+r*1.45],[t*94,4,-63+r],[t*98,4,0]);return}
  if(k===1){if(tree)g.scale(.86,1,.91);loft(kn?blue:body,[[-301,126,97],[-195,151,118],[-98,173,131],[-15,211,149],[48,226,156],[103,207,123],[159,88,85],[234,68,69]]);band(war?sun:kn?steel:black,134,101,98,62);band(disk?red:kn?sun:black,183,103,101,7)
  if(kn||war)for(let j=0;j<22;j++){let last;for(let r=0;r<17;r++){let f=r/16,row=[j,j+1].map(i=>[(i-11)*(16+f*12),115-f*(war?794:947)+19*f*C(i*.57),96+f*(war?243:328)+S(i*1.69)*24]);set(war?coat:j===0||j===21||r===16?sun:blue);if(last)g.quad(...last,row[1],row[0]);last=row}}
  for(let t of sides){let X=(x,y,z)=>[t*x,y,z];if(kn){oval(steel,...X(92,16,-86),129,111,77);for(let j=0;j<6;j++)line(j===0?sun:steel,6,X(28+j*18,-204,-119+j*6),X(48+j*16,-91,-133+j*5),X(65+j*20,28,-168+j*5));for(let j=0;j<7;j++)line(glint,[4,1],X(59,7,-175),X(117+39*C(j*.9),16+91*S(j*.9),-171))}
@@ -34,7 +34,10 @@ export function parallels(g,k,n){
  if(part===4){loft(body,[[-445,55,64],[-128,78,86,7],[13,68,74],[55,42,51]]);loft(kn?steel:black,[[-451,62,68],[-301,67,79],[-127,86,94],[-99,79,88]]);if(kn){oval(steel,0,-16,-71,78,88,41);line(sun,8,[0,-94,-98],[0,-426,-77]);band(sun,-414,71,78,24)}return}
  loft(disk?red:black,[[-98,0,0,-59],[-98,68,133,-59],[-73,74,144,-59]]);loft(kn?steel:black,[[-75,74,144,-59],[-43,72,143,-59],[-9,61,111,-41],[58,56,64]]);if(kn)for(let j=0;j<4;j++)pad(j?steel:sun,0,4-j*16,-82-30*j,129,17,35);return}
 
- if(l)for(let t of sides)for(let i=0;i<4;i++){let x=t*(16+i*15),y=k===0?35:k===1?91:0,depth=k===0?98:k===1?149:k===2?114:74;line(black,5,[x,y,-depth],[x,y-39,-depth-7],[x+t*13,y-52,-depth-6],[x+t*13,y-129,-depth+2]);oval(black,x,y-41,-depth-7,9,9,6)}
+ if(l&&k>0){let part=(k-3)%6;for(let t of sides)for(let j=0;j<3;j++){
+ let length=k===1?335:k===2?120:[300,268,85,418,409,60][part],w=k===1?145:k===2?95:part===2?31:54,y=k===1?91:k===2?61:-12;
+ function pin(i,shift){let f=i/10,x=t*w*(.17+.29*j+shift),D=k===1?148+9*S(f*6)-25*f:k===2?131:part===0?94-34*f*f:part===1?78-19*f:part===2?53:part===3?116-41*f*f:part===4?81+10*S(f*4):116+78*f;return [x,y-f*length,-D+Math.abs(x)*.14]}
+ let A=pin(0,0),B=pin(2+j,.03),D=pin(3+j,.23),E=pin(6+j,.23),F=pin(7+j,-.03),G=pin(10,-.03);line(black,j===1?7:3,A,B,D,E,F,G);oval(black,...D,10,10,6);oval(gold,D[0],D[1],D[2]-6,4,4,3);if(k===1)line(black,10,E,[t*162,-96,0],[t*117,-125,86],[0,-203,121])}}
  if(k===0){g.translate(0,-59,0);g.scale(1.08,1.08,1.08)
  loft(skin,[[-104,0,0,-56],[-98,34,29,-60],[-81,60,56,-33],[-49,72,81,-12],[-17,83,96,-2],[31,82,97],[70,76,85],[99,56,61],[118,0,0]])
  if(!c){loft(skin,[[-39,7,5,-107],[-31,17,13,-108],[-21,10,12,-109],[16,7,9,-96]]);for(let t of sides){oval(skin,t*81,-14,1,12,23,16);oval(black,t*10,-35,-116,4,2,2);line(b||l?black:brass,[2,1],[t*26,-38,-91],[t*40,-67,-79])}}
@@ -46,8 +49,8 @@ export function parallels(g,k,n){
  if(m){oval(black,0,24,-103,52,52,24);oval(brass,0,24,-122,46,46,20);oval(fire,0,24,-138,30,30,13);oval(gold,0,24,-149,16,16,5);return}
  for(let t of sides){if(b||z)for(let i=0;i<45;i++){let x=t*(i%10)*6,y=-86+S(i*7)*10+Math.abs(x)*.55;line(z?blood:hair,1.9,[x,y,-94+x*x*.006],[x,y-8,-93+x*x*.006])}
  if(h){pad(black,t*42,0,-97,79,35,12,t*.09);pad(blood,t*42,0,-105,69,26,6,t*.09);line(white,1.4,[t*48,-7,-109],[t*60,8,-109]);line(black,4,[t*76,4,-98],[t*86,6,7]);continue}
- let rim=z||u||l?gold:d?brass:b?iron:black,H=d||b||l?31:z?23:13
- for(let [col,r,off] of [[p?red:rim,H+3,0],[rim,H,4],[d?fire:black,H*.58,10],[d?gold:l?black:ruby,d?8:4,15]])line(col,r,[0,1,-108-off],[t*51,0,-99-off],[t*86,5,-59-off],[t*91,6,-1]);
+ let rim=z||u||l?gold:d?brass:b?iron:black,H=d||b?26:l?19:z?23:13
+ for(let [col,r,off] of [[p?red:rim,H+3,0],[rim,H,4],[d?fire:black,H*.58,10],[d?gold:l?black:ruby,d?8:4,15]])line(col,r,[0,1,-108-off*2.4],[t*51,0,-99-off*2.4],[t*86,5,-59-off*1.7],[t*91,6,-1]);
  if(b){plate(iron,[t*16,-16,-125],[t*54,-54,-111],[t*89,-7,-87]);for(let y of [-22,24])line(black,8,[t*88,y,-21],[t*88,y,49],[0,y,99])}
  if(l)line(black,6,[t*58,-20,-111],[t*53,-58,-86],[t*32,-63,-97],[t*29,-91,-94]);if(z)line(blood,4,[t*39,34,-105],[t*51,58,-88],[t*46,98,-55])}
  if(h)pad(black,0,5,-111,21,6,5);return}
