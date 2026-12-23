@@ -62,7 +62,7 @@ fn crystalSky(ray:vec3f)->vec3f{
  var disc=vec3f(0.);
  if(d<.052){
   let uv=(ray.xy-moon.xy)*.54+vec2f(.31,.74);
-  let maria=grained(uv).r*.64+grained(uv*3.).g*.24+grained(uv*11.).b*.12;
+  let maria=grained(uv).r*.64+grained(uv*3.).g*.24+grained(uv*11.).x*.12;
   disc=vec3f(1.,.93,.77)*(1.65+2.8*maria)*(1.-smoothstep(.046,.049,d));
  }
  return storm+disc;
