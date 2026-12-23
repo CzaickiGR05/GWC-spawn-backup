@@ -494,3 +494,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Menu direction hold repeats on real time for sticks and digital controls. My pick: .34s tap grace then accelerate from 5 to 16 steps/sec; reset on release or direction change.
 2026-12-23 • Back on Characters during play returns to Pause instead of Worlds. Pre-deploy Back and explicit Worlds unchanged.
 2026-12-23 • Changing equipped skin from Characters auto-deploys the unlocked performer. Browsing, locked heroes and direct Change Skin do not deploy.
+2026-12-23 • Wardrobe thumbnail size depends on available grid width only, never on skin count or selected category.
