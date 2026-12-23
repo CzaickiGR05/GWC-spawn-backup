@@ -91,7 +91,7 @@ export function select(p,nav,photos=[]){
  let to=String(key).startsWith('page:')?Number(key.slice(5)):!directory&&(key==='frPrev'||key==='frNext')?(tab+pages.length+(key==='frPrev'?-1:1))%pages.length:-1
  if(pages[to]){idx=groups.get(pages[to])[0];key='preview';directory=false;search=false;input.textInput.focused=false}}
  if(!world&&hits.length&&!groups.has(cast[idx]?.universe))idx=hits[0]
- const all=world?hits:groups.get(cast[idx]?.universe)||[],row=all
+ const all=world?items.map((o,i)=>i).filter(i=>hits.includes(i)||i===4&&("minecraft overworld").includes(query)).sort((a,b)=>[0,1,3,2,4].indexOf(a)-[0,1,3,2,4].indexOf(b)):groups.get(cast[idx]?.universe)||[],row=all
  if(all.length&&!all.includes(idx))idx=all[0]
  const cols=world?(portrait?1:5):Math.min(Math.max(2,hits.length),Math.max(2,Math.floor(w*.9/Math.min(320,Math.max(150,h*.32))))),gutter=Math.min(16,h*.019),cw=Math.min(h*.95,(w*.9-gutter*(cols-1))/cols),ch=world?Math.min(h*(portrait?.111:.43),cw*.95):cw*.59,cap=world?4:Math.max(1,all.length)
  if(world&&!details&&!directory&&(key==='prev'||key==='next'||nav.prev||nav.next)&&all.length){let n=Math.ceil(all.length/cap);idx=all[((Math.floor(all.indexOf(idx)/cap)+(key==='prev'||nav.prev?-1:1)+n)%n)*cap];key=null}
