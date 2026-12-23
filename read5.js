@@ -1,0 +1,41 @@
+export const script={skins:{
+"doctor_doom_mcu_doomsday":["Latverian wool over dark titanium. Fit for Doom.","Beneath this emerald cloak lies the fate of worlds."],
+"doctor_doom_comics":["Two golden clasps. A thousand lesser kings.","Even a child knows the rivets of this mask."],
+"doctor_doom_2000s":["Beneath the coat, living chrome.","Pewter conceals what the cosmic storm wrought."],
+"doctor_doom_fan4stic":["Planet Zero forged this flesh anew.","Through every fissure burns the will of Doom."],
+"doctor_doom_all_father":["The golden hands of the All Father shall judge.","Let Asgard behold its lord in royal blue."],
+"doctor_doom_zombie":["The jaw is broken. The hunger remains.","Even the plague bows to Latverian green."],
+"doctor_doom_night_falls":["When night falls, seek the pale hood.","Brass and ivory shall haunt the darkness."],
+"doctor_doom_ff_never_formed":["A crimson sash for a world spared the Four.","No hood. No Richards. A glorious age."],
+"doctor_doom_mutant_x":["Jade above a mantle black as exile.","Mutant or mortal, all shall know this iron face."],
+"doctor_doom_2099":["A century hence, those eyes still burn.","Blue fire courses through the armor of tomorrow."],
+"doctor_doom_last_avengers":["This battered steel has seen the last Avengers.","Time has stained the robes, never the name."],
+"doctor_doom_doomworld":["One world. One throne. One crown of ermine.","Let every continent tremble beneath these golden greaves."],
+"doctor_doom_caliph":["The emerald turban befits a learned sovereign.","Trace the geometry of the Caliph's robes."],
+"doctor_doom_dictator":["Behold the face behind the golden letter.","A dictator need wear no mask."],
+"doctor_doom_president":["Presidential blue. The people chose wisely.","These golden clasps require no oath of office."],
+"doctor_doom_camelot":["Bare steel for the lists of Camelot.","No cape shall hinder the green knight."],
+"doctor_doom_1994_film":["Rough wool. A reminder of humble beginnings.","Even forgotten bronze retains its luster."],
+"doctor_doom_armored_adventures":["One clasp suffices for this lighter shell.","Let young Stark gaze into these crimson eyes."],
+"doctor_doom_planet_doom":["Stark's power, in chains where it belongs.","One white flame sustains a planet under Doom."],
+"doctor_doom_imposter":["That gaudy yellow would fool only a fool.","A fanged skull? The pretender lacked restraint."],
+"doctor_doom_doomsmith":["Every rivet bears the hammer mark of Doom.","Black iron shoulders to bear the weight of empire."],
+"doctor_doom_sdcc24_disguised":["A hundred green cloaks. Only one Doom.","Let the hall fall silent behind this iron disguise."],
+"doctor_doom_sdcc24_rdj":["The hood falls. Now the world understands.","Amber lenses suffice against the glare of adulation."]
+},worlds:[
+["Amity fears a fish. Send for the harbor master.","A sovereign would have closed these beaches."],
+["The dragons of Artisans guard exquisite portals.","A realm of artisans. Latveria could use such hands."],
+["Manhattan still tolerates that vulgar Baxter Building.","Beyond this skyline lies the true seat of power. Latveria."],
+["The dead stir beneath Crystal Lake.","A curse hangs over this camp. A crude one."],
+["Even the sun obeys the geometry of this realm.","Redstone conducts power without wire. Curious."]
+],rides:[
+["The chief's carriage bears the seal of Amity.","Brody's truck now enjoys diplomatic immunity."],
+["Quint's vessel reeks of old blood.","The Orca sails under Latverian colors now."],
+["The spider has woven a carriage of absurdity.","A dune buggy for a wall crawler. Inexplicable."],
+["Stark shows rare taste in vintage automobiles.","The flathead engine has an honest simplicity."],
+["A soldier's motorcycle. Scarred by history.","Even Rogers must yield the saddle to Doom."],
+["Wilson shall answer for this little red indignity.","No court painter shall depict this scooter."],
+["Silence the sports reporters. Doom will address the nation.","A traveling broadcast chamber. How convenient."],
+["The mines of Latveria employ finer carts.","Even a rail cart becomes a throne beneath Doom."],
+["BingBong. A name unworthy of flight.","These propellers shall carry the scout's craft into history."]
+],combat:["Kneel before Doom!","Insolent wretch!","Even now, you persist?","Doom has measured your worth.","Such frail defiance.","Silence, fool!","Your courage exceeds your reason.","Consider that a royal pardon.","A lesson in humility!","None rival Doom!"],back:["You mistook a decoy for Doom.","Death has no jurisdiction here.","Doom returns. Let the guilty tremble.","A lesser mind would have perished."],roam:["At this hour the bells of Doomstadt call the children home.","Richards would have missed that detail entirely.","A wise ruler walks among the people.","There are old spells for finding one's way home.","A violin, properly tuned, would sing in this air.","Mother would have known the name of every herb here.","The finest vantage seldom lies along the common road.","Mark this place for the royal cartographers.","How freely the world squanders its little miracles.","A moment of quiet. Even a monarch may indulge.","A border is only as strong as the will that guards it."],emotes:[["Doom grants you audience.","Approach, honored guest."],["Glory to Latveria!","A triumph worthy of Doom!"],["Beneath contempt.","Doom is displeased."],["Ha ha ha! Magnificent folly.","Ha! Such delightful ignorance!"]],newRide:["Doom assumes command of this conveyance.","Let the royal procession begin."],newWorld:["Another realm awaits its sovereign.","The banners of Latveria shall fly here."]}
