@@ -420,3 +420,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 
 2026-12-22 • Jason Standalone slots 8–13: Goes to Hell, X, Freddy Vs. Jason, Remake, NES, Savini. Original seven and dynamic weapon retained. X pieces 12–15 identify right arm and left leg armor.
 2026-12-23 • Crystal Lake Island: fourth GWC free roam, space 9. My layout scale: 2050 × 1620 m radii, sixteen travel stops, local streaming, E/use for doors, power, hiding and canoe. No mission or win condition.
+
+2026-12-23 • Crystal Lake cars are summon-only. Removed the automatic Blazer at eight stops per creator.
