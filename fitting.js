@@ -127,7 +127,7 @@ function model(slot,i,skin,point,height,turn){
  slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
  if(i===7&&!slot.shield)slot.shield=spawn({buckler:1+(skin.visualOverride.shield||0),at:[slot.mount,-.37,1.12,-.23],rotation:[0,.54,0],passable:true})
  if(!slot.performer)slot.performer=spawn({...(loftOf(skin)?{loft:loftOf(skin)}:{}),printRun:edition(skin),brine:!!skin.visualOverride?.drenched,heroForge:forgeBody(i,skin),fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
- let b=slot.performer;b.avatar.grounded=true;if(time.scale===0&&(skin.aesir||i===6&&skin.quartz||needsStudio(i,skin))&&!b.forged)forgeOne(b);if(i===13)regalia(b,{},skin,0);if(i===7&&!skin.visualOverride.service)wings(b);if(i===7&&slot.shield)strap(slot.shield,b)
+ let b=slot.performer;b.avatar.grounded=true;if(time.scale===0&&(skin.aesir||i===6&&skin.quartz||needsStudio(i,skin))&&!b.forged)forgeOne(b);if(i===13&&!(skin.aesir&&height>1.6))regalia(b,{},skin,0);if(i===7&&!skin.visualOverride.service)wings(b);if(i===7&&slot.shield)strap(slot.shield,b)
  pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',i===1?.123:-.024,.06*Math.sin(time.now*.74),.016,.62)
  }
  return [5,x,base,z]
