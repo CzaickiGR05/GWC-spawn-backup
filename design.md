@@ -535,3 +535,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Raft Survivor now wears the same head, hair and aviators as all Brody outfits instead of a wet bare face. Keep the wet jacket.
 
 2026-12-23 — Quint only: taper upper trouser and hip volumes under the flared shirt and apron for all four skins.
+
+2026-12-23 — Captain America MCU slots 1–10 only: custom sculpted uniforms and two ages, no baked shields. Preserve independent weapon, existing cuts beyond Passing the Shield, regenerate live portraits.

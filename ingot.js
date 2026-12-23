@@ -1,3 +1,4 @@
+import {lehigh} from './lehighTen'
 import {harbor} from './islandTailoring'
 import {build,material} from 'lib/mesh'
 import {cast} from './catalog'
@@ -18,6 +19,7 @@ else {s.color*=1.+close*(fleck-.5)*.13;}
 }else{let p=c.local*880.;let grain=sin(p.x+p.y*.37+p.z)*sin(p.y-p.z*.6);s.color*=1.+grain*.062*(1.-smoothstep(2.,6.,distance(camera.at,c.at)));}`})
 const black='#16151b',steel='#939ca5',gold='#d7a64c',red='#a5232b',snow='#e5e2d7'
 export function mesh(m,l,t){let id=t.ingot,k=id%16,n=Math.floor(id/16)-1,i=Math.floor(n/100),skin=cast[i].skins[n%100],v=skin.visualOverride||{},a=JSON.parse(rawLook(rigs,i,skin)),c=i===7,o=i===6,h=i===13,q=i===1,b=i===0,j=i<2,side=k>=9?1:-1
+if(i===7&&n%100<10)return build(m,g=>lehigh(g,k,n%100),{},{},l)
 if(i<2)return build(m,g=>harbor(g,k,q,v.cut),{},{},l)
 let tops=a.wear.filter(w=>w.kind==='top'),last=y=>a.wear.filter(w=>w.kind===y).pop(),shirt=tops.at(-1)||{},sleeve=tops.filter(w=>w.sleeve!==0).pop(),coat=shirt.tone||'#292f3d',denim=last('legs')?.tone||coat,shoe=last('shoes')?.tone||black,flesh=a.skin?.tone||'#c18260',hair=a.hair?.tone||(h?'#b0804b':'#39251d'),belt=last('belt')?.tone||'#48332a',glove=last('gloves')?.tone||flesh,cut=v.cut,sz=h?1.15:c?1.1:o?1:q?1.02:.94
 build(m,g=>{
