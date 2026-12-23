@@ -13,10 +13,10 @@ export function scents(p,active){
  wash.style=`position:absolute;inset:0;pointer-events:none;z-index:1;opacity:${bright};background:radial-gradient(ellipse at center,transparent 49%,#ff970515 66%,#aa25055e 88%,#640411a1 108%);`
  function spot(x,y,z,r,w,rim){
   x-=a.x;y-=a.y;z-=a.z;let f=-s*x-co*z,d=f*front+y*up;if(d<.45||q>=80)return
-  let l=canvas.width*.5+k*(co*x-s*z)/d,h=canvas.height*.5-k*(y*front-up*f)/d,sz=min(110,max(rim?14:4,k*r/d))
+  let l=canvas.width*.5+k*(co*x-s*z)/d,h=canvas.height*.5-k*(y*front-up*f)/d,sz=min(rim?42:13,max(rim?13:3,k*r/d))
   if(l<0||l>canvas.width||h<0||h>canvas.height)return
   let m=marks[q++]??=spawn({style:'display:none'})
-  m.style=`position:absolute;left:${round(l)}px;top:${round(h)}px;width:${sz}px;height:${sz}px;transform:translate(-50%,-50%) rotate(45deg);opacity:${w*bright};pointer-events:none;z-index:2;`+(rim?`border:2px solid #ffc452;border-right-color:transparent;border-bottom-color:transparent;background:radial-gradient(#ff812487,transparent 67%);filter:drop-shadow(0 0 5px #ff3702);`:`border-radius:50%;background:radial-gradient(#ffe7a6 3%,#ff7304aa 25%,transparent 70%);`)
+  m.style=`position:absolute;left:${round(l)}px;top:${round(h)}px;width:${sz}px;height:${sz}px;transform:translate(-50%,-50%) rotate(45deg);opacity:${w*bright};pointer-events:none;z-index:2;`+(rim?`border:2px solid #ffc452;border-right-color:transparent;border-bottom-color:transparent;background:radial-gradient(#ff812432,transparent 57%);filter:drop-shadow(0 0 5px #ff3702);`:`border-radius:50%;background:radial-gradient(#ffe7a6 3%,#ff730473 25%,transparent 70%);`)
  }
  let sample=t-last>.13;if(sample)last=t
  function mark(o){let u=o?.at;if(!u||u.space!==b.space||hypot(u.x-b.x,u.y-b.y,u.z-b.z)>36)return

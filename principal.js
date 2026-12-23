@@ -99,6 +99,7 @@ export function driverReply(p,i,text,clip){
  const line=text.replace(/\[.*?\]\s*/g,'')
  submit(p,i,'traffic','car',[line],clip)
 }
+export function roarBreak(p){clear(state(p))}
 export function gestureLine(p,k){let i=p.voyage.hero;submit(p,i,'emote',k,cast[i]?.dialogue?.emotes[signs[k]])}
 export function landed(p){const j=state(p);j.hit=time.now}
 export function returned(p){const j=state(p);j.afterKO=true}
@@ -121,6 +122,7 @@ export function principal(p,dt){
   j.rest=interval();j.arrival=now+2;j.afterKO=false;j.hit=null;j.lastHit=p.enemyHitAt;j.alert=-1e6
  }
  if(!actor?.isSpeaking||!d||v.hp<=0||p.deathClock||p.fallState){clear(j);j.ride=null;return}
+ if(i===20&&p.feral?.hot>now+1.25){cut(j);j.queue.length=0;return}
  if(muted(p,i)){j.arrival=null;j.queue.length=0;j.afterKO=false;if(j.active?.kind!=='skin')cut(j);pump(p,j);return}
  pump(p,j)
  if(j.afterKO){j.afterKO=false;j.alert=now;submit(p,i,'back','',d.respawnLines)}

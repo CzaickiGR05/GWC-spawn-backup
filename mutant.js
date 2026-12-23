@@ -15,8 +15,8 @@ export function mutation(p,dt){
   j.partial=(j.partial||0)+dt*(j.surge>t?16:8)
   if(j.partial>=1){v.hp=min(100,v.hp+Math.floor(j.partial));j.partial%=1}
   if(!v.seat&&!(j.steam>t)){
-   j.steam=t+.19
-   spawn({at:[a.space,a.x+.18*sin(t*15),a.y+.23,a.z+.14*cos(t*9)],passable:true,ends:t+.16,'fx/emit':{mist:2,out:.14,push:[0,.55,0],lasts:.55}})
+   j.steam=t+.31
+   spawn({at:[a.space,a.x+.18*sin(t*15),a.y+.23,a.z+.14*cos(t*9)],passable:true,ends:t+.105,'fx/emit':{mist:.23,out:.07,push:[0,.51,0],lasts:.26}})
    if(!(j.knit>t)){j.knit=t+1.52;sound(knit,p,{gain:.17,rate:.91+.15*sin(t)})}
   }
  }

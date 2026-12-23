@@ -1,3 +1,4 @@
+import {roarBreak} from './principal'
 import {move} from 'lib/motion/move'
 import {raycast} from 'lib/ray'
 import {foes,realmHit} from './realm'
@@ -23,7 +24,7 @@ export function ferocity(p,dt,input,boxes,fish,remove){
  if(j.run&&t>j.leap)j.run=0
  if(p.plunge||j.grip>t){j.hold=0;return}
  let hot=j.hot>t
- if(input.ultimate&&v.charge>=100&&!hot){v.charge=0;j.hot=p.spSafe=t+3;j.blades=t+7;j.emEnd=j.idleEnd=j.queue=j.run=j.leap=j.end=j.hit=j.hold=0;j.pulse=0;j.next=t+.51;j.heading=r;j.bossDone=false;hot=true;p.umLeft=75;cue(p,clang,.67);effort('cdn/sfx-gravelly-adult-man-long-furious-berserker-battle-roar.mp3',p,{gain:1});cue(p,'cdn/sfx-rocket-flare-hiss.mp3',.72,.5)}
+ if(input.ultimate&&v.charge>=100&&!hot){v.charge=0;j.hot=p.spSafe=t+3;j.blades=t+7;j.emEnd=j.idleEnd=j.queue=j.run=j.leap=j.end=j.hit=j.hold=0;j.pulse=0;j.next=t+.51;j.heading=r;j.bossDone=false;hot=true;p.umLeft=75;cue(p,clang,.67);roarBreak(p);effort('cdn/sfx-gravelly-adult-man-long-furious-berserker-battle-roar.mp3',p,{gain:1});cue(p,'cdn/sfx-rocket-flare-hiss.mp3',.72,.5)}
  const release=j.hold&&!held&&!hot&&t-j.hold<60
  if(hot&&held)j.blockFire=true;else if(!held)j.blockFire=false
  j.hold=!hot&&held&&!j.blockFire?(j.hold||t):0;j.target=null
