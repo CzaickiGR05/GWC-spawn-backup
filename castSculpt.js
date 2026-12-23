@@ -20,6 +20,7 @@ export function sculpt(i,src){
  // Fit rigid hardware outward with the new sternum. Head fixtures stay put.
  for(let part of a.also||[])if(part.on==='chest'||part.on==='hips')for(let item of part.shapes||[]){for(let k of ['at','to'])if(Array.isArray(item[k])){item[k][0]*=1+(dx-1)*.63;item[k][2]*=1+(dz-1)*.89}}
  let wear=a.wear||[],last=k=>wear.filter(o=>o.kind===k).pop(),leg=last('legs'),top=wear.filter(o=>o.kind==='top'&&o.sleeve!==0).pop(),boot=last('shoes'),s=bulk
+ const baseParts=a.also?.length||0
  function pair(on,name,garment,shapes){if(!garment?.tone||typeof garment.tone!=='string')return;(a.also??=[]).push({name,on:'left'+on,mirror:true,tone:garment.tone,matter:garment.matter||'cloth',blend:0,shapes})}
  function oval(x,y,z,w,h,d,r=0){return {shape:'ball',at:[x*s,y,z*s],r:[w*s,h,d*s],turn:[r,0,0]}}
  function fold(y,w,d,r){return oval(0,y,0,w,.014,d,r)}
@@ -28,5 +29,9 @@ export function sculpt(i,src){
  if(long)pair('Forearm','Tapered sleeve',top,[oval(0,-.084,-.007,.064,.113,.068,6),...(!hero?[fold(-.078,.068,.074,17),fold(-.115,.067,.069,-12)]:[])])}
  if(leg){pair('Leg','Thigh panels',leg,[oval(0,-.176,.017,.088,.164,.091,-5),oval(0,-.139,-.029,.087,.138,.078,7),...(!hero?[fold(-.26,.085,.098,-9),fold(-.29,.082,.093,12)]:[])])
  pair('Shin','Calf',boot?.top==='calf'?boot:leg,[oval(0,-.124,-.021,.068,.131,.067,7)])}
- let result=JSON.stringify(a);library.set(key,result);return result
+ const compact=()=>JSON.stringify(a,(k,v)=>typeof v==='number'?Math.round(v*10000)/10000:v)
+ let result=compact()
+ while(result.length>8100&&a.also?.length>baseParts){a.also.pop();result=compact()}
+ if(result.length>8100){let plain=JSON.parse(src);plain.body=a.body;result=JSON.stringify(plain);if(result.length>8100){plain.body={...b,bulk,wide,waist};result=JSON.stringify(plain);if(result.length>8150)result=src}}
+ library.set(key,result);return result
 }
