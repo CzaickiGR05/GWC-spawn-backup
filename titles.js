@@ -8,7 +8,7 @@ import {collider,channels} from './wiki'
 import {ignite,surge} from './arrival'
 import {sound} from './heroMix'
 const center='display:flex;align-items:center;justify-content:center;'
-let titleView=null
+let titleView=undefined
 // Retire detached controls left on screens already open during the title redesign.
 let cleanTitleButtons=true
 function clearOldControls(){
@@ -26,7 +26,7 @@ function makeTitle(){
  return {root,prompt,gear}}
 let started=0
 export function title(p,dt,n){let v=p.voyage,yes=v.mode===0&&!v.inGame;if(!yes){if(titleView)destroy(titleView.root);titleView=null;started=0;return}
- if(!titleView)titleView=makeTitle();const {root,prompt,gear}=titleView;root.style=`position:absolute;inset:0;opacity:${1-Math.min(1,surge*3)};`;started+=dt
+ if(!titleView){for(let b of having('style')){let s=b.style;if(s.includes('ellipse at 22% 43%')||s.includes('top:15%;width:86%')||s.includes('ellipse,#448acf44')||s.includes('left:7%;bottom:11%')||s.includes('width:3.15em')||s.includes('transform:scaleX(.86);color:')||s.includes('border-left:1.3em solid #ee482c'))destroy(b)}titleView=makeTitle()};const {root,prompt,gear}=titleView;root.style=`position:absolute;inset:0;z-index:25;opacity:${1-Math.min(1,surge*3)};`;started+=dt
  if(!surge&&preferences(v,n,gear.press.pressed||v.settings.pressed||n.pause))return
  if(!surge&&started>.08&&(n.ok||prompt.press.pressed)){cue(3);ignite()}
  if(surge>1.19)v.mode=2}
