@@ -3,7 +3,7 @@ export {attributes,lods} from 'lib/mesh'
 export const schema='bool',local=true
 export const surfaces={pine:'cdn/texture-oak.png.pbr.json',tile:'cdn/texture-slate.png.pbr.json',oak:'cdn/texture-walnut.png.pbr.json'}
 export const shader=material(surfaces,{},0)
-const green=[.41,.048,143],ivory=[.91,.022,90],dark=[.235,.019,220],cedar=[.48,.081,54],rust=[.49,.132,31],ash=[.48,.019,232],bronze=[.69,.128,75]
+const green=[.48,.085,152],ivory=[.91,.022,90],dark=[.235,.019,220],cedar=[.48,.081,54],rust=[.49,.132,31],ash=[.48,.019,232],bronze=[.69,.128,75]
 export function mesh(m,lod){build(m,g=>{
  const paint=c=>g.color(...c),b=(x,y,z,w,h,d,c,r=0)=>{paint(c);g.save();g.translate(x,y,z);if(r)g.rotate(0,0,r);g.box([-w/2,-h/2,-d/2],[w/2,h/2,d/2]);g.restore()},rod=(a,z,r,c)=>{paint(c);g.cylinder(a,z,r,r,7)}
  g.surface('pine',2);g.roughness(.78)
@@ -11,7 +11,7 @@ export function mesh(m,lod){build(m,g=>{
  for(let i=0;i<48;i++){
  let y=1.09+i*.18,L=Math.max(-6,(y-9.4)/.78),R=Math.min(6,(9.4-y)/.32);if(L>=R)break
  for(let s of [-1,1]){
- const strip=(l,r)=>{if(r>l)b((l+r)/2,y,9*s,r-l,.176,.236,green)}
+ const strip=(l,r)=>{if(r>l)b((l+r)/2,y,9*s,r-l,.174,.27,green,-0.0)}
  if(y<4.5){if(y>1.92&&y<3.55){strip(-6,-4.76);strip(-3.64,-1.16);strip(-.04,2.3)}else strip(-6,2.3)}else if(y>6.3&&y<7.4){strip(L,-.91);strip(.21,2.94);strip(4.06,R)}else strip(L,R)
  }
  if(y<4.71)b(-6,y,0,.24,.175,18,green)
@@ -32,6 +32,8 @@ export function mesh(m,lod){build(m,g=>{
  b(-3.4,5.27,-6,1,6.5,1,ash);b(-3.4,8.54,-6,1.22,.22,1.22,dark)
  g.surface('pine',2)
  for(let z=-9;z<=9;z+=3){b(5.88,2.68,z,.18,3.42,.18,ivory);b(5.88,3.99,z,.26,.6,.26,ivory)}
+ for(let i=0;i<64;i++)for(let s of [-1,1])rod([6.03,.02,-9+i*.275],[6.03,.98,-9+i*.275+s*.55],.018,green)
+ for(let z of [-6,-1,5]){b(6.15,6.04,z,.1,1.18,1.34,ivory);b(6.21,6.04,z,.04,.97,1.14,dark);b(6.25,6.04,z,.05,1,.05,ivory)}
  b(5.9,1.47,0,.19,.94,18,green);b(5.9,1.99,0,.32,.1,18,ivory);b(5.9,4.32,0,.33,.33,18,ivory)
  for(let z of [-7,-3,1,5]){
  b(2.44,2.8,z,.07,1.52,1.32,ivory);b(2.5,2.8,z,.07,1.31,1.12,dark);b(2.55,2.8,z,.05,.06,1.12,ivory);b(2.55,2.8,z,.05,1.31,.05,ivory)
