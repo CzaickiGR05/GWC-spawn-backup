@@ -551,3 +551,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Thor slots 21–27: final seven dedicated bodies with studio portraits. Mjölnir through Herald, Stormbreaker on Eclipse Warden. PBR on 1977 Hulk and Warden; ink and cel shading on the other five.
 
 2026-12-23 · Thor visibility: wider right shoulder aim, elevated chase from hover through cruise, reduced roll while targeting. Tune thorShoulder and thorChase in god mode.
+
+2026-12-23 · Brody keeps the cigarette without the tip wisp or drifting smoke, by request.
