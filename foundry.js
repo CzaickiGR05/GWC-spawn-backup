@@ -1,15 +1,18 @@
-const biography="Once Tony Stark's mentor and executive partner at Stark Industries, Obadiah Stane hid his ruthless ambition behind the facade of a benevolent father figure while secretly dealing weapons to terrorists to seize control of the company. Frustrated by his scientists' inability to replicate Stark's miniaturized technology, he stole Tony's own arc reactor to power his towering creation: the Iron Monger. A massive, heavily armed exoskeleton built for brute force and warmongering, it stands as the dark reflection of Iron Man's sleek innovation.",shaderProfile='pbr_realistic'
-export const stane={id:'iron_monger',name:'Iron Monger',title:'The Corporate Usurper',realName:'Obadiah Stane',universe:'Marvel',subcategory:'Marvel > Villains',categoryRow:'Villains',firstAppearance:'Iron Man #163, 1982',quote:"We're iron mongers, we make weapons, and what we do keeps the world from falling into chaos.",biography,bio:biography,gannoidsValue:8420,isUnlocked:true,canDrive:false,canDriveVehicles:false,activeSkinId:'iron_monger_2008',skinCategories:['Standalone'],skins:[{id:'iron_monger_2008',name:'2008',thumbnailAsset:'cdn/value.c0edee4f414ef397c70b5a00ad7e0891bdd85677f5f2b4b592256f19988e88ba.webp',slot:1,category:'Standalone',categoryId:'Standalone',isDefault:true,isUnlocked:true,firstAppearance:'2008',description:'Obadiah Stane’s first heavy industrial exoskeleton.',shaderProfile,visualOverride:{shaderProfile}}],owl:{name:'Arc Reactor Facility',pinId:57,status:'active'},vu:null,vehicle:'None',lbo:[{mediaTitle:'GWCOG Victory Timeline',name:'GWCOG Victory Timeline',status:'stubbed',levels:['Iron Will','Corporate Takeover','No Strings Attached','Extremis Protocol','Age of Monger'].map((name,i)=>({number:i+1,name}))}],primary:'Rotary Minigun & Micro-Rocket',melee:'Hydraulic Crusher',gimmick:'Industrial Overdrive',ultimate:'Arc Reactor Explosion'}
-const variants=[
- ['comics','Comics','Royal blue enamel, ink-black shadows and a shoulder aerial.','cel_comic'],
- ['iced','Iced','Rime ice locks the armor in a permanent deep freeze.'],
- ['disk_wars','Disk Wars','Silver plating and a crimson reactor in animation cels.','cel_animated'],
- ['marvel_duel','Marvel Duel','Slate siege armor with a scarlet targeting band.'],
- ['ultimate_howard','Ultimate Universe Howard Stark','PTS-A06 • Howard Stark’s riveted field prototype.'],
- ['gwcog_corporate_kaiju','Corporate Kaiju','Hostile takeover. No armor required.']
-]
-stane.skinCategories=['Standalone','GWCOG']
-stane.gwcogUnlock={eligible:p=>(p?.voyage?.staneHours||0)>=5}
-stane.skins.push(...variants.map(([id,name,description,shaderProfile='pbr_realistic'],i)=>{let original=i===5,category=original?'GWCOG':'Standalone';return {id:'iron_monger_'+id,name,category,categoryId:category,slot:i+2,isDefault:false,isUnlocked:true,isGwcogOriginal:original,unlockCondition:original?'5 hours as Iron Monger':null,eligible:original?stane.gwcogUnlock.eligible:null,firstAppearance:['Iron Man #200, 1985','Iron Man, 2008','Marvel Disk Wars: The Avengers','Marvel Duel','Ultimate Invasion','Gannon’s World Collider'][i],description,shaderProfile,visualOverride:{shaderProfile,steelCut:i+1}}}))
-
-;['cdn/value.70c8fd7955b9794eab905cd41bc8e4707129266a6a26c902e56432c31f4052b0.webp', 'cdn/value.b871f2971d7569c08adc79b119f45162e24413cbe3b8b669fb26e0fe89823b79.webp', 'cdn/value.bc7e345e058e228ef7333b025a768f839bde7c5224fcc6578dac688cc27926c5.webp', 'cdn/value.e2cbacb071de8b61fc3244c616ce87370fdbf376579fa2c0a0690a87c2acaf9c.webp', 'cdn/value.4a2dd02157d52c5e69f5a7bdafce399f743b6585a2c45668c48fa70d1b1a9975.webp', 'cdn/value.220ec780deee4628be3420899099f763752c59bf5e407a3f7842fcaaa64d0bdf.webp'].forEach((src,i)=>stane.skins[i+1].thumbnailAsset=src)
+import {bodies} from 'lib/bodies'
+import {cast} from './catalog'
+export const schema='u16',local=true
+export function forgeBody(i,skin){return 1+i*100+Math.max(0,cast[i].skins.indexOf(skin))}
+export function step(){for(let b of having('foundry','avatar')){
+ let R=bodies.rest(b);if(!R)continue
+ if(b.frameID===b.foundry&&b.frameRig===R.rig)continue
+ for(let o of b.shell||[])destroy(o)
+ b.shell=[];b.frameID=b.foundry;b.frameRig=R.rig
+ let J=R.rig.bones,H=b.size.y
+ function put(k,name,end,len){let i=J[name];if(i==null)return;let rot=[0,0,0],scale=H/1.86,L=scale
+ if(end){let A=R.place(i),[x,y,z]=R.place(J[end]).map((q,j)=>(q-A[j])*H),d=Math.hypot(x,y,z);L=d/len;rot=[Math.atan2(-z,-y),0,Math.asin(x/d)]}
+ let o=spawn({ingot:b.foundry*16+k,passable:true,at:[b,0,0,0],bone:i,rotation:rot,size:[scale,L,scale]});b.shell.push(o);o.host=b}
+ put(0,'head');put(1,'chest');put(2,'hips');for(let side of ['left','right']){let k=side==='left'?3:9;put(k,side+'UpperArm',side+'LowerArm',.32);put(k+1,side+'LowerArm',side+'Hand',.28);put(k+2,side+'Hand');put(k+3,side+'UpperLeg',side+'LowerLeg',.44);put(k+4,side+'LowerLeg',side+'Foot',.43);put(k+5,side+'Foot')}
+ b.forged=true
+ }
+ for(let o of having('ingot'))if(!o.host?.at)destroy(o)
+}
