@@ -544,3 +544,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Scott’s first seven moved to Standalone in place with bespoke quartz rigs and 3D portraits. Doomsday remains default. Combat optics independent.
 2026-12-23 — Scott slots 8–20: standalone comic refits, procedural gear and 3D busts. GWCOG Sir Optix from the profile now occupies slot 21 with five-hour eligibility, available with economy off. No changes to live optics.
 2026-12-23 — First ten MCU Thor slots: new articulated PBR bodies, live studio portraits. Existing regalia drives capes and weapons, Stormbreaker on Infinity War and The Dude, Mjölnir on the other eight.
+
+2026-12-23 — Pause → Change Skin assembles all custom studio bodies and portrait models directly, rather than waiting for gameplay to resume outside select slots. Dispose each shell with its preview.
