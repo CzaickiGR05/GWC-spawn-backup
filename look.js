@@ -231,7 +231,7 @@ fn fog(at:vec3f)->vec4f{
  let low=exp(-max(h,0.)/(.65+1.7*banks))*smoothstep(-2.,.1,h);
  let ribbon=exp(-abs(h-.6-3.5*wide.y-1.3*folds.y)*.84);
  let forest=exp(-max(0.,h-9.)*.057);
- let density=(forest*(.00012+.00055*banks)+low*(.0009+.006*banks)+ribbon*.002*banks)*(1.-smoothstep(5.,19.,h));
+ let density=.46*(forest*(.00012+.00055*banks)+low*(.0009+.006*banks)+ribbon*.002*banks)*(1.-smoothstep(5.,19.,h));
  return vec4f(mix(vec3f(.21,.32,.47),vec3f(.52,.67,.81),.26+.48*banks),density);}let bank9=1.-smoothstep(1.,25.,at.y);
  if(hudsonSky()){return vec4f(mix(vec3f(.49,.71,1.),vec3f(.196,.275,.398),westernDusk()),.000009+.000014*bank9);}
  return vec4f(.74,.84,.95,select(0.,.000006+.000041*bank9,u32(camera.space)==1u));
@@ -240,7 +240,7 @@ fn hazed(color: vec3f, at: vec3f) -> vec3f {
   let way = at - camera.at; let far = length(way); let to = max(dot(way / max(far, .001), sunDirection()), 0.);
   if(u32(camera.space)==9u){
     // Night air: keep the same extinction without scattering Amity daylight onto distant silhouettes.
-    let veil=1.-exp(-airThick*.49*far);
+    let veil=1.-exp(-.009*far-.000047*far*far);
     return fogged(mix(color,vec3f(.022,.046,.082),veil),at);
   }
   if(hudsonSky()){
