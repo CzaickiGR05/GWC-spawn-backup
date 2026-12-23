@@ -1,81 +1,81 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1408,
-  "updatedAt": "2026-12-23T01:48:48.696Z",
-  "summary": "Gannon’s World Collider routes multi-franchise action, missions and free roam through voyage.js, with shared performer, combat, vehicle and interface systems. Crystal Lake Island (space 9) streams site-specific terrain, forest, weather and Orca play; Gannoids, character idles and local light spill extend shared play systems.",
+  "basedOnSpecVersion": 1468,
+  "updatedAt": "2026-12-23T02:51:25.373Z",
+  "summary": "Gannon’s World Collider routes multi-franchise action, missions and free roam through voyage.js, with shared performer, combat, vehicle and interface systems. Crystal Lake Island streams site-specific terrain and water; recent play systems add character-driven water reactions and more physical VU damage, suspension and contact response.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity Island and Marvel New York; islandBuild.js builds Amity, regional builders and land/ground.js supply scenes/terrain; catalog.js routes Marvel to space 1, then voyage.js transfers west to space 7.",
+    "space 1 - Amity Island and Marvel New York; islandBuild.js builds Amity, regional builders and land/ground.js supply scenes/terrain; voyage routes Marvel west to space 7.",
     "space 2 - title/player staging; voyage.js starts players at [2,0,900,0].",
     "space 3 - cast-card previews; select.js draws selection/profile UI and fitting.js stages performer previews.",
     "space 4 - Artisans Valley; valleyBuild.js builds props, gates, balloon and enemies around x=1200.",
     "space 5 - outfit fitting studio; fitting.js stages rigs, plinth and studioWall for portraits and turntables.",
     "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault and irisGate links to space 7.",
     "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California and Jersey; regional builders and land/ground.js supply scenes/terrain.",
-    "space 9 - Crystal Lake Island; cunningham.js defines 16 sites/routes/height, lakeWorld.js streams props, lakePines.js forest; Packanack Lodge is site 6; Gannoids scatter across sites, roads, shore and islands."
+    "space 9 - Crystal Lake Island; cunningham.js defines sites/routes/height, lakeWorld.js streams props and lakePines.js forest; lake map, weather and Orca play share lake geography."
   ],
   "kit": [
-    "Interface - wiki.js collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate set teal/navy, ivory, brass, coral; chrome.js prompts; kinetic.js touch/focus animation; menuTone.js plays menu cues, eye.menuVolume sets level.",
-    "Screens - titles.js title/settings; select.js worlds/cast/profiles; skins.js wardrobe; pad.js HUD/pause; chart.js routes to nyAtlas.js or lakeMap.js; showroom.js fleet; garage.js controls; firstLight.js case UI.",
+    "Interface - select.js button() uses kinetic.js touchFX/focusFX; wiki.js collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate sets teal/navy, ivory, brass and coral; chrome.js capKey/hint/heading; menuTone.js cues.",
+    "Screens - titles.js title/settings; select.js worlds/cast/profile cards; skins.js wardrobe; pad.js HUD/pause; chart.js route maps; showroom.js fleet; garage.js vehicle controls; firstLight.js case UI. select.js sets its red/coral, gold and teal cards/text.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js holds 18 cast and 4 world records; actors.js resolves rigs, fitting.js previews; habits.js adds hero-specific idle gestures through each rig; Jason index 17 uses friday.js/hockey.js gear.",
-    "Pictures - fitting.js busts; select.js cut-out portraits and world/logo cards; lakeMap.js paints terrain/routes. Example: cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp.",
-    "Sounds - heroMix.js centers voices; foleyBank.js/exertion.js vary exertion/hurt/death/breath; lakeAudio.js beds/accents; menuTone.js plays four original menu clips through lib/sound/core, including while paused; marine.js synthesizes Orca diesel.",
-    "Effects/materials - encore.js/aerial.js/silkArc.js/diveMark.js combat effects; downpour.js rain; lakePart.js and packanack.js use shared timber/stone materials; gannoid.js gold pickup mesh; spill.js pools joint-bound local lights for emitters, pickups and water response.",
-    "Repeated play - combat.js delegates hero attacks; closeFight.js guides melee and plunge.js aerial attacks; riot.js runs local inmates; fracture.js and combat.js drop Gannoids, gannoid.js places collectible trails and awards on collection."
+    "Characters/models - catalog.js has 18 cast and 4 world records; actors.js resolves rigs, fitting.js previews them, habits.js supplies hero idles; Jason cast[17] uses friday.js/hockey.js gear.",
+    "Pictures - fitting.js busts; select.js cut-out portraits and world/logo cards; lakeMap.js paints terrain/routes. Portrait example: cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js place character voice and exertion; lakeAudio.js supplies lake beds/accents; menuTone.js plays menu cues; marine.js synthesizes Orca diesel; waterEntry.js chooses splash sounds by impact power.",
+    "Effects/materials - encore.js/aerial.js/silkArc.js/diveMark.js combat FX; wash.js stores water impulse/wake trails, waterEntry.js draws splashes and pearl.js bubbles; pumpkinBurst.js fire, undercar.js contact shade; land/ground.js surfaces/textures.",
+    "Repeated play - combat.js delegates attacks; closeFight.js guides melee, plunge.js aerial hits; fracture.js/damage.js and attacks produce Gannoids; lake water entries, wakes, air wash and underwater bursts vary by force/depth."
   ],
   "roots": [
-    "world.yml ordered tools: encore, ny, terrain/light/clouds/sound libraries, arrival, garage, traffic, scene/combat tools, quiet, performer rigs, riot/california/lakeWorld, then spill and intermission.",
+    "world.yml orders encore, ny, land/light/cloud/sound libraries, arrival, loadVU, garage, traffic, scenes/combat, quiet, performer rigs, lakeWorld, spill, pearl, intermission; undercar is after groundedShade.",
     "you.yml - player's own walk.js/voyage.js state, controls, movement and selected performer; walk.js handles jump/swim and lib/motion collision.",
-    "voyage.js - per-player session, destination routing/staging, selection, deployment, free roam and respawn; reads catalog.js and calls gannoid.trails().",
+    "voyage.js - per-player session, destination routing/staging, selection, deployment, free roam and respawn; reads catalog.js and calls Gannoid trails.",
     "eye.js - local camera thing and range settings; follow.js positions it; mainCamera.eye.look controls aim and menuVolume/lakeRain tune menu audio and lake weather.",
     "land/ground.js - shared terrain/surfaces and space-specific ground; space 9 delegates height to cunningham.js; lib/land/light/water render it.",
-    "titles.js, select.js, pad.js and chart.js - title, cast, HUD and map entry points; wiki.js/chrome.js provide shared UI; kinetic.js supplies transitions, menuTone.js supplies cues.",
-    "spiderBody.js / iron.js / eddie.js / friday.js and character rigs - performer rendering; actors.js resolves rigs and fitting.js stages previews; habits.js calls rig-specific idle posing.",
+    "titles.js, select.js, pad.js and chart.js - title, cast, HUD and map entry points; wiki.js/chrome.js provide shared UI, kinetic.js transitions, menuTone.js cues.",
+    "spiderBody.js / iron.js / eddie.js / friday.js and character rigs - performer rendering; actors.js resolves rigs, fitting.js stages previews, habits.js calls idle posing.",
     "city.js and regional builders build Marvel scenes; islandBuild.js, valleyBuild.js and lakeWorld.js construct Amity, Artisans and Crystal Lake destinations."
   ],
   "shared": [
-    "catalog.js - 18 cast, 4 world records, economy switch and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; Jason remains cast[17].",
+    "catalog.js - cast/world metadata, economy switch and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; Jason remains cast[17].",
     "fleet.js / outfits.js - vehicle registry and stable skin/equipped choices; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them.",
     "fitting.js - preview rigs, bust cache, cleanup and turntable; select.js/skins.js/pad.js use busts and roam.js uses portraitSession.",
     "spiderBody.js and hero rigs - local performer meshes and pose rows; spiderStage.js, traversal/combat controllers and habits.js feed poses; equipped skin/part modules vary geometry.",
     "heroMix.js / foleyBank.js / exertion.js - shared sound placement, character voice banks and movement/health-triggered exertion; roam.js calls exert().",
-    "closeFight.js / plunge.js / diveMark.js - assisted melee, aerial attack state and effects; walk.js/combat.js call movement hooks and hero controllers supply attacks.",
-    "kinetic.js - shared touchFX, focusFX, enter and wheelFX CSS transitions; titles.js, select.js, pad.js, chart.js, maps, relay.js, skins.js, showroom.js and garage.js import it.",
-    "marine.js - synthesizes diesel(c) and revBoat(t,motor,v,gas,dt); garage.js uses it for Orca engine playback while driving."
+    "loadVU.js - VU suspension, kick and character-load response; chassis.js uses suspension, damage.js/blowout.js/sticky.js use kickVU.",
+    "rideContact.js / damage.js - sweep/contact VU lookup routes attacks and physical contacts into hitRide, tire/panel damage and vehicle response; combat and hero attack modules import it.",
+    "wash.js / waterEntry.js / waterForce.js / pearl.js - water impulse trails, splash entry/movement, low-flight wake, and local rising bubbles; seakeeping.js records Orca wash."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls and Gannoid balance; Jason uses jEm/jUntil/jCombo/jSwing/jMorph/jBag/jThrow; fire binds PadRT.",
     "catalog.js - cast/world metadata and economy switch; worlds include Crystal Lake Island at space 9; cast[17] is Jason Voorhees.",
     "friday.js / cleave.js - Jason rig and local body pose plus machete, knives, Stalker Shift and sleeping-bag ultimate; hockey.js reads encoded gear parts.",
-    "finalFriday.js / lakeCuts.js - Jason finale and lake skin records, visual cuts, pixel gear/material treatment; skins.js refreshes wardrobe when skin count changes.",
     "lakeWorld.js - local lake props, site interactions, weather, canoe and hidden state; reads player seat/deck position to keep space 9 active aboard the Orca; lakePart.js renders lakePart u8 values.",
-    "lakePines.js - local u16 tile-addressed forest mesh and grove placement; exports woodland lifecycle, LOD mesh, attributes and shader using cunningham.js coordinates.",
     "eye.js - local camera aim and tunables including menuVolume and lakeRain ranges; menuTone.js reads menuVolume, lakeWorld.js reads lakeRain for downpour intensity.",
-    "quiet.js writes p.restHero/restAt/restWait/p.quiet idle data; habits.js and hero rigs read it to apply hero-specific resting poses."
+    "quiet.js - writes p.restHero/restAt/restWait/p.quiet idle data; habits.js and hero rigs read it to apply hero-specific resting poses.",
+    "damage.js - local VU damage fields burn/wear/engine/left/right/nose/tail/glass; hitRide/wound/pressure process panels, tires, impacts and explosions.",
+    "waterEntry.js / pearl.js / undercar.js - waterEntry.power/quiet/age drives splash rendering and movement effects; pearl things draw rising bubbles; undercar.strength/track/axle draw local ground contact shade."
   ],
   "flows": [
-    "intermission.js pauses map/menu time by writing time.scale=0 and resumes at 1; world.yml orders quiet before performer rigs and lakeWorld before spill/intermission.",
+    "world.yml → loadVU before garage/chassis, undercar after groundedShade, pearl before intermission; the run order establishes shared VU/water helpers before later scene and combat tools.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js; spiderBody.js and iron.js render performers.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world/cast; LevelManager supplies missions, prerequisites and completion; cast[14–17] are Gwen/Goblin/Venom/Jason.",
     "voyage.js routes destination 4 to space 9; place.space and vehicle/deck at keep lake active on seat/deck exploration and through respawn/cast return; space 4 is Artisans, Marvel areas use space 7.",
     "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js build scenes; lakeWorld.js separately builds/destroys local content in space 9.",
     "catalog.js cast/world records → select.js/fitting.js/roam.js and character rigs; equipped gobCut/vnCut/jCut choose body and gear variants.",
-    "friday.js encodes hockey parts as base id + 16*jCut → hockey.js renders lake gear; finalFriday.js supplies Jason movie skin geometry/shader treatment.",
     "lakeWorld.js reads voyage player/seat/deck → cunningham.js sites/routes/height, lakePart.js props, downpour.js rain and lakeAudio.js weather; land/ground.js also reads lake(x,z).",
     "chart.js → lakeMap.js in space 9 map mode; lakeMap.js draws cunningham.js routes/sites and writes p.at for selected travel destination.",
-    "quiet.js writes p.quiet idle timing/data → habits.js and performer rigs apply hero-specific poses; movement, combat, vehicle/deck and aerial state reset idle timing.",
-    "combat.js/damage.js/fracture.js/hero attacks → gannoid.drop(); gannoid.js makes local pickups/trails and collection awards UM/balance; spill.js reads nearby FX/Gannoids and attaches pooled lights.",
-    "garage.js writes voyage.seat, p.deck and vehicle coast state → lakeWorld.js follows Orca deck/seat in space 9; marine.js synthesizes the Orca diesel response and sound/mix.js shares diesel audio."
+    "walk.js calls waterEntry.waterMove and surfaceSwap; waterEntry writes waterEntry.power/quiet/age things, draws spray, and ringWash(a,s) adds impulses to wash.js trail.",
+    "combat.js calls waterForce.currents; low flight makes water/wake and airWash trails; combat/hero attacks call water impulses; depthCharge.js makes submerged waterEntry wakes, mist and pearl bubbles.",
+    "combat.js/hero attacks → rideContact.sweepVU/contactVU → damage.hitRide/wound and VU impact response; loadVU.js handles character load and kick, chassis.js applies suspension, undercar.js draws the footprint.",
+    "garage.js writes voyage.seat, p.deck and vehicle coast state → lakeWorld.js follows Orca deck/seat in space 9; marine.js synthesizes Orca diesel and sound/mix.js shares audio."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - player movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason use hero movement hooks; closeFight.js assists melee footwork.",
     "voyage.js and roam.js - title, world, cast, free roam, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; fittingRoom suspends roam.",
     "combat.js and hero controllers - attacks vary by hero; plunge.js provides aerial melee and signature landings; damage/UM hooks and Gannoid collection vary reward sources.",
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Gwen has gwenFlow and maryJanes suit geometry.",
-    "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and equipped gobCut/vnCut.",
-    "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives, Shift and sleeping-bag ultimate; lake/finale skin cuts vary gear, wear and pixel treatment.",
-    "garage.js / marine.js / seakeeping.js - vehicles vary by motorArt and water/terrain; Orca uses diesel response, local wave hull probes, spray/wake, coast-on-deck and rail-leap dismount.",
+    "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and equipped gobCut/vnCut; underwater blasts use depthCharge.",
+    "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives, Stalker Shift and sleeping-bag ultimate; lake/finale skin cuts vary gear, wear and pixel treatment.",
+    "garage.js / marine.js / seakeeping.js / loadVU.js - vehicles vary by motorArt and water/terrain; Orca uses diesel, wave hull probes and wakes; VUs respond to load, collision, tire/panel damage and ground clearance.",
     "quiet.js / habits.js and performer rigs - 18 hero idles vary gestures/rigs; movement, attacks, jumping, vehicles and pause/map state change when poses are active."
   ],
   "probableOrphans": [
@@ -84,11 +84,11 @@
   ],
   "migrationNotes": [
     "Amity space 1, Artisans space 4, Marvel space 7, Crystal Lake Island space 9; staging space 2, cast preview space 3 and fitting studio space 5 remain distinct.",
-    "world.yml appends lakeWorld, spill and intermission after california; lakeWorld owns local procedural island props and remains active using seat/deck boat position in space 9.",
+    "world.yml orders loadVU before vehicle systems and undercar after groundedShade; keep its tool order and pearl before intermission when changing these effect steps.",
     "voyage destination index 4 maps to space 9; roam.js respawn/cast-return and voyage.js transfer distinguish space 9 before other world routing.",
     "Space 9 ground height, roads/sites/routes and map image share cunningham.js; keep lake(x,z) consistent across land/ground.js, lakeWorld.js, lakeMap.js and Orca hull probes.",
-    "Orca exit keeps moving boat coast state; walking its deck is p.deck and a rail jump unboards into p.railLeap motion. Preserve lake space across deck, seat, dismount and local lakeWorld activation.",
-    "lakePines.js tile seeds/order and lakePart tree variants 4/5 feed local forest placement and LODs; spill lights are local pooled helpers, and gannoid trails/collection are local to their region."
+    "Orca exit preserves coast state; walking its deck is p.deck and a rail jump unboards into p.railLeap motion. Preserve lake space across deck, seat, dismount and lakeWorld activation.",
+    "Water splashes/wakes use local waterEntry and wash trails; underwater explosions route through depthCharge and pearl bubbles. VU attack/contact damage uses rideContact and damage while loadVU/chassis share suspension and load response."
   ],
-  "basedOnManifest": "bf841f3b5c6d72e8010d9763f7be187f4819cba3f000db04b84d8f08f9ec119e"
+  "basedOnManifest": "ac9853dac8cd982bd09f6f0eb66c474032e28de3625603c108720d0e7299c241"
 }
