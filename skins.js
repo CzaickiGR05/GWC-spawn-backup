@@ -92,7 +92,10 @@ function layout(p,s){
 }
 function focus(s,t){if(!t||s.skin===t)return;s.skin=t;if(!bust(s.i,t)&&s.queue[0]!==t){s.queue=[t,...s.queue.filter(a=>a!==t)];s.age=0}s.refresh=true;s.reveal=true;tick()}
 import {thorPhotos} from './odinson'
+let wardrobeTime=0,wardrobeFrame=0
+on("frame",(_,elapsed)=>{wardrobeTime+=Math.min(.065,elapsed)})
 export function skinStep(p,dt,n){
+ if(!dt)dt=Math.min(.05,wardrobeTime-wardrobeFrame);wardrobeFrame=wardrobeTime
  if(p.player===me&&p.fittingRoom.i===17&&p.fittingRoom.hero.skins.length!==cast[17].skins.length){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,17)}
  if(p.player===me&&p.fittingRoom.i===16&&p.fittingRoom.hero.skins[11]?.thumbnailAsset!==cast[16].skins[11]?.thumbnailAsset){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,16)}
  if(p.player===me&&p.fittingRoom.i===14&&p.fittingRoom.gwenBatch!==cast[14].skins){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,14);p.fittingRoom.gwenBatch=cast[14].skins}
@@ -114,8 +117,8 @@ export function skinStep(p,dt,n){
  if(key?.startsWith('pick')){
   const chosen=s.list[Number(key.slice(4))]
   focus(s,chosen)
-  twice=!!chosen&&s.clickedSkin===chosen&&time.now-s.clickedAt<=.45
-  s.clickedSkin=twice?null:chosen;s.clickedAt=time.now
+  twice=!!chosen&&s.clickedSkin===chosen&&wardrobeTime-s.clickedAt<=.45
+  s.clickedSkin=twice?null:chosen;s.clickedAt=wardrobeTime
  }else if(key||delta||pointer.wheel||pointer.down)s.clickedSkin=null
  if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){equip(p,s.hero,s.skin);s.refresh=true;tick(true);spawn({ends:time.now+1.18,style:abs+`top:14%;left:${l.cx}px;transform:translateX(-50%);background:#ffce81;color:#112636;z-index:115;padding:.6em 1.1em;font:900 clamp(11px,1.8vmin,22px) Arial;letter-spacing:.1em;`,text:'EQUIPPED'})}else tick()}
  if(pointer.touch&&s.max&&overGrid){
