@@ -1,3 +1,4 @@
+import {prints} from './howlettPrints'
 import {brawler} from './howlettRig'
 import {hiker} from './summitRig'
 import {playerCube} from "./blockMan"
@@ -115,7 +116,7 @@ function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==
 export function tileBust(i,s){return s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s)}
 const trailPhotos=new Map([])
 // Yellow & Blue uses the studio capture of the current finish.
-export function bust(i,s){if(i===20)return cache.get(s);if(i===19)return trailPhotos.get(s.id);if(i===3&&s.parkerRefit)return cache.get(s);if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
+export function bust(i,s){if(i===20)return prints[s.slot-1]||cache.get(s);if(i===19)return trailPhotos.get(s.id);if(i===3&&s.parkerRefit)return cache.get(s);if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){if(b.heroForge)for(let o of b.shell||[])if(o.at)destroy(o);for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
@@ -170,7 +171,7 @@ export function spin(s,dt){
  if(!s.photo)s.photo={}
  let next=s.queue[0]
  if(next){
- if((i===20?cache.get(next):tileBust(i,next))||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
+ if((tileBust(i,next))||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
  let spot=locate(bx+(needsStudio(i,next)?(i===6?.145:-.023)*bw:0),by,(i===20?.82:i===19?(next.slot===4?1.58:1.32):i===18?1.02:i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?(next.visualOverride.poolCut===30?1.14:[20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:(next.quartz||next.lehighRefit)?.71:i===7?.84:i<2?.635:.81)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===20?1.37:i===19?(next.slot===4?1.45:1.32):i===18?1.475:i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?(next.visualOverride.poolCut===30?1.42:[20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:next.aesir>=11?1.59:next.aesir?1.62:i===13?1.67:(next.quartz||next.lehighRefit)?1.54:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
