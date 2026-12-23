@@ -4,7 +4,7 @@ function pose(o,p){let j=p?.craft||{},m=p?.motion.move,t=time.now,n=0,run=m?min(
 function bit(parent,k,x,y,z,a=0,b=0,c=0){let u=o.bits[n++];if(!u){u=spawn({cubeCut:k,passable:true,at:[parent,x,y,z],rotation:[a,b,c]});o.bits.push(u)}u.cubeCut=k;u.at=[parent,x,y,z];u.rotation=[a,b,c];return u}
 let trunk=bit(o,2,0,1.35+hop-(em===0?.21*Math.abs(sin(t*14)):0)-(fly||sw?.38:0),0,fly?-1.15:sw?-.94:crit?-.37*sin(q*PI):0,swing?.38*sin(PI*q*2):0)
 bit(trunk,1,0,0,0,sw||fly?.84:bow?j.pitch||0:0,em===2?.55*sin(t*17):0)
-for(let i of [-1,1]){let right=i<0,arm=bit(trunk,3,i*.3375,0,0,sw?sin(t*8+i)*1.4+1:fly?-.37:bow||j.burst?1.52+(j.pitch||0):right&&swing?(crit?2.95-2.55*q:1.55+.48*cos(q*PI)):right&&em>=0?em===1?3:em===0?2.3+.4*sin(t*19):1.33+.58*sin(t*8):w*i, right&&swing&&!crit?(j.combo?-1:1)*1.22*cos(PI*q):bow?-.26*i:0,fly?i*.55:0)
-bit(trunk,4,i*.1125,-.675,0,p?.voyage.seat?1.48:-i*(sw?.43*sin(t*13):w));if(fly)bit(trunk,11,i*.31,0,.16,.31,0,i*.37)
+for(let i of [-1,1]){let right=i>0,arm=bit(trunk,3,i*.3375,0,0,sw?sin(t*8+i)*1.4+1:fly?-.37:bow||j.burst?1.52+(j.pitch||0):right&&swing?(crit?2.95-2.55*q:1.55+.48*cos(q*PI)):right&&em>=0?em===1?3:em===0?2.3+.4*sin(t*19):1.33+.58*sin(t*8):w*i, right&&swing&&!crit?(j.combo?-1:1)*1.22*cos(PI*q):bow?-.26*i:0,fly?i*.55:0)
+bit(trunk,4,i*.1125,-.675,0,p?.voyage.seat?1.48:-i*(fly?0:sw?.43*sin(t*13):w));if(fly)bit(trunk,11,i*.31,0,.16,.31,0,i*.37)
 if(right){let k=j.burst?7:bow?6:swing?5:em===1?8:em===2&&j.toss?9:em===3?10:0;if(k)bit(arm,k,0,-.614,-.125,-1.45)}}while(o.bits.length>n)destroy(o.bits.pop())}
 export function step(){for(let p of having('player','voyage')){let o=p.blockRig;if(p.voyage.hero!==18||!p.voyage.inGame||p.crossing||p.deck){if(o){for(let u of o.bits)destroy(u);destroy(o);p.blockRig=null;p.craft=null}continue}if(!o)o=p.blockRig=playerCube([p,0,-.9,0],0);pose(o,p)}}
