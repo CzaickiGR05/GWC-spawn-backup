@@ -8,7 +8,7 @@ import {collider,channels} from './wiki'
 import {ignite,surge} from './arrival'
 import {sound} from './heroMix'
 const center='display:flex;align-items:center;justify-content:center;'
-let titleView=undefined
+let coreOverlay=null,retired=false
 // Retire detached controls left on screens already open during the title redesign.
 let cleanTitleButtons=true
 function clearOldControls(){
@@ -25,8 +25,9 @@ function makeTitle(){
  const root=spawn({style:'display:none',children:[stamp('◉   GWC NETWORK   /   ONLINE',micro+top+left+'color:#99dece;'),stamp('v1.04.22  //  SYSTEMS NOMINAL',micro+top+right+'@media(max-width:500px){display:none}'),stamp('© GWC ENTERTAINMENT',micro+bottom+right+'line-height:42px;'),stamp('THE UNBOUND SINGULARITY',micro+'top:58%;width:100%;text-align:center;letter-spacing:.24em;font-size:clamp(10px,2.5vmin,24px);color:#deebff;text-shadow:0 1px 4px black,0 0 7px black;'),gear,prompt]})
  return {root,prompt,gear}}
 let started=0
-export function title(p,dt,n){let v=p.voyage,yes=v.mode===0&&!v.inGame;if(!yes){if(titleView)destroy(titleView.root);titleView=null;started=0;return}
- if(!titleView){for(let b of having('style')){let s=b.style;if(s.includes('ellipse at 22% 43%')||s.includes('top:15%;width:86%')||s.includes('ellipse,#448acf44')||s.includes('left:7%;bottom:11%')||s.includes('width:3.15em')||s.includes('transform:scaleX(.86);color:')||s.includes('border-left:1.3em solid #ee482c'))destroy(b)}titleView=makeTitle()};const {root,prompt,gear}=titleView;root.style=`position:absolute;inset:0;z-index:25;opacity:${1-Math.min(1,surge*3)};`;started+=dt
+export function title(p,dt,n){let v=p.voyage,yes=v.mode===0&&!v.inGame;if(!yes){if(coreOverlay)destroy(coreOverlay.root);coreOverlay=null;started=0;return}
+ if(!retired){retired=true;for(let b of having('style','children')){if(Array.from(b.children).some(o=>o?.style?.includes('ellipse at 22% 43%')||o?.style?.includes('animation:collidePulse')))destroy(b)}coreOverlay=null}
+ if(!coreOverlay){for(let b of having('style')){let s=b.style;if(s.includes('ellipse at 22% 43%')||s.includes('top:15%;width:86%')||s.includes('ellipse,#448acf44')||s.includes('left:7%;bottom:11%')||s.includes('width:3.15em')||s.includes('transform:scaleX(.86);color:')||s.includes('border-left:1.3em solid #ee482c'))destroy(b)}coreOverlay=makeTitle()};const {root,prompt,gear}=coreOverlay;root.style=`position:absolute;inset:0;z-index:25;opacity:${1-Math.min(1,surge*3)};`;started+=dt
  if(!surge&&preferences(v,n,gear.press.pressed||v.settings.pressed||n.pause))return
  if(!surge&&started>.08&&(n.ok||prompt.press.pressed)){cue(3);ignite()}
  if(surge>1.19)v.mode=2}
