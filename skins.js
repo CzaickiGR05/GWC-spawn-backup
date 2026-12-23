@@ -102,7 +102,7 @@ export function skinStep(p,dt,n){
  if(p.player===me&&p.fittingRoom.i===13&&p.fittingRoom.bustBatch!==thorPhotos){if(p.fittingRoom.tabs.length!==cast[13].skinCategories.length+1){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,13)}p.fittingRoom.bustBatch=thorPhotos;p.fittingRoom.refresh=true}
  if(p.player===me&&p.fittingRoom.i===6&&p.fittingRoom.hero!==cast[6]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,6)}
  if(p.player===me&&p.fittingRoom.i===7&&p.fittingRoom.hero!==cast[7]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,7)}
- if(p.player===me&&p.fittingRoom.i===7&&!p.fittingRoom.reelRun){let s=p.fittingRoom;s.reelRun=true;s.refresh=true;s.queue=[...s.hero.skins.filter(t=>t.lehighRefit).sort((a,b)=>4*(!!b.terminal-!!a.terminal)+2*(!!b.vanguard-!!a.vanguard)+!!b.reel-!!a.reel),...s.queue.filter(t=>!t.lehighRefit)]}
+ if(p.player===me&&p.fittingRoom.i===7&&!p.fittingRoom.reelRun){let s=p.fittingRoom;s.reelRun=true;s.refresh=true;s.queue=[...s.hero.skins.filter(t=>t.lehighRefit).sort((a,b)=>16*(+(b.name==="SSR Field")-+(a.name==="SSR Field"))+4*(!!b.terminal-!!a.terminal)+2*(!!b.vanguard-!!a.vanguard)+!!b.reel-!!a.reel),...s.queue.filter(t=>!t.lehighRefit)]}
  const s=p.fittingRoom,priorSkin=s.skin,v=p.voyage,l=s.layout,key=s.keys.find(([k,b])=>b.press.pressed)?.[0],x=pointer.x,y=pointer.y,dx=x-s.px,dy=y-s.py;s.px=x;s.py=y
  if(key==='back'||n.back||n.pause){if(s.swapped)reveal();cue(2);cleanup(s);destroy(s.root);p.fittingRoom=null;for(let c of having('eye'))if(s.look){c.eye.look.turn=s.look[0];c.eye.look.tilt=s.look[1]}return}
  const overGrid=x>=l.gx&&x<=l.gx+l.gridW&&y>=l.gy&&y<=l.gy+l.gh,stage=x>=l.stageL&&x<=l.stageR&&y>=l.top&&y<=l.stageB
