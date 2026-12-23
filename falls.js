@@ -1,6 +1,6 @@
 export const stops=[['Kingston Falls Town Square',-600,17],['Peltzer House',-840,8],['YMCA',-360,-112],['Movie Theater',-240,8],["Dorry’s Tavern",-840,128],['High School',-600,248],['Department Store',-480,128],['Kingston Bridge',0,0],['Clamp Center',600,-112],["Chinatown & Mr. Wing’s Shop",600,128],["Billy & Kate’s Apartment",960,8],['Midtown Waterfront',840,360]]
 export function coast(x,z){return 1-Math.pow(Math.abs((Math.abs(x)-640)/535),2.6)-Math.pow(Math.abs(z/465),2.6)+Math.sin(x*.024+z*.018)*.067+Math.sin(x*.051-z*.04)*.039}
-export function hill(x,z){if(Math.abs(x+360)<6&&Math.abs(z+144)<10)return 1;let e=coast(x,z);return Math.max(-38,Math.min(e*53,4+(x<0?Math.max(0,Math.min(1,(.48-e)*3))*Math.min(1,Math.abs(z)/110)*(24+14*Math.sin(x*.027)+10*Math.cos(z*.038)):0)))}
+export function hill(x,z){if(Math.abs(x+360)<6&&Math.abs(z+144)<10)return 1;let e=coast(x,z);let grade=Math.min(1,Math.max(0,Math.abs(z)-305,-1068-x,x+164,.14*100-e*100)/30);return Math.max(-38,Math.min(e*53,4+(x<0?grade*Math.max(0,Math.min(1,(.48-e)*3))*Math.min(1,Math.abs(z)/110)*(24+14*Math.sin(x*.027)+10*Math.cos(z*.038)):0)))}
 let shift=0
 export function hour(){return (16+time.now/45+shift)%24}
 export function wait(){let h=hour();shift+= (h<6?12:h<16?18:25)-h}
