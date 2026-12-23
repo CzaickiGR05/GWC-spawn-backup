@@ -642,3 +642,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-23 • Peltzer foyer: entering and closing the door knocks the outer sword off its pegs. E / Triangle nearby to rehang, ready for the next entrance.
 2026-12-23 — Dorry’s moves from its separate southwest lot to the Holly and Bakery frontage, stop 5. Compact 10 × 12 m pub, no parking lot; midnight food moves with it.
 2026-12-23 — Kingston drifts: replace 14–18 m drop-off with a 46–90 m taper. Savi pick: 4 seconds of full prints and 12 seconds of gradual snowfall refill for steps and tire ruts, per request.
+2026-12-23 — Peltzer kitchen: E opens freezer-bottom fridge then eats chicken. Gizmo refuses 00:00–06:00. Savi picks: +20 HP, 35 s restock, 10 s juice stain.
