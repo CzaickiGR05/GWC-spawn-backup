@@ -582,3 +582,4 @@ Steve uses his existing 165 HP fallback profile for crash and blast damage too.
 2026-12-23 • Youth Pastor and Bully Maguire get separate hanging jacket shells, trim and trouser tailoring instead of skin-tight cuts.
 2026-12-23 • Steve: airborne melee now folds Elytra into Diamond Drop rather than a normal slash. Tuning pick: 82 damage in a 4 m landing radius with edge falloff. Ground combo unchanged.
 2026-12-23 • Minecart horn: supplied harp strum once per press instead of the generic vehicle loop.
+2026-12-23 • Firework Frenzy: rocket trails and timed/contact starbursts at damage points. Steve skips missing combat quips.
