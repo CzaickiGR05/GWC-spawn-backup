@@ -5,17 +5,43 @@ const mint=[.85,.185,155],ice=[.9,.092,219],ruby=[.69,.235,23],amber=[.88,.155,7
 const pool=[]
 let n=0
 function shine(t,x,y,z,c,power,radius){
- if(n>=60||!t.at||power<.002)return
+ if(n>=60||(typeof t!=="number"&&!t.at)||power<.002)return
  let o=pool[n]
  if(!o?.at)pool[n]=o=spawn({spill:true,at:[t,x,y,z],color:c,passable:true,'light/lamp':{intensity:power,range:radius,castShadow:false}})
  else {o.at=[t,x,y,z];o.color=c;o.light.lamp.intensity=power;o.light.lamp.range=radius}
  n++
+}
+// Sample the live lightning paths in world space. Merge repeated forks by peak
+// energy, so a sustained column does not multiply its brightness at high fps.
+function lightning(a){
+ let spots=[]
+ for(let b of having('forkBolt','at')){
+  if(b.at.space!==a.space)continue
+  let gold=b.forkBolt%2,w=b.size.x,d=b.size.z,r=b.rotation
+  let life=Math.min(1,(b.ends-time.now)/.105);if(life<=0)continue
+  let p=(gold?1.18:1)*Math.min(44,3+w*w*48)*Math.min(1,life*1.75)**2
+  let dx=-Math.sin(r.y)*Math.cos(r.x),dy=Math.sin(r.x),dz=-Math.cos(r.y)*Math.cos(r.x)
+  let count=Math.min(14,Math.ceil(d/4.2))
+  for(let i=0;i<count;i++){
+   let l=count===1?d*.5:.5+(d-1)*i/(count-1)
+   let x=b.at.x+l*dx,y=b.at.y+l*dy,z=b.at.z+l*dz
+   let dist=(a.x-x)**2+(a.y-y)**2+(a.z-z)**2
+   if(dist>3600)continue
+   let near=spots.find(o=>o.gold===gold&&(x-o.x)**2+(y-o.y)**2+(z-o.z)**2<5)
+   if(near&&near.p>=p)continue
+   let o={x,y,z,gold,p,score:p/(28+dist)}
+   if(near)Object.assign(near,o);else spots.push(o)
+  }
+ }
+ spots.sort((l,r)=>r.score-l.score)
+ for(let o of spots.slice(0,14))shine(a.space,o.x,o.y,o.z,o.gold?[.9,.17,87]:[.78,.16,234],o.p,3.3+Math.sqrt(o.p)*1.18)
 }
 export function step(dt){
  if(!dt)return
  n=0
  let a=mainCamera?.at
  if(a&&[1,4,6,7,9].includes(a.space)){
+ lightning(a)
  // Small warm sources at the actual flash, with a fast decay and no persistent fill.
  const powder=[.934,.095,72]
  for(let t of having('poolFX','at'))if(t.poolFX===1&&t.at.space===a.space){let k=Math.min(1,Math.max(0,(t.ends-time.now)/.054));shine(t,0,0,0,powder,2.4*k*k,2.65)}

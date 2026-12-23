@@ -526,3 +526,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Wall trails follow facing normals, sit outside siding and cool into char on timber.
 2026-12-23 — My threshold for landing dialogue is now a hard landing after 7 m or more of descent rather than speed alone. Minor drops no longer trigger landing grunts.
 2026-12-23 — Lake wall burns darken the actual siding and its grain with a continuous heat path, not separate surface stamps.
+2026-12-23 — Thor lightning casts short-range blue light along live arcs or matching gold with Odinforce. Overlapping strikes share local peak intensity.
