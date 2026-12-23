@@ -441,3 +441,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 
 2026-12-23 • Orca first-person deck and ladder hide custom bodies just like standard avatars to keep the lens clear; restore them for driving and disembarking.
 2026-12-23 • First-person boarding uses the hull world and coordinates for destination and scenery streaming, never deck-local coordinates.
+2026-12-23 • Orca wash, spray and hull probes follow local water. Six-cylinder diesel responds to throttle and prop speed.
