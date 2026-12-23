@@ -1,4 +1,4 @@
-import {forgeBody} from "./heroForge"
+import {forgeOne,forgeBody} from "./heroForge"
 import {capKey,hint,heading} from './chrome'
 import {killer} from "./friday"
 import {beast} from './eddie'
@@ -110,7 +110,7 @@ import {thorPhotos} from './odinson'
 export function bust(i,s){if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
-function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
+function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){if(b.heroForge>=608&&b.heroForge<=621)for(let o of b.shell||[])if(o.at)destroy(o);for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
 function model(slot,i,skin,point,height,turn){
  const person=i>=8&&i!==13||i>=2&&i<6?null:costume(rigs,i,skin)
  if(slot.performer?.avatar&&!slot.performer.heroForge||slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
@@ -124,7 +124,7 @@ function model(slot,i,skin,point,height,turn){
  slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
  if(i===7&&!slot.shield)slot.shield=spawn({buckler:1+(skin.visualOverride.shield||0),at:[slot.mount,-.37,1.12,-.23],rotation:[0,.54,0],passable:true})
  if(!slot.performer)slot.performer=spawn({...(loftOf(skin)?{loft:loftOf(skin)}:{}),printRun:edition(skin),brine:!!skin.visualOverride?.drenched,heroForge:forgeBody(i,skin),fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
- let b=slot.performer;b.avatar.grounded=true;if(i===13)regalia(b,{},skin,0);if(i===7&&!skin.visualOverride.service)wings(b);if(i===7&&slot.shield)strap(slot.shield,b)
+ let b=slot.performer;b.avatar.grounded=true;if(time.scale===0&&i===6&&skin.quartz>7&&!b.forged)forgeOne(b);if(i===13)regalia(b,{},skin,0);if(i===7&&!skin.visualOverride.service)wings(b);if(i===7&&slot.shield)strap(slot.shield,b)
  pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',i===1?.123:-.024,.06*Math.sin(time.now*.74),.016,.62)
  }
  return [5,x,base,z]
