@@ -577,3 +577,4 @@ Steve uses his existing 165 HP fallback profile for crash and blast damage too.
 2026-12-23 • Minecart has no running lights. Uploaded powered rails follow the cart in both directions; the redstone itself glows.
 2026-12-23 • Aerial foliage contact sheds matching leaves from the player for one second after last contact.
 2026-12-23 • Standalone slot 14 Jason Universe uses a dedicated realistic cut on the existing Friday rig, no baked weapons.
+2026-12-23 • Jason Universe clothing uses muted hem dirt instead of the red dotted treatment, at creator request.
