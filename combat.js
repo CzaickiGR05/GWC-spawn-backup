@@ -7,7 +7,7 @@ import {plunge} from './plunge'
 import {guide} from './closeFight'
 import {damageCrate,damageShark} from './umRate'
 import {cleave} from "./cleave"
-import {savage} from './savage'
+import {savage} from './symFight'
 import {terror} from './pumpkin'
 import {strike as stormStrike} from './odinFight'
 import {smash} from './rage'

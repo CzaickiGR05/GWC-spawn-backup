@@ -14,10 +14,10 @@ function lineUp(list,town){if(!town){let k=0;for(let t of list){let best=1e9;for
  for(let j=0;j<list.length;j++){let p=list[j-1]||list[j],n=list[j+1]||list[j];list[j].rotation.y=Math.atan2(n.at.x-p.at.x,n.at.z-p.at.z)}
  for(let j=1;j<list.length;j++){let a=list[j-1],b=list[j];if(Math.hypot(a.at.x-b.at.x,a.at.z-b.at.z)<69)connect(a,b)}}
 export function step(dt){if(!built){let posts=[...having('cape')].filter(t=>t.cape===28&&!t.fallen);if(posts.length<2)return;lineUp(posts,false);lineUp([...having('cape')].filter(t=>t.cape===10&&!t.fallen),true);built=true}
- let count=0;for(let t of having('span')){count++;let l=t.lineSim;if(!l)continue;let {a,b,p,old,len,phase}=l,lo=a.at&&!a.broken?1:0,hi=b.at&&!b.broken?11:12
+ let count=0;for(let t of having('span')){if(!t.span)continue;count++;let l=t.lineSim;if(!l)continue;let {a,b,p,old,len,phase}=l,lo=a.at&&!a.broken?1:0,hi=b.at&&!b.broken?11:12
  if(!lo||hi===12){if(!l.drop){l.drop=true;t.ends=time.now+7;l.floor=p.map(q=>column(q[0],q[2],1)+.08)}}else if(Math.hypot(t.at.x-mainCamera.at.x,t.at.z-mainCamera.at.z)>70)continue
  let h=Math.min(.024,dt);if(h<=0)continue
  for(let j=lo;j<=hi;j++){let q=p[j],w=old[j],wind=Math.sin(time.now*2+phase+j*.16);for(let k=0;k<3;k++){let v=q[k];q[k]+=(v-w[k])*Math.exp(-h*2.3)+h*h*(k===1?-9.81:wind*(k===0?1.1:1.75));w[k]=v}}
  for(let n=0;n<6;n++)for(let i=0;i<12;i++){let q=p[i],r=p[i+1],d=Math.hypot(r[0]-q[0],r[1]-q[1],r[2]-q[2]),u=(1-len/Math.max(.001,d))*(i<lo||i>=hi?1:.5);for(let k=0;k<3;k++){let v=(r[k]-q[k])*u;if(i>=lo)q[k]+=v;if(i<hi)r[k]-=v}}
- for(let j=lo;j<=hi;j++){if(l.drop)p[j][1]=Math.max(l.floor[j],p[j][1]);t.span.points[j]=p[j]}
+ for(let j=lo;j<=hi;j++){if(l.drop)p[j][1]=Math.max(l.floor[j],p[j][1]);if(t.span)t.span.points[j]=p[j]}
  }if(!count)built=false}
