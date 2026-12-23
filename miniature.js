@@ -3,7 +3,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u16',local=true,shader=material({}, {},0)
 export function mesh(m,l,t){build(m,g=>{
 let i=t.miniature%1000,far=t.miniature>=1000,s=98+i,r=()=>((s=s*16807%2147483647)/2147483647),C=(h,b=.6,c=.1)=>{g.color(b,c,h);g.emissive(b,c,h,.16)},B=(x,y,z,w,h,d)=>g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],.007),P=(x,y,z,a,b,h,n=10)=>g.cylinder([x,y,z],[x,y+h,z],a,b,n),tree=(x,z,h)=>{C(53,.33);P(x,0,z,.03,.02,.3);for(let j=0;j<3;j++){C(i===5?205:158,i===5?.88:.35+j*.06,.07);P(x,h*(.12+j*.21),z,h*(.28-j*.04),0,.46*h,7)}}
-for(let j=0;j<34;j++){let a=j*2.4,d=Math.sqrt(j/34)*1.23,x=d*Math.sin(a),z=d*Math.cos(a);C(223+r()*42,.25+.23*r(),.05);P(x,-.35-r()*(1.4-d*.75),z,.03,.34,.34,5);let h=.28+r()*(1.4-d*.68);P(x,-h,z,.025,.32,h,6)}
+for(let j=0;j<34;j++){let a=j*2.4,d=Math.sqrt(j/34)*1.23,x=d*Math.sin(a),z=d*Math.cos(a);C(223+r()*42,.25+.23*r(),.05);P(x,-.42-r()*(1.4-d*.75),z,.03,.34,.34,5);let h=.28+r()*(1.4-d*.68);P(x,-h,z,.025,.32,h-.04,6)}
 C([198,132,241,217,122,230][i],i===5?.94:i===3?.32:.62);P(0,-.17,0,1.49,1.4,.17,32)
 if(i===2){for(let j=0;j<(far?8:38);j++){let x=r()*2-1,z=r()*1.65-.95,h=(.4+r()*1.5)*(1-z*.53);C(213+r()*60,.35+r()*.25);B(x,0,z,.24,h,.24);C(47,.9);if(!far)for(let k=.08;k<h;k+=.11)B(x,k,z,.19,.023,.245)}C(190,.78);for(let j=0;j<8;j++)B(0,j*.31,0,.4-j*.043,.35,.4-j*.043);P(0,2.5,0,.04,0,.58)}
 else if(i===4){for(let x=-3;x<=3;x++)for(let z=-3;z<=3;z++){if(x*x+z*z>12)continue;let h=.28*Math.ceil((4-z)*r()*.65);C(46,.46);B(x*.39,0,z*.39,.39,h,.39);C(120,.72);B(x*.39,h,z*.39,.39,.12,.39);if(x===1&&z===0){C(52,.39);B(.39,h,0,.19,.9,.19);C(134,.53);B(.39,h+.78,0,.85,.62,.85)}}}
