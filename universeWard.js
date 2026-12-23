@@ -5,8 +5,8 @@ export const weather=`if(hockey(c.thing)>=208.&&hockey(c.thing)<214.){
  let grit=fract(sin(dot(floor(q*790.),vec3f(47.,17.,93.)))*1571.);
  let mottled=stain*.31+mar*.21+grit*.38;
  color*=clamp(.78+mottled,.21,1.19);
- if(hockey(c.thing)==209.&&q.z<-.108){let soot=1.-smoothstep(.016,.096,length((q.xy+vec2f(0.,.084))*vec2f(1.38,.71)));color*=1.-soot*clamp(.65-.49*mottled,.13,.86);}
- else {color=mix(color,color*vec3f(.48,.13,.094),smoothstep(.48,.72,mar*.36+stain*.47+grit*.2));}
+ if(hockey(c.thing)==209.&&q.z<-.108){let soot=1.-smoothstep(.016,.096,length((q.xy+vec2f(0.,.084))*vec2f(1.38,.71)));color*=1.-soot*clamp(.76-.36*mottled,.13,.86);}
+ else {color=mix(color,color*vec3f(.49,.23,.17),smoothstep(.58,.84,mar*.36+stain*.47+grit*.2));}
  }`
 const {sin,cos,abs,sqrt,max,min}=Math
 export function ward(g,k,e,p,b){
