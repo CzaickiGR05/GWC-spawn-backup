@@ -20,7 +20,7 @@ if(own&&v.mode===3)v.staneHours+=dt/3600;o.cut=equipped(p,stane).visualOverride.
  smooth('lift',flying?1:0);smooth('bank',flying?(m.x*cos(r)-m.z*sin(r))/24:0);smooth('surge',flying?(-m.x*sin(r)-m.z*cos(r))/24:0);smooth('drop',flying&&!j.jet?min(1,max(0,-m.vy/10)):0)
  j.speed=flying?0:(1-j.lift)*min(1,hypot(m.x,m.z)/5);j.phase=(j.phase||0)+dt*j.speed*7
 if(j.em>t&&j.sign===2&&own&&!(j.steam>t)){j.steam=t+.25;spawn({at:[p,.99,1,0],passable:true,ends:t+.2,"fx/emit":{mist:3,out:2,lasts:.5}})}if(j.em>t&&own)o.rotation.y=mainCamera.rotation.y+PI-p.rotation.y;else o.rotation.y=0
-pose(o,j,dt,p);if(j.shells)j.shells=j.shells.filter(f=>{let u=t-f.t;if(!f.shell.at)return false;f.shell.at=[p.at.space,f.x+u*3*cos(f.r),f.y+u-7*u*u,f.z-u*3*sin(f.r)];f.shell.rotation.x=u*26;return true});if(j.flights)j.flights=j.flights.filter(f=>{let q=(t-f.start)/f.dur;if(q>=1){if(v.mode===3)f.land();return false}f.fly(q);return true})}}
+pose(o,j,dt,p);if(v.seat?.motorArt===40){o.at=[p,0,-1.02,0];for(let l of o.bits){let k=l.castSteel%16;if(k===7)l.rotation=[1.52,0,0];if(k===8)l.rotation.x=-1.28;if(k===3)l.rotation=[.89,0,0]}}else o.at=[p,0,-1.525,0];if(j.shells)j.shells=j.shells.filter(f=>{let u=t-f.t;if(!f.shell.at)return false;f.shell.at=[p.at.space,f.x+u*3*cos(f.r),f.y+u-7*u*u,f.z-u*3*sin(f.r)];f.shell.rotation.x=u*26;return true});if(j.flights)j.flights=j.flights.filter(f=>{let q=(t-f.start)/f.dur;if(q>=1){if(v.mode===3)f.land();return false}f.fly(q);return true})}}
 export function stomp(p,m,dt,x,z,jump,r){let j=p.steel||(p.steel={}),t=time.now,d=j.dash>t,g=1-exp(-dt*6),a=p.at
 if(jump&&!m.airborne)m.vy=9
 let jet=m.airborne&&(p.walk.jump.held||p.touchWing)&&a.y<920
