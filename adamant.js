@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const local=true,schema={part:'u8',hp:'f32',heat:'f32',out:'f32'},bounds=1.55
+export const local=true,schema={part:'u8',ink:'u8',hp:'f32',heat:'f32',out:'f32'},bounds=1.55
 // The cutting field is in bind coordinates. The outer rim frays first;
 // ahead of the moving aperture the exposed fibres run along the muscle.
 export const shader=material(null,null,0,{
@@ -24,14 +24,39 @@ if(M>.85){
  let stripe=min(min(abs(y-.267-.13*x)-.19*x,abs(y-.239+.28*x)-.17*x),abs(y-.169+.36*x)-.142*x);
  if((stripe<0. && x>.009 && y>.073)||(y>.34&&y<.54&&abs(x-.096-.55*(y-.34))<(y-.34)*.28)){s.color=vec3f(.006,.008,.014);s.roughness=.49;}
  }
+ if(adamant_ink(c.thing)<.5){
  s.color*=.935+.115*speck+.052*weave;
  if(part>=2.&&part<=5.&&s.color.r>s.color.b*2.){s.color*=.94+.055*sin(92.*uv.x+4.*sin(50.*p.y))+.1*speck;}
+ }
  if(adamant_hp(c.thing)<99.99&&part<8.){
  let d=loganTear(p,c.thing);
  if(d>0.){let fibre=.64+.25*sin(790.*uv.x+sin(p.y*65.)*3.)+.21*speck;
  var tissue=mix(vec3f(.45,.162,.092),vec3f(.245,.016,.013)*fibre,smoothstep(.023,.113,d));
  tissue*=1.-.78*smoothstep(.145,.214,d);s.color=mix(s.color*.52,tissue,smoothstep(0.,.018,d));s.roughness=.44;s.emissive=vec3f(0.);}
  }
+}
+if(adamant_ink(c.thing)>.5){
+ // Three flat press colours, a navy keyline and a small shadow-only dot screen.
+ let N=normalize(normal);let V=normalize(camera.at-c.at);
+ let L=normalize(vec3f(-.56,.87,.27)+.47*V);
+ let key=dot(N,L);let edge=abs(dot(N,V));let halfTone=dot(N,normalize(V+L));
+ let ink=vec3f(.002,.002,.009);
+ let page=c.pixel.xy;let dotCell=fract(vec2f(page.x+.43*page.y,page.y-.43*page.x)/4.5)-.5;
+ let screen=1.-.35*(1.-smoothstep(.15,.33,length(dotCell)))*(1.-smoothstep(.04,.21,key));
+ var base=s.color;
+ let dark=max(base.x,max(base.y,base.z))<.025;
+ var print=base*mix(vec3f(.39,.235,.49),vec3f(1.04,1.,1.),smoothstep(.045,.075,key));
+ print=mix(ink+base*.047,print,smoothstep(-.42,-.39,key))*screen;
+ if(dark){print=mix(ink,vec3f(.013,.037,.112),smoothstep(.63,.655,key));}
+ if(!dark && key>.77){print+=base*.18+vec3f(.035,.037,.052);}
+ if(M>.85){
+  let flash=abs(N.x*.65+N.y*.76);
+  print=select(vec3f(.058,.135,.27),vec3f(.64,.85,1.),flash>.32);
+  if(flash>.77||abs(flash-.22)<.06){print=vec3f(1.5);}
+ }else if(halfTone>.964 && s.roughness<.54){print+=vec3f(.11,.15,.22);}
+ let fill=smoothstep(.19,.24,edge);
+ print=mix(ink,print,fill);
+ s.color=print*.24;s.emissive=s.emissive+print*.76;s.roughness=.99;s.metalness=0.;
 }`}).replace('struct VertexOutput {','struct VertexOutput { logan: vec3f,')+`
 fn loganTear(p:vec3f,k:Thing)->f32{
  let part=adamant_part(k);let t=min(.898,1.-adamant_hp(k)*.01);let u=p.x+.64*p.z;

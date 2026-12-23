@@ -114,8 +114,8 @@ const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
 export function tileBust(i,s){return s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s)}
 const trailPhotos=new Map([])
-// First frame cache from the live Yellow & Blue turntable, superseded by the studio.
-export function bust(i,s){if(i===20&&s.id==='comics_yellow_blue')return cache.get(s)||'cdn/value.3e1005ce35e0b33ff7333f4422bd73df0fbb60adff3f4464f3899303d85ea719.webp';if(i===19)return trailPhotos.get(s.id);if(i===3&&s.parkerRefit)return cache.get(s);if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
+// Yellow & Blue uses the studio capture of the current finish.
+export function bust(i,s){if(i===20&&s.id==='comics_yellow_blue')return cache.get(s);if(i===19)return trailPhotos.get(s.id);if(i===3&&s.parkerRefit)return cache.get(s);if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){if(b.heroForge)for(let o of b.shell||[])if(o.at)destroy(o);for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
@@ -139,7 +139,7 @@ function model(slot,i,skin,point,height,turn,space=5){
 }
 export function cleanup(s){if(s.toast){destroy(s.toast);s.toast=null}drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
 const gallery=new Map()
-export function card(i,skin){return gallery.get(i+':'+skin.id)||bust(i,skin)}
+export function card(i,skin){return gallery.get(i+':'+skin.id+(i===20?skin.shaderProfile:''))||bust(i,skin)}
 export function cardRevision(){return gallery.size}
 function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.height
  createImageBitmap(canvas,{hud:false}).then(im=>{
@@ -149,7 +149,7 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  for(let n=0;n<v.length;n+=64){let q=v[n]+v[n+1]+v[n+2];lo=Math.min(lo,q);hi=Math.max(hi,q)}
  if(hi-lo<65){s.start=time.now;return null}
  }return sheet.convertToBlob({type:'image/webp',quality:.94})
- }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id,URL.createObjectURL(file));return}if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
+ }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id+(i===20?skin.shaderProfile:''),URL.createObjectURL(file));return}if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
@@ -184,7 +184,7 @@ export function spin(s,dt){
 // Its existing 0.48 rad lens in studio 3 also supplies the quick-change wheel.
 let sitter=null
 export function portraitSession(list){
- let next=list?.find(([i,t])=>i!==2&&!gallery.has(i+':'+t.id)&&!pending.has(t))
+ let next=list?.find(([i,t])=>i!==2&&!gallery.has(i+':'+t.id+(i===20?t.shaderProfile:''))&&!pending.has(t))
  if(sitter&&(!list||sitter.done||!pending.has(sitter.skin)&&sitter.skin!==next?.[1])){sitter.closed=true;drop(sitter.actor);destroy(sitter.wall);sitter=null}
  if(!next||mainCamera?.at?.space!==3||!spawnSpider)return
  if(sitter&&pending.has(sitter.skin))return
