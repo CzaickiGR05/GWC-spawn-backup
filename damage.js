@@ -12,7 +12,7 @@ import {burstNear,tireHit} from './blowout'
 import {sound} from './heroMix'
 import {byId} from './fleet'
 export const schema={burn:'f32',wear:'f32',engine:'f32',left:'f32',right:'f32',nose:'f32',tail:'f32',glass:'f32'},local=true
-export function wound(t,n,z,side=0,y=1,panel=null){if(!t?.at||t.motorArt===undefined||t.ruined)return
+export function wound(t,n,z,side=0,y=1,panel=null){if(t?.coaster||!t?.at||t.motorArt===undefined||t.ruined)return
 kickVU(t,side,z,n);stress(t,n,z,side,panel);let boat=byId.get(t.motorArt).sea,critical=boat?z>.6&&y<2.3:z<-.75&&y<1.48||z>1.36&&y<1.18
 
 t.harm=Math.min(100,(t.harm||0)+n*.48);t.heat=(t.heat||0)+(critical?n:n*.08);

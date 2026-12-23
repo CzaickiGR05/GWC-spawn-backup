@@ -30,7 +30,7 @@ export function step(dt){for(let r of having('rolling')){let f=r.looseWheel;if(!
  r.rotation.x+=dt*Math.hypot(f.x,f.z)/f.r
  if(a.y<h){a.y=h;f.y=Math.max(0,-f.y*.37);f.x*=Math.exp(-dt*2);f.z*=Math.exp(-dt*2);if(f.age>4)f.rest=true}}
 
-for(let t of having('motorArt','at')){if(t.motorArt===42)continue;if(byId.get(t.motorArt)?.sea){suspension(t,dt);continue}let rims=contacts(t),h=t.contacts
+for(let t of having('motorArt','at')){if(t.coaster){let wheels=contacts(t);for(let i=0;i<4;i++){wheels[i].at=[t,i%2?.64:-.64,.25,i<2?-.72:.72];wheels[i].rotation=[-t.coaster.s*4,0,0]}continue}if(t.motorArt===42)continue;if(byId.get(t.motorArt)?.sea){suspension(t,dt);continue}let rims=contacts(t),h=t.contacts
 if(t.wreck){t.flood=Math.min(1,t.flood+dt*.36);settle(t,dt,0,0,0);h=t.contacts;if(t.flood>=1&&Math.abs(t.sink)<.04)t.wreck=false}
 if(!h||time.now-(t.recent||0)>.1){if(!t.parked){h=sample(t);t.contacts=h;t.parked=true;if(Math.abs(t.at.y-h[0])<.65)t.at.y=h.reduce((a,b)=>a+b)/4-.012}}else t.parked=false;suspension(t,dt)
 if(!t.traffic&&t.damage){let bike=t.motorArt===24||t.motorArt===26

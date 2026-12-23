@@ -1,3 +1,4 @@
+import {platform} from './circuit'
 import {ground,mat,zone,path,rand,sites,sin,cos,floor,hypot,max,abs} from './overworld'
 export const colors='73ad42 815531 bc9056 838384 326128 c59e63 eed894 c55932 f6fbff 32211e 15303a 87312d f65414 271935 babcb6 39e4ec e02c28 68bce2 ece6ab feabd8 8e42e8 ffd435 4aa894 27232b 57bd35 9caba1'.split(' ')
 export function structures(B){let x,z,y,b=(a,h,c,w,H,d,k)=>B(x+a,y+h,z+c,w,H,d,k),site=i=>{[,x,z]=sites[i];y=ground(x,z)},post=(a,c,h,k)=>b(a,0,c,1,h,1,k)
@@ -9,7 +10,7 @@ b(s*27,0,36,38,3,1,7);b(s*27,3,36,38,1,1,17);b(s*46,0,0,1,4,72,7)
 let a=s*7;b(a,0,36,4,10,4,24);b(a,10,36,6,6,6,24);for(let i of [-1,1]){b(a+i,0,36,2,2,6,4);b(a+i*1.5,13,39,1.4,1.4,.2,23);b(a+i,11,39,1,1.5,.2,23)}b(a,11.8,39,2,1,.2,23)
 for(let j=0;j<96;j++){let t=j*Math.PI/48,u=s*34+12*cos(t),h=14+12*sin(t);b(u,h,2,1,1,2,8);if(j%6===0){b(u,h-1,2,2,1.6,3,j%12?16:17);for(let i=1;i<12;i++)b(s*34+i*cos(t),14+i*sin(t),2,.65,.65,.7,25)}}b(s*34,0,2,2,15,2,9)
 for(let i=0;i<4;i++){let u=s*(13+i%2*16),v=15+floor(i/2)*12;for(let l of [-4,4])post(u+l,v,5,2);for(let j=0;j<6;j++)for(let k=-5+j;k<=5-j;k++)b(u+k,5+j,v,1,1,11-j*2,(k+j)%2?16:8);post(u,v,13,2);b(u+1,12,v,2,1,1,16)}
-for(let i=0;i<160;i++){let t=i*.03927,u=38*cos(t),v=-16+14*sin(t)+s*1.5,h=18+8*sin(4*t)+4*cos(t);b(u,h,v,2,1.5,2,8);if(i%6===0)post(u,v,h,17)}}
+}platform(B)
 b(0,0,-4,7,39,7,7);for(let i=0;i<6;i++)b(0,39+i,-4,13+(i%5?0:3),1,13+(i%5?0:3),i%5?15:8);post(0,-4,50,9)
 let glyph={S:'111100111001111',T:'111010010010010',E:'111100110100111',V:'101101101101010',W:'101101111111101',O:'111101101101111',R:'110101110101101',L:'100100100100111',D:'110101101101110',"'":'010010000000000'};Array.from("STEVE'S WORLD").forEach((c,i)=>{let g=glyph[c];if(g)for(let j=0;j<15;j++)if(g[j]==='1')b(j%3*.62-.62,38-i*2.84-floor(j/3)*.48,-.4,.62,.48,.25,21)})
 b(-22,0,0,5,11,4,22);b(-22,11,0,6,6,5,22);b(-22,12,3,1,2,2,22);for(let s of [-1,1])b(-22+s*1.5,14,2.5,1,1,.3,23);b(-26,8,0,2,10,2,22);b(-26,18,0,3,4,3,12)

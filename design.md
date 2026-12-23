@@ -600,3 +600,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 - 2026-12-23 • Inside The End only, show black void beyond the island instead of ocean, sky and distant terrain.
 
 - 2026-12-23 • Flying toward The End fades the horizon to violet then black, reversing on departure.
+
+- 2026-12-23 • Steve’s World: Minecart VU body on a matching banked circuit behind the tower. E / Triangle boards or exits to the striped station. My tuning: 5.9 m/s chain lift, gravity, rolling and air losses, curve trim and automatic station stop.
