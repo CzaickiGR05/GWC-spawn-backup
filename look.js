@@ -285,10 +285,19 @@ fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{var c=pixelMoon*mix(vec3f(1.),vec3f(1.1
  if(u32(camera.space)==9u&&camera.at.y< -1.55){
  let dist9=depth(uv);let fog9=1.-exp(-.088*max(0.,dist9-2.));
  let deep9=smoothstep(2.,32.,-camera.at.y);
- let lift9=clamp(dot(camera.up,vec3f(0.,1.,0.))*(.5-uv.y)*2.*tan(camera.fov*.5)+camera.forward.y,0.,1.);
+ let lens9=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);
+ let ray9=normalize(camera.forward+camera.right*lens9.x+camera.up*lens9.y);
+ let lift9=max(0.,ray9.y);
+ let bed9=camera.at+ray9*dist9;
  let sea9=mix(vec3f(.0013,.0065,.0048),vec3f(.006,.028,.019),lift9)*mix(1.65,.72,deep9);
  let near9=sqrt(max(c,vec3f(0.)))*vec3f(.123,.295,.185)*mix(1.32,.79,deep9)+vec3f(.00045,.0016,.001);
- return mix(c,mix(near9,sea9,fog9),smoothstep(1.55,3.6,-camera.at.y));}
+ // The deep silt has no reflective surface film. Sample its diffuse wash in lake coordinates.
+ let sand9=bed9.xz;
+ let grain9=grained(sand9*.019).x;
+ let patch9=.5+.25*sin(dot(sand9,vec2f(.61,.77))+grain9)+.25*cos(sand9.y*.91-sand9.x*.3);
+ let silt9=vec3f(.0022,.009,.0064)*(.58+.55*patch9+.26*grain9);
+ let deepBed9=1.-smoothstep(.012,.055,abs(bed9.y+38.));
+ return mix(c,mix(mix(near9,silt9,deepBed9),sea9,fog9),smoothstep(1.55,3.6,-camera.at.y));}
  let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}if(u32(camera.space)==4u){let l=dot(c,vec3f(.23,.68,.09));let vivid=mix(vec3f(l),c,1.095);let glow=vec3f(.033,.018,.068)*(1.-smoothstep(.01,.48,l));return max(vec3f(0.),vivid*vec3f(1.01,.975,1.02)+glow+vec3f(.025,.009,.0)*smoothstep(.55,1.,l));}if(u32(camera.space)==7u){return sitcom50(c,uv);}if(u32(camera.space)!=1u){return c;}
  // Clean digital finish for Marvel. Skip both coastal film emulation and animated grain.
  if(hudsonSky()){

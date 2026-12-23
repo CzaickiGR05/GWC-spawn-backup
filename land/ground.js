@@ -144,7 +144,7 @@ fn fragment(c:VertexOutput)->Lit{
  let wear=1.-smoothstep(.6,2.2,trail+fleck*1.2);let bay=(1.-smoothstep(.28,1.48,c.at.y+fleck*.9))*smoothstep(9.,20.,-pk.y);
  let localBay=1.-smoothstep(36.,58.,length(pk));let dust=max(bay,.62*wear)*localBay;
  moss=mix(moss,beach.color*vec3f(.59,.48,.36)*(.89+fleck*.29),dust);
- return Lit(moss,c.at,normalize(mix(mix(r.normal,s.normal,f),beach.normal,dust)+c.normal),.48,0.,vec3f(0.));}
+ return Lit(moss,c.at,normalize(mix(mix(r.normal,s.normal,f),beach.normal,dust)+c.normal),mix(.48,1.,smoothstep(1.5,3.,-c.at.y)),0.,vec3f(0.));}
  {let x=c.at.x-400.;let z=c.at.z+240.;let t=clamp((-x-4910.)/1330.,0.,1.);let a=abs(z-40.-405.*(1.-cos(3.141593*t)));
  // Westview junction: local two-lane asphalt fans into three lanes each way.
  let run=-c.at.x-4280.;
