@@ -1,11 +1,21 @@
-import {harbor,salt} from './harbor'
+import {harbor} from './harbor'
 import {build,material} from 'lib/mesh'
 import {cast} from './catalog'
 import {rawLook} from './outfits'
 import {rigs} from './actors'
 export {attributes} from 'lib/mesh'
 export const schema='u16',local=true,bounds=3,pointerEvents='none'
-export const shader=material({}, {},0,{fragment:`if(ingot(c.thing)<3200.){${salt}}else{let p=c.local*880.;let grain=sin(p.x+p.y*.37+p.z)*sin(p.y-p.z*.6);s.color*=1.+grain*.062*(1.-smoothstep(2.,6.,distance(camera.at,c.at)));}`})
+export const shader=material({}, {},0,{fragment:`if(ingot(c.thing)<3200.){
+let v=c.local*1000.; let r=s.roughness;
+let fiber=sin(v.y*3.1)*cos((v.x+v.z)*2.6);
+let fleck=fract(sin(dot(floor(v*.85),vec3f(1.73,71.23,14.79)))*4231.);
+let stain=sin(v.x*.081+v.z*.03+sin(v.y*.04)*2.)*cos(v.y*.057+v.z*.05);
+let close=1.-smoothstep(1.6,4.,distance(camera.at,c.at));
+if(r>.93){s.color*=.44+1.14*fleck+.32*cos((v.x+v.z)*.99)+.12*fiber;}
+else if(r>.84){s.color*=1.+.15*stain+close*(fiber*.14+.23*(fleck-.5));}
+else if(r>.36&&r<.42){let wet=smoothstep(-.55,.55,stain+.38*sin(v.x*.019+v.y*.034));s.color*=.44+.62*wet;s.roughness=.24+.38*wet;}
+else {s.color*=1.+close*(fleck-.5)*.13;}
+}else{let p=c.local*880.;let grain=sin(p.x+p.y*.37+p.z)*sin(p.y-p.z*.6);s.color*=1.+grain*.062*(1.-smoothstep(2.,6.,distance(camera.at,c.at)));}`})
 const black='#16151b',steel='#939ca5',gold='#d7a64c',red='#a5232b',snow='#e5e2d7'
 export function mesh(m,l,t){let id=t.ingot,k=id%16,n=Math.floor(id/16)-1,i=Math.floor(n/100),skin=cast[i].skins[n%100],v=skin.visualOverride||{},a=JSON.parse(rawLook(rigs,i,skin)),c=i===7,o=i===6,h=i===13,q=i===1,b=i===0,j=i<2,side=k>=9?1:-1
 if(i<2)return build(m,g=>harbor(g,k,q,v.cut),{},{},l)
