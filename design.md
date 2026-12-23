@@ -523,3 +523,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Replaced icy cyan visor trail with polished smoky amber, smooth edges and angle-dependent glints.
 2026-12-23 — Replaced opaque brown stripes with thinner clear fused sand and silver reflections, showing the beach underneath.
 2026-12-23 — Solid camp props, Packanack furniture, rocks, railings, dock supports and pine cores. Keep foliage, ladder prompts, effects and active canoe passable.
+2026-12-23 — Wall trails follow facing normals, sit outside siding and cool into char on timber.
