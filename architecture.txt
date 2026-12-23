@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1791,
-  "updatedAt": "2026-12-23T20:13:16.540Z",
-  "summary": "Gannon’s World Collider routes a multi-franchise cast through selection, missions, combat and free roam. voyage.js owns per-player sessions and transitions; builders, rigs, combat and vehicles share player/entity state. Wolverine remains cast index 20 and now has a 29-slot wardrobe plus an explorable Weapon X site in Marvel space 7.",
+  "basedOnSpecVersion": 1817,
+  "updatedAt": "2026-12-23T20:45:29.057Z",
+  "summary": "Gannon’s World Collider routes a multi-franchise cast through selection, missions, combat and free roam. Gizmo is cast index 21 with a Mogwai rig and voice; Corvette RC is live fleet VU 44, with tiny-driver seating, shared handling and bespoke passenger animation.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; regional builders and land/ground.js create scenes and terrain.",
@@ -11,69 +11,69 @@
     "space 4 - Artisans Valley; valleyBuild.js builds props, gates, balloon and enemies around x=1200.",
     "space 5 - outfit fitting studio; fitting.js stages rigs, plinth and studioWall for portraits and turntables.",
     "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault and irisGate links to space 7.",
-    "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California/Jersey and Alkali Lake; Weapon X bunker at about [-5000,100,-1510], built near the player by weaponX.js.",
+    "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California/Jersey and Alkali Lake; Weapon X bunker near [-5000,100,-1510].",
     "space 9 - Crystal Lake Island, cunningham.js routes/height and lakeWorld.js props/forest. Space 10 - Minecraft Overworld, voxelTrip.js chunks/sites, quarry.js terrain, Minecart coaster and Ferris wheels."
   ],
   "kit": [
-    "Interface - select.js button() uses kinetic.js touchFX/focusFX; wiki.js collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate sets teal/navy, ivory, brass and coral; chrome.js capKey/hint/heading; menuTone.js cues.",
-    "Screens - titles.js title/settings; select.js world/cast/profile/search; skins.js wardrobe; pad.js HUD/pause; chart.js maps and blockMap.js Overworld; showroom.js fleet; garage.js controls; firstLight.js case UI; speechSettings.js; nyAtlas.js labels Alkali Lake/Weapon X.",
+    "Interface - select.js button() uses kinetic.js touchFX/focusFX; wiki.js supplies collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate in teal/navy, ivory, brass and coral; chrome.js labels, menuTone.js cues.",
+    "Screens - titles.js title/settings; select.js world/cast/profile/search; skins.js wardrobe; pad.js HUD/pause; chart.js maps plus blockMap.js; showroom.js fleet; garage.js controls; speechSettings.js.",
     "Mods - no mods/<name> directories or mod catalog in the tree.",
-    "Characters/models - catalog.js lists 21 cast; actors.js resolves rigs, fitting.js previews, heroForge.js/ingot.js build shells; blockMan.js Steve, summitRig.js Scout, howlettRig.js Wolverine; motorArt.js vehicles, coaster.js rides.",
-    "Pictures - fitting.js caches live-rig busts and skins.js shows cast outfit cards; Wolverine's 29 Howlett cuts share sculpted coats/faces/limbs, finish profiles and cached studio portraits; sample cdn/value.04cf474f7457996e7b1861a619e635651815e45e99b20efcf315c1a10496ff6e.webp.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js place voices; voiceCards.js assigns profiles, read0.js–read16.js plus read20.js scripts and session0.js–session16.js plus session20.js clips; company.js attaches 18 cast; Weapon X adds cold-wind loop and principal.js dialogue.",
-    "Effects/materials - encore.js/aerial.js/silkArc.js combat FX; wash.js/waterEntry.js/pearl.js water; slick.js oil/fire; safetyGlass.js panes; leafFall.js leaves; adamant.js/finalMetal.js Howlett cuts; weaponX.js bunker uses bunker.js, labGlass.js, wireX.js, timberX.js and flakeX.js.",
-    "Repeated play parts - combat.js/hero controllers make attacks and pickups; garage.js/chassis.js/traffic.js share vehicles; Gannoid collection and respawn vary by player, hero and destination; weaponX.js generates nearby Alberta terrain and snow."
+    "Characters/models - catalog.js lists 22 cast; actors.js resolves rigs, fitting.js previews, heroForge.js/ingot.js build shells; mogRig.js builds Gizmo from plush.js parts; motorArt.js sculpts vehicles.",
+    "Pictures - fitting.js caches live-rig busts and skins.js shows cast cards; portrait/card imagery is photographic or rig-captured, e.g. cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js place voices; voiceCards.js assigns profiles, company.js attaches cast scripts/clips; mogVoice.js supplies Gizmo recordings; rcLines.js adds character-specific Corvette ride lines.",
+    "Effects/materials - encore.js/aerial.js/silkArc.js combat FX; wash.js/waterEntry.js/pearl.js water; plush.js fur/plush mesh and snow-lit GWCOG shader; movieGear.js and tintLens.js make Gizmo accessories; toyPane.js is translucent glass.",
+    "Repeated play parts - combat.js/hero controllers make attacks and pickups; garage.js/chassis.js/handling.js/traffic.js share vehicles; fleet.js adds Corvette RC 44, motorArt.js uses toyCar.js; balanceRC.js poses riders."
   ],
   "roots": [
-    "world.yml - tools list/order starts weaponX, coaster, voxelTrip; gripGauge after follow; blockMan → summitRig → howlettRig; lakeWorld then leafFall; loadVU before garage/chassis, undercar after groundedShade, airscrew before breeze.",
+    "world.yml - tools list/order starts weaponX, coaster, voxelTrip; gripGauge after follow; loadVU before garage/chassis; undercar after groundedShade; airscrew before breeze; blockMan → summitRig → howlettRig → mogRig.",
     "you.yml - player property/tool start, including walk, voyage and body; creates movement, session and performer state.",
     "eye.js - local camera thing and range settings; follow.js positions it, imports coaster.chase for coaster seats; mainCamera.eye.look controls aim.",
     "land/ground.js - shared terrain/surfaces and space-specific ground; space 7 Alkali north terrain delegates to alberta.js; space 9 delegates height to cunningham.js; lib/land/light/water render it.",
-    "titles.js, select.js, pad.js and chart.js - title, cast, HUD and map entry points; wiki.js/chrome.js provide shared UI, kinetic.js transitions, menuTone.js cues; chart delegates Overworld map to blockMap.js and Marvel map to nyAtlas.js."
+    "titles.js, select.js, pad.js and chart.js - title, cast, HUD and map entry points; wiki.js/chrome.js provide shared UI, kinetic.js transitions, menuTone.js cues; chart delegates Overworld and Marvel maps."
   ],
   "shared": [
-    "catalog.js - cast/world metadata and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; 21 cast, Wolverine index 20, Overworld world 5/space 10.",
-    "fleet.js / outfits.js - vehicle registry and stable skin/equipped choices; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them; Minecart motorArt 40, BingBong plane 42.",
-    "fitting.js previews/caches busts and turntables; actors.js resolves rigs; heroForge.js/ingot.js create custom meshes; blockMan.playerCube, summitRig.hiker and howlettRig.brawler supply previews; howlettPrints.js caches Wolverine's portraits.",
-    "aesir.js / odinson.js / thunder.js / uru.js and quartz.js / parallels.js - Thor and Cyclops skin metadata/geometry dispatch in ingot.js.",
+    "catalog.js - cast/world metadata and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; 22 cast, Gizmo index 21, Overworld world 5/space 10.",
+    "fleet.js / outfits.js - vehicle registry and stable skin/equipped choices; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them; Corvette RC is motorArt 44.",
+    "fitting.js previews/caches busts and turntables; actors.js resolves rigs; heroForge.js/ingot.js build custom meshes; blockMan, summitRig, howlettRig and mogRig supply performer previews.",
     "builder.js / blockMan.js / cubeCut.js / craftPixels.js / blockWear.js / skinCells.js - Steve cast/skins and animated cube rig; item() draws pixel weapons/blocks, equipped blockCut selects skin geometry.",
-    "wade.js poolCut 30 → mercRig.js positions mercPart.js pieces → family.js builds Deadpool; fitting.js frames portrait.",
-    "heroMix.js / foleyBank.js / exertion.js place sounds; voiceCards.js → company.js → linebook.js attaches cast voice profiles, scripts and clips; principal.js plays local queued dialogue; Wolverine uses read20.js/session20.js.",
-    "alberta.js exports north/lane/fade for land/ground.js, weaponX.js, nyAtlas.js and timberX.js; wolverineBatch.js, feralWard.js and finalWard.js supply Logan wardrobe records."
+    "heroMix.js / foleyBank.js / exertion.js place sounds; voiceCards.js → company.js → linebook.js attaches cast profiles, scripts and clips; principal.js plays local queued dialogue; mogVoice.js adds Gizmo.",
+    "alberta.js exports north/lane/fade for land/ground.js, weaponX.js, nyAtlas.js and timberX.js; Wolverine wardrobe records remain in wolverineBatch.js, feralWard.js and finalWard.js.",
+    "balanceRC.js computes pose values shared by actors.js, blockMan.js, summitRig.js and monger.js for riders in Corvette RC 44.",
+    "gizmo.js holds Gizmo identity, skins, gameplay/world/level metadata and Corvette VU record; catalog.js registers it and rcLines.js enriches cast ride dialogue."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing, hideDialogue and Gannoid balance; Wolverine clawTimes[9], clawCue, clawLen relay pose windows to remote howlettRig.js.",
-    "catalog.js - cast/world metadata and economy switch; 21 cast records including Steve [18], Scout [19], Wolverine [20]; worlds include Crystal Lake space 9 and Overworld space 10; company.js attaches voice data.",
+    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing, hideDialogue and Gannoid balance; Wolverine clawTimes[9], clawCue, clawLen relay pose windows to howlettRig.js.",
+    "catalog.js - cast/world metadata and economy switch; 22 cast records including Steve [18], Scout [19], Wolverine [20], Gizmo [21]; company.js attaches voice data.",
     "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader dispatch; universeWard.js adds Jason Universe slot 14, jCut 13 and Realistic look.",
     "spiderProfile.js - Spider-Man skin records; Parker refits use cuts 91–95; spiderBody.js schema holds gwenFlow, poses1967, ink, cut and rows.",
     "leafFall.js - local particles, loose motion/expiry; writes player foliageWake and derives leaf color from contact tint.",
     "heroForge.js owns generated shell/frameID/frameRig; blockMan.js owns local p.blockRig and posed cube children; summit.js/summitRig.js own Scout records, local mesh/rig and poses.",
-    "howlettRig.js owns p.loganRig and its pose/cut; voyage.js relays clawTimes/clawCue/clawLen; adamant.js dispatches cut geometry/shader and finalMetal.js handles cuts 21+, driven by equipped skin howlettCut.",
-    "weaponX.js builds site entities tagged ny and per-player xVoice, xTank, xRead/openX state; bunker.js, labGlass.js, wireX.js, timberX.js and flakeX.js draw its props, fencing, trees and snow."
+    "howlettRig.js owns p.loganRig and its pose/cut; voyage.js relays clawTimes/clawCue/clawLen; adamant.js/finalMetal.js render cuts selected by equipped skin howlettCut.",
+    "mogRig.js owns p.littleRig and plush/movieGear accessory children, selects equipped Gizmo cut and adjusts player size/seat pose; plush.js, movieGear.js and tintLens.js draw those parts."
   ],
   "flows": [
-    "world.yml → weaponX first, coaster then voxelTrip; gripGauge after follow; loadVU before garage/chassis; undercar after groundedShade; redstone after chassis; airscrew before breeze; blockMan → summitRig → howlettRig; lakeWorld then leafFall.",
+    "world.yml → weaponX, coaster, voxelTrip; gripGauge after follow; loadVU before garage/chassis; undercar after groundedShade; airscrew before breeze; blockMan → summitRig → howlettRig → mogRig; lakeWorld then leafFall.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move; portraitBody syncs actors.js; hero performer tools render bodies.",
-    "voyage.js reads controls/catalog.js → titles.js/select.js route world/cast; LevelManager supplies missions, prerequisites and completion; cast[18] Steve, cast[19] Scout, cast[20] Wolverine.",
+    "voyage.js reads controls/catalog.js → titles.js/select.js route world/cast; LevelManager supplies missions, prerequisites and completion; cast[18] Steve, [19] Scout, [20] Wolverine, [21] Gizmo.",
     "voyage.js destination 4 → space 9; destination 5 → space 10; place.space and vehicle/deck keep lake active aboard; Marvel areas use space 7.",
     "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js; lakeWorld.js builds space 9; voxelTrip.js builds/clears local space 10 entities.",
-    "voyage.js crossing clears tagged ny/harbor/realm entities before importing/building; city.js, latveria.js, islandBuild.js or realmOn() creates the destination scene.",
-    "catalog.js cast records → select.js/fitting.js/roam.js and rigs; outfits.equipped skin visualOverride selects body/gear; summitCut drives summitRig; Wolverine index 20 selects logan.skins and howlettRig cut.",
-    "actors.js/fitting.js → heroForge.forgeBody and heroForge.step/forgeOne create ingot children on rig bones; fitting.js dispatches blockMan.playerCube, summitRig.hiker and howlettRig.brawler previews, then howlettPrints.js provides cached busts.",
-    "builder.js skin records → outfits.equipped → blockMan.js reads blockCut/poses Steve; cubeCut.js uses craftPixels.item() and blockWear.js wraps skinCells.js sheets.",
-    "combat.js dispatches mine.js for Steve, symFight.js for Hulk, ferocity.js for Wolverine; ferocity reads targets/input and creates damage, sounds and rend/furnaceVeil effects.",
-    "weaponX.js reads player/voyage location in space 7 → alberta.js terrain and site entities; land/ground.js, nyAtlas.js and timberX.js share its north/lane helpers; bunker and glass properties render spawned structures.",
-    "voiceCards.js + read0.js–read16.js/read20.js + session0.js–session16.js/session20.js → company.js/castVoices() → linebook.js; voyage.js calls principal.js for speech, including weaponX.js Alkali dialogue."
+    "voyage.js crossing clears tagged ny/harbor/realm entities before importing/building; city.js, latveria.js, islandBuild.js or realmOn() creates destination scenes.",
+    "catalog.js cast records → select.js/fitting.js/roam.js and rigs; outfits.equipped selects skin; Gizmo index 21 selects gizmo.js data and mogRig.js cut; fleet.js adds Gizmo’s VU as motorArt 44.",
+    "mogRig.js spawns plush and movieGear child parts → plush.js/movieGear.js meshes; tintLens.js and toyPane.js draw accessory lenses and windscreen.",
+    "garage.js → handling.js drives motorArt 44 using RC chassis/tires; fleet.js and motorArt.js resolve the Corvette record and toyCar.js sculpt; passengers attach at RC-specific seat offsets.",
+    "actors.js, blockMan.js, summitRig.js and monger.js read balanceRC(seat) → shared leg/knee/arm/bend/lean rider poses in Corvette RC.",
+    "voiceCards.js + read/session scripts including mogVoice.js → company.js/castVoices() → linebook.js; principal.js plays dialogue; rcLines.js adds per-character Corvette response clips.",
+    "weaponX.js reads player/voyage location in space 7 → alberta.js terrain/site entities; land/ground.js, nyAtlas.js and timberX.js share its north/lane helpers."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - player movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason hooks; Scout wall scramble/climbing stamina in ascent.js; Wolverine ledge hooking in mutant.js.",
-    "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; principal.js queues character speech; fittingRoom suspends roam.",
-    "combat.js and hero controllers - attacks vary by hero; plunge.js supplies aerial melee/landings; damage/UM hooks and Gannoid collection vary reward sources; symFight.js owns Hulk savage combat; ferocity.js is Wolverine claw combos, pounces and hot-claw ultimate.",
-    "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Spider cuts 91–97 dispatch custom suits/finishes.",
-    "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and gobCut/vnCut; underwater blasts use depthCharge.",
-    "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives, Shift and ultimate; lake/finale and Jason Universe cuts vary gear, wear and PBR weathering.",
-    "heroForge.js / ingot.js - custom bone-bound cast rigs; Thor aesir, Cyclops quartz, Hulk gammaBody/savage and Deadpool mercRig/family dispatch variants; howlettRig.js builds Wolverine independently with outfit-specific cut geometry.",
-    "weaponX.js / alberta.js - proximity builds Alkali Lake bunker, doors, lab props, terrain trees and weather; player distance/hero controls snow, doors, discovery telemetry and dialogue."
+    "walk.js on you.yml - movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason hooks; Scout ascent stamina; Wolverine ledge hooking in mutant.js.",
+    "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; principal.js queues character speech; fitting suspends roam.",
+    "combat.js and hero controllers - attacks vary by hero; plunge.js supplies aerial melee/landings; damage/UM hooks and Gannoid collection vary reward sources; Steve/Hulk/Wolverine use specialized combat tools.",
+    "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Spider cuts dispatch custom suits/finishes.",
+    "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut.",
+    "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives, Shift and ultimate; lake/finale and Jason Universe cuts vary gear, wear and weathering.",
+    "heroForge.js / ingot.js and performer rigs - cast-specific bone-bound forms; blockMan, summitRig, howlettRig and mogRig vary silhouette, pose and outfit geometry.",
+    "gizmo.js / mogRig.js - Gizmo’s small-body Mogwai actions and outfit/accessory cuts; Corvette RC seat behavior adapts driver size, skate/cockpit pose and shared RC riding animations."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -81,11 +81,11 @@
   ],
   "migrationNotes": [
     "Amity space 1, Artisans space 4, Marvel space 7 (including Alkali Lake/Weapon X), Crystal Lake space 9, Minecraft Overworld space 10; staging space 2, cast preview 3 and fitting studio 5 remain distinct.",
-    "world.yml order is coupled: weaponX now runs before coaster and voxelTrip; gripGauge follows; airscrew before breeze; blockMan before summitRig and howlettRig; lakeWorld then leafFall before heroForge/spill/pearl.",
+    "world.yml order is coupled: weaponX precedes coaster/voxelTrip; gripGauge follows follow; airscrew precedes breeze; blockMan → summitRig → howlettRig → mogRig; lakeWorld then leafFall precede heroForge/spill/pearl.",
     "voyage destination 4 maps to space 9 and destination 5 to space 10; roam respawn/cast-return and voyage transfer distinguish routes from other worlds.",
     "Space 9 ground height/routes/map share cunningham.js; keep lake(x,z) consistent across land/ground.js, lakeWorld.js, lakeMap.js and Orca hull probes.",
     "Space 10 terrain/zones/paths are deterministic in overworld.js; blocks.js supplies structures/colors to quarry.js and blockMap.js; quarry chunks are 16×16 blocks of 36 m.",
-    "Wolverine is cast index 20; keep voyage.clawTimes/clawCue/clawLen relay aligned with howlettRig.js; logan.skins howlettCut selects adamant.js/finalMetal.js finish geometry, and Weapon X remains a space-7 site rather than a new space."
+    "Gizmo is cast 21; Corvette RC is motorArt 44. balanceRC.js is shared by four passenger rigs; Gizmo’s Gremlins world/ten chapters remain metadata, not a built place."
   ],
-  "basedOnManifest": "5ff0c2979f35af6771c0d34c35fc349a77d1376b445c1d0cd89f9580c390283e"
+  "basedOnManifest": "21714b1ba813e51e803877552d25731677e58b3bfd961119abd1f08b9f99b4c4"
 }
