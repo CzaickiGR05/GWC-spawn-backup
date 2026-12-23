@@ -604,3 +604,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 - 2026-12-23 • Steve’s World: Minecart VU body on a matching banked circuit behind the tower. E / Triangle boards or exits to the striped station. My tuning: 5.9 m/s chain lift, gravity, rolling and air losses, curve trim and automatic station stop.
 
 - 2026-12-23 • Removed random synthesized chimes throughout Minecraft, leaving the piano and localized ambience.
+
+- 2026-12-23 • Square sun in Minecraft only. Coaster riders lift both arms on each descent, settling back after the pullout.
