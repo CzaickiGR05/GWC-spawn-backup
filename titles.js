@@ -1,3 +1,4 @@
+import {preferences} from './speechSettings'
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
 import {capKey,hint,heading} from './chrome'
@@ -25,7 +26,7 @@ const gear=spawn({press:{},style:`position:absolute;right:calc(6% + env(safe-are
 const root=spawn({children:[stamp('','position:absolute;inset:0;background:radial-gradient(ellipse at 22% 43%,#071019ce,transparent 65%),linear-gradient(90deg,#08141df2,transparent 86%),linear-gradient(transparent 70%,#071520);'),spawn({style:'position:absolute;inset:0;pointer-events:none;',children:[heading("TITLE")]}),emblem,prompt,gear,spawn({style:'position:absolute;inset:0;pointer-events:none;',children:[channels(),collider()]})],style:'display:none'})
 return {root,prompt,gear}}
 let started=0
-export function title(p,dt,n){let v=p.voyage,yes=v.mode===0&&!v.inGame;if(!yes&&cleanTitleButtons)clearOldControls();if(!titleView){if(!yes)return;titleView=makeTitle()}const {root,prompt,gear}=titleView;root.style=yes?`position:absolute;inset:0;opacity:${1-Math.min(1,surge*2)};`:'display:none';if(!yes){destroy(prompt);destroy(gear);destroy(root);titleView=null;started=0;return}started+=dt;prompt.text=pointer.touch?'TAP TO PLAY':'PRESS '+(v.lt.label?'✕':'ENTER')+' TO PLAY';if(!surge&&(gear.press.pressed||v.settings.pressed)){cue(1);open('spawn:settings/sound');return}if(!surge&&started>.08&&(n.ok||v.map.pressed||v.lt.pressed||v.rt.pressed||v.ultimate.pressed||v.one.pressed||v.two.pressed||v.three.pressed||v.four.pressed||pointer.down||prompt.press.pressed||Object.values(n).some(Boolean)||v.fire.pressed||v.trick.pressed||v.fight.pressed||v.use.pressed||p.walk.jump.pressed||v.any.pressed)){cue(3);ignite()};if(surge>.76){v.mode=2}}
+export function title(p,dt,n){let v=p.voyage,yes=v.mode===0&&!v.inGame;if(!yes&&cleanTitleButtons)clearOldControls();if(!titleView){if(!yes)return;titleView=makeTitle()}const {root,prompt,gear}=titleView;root.style=yes?`position:absolute;inset:0;opacity:${1-Math.min(1,surge*2)};`:'display:none';if(!yes){destroy(prompt);destroy(gear);destroy(root);titleView=null;started=0;return}started+=dt;prompt.text=pointer.touch?'TAP TO PLAY':'PRESS '+(v.lt.label?'✕':'ENTER')+' TO PLAY';if(!surge&&preferences(v,n,gear.press.pressed||v.settings.pressed))return;if(!surge&&started>.08&&(n.ok||v.map.pressed||v.lt.pressed||v.rt.pressed||v.ultimate.pressed||v.one.pressed||v.two.pressed||v.three.pressed||v.four.pressed||pointer.down||prompt.press.pressed||Object.values(n).some(Boolean)||v.fire.pressed||v.trick.pressed||v.fight.pressed||v.use.pressed||p.walk.jump.pressed||v.any.pressed)){cue(3);ignite()};if(surge>.76){v.mode=2}}
 let birdsAt=0,fallBed,birdCall
 function valleySounds(p,active){
  const a=p.voyage.seat?.at||p.at
