@@ -50,7 +50,14 @@ function transfer(p){let v=p.voyage
  if(!trip.created){
  // A trip interrupted in coastBuild can still be open on a live device.
  if(trip.id===3&&!trip.cleanStart){trip.cleanStart=true;trip.requested=false;trip.ready=false;for(let o of having('ny'))destroy(o);return true}
- for(let o of having('ny'))return true;for(let o of having('harbor'))return true;for(let o of having('realm'))return true
+ // The previous scene may have been only partly constructed. Drain its local
+ // pieces rather than waiting for a failed constructor to remove them.
+ let clearing=false
+ for(let tag of ['ny','harbor','realm'])for(let o of having(tag)){
+  if(tag==='ny')o.engine?.stop(.1)
+  destroy(o);clearing=true
+ }
+ if(clearing)return true
  if(!trip.requested){trip.requested=true;let job=trip.id===8?import('./latveria.js').then(m=>{royal=m}):trip.id===3?import('./city.js').then(m=>{city=m}):trip.id===1?import('./islandBuild.js').then(m=>{buildIsland=m.setHarbor}):prepareValley();job.then(()=>trip.ready=true).catch(()=>trip.failed=true)}
  if(!trip.ready)return true
  trip.building=true
