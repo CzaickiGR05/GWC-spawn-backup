@@ -16,7 +16,7 @@ fn fragment(c:VertexOutput)->vec4f{
  let skyTint=vec3f(.042,.084,.135)*(.29+.58*sheen+.68*band+.85*rim);
  let iridescence=film*vec3f(.089,.05,.115)*(.15+.55*rim+band*.37);
  let lip=vec3f(.16,.23,.29)*smoothstep(.79,.829,d)*(.44+.56*band);
- return vec4f(skyTint+iridescence+lip+vec3f(.33,.048,.002)*glow*(1.-rim),.97*(1.-smoothstep(.824,.85,d)));}`
+ return vec4f(skyTint*.083+iridescence*.095+lip*.15+vec3f(.33,.048,.002)*glow*(1.-rim),.97*(1.-smoothstep(.824,.85,d)));}`
 const caps={0:[-1.006,1.06,1.35],1:[-1.61,1.51,3.38],8:[-.806,.66,1.1],16:[-.76,.94,.65],24:[-.154,.81,-.25],26:[-.215,.596,.54],30:[-1.022,1.06,1.13]}
 export function punctureTank(t,h,direct){let a=t.at,k=t.motorArt,c=caps[k];if(!a||!c||t.traffic||t.oilSpent)return
  let [x,y,z]=inverse(t.rotation,h.x-a.x,h.y-a.y,h.z-a.z)
@@ -48,7 +48,7 @@ export function oilStep(dt,wound){if(!dt)return;let now=time.now
  let [x,y,z]=inverse(road.rotation,a.x-road.at.x,a.y-road.at.y,a.z-road.at.z)
  if(Math.abs(x)>road.size.x*.5+.08||Math.abs(z)>road.size.z*.5+.08||Math.abs(y-road.size.y*.5)>.26)continue
  a.y+=road.size.y*.5-y+.014;o.rotation=[road.rotation.x,road.rotation.y,road.rotation.z];o.deckFit=true;break}
- if(!o.deckFit){if(!o.lifted)a.y+=.035;o.deckFit=true}}if(!o.litOil)continue
+ if(!o.deckFit){a.y+=.035;o.deckFit=true}}if(!o.litOil)continue
  let a=o.at,age=now-o.litOil,k=Math.min(1,age*3,(o.ends-now)*.72);o.slick.hot=k
  if(o.nextFlame>now)continue;o.nextFlame=now+.16
  for(let j=0;j<4;j++){let theta=j*2.4+age*6,r=j?.67*o.slickRadius*k:0
