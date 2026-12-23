@@ -43,7 +43,7 @@ export function oilStep(dt,wound){if(!dt)return;let now=time.now
  for(let t of having('motorArt','at')){let c=caps[t.motorArt];if(!c||t.traffic||t.ruined)continue
  if(!t.fuelLid)t.fuelLid=spawn({at:[t,...c],filler:true,rotation:[0,-1.571,0],passable:false})
  let f=t.leaking;if(f&&now-f.start<6&&now>=f.next){f.next=now+.055;pour(t,f,now)}}
- for(let o of having('slick','at')){if(!o.litOil)continue
+ for(let o of having('slick','at')){if(o.at.space===9&&!o.lifted){o.at.y+=.035;o.lifted=true}if(!o.litOil)continue
  let a=o.at,age=now-o.litOil,k=Math.min(1,age*3,(o.ends-now)*.72);o.slick.hot=k
  if(o.nextFlame>now)continue;o.nextFlame=now+.16
  for(let j=0;j<4;j++){let theta=j*2.4+age*6,r=j?.67*o.slickRadius*k:0
