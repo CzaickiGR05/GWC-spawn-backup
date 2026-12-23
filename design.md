@@ -419,3 +419,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-22 • Nonverbal character sounds: alternate paired exertion, hurt, defeat and breathing takes with varied pitch. Death overrides hurt, quiet breathing yields to dialogue. Jason and Weapon XI use breath alone.
 
 2026-12-22 • Jason Standalone slots 8–13: Goes to Hell, X, Freddy Vs. Jason, Remake, NES, Savini. Original seven and dynamic weapon retained. X pieces 12–15 identify right arm and left leg armor.
+2026-12-23 • Crystal Lake Island: fourth GWC free roam, space 9. My layout scale: 2050 × 1620 m radii, sixteen travel stops, local streaming, E/use for doors, power, hiding and canoe. No mission or win condition.
