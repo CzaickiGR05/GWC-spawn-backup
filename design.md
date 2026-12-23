@@ -440,3 +440,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Menu entrances, staggered choices and radial expansion, world-select backdrops captured from the current 4 destinations. Shared per-performer spoken playback tuning for combat, emotes, vehicles and ambient speech; no new recordings, source accents retained.
 
 2026-12-23 • Orca first-person deck and ladder hide custom bodies just like standard avatars to keep the lens clear; restore them for driving and disembarking.
+2026-12-23 • First-person boarding uses the hull world and coordinates for destination and scenery streaming, never deck-local coordinates.
