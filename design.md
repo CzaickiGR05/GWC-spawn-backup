@@ -541,3 +541,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 — Cap third batch only: restore 1979 at end of registry, seven in-place updates; two realistic, Serials monochrome, five inked. Shield remains independent.
 2026-12-23 — Cap batch four: seven in-place armor rebuilds, four realistic and three inked Rivals, portraits from the same articulated meshes. No attached shields.
 2026-12-23 — Final Cap batch: five Standalone refits plus playable Supremacy Protocol from GWCOG profile, existing 25-LBO condition retained with economy off. Four inked, two PBR. Compact jet wings and rippling mantle.
+2026-12-23 — Scott’s first seven moved to Standalone in place with bespoke quartz rigs and 3D portraits. Doomsday remains default. Combat optics independent.
