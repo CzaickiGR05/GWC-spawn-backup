@@ -584,3 +584,4 @@ Steve uses his existing 165 HP fallback profile for crash and blast damage too.
 2026-12-23 • Minecart horn: supplied harp strum once per press instead of the generic vehicle loop.
 2026-12-23 • Firework Frenzy: rocket trails and timed/contact starbursts at damage points. Steve skips missing combat quips.
 2026-12-23 • Malibu salon raised 0.9m including glass and supports. Pepper’s Christmas plush stands beyond the hearth.
+2026-12-23 • City arrival lines now require New York coordinates, not just Marvel world membership. Suppress New York references on other maps, in vehicles and emotes.

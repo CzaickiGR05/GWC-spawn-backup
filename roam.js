@@ -1,3 +1,4 @@
+import {inNY,namesNY} from './cityVoice'
 import {blockEmote} from "./mine"
 import {surfaceSwap} from './waterEntry'
 import {delivery} from './delivery'
@@ -72,7 +73,7 @@ function choose(p,a,b){
  if(!b||b===lastClip)return a
  return (recentVoices.get(a)||0)<=(recentVoices.get(b)||0)?a:b
 }
-function take(p,k){return choose(p,brodyLines[2*k],brodyLines[2*k+1])}
+function take(p,k){if(k===3&&!inNY(p))return brodyLines[7];return choose(p,brodyLines[2*k],brodyLines[2*k+1])}
 let speech,curve,mouth,who,spokenAt=0
 function hush(){speech?.stop(.04);if(who?.['avatar/mood']){const f=who['avatar/mood'];f.on=0;f.n[0]=0;f.n[2]=0;f.more[0]=0}if(mouth)destroy(mouth);mouth=who=speech=null}
 function speak(p,line){

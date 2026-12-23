@@ -1,3 +1,4 @@
+import {inNY,namesNY} from './cityVoice'
 import {delivery} from './delivery'
 import {lakeVisit} from './lakeVisit'
 const bank={
@@ -173,6 +174,7 @@ let track,caption,old,next=0,visit=0,seen={},counts={}
 function cut(){track?.stop(.07);track=null;if(caption)destroy(caption);caption=null}
 export function starkRadio(p,fin){
  const v=p.voyage,j=p.armor||{},t=time.now,r=v.destination,ride=v.seat||p.deck?.boat,a=ride?.at||p.at
+ if(p.lastTony==='ny'&&!inNY(p)){cut();p.lastTony=null}
  if(v.hero!==4||!v.inGame||v.hp<=0||p.crossing){cut();old=null;return}
  if(v.mode!==3||p.fittingRoom||p.relay||p.showroom){cut();return}
  const s={r,hp:v.hp,ride,jet:v.jet>.83,land:j.land>t,slam:j.slam,wet:p.motion.move.swims,fin:!!fin,heat:j.heat>.84,g:v.gannoidsBalance,beam:j.beam>t,lock:j.start!=null&&t-j.start>.32,ready:v.charge>=100,tower:r===3&&a.y>174&&a.y<190&&Math.hypot(a.x+2972,a.z)<34}
@@ -182,7 +184,7 @@ export function starkRadio(p,fin){
  if(t<next||track?.playing||p.fallState)return
  let id=s.beam&&!b.beam?'beam':s.hp<43&&b.hp>=43?'hurt':s.fin&&!b.fin&&r===1?'fin':s.slam&&!b.slam?'slam':s.lock&&!b.lock?'lock':s.heat&&!b.heat?'heat':s.land&&!b.land?'land':s.jet&&!b.jet?'jet':s.ready&&!b.ready?'ready':!s.wet&&b.wet?'wet':s.tower&&!b.tower?'tower':s.g>b.g?'gold':null
  if(ride){if(ride!==b.ride)p.rideComment=t+(ride.traffic?2.4:1);if(!(t>=p.rideComment))return;p.rideComment=Infinity;id=ride.motorArt===1?'boat':ride.motorArt===8?'buggy':ride.traffic||ride.motorArt===16?'car':'blazer'}
- if(!id&&t>visit&&!v.fire.held&&!s.beam&&!v.boss){id=['','amity','valley','ny','lake'][r];visit=t+(r===4?48:140)}
+ if(!id&&(r!==3||inNY(p))&&t>visit&&!v.fire.held&&!s.beam&&!v.boss){id=['','amity','valley','ny','lake'][r];visit=t+(r===4?48:140)}
  const pool=id==='lake'?lakeVisit[4]:bank[id];if(!id||!pool||seen[id]>t)return
  let n=counts[id]||0;counts[id]=n+1;let [line,file]=pool[n%pool.length];next=t+7;seen[id]=t+(id==='gold'?75:36)
  cut();track=sound(file,null,{rate:delivery(4),group:'voice'});p.lastTony=id

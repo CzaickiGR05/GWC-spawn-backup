@@ -1,3 +1,4 @@
+import {inNY,namesNY} from './cityVoice'
 import {delivery} from './delivery'
 import {lakeVisit} from './lakeVisit'
 import {firstGear} from './ignitionLines'
@@ -9,6 +10,8 @@ import {sound} from './heroMix'
 function stop(j){j.voice?.stop(.09);if(j.caption&&time.now<j.end)destroy(j.caption);j.caption=null;j.voice=null}
 export function wander(p,busy){
  const v=p.voyage,h=v.hero,t=time.now,r=v.destination,j=p.ramble??={books:{}}
+ const city=inNY(p)
+ if(j.cityOnly&&!city){stop(j);j.cityOnly=false;j.line=null}
  if(h===18){stop(j);return false}
  if(h===4||h===17||v.mode!==3||!v.inGame||v.hp<=0||v.story||p.crossing||p.relay||p.showroom||p.fittingRoom||h===8&&equipped(p,cast[h]).disableVoiceLines){stop(j);j.prev=null;return}
  const key=h===12&&merged(p)?16:h>4?h-1:h,m=p.motion.move,ride=v.seat||p.deck?.boat,b=j.prev,s=j.prev={key,r,hp:v.hp,ride,wet:m.swims,g:v.gannoidsBalance,ready:v.charge>=100,speed:Math.hypot(m.x,m.z),vy:m.vy,air:m.airborne,peak:m.airborne&&!ride&&!v.hover&&!m.swims&&b?.key===key&&b.r===r?Math.max(b.peak??p.at.y,p.at.y):p.at.y}
@@ -17,10 +20,12 @@ export function wander(p,busy){
  if(busy||v.fire.held||v.fight.pressed||p.bark?.playing||p.applauseAt>t||p.fallState||v.hit>.1||p.enemyHitAt>t-5||p.riotActive||p.valeCombat>t||v.boss||p.gamma?.vocal?.playing||p.gamma?.taunt?.playing){if(j.voice?.playing)stop(j);j.next=t+3;return}
  if(t<j.next||j.voice?.playing)return
  const book=j.books[key]??={count:{},seen:{}}
- let i=s.hp<43&&b.hp>=43?12:s.hp===100&&b.hp<100?14:b.air&&!s.air&&!s.wet&&!ride&&b.peak-p.at.y>=7&&b.vy< -13?16:b.wet&&!s.wet?18:s.g>b.g?20:ride?.traffic&&!b.ride?22:s.ready&&!b.ready?30:s.speed>8&&b.speed<=8?28:t>j.visit?(r===4?32:(r-1)*4):t>j.rest?24:null
+ let i=s.hp<43&&b.hp>=43?12:s.hp===100&&b.hp<100?14:b.air&&!s.air&&!s.wet&&!ride&&b.peak-p.at.y>=7&&b.vy< -13?16:b.wet&&!s.wet?18:s.g>b.g?20:ride?.traffic&&!b.ride?22:s.ready&&!b.ready?30:s.speed>8&&b.speed<=8?28:t>j.visit&&(r!==3||city)?(r===4?32:(r-1)*4):t>j.rest?24:null
  if(i==null||i<0||book.seen[i]>t)return
  const span=i===32||i<12||i===24?4:2,n=book.count[i]??0,[line,file]=i===32?lakeVisit[h===12&&key===16?17:h][n%4]:library[key*32+i+n%span]
  book.count[i]=n+1;book.seen[i]=t+(i===20?75:36);if(i<12||i===32)j.visit=t+(r===4?48:140)
+ if(!city&&namesNY(line))return
+ j.cityOnly=i===8||namesNY(line)
  j.rest=t+33;j.next=t+7;p.nextCue=t+7;stop(j);j.line=line;j.end=t+(i===32?5:4.1)
  j.voice=sound(file,null,{group:'voice',rate:delivery(h,key===16)})
  j.caption=spawn({text:cast[h].name.toUpperCase()+'   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:j.end})
@@ -577,12 +582,15 @@ export function boardVoice(p){
  const v=p.voyage,t=time.now,h=v.hero,ride=v.seat||p.deck?.boat,j=p.ignition??={}
  if(h===18){stop(j);return false}
  if(!v.inGame||v.hp<=0||j.hero!==h||h===8&&equipped(p,cast[h]).disableVoiceLines){stop(j);j.ride=null;j.hero=h;if(!v.inGame||v.hp<=0||h===8&&equipped(p,cast[h]).disableVoiceLines)return false}
+ if(j.cityOnly&&!inNY(p)){stop(j);j.cityOnly=false;j.line=null}
  if(!ride){j.ride=null;return false}
  if(v.mode!==3||ride===j.ride||ride.traffic)return false
  j.ride=ride
  const key=h===12&&merged(p)?18:h,entry=(firstGear[key]||deckLines[key])?.[ride.motorArt]
  if(!entry)return false
  const [line,file]=entry
+ if(namesNY(line)&&!inNY(p))return false
+ j.cityOnly=namesNY(line)
  stop(j);if(p.ramble){stop(p.ramble);p.ramble.next=t+7}
  p.bark?.stop(.06);p.visitorVoice?.stop(.06);p.nextCue=t+7;p.travelCue=t+15
  j.voice=p.bark=sound(file,null,{group:'voice',rate:delivery(h,key===18)});j.line=line;j.end=t+4.3
