@@ -29,7 +29,7 @@ function bit(parent,key,x,y,z,r=0,u=0,v=0,size=1){let l=o.bits[n++];if(!l){l=spa
 o.rotation.z=f*(b*.57+d*PI*2*(j.dx||1));o.rotation.x=f*(j.pitch||0)
 if(j.car){
  const car=j.car,id=car.motorArt,bike=id===24,scoot=id===26,boat=id===1,ford=id===16,bug=id===8,taxi=car.taxi!==undefined
- const [x,y,z,pitch]=id===40?[0,.98,.17,-.1]:bike?[0,.919,.21,-.29]:scoot?[0,.91,.18,-.25]:boat?[0,4.27,1.79,-.1]:ford?[-.347,.82,.12,-.11]:bug?[-.42,.886,.068,-.13]:[-.45,taxi?.62:1.013,.125,-.095]
+ const [x,y,z,pitch]=id===44?[-.115,1.135,.1,balance(car).bend]:id===40?[0,.98,.17,-.1]:bike?[0,.919,.21,-.29]:scoot?[0,.91,.18,-.25]:boat?[0,4.27,1.79,-.1]:ford?[-.347,.82,.12,-.11]:bug?[-.42,.886,.068,-.13]:[-.45,taxi?.62:1.013,.125,-.095]
  const u=j.u*j.u*(3-2*j.u),q=1-u,turn=car.turnInput||0
  const body=bit(o,0,x-q*(boat?1.95:bike||scoot?.8:1.17),y+q*(boat?-2:.92-y)+sin(PI*u)*.31,z+q*(boat?1.6:0),pitch,-q*.5)
  bit(body,1,0,.733,-.032,-pitch-.055,.23*turn)
@@ -39,10 +39,10 @@ if(j.car){
   let dx=gx-x-side*.254,dy=gy-y,dz=gz-z,down=.49-dy*cos(pitch)-dz*sin(pitch),reach=dy*sin(pitch)-dz*cos(pitch)
   let a=.312,c=.36,flex=Math.acos(max(-1,min(1,(down*down+dx*dx+reach*reach-a*a-c*c)/(2*a*c))))
   let arm=bit(body,o.cut===19&&side<0?27:2,side*.254,.49,0,u*(Math.atan2(hypot(dx,reach),down)-Math.atan2(c*sin(flex),a+c*cos(flex))),Math.atan2(-dx,reach)*u,side*q*.2)
-  cheer(j.car,side,arm,bit(arm,side>0&&o.cut>=11?4:3,0,-a,0,flex*u+.42*q))
+  if(id===44)arm.rotation=[.12,0,balance(car).arm(side)];cheer(j.car,side,arm,bit(arm,side>0&&o.cut>=11?4:3,0,-a,0,flex*u+.42*q))
   const bend=(boat?.2:bike||scoot?1.17:1.54)*u+.16*q,shin=(boat?.38:bike?1.29:scoot?1.16:1.19)*u+.32*q
-  let thigh=bit(body,6,side*(bike?.155:.115),0,0,bend-pitch,bike?-.27*side:0)
-  let leg=bit(thigh,7,0,-.414,0,-shin);bit(leg,8,0,-.405,0,shin-bend,-side*.1)
+  let thigh=bit(body,6,side*(bike?.155:.115),0,0,id===44?balance(car).leg(side)-pitch:bend-pitch,bike?-.27*side:0)
+  let leg=bit(thigh,7,0,-.414,0,id===44?balance(car).knee(side):-shin);bit(leg,8,0,-.405,0,shin-bend,-side*.1)
  }
  if(o.cut===4)bit(body,19,0,.069,.082)
  if([7,9,17].includes(o.cut)){let root=body;for(let i=0;i<5;i++)root=bit(root,20+i,0,i?-.241:.53,i?.013:.138,i?.09:-.63)}

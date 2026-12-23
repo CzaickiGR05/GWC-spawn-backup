@@ -41,10 +41,10 @@ function animate(root,p,dt){
   if(slash){let swipe=smooth((u-(s<0?.077:.419))*3.26);a=heavy?2.92-1.87*smooth((u-.31)*3.8):spin?1.39+.16*s:1.497+.44*cos(swipe*PI);b=s*(heavy?.41:spin?-1.29:-1.44+2.65*swipe);c=s*.18;e=spin&&s<0?1.68:.25+.41*(1-cut);w=1.12*smooth(u*6)*smooth((1-u)*6);roll=s*(.73-swipe*1.3)}
   if(shoot){let throwing=j.side===s;a=throwing?.65+flick*(.78+(j.pitch||0)):.42;b=s*(throwing?.68*(1-flick):.31);e=throwing?1.77-1.58*flick:1.28;c=.12*s;w=throwing&&j.release>t?.63:.0001}
   if(hurt){a=-.55;c=s*.68;e=.39}
-  if(ride){a=bike?1.37:1.13;e=bike?.35:.52;c=s*.045;b=s*.09;if(scoot){[a,b,e]=reachBar(ride,s,.937,lean,bar*.16,.244,.435,.308,.35);c=0}}
+  if(ride?.motorArt===44){a=.15;c=balance(ride).arm(s);e=.32}else if(ride){a=bike?1.37:1.13;e=bike?.35:.52;c=s*.045;b=s*.09;if(scoot){[a,b,e]=reachBar(ride,s,.937,lean,bar*.16,.244,.435,.308,.35);c=0}}
   let upper=part(torso,4,s*.234,.435,0,a,b,c),fore=part(upper,5,0,-.308,0,e,f,g)
 coasterCheer(ride,s,upper,fore)
-  let thigh=ride?scoot?1.38:bike?1.51:1.59:swim?.18*s*sin(t*9):air?.85+.51*s+.55*vault-.93*glide:step*s*.934+.14+crouch*5.33+(guard?s*.53:0),bend=ride?scoot?-1.275:bike?-1.59:-1.2:swim?-.39:air?-1.15-.41*vault+.73*glide:-.19-.95*max(0,-step*s)-crouch*6.4
+  let thigh=ride?.motorArt===44?balance(ride).leg(s):ride?scoot?1.38:bike?1.51:1.59:swim?.18*s*sin(t*9):air?.85+.51*s+.55*vault-.93*glide:step*s*.934+.14+crouch*5.33+(guard?s*.53:0),bend=ride?.motorArt===44?balance(ride).knee(s):ride?scoot?-1.275:bike?-1.59:-1.2:swim?-.39:air?-1.15-.41*vault+.73*glide:-.19-.95*max(0,-step*s)-crouch*6.4
   let leg=part(torso,6,.102*s,-.04,0,thigh-lean*.63,0,s*(bike?.2:ride?.046:.085+cut*.21+slam*.14));part(leg,7,0,-.403,0,bend)
   part(fore,0,0,-.35,-.032,.09,0,roll,max(.0001,w),spin?2:1)
  }

@@ -45,10 +45,10 @@ function animate(root,p,dt){
   if(em){let v=t-j.spoke;if(face===0){a=s>0?(v<.72?1.2:1.64):.1;e=s>0&&v<.72?1.61:.11;c=.24*s}else if(cheer){a=v<.6?2.3-4*v:2.85;e=.46;c=.41*s}else if(face===2){a=v<.5?1.48:.78;e=v<.5?.21:1.9;f=1.32*s}else if(chuckle){a=-.4;c=.53*s;e=1.16;g=-.86*s}}
   if(ult){a=s===1?2.45-2.2*slam:.45;e=s===1?.41:1.9}
   if(hurt){a=-.55;c=s*.68;e=.39}
-  if(ride){a=bike?1.37:1.13;e=bike?.35:.52;c=s*.045;b=s*.09;if(scoot){[a,b,e]=reachBar(ride,s,.937,lean,bar*.16,.244,.435,.308,.35);c=0}}
+  if(ride?.motorArt===44){a=.15;c=balance(ride).arm(s);e=.32}else if(ride){a=bike?1.37:1.13;e=bike?.35:.52;c=s*.045;b=s*.09;if(scoot){[a,b,e]=reachBar(ride,s,.937,lean,bar*.16,.244,.435,.308,.35);c=0}}
   let upper=part(torso,4,s*.234,.435,0,a,b,c),fore=part(upper,5,0,-.308,0,e,f,g)
 coasterCheer(ride,s,upper,fore)
-  let thigh=ride?scoot?1.38:bike?1.51:1.59:swim?.18*s*sin(t*9):air?.85+.51*s+.55*vault-.93*glide:step*s*.934+.14+crouch*5.33+(guard?s*.53:0),bend=ride?scoot?-1.275:bike?-1.59:-1.2:swim?-.39:air?-1.15-.41*vault+.73*glide:-.19-.95*max(0,-step*s)-crouch*6.4
+  let thigh=ride?.motorArt===44?balance(ride).leg(s):ride?scoot?1.38:bike?1.51:1.59:swim?.18*s*sin(t*9):air?.85+.51*s+.55*vault-.93*glide:step*s*.934+.14+crouch*5.33+(guard?s*.53:0),bend=ride?.motorArt===44?balance(ride).knee(s):ride?scoot?-1.275:bike?-1.59:-1.2:swim?-.39:air?-1.15-.41*vault+.73*glide:-.19-.95*max(0,-step*s)-crouch*6.4
   let leg=part(torso,6,.102*s,-.04,0,thigh-lean*.63,0,s*(bike?.2:ride?.046:.085+cut*.21+slam*.14));part(leg,7,0,-.403,0,bend)
  }
 
