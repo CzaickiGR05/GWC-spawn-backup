@@ -1,5 +1,35 @@
 export const script={
  "skins": {
+ "standalone_zombie": [
+  "Ugh... smell like a week-old morgue and my gut won't stop growlin'. Keep your distance, bub—I ain't feelin' picky."
+ ],
+ "standalone_werewolf": [
+  "*Deep guttural snarl* Hairier than usual, twice as pissed off... full moon's gonna be a problem for whoever gets in my way."
+ ],
+ "standalone_ruins": [
+  "God, my hands ache... bone claws, bad luck, and no damn healing factor to speak of. Still ain't goin' down quiet."
+ ],
+ "standalone_death": [
+  "Apocalypse tried to turn me into his lapdog once. Kept the suit—ditched the boss."
+ ],
+ "standalone_x_topia": [
+  "No shirt, just dog tags and adamantium. Less laundry for me to ruin anyway."
+ ],
+ "standalone_valley_of_doom": [
+  "Hat, boots, and a bar fight waitin' to happen... feels like home. Just don't knock the hat off, pal."
+ ],
+ "standalone_house_of_m": [
+  "Red Guard brass, huh? Reminds me of a world that wasn't real—and a whole lotta memories I wish I hadn't got back."
+ ],
+ "standalone_lost_inferno": [
+  "Half-shredded brown suit and smoke in the air... feels like Manhattan's goin' to hell all over again."
+ ],
+ "standalone_timestorm_2099": [
+  "One arm's still more than enough to handle you, bub. We got some things to talk about."
+ ],
+ "standalone_fantastic_four": [
+  "Never thought I'd wear Reed's pajamas, but hey—when Spidey, Hulk, and the skull-head call for backup, you show up."
+ ],
   "comics_yellow_blue": [
    "Yellow spandex... yeah, yeah, laugh it up, bub. Makes it easier for 'em to see me comin'.",
    "Classic stripes. Never goes outta style—unlike the poor bastards who try to shred it."
