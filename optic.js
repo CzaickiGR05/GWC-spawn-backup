@@ -33,7 +33,7 @@ if(z>.4&&hold&&!j.slam){let q=raycast([a.space,a.x,a.y+1.65,a.z],[ -h*.48,-1,-c*
 if(j.slam)m.vy=-26}
 }
 export function landed(p,f){let j=state(p),m=p.motion.move;if(j.tap>time.now||j.draw!=null||j.lock!=null||j.um>time.now||j.slide>time.now||j.last>time.now-.39||hypot(m.x,m.z)>.15)p.rotation.y=mainCamera.rotation.y;if(m.airborne)return;if(j.cushion||j.slam){let q=add(p.at,[0,-1,0],.8);ring(q,2);pop(q);zap(p,.73);j.wave=j.slam;j.land=time.now+.27;j.slam=j.cushion=false}else if(f>11&&!m.swims)hurt(p,min(100,(f-10)*6),'HARD FALL',1,-2,-3)}
-export function optic(p,dt,input,boxes,fish,remove){let v=p.voyage,t=time.now,j=state(p),a=p.at,c=mainCamera,r=p.strikeYaw??c.rotation.y,k=c.rotation.x,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],o=add(a,d,.16);o.y+=(p.performer?.opticLens?.914:.864)-(j.um>t?.066:0)-d[1]*.16
+export function optic(p,dt,input,boxes,fish,remove){let v=p.voyage,t=time.now,j=state(p),a=p.at,c=mainCamera,r=p.strikeYaw??c.rotation.y,k=c.rotation.x,d=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],o=add(a,d,.16);o.y+=(p.motion.move.swims?.39:p.performer?.opticLens?.914:.864)-(j.um>t?.066:0)-d[1]*.16
 let list=(a.space===4||a.space===7)?foes():boxes.filter(b=>b.t?.at).map(b=>b.t);if(fish)list.push(fish);for(let u of near(p,80,'motorArt'))list.push(u)
 function ray(b,u,l){return raycast([a.space,b.x,b.y,b.z],u,l,p)}
 function hit(u,n,um=false){if(!u?.at||um&&j.done.has(u))return;if(um)j.done.add(u);let b=boxes.find(e=>e.t===u),q=u.at;if(b){if(damageCrate(v,b,n,um)<=0){scatter(q.x,q.y,q.z,d[0],d[2],7);drop([1,q.x,q.y,q.z],3);remove(u);b.t=null;b.resp=12}}else if(u===fish){damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6),um);u.white.pain=1}else if(u.jewel!==undefined){realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u);if(u.jewel!==22&&u.at){q.x+=d[0]*n*.042;q.z+=d[2]*n*.042}}else if(u.velocity){u.velocity.x+=d[0]*n*.12;u.velocity.z+=d[2]*n*.12};}
@@ -75,7 +75,7 @@ export function stance(p,b,dt){let j=state(p),m=p.motion.move,t=time.now,h=min(1
 let rig=bodies.rest(b)?.rig;if(!rig)return
 let reach=um?2:tap?1:0
 let wet=m.swims;if(reach!==b.reaching||wet!==b.wetTemple){b.wetTemple=wet;if(b.touchClip)stop(b,b.touchClip,.09);b.reaching=reach
- if(reach){b.touchClip=motion(rig,'optic temple '+reach+(wet?' swim':''),1,c=>{for(let s of reach===2?[-1,1]:[1]){let id=s===1?'rightHand':'leftHand';c.ik(id,s*.082,wet?.298:.408,wet?-.125:-.084);c.pole(id,s*.23,wet?.1:.2,-.15)}},{loop:true,keys:2});play(b,b.touchClip,{fade:.065,here:true})}
+ if(reach){b.touchClip=motion(rig,'optic temple2 '+reach+(wet?' swim':''),1,c=>{for(let s of reach===2?[-1,1]:[1]){let id=s===1?'rightHand':'leftHand';c.ik(id,s*.082,wet?.118:.408,wet?-.083:-.084);c.pole(id,s*.23,wet?-.025:.2,-.15)}},{loop:true,keys:2});play(b,b.touchClip,{fade:.065,here:true})}
  for(let side of ['left','right'])hand(b,side,reach&&(side==='right'||um)?{index:[0,0],middle:[0,0],ring:[1,1],little:[1,1]}:null)}
 if(low||um)b.at.y-=low?.22:.066
 b.rotation.y+=kick&&!j.slam&&!(j.vault>t)?(t-j.last)*17.45:0

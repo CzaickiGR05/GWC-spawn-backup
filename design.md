@@ -467,3 +467,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Water responds to motion, takeoff, low flight, swings, specials, targeted fire and impact beats. Surface-only feedback never awards UM.
 2026-12-23 • Flight pressure pushes water out under jets; faster passes leave paired bow crests along the real path, attenuated by clearance and blocked by solid decks.
 2026-12-23 • Cyclops has a separate swimming visor reach that switches at the waterline.
+2026-12-23 • Swimming lowers the beam origin together with the visor hand.
