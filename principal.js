@@ -141,3 +141,4 @@ export function principal(p,dt){
  j.x=at.x;j.y=at.y;j.z=at.z
  if(moving&&dt>0&&!j.active&&!j.queue.length&&!p.vuPlacement){j.rest-=dt;if(j.rest<=0){j.rest=interval();submit(p,i,'roam','',d.ambientFreeRoam)}}
 }
+export function alkaliLine(p,k){let [line,file]=[["Alkali Lake... damn place still smells like cold steel, gun oil, and bad memories.","cdn/value.1ae59125c3020208cb45687ef7f3a0d500502709d4bdab6dc3b84f782e80a2d7.mp3"],["That tank... spent a lifetime tryin' to forget this room. Still makes my knuckles itch.","cdn/value.3e7f7a8b0acbd8e08b380f183fde180f7c2ced980642028efeb6e97ad95dd7df.mp3"],["Whoa—super-secret snowy concrete bunker with razor wire? Okay, definitely getting 'do not touch the glowing vats' vibes in here.","cdn/value.bd00c5379cc96ae35c238876171e86704d9b8d26205d50d7fc02f210e2920c49.mp3"]][k];submit(p,p.voyage.hero,'world','alkali'+k,[line],file)}
