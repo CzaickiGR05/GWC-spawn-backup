@@ -4,9 +4,11 @@ import {hurt} from './trauma'
 import {north,lane,fade} from './alberta'
 let doors=[],hint,wind,stage=0
 const at=(x,y,z)=>[7,x-5000,100.21+y,z-1510],add=(x,y,z,obj)=>spawn({ny:true,passable:true,at:at(x,y,z),...obj}),solid={passable:false,'physics/body':{shape:'mesh',kinematic:true}}
-function build(){doors=[];for(let bunker of [1,2,3])add(0,0,0,{bunker,...bunker===1?solid:{}})
+function build(){doors=[];for(let bunker of [1,2,3])add(0,0,0,{bunker,passable:true})
+function floor(x,y,z,w,h,d,r=0){add(x,y,z,{passable:false,size:[w,h,d],rotation:[r,0,0],'physics/body':{kinematic:true}})}
+floor(0,-10.5,0,46,1,31);floor(13,-.32,12.3,20,.64,9.6);floor(-20.5,-.3,13.5,5,.6,7);floor(9,-5.3,-11.75,27,.6,7.5);floor(14,-2.64,0,5,.28,16.85,-.303);floor(18,-2.64,0,3,.28,16.85,-.303);floor(8,-7.64,-.5,5,.28,15.9,.322);floor(-20,-5.14,-.5,5,.28,23.35,-.445);floor(-17,0,1,.55,20,22);floor(-4,-9.82,0,8,.44,8);floor(0,1,-16,48,22,1);floor(0,11,0,48,.85,32);for(let j of [-1,1])floor(j*23.5,1,0,1,22,32);floor(0,7.7,16,48,7.4,1);floor(-4,2,16,30,4,1);floor(20.5,2,16,7,4,1);floor(-23,2,16,2,4,1);floor(-27,2.4,23,12,4.8,12);floor(29,3,0,11,6,22);floor(14,14,-8,10,6,12);floor(6,.57,11,4,1.14,1.2);floor(1,-4.38,-10,4,1.25,1)
 for(let [x,z,w,r] of [[-13.5,36,45,0],[27.5,36,17,0],[0,-36,72,0],[36,0,72,1.5708],[-36,0,72,1.5708]])add(x,1.64,z,{wireX:true,size:[w,3.3,.1],rotation:[0,r,0],passable:false,'physics/body':{kinematic:true}})
-for(let [x,z,bunker] of [[11.5,36,4],[16.5,36,4],[14,16,5],[-20.5,16,6]])doors.push(add(x,0,z,{bunker,...solid}))
+for(let [x,z,bunker] of [[11.5,36,4],[16.5,36,4],[14,16,5],[-20.5,16,6]])doors.push(add(x,0,z,{bunker,passable:false,size:[1,1,1],...solid}))
 for(let [x,y,z,text] of [[14,3.5,15,'↓   SECURITY     /     01'],[14,1,6,'↓   OBSERVATION'],[8,-2,-8,'02   /   LAB   ↓'],[-16,-7,-12,'EXIT   ←'],[-20,-1,9,'ESCAPE   ↑']])add(x,y,z,{text,rotation:[0,z===-8?Math.PI:0,0],style:'background:#14333c;color:#fff1ce;font:bold 23px Arial;padding:10px'})
 for(let [x,y,z] of [[14,4,19],[14,3,11],[14,1,0],[10,-1,-11],[0,-2,-11],[-4,-3,0],[-13,-6,-10],[-20,-6,-7],[-20,1,5],[7,-6,4],[-11,-6,11],[0,-6,11]])add(x,y,z,{color:x===-20?[.73,.23,27]:z===11&&y<0?[.84,.19,49]:[.87,.085,211],'light/lamp':{intensity:105,range:13,castShadow:false}})
 add(-28,8,23,{'fx/emit':{mist:1,push:[.35,1,0],lasts:3}});add(-163,-13,6,{size:[236,6,165],'water/body':{clear:2,waves:[.05,.8]},color:[.34,.071,218],passable:false});add(0,0,0,{timberX:1});stage=1}
