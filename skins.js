@@ -78,7 +78,7 @@ function layout(p,s){
  nodes.push(box(rect(gx,gy,gridW,gh)+edge+'background:#0a202e;box-shadow:0 6px 24px #0004;','',grid))
  const status=!available?'LOCKED — '+skin.gannoidsValue+' GANNOIDS':on?'EQUIPPED':'AVAILABLE',tag=[...new Set([category?.label||skin.category,skin.subcategoryLabel].filter(Boolean))].join('  •  '),imageH=Math.min(side*.79,ih*(portrait?.29:.39))
  const profile=(skin.shaderProfile||'pbr_realistic').replace(/[_-]/g,' ').replace(/\b\w/g,a=>a.toUpperCase()).replace(/pbr/i,'PBR').replace(/Spider Verse/i,'Spider-Verse')
- const details=[box(`padding:${portrait?10*u:22*u}px;overflow-wrap:anywhere;`,'',[label(hero.universe.toUpperCase(),14),box('height:1em;'),
+ const details=[box(`padding:${portrait?10*u:22*u}px;overflow-wrap:anywhere;`,'',[label(skin.isGWCOG?"GWCOG  •  ORIGINAL":hero.universe.toUpperCase(),14),box('height:1em;'),
  box(f(portrait?20:31)+'font-weight:900;letter-spacing:-.025em;',skin.name),box(`display:flex;align-items:center;margin:.58em 0 .9em;`,'',[box(f(portrait?11:13)+cap+`background:${available?gold:'#994631'};color:${available?navy:ivory};padding:.36em .66em;`,status)]),
  box(f(portrait?11.8:16)+'font-weight:700;color:#deeaf1;border-top:1px solid #acc9d032;padding-top:.7em;margin-bottom:1em;',tag),label('SHADER PROFILE',portrait?10:12),box(f(portrait?12:16)+'background:#1c4051;border-left:3px solid #ff5639;padding:.6em;margin:.5em 0 1.4em;font-weight:bold;',profile),label('FIRST APPEARANCE',portrait?10:12),box(f(portrait?12:17)+'font-weight:bold;margin:.34em 0 .64em;',skin.firstAppearance),box(f(portrait?11.8:16)+'line-height:1.43;color:#bdd3e0;',skin.description),...(!available&&skin.unlockCondition?[box(f(15)+'color:#ffc577;padding-top:1em;',skin.unlockCondition.label)]:[])])]
  nodes.push(spawn({style:rect(rx,top,side,ih)+hudPlate+'background:#0b2534;overflow-y:auto;',children:details,scroll:{}}))
@@ -95,7 +95,7 @@ let wardrobeTime=0,wardrobeFrame=0
 on("frame",(_,elapsed)=>{wardrobeTime+=Math.min(.065,elapsed)})
 export function skinStep(p,dt,n){
  if(p.fittingRoom.i===20&&p.fittingRoom.printsReady!==21){p.fittingRoom.refresh=true;p.fittingRoom.printsReady=21;filter(p.fittingRoom)}
- if(p.player===me&&p.fittingRoom.i===20&&(p.fittingRoom.hero.skins.length!==cast[20].skins.length||p.fittingRoom.hero!==cast[20]||p.fittingRoom.tabs.length!==3)){let old=p.fittingRoom;cleanup(old);destroy(old.root);openSkins(p,20)}
+ if(p.player===me&&p.fittingRoom.i===20&&(p.fittingRoom.hero.skins.length!==cast[20].skins.length||p.fittingRoom.hero!==cast[20]||p.fittingRoom.tabs.length!==4)){let old=p.fittingRoom;cleanup(old);destroy(old.root);openSkins(p,20)}
  if(p.player===me&&p.fittingRoom.i===3&&!p.fittingRoom.refitFive){let s=p.fittingRoom;if(s.hero!==cast[3]){cleanup(s);destroy(s.root);openSkins(p,3);s=p.fittingRoom}s.refitFive=true;s.queue.sort((a,b)=>Number(!!b.parkerRefit)-Number(!!a.parkerRefit));s.refresh=true}
  if(p.player===me&&p.fittingRoom.i===19&&p.fittingRoom.hero!==cast[19]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,19)}
  if(p.player===me&&p.fittingRoom.i===18&&p.fittingRoom.hero!==cast[18]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,18)}

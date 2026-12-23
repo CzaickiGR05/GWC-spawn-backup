@@ -627,3 +627,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 
 2026-12-23 • Wolverine batch 1. Yellow & Blue remains slot 1. Brown Suit joins Comics; Standalone adds DP3, Marville, X-Men Films, Logan, Weapon X, Patch, Pre-Digital, Mangaverse and Dormammuverse in order. All available immediately in the existing wardrobe. Selection, portrait and field share the same finish and skeleton, with flared, pink energy and barbed blades respectively for Marville, Mangaverse and Dormammuverse. All ten confirmations use Logan’s existing voice.
 2026-12-23 • Wolverine slots 12–21: ten Standalone cuts, own finishes, busts and voice takes. Ruins uses bone blades; Timestorm omits right skeletal chain, keeps every strike and the same damage.
+2026-12-23 • Slots 22–29 complete Wolverine. Mechanical repair only for von Doom. Darth Claw selectable with economy off; future all-LBO gate retained.

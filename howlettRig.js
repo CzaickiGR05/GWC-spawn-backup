@@ -4,7 +4,7 @@ import {cheer} from './airtime'
 import {mutation} from './mutant'
 import {scents} from './wildSense'
 const {sin,cos,min,max,hypot,abs,PI}=Math,clamp=n=>min(1,max(0,n))
-const finishes=['pbr_realistic','cel_comic_80s','cel_comic_modern','cel_comic_90s_bold','cel_comic_cosmic_painterly','cel_anime_tokon','cel_comic_mcfarlane']
+const finishes=['pbr_realistic','cel_comic_80s','cel_comic_modern','cel_comic_90s_bold','cel_comic_cosmic_painterly','cel_anime_tokon','cel_comic_mcfarlane','cel_rivals_stylized']
 function wear(o,skin){o.finish=skin?.shaderProfile||'pbr_realistic';o.cut=skin?.visualOverride?.howlettCut||0}
 export function brawler(at,r,skin=logan.skins[0]){let o=spawn({at,rotation:[0,r,0],passable:true,fitting:true});o.bits=[];wear(o,skin);pose(o,null,0);return o}
 // A root at the soles, pelvis at 78 cm. Alternate support feet; torso leads the cut.
@@ -24,6 +24,7 @@ function pose(o,p,dt){
  let bent=leap||drop||grip,guard=aim||attack||j.surge>t||hot
  let py=.777+abs(step)*.039-(seat?.075:down?.19:sw?.16:bent?.097:run*.034+land*.19+(guard?.049:0)),bend=down?1.46:sw?-1.12:leap?-.77:drop?-.69:grip?-.38:seat?.085:-.047-run*.21-land*.43+sniff*.046+.037*laugh+.04*shrug+breathe-.16*stroke-(guard?.108:0)
  let yaw=spin?sweep*.7:attack?(c===2?.14:c===0?1:-1)*sweep*.72:idle===1?-.32:em===2?.33:!p?.17:step*.16
+ if(cut===25&&hp<85&&time.now>(o.weld||0)){o.weld=time.now+.09+hp*.002;let a=o.bits[[0,1,4,5,8,10,11][Math.floor(time.now*13)%7]];if(a)spawn({at:[a,0,a.adamant.part===0?.31:a.adamant.part===1?.14:-.1,-.07],size:[.17,.17,.17],rend:{kind:3,life:.21,heat:true},ends:time.now+.21,passable:true})}
  let hip=part(o,12,0,py,0,down?1.35:sw?-.95:0,seat?0:-step*.14)
  let trunk=part(o,0,0,py,0,bend,yaw,down?.44:sw?wave*.26:em===2?-.1:step*.045)
  let head=part(trunk,1,0,.54,0,sw?.94:leap?.74:drop?-.3:aim?.14+mainCamera.rotation.x*.62:cross?.37:em===0?.13*wave:idle===1?-.31:sniff*.15+.02-.05*wave*!!p,-yaw*.86+(idle===1?-.3:idle===2?.49*wave:em===2?.31*wave:0),em===3?.11:0)

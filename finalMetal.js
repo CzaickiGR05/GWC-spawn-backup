@@ -33,5 +33,14 @@ export function finalMetal(g,c,k,K){
  if(sith){q(gun,0,.289,-.191,.082,.087,.024);q(ash,0,.051,-.158,.049,.036,.012);for(let j=-2;j<=2;j++){glow(j%2?R:W,1);q(j%2?R:W,j*.026,.272,-.22,.008,.023,.006);off()}for(let i of both){glow(i===1?R:[.77,.19,144]);b(W,i*.106,.05,-.139,.01);off()}}
  return}
  let body=owl?amber:bug?pearl:sith||tree?onyx:S
- limbs(g,owl?6:vest?5:game?8:hood?4:1,k,{...K,S:body,D:onyx})
+ if(vest){limbs(g,5,k,K);return}
+ let upper=k<4,arm=k<8,hand=k===6||k===7,leg=k===8||k===9,foot=k===10||k===11
+ let material=owl?leg||arm?amber:ash:bug?ice:game?arm?upper?amber:hand?hide:S:foot?pearl:gun:tree?D:onyx
+ let map=a=>a===K.M||a===K.A?a:material
+ let kit={...K};for(let key of ['ball','line','loft','box','shard','paint'])kit[key]=(a,...args)=>K[key](map(a),...args)
+ limbs(g,owl&&foot?6:game?8:4,k,kit)
+ if(upper&&(bug||tree||game||sith)){for(let j=0;j<3;j++){b(game?N:bug?pearl:gun,s*.026,.03-j*.049,0,.144,.07,.138);if(tree||bug)f(tree?D:ice,[[0,.081,-.108],[s*.235,.131-j*.047,0],[s*.09,-.054,-.103]],.066)}if(game&&s===1){b(B,.117,-.144,0,.018,.052,.052);for(let i of both)l(R,[[.139,-.181,i*.034],[.139,-.107,-i*.034]],.009)}}
+ if(hood&&arm&&!upper||sith&&!hand||owl&&foot){for(let j=0;j<(hand?4:11);j++){let r=hand?.062:upper?.115:foot||leg?.096:.086-j*.0027;ring(owl?rust:hood?ash:gun,-.022*j,r,r+.009,owl?.023:.008,.016)}}
+ if(game&&foot){b(D,s*.082,-.255,0,.018,.046,.046);for(let i of both)l(W,[[s*.104,-.283,i*.027],[s*.104,-.227,-i*.027]],.005)}
+ if(game&&k===12||game&&k===8||game&&k===9)q(gun,s*.101,-.164,0,.041,.081,.074,.014)
 }
