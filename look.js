@@ -143,6 +143,13 @@ struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: 
 // Offshore: wind combs the shorter waves across the longer Atlantic swell.
 var<storage,read> orcaWash:array<f32>;
 fn water(w:Water)->vec4f{
+ if(u32(camera.space)==10u && camera.at.y> -1.35){
+ let grid=floor(w.at.xz*8.);
+ let wave=sin(grid.x*.19+floor(camera.time*6.)*.33+sin(grid.y*.13))+cos(grid.y*.39+grid.x*.06);
+ let sea=mix(vec3f(.023,.135,.428),vec3f(.065,.31,.63),.32+.125*wave);
+ let mist=smoothstep(110.,570.,distance(camera.at,w.at));
+ return vec4f(mix(sea,vec3f(.44,.62,.85),mist)*.83,.83);
+ }
  let surface=waveFinish(w);
  if(u32(camera.space)!=9u){return surface;}
  let far=distance(camera.at,w.at);
