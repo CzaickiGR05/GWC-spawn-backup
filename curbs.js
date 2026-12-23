@@ -2,7 +2,7 @@ import {hubs} from './crossings'
 import {routes,links,gap} from './lanes'
 import {hill} from './falls'
 export const schema='bool',local=true
-export const lots=[[-633,218],[-390,-144],[-808,94],[-447,96],[558.5,-151],[641.5,-151]]
+export const lots=[[-633,218],[-390,-144],[-447,96],[558.5,-151],[641.5,-151]]
 export function parking(x,z){return lots.some(([a,b])=>Math.abs(x-a)<12&&z>b-15&&z<b+24)}
 export function mesh(m){
 for(let r of routes)for(let side of [-1,1]){
