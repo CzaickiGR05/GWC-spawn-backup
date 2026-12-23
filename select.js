@@ -47,8 +47,17 @@ export function clearSelection(){
  if(s===fill+'background:#102634;'||(s==='position:absolute;inset:0;pointer-events:none;'&&b.children.length===2&&b.children[0]?.style?.includes('height:1.15vmin;'))||(s.startsWith('position:absolute;left:')&&s.endsWith('background:#102634;'))||s.startsWith('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;')||(s.startsWith('position:absolute;left:')&&s.includes(';top:')&&b.children.length===5&&b.children[0]?.style?.includes('height:11%;justify-content:space-between;')))destroy(b)
  }
 }
+// Sweep old detached world pagination on hot saves, after leaving selection.
+let stalePager=true
+function clearWorldPager(){
+ for(const b of having('style','text')){
+  const s=b.style
+  if((b.text==='‹'||b.text==='›')&&s.includes('padding:.55em .9em;')&&s.includes('background:#ffffff18;')||b.text==='1 / 2'&&s==='font-weight:bold;color:#ffe4ad;')destroy(b)
+ }
+ stalePager=false
+}
 let reclaimed=false
-on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?[3,13,12,7,19,14,15,9,8,6,0,1,4,5,10,11,16,17,18].map(i=>[i,equipped(p,cast[i])]):null);if(m===1||m===2){reclaimed=false;return}if(!reclaimed||root){clearSelection();reclaimed=true}}})
+on('frame',()=>{for(const p of having('player','voyage'))if(p.player===me){let m=p.voyage.mode;portraitSession(m===1&&!p.fittingRoom&&!p.showOwl?[3,13,12,7,19,14,15,9,8,6,0,1,4,5,10,11,16,17,18].map(i=>[i,equipped(p,cast[i])]):null);if(m===1||m===2){reclaimed=false;return}if(stalePager)clearWorldPager();if(!reclaimed||root){clearSelection();reclaimed=true}}})
 export function select(p,nav,photos=[]){
  if(!swept){
    hide()
@@ -125,7 +134,6 @@ export function select(p,nav,photos=[]){
  box(rowStyle+'gap:.6em;'+f(tall?13:16),'',[...(filter&&!search?[button('clear',soft,'Clear ×')]:[]),...(!world&&!tall?[button('switch',soft,'‹  Worlds')]:[]),button('search',soft+center+'gap:.75em;','',[box('width:.93em;height:.93em;position:relative;border-radius:50%;border:2px solid white;','',[box('background:white;height:2px;width:.55em;transform:rotate(45deg);position:absolute;right:-.48em;bottom:-.22em;')]),box('',search?'Close':'Search')])])])
  let content,windows=[]
  const pageBtn=soft+center+f(tall?12:16)+'padding:.55em .9em;'
- const pagesUI=all.length>cap?[button('prev',pageBtn,'‹'),box('font-weight:bold;color:#ffe4ad;',`${offset/cap+1} / ${Math.ceil(all.length/cap)}`),button('next',pageBtn,'›')]:[]
  if(directory){
  const from=Math.floor(cursor/batch)*batch,letters=[...new Set(pages.map(k=>k[0].toUpperCase()))].filter(k=>/[A-Z]/.test(k))
  content=box('height:75%;','',[box(rowStyle+'height:12%;justify-content:space-between;'+f(17),'',[box(green,'FRANCHISES   /   '+pages.length),button('directory',pageBtn,'‹  Cast')]),
@@ -147,7 +155,7 @@ export function select(p,nav,photos=[]){
  const hit=button(i,fill+'background:linear-gradient(transparent 58%,#06131b88 76%,#081620 89%);','',[...badge,box(`position:absolute;bottom:8%;left:6%;width:92%;text-align:left;color:#fff1cd;text-shadow:0 3px #0d111a;font-weight:900;letter-spacing:-.03em;font-size:${Math.max(8,width*.084)}px;`,(names[i]||items[i].name).toUpperCase())])
  const icon=button('bio'+i,center+'position:absolute;right:6%;top:6%;width:2em;height:2em;border-radius:50%;border:1px solid #ffffffac;background:#102029cc;font:italic bold '+Math.max(9,width*.068)+'px Georgia;','i')
  return box(`position:absolute;left:${left}px;top:${cardY-h*.125}px;width:${width}px;height:${height}px;overflow:hidden;border:3px solid ${idx===i?'#ff5234':'#7a878e'};${idx===i?'transform:scale(1.045);box-shadow:0 0 22px #ff432d8c;':''}`+(worn?image(worn,'center top','100% auto')+'background-color:#112332;box-shadow:inset 0 0 12px #8fd4fd36;':(items[i].portrait||portraits[i]?image(items[i].portrait||portraits[i]):'background:#19374b;')),'',[hit,icon])})
- content=box('height:75%;position:relative;','',[box(center+'position:absolute;top:1%;width:100%;height:10%;gap:1em;','',[button('frPrev',center,'',[capKey(pointer.touch?'‹':v.lt.label?'L1':'PgUp')]),button('directory',pageBtn+'border-radius:3em;gap:.8em;','',[...(pointer.touch?[]:[capKey(v.lt.label?'L3':'F')]),box('',(cast[idx]?.universe||'Franchise')+'   ▾')]),button('frNext',center,'',[capKey(pointer.touch?'›':v.lt.label?'R1':'PgDn')])]),...(!all.length?[box(center+'height:85%;','NO MATCHES')]:[]),...tiles,...(all.length?[box(center+`position:absolute;bottom:13%;width:100%;height:13%;flex-wrap:wrap;gap:.6em;text-align:center;`+f(tall?12:17),'',[box('font-weight:900;color:#ffcc87;',hero.name),box('color:#d3e2ea;',[...new Set([hero.universe,hero.subcategory].filter(Boolean))].join(" • ")),box('font-weight:700;',' / '+equipped(p,hero).name)]),box(center+'position:absolute;bottom:1%;width:100%;gap:1em;'+f(16),'',[...pagesUI,button('ok',hot+'padding:.42em 2em;',locked?'UNLOCK    ›':'DEPLOY    ›')])]:[])])
+ content=box('height:75%;position:relative;','',[box(center+'position:absolute;top:1%;width:100%;height:10%;gap:1em;','',[button('frPrev',center,'',[capKey(pointer.touch?'‹':v.lt.label?'L1':'PgUp')]),button('directory',pageBtn+'border-radius:3em;gap:.8em;','',[...(pointer.touch?[]:[capKey(v.lt.label?'L3':'F')]),box('',(cast[idx]?.universe||'Franchise')+'   ▾')]),button('frNext',center,'',[capKey(pointer.touch?'›':v.lt.label?'R1':'PgDn')])]),...(!all.length?[box(center+'height:85%;','NO MATCHES')]:[]),...tiles,...(all.length?[box(center+`position:absolute;bottom:13%;width:100%;height:13%;flex-wrap:wrap;gap:.6em;text-align:center;`+f(tall?12:17),'',[box('font-weight:900;color:#ffcc87;',hero.name),box('color:#d3e2ea;',[...new Set([hero.universe,hero.subcategory].filter(Boolean))].join(" • ")),box('font-weight:700;',' / '+equipped(p,hero).name)]),box(center+'position:absolute;bottom:1%;width:100%;gap:1em;'+f(16),'',[button('ok',hot+'padding:.42em 2em;',locked?'UNLOCK    ›':'DEPLOY    ›')])]:[])])
  if(all.length&&!details)windows=[box(fill+'background:#102634;')]
  }
  const foot=box(center+'height:11%;gap:1em;flex-wrap:wrap;'+f(tall?11:16),'',[['ok','Enter','✕',directory||world?'Select':'Deploy'],['back','Backspace','○','Back'],['search','T','△','Search'],...(!directory&&!world&&!search?[['skins','C','R2','Skins'],['info','I','□','Profile']]:[]),...(v.inGame?[['pause','Esc','Options','Resume']]:[])].map(([k,b,d,t])=>button(k,center,'',[hint(v.lt.label?d:b,t)])))
