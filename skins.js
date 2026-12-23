@@ -20,9 +20,9 @@ function badge(){return box(abs+'bottom:4%;right:4%;height:1.55em;width:1.55em;b
 function padlock(){return box(abs+center+'inset:0;background:#08192c88;','',[box('position:relative;width:1.3em;height:1em;border-radius:3px;background:#fff1ce;','',[box(abs+'left:15%;width:70%;height:.9em;top:-.66em;border:2px solid #fff1ce;border-radius:50% 50% 0 0;')])])}
 function filter(s){s.clickedSkin=null;let tab=s.tabs[s.tab];s.list=tab.id===null?s.tabs.length===1?s.hero.skins:s.tabs.slice(1).flatMap(c=>s.hero.skins.filter(o=>o.categoryId===c.id)):s.hero.skins.filter(a=>a.categoryId===tab.id);if(!s.list.includes(s.skin))s.skin=s.list[0];s.first=0;s.slide=null;s.refresh=true;s.reveal=true}
 export function openSkins(p,i){let hero=cast[i],cat=hero.skinCategories.map(c=>typeof c==="string"?{id:c,label:c,sortOrder:0}:c).filter(c=>hero.skins.some(o=>o.categoryId===c.id)).sort((a,b)=>a.sortOrder-b.sortOrder),skin=equipped(p,hero)
- const s=p.fittingRoom={hero,i,skin,tabs:i===21?cat:cat.length>1?[{id:null,label:'All'},...cat]:[{id:null,label:cat[0]?.label||'All'}],tab:i===21&&skin.slot===5?1:0,queue:[skin,...hero.skins.filter(o=>o!==skin)],actor:{},failed:new Set(),angle:Math.PI,speed:0,zoom:0,target:0,wait:true,px:pointer.x,py:pointer.y}
+ const s=p.fittingRoom={hero,i,skin,tabs:i===21?cat:cat.length>1?[{id:null,label:'All'},...cat]:[{id:null,label:cat[0]?.label||'All'}],tab:i===21&&skin.slot===5?1:0,queue:[skin,...hero.skins.filter(o=>o!==skin)],actor:p.prismActor||{},failed:new Set(),angle:Math.PI,speed:0,zoom:0,target:0,wait:true,px:pointer.x,py:pointer.y}
  for(let c of having('eye'))s.look=[c.eye.look.turn,c.eye.look.tilt]
- filter(s);tick();layout(p,s);spin(s,0)
+ p.prismActor=null;filter(s);tick();layout(p,s);spin(s,0)
 }
 function layout(p,s){
  const first=!s.root;if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false
