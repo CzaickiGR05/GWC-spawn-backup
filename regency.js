@@ -1,0 +1,13 @@
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export const local=true,schema='bool'
+export const shader=material({}, {},0,{fragment:`if(c.normal.y>.9&&c.at.y<4.08){let p=c.at.xz;let t=grained(p*.64).x;let v=abs(sin(p.x*3.+p.y*1.6+t*5.+grained(p*4.).x*.5));s.color=vec3f(.023,.03,.033)+.12*(1.-smoothstep(.01,.13,v));s.roughness=.13;}`})
+export function mesh(m){build(m,g=>{const black=[.21,.016,259],steel=[.68,.023,235],silver=[.88,.014,230],jade=[.37,.085,174],light=[.98,.077,83],glass=[.28,.04,207];function b(c,x,y,z,w,h,d){g.color(...c);g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2])}function bar(c,a,v,r){g.color(...c);g.cylinder(a,v,r,r,18)}
+b(black,0,.006,-22,61.8,.038,43.85);b(steel,0,0,9,77,.059,18);g.roughness(.24);g.metalness(.49)
+for(let s of [-1,1]){for(let i=0;i<4;i++){let x=s*(5+i*7);bar(silver,[x,0,3],[x,12,3],.79);for(let j=1;j<7;j++)bar(steel,[x,j*1.8,3],[x,j*1.8+.027,3],.8);b(glass,x,0,.33,6.98,12,.17);for(let j=-2;j<=2;j++)b(steel,x+j*1.4,0,.44,.053,12,.08);for(let j=0;j<16;j++)b(steel,x,3.4+j*.52,.48,7,.073,.16)}
+for(let j=0;j<4;j++){let z=-5-j*10;bar(silver,[s*13,0,z],[s*13,12,z],.64);for(let q of [-1,1])bar(steel,[s*13,2,z],[s*13+q*3,11.9,z],.24)}
+for(let j=0;j<3;j++){let z=-6-10*j;b(black,s*30,0,z,1,7,9.8);b(jade,s*29,3,z,2,.87,9.8);g.emissive(.78,.14,193,3);for(let y of [3,3.24,3.86])b(silver,s*27.94,y,z,.09,.063,9.8);g.emissive(0,0,0,0)}
+for(let z of [-7,-20]){let x=s*6;b(black,x,0,z,1.5,.89,3.4);b(steel,x,.86,z,1.6,.11,3.5);for(let j=0;j<26;j++){let a=j*2.4;bar(jade,[x,.95,z],[x+Math.cos(a)*.8,1.42+j%5*.18,z+Math.sin(a)*1.52],.073)}}}
+b(black,0,3.3,2.3,59,1,4.6);b(black,0,11.8,2.3,62,.4,4.6);g.emissive(...light,2);for(let j=-36;j<=36;j++)b(light,j*.77,3.24,4.1,.16,.07,.16);for(let i=0;i<10;i++)b(light,0,11.75,-2-i*4,58,.12,.18);g.emissive(0,0,0,0)
+g.translate(9,0,14);b(black,0,0,0,6.6,1.65,1.86);g.translate(0,1.64,0);g.color(...silver);g.metalness(.68);g.extrude([[-1.86,0],[-2.8,1.55],[-2.32,2.89],[.54,4.24],[1.97,4.12],[-1.71,2.05],[-1.13,.97],[2.26,2.99],[1.96,1.68],[.98,.72],[-.39,0]],.84,.035);g.translate(1.54,3.19,0);g.rotate(0,0,.53);g.color(...steel);g.sphere([0,0,0],[1.16,.65,.84],40);g.color(...black);for(let j=0;j<32;j++){let a=j*2.4,x=.63*Math.cos(a),y=.3*Math.sin(a*3);g.sphere([x,y,.835*Math.sqrt(1-x*x/1.35-y*y/.43)],[.135,.069,.044],8)}
+})}
