@@ -51,7 +51,7 @@ export function dress(g,cut,k,kit){
  if(cut===15){seam(silver,i,[[.53,1.2],[.475,.59],[.383,.27],[.31,.01]],.004,.013);plate(silver,i*.018,.291,-.188,.015,.03,.005,.005);for(let j=0;j<4;j++)plate(slate,i*.018,.3-.007*j,-.194,.009,.001,.001,.0005)}
  if([13,16,17,19].includes(cut)){
  let a=cut===19?i*.29:cut===16?.57:.43,L=[[.055,a*.4,PI],[.23,a*.56,PI],[.385,a,PI],[.47,.67,PI],[.523,.84,PI]]
- band(jacket,i,L,.016,24);seam(cut===17?silver:cut===16?linen:slate,i,L,.005,.023)
+ band(jacket,i,L,.016,24);seam(cut===17?silver:cut===16?linen:slate,i,L.map(([height,angle])=>[height,angle]),.005,.023)
  band(cut===16?linen:cut===13?gray:ink,i,[[.29,a*.77,a*.79],[.424,.51,1.03],[.446,.58,.82],[.47,.63,1.14],[.525,.8,1.4]],.027)
  for(let j=0;j<6;j++)button(cut===17?red:silver,i,.1+j*.05,a*(.48+j*.09)+.06,.007,.025)
  if(cut===17)for(let j=0;j<16;j++)seam(cream,i,[[.13,j*.021],[.38,j*.021],[.45,j*.026]],.002,.009)
