@@ -1,7 +1,7 @@
 import {unlocked,cast} from './catalog'
 export const wlaVU={id:'vu_cap_1942_harley_wla',name:'1942 Harley-Davidson WLA',ownerCharacter:'Captain America',universe:'Marvel',isUnlocked:true,gannoidsValue:1942}
 export const fleet=[{id:0,dial:'pursuit',name:"Brody's Blazer",hero:0,sea:false,w:1.06,l:2.47},{id:1,dial:'pilot',name:'Orca',hero:1,sea:true,w:1.91,l:5.6},{...cast[3].vu,id:8,vuId:'spider_mobile',hero:3,dial:'web',sea:false,w:1.21,l:2.42},{...cast[4].vu,id:16,hero:4,vuId:cast[4].vu.id,dial:'deuce',w:1.15,l:2.23,sea:false},{...wlaVU,id:24,vuId:wlaVU.id,hero:7,dial:'wla',w:.46,l:1.13,sea:false},{...cast[8].vu,id:26,vuId:cast[8].vu.id,hero:8,dial:'primavera',w:.395,l:.95,sea:false},{...cast[10].vu,id:30,vuId:cast[10].vu.id,hero:10,dial:'broadcast',sea:false,w:1.09,l:2.6},{...cast[18].vu,id:40,vuId:cast[18].vu.id,hero:18,dial:'rail',sea:false,w:.84,l:1.05},{...cast[19].vu,id:42,vuId:cast[19].vu.id,hero:19,dial:"airliner",sea:false,w:11.36,l:11.28}]
-fleet.push({...cast[21].vu,id:44,vuId:'corvette_rc',hero:21,dial:'web',w:.262,l:.54,sea:false})
+fleet.push({...cast[21].vu,id:44,vuId:'corvette_rc',hero:21,dial:'pink',w:.262,l:.54,sea:false})
 export function tiny(p){let h=cast[p.voyage.hero];return h.isTinyCharacter||h.characterHeightMeters<=.95||p.size.y<=.95}
 export const byId=new Map(fleet.map(v=>[v.id,v]))
 let list=[],index=0

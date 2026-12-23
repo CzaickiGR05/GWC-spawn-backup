@@ -62,8 +62,8 @@ function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:non
 let placingFor
 function clear(){if(placingFor)placingFor.vuPlacement=false;placingFor=null;sending=false;if(ghost)destroy(ghost);ghost=null}
 import {ground as blockHeight} from './overworld'
-function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';k=def.sea;let voxel=mainCamera.at.space===10&&!def.sea;let skip=t=>voxel&&(t?.quarry<256||t?.quarry>=512)||!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
-for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=!k&&car&&car.at.y>deck-2&&runway(x,z)?deck:k?column(X,Z,mainCamera.at.space):pavement(X,Z,car?.at.y??mainCamera.at.y-2);if(k){if(placing&&(y> -2.16||mainCamera.at.y>770&&runway(x,z)))reason='Find deeper water';hi=Math.max(hi,y)}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
+function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';k=def.sea;let voxel=mainCamera.at.space===10&&!def.sea;let skip=t=>def.id===44&&(t?.player||t?.rolling!==undefined)||voxel&&(t?.quarry<256||t?.quarry>=512)||!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
+for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=!k&&car&&car.at.y>deck-2&&runway(x,z)?deck:k?column(X,Z,mainCamera.at.space):pavement(X,Z,car?.at.y??mainCamera.at.y-2);if(def.id===44){let ground=raycast([mainCamera.at.space,X,car?car.at.y+.54:mainCamera.at.y+.4,Z],[0,-1,0],4,skip);if(ground)y=ground.y}if(k){if(placing&&(y> -2.16||mainCamera.at.y>770&&runway(x,z)))reason='Find deeper water';hi=Math.max(hi,y)}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
 // Terrain and props are separate: sweep the chassis against props, test individual ledges against the previous footprint.
 if(voxel&&!placing&&car){
  let b=car.at,C=cos(car.rotation.y),S=sin(car.rotation.y)
@@ -88,7 +88,7 @@ if(!placing&&!k&&car?.at.y>18&&Math.abs(x+3130)<680&&Math.abs(z-752)<680&&!runwa
  break
  }
 }
-for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([mainCamera.at.space,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit&&(k?!!hit.thing?.at:hit.thing?.at||lo>-.47&&roadsD(x,z)>5.6)){reason='Not enough clearance';break}}}
+for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (def.id===44?[.16,.32]:k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([mainCamera.at.space,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit&&(k?!!hit.thing?.at:hit.thing?.at||lo>-.47&&roadsD(x,z)>5.6)){reason='Not enough clearance';break}}}
 if(placing&&!reason)for(let v=-l;v<=l;v+=.6){if(raycast([mainCamera.at.space,x+s*v-c*w,h+1-v*pitch-w*roll,z+c*v+s*w],[c,roll,-s],2*w,skip)){reason='Space blocked';break}}
 for(let o of near([mainCamera.at.space,x,h,z],k?10:7,'cape'))if(o.cape>=21&&o.cape<=23){let dx=o.at.x-x,dz=o.at.z-z;if(abs(dx*c-dz*s)<w+.16&&abs(dx*s+dz*c)<l+.16)reason='Tree in the way'}
 return [h,pitch,roll]}
