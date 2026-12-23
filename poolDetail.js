@@ -57,7 +57,7 @@ export function finish(kit){
   }
   if(i===4||i===5){let y=i===4?-127:-169,w=i===4?87:69;shell(edge,[[y-4,w-2,w],[y,w,w+2],[y+5,w,w+2]],24)}
   if(i===6)for(let s of pair)seam(K,[[s*48,-217,-99],[s*69,-262,-74],[s*70,-320,-39]],5)
-  if(i===9&&bright){b(gold,0,76,-83,54,38,250,4);for(let s of pair)for(let j=0;j<6;j++)b(K,27*s,79,-20+7*j,2,27,3,1)}
+  if(i===9&&(bright||id===2)){b(gold,0,76,-83,54,38,250,4);for(let s of pair)for(let j=0;j<6;j++)b(K,27*s,79,-20+7*j,2,27,3,1)}
  }
  if(id===10&&i===1){
   // Right chest flash. Split the silhouette into two mirrored serrated half leaves.

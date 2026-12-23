@@ -455,3 +455,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Pause and map now stop simulation time while keeping menu controls live.
 2026-12-23 • Cast vertical navigation stays inside franchise. Shoulder buttons, Page Up/Down and explicit franchise controls still switch.
 2026-12-23 • Cast/world search: large live results with a pad-only keyboard. Triangle opens / applies, Square erases, R1 spaces.
+2026-12-23 • TVA Fresh only: switch both standard pistols to polished gold, in holsters and drawn.
