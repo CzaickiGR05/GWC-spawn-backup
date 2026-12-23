@@ -52,7 +52,7 @@ fn sunsetCA()->f32{return select(0.,smoothstep(4880.,5810.,-camera.at.x)*(1.-smo
 fn westernDusk()->f32{return (1.-sunsetCA())*smoothstep(4980.,8140.,-camera.at.x);}
 // One low moon for the sky and the reflected rays in the lake.
 fn crystalSky(ray:vec3f)->vec3f{
- let moon=normalize(vec3f(.285,.165,-1.));
+ let moon=normalize(vec3f(.18,.166,-1.));
  let d=distance(ray,moon);
  let base=mix(vec3f(.098,.161,.251),vec3f(.012,.031,.083),smoothstep(-.08,.62,ray.y));
  let glow=vec3f(.72,.84,1.)*(.44*exp(-8.*d)+.72*exp(-28.*d));
@@ -219,7 +219,7 @@ fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(a
  if(hudsonSky()){return color*(key*vec3f(1.12,1.035,.943)+lamps+fill*vec3f(.99,1.055,1.105));}
  return color*(key+lamps+fill); }
 fn fog(at:vec3f)->vec4f{
- if(u32(camera.space)==9u){return vec4f(.12,.19,.28,.0016+.012*exp(-abs(at.y-1.)*.33));}let bank9=1.-smoothstep(1.,25.,at.y);
+ if(u32(camera.space)==9u){return vec4f(.12,.19,.28,.0016*exp(-max(0.,at.y-14.)*.044)+.012*exp(-abs(at.y-1.)*.33));}let bank9=1.-smoothstep(1.,25.,at.y);
  if(hudsonSky()){return vec4f(mix(vec3f(.49,.71,1.),vec3f(.196,.275,.398),westernDusk()),.000009+.000014*bank9);}
  return vec4f(.74,.84,.95,select(0.,.000006+.000041*bank9,u32(camera.space)==1u));
 }
