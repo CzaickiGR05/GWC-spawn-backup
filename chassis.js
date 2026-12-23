@@ -7,8 +7,8 @@ import {raycast} from 'lib/ray'
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)), wheels=[[-.89,-1.53],[.89,-1.53],[-.89,1.53],[.89,1.53]]
 export function pavement(x,z,level=0){if(mainCamera?.at?.space===9)return column(x,z,9);if(level>deck-3&&runway(x,z))return deck;if(x< -1500){let bridge=spanAt(x+3000,z);if(bridge>0)return bridge;let h=column(x,z,7);if(z>=115.45&&z<=194&&Math.abs(x+3000)<8.2){let k=clamp((z-138)/56,0,1),y=7.21-7.03*k*k*(3-2*k);if(level>y-1.3)return Math.max(y,h)}if(z>=48.5&&z<=121&&Math.abs(x+3000)<46){let k=clamp((102.5-z)/54,0,1),deck=7.21-7.08*k*k*(3-2*k),d=Math.abs(Math.hypot(Math.max(0,Math.abs(x+3000)-27),Math.max(0,z-102.5))-13);if(d<5.3+5.2*clamp((76-z)/26,0,1)&&level>deck-1.25)return Math.max(deck,h)}return h}let h=column(x,z,(x< -1500?7:x>950?4:1));if((Math.abs(x-380)<4.48&&z>=41&&z<=81)||(Math.abs(z-156)<1.98&&x>=443&&x<=475))return Math.max(.025,h);return h}
 function sample(t){if(t.at.y>deck-3&&runway(t.at.x,t.at.z))return [deck,deck,deck,deck];if(t.at.y>15&&t.at.y<=deck+1&&Math.abs(t.at.x+3130)<680&&Math.abs(t.at.z-752)<680)return [-1.45,-1.45,-1.45,-1.45];let a=t.rotation.y,c=Math.cos(a),s=Math.sin(a)
-return (t.motorArt===26?[[-.035,-.66],[.035,-.66],[-.035,.66],[.035,.66]]:t.motorArt===24?[[-.04,-.74],[.04,-.74],[-.04,.74],[.04,.74]]:wheels).map(([u,v])=>{let x=t.at.x+u*c+v*s,z=t.at.z-u*s+v*c,h=pavement(x,z,t.at.y),hit=raycast([t.at.space,x,h+.78,z],[0,-1,0],2,o=>o===t||o.pedestrian||o.rolling!==undefined||o.portraitBody||o.player);let dirt=t.motorArt===26?(t.loose||0)*.4:x< -1500?0:clamp((roadsD(x,z)-3.6)*.85,0,1);return (hit&&Math.abs(hit.y-h)<.46?hit.y:h)+(.006+.046*dirt)*(Math.sin(x*2+z*3)+.55*Math.sin(x*5-z*4))})}
-function contacts(t){if(t.motorArt===8&&t.rims?.length===5)for(let i=0;i<4;i++)t.rims.push(spawn({rolling:14,at:[t,0,0,0],rotation:[0,0,0],passable:true}));if(!t.rims){t.rims=(t.motorArt===30?[31,32,31,32,5]:t.motorArt===26?[27,27,28]:t.motorArt===24?[25,25]:t.motorArt===16?[17,18,19,20,21,22,22,22,22]:t.motorArt===8?[9,10,11,12,13,14,14,14,14]:[3,4,3,4,5]).map(rolling=>spawn({rolling,at:[t,0,0,0],rotation:[0,0,0],passable:true}));t.spin=0;t.sink=0}return t.rims}
+return (t.motorArt===40?[[-.64,-.72],[.64,-.72],[-.64,.72],[.64,.72]]:t.motorArt===26?[[-.035,-.66],[.035,-.66],[-.035,.66],[.035,.66]]:t.motorArt===24?[[-.04,-.74],[.04,-.74],[-.04,.74],[.04,.74]]:wheels).map(([u,v])=>{let x=t.at.x+u*c+v*s,z=t.at.z-u*s+v*c,h=pavement(x,z,t.at.y),hit=raycast([t.at.space,x,h+.78,z],[0,-1,0],2,o=>o===t||o.pedestrian||o.rolling!==undefined||o.portraitBody||o.player);let dirt=t.motorArt===26?(t.loose||0)*.4:x< -1500?0:clamp((roadsD(x,z)-3.6)*.85,0,1);return (hit&&Math.abs(hit.y-h)<.46?hit.y:h)+(.006+.046*dirt)*(Math.sin(x*2+z*3)+.55*Math.sin(x*5-z*4))})}
+function contacts(t){if(t.motorArt===8&&t.rims?.length===5)for(let i=0;i<4;i++)t.rims.push(spawn({rolling:14,at:[t,0,0,0],rotation:[0,0,0],passable:true}));if(!t.rims){t.rims=(t.motorArt===40?[41,41,41,41]:t.motorArt===30?[31,32,31,32,5]:t.motorArt===26?[27,27,28]:t.motorArt===24?[25,25]:t.motorArt===16?[17,18,19,20,21,22,22,22,22]:t.motorArt===8?[9,10,11,12,13,14,14,14,14]:[3,4,3,4,5]).map(rolling=>spawn({rolling,at:[t,0,0,0],rotation:[0,0,0],passable:true}));t.spin=0;t.sink=0}return t.rims}
 const tuning=spawn({chassis:{value:1,min:.3,max:2}})
 export const schema='range'
 export function settle(t,dt,speed,old,yaw){let h=sample(t),y=h.reduce((s,v)=>s+v,0)/4-.012;contacts(t)
@@ -16,6 +16,7 @@ let van=t.motorArt===30,scooter=t.motorArt===26,ford=t.motorArt===16,buggy=t.mot
 if(t.flats){y-=.15*t.flatCount/4;y+=.009*Math.sin(t.spin*5)}
 let accel=clamp((speed-old)/Math.max(dt,.001),-12,9),pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/6.12)+accel*(van?.019:ford?.016:buggy?.014:.011)*tuning.chassis.value,roll=Math.atan((h[1]+h[3]-h[0]-h[2])/3.56)+clamp((t.corner??-speed*yaw)*(van?.032:buggy?.023:.018)*tuning.chassis.value,-.18,.18)
 if(t.motorArt===24){pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/2.96)+accel*.009;roll=clamp(speed*yaw*.098,-.57,.57)}
+if(t.motorArt===40){pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/2.88)+accel*.014;roll=Math.atan((h[1]+h[3]-h[0]-h[2])/2.56)+clamp(t.corner*.022||0,-.16,.16)}
 if(scooter){
  pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/2.64)+accel*.0125*tuning.chassis.value
  roll=clamp(Math.atan(speed*yaw/9.81),-.51,.51)
@@ -42,6 +43,7 @@ if(!t.traffic&&t.damage){let bike=t.motorArt===24||t.motorArt===26
  let o=spawn({rolling:r.rolling,passable:true,at:[t.at.space,t.at.x+x*c+z*s,t.at.y+r.at.y,t.at.z-x*s+z*c],rotation:[r.rotation.x,a,0],ends:time.now+14})
  o.looseWheel={x:side*c*3-v*s,y:t.ruined?5:1.4,z:-side*s*3-v*c,r:bike?.29:.42,age:0};r.lostWheel=true;r.size=[.0001,.0001,.0001];t.lostAxle=true
  }}
+if(t.motorArt===40){for(let i=0;i<4;i++){let x=i%2?.64:-.64,z=i<2?-.72:.72;rims[i].at=[t,x,.246+clamp(h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z),-.07,.08),z];rims[i].rotation=[t.spin*1.9,i<2?-(t.turnInput||0)*.35:0,0]}continue}
 if(t.motorArt===26){
  const travel=t.roadV||0,turn=t.barYaw=-(t.turnInput||0)*.54/(1+.011*travel*travel)
  let handle=rims[2];handle.at=[t,0,0,-.5];handle.rotation=[0,turn,0]

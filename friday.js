@@ -15,7 +15,7 @@ function part(parent,id,x,y,z,r=0,u=0,b=0){let l=o.bits[i]||(o.bits[i]=spawn({ho
 if(v.seat){
  const car=v.seat,k=car.motorArt,bike=k===24,scoot=k===26,boat=k===1,ford=k===16,bug=k===8,taxi=car.taxi!==undefined
  // Pelvis and controls in chassis coordinates. The gameplay capsule rides at its seat marker, not foot level.
- const [x,y,z,pitch]=bike?[0,.919,.21,-.29]:scoot?[0,.91,.18,-.25]:boat?[0,4.27,1.79,-.1]:ford?[-.347,.82,.12,-.11]:bug?[-.42,.886,.068,-.13]:[-.45,taxi?.62:1.013,.125,-.095]
+ const [x,y,z,pitch]=k===40?[0,.97,.18,-.1]:bike?[0,.919,.21,-.29]:scoot?[0,.91,.18,-.25]:boat?[0,4.27,1.79,-.1]:ford?[-.347,.82,.12,-.11]:bug?[-.42,.886,.068,-.13]:[-.45,taxi?.62:1.013,.125,-.095]
  const body=part(o,0,x-p.at.x,y-p.at.y+.9,z-p.at.z,pitch)
  part(body,1,0,.831,-.084,-pitch-.07)
  for(let side of [-1,1]){
