@@ -452,3 +452,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Free flight now carries the off-hand leg through release, switching knees and delaying heel motion until the next web. Applies in the gap and through release flips.
 2026-12-23 • Swing arms now draw in under tension, sweep through release and counterbalance in free flight. My arm swing default is 1, independent of leg swing.
 2026-12-23 • All 18 playable rigs have personal rest gestures atop breathing and gaze shifts. My timing: settle after .42s of standing, repeat at staggered 6.8–9.4s intervals.
+2026-12-23 • Pause and map now stop simulation time while keeping menu controls live.
