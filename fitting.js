@@ -107,10 +107,13 @@ const proofs={
  "brody_summer": "cdn/value.1ea8c9fe7282654fce063047c6bbaea466414619c425b4499c006603c6079b3a.webp"
 }
 import {thorPhotos} from './odinson'
+const centeredStudio=new Map()
+function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
+export function tileBust(i,s){return needsStudio(i,s)?centeredStudio.get(s):bust(i,s)}
 export function bust(i,s){if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
-function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){if(b.heroForge>=601&&b.heroForge<=621)for(let o of b.shell||[])if(o.at)destroy(o);for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
+function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){if(b.heroForge>=601&&b.heroForge<=621||b.heroForge===701)for(let o of b.shell||[])if(o.at)destroy(o);for(let o of b.bits||[])destroy(o);destroy(b);actor.performer=null}}
 function model(slot,i,skin,point,height,turn){
  const person=i>=8&&i!==13||i>=2&&i<6?null:costume(rigs,i,skin)
  if(slot.performer?.avatar&&!slot.performer.heroForge||slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
@@ -124,7 +127,7 @@ function model(slot,i,skin,point,height,turn){
  slot.mount.at=[5,x,base,z];slot.mount.rotation.y=turn
  if(i===7&&!slot.shield)slot.shield=spawn({buckler:1+(skin.visualOverride.shield||0),at:[slot.mount,-.37,1.12,-.23],rotation:[0,.54,0],passable:true})
  if(!slot.performer)slot.performer=spawn({...(loftOf(skin)?{loft:loftOf(skin)}:{}),printRun:edition(skin),brine:!!skin.visualOverride?.drenched,heroForge:forgeBody(i,skin),fitting:true,passable:true,at:[slot.mount,0,r.height/2,0],avatar:{grounded:true,sheltered:true,person},rotation:[0,0,0],size:[r.width,r.height,r.width]})
- let b=slot.performer;b.avatar.grounded=true;if(time.scale===0&&i===6&&skin.quartz&&!b.forged)forgeOne(b);if(i===13)regalia(b,{},skin,0);if(i===7&&!skin.visualOverride.service)wings(b);if(i===7&&slot.shield)strap(slot.shield,b)
+ let b=slot.performer;b.avatar.grounded=true;if(time.scale===0&&(i===6&&skin.quartz||needsStudio(i,skin))&&!b.forged)forgeOne(b);if(i===13)regalia(b,{},skin,0);if(i===7&&!skin.visualOverride.service)wings(b);if(i===7&&slot.shield)strap(slot.shield,b)
  pose(b,'chest',-.017+.013*Math.sin(time.now*2),.036,0,.56);pose(b,'head',i===1?.123:-.024,.06*Math.sin(time.now*.74),.016,.62)
  }
  return [5,x,base,z]
@@ -134,7 +137,7 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  createImageBitmap(canvas,{hud:false}).then(im=>{
  const sheet=new OffscreenCanvas(384,336),ctx=sheet.getContext('2d');let sx=im.width/W,sy=im.height/H
  ctx.drawImage(im,(x-l*.5)*sx,(y-l*.4375)*sy,l*sx,l*.875*sy,0,0,384,336);im.close();return sheet.convertToBlob({type:'image/webp',quality:.94})
- }).then(file=>{if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
+ }).then(file=>{if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));if(s.photo&&needsStudio(s.i,skin))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
@@ -145,11 +148,16 @@ export function spin(s,dt){
  s.cameraAt=[5,-pos[0],50-pos[1]+60,-pos[2]]
  s.cameraAt[2]+=focus;let at=model(s.actor,i,s.skin,[0,60+focus,0],focus,s.angle),r=dragon?2.53:1.94
  if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
+ if((i===6||i===7)&&s.centerRevision!==centeredStudio){
+  s.centerRevision=centeredStudio
+  let target=s.hero.skins.find(t=>needsStudio(i,t))
+  if(target&&!centeredStudio.has(target)){drop(s.photo);s.age=0;s.failed.delete(target);s.queue=[target,...s.queue.filter(t=>t!==target)];s.refresh=true}
+ }
  if(!s.photo)s.photo={}
  let next=s.queue[0]
  if(next){
- if(bust(i,next)||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
- let spot=locate(bx,by,(i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?([20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:(next.quartz||next.lehighRefit)?.71:i===7?.84:i<2?.635:.81)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
+ if(tileBust(i,next)||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
+ let spot=locate(bx+(needsStudio(i,next)?.072*bw:0),by,(i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?([20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:(next.quartz||next.lehighRefit)?.71:i===7?.84:i<2?.635:.81)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?([20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:i===13?1.67:(next.quartz||next.lehighRefit)?1.54:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+(dt||1/80)
