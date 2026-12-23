@@ -222,16 +222,16 @@ fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(a
 fn fog(at:vec3f)->vec4f{
  if(u32(camera.space)==9u){// Advect the banks in world space, with finer curls lifted off the lake.
  let q=at.xz-vec2f(.58,.21)*camera.time;
- let wide=grained(q*.00041+at.y*.00031).xy;
- let folds=grained(q*.00124+wide*.007+vec2f(.00045,-.00031)*at.y).yx;
- let wisps=grained(q*.0031+folds*.009+vec2f(.0013*at.y,camera.time*.00039)).x;
+ let wide=grained(q*.00041+at.y*.00031).xy+vec2f(.5);
+ let folds=grained(q*.00124+wide*.007+vec2f(.00045,-.00031)*at.y).yx+vec2f(.5);
+ let wisps=grained(q*.0031+folds*.009+vec2f(.0013*at.y,camera.time*.00039)).x+.5;
  let vapor=wide.x*.44+folds.x*.34+wisps*.22;
  let banks=smoothstep(.33,.72,vapor);
  let h=at.y+1.34;
  let low=exp(-max(h,0.)/(1.3+4.6*banks))*smoothstep(-2.,.1,h);
  let ribbon=exp(-abs(h-.6-3.5*wide.y-1.3*folds.y)*.84);
  let forest=exp(-max(0.,h-9.)*.057);
- let density=.00072+forest*(.0009+.0046*banks)+low*(.003+.023*banks)+ribbon*.013*banks;
+ let density=.00072+forest*(.0009+.0066*banks)+low*(.003+.023*banks)+ribbon*.013*banks;
  return vec4f(mix(vec3f(.21,.32,.47),vec3f(.52,.67,.81),.26+.48*banks),density);}let bank9=1.-smoothstep(1.,25.,at.y);
  if(hudsonSky()){return vec4f(mix(vec3f(.49,.71,1.),vec3f(.196,.275,.398),westernDusk()),.000009+.000014*bank9);}
  return vec4f(.74,.84,.95,select(0.,.000006+.000041*bank9,u32(camera.space)==1u));
