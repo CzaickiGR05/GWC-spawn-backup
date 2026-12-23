@@ -424,3 +424,5 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • Crystal Lake cars are summon-only. Removed the automatic Blazer at eight stops per creator.
 
 2026-12-23 • Crystal Lake signs use fixed world orientation instead of facing the camera, so lettering stays attached as the view turns.
+
+2026-12-23 • Crystal Lake now has four voiced reactions per speaking profile including Smart Hulk. First after 2 quiet seconds, rotation every 48s; silent outfits excluded. Dedicated world slot replaces accidental low-health cue.

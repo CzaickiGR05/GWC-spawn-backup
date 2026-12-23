@@ -1,3 +1,4 @@
+import {lakeVisit} from './lakeVisit'
 import {firstGear} from './ignitionLines'
 import {deckLines} from './deckLines'
 import {cast} from './catalog'
@@ -9,16 +10,16 @@ export function wander(p,busy){
  const v=p.voyage,h=v.hero,t=time.now,r=v.destination,j=p.ramble??={books:{}}
  if(h===4||h===17||v.mode!==3||!v.inGame||v.hp<=0||v.story||p.crossing||p.relay||p.showroom||p.fittingRoom||h===8&&equipped(p,cast[h]).disableVoiceLines){stop(j);j.prev=null;return}
  const key=h===12&&merged(p)?16:h>4?h-1:h,m=p.motion.move,ride=v.seat||p.deck?.boat,b=j.prev,s=j.prev={key,r,hp:v.hp,ride,wet:m.swims,g:v.gannoidsBalance,ready:v.charge>=100,speed:Math.hypot(m.x,m.z),vy:m.vy,air:m.airborne}
- if(!b||b.key!==key||r!==b.r){stop(j);j.visit=t+9;j.next=t+1;j.rest=t+29;return}
+ if(!b||b.key!==key||r!==b.r){stop(j);j.visit=t+(r===4?2:9);j.next=t+1;j.rest=t+29;return}
  if(s.speed>.4||ride||s.air)j.rest=t+26
  if(busy||v.fire.held||v.fight.pressed||p.bark?.playing||p.applauseAt>t||p.fallState||v.hit>.1||p.enemyHitAt>t-5||p.riotActive||p.valeCombat>t||v.boss||p.gamma?.vocal?.playing||p.gamma?.taunt?.playing){if(j.voice?.playing)stop(j);j.next=t+3;return}
  if(t<j.next||j.voice?.playing)return
  const book=j.books[key]??={count:{},seen:{}}
- let i=s.hp<43&&b.hp>=43?12:s.hp===100&&b.hp<100?14:b.air&&!s.air&&b.vy< -8?16:b.wet&&!s.wet?18:s.g>b.g?20:ride?.traffic&&!b.ride?22:s.ready&&!b.ready?30:s.speed>8&&b.speed<=8?28:t>j.visit?(r-1)*4:t>j.rest?24:null
+ let i=s.hp<43&&b.hp>=43?12:s.hp===100&&b.hp<100?14:b.air&&!s.air&&b.vy< -8?16:b.wet&&!s.wet?18:s.g>b.g?20:ride?.traffic&&!b.ride?22:s.ready&&!b.ready?30:s.speed>8&&b.speed<=8?28:t>j.visit?(r===4?32:(r-1)*4):t>j.rest?24:null
  if(i==null||i<0||book.seen[i]>t)return
- const span=i<12||i===24?4:2,n=book.count[i]??0,[line,file]=library[key*32+i+n%span]
- book.count[i]=n+1;book.seen[i]=t+(i===20?75:36);if(i<12)j.visit=t+140
- j.rest=t+33;j.next=t+7;p.nextCue=t+7;stop(j);j.line=line;j.end=t+4.1
+ const span=i===32||i<12||i===24?4:2,n=book.count[i]??0,[line,file]=i===32?lakeVisit[h===12&&key===16?17:h][n%4]:library[key*32+i+n%span]
+ book.count[i]=n+1;book.seen[i]=t+(i===20?75:36);if(i<12||i===32)j.visit=t+(r===4?48:140)
+ j.rest=t+33;j.next=t+7;p.nextCue=t+7;stop(j);j.line=line;j.end=t+(i===32?5:4.1)
  j.voice=sound(file,null,{group:'voice',rate:key===11?.84:key===15?.78:1})
  j.caption=spawn({text:cast[h].name.toUpperCase()+'   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:j.end})
 }

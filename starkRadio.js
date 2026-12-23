@@ -1,3 +1,4 @@
+import {lakeVisit} from './lakeVisit'
 const bank={
  "fin": [
   [
@@ -175,14 +176,14 @@ export function starkRadio(p,fin){
  if(v.mode!==3||p.fittingRoom||p.relay||p.showroom){cut();return}
  const s={r,hp:v.hp,ride,jet:v.jet>.83,land:j.land>t,slam:j.slam,wet:p.motion.move.swims,fin:!!fin,heat:j.heat>.84,g:v.gannoidsBalance,beam:j.beam>t,lock:j.start!=null&&t-j.start>.32,ready:v.charge>=100,tower:r===3&&a.y>174&&a.y<190&&Math.hypot(a.x+2972,a.z)<34}
  let b=old;old=s
- if(!b||b.r!==r){cut();visit=t+9;next=t+1;return}
+ if(!b||b.r!==r){cut();visit=t+(r===4?2:9);next=t+1;return}
  if(ride&&!ride.traffic||p.ignition?.voice?.playing||j.voice?.playing||j.until>t){cut();next=t+3;return}
  if(t<next||track?.playing||p.fallState)return
  let id=s.beam&&!b.beam?'beam':s.hp<43&&b.hp>=43?'hurt':s.fin&&!b.fin&&r===1?'fin':s.slam&&!b.slam?'slam':s.lock&&!b.lock?'lock':s.heat&&!b.heat?'heat':s.land&&!b.land?'land':s.jet&&!b.jet?'jet':s.ready&&!b.ready?'ready':!s.wet&&b.wet?'wet':s.tower&&!b.tower?'tower':s.g>b.g?'gold':null
  if(ride){if(ride!==b.ride)p.rideComment=t+(ride.traffic?2.4:1);if(!(t>=p.rideComment))return;p.rideComment=Infinity;id=ride.motorArt===1?'boat':ride.motorArt===8?'buggy':ride.traffic||ride.motorArt===16?'car':'blazer'}
- if(!id&&t>visit&&!v.fire.held&&!s.beam&&!v.boss){id=['','amity','valley','ny'][r];visit=t+140}
- if(!id||!bank[id]||seen[id]>t)return
- let n=counts[id]||0;counts[id]=n+1;let [line,file]=bank[id][n%bank[id].length];next=t+7;seen[id]=t+(id==='gold'?75:36)
+ if(!id&&t>visit&&!v.fire.held&&!s.beam&&!v.boss){id=['','amity','valley','ny','lake'][r];visit=t+(r===4?48:140)}
+ const pool=id==='lake'?lakeVisit[4]:bank[id];if(!id||!pool||seen[id]>t)return
+ let n=counts[id]||0;counts[id]=n+1;let [line,file]=pool[n%pool.length];next=t+7;seen[id]=t+(id==='gold'?75:36)
  cut();track=sound(file,null,{group:'voice'});p.lastTony=id
- caption=spawn({text:'IRON MAN   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:t+4.1})
+ caption=spawn({text:'IRON MAN   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:t+(id==='lake'?5:4.1)})
 }
