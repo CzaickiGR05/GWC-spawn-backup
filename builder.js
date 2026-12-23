@@ -12,3 +12,6 @@ const extras=[
  ['Zombie','Moss-green skin and a familiar teal shirt.']
 ]
 extras.forEach(([name,description],i)=>builder.skins.push({slot:i+2,id:'steve_'+name.toLowerCase(),name,description,category:'Standalone',categoryId:'Standalone',firstAppearance:'Minecraft',shaderProfile:i===3?'pixel_matte_glowing_eyes':'pixel_matte',visualOverride:{blockCut:i+1},isDefault:false,isUnlocked:true,gannoidsValue:0}))
+
+// Studio captures of the supplied skins
+;["cdn/value.2c359a21fca5f87e43c3939aea68f73ca1a1be5bd1ecf6f3fd79d21ca8441b27.jpg", "cdn/value.46a487112e35c7e0c52787ececc084c0eeb5159e5ca313f80ace0f8812c23719.jpg", "cdn/value.b48c585201ac5e7beaefc8f54e069624def90413fb5261ccaf67edf1b9aad8e3.jpg", "cdn/value.841976db4942c818643a8653ad300f43dd730496da47fecc517f1907bf5833fe.jpg", "cdn/value.342a75d870aa067e116f251348ce74d0fd469b7e6eec15f9dc076dd7d70606d8.jpg", "cdn/value.5c933f31b119cb5eebd07e874ad55d9f27ddd517e3f1cfd257ee1b75cd5aee19.jpg", "cdn/value.e32ea561fbeed6887ee0f9e9cc66abe402585791d2bb68f491a06c466ded9988.jpg", "cdn/value.b555abe1f6b7795ebc76ddd4f0a886b7f9ca57aa98cf77844e1b23f6dbb3f38c.jpg", "cdn/value.884aa1f8f04d871ab31094b61c307565d17aeb2d4e2b343f65eadf310e1765cf.jpg"].forEach((src,i)=>builder.skins[i].thumbnailAsset=src)
