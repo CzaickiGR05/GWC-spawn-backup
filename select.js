@@ -57,6 +57,10 @@ export function select(p,nav,photos=[]){
  const v=p.voyage
  if(v.mode!==1&&v.mode!==2){p.showOwl=false;mode=0;hide();return null}
  if(mode!==v.mode){directory=false;filter='';mode=v.mode;idx=mode===1?v.hero:Math.max(0,v.destination-1);buttons=[];search=details=false;message='';input.text=''}
+ if(p.outfitDeploy!=null){
+  const target=p.outfitDeploy;p.outfitDeploy=null
+  if(v.mode===1&&unlocked(p,target)){reveal();v.hero=target;mode=0;hide();return 'deploy'}
+ }
  let key=buttons.find(pair=>pair[1].press.pressed)?.[0]
  if(key===undefined)for(const n of (search?['pause','ok']:['pause','back','search','info','ok','world','left','right','up','down']))if(nav[n]){key=n;break}
  pickTone(key,nav)

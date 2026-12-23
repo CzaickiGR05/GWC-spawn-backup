@@ -122,7 +122,13 @@ export function skinStep(p,dt,n){
   s.clickedSkin=twice?null:chosen;s.clickedAt=wardrobeTime
  }else if(key||delta||pointer.wheel||pointer.down)s.clickedSkin=null
  if(priorSkin!==s.skin)reveal(true,true);
- if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){s.swapped=true;reveal(true);equip(p,s.hero,s.skin);s.refresh=true;tick(true);}else tick()}
+ if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){const prior=equipped(p,s.hero);s.swapped=true;equip(p,s.hero,s.skin);
+ if(v.mode===1&&prior!==equipped(p,s.hero)){
+  cleanup(s);destroy(s.root);p.fittingRoom=null
+  for(let c of having('eye'))if(s.look){c.eye.look.turn=s.look[0];c.eye.look.tilt=s.look[1]}
+  p.outfitDeploy=s.i;tick(true);return
+ }
+ reveal(true);s.refresh=true;tick(true);}else tick()}
  if(pointer.touch&&s.max&&overGrid){
  if(s.touchY==null||(!pointer.down&&!s.keys.some(([k,b])=>k.startsWith('pick')&&b.press.held)))s.touchY=y
  s.first=clamp(s.first+(s.touchY-y)/s.rh,0,s.max);s.touchY=y
