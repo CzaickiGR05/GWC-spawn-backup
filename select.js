@@ -100,9 +100,9 @@ export function select(p,nav,photos=[]){
  let to=String(key).startsWith('page:')?Number(key.slice(5)):!directory&&(key==='frPrev'||key==='frNext')?(tab+pages.length+(key==='frPrev'?-1:1))%pages.length:-1
  if(pages[to]){idx=groups.get(pages[to])[0];key='preview';directory=false;search=false;input.textInput.focused=false}}
  if(!world&&hits.length&&!groups.has(cast[idx]?.universe))idx=hits[0]
- const all=world?items.map((o,i)=>i).filter(i=>hits.includes(i)||i===4&&("minecraft overworld").includes(query)).sort((a,b)=>[0,1,3,2,4].indexOf(a)-[0,1,3,2,4].indexOf(b)):groups.get(cast[idx]?.universe)||[],row=all
+ const all=world?items.map((o,i)=>i).filter(i=>hits.includes(i)||i===4&&("minecraft overworld").includes(query)).sort((a,b)=>[0,1,3,2,4,5].indexOf(a)-[0,1,3,2,4,5].indexOf(b)):groups.get(cast[idx]?.universe)||[],row=all
  if(all.length&&!all.includes(idx))idx=all[0]
- const cols=world?(portrait?1:5):Math.min(Math.max(2,hits.length),Math.max(2,Math.floor(w*.9/Math.min(320,Math.max(150,h*.32))))),gutter=Math.min(16,h*.019),cw=Math.min(h*.95,(w*.9-gutter*(cols-1))/cols),ch=world?Math.min(h*(portrait?.111:.43),cw*.95):cw*.59,cap=world?all.length:Math.max(1,all.length)
+ const cols=world?(portrait?1:6):Math.min(Math.max(2,hits.length),Math.max(2,Math.floor(w*.9/Math.min(320,Math.max(150,h*.32))))),gutter=Math.min(16,h*.019),cw=Math.min(h*.95,(w*.9-gutter*(cols-1))/cols),ch=world?Math.min(h*(portrait?.111:.43),cw*.95):cw*.59,cap=world?all.length:Math.max(1,all.length)
  if(world&&!details&&!directory&&(key==='prev'||key==='next'||nav.prev||nav.next)&&all.length){let n=Math.ceil(all.length/cap);idx=all[((Math.floor(all.indexOf(idx)/cap)+(key==='prev'||nav.prev?-1:1)+n)%n)*cap];key=null}
  if(typeof key==='string'&&key.startsWith('bio')){idx=Number(key.slice(3));key='info'}
  if(typeof key==='number'){idx=key;key=world?'ok':'preview'}
@@ -141,7 +141,7 @@ export function select(p,nav,photos=[]){
  box(center+'height:11%;flex-wrap:wrap;', '',pages.length>batch?letters.map(k=>button('letter:'+k,'font:bold 14px Arial;padding:4px 6px;color:#ffcf83;',k)):[]),
  box(center+'height:10%;gap:1em;', '',pages.length>batch?[button('prev',pageBtn,'‹'),box('',`${from/batch+1} / ${Math.ceil(pages.length/batch)}`),button('next',pageBtn,'›')]:[])])
  }else if(world){
- const tiles=visible.map(i=>button(i,center+`position:relative;width:${cw}px;height:${ch}px;${i===4?islandCard?image(islandCard):"background:#32658c":image(scenery[i])};border:3px solid ${idx===i?'#ff5739':'#63737b'};${idx===i?'transform:scale(1.035);box-shadow:0 0 26px #fe48275c;':''}`,'',[box(fill+'background:linear-gradient(#06142522,#07101b80,#07101bce);'),box(image(items[i].logo,'center','contain')+'position:relative;width:72%;height:45%;top:15%;filter:drop-shadow(0 4px 6px #0009);')]))
+ const tiles=visible.map(i=>button(i,center+`position:relative;width:${cw}px;height:${ch}px;${i===5?"background:radial-gradient(ellipse at 50% 85%,#ffc47d,#345468 36%,#0b1829 80%)":i===4?islandCard?image(islandCard):"background:#32658c":image(scenery[i])};border:3px solid ${idx===i?'#ff5739':'#63737b'};${idx===i?'transform:scale(1.035);box-shadow:0 0 26px #fe48275c;':''}`,'',[box(fill+'background:linear-gradient(#06142522,#07101b80,#07101bce);'),box(image(items[i].logo,'center','contain')+'position:relative;width:72%;height:45%;top:15%;filter:drop-shadow(0 4px 6px #0009);')]))
  const a=items[idx],qty=cast.filter(c=>c.universe===a?.franchise).length
  content=box(center+'height:75%;flex-direction:column;gap:4vh;','',[box(center+`gap:${gutter}px;flex-direction:${portrait?'column':'row'};`,tiles.length?'':'No matches',tiles),box(center+'gap:1em;background:#192935;border-bottom:2px solid #ff593e;padding:.75em;'+f(tall?13:19),'',tiles.length?[button('left',center+'padding:.3em;','‹'),box('font-weight:900;color:#fff1ce;',a.franchise.toUpperCase()),box('color:#c7d8df;',a.name.replace('Marvel — ','')),box('color:#ffba76;',qty+' playable'),button('right',center+'padding:.3em;','›')]:[])])
  }else{

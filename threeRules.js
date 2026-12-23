@@ -6,7 +6,8 @@ import {damageCrate,damageShark} from './umRate'
 import {realmHit,foes} from './realm'
 import {hurt} from './trauma'
 const {sin,cos,hypot,min,max,abs,atan2}=Math
-export function brave(p,dt,input,boxes,fish,remove){let v=p.voyage,a=v.seat?.motorArt===44?v.seat.at:p.at,m=p.motion.move,j=p.mog??={},t=time.now,r=mainCamera.rotation.y,k=mainCamera.rotation.x,space=a.space,mob=j.mob??=[],hour=(j.hour=((j.hour??16)+dt/10)%24),night=hour<6
+import {hour as nowFalls,wet as wetFalls} from './falls'
+export function brave(p,dt,input,boxes,fish,remove){let v=p.voyage,a=v.seat?.motorArt===44?v.seat.at:p.at,m=p.motion.move,j=p.mog??={},t=time.now,r=mainCamera.rotation.y,k=mainCamera.rotation.x,space=a.space,mob=j.mob??=[],hour=space===11?nowFalls():(j.hour=((j.hour??16)+dt/10)%24),night=hour<6
 function say(i){submit(p,21,'emote',i,[L[i]])}
 function fx(b,n=1,green=false){spawn({at:[space,b.x,b.y,b.z],ends:t+.23,passable:true,color:green?[.72,.2,143]:[.94,.14,82],'fx/emit':{smoke:n*.24,glow:n*2,push:[0,2,0],lasts:.44}})}
 function cue(i,rate=1){sound(['cdn/sfx-soft-cartoon-bubble-pop.mp3','cdn/sfx-tiny-mischievous-creature-giggles.mp3','cdn/sfx-rubber-band-twang.mp3','cdn/sfx-heavy-swing-whoosh-thud.mp3','cdn/sfx-camera-shutter-flash.mp3','cdn/sfx-fizzy-sizzle.mp3'][i],p,{gain:.58,rate})}
@@ -27,7 +28,7 @@ if(j.skySpace!==space||!(j.scan>t)){
  if(!j.sun)for(let l of near(origin,5,'fx/emit')){let f=l.fx.emit.fire;if(f>.08&&visible(l,120*f,4)){j.sun=true;break}}
 }
 let bright=j.sun&&!(j.roll>t||j.flash>t);if(bright&&!j.bright&&!(j.warn>t)){say(27+Math.floor(Math.random()*2));j.warn=t+23}j.bright=bright;j.heat=bright?min(1,(j.heat||0)+dt/14):max(0,(j.heat||0)-dt*1.6);if(j.heat===1&&!(j.tick>t)){j.tick=t+2;if(v.hp>20)v.hp=max(20,v.hp-2);fx(a);cue(5);j.no=t+.2}
-let wet=v.seat?.depth>.03||m.swims||a.y<(v.seat?-.45:.29)&&space===1||space===7&&hypot(a.x+5163,a.z+1504)<76&&a.y<90.59||space===7&&hypot(a.x+5000,a.z+1510)<4&&a.y<90||p.splashAt>t-.5
+let wet=space===11&&wetFalls(a.x,a.y,a.z)||v.seat?.depth>.03||m.swims||a.y<(v.seat?-.45:.29)&&space===1||space===7&&hypot(a.x+5163,a.z+1504)<76&&a.y<90.59||space===7&&hypot(a.x+5000,a.z+1510)<4&&a.y<90||p.splashAt>t-.5
 if(wet&&!(j.dry>t||j.pop>t)&&mob.length<4){say(29);j.no=t+.55;j.pop=t+6;cue(0);fx(a);let count=min(4-mob.length,1+Math.floor(Math.random()*3));for(let i=0;i<count;i++){let b=spawn({at:[space,a.x,a.y+.15,a.z],rotation:[0,0,0],plush:8,passable:true,size:[.34,.34,.34]});Object.assign(b,{born:t,angle:r+i*2.094+3,hits:32,next:t+3,baseY:a.y-.36});mob.push(b)}}
 for(let i=mob.length-1;i>=0;i--){let b=mob[i],u=b.at;if(!u||u.space!==space||hypot(u.x-a.x,u.z-a.z)>50){destroy(b);mob.splice(i,1);continue}let age=t-b.born,x=a.x-u.x,z=a.z-u.z,d=hypot(x,z)||.01
 if(age<1.65){let h=age/1.65;u.x+=sin(b.angle)*dt*1.65;u.z+=cos(b.angle)*dt*1.65;u.y=b.baseY+.42+sin(h*3.14)*.83+.04*sin(t*53);let s=.3+h*.57;b.size=[s,s,s];continue}
@@ -40,5 +41,5 @@ if(j.drop&&!m.airborne){j.drop=false;m.vy=5;ring(a,4);cue(3);for(let b of list)i
 if(input.fight&&m.airborne&&!m.swims){j.drop=true;m.vy=-23}else if(input.fight&&!(j.end>t)){j.combo=t-j.end<.7?(j.combo+1)%3:0;j.end=t+.34;cue(3,1.65);let b=list.sort((x,y)=>dist(x)-dist(y))[0];if(b&&dist(b)<2.75){p.rotation.y=atan2(a.x-b.at.x,a.z-b.at.z);hit(b,[16,23,36][j.combo])}}
 if((input.fire||v.umR.held&&!v.umL.held)&&!(j.arrow>t)){j.arrow=t+.35;cue(2);let dir=[-sin(r)*cos(k),sin(k),-cos(r)*cos(k)],c=mainCamera.at,origin=[space,c.x,c.y,c.z],wall=raycast(origin,dir,72,p),best=wall?.distance??72,target;for(let b of list){let x=b.at.x-c.x,y=b.at.y+(mob.includes(b)?.3:0)-c.y,z=b.at.z-c.z,d=x*dir[0]+y*dir[1]+z*dir[2];if(d>0&&d<best+1&&hypot(x-dir[0]*d,y-dir[1]*d,z-dir[2]*d)<(b===fish?3:.83)){target=b;best=d}}if(target)hit(target,28);else if(wall?.thing)wall.thing.mogSwitch=t;let length=max(.2,best-1.4),o=spawn({at:eye,rotation:[k,r,0],plush:p.littleRig?.cut===3?16:p.littleRig?.cut===5?17:6,passable:true,ends:t+length/52});(j.shots??=[]).push({o,dir,end:t+length/52})}
 if(j.shots)j.shots=j.shots.filter(({o,dir,end})=>{if(end<=t||!o.at)return false;if(o.plush===16&&!o.jet){o.jet=true;o["fx/emit"]={fire:.24,glow:.2,lasts:.13}}o.at.x+=52*dt*dir[0];o.at.y+=52*dt*dir[1];o.at.z+=52*dt*dir[2];return true})
-if(!j.hud)j.hud=spawn({style:'position:absolute;left:3%;top:19%;background:#081e32ee;border-left:3px solid #ff7549;padding:7px 12px;color:#ffe0ac;font:800 12px Arial;white-space:pre;pointer-events:none',text:''});j.hud.text=`☀  ${bright?Math.round(j.heat*100)+'%':'SHADE'}    ◒  ${wet?'WET':'DRY'}    ◷  ${night?'AFTER MIDNIGHT':space===9?'NIGHT':hour<18?'DAY':'EVENING'}  ${Math.floor(hour)}:00`
+if(!j.hud)j.hud=spawn({style:'position:absolute;left:3%;top:19%;background:#081e32ee;border-left:3px solid #ff7549;padding:7px 12px;color:#ffe0ac;font:800 12px Arial;white-space:pre;pointer-events:none',text:''});j.hud.text=`☀  ${bright?Math.round(j.heat*100)+'%':'SHADE'}    ◒  ${wet?'WET':'DRY'}    ◷  ${night?'AFTER MIDNIGHT':space===9?'NIGHT':hour<18?'DAY':'EVENING'}  ${Math.floor(hour)}:${String(Math.floor(hour%1*60)).padStart(2,'0')}`
 }
