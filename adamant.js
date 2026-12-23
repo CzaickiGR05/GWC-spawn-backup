@@ -15,6 +15,7 @@ export const shader=material(null,null,0,{
 vertex:`c.logan=v.at;
 let cutID=adamant_cut(k);
 if((cutID==22.||cutID==24.||cutID==28.)&&adamant_part(k)==0.&&v.at.z>.104){var a=v.at;let w=smoothstep(.0,1.,.48-a.y);a.z+=w*(.034+.034*sin(5.*a.y+camera.time*3.+a.x*7.));a.x+=.034*w*sin(camera.time*2.+a.y*4.);c.at=toWorld(a,k);}
+if(cutID==25.&&v.material.y<.965){let dmg=1.-adamant_hp(k)*.01;var h=v.at;h.z+=.003*dmg*sin(145.*h.y+4.*sin(h.x*54.)+camera.time*16.);c.at=toWorld(h,k);}
 if(cutID!=25.&&v.material.y>.85&&v.material.y<.965&&adamant_part(k)<6.){
  var b=v.at;b.x*=.835;b.z*=.786;
  if(adamant_part(k)==1.){b.y=.121+(b.y-.121)*.898;}
