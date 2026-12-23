@@ -87,7 +87,7 @@ function bankWalk(x,z){
  }
  for(let t of [-1,1]){let rail=plank(15+t*1.22,3.22,17,.13,.12,12.94,oak,false);rail.rotation.x=-.381}
  for(let j=0;j<39;j++){
- let d=26+j*.4,h=.24-.018*min(j,38)
+ let d=26+j*.4,h=.24-.018*Math.min(j,38)
  plank(15,h-.09,d,2.46,.18,.396)
  if(j%8===0||j===38)for(let t of [-1,1])plank(15+t*1.18,h-2,d,.18,4.62,.18,wood)
  }
