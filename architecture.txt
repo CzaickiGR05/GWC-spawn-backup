@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1347,
-  "updatedAt": "2026-12-23T00:15:23.111Z",
-  "summary": "Gannon’s World Collider is a multi-franchise action/free-roam game routed by voyage.js, with shared performer rigs, combat, vehicle, UI and audio systems. Crystal Lake Island is now a fourth destination, procedurally surfaced and locally built around 16 landmarks, trails, rain and ambient audio.",
+  "basedOnSpecVersion": 1365,
+  "updatedAt": "2026-12-23T00:37:30.076Z",
+  "summary": "Gannon’s World Collider routes multi-franchise action and free roam through voyage.js, with shared performer, combat, vehicle and interface systems. Crystal Lake Island (space 9) uses cunningham.js terrain and sites, locally streamed forest with LOD trees, and a custom Packanack Lodge build.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity harbor/coast and Brody cases; islandBuild.js makes the island things, land/ground.js supplies ground and water.",
+    "space 1 - Amity harbor/coast and Brody cases; islandBuild.js makes island things, land/ground.js supplies ground and water.",
     "space 2 - title/player staging; voyage.js starts players at [2,0,900,0].",
     "space 3 - cast-card previews; select.js draws selection/profile UI and fitting.js stages performer previews.",
     "space 4 - Artisans Valley; valleyBuild.js builds props, gates, balloon and enemies around x=1200.",
     "space 5 - outfit fitting studio; fitting.js stages rigs, plinth and studioWall for portraits and turntables.",
     "space 6 - Xavier’s School lower X corridor/Cerebro; city.js creates mindVault and irisGate links to space 7.",
     "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California and Jersey; regional builders and land/ground.js supply scenes/terrain.",
-    "space 9 - Crystal Lake Island; cunningham.js defines 16 sites/routes and terrain, lakeWorld.js builds nearby cabins, camps, forest, trails and interactions."
+    "space 9 - Crystal Lake Island; cunningham.js defines 16 sites/routes/height, lakeWorld.js streams nearby areas, Packanack Lodge is site 6, lakePines.js supplies forest trees."
   ],
   "kit": [
-    "Interface - wiki.js collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate set shared primitives and teal/navy, ivory, brass, coral; chrome.js draws prompts; select.js uses navy cards, coral selection and ivory labels; menuTone.js cues screens.",
+    "Interface - wiki.js collider/channels/dial/rim/backdrop/coastUI/glass/pill/hudPlate set teal/navy, ivory, brass, coral; chrome.js prompts; kinetic.js touchFX/focusFX/enter/wheelFX animate UI; select.js uses navy cards, coral selection and ivory labels.",
     "Screens - titles.js title/settings; select.js worlds/cast/profiles; skins.js wardrobe; pad.js HUD/pause; chart.js routes to nyAtlas.js or lakeMap.js; showroom.js fleet; garage.js controls; firstLight.js case UI.",
     "Mods - none listed; no mods/<name> folders or mod catalog in the tree.",
-    "Characters/models - catalog.js holds 18 cast and 4 worlds; actors.js resolves rigs, fitting.js previews; Jason index 17 uses friday.js and hockey.js u8 gear (seven lakeCuts plus six finale skins).",
-    "Pictures - fitting.js stages busts; select.js uses cut-out portrait photography and world/logo cards; lakeMap.js paints a generated terrain/route map. Example: cdn/value.720c5dee61e06a764bb8f78362948d84d0279e648c73c8635cc1e6a45e5b01cb.webp.",
-    "Sounds - heroMix.js centers voices; foleyBank.js/exertion.js provide varied exertion/hurt/death/breath; lakeVisit.js supplies character reactions via wander.js/starkRadio.js. lakeAudio.js beds/accents; example cdn/sfx-night-camp-pines-cicadas-crickets-distant-loon-lapping-lake-loop.mp3.",
-    "Effects/materials - encore.js/aerial.js/silkArc.js and diveMark.js combat effects; downpour.js renders lake rain; lakePart.js uses oak, cracked asphalt and slate surfaces; hockey.js/finalFriday.js add Jason gear materials and pixel treatment.",
+    "Characters/models - catalog.js holds 18 cast and 4 worlds; actors.js resolves rigs, fitting.js previews; Jason index 17 uses friday.js and hockey.js u8 gear (lakeCuts and finale skins).",
+    "Pictures - fitting.js busts; select.js cut-out portraits and world/logo cards; lakeMap.js paints terrain/routes. Example: cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp.",
+    "Sounds - heroMix.js centers voices; foleyBank.js/exertion.js vary exertion/hurt/death/breath; lakeAudio.js beds/accents; titles.js plays destination scores, including cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3.",
+    "Effects/materials - encore.js/aerial.js/silkArc.js and diveMark.js combat effects; downpour.js rain; lakePart.js uses oak, cracked asphalt, slate; packanack.js uses oak, walnut, slate; hockey.js/finalFriday.js add Jason gear materials.",
     "Repeated play - combat.js delegates hero attacks; closeFight.js guides assisted melee and plunge.js aerial attacks; riot.js runs up to 250 local inmates/two attackers; durability.js normalizes injury."
   ],
   "roots": [
-    "world.yml - ordered tools include encore, ny, environment libraries, arrival/garage/traffic, scene/combat tools, spiderStage, rigs, osborn/eddie/friday, riot, california, then lakeWorld.",
+    "world.yml - ordered tools: encore, ny, land/light/clouds and other environment libraries, arrival, garage, traffic, scene/combat tools and performer rigs, riot, california, lakeWorld last.",
     "you.yml - player's own walk.js/voyage.js state, controls, movement and selected performer.",
-    "walk.js - player movement, jump/swim and hero movement hooks; closeFight.js and plunge.js feed the walk/combat loop; lib/motion resolves collision.",
+    "walk.js - player movement, jump/swim and hero movement hooks; closeFight.js and plunge.js feed walk/combat; lib/motion resolves collision.",
     "voyage.js - per-player session, destination routing and staging, selection, deployment, free roam and respawn.",
-    "land/ground.js - shared terrain/surfaces and space-specific ground column; space 9 delegates height to cunningham.js; lib/land/light/water render it.",
-    "titles.js, select.js, pad.js and chart.js - title, cast, HUD and map entry points; wiki.js supplies shared primitives, chrome.js prompts/headings.",
+    "land/ground.js - shared terrain/surfaces and space-specific ground; space 9 delegates height to cunningham.js; lib/land/light/water render it.",
+    "titles.js, select.js, pad.js and chart.js - title, cast, HUD and map entry points; wiki.js/chrome.js provide shared UI elements, kinetic.js supplies animation strings.",
     "spiderBody.js / iron.js / eddie.js / friday.js and character rigs - performer rendering; actors.js resolves rigs and fitting.js stages previews.",
     "city.js and regional builders - Marvel scenes; islandBuild.js, valleyBuild.js and lakeWorld.js construct Amity, Artisans and Crystal Lake destinations."
   ],
@@ -42,31 +42,31 @@
     "osborn.js / eddie.js / friday.js and hero rigs - pose, body parts and equipped variants; fitting.js, roam.js, combat.js and renderers consume them.",
     "heroMix.js / foleyBank.js / exertion.js - shared sound placement, character voice banks and movement/health-triggered exertion; roam.js calls exert().",
     "closeFight.js / plunge.js / diveMark.js - assisted melee, aerial attack state and effects; walk.js/combat.js call movement hooks and hero controllers supply attacks.",
-    "cunningham.js / lakeAudio.js - shared Crystal Lake sites, routes, road and height functions, plus ambient weather/accent sounds; lakeWorld.js, lakeMap.js, ground.js consume terrain, lakeWorld.js calls weather."
+    "kinetic.js - shared touchFX, focusFX, enter and wheelFX CSS transitions/animations; titles.js, select.js, pad.js, chart.js, lakeMap.js, nyAtlas.js, relay.js, skins.js, showroom.js and garage.js import it."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls; Jason uses jEm/jUntil/jCombo/jSwing/jMorph/jBag/jThrow; fire binds PadRT.",
     "catalog.js - cast/world metadata and economy; four destinations include Crystal Lake Island at space 9; cast[17] is Jason Voorhees.",
     "friday.js / cleave.js - Jason rig and local body pose plus machete, knives, Stalker Shift and sleeping-bag ultimate; hockey.js reads encoded gear parts.",
-    "finalFriday.js / lakeCuts.js - Jason finale and lake skin records, visual cuts, pixel gear/material treatment; skins.js refreshes the wardrobe when skin count changes.",
-    "lakeWorld.js - local lakeWorld things, generated terrain-site props/trails, interaction targets, boat/hidden state, power and weather; lakePart.js renders lakePart u8 values.",
+    "finalFriday.js / lakeCuts.js - Jason finale and lake skin records, visual cuts, pixel gear/material treatment; skins.js refreshes wardrobe when skin count changes.",
+    "lakeWorld.js - local lakeWorld things, site props/trails and interactions, boat/hidden state, power/weather; at site 6 it builds packanack lodge; lakePart.js renders lakePart u8 values.",
+    "lakePines.js - local u16 tile-addressed forest mesh and grove placement; exports woodland lifecycle, LOD mesh, attributes and shader, using cunningham.js terrain/routes/sites.",
     "eye.js - local camera aim and tunables including lakeRain range; lakeWorld.js reads mainCamera.eye.lakeRain for rain intensity.",
-    "exertion.js - writes per-player p.exertion playback/health/run state and clips from foleyBank.js; roam.js invokes it during play.",
-    "lakeMap.js / chart.js - local Crystal Lake map UI, selection and travel destination; chart.js dispatches the map when space 9 is in map mode."
+    "exertion.js - writes per-player p.exertion playback/health/run state and clips from foleyBank.js; roam.js invokes it during play."
   ],
   "flows": [
     "world.yml ordered tools → environment/arrival/garage/traffic, scenes/combat, spiderStage, performer rigs, osborn/eddie/friday, riot, california, lakeWorld; lakeWorld runs last.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move it; portraitBody syncs actors.js; spiderBody.js and iron.js render performers.",
     "voyage.js reads controls/catalog.js → titles.js/select.js route world/cast; LevelManager supplies missions, prerequisites and completion; cast[14–17] are Gwen/Goblin/Venom/Jason.",
     "voyage.js routes destination 4 to space 9; space 9 position selects Crystal Lake Island and persists through respawn/cast return; space 4 is Artisans and Marvel areas use space 7.",
-    "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js build scenes; lakeWorld.js separately builds/destroys its local content in space 9.",
+    "voyage.js stages space 2 and clears outgoing scene things → city.js, latveria.js or islandBuild.js build scenes; lakeWorld.js separately builds/destroys local content in space 9.",
     "catalog.js cast[14–17] → select.js/fitting.js/roam.js and character rigs; equipped gobCut/vnCut/jCut select body and gear variants.",
     "friday.js encodes hockey parts as base id + 16*jCut → hockey.js renders lake gear; finalFriday.js supplies added Jason movie skin geometry/shader treatment.",
     "lakeWorld.js reads voyage destination/player location → cunningham.js sites/routes/lake height, lakePart.js terrain props and downpour.js rain; land/ground.js also reads lake(x,z).",
     "chart.js → lakeMap.js in space 9 map mode; lakeMap.js draws cunningham.js routes/sites and writes p.at when player selects travel destination.",
-    "lakeWorld.js reads mainCamera.eye.lakeRain → downpour.js instance rain amount; lakeWorld.js selects local site/room and calls lakeAudio.js weather/accentsAt for ambient sound.",
-    "roam.js calls exertion.js → foleyBank.js paired breaths/grunts, hurt/death and recovery clips; quiet breathing yields to speech and death supersedes hurt.",
-    "combat.js/hero controllers → realm.js/riot.js targets and wounds; riot.js builds local convict.js inmates and handles inmate-first hits; battleTalk.js reacts to confirmed damage."
+    "lakeWorld.js reads mainCamera.eye.lakeRain → downpour.js instance rain amount; selects local site/room and calls lakeAudio.js weather/accentsAt for ambient sound.",
+    "lakeWorld.js calls woodland() and grove() from lakePines.js → spawns/removes local forest tile trees; lakePines mesh LODs use lakePart 4/5 and cunningham.js landscape coordinates.",
+    "roam.js calls exertion.js → foleyBank.js paired breaths/grunts, hurt/death and recovery clips; combat.js/hero controllers → realm.js/riot.js wounds and battleTalk.js reactions."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - player movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason use hero-specific movement hooks; closeFight.js assists melee footwork.",
@@ -74,9 +74,9 @@
     "combat.js and hero controllers - attacks vary by hero; plunge.js provides aerial melee with signature landings; assisted targets and UM gain use shared hooks.",
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Gwen has gwenFlow and maryJanes suit geometry.",
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and equipped gobCut/vnCut.",
-    "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives, Shift and sleeping-bag finisher; thirteen lake/finale skin cuts vary gear, wear and pixel treatment.",
+    "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives, Shift and sleeping-bag finisher; lake/finale skin cuts vary gear, wear and pixel treatment.",
     "riot.js / convict.js - local Ryker crowd up to 250, spatial separation and two attack slots; varied falls/voices and inmate-first damage routing.",
-    "lakeWorld.js / cunningham.js - space 9 landmark/cabin build and forest trails vary around 16 sites; lakeAudio.js changes beds, rain, accents and echoes by biome, room and water."
+    "lakeWorld.js / cunningham.js / lakePines.js / packanack.js - terrain, trails, weather and forest vary by site; forest streams around the camera with LOD tree forms, Packanack Lodge has bespoke lodge/porch/cove geometry."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -84,11 +84,11 @@
   ],
   "migrationNotes": [
     "Amity space 1, Artisans space 4, Marvel space 7, Crystal Lake Island space 9; staging space 2, cast preview space 3 and fitting studio space 5 remain distinct.",
-    "world.yml appends lakeWorld after california; lakeWorld owns local procedural island props and is only active for space 9; don't treat lake terrain as islandBuild data.",
+    "world.yml appends lakeWorld after california; lakeWorld owns local procedural island props and is active for space 9; don't treat lake terrain as islandBuild data.",
     "voyage destination index 4 maps to space 9; roam.js respawn/cast-return and voyage.js transfer distinguish space 9 before other world routing.",
-    "Space 9 ground height, roads/sites/routes and map image share cunningham.js; keep its lake(x,z) consistent across land/ground.js, lakeWorld.js and lakeMap.js.",
-    "Cast indices end Gwen 14, Goblin 15, Venom 16, Jason 17; Jason's skins combine lakeCuts and finalFriday finale records, and skins.js refreshes on changed count.",
-    "Venom symbiote part encoding remains base + 16*vnCut; hockey.js Jason part values remain u8 base + 16*jCut (with additional plated cut offsets)."
+    "Space 9 ground height, roads/sites/routes and map image share cunningham.js; keep lake(x,z) consistent across land/ground.js, lakeWorld.js and lakeMap.js.",
+    "Packanack Lodge is cunningham.js site 6; its complete bespoke build is quarter-turned in lakeWorld.js so porch faces lakeward. Preserve the transform and matching use/room coordinates.",
+    "lakePines.js tile seeds/order and lakePart tree variants 4/5 feed local forest placement and LODs; retain coordinate/roll consistency so close and distant trees do not pop or shift."
   ],
-  "basedOnManifest": "ff78d68ff288dfbd91ef267a84d167e4ba3ce3363700ad9f2d0b67a2e0435a80"
+  "basedOnManifest": "72471249a27b47857c6183cb2e5e2055d420b43d425c1df7f14744e4d33037d6"
 }
