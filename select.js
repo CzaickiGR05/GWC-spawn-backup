@@ -97,7 +97,7 @@ export function select(p,nav,photos=[]){
  if(details){if(key==='up'||key==='down'){if(profileScroll)profileScroll.scroll.y+=key==='up'?-80:80}else details=false}
  else if(key==='pause'&&v.inGame)return 'resume'
  else if(key==='search'||(search&&(key==='back'||key==='pause'))){search=!search;input.text='';input.textInput.focused=search}
- else if(key==='back'||key==='pause'){if(!world)v.mode=2;else return v.inGame?'resume':'title';return null}
+ else if(key==='back'||key==='pause'){if(!world&&v.inGame){hide();v.destination=p.castReturn?.world??v.destination;v.mode=4;return null}if(!world)v.mode=2;else return v.inGame?'resume':'title';return null}
  else if(key==='switch'||key==='world'){if(!world)v.mode=2;return null}
  else if(key==='info'&&mode===1&&all.length&&!directory)details=true
  else if(typeof key==='number'){idx=key}
