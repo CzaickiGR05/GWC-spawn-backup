@@ -1,3 +1,4 @@
+export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
 import {fuses} from "./sandbank"
 export const schema={mat:'u8',heat:'f32',span:'f32'},local=true,pointerEvents='none'
 export function step(t,d){t.scorch.heat=Math.max(0,t.scorch.heat-d*.48)}
@@ -18,22 +19,23 @@ fn fragment(c:VertexOutput)->vec4f{
  if(m==5.){ash=vec3f(.19,.085,.024)*(.33+grain);}
  if(m==7.){
  let eye=normalize(camera.at-p);
- let bend=sin(p.x*8.+p.z*6.)*.055+.014*sin(p.z*35.);
- let n=normalize(c.normal+vec3f(bend,0.,.045*sin(p.x*9.-p.z*7.)));
- let refl=reflect(-eye,n);let fres=pow(1.-abs(dot(eye,n)),4.);
- let glint=pow(max(0.,cos(7.*refl.x+4.*refl.z+.6*bend)),110.);
- let edgelight=smoothstep(.72,.95,d)*.016;
- let glass=vec3f(.026,.014,.006)*(.8+.26*sin(28.*p.x+14.*p.z+bend*12.))+vec3f(.075,.069,.057)*fres+vec3f(.41,.33,.21)*(glint*.48+edgelight);
- let rim=smoothstep(.54,.9,d);let hot=smoothstep(.06,.98,t);
- let molten=vec3f(3.8,.49,.025)*hot*(.3+grain*.29+exp(-abs(d-.53)*8.))+vec3f(2.,1.4,.26)*hot*hot*hot*(1.-rim);
- return vec4f(fogged(glass+molten,p),1.);}
+ let wave=sin(2.1*p.x+1.33*p.z)+.34*cos(5.3*p.z-3.7*p.x);
+ let n=normalize(c.normal+vec3f(.039*wave,0.,.035*sin(p.z*3.7+p.x*2.2)));
+ let refl=reflect(-eye,n);let fres=pow(1.-abs(dot(eye,n)),3.);
+ let cloud=.5+.5*sin(7.*refl.x+3.*refl.z+1.6*sin(refl.z*6.+refl.y*5.));
+ let glint=pow(cloud,44.);
+ let silver=vec3f(.045,.057,.061)+vec3f(.095,.11,.12)*cloud*cloud+vec3f(.53,.54,.52)*glint;
+ let hot=smoothstep(.09,1.,t);
+ let molten=vec3f(2.6,.4,.03)*hot*(.36+grain*.1+exp(-abs(d-.5)*6.));
+ let opacity=clamp(.29+.41*fres+.19*glint+.66*hot,.25,1.);
+ return vec4f(fogged(silver+molten,p),opacity);}
  if(m==6.){ash=vec3f(.057,.038,.006)*grain;}
  return vec4f(fogged(ash+fire*t*(.15+exp(-abs(d-.48)*9.)*(.45+grain)),p),1.);}`
 const {sin,cos,atan2,hypot,abs}=Math
 export function trail(p,j,h,i,r,mat){
  let {x,y,z,nx,ny,nz,thing}=h,t=time.now,space=p.at.space,id='burn'+i,last=j[id]
  if(mat==='water'||thing?.broken){j[id]=null;return}
- if(p.voyage.hero===6&&fuses(h,space)){mat='fused';r=Math.max(.164,r)}
+ if(p.voyage.hero===6&&fuses(h,space)){mat='fused';r=Math.max(.118,r*.79)}
  let yaw=atan2(nx,nz),pitch=-atan2(ny,hypot(nx,nz)),dx=0,dy=0,dz=0
  if(last&&last.space===space&&last.thing===thing&&last.mat===mat&&last.t>t-.17&&last.nx*nx+last.ny*ny+last.nz*nz>.98){dx=x-last.x;dy=y-last.y;dz=z-last.z
  if(hypot(dx,dy,dz)>5||abs(dx*nx+dy*ny+dz*nz)>.045)dx=dy=dz=0
