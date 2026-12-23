@@ -594,3 +594,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 
 2026-12-23 • BingBong doubled from 11 to 22 m to fit Scout; 2.04 m boarding door, full-size gear and cockpit.
 2026-12-23 • Minecraft Free Roam, destination 5 / space 10. Ten map stops, park start, Woodland Mansion live, shore portal at 137/104. No LBO. My pick: 306 m current.
+
+- 2026-12-23 • Minecraft free roam uses the supplied Haggstrom piano loop instead of falling through to Amity.

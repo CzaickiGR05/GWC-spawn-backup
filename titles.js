@@ -44,10 +44,11 @@ const malibuDrive='cdn/music-driving-with-the-top-down-umyn71n4.mp3'
 let coastMix=-1
 const betrayed='cdn/music-betrayed-avengers-doomsday-soundtrack-i0rjvihv.mp3'
 let blendWest=-1,scoreTick=-1,tracks=[],last='';export function soundtrack(v,p){let playing=v.destination!==4&&v.inGame&&v.mode>=3&&v.mode!==7,place=v.seat?.at||p.deck?.boat?.at||p.at,here=place.x>950
-let state=v.destination===4&&v.inGame&&place.space===9?'crystalLake':v.story?'off':!playing?'score':here?'garden':insideWestview(place)?'westview':place.space===7||place.space===6||place.space===1&&place.x< -1500?'marvel_new_york':v.boss>0?'attackShore':'amityLoop'
+const piano='cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3'
+let state=v.inGame&&place.space===10?'overworld':v.destination===4&&v.inGame&&place.space===9?'crystalLake':v.story?'off':!playing?'score':here?'garden':insideWestview(place)?'westview':place.space===7||place.space===6||place.space===1&&place.x< -1500?'marvel_new_york':v.boss>0?'attackShore':'amityLoop'
 valleySounds(p,state==='garden'&&v.mode===3)
 // Stop any old world loop left by a live edit, including a detached music handle.
-for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n===lakeScore?'crystalLake':n===malibuDrive||n===betrayed?'marvel_new_york':n===newlyweds?'westview':n.includes('hub-base-track-quiet-npbk0hzg')?'marvel_new_york':n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
+for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n===piano?'overworld':n===lakeScore?'crystalLake':n===malibuDrive||n===betrayed?'marvel_new_york':n===newlyweds?'westview':n.includes('hub-base-track-quiet-npbk0hzg')?'marvel_new_york':n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
 let motor=n.includes('engine-idl')||n.includes('engine-idle');let orphan=motor&&(!l.of?.at||l.of!==v.seat&&(!l.of.traffic||l.of.stolen||!l.of.engine))
 let stale=n.includes('medieval-fantasy-battle-drums')||orphan||n.includes('shimmering-magic-hum')||state==='score'&&n.startsWith('cdn/')&&owner!=='score'||state!=='garden'&&n.includes('gentle-waterfall')||state==='garden'&&(n.includes('engine-')||n.includes('summer-breeze-pine')||n.includes('gentle-waterfall'))||!v.story&&(n.includes('panicked-beach')||n.includes('chrissies-death')||n.includes('main-title-beach')||n.includes('detective-noir'))
 if(stale||owner&&owner!==state){l.gain=0;destroy(o)}}
@@ -69,5 +70,6 @@ coastMix=-1;blendWest=-1;let previous=last;last=state;for(let s of tracks){s.gai
  if(state==='crystalLake')add(lakeScore,.42,'music')
  if(state==='westview')add(newlyweds,.36,'music')
  if(state==='marvel_new_york'){add('cdn/hub-base-track-quiet-npbk0hzg.mp3',0,'music');add(betrayed,0,'music');balance()}
+ if(state==='overworld')add(piano,.42,'music')
  if(state==='amityLoop')add('cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3',.38,'music')
  if(state==='attackShore')add('cdn/music-tense-maritime-thriller-urgent-orchestral-low-strings-staccato-dark-horns-percussion-loop.mp3',.56,'music')}}
