@@ -83,7 +83,16 @@ function sit(p,t){if(!canDrive(p,t))return;if(!t.traffic)remember(p,t.motorArt);
 function leave(p,t){t.paths=[];t.boarding=false;t.roadV=0;quiet();parkDial();p.climb=undefined;p.exiting=false;let a=t.rotation.y;for(let side of [-1,1]){let d=side*(kind?2.6:t.motorArt===26?.92:1.58),x=t.at.x+d*cos(a),z=t.at.z-d*sin(a),hit=raycast([(mainCamera.at.space===9?9:x< -1500?7:x>950?4:1),x,t.at.y+2.6,z],[0,-1,0],6,t);if(hit&&hit.y>t.at.y+1.55)continue;p.at=[(mainCamera.at.space===9?9:x< -1500?7:x>950?4:1),x,Math.max(-1.32,hit?.y??column(x,z,(mainCamera.at.space===9?9:x< -1500?7:x>950?4:1)))+.96,z];break}p.voyage.seat=null;p.motion.move.vy=0;engine?.stop(.4);rumble?.stop(.15);screech?.stop(.15);rumble=screech=null;t.passable=false;t.turnInput=0;t.yawRate=0;hide()}
 export function garage(p,dt,n){if(!p.clearedOldBerth){p.clearedOldBerth=true;for(let boat of having("motorArt","at"))if(boat.motorArt===1&&boat.at.x===5&&boat.at.z===-18&&!boat.visit&&p.voyage.seat!==boat){if(owned[1]===boat)owned[1]=null;destroy(boat)}}hide();let v=p.voyage,g=p.voyage,t=g.seat;if(p.deck&&(!p.deck.boat?.at||p.deck.boat.ruined||p.fallState||v.hp<=0||v.mode!==3)){unboard(p)}if(!t||t.ruined||p.exiting||v.use.pressed||cancel.press.pressed||g.open.pressed||n.pause||v.mode!==3||v.hp<=0)parkDial();if(v.mode!==3||v.hp<=0){if(p.showroom)close(p);clear();if(t)leave(p,t);if(!v.inGame&&owned.length){for(let o of owned)if(o?.at)destroy(o);owned=[]}return false}let open=g.open.pressed&&!((v.hero===3||v.hero===14||v.hero===16)&&!t&&!p.deck&&(v.spPerch.pressed&&!v.umR.held)&&(p.spHasPerch||p.spPerchUsed===time.now))||(v.hero===3||v.hero===14||v.hero===16)&&v.spGarage.pressed||menu.press.pressed,ok=n.ok||accept.press.pressed,use=v.use.pressed||cancel.press.pressed
 if([11,12,16].includes(v.hero)){if(t)leave(p,t);if(p.showroom)close(p);if(ghost)clear();if(open)spawn({text:'Too large to pilot standard vehicles',style:'position:absolute;bottom:18%;left:50%;transform:translateX(-50%);background:#07192aee;padding:14px;color:#ffdfa2;font:bold 16px Arial;',ends:time.now+2});return false}
-if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(!canDrive(p,t)||t.ruined||p.fallState){leave(p,t);return true}if(use||open||n.pause){if(Math.hypot(speed,slide)>.16){dismount(p,t);return true}p.exiting=true}
+if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(!canDrive(p,t)||t.ruined||p.fallState){leave(p,t);return true}if(use||open||n.pause){if(t.motorArt===1){
+ let a=t.rotation.y
+ t.coast=Math.hypot(speed,slide)>.16?{v:speed,u:slide,w:t.yawRate||0}:null
+ t.paths=[];t.boarding=false;t.visit=true;t.passable=true;quiet();parkDial();hide()
+ p.climb=undefined;p.exiting=false;v.seat=null;engine?.stop(.42);engine=null
+ p.deck={boat:t,x:.06,z:4.14,steps:0,floor:1.63}
+ mainCamera.eye.look.turn=a;mainCamera.eye.look.tilt=-.1
+ sound(strikes.wood,null,{gain:.46,rate:.91})
+ return explore(p,0,false,false)
+ }if(Math.hypot(speed,slide)>.16){dismount(p,t);return true}p.exiting=true}
  if(p.exiting||p.climb<1){p.climb=clamp((p.climb??1)+(p.exiting?-1:1)*dt/(t.motorArt===1?1.55:1.02),0,1);speed=slide=0
  t.boarding=p.climb<.76&&p.climb>.04; if(p.exiting&&p.climb<=0){leave(p,t);return true}
  if(p.climb<1){p.at=t.motorArt===26?[t,0,.805,.18]:t.motorArt===24?[t,0,.85,.18]:[t,t.motorArt===1?0:-.45,t.motorArt===1?4.4:1.055,t.motorArt===1?1.79:.095];return true}}
@@ -169,8 +178,14 @@ function explore(p,dt,use,out){let d=p.deck,t=d.boat,a=t.rotation.y,turn=mainCam
  d.steps+=Math.hypot(d.x-X,d.z-Z);if(d.steps>.66){d.steps=0;sound(strikes.wood,null,{gain:.29,rate:.95+Math.random()*.12})}
  d.floor=1.63+.23*clamp((2.87-d.z)/.71,0,1);p.at=[t,d.x,d.floor+.9,d.z];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.shoulder=false
  let helm=canDrive(p)&&d.z<.59,exit=d.z>3.27
- if(helm||exit)chip(cancel,p.voyage.use.label+(helm?' Take helm':' Disembark'),'50%','69%');else if(d.z>2.31)chip(line,'Wheelhouse ahead','50%','85%')
- if(use&&(helm||exit)){if(exit)unboard(p);else{for(let light of d.lights||[])destroy(light);p.deck=null;t.visit=false;sit(p,t)}}return true}
+ if(exit&&p.walk.jump.pressed){
+ let side=abs(d.x)>.3?Math.sign(d.x):dx<0?-1:1,c=cos(a),s=sin(a),b=t.at,run=t.coast?.v||0
+ unboard(p);p.at=[b.space,b.x+side*2.64*c+d.z*s,b.y+3.03,b.z-side*2.64*s+d.z*c]
+ let g=p.motion.move;g.x=side*3.8*c-run*s;g.z=-side*3.8*s-run*c;g.vy=5.1;p.runOff=time.now+.56
+ sound(strikes.wood,null,{gain:.58,rate:1.16});return true
+ }
+ if(helm||exit)chip(cancel,p.voyage.use.label+(helm?' Take helm':' Disembark  ·  '+p.walk.jump.label+' Jump off'),'50%','69%');else if(d.z>2.31)chip(line,'Wheelhouse ahead','50%','85%')
+ if(use&&(helm||exit)){if(exit)unboard(p);else{for(let light of d.lights||[])destroy(light);p.deck=null;t.visit=false;let drift=t.coast;t.coast=null;sit(p,t);if(drift){p.climb=1;speed=drift.v;slide=drift.u;t.yawRate=drift.w}}}return true}
 // Fit a support plane to the curved keel, including the raised stem.
 function runAground(t,dt,v,yaw,hull){
  let b=t.at,r=t.rotation,s=sin(r.y),c=cos(r.y),rows=[],maxY=-10,lead=0,side=0

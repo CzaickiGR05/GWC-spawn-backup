@@ -443,3 +443,4 @@ Standing Osborn shifts between staggered feet, breathing in a guarded crouch and
 2026-12-23 • First-person boarding uses the hull world and coordinates for destination and scenery streaming, never deck-local coordinates.
 2026-12-23 • Orca wash, spray and hull probes follow local water. Six-cylinder diesel responds to throttle and prop speed.
 2026-12-23 • Disable character swaps for every occupied driver seat, including stopped vehicles and the Orca helm, and while paddling. Restore on exit.
+2026-12-23 • Orca helm exit goes to the aft deck instead of a vehicle bailout. Hull coasts with the player attached until deliberate disembark or jump. Retaking helm preserves momentum.
