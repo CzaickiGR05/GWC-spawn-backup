@@ -684,3 +684,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-24 · Creator: all three slingers need an actual nearby environmental contact. Removed sky swing and empty-air dual zip coordinates. My picks: cast up to 53 m, favor high forward surfaces and sight narrow poles directly; recheck the contact throughout, release on obstruction. With nothing to catch, stay ballistic, keep zip charges and scan again while held. Same run, jump, release, dive and perch controls.
 
 2026-12-24 — Mr. Incredible, Heroes #25. Default only; family home, coupe and ten chapter levels metadata only. My tuning: 400 HP, .22s brace threshold, three haymakers 23/32/56, 7m Super-Slam, 12m Train Exercise at full charge. Boss cap 15%, finisher only at ≤5%. All seven destinations; 33 spoken lines including the family wish.
+
+2026-12-24 — Train Exercise: sync yank and crash to supplied brass cue (1.20 and 1.84 seconds), recovery ends at 2.68. Damage unchanged.
