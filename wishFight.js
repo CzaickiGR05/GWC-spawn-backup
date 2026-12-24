@@ -29,6 +29,27 @@ for(let [i,u] of (j.chips||[]).entries())if(u.at){u.at.x+=dt*4*cos(i);u.at.z+=dt
 if(j.drop&&!m.airborne){j.drop=false;ring(3);cue(0);for(let b of list)if(dist(b)<3)hit(b,42)}
 if(input.fight&&m.airborne){j.drop=true;m.vy=-24}else if(input.fight&&!(j.end>t)){j.combo=t-j.end<.7?(j.combo+1)%3:0;j.len=[.32,.37,.49][j.combo];j.end=t+j.len;j.strike=t+j.len*.46;cue(3);let b=list[0];if(b&&dist(b)<3)p.rotation.y=atan2(a.x-b.at.x,a.z-b.at.z);m.x=-sin(p.rotation.y)*6;m.z=-cos(p.rotation.y)*6}
 if(j.strike&&j.strike<t){j.strike=0;let b=list[0];if(b&&dist(b)<2.55){let mark=j.target===b&&j.until>t;hit(b,[18,23,36][j.combo]*(mark?1.25:1));cue(0);if(j.combo===2)j.punch=t+.095;if(b.at)b.silkStop=t+(mark?.63:.5)}for(let o of near(p,2,'cape'))smash(o,45,-sin(r),-cos(r))}
-if(input.fire&&!(j.next>t)){j.cast=t+.34;j.next=t+.39;j.throw=t-j.last<1.4?j.throw+1:1;j.last=t;let big=j.throw%3===0;cue(3);p.rotation.y=r;let b=best<.09?lock:null,end=b?.at,range=end?dist(b):far;j.shot=spawn({nightCut:big?13:12,at:[s,a.x,a.y+.45,a.z],passable:true,rotation:[0,r,0],ends:t+range/53+.1});j.arrive=t+range/53;j.tx=end?.x??c.x+dx*far;j.ty=end?end.y+.8:c.y+dy*far;j.tz=end?.z??c.z+dz*far;j.victim=b;j.big=big}
-if(j.shot?.at){let o=j.shot,u=o.at,f=min(1,dt/max(.001,j.arrive-t));u.x+=(j.tx-u.x)*f;u.y+=(j.ty-u.y)*f;u.z+=(j.tz-u.z)*f;o.rotation.x+=dt*32;if(f===1){if(j.victim?.at){j.victim.silkStop=t+(j.big?1:.33);hit(j.victim,j.big?38:20)}cue(0);destroy(o);j.shot=null}}
+if(input.fire&&!(j.next>t)){
+ j.cast=t+.34;j.next=t+.39;j.throw=t-j.last<1.4?j.throw+1:1;j.last=t;let big=j.throw%3===0;cue(3);p.rotation.y=r
+ let end=best<.09?lock?.at:null,X=a.x+.26*cos(r),Y=a.y+.45,Z=a.z-.26*sin(r),x=(end?.x??c.x+dx*far)-X,y=(end?end.y+.84:c.y+dy*far)-Y,z=(end?.z??c.z+dz*far)-Z
+ let speed=big?30:42,d=max(.1,hypot(x,y,z)),flight=min(.55,d/speed),o=spawn({nightCut:big?13:12,at:[s,X,Y,Z],passable:true,rotation:[0,r,0],ends:t+3.5})
+ ;(j.projectiles??=[]).push({o,big,x:speed*x/d,y:speed*y/d+4.9*flight,z:speed*z/d,bounces:0,spin:big?13:39})
+}
+for(let shot of j.projectiles||[]){let {o,big}=shot;if(!o.at||o.at.space!==s||shot.rest)continue
+ let u=o.at,radius=big?.082:.036
+ shot.y-=9.81*dt
+ let speed=max(.001,hypot(shot.x,shot.y,shot.z)),x=shot.x/speed,y=shot.y/speed,z=shot.z/speed,travel=speed*dt
+ let wall=raycast([s,u.x,u.y,u.z],[x,y,z],travel+radius,p),length=wall?max(0,wall.distance-radius):travel,victim
+ if(!shot.spent)for(let b of list){let X=b.at.x-u.x,Y=b.at.y+(b===fish?0:.84)-u.y,Z=b.at.z-u.z,f=max(0,min(length,X*x+Y*y+Z*z));if(hypot(X-f*x,(Y-f*y)*.51,Z-f*z)<(b===fish?2:.46)){victim=b;length=f;break}}
+ u.x+=x*length;u.y+=y*length;u.z+=z*length;o.rotation.x+=shot.spin*dt;o.rotation.z+=shot.spin*.42*dt
+ if(victim){victim.silkStop=t+(big?1:.33);hit(victim,big?38:20);shot.spent=true;shot.y=2;shot.x*=-.12;shot.z*=-.12;cue(0);continue}
+ if(!wall)continue
+ let {nx,ny,nz,thing}=wall,dot=shot.x*nx+shot.y*ny+shot.z*nz,bounce=big?.23:.48,drag=big?.56:.75
+ shot.x=drag*shot.x-(bounce+drag)*dot*nx;shot.y=drag*shot.y-(bounce+drag)*dot*ny;shot.z=drag*shot.z-(bounce+drag)*dot*nz;shot.spin*=-.64
+ u.x+=nx*.012;u.y+=ny*.012;u.z+=nz*.012
+ if(shot.bounces++===0&&thing)smash(thing,big?48:19,x,z)
+ if(speed>3)sound(big?'cdn/sfx-heavy-brick-cracking-and-stone-shattering.mp3':'cdn/sfx-small-hard-plastic-clack.mp3',o,{gain:min(.48,speed*.012),rate:big?1.2:1.5})
+ if(ny>.6&&(speed<2.5||shot.bounces>4)){shot.rest=true;o.rotation.x=big?0:1.57;o.rotation.z=0;o.ends=t+.65}
+}
+if(j.projectiles)j.projectiles=j.projectiles.filter(q=>q.o.at&&q.o.ends>t)
 }
