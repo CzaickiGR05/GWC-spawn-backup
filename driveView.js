@@ -25,7 +25,7 @@ export function driveView(c,p,t,model,small,now,dt){
  const d=mix(past?.d,base*[1,jet?.87:.72,1.54,0][i]),pitch=mix(past?.pitch,[.27,.155,1.14,.085][i])
  p.camTrack={t,i,d,pitch}
  const a=look.turn,r=max(-1.49,min(i===3?1.15:0,look.tilt-pitch))+hit*.045*sin(now*64)
- c.camera=(i===1?.97:1.05)+(k?0:min(.21,(t.pace||0)*.004))+hit*.09+(id===50&&t.coupe?.start?.valueOf()? .034*sin(Math.min(1,(time.now-t.coupe.start)/1.8)*Math.PI):0)
+ c.camera=(i===1?.97:1.05)+(k?0:min(.21,(t.pace||0)*.004))+hit*.09+(id===50&&t.coupe?.start ? .034*sin(Math.min(1,(time.now-t.coupe.start)/1.8)*Math.PI):0)
  if(i===3){
   // Rigid forward mount; allow free look without swinging through the pilot.
   const l=model.l+.26,y=jet?3.7:k?2.25:rc?.35:id===40?.85:1.23,yaw=t.rotation.y,tilt=t.rotation.x

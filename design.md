@@ -688,3 +688,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-24 — Train Exercise: sync yank and crash to supplied brass cue (1.20 and 1.84 seconds), recovery ends at 2.68. Damage unchanged.
 
 2026-12-24 — Marvel — New York → Marvel — Earth-1205 at creator request. The world now spans far beyond the city; 1205 is personal to the creator. Keep New York as a location.
+2026-12-24 — The Incredibile, VU 50, all drivers. Civilian first, Shift/Circle for 1.8 s reversible transformation, .4 s cooldown. Same slip and suspension solver; my tuning: 5.2 to 8.7 first-gear push. 22 speakers, three silent drivers.

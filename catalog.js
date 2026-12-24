@@ -1,3 +1,4 @@
+import {coupeLines} from './coupeLines'
 import {bob} from './parrProfile'
 import {wishes} from './willowWhispers'
 import {home} from './home'
@@ -37,6 +38,7 @@ for(const skin of thor.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GAN
 for(const skin of banner.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 castVoices(cast)
 rideLines(cast);home(cast);alphaVoice();cast.push(nikki,bob)
+for(let [n,[i,line,path]] of coupeLines.entries()){let d=cast[i].dialogue;if(!cast[i].isSpeaking)continue;d.clips[line]=path;let m=d.vuReactions;if(n===2||n===3)m[n===2?'heroMode':'civilianMode']=[line];else m.the_incredibile=m[50]=n===1?[coupeLines[0][1],line]:[line]}
 for(const [i,[text,clip]] of wishes.entries())if(clip)cast[i].dialogue.oneWishWillowWish=text
 if(gizmo.dialogue){let d=gizmo.dialogue;d.ruleReactions={brightLight:L.slice(27,29),wetSpawn:[L[29]],afterMidnight:[L[30]]};d.worldReactions.jaws=d.worldReactions.amity;d.worldReactions.marvel=d.worldReactions.marvel_new_york;d.vuReactions.spider_mobile=d.vuReactions[8]}
 if(logan.dialogue){let d=logan.dialogue;d.worldReactions.jaws=d.worldReactions.amity;d.vuReactions.spider_mobile=d.vuReactions[8]}
