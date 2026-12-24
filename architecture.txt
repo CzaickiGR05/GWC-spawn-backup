@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2047,
-  "updatedAt": "2026-12-24T08:27:17.008Z",
+  "basedOnSpecVersion": 2075,
+  "updatedAt": "2026-12-24T08:44:23.252Z",
   "summary": "Gannon’s World Collider joins franchise/world selection, a global cast, missions and free roam across built spaces. voyage and per-player actor state drive scenes, combat, UI, terrain and vehicles; shared glass panels, capture views and camera routing connect screens.",
   "scriptPaths": [],
   "places": [
@@ -15,17 +15,17 @@
     "space 12 - dimensional orrery selector; orrery.js places astral sky and miniature worlds around [12,0,1000,0]."
   ],
   "kit": [
-    "Interface - chrome.js capKey/hint/heading; colliderUI.js smokedPanel/activePanel shared by maps, dialogue and HUD; wiki.js backdrop/coastUI/hudPlate; interactGlass.js cues, commandLine.js, searchGlass.js, handoff.js. Cyan-blue glass, ivory text, coral GWC mark.",
-    "Screens - titles.js title/settings; select.js world/cast/profile/search; orrery.js worlds; skins.js wardrobe; pad.js HUD/pause; intermission.js pause; chart.js regional map; showroom.js fleet tabs/deploy; garage.js vehicle placement.",
+    "Interface - chrome.js capKey/hint/heading; colliderUI.js smokedPanel/activePanel for maps, dialogue and HUD; wiki.js backdrop/coastUI/hudPlate; interactGlass.js cues, commandLine.js, searchGlass.js, handoff.js. Cyan-blue glass, ivory text, coral controls.",
+    "Screens - titles.js title/settings; select.js world/cast/profile/search, ALL roster alphabetized with scrolling/live portraits; orrery.js worlds; skins.js wardrobe; pad.js HUD/pause; intermission.js pause; chart.js map; showroom.js fleet; garage.js placement.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
-    "Characters/models - catalog.js cast/world records; actors.js resolves performers; fitting.js previews rigs; heroForge.js/ingot.js shells; mogRig.js Gizmo bow, bowCord.js string mesh; alloy.js delegates monarch cuts 190–197 to regalia.js; miniature.js dioramas; vuDisplay.js fleet models.",
+    "Characters/models - catalog.js cast/world records; actors.js resolves performers; fitting.js previews rigs; heroForge.js/ingot.js shells; mogRig.js Gizmo; stripeRig.js Gremlin forms from alpha.js/stripeCuts.js/scales.js; alloy.js Doom cuts use regalia.js and cowlFit.js.",
     "Pictures - fitting.js rig portraits/skin cards and select.js/skins.js portraitGrid.js shared tile framing; photos or live 3D captures, not generated 2D art; cdn/image-u7jv5lf2g.webp (Gremlins logo).",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voice and foley; titles.js and orrery.js choose music; winterAir.js spatial district ambience includes cdn/sfx-soft-cold-mountain-wind-in-pines-loop.mp3.",
-    "Effects/materials - arrival.js/armillary.js/singularity.js portal; forkBolt.js branched additive lightning ribbons via thunder.js; spill.js local bounce includes spaces 10/11; topo.js/topoScreen.js chart survey; land/ground.js surfaces; winterGrip.js road friction.",
-    "Repeated play parts - combat.js/hero controllers attacks; gannoid.js pickups and space-11 road/site trails; garage.js/chassis.js/handling.js traffic and VU rides; showroom.js fleet deploy; pool.js billiards; chart.js fast travel; coaster.js ride; winterGrip.js icy-road handling."
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voice and foley; titles.js and orrery.js choose music; winterAir.js spatial district ambience; alpha.js/stripeVoice.js add Stripe voice clips in cdn/value-*.mp3 files.",
+    "Effects/materials - arrival.js/armillary.js/singularity.js portal; forkBolt.js lightning; spill.js bounce; topo.js/topoScreen.js survey; land/ground.js surfaces; scales.js local striped PBR Gremlin meshes; harvester.js local machinery/sign texture; regalia.js/cowlFit.js Doom tailoring.",
+    "Repeated play parts - combat.js/hero controllers attacks; gannoid.js pickups/trails; garage.js/chassis.js rides; showroom.js fleet deploy; pool.js billiards; chart.js fast travel; wreck.js Gremlin combat/vehicle takeover via takeover.js and harvester.js."
   ],
   "roots": [
-    "world.yml - tools begin pool, holiday, powder, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU precedes garage/chassis; performer rigs order blockMan → summitRig → howlettRig → mogRig.",
+    "world.yml - tools begin pool, holiday, powder, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU precedes garage/chassis; performer rigs order blockMan → summitRig → howlettRig → mogRig → stripeRig.",
     "you.yml - player properties/tools start walk, voyage and body; owns player movement/session/performer state consumed by scene, combat and drawing tools.",
     "eye.js - local camera thing; follow.js routes camera among foot, passage, orrery, pool, coaster and piloted VUs; driveView.js provides vehicle view choices.",
     "land/ground.js - shared terrain/surfaces; relief.js samples terrain for chart; space 7 Alkali north uses alberta.js, 9 cunningham.js, 10 overworld.js, 11 falls.js.",
@@ -33,48 +33,48 @@
     "intermission.js / showroom.js - pause and fleet catalog interfaces entered through pad.js and garage.js; garage.js places/deploys the selected vehicle; vuWindow.js draws the turntable in a UI window."
   ],
   "shared": [
-    "catalog.js - cast/world metadata and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; Gizmo index 21 and Gremlins destination 6/space 11.",
+    "catalog.js - cast/world metadata, economy switch and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; Stripe is hero 22, Gizmo 21, Gremlins destination 6/space 11.",
+    "alpha.js / stripeVoice.js - Stripe cast/skin/world hook and voice scripts/clips; catalog.js registers voice and stripeRig.js reads Stripe character data.",
     "fleet.js / outfits.js - vehicle registry and equipped skins; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them; Corvette RC is motorArt 44.",
-    "fitting.js previews/caches busts and turntables, captures space-5 portraits and roster busts; alloy.js delegates Doom/monarch model cuts to regalia.js; actors.js resolves rigs.",
+    "fitting.js previews/caches busts and turntables, captures space-5 portraits and roster busts; alloy.js delegates Doom/monarch model cuts to regalia.js and cowlFit.js.",
     "vuDisplay.js local u16 display delegates each model to motorArt.sculpt and vuFinish.studioPaint; showroom.js spawns it for fleet tiles and studio subject; vuWindow.js renders the modal live view.",
     "builder.js / blockMan.js / cubeCut.js / craftPixels.js / blockWear.js / skinCells.js - Steve cube rig and skins; item() draws pixel weapons/blocks; blockCut selects skin geometry.",
     "heroMix.js / foleyBank.js / exertion.js place sounds; voiceCards.js → company.js → linebook.js attaches cast profiles/scripts/clips; principal.js queues dialogue; mogVoice.js adds Gizmo.",
-    "falls.js exports space-11 stops, terrain, hour/light, wet zones, quays and pierDeck to holiday.js, holidayMap.js, profiles.js, threeRules.js and chassis.js; winterBlocks.js adds neighborhoods.",
-    "relief.js defines regions for spaces 1, 4, 7, 9, 10, 11; column() supplies elevation; sample() and cached OffscreenCanvas contours feed chart.js; topo.js/topoScreen.js supply the 3D survey view."
+    "falls.js exports space-11 stops, terrain, hour/light, wet zones, quays and pierDeck to holiday.js, holidayMap.js, profiles.js, threeRules.js and chassis.js; winterBlocks.js adds neighborhoods."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing and Gannoid balance; input starts include padCheck, lt and rt; gates movement outside play/showroom.",
-    "catalog.js - cast/world metadata and economy switch; Gremlins destination 6 and space 11.",
+    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing and Gannoid balance; gates movement outside play/showroom.",
+    "catalog.js / alpha.js - cast and world metadata, economy switch, Stripe hero and its Default/Husk/Mogwai skin records; alphaVoice installs Stripe dialogue.",
     "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; universeWard.js adds Jason Universe slot 14 and Realistic look.",
     "spiderProfile.js / spiderBody.js - Spider-Man skin records and body schema gwenFlow, poses1967, ink, cut and rows; Parker refits use cuts 91–95.",
     "leafFall.js - local particles and loose motion/expiry; writes player foliageWake and derives leaf color from contact tint.",
-    "heroForge.js, blockMan.js, summitRig.js and mogRig.js - generated shell/frame, posed cube rig, Scout forms and Gizmo bow rig; plush.js/movieGear.js/bowCord.js draw parts.",
-    "alloy.js owns alloy-model drawing and shader; regalia.js draws monarch/Doom cuts 190–197 on the existing skeleton; fitting.js and company.js use skin regalia records for previews and voice reactions.",
-    "gannoid.js owns collectible schema/drop/step/mesh and trail placements; threeRules.js writes Gizmo p.mog bow state; mogRig.js reads it to pose limbs, bow, cord and arrow."
+    "heroForge.js, blockMan.js, summitRig.js, mogRig.js and stripeRig.js - generated/posed cast forms; stripeRig animates Gremlin limbs and cut geometry, scales.js draws scaled pieces.",
+    "alloy.js owns alloy-model drawing and shader; regalia.js/cowlFit.js/royalFold.js shape Doom clothing, hood and cape; fitting.js and company.js use regalia records for previews/reactions.",
+    "wreck.js owns Stripe’s special attack/vehicle state; takeover.js drives plow and spawns harvester.js parts; combat.js and roam.js invoke wreck."
   ],
   "flows": [
-    "world.yml → pool, holiday, powder, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU before garage/chassis; rigs blockMan → summitRig → howlettRig → mogRig.",
+    "world.yml → pool, holiday, powder, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU before garage/chassis; rigs blockMan → summitRig → howlettRig → mogRig → stripeRig.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move; portraitBody syncs actors.js; hero performer tools render bodies.",
     "voyage.js mode 0 title → titles.js/arrival.js passage and follow.js camera; mode 2 → select.js/orrery.js; chosen destination returns voyage to play mode.",
     "voyage.js calls gannoid.trails outside transfer; gannoid.js reads voyage region/economy and builds pickups, including space-11 roads, quays and sites; foot/VU collection updates the player's wallet.",
-    "select.js draws cast/profile/search; catalog.js records feed select.js/fitting.js/roam.js and rigs; fitting.js caches portraits; portraitGrid.js frames tiles for select.js and skins.js.",
-    "catalog.js → outfits.equipped and cast/skin renderers; Gizmo selects gizmo.js/mogRig.js and Corvette RC 44; skins.js saves selected skin per player/character; fitting.js/company.js use Doom regalia for busts and equip reactions.",
+    "select.js draws cast/profile/search and alphabetized scroll roster; catalog.js records feed select.js/fitting.js/roam.js and rigs; fitting.js caches portraits; portraitGrid.js frames select/skin tiles.",
+    "catalog.js → outfits.equipped and cast/skin renderers; skins.js saves selected skin per player/character; fitting.js/company.js use Doom regalia/cowl for busts and equip reactions.",
+    "catalog.js imports Stripe from alpha.js and calls alphaVoice; stripeVoice.js supplies its clips; stripeRig.js reads Stripe metadata and stripeCuts.js; fitting.js uses gremlin() for live portraits.",
+    "combat.js and roam.js call wreck.js for Stripe hero 22; wreck.js uses takeover.js plow, which spawns harvester.js cab/parts and stripeRig.js Gremlins; cleanup uses goneGremlin().",
     "voyage.js stages space 2 and clears outgoing scenes → city.js, latveria.js or islandBuild.js; lakeWorld.js builds 9; voxelTrip.js builds/clears local space-10 entities.",
     "holiday.js → space-11 scene; imports snug.tavern, curbs.streets, eastBlocks.block, crownWorks.roof, inventions.rooms/useHome, heirloom.doorStep and shelter.sheltered; winterBlocks.js adds town blocks.",
-    "holiday.js → winterAir.js reads player/vehicle space and play state, then layers spatial ambience; chassis.js, garage.js and tread.js read winterGrip.winterLoose for snowy road handling/marks.",
-    "pool.js near Dorry’s in space 11 → E/△ or Play sets p.poolGame, spawns billiard.js pieces/HUD and uses poolCam; eye.js unlocks aim; walk.js/voyage.js pause.",
-    "chart.js reads regional stops/sites and relief elevation; on map open it spawns topo/topoScreen; terrain survey renders atlasInk/atlasDepth for topoScreen overlay and map markers.",
-    "pad.js opens chart/intermission; chart fast travel writes p.at; showroom.js spawns vuDisplay/vuWindow and garage.js reads selection to place/deploy motorArt; handoff.js presents/fades menu roots. garage.js writes driverAngle via viewSwitch; follow.js/driveView.js route the vehicle camera."
+    "holiday.js → winterAir.js reads player/vehicle space and play state; chassis.js, garage.js and tread.js read winterGrip.winterLoose for snowy road handling/marks.",
+    "pad.js opens chart/intermission; chart fast travel writes p.at; showroom.js spawns vuDisplay/vuWindow and garage.js reads selection to place/deploy motorArt; handoff.js presents/fades menu roots."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason hooks; Scout stamina; Wolverine ledge hooking; movement freezes during poolGame.",
+    "walk.js on you.yml - movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason hooks; Scout stamina; Wolverine ledge hooking; Stripe hero 22 accelerates on alpha.dash and drops into attacks.",
     "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; principal.js queues speech; fitting suspends roam.",
-    "combat.js and hero controllers - attacks vary by hero; plunge.js aerial melee/landings; damage/UM hooks and Gannoid rewards vary; Steve/Hulk/Wolverine have specialized tools.",
+    "combat.js / wreck.js and hero controllers - attacks vary by hero; Stripe gets claws/third-strike limb motion, water/sun/midnight rules and snow-plow takeover; plunge.js aerial melee/landings and Gannoid rewards vary.",
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Spider cuts dispatch suits/finishers.",
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut.",
     "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives and ultimate; lake/finale and Jason Universe cuts vary gear, wear and weathering.",
-    "heroForge.js / ingot.js and performer rigs - cast-specific bone-bound forms; blockMan, summitRig, howlettRig and mogRig vary silhouette, pose and outfit geometry; Gizmo bow timing animates in mogRig.js.",
-    "arrival.js / armillary.js / singularity.js and orrery.js / miniature.js - passage effects vary with surge/time; world dioramas orbit; driveView.js cycles four piloted-VU camera angles while ride/coaster cameras stay distinct."
+    "heroForge.js, blockMan.js, summitRig.js, mogRig.js and stripeRig.js - cast-specific skeletons/forms vary silhouette, pose, outfit geometry and animation; Gizmo bow timing animates in mogRig.js.",
+    "arrival.js / armillary.js / singularity.js and orrery.js / miniature.js - passage effects vary with surge/time; world dioramas orbit; driveView.js cycles piloted-VU camera angles."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -82,11 +82,11 @@
   ],
   "migrationNotes": [
     "Spaces 1, 4, 7, 9, 10 and 11 hold regions; staging space 2, cast preview 3, fitting/showroom studio 5 and world orrery 12 remain distinct.",
-    "world.yml begins pool → holiday → powder → weaponX → coaster → voxelTrip; gripGauge follows follow; rigs order blockMan → summitRig → howlettRig → mogRig.",
+    "world.yml begins pool → holiday → powder → weaponX → coaster → voxelTrip; gripGauge follows follow; performer tool order ends mogRig → stripeRig → riot.",
     "voyage destination 4→space 9, 5→space 10, 6→space 11; roam respawn/cast-return and voyage transfer distinguish routes from other worlds.",
     "Spaces 9, 10 and 11 couple terrain/map to cunningham.js, overworld.js and falls.js; space 11 also couples districts, snow ambience, road grip and Gannoid trails to winterBlocks/winterAir/winterGrip/lanes.",
-    "Chart's terrain mode renders topo.js at space 14 through topoScreen.js atlas passes; remove both local topo things when leaving the map and preserve chart's marker/terrain linkage.",
-    "Gizmo bow state is written in threeRules.js and read by mogRig.js; retain the 164 ms release timing and bowCord.js local string mesh. Doom cuts 190–197 in alloy.js delegate to regalia.js coordinates on the existing skeleton."
+    "Chart terrain mode renders topo.js at space 14 through topoScreen.js atlas passes; remove both local topo things when leaving the map and preserve chart's marker/terrain linkage.",
+    "Stripe is cast hero 22; alpha.js skin records, stripeRig.js/scales.js and wreck.js/takeover.js/harvester.js work together for forms, combat and the plow; catalog.js registers alphaVoice."
   ],
-  "basedOnManifest": "69e1e821c7c0dc77a0ea8574db6d2c91b1c06d17b3f883dfdc0e032a2ce0847e"
+  "basedOnManifest": "9f71ebe46401a7e700274ca57d7696e918be32653a378c7af82b726221cc6b70"
 }
