@@ -1,6 +1,7 @@
+import {studioPaint} from './vuFinish'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',local=true,shader=material()
+export const schema='bool',local=true,shader=studioPaint(material())
 export function mesh(m){build(m,g=>{
  g.scale(.5,.5,.5)
  const top=[.36,.04,233],iron=[.24,.036,241],rim=[.64,.11,71],lit=[.95,.08,85],ink=[.14,.032,236]
