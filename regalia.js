@@ -1,3 +1,4 @@
+import {royalFold} from "./royalFold"
 // Local coordinates of the existing monarch skeleton
 export function regalia(g,m,i){
 const white=m===190,lord=m===191,ribbed=m===192,wild=m===193,iron=m===194,santa=m===195,pand=m===196,abs=m===197,plate=iron||pand||abs||white
@@ -49,6 +50,6 @@ if(i===2||i===4){let arm=i===2,w=arm?.088:.109,c=wild?skin:plate&&arm?steel:arm&
 if(i===3||i===5){let hand=i===3,c=court?dark:wild?leather:steel,w=hand?.079:.102;ring(c,[[hand?-.258:-.446,w*.76,w*.83],[-.178,w,w],[-.056,w*1.04,w*1.07],[.018,w*.75,w*.77]])
  for(let j=0;j<4;j++){let y=-.057-j*(hand?.052:.085),r=w*(1.11-j*.079);ring(court&&hand?gold:plate&&j===0?edge:c,[[y,r,r],[y+.024,r*.97,r*.97]])}
  if(hand){if(wild||santa)tufts(0,-.212,0,.052,.039);ball(wild?skin:c,0,-.301,0,.069,.078,.071);for(let j=-2;j<=2;j++)ball(wild?skin:c,.023*j,-.343,-.031,.016,.044,.029);if(iron)coin(light,0,-.31,-.068,.033)}else{ball(c,0,-.423,-.058,.103,.071,.178);box(dark,0,-.474,-.064,.103,.019,.163);ball(c,0,0,-.081,.097,.094,.051);if(ribbed)for(let j=0;j<3;j++)box(gold,.047,-.081-j*.085,-.078,.019,.011,.008);if(pand)for(let s of S)line(gold,[[s*.071,0,-.125],[0,-.165,-.109],[s*.04,-.35,-.078]],.009)}}
-if(i===6){let prev;for(let j=0;j<=24;j++){let v=j/24,q=Array.from({length:41},(_,k)=>{let u=k/20-1;return [u*(.318+.24*v),.59-v*(1.36+(wild?.145*sin(k*8):.033*cos(10*u))),.115+.258*v+.065*cos(15*u)*(.4+v)-u*u*.19]});if(prev)for(let k=0;k<40;k++){paint(pand&&(k===0||k===39||j===24)?gold:santa?'#10362b':abs?'#12382f':cloth);g.quad(prev[k],prev[k+1],q[k+1],q[k])}prev=q}}
+if(i===6){let prev;for(let j=0;j<=24;j++){let v=j/24,q=Array.from({length:41},(_,k)=>{let u=k/20-1;return [u*(.318+.24*v),.59-v*(1.36+(wild?.145*sin(k*8):.033*cos(10*u))),royalFold(u,v,cos(15*u))]});if(prev)for(let k=0;k<40;k++){paint(pand&&(k===0||k===39||j===24)?gold:santa?'#10362b':abs?'#12382f':cloth);g.quad(prev[k],prev[k+1],q[k+1],q[k])}prev=q}}
 if(i===7||i===8)ball(light,0,0,0,.038,.095,.038)
 }

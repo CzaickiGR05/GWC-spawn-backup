@@ -1,3 +1,4 @@
+import {royalFold} from "./royalFold"
 import {regalia} from "./regalia"
 import {field} from "./field"
 import {build,material} from 'lib/mesh'
@@ -169,7 +170,7 @@ if(M>=190&&M<=197)return regalia(g,M,i)
  plate(tee,[[-.142,.55],[.142,.55],[0,.241]],-.149)
  for(let s of ss){let panel=pts=>pts.map(([x,y])=>[s*x,y]);plate(c,panel([[.002,.244],[.14,.51],[.18,.35],[.208,-.13],[.068,-.13],[.026,-.063]]),-.145);plate(lap,panel([[0,.239],[.166,.432],[.109,.445],[.153,.506],[.089,.52]]),-.16);plate(d,panel([[.115,.03],[.202,.054],[.197,.017],[.124,-.009]]),-.157);for(let j=0;j<3;j++)line(d,[s*.03,.24,-.156],[s*.134,.25+j*.025,-.146],.002)}
  for(let y of [.107,.247])bead(boot,.009,y,-.164,.011)
- for(let j=0;j<36;j++){let a=j*Math.PI/18,b=a+Math.PI/18;function pt(u,v){let w=.134+.244*v;return [w*Math.sin(u),.608-.213*v+.021*Math.cos(5*u)*v,-(.115+.092*v+.009*Math.cos(u*14))*Math.cos(u)]}paint(c);for(let k=0;k<6;k++)g.quad(pt(a,k/6),pt(b,k/6),pt(b,(k+1)/6),pt(a,(k+1)/6))}
+ for(let j=0;j<36;j++){let a=j*Math.PI/18,b=a+Math.PI/18;function pt(u,v){let w=.134+.244*v;return [w*Math.sin(u),.608-.213*v+.021*Math.cos(5*u)*v,-(.115+.124*v+.009*Math.cos(u*14))*Math.cos(u)]}paint(c);for(let k=0;k<6;k++)g.quad(pt(a,k/6),pt(b,k/6),pt(b,(k+1)/6),pt(a,(k+1)/6))}
  for(let s of ss)bead(boot,s*.143,.546,-.154,.022)
  for(let j=-15;j<=15;j++){let u=j/15;g.save();g.translate(.141*u,.361+.181*u*u,-.23+.064*u*u);g.rotate(0,j%2?.84:0,-Math.atan(2.5*u));for(let k=0;k<10;k++){let f=a=>[.007*Math.sin(a*.6283),.012*Math.cos(a*.6283),0];line(glint,f(k),f(k+1),.0028)}g.restore()}
  if(show)for(let j=0;j<3;j++)pad(j===1?d:c,.595+.019*j,.165-.012*j,.026,.109,.054)
@@ -242,7 +243,7 @@ if(M>=190&&M<=197)return regalia(g,M,i)
  if((smith||cam||dict||film)&&(i===5||i===3||smith&&i===2)){for(let s of sides){g.save();g.translate(s*(smith&&i===2?.139:.082),0,0);g.rotate(0,-s*1.571,0);round(black,0,0,0,.069);round(metal,0,0,-.015,.059);round(smith?black:light,0,0,-.032,.033);g.restore()}}
  }
  if(i===6&&!cam||i===9&&(!hard||king)){
- let back=i===6,N=32,H=24;function point(j,k){let u=j/N*2-1,v=k/H;return back?[u*(.322+.142*v),.605-1.364*v,.162+.15*v+.037*Math.cos(u*23+v*3)-.082*u*u]:[u*(imp?.106:king?.149:.204+v*.051),.036-v*(imp?.748:cal?.39:.312),-.154-.06*v+.059*u*u+.008*Math.cos(u*19+v)]}
+ let back=i===6,N=32,H=24;function point(j,k){let u=j/N*2-1,v=k/H;return back?[u*(.322+.142*v),.605-1.364*v,royalFold(u,v,Math.cos(u*23+v*3))]:[u*(imp?.106:king?.149:.204+v*.051),.036-v*(imp?.748:cal?.39:.312),-.154-.06*v+.059*u*u+.008*Math.cos(u*19+v)]}
  for(let j=0;j<N;j++)for(let k=0;k<H;k++){let col=c;if(back&&smith&&j%6<2)col=black;if(!back&&cal&&k>=20)col=k===20||k===23||j%4===0?black:white;if(!back&&imp){let x=Math.abs(j-15.5),y=Math.abs(k%8-4);col=x>14?c:x>12?black:Math.abs(x-2*y)<2?yellow:x<2*y?black:white}paint(col);g.quad(point(j,k),point(j+1,k),point(j+1,k+1),point(j,k+1))}}
  if(i===7||i===8)shell(lit,[[0,.048,.048],[-.16,.037,.037],[i===8?-1.06:-.39,.001,.001]])
  return}
@@ -289,7 +290,7 @@ if(M>=190&&M<=197)return regalia(g,M,i)
  if(i===4)hull(sash||bio||kir?steel:deep,[[-.436,.075],[-.192,.104,.118],[.018,.108,.114]])
  if(i===5){pad(steel,0,.093,.091,.098);hull(steel,[[-.424,.073],[-.302,.063],[-.123,.091,.105],[.009,.083]]);line(silver,[0,.03,-.103],[0,-.365,-.069],.012);for(let j=0;j<4;j++)pad(steel,-.398-j*.013,.083,.053,.067,-j*.047);pad(iron,-.479,.087,.015,.143,-.061);pad(lit,-.493,.041,.005,.041)}
  if(alt&&i>=2&&i<=5){if(neo||kir||iv||father)for(let k=0;k<2;k++)rim(neo?cyan:father?sun:steel,-.085-k*.194,i===4?.111:.096,i===4?.13:.106);if(dead||bio)for(let k=-2;k<=2;k++)line(dead?bloodstain:cu,[k*.023,-.05,-.089],[k*.017+.021,-.24+.047*Math.sin(k*12),-.083],.007);if(coat&&i===4)pad(cloth,-.27,.125,.37,.11,.012);if(coat&&i===5)pad(ink,-.412,.091,.066,.146,-.067)}
- if(i===7||i===8)shell(lit,[[0,.048,.048],[-.16,.037,.037],[i===8?-1.06:-.39,.001,.001]]);if(i===6){paint(cloth);for(let j=0;j<48;j++)for(let n=0;n<12;n++){function pt(k,y){let u=k/24-1;return [u*(.312+y*.153),.627-y*1.418+((dead||bio)&&y>.99?.116*Math.sin(k*17):0),.134+.101*y+.039*Math.cos(u*22+y*2)-.127*u*u-.083*Math.sin(y*3.14)]}let y=n/12,z=(n+1)/12;if(sash)paint(j<2||j>=46?gold:red);g.quad(pt(j,y),pt(j+1,y),pt(j+1,z),pt(j,z));if(father){paint(red);let a=(k,v)=>{let r=pt(k,v);r[2]-=.006;return r};g.quad(a(j,y),a(j+1,y),a(j+1,z),a(j,z));paint(cloth)}}}
+ if(i===7||i===8)shell(lit,[[0,.048,.048],[-.16,.037,.037],[i===8?-1.06:-.39,.001,.001]]);if(i===6){paint(cloth);for(let j=0;j<48;j++)for(let n=0;n<12;n++){function pt(k,y){let u=k/24-1;return [u*(.312+y*.153),.627-y*1.418+((dead||bio)&&y>.99?.116*Math.sin(k*17):0),royalFold(u,y,Math.cos(u*22+y*2))]}let y=n/12,z=(n+1)/12;if(sash)paint(j<2||j>=46?gold:red);g.quad(pt(j,y),pt(j+1,y),pt(j+1,z),pt(j,z));if(father){paint(red);let a=(k,v)=>{let r=pt(k,v);r[2]-=.006;return r};g.quad(a(j,y),a(j+1,y),a(j+1,z),a(j,z));paint(cloth)}}}
  return}
  if(M>=130){
  const x=M===130,f=M===131,a=M===132,h=M===133,t=M===134,c=M===135,s=i>=8?1:-1,W=[.98,.005,90],steel=[.57,.034,220],hot=[.86,.213,34]
