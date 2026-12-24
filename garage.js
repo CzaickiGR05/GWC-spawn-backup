@@ -1,3 +1,4 @@
+import {cueGlass,keyGlass} from './interactGlass'
 import {ride} from './coaster'
 import {revBoat} from './marine'
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
@@ -57,7 +58,7 @@ import {settle,pavement} from './chassis'
 const sin=Math.sin,cos=Math.cos,abs=Math.abs,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 let rumble,screech,ghost,kind=0,owned=[],engine,speed=0,slide=0,steer=0,vy=0,reason='',bump=0
 const menu=spawn({style:'display:none',press:{}}),swap=spawn({style:'display:none',press:{}}),accept=spawn({style:'display:none',press:{}}),cancel=spawn({style:'display:none',press:{}}),line=spawn({style:'display:none',press:{}})
-function chip(b,text,x,y,col='#061c2eee'){b.style=touchFX+enter()+`;position:absolute;left:${x};top:${y};transform:translateX(-50%);border:1px solid #cfe6ff47;border-left:3px solid #f24a3f;background:${col};padding:11px 15px;border-radius:4px;color:#fff6df;box-shadow:0 4px 15px #02111c44;white-space:nowrap;font:bold clamp(12px,1.04vw,18px) Arial;letter-spacing:.04em;cursor:pointer;`;b.text=text}
+function chip(b,text,x,y,col){b.style=touchFX+enter()+`;${cueGlass}left:${x};top:${y};`+(col?'border-left-color:'+(col==='#a32732'?'#ff7583':'#81fbd3')+';':'');if(b===cancel||b===accept){if(!b.keyBox){b.keyBox=spawn({text:'',style:keyGlass});b.desc=spawn({text:'',style:'color:#eafaff;'});b.children=[b.keyBox,b.desc]}let split=text.indexOf(' '),key=split>0&&split<8;b.keyBox.style=key?keyGlass:'display:none';b.keyBox.text=key?text.slice(0,split):'';b.desc.text=key?text.slice(split+1):text;b.text=''}else b.text=text}
 function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:none'}
 let placingFor
 function clear(){if(placingFor){placingFor.vuPlacement=false;placingFor.autoVU=false}placingFor=null;sending=false;if(ghost)destroy(ghost);ghost=null}

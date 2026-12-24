@@ -1,10 +1,11 @@
+import {cueGlass,keyGlass} from './interactGlass'
 import {wheels,boardWheel,period,lift,vista} from './skyline'
 import {lap,pose} from './circuit'
 import {sound} from 'lib/sound'
 export const schema={s:'f32',speed:'f32',wheel:'i8',cabin:'u8',start:'time',rider:'thing'}
 let rail,parked,label
 function hide(){if(label)label.style='display:none'}
-function sign(text,active){if(!label)label=spawn({text:'',style:'display:none',press:{}});label.text=text;label.style='position:absolute;bottom:13%;left:50%;transform:translateX(-50%);padding:11px 17px;background:#091e2be8;color:#ffdea1;border-bottom:3px solid #ef573b;font:bold 14px Arial;white-space:nowrap;z-index:15;'+(active?'cursor:pointer':'pointer-events:none')}
+function sign(text,active){if(!label)label=spawn({text:'',style:'display:none',press:{}});label.text=text;label.style=cueGlass+'bottom:19%;'+(active?'cursor:pointer':'pointer-events:none')}
 function click(rate=1){sound('cdn/sfx-heavy-brass-latch-click.mp3',null,{gain:.36,rate})}
 function drive(t){let {x,y,z,b,yaw,pitch}=pose(t.coaster.s);t.at=[10,x,y-.007,z];t.rotation=[pitch,yaw,b];t.pace=t.coaster.speed}
 function unload(p,t){let v=p.voyage;if(p.at.parent===t){p.at=t.coaster.wheel?[10,42+t.coaster.wheel*34,8.14,8.84]:[10,52,9.14,-8.5];p.rotation=[0,Math.PI,0];mainCamera.eye.look.turn=Math.PI;mainCamera.eye.look.tilt=-.16}v.seat=null;p.climb=undefined;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;destroy(t);hide();click(.82)}

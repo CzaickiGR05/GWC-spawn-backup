@@ -1,3 +1,4 @@
+import {cueGlass,keyGlass} from './interactGlass'
 import {mount,down,hang} from './heirloom'
 import {windows} from './sashes'
 import {sound} from 'lib/sound'
@@ -28,7 +29,7 @@ if(a.space===11&&fridge?.at){if(Math.hypot(x-2.98,z+5.31)>2.5||y>3.86)open=false
 if(!prompt)prompt=spawn({style:'display:none',press:{},text:''})
 let i=-1,d=2.32,labels=['Run egg dispenser','Start Juicerator',on?'Switch off desk light':'Switch on desk light','Rest until next time of day','Play Billy’s radio','Hang sword back up',!open?'Open fridge':bad?'Fried chicken • No food after midnight':t<refill?'Close fridge':'Eat fried chicken']
 if(a.space===11&&p.voyage.mode===3&&!p.voyage.seat&&y<6.1&&z<-.2&&z>-8.9&&Math.abs(x)<5.9)for(let [j,X,Z] of [[0,.5,-7.9],[1,2.28,-8],[2,1.25,-2.23],[3,-2.55,-4.86],[4,-4.14,-5.76],[5,-1.83,-1.32],[6,2.84,-5.74]]){if(j===5&&!down()||(y>3.86)!==(j>1&&j<5))continue;let r=Math.hypot(x-X,z-Z);if(r<d){d=r;i=j}}
-prompt.style=i<0?'display:none':'position:absolute;bottom:19%;left:50%;transform:translateX(-50%);padding:10px 16px;border:1px solid #cca16c;background:#151d27ed;color:#ffdda9;font:bold 14px Arial;border-radius:6px;white-space:nowrap';if(i<0){running=0;return}
+prompt.style=i<0?'display:none':cueGlass+'bottom:19%;';if(i<0){running=0;return}
 prompt.text=i===6&&reply>t?msg:'E / △   '+labels[i]
 if((p.voyage.use.pressed||prompt.press.pressed)&&running<=0){kind=i;
 if(i===1){until=t+10;if(!stain)stain=spawn({zest:1,at:[11,a.x,a.y,a.z],rotation:[0,p.rotation.y,0],size:[p.size.x,p.size.y,p.size.z],passable:true})}

@@ -1,3 +1,4 @@
+import {cueGlass,keyGlass} from './interactGlass'
 import {woodland,grove} from './lakePines'
 import {lake,sites,lines,road,radius} from './cunningham'
 import {weather,accentsAt} from './lakeAudio'
@@ -75,7 +76,7 @@ export function step(dt){for(let panel of changed("lakeWorld","style"))if(!panel
  if(radius(x,z)>2130&&y<1){a.x-=x*.005*dt;a.z-=z*.005*dt}
  prompt.style='display:none';if(v.mode!==3||v.seat||p.deck)return;let D=3,target;for(let pair of uses){let b=pair[0].at,r=Math.hypot(x-b.x,z-b.z,y-b.y);if(r<D){target=pair;D=r}}
  if(hidden){target=[hidden,'leave'];p.at=[9,hidden.at.x,hidden.at.y-.22,hidden.at.z]};if(boat){p.paddling=true;target=[boat,'land'];let r=mainCamera.eye.look.turn,u=boat.at.x-Math.sin(r)*dt*6*p.walk.move.forward,w=boat.at.z-Math.cos(r)*dt*6*p.walk.move.forward;if(lake(u,w)<-1.6){boat.at.x=u;boat.at.z=w}boat.rotation.y=r;p.at=[9,boat.at.x,.1,boat.at.z];p.motion.move.vy=0}
- if(target||time.now<until){prompt.style='position:absolute;bottom:20%;left:50%;transform:translateX(-50%);padding:10px 18px;background:#0b1622df;color:#ffe7bf;border-bottom:2px solid #da5533;font:bold 15px Arial';prompt.text=time.now<until?note:(v.use.label||'E')+'   /   '+target[1].toUpperCase()}
+ if(target||time.now<until){prompt.style=cueGlass+'bottom:19%;';prompt.text=time.now<until?note:(v.use.label||'E')+'   /   '+target[1].toUpperCase()}
  if(!target||!(v.use.pressed||prompt.press.pressed))return;let [o,k]=target,b=o.at;sound(k==='door'||k==='window'?'cdn/sfx-screeching-porch-hinge-dripping-faucet.mp3':'cdn/sfx-heavy-brass-latch-click.mp3');if(k==='door'||k==='window'){o.opened=!o.opened;o.passable=o.opened;if(o.side)b.z+=o.opened?1.95:-1.95;else b.x+=o.opened?1.95:-1.95}else if(k==='climb')p.at=[9,b.x,b.y+20,b.z-1];else if(k==='radio'){p.at=[9,b.x,b.y-20,b.z+1]}else if(k==='hide'){hidden=o;p.at=[9,b.x,b.y-.22,b.z];o.passable=true}else if(k==='leave'){p.at=[9,b.x+1.3,b.y,b.z];o.passable=false;hidden=null}else if(k==="canoe"){boat=o;p.paddling=true}else if(k==='land'){boat.passable=false;boat=null;p.paddling=false;p.at=[9,b.x+1,.55,b.z]}else{if(k==='breaker'){power=!power;for(let l of items)if(l.light?.lamp)l.light.lamp.intensity=power?65:0}note=power?k==='phone'?'COUNTY DISPATCH   /   LINE OPEN':'POWER RESTORED':'NO POWER';until=time.now+2}}
 
 
