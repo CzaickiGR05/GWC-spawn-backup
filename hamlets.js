@@ -3,6 +3,8 @@ export const hamlets=[[0,103],[-94,-155],[-175,-54]]
 export function street(x,z){
  for(let i=0;i<3;i++){
   let a=Math.abs(x-hamlets[i][0]),b=Math.abs(z-hamlets[i][1]);if(a>29||b>29)continue
+  if(Math.max(a,b)>=28)return null
+  if(Math.max(a,b)>=26)return true
   if(a<=4&&b<=4)return true
   if(a<=1||b<=1||a<=17&&Math.abs(b-16)<=1||b<=17&&Math.abs(a-16)<=1)return true
   return (Math.abs(a-9)<=1&&(b<=5||b>=17&&b<=21))||(Math.abs(b-8)<=1&&a>=17&&a<=21)
@@ -31,8 +33,9 @@ export function townBlocks(B){
    function gable(w,d,y,wall,broken=false){
     for(let j=0;j<=w+1;j++){
      let a=w+1-j,t=y+j
-     if(j>0&&a>0)for(let s of pair)b(0,t-1,s*d,2*a-1,1,1,wall)
-     if(a===0){if(!broken)b(0,t-.5,0,1,1.5,2*d+3,oak);continue}
+     if(j>0&&a>.5)for(let s of pair)b(0,t-1,s*d,2*a-1,1,1,wall)
+     if(j>0&&a>0)for(let s of pair)for(let t0 of pair)b(s*a,t-1,t0*d,1,.5,1,wall)
+     if(a===0){if(!broken){b(0,t-.5,0,1,1.5,2*d+3,oak);for(let s of pair)b(0,t-1,s*d,1,.5,1,wall)}continue}
      for(let s of pair){
       if(broken&&(j+s)%3===0)continue
       let l=lost&&s>0&&j%3===1?2:0,D=2*d+3-l
@@ -40,7 +43,7 @@ export function townBlocks(B){
       if(cold){b(s*(a+.25),t+.5,0,.5,.09,D,8,true);b(s*(a-.25),t+1,0,.5,.09,D,8,true)}
      }
     }
-    if(cold)b(0,y+w+2,0,1,.09,2*d+3,8,true)
+    if(cold&&Number.isInteger(w))b(0,y+w+2,0,1,.09,2*d+3,8,true)
    }
    // Double door, dressed reveals, torch pair. Leaves move separately.
    function front(w,d,H,m){
@@ -50,7 +53,7 @@ export function townBlocks(B){
    }
    function home(w,d){
     let H=4,wall=k==='cabin'?oak:rock
-    b(0,0,0,2*w+1,1,2*d+1,rock);b(0,1.001,0,2*w-1,.022,2*d-1,oak,true)
+    b(0,0,0,2*w+1,1,2*d+1,rock);b(0,1.001,0,2*w-1,.032,2*d-1,oak,true)
     for(let s of pair){for(let t of pair)b(s*w,1,t*d,1,H-1,1,log)
      b(s*w,1,0,1,1,2*d-1,wall);b(s*w,3,0,1,1,2*d-1,wall)
      for(let t of pair)b(s*w,2,t*(d+1)/2,1,1,d-2,wall)
@@ -67,8 +70,8 @@ export function townBlocks(B){
    if(k==='cabin'||k==='hall'||k==='ruin')home(k==='cabin'?2.5:3,k==='hall'?4:3)
    if(k==='chapel'){
     // Nave and raised crenellated tower, yellow slit windows through the stone.
-    b(0,0,0,5,1,11,rock);front(2.5,5,5,rock)
-    b(0,1,-5,5,5,1,rock);b(0,5,5,5,6,1,rock)
+    b(0,0,0,5,1,11,rock);front(2,5,5,rock)
+    b(0,1,-5,5,5,1,rock);b(0,5,5,5,1,1,rock);b(0,6,5,3,5,1,rock)
     for(let s of pair){
      for(let q of [-3,0,3]){b(s*2,1,q,1,1,1,rock);b(s*2,2,q,.24,2,1,43);b(s*2,4,q,1,2,1,rock)}
      for(let q of [-4,-1,2])b(s*2,1,q+.5,1,5,2,rock)

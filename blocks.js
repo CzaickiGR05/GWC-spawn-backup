@@ -28,7 +28,7 @@ site(8);for(let s of [-1,1]){b(s*5,0,0,2,17,2,13);b(0,s>0?16:0,0,11,2,2,13);for(
 site(9);for(let i=0;i<10;i++){let u=25*cos(i*.628),v=25*sin(i*.628),h=18+i%4*5;b(u,0,v,4,h,4,13);b(u,h+1,v,2,2,2,20)}
 for(let [u,v,h] of [[210,167,24],[137,104,ground(137,104)]]){B(u,h,v,7,.6,7,13);B(u,h+.6,v,5,.1,5,20);B(u,h,v,1,4,1,23)}
 for(let [u,v,k] of [[-112,185,6],[-173,107,25],[0,-251,22]]){let h=ground(u,v);for(let l=0;l<10;l++)B(u,h+l,v,26-l*2,1,26-l*2,k);for(let s of [-1,1]){B(u+s*9,h,v+9,6,13,6,k);B(u+s*9,h+5,v+12,4,2,1,k===6?7:15);B(u+s*9,h+3,v+12,2,6,1,k===6?7:15)}}
-if(lighting){for(let [x,z] of [[6.5,94.5],[-99.5,-163.5]])B(x,7,z,3,.66,3,12);return}
+if(lighting){for(let [x,z] of [[6.5,92.5],[-105.5,-165.5]])B(x,7,z,3,.66,3,12);return}
 townBlocks(B)
 let grove=garden();for(let row of grove.timber)B(...row);for(let row of grove.leaves)B(...row)
 for(let i=0;i<3300;i++){let u=floor(rand(i,32)*460)-230,v=floor(rand(i,8)*450)-225,h=ground(u,v),k=zone(u,v);if(hamlets.some(([x,z])=>abs(u-x)<32&&abs(v-z)<32)||k===4||abs(u-42)<20&&v>45&&v<84||h<1||hypot(u-137,v-104)<12||path(u,v)||k===9||k===8||k===11||k===7||abs(u-42)<54&&abs(v)<52||sites.some(([,a,c])=>hypot(u-a,v-c)<(a===121?38:26)))continue

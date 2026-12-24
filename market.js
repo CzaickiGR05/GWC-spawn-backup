@@ -4,6 +4,9 @@ const lane=[[0,0],[16,0],[16,16],[0,16],[0,0],[-16,0],[-16,-16],[0,-16],[0,0],[0
 export function resident(o){let i=o.route-1,t=time.now*.093+i*2.58,j=Math.floor(t),[x,z]=hamlets[i>=6?1:0],[a,b]=lane[j%16],[u,v]=lane[(j+1)%16],r=Math.min(1,(t-j)*1.14)
  let x0=a+(u-a)*r,z0=b+(v-b)*r
  if(Math.abs(z0+3)<4&&x0===0)x0=2.02*Math.min(1,(4-Math.abs(z0+3))*.7)
+ let c=mainCamera.at
+ let obscured=c?.space===10&&Math.hypot(c.x-x-.5-x0,c.z-z-.5-z0)<1.52&&c.y<9
+ if(o.trader===obscured)o.trader=!obscured
  o.at=[10,x+.5+x0,6+.052*Math.abs(Math.sin(t*26))*(r<1?1:0),z+.5+z0];o.rotation.y=Math.atan2(a-u,b-v)
 }
 export function populate(add){for(let i=0;i<3;i++){
@@ -23,8 +26,8 @@ export function market(o,x,z,y,dt){let h=o.hinge;if(!h)return
  h.f=f;let a=angle-s*1.55*f;o.rotation.y=a;o.at.x=X-.5*s*Math.cos(a);o.at.z=Z+.5*s*Math.sin(a)
 }
 export function useStation(x,y,z,v){if(v.mode!==3||v.seat||y>9.7)return ''
- for(let i=0;i<3;i++){let [X,Z]=hamlets[i],bell=Math.hypot(x-X-.5,z-Z+2.5)<2.8,forge=i!==2&&Math.hypot(x-X-.5-(i===0?6:-6),z-Z+6.5)<2.8
+ for(let i=0;i<3;i++){let [X,Z]=hamlets[i],bell=Math.hypot(x-X-.5,z-Z+2.5)<2.8,forge=i!==2&&Math.hypot(x-X-.5-(i===0?6:-12),z-Z+6.5)<2.8
  if(!bell&&!forge)continue
- if(v.use.pressed){sound(bell?'cdn/sfx-loud-brass-ship-bell.mp3':'cdn/sfx-metallic-impact-snap.mp3',null,{gain:.52,rate:bell?1.32:.76});if(forge){for(let j=0;j<9;j++){let a=j*2.4,o=spawn({voxelTrip:true,at:[10,X+.5+(i===0?6:-6),7.99,Z-6.5],size:[.069,.069,.069],passable:true,'shape/box':true,color:[.93,.17,72],ends:time.now+.46});o.spark=[Math.sin(a)*1.49,1.6+(j%4)*.56,Math.cos(a)*1.49]}}}
+ if(v.use.pressed){sound(bell?'cdn/sfx-loud-brass-ship-bell.mp3':'cdn/sfx-metallic-impact-snap.mp3',null,{gain:.52,rate:bell?1.32:.76});if(forge){for(let j=0;j<9;j++){let a=j*2.4,o=spawn({voxelTrip:true,at:[10,X+.5+(i===0?6:-12),7.99,Z-6.5],size:[.069,.069,.069],passable:true,'shape/box':true,color:[.93,.17,72],ends:time.now+.46});o.spark=[Math.sin(a)*1.49,1.6+(j%4)*.56,Math.cos(a)*1.49]}}}
  return (v.use.label||'E')+'   /   '+(bell?'Ring bell':'Strike anvil')
  }return ''}

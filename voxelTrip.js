@@ -17,7 +17,7 @@ if(!items.length||!(items.auditAt>time.now)){
   if(o.quarry!==undefined){if(tiles[o.quarry]){destroy(o);continue}tiles[o.quarry]=o}
   else if(o.water?.body){if(sea){destroy(o);continue}sea=o}
   else if(o.eyeblossom!==undefined){if(gardenTiles[o.eyeblossom]){destroy(o);continue}gardenTiles[o.eyeblossom]=o}
-  else if(o.trader) villagers.push(o)
+  else if(o.trader||o.route) villagers.push(o)
   items.push(o)
  }
  for(let id=0;id<768;id++)if(!tiles[id])add([10,id%16*36-288,0,Math.floor((id%256)/16)*36-288],{quarry:id,passable:false})
