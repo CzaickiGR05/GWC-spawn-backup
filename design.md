@@ -656,3 +656,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-24 — Creator changed Unthinkable Decisions from charcoal to Lord Doom’s forest green, gold and silver palette; retain its ribbing and single clasp.
 2026-12-24 — All four MCU looks share the original Doomsday faceplate at creator request. God Emperor retains his white hood and adds throne-inspired silver cape embroidery.
 2026-12-24 — God Emperor keeps the shared MCU mask sculpt with a white finish instead of steel. Hooded looks use a close fitted crown and folded neckline.
+2026-12-24 — Stripe • Villains & Threats, Clamp Center, 0.85 m. Classic slot 1 preserved. Husk and Mogwai share the kit and water pack (1–3, cap 4), +35% sunlight burn, 15 HP floor, midnight frenzy (my pick: 9s). Shift tap shrieks, hold scuttles; Q spends 100 on takeover. No new VU. Skin persistence across worlds, no automatic form change.

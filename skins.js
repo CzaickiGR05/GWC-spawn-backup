@@ -66,7 +66,7 @@ import {thorPhotos} from './odinson'
 let wardrobeTime=0,wardrobeFrame=0
 on("frame",(_,elapsed)=>{wardrobeTime+=Math.min(.065,elapsed)})
 export function skinStep(p,dt,n){
- let current=p.fittingRoom;if(current&&(!current.skin||current.i===5&&current.tabs.length!==5)){cleanup(current);if(current.root?.style!==undefined)destroy(current.root);openSkins(p,current.i);return}
+ let current=p.fittingRoom;if(current&&(!current.skin||current.i===22&&current.hero!==cast[22]||current.i===5&&current.tabs.length!==5)){cleanup(current);if(current.root?.style!==undefined)destroy(current.root);openSkins(p,current.i);return}
  if(p.fittingRoom.i===20&&p.fittingRoom.printsReady!==31){p.fittingRoom.refresh=true;p.fittingRoom.printsReady=31;filter(p.fittingRoom)}
  if(p.player===me&&p.fittingRoom.i===20&&(p.fittingRoom.hero.skins.length!==cast[20].skins.length||p.fittingRoom.hero!==cast[20]||p.fittingRoom.tabs.length!==4)){let old=p.fittingRoom;cleanup(old);destroy(old.root);openSkins(p,20)}
  if(p.player===me&&p.fittingRoom.i===3&&!p.fittingRoom.refitFive){let s=p.fittingRoom;if(s.hero!==cast[3]){cleanup(s);destroy(s.root);openSkins(p,3);s=p.fittingRoom}s.refitFive=true;s.queue.sort((a,b)=>Number(!!b.parkerRefit)-Number(!!a.parkerRefit));s.refresh=true}
@@ -109,7 +109,7 @@ export function skinStep(p,dt,n){
  if(priorSkin!==s.skin){s.oldLook=s.actor.previewSkin||priorSkin;s.sweep=0}
  if(key==='voice'||v.info.pressed)wardrobeLine(p,s.i,s.skin)
  if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){const prior=equipped(p,s.hero);s.swapped=true;s.inspect=.62;equip(p,s.hero,s.skin);
- if(s.skin.regalia&&prior!==s.skin)wardrobeLine(p,s.i,s.skin)
+ if(s.i===22||s.skin.regalia&&prior!==s.skin)wardrobeLine(p,s.i,s.skin)
  if(v.mode===1&&prior!==equipped(p,s.hero)){
   s.deploy=true
  }
