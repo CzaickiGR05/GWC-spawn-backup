@@ -27,7 +27,7 @@ export function openSkins(p,i){let hero=cast[i],cat=hero.skinCategories.map(c=>t
  p.prismActor=null;filter(s);tick();layout(p,s);spin(s,0)
 }
 function layout(p,s){
- const first=!s.root;if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false;s.reality=s.sameFaces=s.runway=true;s.rail=null;s.strip=null
+ const first=!s.root;if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false;s.reality=s.sameFaces=s.runway=s.voiceKey=true;s.rail=null;s.strip=null
  const [x,y,w,h]=canvas.safeArea,tall=w<h,small=h<495,u=Math.min(w/(tall?400:1240),h/(tall?800:740)),touch=pointer.touch,pad=!!p.voyage.padCheck.label,hero=s.hero,skin=s.skin,own=equipped(p,hero),index=s.list.indexOf(skin),nodes=[]
  const f=n=>`font-size:${Math.max(10,n*u)}px;`,num=i=>String(i).padStart(2,'0'),ink='color:#98e5fa;',muted='color:#9db3c8;',left=x+w*.055,footer=Math.max(39,h*.078),width=w*(tall?.89:.45),{cell,height}=portraitGrid(w,h),gap=Math.max(5,9*u),step=cell+gap,header=Math.max(31,44*u),caption=Math.max(24,32*u),gy=y+h-footer-height-caption-header-h*.045,cols=Math.max(1,Math.floor((width+gap)/step)),gridW=step*cols-gap,max=Math.max(0,s.list.length-cols),top=y+h*.05,stageB=tall?y+h*.48:y+h-footer
  function button(id,style,text='',children=[]){let b=spawn({style:style+';cursor:pointer;&:hover{color:white;filter:brightness(1.25)}',text,children,press:{}});s.keys.push([id,b]);return b}
@@ -50,7 +50,7 @@ function layout(p,s){
  s.moveGrid=q=>rect(-q*step,0,step*s.list.length,height+caption);s.sheet=box(s.moveGrid(s.slide),'',items)
  nodes.push(box(rect(left,gy+header,gridW,height+caption)+'overflow:hidden;','',[s.sheet]))
  s.moveThumb=q=>rect(q*gridW/s.list.length,0,gridW*cols/s.list.length,2)+'background:#8ddeff;';s.thumb=box(s.moveThumb(s.slide));if(max){nodes.push(box(rect(left,gy+header+height+caption+2,gridW,2)+'background:#8293aa55;','',[s.thumb]));for(let d of [-1,1])nodes.push(button(d<0?'earlier':'later',rect(d<0?left-L:left+gridW,gy+header,L,height)+center+f(27)+ink,d<0?'‹':'›'))}
- nodes.push(commands({padCheck:{label:pad}},[['back','Back','Esc','○'],!touch&&!small&&[null,'Browse','← →','D-pad'],!touch&&[null,'Rotate','Drag','R'],!touch&&!small&&[null,'Zoom','Scroll','L2 / R2'],touch&&['less','−'],touch&&['more','+'],['voice','Voice','I','□'],['reset','Reset','R','R3'],['equip',own===skin?'Equipped':'Equip','Enter','✕',true]].filter(Boolean),(k,b)=>s.keys.push([k,b]),rect(x,y+h-footer,w,footer),w))
+ nodes.push(commands({padCheck:{label:pad}},[['back','Back','Esc','○'],!touch&&!small&&[null,'Browse','← →','D-pad'],!touch&&[null,'Rotate','Drag','R'],!touch&&!small&&[null,'Zoom','Scroll','L2 / R2'],touch&&['less','−'],touch&&['more','+'],s.hero.isSpeaking&&['voice','Voice','I','□'],['reset','Reset','R','R3'],['equip',own===skin?'Equipped':'Equip','Enter','✕',true]].filter(Boolean),(k,b)=>s.keys.push([k,b]),rect(x,y+h-footer,w,footer),w))
  s.root=box((first?enter(0,1):'')+';'+abs+'inset:0;font-family:Segoe UI,Arial,sans-serif;color:#edf8ff;z-index:110;','',nodes);s.signature=[x,y,w,h,pad,pointer.touch].join('/')
 }
 function focus(s,t){if(!t||s.skin===t)return;s.skin=t;if(!bust(s.i,t)&&s.queue[0]!==t){s.queue=[t,...s.queue.filter(a=>a!==t)];s.age=0}s.refresh=true;s.reveal=true;tick()}
@@ -75,7 +75,7 @@ export function skinStep(p,dt,n){
  if(p.player===me&&p.fittingRoom.i===6&&p.fittingRoom.hero!==cast[6]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,6)}
  if(p.player===me&&p.fittingRoom.i===7&&p.fittingRoom.hero!==cast[7]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,7)}
  if(p.player===me&&p.fittingRoom.i===7&&!p.fittingRoom.reelRun){let s=p.fittingRoom;s.reelRun=true;s.refresh=true;s.queue=[...s.hero.skins.filter(t=>t.lehighRefit).sort((a,b)=>16*(+(b.name==="SSR Field")-+(a.name==="SSR Field"))+4*(!!b.terminal-!!a.terminal)+2*(!!b.vanguard-!!a.vanguard)+!!b.reel-!!a.reel),...s.queue.filter(t=>!t.lehighRefit)]}
- if(!p.fittingRoom.runway)layout(p,p.fittingRoom)
+ if(!p.fittingRoom.voiceKey)layout(p,p.fittingRoom)
  const s=p.fittingRoom,priorSkin=s.skin,v=p.voyage,l=s.layout,key=s.keys.find(([k,b])=>b.press.pressed)?.[0],x=pointer.x,y=pointer.y,dx=x-s.px,dy=y-s.py;s.px=x;s.py=y
  if(s.deploy){spin(s,dt);if(s.inspect<=0){cleanup(s);destroy(s.root);p.fittingRoom=null;for(let c of having('eye'))if(s.look){c.eye.look.turn=s.look[0];c.eye.look.tilt=s.look[1]}p.outfitDeploy=s.i}return}
  if(key==='back'||n.back||n.pause){if(s.swapped)reveal();cue(2);cleanup(s);destroy(s.root);p.fittingRoom=null;for(let c of having('eye'))if(s.look){c.eye.look.turn=s.look[0];c.eye.look.tilt=s.look[1]}return}
