@@ -114,7 +114,7 @@ const proofs={
 import {thorPhotos} from './odinson'
 const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
-const wardrobePrints=new Map()
+const wardrobePrints=new Map([])
 export function studioPrint(i,s){return s&&wardrobePrints.get(i+":"+s.id)}
 export function tileBust(i,s){return headshots[s.id]||(s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s))}
 const trailPhotos=new Map([])
