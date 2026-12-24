@@ -15,5 +15,5 @@ fn fragment(c:VertexOutput)->vec4f{
  let light=exp(-dot(q,q)*6.);
  let orbit=1.-smoothstep(.0003,.0017,abs(d-.32));
  let ticks=step(.92,cos(120.*a))*(1.-smoothstep(.005,.006,abs(d-.334)));
- return vec4f(vec3f(.006,.021,.038)+vec3f(.069,.143,.19)*light+vec3f(.061,.07,.06)*(orbit+ticks)+vec3f(.0018,.004,.006)*step(.5,fract((q.x-q.y)*48.)),1.);
+ return vec4f(vec3f(.006,.021,.038)+vec3f(.069,.143,.19)*light+vec3f(.061,.07,.06)*(orbit+ticks)+vec3f(.0018,.004,.006)*step(.5,fract((q.x-q.y)*48.)),.85);
 }`
