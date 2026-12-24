@@ -6,7 +6,7 @@ import {owls} from './marvel'
 import {profiles} from './profiles'
 import {cue} from './menuTone'
 import {sound} from './heroMix'
-const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3','cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3','cdn/hub-base-track-quiet-npbk0hzg.mp3','cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3','cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3','cdn/music-winter-holiday-bells-celesta-mischievous-strings-loop.mp3']
+const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3','cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3','cdn/hub-base-track-quiet-npbk0hzg.mp3','cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3','cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3','cdn/music-late-for-work-jerry-goldsmith-fsojviqo.mp3']
 const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
 let ui,sky,keys=[],tab=0,chosen=0,row=[],shards=[],sig='',music,playing=-1,zoom=0,modal=false,lbo=false,openOnly=false,drag=null,offset=0,until=0,previous='',slot=0
 const field=spawn({text:'',textInput:{},style:'display:none'})
@@ -36,7 +36,7 @@ function layout(){
 }
 function choose(i,step){if(i==null||chosen===i)return;let d=row.indexOf(i)-row.indexOf(chosen);if(Math.abs(d)>row.length/2)d-=Math.sign(d)*row.length;offset+=step??d;chosen=i;cue(0)}
 function scrub(n){if(!row.length)return;let a=abc.indexOf(worlds[chosen].franchise[0].toUpperCase());for(let j=1;j<=26;j++){let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[(a+j*n+26)%26]);if(i!=null)return choose(i)}}
-export function orrery(p,n){let v=p.voyage;if(ui&&!ui.searchCentered){destroy(ui);ui=null;previous=""}if(!sky){sky=spawn({astral:{ink:[.3,.5,.8]},at:[12,0,1000,0],passable:true});chosen=Math.max(0,v.destination-1);tab=0;lbo=openOnly=false;field.text='';previous=''}
+export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newTheme){destroy(ui);ui=null;previous=""}if(!sky){sky=spawn({astral:{ink:[.3,.5,.8]},at:[12,0,1000,0],passable:true});chosen=Math.max(0,v.destination-1);tab=0;lbo=openOnly=false;field.text='';previous=''}
  if(zoom){if(time.now-zoomStart>.47){recent.splice(0,recent.length,chosen,...recent.filter(i=>i!==chosen).slice(0,29));v.destination=chosen+1;v.mode=1;clear()}else zoom=time.now-zoomStart+.001;return}
  let key=keys.find(([k,b])=>b.press.pressed)?.[0];if(!key)key=n.pause||n.back?'back':n.search?'search':n.ok?'go':n.info||v.reload.pressed?'random':n.prev||v.ultimate.pressed?'prev':n.next||v.use.pressed?'next':n.left?'left':n.right?'right':n.up?'up':n.down?'down':''
  if(modal){let click=keys.find(([k,b])=>b.press.pressed)?.[0];key=click||(n.pause||n.back&&!field.textInput.focused?'back':n.ok?'go':n.up?'up':n.down?'down':'')
@@ -53,7 +53,7 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.searchCentered){destroy(ui
  if(!modal&&row.length){let move=d=>choose(row[(row.indexOf(chosen)+d+row.length)%row.length],Math.abs(d)===1?d:undefined);if(key==='left'||key==='right')move(key==='left'?-1:1);if(key==='random')move(1+Math.floor(Math.random()*Math.max(1,row.length-1)));if(key==='go'){zoom=.001;zoomStart=time.now;cue(3)}
  if(pointer.wheel||time.now>until&&(v.lt.held||v.rt.held||key==='up'||key==='down')){scrub(pointer.wheel<0||v.lt.held||key==='up'?-1:1);until=time.now+.18;pointer.wheel=0}
  if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y,target:shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<1)?.miniature};let dx=pointer.x-drag.x;if(Math.abs(dx)+Math.abs(pointer.y-drag.y)>10)drag.moved=true;if(row.length>20&&canvas.width>canvas.height&&pointer.x<canvas.safeArea[0]+canvas.width*.04){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
- let active=row.length?chosen:-1;if(playing!==active){music?.stop(.4);playing=active;music=active<0?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
+ let active=row.length?chosen:-1;if(playing!==active||active===5&&music&&!ui?.newTheme){music?.stop(.4);playing=active;music=active<0?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
  let token=[active,id,v.padCheck.label,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token)return;sig=token
  let count=row.length>1?7:row.length
  while(shards.length>count)destroy(shards.pop())
@@ -105,4 +105,4 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  btn('wipe','Reset',rect(5,89,24,10)+'justify-content:flex-start;'+muted)
  btn('go','Apply filters   →',rect(42,89,53,10)+'justify-content:flex-end;'+accent)
  }
- ui=spawn({style:'position:absolute;inset:0;font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.searchCentered=true}
+ ui=spawn({style:'position:absolute;inset:0;font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.newTheme=true;ui.searchCentered=true}
