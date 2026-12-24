@@ -67,13 +67,18 @@ function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:non
 let placingFor
 function clear(){if(placingFor){placingFor.vuPlacement=false;placingFor.autoVU=false}placingFor=null;sending=false;if(ghost)destroy(ghost);ghost=null}
 import {ground as blockHeight} from './overworld'
-function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;reason='';k=def.sea;let voxel=mainCamera.at.space===10&&!def.sea;let skip=t=>def.id===44&&(t?.player||t?.rolling!==undefined)||voxel&&(t?.quarry<256||t?.quarry>=512)||!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
+function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;
+let coupeHull=k===50,extension=coupeHull?Math.min(1,phase(car||{})/.81):0
+extension*=extension*(3-2*extension)
+let offset=0
+if(coupeHull){let nose=2.21+.64*extension;w=1.13+.132*extension;l=(nose+2.41)/2;offset=2.41-l;x+=s*offset;z+=c*offset}
+reason='';k=def.sea;let voxel=mainCamera.at.space===10&&!def.sea;let skip=t=>coupeHull&&(t===car||t.at?.parent===car&&!!car||t.player&&t.voyage?.seat===car&&!!car)||def.id===44&&(t?.player||t?.rolling!==undefined)||voxel&&(t?.quarry<256||t?.quarry>=512)||!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
 for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=!k&&car&&car.at.y>deck-2&&runway(x,z)?deck:k?column(X,Z,mainCamera.at.space):pavement(X,Z,car?.at.y??mainCamera.at.y-2);if(def.id===44){let ground=raycast([mainCamera.at.space,X,car?car.at.y+.54:mainCamera.at.y+.4,Z],[0,-1,0],4,skip);if(ground)y=ground.y}if(k){if(placing&&(y> -2.16||mainCamera.at.y>770&&runway(x,z)))reason='Find deeper water';hi=Math.max(hi,y)}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
 // Terrain and props are separate: sweep the chassis against props, test individual ledges against the previous footprint.
 if(voxel&&!placing&&car){
  let b=car.at,C=cos(car.rotation.y),S=sin(car.rotation.y)
  for(let i=-2;i<=2&&!reason;i++)for(let j=-4;j<=4;j++){
- let u=w*i/2,v=l*j/4,px=x+c*u+s*v,pz=z-s*u+c*v,ox=b.x+C*u+S*v,oz=b.z-S*u+C*v
+ let u=w*i/2,v=l*j/4,px=x+c*u+s*v,pz=z-s*u+c*v,ox=b.x+C*u+S*(v+offset),oz=b.z-S*u+C*(v+offset)
  let prev=blockHeight(ox,oz),next=blockHeight(px,pz)
  if(next>prev+1&&next>b.y+1.15&&Math.min(blockHeight(px,oz),blockHeight(ox,pz))<next-1&&Math.max(blockHeight(px,oz),blockHeight(ox,pz))!==prev+1){reason='Cliff';break}
  }
@@ -93,8 +98,14 @@ if(!placing&&!k&&car?.at.y>18&&Math.abs(x+3130)<680&&Math.abs(z-752)<680&&!runwa
  break
  }
 }
-for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (def.id===44?[.16,.32]:k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([mainCamera.at.space,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit&&(k?!!hit.thing?.at:hit.thing?.at||lo>-.47&&(mainCamera.at.space===11?winterLoose(x,z)>.8:roadsD(x,z)>5.6))){reason='Not enough clearance';break}}}
-if(placing&&!reason)for(let v=-l;v<=l;v+=.6){if(raycast([mainCamera.at.space,x+s*v-c*w,h+1-v*pitch-w*roll,z+c*v+s*w],[c,roll,-s],2*w,skip)){reason='Space blocked';break}}
+if(coupeHull){
+ // Lower hull, shoulder line, sloping glass and crown, in the same moving reference frame as the nose.
+ let drop=.094*extension,roof=1.78-.288*extension
+ for(let [start,end,width,level] of [[-l,l,w,.42-drop],[-l+.08,l-.14,w-.04,.76-drop],[-l+.57,l-.32,w-.12,.976-drop],[-.59-offset,1.45-offset,.89,1.116-drop],[-.36+.47*extension-offset,1.09-offset,.801,roof-.04]]){
+ for(let i=-3;i<=3&&!reason;i++){let u=width*i/3;if(raycast([mainCamera.at.space,x+c*u+s*start,h+level+u*roll-start*pitch,z-s*u+c*start],[s,-pitch,c],end-start,skip)?.thing?.at)reason='Not enough clearance'}
+ }
+}else for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (def.id===44?[.16,.32]:k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([mainCamera.at.space,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit&&(k?!!hit.thing?.at:hit.thing?.at||lo>-.47&&(mainCamera.at.space===11?winterLoose(x,z)>.8:roadsD(x,z)>5.6))){reason='Not enough clearance';break}}}
+if(placing&&!reason&&!coupeHull)for(let v=-l;v<=l;v+=.6){if(raycast([mainCamera.at.space,x+s*v-c*w,h+1-v*pitch-w*roll,z+c*v+s*w],[c,roll,-s],2*w,skip)){reason='Space blocked';break}}
 for(let o of near([mainCamera.at.space,x,h,z],k?10:7,'cape'))if(o.cape>=21&&o.cape<=23){let dx=o.at.x-x,dz=o.at.z-z;if(abs(dx*c-dz*s)<w+.16&&abs(dx*s+dz*c)<l+.16)reason='Tree in the way'}
 return [h,pitch,roll]}
 function sit(p,t){if(!canDrive(p,t))return;if(!t.traffic)remember(p,t.motorArt);if(t.motorArt===50&&!t.coupe)t.coupe={};p.climb=0;p.exiting=false;p.voyage.seat=t;speed=slide=steer=vy=0;t.crankRPM=t.motorArt===26?1640:840;t.clutch=0;t.gear=t.yawRate=0;kind=byId.get(t.motorArt).sea?1:0;p.shoulder=false;p.motion.move.x=p.motion.move.z=0;mainCamera.eye.look.turn=t.rotation.y;mainCamera.eye.look.tilt=0;engine=sound(t.motorArt===44?'cdn/sfx-small-electric-rc-toy-motor-whine-loop.mp3':t.motorArt===40?'cdn/sfx-car-tires-rolling-gravel-dirt-crunch-loop.mp3':t.motorArt===26?'scooterSingle':t.motorArt===24?'wlaIdle':t.motorArt===16?'cdn/sfx-1932-ford-flathead-v8-hot-rod-deep-lumpy-burbling-exhaust-idle-loop.mp3':kind?'orcaDiesel':'cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',kind?null:t,{loop:true,gain:kind?.34:.52});sound(t.motorArt===26?'cdn/sfx-vintage-dashboard-toggle-switch-click.mp3':t.motorArt===24?'wlaShift':'cdn/sfx-heavy-old-car-door-latch-clunk.mp3',t);clear()}
