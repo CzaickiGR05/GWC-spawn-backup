@@ -1,3 +1,4 @@
+import {smokedPanel} from './colliderUI'
 import {worlds,LevelManager} from './catalog'
 // One insignia per franchise. Pick by mission world, never the visitor's costume.
 const cache={}
@@ -38,7 +39,7 @@ export function pinsNear(p,enabled){let a=p.at
   let [sp,x,z]=m.start,b=pins.get(m.id)
   if(!enabled||sp!==a.space||Math.hypot(a.x-x,a.z-z)>60){if(b){destroy(b);pins.delete(m.id)}continue}
   if(!b){let w=worlds.find(q=>q.space===sp),art=crest(w,132,'top:51px;animation:gleam 2.3s ease-in-out infinite alternate;@keyframes gleam{from{opacity:.78;transform:translate(-50%,0)}to{opacity:1;transform:translate(-50%,6px)}}')
-   b=spawn({at:[sp,x,2.69,z],style:'height:188px;pointer-events:none;',children:[spawn({text:'★   '+(m.id===1?m.name.toUpperCase():m.name),style:`white-space:nowrap;background:#071f2ef2;color:#ffda87;font:bold 28px Arial;padding:9px 16px;border-radius:5px;border-bottom:4px solid ${themes[w?.franchise]?.glow||'#ffcf61'};`}),...(art?[art]:[])]});pins.set(m.id,b)
+   b=spawn({at:[sp,x,2.69,z],style:'height:188px;pointer-events:none;',children:[spawn({text:'★   '+(m.id===1?m.name.toUpperCase():m.name),style:`white-space:nowrap;${smokedPanel}color:#dff5ff;font:bold 28px Arial;padding:9px 16px;border-radius:5px;border-bottom:4px solid ${themes[w?.franchise]?.glow||'#ffcf61'};`}),...(art?[art]:[])]});pins.set(m.id,b)
   }
  }
 }

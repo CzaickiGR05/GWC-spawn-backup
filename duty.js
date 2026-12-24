@@ -1,3 +1,4 @@
+import {smokedPanel} from './colliderUI'
 
 import {fightStep} from './combat'
 import {draw} from './pad'
@@ -8,7 +9,7 @@ fightStep(p,dt,{fire:v.fire.pressed||f.fire,reload:!v.umR.held&&v.reload.pressed
 s.flare=p.castTime!==cast;let gun=p.shotAt!==shot,bat=p.lastSwing!==clock,boom=charge>=100&&v.charge===0
 if(v.hp<=0)s.failure='Brody went down'
 if(Math.hypot(a.x-(v.story===1?235:326),a.z-266)>110)s.failure='Abandoned the scene'
-function note(text){if(!s.report){s.report=spawn({style:'position:absolute;left:50%;transform:translateX(-50%);top:25%;background:#601f18ed;color:#fff0d1;font:bold 15px Arial;padding:7px 12px;'});s.props.push(s.report)}s.report.text=text;s.hide=time.now+3}
+function note(text){if(!s.report){s.report=spawn({style:'position:absolute;left:50%;transform:translateX(-50%);top:25%;'+smokedPanel+'color:#dff5ff;font:bold 15px Arial;padding:7px 12px;'});s.props.push(s.report)}s.report.text=text;s.hide=time.now+3}
 if(s.report&&time.now>s.hide)s.report.text=''
 if(s.flare)note(v.story===1?'Flare • evidence marked, bathers warned':'Flare • nearby families moving inland')
 if(!gun&&!bat&&!boom)return

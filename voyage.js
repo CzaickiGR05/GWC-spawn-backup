@@ -1,3 +1,4 @@
+import {smokedPanel} from './colliderUI'
 import {principal} from './principal'
 import {cue,pickTone} from './menuTone'
 import {trails} from "./gannoid"
@@ -38,7 +39,7 @@ function transfer(p){let v=p.voyage
  if(!p.crossing){
   if(city)city.clear();else if(royal)for(let t of having("ny"))destroy(t);realmOn(false);for(let o of having('harbor'))destroy(o);if(active!==2)for(let o of having('realm'))if(o.realm)destroy(o)
   active=0;if(id===6||id===4||id===5){active=id;return false}if(!id)return false
-  let card=spawn({style:`position:absolute;inset:0;background:linear-gradient(130deg,#07131e,#13334a);color:#ffe5ae;display:flex;align-items:center;justify-content:center;font:900 clamp(19px,4vmin,52px) Arial;letter-spacing:2px;`,text:id===8?'ENTERING   /   LATVERIA':id===3?'ENTERING   /   NEW YORK':id===2?'ENTERING   /   ARTISANS':'ENTERING   /   AMITY ISLAND'})
+  let card=spawn({style:`position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,#203754,#090e20 58%,#020510);color:#dff5ff;display:flex;align-items:center;justify-content:center;font:900 clamp(19px,4vmin,52px) Arial;letter-spacing:2px;`,text:id===8?'ENTERING   /   LATVERIA':id===3?'ENTERING   /   NEW YORK':id===2?'ENTERING   /   ARTISANS':'ENTERING   /   AMITY ISLAND'})
   p.crossing={card,id,created:false,cleanStart:true};soundtrack(v,p);return true
  }
  let trip=p.crossing
@@ -71,7 +72,7 @@ function listen(v){
   testUntil=time.now+12
   levels=[buses.music,buses.sfx].map(b=>b?.gain??1)
   levels.push(mixOut.gain.value)
-  testCard=spawn({text:'',style:'position:absolute;top:16%;left:50%;transform:translateX(-50%);background:#0c212bf5;border-bottom:3px solid #dfaf66;padding:12px 20px;color:#ffe4ae;font:bold 14px sans-serif;z-index:9999'})
+  testCard=spawn({text:'',style:'position:absolute;top:16%;left:50%;transform:translateX(-50%);'+smokedPanel+'border-bottom:1px solid #93dfff88;padding:12px 20px;color:#dff5ff;font:bold 14px sans-serif;z-index:9999'})
  }
  if(!testCard)return
  let r=testUntil-time.now

@@ -1,3 +1,4 @@
+import {smokedPanel} from './colliderUI'
 import {routes as winterRoads} from './lanes'
 import {quays as winterPiers,hill as ground11} from './falls'
 import {sites,lines,lake} from './cunningham'
@@ -27,7 +28,7 @@ function collect(t,p){if(!add(p,t.gannoid))return
  last=time.now
  if(!ENABLE_GANNOIDS_ECONOMY){destroy(t);return}
  if(toast)destroy(toast)
- toast=spawn({text:`+${total}   GANNOIDS     /     ${p.voyage.gannoidsBalance}`,style:`position:absolute;top:18%;left:50%;transform:translateX(-50%);background:#0a192cd9;border-bottom:2px solid #ffca52;padding:8px 17px;font:bold 14px Arial;letter-spacing:1px;color:#ffe18b;white-space:nowrap;pointer-events:none;`,ends:time.now+1.6})
+ toast=spawn({text:`+${total}   GANNOIDS     /     ${p.voyage.gannoidsBalance}`,style:`position:absolute;top:18%;left:50%;transform:translateX(-50%);${smokedPanel}border-bottom:1px solid #93dfff88;padding:8px 17px;font:bold 14px Arial;letter-spacing:1px;color:#dff5ff;white-space:nowrap;pointer-events:none;`,ends:time.now+1.6})
  destroy(t)}
 export function step(t,dt){let f=t.flight;if(!f){destroy(t);return}
  let p;for(let u of having('voyage','player'))if(u.player===me)p=u

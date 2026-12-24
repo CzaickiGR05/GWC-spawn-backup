@@ -1,3 +1,4 @@
+import {smokedPanel} from './colliderUI'
 import {hasRead} from './readActive'
 import {delivery} from './delivery'
 import {sound} from './heroMix'
@@ -18,7 +19,7 @@ export function peterSays(p,k){
  region=needed
  const [line,take,file]=barks[k];speech?.stop(.05);p.bark=speech=sound(file,null,{rate:delivery(3),group:'voice'});expiry=time.now+take
  subt.text='SPIDER-MAN   /   '+line
- subt.style=`position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + ${pointer.touch?'31%':'9%'});border-left:4px solid #e4473c;max-width:67%;width:max-content;padding:9px 14px;background:#051727e6;font:600 clamp(14px,1.17vw,22px)/1.32 Arial;text-align:center;color:#fff5da;pointer-events:none;`
+ subt.style=`position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + ${pointer.touch?'31%':'9%'});border-left:2px solid #90e4ff;max-width:67%;width:max-content;padding:9px 14px;'+smokedPanel+'font:600 clamp(14px,1.17vw,22px)/1.32 Arial;text-align:center;color:#fff5da;pointer-events:none;`
  if(k<4)p.spEmote={k,start:time.now,length:[1.54,1.48,2.1,1.74][k]}
 }
 export function peterPose(p){

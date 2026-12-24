@@ -1,3 +1,4 @@
+import {smokedPanel} from './colliderUI'
 import {takes as revoice} from './radioEdits'
 import {delivery} from './delivery'
 
@@ -36,8 +37,8 @@ export function startCove(p){let v=p.voyage;if(v.hero!==0||v.story!==2&&!LevelMa
 for(let x of posts)item(s,5,x,262)
 for(let [i,x] of groups.entries())for(let j=0;j<3;j++){let X=x+(j-1)*1.38,Z=267+(i%3)*1.45+j*.6+1.7*Math.sin(i*2+j*5);s.people.push(add(s,{exhibit:0,passable:true,at:[1,X,Math.max(-1.52,H(X,Z))+.86,Z],rotation:[0,3,0],size:[.53,1.72,.53],avatar:{person:people[(i+j)%6],grounded:true}}))}
 s.raft=item(s,6,326,285,-1.35);s.fish=add(s,{white:{},size:[8,8,8],passable:true,rotation:[0,0,0],at:[1,326,-2,300]});s.buoy=item(s,7,326,285,-10);s.cover=item(s,8,326,285,-10)
-s.mark=add(s,{at:[1,326,4,264],style:'font:900 44px Arial;color:#ffe188;text-shadow:0 3px 6px black;',text:''})
-function label(css,text='',press=false){return add(s,{style:'position:absolute;font:900 clamp(13px,2vmin,27px) Arial;white-space:pre-line;text-align:center;color:#ffebbd;padding:10px 16px;background:#071929ed;border-left:5px solid #df4426;'+css,text,...press?{press:{}}:{}})}let mid='left:50%;transform:translateX(-50%);width:max-content;max-width:82%;';s.heading=label(mid+'top:5%;');s.action=label(mid+'bottom:7%;background:#aa3421;','',true);s.sub=label(mid+'bottom:19%;pointer-events:none;');s.pause=label('right:4%;top:5%;','Ⅱ',true);voice(s,0)}
+s.mark=add(s,{at:[1,326,4,264],style:'font:900 44px Arial;color:#dff5ff;text-shadow:0 3px 6px black;',text:''})
+function label(css,text='',press=false){return add(s,{style:'position:absolute;font:900 clamp(13px,2vmin,27px) Arial;white-space:pre-line;text-align:center;color:#dff5ff;padding:10px 16px;'+smokedPanel+'border-left:2px solid #90e4ff;'+css,text,...press?{press:{}}:{}})}let mid='left:50%;transform:translateX(-50%);width:max-content;max-width:82%;';s.heading=label(mid+'top:5%;');s.action=label(mid+'bottom:7%;background:#164461;','',true);s.sub=label(mid+'bottom:19%;pointer-events:none;');s.pause=label('right:4%;top:5%;','Ⅱ',true);voice(s,0)}
 export function cove(p,dt,key){let s=p.inquiry,v=p.voyage,a=p.at
 function exit(retry){if(v.hp<=0)v.hp=100;clear(p);if(retry)startCove(p);else LevelManager.end(p,s.win)}
 if(v.mode===4){if(key===0){v.mode=3;s.music.gain=.28;if(s.audio)s.audio.gain=1;if(s.crowd)s.crowd.gain=.22}else if(key===1||key===2)exit(key===1);return}

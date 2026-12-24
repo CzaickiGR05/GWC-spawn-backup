@@ -1,8 +1,9 @@
-export const backdrop='background:#101820;color:#fff4d7;font-family:Arial,sans-serif;'
-export const coastUI='background:#102634;color:#fff1cf;font-family:Arial,sans-serif;'
-export const glass='border-top:3px solid #e6b465;background:#091d2a;color:#fff0ce;'
-export const pill='padding:.68em 1.45em;font-weight:900;letter-spacing:.06em;white-space:nowrap;border-bottom:3px solid #0007;&:hover{filter:brightness(1.2)}&:active{transform:scale(.96)}'
-export const hudPlate='background:#0b2534f7;border-top:2px solid #f7db9b;border-bottom:3px solid #050f19;color:#fff2d2;box-shadow:3px 3px #04111888;'
+import {smokedPanel} from './colliderUI'
+export const backdrop='background:#050917;color:#dff5ff;font-family:Arial,sans-serif;'
+export const coastUI='background:#091322;color:#dff5ff;font-family:Arial,sans-serif;'
+export const glass='border-top:1px solid #93dfff88;'+smokedPanel+'color:#dff5ff;'
+export const pill='padding:.68em 1.45em;font-weight:600;letter-spacing:.06em;white-space:nowrap;border-bottom:1px solid #9ddfff6b;&:hover{filter:brightness(1.2)}&:active{transform:scale(.96)}'
+export const hudPlate=''+smokedPanel+'border-top:1px solid #93dfff88;border-bottom:3px solid #050f19;color:#dff5ff;box-shadow:0 6px 20px #01061366;'
 const spectrum=['#ff5837','#ffb33c','#f6edbe','#4bd6cb','#75aafe','#bd89ed']
 export function collider(){return spawn({style:'position:absolute;inset:0;pointer-events:none;',children:['top','bottom'].map((side,n)=>spawn({style:`position:absolute;left:0;right:0;${side}:0;height:1.15vmin;display:flex;transform:rotate(${180*n}deg);background:#06121c;overflow:hidden;`,children:spectrum.map((c,i)=>spawn({style:`width:${[33,21,15,12,11,8][i]}%;background:${c};transform:skewX(-36deg);border-right:.5vmin solid #06121c;`}))}))})}
 // Six channels etched into the same frequency scale: controller, screen, record, book, reel, orbit.

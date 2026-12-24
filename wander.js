@@ -1,3 +1,4 @@
+import {smokedPanel} from './colliderUI'
 import {inNY,namesNY} from './cityVoice'
 import {delivery} from './delivery'
 import {lakeVisit} from './lakeVisit'
@@ -28,7 +29,7 @@ export function wander(p,busy){
  j.cityOnly=i===8||namesNY(line)
  j.rest=t+33;j.next=t+7;p.nextCue=t+7;stop(j);j.line=line;j.end=t+(i===32?5:4.1)
  j.voice=sound(file,null,{group:'voice',rate:delivery(h,key===16)})
- j.caption=spawn({text:cast[h].name.toUpperCase()+'   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:j.end})
+ j.caption=spawn({text:cast[h].name.toUpperCase()+'   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);'+smokedPanel+'border-left:2px solid #90e4ff;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#dff5ff;pointer-events:none;`,ends:j.end})
 }
 
 const library=[
@@ -594,6 +595,6 @@ export function boardVoice(p){
  stop(j);if(p.ramble){stop(p.ramble);p.ramble.next=t+7}
  p.bark?.stop(.06);p.visitorVoice?.stop(.06);p.nextCue=t+7;p.travelCue=t+15
  j.voice=p.bark=sound(file,null,{group:'voice',rate:delivery(h,key===18)});j.line=line;j.end=t+4.3
- j.caption=spawn({text:cast[h].name.toUpperCase()+'   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);background:#051727e6;border-left:4px solid #e4473c;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#fff3dc;pointer-events:none;`,ends:j.end})
+ j.caption=spawn({text:cast[h].name.toUpperCase()+'   /   '+line,style:`position:absolute;bottom:${pointer.touch?'32%':'11%'};left:50%;transform:translateX(-50%);'+smokedPanel+'border-left:2px solid #90e4ff;max-width:68%;width:max-content;padding:9px 14px;font:600 clamp(14px,1.2vw,21px) Arial;color:#dff5ff;pointer-events:none;`,ends:j.end})
  return true
 }

@@ -51,7 +51,7 @@ export function clearSelection(){
  // Old live edits could leave the individual screen layers detached from the menu.
  for(const b of having('style','children')){
  const s=b.style
- if(s===fill+'background:#102634;'||(s==='position:absolute;inset:0;pointer-events:none;'&&b.children.length===2&&b.children[0]?.style?.includes('height:1.15vmin;'))||(s.startsWith('position:absolute;left:')&&s.endsWith('background:#102634;'))||s.startsWith('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;')||(s.startsWith('position:absolute;left:')&&s.includes(';top:')&&b.children.length===5&&b.children[0]?.style?.includes('height:11%;justify-content:space-between;')))destroy(b)
+ if(s===fill+'background:#091322;'||(s==='position:absolute;inset:0;pointer-events:none;'&&b.children.length===2&&b.children[0]?.style?.includes('height:1.15vmin;'))||(s.startsWith('position:absolute;left:')&&s.endsWith('background:#091322;'))||s.startsWith('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;')||(s.startsWith('position:absolute;left:')&&s.includes(';top:')&&b.children.length===5&&b.children[0]?.style?.includes('height:11%;justify-content:space-between;')))destroy(b)
  }
 }
 // Sweep old detached world pagination on hot saves, after leaving selection.
@@ -59,7 +59,7 @@ let stalePager=true
 function clearWorldPager(){
  for(const b of having('style','text')){
   const s=b.style
-  if((b.text==='‹'||b.text==='›')&&s.includes('padding:.55em .9em;')&&s.includes('background:#ffffff18;')||b.text==='1 / 2'&&s==='font-weight:bold;color:#ffe4ad;')destroy(b)
+  if((b.text==='‹'||b.text==='›')&&s.includes('padding:.55em .9em;')&&s.includes('background:#ffffff18;')||b.text==='1 / 2'&&s==='font-weight:bold;color:#dff5ff;')destroy(b)
  }
  stalePager=false
 }
@@ -69,7 +69,7 @@ export function select(p,nav,photos=[]){
  if(p.voyage.mode===2){if(root)hide();mode=0;return orrery(p,nav)}
  if(!swept){
    hide()
-   for(const b of having('style'))if(typeof b.style==='string'&&b.style.startsWith('position:absolute;left:')&&b.style.endsWith('background:#102634;'))destroy(b)
+   for(const b of having('style'))if(typeof b.style==='string'&&b.style.startsWith('position:absolute;left:')&&b.style.endsWith('background:#091322;'))destroy(b)
    swept=true
  }
  const v=p.voyage
@@ -150,7 +150,7 @@ export function select(p,nav,photos=[]){
  const facts=section('IDENTITY',[...(hero.realName?[['Real name',hero.realName],['Category',hero.categoryRow]]:[]),['Franchise',hero.universe],['First appearance',hero.firstAppearance],['Location',hero.owl?.status?.startsWith('stubbed')?hero.owl.name+' · Unavailable':hero.owl?.name||hero.owl],['Vehicle',idx===20||idx>=15&&idx<18||idx===9||idx===2||idx>=5&&idx<7?'None':hero.vehicle+(hero.vu&&hero.vu.status!=='active'?' · Unavailable':'')],['Equipped skin',equipped(p,hero).name],['Status',unlocked(p,idx)?'Playable':'Locked']])
  const kit=section('ABILITIES',[['Primary',hero.primary],['Melee',hero.melee],['Special',hero.gimmick],['Ultimate',hero.ultimate],...(hero.coOpUltimateMove?[["Partner",hero.coOpUltimateMove.name+(idx===8?" · Wolverine · Unavailable":idx===20?" · Deadpool · Unavailable":"")]]:[])])
  const looks=section('SKINS  ·  '+hero.skins.length,hero.skins.map((s,j)=>[String(j+1).padStart(2,'0'),s.name]))
- const levels=idx>=3?box(glass+'padding:1.1em;line-height:1.45;','',[box(green+'font-size:.85em;','LEVELS BASED ON  /  '+(idx===21?10:idx===20?35:idx===17?40:idx===16?15:idx>=14?5:idx===13?25:idx===12?20:idx===11||idx===9?5:idx===8?15:idx===7?25:idx>=5?0:idx===4?25:55)),box('margin:.35em 0;color:#b8c8d6;',hero.lbo.length+(hero.lbo.length===1?' chapter':' chapters')+'  ·  Not playable yet'),...hero.lbo.map((c,j)=>box('border-top:1px solid #ffffff22;padding:.7em 0;','',[box('font-weight:800;color:#ffdfaa;margin-bottom:.25em;',String(j+1).padStart(2,'0')+'   /   '+c.mediaTitle),box('white-space:pre-line;font-size:.92em;color:#e6edf3;',c.levels.map(t=>String(t.number).padStart(2,'0')+'    '+t.name).join('\n'))]))]):section(idx===0?'LEVELS BASED ON · FIRST LIGHT AVAILABLE':missions.length?'LEVELS BASED ON · COMING SOON':'MODE',(idx===2?[hero.lbo.mediaTitle]:hero.lbo).map(film=>[film,missions.filter(m=>m.film===film).map(m=>m.name).join('  ·  ')||'Free Roam']))
+ const levels=idx>=3?box(glass+'padding:1.1em;line-height:1.45;','',[box(green+'font-size:.85em;','LEVELS BASED ON  /  '+(idx===21?10:idx===20?35:idx===17?40:idx===16?15:idx>=14?5:idx===13?25:idx===12?20:idx===11||idx===9?5:idx===8?15:idx===7?25:idx>=5?0:idx===4?25:55)),box('margin:.35em 0;color:#b8c8d6;',hero.lbo.length+(hero.lbo.length===1?' chapter':' chapters')+'  ·  Not playable yet'),...hero.lbo.map((c,j)=>box('border-top:1px solid #ffffff22;padding:.7em 0;','',[box('font-weight:800;color:#dff5ff;margin-bottom:.25em;',String(j+1).padStart(2,'0')+'   /   '+c.mediaTitle),box('white-space:pre-line;font-size:.92em;color:#e6edf3;',c.levels.map(t=>String(t.number).padStart(2,'0')+'    '+t.name).join('\n'))]))]):section(idx===0?'LEVELS BASED ON · FIRST LIGHT AVAILABLE':missions.length?'LEVELS BASED ON · COMING SOON':'MODE',(idx===2?[hero.lbo.mediaTitle]:hero.lbo).map(film=>[film,missions.filter(m=>m.film===film).map(m=>m.name).join('  ·  ')||'Free Roam']))
  const column=children=>box(`width:${tall?'100%':'49%'};`,'',children)
  profileScroll=spawn({style:`height:84%;overflow-y:auto;font-size:${Math.max(14,Math.min(21,w/81))}px;`,scroll:{},children:[box(`display:flex;justify-content:space-between;flex-direction:${tall?'column':'row'};`,'',[column([...(landmark?[box(image(landmark)+'width:100%;aspect-ratio:1.78;border-radius:0;margin-bottom:12px;display:flex;align-items:flex-end;padding:14px;text-shadow:0 1px 3px black;',hero.owl)]:[]),bio,facts]),column([kit,looks,levels])])]})
  modal.push(box(fill+coastUI+center,'',[box('width:88%;height:91%;','',[box(rowStyle+'height:16%;justify-content:space-between;','',[box(f(tall?21:34)+'font-weight:700;',hero.name),button('info',hot+f(16),'Close  ×')]),profileScroll])]))
@@ -208,4 +208,4 @@ function finder(w,h,x,y,world,hits,names){
 }
 // Retire backdrops left by an empty search in a live session.
 let retireDetached=true
-on('frame',()=>{if(retireDetached){retireDetached=false;for(const b of having('style'))if(b.style===fill+'background:#102634;'&&!b.select)destroy(b)}})
+on('frame',()=>{if(retireDetached){retireDetached=false;for(const b of having('style'))if(b.style===fill+'background:#091322;'&&!b.select)destroy(b)}})
