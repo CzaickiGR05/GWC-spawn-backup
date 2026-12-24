@@ -15,5 +15,5 @@ export const shader=`struct VertexOutput{at:vec3f,edge:vec2f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let w=size_x(k);let l=size_z(k);let sc=vec3f(vec2f(min(w*clamp(l*.19,1.,3.),l*.45)),l);
  let p=toWorld(vec3f(0.),k)+rotate(sc*v.at,k);let side=normalize(cross(camera.at-p,rotate(sc*v.arcAxis,k))+vec3f(.000001));
- let width=max(.118*w*v.arcEdge.y,pixels(.86,p));return VertexOutput(p+side*width*v.arcEdge.x,v.arcEdge);}
+ let width=max(.118*w*v.arcEdge.y,clamp(distance(camera.at,p)*.00135,.001,.026));return VertexOutput(p+side*width*v.arcEdge.x,v.arcEdge);}
 fn fragment(c:VertexOutput)->vec4f{let x=abs(c.edge.x);let hue=select(vec3f(.22,.49,1.),vec3f(1.,.49,.075),u32(forkBolt(c.thing))%2u==1u);let life=fract((ends(c.thing)-camera.time)/3600.)*34285.714;let pulse=smoothstep(0.,.72,life);let core=1.-smoothstep(.018,.235,x);return vec4f(hue*exp(-5.*x)+core*(hue+vec3f(1.8)),(.15+.85*pulse)*sqrt(c.edge.y));}`
