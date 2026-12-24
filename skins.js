@@ -23,7 +23,7 @@ function badge(){return box(abs+'bottom:4%;right:4%;height:1.55em;width:1.55em;b
 function padlock(){return box(abs+center+'inset:0;background:#08192c88;','',[box('position:relative;width:1.3em;height:1em;border-radius:3px;background:#c4edff;','',[box(abs+'left:15%;width:70%;height:.9em;top:-.66em;border:2px solid #c4edff;border-radius:50% 50% 0 0;')])])}
 function filter(s){s.clickedSkin=null;let tab=s.tabs[s.tab];s.list=tab.id===null?s.tabs.length===1?s.hero.skins:s.tabs.slice(1).flatMap(c=>s.hero.skins.filter(o=>o.categoryId===c.id)):s.hero.skins.filter(a=>a.categoryId===tab.id);if(!s.list.includes(s.skin))s.skin=s.list[0];s.first=0;s.slide=null;s.refresh=true;s.reveal=true}
 export function openSkins(p,i){let hero=cast[i],cat=hero.skinCategories.map(c=>typeof c==="string"?{id:c,label:c,sortOrder:0}:c).filter(c=>hero.skins.some(o=>o.categoryId===c.id)).sort((a,b)=>a.sortOrder-b.sortOrder),skin=equipped(p,hero)
- const s=p.fittingRoom={hero,i,skin,tabs:i===21?cat:cat.length>1?[{id:null,label:'All'},...cat]:[{id:null,label:cat[0]?.label||'All'}],tab:i===21&&skin.slot===5?1:0,queue:[skin,...hero.skins.filter(o=>o!==skin)],actor:p.prismActor||{},failed:new Set(),angle:Math.PI,speed:0,zoom:0,target:0,wait:true,px:pointer.x,py:pointer.y}
+ const s=p.fittingRoom={hero,i,skin,tabs:i===21?cat:cat.length>1?[{id:null,label:'All'},...cat]:[{id:null,label:cat[0]?.label||'All'}],tab:i===21?Math.max(0,cat.findIndex(c=>c.id===skin.categoryId)):0,queue:[skin,...hero.skins.filter(o=>o!==skin)],actor:p.prismActor||{},failed:new Set(),angle:Math.PI,speed:0,zoom:0,target:0,wait:true,px:pointer.x,py:pointer.y}
  for(let c of having('eye'))s.look=[c.eye.look.turn,c.eye.look.tilt]
  p.prismActor=null;filter(s);tick();layout(p,s);spin(s,0)
 }
@@ -66,6 +66,7 @@ import {thorPhotos} from './odinson'
 let wardrobeTime=0,wardrobeFrame=0
 on("frame",(_,elapsed)=>{wardrobeTime+=Math.min(.065,elapsed)})
 export function skinStep(p,dt,n){
+ let current=p.fittingRoom;if(current&&(!current.skin||current.i===5&&current.tabs.length!==5)){cleanup(current);if(current.root?.style!==undefined)destroy(current.root);openSkins(p,current.i);return}
  if(p.fittingRoom.i===20&&p.fittingRoom.printsReady!==31){p.fittingRoom.refresh=true;p.fittingRoom.printsReady=31;filter(p.fittingRoom)}
  if(p.player===me&&p.fittingRoom.i===20&&(p.fittingRoom.hero.skins.length!==cast[20].skins.length||p.fittingRoom.hero!==cast[20]||p.fittingRoom.tabs.length!==4)){let old=p.fittingRoom;cleanup(old);destroy(old.root);openSkins(p,20)}
  if(p.player===me&&p.fittingRoom.i===3&&!p.fittingRoom.refitFive){let s=p.fittingRoom;if(s.hero!==cast[3]){cleanup(s);destroy(s.root);openSkins(p,3);s=p.fittingRoom}s.refitFive=true;s.queue.sort((a,b)=>Number(!!b.parkerRefit)-Number(!!a.parkerRefit));s.refresh=true}
@@ -124,7 +125,7 @@ export function skinStep(p,dt,n){
  s.target=clamp(s.target+((v.rt.held&&!s.wait?1:0)-(v.lt.held?1:0))*dt*.85+(key==='more'?.25:key==='less'?-.25:0),0,1);s.zoom+=(s.target-s.zoom)*(1-Math.exp(-12*dt))
  if(key==='reset'||v.open.pressed||(v.reload.pressed&&!v.pageLeft.pressed)){s.zoom=s.target=s.speed=0;s.angle=Math.PI;tick()}
  if(!s.sameFaces||!s.sheet||s.refresh||s.signature!==[...canvas.safeArea,!!v.padCheck.label,pointer.touch].join('/'))layout(p,s)
- if(Math.abs(s.first-s.slide)>0){s.slide+=(s.first-s.slide)*(1-Math.exp(-dt*(pointer.touch?26:15)));if(Math.abs(s.slide-s.first)<.001)s.slide=s.first;s.sheet.style=s.moveGrid(s.slide);s.thumb.style=s.moveThumb(s.slide)}
+ if(s.sheet?.style!==undefined&&s.thumb?.style!==undefined&&Math.abs(s.first-s.slide)>0){s.slide+=(s.first-s.slide)*(1-Math.exp(-dt*(pointer.touch?26:15)));if(Math.abs(s.slide-s.first)<.001)s.slide=s.first;s.sheet.style=s.moveGrid(s.slide);s.thumb.style=s.moveThumb(s.slide)}
  if(s.strip&&pointer.touch&&overGrid&&y<l.gy+l.header){if(s.keys.some(([k,b])=>k.startsWith('tab')&&b.press.held)){if(s.swipeX!=null)s.tabGoal=clamp(s.tabGoal+s.swipeX-x,0,s.limit);s.swipeX=x}else s.swipeX=null}else s.swipeX=null
  if(s.strip){s.shift+=(s.tabGoal-s.shift)*(1-Math.exp(-18*dt));s.strip.style=s.track(s.shift);}
  spin(s,dt)
