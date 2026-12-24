@@ -1,5 +1,5 @@
 import {column} from './land/ground'
-export const regions={1:[140,95,900],4:[1200,0,240],7:[-6100,2100,10800],9:[0,0,4700],10:[0,0,560],11:[0,0,2600]}
+export const regions={13:[0,0,730],1:[140,95,900],4:[1200,0,240],7:[-6100,2100,10800],9:[0,0,4700],10:[0,0,560],11:[0,0,2600]}
 const store={}
 export function sample(space,x,z){let h=column(x,z,space);return Math.max(0,Math.min(.16,h/regions[space][2]*(space===7?3:space===9?6:1.65)))}
 export function relief(space){if(store[space])return store[space];let b=store[space]={},[x,z,w]=regions[space],c=new OffscreenCanvas(1440,1200),g=c.getContext('2d');g.translate(720,600);let j=-64

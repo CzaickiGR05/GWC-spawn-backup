@@ -30,7 +30,7 @@ const valleyStops=[[1200,9,'Central Plaza',0],[1200,-47,'Artisans Castle',0],[12
 import {owls as cityStops} from './marvel'
 export function closestStop(p){
  let v=p.voyage,a=v.seat?.at||p.deck?.boat?.at||p.at,dist=Infinity,best
- if(v.destination===6||v.destination===5||v.destination===4)return null;if(v.destination===3){
+ if(v.destination===7){for(let [name,x,z] of la){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[13,x,5,z],name,r:0}}}return best}if(v.destination===6||v.destination===5||v.destination===4)return null;if(v.destination===3){
  for(let o of cityStops){let d=Math.hypot(a.x-o.door[1],a.z-o.door[3]);if(d<dist){dist=d;best={at:o.door,name:o.name,r:0}}}
  return best
  }
@@ -43,7 +43,8 @@ import {stops as snow} from './falls'
 import {unthread} from './aerial'
 import {regions,relief,sample} from './relief'
 let view,guide,way,seen=new Set()
-function pins(s){return s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
+import {stops as la} from './magnolia'
+function pins(s){return s===13?la.map(([name,x,z])=>[x,z,name,0]): s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
 function found(p,s,i){return seen.has(s+':'+i)||s===7&&p.voyage.nyFound.includes('|'+i+'|')}
 export function counts(p){let s=p.at.space,q=pins(s);return q.filter((_,i)=>found(p,s,i)).length+' / '+q.length}
 const plate='background:linear-gradient(125deg,#192f42ed,#091220ef);border:1px solid #88c8e766;border-radius:5px;',abs='position:absolute;',center='display:flex;align-items:center;justify-content:center;'

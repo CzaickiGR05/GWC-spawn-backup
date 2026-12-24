@@ -1,4 +1,5 @@
 import {skyline} from './mapBlocks'
+import {roads as laRoads} from './magnolia'
 import {regions,sample} from './relief'
 import {routes} from './lanes'
 import {lines} from './cunningham'
@@ -18,7 +19,7 @@ export function mesh(m,l,t){let s=t.topo,[X,Z,L]=regions[s],N=180,prev=[]
  })
  function emit(p){m.vertex(...p)}
  for(let j=0;j<=N;j++){let row=[];for(let i=0;i<=N;i++){let a=i/N-.5,b=j/N-.5,x=X+L*a,z=Z+L*b,h=sample(s,x,z),r=s===10&&path(x,z)||s===7&&x>-3500&&x<-2220&&Math.abs(z)<600&&avenues(x+3000,z)<14;let p=[a,h,b,r&&h>0?.78:0];row.push(p);if(i&&j){let u=prev[i-1],v=prev[i],w=row[i-1];emit(u);emit(w);emit(v);emit(v);emit(w);emit(p)}}prev=row}
- let ways=s===11?routes:s===1?[...roads,...paths]:s===9?lines.map(([x,z,u,v])=>[[x,z],[x+u,z+v]]):[]
+ let ways=s===13?laRoads:s===11?routes:s===1?[...roads,...paths]:s===9?lines.map(([x,z,u,v])=>[[x,z],[x+u,z+v]]):[]
  for(let way of ways)for(let i=1;i<way.length;i++){let [x,z]=way[i-1],u=way[i][0]-x,v=way[i][1]-z,d=Math.hypot(u,v);if(!d)continue;let w=(s===11?.0019:.0014)/d,n=Math.ceil(d/L*200);function p(j,k){let a=x+u*j/n,b=z+v*j/n;return [(a-X)/L+k*v*w,sample(s,a,b)+.0016,(b-Z)/L-k*u*w,1]}
  for(let j=0;j<n;j++){emit(p(j,-1));emit(p(j,1));emit(p(j+1,1));emit(p(j,-1));emit(p(j+1,1));emit(p(j+1,-1))}}
 }
