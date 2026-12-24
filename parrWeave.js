@@ -26,14 +26,14 @@ fn fragment(c:VertexOutput)->Lit{
  if(slot>1.){
  let knit=sin(1250.*y)*sin(1300.*p.x);let ash=fract(sin(dot(floor(p*186.),vec3f(17.,31.,61.)))*713.);
  col=black;r=.65;
- if(slot==2.){if((chest&&(m<.5&&y<.1||m==1.&&y<.59+.16*x))||(sleeve&&m<.5)||(leg&&m<.5&&y< -.3)||part>4.){col=blue;}}
+ if(slot==2.){if((chest&&(m<.5&&y<.1||m>.5&&m<1.5&&y<.59+.16*x))||(sleeve&&m<.5)||(leg&&m<.5&&y< -.3)||part>4.){col=blue;}}
  else if(leg||chest&&y<.118&&slot!=11.){
  col=vec3f(.023,.025,.03);if(slot==3.){col=black;}if(slot==10.){col=vec3f(.33,.26,.19);}if(slot==6.){col=vec3f(.077,.078,.059);}if(slot==11.){col=vec3f(.64,.52,.36);}
  if(slot==8.&&leg&&y< -.32){col=select(skin,white,y< -.68);}
  if(chest&&m>1.5){col=black;}
  if(leg&&y< -.84){col=black;r=.35;if(slot==6.||slot>=10.){col=vec3f(.067,.026,.015);}if(slot==8.||slot==9.){col=select(vec3f(.04,.07,.106),white,y< -.948||abs(p.z+.075)<.024);}}
  }else if(part>4.||sleeve&&(y< -.63||slot==8.||(slot==5.||slot==6.||slot==7.||slot==10.)&&y< -.23)){col=skin;if(part==6.&&(slot==4.||slot==11.)&&abs(p.z-.018)<.018&&abs(y+.122)<.007){col=vec3f(.99,.56,.045);r=.23;}}
- else if(slot==4.){col+=vec3f(.49)*smoothstep(.37,.73,select(y+.61,y,chest))*pow(ash,3.);}
+ else if(slot==4.){col+=vec3f(.29)*smoothstep(.37,.73,select(y+.61,y,chest))*pow(ash,3.);}
  else if(slot==5.){col=white;}
  else if(slot==6.){col=vec3f(.154,.238,.431);}
  else if(slot==7.){col=vec3f(.48,.012,.018);}
@@ -41,6 +41,13 @@ fn fragment(c:VertexOutput)->Lit{
  else if(slot==9.){col=vec3f(.47,.48,.054);if(y< -.554||chest&&y<.17){col*=.62+.12*sin(p.x*507.);}}
  else if(slot==10.){col=vec3f(.89,.786,.622);}
  else if(slot==11.){let a=abs(fract(vec2f(p.x+p.z*.53,y)*6.)-.5);col=mix(vec3f(.25,.012,.03),vec3f(.014,.078,.05),select(0.,.87,a.x<.21||a.y<.21));if(max(a.x,a.y)>.4){col*=.25;}if(min(a.x,a.y)<.016){col+=vec3f(.38,.29,.19);}}
+ if(chest&&p.z<0.){
+ if(slot==3.&&y>.34&&x<(y-.34)*.29){col=white*(.95+.05*sin(p.x*411.));}
+ if(slot==11.&&y>.38&&x<(y-.38)*.31){col=vec3f(.78,.67,.51);}
+ if(slot==9.&&y>.52&&x<(y-.52)*.45){col=white;}
+ if(slot==4.&&y>.59&&x<(y-.59)*.69){col=white;}
+ if(slot==5.||slot==10.){if(abs(p.x+.17)<.069&&y>.41&&y<.566){col*=select(.91,.65,y>.556);}}
+ }
  col*=1.+knit*.037;emit=col*.065;
  }
  return Lit(col,c.at,n,r,0.,emit);}`
