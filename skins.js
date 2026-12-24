@@ -1,3 +1,4 @@
+import {portraitGrid} from './portraitGrid'
 import {commands} from './commandLine'
 import {wardrobeLine} from './principal'
 import {reveal} from "./colliderShift"
@@ -40,7 +41,7 @@ function layout(p,s){
  nodes.push(box(rect(gx,y,w-inset*2,h*.098)+row+`justify-content:space-between;border-bottom:1px solid #a5e2ff4a;`,'',[
  box('display:flex;flex-direction:column;gap:.32em;','',[box(row+f(portrait?15:25)+'gap:.4em;font-weight:900;letter-spacing:.03em;','',[box('color:white','WARDROBE'),box('color:#90aabc',portrait?'// SKINS':'// SKIN SELECTION')]),box(f(portrait?12:16)+cap+'color:#97eaff;',hero.name.toUpperCase())]),box(f(portrait?12:18)+cap+'color:#aec1d8;',count)]))
  // Keep row boundaries aligned with real categories. A short row is not padded with fake skins.
- const padX=gridW*.035,cols=4,cell=(gridW-2*padX-gap*(cols-1)-8*u)/cols;let header=!tabs?gap:portrait?Math.max(33,gh*.16):Math.max(35,gh*.108),viewport=gh-header-gap,index=s.list.indexOf(skin)
+ const {cell}=portraitGrid(w,h),cols=Math.max(1,Math.floor((gridW-8*u+gap*.25)/(cell+gap))),padX=(gridW-cols*cell-(cols-1)*gap)/2;let header=!tabs?gap:portrait?Math.max(33,gh*.16):Math.max(35,gh*.108),viewport=gh-header-gap,index=s.list.indexOf(skin)
  let grouped=tabs&&s.tabs[s.tab].id===null,sections=grouped?s.tabs.slice(1):[s.tabs[s.tab]],lines=[]
  for(let group of sections){let ids=[];s.list.forEach((item,j)=>{if(group.id===null||item.categoryId===group.id)ids.push(j)})
  for(let k=0;k<ids.length;k+=cols)lines.push({ids:ids.slice(k,k+cols),name:group.label,start:k===0})}
