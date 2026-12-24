@@ -8,6 +8,167 @@ export const prismPulses=having('spectrum')
 export const citrusMarks=having('zest')
 export const lunarGod=having('lunarGod')
 export const shader = `
+// Each negative works in scene-linear light. Neutral shoulder above white,
+// selective dye separation below it. Never tint the UI or a portrait camera.
+fn printY(c:vec3f)->f32{return dot(c,vec3f(.2126,.7152,.0722));}
+fn highDye(c:vec3f)->f32{return max(c.r,max(c.g,c.b));}
+fn printCurve(c:vec3f)->vec3f{
+ let x=max(vec3f(0.),c);return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);
+}
+fn negative(c:vec3f)->vec3f{
+ let x=max(vec3f(0.),c);let l=printY(x);let hi=highDye(x);let grey=vec3f(l);
+ let red=smoothstep(.012,.12,x.r-max(x.g,x.b)*2.1);
+ let yellow=smoothstep(.047,.37,min(x.r,x.g)-1.82*x.b);
+ let green=smoothstep(.014,.13,x.g-max(x.r,x.b)*1.15);
+ let blue=smoothstep(.04,.26,x.b-max(x.r,x.g)*1.28);
+ let dim=1.-smoothstep(.035,.32,l);let hot=smoothstep(.31,1.5,l);
+ if(camera.space==9.){
+  let tungsten=smoothstep(.01,.29,x.r-x.b)*(1.-red);
+  let ink=mix(grey,x,.88+.24*red+.12*tungsten+.1*green);
+  let lifted=ink*mix(vec3f(1.),vec3f(.78,.95,1.12),dim*(1.-max(tungsten,red)));
+  let toe=vec3f(.0026,.0054,.011)*dim;
+  let print=printCurve(lifted*mix(vec3f(1.),vec3f(1.12,1.01,.79),tungsten)*mix(1.,1.15,red));
+  return mix(print,vec3f(printY(print)),.16*smoothstep(1.45,5.,l))+toe;
+ }
+ if(camera.space==11.){
+  let gold=smoothstep(.04,.36,x.r-x.b);
+  let night=1.-winterDay();let steel=dim*(1.-gold)*(1.-green)*night;
+  let tint=mix(vec3f(1.06,1.,.96),vec3f(.79,.88,1.22),steel);
+  let dyes=mix(grey,x,1.025+.16*max(red,green));
+  let lights=printCurve(dyes*tint*mix(vec3f(1.),vec3f(1.04,.93,.78),gold));
+  return lights+vec3f(.002,.003,.009)*dim+green*vec3f(.0,.037,.023);
+ }
+ if(camera.space==1.){
+  let accent=max(red,yellow);let t=printCurve(mix(grey,x,.955+.22*accent+.045*blue)*vec3f(1.045,1.01,.963)*.89);
+  let paper=vec3f(.99,.975,.92);let whites=smoothstep(.6,2.6,l)*(1.-accent);
+  let neg=mix(t,paper*printY(t),whites*.39)+vec3f(.007,.0065,.006)*dim;
+  return mix(neg,neg*vec3f(1.045,.876,.81)+vec3f(.008,.01,.022),select(0.,1.,firstHour()));
+ }
+ if(camera.space==7.){
+  let dye=max(max(red,yellow),blue);
+  let base=printCurve(mix(grey,x,1.+.089*dye)*.9);
+  let neutral=mix(base,vec3f(printY(base)),hot*.15*(1.-dye));
+  return max(vec3f(0.),neutral*mix(vec3f(1.),vec3f(.946,.992,1.047),dim)+vec3f(.009,.003,-.007)*hot*(1.-dye));
+ }
+ if(camera.space==10.){
+  // Keep the relative strength of the RGB channels, even on a sunlit block.
+  let q=x*.93;let v=highDye(q);let f=.68+.315*(1.-exp(-max(0.,v-.68)*2.35));
+  let linear=q*min(1.,f/max(.001,v));
+  return mix(linear,printCurve(q),.31)+vec3f(.004,.008,.018)*dim;
+ }
+ let jewel=smoothstep(.09,.55,hi-min(x.r,min(x.g,x.b)));
+ let glimmer=printCurve(mix(grey,x,1.075+.1*jewel)*.86);
+ return mix(glimmer,vec3f(printY(glimmer)),.085*hot)+vec3f(.024,.009,.063)*dim;
+}
+fn stockBloom(c:vec3f)->vec3f{
+ let l=highDye(c);let warm=smoothstep(.02,.46,c.r-c.b);
+ if(camera.space==10.){return .085*max(c-2.65,vec3f(0.));}
+ if(camera.space==7.){return .102*min(vec3f(7.),max(c-1.92,vec3f(0.)));}
+ if(camera.space==1.){return .057*min(vec3f(5.),max(c-1.72,vec3f(0.)))*vec3f(1.,.97,.92);}
+ if(camera.space==4.){return vec3f(.206,.165,.156)*max(c-.78,vec3f(0.))+vec3f(.023,.009,.004)*max(0.,l-1.);}
+ if(camera.space==11.){return min(vec3f(5.),max(c-.55,vec3f(0.)))*vec3f(.26,.192,.163)+warm*vec3f(.054,.018,.004)*min(4.,max(0.,l-.5));}
+ return (.055+.116*warm)*min(vec3f(4.),max(c-.69,vec3f(0.)))*vec3f(1.,.83,.68);
+}
+fn stockGlass(c:vec3f,uv:vec2f)->vec3f{
+ let r=uv-.5;let edge=smoothstep(.069,.49,dot(r,r));let l=saturate(printY(c));let px=uv*camera.resolution;
+ let id=u32(camera.time*24.);let h=hash(u32(px.x)+id*317u,u32(px.y));let fine=h.x+h.y-1.;
+ if(camera.space==7.){return max(vec3f(0.),c*(1.-.062*edge)+fine*.0021);}
+ let stock=fine*.62+.56*grained((floor(px*.59)+vec2f(19.,43.)*f32(id)+.5)/128.).y;
+ if(camera.space==9.){let weight=(.008+.026*sqrt(l))*(1.32-.84*smoothstep(.05,.51,l));return max(vec3f(0.),c*(1.-edge*.254)+stock*weight);}
+ if(camera.space==11.){
+  var stretch=vec3f(0.);
+  for(var i=1;i<=5;i++){
+   let x=f32(i);let delta=vec2f((.0011*x+.00077*x*x)*camera.resolution.y/camera.resolution.x,0.);
+   let a=scene(uv+delta).rgb;let b=scene(uv-delta).rgb;
+   stretch+=max(vec3f(0.),min(vec3f(4.),a)-.81)*(.041/x)+max(vec3f(0.),min(vec3f(4.),b)-.81)*(.041/x);
+  }
+  let halation=stretch*vec3f(1.,.68,.55)+vec3f(.19,.052,.016)*stretch.r;
+  return max(vec3f(0.),(c+halation*(1.-l))*(1.-.18*edge)+stock*vec3f(1.03,1.,.95)*(.006+.016*sqrt(l)));
+ }
+ var coast=c;
+ if(camera.at.y< -1.42){let under=smoothstep(1.42,2.4,-camera.at.y);let d=depth(uv);let fogD=1.-exp(-.048*select(120.,d,d>0.));let wash=vec3f(.002,.034,.107)*(1.-.76*smoothstep(3.,22.,-camera.at.y));coast=mix(c,mix(c*vec3f(.42,.73,.95),wash,fogD),under);}
+ return max(vec3f(0.),coast*(1.-.055*edge)+stock*(.005+.022*sqrt(l)));
+}
+fn profiledSky(s:f32)->bool{return s==1.||s==4.||s==7.||s==9.||s==10.||s==11.;}
+fn valeHeavens(d:vec3f)->vec3f{
+ let y=max(0.,d.y);let turn=d.x*.08+.05*d.z;
+ let light=max(0.,dot(d,sunDirection()));
+ let jewel=mix(vec3f(.076,.59,.81),vec3f(.51,.19,.82),smoothstep(.26,.94,y+turn));
+ let dusk=mix(vec3f(1.27,.52,.286),vec3f(.79,.39,.78),smoothstep(-.8,.57,d.x));
+ let horizon=mix(dusk,jewel,smoothstep(.005,.35,y+turn*.42));
+ return horizon+vec3f(1.,.64,.31)*(.53*pow(light,7.)+.91*pow(light,72.)+2.8*smoothstep(.995,.9957,light));
+}
+fn pixelSky(d:vec3f)->vec3f{
+ let sun=sunDirection();let axis=normalize(cross(sun,vec3f(0.,1.,0.)));
+ let square=abs(vec2f(dot(d,axis),dot(d,cross(axis,sun))));
+ var color=mix(vec3f(.53,.78,1.13),vec3f(.055,.285,.89),smoothstep(.01,.67,d.y));
+ if(dot(sun,d)>.96&&max(square.x,square.y)<.082){color=vec3f(5.9,5.6,5.);}
+ if(d.y>.045){
+  let cloudP=(camera.at.xz+vec2f(camera.time*1.14,0.)+d.xz*(132.-camera.at.y)/d.y)/vec2f(18.,12.);
+  let cell=floor(cloudP);let top=hash(u32(i32(cell.x)),u32(i32(cell.y))).x;
+  let slab=floor(cloudP+d.xz*.21/d.y);let edge=hash(u32(i32(slab.x)),u32(i32(slab.y))).x;
+  let thick=select(select(0.,.74,edge>.838),.96,top>.838);
+  color=mix(color,select(vec3f(.68,.79,.97),vec3f(1.49,1.54,1.66),top>.838),thick*smoothstep(.048,.21,d.y));
+ }
+ return color;
+}
+fn winterBox(q:vec3f,center:vec2f,span:vec2f)->f32{
+ let p=abs(q.xz-center)-span;return (1.-smoothstep(-.75,.5,max(p.x,p.y)))*(1.-smoothstep(10.,12.,q.y));
+}
+fn printLight(s:Lit,key:vec3f,fill:vec3f,lights:vec3f,shine:vec3f)->vec3f{
+ let q=s.at;let n=s.normal;let eye=normalize(camera.at-q);let a=s.color*(1.-s.metalness);
+ let edge=pow(1.-saturate(dot(eye,n)),3.);let top=dot(n,sunDirection());
+ let glint=pow(saturate(dot(reflect(-eye,n),sunDirection())),74.);
+ let dir=saturate(key.r*2.8);let warm=vec3f(1.08,.94,.775);
+ if(camera.space==9.){
+  let rim=vec3f(.28,.53,1.)*edge*max(0.,.5+.5*top)*(.056+.27*dir);
+  let splash=key*vec3f(.58,.93,1.49);let diffuse=fill*.79+vec3f(.066,.094,.148)*(.84+.23*n.y);
+  let lamps=lights*vec3f(.89,.85,.83);
+  let dry=a*(splash+diffuse+vec3f(.29,.43,.67)*winterUniform.y)+shine*vec3f(.61,.86,1.19)+rim;
+  return hazed(exp2(-.25)*dry+a*lamps+s.emissive,q);
+ }
+ if(camera.space==11.){
+  let day=winterDay();let town=length(q.xz-vec2f(-600.,0.));
+  let pub=winterBox(q,vec2f(-621.,-59.),vec2f(8.8,6.8));
+  let home=winterBox(q,vec2f(-842.,-20.5),vec2f(8.,4.4));
+  let theater=winterBox(q,vec2f(-513.6,-34.4),vec2f(15.,15.));let inside=max(home,max(pub,theater));
+  let cold=mix(vec3f(.056,.104,.248)*(.81+.24*n.y),vec3f(.045,.051,.077),day);
+  let pools=min(vec3f(3.8),lights*vec3f(1.03,.93,.81));
+  let bulbs=.6+.32*sin(atan2(q.x+600.,q.z+.0001)*6.2+q.y);
+  let treeGlow=mix(vec3f(.12,.86,.37),vec3f(1.58,.18,.035),bulbs)*exp(-town*.29)*(1.-day*.81);
+  let lobby=mix(vec3f(.37,.196,.086),vec3f(.23,.113,.087),pub)+vec3f(.12,.034,.008)*home;
+  let sky=mix(key*mix(vec3f(.54,.8,1.67),warm,day)+fill*.69+cold,lobby,inside);
+  let ice=(1.-smoothstep(4.4,4.82,q.y))*smoothstep(.78,.98,n.y);
+  let bounce=ice*(pools+treeGlow)*(.038+edge*.19);
+  let spark=shine*(1.-inside*.36);let c=a*(sky+pools+treeGlow)+bounce+spark+s.emissive;
+  let far=distance(camera.at,q);let veil=1.-exp(-max(0.,far-19.)*.002);
+  return fogged(mix(c,mix(vec3f(.047,.094,.205),vec3f(.55,.705,.95),day),veil),q);
+ }
+ if(camera.space==10.){
+  let shade=vec3f(.058,.088,.152)+min(fill,vec3f(.63,.69,.79))*.74;
+  let sun=key*vec3f(.8,.85,.94);let color=a*(shade+sun+lights)+shine*.54+s.emissive;
+  let far=distance(camera.at,q);return mix(color,vec3f(.53,.78,1.13),smoothstep(75.,305.,far)*.91);
+ }
+ if(camera.space==4.){
+  let honey=vec3f(1.,.631,.24);
+  let sun=key*vec3f(1.12,.974,.846);let shade=fill*vec3f(.77,.62,.991)+vec3f(.123,.081,.238);
+  let kick=honey*(edge*(.024+.23*dir)+glint*.29*dir*(1.-s.roughness));
+  let painted=a*(shade+sun+lights)+shine+kick+s.emissive;
+  let far=distance(camera.at,q);let haze=mix(vec3f(.42,.29,.782),vec3f(.174,.658,.841),smoothstep(-12.,54.,q.y)*.83);
+  return fogged(mix(painted,haze,.82*smoothstep(39.,220.,far)),q);
+ }
+ if(camera.space==1.){
+  let room=max(winterBox(q,vec2f(-8.,-15.),vec2f(4.32,3.17))*smoothstep(2.9,3.34,q.y),winterBox(q,vec2f(370.,146.),vec2f(5.43,4.4)));
+  let bounce=mix(fill*vec3f(1.09,1.015,.935)+vec3f(.038,.029,.022),vec3f(.16,.101,.063),room);
+  let col=a*(bounce+key*(1.-.92*room)+lights*warm)+shine*(1.-room*.53)+s.emissive;
+  return hazed(col,q);
+ }
+ let urban=key*vec3f(1.069,1.019,.966)+fill*vec3f(.938,1.01,1.08)+lights;
+ let bounce=vec3f(.081,.047,.029)*(1.-abs(n.y));
+ let rim=vec3f(1.,.69,.37)*dir*(edge*.097+glint*max(0.,1.-s.roughness)*.44);
+ return hazed(a*(urban+bounce)+shine+rim+s.emissive,q);
+}
+
 
 
 // The colors, each as light (1: the picture's white). The sky: overhead, a quarter of the way up, low, at its foot; round a low sun and near it; its wisps; under the horizon, where the ground sends its color up
@@ -22,7 +183,10 @@ fn grained(uv: vec2f) -> vec2f { return textureSampleLevel(grain, repeatSampler,
 // how far a unit direction is from the sun's, 0 at it, heights doubled: warm round a low sun, widest at the horizon
 fn sunOff(direction: vec3f) -> f32 { let sun = sunDirection(); return 1. - (dot(direction, sun) + 3. * direction.y * sun.y) * inverseSqrt((1. + 3. * direction.y * direction.y) * (1. + 3. * sun.y * sun.y)); }
 var<uniform> winterUniform:vec4f;fn winterDay()->f32{return winterUniform.x;}fn wintersky(d:vec3f)->vec3f{let sun=sunDirection();let n=grained(floor(d.xy*480.+d.z*90.)*.037).x;let day=smoothstep(.02,.5,sun.y);let band=smoothstep(-.08,.55,d.y);let blue=mix(vec3f(1.12,.43,.26),vec3f(.66,.83,1.),day);let night=mix(vec3f(.074,.112,.21),vec3f(.006,.012,.047),band)+smoothstep(.91,.98,n)*.6;return mix(night,mix(blue,vec3f(.093,.29,.59),band),winterDay())+smoothstep(.9995,.99989,dot(sun,d))*3.;}
-fn environment(direction: vec3f) -> vec3f {if(camera.space==13.){return mix(vec3f(.012,.031,.058),vec3f(.091,.124,.129),exp(-abs(direction.y)*7.));}if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return vec3f(.038,.065,.098);}
+fn environment(direction: vec3f) -> vec3f {
+ if(camera.space==10.){return mix(vec3f(.09,.13,.22),vec3f(.36,.61,.96),smoothstep(-.54,.68,direction.y));}
+ if(camera.space==4.){return mix(vec3f(.14,.065,.22),vec3f(.54,.48,.86),smoothstep(-.75,.64,direction.y));}
+ if(camera.space==13.){return mix(vec3f(.012,.031,.058),vec3f(.091,.124,.129),exp(-abs(direction.y)*7.));}if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return vec3f(.038,.065,.098);}
   if (direction.y <= -.2) { return skyUnder; } // well under the horizon: the ground alone
   return skyLight(direction, sunOff(direction));
 }
@@ -79,16 +243,19 @@ fn crystalSky(ray:vec3f)->vec3f{
   }
   banks=scatter+through*clear;
  }
- let storm=mix(clear,banks,smoothstep(.035,.154,d));
+ let storm=mix(clear,banks,smoothstep(.035,.154,d))+vec3f(.31,.446,.654)*winterUniform.y*(.39+.61*max(0.,ray.x));
  var disc=vec3f(0.);
  if(d<.052){
   let uv=(ray.xy-moon.xy)*.54+vec2f(.31,.74);
   let maria=grained(uv).r*.64+grained(uv*3.).g*.24+grained(uv*11.).x*.12;
-  disc=vec3f(1.,.93,.77)*(1.65+2.8*maria)*(1.-smoothstep(.046,.049,d));
+  disc=vec3f(.85,.932,1.)*(1.65+2.8*maria)*(1.-smoothstep(.046,.049,d));
  }
  return mix(vec3f(.022,.046,.082),storm,smoothstep(.045,.15,ray.y))+disc;
 }
-fn sky(direction: vec3f) -> vec3f {if(camera.space==13.){return mix(vec3f(.012,.031,.058),vec3f(.091,.124,.129),exp(-abs(direction.y)*7.));}if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return crystalSky(direction);}let day=mix(marvelDay(direction),mix(vec3f(1.42,.89,.47),vec3f(.09,.38,.84),smoothstep(-.02,.44,direction.y))+vec3f(2.,1.23,.5)*exp(-7.*distance(direction,normalize(vec3f(-.6,.26,.8)))),sunsetCA());if(gizaSun()>0.){let m=distance(direction,normalize(vec3f(-.76,.32,-.61)));return mix(day,mix(vec3f(1.6,.88,.38),vec3f(.15,.41,.68),smoothstep(-.04,.58,direction.y))+vec3f(1.,.58,.21)*(exp(-m*6.)+4.*(1.-smoothstep(.035,.039,m))),gizaSun());}if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
+fn sky(direction: vec3f) -> vec3f {
+ if(camera.space==10.){return pixelSky(direction);}
+ if(camera.space==4.){let painted=valeHeavens(direction);return mix(painted,clouded(painted,direction),.75);}
+ if(camera.space==13.){return mix(vec3f(.012,.031,.058),vec3f(.091,.124,.129),exp(-abs(direction.y)*7.));}if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return crystalSky(direction);}let day=mix(marvelDay(direction),mix(vec3f(1.42,.89,.47),vec3f(.09,.38,.84),smoothstep(-.02,.44,direction.y))+vec3f(2.,1.23,.5)*exp(-7.*distance(direction,normalize(vec3f(-.6,.26,.8)))),sunsetCA());if(gizaSun()>0.){let m=distance(direction,normalize(vec3f(-.76,.32,-.61)));return mix(day,mix(vec3f(1.6,.88,.38),vec3f(.15,.41,.68),smoothstep(-.04,.58,direction.y))+vec3f(1.,.58,.21)*(exp(-m*6.)+4.*(1.-smoothstep(.035,.039,m))),gizaSun());}if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
 fn marvelNight(direction:vec3f)->vec3f {
  let d=direction;let m=length(d-normalize(vec3f(.21,.49,-1.)));let uv=d.xz/(abs(d.y)+.15)*.038+vec2f(camera.time*.0008,0.);let haze=grained(uv).x+.45*grained(uv*3.).x+.21*grained(uv*9.).x;let base=mix(vec3f(.31,.39,.54),vec3f(.018,.036,.102),smoothstep(-.05,.72,d.y));return base*(.82+haze*.6)+vec3f(.68,.87,1.)*(.25*exp(-m*5.)+3.*(1.-smoothstep(.112,.115,m)))*(1.-.89*smoothstep(.04,.51,haze));}
 fn marvelDay(direction:vec3f)->vec3f{
@@ -137,8 +304,9 @@ fn clouds(at:vec3f)->vec4f{
  let h=(at.y-740.)/940.;
  let p=(at+vec3f(camera.time*6.,0.,camera.time*2.4))/870.;
  let n=cloudNoise(p).x*.62+cloudNoise(p*2.65).y*.235+cloudNoise(p*6.8).z*.105+cloudNoise(p*15.).w*.04;
- let edge=select(.795,.61,firstHour())+.34*pow(abs(h-.33),1.4)+.3*(1.-smoothstep(0.,.19,h));
+ let edge=select(select(select(.795,.686,camera.space==1.),.618,camera.space==4.),.61,firstHour())+.34*pow(abs(h-.33),1.4)+.3*(1.-smoothstep(0.,.19,h));
  let density=.006*smoothstep(edge,edge+.125,n)*(1.-smoothstep(.74,1.,h));
+ if(camera.space==4.){return vec4f(mix(vec3f(.78,.485,.75),vec3f(1.37,1.044,.71),smoothstep(.1,.56,h)),density*1.35);}
  return vec4f(mix(vec3f(.76,.81,.89),vec3f(1.,.965,.93),h),density);
 }
 fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return mix(light,clouded(light,direction),select(.46,.974,hudsonSky()));}
@@ -149,11 +317,14 @@ fn water(w:Water)->vec4f{
  if(u32(camera.space)==10u && camera.at.y> -1.35){
  let grid=floor(w.at.xz*8.);
  let wave=sin(grid.x*.19+floor(camera.time*6.)*.33+sin(grid.y*.13))+cos(grid.y*.39+grid.x*.06);
- let sea=mix(vec3f(.023,.135,.428),vec3f(.065,.31,.63),.32+.125*wave);
+ let v=normalize(w.at-camera.at);let reflected=reflect(v,normalize(vec3f(.044*wave,1.,-.025*wave)));
+ let sea=mix(vec3f(.016,.143,.51),pixelSky(reflected),.114+.05*wave+.34*pow(1.-saturate(-v.y),4.));
  let mist=smoothstep(110.,570.,distance(camera.at,w.at));
  return vec4f(mix(sea,vec3f(.44,.62,.85),mist)*.83,.83);
  }
  let surface=waveFinish(w);
+ if(camera.space==4.){let v=normalize(w.at-camera.at);let spec=pow(saturate(dot(reflect(v,w.normal),sunDirection())),128.);return vec4f(mix(surface.rgb,surface.a*vec3f(.007,.55,.61),.54)+spec*vec3f(1.81,1.44,.65),surface.a);}
+ 
  if(u32(camera.space)==1u && camera.at.y>0.){
    let offshore=smoothstep(580.,1010.,distance(w.at.xz,vec2f(140.,90.)));
    let distant=distance(camera.at,w.at);
@@ -163,7 +334,9 @@ fn water(w:Water)->vec4f{
  if(u32(camera.space)!=9u){return surface;}
  let far=distance(camera.at,w.at);
  let veil=lakeVeil(far)*smoothstep(2.,22.,far);
- return vec4f(mix(surface.rgb,vec3f(.022,.046,.082)*surface.a,veil),surface.a);
+ let shine=pow(saturate(dot(reflect(normalize(w.at-camera.at),w.normal),sunDirection())),192.);
+ let rippled=surface.rgb*vec3f(.64,.78,.86)+surface.a*vec3f(.58,.74,1.)*shine;
+ return vec4f(mix(rippled,vec3f(.022,.046,.082)*surface.a,veil),surface.a);
 }
 fn lakeVeil(d:f32)->f32{return 1.-exp(-.009*d-.000047*d*d);}
 fn waveFinish(w:Water)->vec4f{
@@ -211,7 +384,13 @@ fn waveFinish(w:Water)->vec4f{
  return vec4f(mix(under,moonWash*vec3f(.78,.88,.91)*(.92+.27*bubbles.y+.26*fleck),fizz*.87),litSea.a);
 }
 fn amityWater(w:Water)->vec4f{
- let base=waterPlain(w);
+ var base=waterPlain(w);
+ if(camera.space==1.&&camera.at.y> -1.35){
+  let V=normalize(w.at-camera.at);let g=pow(saturate(dot(reflect(V,w.normal),sunDirection())),382.);
+  let roll=smoothstep(.76,3.9,w.thick)*(1.-smoothstep(.0,.31,w.foam));
+  let seaTint=mix(vec3f(.02,.232,.43),vec3f(.0055,.046,.135),roll);
+  base=vec4f(mix(base.rgb,seaTint*base.a,.16+.4*roll)+vec3f(3.7,3.3,2.8)*g*base.a,base.a);
+ }
  let ray=w.at-mainCamera.at; let range=length(ray);
  if(range<13. || w.thick<.35 || u32(camera.space)!=1u){return base;}
  let view=ray/range; let t=mainCamera.time;
@@ -223,7 +402,7 @@ fn amityWater(w:Water)->vec4f{
  let fine=1.-smoothstep(.18,1.8,w.foot); let medium=1.-smoothstep(.66,6.,w.foot);
  let ridge=swell.x*.66+chop.x*medium*.95+capillary.y*fine*.67+drift.x*.28;
  let gloss=clamp(.39+ridge+w.normal.z*.72,.0,1.);
- let deepBlue=mix(vec3f(.009,.048,.091),vec3f(.023,.124,.156),.5+drift.y);
+ let deepBlue=mix(vec3f(.004,.034,.124),vec3f(.011,.109,.27),.5+drift.y);
  let reflection=mix(vec3f(.072,.184,.321),vec3f(.255,.423,.588),gloss*gloss);
  let sea=mix(deepBlue,reflection,(.22+.69*gloss)*exp(-2.3*abs(view.y)));
  let caps=smoothstep(.46,.8,ridge)*smoothstep(-.09,.41,swell.y+drift.y*.48)*medium;
@@ -270,17 +449,20 @@ fn lit(s: Lit) -> vec4f {
  let n=s.normal;let key=max(0.,dot(n,normalize(vec3f(-.7,.8,.9))));let fill=max(0.,dot(n,normalize(vec3f(.7,.05,.32))));let edge=pow(1.-clamp(dot(n,normalize(camera.at-s.at)),0.,1.),3.);
  return vec4f(s.color*(vec3f(.48,.55,.67)+vec3f(1.43,1.26,1.07)*key+vec3f(.27,.34,.44)*fill)+s.emissive+edge*mix(vec3f(.065,.13,.16),vec3f(.41,.23,.095),smoothstep(-.2,.6,n.x))*(.3+.7*smoothstep(-.32,.6,n.y)),1.);
  }
- if(u32(camera.space)==4u){let rim=pow(1.-clamp(dot(s.normal,normalize(camera.at-s.at)),0.,1.),3.);return vec4f(mix(matteOf(s.color,s.at,s.normal)*vec3f(.86,.85,.83)+s.emissive+rim*vec3f(.12,.08,.06),vec3f(.49,.41,.84),smoothstep(50.,230.,distance(s.at,camera.at))*.74),1.);}
- var wear=0.;if(u32(camera.space)==7u){let uv=s.at.xz+s.at.y*vec2f(.376,.913);wear=((grained(uv*.012).r-.5)*.18+(grained(uv*.119).g-.5)*.12-.12*exp(-abs(s.at.y-.3)*1.95))*smoothstep(.28,.72,s.roughness);}else if(!hudsonSky()){wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;}
+ var wear=0.;if(u32(camera.space)==7u){let uv=s.at.xz+s.at.y*vec2f(.376,.913);wear=((grained(uv*.012).r-.5)*.18+(grained(uv*.119).g-.5)*.12-.12*exp(-abs(s.at.y-.3)*1.95))*smoothstep(.28,.72,s.roughness);}else if(!hudsonSky()&&camera.space!=10.&&camera.space!=4.){wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;}
  let aged=s.color*(vec3f(1.)+vec3f(.84,1.,1.11)*wear*s.roughness);
-  // glints and the sky in it, asked ahead of its matte light: none, all rough, no metal
-  if (s.roughness < 1. || s.metalness != 0.) { return vec4f(hazed(specular(s.at, s.normal, s.roughness, mix(vec3f(.04), aged, s.metalness)) + matteOf(aged * (1. - s.metalness), s.at, s.normal) + s.emissive, s.at), 1.); }
-  return vec4f(hazed(matteOf(aged, s.at, s.normal) + s.emissive, s.at), 1.);
+  var highlight=vec3f(0.);
+  if(s.roughness<1.||s.metalness!=0.){highlight=specular(s.at,s.normal,s.roughness,mix(vec3f(.04),aged,s.metalness));}
+  let key=sunlight(s.at,s.normal);let fill=ambient(s.at,s.normal);let lamps=lamplight(s.at,s.normal);
+  if(profiledSky(camera.space)){return vec4f(printLight(Lit(aged,s.at,s.normal,s.roughness,s.metalness,s.emissive),key,fill,lamps,highlight),1.);}
+  return vec4f(hazed(highlight+aged*(1.-s.metalness)*(key+fill+lamps)+s.emissive,s.at),1.);
 }
 fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(at,normal);let fill=ambient(at,normal);let lamps=lamplight(at,normal);
  if(hudsonSky()){return color*(key*vec3f(1.12,1.035,.943)+lamps+fill*vec3f(.99,1.055,1.105));}
  return color*(key+lamps+fill); }
 fn fog(at:vec3f)->vec4f{
+ if(camera.space==4.){let across=at.xz-sunDirection().xz*at.y/sunDirection().y;let drift=.5+.5*sin(.51*across.x+.216*across.y+camera.time*.24);return vec4f(.98,.742,.36,.00145*drift*drift*(1.-smoothstep(7.,36.,at.y)));}
+ if(camera.space==11.){return vec4f(.66,.751,.94,.00128*(1.-.75*winterDay())*(1.-smoothstep(6.,22.,at.y)));}
  if(camera.space==13.){let mist=.0022*(1.-smoothstep(6.,28.,at.y));return vec4f(vec3f(.43,.54,.58),mist);}
  if(u32(camera.space)==9u){// Advect the banks in world space, with finer curls lifted off the lake.
  // Broad stationary banks beyond the near field. No moving, narrow
@@ -292,7 +474,9 @@ fn fog(at:vec3f)->vec4f{
  let banks=.5+.21*sin(q.x*.031+q.y*.024+drift*.37)+.15*cos(q.y*.049-q.x*.016)+.1*drift;
  let low=exp(-.078*h*h);
  let density=(.00014+.00026*banks)*exp(-.009*h*h)+low*(.00055+.00135*banks+.00046*drift);
- return vec4f(vec3f(.31,.44,.59),density);
+ let baseCamp=2.2+max(0.,(-at.z-700.)*.135);
+ let thread=exp(-1.25*pow(abs(at.y-baseCamp-.45-.36*drift),2.));
+ return vec4f(vec3f(.33,.48,.67),density*1.53+thread*(.002+.006*banks));
  }let bank9=1.-smoothstep(1.,25.,at.y);
  if(hudsonSky()){return vec4f(mix(vec3f(.49,.71,1.),vec3f(.196,.275,.398),westernDusk()),.000009+.000014*bank9);}
  return vec4f(.74,.84,.95,select(0.,.000006+.000041*bank9,u32(camera.space)==1u));
@@ -302,12 +486,12 @@ fn hazed(color: vec3f, at: vec3f) -> vec3f {
   if(u32(camera.space)==9u){
     // Night air: keep the same extinction without scattering Amity daylight onto distant silhouettes.
     let veil=lakeVeil(far);
-    return fogged(mix(color,vec3f(.022,.046,.082),veil),at);
+    return fogged(mix(color,vec3f(.022,.046,.082)+vec3f(.11,.185,.28)*winterUniform.y,veil),at);
   }
   if(hudsonSky()){
     let skyline=mix(vec3f(.32,.55,.84),vec3f(1.,.84,.63),pow(to,12.));
-    let d=max(far-42.,0.);
-    return fogged(mix(color+vec3f(.59,.015,.024)*exp(-abs(hexDist50(at))*.077),skyline,1.-exp(-d*(.00032+.00036*smoothstep(110.,570.,d)))),at);
+    let d=max(far-82.,0.);
+    return fogged(mix(color+vec3f(.59,.015,.024)*exp(-abs(hexDist50(at))*.077),skyline,1.-exp(-d*(.00025+.00033*smoothstep(110.,570.,d)))),at);
   }
   return fogged(mix(color, mix(airFar, airWarm, exp(-(1. - to) / .02)), 1. - exp(-airThick * .49 * far)),at);
 }
@@ -336,8 +520,8 @@ fn valleyGlass(src:vec3f,uv:vec2f)->vec3f{
  return max(vec3f(0.),out*(1.-.23*smoothstep(.055,.48,r))+grain);
 }
 
-fn tonemap(c:vec3f)->vec3f{if(camera.space==13.){return valleyPrint(c);}let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
-fn bloom(c:vec3f)->vec3f{if(camera.space==13.){let h=max(c-.7,vec3f(0.));return h*vec3f(.183,.146,.117)+vec3f(.037,.009,.003)*max(h.g,h.r);}return .14*max(c-.85,vec3f(0.));}
+fn tonemap(c:vec3f)->vec3f{if(profiledSky(camera.space)){return negative(c);}if(camera.space==13.){return valleyPrint(c);}let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
+fn bloom(c:vec3f)->vec3f{if(profiledSky(camera.space)){return stockBloom(c);}if(camera.space==13.){let h=max(c-.7,vec3f(0.));return h*vec3f(.183,.146,.117)+vec3f(.037,.009,.003)*max(h.g,h.r);}return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{if(camera.space==13.){return valleyGlass(pixelMoon,uv);}var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,scene(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
  if(camera.space==5. && prismPulses_count()>0u){
@@ -400,23 +584,9 @@ fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{if(camera.space==13.){return valleyGlas
  let silt9=vec3f(.0022,.009,.0064)*(.58+.55*patch9+.26*grain9);
  let deepBed9=1.-smoothstep(.012,.055,abs(bed9.y+38.));
  return mix(c,mix(mix(near9,silt9,deepBed9),sea9,fog9),smoothstep(1.55,3.6,-camera.at.y));}
- let r=uv-.5;let vignette=1.-dot(r,r)*.41;if(u32(camera.space)==2u){return c*vignette;}if(u32(camera.space)==4u){let l=dot(c,vec3f(.23,.68,.09));let vivid=mix(vec3f(l),c,1.095);let glow=vec3f(.033,.018,.068)*(1.-smoothstep(.01,.48,l));return max(vec3f(0.),vivid*vec3f(1.01,.975,1.02)+glow+vec3f(.025,.009,.0)*smoothstep(.55,1.,l));}if(u32(camera.space)==7u){return sitcom50(c,uv);}if(u32(camera.space)!=1u){return c;}
- // Clean digital finish for Marvel. Skip both coastal film emulation and animated grain.
- if(hudsonSky()){
-   let l=clamp(dot(c,vec3f(.2126,.7152,.0722)),0.,1.);
-   let contrast=.17*l*(1.-l)*(2.*l-.67);
-   let colorPop=mix(vec3f(l),c,1.+.125*smoothstep(.01,.29,l)*(1.-smoothstep(.66,.96,l)));
-   let shadeNY=vec3f(.002,.006,.013)*(1.-smoothstep(.02,.35,l));
-   let goldNY=vec3f(.022,.006,-.013)*smoothstep(.34,.8,l)*(1.-smoothstep(.82,1.,l));
-   return max(vec3f(0.),colorPop+contrast+shadeNY+goldNY);
- }
- let stock=coastalPrint(c);let lightness=dot(stock,vec3f(.27,.63,.1));
- let tone=mix(vec3f(lightness),stock,.85)*vec3f(1.01,.972,.91);
- let shadows=vec3f(.001,.013,.022)*(1.-smoothstep(.02,.48,lightness));
- let daytime=max(vec3f(.0),tone*1.04-.022)+shadows;
- let graded=select(daytime,daytime*vec3f(1.07,.87,.8)+vec3f(.01,.012,.036),firstHour());
- let tick=floor(camera.time*24.);let px=uv*camera.resolution;
- let noise=grained((floor(px/1.55)+.5+vec2f(37.,59.)*tick)/128.);
- let grain35=noise.x+.46*grained((floor(px/2.8)+.5+vec2f(73.,19.)*tick)/128.).y;
- return max(vec3f(0.),graded*vignette+grain35*(.004+.024*sqrt(clamp(lightness,0.,1.))));}
+ if(camera.space==2.){let r=uv-.5;return c*(1.-dot(r,r)*.41);}
+ if(camera.space==4.||camera.space==10.){return c;}
+ if(camera.space==7.){return sitcom50(stockGlass(c,uv),uv);}
+ if(camera.space==9.||camera.space==11.||camera.space==1.){return stockGlass(c,uv);}
+ return c;}
 `;
