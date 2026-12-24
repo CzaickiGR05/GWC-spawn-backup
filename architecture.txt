@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 1953,
-  "updatedAt": "2026-12-24T00:26:31.302Z",
-  "summary": "Gannon’s World Collider routes a multi-franchise cast through world selection, missions and free roam. Voyage mode drives the dimensional orrery; chart.js now provides regional discovery, waypointing and fast travel, while the vehicle showroom stages live VU models for deployment.",
+  "basedOnSpecVersion": 1960,
+  "updatedAt": "2026-12-24T01:03:35.226Z",
+  "summary": "Gannon’s World Collider routes a multi-franchise cast through world selection, missions and free roam. Voyage mode drives the dimensional orrery, whose selector dioramas now depict the regions and landmarks more fully; map music follows each world's theme when available.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; land/ground.js and regional builders make terrain and scenes.",
@@ -18,10 +18,10 @@
     "Interface - select.js button() uses kinetic.js touchFX/focusFX; wiki.js collider/glass/pill/HUD in teal, navy, ivory, brass, coral; intermission.js pause panel and showroom.js glass VU catalog; dimensional selector in orrery.js.",
     "Screens - titles.js title/settings; select.js world/cast/profile/search; orrery.js world picker; skins.js wardrobe; pad.js HUD; intermission.js pause; chart.js regional map; showroom.js catalog and garage.js VU placement.",
     "Mods - no mods/<name> directories or mod catalog in the tree.",
-    "Characters/models - catalog.js lists cast; actors.js resolves rigs; fitting.js previews live cast; heroForge.js/ingot.js build shells; mogRig.js Gizmo; miniature.js builds orrery models; vuDisplay.js draws fleet models via motorArt.sculpt(id).",
+    "Characters/models - catalog.js lists cast; actors.js resolves rigs; fitting.js previews live cast; heroForge.js/ingot.js build shells; mogRig.js Gizmo; miniature.js builds detailed regional selector dioramas; vuDisplay.js draws fleet models via motorArt.sculpt.",
     "Pictures - catalog.js world logos and fitting.js live-rig busts/skin cards; photos or rig captures, no generated 2D art; Gremlins logo cdn/image-u7jv5lf2g.webp.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voices and foley; holiday.js winter bells and Manhattan harbor; inventions.js home sounds; pool.js billiards clacks; orrery.js selects menu tracks.",
-    "Effects/materials - arrival.js/armillary.js/singularity.js/voidwall.js portal; fitting.js spectrum pulse and look.js studio effect; powder.js snow; chart.js relief.js draws blue regional elevation contours over maps; curbs.js/saltRoad.js roads.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voices and foley; titles.js selects location/mode soundtrack; orrery.js plays the selected world's loop or the majestic dimensional fallback; holiday.js, inventions.js and pool.js add scene sounds.",
+    "Effects/materials - arrival.js/armillary.js/singularity.js/voidwall.js portal; fitting.js spectrum pulse and look.js studio effect; powder.js snow; chart.js relief.js draws blue regional elevation contours over maps; curbs.js/saltRoad.js road surfaces.",
     "Repeated play parts - combat.js/hero controllers attacks and pickups; garage.js/chassis.js/handling.js/traffic.js vehicles; showroom.js catalogs, filters, favorites and deploy; pool.js eight-ball turns, aim, fouls and rematches."
   ],
   "roots": [
@@ -64,7 +64,7 @@
     "pool.js near Dorry’s in space 11 → E/△ or Play prompt sets p.poolGame, spawns billiard.js pieces/HUD and uses poolCam; eye.js unlocks aim; walk.js/voyage.js pause.",
     "chart.js reads regional stops/sites from cityStops, islandStops, valleyStops, cunningham.js, overworld.js and falls.js; relief.js samples ground elevation and draws map contours.",
     "pad.js opens chart.js map/waypoints and intermission.js pause; chart fast travel writes p.at, while showroom.js spawns vuDisplay models and garage.js reads selection to place a vehicle.",
-    "showroom.js sets p.vuStudio; follow.js aims eye.js at space 5; vuDisplay.js reads t.vuDisplay and motorArt.sculpt renders each catalog model; intermission.js spins pausedPose rigs through fitting.spin."
+    "showroom.js sets p.vuStudio; follow.js aims eye.js at space 5; vuDisplay.js reads t.vuDisplay and motorArt.sculpt each catalog model; intermission.js spins pausedPose rigs; titles.js pauses its soundtrack on mode 2 while orrery.js plays selected-world/fallback music."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; Thor/Hulk/Monger/Jason hooks; Scout stamina; Wolverine ledge hooking; movement freezes during poolGame.",
@@ -74,7 +74,7 @@
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut.",
     "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives and ultimate; lake/finale and Jason Universe cuts vary gear, wear and weathering.",
     "heroForge.js / ingot.js and performer rigs - cast-specific bone-bound forms; blockMan, summitRig, howlettRig and mogRig vary silhouette, pose and outfit geometry.",
-    "arrival.js / armillary.js and orrery.js - passage rings and effects vary with surge/time; world selector continuously recycles miniature models around the orbit, looping across first/last results."
+    "arrival.js / armillary.js and orrery.js / miniature.js - passage rings and effects vary with surge/time; selector cycles detailed Amity, valley, camp, village, Marvel, Gremlins and other world dioramas around the orbit."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -88,5 +88,5 @@
     "Space 11 terrain/stops/clock/wet zones/quays/pierDeck come from falls.js; lanes/crossings/curbs/saltRoad share roads; powder.js tracks locally in drift buffers.",
     "Map chart.js uses space-specific pin sources and relief.js column samples; showroom camera is space 5, and garage.js clears vuPlacement/autoVU after deploy or cancel."
   ],
-  "basedOnManifest": "eb6522f18a3b9bbbc734059601d6d850c5b238f45f181b78e7cdd760bcc4d17d"
+  "basedOnManifest": "0db3be085f9622fbc34eb7eb4d5b4ef4a27d2a27c7cc6bca5c57ee7f81f7ba71"
 }
