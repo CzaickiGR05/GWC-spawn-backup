@@ -14,7 +14,7 @@ function change(name,soft){
  shade(strength)
 }
 function drawLayer(){if(!layer?.style)return;let u=smooth(Math.min(1,elapsed/span));layer.style=base+(u===1?'':`;opacity:${u};translate:0 ${me.reduceMotion?0:9*(1-u)}px;`)}
-export function present(name,node,soft=false){change(name,soft);layer=node;base=node.style;drawLayer()}
+export function present(name,node,soft=false){if(layer===node&&route===name)return;change(name,soft||route.endsWith('/search'));layer=node;base=node.style;drawLayer()}
 export function approach(amount){lead=.98*smooth(Math.min(1,Math.max(0,amount)));shade(lead)}
 export function leaveGlass(b){if(!b)return;b.style+=';pointer-events:none;animation:glassOut .23s ease-in forwards;@keyframes glassOut{to{opacity:0}}';b.ends=time.now+.25}
 on('frame',(_,dt)=>{
@@ -22,6 +22,7 @@ on('frame',(_,dt)=>{
  const m=p.voyage.mode
  if(m!==lastMode){lastMode=m;let name=['title','cast','world','play','pause','map','missions'][m];if(name&&route.split('/')[0]!==name&&!p.fittingRoom&&!p.showroom)change(name,false)}
  if(m===3&&!p.showroom&&route==='fleet')change('play',false)
+ if(lead&&m!==0&&m!==2){lead=0;shade(0)}
  if(elapsed>=span)return
  elapsed=Math.min(span,elapsed+Math.min(.05,dt));drawLayer();if(!lead)shade(strength*(1-smooth(elapsed/span)))
 })
