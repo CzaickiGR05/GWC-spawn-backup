@@ -25,7 +25,7 @@ function bake(){ready=true;let sheet=new OffscreenCanvas(2400,1800),g=sheet.getC
  for(let b of having('harbor','waterfront')){let k=b.waterfront;if(k===0||k>=7||k===1||k===2){g.save();g.translate(b.at.x,b.at.z);g.rotate(-b.rotation.y);g.fillStyle=k>=8?'#283e42':'#aa8767';if(k===0)g.fillRect(-2,-18,4,36);else g.fillRect(-4,-3,8,6);g.restore()}}
  g.fillStyle='#ffd679';g.font='bold 16px Arial';for(let m of LevelManager.missions)if(m.start?.[0]===1){let [,x,z]=m.start;g.fillText('★',x-6,z+6);stamp(g,worlds[0],x,z+16,24)}for(let a of ports){g.beginPath();g.arc(a.x,a.z,3.7,0,7);g.fillStyle='#ffbd5d';g.fill();g.strokeStyle='#412719';g.lineWidth=1;g.stroke()}
  sheet.convertToBlob().then(b=>chart=URL.createObjectURL(b))}
-export function track(p){let v=p.voyage;if(v.mode!==3||p.relay||p.showroom||!v.inGame||p.poolGame){map.style='display:none';return}
+export function track(p){let v=p.voyage;if(v.mode!==3||p.vuPlacement||p.relay||p.showroom||!v.inGame||p.poolGame){map.style='display:none';return}
  let t=v.seat||p.deck?.boat||p,a=t.at,[x,y,w,h]=canvas.safeArea,d=dialSize(),r=t===p?156:238,s=d/r,url,X=0,Z=0,W,H
  if(a.space===4){if(!pending)atlas();url=garden;X=1008;Z=-192;W=H=384}
  if(a.space===1){if(!ready)bake();url=chart;X=-450;Z=-380;W=1200;H=900}
