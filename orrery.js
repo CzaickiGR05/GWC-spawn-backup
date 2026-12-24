@@ -26,16 +26,17 @@ on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){cl
  layout()
  let a=sky.astral,f=1-Math.exp(-dt*7),b=a.ink
  // Mouse previews never navigate, change the search result, or switch the music.
- let over=!modal&&sortCursor<0&&!drag&&!pointer.touch&&Math.abs(offset)<.035&&shards.find(o=>o===pointer.thing)
+ let over=!modal&&sortCursor<0&&!drag&&!pointer.touch&&Math.abs(offset)<.035&&shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<.86)
  let idx=over&&over.miniature!==6&&over.miniature!==1006?over.miniature%1000:chosen
  let source=profiles[worlds[idx]?.profile]?.hoverVisualProfileBleed
- let target=source&&row.length?1:0,match=a.bleed===idx
+ let softness=mainCamera?.eye?.shardGlow?.value??.28
+ let target=source&&row.length?softness:0,match=a.bleed===idx
  if(!match&&a.power<.055){a.bleed=idx;a.power=0;match=true}
  a.power+=(target*(match?1:0)-a.power)*(1-Math.exp(-dt*16))
  let active=shards.find(o=>o.miniature===a.bleed&&o.pickSize>1)
  if(active){let x=(active.pickX-canvas.width*.5)*.978/canvas.height,y=.057+(.5-active.pickY/canvas.height)*.978;a.center=[x,y]}
  let tint=source?.ink||[.08,.43,.44];a.ink=tint.map((v,i)=>[b.x,b.y,b.z][i]*(1-f)+v*f)
- a.strength=(source?.intensity??.79)*.46+.25;a.grain=source?.grain??.0004
+ a.strength=source?.intensity!=null?.22+.46*source.intensity*softness:.79*.46+.25;a.grain=source?source.grain*softness:.0004
 
 })
 // Recycle only at the invisible back of the orbit. Keep the fractional
