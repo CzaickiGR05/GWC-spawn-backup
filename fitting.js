@@ -116,12 +116,12 @@ import {thorPhotos} from './odinson'
 const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
 const wardrobePrints=new Map([])
-function outfitKey(i,s){return i+':'+s.id+(i===5?':scoopedCollar':'')}
+function outfitKey(i,s){return i+':'+s.id+(i===22?':stripeBatch2':i===5?':scoopedCollar':'')}
 export function studioPrint(i,s){return s&&wardrobePrints.get(outfitKey(i,s))}
 export function tileBust(i,s){return (i!==22&&headshots[s.id])||(s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s))}
 const trailPhotos=new Map([])
 // Yellow & Blue uses the studio capture of the current finish.
-export function bust(i,s){if(i===22)return cache.get(s)||studioPrint(i,s);if(i===20)return prints[s.slot-1]||cache.get(s);if(i===19)return trailPhotos.get(s.id);if(i===3&&s.parkerRefit)return cache.get(s);if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
+export function bust(i,s){if(i===22)return studioPrint(i,s);if(i===20)return prints[s.slot-1]||cache.get(s);if(i===19)return trailPhotos.get(s.id);if(i===3&&s.parkerRefit)return cache.get(s);if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
 export function backupBust(s){return s.isMogwaiForm===false?null:proofs[s.id]}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
@@ -186,6 +186,7 @@ export function spin(s,dt){
  }
  if(i===19&&s.scoutBatch!==trailPhotos){s.scoutBatch=trailPhotos;drop(s.photo);s.photo={};s.failed.clear();s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.age=0;s.refresh=true}
  if(!s.photo)s.photo={}
+ if(s.runway&&i===22&&!s.stripeBatch2){s.stripeBatch2=true;s.queue=[...s.hero.skins];s.refresh=true;s.failed.clear()}
  if(s.runway&&i===5&&!s.scoopedCollar){s.scoopedCollar=true;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.refresh=true}
  if(s.runway&&s.printBatch!==wardrobePrints){s.failed.clear();s.printBatch=wardrobePrints;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.failed.clear();s.refresh=true}
  let next=s.queue[0]
