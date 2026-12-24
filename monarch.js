@@ -32,7 +32,7 @@ export function pose(p,b,j,d){let v=p.voyage,m=p.motion.move,t=time.now,a=b.axis
  if(hit&&s!==j.side&&j.side){el+=.59*sweep;x-=.42*sweep;z+=.17*sweep}
  if(cast){x=2.28;z=.72;el=.47}else if(dive){x=-.78;z=.74}else if(ward){x=.78;z=.34;el=1.36;curl=-1.12}else if(hit&&(s===j.side||!j.side)){x=j.chain===2?-.52+2.58*snap:1.36;y=s*(1.23-2.36*snap);el=j.chain===1?1.1:.19;z=.22}else if(spell&&s===j.side){x=1.38+(j.pitch||0);el=.27;z=.15}else if(e===1&&s>0){z=1.23;x=-.4}else if(e===2){x=.76;el=.87;curl=-1.58;z=.09}else if(e===3&&s>0){x=1;el=1.51;curl=sin(t*7)*.73}else if(e===4){z=.45;el=.8}
  turn(arm,x,y,s*z);turn(hand,el,0,s*curl)
- if(s<0){let f=.11+.32*w+.71*fly+(hover?.25:0)+(dive?.95:0)+.1*sin(t*4)*(.24+w+fly);wing.size=[1,1,1];wing.at=[b,0,.59*(1-cos(f)),.096+.59*sin(f)];turn(wing,-f-.13*land,-twist*.62-wind*.63,e===1?.41:.049*weight)}
+ if(s<0){let f=.11+.32*w+.71*fly+(hover?.25:0)+(dive?.95:0)+.1*sin(t*4)*(.24+w+fly);wing.size=[1,1,1];turn(wing,-min(1.35,max(.08,f+.13*land+.17*sweep)),max(-.105,min(.105,-twist*.17-wind*.48)),e===1?.11:.049*weight);let tilt=max(.08,-wing.rotation.x);wing.rotation.x=-tilt;let pivot=b.mark>=190?.59:b.mark>=160?.605:.627;wing.at=[b,0,pivot*(1-cos(tilt))-.142*sin(tilt),.142*(1-cos(tilt))+pivot*sin(tilt)]}
  if(hover||j.hop>t||dive){if(!foot.flare?.at)foot.flare=spawn({alloy:1407,passable:true,at:[foot,0,-.49,0]});foot.flare.alloy=fly>.45?1408:1407;foot.flare.ends=t+.07}
  }
 }
