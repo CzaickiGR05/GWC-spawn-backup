@@ -1,0 +1,7 @@
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export const schema='u8',local=true,shader=material()
+export function mesh(m,l,t){build(m,g=>{let i=t.boulevards,b=(x,y,z,w,h,d,c,e=0)=>{g.color(c);g.emissive(c,e);g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2])},wood='#754831',white='#ddd5be',ink='#24263a',gold='#ffb45a';if(i===1){g.color(wood);g.cylinder([0,0,0],[0,11,0],.34,.22,9);for(let j=0;j<17;j++){g.save();g.rotate(0,j*2.4,0);g.color(j%2?'#506329':'#244235');g.tube([[0,11,0],[1,12,0],[2.1,11.8,0],[3,9.8+j%4,0]],[.06,.29,.29,.015],5);g.restore()}return}
+if(i===2){g.color(wood);for(let j=-1;j<=1;j++){g.tube([[0,0,0],[.5,2,0],[j*2,4,j]],[.41,.31,.18],7);g.color('#365337');g.sphere([j*2,5,j],2.9,8);g.color(wood)}return}
+if(i===3){b(0,0,0,.16,7,.16,ink);b(0,7,1,.18,.12,2,ink);b(0,6.8,2,.52,.22,1,gold,6);return}
+let c=['#8597aa','#cb9573','#d9bf94','#a8b595'][i%4];b(0,0,0,13,3.6,10,c);for(let s of [-1,1]){g.save();g.translate(s*3.54,4.17,0);g.rotate(0,0,-s*.26);b(0,0,0,7.5,.29,11,ink);g.restore();b(s*5,0,6,.21,3.3,.22,white);b(s*3,1,5,2.5,1.44,.14,gold,.65);b(s*3,1,5.1,.09,1.44,.08,ink);b(s*3,1.65,5.1,2.5,.09,.08,ink);for(let j=0;j<13;j++)b(s*(1.5+.29*j),0,6,.08,.95,.08,white);b(s*3.25,.93,6,3.8,.11,.14,white)}b(0,0,5,1.31,2.55,.18,white);b(0,3.25,5,11,.2,3,ink);b(0,3.65,3,3,1.26,3,white);b(0,4.9,3,3.6,.18,3.5,ink);b(0,3.91,4.55,1.4,.73,.09,ink);b(1,2,5,.21,.4,.4,gold,4);b(0,0,-8,20,1.46,.15,wood)})}

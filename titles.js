@@ -52,7 +52,7 @@ let coastMix=-1
 const betrayed='cdn/music-betrayed-avengers-doomsday-soundtrack-i0rjvihv.mp3'
 let blendWest=-1,scoreTick=-1,tracks=[],last='';export function soundtrack(v,p){let playing=v.destination!==4&&v.inGame&&v.mode>=3&&v.mode!==7,place=v.seat?.at||p.deck?.boat?.at||p.at,here=place.x>950
 const piano='cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3'
-let state=v.mode===2?'orrery':v.inGame&&place.space===11?'gremlins':v.inGame&&place.space===10?'overworld':v.destination===4&&v.inGame&&place.space===9?'crystalLake':v.story?'off':!playing?'score':here?'garden':insideWestview(place)?'westview':place.space===7||place.space===6||place.space===1&&place.x< -1500?'marvel_new_york':v.boss>0?'attackShore':'amityLoop'
+let state=v.mode===2?'orrery':place.space===13?'off':v.inGame&&place.space===11?'gremlins':v.inGame&&place.space===10?'overworld':v.destination===4&&v.inGame&&place.space===9?'crystalLake':v.story?'off':!playing?'score':here?'garden':insideWestview(place)?'westview':place.space===7||place.space===6||place.space===1&&place.x< -1500?'marvel_new_york':v.boss>0?'attackShore':'amityLoop'
 valleySounds(p,state==='garden'&&v.mode===3)
 // Stop any old world loop left by a live edit, including a detached music handle.
 for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n===gremlinsScore?'gremlins':n===piano?'overworld':n===lakeScore?'crystalLake':n===malibuDrive||n===betrayed?'marvel_new_york':n===newlyweds?'westview':n.includes('hub-base-track-quiet-npbk0hzg')?'marvel_new_york':n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
