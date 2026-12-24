@@ -72,6 +72,33 @@ if(part/10u==140u && c.color.g>c.color.r*1.25){color=c.color.rgb*(1.+.13*sin(pt.
  let fire=mix(vec3f(1.,.64,.095),vec3f(1.,.106,.004),smoothstep(.07,.59,y));color=mix(color,fire,smoothstep(-.012,.012,f)*(1.-smoothstep(.49,.98,y)));}
 }
 if(dm>=190u&&dm<=197u){color=c.color.rgb*(.67+.23*normal.y+.08*dir.y+.045*sin(pt.x*1680.)*cos(pt.y*1540.));if(dm>=193u&&dm<=195u){let f=dot(normal,normalize(vec3f(-.45,.72,.49)));let e=abs(dot(normal,normalize(camera.at-c.at)));let modern=dm==194u;let tone=select(select(.24,1.15,f>-.12),1.43,f>.48);color=c.color.rgb*select(tone,.87+.55*f,modern);if(modern){color+=vec3f(.35,.46,.56)*sh;}if(dm==195u&&f<.17&&sin(pt.x*560.)*cos(pt.y*560.)>.55){color*=.49;}if(e<select(.19,.065,modern)){color=vec3f(.003);}}}
+if(part==1906u){
+ // Silverwork in the cloth's own coordinates, from neck to scalloped hem.
+ let v0=(.59-pt.y)/1.36;
+ let u0=abs(pt.x)/(.318+.24*v0);
+ let v=(.59-pt.y)/(1.36+.033*cos(10.*u0));
+ let x=abs(pt.x)/(.318+.24*v);
+ let y=v*2.48;
+ let hem=min(1.-x,2.48-y);
+ let border=min(abs(hem-.029),abs(hem-.17));
+ let grid=abs(fract(vec2f(x+y,x-y)*5.)-.5)*.2;
+ let lattice=min(grid.x,grid.y);
+ let crest=x+abs(y-.86)*.78;
+ let rays=abs(fract(atan2(y-.86,x+.0001)*7.64+.5)-.5)*length(vec2f(x,y-.86))*.131;
+ let arch=abs(fract((y-.82*x)*2.6+.5)-.5)*.385;
+ var dist=min(abs(crest-.62),abs(crest-.55));
+ dist=min(dist,select(min(abs(arch-.06),arch),min(rays,abs(crest-.28)),crest<.55));
+ dist=min(dist,abs(crest-.18));
+ dist=select(dist,lattice,hem<.17);
+ dist=min(dist,border);
+ let aa=clamp(pixels(1.,c.at),.001,.027)*1.75;
+ let width=select(.007,.014,border<.02||abs(crest-.62)<.024);
+ let thread=1.-smoothstep(width-aa,width+aa,dist);
+ let satin=vec3f(.32,.415,.51)+vec3f(.43*sh+.13*normal.y);
+ let pearl=vec3f(.91,.945,.96)*(.84+.15*normal.y+.105*dir.y);
+ color=mix(color*select(1.,.78,hem<.17||crest<.28),satin,thread);
+ color=mix(color,pearl,1.-smoothstep(.009-aa,.009+aa,abs(dist-width-.012)));
+}
 return Painted_(color,`)
 export function mesh(m,l,t){build(m,g=>{let M=Math.floor(t.alloy/10),i=t.alloy%10,R=[.395,.148,23],B=[.26,.068,23],G=[.69,.089,73],S=[.61,.02,245],K=[.219,.021,249],L=[.961,.065,215],F=[.94,.105,67]
 const m5=M===5,m2=M===2,m6=M===6,m11=M===11,m12=M===12,m13=M===13,m15=M===15,m16=M===16,m17=M===17,grey=m12||m13||m15,steel=[.77,.017,247],smoke=[.34,.025,251],black=[.185,.013,256],brass=[.622,.082,92],hot=[.52,.2,25],gold=[.783,.116,79]
