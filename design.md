@@ -669,3 +669,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-24 • Obsession joins the other six Orrery previews on hover and focus at shared shardGlow strength. Slate-teal night mist, tungsten porch spill and a low crimson pulse, World Select only.
 2026-12-24 • Doctor Doom only: creator renamed the MCU wardrobe category to 828. Same skin IDs, order and loadouts.
 2026-12-24 • Creator mask exception to the shared 828 mask: Lord Doom and Unthinkable Decisions share a polished silver casting based on the supplied photograph; God Emperor stays white and Doomsday keeps its original finish.
+2026-12-24 • Pale Garden: preserve the three connecting routes while replacing the empty pin clearing with thick pale oaks, silver crowns, hanging moss, moss carpets, grass and eyeblossoms under local grey skies. Solid logs and leaves; pass through the ground cover.
