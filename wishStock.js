@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
-import {textures,plates} from './stockPrint'
-export {textures}
+import {textures as novelty,plates} from './stockPrint'
+export const textures={...novelty,willowCarton:{source:'cdn/2855d4a9-56f5-4eb2-9f97-d9049a8688d6-u8a5po22c.webp'}}
 export {attributes} from 'lib/mesh'
 export const local=true,schema='bool',bounds=4
 export const surfaces={caseWood:'cdn/texture-walnut.png.pbr.json',poppet:'cdn/texture-fabric.png.pbr.json'}
@@ -10,6 +10,8 @@ export function mesh(m){build(m,g=>{
  function box(x,y,z,w,h,d,f,r=0){g.color(f);g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],r)}
  function place(x,y,z,a,fn){g.save();g.translate(x,y,z);g.rotate(0,a,0);fn();g.restore()}
  function print(i,x,y,z,w,h){let [X,Y,W,H]=plates[i],l=(X+1)/2048,r=(X+W-1)/2048,t=(Y+1)/1536,b=(Y+H-1)/1536;g.save();g.texture('willowPress');g.color('#fff');g.quad([x-w/2,y,z,l,b],[x+w/2,y,z,r,b],[x+w/2,y+h,z,r,t],[x-w/2,y+h,z,l,t]);g.restore()}
+ // Supplied 1398 x 528 label, edge to edge; no relettering or crop.
+ function packet(width,z){let a=width/2,h=width*528/1398;g.save();g.texture('willowCarton').color('#ffffff');g.quad([-a,-h/2,z,0,1],[a,-h/2,z,1,1],[a,h/2,z,1,0],[-a,h/2,z,0,0]);g.restore()}
  g.surface('caseWood',1.35)
  box(0,.05,-.337,2.18,1.86,.055,wood,.007)
  for(let s of [-1,1]){box(1.072*s,0,0,.065,1.92,.728,wood,.008);box(s*1.068,.02,.344,.077,1.89,.059,'#633c2c',.007)}
@@ -27,8 +29,12 @@ export function mesh(m){build(m,g=>{
  for(let j=0;j<4;j++)for(let i=-2;i<=2;i++){
  let z=.288-j*.096,y=1.158+.006*((j+i+3)%3);place(i*.141,y,z,Math.sin(i*23+j)*.046,()=>{
  box(0,0,0,.135,.394,.092,cream,.002);box(0,.388,0,.136,.005,.093,red);box(0,.394,0,.128,.001,.084,cream)
- g.rotate(0,0,-Math.PI/2);print(2,-.197,-.067,.047,.392,.134)
+ g.translate(0,.197,0);g.rotate(0,0,-Math.PI/2);packet(.357,.0472)
  })}
+ // Single readable horizontal carton in the front brass sample clip.
+ box(0,.97,.416,.492,.021,.127,gold,.004)
+ box(0,1.063,.384,.44,.033,.076,gold,.004)
+ place(0,1.071,.429,0,()=>{box(0,-.08,0,.424,.16,.091,cream,.003);packet(.421,.0468)})
  // Flanking piles of games and the little handbills on the back panel
  for(let s of [-1,1]){
  let k=s<0?3:4,f=s<0?pine:navy,h=s<0?.21:.245
