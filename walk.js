@@ -24,8 +24,8 @@ let foot=0
 // A player's hand on their person (you.yml), and the step that walks them. The stick walks their person the way this device's camera looks, at a walk under a soft push and a run under a full one. This file says where they want to go and how that feels: how quickly they set off and stop, and how a jump goes. The mover takes them there over the land and whatever stands on it, in this step.
 import { move } from "lib/motion/move";
 import {travel as soar} from './wings'
-export const schema = { footsteps:"range", move: "stick", jump: "button", slow: "button" };
-export const starts = { footsteps:{value:.5,min:0,max:1}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
+export const schema = { rosterGlide:"range", footsteps:"range", move: "stick", jump: "button", slow: "button" };
+export const starts = { rosterGlide:{value:.32,min:.12,max:.7}, footsteps:{value:.5,min:0,max:1}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
 const RUN = 5; // meters a second at a full push: a run
 const EASE = 7; // how quickly they come to the speed the stick asks, and to a stop: a second, seven times what is left
 const LEAP = 6.8; // meters a second a jump leaves the ground at
