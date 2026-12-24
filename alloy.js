@@ -71,7 +71,7 @@ if(part/10u==140u && c.color.g>c.color.r*1.25){color=c.color.rgb*(1.+.13*sin(pt.
  let f=.45+.23*sin(x*9.+1.)+.153*sin(x*17.+.3)+.079*cos(x*5.)-y;
  let fire=mix(vec3f(1.,.64,.095),vec3f(1.,.106,.004),smoothstep(.07,.59,y));color=mix(color,fire,smoothstep(-.012,.012,f)*(1.-smoothstep(.49,.98,y)));}
 }
-if(dm>=190u&&dm<=197u){color=c.color.rgb*(.67+.23*normal.y+.08*dir.y+.045*sin(pt.x*1680.)*cos(pt.y*1540.));if(dm>=193u&&dm<=195u){let f=dot(normal,normalize(vec3f(-.45,.72,.49)));let e=abs(dot(normal,normalize(camera.at-c.at)));let modern=dm==194u;let tone=select(select(.24,1.15,f>-.12),1.43,f>.48);color=c.color.rgb*select(tone,.87+.55*f,modern);if(modern){color+=vec3f(.35,.46,.56)*sh;}if(dm==195u&&f<.17&&sin(pt.x*560.)*cos(pt.y*560.)>.55){color*=.49;}if(e<select(.19,.065,modern)){color=vec3f(.003);}}}
+if(dm>=190u&&dm<=197u&&!(dm<=192u&&part%10u==1u)){color=c.color.rgb*(.67+.23*normal.y+.08*dir.y+.045*sin(pt.x*1680.)*cos(pt.y*1540.));if(dm>=193u&&dm<=195u){let f=dot(normal,normalize(vec3f(-.45,.72,.49)));let e=abs(dot(normal,normalize(camera.at-c.at)));let modern=dm==194u;let tone=select(select(.24,1.15,f>-.12),1.43,f>.48);color=c.color.rgb*select(tone,.87+.55*f,modern);if(modern){color+=vec3f(.35,.46,.56)*sh;}if(dm==195u&&f<.17&&sin(pt.x*560.)*cos(pt.y*560.)>.55){color*=.49;}if(e<select(.19,.065,modern)){color=vec3f(.003);}}}
 if(part==1906u){
  // Silverwork in the cloth's own coordinates, from neck to scalloped hem.
  let v0=(.59-pt.y)/1.36;
@@ -91,10 +91,10 @@ if(part==1906u){
  dist=min(dist,abs(crest-.18));
  dist=select(dist,lattice,hem<.17);
  dist=min(dist,border);
- let aa=clamp(pixels(1.,c.at),.001,.027)*1.75;
+ let aa=clamp(pixels(1.,c.at),.001,.009)*1.4;
  let width=select(.007,.014,border<.02||abs(crest-.62)<.024);
  let thread=1.-smoothstep(width-aa,width+aa,dist);
- let satin=vec3f(.32,.415,.51)+vec3f(.43*sh+.13*normal.y);
+ let satin=vec3f(.125,.174,.226)+vec3f(.23*sh+.073*normal.y);
  let pearl=vec3f(.91,.945,.96)*(.84+.15*normal.y+.105*dir.y);
  color=mix(color*select(1.,.78,hem<.17||crest<.28),satin,thread);
  color=mix(color,pearl,1.-smoothstep(.009-aa,.009+aa,abs(dist-width-.012)));
@@ -185,7 +185,9 @@ if(M>=120){
  function ring(c,y,w,d=w,h=.009){pad(c,y,w,h,d)}
  function rivets(y,r){for(let a=0;a<6;a++)med(G,r*Math.sin(a-2.5),y,-r*Math.cos(a-2.5),.008)}
  if(M===141){if(i===1){hull(iron,[[-.15,.072],[-.045,.149],[.09,.136],[.17,.071]]);pad([.86,.21,158],.019,.119,.019,.032,-.126);for(let j=-3;j<=3;j++)pad(sl,-.062,.008,.042,.027,-.116,j*.021)}if(i===6){pad(iron,0,.164,.138,.159);pad(sl,.091,.166,.057,.153);for(let j=0;j<3;j++)ring([.86,.2,157],.025-j*.039,.166,.162,.007)}return}
-if(M>=190&&M<=197)return regalia(g,M,i)
+const royalHead=i===1&&M>=190&&M<=192,robeMark=M
+ if(royalHead)M=140
+ else if(M>=190&&M<=197)return regalia(g,M,i)
  if(M===180)return field(i,g,shell,pad,line,plate)
  if(M===170||M===171){
  const show=M===171,c=[.435,.094,149],d=[.353,.074,149],lap=[.485,.096,149],tee=[.297,.008,278],boot=[.204,.012,248],skin=[.729,.083,49],tan=[.616,.093,41],hair=[.265,.049,49],pepper=[.386,.025,55],glint=[.814,.118,85],frame=[.226,.036,56],amber=[.504,.117,49],chrome=[.715,.016,236],ss=[-1,1]
@@ -311,6 +313,7 @@ if(M>=190&&M<=197)return regalia(g,M,i)
  if(dead||mut){pad(dead?bloodstain:[.65,.084,38],-.086,.063,.05,.022,-.129);pad(ink,-.079,.047,.022,.01,-.149);if(dead)for(let k=-4;k<=4;k++)for(let q of [-1,1])pad([.794,.056,86],-.077+q*.013,.005,.011,.009,-.16,k*.01)}
  if(bio)for(let q of [-1,1])for(let j=-3;j<4;j++)line(lit,[q*(.051+.012*Math.sin(j*4)),j*.028,-.143],[q*(.051+.012*Math.sin((j+1)*4)),(j+1)*.028,-.144],.003)
  if(iv||kir||sash){for(let q of [-1,1])for(let j=0;j<5;j++)med(ink,q*(.019+j*.016),.042+j*.006,-.146,.004);pad(ink,-.077,.051,.024,.007,-.161);for(let j=-1;j<2;j++)pad(steel,-.077+j*.016,.046,.003,.005,-.17)}
+ if(royalHead)return regalia(g,robeMark,1)
  if(!sash&&!rust){let last;for(let [y,w,d,b] of [[-.17,.208,.179,.92],[-.074,.164,.181,.75],[.035,.142,.184,.583],[.104,.122,.18,.31],[.155,.083,.129,0],[.185,.008,.031,0]]){let row=[];paint(cloth);for(let j=0;j<=40;j++){let u=b+(6.283-2*b)*j/40;row.push([w*Math.sin(u),y-.035*Math.abs(Math.sin(u)),-d*Math.cos(u)]);if(j&&last)g.quad(last[j-1],last[j],row[j],row[j-1])}if(last)for(let j of [0,40])line(deep,last[j],row[j],.009);last=row}}}
  if(i===2){hull(coat?cloth:iron,[[-.339,.065],[-.204,.084],[-.097,.096],[.041,.087]]);for(let j=0;j<13;j++)rim(coat?cloth:alt?steel:sl,-.091-j*.017,.094-j*.001,.094-j*.001);for(let j=0;j<3;j++)pad(coat?deep:j===2&&!sash?cloth:steel,-.049+j*.056,.125-j*.009,.047,.13-j*.01)}
  if(i===3){hull(coat?cloth:father?sun:steel,[[-.332,.06],[-.295,.068],[-.084,.093],[-.021,.076],[.02,.061]]);for(let q of [-1,1]){line(silver,[q*.05,-.055,-.074],[q*.035,-.317,-.06],.008);for(let j=0;j<5;j++)med(j===2?lit:iron,q*.042,-.12-j*.034,-.083,.005)}pad(coat?ag:iron,-.38,.063,.061,.044);for(let k=-1.5;k<2;k++)for(let j=0;j<3;j++)pad(coat?ag:sl,-.429-j*.023,.014,.014,.019,-.017,k*.031)}
