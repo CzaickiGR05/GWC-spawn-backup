@@ -1,5 +1,5 @@
 import {sound} from 'lib/sound'
-let door,angle=0
+let door,angle=0,sample
 export function apothecary(add,block,lamp){
  const at=(x,y,z,d)=>add(-77+x,y,-25+z,d),solid=(x,z,w,h,d,y=0,r=0)=>block(x-77,y+h*.5,z-25,w,h,d,0,r),pi=Math.PI
  for(let k of [0,2,3])at(0,0,0,{groveHouse:k})
@@ -12,7 +12,7 @@ export function apothecary(add,block,lamp){
  function fixture(k,x,z,r=0){at(x,.06,z,{herbStock:k,rotation:[0,r,0]});if(k<2)solid(x,z,2.35,2.52,.48,0,r);else if(k===4)solid(x,z,4.01,1.14,1.01);else for(let j=0;j<2;j++)solid(x,z,1.76,1.13,1.76,0,j*pi/4)}
  at(0,.06,-7,{wishStock:true});
  // Local inspection copy of the exact shop mesh, isolated from all actors.
- add(-77,64.06,-32,{wishStock:true,passable:true});fixture(2,-4.33,-5);fixture(3,5.92,-8.47);fixture(4,.02,-10.72)
+fixture(2,-4.33,-5);fixture(3,5.92,-8.47);fixture(4,.02,-10.72)
  for(let s of [-1,1])for(let j=0;j<5;j++)fixture((j+(s===-1?1:0))%2,s*9.939,-2.142-j*2.358,-s*pi/2)
  for(let j=0;j<5;j++)fixture(j>2?1:0,-8.89+j*2.362,-13.408)
  for(let j=0;j<2;j++)fixture(0,-6.57+j*2.369,-11.149)
@@ -24,4 +24,9 @@ export function oakDoor(p,dt){if(!door?.at)return
  let prev=angle;angle=Math.max(0,Math.min(1,angle+dt*(close?3.88:-2.47)));if(prev===angle)return
  door.rotation.y=angle*angle*(3-2*angle)*1.595
  if(!prev||!angle)sound('cdn/sfx-metal-latch-click.mp3',door,{gain:!prev?.26:.19,rate:!prev?.98:.81})
+}
+
+export function inspectCarton(until){
+ if(!sample?.at)sample=spawn({at:[13,-77,68.06,-32],passable:true,wishStock:true,ends:until})
+ else sample.ends=until
 }
