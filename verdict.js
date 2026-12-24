@@ -12,8 +12,8 @@ script("What's the",243,3.76);script('verdict: Cat?',385,3.25)
 export const textures={catPostIt:{source:paper}}
 export const shader=material({},textures,0,{fragment:`
  let p=c.local;
- let seed=dot(floor(p*1500.),vec3f(71.1,53.7,27.41));
- let n=fract(sin(seed)*3258.92);
+ let seed=vec3u((p+1.)*1500.);
+ let n=hash(seed.x+seed.y*2173u,seed.z).x;
  if (s.roughness>.91){s.color*=.81+.29*n+.08*sin(450.*p.x+sin(p.z*622.));if(n<.036){s.color*=.53;}}
  if (s.roughness<.20){s.color+=vec3f(.041,.048,.054)*pow(1.-abs(dot(normalize(camera.at-c.at),s.normal)),2.);}
  s.emissive+=s.color*select(.075,.32,p.y>.27);
@@ -33,7 +33,7 @@ export function mesh(m,lod){build(m,g=>{
  let prev;function row(w,d,y,c,r,f=0,s=0,N=80){let next=ring(w,d,0,y,N,f,s);paint(c,r);if(prev)bridge(prev,next);else base(next);prev=next}
  row(.139,.111,.001,'#15151a',.51);row(.144,.116,.008,'#282829',.48);row(.173,.146,.379,'#242529',.51)
  g.flat();row(.167,.14,.367,'#575a5b',.21,.008);row(.148,.124,.238,'#353538',.19,.019);base(prev)
- prev=null;row(.168,.141,.371,'#35373a',.15,.006,.002,128)
+ prev=ring(.168,.141,0,.371,128,.006,.002)
  for(let [y,w,col,f,s] of [[.382,.168,'#838586',.005,.002],[.386,.175,'#c0c5c7',.003,.002],[.38,.181,'#999e9e',.004,.003],[.355,.182,'#73777a',.011,.006],[.318,.18,'#73777c',.014,.012],[.291,.182,'#8d9197',.013,.017],[.285,.181,'#b4b8bb',.014,.017],[.294,.173,'#767678',.012,.016]])row(w,w-.031,y,col,.145,f,s,128)
  // Crumpled packing paper and torn receipts underneath the open tub.
  for(let i=0;i<22;i++){let a=i*2.4,x=.123*cos(a),z=.095*sin(a);paint(['#807666','#594a3d','#b5ac94','#6b6258'][i%4],.88);let verts=[];for(let j=0;j<14;j++)verts.push([x+.07*(rnd()-.5),.24+.067*rnd(),z+.062*(rnd()-.5)]);g.hull(verts)}
