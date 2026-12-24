@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2175,
-  "updatedAt": "2026-12-24T17:50:17.440Z",
+  "basedOnSpecVersion": 2178,
+  "updatedAt": "2026-12-24T17:52:53.040Z",
   "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage and per-player actor state feed world builders, combat, vehicles and shared UI; profiles, Orrery hover state and miniature shaders shape world previews.",
   "scriptPaths": [],
   "places": [
@@ -18,10 +18,10 @@
     "Interface - chrome.js capKey/hint/heading (cyan-white labels, coral GWC); colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/hudPlate; threshold.js uses smokedPanel for bungalow prompts.",
     "Screens - select.js owns button()/panel() and glass/nav styling for world/cast/profile/search; titles.js title/settings; orrery.js selector; skins.js wardrobe; pad.js HUD/pause; intermission.js pause; chart.js map; showroom.js fleet.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
-    "Characters/models - catalog.js cast/world records; actors.js resolves performers; fitting.js previews rigs; wishProfile.js registers Nikki; bungalow.js is Nikki’s furnished local mesh at space 13, added by threshold.furnish().",
+    "Characters/models - catalog.js cast/world records; actors.js resolves performers; fitting.js previews rigs; wishProfile.js registers Nikki; doomProfile.js defines Doctor Doom’s 828 skin category; bungalow.js is Nikki’s space-13 mesh.",
     "Pictures - fitting.js rig portraits/skin cards; portraitGrid.js frames tiles; uploaded photos/live 3D captures, no generated 2D art; Obsession logo: cdn/image-u0k237ynq.webp.",
     "Sounds - heroMix.js/foleyBank.js/exertion.js voice and foley; titles.js/orrery.js music; threshold.js adds bungalow room tone and interaction sounds; valley ambience uses cdn/can-u-sleep-wi…",
-    "Effects/materials - profiles.js world sun/hoverVisualProfileBleed; orrery.js writes shard effects, astral.js draws shard air, miniature.js lights focused shard models; look.js grades by space; lakePart.js, jewel.js, quarry.js, tinsel.js, meadowAir.js add material/effects.",
+    "Effects/materials - profiles.js world sun/hoverVisualProfileBleed; orrery.js writes shard effects, astral.js draws shard air, miniature.js lights focused shard models; look.js grades by space; lakePart.js, jewel.js, quarry.js, tinsel.js, m…",
     "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VU vehicles; sunset.js places lamps, shops, traffic, signs, homes, gardens, backlots and court buildings in space 13."
   ],
   "roots": [
@@ -46,7 +46,7 @@
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing and Gannoid balance; gates movement outside play/showroom.",
-    "catalog.js / alpha.js / wishProfile.js - cast and world metadata, economy switch, Stripe hero and Default/Husk/Mogwai records, Nikki Freeman profile; Obsession has no active chapters.",
+    "catalog.js / alpha.js / wishProfile.js / doomProfile.js - cast/world metadata, economy switch, Stripe, Nikki Freeman and Doctor Doom profile; doomProfile.js labels the Doom skin category 828.",
     "lastShot.js - deathSeconds range and franchise ending director; rewind.js draws local death presentation from voyage, cast/world labels and reason, apart from Amity finalTake.",
     "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; spiderProfile.js / spiderBody.js own Spider skin records, gwenFlow, poses1967, ink, cut and rows; Parker refits use cuts 91–95.",
     "leafFall.js - local particles and loose motion/expiry; writes player foliageWake and derives leaf color from contact tint.",
@@ -62,7 +62,7 @@
     "select.js draws cast/profile/search; catalog.js feeds select.js/fitting.js/roam.js and rigs; fitting.js caches portraits; portraitGrid.js frames tiles.",
     "catalog.js → outfits.equipped and cast/skin renderers; skins.js saves activeSkinId per player/character; fitting.js/company.js use Doom regalia/cowl.",
     "catalog.js imports Nikki from wishProfile.js; wishRig.js reads equipped(p,nikki), spawns nightCut parts and clears them off hero 23; fitting.js uses freeman() previews.",
-    "roam.js calls finalTake() and reads lastShot.duration() on KO; world director runs if present; rewind.js reads local KO state except mission retry flow. catalog.js imports Stripe/alphaVoice; stripeVoice.js supplies clips and stripeRig.js renders him.",
+    "roam.js calls finalTake() and reads lastShot.duration() on KO; world director runs if present; rewind.js reads local KO state except mission retry flow. catalog.js imports Stripe/alphaVoice; stripeVoice.js supplies clips and stripeRig.js r…",
     "voyage.js destination 7 calls prepareValley() from realm.js and enters space 13; sunset.js reads local player's voyage/at, builds or clears city entities and ambience.",
     "magnolia.js → land/ground.js space-13 coast, chart.js pins; sunset.js/mapBlocks.js build skyline; threshold.furnish() adds bungalow/latch and solids; threshold.home() sets homeStride/door state, which walk.js/follow.js use.",
     "profiles.js → profiles.step() sets light/sun; look.js grades by camera.space. lakeWorld.js passes stormLight() and camp power through winterUniform to look.js/lakePart.js cabin panes.",
@@ -90,5 +90,5 @@
     "threshold.furnish() builds bungalow collision at x≈−195,z≈100; its leaf/temporary bar share the front doorway at z≈105.08, and walk.js/follow.js special-case the same interior crossing.",
     "Space 12 Orrery hover/focus drives astral state through profiles.hoverVisualProfileBleed and eye.shardGlow; miniature.js also reads astral bleed/power. Obsession uses the same shardGlow for its teal, porch-gold and crimson preview aura."
   ],
-  "basedOnManifest": "79751f600b999b634053af48238d8f7a1f9af43494e376379995f7969178b277"
+  "basedOnManifest": "08abcc11a3b394f61ae1fac89fe0a62da763c4c609259fb89592085219ec90c8"
 }
