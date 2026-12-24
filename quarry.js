@@ -7,7 +7,7 @@ const rgb=colors.map(s=>s.match(/../g).map(a=>(parseInt(a,16)/255)**2.2))
 let groups=null
 export function mesh(m,l,t){let n=t.quarry%256,X=n%16*36-288,Z=Math.floor(n/16)*36-288
 if(!groups?.islandV3){groups={islandV3:true};structures((x,y,z,w,h,d,k,leaf)=>{let i=(leaf?256:0)+Math.floor((x+288)/36)+16*Math.floor((z+288)/36);(groups[i]??=[]).push([x-w/2,y,z-d/2,w,h,d,k])})}
-function box(x,y,z,w,h,d,k,top=false){let col=rgb[k],p=(i)=>m.vertex(x-X+(i&1)*w,y+(i>>1&1)*h,z-Z+(i>>2)*d,...col,k),q=(a,b,c,e)=>{p(a);p(b);p(c);p(a);p(c);p(e)};q(2,6,7,3);if(top)return;q(0,1,5,4);q(0,2,3,1);q(4,5,7,6);q(0,4,6,2);q(1,3,7,5)}
+function box(x,y,z,w,h,d,k,top=false){let col=rgb[k],p=(i)=>m.vertex(x-X+(i&1)*w,y+(i>>1&1)*h,z-Z+(i>>2)*d,...col,k===21&&h>.2&&h<2&&d<=1.51?33:k),q=(a,b,c,e)=>{p(a);p(b);p(c);p(a);p(c);p(e)};q(2,6,7,3);if(top)return;q(0,1,5,4);q(0,2,3,1);q(4,5,7,6);q(0,4,6,2);q(1,3,7,5)}
 if(t.quarry<256)for(let x=X;x<X+36;x++)for(let z=Z;z<Z+36;z++){let y=ground(x,z),k=mat(x,z,y),low=Math.min(y,ground(x-1,z),ground(x+1,z),ground(x,z-1),ground(x,z+1));if(y===24&&k===18)low=24-Math.floor(4+(.5+.5*Math.cos(Math.hypot(x-210,z-167)*.085))*16);if(k===0&&y-low>1){box(x,low,z,1,y-low-1,1,32);box(x,y-1,z,1,1,1,k)}else box(x,low,z,1,y-low,1,k,low===y)}else for(let a of groups[t.quarry-256]||[])box(...a)}
 export const shader=`var<storage,read> meadowCells:array<u32>;
 struct VertexOutput{at:vec3f,rock:vec4f}
@@ -31,5 +31,10 @@ let deep=1.-smoothstep(21.,34.,distance(p.xz,vec2f(-87.,18.)));
 a=mix(a,vec3f(.39,.42,.43),pale*fog*.79);
 a=mix(a,vec3f(.57,.087,.024),heat*fog*.43);
 a=mix(a,mix(a*.39,vec3f(.01,.12,.15),fog*.79),deep);
-a=mix(a,vec3f(.42,.56,.76),.38*smoothstep(85.,300.,range));
-let glow=k==12.||k==15.||k==20.;return Lit(a,p,c.normal,.91,0.,select(vec3f(0.),a*1.25,glow));}`
+
+let pulse=.93+.07*sin(camera.time*8.+floor(p.z));
+let gem=select(0.,1.19,k==15.||k==22.||k==10.&&r>.96);
+let flame=select(0.,3.53*pulse,k==12.);
+let portal=select(0.,3.7+.7*cos(camera.time*3.+p.y),k==20.);
+let lantern=select(0.,2.95*pulse,k==33.);
+return Lit(a,p,c.normal,.91,0.,a*(gem+flame+portal+lantern));}`

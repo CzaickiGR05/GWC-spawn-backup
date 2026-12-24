@@ -1,4 +1,5 @@
 import {cueGlass,keyGlass} from './interactGlass'
+import {structures} from './blocks'
 import {sites,ground,zone} from './overworld'
 export const schema='bool',local=true
 let noiseBed,windLevel,windFilter
@@ -20,9 +21,18 @@ if(!items.length||!(items.auditAt>time.now)){
  for(let id=0;id<768;id++)if(!tiles[id])add([10,id%16*36-288,0,Math.floor((id%256)/16)*36-288],{quarry:id,passable:false})
  if(!sea)add([10,0,-41.35,0],{passable:false,color:[.48,.16,255],size:[1800,80,1800],'water/body':{clear:11,waves:[.08,.16]}})
  for(let i=0;i<6;i++){let o=villagers[i]||add([10,0,6,102],{trader:true,rotation:[0,0,0],passable:true});o.route=i+1}
+ // Derive light anchors from existing source blocks, not the biome or the player.
+ if(!items.some(o=>o.blockLamp))structures((x,y,z,w,h,d,k)=>{
+  let lamp=k===21&&h>.2&&h<2&&d<=1.51
+  if(k!==12&&k!==20&&!lamp)return
+  let portal=k===20,level=portal?9.4:lamp?4.2:6.6
+  let o=add([10,x,y+(portal?h*.42:h+.23),z],{passable:true,color:portal?[.75,.165,299]:[.9,.141,lamp?79:52],'light/lamp':{range:portal?7:5.4,intensity:level,castShadow:false}})
+  o.blockLamp=level;o.hot=k!==20
+ })
  items.auditAt=time.now+1
 }
 let {x,z}=a,r=Math.hypot(x,z),k=zone(x,z),i=sites.findIndex(([,u,w],j)=>Math.hypot(x-u,z-w)<(j===0?66:35));if(r>306){a.x*=1-dt*.14;a.z*=1-dt*.14}
+for(let o of items)if(o.hot&&Math.abs(o.at.x-x)<23&&Math.abs(o.at.z-z)<23){let t=time.now*8+o.at.z*.44;o.light.lamp.intensity=o.blockLamp*(1+.076*Math.sin(t)+.053*Math.cos(t*1.62))}
 for(let o of items)if(o.route){let t=time.now*.3+o.route;o.at.x=Math.sin(t)*12;o.at.z=103+Math.cos(t)*12;o.rotation.y=t-1.57}
 if(i!==last){last=i;until=time.now+3.2}let gate=Math.hypot(x-137,z-104)<5||Math.hypot(x-210,z-167)<5
 if(gate&&v.use.pressed&&!v.seat){p.at=k===9?[10,135,ground(135,98)+1,98]:[10,210,25,174];p.motion.move.vy=0;page.moment('Beyond the End portal',3,3)}
