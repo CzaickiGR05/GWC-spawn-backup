@@ -1,99 +1,27 @@
 // Cast order, not alphabetical selection order. A blank recording leaves a paper wish instead.
 export const wishes=[
- [
-  "Let the boys come home with sand in both shoes.",
-  "cdn/value.8c23e0ef88fbae1e52f1d0fe21b2cb01c8f832313dee8040fb81af1b3d931598.mp3"
- ],
- [
-  "Be nice to finish roll call for once.",
-  "cdn/value.426936a4814f6dfb92bb194b6274fa9fe14ea32f3c257ac506177413d635ad4d.mp3"
- ],
- [
-  "Hey, how about somebody else gets to be it?",
-  "cdn/value.7656a4556e9c585294c7bafce1afc944ce57abaec9d558fc2e73ddf6ae1b130c.mp3"
- ],
- [
-  "Maybe this time I get to walk him home.",
-  "cdn/value.dc724e04bd813d9a90ce7819c9c878d646760bec6ab861e0d2c01e0f3e38538c.mp3"
- ],
- [
-  "Little more time on the porch. No phones.",
-  "cdn/value.438939f58db51adc4a250866c53f761af8ba2f020226c51e6b95a6b4ff1cac74.mp3"
- ],
- [
-  "Let her call me Victor. Just once more.",
-  "cdn/value.daaac4e6b997bfeeac359db425577abbcb643a016198d2c58415647341600543.mp3"
- ],
- [
-  "I'd like to know what color she picked.",
-  "cdn/value.3aac3e821d1ec260cac9dc08656e5af92a8c307566cf7f9f79750aeafb8dabad.mp3"
- ],
- [
-  "Think they could play that last number again?",
-  "cdn/value.06dc7bc3655a883605459c5b90f279bce092aa692c265c975244ef292ab8994b.mp3"
- ],
- [
-  "Let her laugh before I get to the punchline.",
-  "cdn/value.8703e2fff48d3f362f76f86e002431c41f2a068a600c493395adb20831bcbbf6.mp3"
- ],
- [
-  "Three keys. Same front door.",
-  "cdn/value.adfb4464cc0d885d910359d2dda8ca2cf4dd252f9c21937e77b217ed60549e8a.mp3"
- ],
- [
-  "Put my name back on the locker. Just tape's fine.",
-  "cdn/value.9fb6f42121ad3fa0ebca3107ffb9e528afdfce20f0cce4aa9fcffc1f63cf738f.mp3"
- ],
- [
-  "For once, I'd like the toast to be mine.",
-  "cdn/value.0dd5a9d2026d04247ff34b933a54e206cf61f694f440bfd8c79da4dc336b6cac.mp3"
- ],
- [
-  "Hulk wants a cup that stays whole.",
-  "cdn/value.c23a8d8872b142ecf812be8c5b9085eb9a44732591be79d3261af6ca6bbc10cd.mp3"
- ],
- [
-  "Let someone steal the food from my plate again.",
-  "cdn/value.e7252099e5e0f5daefc2e0f3714a535a6a751899a949a760f8922dac563b2c41.mp3"
- ],
- [
-  "I could use a second pair of sticks in the garage.",
-  "cdn/value.8706402e28fa7e5c615e7882f87daa21de8c2afd6a1b205b991a540ce67444e4.mp3"
- ],
- [
-  "Just one face in the mirror tonight.",
-  "cdn/value.26a15a914ee3ae2e3fa22bd1501f0adc95fb9f22fcd9492687cef98f6b5dc891.mp3"
- ],
- [
-  "Two names on the mailbox. Both of ours.",
-  "cdn/value.4a6e2f658614941a3a3b0d123a43c90525d5818e72bdfd0e90da896bbe64be0f.mp3"
- ],
- [
-  "Leave the porch light on, Ma.",
-  null
- ],
- [
-  "Let the dog hear my footsteps before dark.",
-  null
- ],
- [
-  "Please let the count at the top match the count at the bottom.",
-  null
- ],
- [
-  "I'd like to wake up and know whose kitchen this is.",
-  "cdn/value.36412f3f35e7c34273f8fecbae9a80a9f425038746229bc9c89e02bb05a38d7b.mp3"
- ],
- [
-  "Billy... sing other part?",
-  "cdn/value.def9992f7745995f225d79522f4b018f63cd7c550058bc10a33bcf8deaad0d4e.mp3"
- ],
- [
-  "Little slower, sunrise. Heh heh.",
-  "cdn/value.13f70f1191ac3b128e6d94f61d4dff441c8a27b63495005d9aaff0e01dfc787d.mp3"
- ],
- [
-  "I wanna hear how my song ended before he came in.",
-  "cdn/value.558c2d21b8f0996743f8b6fed03cf4031ef54a665af4769152b606d7c066fab1.mp3"
- ]
+ ["I wish we'd just get one quiet summer on Amity. Nobody in the water getting hurt—just parking tickets and sunburns.", "cdn/value.8f465b0b394e5696b2cf9e1b2268fecb65a5955bc89c72e8e08c088510ffd61e.mp3"],
+ ["Hmph. Stupid piece of driftwood. ...All right. I wish next time I shut my eyes, the water stays quiet.", "cdn/value.83e351e820108b02af0bc1b35893eca569601070b937b5e35bdb072057f97ced.mp3"],
+ ["I wish I could actually make it to Dragon Shores this year without some maniac stealing all the treasure first.", "cdn/value.ad2481cfe7d21c889a85d6cc3c7e363681b8c8e75206bd1c10989d6fba4ee798.mp3"],
+ ["Okay, don't overthink it, Parker... I wish the people I love get to live a long, boring, completely supervillain-free life.", "cdn/value.2d0a8a4f06ba9b533446de0fd79b4499cf57a17961e2d05c181a2231cc3d41a4.mp3"],
+ ["I don't really do magic twigs, but... I wish the world stays safe enough that I never have to build another suit.", "cdn/value.5ac12b01286a7998b7c6c162c73a7abeeb949f5817094ec2513faf4e2f84cdf7.mp3"],
+ ["Doom does not beg trinkets for favors... yet if this splinter holds true power, let Richards finally look upon my work and admit he was wrong.", "cdn/value.0ac7391b9e528217a5ce9a05a7ef195501533ac48ca83dde89f26a22ed7d638b.mp3"],
+ ["I wish the next generation of mutants grows up knowing what a normal life feels like—without ever needing a Danger Room.", "cdn/value.689001bca6b7f786601358efe30660a28e1f769dac4d737f7b3cf404a40c0d3e.mp3"],
+ ["I don't usually put stock in wishes, but... I wish for a day when the world doesn't need someone carrying this shield.", "cdn/value.f86a82a70b4c5e3dd4fbe738d960c8a48d655ec3b58c935e73872c57ed51f578.mp3"],
+ ["Oh, a cursed wish stick! Okay, keeping it safe—I wish Wolverine finally admits I'm his best friend. ...Wait, don't let him hear that.", "cdn/value.0dc3e89217852cb06688f12033100222b52d6d85b056180c4be36ea7d0c71436.mp3"],
+ ["If this thing actually works... I wish the next time the moon comes up, it's just a rock in the sky—and Khonshu stays out of my head.", "cdn/value.a04da642828be069ddd226624354f879169525c0c885cf423fcb9d58aec1da59.mp3"],
+ ["All right, fourth and long... I wish I got just one real Sunday out on the turf—healthy knees, packed stadium, no supervillains in the end zone.", "cdn/value.35ab8db7330809839740e89e9f957fa0c5101e3aff01e7111c425709614e471f.mp3"],
+ ["Magic's for amateurs, sure—but just in case... I wish to live long enough to watch Stark Industries forget Tony's name and remember mine.", "cdn/value.81653cb895928b3db64d024328bed7e865ddbb97559c554f3d60659bb3081fc3.mp3"],
+ ["Hulk wishes... puny humans stop chasing Hulk. Just leave Hulk alone!", "cdn/value.230bd1b1bff2ed72f7ab3b55a9252d06fc580e7d34c82296bfeb5fc86db16ee7.mp3"],
+ ["A Midgardian charm? Hah—very well. I wish that one day, my brother truly knows peace... and stands beside me without a dagger up his sleeve.", "cdn/value.06c4210aa8bba39a35d33330be4abf61de287ba2654bd87289bf32c71945fc9f.mp3"],
+ ["Okay, creepy twig, don't make it weird... I wish my dad gets to retire with his badge clean and zero Spider-drama following him home.", "cdn/value.ec55168f020bb2b6bb886b8dfd82e101100d6d47f8646a8766bcb8d735414d9c.mp3"],
+ ["Heh-heh-heh... I wish the next time Spider-Man thinks he's won, he looks over his shoulder and sees me smiling!", "cdn/value.f844a546f1d53ff464c3ca69cf93ee9cbe6b1cf75d438be57b2815ce87a37ef1.mp3"],
+ ["We don't need luck from a dead branch... but we wish no one ever tries to tear us apart again. And maybe fewer sound cannons.", "cdn/value.c3b9fb7a3d8be1a534b05b983719b6718f3d68da965f566fb248b065840d309f.mp3"],
+ ["MAKE THEM STAY OUT OF CRYSTAL LAKE.", null],
+ ["No creepers near the house while I'm gone.", null],
+ ["I wish all of us make it to the peak together on the next climb—no scout left behind (and no Scoutmaster).", null],
+ ["Hmph. Stupid parlor trick. ...I wish the people I care about get to grow old without my past catching up to 'em.", "cdn/value.ceb281c17610514c40746c0c135a68f3a314011fa06d579b4dcd0ba09c2d7e1c.mp3"],
+ ["Gizmo wish... no more bad Gremlins. Stay safe with Billy.", "cdn/value.2219ca2011690331cef0974ebfb75705490e5b6dd29b4a10e576f9c3552fd286.mp3"],
+ ["Heh-heh-heh! Wish... sun never come up! Night forever! Hahaha!", "cdn/value.a94acdbe2759765ba8efbc02ab6a09f6e6ed467abb6437efa0eada68ec361f07.mp3"],
+ ["God, I can't believe I'm even touching one of these... I wish nobody ever gets to take my mind from me again.", "cdn/value.467c73b298f2b8b1f05b61fd2b5d0c92bbb8a1519685e25ba8a97456c3ce2793.mp3"]
 ]
