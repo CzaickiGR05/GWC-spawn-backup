@@ -21,7 +21,7 @@ if(key>=0||note>t&&inside){hint.style='position:absolute;bottom:21%;left:50%;tra
 sound(key===1?'cdn/sfx-manual-typewriter-key-clack.mp3':key===2?'cdn/sfx-melancholy-clean-electric-guitar-minor-seventh-chord-strum-resonating.mp3':'cdn/sfx-old-wooden-door-latch-open-and-close.mp3',null,{gain:.52});if(key<3&&v.hero===23)submit(p,23,'emote','bungalow'+key,[say[key][0]],say[key][1])}}
 else hint.style='display:none';let dt=Math.min(.05,t-prev);prev=t
 let hold=!!cross||Math.abs(x)<.93&&Math.abs(z-5)<.58
-for(let o of near([13,-195,5.5,105],2.5,'player'))if(o!==p&&(o.homeCross||Math.abs(o.at.z-105)<.68&&Math.abs(o.at.x+195)<.95))hold=true
+for(let o of near([13,-195,5.5,105],2.5,'player'))if(o!==p&&(Math.abs(o.at.z-105)<.68&&Math.abs(o.at.x+195)<.95))hold=true
 let was=open;open=Math.max(0,Math.min(1,open+dt*(hold?2.42:-1.96)));if(was!==open){leaf.rotation.y=1.59*open*open*(3-2*open);if(open>.75&&bar){destroy(bar);bar=null}if(!open&&!bar)bar=spawn({at:[13,-195,5.75,105.08],size:[1.28,2.5,.12],sunset:true,passable:false,'physics/body':{fixed:true,shape:'box'}})}
 p.homeStride=null
 if(cross){let dir=cross.dir,age=t-cross.start;hint.style='display:none';let target=dir<0?0:Math.PI;if(mainCamera?.eye){let aim=mainCamera.eye.look;aim.turn=aim.turn+Math.atan2(Math.sin(target-aim.turn),Math.cos(target-aim.turn))*Math.min(1,dt*10)}
