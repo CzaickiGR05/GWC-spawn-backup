@@ -32,7 +32,8 @@ function tone(type,n,gain){
  let player=ctx.createBufferSource(),vol=ctx.createGain();player.buffer=bank[id];vol.gain.value=gain;player.connect(vol);vol.connect(master);player.start()
 }
 const keyNames=['H','J','K','L'],bindings=['horn','siren','beacons','lamps'],drums=['KICK','SNARE','HAT','CRASH'],chords=['A','C','E','G'],instruments=['Acoustic guitar','Electric guitar','Bass guitar','Upright piano','Drum kit','Acoustic guitar','Electric guitar']
-const keys=keyNames.map(()=>spawn({press:{},style:'display:none'})),title=spawn({press:{},style:'display:none'}),panel=spawn({style:'display:none',children:[title,...keys]})
+const peek=spawn({press:{},style:'display:none'})
+const keys=keyNames.map(()=>spawn({press:{},style:'display:none'})),title=spawn({press:{},style:'display:none'}),panel=spawn({style:'display:none',children:[title,...keys,peek]})
 let shoulder=0
 let fitting=[],door,pane,angle=0,noteTime=-5,jamIdx=-1,active=-1,seq=0,repeatAt=0,lastAt=0
 export function offstage(){panel.style='display:none';jamIdx=-1;fitting=[];door=null;pane=null;angle=0}
@@ -48,6 +49,7 @@ export function musicShop(add,block,lamp){
  for(let z of [-4.38,-6.37])for(let x of [-1.51,1.33])solid(x,z,1.98,1.21,.96)
  for(let row of [[-8.54,-9.22,1.77,1.12,2.11],[7,-6.76,1.91,1.16,1.53],[5.89,-6.99,.72,.6,.58],[7.39,-1.91,2.53,1.26,1.54],[-3.06,-1.48,2.49,.84,.75],[9.19,-7.98,.6,1.9,6.01],[-9.19,-6.14,.49,1.32,2.99],[3.94,-8.45,3.7,1.08,.98],[0,-10.98,3.68,1.13,.93],[-5.32,-7.43,1,.6,.38],[-5.32,-8.39,1.68,1.49,.76],[5.53,-11.14,2.29,1.32,1.69],[0,-13.24,18.82,1.18,.68]])solid(...row)
  function instrument(k,x,y,z){let item=put(x,y,z,{storeGear:k,rotation:[0,0,0]});fitting.push({item,k,x,z,y})}
+ put(-4.12,.061,-8.06,{verdict:true});solid(-4.12,-8.06,.34,.38,.285,.061)
  instrument(3,-5.32,.061,-8.39);instrument(4,5.53,.09,-11.14)
  for(let j=-10;j<=10;j++)instrument([1,5,6,0,2][(j+10)%5],j*.893,1.49,-13.32)
  for(let x of [-6,0,6])for(let z of [-3,-7,-11])lamp(x-165,3.42,z-47,9.5,208)
@@ -57,7 +59,7 @@ export function musicShop(add,block,lamp){
 function playHit(obj,i,time){obj.hit=time;obj.note=i;obj.ring=true}
 export function audition(p,dt){let v=p.voyage,x=p.at.x+165,z=p.at.z+47,t=time.now,near=x>-13&&x<13&&z<5&&z>-17&&p.at.y<8
  if(!door)return 0
- p.shopSide=0
+ p.shopSide=0;p.binRead=false
  let open=near&&Math.hypot(x+7.6,z+.64)<2.12
  if(!open)for(let guest of having('player','at'))if(guest!==p&&guest.at.space===13&&guest.at.y<8&&Math.hypot(guest.at.x+172.6,guest.at.z+47.64)<1.84)open=true
  let a=angle;angle=Math.min(1,Math.max(0,a+dt*(open?4.21:-2.49)));if(angle!==a){let r=angle*angle*(3-2*angle)*1.59;door.rotation.y=pane.rotation.y=r;pane.at.x=-173.39+.79*Math.cos(r);pane.at.z=-47.64-.79*Math.sin(r);if(near&&a===0)sound('cdn/sfx-metal-latch-click.mp3',null,{gain:.29,rate:1.61})}
@@ -76,6 +78,12 @@ export function audition(p,dt){let v=p.voyage,x=p.at.x+165,z=p.at.z+47,t=time.no
  let w=Math.min(374,canvas.width-30),small=w<326
  panel.style=`position:absolute;bottom:${pointer.touch?26:13}%;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:${w}px;padding:8px;z-index:15;`+smokedPanel
  title.style=`grid-column:1/5;color:#f6ecd9;text-align:center;font:700 ${small?11:13}px Arial;padding:6px 0 8px;letter-spacing:.3px;`;title.text=instruments[k]+'   ·   '+(pointer.touch?'Hold': 'Hold E / △')+(isKit?' for beat':' for riff')
+ let nearby=pick===0&&Math.hypot(x+4.12,z+8.06)<1.69
+ peek.style=nearby?'grid-column:1/5;text-align:center;border-top:1px solid #d8e8df33;padding:9px 0 3px;color:#d7ebac;font:700 12px Arial':'display:none'
+ peek.text=(pointer.touch?'Hold':'Hold I / ↓')+'   ·   Look inside bin'
+ if(nearby&&(p.jam?.peek.held||peek.press.held)){
+  p.binRead=true;panel.style+=';opacity:0;';return .6
+ }
  let hit=-1;for(let i=0;i<4;i++)if(keys[i].press.pressed||v[bindings[i]].pressed)hit=i
  if(hit<0&&(v.use.pressed||title.press.pressed||(v.use.held||title.press.held)&&repeatAt<=t)){hit=(isKit?[0,2,1,2,0,0,1,3]:k===3?[0,2,1,2,3,2,1,2]:[0,0,2,3,1,1,3,2])[seq++%8]}
  if(hit>=0&&t-lastAt>.045){tone(k,hit,1);active=hit;lastAt=noteTime=t;repeatAt=t+(isKit?.226:k===3?.271:.392);playHit(obj,hit,t);let j=p.jam;if(j){j.when=t;j.which=k;j.station=pick;j.note=hit;j.beat=j.beat%65535+1}}
