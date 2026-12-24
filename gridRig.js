@@ -53,8 +53,8 @@ coasterCheer(ride,s,upper,fore)
  }
 
 }
-import {perform as restingCast} from './habits'
-export function step(dt){baseCastStep(dt);restingCast([10])}
+import {perform as restingCast,restoreIdle} from './habits'
+export function step(dt){restoreIdle(10);baseCastStep(dt);restingCast([10])}
 function baseCastStep(dt){for(let p of having('player','voyage')){
  let v=p.voyage,o=p.gridRig,own=p.player===me
  if(v.hero!==10||!v.inGame||p.deck||p.crossing){if(o){for(let b of o.bits)destroy(b);destroy(o);p.gridRig=null;p.grid=null;if(own)p.gridVoice?.stop(.1)}continue}

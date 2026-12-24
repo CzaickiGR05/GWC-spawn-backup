@@ -38,3 +38,10 @@ export function perform(ids){for(let p of having('player','voyage')){
  pose(o,'head',...head,w);pose(o,'chest',...chest,w)
  for(let s of [-1,1]){let side=s>0?'right':'left',[x,y,z,e]=arm(s);pose(o,side+'UpperArm',x,y,z-s*([0,1,6,7,13].includes(h)?.69:.8),w);pose(o,side+'LowerArm',.23+e,0,0,w)}
 }}
+
+export function restoreIdle(hero){for(let p of having('player','voyage')){
+ if(p.voyage.hero!==hero)continue
+ // Put back the unmodified joint angles even on a transition out of idle.
+ const base=p.restBase
+ if(base){for(let [joint,x,y,z] of base)if(joint.rotation)joint.rotation=[x,y,z];base.length=0}
+}}
