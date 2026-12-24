@@ -141,8 +141,9 @@ function model(slot,i,skin,point,height,turn,space=5){
  return [space,x,base,z]
 }
 export function cleanup(s){if(s.beam)destroy(s.beam);if(s.toast){destroy(s.toast);s.toast=null}drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
+const headshots={"brody_beach": "cdn/value.46f4ff546eb715554d5f5d1b4fa00763ce3f10736e7525c84e646f0a5f9be346.webp", "quint_town": "cdn/value.20b93eb0cc5bc75c9bcf3866b845a79c4beb10bd45465416832e3bf0327d6eed.webp", "cyclops_doomsday": "cdn/value.70c7907ba19a5688dec001c9282dc3569c49682d33feb4114aaf6fcb48df0268.webp", "captain_america_comics_cap_wolf": "cdn/value.2808d208e4dc161b0277eade8585caf3d5492d8f0e264521d9bee3d667692912.webp", "hulk_mcu_brand_new_day": "cdn/value.c850c326f249620e402faa4162978c7d9c7aa68d62208ce25e7532c0ffef31eb.webp", "standalone_classic": "cdn/value.cd5818cfa2d20f269aaf7790a05ad6cafd29183b1720ed544b0283e08725730a.webp", "standalone_zombie": "cdn/value.c7cf4f1b545ca1e0837d4276f30809e3dff0c1768814b4741efeb838def8753d.webp", "thor_mcu_vanaheim_battle": "cdn/value.47819d2ba6e35a6d0038a5a0a3c17e792fc322df6d5f04178670f12a0b1c305b.webp", "iron_man_comics_model_2": "cdn/value.dbcf1b8cb1294237d035e3b01be14fd878743982d9e39f205c4e1888f8310f34.webp", "doctor_doom_fan4stic": "cdn/value.3cdbcb3fa9c533e57f715e19a5b45297e3d271e1ffcfcd37efcc653c1a677192.webp", "dp_comics_iconic": "cdn/value.1e3ec416d75c3e4d9eca36d2026dca4e4cc3bf03736d637c92fb8193bf613931.webp", "mk_standalone_viking": "cdn/value.bfbff5c39f5b314fde369c7d2a1454a0aae6cb60382fe7819806b7ff5f38e49e.webp", "spiderman_comics_ditko": "cdn/value.8a4e040019c6045435cdc7a728b489a681c0f1ff92fd240adf99d0b1e2ac9c14.webp", "superpro_iconic": "cdn/value.a92bc3a3f329ad4454a32f6baa2612b2e611cc0ca6bb3e88e15a41d2e1ec1ece.webp", "iron_monger_2008": "cdn/value.1b2920b436cd72ebd828c862d2ba3a5a0b9d60d766f1aefaffe29b6d216e19a1.webp", "spider_gwen_sv_unmasked": "cdn/value.99dfa1985b6beec04748262f5d9f57359ec08a9636f9c6a5757ee13bf7d2be0b.webp", "green_goblin_1967_cartoon": "cdn/value.23e937d2eb345f4505efd915e5282bfe162a7d42bcd02e2f9c92d937ab48e62f.webp", "venom_spumc": "cdn/value.b2b2f4b87a34130d8072bdf3910b0999d25018e6962a47f6b85224fddae0884d.webp", "jason_nes": "cdn/value.013b2873fffa38d0d7dd381282b3ccd1202bbb5735997bf2549a36dc45034544.webp", "steve_default": "cdn/value.6c10aa174cc104d9ba905b2fee735aaa82b8e876164f850135ae6ed99dc52b04.webp", "scout_purple_soldier": "cdn/value.8f70567dd13620c4f8f6fd4c742d1656fd381b3492d5b4e2d76dc636105c5e2c.webp", "spyro_concept": "cdn/value.9a14dcf1c66e0ac34482de8a84f3d765e3da0c7eedd2afe42bf53eaa1d33aa4c.webp"}
 const gallery=new Map()
-export function card(i,skin){return gallery.get(i+':'+skin.id+(i===20?skin.shaderProfile:''))||bust(i,skin)}
+export function card(i,skin){return headshots[skin.id]||gallery.get(i+':'+skin.id+(i===20?skin.shaderProfile:''))||bust(i,skin)}
 export function cardRevision(){return gallery.size}
 function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.height
  createImageBitmap(canvas,{hud:false}).then(im=>{
@@ -214,18 +215,16 @@ export function portraitSession(list){
 
 import {goblin} from './osborn'
 // Live gallery: crop the view into the actor's own cell before caching it.
-import {cast as castBook} from './catalog'
-import {equipped as outfitOf} from './outfits'
+
 const lineUp=new Map()
 export function rosterBusts(p,tiles){
  let cam=p.prismStage?.cameraAt
- if(p.contactRow){tiles=p.contactRow.map((i,j)=>({i,x:canvas.width*(.125+j*.25),y:canvas.height*.38,l:canvas.width*.203,skin:outfitOf(p,castBook[i])}));p.contactNames=tiles.map(t=>[t.i,t.skin.id])}
  for(let [i,a] of lineUp)if(!cam||!tiles.some(t=>t.i===i)){drop(a.actor);a.closed=true;lineUp.delete(i)}
  if(!cam)return
  for(let {i,skin,x,y,l} of tiles){let a=lineUp.get(i);if(!a){a={actor:{},i,directory:true,start:time.now,age:0,failed:new Set()};lineUp.set(i,a)}
  let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53][i]||1.5
  let span=i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
  let q=locate(x,y,span*.8/l);model(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],h,Math.PI-.2,5)
- let body=a.actor.performer;if(!p.contactRow&&!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>1&&++a.age>8){shoot(a,skin,x,y,l);a.age=0;a.start=time.now}
+ let body=a.actor.performer;if(!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>1&&++a.age>8){shoot(a,skin,x,y,l);a.age=0;a.start=time.now}
  }
 }
