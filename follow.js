@@ -37,4 +37,5 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  arm=Math.min(len,reach,arm+dt*(11+32*giant+21*moon))
  if(p.at.space===11&&Math.abs(p.at.x+840)<5.9&&p.at.z< -16.17&&p.at.z> -24.9&&p.at.y<10.2&&arm<.92){c.at=[11,p.at.x-.37*s,p.at.y+p.size.y*.36,p.at.z-.37*o];c.rotation=[t,a,0];c.camera=1.21;continue}
  
+ if(v.hero===23){let j=p.wish||{},kick=Math.max(0,(j.punch||0)-time.now);if(j.um>time.now)c.camera*=.75;else if(j.cast>time.now)c.camera*=.92;c.camera+=kick*.48*Math.sin(time.now*107)}
  c.rotation=[t+(phase!=null?.19*cinema:0)+boom*.05*Math.sin(now*72)+((v.hero===3||v.hero===14||v.hero===16)?0:.034)*Math.max(0,1-(time.now-(p.shotAt??-5))/.145)**2+.017*v.hit*Math.sin(now*52),a+boom*.024*Math.cos(now*63),-.055*cinema+(odin?.035*(1-zoom):.064)*(asgard?.roll||0)*flight];c.at=[p.at.space,point[1]+dir[0]*arm,Math.max(v.hero===17?-125:-1.04,point[2]+dir[1]*arm),point[3]+dir[2]*arm]}})

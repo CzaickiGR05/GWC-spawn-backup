@@ -8,6 +8,7 @@ import {sound} from './heroMix'
 export const schema='range'
 const launch=spawn({trauma:{value:1,min:.5,max:1.65}})
 export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero===7&&defend(p,n,cause,x,z))return;if(v.hero===5&&p.armor?.ward)return;if(v.hero>=3&&(p.spSafe>time.now||v.hero!==6&&cause==='HARD FALL'))return;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
+ if(v.hero===23&&p.wish?.until>time.now&&n<20){v.hp-=Math.min(3,Math.max(0,v.hp-10));v.charge=Math.min(100,v.charge+14);return}
  n=injury(v,n,cause);if(n<=0)return;v.hp=Math.max(0,v.hp-Math.max(1,Math.round(n)));v.hit=1;p.impactTime=time.now;p.reason=cause;p.lastHurt=time.now
  if(v.hero===20&&v.hp>0&&(p.feral?.surge>time.now||p.feral?.hot>time.now))return
  if(v.hero<2&&n>=17)bleed(p.at.x,p.at.y,p.at.z,[0,.15,0],!v.hp)
