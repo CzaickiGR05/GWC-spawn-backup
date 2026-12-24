@@ -49,7 +49,7 @@ export function step(own, dt) {
   // the hand is let go of as its player walks on into another game, and while they ride a thing: they stop
   if (dt === 0 || own.at.parent !== null) { if (go.x !== 0 || go.z !== 0) go.x = go.z = 0; return; }
   // two keys held push no harder than one, and `slow` held makes a full push a soft one: a walk where a hand has keys and no soft push
-  go.hands=false;go.step=own.at.space===13&&go.swims&&own.at.y>3.3?1.26:own.at.space===10?1.08:own.at.space===7&&own.at.z>3000?.74:own.at.x>366&&own.at.x<374&&own.at.z>139&&own.at.z<151?.445:own.at.x> -9&&own.at.x< -4&&own.at.z> -17&&own.at.z< -15.5?.46:own.at.x<-.85&&own.at.x> -3.1&&own.at.z< -14&&own.at.z> -19?.52:.32;const hand = own.walk, push = (own.voyage.panic?(own.voyage.story===2?1.45:2.6):1)*  Math.max(1, Math.hypot(hand.move.right, hand.move.forward)) * 1, right = hand.move.right / push, forward = hand.move.forward / push;
+  go.hands=false;go.step=own.at.space===10?1.08:own.at.space===7&&own.at.z>3000?.74:own.at.x>366&&own.at.x<374&&own.at.z>139&&own.at.z<151?.445:own.at.x> -9&&own.at.x< -4&&own.at.z> -17&&own.at.z< -15.5?.46:own.at.x<-.85&&own.at.x> -3.1&&own.at.z< -14&&own.at.z> -19?.52:.32;const hand = own.walk, push = (own.voyage.panic?(own.voyage.story===2?1.45:2.6):1)*  Math.max(1, Math.hypot(hand.move.right, hand.move.forward)) * 1, right = hand.move.right / push, forward = hand.move.forward / push;
   if (pointer.touch && !asked) { asked = true; import("./pad.js").then((file) => { pad = file; }); }
   if(own.plunge){if(own.weaving)unthread(own);descend(own,go)}else if(own.voyage.hero===15)surf(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===13)ascend(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===12)bound(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===11)stomp(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if((own.voyage.hero===9||own.voyage.hero===10))stalk(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===8)acrobat(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===7)rush(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===6){steps(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if((own.voyage.hero===4||own.voyage.hero===5)){thrust(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if(own.voyage.hero===16&&Math.max(own.voyage.vnCar,own.voyage.vnDash)>time.now){let r=mainCamera.rotation.y,h=own.voyage.vnCar>time.now?32:27;own.rotation.y=r;go.x=-h*Math.sin(r);go.z=-h*Math.cos(r);go.vy=Math.min(0,go.vy)-30*dt;own.voyage.spPose=0}else if(spider){wants=stood=0;weave(own,go,dt,right,forward,!!pad?.pressed()||hand.jump.pressed,mainCamera?.rotation?.y||0)}else{
   if (pad?.pressed() || hand.jump.pressed) wants = LATE; else if (wants > 0) wants -= dt;
@@ -86,6 +86,10 @@ export function step(own, dt) {
     else go.y=-3
     own.sunkWalk=true
   }else if(own.sunkWalk){go.y=0;own.sunkWalk=false;own.jOnBed=false;own.jLeap=null}
+  if(own.at.space===13&&go.swims&&own.at.y>3.3){
+    let a=own.at,c=60*Math.floor(a.x/60)+30,u=a.x-c,v=a.z-(a.z<0?-73:91);if(Math.abs(u)>7.75)u-=Math.sign(u)*15.5
+    if(Math.abs(u)<5.1&&Math.abs(v)<2.6&&((Math.abs(u)>4.51&&u*go.x>1)||(Math.abs(v)>2.01&&v*go.z>1))){go.vy=5.85;go.swims=false;go.airborne=true;a.y=4.14;own.dip=null}
+  }
   waterMove(own,dt,move);
   if(submergedJason&&go.swims){
     own.jOnBed=go.y<0&&own.at.y-bedY>go.y*dt*.48
