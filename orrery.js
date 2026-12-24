@@ -40,7 +40,7 @@ export function orrery(p,n){let v=p.voyage;if(!sky){sky=spawn({astral:{ink:[.3,.
  if(!modal&&row.length){let move=d=>choose(row[(row.indexOf(chosen)+d+row.length)%row.length],Math.abs(d)===1?d:undefined);if(key==='left'||key==='right')move(key==='left'?-1:1);if(key==='random')move(1+Math.floor(Math.random()*Math.max(1,row.length-1)));if(key==='go'){zoom=.001;zoomStart=time.now;cue(3)}
  if(pointer.wheel||time.now>until&&(v.lt.held||v.rt.held||key==='up'||key==='down')){scrub(pointer.wheel<0||v.lt.held||key==='up'?-1:1);until=time.now+.18;pointer.wheel=0}
  if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y};let dx=pointer.x-drag.x;if(pointer.x<canvas.safeArea[0]+46){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
- let active=row.length?chosen:-1;if(playing!==active){music?.stop(.4);playing=active;music=tracks[active]?sound(tracks[active],null,{loop:true,gain:.32,group:'music'}):null}
+ let active=row.length?chosen:-1;if(playing!==active){music?.stop(.4);playing=active;music=active<0?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
  let token=[active,id,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token)return;sig=token
  let count=row.length>1?7:row.length
  while(shards.length>count)destroy(shards.pop())
