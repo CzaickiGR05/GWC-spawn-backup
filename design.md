@@ -646,3 +646,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-23 — porch and steps clashed with sidewalk: Peltzer door moved six meters north to z -16; walkway links the curb.
 2026-12-23 — Dorry’s E/triangle enters local eight-ball vs house. Solids/stripes assigned on legal pot, own group then eight; fouls pass turn with cue reset. Savi picks short automatic house turn, friction and restitution.
 2026-12-24 — Driving angles on request. My pick: C / Square / touch View cycles chase, close, overhead and nose on piloted VUs. Retain angle locally between rides, separate from foot and coaster cameras.
+
+2026-12-24 — Gremlins Gannoid trails. My pick: five per road run, plus square, sights and piers. Standard +1, collect by foot or VU, reset on world entry.

@@ -1,3 +1,5 @@
+import {routes as winterRoads} from './lanes'
+import {quays as winterPiers,hill as ground11} from './falls'
 import {sites,lines,lake} from './cunningham'
 import {earnUM,objectHit} from './umRate'
 import {owls} from './marvel'
@@ -29,7 +31,7 @@ function collect(t,p){if(!add(p,t.gannoid))return
  destroy(t)}
 export function step(t,dt){let f=t.flight;if(!f){destroy(t);return}
  let p;for(let u of having('voyage','player'))if(u.player===me)p=u
- if(!p||!p.voyage.inGame||area(p)!==(t.at.space===9?4:district(f.x))){destroy(t);return}if(p.voyage.mode!==3)return
+ if(!p||!p.voyage.inGame||area(p)!==(t.at.space===11?6:t.at.space===9?4:district(f.x))){destroy(t);return}if(p.voyage.mode!==3)return
  let b=t.at,c=p.voyage.seat?.at||p.deck?.boat?.at||p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
  let turn=mainCamera?Math.atan2(mainCamera.at.x-b.x,mainCamera.at.z-b.z):0
  t.rotation.y=turn+(1-s)*6.28+.55*Math.sin(age*3+f.a);t.rotation.z=.09*Math.cos(f.a+age*4)
@@ -39,6 +41,7 @@ export function step(t,dt){let f=t.flight;if(!f){destroy(t);return}
  if(Math.hypot(c.x-b.x-u*m.x,c.y-b.y-u*m.vy,c.z-b.z-u*m.z)<r){collect(t,p);return}}
  }
  if(d<(v.seat||v.hero===2?6:2.65)&&v.hp>0&&(age>f.duration+.29||v.seat))f.pull=true
+ if(b.space===11&&v.seat&&f.pull){collect(t,p);return}
  if(f.pull&&d<18){let k=Math.min(1,dt*(8+9/d));b.x+=(c.x-b.x)*k;b.y+=(c.y-b.y)*k;b.z+=(c.z-b.z)*k;if(d<.52)collect(t,p);return}
  b.x=f.start[1]*(1-s)+s*f.x;b.z=f.start[3]*(1-s)+s*f.z;b.y=f.start[2]*(1-s)+s*f.y+4*f.height*s*(1-s)+.42*Math.abs(Math.sin(h*10))*Math.exp(-4*h)+.067*Math.sin(h*4+f.a)*Math.min(1,h*3)
 }
@@ -55,10 +58,29 @@ export function mesh(m){build(m,g=>{
 export const shader=`fn fragment(c:VertexOutput)->vec4f{let n=c.normal;let v=normalize(camera.at-c.at);let r=reflect(-v,n);let a=.5+.5*sin(6.*r.y+3.*r.x+camera.time*3.);let hot=pow(a,16.);let col=mix(vec3f(.65,.18,.008),vec3f(2.45,1.44,.075),.24+.46*a+.30*n.y)+hot*vec3f(2.,2.,.82);return vec4f(fogged(col,c.at),1.);}`
 
 function district(x){return x< -1500?3:x>950?2:1}
-function area(p){const a=p.voyage.seat?.at||p.deck?.boat?.at||p.at;return a.space===9?4:district(a.x)}
+function area(p){const a=p.voyage.seat?.at||p.deck?.boat?.at||p.at;return a.space===11?6:a.space===9?4:district(a.x)}
 let region=0
 export function trails(p){let id=p.voyage.inGame?area(p):0;if(region===id)return;region=id;if(!id)return
-function gold(x,z,y){y=(y??Math.max(.04,column(x,z,id===3?7:x>950?4:1)))+.69;let a=[id===4?9:id===2?4:id===3?7:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
+function gold(x,z,y){y=(y??Math.max(.04,column(x,z,id===3?7:x>950?4:1)))+.69;let a=[id===6?11:id===4?9:id===2?4:id===3?7:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
+if(id===6){
+ // My pick: grouped runs of five, alternating lanes between runs.
+ const used=[]
+ function coin(x,z,y){if(used.some(([a,b])=>(a-x)**2+(b-z)**2<13))return;used.push([x,z]);gold(x,z,y)}
+ for(let [i,path] of winterRoads.entries()){
+ let next=14,along=0,n=0
+ for(let j=1;j<path.length;j++){
+ let [x,z]=path[j-1],[X,Z]=path[j],l=Math.hypot(X-x,Z-z),u=(X-x)/l,v=(Z-z)/l
+ while(next<along+l){let offset=((Math.floor(n/5)+i)%2?1:-1)*2.8,d=next-along,a=x+u*d-v*offset,b=z+v*d+u*offset
+ if(Math.abs(a)<180&&Math.abs(b)<7)coin(a,b,4.04)
+ else if(Math.abs(ground11(a,b)-4)<.25)coin(a,b,4.04)
+ n++;next+=n%5?6:92}
+ along+=l
+ }}
+ for(let [x,z] of winterPiers)for(let i=0;i<6;i++)coin(x+2*Math.sin(i),z+48+i*9,4.08)
+ for(let i=0;i<20;i++){let a=i*Math.PI/10;coin(-600+23*Math.cos(a),23*Math.sin(a),4.15)}
+ for(let [x,z] of [[-624,-49],[-541,-51],[-840,11],[-360,-109],[-600,255],[-480,126],[600,-110],[600,130],[960,10]])for(let i=-2;i<=2;i++)coin(x+i*4,z,4.13)
+ return
+}
 if(id===4){
  const used=[]
  function scatter(x,z){let y=lake(x,z);if(y<-.58||used.some(([a,b])=>(x-a)**2+(z-b)**2<12))return;used.push([x,z]);gold(x,z,y)}
