@@ -22,7 +22,7 @@ fn grained(uv: vec2f) -> vec2f { return textureSampleLevel(grain, repeatSampler,
 // how far a unit direction is from the sun's, 0 at it, heights doubled: warm round a low sun, widest at the horizon
 fn sunOff(direction: vec3f) -> f32 { let sun = sunDirection(); return 1. - (dot(direction, sun) + 3. * direction.y * sun.y) * inverseSqrt((1. + 3. * direction.y * direction.y) * (1. + 3. * sun.y * sun.y)); }
 var<uniform> winterUniform:vec4f;fn winterDay()->f32{return winterUniform.x;}fn wintersky(d:vec3f)->vec3f{let sun=sunDirection();let n=grained(floor(d.xy*480.+d.z*90.)*.037).x;let day=smoothstep(.02,.5,sun.y);let band=smoothstep(-.08,.55,d.y);let blue=mix(vec3f(1.12,.43,.26),vec3f(.66,.83,1.),day);let night=mix(vec3f(.074,.112,.21),vec3f(.006,.012,.047),band)+smoothstep(.91,.98,n)*.6;return mix(night,mix(blue,vec3f(.093,.29,.59),band),winterDay())+smoothstep(.9995,.99989,dot(sun,d))*3.;}
-fn environment(direction: vec3f) -> vec3f {if(camera.space==13.){return mix(vec3f(.009,.035,.085),vec3f(.46,.19,.103),exp(-abs(direction.y)*9.))+vec3f(.0,.052,.062);}if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return vec3f(.038,.065,.098);}
+fn environment(direction: vec3f) -> vec3f {if(camera.space==13.){return mix(vec3f(.012,.031,.058),vec3f(.091,.124,.129),exp(-abs(direction.y)*7.));}if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return vec3f(.038,.065,.098);}
   if (direction.y <= -.2) { return skyUnder; } // well under the horizon: the ground alone
   return skyLight(direction, sunOff(direction));
 }
@@ -88,7 +88,7 @@ fn crystalSky(ray:vec3f)->vec3f{
  }
  return mix(vec3f(.022,.046,.082),storm,smoothstep(.045,.15,ray.y))+disc;
 }
-fn sky(direction: vec3f) -> vec3f {if(camera.space==13.){return mix(vec3f(.009,.035,.085),vec3f(.46,.19,.103),exp(-abs(direction.y)*9.))+vec3f(.0,.052,.062);}if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return crystalSky(direction);}let day=mix(marvelDay(direction),mix(vec3f(1.42,.89,.47),vec3f(.09,.38,.84),smoothstep(-.02,.44,direction.y))+vec3f(2.,1.23,.5)*exp(-7.*distance(direction,normalize(vec3f(-.6,.26,.8)))),sunsetCA());if(gizaSun()>0.){let m=distance(direction,normalize(vec3f(-.76,.32,-.61)));return mix(day,mix(vec3f(1.6,.88,.38),vec3f(.15,.41,.68),smoothstep(-.04,.58,direction.y))+vec3f(1.,.58,.21)*(exp(-m*6.)+4.*(1.-smoothstep(.035,.039,m))),gizaSun());}if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
+fn sky(direction: vec3f) -> vec3f {if(camera.space==13.){return mix(vec3f(.012,.031,.058),vec3f(.091,.124,.129),exp(-abs(direction.y)*7.));}if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return crystalSky(direction);}let day=mix(marvelDay(direction),mix(vec3f(1.42,.89,.47),vec3f(.09,.38,.84),smoothstep(-.02,.44,direction.y))+vec3f(2.,1.23,.5)*exp(-7.*distance(direction,normalize(vec3f(-.6,.26,.8)))),sunsetCA());if(gizaSun()>0.){let m=distance(direction,normalize(vec3f(-.76,.32,-.61)));return mix(day,mix(vec3f(1.6,.88,.38),vec3f(.15,.41,.68),smoothstep(-.04,.58,direction.y))+vec3f(1.,.58,.21)*(exp(-m*6.)+4.*(1.-smoothstep(.035,.039,m))),gizaSun());}if(westernDusk()==0.){return day;}return mix(day,marvelNight(direction),westernDusk());}
 fn marvelNight(direction:vec3f)->vec3f {
  let d=direction;let m=length(d-normalize(vec3f(.21,.49,-1.)));let uv=d.xz/(abs(d.y)+.15)*.038+vec2f(camera.time*.0008,0.);let haze=grained(uv).x+.45*grained(uv*3.).x+.21*grained(uv*9.).x;let base=mix(vec3f(.31,.39,.54),vec3f(.018,.036,.102),smoothstep(-.05,.72,d.y));return base*(.82+haze*.6)+vec3f(.68,.87,1.)*(.25*exp(-m*5.)+3.*(1.-smoothstep(.112,.115,m)))*(1.-.89*smoothstep(.04,.51,haze));}
 fn marvelDay(direction:vec3f)->vec3f{
@@ -243,6 +243,17 @@ fn shoreWear(p:vec3f)->f32{
 fn metroStreet(siteAt:vec3f,p:vec2f,D:vec2f,baseTar:vec3f,roadNorm:vec3f,width:f32)->Lit{let d=min(D.x,D.y);var a=baseTar*.52+vec3f(.025);if(d>width){a=vec3f(.32,.311,.29)*(.87+baseTar.r);if(min(fract(p.x/2.),fract(p.y/2.))<.016){a*=.68;}}else if(max(D.x,D.y)>10.){if(abs(d-.16)<.078){a=vec3f(.93,.51,.04);}if(d>width-.4||width>6.&&abs(d-4.4)<.09&&fract((p.x+p.y)/6.)<.52||max(D.x,D.y)<13.&&fract(d*.82)<.55&&!(p.x>132.&&p.x<268.)){a=vec3f(.82);}}let grime=grained(p*.0027);let fineNY=grained(p*.023);let tracks=abs(abs(d-width*.48)-1.02);a*=.88+.48*grime.x+.26*fineNY.y-.28*(1.-smoothstep(.09,.42,tracks))-.32*exp(-abs(d-width+.1)*1.8);let drain=length(fract((p+vec2f(1.,5.))/20.)*20.-10.);if(drain<.48&&d<8.){a=vec3f(.044+.02*sin(drain*118.));}if(d>width&&min(fract(p.x/2.),fract(p.y/2.))<.018){a*=.59;}return Lit(a,siteAt,roadNorm,.84,0.,a*.09);}
 fn gLamp(q:vec3f,n:vec3f,p:vec3f)->vec3f{let v=p-q;return vec3f(4.*(.08+max(0.,dot(normalize(v),n)))/(1.+.2*dot(v,v)));}
 fn lit(s: Lit) -> vec4f {
+ if(camera.space==13.){
+ let p=s.at;let N=s.normal;let D=distance(p,camera.at);let view=normalize(camera.at-p);let green=valleyShop(p,vec2f(-77.,-32.));let records=valleyShop(p,vec2f(-165.,-54.));
+ let lights=lamplight(p,N);let edge=pow(1.-saturate(dot(N,view)),3.)*(1.-smoothstep(5.,13.,D));
+ let ambient=matteOf(s.color*(1.-s.metalness),p,N);let spec=specular(p,N,max(.045,s.roughness),mix(vec3f(.04),s.color,s.metalness));
+ var col=ambient*.79+spec+s.color*(vec3f(.046,.068,.079)+lights*.33)+vec3f(.059,.104,.13)*edge;
+ let glint=pow(saturate(dot(N,normalize(view+vec3f(.24,.38,.1)))),105.)*(1.-smoothstep(.21,.43,s.roughness))*(1.-smoothstep(3.,6.,D));col+=vec3f(.68,.81,.88)*glint;
+ let leafy=smoothstep(.0,.09,s.color.g-max(s.color.r,s.color.b));let fill=green*vec3f(.85,.66+leafy*.68,.4)+records*vec3f(.59,.7,.69);
+ col=mix(col,s.color*(fill*(.72+.26*N.y)+lights*.44)+spec*.56,max(green,records))+s.emissive;
+ let haze=(1.-exp(-max(0.,D-10.)*.0037))*(1.-.86*valleyLens.z);
+ return vec4f(fogged(mix(col,vec3f(.052,.081,.099),haze),p),1.);
+ }
  // Below the concrete deck use practicals and a fixed wash from the ocean windows.
  if(u32(camera.space)==7u && s.at.y<34.8 && s.at.y>26.9 && s.at.x > -6479. && s.at.x < -6408. && s.at.z>715. && s.at.z<764.){
  let ocean=smoothstep(741.,761.,s.at.z)*max(0.,dot(s.normal,normalize(vec3f(-.25,.47,1.))));
@@ -268,6 +279,7 @@ fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(a
  if(hudsonSky()){return color*(key*vec3f(1.12,1.035,.943)+lamps+fill*vec3f(.99,1.055,1.105));}
  return color*(key+lamps+fill); }
 fn fog(at:vec3f)->vec4f{
+ if(camera.space==13.){let mist=.0022*(1.-smoothstep(6.,28.,at.y));return vec4f(vec3f(.43,.54,.58),mist);}
  if(u32(camera.space)==9u){// Advect the banks in world space, with finer curls lifted off the lake.
  // Broad stationary banks beyond the near field. No moving, narrow
  // density peaks for the coarser fog cells to resample at the horizon.
@@ -299,10 +311,33 @@ fn hazed(color: vec3f, at: vec3f) -> vec3f {
 }
 fn pbr(color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f) -> vec3f { return lit(Lit(color, at, normal, roughness, metalness, emissive)).rgb; }
 ${profile.grade}
-fn tonemap(c:vec3f)->vec3f{let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
-fn bloom(c:vec3f)->vec3f{return .14*max(c-.85,vec3f(0.));}
+var<uniform> valleyLens:vec4f;
+fn valleyShop(p:vec3f,center:vec2f)->f32{
+ let q=abs(p.xz-center)-vec2f(10.1,6.88);return (1.-smoothstep(-.18,.22,max(q.x,q.y)))*(1.-smoothstep(7.9,8.1,p.y));
+}
+fn valleyPrint(rgb:vec3f)->vec3f{
+ let shop=valleyLens.z;let l=dot(rgb,vec3f(.2126,.7152,.0722));let red=smoothstep(.045,.31,rgb.r-max(rgb.g,rgb.b)*1.4);
+ let hot=smoothstep(.18,.92,l)*smoothstep(.0,.25,rgb.r-rgb.b);
+ let sat=mix(.69,.99,max(shop,hot))+.33*red;
+ let low=(1.-smoothstep(.045,.39,l))*(1.-shop)*(1.-red);
+ let x=max(vec3f(0.),mix(vec3f(l),rgb,sat)*mix(1.,exp2(-.35),1.-shop)*mix(vec3f(1.),vec3f(.76,.95,.96),low)*mix(vec3f(1.),vec3f(1.1,.99,.85),hot*(1.-shop)));
+ let a=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);
+ return a+vec3f(.0028,.0057,.0062)*(1.-smoothstep(.0,.22,l));
+}
+fn valleyGlass(src:vec3f,uv:vec2f)->vec3f{
+ let d=depth(uv);let delta=uv-.5;let r=dot(delta,delta);let px=1./camera.resolution;let focus=valleyLens.x;
+ let far=smoothstep(58.-focus*34.,143.-focus*80.,d)*smoothstep(.03,.28,.84-uv.y);
+ var out=src;
+ if(far>.01){let h=px*(1.17+2.1*focus);var sum=vec3f(0.);var weight=0.;for(var i=0;i<6;i++){let a=f32(i)*1.0472;let t=uv+h*vec2f(cos(a),sin(a));let k=smoothstep(20.,50.,depth(t));sum+=max(scene(t).rgb,vec3f(0.))*k;weight+=k;}out=mix(out,valleyPrint(sum/max(.001,weight)),far*(.31+.35*focus));}
+ let shift=delta*px*(.55+valleyLens.y*5.)*(r*2.5+.09);let red=valleyPrint(scene(uv+shift).rgb);let blue=valleyPrint(scene(uv-shift).rgb);out+=clamp(vec3f(red.r-out.r,0.,blue.b-out.b),vec3f(-.14),vec3f(.14))*(.21+.33*valleyLens.y)*smoothstep(.04,.32,r);
+ let noise=hash(u32(uv.x*camera.resolution.x)+u32(camera.time*24.)*317u,u32(uv.y*camera.resolution.y));let grain=(noise.x+noise.y-1.)*.0021*(1.-smoothstep(.04,.51,out.g));
+ return max(vec3f(0.),out*(1.-.23*smoothstep(.055,.48,r))+grain);
+}
+
+fn tonemap(c:vec3f)->vec3f{if(camera.space==13.){return valleyPrint(c);}let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
+fn bloom(c:vec3f)->vec3f{if(camera.space==13.){let h=max(c-.7,vec3f(0.));return h*vec3f(.183,.146,.117)+vec3f(.037,.009,.003)*max(h.g,h.r);}return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
-fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{if(camera.space==13.){let h=smoothstep(30.,520.,depth(uv));return mix(pixelMoon,vec3f(.145,.12,.15),h*.48)+vec3f(.0007*(hash(u32(uv.x*camera.resolution.x),u32(uv.y*camera.resolution.y)).x-.5));}var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,scene(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
+fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{if(camera.space==13.){return valleyGlass(pixelMoon,uv);}var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,scene(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
  if(camera.space==5. && prismPulses_count()>0u){
  let pulse=prismPulses_k(0u);let t=spectrum_phase(pulse);let h=spectrum_height(pulse);
  let r=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);
