@@ -443,6 +443,16 @@ fn lit(s: Lit) -> vec4f {
  let glint=pow(saturate(dot(N,normalize(view+vec3f(.24,.38,.1)))),105.)*(1.-smoothstep(.21,.43,s.roughness))*(1.-smoothstep(3.,6.,D));col+=vec3f(.68,.81,.88)*glint;
  let leafy=smoothstep(.0,.09,s.color.g-max(s.color.r,s.color.b));let fill=green*vec3f(.63,.56+leafy*.47,.39)+records*vec3f(.47,.56,.59);
  col=mix(col,s.color*(fill*(.72+.26*N.y)+lights*.23)+spec*.56,max(green,records))+s.emissive;
+ let supper=valleyShop(p,vec2f(21.,-32.));
+ if(supper>0.){
+  let q=p.xz-vec2f(21.,-25.);let floorT=1.-smoothstep(4.061,4.13,p.y);
+  let row=min(abs(abs(q.x)-9.05),select(abs(q.x+2.425),abs(q.x-3.165),q.x>0.));
+  let seat=select(row,max(row,5.96+q.y),q.x>0.);
+  let shadeT=.34+.66*smoothstep(.48,1.62,min(seat,13.9+q.y));
+  let bounce=vec3f(.45,.34,.254)*(.89+.13*N.y)+vec3f(.093,.06,.039)*smoothstep(6.5,7.43,p.y);
+  let roomT=s.color*(bounce+lights*.31)*mix(1.,shadeT,floorT)+spec*.58+s.emissive;
+  col=mix(col,roomT,supper);
+ }
  if(green>.0){
   let q=p.xz+vec2f(77.,25.);
   let tile=1.-smoothstep(4.061,4.14,p.y);

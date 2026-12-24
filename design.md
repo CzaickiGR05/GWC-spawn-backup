@@ -680,3 +680,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 
 2026-12-24 • Creator artwork replaces the procedural label on every One Wish Willow carton; a face-out sample under the $6.99 price keeps the full original aspect ratio readable.
 2026-12-24 • Inspection returns to the actual shelf, framing past the character instead of the isolated view. E / triangle / tap plays a unique oblique wish on use, not proximity, with the established cast voice for each of 21 speakers. Three silent leads and sealed Weapon XI leave a written wish only. My duration 4.85s. No grant message or change to play outcomes.
+2026-12-24 · Little Toni’s keeps its Magnolia location. Replace the sealed generic facade with the four-panel roadside marquee and brick trattoria. Approach the oval door from either side for automatic entry, passing marble pastry service to the booths beneath pressed tin and warm pendants. Ambient dining only, no chapter or purchase added.
