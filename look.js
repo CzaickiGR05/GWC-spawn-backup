@@ -156,7 +156,7 @@ fn printLight(s:Lit,key:vec3f,fill:vec3f,lights:vec3f,shine:vec3f)->vec3f{
   let natural=mix(color,vec3f(.53,.78,1.13),smoothstep(75.,305.,far)*.91);
   if(local>0.){
    let diffuse=a*(vec3f(.369,.361,.348)+.17*n.y+min(fill,vec3f(.29))*.34+key*.235+lights)+shine*.17+s.emissive;
-   let veil=1.-exp(-max(0.,far-7.)*.023);
+   let veil=1.-exp(-max(0.,far-10.)*.019);
    return mix(natural,mix(diffuse,vec3f(.316,.319,.305),veil*veil),local);
   }
   return natural;

@@ -1,8 +1,8 @@
 import {ground,rand,zone,path} from './overworld'
 // Trunks and crowns on the block grid. Reuse the same map to hang the passable growth.
-let grove
+let groveV2
 export function garden(){
- if(grove)return grove
+ if(groveV2)return groveV2
  const timber=[],leaves=[],moss=[],trees=[],floor=new Set(),tops=new Map(),woods=new Set()
  const key=(x,z)=>x*512+z
  const log=(x,y,z,w,h,d,k=34)=>{timber.push([x+w/2,y,z+d/2,w,h,d,k]);for(let i=x;i<x+w;i++)for(let j=z;j<z+d;j++){if(k===34)floor.add(key(i,j));for(let a=y;a<y+h;a++)woods.add(32*key(i,j)+a)}}
@@ -28,15 +28,18 @@ export function garden(){
  }
  // Combine horizontal runs and omit internal leaves. The underside stays irregular.
  let placed=new Set()
+ function visible(k){let bits=0;for(let [bit,off] of [[1,1],[2,-1],[4,-32],[8,32],[16,-16384],[32,16384]])if(!tops.has(k+off)&&!woods.has(k+off))bits|=bit;return bits}
  for(let [k,[x,y,z]] of tops){
   if(woods.has(k))continue
   if(!tops.has(k-1)&&!woods.has(k-1)&&rand(x,z-45)<.128){let length=Math.min(y-ground(x,z)-1,1+Math.floor(rand(z,x+75)*4));if(length>0)moss.push([x,y,z,length])}
   if(placed.has(k))continue
-  let hi=x,lo=x,valid=i=>tops.has(i)&&!woods.has(i)&&!placed.has(i)
+  let faces=visible(k);if(!faces)continue
+  let hi=x,lo=x,valid=i=>tops.has(i)&&!woods.has(i)&&!placed.has(i)&&(visible(i)&15)===(faces&15)
   while(valid(k+(hi+1-x)*16384))hi++
   while(valid(k+(lo-1-x)*16384))lo--
   for(let j=lo;j<=hi;j++)placed.add(k+(j-x)*16384)
-  leaves.push([(hi+lo+1)*.5,y,z+.5,hi-lo+1,1,1,35,true])
+  let mask=(faces&15)|(visible(k+(lo-x)*16384)&16)|(visible(k+(hi-x)*16384)&32)
+  if(mask)leaves.push([(hi+lo+1)*.5,y,z+.5,hi-lo+1,1,1,35,true,mask])
  }
- grove={timber,leaves,moss,floor};return grove
+ groveV2={timber,leaves,moss,floor};return groveV2
 }

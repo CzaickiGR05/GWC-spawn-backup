@@ -23,7 +23,7 @@ export function mesh(m,l,t){
   if(r>(trail?.89:.62))plant(cx,y,cz,.39,.48+b*.49,1,a)
   else if(r<(trail?.013:.047)){
    // The two crossed pixel silhouettes carry a stem, folded petals or an open cup.
-   let open=a>.71;plant(cx,y,cz,.36,.79,open?7:6,b)
+   let open=a>.79;plant(cx,y,cz,.36,.79,open?7:6,b)
    if(open){let h=y+.551,w=.105;quad([cx-w,h,cz-w],[cx+w,h,cz-w],[cx+w,h,cz+w],[cx-w,h,cz+w],8)}
   }
  }
@@ -33,7 +33,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{return VertexOutput(toWorld(v.at,
 fn sprout(c:VertexOutput)->i32{
  let f=vec2i(floor(c.sprig.xy*16.));let k=i32(round(c.sprig.z));let x=f.x;let y=f.y;let a=abs(f32(x)-7.5);let seed=u32(c.sprig.w*500.);
  let col=hash(u32(x),seed);let px=hash(u32(x)+seed,u32(y));
- if(k==1||k==5){let blade=hash(u32(x/2),seed+1u);let h=2.+(blade.x*.78+col.x*.22)*(16.-a*.74);return select(0,1,f32(y)<h&&col.y>.16);}
+ if(k==1||k==5){let blade=hash(u32(x/2),seed+1u);let h=1.+(blade.x*.56+col.x*.44)*(18.-a*.53);return select(0,1,f32(y)<h&&col.y>.16);}
  if(k==2||k==3){let braid=hash(u32(x/2),seed/20u);let h=select(0.,(1.-braid.x)*11.+col.z*4.,k==3);return select(0,2,braid.y>.17&&f32(y)>=h&&px.y>.08&&col.x>.08);}
  if(k==4){return 4;}if(k==8){return 8;}
  if(y<9){if(a<1.){return 9;}return select(0,1,(y==3||y==6)&&a<3.||y==4&&x>8&&x<12||y==7&&x>=4&&x<7);}
