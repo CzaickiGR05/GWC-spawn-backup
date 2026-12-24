@@ -660,3 +660,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 
 2026-12-24 • Nikki Freeman (23) • All existing Free Roam destinations. Boys’ Night plus four Standalone alternates; GWCOG, Obsession, Cassell’s, LBO and Ivy pairing reserved. Fixation: 8s / 12s, +25% melee; chosen costs 6 on mark, 3 on light hits, 10% floor. Q at 100 for Brick by Brick, boss cap 15% above 5%. Every third consecutive throw is masonry.
 2026-12-24 • Nikki throws simulated independently: my tuning 42 m/s vinyl, 30 m/s masonry every third throw. Gravity and material-dependent rebounds; one damage event per projectile.
+
+2026-12-24 • Universal Out of Sync death overlay follows local voyage HP, cast/world labels and existing deathSeconds. Mission failures keep their own retry flow; Amity keeps its tidal shot. My pick: cycle eight quips per session.

@@ -13,7 +13,7 @@ const endings={Jaws:{
   f.yaw=mainCamera.rotation.y;f.pitch=Math.max(-1.25,Math.min(-.03,mainCamera.rotation.x));f.lens=mainCamera.camera
   foam=sound('cdn/sfx-small-waves-folding-onto-sand-surf-foam-hiss-loop.mp3',null,{gain:.58,rate:.74})
   sound('cdn/sfx-huge-ocean-splash.mp3',null,{gain:.43,rate:.54})
-  caption.text=(p.reason||'OVERBOARD')+'    /    AMITY ISLAND'
+  caption.text=''
  },
  frame(p,c,f){
   let t=time.now-f.start,u=ease(t/(f.seconds*.89)),a=f.yaw+.25*u,k=f.pitch+(-1.39-f.pitch)*u,d=3.55+2.7*u
