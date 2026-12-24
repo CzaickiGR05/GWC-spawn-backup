@@ -50,7 +50,7 @@ function layout(p,s){
  s.moveGrid=q=>rect(-q*step,0,step*s.list.length,height+caption);s.sheet=box(s.moveGrid(s.slide),'',items)
  nodes.push(box(rect(left,gy+header,gridW,height+caption)+'overflow:hidden;','',[s.sheet]))
  s.moveThumb=q=>rect(q*gridW/s.list.length,0,gridW*cols/s.list.length,2)+'background:#8ddeff;';s.thumb=box(s.moveThumb(s.slide));if(max){nodes.push(box(rect(left,gy+header+height+caption+2,gridW,2)+'background:#8293aa55;','',[s.thumb]));for(let d of [-1,1])nodes.push(button(d<0?'earlier':'later',rect(d<0?left-L:left+gridW,gy+header,L,height)+center+f(27)+ink,d<0?'‹':'›'))}
- nodes.push(commands({padCheck:{label:pad}},[['back','Back','Esc','○'],!touch&&!small&&[null,'Browse','← →','D-pad'],!touch&&[null,'Rotate','Drag','R'],!touch&&!small&&[null,'Zoom','Scroll','L2 / R2'],touch&&['less','−'],touch&&['more','+'],['reset','Reset','R','R3'],['equip',own===skin?'Equipped':'Equip','Enter','✕',true]].filter(Boolean),(k,b)=>s.keys.push([k,b]),rect(x,y+h-footer,w,footer),w))
+ nodes.push(commands({padCheck:{label:pad}},[['back','Back','Esc','○'],!touch&&!small&&[null,'Browse','← →','D-pad'],!touch&&[null,'Rotate','Drag','R'],!touch&&!small&&[null,'Zoom','Scroll','L2 / R2'],touch&&['less','−'],touch&&['more','+'],['voice','Voice','I','□'],['reset','Reset','R','R3'],['equip',own===skin?'Equipped':'Equip','Enter','✕',true]].filter(Boolean),(k,b)=>s.keys.push([k,b]),rect(x,y+h-footer,w,footer),w))
  s.root=box((first?enter(0,1):'')+';'+abs+'inset:0;font-family:Segoe UI,Arial,sans-serif;color:#edf8ff;z-index:110;','',nodes);s.signature=[x,y,w,h,pad,pointer.touch].join('/')
 }
 function focus(s,t){if(!t||s.skin===t)return;s.skin=t;if(!bust(s.i,t)&&s.queue[0]!==t){s.queue=[t,...s.queue.filter(a=>a!==t)];s.age=0}s.refresh=true;s.reveal=true;tick()}
@@ -97,9 +97,9 @@ export function skinStep(p,dt,n){
   twice=!!chosen&&s.clickedSkin===chosen&&wardrobeTime-s.clickedAt<=.45
   s.clickedSkin=twice?null:chosen;s.clickedAt=wardrobeTime
  }else if(key||delta||pointer.wheel||pointer.down)s.clickedSkin=null
- if(priorSkin!==s.skin){s.oldLook=s.actor.previewSkin||priorSkin;s.sweep=0;s.reply=.32}
- if(s.reply!=null&&(s.reply-=dt)<=0){wardrobeLine(p,s.i,s.skin);s.spoken=s.skin;s.spokeAt=wardrobeTime;s.reply=null}
- if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){const prior=equipped(p,s.hero);s.swapped=true;s.reply=null;if(s.spoken!==s.skin||wardrobeTime-s.spokeAt>2)wardrobeLine(p,s.i,s.skin);s.inspect=.62;equip(p,s.hero,s.skin);
+ if(priorSkin!==s.skin){s.oldLook=s.actor.previewSkin||priorSkin;s.sweep=0}
+ if(key==='voice'||v.info.pressed)wardrobeLine(p,s.i,s.skin)
+ if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){const prior=equipped(p,s.hero);s.swapped=true;s.inspect=.62;equip(p,s.hero,s.skin);
  if(v.mode===1&&prior!==equipped(p,s.hero)){
   s.deploy=true
  }
