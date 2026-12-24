@@ -652,3 +652,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-24 — My pick: 164 ms bow draw before release, original 350 ms repeat and damage retained.
 
 2026-12-24 — Requested eight Doom references appended after existing 23. Only these eight speak on explicit equip as well as Voice; browsing stays silent. New preservation request supersedes Gremlins trails visibility while economy disabled; keep hooks.
+
+2026-12-24 — Creator changed Unthinkable Decisions from charcoal to Lord Doom’s forest green, gold and silver palette; retain its ribbing and single clasp.
