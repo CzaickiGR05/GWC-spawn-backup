@@ -4,7 +4,18 @@ export {attributes} from 'lib/mesh'
 export const schema='bool',local=true,bounds=80
 export function mesh(m){build(m,g=>{for(let [edge,...holes] of letters)g.extrude(edge,.125,.018,holes)})}
 export const shader=`struct VertexOutput{at:vec3f,p:vec3f,face:vec3f}
-fn vertex(v:VertexInput,k:Thing)->VertexOutput{let p=v.at;let s=min(1.,camera.resolution.x/camera.resolution.y/1.52);return VertexOutput(camera.at+camera.forward*6.+(camera.right*p.x+camera.up*p.y-camera.forward*p.z)*.51*s*smoothstep(8.,11.35,camera.at.z),p,v.normal.xyz);}
+fn vertex(v:VertexInput,k:Thing)->VertexOutput{
+ let p=v.at;let s=min(1.,camera.resolution.x/camera.resolution.y/1.52);
+ let t=camera.time*0.001745329252;
+ let pan=clamp(camera.forward.x*8.7,-1.,1.);let tilt=clamp(camera.forward.y*11.7,-1.,1.);
+ let yaw=.011*sin(221.*t)+.024*pan;let pitch=.012*cos(302.*t)-.024*tilt;
+ let x=p.x*cos(yaw)+p.z*sin(yaw);let z=p.z*cos(yaw)-p.x*sin(yaw);
+ let y=p.y*cos(pitch)-z*sin(pitch);let depthLogo=p.y*sin(pitch)+z*cos(pitch);
+ let drift=vec2f(.055*sin(287.*t)+.082*pan,.081*sin(409.*t)+.022*sin(173.*t)+.057*tilt);
+ let scaleLogo=.51*s*smoothstep(8.,11.35,camera.at.z);
+ let at=camera.at+camera.forward*(6.+.021*sin(213.*t)*s)+scaleLogo*(camera.right*(x+drift.x)+camera.up*(y+drift.y)-camera.forward*depthLogo);
+ return VertexOutput(at,p,v.normal.xyz);
+}
 fn fragment(c:VertexOutput)->vec4f{
  // Evaluate the brushed finish in the lettering's own frame, including the bevels.
  let p=c.p;let upper=smoothstep(.59,.70,p.y);
