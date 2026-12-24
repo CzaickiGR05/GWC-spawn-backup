@@ -27,32 +27,32 @@ for(let [j,[x,z,s]] of stores.entries()){
  let n=30+(j*7%17),r=s===1?0:pi
  put(x,z,n,r);solid(x,z-s*6,10,12,4.9+n%4*.64)
  add(x,4,z+s*.32,{rotation:[0,r,0],text:tenants[j%40],style:`width:820px;text-align:center;font:900 66px ${j%3?'Arial':'Georgia'};color:${['#fff5bb','#ffa598','#9efaff'][j%3]};text-shadow:0 0 11px currentColor;`})
- if(j%2===1)lamp(x,2.9,z+s*2.1,11,35+j*19%175)
+ if(j%2===1)lamp(x,2.9,z+s*2.1,19,35+j*19%175)
  if(j%3===1){b(x,0,z-s*13.2,2,1.3,1.6,4);b(x,1.3,z-s*13.2,2.1,.15,1.7,1)}
 }
 for(let [j,[x,z,s]] of homes.entries()){
  put(x,z,j*7%17+1,s===1?0:pi);solid(x,z,10.8,10,3.55);put(x+s*5,z+s*8,90+j%3);put(x-s*3,z+s*6.4,60)
- if(j%4===1)car(x-s*4,z+s*9,s===1?0:pi)
+ if(j%4===1)car(x-s*6.42,z+s*8,s===1?0:pi)
  if(z===104||z===-60){b(x,0,z-13,12,.04,7,0,false);b(x,.04,z-13,10,.04,5,3,false);if(j%3===0)lamp(x,1,z-13,9,200)}
 }
-prop(-190,94,4);solid(-190,94,13,10,3.6);prop(-184,102,2);put(-221,104,5);solid(-221,104,11,10,4);put(-213,112,90)
+prop(-190,94,4);solid(-190,94,13,10,3.6);put(-184,102,90);put(-206,104,91);put(-206,111,91);put(-209,114,80);put(-210,113,60);put(-187,114,70);put(-221,104,5);solid(-221,104,11,10,4);put(-213,112,90)
 for(let j=-5;j<5;j++){
  let x=j*60+30
  for(let s of [-1,1]){
  let z=s*10.7;prop(x-12,z,1);prop(x+12,z,1);prop(x,z,3);lamp(x,6,z,54)
  for(let a of [-1,1]){b(x+a*15,0,s*11.65,18,.095,5,0,false);b(x+a*15,0,s*9.12,18,.14,.22,0,false);put(x+a*20,s*11,60);put(x+a*9,s*11,60)}
- put(x+16,z,70);put(x-16,s*12,80,s<0?0:pi);put(x-6,s*12,92)
+ put(x+16,z,70);put(x-16,s*12,80,s<0?0:pi);put(x-10,s*12,92)
  b(x-22,0,z,.18,5.6,.18,1);b(x-22,4.1,z,.65,1.6,.6,1);traffic.push(b(x-22,4.6,z,.72,.53,.64,9,false));b(x-22,5.76,z,4,.63,.15,4);if(s<0)sign(x-22,6.08,z+.09,3.81,'MAGNOLIA BLVD')
  }
  b(x+3,0,10,.24,10,.24,2);b(x+3,9,10,.22,.22,3,2);for(let a of [-1,0,1])for(let k=0;k<6;k++)b(x-22+10*k,9-.75*Math.sin((k+.5)*pi/6),10+a,10.04,.043,.043,1,false)
  if(j!==-4)car(x-5,35,pi/2)
- if(j!==-3&&j!==-2&&j!==1)car(x+13,-35,pi/2)
+ if(j!==-3&&j!==-2&&j!==1&&j!==0)car(x+13,-35,pi/2)
  for(let z of [40,128,-102,159]){put(x+20,z,90);put(x-18,z,91);prop(x,z,3);lamp(x,6,z,35);put(x+3,z,60)}
  for(let k=0;k<6;k++){let u=x-25+k*10,w=-140+12*Math.sin(u*.21);add(u,coast(u,w)-4.55,w,{nightBlock:91+k%2});add(u,coast(u,w)-5,w,{size:[6,3,4],boulevards:2})}
 }
-for(let x of [-214,-150,-90,-30,30,90,150,210,270]){let z=x===-150?-79:-41;for(let k=-6;k<=6;k++)b(x+3*k,0,z,.087,.02,5,0,false);for(let k of [-5,-2,1,4])if(Math.abs(x+3*k+165)>6)car(x+3*k+1.5,z);put(x-20,z,91)}
+for(let x of [-270,-210,-150,-90,-30,30,90,150,210,270]){let z=x===-150?-73:-43;for(let k=-6;k<=6;k++)b(x+3*k,0,z,.087,.02,5,0,false);for(let k of [-5,-2,1,4])if(Math.abs(x+3*k+165)>6&&x!==90)car(x+3*k+1.5,z);put(x-20,z,91)}
 for(let x of [-180,-174,-153,-147,-135,-126])car(x,-36)
-for(let x of [-192,-135,-115,-86,-68,-44,-16,10,40,75,105]){put(x,-16,90);put(x+2,-16,60);b(x,.01,-16,5,.23,1.4,2,false);if(x!==-192)car(x+5,-15)}
+for(let x of [-153,-135,-111,-92,-68,10,75,105]){put(x,-16,90);put(x+2,-16,60);b(x,.01,-16,5,.23,1.4,2,false);if(![-68,10,75].includes(x))car(x+5,-16)}
 for(let x of [-158,-172,-82,-72,95,103,15,26]){let z=x< -120?-43:-22;put(x,z,60);put(x+2,z,80)}
 for(let k=0;k<36;k++){let a=k*pi/18,x=30+17*Math.cos(a),z=84+26*Math.sin(a);b(x,0,z,2.7,.05,5.2,5,false,Math.atan2(-17*Math.sin(a),26*Math.cos(a)));if(k%4===0){put(x,z,80,-a-pi/2);put(x+2,z+2,90)}}
 for(let j=0;j<3;j++){car(86+j*4,92);put(75+j*14,114,91)}
@@ -60,6 +60,6 @@ for(let j=0;j<16;j++){b(-189+j*3,.014,-36,.1,.018,6,0,false);let x=30+17*Math.si
 b(-201,0,94,7,3.4,9,0);b(-201,0,108,6,.05,29,8,false);lamp(-190,2,101);for(let s of [-1,1]){b(90+s*15,3,85,9,3.7,47,0);b(90+s*10,3,85,2,.22,47,8);for(let j=0;j<10;j++){b(90+s*15,0,65+j*4.5,.42,3,.42,0);b(90+s*9,3.2,65+j*4.5,.1,1,.1,1,false);b(90+s*10.4,3.3,65+j*4.5,.13,2.2,1.3,2);b(90+s*10.3,5.6,65+j*4.5,.15,.25,.43,6,false)}b(90+s*9,4.17,85,.1,.1,46,1,false);for(let j=0;j<16;j++)b(90+s*8,0,100+j*.35,2,(j+1)*.2,.36,8);prop(90+s*5,73,1)}b(90,0,60,39,7,8,0);b(90,1,64,4,1,.5,8)
 for(let j=-14;j<=14;j++){let x=j*21;b(x,.49,173,18,.39,.26,8);let z=-151+6*Math.sin(j);add(x,coast(x,z)-4,z,{boulevards:2});if(j%3===0)lamp(x,5,165,41)}for(let s of [-1,1])for(let j=-4;j<=6;j++)b(308*s,.48,j*24,.22,.48,20,8)
 loops=['cdn/sfx-night-crickets-ocean-surf-and-snapping-twig-loop.mp3','cdn/sfx-warm-vinyl-crackle-indie-guitar-loop.mp3','cdn/sfx-bar-clatter-muffled-bass-loop.mp3','cdn/sfx-italian-restaurant-murmur-plates-loop.mp3','cdn/sfx-small-waves-folding-onto-sand-surf-foam-hiss-loop.mp3'].map(x=>sound(x,null,{gain:.001,loop:true}))}
-export function step(){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=v.seat?.at||p.at;if(a.space===13&&v.inGame&&v.mode>=3){if(!song)song=sound('cdn/can-u-sleep-with-me-ambient-knt009nx.mp3',null,{loop:true,gain:.31,group:'music'})}else if(song){song.stop(.4);song=null}if(a.space!==13||!v.inGame){if(list.length){for(let t of list)destroy(t);list=[];lamps=[];traffic=[];for(let s of loops)s.stop(.3);hint.style=pulse.style='display:none'}return}if(list.length&&!list[0].densified){for(let o of list)destroy(o);for(let s of loops)s.stop(.2);list=[];traffic=[];lamps=[]}if(!list.length){build();list[0].densified=true};let x=a.x,z=a.z,d=(u,b)=>Math.hypot(x-u,z-b),t=time.now;for(let [i,l] of traffic.entries()){let k=(t+i)%10<5?9:3;if(l.sunsetKit!==k)l.sunsetKit=k}
+export function step(){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=v.seat?.at||p.at;if(a.space===13&&v.inGame&&v.mode>=3){if(!song)song=sound('cdn/can-u-sleep-with-me-ambient-knt009nx.mp3',null,{loop:true,gain:.31,group:'music'})}else if(song){song.stop(.4);song=null}if(a.space!==13||!v.inGame){if(list.length){for(let t of list)destroy(t);list=[];lamps=[];traffic=[];for(let s of loops)s.stop(.3);hint.style=pulse.style='display:none'}return}if(list.length&&!list[0].denseSecond){for(let o of list)destroy(o);for(let s of loops)s.stop(.2);list=[];traffic=[];lamps=[]}if(!list.length){build();list[0].denseSecond=true};let x=a.x,z=a.z,d=(u,b)=>Math.hypot(x-u,z-b),t=time.now;for(let [i,l] of traffic.entries()){let k=(t+i)%10<5?9:3;if(l.sunsetKit!==k)l.sunsetKit=k}
 let gains=[.14,.26-d(-165,-52)*.01,.29-d(99,-31)*.014,.26-d(21,-28)*.01,.21-Math.min(330-Math.abs(x),190-Math.abs(z))*.006];loops.forEach((s,i)=>s.gain=Math.max(0,gains[i]));if(!v.seat&&(Math.abs(x)>380||Math.abs(z)>240||a.y< -16))p.at=[13,-165,5,-34];let k=[d(-165,-58),d(-77,-32),999,d(99,-35),d(-190,100)].findIndex(r=>r<4);if(d(-77,-25)<12&&t>last){last=t+16;sound('cdn/sfx-dry-twig-snap-low-cello-whisper.mp3')}
 if(k>=0&&v.mode===3&&!v.seat){hint.style='position:absolute;bottom:21%;left:50%;transform:translateX(-50%);padding:12px;font:bold 15px Arial;'+smokedPanel;hint.text=t<until?'OBSESSION   /   '+(k===1?'ONE WISH WILLOW':'LBO  ·  CHAPTERS INACTIVE'):'E  /  △    '+(k===1?'Inspect One Wish Willow':stops[k][0]+'   /   Story hub');if(v.use.pressed||hint.press.pressed){until=t+2;sound('cdn/sfx-dry-twig-snap-low-cello-whisper.mp3');if(k===1)page.moment('Just one wish',4,3)}}else hint.style='display:none';pulse.style=k===1&&until>t?`position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #df0028;opacity:${(until-t)*.4}`:'display:none'}}
