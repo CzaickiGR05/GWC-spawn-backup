@@ -1,0 +1,6 @@
+import {sculpt,surfaces,textures} from './motorArt'
+import {material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export {surfaces,textures}
+export const schema='u16',local=true,pointerEvents='none',bounds=50,shader=material(surfaces,textures,.5)
+export function mesh(m,l,t){sculpt(m,t.vuDisplay)}
