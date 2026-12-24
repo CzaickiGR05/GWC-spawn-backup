@@ -1,3 +1,4 @@
+import {present,approach,leaveGlass} from './handoff'
 import * as sg from './searchGlass'
 import {portraitGrid,portraitFace} from './portraitGrid'
 import {commands} from './commandLine'
@@ -173,10 +174,10 @@ export function select(p,nav,photos=[]){
  if(all.length){add('info',hero.name.toUpperCase()+'  /  '+hero.universe,a,b,d,6,'border-bottom:1px solid #95bcce40;color:#c3efff;');let kit=[hero.primaryMelee||hero.melee,hero.downAirAttack||"Air strike",hero.primaryRanged||hero.primary,hero.uniqueGimmick||hero.gimmick,hero.ultimateMove||hero.ultimate,hero.vu||hero.vehicle];kit.forEach((k,j)=>add(null,['⚔ ','↓ ','◎ ','◇ ','✦ ','▰ '][j]+label(k).split(/[(:—]/)[0],a+(j%3)*d/3,(tall?49:74)+Math.floor(j/3)*(tall?2.48:6),d/3-.3,tall?2.43:5.8,'font-size:.83em;color:#aac5d5;font-weight:500;white-space:normal;line-height:1;overflow-wrap:anywhere;'+enter(j)))}
  if(!search)list.push(commands(v,[['back','Back','Esc','○'],['star',stars.has(idx)?'★':'☆'],['random','Random','R'],all.length>cap&&['more','Next page',']','R2'],['skins','Skins','C','□'],['ok','Deploy','Enter','✕',true]],(k,b)=>buttons.push([k,b])))
  if(search)list.push(...modal)
- root=spawn({select:true,style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:100;color:white;font:700 clamp(10px,2.26vmin,21px) Arial;background:linear-gradient(90deg,#04102019,transparent 65%);`,children:list});if(!search)input.style='display:none';return null}
+ root=spawn({select:true,style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:100;color:white;font:700 clamp(10px,2.26vmin,21px) Arial;background:linear-gradient(90deg,#04102019,transparent 65%);`,children:list});present(search?'cast/search':'cast',root,search);if(!search)input.style='display:none';return null}
  const layers=[...windows,collider(),box('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;'),panel,...modal]
  for(const b of layers)b.select=true
- root=spawn({select:true,style:(flyIn?enter():'')+';'+fill+(windows.length?'font-family:Segoe UI,Arial,sans-serif;color:white;':backdrop)+'z-index:100;',press:{},children:layers})
+ root=spawn({select:true,style:(flyIn?enter():'')+';'+fill+(windows.length?'font-family:Segoe UI,Arial,sans-serif;color:white;':backdrop)+'z-index:100;',press:{},children:layers});present(details?'cast/details':'cast',root,true)
  if(!search)input.style='display:none'
  return null
 }

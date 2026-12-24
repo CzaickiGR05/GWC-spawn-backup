@@ -1,3 +1,4 @@
+import {present,approach,leaveGlass} from './handoff'
 import * as sg from './searchGlass'
 import {commands} from './commandLine'
 import {worlds,LevelManager,ENABLE_GANNOIDS_ECONOMY} from './catalog'
@@ -38,7 +39,7 @@ function layout(){
 function choose(i,step){if(i==null||chosen===i)return;let d=row.indexOf(i)-row.indexOf(chosen);if(Math.abs(d)>row.length/2)d-=Math.sign(d)*row.length;offset+=step??d;chosen=i;cue(0)}
 function scrub(n){if(!row.length)return;let a=abc.indexOf(worlds[chosen].franchise[0].toUpperCase());for(let j=1;j<=26;j++){let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[(a+j*n+26)%26]);if(i!=null)return choose(i)}}
 export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newTheme){destroy(ui);ui=null;previous=""}if(!sky){sky=spawn({astral:{ink:[.3,.5,.8]},at:[12,0,1000,0],passable:true});chosen=Math.max(0,v.destination-1);tab=0;lbo=openOnly=false;field.text='';previous=''}
- if(zoom){if(time.now-zoomStart>.47){recent.splice(0,recent.length,chosen,...recent.filter(i=>i!==chosen).slice(0,29));v.destination=chosen+1;v.mode=1;clear()}else zoom=time.now-zoomStart+.001;return}
+ if(zoom){approach((time.now-zoomStart-.21)/.25);if(time.now-zoomStart>.47){recent.splice(0,recent.length,chosen,...recent.filter(i=>i!==chosen).slice(0,29));v.destination=chosen+1;v.mode=1;clear()}else zoom=time.now-zoomStart+.001;return}
  let key=keys.find(([k,b])=>b.press.pressed)?.[0];if(!key)key=n.pause||n.back?'back':n.search?'search':n.ok?'go':n.info||v.reload.pressed?'random':n.prev||v.ultimate.pressed?'prev':n.next||v.use.pressed?'next':n.left?'left':n.right?'right':n.up?'up':n.down?'down':''
  if(modal){let click=keys.find(([k,b])=>b.press.pressed)?.[0];key=click||(n.pause||n.back&&!field.textInput.focused?'back':n.ok?'go':n.up?'up':n.down?'down':'')
  if(key==='focus'||key==='wipe'){if(key==='wipe'){field.text='';lbo=openOnly=false;tab=0}field.textInput.focused=true}
@@ -106,4 +107,4 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  btn('wipe','Reset',rect(5,89,24,10)+'justify-content:flex-start;'+muted)
  btn('go','Apply filters   →',rect(42,89,53,10)+'justify-content:flex-end;'+accent)
  }
- ui=spawn({style:'position:absolute;inset:0;font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.newTheme=true;ui.searchCentered=true}
+ ui=spawn({style:'position:absolute;inset:0;font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.newTheme=true;ui.searchCentered=true;present(modal?'world/search':'world',ui,modal)}

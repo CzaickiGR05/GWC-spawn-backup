@@ -1,3 +1,4 @@
+import {present,approach,leaveGlass} from './handoff'
 import {cue} from './menuTone'
 import {glyph} from './menuGlyph'
 let sheet,focus=0
@@ -9,10 +10,10 @@ function mount(v){
  glyph('CONTROLS & SETTINGS'),box('font:700 1.5em Arial;letter-spacing:.035em;color:#f1f7ff;','SETTINGS'),box(micro+'margin-left:auto;color:#a8bed1;','GWC   /   01')])
  const rows=['SUBTITLES','SOUND & VOLUME','BACK'].map((label,i)=>spawn({press:{},style:'',children:[glyph(label),box('pointer-events:none;color:inherit;',label),i===0?box(flex+'margin-left:auto;gap:.7em;pointer-events:none;','',[state,track]):box('margin-left:auto;pointer-events:none;color:#9fbdd4;'+(i===1?'font-size:1.4em;':micro),i===1?'↗':pointer.touch?'':v.padCheck.label?'○':'ESC')]}))
  const panel=box('position:relative;width:min(91vw,31em);padding:1.5em 1.3em 1em;border:1px solid #a5cce351;border-radius:5px;background:linear-gradient(122deg,#1b3143f2,#0a1422f5 57%,#0c1120fa);box-shadow:0 1em 4em #000a,inset 0 1px #ffffff22;backdrop-filter:blur(20px);animation:prefOpen .17s ease-out;@keyframes prefOpen{from{opacity:0;transform:translateY(.4em)}}','',[box('position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#86edff 19%,#d8f8ff 36%,#afa8fc 62%,transparent);'),heading,...rows])
- const root=spawn({press:{},style:'position:absolute;inset:0;background:radial-gradient(ellipse,#03091457,#020713cc);display:flex;align-items:center;justify-content:center;z-index:20000;font:600 clamp(13px,2.45vmin,23px) Arial;',children:[panel]})
+ const root=spawn({press:{},style:'position:absolute;inset:0;background:radial-gradient(ellipse,#03091457,#020713cc);display:flex;align-items:center;justify-content:center;z-index:20000;animation:prefsIn .26s ease-out;@keyframes prefsIn{from{opacity:0}}font:600 clamp(13px,2.45vmin,23px) Arial;',children:[panel]})
  sheet={root,rows,state,track,handle};focus=0
 }
-export function closePrefs(){if(sheet)destroy(sheet.root);sheet=null}
+export function closePrefs(){if(sheet)leaveGlass(sheet.root);sheet=null}
 export function preferences(v,n,show=false){
  const fresh=!sheet
  if(fresh){if(!show)return false;mount(v);cue(1)}else if(!sheet.track){closePrefs();mount(v)}

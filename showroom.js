@@ -1,3 +1,4 @@
+import {present,approach,leaveGlass} from './handoff'
 import * as sg from './searchGlass'
 import {commands} from './commandLine'
 import {miniature} from "./commuter"
@@ -46,6 +47,6 @@ let sy=tall?.458:.155,sw=tall?.57:.37,sx=tall?.17:.03,fs=Math.max(10,Math.min(F,
 nodes.push(spawn({style:rect(sx,sy,sw,.058)+sg.well,children:[spawn({style:rect(0,0,0,0)+'width:13%;height:100%;'+center,children:[sg.lens(fs*.88)]})]}))
 field.style=rect(0,0,0,0)+`left:${left+(sx+sw*.14)*mw}px;top:${top+sy*mh}px;width:${mw*sw*.84}px;height:${mh*.058}px;${sg.typeface}z-index:88;font:500 ${fs}px Arial;`
 if(!focus&&!q)add(rect(sx+sw*.14,sy,sw*.84,.058)+center+`justify-content:flex-start;z-index:92;color:#7c9ab1;font:500 ${fs}px Arial;`,'Find a vehicle','focus')
-root=spawn({style:`position:absolute;inset:0;color:#eefaff;font:700 ${F}px Arial;`,children:[spawn({style:`position:absolute;inset:0;${backdrop?`background:url("${backdrop}") center/cover;filter:blur(9px);opacity:.24;`:""}`}),spawn({style:`position:absolute;left:${left}px;top:${top}px;width:${mw}px;height:${mh}px;background:linear-gradient(130deg,#14273855,#07112355);border:1px solid #aadffc;border-radius:12px;box-shadow:0 0 0 100vw #040c18ba,inset 0 0 35px #65cfff30;`,children:nodes})]});return null}
+root=spawn({style:`position:absolute;inset:0;color:#eefaff;font:700 ${F}px Arial;`,children:[spawn({style:`position:absolute;inset:0;${backdrop?`background:url("${backdrop}") center/cover;filter:blur(9px);opacity:.24;`:""}`}),spawn({style:`position:absolute;left:${left}px;top:${top}px;width:${mw}px;height:${mh}px;background:linear-gradient(130deg,#14273855,#07112355);border:1px solid #aadffc;border-radius:12px;box-shadow:0 0 0 100vw #040c18ba,inset 0 0 35px #65cfff30;`,children:nodes})]});present('fleet',root);;return null}
 let models=[],heroModel,angle=2.44,drag=false,backdrop=''
 function clearModels(){for(let b of models)destroy(b);models=[];heroModel=null}

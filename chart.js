@@ -1,3 +1,4 @@
+import {present,approach,leaveGlass} from './handoff'
 import {commands} from './commandLine'
 import {holiday} from './holidayMap'
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
@@ -78,7 +79,7 @@ export function chart(p,n){let v=p.voyage,a=p.at,s=a.space;if(!regions[s])s=worl
  nodes.push(box(rect(left,top,cw,ch)+plate+'border-left:2px solid #9decff;overflow:hidden;','',[
  box(abs+`right:0;top:0;width:${t?33:100}%;height:${t?60:37}%;background:${image};background-size:300%;background-position:${50+mx*150}% ${50+my*165}%;opacity:.72;`),box(abs+`left:6%;top:${t?8:38}%;width:${t?63:90}%;color:#91e4ff;font-size:.91em;white-space:pre-line;`,q?(mis?'LBO MISSION':'OWL LANDMARK')+'  /  '+(found(p,s,i)?'DISCOVERED':'UNEXPLORED')+'\n\n'+T+'  •  '+Math.round(dist(i))+' m'+(mis?'\n'+(v.cleared&(1<<(mis.id-1))?'COMPLETE':mis.id===2&&!(v.cleared&1)?'LOCKED':'AVAILABLE'):''):T),button('prev','◀',abs+center+'bottom:6%;left:1%;width:17%;height:20%;'),button('next','▶',abs+center+'bottom:6%;right:1%;width:17%;height:20%;'),button('go',v.seat||p.deck?'EXIT VEHICLE':q?(m?'':v.ok.label+'  ')+'FAST TRAVEL':'—',abs+center+plate+'bottom:6%;left:18%;width:64%;height:20%;background:#205775;')]))
  nodes.push(commands(v,[['close','Close','M','Touchpad'],['-','−'],[null,'Zoom','Scroll','L2 / R2'],['+','+'],['way','Waypoint','I','□',true]],(k,b)=>r.keys.push([k,b]),'left:0;right:0;bottom:0;height:9%;'))
- r.root=box(rect(x,y,w,h)+`font:700 ${f}px Arial;color:#ecfbff;background:radial-gradient(ellipse at 40% 42%,#12374b,#060c17 70%);z-index:55;`,'',nodes)}
+ r.root=box(rect(x,y,w,h)+`font:700 ${f}px Arial;color:#ecfbff;background:radial-gradient(ellipse at 40% 42%,#12374b,#060c17 70%);z-index:55;`,'',nodes);present('map',r.root)}
  let d=D*r.z,u=W/2+r.dx,b=H/2+r.dy;r.land.style=abs+`left:${u-d*.511}px;top:${b-d*.426}px;width:${d*1.022}px;height:${d*.852}px;background:${r.image};pointer-events:none;`
  for(let [pin,px,py,j] of r.mark)pin.style=abs+center+`left:${u+d*px}px;top:${b+d*py}px;transform:translate(-50%,-50%);width:${j===i?31:23}px;aspect-ratio:1;border-radius:50%;border:1px solid #91efff;background:${j===i?'#934eaa':'#102e44'};box-shadow:0 0 9px #63efff77;font:bold 17px Arial;cursor:pointer;z-index:${j===i?3:1};`
  r.player.style=abs+`left:${u+d*(a.x-cx)/L}px;top:${b+d*((a.z-cz)/L*8/11-sample(s,a.x,a.z))}px;color:cyan;transform:translate(-50%,-50%) rotate(${-p.rotation.y}rad);font-size:21px;z-index:4;pointer-events:none;text-shadow:0 0 6px #00cfff;`;return -1}

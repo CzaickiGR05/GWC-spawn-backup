@@ -1,3 +1,4 @@
+import {present,approach,leaveGlass} from './handoff'
 import {preferences} from './speechSettings'
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
@@ -27,7 +28,7 @@ function makeTitle(){
 let started=0,wasTouch=false,cleanupGear=0
 export function title(p,dt,n){let v=p.voyage,yes=v.mode===0&&!v.inGame;if(!yes){if(coreOverlay)destroy(coreOverlay.root);coreOverlay=null;started=0;return}
  if(cleanupGear++<6)for(let b of having("style","text"))if(b.text==="⚙"&&b.style.includes("#fff1cd"))destroy(b);if(!retired){retired=true;for(let b of having("style","text"))if(b.text==="⚙"&&b.style.includes("#fff1cd"))destroy(b);for(let b of having('style','children')){if(Array.from(b.children).some(o=>o?.style?.includes('ellipse at 22% 43%')||o?.style?.includes('animation:collidePulse')))destroy(b)}coreOverlay=null}
- if(coreOverlay&&(wasTouch!==pointer.touch||coreOverlay.root.children.length!==3||!coreOverlay.cleanEdge)){destroy(coreOverlay.root);coreOverlay=null}wasTouch=pointer.touch; if(!coreOverlay){for(let b of having('style')){let s=b.style;if(s.includes('ellipse at 22% 43%')||s.includes('top:15%;width:86%')||s.includes('ellipse,#448acf44')||s.includes('left:7%;bottom:11%')||s.includes('width:3.15em')||s.includes('transform:scaleX(.86);color:')||s.includes('border-left:1.3em solid #ee482c'))destroy(b)}coreOverlay=makeTitle();coreOverlay.cleanEdge=true};const {root,prompt,gear}=coreOverlay;root.style=`position:absolute;inset:0;z-index:25;background:linear-gradient(to bottom,#030610 0px,#030610 6px,rgba(3,6,16,0) 3.5vh);opacity:${1-Math.min(1,surge*3)};`;started+=dt
+ if(coreOverlay&&(wasTouch!==pointer.touch||coreOverlay.root.children.length!==3||!coreOverlay.cleanEdge)){destroy(coreOverlay.root);coreOverlay=null}wasTouch=pointer.touch; if(!coreOverlay){for(let b of having('style')){let s=b.style;if(s.includes('ellipse at 22% 43%')||s.includes('top:15%;width:86%')||s.includes('ellipse,#448acf44')||s.includes('left:7%;bottom:11%')||s.includes('width:3.15em')||s.includes('transform:scaleX(.86);color:')||s.includes('border-left:1.3em solid #ee482c'))destroy(b)}coreOverlay=makeTitle();coreOverlay.cleanEdge=true};const {root,prompt,gear}=coreOverlay;root.style=`position:absolute;inset:0;z-index:25;background:linear-gradient(to bottom,#030610 0px,#030610 6px,rgba(3,6,16,0) 3.5vh);opacity:${1-Math.min(1,surge*3)};`;if(surge>.87&&surge<1.21)approach((surge-.87)/.30);started+=dt
  if(!surge&&preferences(v,n,gear.press.pressed||v.settings.pressed||n.pause))return
  if(!surge&&started>.08&&(n.ok||prompt.press.pressed)){ignite()}
  if(surge>1.19)v.mode=2}
