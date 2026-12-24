@@ -96,13 +96,13 @@ export function draw(p,near,driving=false){if(noticeWorld!==p.voyage.destination
  const mobile=pointer.touch,pad=!!v.lt.label,glass='background:linear-gradient(116deg,#132435ee,#070c19ed);border:1px solid #9ac7dc99;border-bottom-color:#ac9df5;box-shadow:0 3px 10px #0005,inset 0 1px #fff2;color:#effaff;border-radius:6px;',type='font:700 clamp(10px,.84vw,15px) Arial;letter-spacing:.045em;white-space:nowrap;',bind=k=>String(v[k].label).replace('PadBack','Touchpad').replace('PadStart','Options'),bw=mobile?Math.min(145,w*.29):Math.max(144,d*1.28),aim=p.shoulder||v.fire.held
  top.style='position:absolute;top:4px;right:6px;display:flex;'+glass
  for(let [b,k] of [[map,'map'],[pause,'pause']]){b.style=type+mid+`padding:0 12px;height:${mobile?43:32}px;cursor:pointer;`;b.text=(mobile?'':(pad?(k==='map'?'Touchpad':'Options'):bind(k))+'  ')+k.toUpperCase()}
- vitals.style=`position:absolute;bottom:6px;left:${d*.76}px;width:${bw+18}px;padding:6px 10px 8px ${d*.17+8}px;display:flex;flex-direction:column;gap:4px;`+glass+pass
+ vitals.style=`position:absolute;bottom:${6+(mobile?Math.min(170,h*.35):0)}px;left:${d*.76}px;width:${bw+18}px;padding:6px 10px 8px ${d*.17+8}px;display:flex;flex-direction:column;gap:4px;`+glass+pass
  name.style=status.style='font:800 10px Arial;color:#c0efff;letter-spacing:.07em;';name.text='HEALTH';status.text=(mobile?'':pad?'L1 + R1  ':bind('ultimate')+'  ')+'ULTIMATE';status.style+='order:1;color:#d5c5ff;';power.style=`height:100%;width:${v.charge}%;background:linear-gradient(110deg,#e872ff,#9485ff,#85ffff);`;health.style+='border-bottom:1px solid #98ffff;';
  reticle.style=`position:absolute;top:${canvas.height/2-y-8}px;left:${canvas.width/2-x-8}px;transform:translate(-50%,-50%);border-radius:50%;width:${aim?13:5}px;aspect-ratio:1;border:1px solid ${aim?'#81faff':'#ffffffbd'};box-shadow:0 0 3px #000;transition:width .1s;`+pass+mid
  let air=p.motion.move.airborne;keys.fight.text=air?'AIR':'HIT';keys.pose.text='ACT';for(let k of [...Object.values(keys),...Object.values(webButtons)]){if(!k.prism){k.style+=glass+'border-radius:50%;font-size:12px;';k.prism=true}}
  dock.style=mobile?hide:'position:absolute;bottom:6px;right:6px;padding:11px 14px;'+glass+type+pass
  dock.text=[bind('fight')+(air?'  DOWN AIR':'  MELEE'),bind('fire')+'  RANGED',bind(sp||v.hero>=17?'spDodge':'trick')+'  GIMMICK',bind(sp&&!pad?'spGarage':'open')+'  VU',...(w>920?[(pad?'D-Pad':bind('one')+'–'+bind('four'))+'  EMOTES']:[])].join('    ·    ')
- rounds.style=(!active&&!mobile||v.hero!==0&&!dp&&!iron&&!sp)?hide:`position:absolute;bottom:78px;left:${d+6}px;padding:7px;`+type+glass
+ rounds.style=(!active&&!mobile||v.hero!==0&&!dp&&!iron&&!sp)?hide:`position:absolute;bottom:${78+(mobile?Math.min(170,h*.35):0)}px;left:${d+6}px;padding:7px;`+type+glass
  um.style=v.charge>=100&&mobile?`position:absolute;left:${d+5}px;bottom:110px;padding:12px 7px;`+glass+type:hide
  if(near)action.style+=glass
  return a}

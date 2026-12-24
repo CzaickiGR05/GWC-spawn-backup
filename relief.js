@@ -1,0 +1,7 @@
+import {column} from './land/ground'
+export const regions={1:[140,95,900],4:[1200,0,240],7:[-6100,2100,10800],9:[0,0,4700],10:[0,0,560],11:[0,0,2600]}
+const store={}
+export function sample(space,x,z){let h=column(x,z,space);return Math.max(0,Math.min(.16,h/regions[space][2]*(space===7?3:space===9?6:1.65)))}
+export function relief(space){if(store[space])return store[space];let b=store[space]={},[x,z,w]=regions[space],c=new OffscreenCanvas(1440,1200),g=c.getContext('2d');g.translate(720,600);let j=-64
+ b.draw=()=>{for(let k=0;k<12&&j<=64;k++,j++){let prev=null;g.beginPath();for(let i=-64;i<=64;i++){let h=sample(space,x+w*i/128,z+w*j/128),u=i*11,v=j*8-h*1408;if(h<=0){prev=null;continue}if(!prev)g.moveTo(u,v);else g.lineTo(u,v);prev=true;g.fillStyle=`rgba(43,${120+Math.min(115,h*1400)},205,.28)`;g.fillRect(u,v,11,10)}g.strokeStyle=j%6?'#75dcff77':'#afffff';g.lineWidth=j%6?1:2;g.stroke()}if(j>64){b.draw=null;c.convertToBlob().then(f=>b.url=URL.createObjectURL(f))}}
+ return b}
