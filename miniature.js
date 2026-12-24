@@ -1,3 +1,4 @@
+import {closeup} from "./shardStories"
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const ringBleeds=having('astral')
@@ -89,6 +90,7 @@ for(let j=0;j<34;j++){let a=j*2.4,d=Math.sqrt(j/34)*1.23,x=d*Math.sin(a),z=d*Mat
  land(-1.046,-.47,.28,.36,()=>C(139,.42));for(let j=-1;j<=1;j++){C(257,.36);pier(-1.031+j*.161,-.47,.11,.11,.14,j?.67:1.06,8);C(159,.47);pier(-1.031+j*.161,-.47,.142,0,j?.81:1.2,.354,8)}
  land(-.956,.57,.239,.258,steel);C(71,.74,.04);B(-.956,.14,.57,.212,.22,.211);C(168,.72,.105);pier(-.956,.57,.112,.052,.36,.38);g.sphere([-.956,.78,.57],.072,9);pier(-.956,.57,.125,.044,.808,.05);rod([-.993,.677,.57],[-1.096,.986,.57],.028);lit();pier(-1.096,.57,.051,.006,.982,.136)
  }
+ if(i<6&&!far)closeup(g,i)
  return
 }
 }, {},{},l)}
