@@ -246,11 +246,12 @@ fn lit(s: Lit) -> vec4f {
  if(camera.space==13.){
  let p=s.at;let N=s.normal;let D=distance(p,camera.at);let view=normalize(camera.at-p);let green=valleyShop(p,vec2f(-77.,-32.));let records=valleyShop(p,vec2f(-165.,-54.));
  let lights=lamplight(p,N);let edge=pow(1.-saturate(dot(N,view)),3.)*(1.-smoothstep(5.,13.,D));
- let ambient=matteOf(s.color*(1.-s.metalness),p,N);let spec=specular(p,N,max(.045,s.roughness),mix(vec3f(.04),s.color,s.metalness));
- var col=ambient*.79+spec+s.color*(vec3f(.046,.068,.079)+lights*.33)+vec3f(.059,.104,.13)*edge;
+ let skyFill=mix(vec3f(.026,.038,.041),vec3f(.118,.17,.19),N.y*.5+.5);
+ let ambient=s.color*(1.-s.metalness)*(skyFill+lights*.96);let spec=specular(p,N,max(.045,s.roughness),mix(vec3f(.04),s.color,s.metalness));
+ var col=ambient*.79+spec+s.color*(vec3f(.019,.023,.031)+lights*.09)+vec3f(.059,.104,.13)*edge;
  let glint=pow(saturate(dot(N,normalize(view+vec3f(.24,.38,.1)))),105.)*(1.-smoothstep(.21,.43,s.roughness))*(1.-smoothstep(3.,6.,D));col+=vec3f(.68,.81,.88)*glint;
- let leafy=smoothstep(.0,.09,s.color.g-max(s.color.r,s.color.b));let fill=green*vec3f(.85,.66+leafy*.68,.4)+records*vec3f(.59,.7,.69);
- col=mix(col,s.color*(fill*(.72+.26*N.y)+lights*.44)+spec*.56,max(green,records))+s.emissive;
+ let leafy=smoothstep(.0,.09,s.color.g-max(s.color.r,s.color.b));let fill=green*vec3f(.63,.56+leafy*.47,.39)+records*vec3f(.47,.56,.59);
+ col=mix(col,s.color*(fill*(.72+.26*N.y)+lights*.23)+spec*.56,max(green,records))+s.emissive;
  let haze=(1.-exp(-max(0.,D-10.)*.0037))*(1.-.86*valleyLens.z);
  return vec4f(fogged(mix(col,vec3f(.052,.081,.099),haze),p),1.);
  }
@@ -316,12 +317,12 @@ fn valleyShop(p:vec3f,center:vec2f)->f32{
  let q=abs(p.xz-center)-vec2f(10.1,6.88);return (1.-smoothstep(-.18,.22,max(q.x,q.y)))*(1.-smoothstep(7.9,8.1,p.y));
 }
 fn valleyPrint(rgb:vec3f)->vec3f{
- let shop=valleyLens.z;let l=dot(rgb,vec3f(.2126,.7152,.0722));let red=smoothstep(.045,.31,rgb.r-max(rgb.g,rgb.b)*1.4);
+ let shop=valleyLens.z;let l=dot(rgb,vec3f(.2126,.7152,.0722));let red=smoothstep(.025,.21,rgb.r-max(rgb.g,rgb.b)*2.7);
  let hot=smoothstep(.18,.92,l)*smoothstep(.0,.25,rgb.r-rgb.b);
- let sat=mix(.69,.99,max(shop,hot))+.33*red;
+ let sat=mix(.69,.93,hot)*(1.-.20*shop)+.30*red;
  let low=(1.-smoothstep(.045,.39,l))*(1.-shop)*(1.-red);
  let x=max(vec3f(0.),mix(vec3f(l),rgb,sat)*mix(1.,exp2(-.35),1.-shop)*mix(vec3f(1.),vec3f(.76,.95,.96),low)*mix(vec3f(1.),vec3f(1.1,.99,.85),hot*(1.-shop)));
- let a=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);
+ let raw=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14);let a=mix(raw,vec3f(dot(raw,vec3f(.21,.72,.07))),.42*smoothstep(.95,3.,l)*(1.-red));
  return a+vec3f(.0028,.0057,.0062)*(1.-smoothstep(.0,.22,l));
 }
 fn valleyGlass(src:vec3f,uv:vec2f)->vec3f{
