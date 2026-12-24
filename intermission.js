@@ -1,3 +1,4 @@
+import {commands} from './commandLine'
 import {cast,worlds} from './catalog'
 import {spin,cleanup} from './fitting'
 import {equipped} from './outfits'
@@ -16,7 +17,7 @@ export function rest(p,n){let v=p.voyage,[x,y,w,h]=canvas.safeArea,t=w<h,hero=ca
  nodes.push(box('position:absolute;inset:0;background:linear-gradient(95deg,#040c18df,transparent 62%,#050e1b66);'),box('position:absolute;top:3%;left:5%;font-size:1.38em;','PAUSED  //  WORLD COLLIDER'),clock=box('position:absolute;top:9%;left:5%;font-size:.8em;color:#9ecfe3;'))
  opts.forEach((a,i)=>add(i,a,`position:absolute;left:5%;width:${t?90:34}%;top:${(t?53:21)+i*(t?5.65:9)}%;height:${t?5:7.8}%;padding-left:1.3em;display:flex;align-items:center;cursor:pointer;color:#b0c1d0;font-weight:500;&:hover{color:white}`))
  nodes.push(box(`position:absolute;right:${t?14:5}%;bottom:${t?48:12}%;width:${t?81:25}%;padding:.75em;${glass}border-left:2px solid #9dfcff;font-size:.94em;line-height:1.45;white-space:pre-line;`,hero.name.toUpperCase()+'   //   '+skin.name+'\n'+worlds[v.destination-1]?.name+'    •    OWLs  '+counts(p)))
- ;['SELECT','RESUME','QUICK MAP'].forEach((a,i)=>add(i+10,(m?'':(pad?['✕','Options','Touchpad']:[v.ok.label,v.pause.label,v.map.label])[i]+'  ')+a,`position:absolute;bottom:0;left:${i*33.33}%;width:33.33%;text-align:center;padding:1em 0;background:#030b1660;font-weight:500;font-size:.78em;cursor:pointer;`))
+ nodes.push(commands(v,[[11,'Resume','Esc','Options'],[12,'Map','M','Touchpad'],[10,'Select','Enter','✕',true]],(k,b)=>keys.push([k,b,b.style]),'left:0;right:0;bottom:0;height:8%;'))
  root=box(`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;color:#ecf6ff;font:800 ${Math.max(11,Math.min(21,w/31,h/43))}px Arial;letter-spacing:.04em;animation:restIn .2s;@keyframes restIn{from{opacity:0}}`,'',nodes)}
  clock.text='SESSION  '+Math.floor((time.now-session)/60)+':'+String(Math.floor(time.now-session)%60).padStart(2,'0')+'    /    GWC'
  let len=keys.length-3;if(n.up||n.down)idx=(idx+len+(n.up?-1:1))%len

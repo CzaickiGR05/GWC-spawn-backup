@@ -1,3 +1,4 @@
+import {commands} from './commandLine'
 import {show,glide,closeStage} from './prism'
 let matrix=false,sub=0,pick=0,jumpAt=0;const stars=new Set()
 import {orrery} from "./orrery"
@@ -163,7 +164,7 @@ export function select(p,nav,photos=[]){
  const a=tall?8:51,b=tall?44:68,d=tall?77:48
  const label=q=>typeof q==='string'?q:q?.name||q?.title||'—'
  if(all.length){add('info',hero.name.toUpperCase()+'  /  '+hero.universe,a,b,d,6,'border-bottom:1px solid #95bcce40;color:#c3efff;');let kit=[hero.primaryMelee||hero.melee,hero.downAirAttack||"Air strike",hero.primaryRanged||hero.primary,hero.uniqueGimmick||hero.gimmick,hero.ultimateMove||hero.ultimate,hero.vu||hero.vehicle];kit.forEach((k,j)=>add(null,['⚔ ','↓ ','◎ ','◇ ','✦ ','▰ '][j]+label(k).split(/[(:—]/)[0],a+(j%3)*d/3,(tall?49:74)+Math.floor(j/3)*(tall?2.48:6),d/3-.3,tall?2.43:5.8,'font-size:.83em;color:#aac5d5;font-weight:500;white-space:normal;line-height:1;overflow-wrap:anywhere;'+enter(j)))}
- ;['back','star','random','more','skins','ok'].forEach((k,j)=>add(k,['BACK',stars.has(idx)?'★':'☆','RANDOM','MORE','SKINS','DEPLOY  ›'][j],1+j*16.45,89,16,9,j===5?'color:#98eeff;':''))
+ if(!search)list.push(commands(v,[['back','Back','Esc','○'],['star',stars.has(idx)?'★':'☆'],['random','Random','R'],all.length>cap&&['more','Next page',']','R2'],['skins','Skins','C','□'],['ok','Deploy','Enter','✕',true]],(k,b)=>buttons.push([k,b])))
  if(search){list.push(...modal);add('filters','FILTER: '+['ALL','FAVORITES','HAS VU','HAS LBO'][pick],16,65,60,8);add('back','CLOSE',10,77,30,8);add('ok','RESULTS',43,77,32,8)}
  root=spawn({select:true,style:`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:100;color:white;font:700 clamp(10px,2.26vmin,21px) Arial;background:linear-gradient(90deg,#04102019,transparent 65%);`,children:list});if(!search)input.style='display:none';return null}
  const layers=[...windows,collider(),box('height:11%;background:#0d171d;border-bottom:2px solid #f5da99;'),panel,...modal]

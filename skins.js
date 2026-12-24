@@ -1,3 +1,4 @@
+import {commands} from './commandLine'
 import {wardrobeLine} from './principal'
 import {reveal} from "./colliderShift"
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
@@ -82,9 +83,7 @@ function layout(p,s){
  nodes.push(spawn({style:rect(rx,top+ih*.04,side,ih*.92)+edge+'height:max-content;max-height:'+ih*.9+'px;overflow-y:auto;border-left:2px solid #a3efff;background:linear-gradient(130deg,#1a2a3bea,#0a1421e8);border-radius:2px 10px 2px 2px;box-shadow:0 8px 26px #0004;',children:details,scroll:{}}))
  const reset=button('reset',center+edge+f(13)+'padding:.56em .9em;background:#0a1c28cc;letter-spacing:.06em;font-weight:900;',touch?'↺ RESET':pad?'R3   RESET':'R   RESET')
  nodes.push(box(rect(stageL,stageB-Math.max(32,33*u),sw,Math.max(32,36*u))+center+'gap:.4em;','',[...(touch?[button('less',center+edge+'width:32px;height:32px;','−')]:[]),reset,...(touch?[button('more',center+edge+'width:32px;height:32px;','+')]:[])]))
- function guide(key,glyph,name,c=ivory){let bits=[hint(glyph,name)];let css=row+'gap:.48em;height:100%;white-space:nowrap;';return key?button(key,css,'',bits):box(css,'',bits)}
- let groups=[guide('equip',touch?'':pad?'✕':'Enter',portrait?'Equip':'Equip Skin','#82c3ff'),guide('back',touch?'':pad?'○':'Esc','Back','#ff7e6e'),guide(null,touch?'':pad?'R':'Drag',touch?'Drag to turn':'Rotate'),...(!touch?[guide(null,pad?'L2 / R2':'Scroll','Zoom')]:[]),...(!portrait&&tabs?[guide('next',touch?'':pad?'L1 / R1':'Q / E',portrait?'Tabs':'Category')]:[])]
- nodes.push(box(rect(x,y+h*.898,w,h*.102)+row+`padding:0 ${inset}px;justify-content:space-between;background:#08101c;border-top:1px solid #acccd547;`+f(portrait?13:16),'',groups))
+ nodes.push(commands({padCheck:{label:pad}},[['back','Back','Esc','○'],[null,touch?'Drag to turn':'Rotate','Drag','R'],!portrait&&!touch&&[null,'Zoom','Scroll','L2 / R2'],!portrait&&tabs&&['next','Category','Q / E','L1 / R1'],['equip','Equip','Enter','✕',true]],(k,b)=>s.keys.push([k,b]),rect(x,y+h*.898,w,h*.102),w))
  s.root=box((first?enter(0,1):'')+';'+abs+'inset:0;font-family:Segoe UI,Arial,sans-serif;color:#edf8ff;z-index:110;','',nodes);s.signature=[x,y,w,h,pad,pointer.touch].join('/')
 }
 function focus(s,t){if(!t||s.skin===t)return;s.skin=t;if(!bust(s.i,t)&&s.queue[0]!==t){s.queue=[t,...s.queue.filter(a=>a!==t)];s.age=0}s.refresh=true;s.reveal=true;tick()}
