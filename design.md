@@ -663,3 +663,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 
 2026-12-24 • Universal Out of Sync death overlay follows local voyage HP, cast/world labels and existing deathSeconds. Mission failures keep their own retry flow; Amity keeps its tidal shot. My pick: cycle eight quips per session.
 2026-12-24 • Obsession destination 7, space 13, Nikki OWL Cassell’s, six map pins. My layout scale: 600m boulevard. Three optional prowler pockets. Chapters inactive.
+
+2026-12-24 · Obsession — Nikki’s House is a walk-through bungalow in space 13. Triangle/E guides the player across the real porch threshold, opens the hinged door and closes it after passage. Left off the hall: guitar and manuscript interactions with Nikki reactions; right: kitchen. No chapter active, VUs stay outside.

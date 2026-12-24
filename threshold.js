@@ -11,7 +11,7 @@ for(let [x,y,z,p] of [[-4.78,1.61,1.66,3.1],[3.52,1.92,-1.48,4.2],[-4.61,1.34,-3
 }
 const say=[["Everything's still right where I left it. Come on in—you don't ever have to leave.",'cdn/value.6b16dd2bdbf161b4b0c12b7f4a7f589137395598bbd3895f12311ed3c6d6b2d9.mp3'],["Still stuck on the ending... wait. No. We already fixed the ending, didn't we?",'cdn/value.9ae24dad137c21ce5b5cb843277fdb1de302c7323f8077b6c7d483c204b32a13.mp3'],['Used to write songs in here before I had someone worth writing about.','cdn/value.a9c2533b07bd825279bcea255c7603b633e88d5dd35157154c1777d649ee5554.mp3']]
 let quiet=0,loops=[],stamp=0,note=0,lock=0
-export function hush(){for(let s of loops)s.stop(.3);loops=[];quiet=0}
+export function hush(){if(bar){destroy(bar);bar=null}cross=null;for(let s of loops)s.stop(.3);loops=[];quiet=0}
 export function home(p,hint){let a=p.at,v=p.voyage,x=a.x+195,z=a.z-100,t=time.now,inside=Math.abs(x)<5.4&&Math.abs(z)<4.86&&a.y<7.6;quiet+=((inside?1:0)-quiet)*.055
 if(inside&&!loops.length)loops=['cdn/sfx-quiet-bungalow-room-tone-loop.mp3','cdn/sfx-faint-old-refrigerator-motor-hum-loop.mp3','cdn/sfx-gentle-dusty-vinyl-crackle-loop.mp3'].map(n=>sound(n,null,{gain:0,loop:true}));if(loops.length){loops[0].gain=quiet*.13;loops[1].gain=quiet*.115/(1+Math.hypot(x-2,z+4)*.6);loops[2].gain=quiet*(z<0&&x<0?.065:.01)}
 if(inside&&p.motion.move.stands&&Math.hypot(p.motion.move.x,p.motion.move.z)>.55&&stamp<t){stamp=t+1.17;sound('cdn/sfx-soft-step-on-creaking-hardwood-floor.mp3',null,{gain:.17,rate:.95+.1*Math.random()})}
