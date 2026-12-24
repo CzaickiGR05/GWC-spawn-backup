@@ -29,6 +29,7 @@ function layout(){
   let radius=Math.min(.84,canvas.width/canvas.height*.377),phase=a*.676
   let px=radius*Math.sin(phase),py=.078-.11*px-.135*Math.cos(phase)
   let depth=8.23+.34*b*b,u=Math.min(1,Math.max(0,3-b)),s=Math.min(1,radius/.65)*(1-.29*Math.min(2,b))*u*u*(3-2*u)
+  o.pickX=canvas.width*.5+px*canvas.height/.978;o.pickY=canvas.height*(.5-py/.978);o.pickSize=s*canvas.height*1.6/depth
   let c=Math.cos(.23),sn=Math.sin(.23)
   o.at=[12,px*depth,1002.32-(tall?.45:0)+depth*(py*c-sn),8-depth*(c+py*sn)];o.rotation.y=.24*Math.sin(time.now*.53)+a*.71;o.size=[s,s,s]
  }
@@ -47,7 +48,7 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newRail){destroy(ui);ui=nu
  let id=[tab,field.text,lbo,openOnly,fav.size].join(':');if(id!==previous){previous=id;offset=0;row=(tab===7?recent:worlds.map((w,i)=>i)).filter(i=>{let w=worlds[i];return (!tab||tab===7||tab===6&&fav.has(i)||types[i]===tab)&&(!openOnly||w.spawn)&&(!lbo||missions(i).length)&&(w.name+' '+w.franchise).toLowerCase().includes(field.text.toLowerCase())});if(row.length&&!row.includes(chosen))chosen=row[0]}
  if(!modal&&row.length){let move=d=>choose(row[(row.indexOf(chosen)+d+row.length)%row.length],Math.abs(d)===1?d:undefined);if(key==='left'||key==='right')move(key==='left'?-1:1);if(key==='random')move(1+Math.floor(Math.random()*Math.max(1,row.length-1)));if(key==='go'){zoom=.001;zoomStart=time.now;cue(3)}
  if(pointer.wheel||time.now>until&&(v.lt.held||v.rt.held||key==='up'||key==='down')){scrub(pointer.wheel<0||v.lt.held||key==='up'?-1:1);until=time.now+.18;pointer.wheel=0}
- if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y,target:pointer.thing?.miniature};let dx=pointer.x-drag.x;if(Math.abs(dx)+Math.abs(pointer.y-drag.y)>10)drag.moved=true;if(row.length>20&&canvas.width>canvas.height&&pointer.x<canvas.safeArea[0]+canvas.width*.04){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
+ if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y,target:shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<1)?.miniature};let dx=pointer.x-drag.x;if(Math.abs(dx)+Math.abs(pointer.y-drag.y)>10)drag.moved=true;if(row.length>20&&canvas.width>canvas.height&&pointer.x<canvas.safeArea[0]+canvas.width*.04){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
  let active=row.length?chosen:-1;if(playing!==active){music?.stop(.4);playing=active;music=active<0?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
  let token=[active,id,v.padCheck.label,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token)return;sig=token
  let count=row.length>1?7:row.length
