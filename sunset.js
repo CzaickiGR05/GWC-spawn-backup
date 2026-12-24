@@ -30,10 +30,13 @@ for(let s of [-1,1]){block(-195+s*3.27,.68,106.97,4.24,1.52,.17);for(let u of [1
 for(let [x,z] of [[-165,-47],[-77,-25],[21,-25],[99,-25]])for(let s of [-1,1])block(x+s*5.97,1.8,z,8.95,2.44,.16)
 
 for(let [x,z,s] of stores){let n=30+(stores.findIndex(a=>a[0]===x&&a[1]===z)*7%17);block(x,3.22,z+s*.71,9.56,.36,1.4);block(x+2*s,5.52+n%4*.64,z-s*5,2.5,1.19,2.2)}
-function put(x,z,n,r=0){if(n>=90)solid(x,z,.46,.46,3.8);else if(n===80)block(x,.45,z,1.9,.9,.6,0,r);else if(n===70)solid(x,z,1.5,.71,1.06);return add(x,0,z,{...(n===70||n===80?{curbside:n===70?6:11}:{nightBlock:n}),rotation:[0,r,0]})}
+function put(x,z,n,r=0){if(n>=90||n===60){let rad=n===60?.67:n===91?1.48:3.71;if(!clear(x,z,rad,rad))return;}if(n>=90)solid(x,z,.46,.46,3.8);else if(n===80)block(x,.45,z,1.9,.9,.6,0,r);else if(n===70)solid(x,z,1.5,.71,1.06);return add(x,0,z,{...(n===70||n===80?{curbside:n===70?6:11}:{nightBlock:n}),rotation:[0,r,0]})}
 function solid(x,z,w,d,h){add(x,h/2,z,{size:[w,h,d],passable:false})}
 function car(x,z,r=0){put(x,z,50+id++%8,r);solid(x,z,r===pi/2?4.35:1.84,r===pi/2?1.84:4.35,1.38)}
-function garden(x,z,n,r=0){add(x,0,z,{arroyo:n,rotation:[0,r,0]});if(n<5)solid(x,z,.32,.32,2.55);if(n>=20)block(x,.75,z,2.19,1.5,1.54,0,r)}
+const access=[[-195,108,117.1,1.25],[-206,98,118.7,3.55]]
+for(let [x,z,s] of [...homes,[-221,104,1]]){let end=z+s*({65:15.6,104:14.6,143:17.6,'-89':14.6,'-60':13}[z]);for(let [u,v,w] of [[x,z+s*5,1.09],[x-s*6.47,z-s*6,1.85]])access.push([u,Math.min(v,end),Math.max(v,end),w])}
+function clear(x,z,w,d){return !access.some(([u,a,b,r])=>Math.abs(u-x)<r+w&&z+d>a&&z-d<b)}
+function garden(x,z,n,r=0){if(n<20&&!clear(x,z,n<5?2.7:2.12,n<5?2.7:1.12))return;add(x,0,z,{arroyo:n,rotation:[0,r,0]});if(n<5)solid(x,z,.32,.32,2.55);if(n>=20)block(x,.75,z,2.19,1.5,1.54,0,r)}
 for(let j=-5;j<5;j++){
  let x=j*60+30
  if(j!==0&&j!==1){for(let k=0;k<9;k++){let u=x-20+k*5,v=79+2.21*Math.sin(k*2.31+j);if(k%3!==1)garden(u,v,(k+j+8)%5);garden(u-1,v+1,5+(k+j+8)%5);garden(u+1,84,6+k%3)}
@@ -42,7 +45,7 @@ for(let j=-5;j<5;j++){
  if(j< -3||j>=1)for(let k of [-18,-4,13]){garden(x+k,-81,1+(k+20)%4);garden(x+k+2,-80,7)}
  for(let k of [-16,14])garden(x+k,38,6+(j+5)%3)
 }
-for(let [x,z] of [[-209,104],[-188,96],[-214,94],[-188,104],[8,68],[51,61],[12,109],[50,108],[67,114],[112,113]]){garden(x,z,2);garden(x+1,z+1,7)}
+for(let [x,z] of [[-209,104],[-188,96],[-213,94],[-188,104],[8,68],[51,61],[12,109],[50,108],[67,114],[112,113]]){garden(x,z,2);garden(x+1,z+1,7)}
 for(let [x,z] of [[-173,-63],[-170,-63],[-85,-41],[14,-41],[106,-41],[112,-34],[-139,-63]])garden(x,z,20+Math.abs(x)%3,Math.PI)
 // Magnolia service courts. Keep the east-west parking aisle open.
 for(let [n,x,z,w,d,h,title] of [[0,-90,-70,32,12,5.7,'VALLEY  TIRE   •   BRAKES   &   ALIGNMENT'],[1,-30,-70,28,10,4.5,'TAQUERÍA   LAS   PALMAS'],[2,30,-69,34,14,8,'STAGE   12    /    SCENIC   WORKS']]){
@@ -61,19 +64,19 @@ for(let [j,[x,z,s]] of stores.entries()){
  if(j%2===1)lamp(x,2.9,z+s*2.1,19,35+j*19%175)
  if(j%3===1)garden(x,z-s*13.45,20+j%4,r+pi)
 }
-function neighbor(j,x,z,s){let r=s===1?0:pi;for(let n of [j%16,16+(Math.floor(j/16)*5+j*7)%16,(j<123&&(z===104||z===-60)?80:z===104?48:z===65||z===-89?64:32)+(j*3+7)%16])add(x,0,z,{neighborsWest:n,rotation:[0,r,0]});solid(x,z,10.8,10,3.55);let u=j%16,v=(Math.floor(j/16)*5+j*7)%16,wide=u%3===0?3.2:4.84
+function neighbor(j,x,z,s){let r=s===1?0:pi;for(let n of [j%16,16+(Math.floor(j/16)*5+j*7)%16,(z===-60?96:z===104?(j<123?80:48):z===65?64:z===-89?48:32)+(j*3+7)%16])add(x,0,z,{neighborsWest:n,rotation:[0,r,0]});solid(x,z,10.8,10,3.55);let u=j%16,v=(Math.floor(j/16)*5+j*7)%16,wide=u%3===0?3.2:4.84
 roof(x,z,5.73,5.72,1.24+v%5*.26,v%3===0?1.76:5.73,3.58,v%3===1)
 let cx=v%2?3:-3;block(x+s*(v%3===1?-2:cx),5,z+s*(v%3===1?-cx:-2),.88,1.88,.9)
 if(v%4<2)block(x+(v%3===1?s*3.7:0),3.53+(1.24+v%5*.26)*.55,z+(v%3===1?0:s*3.7),2.5,(1.24+v%5*.26)*.65,2.5)
 block(x,2.86,z+s*5.93,wide*2+.4,.24,2.52);if(j<123&&(z===104||z===-60)){b(x,0,z-17.6,15.3,1.44,.14,2);for(let side of [-1,1])b(x+side*7.55,0,z-12.26,.11,1.36,10.7,2)}else solid(x,z-s*7,15.22,.15,1.39);solid(x+s*7.55,z-s*.48,.15,13,1.31)
-for(let a of [-1,1]){solid(x+a*3.26,z+s*10,4.34,.25,.84);solid(x+a*(2.3+.18*((j*3+7)%16%5)),z+s*7.58,2.64,.83,.72);for(let h of [1.25,wide-.16])solid(x+a*h,z+s*6.69,.19,.2,2.79);if(u%4!==1)solid(x+a*(wide+1.12)/2,z+s*6.69,wide-1,.13,1.05)}
+for(let a of [-1,1]){solid(x+a*3.23,z+s*10,4.12,.25,.84);solid(x+a*(2.56+.15*((j*3+7)%16%5)),z+s*7.58,2.64,.83,.72);for(let h of [1.25,wide-.16])solid(x+a*h,z+s*6.69,.19,.2,2.79);if(u%4!==1)solid(x+a*(wide+1.12)/2,z+s*6.69,wide-1,.13,1.05)}
 if(j%3===1)lamp(x+s,2,z+s*5.74,3.4,62)}
 for(let [j,[x,z,s]] of homes.entries()){
- neighbor(j,x,z,s);put(x+s*5,z+s*8,90+j%3);put(x-s*3,z+s*6.4,60)
+ neighbor(j,x,z,s);put(x+s*3.45,z+s*8.41,91);put(x-s*3,z+s*8.8,60)
  if(j%4===1)car(x-s*6.42,z+s*8,s===1?0:pi)
  if(z===104||z===-60){let v=z-13;add(x,-1.13,v,{size:[10,2.16,5],passable:true,'water/body':{waves:[.027,.65],clear:4,meet:.05},color:[.76,.12,202]});b(x,-2.15,v,10.3,.16,5.3,3);for(let s of [-1,1]){b(x,-2.04,v+s*2.65,10.3,2,.3,8);b(x+5.15*s,-2.04,v,.3,2,5,8);b(x,-.09,v+s*3.04,12,.15,1.08,0);b(x+5.5*s,-.09,v,1,.15,5,0)}lamp(x,.23,v,1.2,200)}
 }
-add(-195,0,100,{freemanPlace:true});solid(-195,100,11,10,3.8);solid(-206,94,6,8,3);b(-195,0,106,11, .50,2.2,2);add(-191.04,2,110,{size:[.82,4,.82],passable:false,"physics/body":{fixed:true,shape:"capsule"}});add(-191,0,110,{porchOak:true});for(let j=0;j<3;j++)b(-195,0,107.26+j*.34,2.24,.38-j*.12,.34,2);for(let s of [-1,1]){solid(-195+s*3.26,106.96,4.24,.16,1.48);block(-191+s*.73,3.55,110,.44,2.5,.44,0,0,-s*.56)}lamp(-194.1,2.42,105.91,4.2,69);lamp(-195,2.7,106.4,2.6,70);neighbor(123,-221,104,1);put(-213,112,90)
+add(-195,0,100,{freemanPlace:true});solid(-195,100,11,10,3.8);solid(-206,94,6,8,3);b(-195,0,106,11, .50,2.2,2);add(-191.04,2,110,{size:[.82,4,.82],passable:false,"physics/body":{fixed:true,shape:"capsule"}});add(-191,0,110,{porchOak:true});for(let j=0;j<3;j++)b(-195,0,107.26+j*.34,2.24,.38-j*.12,.34,2);for(let s of [-1,1]){solid(-195+s*3.26,106.96,4.24,.16,1.48);block(-191+s*.73,3.55,110,.44,2.5,.44,0,0,-s*.56)}lamp(-194.1,2.42,105.91,4.2,69);lamp(-195,2.7,106.4,2.6,70);neighbor(123,-221,104,1);put(-212,112,91)
 for(let j=-5;j<5;j++){
  let x=j*60+30
  for(let s of [-1,1]){
@@ -87,10 +90,10 @@ for(let j=-5;j<5;j++){
  add(x+3,0,10,{curbside:8});solid(x+3,10,.29,.29,10)
  if(j!==-4)car(x-5,35,pi/2)
  if(j!==-3&&j!==-2&&j!==1&&j!==0)car(x+13,-35,pi/2)
- for(let z of [40,128,-102,159]){put(x+20,z===128?130:z,90);put(x-18,z===128?130:z,91);prop(x,z,3);lamp(x,6,z,35);put(x+3,z,60)}
+ for(let z of [40,128,-102,159]){put(x+20,z===128?130:z,90);put(x-18,z===128?130:z,91);prop(x+3.6,z,3);lamp(x+3.6,6,z,35);put(x-3,z,60)}
  for(let k=0;k<66;k++){let u=x-30+k*.9,w=-116-43*(.5+.49*Math.sin(u*17.83+k*.75));if(Math.abs(w+132+9*Math.sin(u*.052))<3.1)continue;let y=coast(u,w)-4,r=.55+.48*Math.sin(u*.61)**2;if(k%18===2){add(u,y-.32,w,{nightBlock:90,size:[.53,.45,.53]});block(u,y+1,w,.29,2.3,.29)}else if(k%7===0){add(u,y-.58,w,{chaparral:2,size:[r*2,r*2,r*2],passable:false})}else add(u,y-.28,w,{chaparral:k%2,size:[r,r,r]})}
 }
-for(let x of [-270,-210,-150,-90,-30,30,90,150,210,270]){let z=x===-150?-73:-43;for(let k=-6;k<=6;k++)b(x+3*k,0,z,.087,.02,5,0,false);for(let k of [-5,-2,1,4])if(Math.abs(x+3*k+165)>6&&x!==90)car(x+3*k+1.5,z);put(x-20,z,91)}
+for(let x of [-270,-210,-150,-90,-30,30,90,150,210,270]){let z=x===-150?-73:-43;for(let k=-6;k<=6;k++)b(x+3*k,0,z,.087,.02,5,0,false);for(let k of [-5,-2,1,4])if(Math.abs(x+3*k+165)>6&&x!==90&&clear(x+3*k+1.5,z,1,3))car(x+3*k+1.5,z);put(x-20,z,91)}
 for(let x of [-180,-174,-153,-147,-135,-126])car(x,-36)
 for(let x of [-153,-135,-111,-92,-68,10,75,105]){put(x,-16,90);put(x+2,-16,60);b(x,.01,-16,5,.23,1.4,2,false);if(![-68,10,75].includes(x))car(x+5,-16)}
 for(let x of [-158,-172,-82,-72,95,103,15,26]){let z=x< -120?-43:-22;put(x,z,60);put(x+2,z,80)}
@@ -101,6 +104,6 @@ add(90,0,0,{dingbat:true});solid(90,60,39,8,6.8);solid(90,65,3.8,.6,1.72);block(
 for(let s of [-1,1]){let x=90+s*15;solid(x,73,9,18,6.8);solid(x,104,9,8,6.8);block(x,4.9,91,9,3.8,18);solid(x+s*4.29,91,.42,18,3);block(90+s*9.39,3.11,86,2.26,.22,44);block(90+s*9.45,6.52,86,2.36,.16,44);block(90+s*8.31,3.75,83,.09,1.05,34);block(90+s*8.31,3.75,105,.09,1.05,6);block(90+s*7.35,3.11,101,2.1,.22,2);for(let k=0;k<18;k++)b(90+s*7.35,0,107.95-k*.34,1.8,(k+1)*3.22/18,.345,0);for(let a of [-1,1])block(90+s*7.35+a*.88,2.11,105.06,.07,1.02,6.92,.485);for(let z of [65,70,75,80,82,88,94,100,107.8])solid(90+s*8.53,z,.32,.32,6.44);for(let z of [82,88,94,100])solid(90+s*10.86,z,.52,.52,3);solid(x,108.8,9,1.11,.88);for(let z of [71,82,94,104]){lamp(90+s*9,5.43,z,10);lamp(90+s*9,2.33,z,7)}prop(90+s*5,73,1);lamp(x,3.2,110,19);for(let z of [85,97])car(x,z,pi/2)}
 for(let j=-14;j<=14;j++){let x=j*21;add(x,0,173,{curbside:10});solid(x,173,18,.28,.88);if(j%3===0)lamp(x,5,165,41)}for(let s of [-1,1])for(let j=-4;j<=6;j++){add(308*s,0,j*24,{curbside:10,rotation:[0,pi/2,0]});solid(308*s,j*24,.28,18,.88)}
 loops=['cdn/sfx-night-crickets-ocean-surf-and-snapping-twig-loop.mp3','cdn/sfx-warm-vinyl-crackle-indie-guitar-loop.mp3','cdn/sfx-bar-clatter-muffled-bass-loop.mp3','cdn/sfx-italian-restaurant-murmur-plates-loop.mp3','cdn/sfx-small-waves-folding-onto-sand-surf-foam-hiss-loop.mp3'].map(x=>sound(x,null,{gain:.001,loop:true}))}
-export function step(){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=v.seat?.at||p.at;if(a.space===13&&v.inGame&&v.mode>=3){if(!song)song=sound('cdn/can-u-sleep-with-me-ambient-knt009nx.mp3',null,{loop:true,gain:.31,group:'music'})}else if(song){song.stop(.4);song=null}if(a.space!==13||!v.inGame){if(list.length){for(let t of list)destroy(t);list=[];lamps=[];traffic=[];for(let s of loops)s.stop(.3);hint.style=pulse.style='display:none'}return}if(list.length&&!list[0].magnoliaMews){for(let o of list)destroy(o);for(let s of loops)s.stop(.2);list=[];traffic=[];lamps=[]}if(!list.length){build();list[0].magnoliaMews=true};let x=a.x,z=a.z,d=(u,b)=>Math.hypot(x-u,z-b),t=time.now;for(let [i,l] of traffic.entries()){let f=(t+Math.floor(i/2)*.9)%14,k=f<7?5:f<9?4:3;if(l.curbside!==k)l.curbside=k}
+export function step(){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=v.seat?.at||p.at;if(a.space===13&&v.inGame&&v.mode>=3){if(!song)song=sound('cdn/can-u-sleep-with-me-ambient-knt009nx.mp3',null,{loop:true,gain:.31,group:'music'})}else if(song){song.stop(.4);song=null}if(a.space!==13||!v.inGame){if(list.length){for(let t of list)destroy(t);list=[];lamps=[];traffic=[];for(let s of loops)s.stop(.3);hint.style=pulse.style='display:none'}return}if(list.length&&!list[0].clearAprons){for(let o of list)destroy(o);for(let s of loops)s.stop(.2);list=[];traffic=[];lamps=[]}if(!list.length){build();list[0].clearAprons=true};let x=a.x,z=a.z,d=(u,b)=>Math.hypot(x-u,z-b),t=time.now;for(let [i,l] of traffic.entries()){let f=(t+Math.floor(i/2)*.9)%14,k=f<7?5:f<9?4:3;if(l.curbside!==k)l.curbside=k}
 let gains=[.14,.26-d(-165,-52)*.01,.29-d(99,-31)*.014,.26-d(21,-28)*.01,.21-Math.min(330-Math.abs(x),190-Math.abs(z))*.006];loops.forEach((s,i)=>s.gain=Math.max(0,gains[i]));if(!v.seat&&(Math.abs(x)>380||Math.abs(z)>240||a.y< -16))p.at=[13,-165,5,-34];let k=[d(-165,-58),d(-77,-32),999,d(99,-35),d(-195,105)].findIndex(r=>r<4);if(d(-77,-25)<12&&t>last){last=t+16;sound('cdn/sfx-dry-twig-snap-low-cello-whisper.mp3')}
 if(k>=0&&v.mode===3&&!v.seat){hint.style='position:absolute;bottom:21%;left:50%;transform:translateX(-50%);padding:12px;font:bold 15px Arial;'+smokedPanel;hint.text=t<until?'OBSESSION   /   '+(k===1?'ONE WISH WILLOW':'LBO  ·  CHAPTERS INACTIVE'):'E  /  △    '+(k===1?'Inspect One Wish Willow':stops[k][0]+'   /   Story hub');if(v.use.pressed||hint.press.pressed){until=t+2;sound('cdn/sfx-dry-twig-snap-low-cello-whisper.mp3');if(k===1)page.moment('Just one wish',4,3)}}else hint.style='display:none';pulse.style=k===1&&until>t?`position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 130px #df0028;opacity:${(until-t)*.4}`:'display:none'}}
