@@ -9,16 +9,20 @@ export function step(dt){let p=mainCamera?.eye?.own,v=p?.voyage,a=v?.seat?.at||p
 // Reconcile the actual island, not flags left behind by a live edit.
 if(!items.length||!(items.auditAt>time.now)){
  if(!items.length&&p.at.x===42&&p.at.z===62)mainCamera.eye.look.tilt=.22
- const tiles=[],villagers=[];let sea
+ const tiles=[],villagers=[],gardenTiles=[];let sea
  items=[]
  for(let o of having('voxelTrip','at')){
   if(o.at.space!==10)continue
   if(o.quarry!==undefined){if(tiles[o.quarry]){destroy(o);continue}tiles[o.quarry]=o}
   else if(o.water?.body){if(sea){destroy(o);continue}sea=o}
+  else if(o.eyeblossom!==undefined)gardenTiles[o.eyeblossom]=o
   else if(o.trader) villagers.push(o)
   items.push(o)
  }
  for(let id=0;id<768;id++)if(!tiles[id])add([10,id%16*36-288,0,Math.floor((id%256)/16)*36-288],{quarry:id,passable:false})
+ for(let x=11;x<=14;x++)for(let z=5;z<=8;z++){
+  let id=x+z*16;if(!gardenTiles[id])add([10,x*36-288,0,z*36-288],{eyeblossom:id,passable:true})
+ }
  if(!sea)add([10,0,-41.35,0],{passable:false,color:[.48,.16,255],size:[1800,80,1800],'water/body':{clear:11,waves:[.08,.16]}})
  for(let i=0;i<6;i++){let o=villagers[i]||add([10,0,6,102],{trader:true,rotation:[0,0,0],passable:true});o.route=i+1}
  // Derive light anchors from existing source blocks, not the biome or the player.
