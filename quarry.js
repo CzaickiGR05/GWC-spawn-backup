@@ -6,7 +6,7 @@ export const schema='u16',local=true,bounds=180,attributes={rock:'float32x4'}
 const rgb=colors.map(s=>s.match(/../g).map(a=>(parseInt(a,16)/255)**2.2))
 let groups=null
 export function mesh(m,l,t){let n=t.quarry%256,X=n%16*36-288,Z=Math.floor(n/16)*36-288
-if(!groups?.islandV7){groups={islandV7:true};structures((x,y,z,w,h,d,k,leaf,mask)=>{let i=(leaf?256:0)+Math.floor((x+288)/36)+16*Math.floor((z+288)/36);(groups[i]??=[]).push([x-w/2,y,z-d/2,w,h,d,k,false,mask])})}
+if(!groups?.islandV8){groups={islandV8:true};structures((x,y,z,w,h,d,k,leaf,mask)=>{let i=(leaf?256:0)+Math.floor((x+288)/36)+16*Math.floor((z+288)/36);(groups[i]??=[]).push([x-w/2,y,z-d/2,w,h,d,k,false,mask])})}
 function box(x,y,z,w,h,d,k,top=false,mask=63){let col=rgb[k],p=(i)=>m.vertex(x-X+(i&1)*w,y+(i>>1&1)*h,z-Z+(i>>2)*d,...col,k===21&&h>.2&&h<2&&d<=1.51?33:k),q=(a,b,c,e)=>{p(a);p(b);p(c);p(a);p(c);p(e)};if(mask&1)q(2,6,7,3);if(top)return;if(mask&2)q(0,1,5,4);if(mask&4)q(0,2,3,1);if(mask&8)q(4,5,7,6);if(mask&16)q(0,4,6,2);if(mask&32)q(1,3,7,5)}
 if(t.quarry<256)for(let x=X;x<X+36;x++)for(let z=Z;z<Z+36;z++){let y=ground(x,z),k=mat(x,z,y),low=Math.min(y,ground(x-1,z),ground(x+1,z),ground(x,z-1),ground(x,z+1));if(y===24&&k===18)low=24-Math.floor(4+(.5+.5*Math.cos(Math.hypot(x-210,z-167)*.085))*16);if(k===0&&y-low>1){box(x,low,z,1,y-low-1,1,32);box(x,y-1,z,1,1,1,k)}else box(x,low,z,1,y-low,1,k,low===y)}else for(let a of groups[t.quarry-256]||[])box(...a)}
 export const shader=`var<storage,read> meadowCells:array<u32>;
@@ -48,6 +48,23 @@ if(k>=34.&&k<=37.){
  let avg=c.rock.rgb*select(.93,1.24,k==34.)*(.87+.26*cluster);
  a=mix(a,avg,smoothstep(.34,1.55,span)*.86);
 }
+if(k>=38.&&k<=53.){
+ let px=vec2i(floor(fract(uv)*16.));let h=hash(u32(px.x),u32(px.y));let side=abs(c.normal.y)<.5;
+ if(k==38.||k==41.){
+  let row=px.y/4;let seam=px.y%4==0||px.x==(row*9+5)%16;
+  let line=hash(u32(px.x/5),u32(px.y));a=c.rock.rgb*(.68+.31*line.x+.23*h.x)*select(1.,.56,seam)*select(.93,1.,px.y%4!=1);
+ }else if(k==39.||k==42.){
+  let stripe=hash(u32(px.x),u32((px.y+px.x%4)/6));a=c.rock.rgb*(.38+.95*stripe.x+.25*h.y);
+  if(!side){let d=abs(vec2f(px)-7.5);let ring=i32(max(d.x,d.y));a=select(vec3f(.53,.33,.135),vec3f(.25,.153,.07),k==42.)*(.68+.29*h.z)*select(1.,.63,ring%2==0);if(ring>=7){a=c.rock.rgb*.69;}}
+ }else if(k==40.||k==51.){
+  let p16=vec2f(px);let cell=vec2i(floor(p16/4.));var first=99.;var second=99.;var stone=0.;
+  for(var j=-1;j<=1;j++){for(var i=-1;i<=1;i++){let at=cell+vec2i(i,j);let rr=hash(u32(at.x+4)%4u,u32(at.y+4)%4u);let dif=p16-(vec2f(at)+rr.xy*.85+.075)*4.;let d=dot(dif,dif);if(d<first){second=first;first=d;stone=rr.z;}else{second=min(second,d);}}}
+  a=c.rock.rgb*(.62+.43*r+.48*stone)*select(1.,.41,second-first<2.55);if(k==51.&&h.x+stone>1.09){a*=vec3f(.48,.78,.28);}
+ }else if(k==43.||k==44.){a=c.rock.rgb*(.83+.13*h.x)*select(1.,1.48,px.x==0||px.y==0||(px.x+px.y)%11==0);}
+ else if(k==46.){a*=.83+.34*hash(u32(px.x/4),u32(px.y/2)+u32(camera.time*3.)).x;}
+ else if(k==52.){a*=select(.94,.39,side&&(px.y==3||px.y==12));}
+ else if(k==47.||k==48.||k==53.){a=c.rock.rgb*(.86+.17*r);}
+}
 if(k==10.&&r>.96){a=vec3f(.02,.69,.77);}
 let range=distance(camera.at,p);let fog=smoothstep(5.,82.,range);
 // Mist belongs to the surface's biome, not the observer's.
@@ -62,5 +79,5 @@ let pulse=.93+.07*sin(camera.time*8.+floor(p.z));
 let gem=select(0.,1.19,k==15.||k==22.||k==10.&&r>.96);
 let flame=select(0.,3.53*pulse,k==12.);
 let portal=select(0.,3.7+.7*cos(camera.time*3.+p.y),k==20.);
-let lantern=select(0.,2.95*pulse,k==33.);
-return Lit(a,p,c.normal,.91,0.,a*(gem+flame+portal+lantern));}`
+let lantern=select(0.,2.95*pulse,k==33.||k==49.);
+return Lit(a,p,c.normal,.91,0.,a*(gem+flame+portal+lantern+select(0.,.35,k==43.||k==47.)));}`
