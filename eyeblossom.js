@@ -6,16 +6,16 @@ export function mesh(m,l,t){
  function quad(a,b,c,d,k,seed=0){let v=(p,u,w)=>m.vertex(p[0]-X,p[1],p[2]-Z,u,w,k,seed);v(a,0,0);v(b,1,0);v(c,1,1);v(a,0,0);v(c,1,1);v(d,0,1)}
  function plant(x,y,z,w,h,k,r){for(let s of [-1,1])quad([x-w,y,z-w*s],[x+w,y,z+w*s],[x+w,y+h,z+w*s],[x-w,y+h,z-w*s],k,r)}
  for(let [x,y,z,len] of moss){if(x<X||x>=X+36||z<Z||z>=Z+36)continue
- for(let i=0;i<len;i++)plant(x+.5,y-i-1,z+.5,.39,1,i===len-1?3:2,rand(x+i,z))}
+ for(let i=0;i<len;i++)plant(x+.5,y-i-1+.017,z+.5,.39,.962,i===len-1?3:2,rand(x+i,z))}
  for(let x=X;x<X+36;x++)for(let z=Z;z<Z+36;z++){
   if(zone(x,z)!==4||floor.has(x*512+z))continue
   let y=ground(x,z);if(y<1)continue
   let trail=path(x,z),r=rand(x+62,z-98),a=rand(x-6,z),b=rand(x,z-8),cx=x+.3+.4*a,cz=z+.3+.4*b
   if(r<(trail?.17:.46)){
-   let Y=y+.058;quad([x,Y,z],[x+1,Y,z],[x+1,Y,z+1],[x,Y,z+1],4,r)
+   let Y=y+.075;quad([x,Y,z],[x+1,Y,z],[x+1,Y,z+1],[x,Y,z+1],4,r)
    for(let [u,v] of [[1,0],[-1,0],[0,1],[0,-1]]){
     let xx=x+.5+u*.5,zz=z+.5+v*.5;let H=ground(x+u,z+v)>y||floor.has((x+u)*512+z+v)
-    let ax=xx-.009*u,bz=zz-.009*v,h=H?.49:.059
+    let ax=xx-.031*u,bz=zz-.031*v,h=H?.49:.073
     quad([ax-.5*v,y,bz-.5*u],[ax+.5*v,y,bz+.5*u],[ax+.5*v,y+h,bz+.5*u],[ax-.5*v,y+h,bz-.5*u],H?5:4,r)
    }
    y=Y
@@ -42,11 +42,11 @@ fn sprout(c:VertexOutput)->i32{
 }
 fn keep(c:VertexOutput)->bool{return sprout(c)>0&&distance(camera.at,c.at)>.26;}
 fn fragment(c:VertexOutput)->Lit{
- let k=sprout(c);let f=vec2u(floor(c.sprig.xy*16.));let r=hash(f.x+u32(c.sprig.w*810.),f.y);let v=c.sprig.y;
+ let span=max(fwidth(c.sprig.x),fwidth(c.sprig.y))*16.;let k=sprout(c);let f=vec2u(floor(c.sprig.xy*16.));let r=hash(f.x+u32(c.sprig.w*810.),f.y);let v=c.sprig.y;
  var a=vec3f(.208,.25,.204)*(.44+v*.68)*(.55+r.x*.79);
  if(k==2){a=vec3f(.146,.174,.15)*(.4+r.x*.45+hash(f.x,1u).y*.75);}
  if(k==4){a=vec3f(.31,.353,.299)*(.5+r.z*.77+.23*hash(f.x/2u,f.y/2u).x);}
  if(k==6){a=vec3f(.61,.54,.59)*(.48+r.x*.39+v*.19);}
  if(k==9){a=vec3f(.072,.056,.06);}
  if(k==8){a=vec3f(.94,.26,.009)*(.75+r.y*.39);}
- return Lit(a,c.at,c.normal,.97,0.,select(vec3f(0.),a*.48,k==8));}`
+ if(k==4){a=mix(a,vec3f(.31,.353,.299),.9*smoothstep(.35,1.4,span));}return Lit(a,c.at,c.normal,.97,0.,select(vec3f(0.),a*.48,k==8));}`

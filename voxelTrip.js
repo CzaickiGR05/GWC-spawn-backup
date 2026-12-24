@@ -15,7 +15,7 @@ if(!items.length||!(items.auditAt>time.now)){
   if(o.at.space!==10)continue
   if(o.quarry!==undefined){if(tiles[o.quarry]){destroy(o);continue}tiles[o.quarry]=o}
   else if(o.water?.body){if(sea){destroy(o);continue}sea=o}
-  else if(o.eyeblossom!==undefined)gardenTiles[o.eyeblossom]=o
+  else if(o.eyeblossom!==undefined){if(gardenTiles[o.eyeblossom]){destroy(o);continue}gardenTiles[o.eyeblossom]=o}
   else if(o.trader) villagers.push(o)
   items.push(o)
  }
@@ -32,7 +32,7 @@ if(!items.length||!(items.auditAt>time.now)){
   let portal=k===20,level=portal?9.4:lamp?4.2:6.6
   let o=add([10,x,y+(portal?h*.42:h+.23),z],{passable:true,color:portal?[.75,.165,299]:[.9,.141,lamp?79:52],'light/lamp':{range:portal?7:5.4,intensity:level,castShadow:false}})
   o.blockLamp=level;o.hot=k!==20
- })
+ },true)
  items.auditAt=time.now+1
 }
 let {x,z}=a,r=Math.hypot(x,z),k=zone(x,z),i=sites.findIndex(([,u,w],j)=>Math.hypot(x-u,z-w)<(j===0?66:35));if(r>306){a.x*=1-dt*.14;a.z*=1-dt*.14}
