@@ -24,7 +24,7 @@ function clear(){sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o o
 export function orbitCamera(c){if(!sky)return false;let u=Math.min(1,zoom/.47)**2,d=8-u*6.8;c.camera=.91;c.at=[12,0,1000+d*.29+(canvas.width<canvas.height?-.45:0),d];c.rotation=[-.23,0,0];return true}
 on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){clear();return}offset*=Math.exp(-Math.min(dt,.05)*9);if(Math.abs(offset)<.001)offset=0
  layout()
- let tint=[profiles.amity.skyHaze,[.55,.28,1],[.32,.55,.91],[.12,.44,.55],[.27,.73,.95],[.32,.59,.84],[.08,.43,.44]][chosen]||[.3,.55,.8],f=1-Math.exp(-dt*6),a=sky.astral,b=a.ink;a.ink=tint.map((v,i)=>[b.x,b.y,b.z][i]*(1-f)+v*f);a.strength=[profiles.amity.intensity,profiles.artisans.intensity,profiles.marvel.intensity,.43,3.15,light().intensity,.79][chosen]*.46+.25;a.grain=chosen===0?profiles.amity.grain:.008
+ let tint=[profiles.amity.skyHaze,[.55,.28,1],[.32,.55,.91],[.12,.44,.55],[.27,.73,.95],[.32,.59,.84],[.08,.43,.44]][chosen]||[.3,.55,.8],f=1-Math.exp(-dt*6),a=sky.astral,b=a.ink;a.ink=tint.map((v,i)=>[b.x,b.y,b.z][i]*(1-f)+v*f);a.strength=[profiles.amity.intensity,profiles.artisans.intensity,profiles.marvel.intensity,.43,3.15,light().intensity,.79][chosen]*.46+.25;a.grain=chosen===6?.0004:chosen===0?profiles.amity.grain:.008
 })
 // Recycle only at the invisible back of the orbit. Keep the fractional
 // travel from the last swipe, including when crossing the index seam.
