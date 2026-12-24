@@ -26,7 +26,7 @@ export function mesh(m){build(m,g=>{
  for(let j=1;j<edge.length;j++){let [a,b]=edge[j-1],[u,t]=edge[j];g.save();g.texture('willowPress');g.color('#fff');g.quad(v(a,700,-.049),v(u,700,-.049),v(u,t,-.049),v(a,b,-.049));g.restore();g.color(cream);g.quad(v(a,b,-.049),v(u,t,-.049),v(u,t,-.06),v(a,b,-.06))}
  for(let j=0;j<4;j++)for(let i=-2;i<=2;i++){
  let z=.288-j*.096,y=1.158+.006*((j+i+3)%3);place(i*.141,y,z,Math.sin(i*23+j)*.046,()=>{
- box(0,0,0,.135,.394,.092,cream,.002);box(0,.39,0,.136,.004,.093,red);box(0,.394,0,.128,.001,.084,cream)
+ box(0,0,0,.135,.394,.092,cream,.002);box(0,.388,0,.136,.005,.093,red);box(0,.394,0,.128,.001,.084,cream)
  g.rotate(0,0,-Math.PI/2);print(2,-.197,-.067,.047,.392,.134)
  })}
  // Flanking piles of games and the little handbills on the back panel
@@ -35,7 +35,7 @@ export function mesh(m){build(m,g=>{
  print(k,s*.865,1.592,-.307,.211,h);box(s*.865,1.583,-.309,.229,h+.018,.002,cream)
  for(let i=0;i<3;i++)for(let j=0;j<(i===0?2:2+(i===1?1:0));j++){
  place(s*(i===2?.888:.507)+j*.008,1.07+j*h,i===0?(s<0?.237:.036):i===1?-.18:.108,Math.sin(i*3+j*2)*.094,()=>{
- box(0,0,0,.221,h,.203,f,.003);print(k,0,0,.1025,.219,h);box(0,h-.004,0,.218,.004,.2,cream);place(-s*.111,0,0,-s*1.571,()=>print(k,0,0,0,.197,h))
+ box(0,0,0,.221,h,.203,f,.003);print(k,0,0,.1025,.219,h);box(0,h-.004,0,.218,.005,.2,cream);place(-s*.111,0,0,-s*1.571,()=>print(k,0,0,0,.197,h))
  })}
  }
  function ball(x,y,z,a,b,d,f,n=10){g.color(f);g.sphere([x,y,z],[a,b,d],n)}
@@ -51,6 +51,6 @@ export function mesh(m){build(m,g=>{
  })
  for(let j=0;j<2;j++)for(let i=0;i<12;i++){
  let k=(i*5+j*3)%6,h=.201+.028*(i%4),w=.147
- place((i-5.5)*.17,j?.612:.165,.17+.043*Math.sin(i*3+j),.05*Math.sin(i*11),()=>{box(0,0,0,w,h,.237,[black,red,navy,pine,wood,navy][k]);print(5+k,0,0,.12,w,h);box(0,h-.008,0,w+.002,.008,.239,gold)})
+ place((i-5.5)*.17,j?.612:.165,.17+.043*Math.sin(i*3+j),.05*Math.sin(i*11),()=>{box(0,0,0,w,h,.237,[black,red,navy,pine,wood,navy][k]);print(5+k,0,0,.12,w,h);box(0,h-.006,0,w+.002,.008,.239,gold)})
  }
 })}

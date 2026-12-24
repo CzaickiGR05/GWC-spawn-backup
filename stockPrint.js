@@ -1,6 +1,7 @@
+function willowInk(){
 // Two-colour novelty packaging, one plate for the whole case
 const sheet=new OffscreenCanvas(2048,1536),c=sheet.getContext('2d')
-export const textures={willowPress:{source:sheet}},plates=[]
+const textures={willowPress:{source:sheet}},plates=[]
 const ivory='#ffe9bc',ink='#291920',red='#be2922',gold='#efbf72',green='#145452',blue='#132f39'
 let seed=543
 const rand=()=> (seed=seed*16807%2147483647)/2147483647
@@ -25,3 +26,7 @@ plate(0,1040,1080,266,red);ribbon('M0 229 C230 -195 791 257 1080 134 V266 H0Z',2
 plate(1100,0,450,445,green);text('MAGIC EYE',229,97,376,76,ivory,'bold 100px Georgia',4);oval(228,263,133,133,gold);oval(228,263,127,127,ivory);draw(226,262,0,()=>{path('M-82 -25 Q-44 -81 79 -31 Q-40 -58 -82 -25 M-72 -3 Q-4 -59 57 -4 L94 1 57 3 Q25 11 -16 66 L-25 57 3 22 -31 11 -44 18 -34 4 Z',ink);oval(-5,-3,40,16,ivory);oval(-4,-5,18,18,ink);oval(1,-11,4,4,ivory)});for(let [x,y] of [[85,368],[365,158]])draw(x,y,-.4,()=>{burst(0,0,84,56,10,ivory);text(x===85?'TRY ME!':'SEE ALL',0,8,95,24,green)});wear(450,445)
 plate(1560,0,468,556,blue);brand(59,54);draw(222,148,-.21,()=>{rect(-206,-54,426,103,'#ae5040');text('VOODOO',0,19,387,70,ivory,undefined,11)});text('DOLL',301,227,215,55,ivory,undefined,10);oval(250,336,75,77,ivory);oval(250,474,83,113,ivory);for(let i of [-1,1]){oval(250+i*31,326,17,19,ink);oval(250+i*102,447,57,28,ivory)}text('♥',249,478,62,61,red);rect(0,502,468,54,ivory);text('PINS INCLUDED',235,541,259,25,ink);wear(468,556)
 for(let i=0;i<6;i++){plate(1100+310*(i%3),568+465*Math.floor(i/3),300,454,[ink,red,'#664055',green,'#994927','#273047'][i]);for(let a of [9,16]){c.strokeStyle=gold;c.lineWidth=2;c.strokeRect(a,a,300-a*2,454-a*2)}text(['STICK','WANDS','TAROT','SPIRIT','LUCK','ORACLE'][i],150,91,232,51,ivory,'bold 100px Georgia');burst(150,230,110,112,19,gold);oval(150,230,69,69,ink);text(['✧','?','☾','W','♥','✦'][i],150,262,77,70,ivory);text('FORTUNE',150,410,187,31,gold,'bold 100px Georgia');wear(300,454)}
+
+return {textures,plates}
+}
+export const {textures,plates}=willowInk()

@@ -1,6 +1,7 @@
+function lettershop(){
 // Hand-set window glass, leaf shadows and the painted tree behind the reading table.
 const canvas=new OffscreenCanvas(2048,2048),p=canvas.getContext('2d')
-export const signs=[]
+const signs=[]
 let seed=4827;const rnd=()=>((seed=16807*seed%2147483647)/2147483647)
 function tile(x,y,w,h){p.restore();p.save();p.translate(x,y);p.beginPath();p.rect(0,0,w,h);p.clip();signs.push([x,y,w,h])}
 p.save();for(let [j,label] of ['Events','Classes','Rituals','Supplies','Services','Magical Apothecary','824','OPEN'].entries()){
@@ -21,4 +22,6 @@ for(let [x,y] of cells){let poly=[[0,0],[1024,0],[1024,2048],[0,2048]]
  let c=()=>{p.beginPath();for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],r=poly[(i+poly.length-1)%poly.length];p.lineTo(a[0]*.76+r[0]*.24,a[1]*.76+r[1]*.24);p.quadraticCurveTo(a[0],a[1],a[0]*.76+b[0]*.24,a[1]*.76+b[1]*.24)}p.closePath()}
  c();p.fillStyle=['#767777','#8e8982','#797d78','#737678','#93938c'][Math.floor(rnd()*5)];p.fill();for(let [w,f] of [[23,'#adb29565'],[15,'#333931b5'],[10,'#747f4c'],[6,'#9ba058']]){p.lineWidth=w;p.strokeStyle=f;p.stroke()}}
 p.restore()
-export const handbill={source:canvas}
+return {handbill:{source:canvas},signs}
+}
+export const {handbill,signs}=lettershop()

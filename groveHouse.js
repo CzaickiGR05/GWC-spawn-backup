@@ -5,6 +5,7 @@ export const schema='u8',local=true,bounds=37
 export const surfaces={plaster824:'cdn/texture-stone.png.pbr.json',grain824:'cdn/texture-oak.png.pbr.json'}
 export const textures={ink824:handbill,greenHead:{source:'cdn/value.84efd3df749be2a6b0e0edb9a474ca05e7e60b7fba72c887c0fb74a7718e902b.png'},greenName:{source:'cdn/value.c94f619d3a64a54fc62561826c3eebcb91791b6ff23c83ad53ab7070734c4ee6.png'}}
 export const shader=material(surfaces,textures,.44,{fragment:`
+ if (c.material.z>.38) {s.emissive=s.color*(.21+s.emissive.r);}
  if(c.local.y>.054 && c.local.y<.069){let h=hash(u32((c.local.x+16.)*110.),u32((c.local.z+16.)*110.)).x;s.color*=.92+.16*h;}
 `})
 export function mesh(m,lod,t){build(m,g=>{
@@ -26,14 +27,14 @@ export function mesh(m,lod,t){build(m,g=>{
   box(0,4.04,-7,20.85,.283,14,seal);box(0,5.707,0,21.12,.092,.44,seal,.013);box(0,3.014,.66,21.2,.305,1.97,cream,.018,.22);box(0,3.075,1.62,21.33,.405,.161,'#211d21',.011)
   // Scored green roughcast under metal coping. Narrow service wings frame the shopfront.
   for(let k=-6;k<=6;k++){g.surface('plaster824',1.6);for(let j=0;j<3;j++)box(k*1.614,3.338+j*.783,.097,1.602,.771,.137,mint,.009,.27);g.surface(null)}
-  box(0,3.709,.207,4.62,1.621,.161,iron,.019);art(8,0,3.781,.296,4.49,1.482,'#fffaf5',.49);art('greenName',0,4.091,.306,3.81,.791,'#ffffff',.11)
+  box(0,3.709,.207,4.62,1.621,.161,iron,.019);art(8,0,3.781,.296,4.49,1.482,'#fffaf5',.56);art('greenName',0,4.091,.306,3.81,.791,'#ffffff',0)
   for(let s of side){let x=s*8.32;box(x,0,-.101,4.16,3.11,.3,'#465e50');tiles(s*6.481,0,.056,.47,3.04);tiles(s*10.151,0,.056,.56,3.04);g.surface('plaster824',1.6);box(x,.025,.031,3.06,3.01,.125,'#536e5a',0,.16);g.surface(null);box(x,0,.174,3.17,.39,.246,seal);box(x,2.63,.15,2.47,.044,.116,gilt);for(let j=-8;j<=8;j++)box(x+j*.141,.513,.118,.045,2.114,.07,'#384d41');box(x,.42,.347,2.53,.35,.59,'#66442f',.013);for(let j=0;j<46;j++){let a=x+rand()*2.48,z=.19+rand()*.32;rod([a,.71,z],[a+.38*(rand()-.5),.93+rand()*.55,z+.29*(rand()-.5)],.115,['#536a34','#364832','#829356'][j%3],.045,.003,6)}}
   for(let [x,w] of [[-2.94,6.56],[4.51,3.42]]){tiles(x,0,-.052,w,.37);for(let y of [.364,2.738,2.984])box(x,y,-.01,w,.079,.18,iron,.006);for(let y of [2.795])box(x,y,-.057,w,.198,.03,seal)}
   for(let x of [-6.22,-4.04,-1.86,.34,2.8,4.51,6.22])box(x,.32,-.017,.06,2.69,.114,iron)
   for(let s of side)at(1.57+s*.997,0,-.407,-s*.52,()=>{tiles(0,0,0,.926,.37);box(0,.358,0,.927,.066,.151,iron);box(0,2.746,0,.927,.281,.12,iron);art('greenHead',0,1.581,.082,.469,.471);box(0,1.067,.085,.358,.419,.009,cream);art(7,0,1.229,.092,.341,.116,'#667654')})
   for(let x of [.785,2.355])box(x,.01,-.816,.086,3,.141,iron);box(1.57,2.523,-.813,1.56,.498,.189,iron);box(1.57,0,-.806,1.59,.073,.206,gilt);art(6,1.57,2.601,-.701,.899,.301,'#ffffff',.3)
   for(let j=0;j<3;j++){art(j,-5.14,2.161-j*.554,.097,1.484,.343,'#f5ffcc',.27);art(3+j,-.756,2.161-j*.554,.097,j===2?2.113:1.911,.346,'#f5ffcc',.27)}
-  art('greenHead',-2.942,1.423,.089,1.151,1.155,'#ffffff',.22);art('greenName',-2.942,1.048,.094,2.059,.438,'#f4ffbb',.19);art('greenHead',5.362,1.26,.071,.835,.857,'#ffffff',.24)
+  art('greenHead',-2.942,1.423,.089,1.151,1.155,'#ffffff',0);art('greenName',-2.942,1.048,.094,2.059,.438,'#f4ffbb',.19);art('greenHead',5.362,1.26,.071,.835,.857,'#ffffff',0)
   for(let x of [-8,-5.45,-2.69,1.57,4.83,8]){rod([x,2.976,.814],[x,3.019,.814],.111,seal);rod([x,2.973,.814],[x,2.98,.814],.096,glow,2.2)}
   for(let j=0;j<16;j++)box(9,j*.29,-14.4,1,.13,.76,seal);for(let s of side)box(9+s*.51,0,-14.4,.09,4.84,.09,seal);box(4,4.324,-6,3,1.25,3,seal,.037);for(let j=0;j<11;j++)box(4,4.437+j*.089,-4.469,2.65,.04,.071,dark)
   return
