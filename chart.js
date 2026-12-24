@@ -67,7 +67,7 @@ export function chart(p,n){let v=p.voyage,a=p.at,s=a.space;if(!regions[s])s=worl
  r.dx*=r.z/scale;r.dy*=r.z/scale
  if(pointer.down&&r.drag){r.dx+=pointer.x-r.px;r.dy+=pointer.y-r.py}r.drag=pointer.down;r.px=pointer.x;r.py=pointer.y
  let mx=(X-cx)/L,my=(Z-cz)/L*8/11-sample(s,X,Z);if(step){r.dx=-mx*D*r.z;r.dy=-my*D*r.z}
- let sig=[w,h,i,r.f,m,pad,art.url,!!v.seat].join();if(sig!==r.sig){if(r.root)destroy(r.root);r.sig=sig;r.keys=[];let nodes=[],pinsUI=[],button=(id,txt,style)=>{let b=box(style,txt,[],true);r.keys.push([id,b]);return b},rect=(a,b,c,d)=>abs+`left:${a}px;top:${b}px;width:${c}px;height:${d}px;`,f=Math.max(11,Math.min(17,h/47,w/34))
+ let sig=[w,h,i,r.f,m,pad,art.url,!!v.seat].join();if(sig!==r.sig){if(r.root)destroy(r.root);r.sig=sig;r.keys=[];let nodes=[],pinsUI=[],button=(id,txt,style)=>{let b=box(style+(typeof id==='string'?';font-weight:500;cursor:pointer;&:hover{color:#b7f7ff}':''),txt,[],true);r.keys.push([id,b]);return b},rect=(a,b,c,d)=>abs+`left:${a}px;top:${b}px;width:${c}px;height:${d}px;`,f=Math.max(11,Math.min(17,h/47,w/34))
  nodes.push(box(abs+'left:4%;top:3%;font-size:1.35em;font-weight:900;','DIMENSIONAL MAP  //  '+(worlds.find(o=>o.space===s)?.name||'WORLD').toUpperCase()))
  ;['ALL MARKERS','OWLs','LBO MISSIONS','FAST TRAVEL'].forEach((a,j)=>nodes.push(button('filter'+j,a,rect(w*.03+j*W*.237,h*.087,W*.232,h*.058)+center+`font-size:.9em;color:${r.f===j?'white':'#91acbf'};border-bottom:2px solid ${r.f===j?'#88ffff':'#294355'};`)))
  let image=art.url?`url("${art.url}") center/100% 100% no-repeat`:'none';r.image=image;r.land=box('');pinsUI.push(r.land);r.mark=[]
