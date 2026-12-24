@@ -20,4 +20,4 @@ fn fragment(c:VertexOutput)->vec4f{
  let contour=1.-smoothstep(.1,1.,abs(fract(h*110.+.5)-.5)/max(fwidth(h)*110.,.001));
  var tintMap=mix(vec3f(.034,.21,.31),vec3f(.29,.78,.86),min(1.,h*9.))*(.35+.8*sun)+.08*contour;
  if(h<.000001){tintMap=vec3f(.005,.029,.067);}else if(h<fwidth(h)*1.4){tintMap=vec3f(.14,.7,.77);}
- return vec4f(mix(tintMap+vec3f(.01,.032,.042)*grid,vec3f(.73,.88,.86),c.lane),1.);}`
+ return vec4f(mix(tintMap+vec3f(.01,.032,.042)*grid,vec3f(.73,.88,.86),c.lane),.7);}`
