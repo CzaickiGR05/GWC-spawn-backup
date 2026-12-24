@@ -98,6 +98,9 @@ fn valeHeavens(d:vec3f)->vec3f{
  let horizon=mix(dusk,jewel,smoothstep(.005,.35,y+turn*.42));
  return horizon+vec3f(1.,.64,.31)*(.53*pow(light,7.)+.91*pow(light,72.)+2.8*smoothstep(.995,.9957,light));
 }
+fn groveWeather(q:vec3f)->f32{
+ return smoothstep(125.,137.,q.x)*smoothstep(-96.,-85.,q.z)*(1.-smoothstep(12.,23.,q.z))*(1.-smoothstep(218.,240.,length(q.xz*vec2f(1.,1.04))));
+}
 fn pixelSky(d:vec3f)->vec3f{
  let sun=sunDirection();let axis=normalize(cross(sun,vec3f(0.,1.,0.)));
  let square=abs(vec2f(dot(d,axis),dot(d,cross(axis,sun))));
@@ -110,7 +113,8 @@ fn pixelSky(d:vec3f)->vec3f{
   let thick=select(select(0.,.74,edge>.838),.96,top>.838);
   color=mix(color,select(vec3f(.68,.79,.97),vec3f(1.49,1.54,1.66),top>.838),thick*smoothstep(.048,.21,d.y));
  }
- return color;
+ let grey=vec3f(.43,.423,.43)+.067*smoothstep(.02,.8,d.y)+.104*smoothstep(1.05,1.5,color.r);
+ return mix(color,grey,groveWeather(camera.at));
 }
 fn winterBox(q:vec3f,center:vec2f,span:vec2f)->f32{
  let p=abs(q.xz-center)-span;return (1.-smoothstep(-.75,.5,max(p.x,p.y)))*(1.-smoothstep(10.,12.,q.y));
@@ -148,7 +152,14 @@ fn printLight(s:Lit,key:vec3f,fill:vec3f,lights:vec3f,shine:vec3f)->vec3f{
  if(camera.space==10.){
   let shade=vec3f(.058,.088,.152)+min(fill,vec3f(.63,.69,.79))*.74;
   let sun=key*vec3f(.8,.85,.94);let color=a*(shade+sun+lights)+shine*.54+s.emissive;
-  let far=distance(camera.at,q);return mix(color,vec3f(.53,.78,1.13),smoothstep(75.,305.,far)*.91);
+  let far=distance(camera.at,q);let local=groveWeather(camera.at);
+  let natural=mix(color,vec3f(.53,.78,1.13),smoothstep(75.,305.,far)*.91);
+  if(local>0.){
+   let diffuse=a*(vec3f(.369,.361,.348)+.17*n.y+min(fill,vec3f(.29))*.34+key*.235+lights)+shine*.17+s.emissive;
+   let veil=1.-exp(-max(0.,far-7.)*.023);
+   return mix(natural,mix(diffuse,vec3f(.316,.319,.305),veil*veil),local);
+  }
+  return natural;
  }
  if(camera.space==4.){
   let honey=vec3f(1.,.631,.24);

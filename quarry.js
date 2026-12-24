@@ -6,7 +6,7 @@ export const schema='u16',local=true,bounds=180,attributes={rock:'float32x4'}
 const rgb=colors.map(s=>s.match(/../g).map(a=>(parseInt(a,16)/255)**2.2))
 let groups=null
 export function mesh(m,l,t){let n=t.quarry%256,X=n%16*36-288,Z=Math.floor(n/16)*36-288
-if(!groups?.islandV3){groups={islandV3:true};structures((x,y,z,w,h,d,k,leaf)=>{let i=(leaf?256:0)+Math.floor((x+288)/36)+16*Math.floor((z+288)/36);(groups[i]??=[]).push([x-w/2,y,z-d/2,w,h,d,k])})}
+if(!groups?.islandV4){groups={islandV4:true};structures((x,y,z,w,h,d,k,leaf)=>{let i=(leaf?256:0)+Math.floor((x+288)/36)+16*Math.floor((z+288)/36);(groups[i]??=[]).push([x-w/2,y,z-d/2,w,h,d,k])})}
 function box(x,y,z,w,h,d,k,top=false){let col=rgb[k],p=(i)=>m.vertex(x-X+(i&1)*w,y+(i>>1&1)*h,z-Z+(i>>2)*d,...col,k===21&&h>.2&&h<2&&d<=1.51?33:k),q=(a,b,c,e)=>{p(a);p(b);p(c);p(a);p(c);p(e)};q(2,6,7,3);if(top)return;q(0,1,5,4);q(0,2,3,1);q(4,5,7,6);q(0,4,6,2);q(1,3,7,5)}
 if(t.quarry<256)for(let x=X;x<X+36;x++)for(let z=Z;z<Z+36;z++){let y=ground(x,z),k=mat(x,z,y),low=Math.min(y,ground(x-1,z),ground(x+1,z),ground(x,z-1),ground(x,z+1));if(y===24&&k===18)low=24-Math.floor(4+(.5+.5*Math.cos(Math.hypot(x-210,z-167)*.085))*16);if(k===0&&y-low>1){box(x,low,z,1,y-low-1,1,32);box(x,y-1,z,1,1,1,k)}else box(x,low,z,1,y-low,1,k,low===y)}else for(let a of groups[t.quarry-256]||[])box(...a)}
 export const shader=`var<storage,read> meadowCells:array<u32>;
@@ -22,6 +22,25 @@ if(k==0.||k==32.){
  let texel=vec2u(floor(fract(-uv)*16.));let px=meadowCells[face*256u+texel.y*16u+texel.x];
  let srgb=vec3f(f32((px>>16u)&255u),f32((px>>8u)&255u),f32(px&255u))/255.;
  a=pow((srgb+.055)/1.055,vec3f(2.4));}
+if(k>=34.){
+ // Sixteen hand-scaled texels per block; broken vertical bark, silvery leaf clusters and lichen.
+ let g=vec2i(f);let tile=vec2i(floor(f*.5));let cl=hash(u32(tile.x),u32(tile.y));
+ let seed=hash(u32(g.x),u32(g.y));let light=select(.88,1.,abs(c.normal.y)>.6);
+ if(k==34.){
+  let strip=hash(u32(g.x),u32(i32(floor((f.y+floor(cl.z*4.))/8.)))).x;
+  let cut=hash(u32(i32(floor(f.x*.5))),u32(i32(floor(f.y*.21)))).y;
+  a=c.rock.rgb*(.37+.78*strip+.61*cut+.37*r)*select(.64,1.,fract(uv.x)>.06);
+  if(abs(c.normal.y)>.6){let rings=abs(fract(uv)-.5);let ring=max(rings.x,rings.y);a=select(vec3f(.49,.43,.392)*(.67+.45*r)*select(1.,.62,fract(ring*7.+.08*r)<.32),c.rock.rgb,ring>.42);}
+ }else if(k==35.){
+  let cluster=cl.x*.57+seed.y*.43;
+  a=c.rock.rgb*(.23+.95*cluster+.27*r)*select(.43,1.11,cluster>.339)*light;
+  if(seed.z>.95){a*=.26;}
+ }else{
+  let tuft=seed.z*.52+cl.x*.32+hash(u32(i32(floor(f.x*.18))),u32(i32(floor(f.y*.2)))).x*.16;
+  a=c.rock.rgb*(.34+tuft*1.19+.22*r)*select(1.,.58,seed.x>.94);
+  if(abs(c.normal.y)<.5&&fract(p.y)<.71+.19*cl.y){a=vec3f(.168,.132,.117)*(.55+tuft*.94);}
+ }
+}
 if(k==10.&&r>.96){a=vec3f(.02,.69,.77);}
 let range=distance(camera.at,p);let fog=smoothstep(5.,82.,range);
 // Mist belongs to the surface's biome, not the observer's.
