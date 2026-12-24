@@ -1,11 +1,11 @@
 import {ground,rand,zone,path} from './overworld'
 // Trunks and crowns on the block grid. Reuse the same map to hang the passable growth.
-let groveV2
+let groveV3
 export function garden(){
- if(groveV2)return groveV2
+ if(groveV3)return groveV3
  const timber=[],leaves=[],moss=[],trees=[],floor=new Set(),tops=new Map(),woods=new Set()
  const key=(x,z)=>x*512+z
- const log=(x,y,z,w,h,d,k=34)=>{timber.push([x+w/2,y,z+d/2,w,h,d,k]);for(let i=x;i<x+w;i++)for(let j=z;j<z+d;j++){if(k===34)floor.add(key(i,j));for(let a=y;a<y+h;a++)woods.add(32*key(i,j)+a)}}
+ const log=(x,y,z,w,h,d,k=34)=>{for(let i=x;i<x+w;i++)for(let j=z;j<z+d;j++){if(k===34)floor.add(key(i,j));for(let a=y;a<y+h;a++)woods.add(32*key(i,j)+a)}}
  function crown(x,y,z,r,seed){for(let u=-r;u<=r;u++)for(let v=-r;v<=r;v++){
   let X=x+u,Z=z+v,n=rand(X+seed,Z-y),s=u*u+v*v
   if(s>(r+.08+n*.68)**2||zone(X,Z)!==4)continue
@@ -29,6 +29,12 @@ export function garden(){
  // Combine horizontal runs and omit internal leaves. The underside stays irregular.
  let placed=new Set()
  function visible(k){let bits=0;for(let [bit,off] of [[1,1],[2,-1],[4,-32],[8,32],[16,-16384],[32,16384]])if(!tops.has(k+off)&&!woods.has(k+off))bits|=bit;return bits}
+ // Expose just the outside of each fork, never a second bark plane beneath a leaf.
+ for(let k of woods){
+  let col=Math.floor(k/32),y=k-col*32,x=Math.round(col/512),z=col-x*512
+  let mask=visible(k);if(y<=ground(x,z))mask&=~2
+  if(mask&&y>=ground(x,z))timber.push([x+.5,y,z+.5,1,1,1,34,false,mask])
+ }
  for(let [k,[x,y,z]] of tops){
   if(woods.has(k))continue
   if(!tops.has(k-1)&&!woods.has(k-1)&&rand(x,z-45)<.128){let length=Math.min(y-ground(x,z)-1,1+Math.floor(rand(z,x+75)*4));if(length>0)moss.push([x,y,z,length])}
@@ -41,5 +47,5 @@ export function garden(){
   let mask=(faces&15)|(visible(k+(lo-x)*16384)&16)|(visible(k+(hi-x)*16384)&32)
   if(mask)leaves.push([(hi+lo+1)*.5,y,z+.5,hi-lo+1,1,1,35,true,mask])
  }
- groveV2={timber,leaves,moss,floor};return groveV2
+ groveV3={timber,leaves,moss,floor};return groveV3
 }

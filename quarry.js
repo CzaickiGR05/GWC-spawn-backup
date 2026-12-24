@@ -6,7 +6,7 @@ export const schema='u16',local=true,bounds=180,attributes={rock:'float32x4'}
 const rgb=colors.map(s=>s.match(/../g).map(a=>(parseInt(a,16)/255)**2.2))
 let groups=null
 export function mesh(m,l,t){let n=t.quarry%256,X=n%16*36-288,Z=Math.floor(n/16)*36-288
-if(!groups?.islandV5){groups={islandV5:true};structures((x,y,z,w,h,d,k,leaf,mask)=>{let i=(leaf?256:0)+Math.floor((x+288)/36)+16*Math.floor((z+288)/36);(groups[i]??=[]).push([x-w/2,y,z-d/2,w,h,d,k,false,mask])})}
+if(!groups?.islandV6){groups={islandV6:true};structures((x,y,z,w,h,d,k,leaf,mask)=>{let i=(leaf?256:0)+Math.floor((x+288)/36)+16*Math.floor((z+288)/36);(groups[i]??=[]).push([x-w/2,y,z-d/2,w,h,d,k,false,mask])})}
 function box(x,y,z,w,h,d,k,top=false,mask=63){let col=rgb[k],p=(i)=>m.vertex(x-X+(i&1)*w,y+(i>>1&1)*h,z-Z+(i>>2)*d,...col,k===21&&h>.2&&h<2&&d<=1.51?33:k),q=(a,b,c,e)=>{p(a);p(b);p(c);p(a);p(c);p(e)};if(mask&1)q(2,6,7,3);if(top)return;if(mask&2)q(0,1,5,4);if(mask&4)q(0,2,3,1);if(mask&8)q(4,5,7,6);if(mask&16)q(0,4,6,2);if(mask&32)q(1,3,7,5)}
 if(t.quarry<256)for(let x=X;x<X+36;x++)for(let z=Z;z<Z+36;z++){let y=ground(x,z),k=mat(x,z,y),low=Math.min(y,ground(x-1,z),ground(x+1,z),ground(x,z-1),ground(x,z+1));if(y===24&&k===18)low=24-Math.floor(4+(.5+.5*Math.cos(Math.hypot(x-210,z-167)*.085))*16);if(k===0&&y-low>1){box(x,low,z,1,y-low-1,1,32);box(x,y-1,z,1,1,1,k)}else box(x,low,z,1,y-low,1,k,low===y)}else for(let a of groups[t.quarry-256]||[])box(...a)}
 export const shader=`var<storage,read> meadowCells:array<u32>;
@@ -29,7 +29,7 @@ if(k>=34.){
  if(k==34.){
   let strip=hash(u32(g.x),u32(i32(floor((f.y+floor(cl.z*4.))/8.)))).x;
   let cut=hash(u32(i32(floor(f.x*.5))),u32(i32(floor(f.y*.21)))).y;
-  a=c.rock.rgb*(.37+.78*strip+.61*cut+.37*r)*select(.64,1.,fract(uv.x)>.06);
+  a=c.rock.rgb*(.42+.91*strip+.65*cut+.34*r)*select(.64,1.,fract(uv.x)>.06);
   if(abs(c.normal.y)>.6){let rings=abs(fract(uv)-.5);let ring=max(rings.x,rings.y);a=select(vec3f(.49,.43,.392)*(.67+.45*r)*select(1.,.62,fract(ring*7.+.08*r)<.32),c.rock.rgb,ring>.42);}
  }else if(k==35.){
   let cluster=cl.x*.57+seed.y*.43;
