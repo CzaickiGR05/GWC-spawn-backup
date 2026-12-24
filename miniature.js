@@ -1,6 +1,9 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u16',local=true,shader=material({}, {},0,{vertex:`if(miniature(k)==6.){let t=camera.time;let p=v.at;if(p.y>.95){c.at+=rotate(vec3f(.04*sin(t*2.+p.x*4.)*(p.y-.95)*6.,0.,.01*cos(t)),k);}if(p.y>1.28){c.at+=rotate(vec3f(.06*sin(t+p.x*6.),-.13*(1.+sin(t+p.z*7.)),.02*cos(t)),k);}}`,fragment:`if(miniature(c.thing)==6.){if(c.local.y<.045&&c.local.y>.015){s.emissive+=vec3f(.01,.11,.14)*pow(.5+.5*sin(43.*length(c.local.xz)+camera.time*3.),4.);}if(abs(c.local.y-.32)<.03&&abs(c.local.z-.34)<.03){s.emissive*=1.+max(0.,sin(camera.time*7.)*.7);}}`})
+export const schema='u16',local=true,shader=material({}, {},0,{fragment:`if(miniature(c.thing)==6. || miniature(c.thing)==1006.){
+ let p=c.local/size_y(c.thing);let d=length((p-vec3f(.08,.615,.205))*vec3f(1.,.77,1.16));
+ s.emissive+=s.color*vec3f(2.6,1.45,.53)*exp(-6.3*d)+vec3f(.94,.51,.14)*exp(-17.*d);
+}`})
 export function mesh(m,l,t){build(m,g=>{
 let i=t.miniature%1000,far=t.miniature>=1000,s=98+i,r=()=>((s=s*16807%2147483647)/2147483647),C=(h,b=.6,c=.1)=>{g.color(b,c,h);g.emissive(b,c,h,.16)},B=(x,y,z,w,h,d)=>g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],.007),P=(x,y,z,a,b,h,n=10)=>g.cylinder([x,y,z],[x,y+h,z],a,b,n),tree=(x,z,h)=>{C(53,.33);P(x,0,z,.03,.02,.3);for(let j=0;j<3;j++){C(i===5?205:158,i===5?.88:.35+j*.06,.07);P(x,h*(.12+j*.21),z,h*(.28-j*.04),0,.46*h,7)}}
 for(let j=0;j<34;j++){let a=j*2.4,d=Math.sqrt(j/34)*1.23,x=d*Math.sin(a),z=d*Math.cos(a);C(223+r()*42,.25+.23*r(),.05);P(x,-.42-r()*(1.4-d*.75),z,.03,.34,.34,5);let h=.28+r()*(1.4-d*.68);P(x,-h,z,.025,.32,h-.04,6)}
@@ -67,5 +70,45 @@ for(let j=0;j<34;j++){let a=j*2.4,d=Math.sqrt(j/34)*1.23,x=d*Math.sin(a),z=d*Mat
  return
 }
 }, {},{},l)}
-function caliShard(g,far){if(!far){for(let i=0;i<16;i++){g.color('#ff4444');g.emissive(i%4?'#ffd491':'#ff2244',1.6);g.sphere([1.15*Math.sin(i*4),1.35+.3*Math.sin(i*3),Math.cos(i*4)],i%4?.008:.018,5)}}const b=(c,x,y,z,w,h,d)=>{g.color(c);g.emissive(c,.44);g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],.007)};g.emissive('#233448',.31);g.color('#343448');g.cylinder([0,.02,0],[0,.14,0],1.34,1.25,11);for(let i=-4;i<=4;i++)b('#fff0ae',i*.22,.144,.61,.135,.008,.019)
-for(let s of [-1,1]){let x=s*.44;b(s<0?'#ffffff':'#70a06a',x,.14,0,.82,.5,.6);b('#123142',x,.15,.31,.71,.29,.025);b(s<0?'#17dbdd':'#548450',x,.45,.31,.89,.06,.14);for(let i=-4;i<=4;i++)b('#fa441b',x+i*.071,.53,.309,.052,.079,.02);b('#ff3436',x,.3,.332,.16,.045,.02);if(!far){b('#ffdc88',x+.32,.14,.66,.013,.58,.013);b('#ffdf99',x+.32,.71,.66,.07,.046,.08)}g.emissive('#535532',.29);g.color('#584141');g.cylinder([s,.1,.21],[s,1,.21],.04,.021,7);for(let i=0;i<(far?5:9);i++){let a=i*(far?1.257:.698);g.color('#5b9850');g.tube([[s,1,.21],[s+.18*Math.sin(a),1.09,.21+.18*Math.cos(a)],[s+.32*Math.sin(a),.92,.21+.32*Math.cos(a)]],[.02,.062,.002],5)}g.emissive('#936445',.32);g.color('#946648');g.sphere([s*.38,.16,-.68],[.68,.66,.35],9);for(let i=0;i<(far?0:4);i++){g.color('#251327');g.tube([[s*.7,.13,.87],[s*.59,-.22,1.09],[s*.15*i,-1,.66]],[.06,.034,.005],6)}}g.emissive('#ff0033',5);g.tube([[-.22,.11,1.28],[.12,-.26,1.34],[-.09,-.51,1.14],[.13,-1.22,.88]],.025,6)}
+function caliShard(g,far){
+const trim='#b4bbab',ink='#122133',roof='#244153',wall='#57716c',cream='#ffe9ad',oak='#544039',lamp='#ffbf62',chrome='#b5d3df',paint='#729caf'
+function c(col,e=.26){g.color(col);g.emissive(col,e)}
+function b(col,x,y,z,w,h,d,e=.26,r=0){c(col,e);g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],r)}
+function limb(col,a,B,r,R=r){c(col);g.cylinder(a,B,r,R,8)}
+function ball(col,x,y,z,w,h,d){c(col);g.sphere([x,y,z],[w,h,d],far?6:9)}
+// A clipped street section across the front of the blue shard.
+c('#253b43');g.cylinder([0,.025,0],[0,.122,0],1.427,1.408,48)
+for(let i=0;i<35;i++){let a=(i+.5)*.08-1.4,w=2*Math.sqrt(1.96-a*a);b(a<.72?'#314e3e':'#273541',0,.121,a,w,.015,.081)}
+b('#98a7a9',0,.137,.66,2.39,.021,.154);b('#899695',0,.137,.483,.253,.025,.28);b('#778592',-.99,.137,.206,.375,.023,.82)
+// Garage and deep Craftsman eaves
+b('#435764',-1,.135,-.393,.426,.446,.64);b('#283442',-1,.146,-.066,.376,.38,.026)
+for(let i=0;i<5;i++)b('#52616b',-1,.16+.071*i,-.049,.352,.061,.017)
+b(roof,-1,.58,-.38,.52,.047,.75)
+b(wall,0,.14,-.394,1.59,.689,.99);b('#46444a',0,.14,.238,1.596,.118,.375);b('#99765a',0,.258,.231,1.63,.027,.404)
+for(let j=0;j<12;j++)b('#3d5656',0,.268+j*.046,.105,1.58,.007,.009)
+for(let j=0;j<3;j++)b('#998876',0,.154+j*.039,.551-j*.045,.34,.044,.081)
+for(let s of [-1,1]){
+ for(let x of [.184,.766]){b(trim,x*s,.266,.38,.038,.539,.044);b(trim,x*s,.74,.38,.092,.046,.066)}
+ for(let y of [.302,.426])b(trim,s*.47,y,.38,.553,.021,.032)
+ for(let j=0;j<10;j++)b('#849790',s*(.222+j*.055),.32,.38,.016,.11,.023)
+ for(let x of [.338,.665]){if(s<0&&x>.4)continue;let X=s*x;b(trim,X,.367,.12,.21,.35,.031);b(ink,X,.386,.14,.16,.308,.016);for(let j of [-1,1]){b('#95775e',X+j*.052,.39,.15,.043,.29,.012);b('#534648',X+j*.032,.39,.16,.013,.29,.01)}b(trim,X,.538,.17,.17,.011,.015)}
+ for(let j=0;j<5;j++)ball(j%2?'#255344':'#39634c',s*(.276+j*.141),.209,.492,.097,.089,.091)
+}
+b(trim,0,.28,.127,.246,.473,.052);b('#e4b575',0,.283,.161,.193,.44,.022,.57);b('#b88a5b',0,.323,.176,.154,.354,.009);b('#f1c991',0,.336,.183,.138,.328,.008,.55);ball(ink,-.077,.48,.199,.013,.013,.013)
+b(ink,.149,.588,.192,.052,.08,.05);b(cream,.149,.6,.218,.036,.058,.032,5);b(oak,.149,.659,.206,.066,.015,.067)
+b(trim,0,.77,.37,1.686,.063,.115);b(ink,0,.824,-.197,1.804,.048,1.413)
+for(let j=-8;j<=8;j++)b(trim,j*.103,.795,.471,.019,.036,.082)
+for(let s of [-1,1]){c(roof);g.quad([-.907,.871,-.2+s*.72],[.907,.871,-.2+s*.72],[.44,1.157,-.2],[-.44,1.157,-.2]);g.tri([s*.907,.871,-.92],[s*.907,.871,.52],[s*.44,1.157,-.2]);limb('#527182',[s*.907,.871,.52],[s*.44,1.157,-.2],.012);for(let j=1;j<10;j++){let t=j/10,w=.907-.467*t;b('#385462',0,.871+.286*t,-.2+s*.72*(1-t),w*2,.01,.012)}}
+b('#40595b',0,.897,.328,.712,.192,.073);b(ink,0,.941,.371,.63,.133,.026);for(let j=-1;j<=1;j++)b(trim,j*.321,.921,.401,.018,.188,.028)
+for(let s of [-1,1]){c('#496565');g.tri([0,1.221,.365],[.393*s,1.074,.365],[0,1.074,.365]);c(roof);g.quad([0,1.23,.458],[s*.431,1.077,.458],[s*.431,1.077,-.105],[0,1.23,-.105]);limb(trim,[0,1.23,.46],[s*.43,1.077,.46],.021)}
+// Crooked oak frames the right post. Blue-green clusters behind the house.
+for(let [x,z,h] of [[.843,.494,1.69],[-1.13,.04,1.34],[-.83,-.73,1.45],[.91,-.62,1.51]]){
+ let s=Math.sign(x);c(oak);g.tube([[x,.132,z],[x-.042*s,.64,z],[x,.97,z],[x-.141*s,h-.12,z]],[.106,.075,.053,.028],9)
+ for(let j=0;j<9;j++){let a=j*2.4,u=x+.32*Math.cos(a),v=z+.252*Math.sin(a),y=h-.248+.098*(j%4);limb(oak,[x,.83,z],[u,y,v],.038,.011);ball(['#24504b','#2c6251','#21413f','#407462'][j%4],u,y,v,.246,.215,.24)}
+}
+// Empty silver long-roof wagon facing left
+ g.save();g.translate(.176,.14,1.015);g.rotate(0,-.075,0)
+ b(ink,0,.042,0,.96,.13,.372,.2,.032);b(paint,0,.081,0,1.015,.128,.39,.38,.031);b(ink,.064,.196,0,.764,.159,.352,.26,.029);b(chrome,.079,.349,0,.746,.026,.379,.38,.012)
+ for(let s of [-1,1]){let z=s*.18;limb(chrome,[-.411,.2,z],[-.275,.36,z],.017);for(let x of [-.035,.202,.427])b(paint,x,.201,z,.025,.157,.02);b(chrome,.014,.183,s*.195,.937,.014,.015);b(ink,.09,.377,z*.72,.595,.016,.021);for(let x of [-.323,.325]){limb('#10131b',[x,.081,z*.78],[x,.081,s*.218],.092);limb(chrome,[x,.081,s*.218],[x,.081,s*.227],.052);b(ink,x,.38,0,.014,.012,.273)}b(cream,-.507,.136,s*.123,.012,.047,.087,.94);b('#f64832',.506,.109,s*.16,.017,.071,.046,1.5)}
+ c('#233847');g.quad([-.414,.205,-.18],[-.414,.205,.18],[-.275,.36,.18],[-.275,.36,-.18]);b(chrome,-.506,.07,0,.038,.038,.394);g.restore()
+}
