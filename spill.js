@@ -34,13 +34,13 @@ function lightning(a){
   }
  }
  spots.sort((l,r)=>r.score-l.score)
- for(let o of spots.slice(0,14))shine(a.space,o.x,o.y,o.z,o.gold?[.9,.17,87]:[.78,.16,234],o.p,3.3+Math.sqrt(o.p)*1.18)
+ for(let o of spots.slice(0,14))shine(a.space,o.x,o.y,o.z,o.gold?[.9,.17,87]:[.84,.092,248],o.p,3.3+Math.sqrt(o.p)*1.18)
 }
 export function step(dt){
  if(!dt)return
  n=0
  let a=mainCamera?.at
- if(a&&[1,4,6,7,9].includes(a.space)){
+ if(a&&[1,4,6,7,9,10,11].includes(a.space)){
  lightning(a)
  // Small warm sources at the actual flash, with a fast decay and no persistent fill.
  const powder=[.934,.095,72]
