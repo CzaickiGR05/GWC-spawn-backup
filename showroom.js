@@ -1,3 +1,4 @@
+import * as sg from './searchGlass'
 import {commands} from './commandLine'
 import {miniature} from "./commuter"
 import {badgeRC} from './toyCar'
@@ -41,8 +42,10 @@ let o=hits[idx],px=tall?.5:.748,py=tall?.25:.422
 if(o){model(o,left+mw*px,top+mh*py,Math.min(mw*(tall?.65:.385),mh*(tall?.27:.52)),true);add(rect(tall?.035:.55,tall?.396:.645,tall?.76:.34,.08)+center+'font-size:1.12em;white-space:pre-line;',o.name+'\n'+(o.sea?'WATER':o.id===42?'AIR':o.id===40?'RAIL':[0,8,44].includes(o.id)?'OFF-ROAD':'GROUND'));add(rect(tall?.74:.895,tall?.39:.65,.075,.065)+glass+center,stars.includes(o.id)?'★':'☆','save'+o.id)}else add(rect(.1,.35,.8,.1)+center,'NO MATCHING VEHICLES')
 for(let j=0;j<2;j++)add(rect(tall?.03+j*.71:.03+j*.38,tall?.46:.803,.095,.053)+center+glass,j?'›':'‹',j?'next':'prev')
 nodes.push(commands(v,[['close','Cancel','Esc','○'],[null,touch?'Drag to rotate':'Rotate','Drag','L2 / R2'],!tall&&['focus','Search','T','△'],o&&['go'+o.id,tall?'Deploy':'Deploy near player','Enter','✕',true]],(id,b)=>buttons.push([b,id]),'left:0;right:0;bottom:0;height:9%;',mw))
-field.style=rect(0,0,0,0)+`left:${left+.14*mw}px;top:${top+(tall?.47:.16)*mh}px;width:${mw*(tall?.53:.27)}px;height:${mh*.044}px;background:transparent;color:white;padding:4px;z-index:88;font:13px Arial;`
-if(!focus&&!q)add(rect(.14,tall?.47:.16,tall?.53:.27,.044)+center+'z-index:92;color:#bedeea;','SEARCH  /  '+hits.length+' VUs','focus')
+let sy=tall?.458:.155,sw=tall?.57:.37,sx=tall?.17:.03,fs=Math.max(10,Math.min(F,mh*.029))
+nodes.push(spawn({style:rect(sx,sy,sw,.058)+sg.well,children:[spawn({style:rect(0,0,0,0)+'width:13%;height:100%;'+center,children:[sg.lens(fs*.88)]})]}))
+field.style=rect(0,0,0,0)+`left:${left+(sx+sw*.14)*mw}px;top:${top+sy*mh}px;width:${mw*sw*.84}px;height:${mh*.058}px;${sg.typeface}z-index:88;font:500 ${fs}px Arial;`
+if(!focus&&!q)add(rect(sx+sw*.14,sy,sw*.84,.058)+center+`justify-content:flex-start;z-index:92;color:#7c9ab1;font:500 ${fs}px Arial;`,'Find a vehicle','focus')
 root=spawn({style:`position:absolute;inset:0;color:#eefaff;font:700 ${F}px Arial;`,children:[spawn({style:`position:absolute;inset:0;${backdrop?`background:url("${backdrop}") center/cover;filter:blur(9px);opacity:.24;`:""}`}),spawn({style:`position:absolute;left:${left}px;top:${top}px;width:${mw}px;height:${mh}px;background:linear-gradient(130deg,#14273855,#07112355);border:1px solid #aadffc;border-radius:12px;box-shadow:0 0 0 100vw #040c18ba,inset 0 0 35px #65cfff30;`,children:nodes})]});return null}
 let models=[],heroModel,angle=2.44,drag=false,backdrop=''
 function clearModels(){for(let b of models)destroy(b);models=[];heroModel=null}

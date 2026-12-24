@@ -1,3 +1,4 @@
+import * as sg from './searchGlass'
 import {commands} from './commandLine'
 import {worlds,LevelManager,ENABLE_GANNOIDS_ECONOMY} from './catalog'
 import {light,stops} from './falls'
@@ -85,15 +86,15 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  for(let b of kids)destroy(b);kids=[];keys=[]
  let [sx,sy,W,H]=[0,0,canvas.width,canvas.height],A=Math.min(W*.92,850,H*1.55),B=Math.min(720,H*.88),X=(W-A)/2,Y=(H-B)/2,F=Math.max(10,Math.min(A/32,B/37,18)),rect=(x,y,w,h)=>`left:${X+A*x/100}px;top:${Y+B*y/100}px;width:${A*w/100}px;height:${B*h/100}px;font-size:${F}px;`,soft='color:#98b8cf;letter-spacing:.12em;',start=Math.max(0,Math.min(row.length-6,row.indexOf(chosen)-4))
  btn('back','','inset:0;background:#01091494;backdrop-filter:blur(7px);cursor:default;')
- btn('','',rect(0,0,100,100)+'background:linear-gradient(130deg,#102539f7,#05101ef7 68%,#112135f7);border:1px solid #9bcdf044;box-shadow:0 20px 60px #010819aa,inset 0 2px #8de7ff;')
+ btn('','',rect(0,0,100,100)+sg.frame)
  btn('','WORLD SEARCH',rect(5,1,56,9)+'justify-content:flex-start;letter-spacing:.2em;color:#b3edff;')
  btn('back',pointer.touch?'×':'Esc   ×',rect(78,1,20,9)+soft)
- btn('focus','',rect(5,11,90,11)+'background:#050f1cbd;border-bottom:2px solid #79dfff;')
+ btn('focus','',rect(5,11,90,11)+sg.well)
  btn('','',`left:${X+A*.091-F*.5}px;top:${Y+B*.165-F*.52}px;width:${F}px;height:${F}px;border:2px solid #aaeaff;border-radius:50%;pointer-events:none;`)
  btn('','',`left:${X+A*.091+F*.25}px;top:${Y+B*.165+F*.43}px;width:${F*.58}px;height:2px;background:#aaeaff;transform:rotate(45deg);pointer-events:none;`)
  if(!field.text)btn('','Find a world or franchise',rect(15,11,70,11)+'justify-content:flex-start;color:#7c9ab1;pointer-events:none;')
  else btn('wipe','×',rect(84,11,11,11)+`font-size:${F*1.6}px;`)
- field.style=`position:absolute;left:${sx+X+A*.15}px;top:${sy+Y+B*.165-F*.76}px;width:${A*.68}px;height:${F*1.6}px;font:500 ${F*1.22}px Arial;background:transparent;border:none;outline:none;color:white;caret-color:#88eeff;z-index:301;`
+ field.style=`position:absolute;left:${sx+X+A*.15}px;top:${sy+Y+B*.165-F*.76}px;width:${A*.68}px;height:${F*1.6}px;font:500 ${F*1.22}px Arial;${sg.typeface}z-index:301;`
  for(let [k,s,on,x] of [['open','Open world',openOnly,5],['lbo','Has LBO',lbo,38]])btn(k,(on?'✓  ':'+  ')+s,rect(x,23,32,8)+'justify-content:flex-start;letter-spacing:.03em;'+(on?accent:muted))
  btn('',row.length+' / '+worlds.length,rect(73,23,22,8)+soft+'justify-content:flex-end;')
  row.slice(start,start+6).forEach((i,j)=>{let y=32+j*9.4,o=worlds[i],sel=chosen===i
