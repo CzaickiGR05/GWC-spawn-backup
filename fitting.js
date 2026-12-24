@@ -117,7 +117,7 @@ import {thorPhotos} from './odinson'
 const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
 const wardrobePrints=new Map([])
-function outfitKey(i,s){return i+':'+s.id+(i===23?':nikkiOval4':i===22?':stripeBatch2':i===5?':scoopedCollar':'')}
+function outfitKey(i,s){return i+':'+s.id+(i===23?':nikkiYoke5':i===22?':stripeBatch2':i===5?':scoopedCollar':'')}
 export function studioPrint(i,s){return s&&wardrobePrints.get(outfitKey(i,s))}
 export function tileBust(i,s){return (i!==22&&headshots[s.id])||(s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s))}
 const trailPhotos=new Map([])
@@ -196,7 +196,7 @@ export function spin(s,dt){
  }
  if(i===19&&s.scoutBatch!==trailPhotos){s.scoutBatch=trailPhotos;drop(s.photo);s.photo={};s.failed.clear();s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.age=0;s.refresh=true}
  if(!s.photo)s.photo={}
- if(s.runway&&i===23&&!s.oval4){s.oval4=true;s.queue=[...s.hero.skins];s.failed.clear();s.refresh=true}
+ if(s.runway&&i===23&&!s.yoke5){s.yoke5=true;s.queue=[...s.hero.skins];s.failed.clear();s.refresh=true}
  if(s.runway&&i===22&&!s.stripeBatch2){s.stripeBatch2=true;s.queue=[...s.hero.skins];s.refresh=true;s.failed.clear()}
  if(s.runway&&i===5&&!s.scoopedCollar){s.scoopedCollar=true;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.refresh=true}
  if(s.runway&&s.printBatch!==wardrobePrints){s.failed.clear();s.printBatch=wardrobePrints;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.failed.clear();s.refresh=true}
