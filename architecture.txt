@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2203,
-  "updatedAt": "2026-12-24T18:23:33.441Z",
-  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage and per-player actor state feed world builders, combat, vehicles and shared UI; space 13’s Obsession valley includes the newly furnished Cassell’s Music shop with playable instruments and co-op notes.",
+  "basedOnSpecVersion": 2226,
+  "updatedAt": "2026-12-24T18:49:24.330Z",
+  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage and per-player actor state feed world builders, combat, vehicles and shared UI; space 13’s Obsession Valley now includes an explorable Green Man apothecary and Cassell’s Music staff room.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; land/ground.js and regional builders supply terrain, snow-city districts use falls.js, curbs.js and winter blocks.",
@@ -11,62 +11,62 @@
     "space 4 Artisans Valley and space 6 Xavier’s School lower X corridor/Cerebro; valleyBuild.js builds 4 and city.js links 6 to space 7.",
     "space 5 - fitting/showroom studio; fitting.js stages rigs, plinth and studioWall for portraits/turntables; showroom.js renders fleet selections.",
     "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California/Jersey and Alkali Lake; Weapon X bunker near [-5000,100,-1510].",
-    "space 9 Crystal Lake; 10 Minecraft Overworld with Steve's World, three hamlets, Pale Garden and other sites built by voxelTrip.js; 11 Kingston Falls & NYC.",
-    "space 12 dimensional orrery selector; 13 Obsession San Fernando Valley: Magnolia Blvd, shops/backlots, traffic, Valley Court, Nikki’s bungalow and Cassell’s Music at about [-165,*, -47]."
+    "space 9 Crystal Lake; 10 Minecraft Overworld with Steve's World, three hamlets, Pale Garden and other sites; 11 Kingston Falls & NYC.",
+    "space 13 Obsession Valley: Magnolia Blvd shops/backlots, Valley Court, Nikki’s bungalow, Cassell’s Music [-165,*,-47] with breakroom, Green Man [-77,*,-25] apothecary; coast from magnolia.js."
   ],
   "kit": [
-    "Interface - chrome.js capKey/hint/heading (cyan-white labels, coral GWC); colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/hudPlate; soundcheck.js uses smokedPanel for instrument keys and bin peek.",
-    "Screens - select.js owns button()/panel() and glass/nav for world/cast/profile/search; titles.js title/settings; orrery.js selector; skins.js wardrobe; pad.js HUD; intermission.js pause; chart.js map; showroom.js fleet; soundcheck.js shop controls.",
+    "Interface - chrome.js capKey/hint/heading (cyan-white labels, coral GWC); colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/hudPlate; soundcheck.js smokedPanel instrument keys/bin peek.",
+    "Screens - select.js button()/panel() and glass/nav for world/cast/profile/search; titles.js title/settings; orrery.js selector; skins.js wardrobe; pad.js HUD; intermission.js pause; chart.js map; showroom.js fleet; soundcheck.js shop.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
-    "Characters/models - catalog.js cast records; actors.js resolves performers; fitting.js previews rigs; wishProfile.js registers Nikki; storeGear.js draws Cassell’s guitars, bass, piano, drums by u8 storeGear; lastSale.js draws fixtures by lastSale; verdict.js draws bin contents.",
-    "Pictures - fitting.js rig portraits/skin cards; portraitGrid.js frames tiles; closingArt.js OffscreenCanvas makes hand-lettered vinyl, window posters, cardboard stamps and amp weave for lastSale.js; logo: cdn/image-u0k237ynq.webp.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voice and foley; titles.js/orrery.js music; threshold.js bungalow audio; soundcheck.js synthesizes instrument notes and uses cdn/sfx-metal-latch-click.mp3; market.js uses cdn/sfx-loud-brass-ship-bell.mp3.",
-    "Effects/materials - profiles.js world sun/hoverVisualProfileBleed; look.js grades by space and pixelSky() for space 10; quarry.js voxel terrain uses blocks.js colors; lastSale.js uses stone, walnut and fabric PBR surfaces.",
-    "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VU vehicles; voxelTrip.js builds hamlets, residents, doors, bells and anvils using hamlets.js/market.js; soundcheck.js repeats instrument hits and shares latest jam notes."
+    "Characters/models - catalog.js cast records, actors.js performer resolver, fitting.js rigs; storeGear.js and lastSale.js Cassell’s instruments/fixtures; herbStock.js u8 display fixtures, wishStock.js Willow carton, groveHouse.js u8 Green Man building/door/interior, staffRoom.js breakroom.",
+    "Pictures - fitting.js portraits/skin cards, portraitGrid.js tiles, closingArt.js Cassell’s vinyl/poster art; herbPrint.js 32-cell herbal sheet, greenInk.js Green Man handbill, stockPrint.js carton plates and willowWhispers.js wishes; cdn/value.84efd3df749be2a6b0e0edb9a474ca05e7e60b7fba72c887c0fb74a7718e902b.png.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voice and foley; titles.js/orrery.js music; threshold.js bungalow audio; soundcheck.js instrument notes; willowWhispers.js character voice clips; greenWalk.js uses cdn/sfx-metal-latch-click.mp3.",
+    "Effects/materials - profiles.js world sun/hoverVisualProfileBleed; look.js space grading/pixelSky(); quarry.js voxel colors; new Green Man/cassette props use stone, oak, walnut, fabric PBR surfaces and emissive display prints.",
+    "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VU vehicles; voxelTrip.js hamlets/residents/doors; soundcheck.js repeated instrument hits/co-op notes; Green Man inspection and willow requests recur per visiting player."
   ],
   "roots": [
     "world.yml - ordered tools begin sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny, lib/land; performer/world tools follow, rewind is last.",
     "you.yml - player properties and tools start walk, voyage and body; movement/session/performer state is read by scene, combat and drawing tools.",
-    "eye.js / follow.js - local camera and routing among foot, passage, orrery, pool, coaster and piloted VUs; follow.js adds bungalow and close Cassell’s shop/bin views; driveView.js provides vehicle views.",
+    "eye.js / follow.js - local camera and routing among foot, passage, orrery, pool, coaster and piloted VUs; follow.js adds bungalow, Cassell’s and Green Man close-up views; driveView.js vehicle views.",
     "land/ground.js - shared terrain/surfaces; relief.js samples chart ground; space 7 north uses alberta.js, space 9 cunningham.js, 10 overworld.js, 11 falls.js, 13 magnolia.js coast.",
     "titles.js, select.js, pad.js, chart.js and orrery.js - title, cast/world selection, HUD/pause, map and world selector; chrome.js/interactGlass.js/commandLine.js share controls.",
     "intermission.js / showroom.js - pause and fleet catalog interfaces; garage.js places/deploys selected vehicle; vuWindow.js renders modal live view.",
-    "sunset.js - local space-13 scene builder and Cassell’s Music placement; imports soundcheck.js for shop geometry, door, instrument audition and ambience ducking; threshold.js furnishes Nikki’s bungalow.",
+    "sunset.js - local space-13 scene builder; imports soundcheck.js/Cassell’s, greenWalk.js Green Man and threshold.js bungalow; follow.js handles shop and apothecary inspection framing.",
     "catalog.js - cast and world registry, economy and LevelManager; feeds selection, voyage, fitting, combat and character rigs."
   ],
   "shared": [
     "catalog.js - cast/world metadata, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; Obsession is destination 7 at space 13, chapters inactive.",
-    "magnolia.js / mapBlocks.js - Obsession coast, stops, roads, stores, homes and skyline; land/ground.js uses coast, chart.js uses stops, sunset.js builds scenery.",
-    "profiles.js - world sun and hoverVisualBleed palettes; profiles.step() updates light/sun, while look.js, orrery.js, lakeWorld.js, spatter.js and cove.js consume profile data or buffer.",
+    "magnolia.js / mapBlocks.js - Obsession coast, stops, roads, stores, homes and skyline; land/ground.js uses coast, chart.js uses stops, sunset.js builds scenery including Green Man marker.",
+    "profiles.js - world sun and hoverVisualBleed palettes; profiles.step() updates light/sun; look.js, orrery.js, lakeWorld.js, spatter.js and cove.js consume profile data or buffer.",
     "magnoliaLines.js - Obsession worldReactions and voice clips; catalog.js attaches valleyLines to cast dialogue profiles.",
     "alpha.js / stripeVoice.js - Stripe cast/skin/world hook and voice; catalog.js registers voice, stripeRig.js reads character data and seats Stripe on Gizmo’s booster.",
     "fleet.js / outfits.js - vehicle registry and equipped skins; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them.",
-    "fitting.js caches busts and turntables, captures space-5 portraits and roster busts; alloy.js delegates Doom/monarch cuts and courtVisor.js mask geometry; wishRig.js supplies Nikki previews.",
-    "hamlets.js owns three village pins, street routing, plots and lot placement; overworld.js uses street/terrain, blocks.js and fieldwork.js build from its data, market.js and voxelTrip.js populate/use it."
+    "fitting.js caches busts/turntables and captures space-5 portraits; alloy.js delegates Doom/monarch cuts and courtVisor.js mask geometry; wishRig.js supplies Nikki previews.",
+    "hamlets.js owns three village pins, routing, plots and lot placement; overworld.js, blocks.js, fieldwork.js, market.js and voxelTrip.js consume its data."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing and Gannoid balance; gates movement outside play/showroom.",
-    "catalog.js / alpha.js / wishProfile.js / doomProfile.js - cast/world metadata, economy switch, Stripe, Nikki Freeman and Doctor Doom profile; doomProfile.js labels Doom skin category 828.",
+    "catalog.js / alpha.js / wishProfile.js / doomProfile.js - cast/world metadata, economy switch, Stripe, Nikki Freeman and Doctor Doom profiles.",
     "lastShot.js - deathSeconds range and franchise ending director; rewind.js draws local death presentation from voyage, cast/world labels and reason, apart from Amity finalTake.",
-    "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; spiderProfile.js / spiderBody.js own Spider skin records, gwenFlow, poses1967, ink, cut and rows; Parker refits use cuts 91–95.",
+    "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; spiderProfile.js / spiderBody.js own Spider skin records, gwenFlow, poses1967, ink, cut and rows.",
     "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js and wishRig.js - cast forms/poses; wishRig owns player wishRig/wish and spawns Nikki's nightCut parts.",
-    "sunset.js / threshold.js - space-13 scene and bungalow collision/furnishings; threshold owns door open/cross state, audio, prompt and p.lastHome, while walk.js/follow.js use homeStride.",
-    "profiles.js defines sun/intensity/angle and hover palettes; profiles.step() writes light/sun; orrery.js writes astral ink/strength/grain/bleed/power/center; eye.js owns shardGlow.",
-    "jam.js on you.yml owns per-player when/note/which/station/beat and peek input; soundcheck.js writes and reads jam hits. storeGear.js, lastSale.js, saleGlass.js and verdict.js draw Cassell’s properties; closingArt.js owns cassInk/paper."
+    "sunset.js / threshold.js - space-13 scene and bungalow collision/furnishings; threshold owns door/cross state, audio, prompt and p.lastHome; walk.js/follow.js use homeStride.",
+    "profiles.js defines sun/intensity/angle and hover palettes; orrery.js writes astral ink/strength/grain/bleed/power/center; eye.js owns shardGlow.",
+    "jam.js owns per-player when/note/which/station/beat; sunset.js owns willowClose/willowRequest for local inspection; principal.js reads requests and presents the cast wish as voice or paper."
   ],
   "flows": [
     "world.yml → sunset, pool, holiday, powder, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU before garage/chassis; rigs end stripeRig → wishRig → riot; rewind runs last.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move; portraitBody syncs actors.js; hero performer tools render bodies.",
     "voyage.js mode 0 title → titles.js/arrival.js and follow.js; mode 2 → select.js/orrery.js; destination choice transfers to play mode.",
     "voyage.js calls gannoid.trails outside transfer; gannoid.js reads voyage region/economy and builds pickups; foot/VU collection updates player wallet.",
-    "select.js draws cast/profile/search; catalog.js feeds select.js/fitting.js/roam.js and rigs; fitting.js caches portraits; portraitGrid.js frames tiles.",
+    "select.js draws cast/profile/search; catalog.js feeds selection/fitting/roam/rigs; fitting.js caches portraits; portraitGrid.js frames tiles.",
     "catalog.js → outfits.equipped and cast/skin renderers; skins.js saves activeSkinId per player/character; fitting.js/company.js use Doom regalia/cowl; wishRig.js reads equipped(p,nikki) and spawns nightCut parts.",
-    "roam.js calls finalTake() and reads lastShot.duration() on KO; world director runs if present; rewind.js reads local death state except mission retry flow. catalog.js imports Stripe/alphaVoice; stripeVoice.js supplies clips.",
-    "voyage.js destination 7 calls prepareValley() from realm.js and enters space 13; sunset.js reads local player's voyage/at and builds or clears city, Cassell’s Music and ambience.",
-    "sunset.js calls soundcheck.musicShop() to place saleGlass/lastSale/storeGear/verdict; audition() reads proximity/input, moves door, plays hits and writes jam; nearby players hear latest notes; follow.js frames binRead.",
-    "magnolia.js → land/ground.js space-13 coast, chart.js pins; sunset.js/mapBlocks.js build skyline; threshold.furnish() adds bungalow/latch and solids; threshold.home() sets homeStride/door state, which walk.js/follow.js use.",
-    "voxelTrip.js runs in world.yml only in space 10; it spawns quarry/garden tile things, populates hamlets and residents, updates doors/stations and consumes overworld.js site/terrain and look.js space-10 grade.",
-    "profiles.js supplies Orrery hoverVisualProfileBleed; orrery.js writes astral state and shardGlow; astral.js draws shard air, miniature.js lights focused shard models, including Obsession."
+    "roam.js calls finalTake() and reads lastShot.duration() on KO; world director runs if present; rewind.js reads local death state except mission retry; catalog.js imports Stripe/alphaVoice.",
+    "voyage.js destination 7 calls prepareValley() from realm.js and enters space 13; sunset.js reads local voyage/at, builds/clears scene, Cassell’s and Green Man; magnolia.js supplies coast and chart stops.",
+    "sunset.js calls soundcheck.musicShop() and greenWalk.apothecary(); soundcheck.js uses afterHours.breakRoom/standX; instruments audition and jam state syncs latest note to nearby players.",
+    "Green Man fixtures spawn herbStock/wishStock and groveHouse u8 variants; groveHouse.js draws the matching building/door/interior; herbPrint.js supplies product art and greenInk.js supplies handbill textures.",
+    "sunset.js interaction at Green Man writes willowRequest and willowClose; follow.js frames display, principal.js reads request and willowWhispers.js supplies each cast wish/clip or a paper note; willowStock carton art uses stockPrint.js.",
+    "profiles.js supplies Orrery hoverVisualProfileBleed; orrery.js writes astral state and shardGlow; astral.js draws shard air, miniature.js lights focused shard models."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; space 13 adds shallow-edge swim exit/jump; threshold-controlled homeStride carries players through bungalow doorway.",
@@ -76,7 +76,7 @@
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Spider cuts dispatch suits/finishers.",
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut.",
     "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives and ultimate; lake/finale and Jason Universe cuts vary gear, wear and weathering.",
-    "voxelTrip.js / hamlets.js / market.js - village layouts, plots, routes and doors vary by hamlet; soundcheck.js varies hits by instrument, accepts proximity/key/touch play, and shares latest notes with nearby listeners."
+    "voxelTrip.js / hamlets.js / market.js - village layouts, plots, routes and doors vary by hamlet; soundcheck.js varies instrument hits/co-op notes; Green Man wish inspection elicits a cast-specific spoken wish or paper fallback."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -86,9 +86,9 @@
     "Spaces 1, 4, 7, 9, 10, 11 and 13 hold regions; staging space 2, cast preview 3, fitting/showroom studio 5 and world orrery 12 remain distinct.",
     "world.yml starts sunset → pool → holiday → powder → weaponX → coaster → voxelTrip; gripGauge follows follow; rigs end mogRig → stripeRig → wishRig → riot; rewind remains last.",
     "voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13; roam respawn/cast-return and voyage transfer distinguish routes.",
-    "Space 13 terrain and chart pins use magnolia.js; land/ground.js delegates space-13 column height to coast(x,z), while sunset.js maintains its scene locally.",
-    "threshold.furnish() builds bungalow collision at x≈−195,z≈100; its leaf/temporary bar share doorway z≈105.08. soundcheck.musicShop places Cassell’s near x=−165,z=−47; follow.js handles its close/binRead view.",
-    "Space 12 Orrery hover/focus drives astral state through profiles.hoverVisualProfileBleed and eye.shardGlow; miniature.js reads astral bleed/power. Space 10 hamlet plot grids are shared by terrain and builds."
+    "Space 13 magnolia.js supplies coast/chart pins; sunset.js builds local scene; Green Man centered [-77,-25] and Cassell’s near [-165,-47] use local close-view regions in follow.js.",
+    "Cassell’s staff entry is at local z -13.91 in soundcheck.js; afterHours.js shares opening/standX with lastSale.js and builds the breakroom; keep its 1.8 m aisle clear.",
+    "Green Man is built at [-77,-25]: greenWalk.js places groveHouse u8 variants, herbStock u8 fixtures and wishStock bool carton; willowRequest indexes the cast wish by hero."
   ],
-  "basedOnManifest": "cf10ad0135f6be71ce3fecd376d2e03d64f65e325cd32d0ca55bdffa92626511"
+  "basedOnManifest": "f53773fa3f27769d1b39dca5c44bdf471f4aaa19a5e6238a4824be10193c6961"
 }
