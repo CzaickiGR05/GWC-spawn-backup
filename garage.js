@@ -249,4 +249,4 @@ function signal(p){let v=p.voyage,t=v.mode===3&&v.hp>0?v.seat:null
 function bucket(p,t){let u=p.climb??1,s=u*u*(3-2*u),a=sport(t),turn=t.turnInput||0
  if(t.coupe){t.coupe.door=Math.sin(u*Math.PI)*1.16;t.coupe.wheel=turn}
  p.rotation.y=.11*turn-.65*(1-s)
- return [t,-1.61+1.22*s,.94-(p.voyage.hero===24?.49:tiny(p)?.07:.37)*s-.115*a-.16*Math.sin(u*Math.PI),.21]}
+ return [t,-1.61+1.22*s,.94-(p.voyage.hero===24?.466:tiny(p)?.07:[11,12,16].includes(p.voyage.hero)?.52:.33)*s-.115*a-.16*Math.sin(u*Math.PI),.21]}
