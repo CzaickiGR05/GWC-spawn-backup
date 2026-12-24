@@ -452,6 +452,11 @@ fn lit(s: Lit) -> vec4f {
   col=mix(col,(col-s.emissive)*factor+s.color*accents+s.emissive,records);
  }
  if(abs(p.x+195.)<5.36&&abs(p.z-100.)<4.92&&p.y>=4.49&&p.y<7.65){let lampPos=select(select(vec3f(-199.78,6.11,101.66),vec3f(-191.48,6.42,98.52),p.x> -194.),vec3f(-199.61,5.84,96.48),p.z<100.59&&p.x< -195.);let warmth=.43+.7/(1.+distance(p,lampPos));col=s.color*(vec3f(1.,.7,.45)*warmth*(.83+.2*N.y)+min(lights,vec3f(1.3))*.35)+spec*.4+s.emissive;}
+ if(abs(p.x+166.98)<3.78&&p.z< -61.01&&p.z> -66.34&&p.y>4.039&&p.y<7.136){
+  let warm=length((p-vec3f(-165.26,5.32,-63.45))*vec3f(.87,.58,.87));let pool=length(p-vec3f(-167.41,5.26,-65.76));let aisle=length(p-vec3f(-168.12,5.4,-60.91));
+  let soft=vec3f(.145,.116,.093)+vec3f(.89,.54,.29)*(.64/(1.+warm*warm*.84)+.61/(1.+pool*pool*1.92))+vec3f(.04,.24,.29)/(1.+aisle*aisle*.79);
+  col=s.color*(soft*(.81+.21*N.y)+.12*min(lights,vec3f(1.2)))+spec*.34+s.emissive;
+ }
  let haze=(1.-exp(-max(0.,D-10.)*.0037))*(1.-.86*valleyLens.z);
  return vec4f(fogged(mix(col,vec3f(.052,.081,.099),haze),p),1.);
  }

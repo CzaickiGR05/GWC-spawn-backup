@@ -1,3 +1,4 @@
+import {standX,breakRoom} from './afterHours'
 import {smokedPanel} from './colliderUI'
 import {sound} from 'lib/sound'
 let context,bank={},master
@@ -44,14 +45,14 @@ export function musicShop(add,block,lamp){
  for(let [x,w] of [[-9.04,1.29],[1.41,16.39]]){put(x,1.58,-.654,{saleGlass:true,size:[w,3,1],rotation:[0,0,0]});solid(x,-.64,w,3.19,.14)}
  put(-9.64,1.58,-2.55,{saleGlass:true,size:[3.86,3,1],rotation:[0,-Math.PI/2,0]});solid(-9.64,-2.55,.18,3.15,3.85);solid(-7.59,-.64,1.59,.59,.16,2.55)
  for(let x of [-9.65,.85,9.46])solid(x,-.58,.72,3.14,.6);for(let x of [-9.56,.87,9.44])solid(x,1.48,.116,3.13,.116)
- solid(-9.88,-9.19,.35,5.32,9.61);solid(9.84,-7,.26,5.36,14);solid(0,-13.91,20,5.39,.26);solid(0,-7,19.5,.061,13.36);solid(0,-7,20,.34,14,3.93);solid(0,-.23,20,2.21,.52,3.17);solid(-.75,.31,21.52,.31,3.16,3.12)
+ solid(-9.88,-9.19,.35,5.32,9.61);solid(9.84,-7,.26,5.36,14);solid(-7.03,-13.91,5.94,5.39,.26);solid(3.91,-13.91,12.18,5.39,.26);breakRoom(put,solid,lamp);solid(0,-7,19.5,.061,13.36);solid(0,-7,20,.34,14,3.93);solid(0,-.23,20,2.21,.52,3.17);solid(-.75,.31,21.52,.31,3.16,3.12)
  for(let x of [6,-4])solid(x,x===6?-7:-10,2.36,1.16,2.28,4.27)
  for(let z of [-4.38,-6.37])for(let x of [-1.51,1.33])solid(x,z,1.98,1.21,.96)
- for(let row of [[-8.54,-9.22,1.77,1.12,2.11],[7,-6.76,1.91,1.16,1.53],[5.89,-6.99,.72,.6,.58],[7.39,-1.91,2.53,1.26,1.54],[-3.06,-1.48,2.49,.84,.75],[9.19,-7.98,.6,1.9,6.01],[-9.19,-6.14,.49,1.32,2.99],[3.94,-8.45,3.7,1.08,.98],[0,-10.98,3.68,1.13,.93],[-5.32,-7.43,1,.6,.38],[-5.32,-8.39,1.68,1.49,.76],[5.53,-11.14,2.29,1.32,1.69],[0,-13.24,18.82,1.18,.68]])solid(...row)
+ for(let row of [[-8.54,-9.22,1.77,1.12,2.11],[7,-6.76,1.91,1.16,1.53],[5.89,-6.99,.72,.6,.58],[7.39,-1.91,2.53,1.26,1.54],[-3.06,-1.48,2.49,.84,.75],[9.19,-7.98,.6,1.9,6.01],[-9.19,-6.14,.49,1.32,2.99],[3.94,-8.45,3.7,1.08,.98],[0,-10.98,3.68,1.13,.93],[-5.32,-7.43,1,.6,.38],[-5.32,-8.39,1.68,1.49,.76],[5.53,-11.14,2.29,1.32,1.69],[-6.816,-13.24,5.24,1.18,.68],[3.625,-13.24,11.51,1.18,.68]])solid(...row)
  function instrument(k,x,y,z){let item=put(x,y,z,{storeGear:k,rotation:[0,0,0]});fitting.push({item,k,x,z,y})}
  put(-4.12,.061,-8.06,{verdict:true});solid(-4.12,-8.06,.34,.38,.285,.061)
  instrument(3,-5.32,.061,-8.39);instrument(4,5.53,.09,-11.14)
- for(let j=-10;j<=10;j++)instrument([1,5,6,0,2][(j+10)%5],j*.893,1.49,-13.32)
+ for(let j=-10;j<=10;j++)instrument([1,5,6,0,2][(j+10)%5],standX(j),1.49,-13.32)
  for(let x of [-6,0,6])for(let z of [-3,-7,-11])lamp(x-165,3.42,z-47,9.5,208)
  for(let x of [-8,-3,3,8]){lamp(x-165,2.68,-46.11,4.8,70);lamp(x-165,4.02,-45.5,5.7,71)}
  lamp(-170.3,2.27,-54.56,3.1,55);lamp(-162.8,2.57,-59,5.2,57)
@@ -68,6 +69,7 @@ export function audition(p,dt){let v=p.voyage,x=p.at.x+165,z=p.at.z+47,t=time.no
   let {item,k,x:X,z:Z,y}=obj
   if(obj.ring){let u=t-obj.hit,f=Math.exp(-7*u)*Math.sin(u*24);if(k===3)item.at.y=4+y-.012*f;else if(k===4)item.rotation.z=.019*f;else item.rotation.z=.106*f;if(u>1){item.rotation.z=0;item.at.y=4+y;obj.ring=false}}
   if(!ok)continue
+  if(i>=2&&(z< -13.51||Math.abs(x+3.12)<.98))continue
   let d=Math.hypot(x-X,z-Z);if(d<(i===0?2.31:i===1?2.07:1.96)&&d<best){pick=i;best=d}
  }
  for(let friend of having('player','jam','at')){if(friend===p)continue;let j=friend.jam;if(!j.beat||friend.heardJam===j.beat)continue;friend.heardJam=j.beat;if(friend.at.space!==13||t-j.when>.6||!near)continue;let item=fitting[j.station];if(!item)continue;let d=Math.hypot(x-item.x,z-item.z);if(d<18){tone(j.which,j.note,.63/(1+d*.13));playHit(item,j.note,t)}}
