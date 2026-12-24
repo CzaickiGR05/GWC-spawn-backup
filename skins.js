@@ -1,4 +1,4 @@
-import {portraitGrid} from './portraitGrid'
+import {portraitGrid,portraitFace} from './portraitGrid'
 import {commands} from './commandLine'
 import {wardrobeLine} from './principal'
 import {reveal} from "./colliderShift"
@@ -27,7 +27,7 @@ export function openSkins(p,i){let hero=cast[i],cat=hero.skinCategories.map(c=>t
  p.prismActor=null;filter(s);tick();layout(p,s);spin(s,0)
 }
 function layout(p,s){
- s.reality=true;const first=!s.root;if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false
+ s.reality=true;s.sameFaces=true;const first=!s.root;if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.99,touch=pointer.touch||portrait,mini=h<490||w<760,u=Math.min(w/(portrait?390:1250),h/(portrait?780:740)),f=n=>`font-size:${Math.max(mini?10:11,n*u)}px;`,inset=w*.038,gap=9*u
  const hero=s.hero,skin=s.skin,own=equipped(p,hero),on=own===skin,available=enabled(skin,p),tabs=s.tabs.length>1,category=hero.skinCategories.find(c=>c.id===skin.categoryId),pad=!!p.voyage.padCheck.label
  const top=y+h*.12,bottom=y+h*.899,side=portrait?Math.round(w*.377):Math.min(w*.244,h*.535),gridW=portrait?w-2*inset:Math.min(w*.347,h*.73),gx=x+inset,gy=portrait?y+h*.577:top,gh=bottom-gy,rx=x+w-side-Math.max(inset,Math.min(w*.14,54)),ih=portrait?gy-top-gap:bottom-top,stageL=portrait?gx:gx+gridW,stageR=rx,stageB=top+ih,sw=stageR-stageL,sh=stageB-top
@@ -61,7 +61,7 @@ function layout(p,s){
  for(let c=0;c<line.ids.length;c++){
  let j=line.ids[c],t=s.list[j],focused=skin===t,dx=gx+padX+c*(cell+gap),dy=gy+py+labelH+gap*.26
  if(nameH)grid.push(box(rect(dx-gx-gap*.42,dy-gy+cell*.88+3,cell+gap*.84,nameH)+center+f(t.id==="spiderman_fanfilms_goblins_last_stand"?10:12)+`${t.id==='dp_standalone_usm_series'?`font-size:${Math.min(10.8*u,cell*.12,nameH*.318)}px;line-height:1.02;`:s.i>=4?`font-size:${Math.min(13*u,cell/(Math.max(...t.name.split(" ").map(a=>a.length))*.61))}px;`:""}color:${focused?ivory:steel};text-align:center;font-weight:700;`,t.id==="spiderman_fanfilms_goblins_last_stand"?"Goblin’s Last Stand":t.name))
- s.tiles.push({dx,dy,w:cell,h:cell*.88,t});grid.push(button('pick'+j,(first?enter(j):focused?focusFX:'')+';'+rect(dx-gx,dy-gy,cell,cell*.88)+`overflow:hidden;border-radius:5px;border:1px solid ${focused?'#ddfbff':'#91b4cd80'};box-shadow:${focused?'0 0 0 2px #74dafc,0 0 12px #ad83ff':'0 1px 4px #010813'};`+f(16),'',[box(abs+'inset:-2%;pointer-events:none;'+picture(s.i,t)+(focused?`transform:perspective(240px) rotateY(${c<2?10:-10}deg) scale(1.11);animation:lean .32s ease-out;@keyframes lean{from{transform:scale(1)}}`:'')),box(abs+'pointer-events:none;inset:0;'+(focused?'box-shadow:inset 3px 0 8px #83faffaa,inset -3px -2px 9px #d28affaa;border-bottom:3px solid #a6edff;':'background:linear-gradient(transparent 72%,#05101c70);')),...(!bust(s.i,t)&&!backupBust(t)?[box(abs+center+'inset:0;color:#f1cc82;font-weight:900;','◇')]:[]),...(!enabled(t,p)?[padlock()]:[]),...(own===t?[badge()]:[])]))}
+ s.tiles.push({dx,dy,w:cell,h:cell*.88,t});grid.push(button('pick'+j,(first?enter(j):focused?focusFX:'')+';'+rect(dx-gx,dy-gy,cell,cell*.88)+`overflow:hidden;border-radius:5px;border:1px solid ${focused?'#ddfbff':'#91b4cd80'};box-shadow:${focused?'0 0 0 2px #74dafc,0 0 12px #ad83ff':'0 1px 4px #010813'};`+f(16),'',[box(portraitFace(bust(s.i,t)||backupBust(t)||'',focused)),...(!bust(s.i,t)&&!backupBust(t)?[box(abs+center+'inset:0;color:#f1cc82;font-weight:900;','◇')]:[]),...(!enabled(t,p)?[padlock()]:[]),...(own===t?[badge()]:[])]))}
  }
  s.moveGrid=q=>rect(0,-q*rh,gridW,lines.length*rh)
  s.sheet=box(s.moveGrid(s.slide),'',grid)
@@ -147,7 +147,7 @@ export function skinStep(p,dt,n){
  if(!v.rt.held)s.wait=false
  s.target=clamp(s.target+((v.rt.held&&!s.wait?1:0)-(v.lt.held?1:0))*dt*.85+(key==='more'?.25:key==='less'?-.25:0),0,1);s.zoom+=(s.target-s.zoom)*(1-Math.exp(-12*dt))
  if(key==='reset'||v.open.pressed||(v.reload.pressed&&!v.pageLeft.pressed)){s.zoom=s.target=s.speed=0;s.angle=Math.PI;tick()}
- if(!s.reality||!s.sheet||s.refresh||s.signature!==[...canvas.safeArea,!!v.padCheck.label,pointer.touch].join('/'))layout(p,s)
+ if(!s.sameFaces||!s.sheet||s.refresh||s.signature!==[...canvas.safeArea,!!v.padCheck.label,pointer.touch].join('/'))layout(p,s)
  if(Math.abs(s.first-s.slide)>0){s.slide+=(s.first-s.slide)*(1-Math.exp(-dt*(pointer.touch?26:15)));if(Math.abs(s.slide-s.first)<.001)s.slide=s.first;s.sheet.style=s.moveGrid(s.slide);s.thumb.style=s.moveThumb(s.slide)}
  if(s.strip&&pointer.touch&&overGrid&&y<l.gy+l.header){if(s.keys.some(([k,b])=>k.startsWith('tab')&&b.press.held)){if(s.swipeX!=null)s.tabGoal=clamp(s.tabGoal+s.swipeX-x,0,s.limit);s.swipeX=x}else s.swipeX=null}else s.swipeX=null
  if(s.strip){s.shift+=(s.tabGoal-s.shift)*(1-Math.exp(-18*dt));s.strip.style=s.track(s.shift);}
