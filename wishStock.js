@@ -4,7 +4,9 @@ export const textures={...novelty,willowCarton:{source:'cdn/2855d4a9-56f5-4eb2-9
 export {attributes} from 'lib/mesh'
 export const local=true,schema='bool',bounds=4
 export const surfaces={caseWood:'cdn/texture-walnut.png.pbr.json',poppet:'cdn/texture-fabric.png.pbr.json'}
-export const shader=material(surfaces,textures,0)
+export const shader=material(surfaces,textures,0,{fragment:`
+ if(c.at.y>64.){let q=c.local;let d=distance(q.xy,vec2f(-.11,1.46));let key=clamp(1.-d*.49,.4,.97);s.emissive+=s.color*vec3f(.75,.59,.46)*key*(.7+.28*max(0.,s.normal.z));}
+`})
 export function mesh(m){build(m,g=>{
  const cream='#f3dfb4',black='#28191a',red='#ae211a',gold='#b17d46',pine='#17514f',navy='#19323d',wood='#714734'
  function box(x,y,z,w,h,d,f,r=0){g.color(f);g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],r)}

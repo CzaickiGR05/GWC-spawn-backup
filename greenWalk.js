@@ -10,7 +10,9 @@ export function apothecary(add,block,lamp){
  for(let [x,w] of [[-2.94,6.56],[4.51,3.42]]){solid(x,-.023,w,3.03,.16);at(x,1.568,-.018,{saleGlass:true,size:[w,2.343,1],rotation:[0,0,0]})}
  for(let [x,z,w,h,d] of [[-3.18,-.571,5.31,.83,.77],[4.64,-.571,2.66,.83,.77],[-7.05,-8.53,1.24,2.07,1.12],[6.75,-4.021,1.22,2.07,.98],[-2.92,-9.38,1.22,2.07,.98],[0,-7,2.22,1.99,.75]])solid(x,z,w,h,d)
  function fixture(k,x,z,r=0){at(x,.06,z,{herbStock:k,rotation:[0,r,0]});if(k<2)solid(x,z,2.35,2.52,.48,0,r);else if(k===4)solid(x,z,4.01,1.14,1.01);else for(let j=0;j<2;j++)solid(x,z,1.76,1.13,1.76,0,j*pi/4)}
- at(0,.06,-7,{wishStock:true});fixture(2,-4.33,-5);fixture(3,5.92,-8.47);fixture(4,.02,-10.72)
+ at(0,.06,-7,{wishStock:true});
+ // Local inspection copy of the exact shop mesh, isolated from all actors.
+ add(-77,64.06,-32,{wishStock:true,passable:true});fixture(2,-4.33,-5);fixture(3,5.92,-8.47);fixture(4,.02,-10.72)
  for(let s of [-1,1])for(let j=0;j<5;j++)fixture((j+(s===-1?1:0))%2,s*9.939,-2.142-j*2.358,-s*pi/2)
  for(let j=0;j<5;j++)fixture(j>2?1:0,-8.89+j*2.362,-13.408)
  for(let j=0;j<2;j++)fixture(0,-6.57+j*2.369,-11.149)
