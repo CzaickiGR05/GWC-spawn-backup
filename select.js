@@ -81,7 +81,7 @@ export function select(p,nav,photos=[]){
  const world=mode===2,items=world?worlds:cast
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.95,small=w<600
  if(search&&key==='filters'){pick=(pick+1)%4;last='';key=null}if(search||key==='search'||key==='clear'){
-  const pad=!!v.lt.label || v.search.label==='Y'
+  const pad=!!v.padCheck.label || v.search.label==='Y'
   if(!search&&key==='search'){search=true;keyRow=1;keyCol=0;input.text=filter;key=null}
   else if(search&&pad)key=typePad(nav,nav.back?'back':key)
   if(['pause','back','clear','ok'].includes(key)){search=false;if(key!=='ok')input.text=''}
@@ -97,7 +97,7 @@ export function select(p,nav,photos=[]){
  if(key==='star'){if(stars.has(idx))stars.delete(idx);else stars.add(idx);key=null;last=''}
  if(key==='filters'){pick=(pick+1)%4;key=null}
  if(key==='clear'){filter='';input.text='';pick=0;key=null}
- if(nav.info&&v.lt.label||v.switcher.pressed||key==='skins')key='skins'
+ if(nav.info&&v.padCheck.label||v.switcher.pressed||key==='skins')key='skins'
  }
  const universe=worlds[v.destination-1]?.franchise||cast[idx].universe
  const lens=hits.filter(i=>matrix||query||cast[i].universe===universe),cats=['ALL',...new Set(lens.map(i=>matrix?cast[i].universe:cast[i].subcategory).filter(Boolean))]
@@ -135,7 +135,7 @@ export function select(p,nav,photos=[]){
  box(rowStyle+f(tall?18:25)+'letter-spacing:1px;gap:.36em;','',[box('font-weight:1000;font-style:italic;letter-spacing:-.05em;color:'+(world?'#ff594d':'#ff594d')+';','GWC'),box('font-weight:700;letter-spacing:.08em;',world?' / WORLDS':' / CHARACTERS')]),
  box(rowStyle+'gap:.6em;'+f(tall?13:16),'',[...(filter&&!search?[button('clear',soft,'Clear ×')]:[]),...(!world&&!tall?[button('switch',soft,'‹  Worlds')]:[]),button('search',soft+center+'gap:.75em;','',[box('width:.93em;height:.93em;position:relative;border-radius:50%;border:2px solid white;','',[box('background:white;height:2px;width:.55em;transform:rotate(45deg);position:absolute;right:-.48em;bottom:-.22em;')]),box('',search?'Close':'Search')])])])
  let content=box(''),windows=[]
- const foot=box(center+'height:11%;gap:1em;flex-wrap:wrap;'+f(tall?11:16),'',[['ok','Enter','✕',directory||world?'Select':'Deploy'],['back','Backspace','○','Back'],['search','T','△','Search'],...(!directory&&!world&&!search?[['skins','C','R2','Skins'],['info','I','□','Profile']]:[]),...(v.inGame?[['pause','Esc','Options','Resume']]:[])].map(([k,b,d,t])=>button(k,center,'',[hint(v.lt.label?d:b,t)])))
+ const foot=box(center+'height:11%;gap:1em;flex-wrap:wrap;'+f(tall?11:16),'',[['ok','Enter','✕',directory||world?'Select':'Deploy'],['back','Backspace','○','Back'],['search','T','△','Search'],...(!directory&&!world&&!search?[['skins','C','R2','Skins'],['info','I','□','Profile']]:[]),...(v.inGame?[['pause','Esc','Options','Resume']]:[])].map(([k,b,d,t])=>button(k,center,'',[hint(v.padCheck.label?d:b,t)])))
  const panel=box(`position:absolute;left:${x+w*.05}px;top:${y}px;width:${w*.90}px;height:${h}px;`,'',[navBar,box('height:1.5%;'),content,box('height:1.5%;'),foot])
  const modal=[]
  if(details&&hero){

@@ -27,7 +27,7 @@ export function openSkins(p,i){let hero=cast[i],cat=hero.skinCategories.map(c=>t
 function layout(p,s){
  s.reality=true;const first=!s.root;if(s.root)destroy(s.root);s.keys=[];s.tiles=[];s.refresh=false
  const [x,y,w,h]=canvas.safeArea,portrait=w<h*.99,touch=pointer.touch||portrait,mini=h<490||w<760,u=Math.min(w/(portrait?390:1250),h/(portrait?780:740)),f=n=>`font-size:${Math.max(mini?10:11,n*u)}px;`,inset=w*.038,gap=9*u
- const hero=s.hero,skin=s.skin,own=equipped(p,hero),on=own===skin,available=enabled(skin,p),tabs=s.tabs.length>1,category=hero.skinCategories.find(c=>c.id===skin.categoryId),pad=!!p.voyage.lt.label
+ const hero=s.hero,skin=s.skin,own=equipped(p,hero),on=own===skin,available=enabled(skin,p),tabs=s.tabs.length>1,category=hero.skinCategories.find(c=>c.id===skin.categoryId),pad=!!p.voyage.padCheck.label
  const top=y+h*.12,bottom=y+h*.899,side=portrait?Math.round(w*.377):Math.min(w*.244,h*.535),gridW=portrait?w-2*inset:Math.min(w*.347,h*.73),gx=x+inset,gy=portrait?y+h*.577:top,gh=bottom-gy,rx=x+w-side-Math.max(inset,Math.min(w*.14,54)),ih=portrait?gy-top-gap:bottom-top,stageL=portrait?gx:gx+gridW,stageR=rx,stageB=top+ih,sw=stageR-stageL,sh=stageB-top
  const cx=(stageL+stageR)*.5,cy=top+sh*.47
  s.layout={cx,cy,sw:sw*.98,sh:sh*.88,bx:gx+gridW*.49,by:gy+gh*.34,bw:Math.min(gridW*.55,gh*.54,h*.32),stageL,stageR,stageB,top,gx,gy,gridW,gh}
@@ -147,7 +147,7 @@ export function skinStep(p,dt,n){
  if(!v.rt.held)s.wait=false
  s.target=clamp(s.target+((v.rt.held&&!s.wait?1:0)-(v.lt.held?1:0))*dt*.85+(key==='more'?.25:key==='less'?-.25:0),0,1);s.zoom+=(s.target-s.zoom)*(1-Math.exp(-12*dt))
  if(key==='reset'||v.open.pressed||(v.reload.pressed&&!v.pageLeft.pressed)){s.zoom=s.target=s.speed=0;s.angle=Math.PI;tick()}
- if(!s.reality||!s.sheet||s.refresh||s.signature!==[...canvas.safeArea,!!v.lt.label,pointer.touch].join('/'))layout(p,s)
+ if(!s.reality||!s.sheet||s.refresh||s.signature!==[...canvas.safeArea,!!v.padCheck.label,pointer.touch].join('/'))layout(p,s)
  if(Math.abs(s.first-s.slide)>0){s.slide+=(s.first-s.slide)*(1-Math.exp(-dt*(pointer.touch?26:15)));if(Math.abs(s.slide-s.first)<.001)s.slide=s.first;s.sheet.style=s.moveGrid(s.slide);s.thumb.style=s.moveThumb(s.slide)}
  if(s.strip&&pointer.touch&&overGrid&&y<l.gy+l.header){if(s.keys.some(([k,b])=>k.startsWith('tab')&&b.press.held)){if(s.swipeX!=null)s.tabGoal=clamp(s.tabGoal+s.swipeX-x,0,s.limit);s.swipeX=x}else s.swipeX=null}else s.swipeX=null
  if(s.strip){s.shift+=(s.tabGoal-s.shift)*(1-Math.exp(-18*dt));s.strip.style=s.track(s.shift);}

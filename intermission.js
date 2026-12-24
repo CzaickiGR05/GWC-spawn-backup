@@ -7,7 +7,7 @@ import {cue} from './menuTone'
 let root,owner,keys=[],idx=0,signature,sub=false,clock,session=time.now
 export function dismiss(){if(root)destroy(root);root=null;if(owner?.pausedPose){cleanup(owner.pausedPose);owner.pausedPose=null}owner=null;signature=null;sub=false;idx=0}
 const glass='border:1px solid #95bbd75e;background:linear-gradient(110deg,#203244dc,#0b1421ee);border-radius:4px;',box=(style,text='',children=[])=>spawn({style,text,children})
-export function rest(p,n){let v=p.voyage,[x,y,w,h]=canvas.safeArea,t=w<h,hero=cast[v.hero],skin=equipped(p,hero),pad=!!v.lt.label,m=pointer.touch
+export function rest(p,n){let v=p.voyage,[x,y,w,h]=canvas.safeArea,t=w<h,hero=cast[v.hero],skin=equipped(p,hero),pad=!!v.padCheck.label,m=pointer.touch
  if(!owner){owner=p;p.pausedPose={i:v.hero,skin,hero,actor:{},queue:[],zoom:0,angle:Math.PI,prismatic:true}}
  let s=p.pausedPose;s.angle=Math.PI-.22+.12*Math.sin(time.now);s.layout={cx:x+w*(t?.49:.66),cy:y+h*(t?.256:.418),sw:w*(t?.6:.4),sh:h*(t?.315:.67)};spin(s,.016)
  if(preferences(v,n,v.settings.pressed))return -1

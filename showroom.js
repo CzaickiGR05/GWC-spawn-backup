@@ -20,7 +20,7 @@ if(action==='focus'||!focus&&n.search)field.textInput.focused=true
 if(focus&&n.ok){field.textInput.focused=false;return null}
 if(!focus&&(v.pageLeft.pressed||v.pageRight.pressed||n.left||n.right)||action?.startsWith('tab')){tab=action?.startsWith('tab')?Number(action.slice(3)):(tab+(n.right||v.pageRight.pressed?1:names.length-1))%names.length;idx=0;query=null}
 let q=clean(field.text);if(query!==q){query=q;let terms=q.split(' ');hits=all.filter(o=>(!tab||tab===1&&!o.sea&&o.id!==42||tab===2&&[0,8,44].includes(o.id)||tab===4&&o.sea||tab===5&&o.id===42||tab===3&&stars.includes(o.id)||tab===6&&recent.includes(o.id))&&terms.every(t=>o.key.includes(t)));if(tab===6)hits.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));idx=0;sig=''}
-const tall=w<h,pad=!!v.lt.label,touch=pointer.touch,per=h<510?3:6
+const tall=w<h,pad=!!v.padCheck.label,touch=pointer.touch,per=h<510?3:6
 if(!focus){idx+=n.down?1:n.up?-1:0;if(pointer.wheel)idx+=Math.sign(pointer.wheel)*3}
 if(action==='next'||action==='prev')idx+=action==='next'?per:-per
 if(action?.startsWith('pick'))idx=+action.slice(4)

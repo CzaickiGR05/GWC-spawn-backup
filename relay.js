@@ -35,7 +35,7 @@ function sector(n,lit){const key=2*n+Number(lit);if(arcs.has(key))return arcs.ge
  const h=Math.PI/n-.018;let fill=g.createRadialGradient(0,0,126,0,0,310);fill.addColorStop(0,lit?'#754030':'#0b1e2cf7');fill.addColorStop(1,lit?'#b9402a':'#12394cf7');g.fillStyle=fill;g.beginPath();g.arc(0,0,302,-h,h);g.arc(0,0,127,h,-h,true);g.closePath();g.fill();g.strokeStyle=lit?gold:'#6c92a5';g.lineWidth=2;g.stroke();g.lineWidth=lit?8:2;g.beginPath();g.arc(0,0,312,-h,h);g.stroke();g.strokeStyle=lit?'#ffdf96':'#8eb4c6';g.lineWidth=1.6;for(let i=-12;i<=12;i++){let a=h*i/13;g.beginPath();g.moveTo(294*Math.cos(a),294*Math.sin(a));g.lineTo((i%4?290:284)*Math.cos(a),(i%4?290:284)*Math.sin(a));g.stroke()}
  const entry={url:null};arcs.set(key,entry);c.convertToBlob().then(b=>entry.url=URL.createObjectURL(b));return entry}
 function tick(rate){sound('cdn/sfx-short-soft-mechanical-menu-tick.mp3',null,{rate,gain:.35})}
-function show(p,latched){const {list,recent}=listFor(p),n=list.length,[x,y,w,h]=canvas.safeArea,side=Math.min(w*.92,h*.71,590),cx=x+w/2,cy=y+h*.49,z=side/460,ring=side*.329,photo=side*(n>4?.169:.183),pad=!!p.voyage.lt.label
+function show(p,latched){const {list,recent}=listFor(p),n=list.length,[x,y,w,h]=canvas.safeArea,side=Math.min(w*.92,h*.71,590),cx=x+w/2,cy=y+h*.49,z=side/460,ring=side*.329,photo=side*(n>4?.169:.183),pad=!!p.voyage.padCheck.label
  let e=mainCamera?.eye?.look
  const s=p.relay={list,recent,cx,cy,side,n,latched,index:0,angle:e?.turn,tilt:e?.tilt,slots:[],ox:pointer.x,oy:pointer.y,w,h,dx:0,dy:0,born:time.now}
  const center=(x,y)=>abs+`left:${x}px;top:${y}px;transform:translate(-50%,-50%);`
@@ -66,7 +66,7 @@ function close(p,i){let s=p.relay,v=p.voyage;destroy(s.root);p.relay=null
 export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,ready=can(p)
  const touch=pointer.touch,diving=v.hero===3&&p.motion.move.airborne&&!v.spSwap.held&&!v.seat&&!p.deck
  hot.style=ready&&!s?abs+mid+font+`right:calc(env(safe-area-inset-right) + 18px);bottom:${touch?286:64}px;z-index:38;background:#071925de;border:1px solid #dfb67899;border-radius:20px;color:${cream};font-size:12px;height:${touch?44:26}px;padding:0 12px;cursor:pointer;`:'display:none'
- hot.text=touch?'SWAP':diving&&v.lt.label?'L3   DIVE':v.lt.label?'L3   SWAP':'X   SWAP'
+ hot.text=touch?'SWAP':diving&&v.padCheck.label?'L3   DIVE':v.padCheck.label?'L3   SWAP':'X   SWAP'
  if(!ready){if(s)close(p);return false}
  remember(v)
  if(!s){if((!v.quick.pressed||diving)&&!hot.press.pressed)return false;show(p,hot.press.pressed);return true}
