@@ -1,3 +1,4 @@
+import {skyline} from './mapBlocks'
 import {regions,sample} from './relief'
 import {routes} from './lanes'
 import {lines} from './cunningham'
@@ -6,6 +7,15 @@ import {path} from './overworld'
 import {avenues} from './land/ground'
 export const schema='u8',local=true,bounds=400,pointerEvents='none',attributes={road:'float32'}
 export function mesh(m,l,t){let s=t.topo,[X,Z,L]=regions[s],N=180,prev=[]
+ skyline(s,(x,z,w,d,h,roof=false,angle=0,base=0)=>{
+ const y=sample(s,x,z),scale=1.55/L,c=Math.cos(angle),sn=Math.sin(angle)
+ function point(u,v,j){return [(x-X+u*c+v*sn)/L,y+j*scale,(z-Z+v*c-u*sn)/L]}
+ function face(a,b,c,k,tone){for(let pt of k?[a,b,c,a,c,k]:[a,b,c])m.vertex(...pt,tone)}
+ const ring=j=>[point(-w/2,-d/2,j),point(w/2,-d/2,j),point(w/2,d/2,j),point(-w/2,d/2,j)]
+ let low=ring(base-.4),top=ring(h+base)
+ for(let i=0;i<4;i++){let k=(i+1)%4;face(low[i],low[k],top[k],top[i],2+i%2)}
+ if(!roof)face(...top,4);else{let H=h+base+Math.min(w,d)*.38,a=point(-w/2,0,H),b=point(w/2,0,H);face(top[0],top[1],b,a,4);face(top[2],top[3],a,b,5);face(top[1],top[2],b,null,2);face(top[3],top[0],a,null,2)}
+ })
  function emit(p){m.vertex(...p)}
  for(let j=0;j<=N;j++){let row=[];for(let i=0;i<=N;i++){let a=i/N-.5,b=j/N-.5,x=X+L*a,z=Z+L*b,h=sample(s,x,z),r=s===10&&path(x,z)||s===7&&x>-3500&&x<-2220&&Math.abs(z)<600&&avenues(x+3000,z)<14;let p=[a,h,b,r&&h>0?.78:0];row.push(p);if(i&&j){let u=prev[i-1],v=prev[i],w=row[i-1];emit(u);emit(w);emit(v);emit(v);emit(w);emit(p)}}prev=row}
  let ways=s===11?routes:s===1?[...roads,...paths]:s===9?lines.map(([x,z,u,v])=>[[x,z],[x+u,z+v]]):[]
@@ -20,4 +30,5 @@ fn cartographic(c:VertexOutput)->vec4f{
  let contour=1.-smoothstep(.1,1.,abs(fract(h*110.+.5)-.5)/max(fwidth(h)*110.,.001));
  var tintMap=mix(vec3f(.034,.21,.31),vec3f(.29,.78,.86),min(1.,h*9.))*(.35+.8*sun)+.08*contour;
  if(h<.000001){tintMap=vec3f(.005,.029,.067);}else if(h<fwidth(h)*1.4){tintMap=vec3f(.14,.7,.77);}
+ if(c.lane>1.5){var col=select(vec3f(.039,.22,.34),vec3f(.094,.4,.52),c.lane>2.5);if(c.lane>3.5){col=select(vec3f(.56,.94,1.),vec3f(.27,.68,.83),c.lane>4.5);}return vec4f(col,1.);}
  return vec4f(mix(tintMap+vec3f(.01,.032,.042)*grid,vec3f(.73,.88,.86),c.lane),1.);}`
