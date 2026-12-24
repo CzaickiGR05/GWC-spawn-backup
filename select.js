@@ -155,7 +155,7 @@ export function select(p,nav,photos=[]){
  modal.push(box(fill+coastUI+center,'',[box('width:88%;height:91%;','',[box(rowStyle+'height:16%;justify-content:space-between;','',[box(f(tall?21:34)+'font-weight:700;',hero.name),button('info',hot+f(16),'Close  ×')]),profileScroll])]))
  }
  if(search){buttons=[];modal.push(finder(w,h,x,y,world,hits,names))}
- if(!details){p.prismVisible=visible;p.liveTiles=[];destroy(panel);buttons=search?buttons.filter(([k])=>["clear","ok","back","filters"].includes(k)||k?.startsWith?.("type:")||[].includes(k)):[];
+ if(!details){p.prismVisible=visible;p.liveTiles=[];destroy(panel);buttons=search?buttons.filter(([k])=>["clear","ok","back","filters"].includes(k)||k?.startsWith?.("type:")):[];
  const list=[],pos=(a,b,c,d)=>`position:absolute;left:${a}%;top:${b}%;width:${c}%;height:${d}%;`,add=(k,text,a,b,c,d,style='')=>{let css=pos(a,b,c,d)+center+'text-align:center;overflow:hidden;'+(k!==null?'color:#bed5e4;font-size:.85em;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 4px black;&:hover{color:white;text-shadow:0 0 10px #86eaff}':'')+style;list.push(k===null?box(css,text):button(k,css,text))}
  add(null,'',0,tall?53:9,tall?100:50,tall?60:110,'background:#07192b15;');add(null,'CHARACTER ROSTER',1,1,44,7,'letter-spacing:.12em;color:#b9edff;font-weight:900');add('scope',matrix?'ALL UNIVERSES  ▾':universe.toUpperCase()+'  ▾',46,1,30,7);add('search','SEARCH',77,1,22,7)
  let left=tall?6:6,right=tall?94:43,top=tall?62:21,gh=tall?25:53
