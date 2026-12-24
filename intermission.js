@@ -18,7 +18,7 @@ export function rest(p,n){let v=p.voyage,[x,y,w,h]=canvas.safeArea,t=w<h,hero=ca
  nodes.push(box(`position:absolute;right:${t?14:5}%;bottom:${t?48:12}%;width:${t?81:25}%;padding:.75em;${glass}border-left:2px solid #9dfcff;font-size:.94em;line-height:1.45;white-space:pre-line;`,hero.name.toUpperCase()+'   //   '+skin.name+'\n'+worlds[v.destination-1]?.name+'    •    OWLs  '+counts(p)))
  ;['SELECT','RESUME','QUICK MAP'].forEach((a,i)=>add(i+10,(m?'':(pad?['✕','Options','Touchpad']:[v.ok.label,v.pause.label,v.map.label])[i]+'  ')+a,`position:absolute;bottom:0;left:${i*33.33}%;width:33.33%;text-align:center;padding:1em 0;background:#091626;font-size:.88em;cursor:pointer;`))
  root=box(`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;color:#ecf6ff;font:800 ${Math.max(11,Math.min(21,w/31,h/43))}px Arial;letter-spacing:.04em;animation:restIn .2s;@keyframes restIn{from{opacity:0}}`,'',nodes)}
- clock.text='SESSION  '+Math.floor((time.now-session)/60)+':'+String(Math.floor(time.now-session)%60).padStart(2,'0')+'    /    GWC   •   PRISM'
+ clock.text='SESSION  '+Math.floor((time.now-session)/60)+':'+String(Math.floor(time.now-session)%60).padStart(2,'0')+'    /    GWC'
  let len=keys.length-3;if(n.up||n.down)idx=(idx+len+(n.up?-1:1))%len
  let k=keys.find(q=>q[1].press.pressed)?.[0];for(let [i,b,css] of keys)b.style=css+(i===idx?'background:linear-gradient(115deg,#145366,#394373,#893f85);box-shadow:inset 0 0 12px #75eaff88,0 0 9px #81f4ff66;border-color:#9eefff;':'')
  if(n.ok||k===10)k=idx;if(v.map.pressed||k===12)k=12;else if(n.pause||k===11||n.back&&!sub)k=11;else if(n.back)k=len-1
