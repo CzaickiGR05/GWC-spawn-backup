@@ -74,7 +74,7 @@ fn stockGlass(c:vec3f,uv:vec2f)->vec3f{
  let id=u32(camera.time*24.);let h=hash(u32(px.x)+id*317u,u32(px.y));let fine=h.x+h.y-1.;
  if(camera.space==7.){return max(vec3f(0.),c*(1.-.062*edge)+fine*.0021);}
  let stock=fine*.62+.56*grained((floor(px*.59)+vec2f(19.,43.)*f32(id)+.5)/128.).y;
- if(camera.space==9.){let weight=(.008+.026*sqrt(l))*(1.32-.84*smoothstep(.05,.51,l));return max(vec3f(0.),c*(1.-edge*.254)+stock*weight);}
+ if(camera.space==9.){let weight=(.0052+.018*sqrt(l))*(1.22-.78*smoothstep(.05,.51,l));return max(vec3f(0.),c*(1.-edge*.254)+stock*weight);}
  if(camera.space==11.){
   var stretch=vec3f(0.);
   for(var i=1;i<=5;i++){
@@ -123,7 +123,7 @@ fn printLight(s:Lit,key:vec3f,fill:vec3f,lights:vec3f,shine:vec3f)->vec3f{
  if(camera.space==9.){
   let rim=vec3f(.28,.53,1.)*edge*max(0.,.5+.5*top)*(.056+.27*dir);
   let splash=key*vec3f(.58,.93,1.49);let diffuse=fill*.79+vec3f(.066,.094,.148)*(.84+.23*n.y);
-  let lamps=lights*vec3f(.89,.85,.83);
+  let lamps=lights*vec3f(.79,.771,.83)/(1.+.039*highDye(lights));
   let dry=a*(splash+diffuse+vec3f(.29,.43,.67)*winterUniform.y)+shine*vec3f(.61,.86,1.19)+rim;
   return hazed(exp2(-.25)*dry+a*lamps+s.emissive,q);
  }
@@ -135,7 +135,8 @@ fn printLight(s:Lit,key:vec3f,fill:vec3f,lights:vec3f,shine:vec3f)->vec3f{
   let cold=mix(vec3f(.056,.104,.248)*(.81+.24*n.y),vec3f(.045,.051,.077),day);
   let pools=min(vec3f(3.8),lights*vec3f(1.03,.93,.81));
   let bulbs=.6+.32*sin(atan2(q.x+600.,q.z+.0001)*6.2+q.y);
-  let treeGlow=mix(vec3f(.12,.86,.37),vec3f(1.58,.18,.035),bulbs)*exp(-town*.29)*(1.-day*.81);
+  let poolColor=mix(vec3f(.059,.61,.24),vec3f(1.22,.135,.046),bulbs);
+  let treeGlow=mix(poolColor,vec3f(.09,.24,.98),.51*smoothstep(.19,.75,cos(q.x*.91+q.z*.75)))*exp(-town*.29)*(1.-day*.81);
   let lobby=mix(vec3f(.37,.196,.086),vec3f(.23,.113,.087),pub)+vec3f(.12,.034,.008)*home;
   let sky=mix(key*mix(vec3f(.54,.8,1.67),warm,day)+fill*.69+cold,lobby,inside);
   let ice=(1.-smoothstep(4.4,4.82,q.y))*smoothstep(.78,.98,n.y);
