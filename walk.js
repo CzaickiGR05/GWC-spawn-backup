@@ -55,7 +55,7 @@ export function step(own, dt) {
   if(own.plunge){if(own.weaving)unthread(own);descend(own,go)}else if(own.voyage.hero===15)surf(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===13)ascend(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===12)bound(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===11)stomp(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if((own.voyage.hero===9||own.voyage.hero===10))stalk(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===8)acrobat(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===7)rush(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===6){steps(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if((own.voyage.hero===4||own.voyage.hero===5)){thrust(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if(own.voyage.hero===16&&Math.max(own.voyage.vnCar,own.voyage.vnDash)>time.now){let r=mainCamera.rotation.y,h=own.voyage.vnCar>time.now?32:27;own.rotation.y=r;go.x=-h*Math.sin(r);go.z=-h*Math.cos(r);go.vy=Math.min(0,go.vy)-30*dt;own.voyage.spPose=0}else if(spider){wants=stood=0;weave(own,go,dt,right,forward,!!pad?.pressed()||hand.jump.pressed,mainCamera?.rotation?.y||0)}else{
   if (pad?.pressed() || hand.jump.pressed) wants = LATE; else if (wants > 0) wants -= dt;
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
-  if (!(own.closeLink?.end>time.now) && own.voyage.hero!==2 && !(own.voyage.hero===19&&(own.peak?.wall||own.peak?.vault>time.now)) && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
+  if (!(own.closeLink?.end>time.now) && own.voyage.hero!==24 && own.voyage.hero!==2 && !(own.voyage.hero===19&&(own.peak?.wall||own.peak?.vault>time.now)) && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
   const turn = mainCamera?.rotation?.y || 0, sin = Math.sin(turn), cos = Math.cos(turn);
   const pace=own.voyage.hero===22?(own.alpha?.dash>time.now?2.45:1.14):own.voyage.hero===21?(own.mog?.roll>time.now?2.1:1.06):own.voyage.hero===20&&go.swims?.48:own.voyage.hero===17?(go.swims?1/(1.4*mainCamera.eye.waterDrag.value):own.voyage.jBag>time.now?0:own.shoulder?.34:hand.slow.held?.92:.62):own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
   const vx = go.x + (wx - go.x) * gain, vz = go.z + (wz - go.z) * gain;
@@ -71,7 +71,7 @@ export function step(own, dt) {
   }
   if(own.voyage.hero===18&&own.craft?.fly&&go.airborne){let turn=mainCamera.rotation.y,sin=Math.sin(turn),cos=Math.cos(turn);go.x=-sin*12;go.z=-cos*12;go.vy=Math.max(go.vy,-2.1+Math.min(0,mainCamera.rotation.x)*6);own.rotation.y=turn}
   if(own.voyage.hero===19&&!own.plunge)scramble(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed())
-  if(own.voyage.hero===22){go.step=.46;if(own.alpha?.drop)go.vy=-24}
+  if(own.voyage.hero===24)driveBob(own,go,forward);if(own.voyage.hero===22){go.step=.46;if(own.alpha?.drop)go.vy=-24}
   if(own.voyage.hero===21){go.step=.42;if(own.mog?.drop)go.vy=-23}
   if(own.voyage.hero===20)hookLedge(own,go,forward)
   const fell = !own.plunge&&go.airborne ? -go.vy : 0;
@@ -130,9 +130,9 @@ export function step(own, dt) {
       if(mask)own.jHeel=Math.floor(own.jStride)
       const stride=dragon?(own.rush?1.85:1.15):own.shoulder?.89:1.56
       const side=(own.heelCount||0)+1;own.heelCount=side
-      const weight=mask?1.47:dragon?.76:own.voyage.hero===1?1.1:1
+      const weight=own.voyage.hero===24?1.52:mask?1.47:dragon?.76:own.voyage.hero===1?1.1:1
       const strength=own.walk.footsteps.value*(landed?Math.min(.78,.38+fell*.035):own.shoulder?.24:.385)
-      const pitch=(mask?.74:dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
+      const pitch=(own.voyage.hero===24?.74:mask?.74:dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
       if(change&&materialUnderfoot){lastStep?.stop(.063);own.stepBlend=materialUnderfoot+' to '+kind}
       materialUnderfoot=kind;own.stepSurface=kind;lastContact=time.now;foot=stride
       if(own.voyage.hero===11){let a=own.at; sound('cdn/sfx-heavy-armor-ground-impact.mp3',own,{gain:.46*own.walk.footsteps.value,rate:.71});if(a.space===7&&(a.z>3000||a.y>760))spawn({at:[7,a.x,a.y-1.4,a.z],passable:true,ends:time.now+.16,'fx/emit':{dust:a.z>3000?6:0,glow:a.z>3000?0:5,out:2,lasts:.27},color:[.83,.17,65]})}
@@ -146,3 +146,5 @@ lastStep=sound(own.voyage.hero===18?strikes[kind==="grass"?kind:"stone"]||strike
 }
 
 import {surf} from './osborn'
+
+import {driveBob} from './train'

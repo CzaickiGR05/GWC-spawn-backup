@@ -1,3 +1,4 @@
+import {bob} from './parrProfile'
 import {wishes} from './willowWhispers'
 import {home} from './home'
 import {rideLines} from './rcLines'
@@ -35,7 +36,7 @@ for(const skin of norm.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GAN
 for(const skin of thor.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 for(const skin of banner.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 castVoices(cast)
-rideLines(cast);home(cast);alphaVoice();cast.push(nikki)
+rideLines(cast);home(cast);alphaVoice();cast.push(nikki,bob)
 for(const [i,[text,clip]] of wishes.entries())if(clip)cast[i].dialogue.oneWishWillowWish=text
 if(gizmo.dialogue){let d=gizmo.dialogue;d.ruleReactions={brightLight:L.slice(27,29),wetSpawn:[L[29]],afterMidnight:[L[30]]};d.worldReactions.jaws=d.worldReactions.amity;d.worldReactions.marvel=d.worldReactions.marvel_new_york;d.vuReactions.spider_mobile=d.vuReactions[8]}
 if(logan.dialogue){let d=logan.dialogue;d.worldReactions.jaws=d.worldReactions.amity;d.vuReactions.spider_mobile=d.vuReactions[8]}
