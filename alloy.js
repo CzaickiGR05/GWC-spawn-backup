@@ -1,3 +1,4 @@
+import {cowlFit} from "./cowlFit"
 import {royalFold} from "./royalFold"
 import {regalia} from "./regalia"
 import {field} from "./field"
@@ -207,7 +208,7 @@ const royalHead=i===1&&M>=190&&M<=192,robeMark=M
  if(i===1&&!show){shape(chrome,[[-.122,.067,.081,-.018],[-.031,.103,.114],[.079,.107,.118],[.13,.063,.079]])
  for(let s of ss){pad(ink,.004,.041,.016,.013,-.119,s*.046);pad(tan,.004,.024,.006,.004,-.133,s*.047);bead(ink,s*.045,.005,-.139,.006);line(chrome,[0,.012,-.15],[s*.089,.047,-.117],.013);plate(chrome,[[s*.017,-.013],[s*.095,-.004],[s*.056,-.097]],-.13,.01);for(let k=0;k<6;k++)bead(sl,s*(.022+.012*k),-.018,-.142,.003)}
  plate(chrome,[[0,.031],[-.019,-.034],[.019,-.034]],-.136,.024);pad(chrome,-.085,.057,.038,.021,-.117);for(let k=0;k<3;k++)pad(ink,-.056-k*.011,.043,.003,.003,-.14)
- let last;for(let [y,w,h,r] of [[-.18,.15,.14,.1],[-.112,.151,.156,.67],[.05,.13,.17,.6],[.134,.106,.15,.23],[.16,.06,.11,0],[.17,.003,.03,0]]){paint(c);let row=[];for(let k=0;k<=40;k++){let a=r+(6.283-r*2)*k/40;row.push([w*Math.sin(a),y-.023*Math.abs(Math.sin(a)),-h*Math.cos(a)]);if(k&&last)g.quad(last[k-1],row[k-1],row[k],last[k])}if(last)for(let k of [0,40])line(d,last[k],row[k],.006);last=row}}
+ cowlFit(g,paint,c,d)}
  if(i===1&&show){shape(skin,[[-.123,.036,.056,-.047],[-.105,.061,.078,-.032],[-.077,.081,.092,-.018],[-.021,.094,.111],[.049,.095,.113],[.103,.086,.101],[.137,.047,.069]])
  shape(hair,[[.066,.102,.094,.017],[.12,.094,.11],[.153,.061,.074]])
  for(let j=-8;j<=8;j++){let u=j/8;line(j%3?hair:pepper,[u*.08,.099-.038*u*u,-.092+.034*u*u],[u*.068+.017,.164-.039*u*u,-.007],.012)}
@@ -256,7 +257,7 @@ const royalHead=i===1&&M>=190&&M<=192,robeMark=M
  for(let s of sides){pad(black,.005,.041,.019,.012,-.13,s*.046);round(planet?glow:cy||imp?ruby:smith?black:white,s*.044,.005,-.143,.026,.007);if(!planet&&!cy&&!imp)round(black,s*.042,.004,-.159,.005);line(mask,[0,.016,-.16],[s*.096,.046,-.127],.015);if(!cal)plate(mask,[[s*.018,-.017],[s*.098,-.008],[s*.082,-.089],[s*.051,-.114]],-.125,.015);for(let j=0;j<4;j++)stud(s*(.028+.017*j),-.021+.002*j,-.141,.004);if(planet||cy)for(let j=0;j<3;j++)line(black,[s*(.048+j*.012),-.032,-.146],[s*(.04+j*.012),-.071,-.146],.004)}
  plate(mask,[[0,.041],[.02,-.043],[-.02,-.043]],-.145,.026)
  if(!cal){pad(mask,-.092,.058,.042,.021,-.123);pad(black,-.079,.047,.019,.006,-.146);if(film||pres)pad(mask,-.079,.043,.004,.005,-.153);for(let j=-4;j<=4;j++)if(!(film||pres)||Math.abs(j)===3)pad(mask,-.079+(imp?j%2*.005:0),.002,.016,.003,-.153,j*.01)}
- if(!cam&&!cal){let last;for(let [y,w,d,b] of [[-.166,.207,.199,.87],[-.057,.155,.193,.7],[.046,.148,.201,.56],[.12,.111,.191,.26],[.176,.066,.132,0],[.209,.003,.008,0]]){let row=[];paint(c);for(let j=0;j<=40;j++){let a=b+(6.283-2*b)*j/40;row.push([w*Math.sin(a),y-.038*Math.abs(Math.sin(a)),-d*Math.cos(a)]);if(j&&last)g.quad(last[j-1],last[j],row[j],row[j-1])}if(last)for(let k of [0,40])line(shade,last[k],row[k],.009);last=row}}
+ if(!cam&&!cal)cowlFit(g,paint,c,shade)
  }
  if(i>=2&&i<=5){let w=smith||planet?.111:.092
  if(i===2){hull(metal,[[-.32,.066],[-.189,w],[-.051,w],[.029,.081]])
@@ -280,6 +281,7 @@ const royalHead=i===1&&M>=190&&M<=192,robeMark=M
  let D=M-150,kir=D===0,coat=D===1,bio=D===2,father=D===3,dead=D===4,iv=D===5,sash=D===6,mut=D===7,neo=D===8,rust=D===9,alt=D>=0
  
  let cloth=[.317,.058,161],deep=[.231,.04,164],steel=[.56,.018,246],silver=[.718,.015,234],hide=[.254,.037,52],lit=[.86,.217,151]
+ if(robeMark===190){steel=[.964,.009,238];silver=[.995,.003,235]}
  if(alt){cloth=[[.59,.17,146],[.314,.03,118],[.236,.01,245],[.31,.127,270],[.338,.068,157],[.944,.041,91],red,[.49,.125,161],[.242,.066,247],[.442,.082,41]][D];deep=mut||neo?ink:[cloth[0]*.67,cloth[1]*.71,cloth[2]];steel=iv?[.793,.105,77]:rust?[.487,.078,262]:bio?[.436,.049,63]:neo?[.26,.026,245]:coat?[.733,.023,226]:dead?[.526,.019,228]:ag;silver=neo?sl:iv?sun:ag}
  let cyan=[.86,.154,213],bloodstain=[.364,.14,24],eye=neo?[.86,.27,328]:father?[.86,.23,22]:bio?lit:dead?[.92,.014,98]:ink
  function rim(c,y,w,d){pad(c,y,w,.009,d)}
@@ -314,7 +316,7 @@ const royalHead=i===1&&M>=190&&M<=192,robeMark=M
  if(bio)for(let q of [-1,1])for(let j=-3;j<4;j++)line(lit,[q*(.051+.012*Math.sin(j*4)),j*.028,-.143],[q*(.051+.012*Math.sin((j+1)*4)),(j+1)*.028,-.144],.003)
  if(iv||kir||sash){for(let q of [-1,1])for(let j=0;j<5;j++)med(ink,q*(.019+j*.016),.042+j*.006,-.146,.004);pad(ink,-.077,.051,.024,.007,-.161);for(let j=-1;j<2;j++)pad(steel,-.077+j*.016,.046,.003,.005,-.17)}
  if(royalHead)return regalia(g,robeMark,1)
- if(!sash&&!rust){let last;for(let [y,w,d,b] of [[-.17,.208,.179,.92],[-.074,.164,.181,.75],[.035,.142,.184,.583],[.104,.122,.18,.31],[.155,.083,.129,0],[.185,.008,.031,0]]){let row=[];paint(cloth);for(let j=0;j<=40;j++){let u=b+(6.283-2*b)*j/40;row.push([w*Math.sin(u),y-.035*Math.abs(Math.sin(u)),-d*Math.cos(u)]);if(j&&last)g.quad(last[j-1],last[j],row[j],row[j-1])}if(last)for(let j of [0,40])line(deep,last[j],row[j],.009);last=row}}}
+ if(!sash&&!rust)cowlFit(g,paint,cloth,deep)}
  if(i===2){hull(coat?cloth:iron,[[-.339,.065],[-.204,.084],[-.097,.096],[.041,.087]]);for(let j=0;j<13;j++)rim(coat?cloth:alt?steel:sl,-.091-j*.017,.094-j*.001,.094-j*.001);for(let j=0;j<3;j++)pad(coat?deep:j===2&&!sash?cloth:steel,-.049+j*.056,.125-j*.009,.047,.13-j*.01)}
  if(i===3){hull(coat?cloth:father?sun:steel,[[-.332,.06],[-.295,.068],[-.084,.093],[-.021,.076],[.02,.061]]);for(let q of [-1,1]){line(silver,[q*.05,-.055,-.074],[q*.035,-.317,-.06],.008);for(let j=0;j<5;j++)med(j===2?lit:iron,q*.042,-.12-j*.034,-.083,.005)}pad(coat?ag:iron,-.38,.063,.061,.044);for(let k=-1.5;k<2;k++)for(let j=0;j<3;j++)pad(coat?ag:sl,-.429-j*.023,.014,.014,.019,-.017,k*.031)}
  if(i===4)hull(sash||bio||kir?steel:deep,[[-.436,.075],[-.192,.104,.118],[.018,.108,.114]])

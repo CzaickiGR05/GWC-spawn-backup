@@ -655,3 +655,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 
 2026-12-24 — Creator changed Unthinkable Decisions from charcoal to Lord Doom’s forest green, gold and silver palette; retain its ribbing and single clasp.
 2026-12-24 — All four MCU looks share the original Doomsday faceplate at creator request. God Emperor retains his white hood and adds throne-inspired silver cape embroidery.
+2026-12-24 — God Emperor keeps the shared MCU mask sculpt with a white finish instead of steel. Hooded looks use a close fitted crown and folded neckline.

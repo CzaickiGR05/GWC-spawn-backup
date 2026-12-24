@@ -115,7 +115,7 @@ import {thorPhotos} from './odinson'
 const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
 const wardrobePrints=new Map([])
-function outfitKey(i,s){return i+':'+s.id+(i===5&&s.visualOverride?.mark>=190?':doomsdayMask':'')}
+function outfitKey(i,s){return i+':'+s.id+(i===5?':fittedCowl':'')}
 export function studioPrint(i,s){return s&&wardrobePrints.get(outfitKey(i,s))}
 export function tileBust(i,s){return headshots[s.id]||(s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s))}
 const trailPhotos=new Map([])
@@ -185,7 +185,7 @@ export function spin(s,dt){
  }
  if(i===19&&s.scoutBatch!==trailPhotos){s.scoutBatch=trailPhotos;drop(s.photo);s.photo={};s.failed.clear();s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.age=0;s.refresh=true}
  if(!s.photo)s.photo={}
- if(s.runway&&i===5&&!s.sharedMask){s.sharedMask=true;s.queue=s.hero.skins.filter(t=>t.visualOverride?.mark>=190).concat(s.queue);s.refresh=true}
+ if(s.runway&&i===5&&!s.fittedCowl){s.fittedCowl=true;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.refresh=true}
  if(s.runway&&s.printBatch!==wardrobePrints){s.failed.clear();s.printBatch=wardrobePrints;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.failed.clear();s.refresh=true}
  let next=s.queue[0]
  if(next){
