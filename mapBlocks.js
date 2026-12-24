@@ -3,7 +3,7 @@ import {neighborhoods} from './winterBlocks'
 import {stops} from './falls'
 import {sites} from './cunningham'
 export function skyline(s,b){
- if(s===13){for(let [x,z] of homes)b(x,z,11,10,4,true);for(let [x,z,s] of stores)b(x,z-s*6,10,12,6);b(-221,104,11,10,4,true);b(-195,100,11,10,4,true);b(-206,94,7,9,3);for(let x of [-165,-77,21,99])b(x,x===-165?-54:-32,21,14,5);b(90,60,39,8,7);for(let x of [75,105])b(x,85,9,47,7);return}
+ if(s===13){b(-90,-70,32,12,6);b(-30,-70,28,10,5);b(30,-69,34,14,8);for(let [x,z] of homes)b(x,z,11,10,4,true);for(let [x,z,s] of stores)b(x,z-s*6,10,12,6);b(-221,104,11,10,4,true);b(-195,100,11,10,4,true);b(-206,94,7,9,3);for(let x of [-165,-77,21,99])b(x,x===-165?-54:-32,21,14,5);b(90,60,39,8,7);for(let x of [75,105])b(x,85,9,47,7);return}
  if(s===11){
  neighborhoods((x,y,z,o)=>{if(o.highrise){let [w,h,d]=o.size;b(x,z,w,d,h,false,0,y-h/2)}},(x,y,z,w,h,d,col,k,solid,r)=>{if(w===12&&d===9&&solid)b(x,z,w,d,h,true,r);return {}},()=>{})
  b(-840,-20,12,9,6,true);b(-533,0,21,43,16);b(-533,0,8,8,10,true,0,16);b(-624,-61,19,17,6,true)
