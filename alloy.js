@@ -1,6 +1,7 @@
 import {cowlFit} from "./cowlFit"
 import {royalFold} from "./royalFold"
 import {regalia} from "./regalia"
+import {courtVisor} from './courtVisor'
 import {field} from "./field"
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
@@ -8,6 +9,21 @@ export const schema='u16',local=true,bounds=6
 export const shader=material().replace('struct VertexOutput {','struct VertexOutput { shellPos:vec3f,').replace('c.flat =','c.shellPos=v.at; c.flat =').replace('return Painted_(color,',`let dir=reflect(normalize(c.at-camera.at),c.normal);let sh=pow(abs(sin(dir.x*3.+dir.y*4.)),32.);color=color*(.89+.18*fract(sin(dot(floor(c.at.xy*1100.),vec2f(3.71,5.17)))*139.))+vec3f(.085,.093,.11)*sh;
 let part=u32(alloy(c.thing));let pt=c.shellPos;
 let dm=part/10u;
+if(part==1911u||part==1921u){
+ if(c.color.r>.16){
+  let R=reflect(normalize(c.at-camera.at),normal);
+  let softbox=pow(max(0.,dot(R,normalize(vec3f(-.48,.42,.88)))),8.);
+  let strip=pow(max(0.,1.-abs(R.x-.51+.17*R.y)),18.);
+  let rim=pow(1.-saturate(abs(dot(normal,normalize(camera.at-c.at)))),3.);
+  let up=smoothstep(-.65,.75,R.y);
+  let fill=mix(vec3f(.21,.175,.16),vec3f(.32,.39,.46),up);
+  let shine=fill+vec3f(.62,.73,.86)*softbox+vec3f(.96,.78,.61)*strip+vec3f(.45,.52,.61)*rim;
+  let polish=.97+.06*hash(u32(abs(pt.x)*6200.),u32(abs(pt.y)*6000.)).x;
+  let occlusion=(1.-.55*smoothstep(.045,.107,pt.y))*(1.-.48*smoothstep(.074,.11,abs(pt.x)));
+  return Painted_(c.color.rgb*.86,c.at,normal,.215,.87,shine*c.color.rgb*polish*occlusion,1.,false);
+ }
+ if(c.color.g<c.color.r*1.4){return Painted_(c.color.rgb,c.at,normal,.94,0.,vec3f(0.),1.,false);}
+}
 if(dm==180u){color=c.color.rgb*(1.+.083*sin((pt.x+pt.z)*870.)*cos(pt.y*1030.));}
 if(dm==165u){let weave=sin(pt.x*1200.)*cos(pt.y*1100.);color=c.color.rgb*(.93+.14*weave)+vec3f(.085*sh);}
 if(dm==170u||dm==171u){let weave=sin(pt.x*1340.)*cos(pt.y*1470.);color=c.color.rgb*(1.+.073*weave);if(dm==171u&&part%10u==1u&&pt.z<-.12&&pt.y>-.025&&abs(pt.x)>.012){color+=vec3f(.089,.033,.006)*(.6+sh);}}
@@ -187,6 +203,7 @@ if(M>=120){
  function rivets(y,r){for(let a=0;a<6;a++)med(G,r*Math.sin(a-2.5),y,-r*Math.cos(a-2.5),.008)}
  if(M===141){if(i===1){hull(iron,[[-.15,.072],[-.045,.149],[.09,.136],[.17,.071]]);pad([.86,.21,158],.019,.119,.019,.032,-.126);for(let j=-3;j<=3;j++)pad(sl,-.062,.008,.042,.027,-.116,j*.021)}if(i===6){pad(iron,0,.164,.138,.159);pad(sl,.091,.166,.057,.153);for(let j=0;j<3;j++)ring([.86,.2,157],.025-j*.039,.166,.162,.007)}return}
 const royalHead=i===1&&M>=190&&M<=192,robeMark=M
+ if(royalHead&&M!==190){courtVisor(g);return regalia(g,M,1)}
  if(royalHead)M=140
  else if(M>=190&&M<=197)return regalia(g,M,i)
  if(M===180)return field(i,g,shell,pad,line,plate)
