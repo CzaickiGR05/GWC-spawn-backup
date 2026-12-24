@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2271,
-  "updatedAt": "2026-12-24T20:18:30.769Z",
-  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage/player state feeds world builders, combat, vehicles and UI; hero 24 Mr. Incredible has a separate rig and combat, and fleet entry 50 is his transforming Incredibile coupe.",
+  "basedOnSpecVersion": 2276,
+  "updatedAt": "2026-12-24T20:25:32.134Z",
+  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage/player state feeds world builders, combat, vehicles and UI; hero 24 Mr. Incredible has a separate rig and fleet entry 50 is his transforming Incredibile coupe.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel Earth-1205; land/ground.js and regional builders supply terrain, snow-city districts use falls.js, curbs.js and winter blocks.",
@@ -15,13 +15,13 @@
     "space 13 - Obsession Valley: Magnolia Blvd, Nikki’s bungalow, Cassell’s Music [-165,*,-47], Green Man [-77,*,-25], Little Toni’s [21,*,-25], and magnolia.js coast."
   ],
   "kit": [
-    "Interface - chrome.js capKey/hint/heading (cyan-white labels, coral GWC); colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/hudPlate; soundcheck.js smokedPanel instrument keys/bin peek.",
+    "Interface - chrome.js capKey/hint/heading (cyan-white labels, coral GWC); colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/hudPlate; soundcheck.js smokedPanel keys/bin peek.",
     "Screens - select.js button()/panel() world/cast/profile/search; titles.js title/settings; orrery.js selector; skins.js wardrobe; pad.js HUD; intermission.js pause; chart.js map; showroom.js fleet; soundcheck.js shop.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
-    "Characters/models - catalog.js cast incl. hero 24 Mr. Incredible; fitting.js/parrRig.js place strongman on a distinct articulated rig; parrWeave.js suits; fleet.js entry 50 and motorArt.js/coachwork.js build coupe.",
+    "Characters/models - catalog.js cast incl. hero 24 Mr. Incredible; fitting.js/parrRig.js place strongman on a distinct rig; fleet.js entry 50 and motorArt.js/coachwork.js model the Incredibile coupe.",
     "Pictures - fitting.js live cast busts/skin cards and portraitGrid.js tiles; procedural signs, handbills and textures; toniRoom.js logo image cdn/value.97cf4984bdd0241c57a5d86b80319a2f89c22eeeb7bea5a9c88f4bb28ce9383c.png.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; titles.js/orrery.js music; threshold.js bungalow audio; coupe.js sfx-pneumatic-pressure-release-hiss.mp3 and coupeLines.js cast reactions.",
-    "Effects/materials - profiles.js sun/hoverVisualProfileBleed; look.js space grading/pixelSky() and trattoria bounce; quarry.js voxel colors; toniRoom.js walnut/brick PBR; motorArt.js surfaces and coupeGlass.js window mesh/shader.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; titles.js/orrery.js music; threshold.js bungalow audio; coupe.js pneumatic-pressure-release-hiss and coupeLines.js cast reactions.",
+    "Effects/materials - profiles.js sun/hoverVisualProfileBleed; look.js space grading/pixelSky() and trattoria bounce; quarry.js voxel colors; toniRoom.js walnut/brick PBR; motorArt.js surfaces and coupeGlass.js blended windows.",
     "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VUs; voxelTrip.js hamlets/residents/doors; soundcheck.js instrument hits/co-op; Green Man wishes; train.js attacks and Incredibile transformation."
   ],
   "roots": [
@@ -51,11 +51,11 @@
     "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; spiderProfile.js / spiderBody.js own Spider skin records, gwenFlow, poses1967, ink, cut and rows.",
     "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js, wishRig.js and parrRig.js - cast forms/poses; parrRig owns articulated bits and reads p.parr/motion/voyage and outfits.equipped().",
     "train.js writes p.parr combat/action state; roam.js adds emote fields. combat.js routes hero 24 attacks here; trauma.js, follow.js and parrRig.js read this state.",
-    "coupe.js schema coupe {start, hero, door, wheel} and pilot/axles/panels; coachwork.js ease/layout/coach defines transforming body; coupeGlass.js draws local blended window panels.",
-    "sunset.js / threshold.js - space-13 scene and bungalow collision/furnishings; threshold owns door/cross state, audio, prompt and p.lastHome; walk.js/follow.js use homeStride."
+    "coupe.js schema coupe {start:time, hero:bool, door:f32, wheel:f32}; phase/sport/pilot/axles/panels handle form, UI, wheel positions and rolling parts; coachwork.js ease/layout/coach defines transformed body parts.",
+    "coupeGlass.js schema u8, local blended mesh/shader distinguishes front/back pane via coupeGlass 53/54; panels() spawns/updates panes on rolling body parts. garage.js drives t.coupe state."
   ],
   "flows": [
-    "world.yml → sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny; gripGauge follows follow; loadVU before garage/chassis; rigs end mogRig → stripeRig → wishRig → parrRig → riot; rewind runs last.",
+    "world.yml → sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny; gripGauge follows follow; loadVU before garage/chassis; rigs end mogRig → stripeRig → wishRig → parrRig → riot; rewind runs …",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move; portraitBody syncs actors.js; hero performer tools render bodies.",
     "voyage.js mode 0 title → titles.js/arrival.js and follow.js; mode 2 → select.js/orrery.js; destination choice transfers to play mode.",
     "voyage.js calls gannoid.trails outside transfer; gannoid.js reads voyage region/economy and builds pickups; foot/VU collection updates player wallet.",
@@ -65,7 +65,7 @@
     "combat.js sends voyage.hero===24 to train.parrFight; train reads p.parr/motion/voyage and calls realmHit, damageCrate, damageShark, landed and smash; effects and superCut debris spawn on impacts.",
     "walk.js calls train.driveBob for hero 24 motion; parrRig.step creates body cuts only during hero 24 play, reading p.parr, motion, fall, voyage and equipped outfit; trauma.js reads p.parr guard/ram for damage.",
     "parrProfile.js supplies Mr. Incredible dialogue, levels and familyWish; catalog.js adds bob at cast index 24; principal.js uses familyWish and speaker text for Willow wishes.",
-    "garage.js spawns fleet VU 50 with coupe; pilot() toggles coupe.hero/start and submits cast ride dialogue; panels() lays out coachwork, coupeGlass and rolling parts; driveView.js and parrRig.js read the coupe seat/state.",
+    "garage.js spawns fleet VU 50 with coupe; pilot() toggles coupe.hero/start and submits cast ride dialogue; panels() lays out coachwork parts, four axles and coupeGlass panes; driveView.js and parrRig.js read the coupe seat/state.",
     "voyage.js destination 7 calls prepareValley() from realm.js and enters space 13; sunset.js reads local voyage/at, builds scenery and calls trattoria.supper/entry; magnolia.js supplies coast/chart stops."
   ],
   "behaviorFamilies": [
@@ -76,7 +76,7 @@
     "wishFight.js / wishRig.js / nightCut.js - Nikki hero 23 throws vinyl and masonry, fixates/grabs and uses brick ultimate; profile selects gear and modular body cuts on her own skeleton.",
     "spiderStage.js / spiderBody.js / silkFight.js / aerial.js - Peter, Gwen and Venom movement, wall crawl, mantle, web attacks and poses vary by cast; swing/air-zip requires a current nearby solid contact.",
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut; friday.js / cleave.js / lakeCuts.js vary Jason gear and wear.",
-    "garage.js / coupe.js / coachwork.js - fleet VUs share vehicle handling and body rendering; id 50 Incredibile varies civilian/hero form, transition, doors and wheel steering via coupe fields."
+    "garage.js / coupe.js / coachwork.js - fleet VUs share handling and body rendering; id 50 Incredibile varies civilian/hero form over 1.8 s, door position and wheel steering through coupe fields."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -87,8 +87,8 @@
     "world.yml starts sunset → pool → holiday → powder → weaponX → coaster → voxelTrip → bunny → stuffing → fireworkStar → encore → ny; coach follows irisGate; rigs end mogRig → stripeRig → wishRig → parrRig → riot; rewind remains last.",
     "voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13; roam respawn/cast-return and voyage transfer distinguish routes.",
     "Space 13 magnolia.js supplies coast/chart pins; sunset.js builds local scene; Green Man [-77,-25], Cassell’s [-165,-47], and Little Toni’s [21,-25] have their own props and close-view framing.",
-    "Hero index 24 is Mr. Incredible; fleet VU id 50 is his drivable Incredibile; coupe state is on t.coupe, populated for spawned rides, with coachwork/panels and pilot() coupling to garage, dialogue, camera and parrRig.",
+    "Hero index 24 is Mr. Incredible; fleet VU id 50 is his drivable Incredibile; t.coupe drives its 1.8 s transformation, with coachwork placements, pane properties 53/54, garage boarding and dialogue/camera/rig coupling.",
     "aerial.js stores swing/zip contact owner and revalidates it during movement; scans favor nearby scenery (swing up to 53 m, zip 39 m), not sky coordinates; broken or missing anchors cancel the action."
   ],
-  "basedOnManifest": "972f0d16b7ca39257c094b1fd45fd455d9b25206d532487f848caf722e551152"
+  "basedOnManifest": "898b363e89b70ebf57f73f8741511b2e433436ec6dc667bdc38015e6d7004a76"
 }
