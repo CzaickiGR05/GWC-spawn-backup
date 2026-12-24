@@ -13,7 +13,7 @@ export function roadsD(x,z){if(x< -1500&&z>3000)return 4+Math.min(2,Math.abs(Mat
 export function pathsD(x,z){let d=1000;d=Math.min(d,lineD(x,z,41,10,70,109));d=Math.min(d,lineD(x,z,111,119,70,109));d=Math.min(d,lineD(x,z,-96,144,207,-25));d=Math.min(d,lineD(x,z,111,119,137,27));d=Math.min(d,lineD(x,z,248,146,102,10));d=Math.min(d,lineD(x,z,248,146,3,-178));d=Math.min(d,lineD(x,z,-140,282,26,-62));d=Math.min(d,lineD(x,z,-114,220,18,-76));d=Math.min(d,lineD(x,z,181,228,0,39));d=Math.min(d,lineD(x,z,350,238,0,25));return d}
 function sat(t){return Math.max(0,Math.min(1,t))}
 // Each perimeter street turns along the quay. Only bridge decks span the channel.
-function avenues(u,z){
+export function avenues(u,z){
  let a=Math.abs((u+1600)%80-40),b=Math.abs((z+1600)%80-40)
  let cross=Math.min(Math.abs(z+120),Math.abs(z-40),Math.abs(z-200))
  if(u>=380&&z< -222)return Math.min(Math.max(Math.abs(u-600),-444-z),Math.max(Math.abs(z+361),430-u,u-755))
