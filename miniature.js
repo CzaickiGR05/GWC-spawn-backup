@@ -1,8 +1,23 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
+export const ringBleeds=having('astral')
 export const schema='u16',local=true,shader=material({}, {},0,{fragment:`if(miniature(c.thing)==6. || miniature(c.thing)==1006.){
  let p=c.local/size_y(c.thing);let d=length((p-vec3f(.08,.615,.205))*vec3f(1.,.77,1.16));
  s.emissive+=s.color*vec3f(2.6,1.45,.53)*exp(-6.3*d)+vec3f(.94,.51,.14)*exp(-17.*d);
+}else if(camera.space==12.&&ringBleeds_count()>0u){
+ let k=ringBleeds_k(0u);let i=miniature(c.thing);let f=astral_power(k)*select(0.,1.,astral_bleed(k)==i);
+ let q=c.local/max(.001,size_y(c.thing));let n=c.normal;let key=saturate(dot(n,normalize(vec3f(-.71,.68,.24))));
+ var tint=vec3f(.84,.94,1.);var kick=vec3f(.8,.65,.39)*key;
+ if(i==3.||i==5.){let snow=i==5.;tint=select(vec3f(.15,.29,.47),vec3f(.25,.41,.85),snow);
+ let p=select(vec3f(.2,.42,.03),vec3f(-.51,.5,.24),snow);
+ let lamps=exp(-5.*distance(q,p))+exp(-7.*distance(q,select(vec3f(.698,.3,.35),vec3f(-.92,.36,.54),snow)));
+ kick=key*vec3f(.02,.08,.23)+lamps*vec3f(2.5,.95,.16)+vec3f(.025,.058,.14)*pow(1.-abs(dot(n,normalize(camera.at-c.at))),3.);
+ s.emissive*=mix(vec3f(1.),select(tint,vec3f(1.6,1.2,.81),s.emissive.r>.31),f);
+ }else if(i==1.){tint=vec3f(1.07,.8,1.17);kick+=vec3f(.14,.09,.36);}
+ else if(i==2.){kick+=vec3f(.12,.26,.49)*max(0.,n.x);}
+ else if(i==4.){kick=vec3f(.58,.65,.76)*key+vec3f(1.,.46,.07)*exp(-6.*distance(q,vec3f(-.37,.5,.73)))*(.88+.12*sin(camera.time*8.));}
+ else{kick+=vec3f(.015,.11,.3)*(1.-key);}
+ s.emissive+=s.color*kick*f;s.color*=mix(vec3f(1.),tint,f);
 }`})
 export function mesh(m,l,t){build(m,g=>{
 let i=t.miniature%1000,far=t.miniature>=1000,s=98+i,r=()=>((s=s*16807%2147483647)/2147483647),C=(h,b=.6,c=.1)=>{g.color(b,c,h);g.emissive(b,c,h,.16)},B=(x,y,z,w,h,d)=>g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],.007),P=(x,y,z,a,b,h,n=10)=>g.cylinder([x,y,z],[x,y+h,z],a,b,n),tree=(x,z,h)=>{C(53,.33);P(x,0,z,.03,.02,.3);for(let j=0;j<3;j++){C(i===5?205:158,i===5?.88:.35+j*.06,.07);P(x,h*(.12+j*.21),z,h*(.28-j*.04),0,.46*h,7)}}

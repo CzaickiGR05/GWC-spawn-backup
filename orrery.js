@@ -24,7 +24,19 @@ function clear(){sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o o
 export function orbitCamera(c){if(!sky)return false;let u=Math.min(1,zoom/.47)**2,d=8-u*6.8;c.camera=.91;c.at=[12,0,1000+d*.29+(canvas.width<canvas.height?-.45:0),d];c.rotation=[-.23,0,0];return true}
 on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){clear();return}offset*=Math.exp(-Math.min(dt,.05)*9);if(Math.abs(offset)<.001)offset=0
  layout()
- let tint=[profiles.amity.skyHaze,[.55,.28,1],[.32,.55,.91],[.12,.44,.55],[.27,.73,.95],[.32,.59,.84],[.08,.43,.44]][chosen]||[.3,.55,.8],f=1-Math.exp(-dt*6),a=sky.astral,b=a.ink;a.ink=tint.map((v,i)=>[b.x,b.y,b.z][i]*(1-f)+v*f);a.strength=[profiles.amity.intensity,profiles.artisans.intensity,profiles.marvel.intensity,.43,3.15,light().intensity,.79][chosen]*.46+.25;a.grain=chosen===6?.0004:chosen===0?profiles.amity.grain:.008
+ let a=sky.astral,f=1-Math.exp(-dt*7),b=a.ink
+ // Mouse previews never navigate, change the search result, or switch the music.
+ let over=!modal&&sortCursor<0&&!drag&&!pointer.touch&&Math.abs(offset)<.035&&shards.find(o=>o===pointer.thing)
+ let idx=over&&over.miniature!==6&&over.miniature!==1006?over.miniature%1000:chosen
+ let source=profiles[worlds[idx]?.profile]?.hoverVisualProfileBleed
+ let target=source&&row.length?1:0,match=a.bleed===idx
+ if(!match&&a.power<.055){a.bleed=idx;a.power=0;match=true}
+ a.power+=(target*(match?1:0)-a.power)*(1-Math.exp(-dt*16))
+ let active=shards.find(o=>o.miniature===a.bleed&&o.pickSize>1)
+ if(active){let x=(active.pickX-canvas.width*.5)*.978/canvas.height,y=.057+(.5-active.pickY/canvas.height)*.978;a.center=[x,y]}
+ let tint=source?.ink||[.08,.43,.44];a.ink=tint.map((v,i)=>[b.x,b.y,b.z][i]*(1-f)+v*f)
+ a.strength=(source?.intensity??.79)*.46+.25;a.grain=source?.grain??.0004
+
 })
 // Recycle only at the invisible back of the orbit. Keep the fractional
 // travel from the last swipe, including when crossing the index seam.
