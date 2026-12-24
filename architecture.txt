@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2178,
-  "updatedAt": "2026-12-24T17:52:53.040Z",
-  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage and per-player actor state feed world builders, combat, vehicles and shared UI; profiles, Orrery hover state and miniature shaders shape world previews.",
+  "basedOnSpecVersion": 2192,
+  "updatedAt": "2026-12-24T18:08:44.306Z",
+  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage and per-player actor state feed world builders, combat, vehicles and shared UI; space 10's voxel world now builds structured villages and a Pale Garden from shared terrain and plot data.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; land/ground.js and regional builders supply terrain, snow-city districts use falls.js, curbs.js and winter blocks.",
@@ -11,42 +11,42 @@
     "space 4 Artisans Valley and space 6 Xavier’s School lower X corridor/Cerebro; valleyBuild.js builds 4 and city.js links 6 to space 7.",
     "space 5 - fitting/showroom studio; fitting.js stages rigs, plinth and studioWall for portraits/turntables; showroom.js renders fleet selections.",
     "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California/Jersey and Alkali Lake; Weapon X bunker near [-5000,100,-1510].",
-    "space 9 Crystal Lake; 10 Minecraft Overworld; 11 Kingston Falls & NYC; holiday.js builds 11 with Peltzer home and Dorry’s pool table.",
+    "space 9 Crystal Lake; 10 Minecraft Overworld with Steve's World, three hamlets, Pale Garden and other sites built by voxelTrip.js; 11 Kingston Falls & NYC.",
     "space 12 dimensional orrery selector; 13 Obsession San Fernando Valley: Magnolia Blvd, shops/backlots, traffic, Valley Court and Nikki’s bungalow at [-195,*,100]."
   ],
   "kit": [
     "Interface - chrome.js capKey/hint/heading (cyan-white labels, coral GWC); colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/hudPlate; threshold.js uses smokedPanel for bungalow prompts.",
     "Screens - select.js owns button()/panel() and glass/nav styling for world/cast/profile/search; titles.js title/settings; orrery.js selector; skins.js wardrobe; pad.js HUD/pause; intermission.js pause; chart.js map; showroom.js fleet.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
-    "Characters/models - catalog.js cast/world records; actors.js resolves performers; fitting.js previews rigs; wishProfile.js registers Nikki; doomProfile.js defines Doctor Doom’s 828 skin category; bungalow.js is Nikki’s space-13 mesh.",
+    "Characters/models - catalog.js cast/world records; actors.js resolves performers; fitting.js previews rigs; wishProfile.js registers Nikki; alloy.js uses courtVisor.js for Doom's polished royal skin mask; trader.js draws Minecraft villagers.",
     "Pictures - fitting.js rig portraits/skin cards; portraitGrid.js frames tiles; uploaded photos/live 3D captures, no generated 2D art; Obsession logo: cdn/image-u0k237ynq.webp.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voice and foley; titles.js/orrery.js music; threshold.js adds bungalow room tone and interaction sounds; valley ambience uses cdn/can-u-sleep-wi…",
-    "Effects/materials - profiles.js world sun/hoverVisualProfileBleed; orrery.js writes shard effects, astral.js draws shard air, miniature.js lights focused shard models; look.js grades by space; lakePart.js, jewel.js, quarry.js, tinsel.js, m…",
-    "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VU vehicles; sunset.js places lamps, shops, traffic, signs, homes, gardens, backlots and court buildings in space 13."
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voice and foley; titles.js/orrery.js music; threshold.js bungalow audio; market.js village interactions use cdn/sfx-loud-brass-ship-bell.mp3 and sfx-metal-latch-click.mp3.",
+    "Effects/materials - profiles.js world sun/hoverVisualProfileBleed; look.js grades by space and pixelSky() for space 10; quarry.js voxel terrain uses blocks.js colors; silverGrove.js and eyeblossom.js make Pale Garden growth.",
+    "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VU vehicles; voxelTrip.js builds hamlets, residents, doors, bells and anvils using hamlets.js/market.js; sunset.js places space-13 scenery."
   ],
   "roots": [
     "world.yml - ordered tools begin sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny, lib/land; performer/world tools follow, rewind is last.",
     "you.yml - player properties and tools start walk, voyage and body; movement/session/performer state is read by scene, combat and drawing tools.",
-    "eye.js / follow.js - local camera and routing among foot, passage, orrery, pool, coaster and piloted VUs; follow.js adds a close interior camera in the space-13 bungalow; driveView.js provides vehicle views.",
+    "eye.js / follow.js - local camera and routing among foot, passage, orrery, pool, coaster and piloted VUs; follow.js adds close interior camera in space-13 bungalow; driveView.js provides vehicle views.",
     "land/ground.js - shared terrain/surfaces; relief.js samples chart ground; space 7 north uses alberta.js, space 9 cunningham.js, 10 overworld.js, 11 falls.js, 13 magnolia.js coast.",
     "titles.js, select.js, pad.js, chart.js and orrery.js - title, cast/world selection, HUD/pause, map and world selector; chrome.js/interactGlass.js/commandLine.js share controls.",
     "intermission.js / showroom.js - pause and fleet catalog interfaces; garage.js places/deploys selected vehicle; vuWindow.js renders modal live view.",
     "sunset.js - local space-13 scene builder/lifecycle; threshold.js furnishes Nikki’s bungalow, runs its door, prompts, audio and interactions; bungalow.js/latch.js draw its mesh parts.",
-    "catalog.js - cast and world registry, economy and level manager; feeds selection, voyage, fitting, combat and character rigs."
+    "catalog.js - cast and world registry, economy and LevelManager; feeds selection, voyage, fitting, combat and character rigs."
   ],
   "shared": [
     "catalog.js - cast/world metadata, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; Obsession is destination 7 at space 13, chapters inactive.",
     "magnolia.js / mapBlocks.js - Obsession coast, stops, roads, stores, homes and skyline; land/ground.js uses coast, chart.js uses stops, sunset.js builds scenery.",
-    "profiles.js - world sun and hoverVisualProfileBleed palettes; profiles.step() updates light/sun, while look.js, orrery.js, lakeWorld.js, spatter.js and cove.js consume profile data or its buffer.",
+    "profiles.js - world sun and hoverVisualBleed palettes; profiles.step() updates light/sun, while look.js, orrery.js, lakeWorld.js, spatter.js and cove.js consume profile data or buffer.",
     "magnoliaLines.js - Obsession worldReactions and voice clips; catalog.js attaches valleyLines to cast dialogue profiles.",
     "alpha.js / stripeVoice.js - Stripe cast/skin/world hook and voice; catalog.js registers voice, stripeRig.js reads character data and seats Stripe on Gizmo’s booster.",
     "fleet.js / outfits.js - vehicle registry and equipped skins; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them.",
-    "fitting.js caches busts and turntables, captures space-5 portraits and roster busts; alloy.js delegates Doom/monarch cuts; wishRig.js supplies Nikki previews.",
-    "heroMix.js / foleyBank.js / exertion.js place sounds; voiceCards.js → company.js → linebook.js attaches cast dialogue; principal.js queues lines, including valley dialogue."
+    "fitting.js caches busts and turntables, captures space-5 portraits and roster busts; alloy.js delegates Doom/monarch cuts and courtVisor.js mask geometry; wishRig.js supplies Nikki previews.",
+    "hamlets.js owns three village pins, street routing, plots and lot placement; overworld.js uses street/terrain, blocks.js and fieldwork.js build from its data, market.js and voxelTrip.js populate/use it."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing and Gannoid balance; gates movement outside play/showroom.",
-    "catalog.js / alpha.js / wishProfile.js / doomProfile.js - cast/world metadata, economy switch, Stripe, Nikki Freeman and Doctor Doom profile; doomProfile.js labels the Doom skin category 828.",
+    "catalog.js / alpha.js / wishProfile.js / doomProfile.js - cast/world metadata, economy switch, Stripe, Nikki Freeman and Doctor Doom profile; doomProfile.js labels Doom skin category 828.",
     "lastShot.js - deathSeconds range and franchise ending director; rewind.js draws local death presentation from voyage, cast/world labels and reason, apart from Amity finalTake.",
     "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; spiderProfile.js / spiderBody.js own Spider skin records, gwenFlow, poses1967, ink, cut and rows; Parker refits use cuts 91–95.",
     "leafFall.js - local particles and loose motion/expiry; writes player foliageWake and derives leaf color from contact tint.",
@@ -62,21 +62,21 @@
     "select.js draws cast/profile/search; catalog.js feeds select.js/fitting.js/roam.js and rigs; fitting.js caches portraits; portraitGrid.js frames tiles.",
     "catalog.js → outfits.equipped and cast/skin renderers; skins.js saves activeSkinId per player/character; fitting.js/company.js use Doom regalia/cowl.",
     "catalog.js imports Nikki from wishProfile.js; wishRig.js reads equipped(p,nikki), spawns nightCut parts and clears them off hero 23; fitting.js uses freeman() previews.",
-    "roam.js calls finalTake() and reads lastShot.duration() on KO; world director runs if present; rewind.js reads local KO state except mission retry flow. catalog.js imports Stripe/alphaVoice; stripeVoice.js supplies clips and stripeRig.js r…",
+    "roam.js calls finalTake() and reads lastShot.duration() on KO; world director runs if present; rewind.js reads local KO state except mission retry flow. catalog.js imports Stripe/alphaVoice; stripeVoice.js supplies clips and stripeRig.js reads them.",
     "voyage.js destination 7 calls prepareValley() from realm.js and enters space 13; sunset.js reads local player's voyage/at, builds or clears city entities and ambience.",
     "magnolia.js → land/ground.js space-13 coast, chart.js pins; sunset.js/mapBlocks.js build skyline; threshold.furnish() adds bungalow/latch and solids; threshold.home() sets homeStride/door state, which walk.js/follow.js use.",
-    "profiles.js → profiles.step() sets light/sun; look.js grades by camera.space. lakeWorld.js passes stormLight() and camp power through winterUniform to look.js/lakePart.js cabin panes.",
-    "profiles.js supplies Orrery hoverVisualProfileBleed; orrery.js writes astral state from hover/focus and shardGlow; astral.js draws shard air, miniature.js lights focused shards, including Obsession."
+    "voxelTrip.js runs in world.yml only in space 10; it spawns quarry/garden tile things, populates hamlets and residents, updates doors/stations and consumes overworld.js site/terrain and look.js space-10 grade.",
+    "profiles.js supplies Orrery hoverVisualProfileBleed; orrery.js writes astral state and shardGlow; astral.js draws shard air, miniature.js lights focused shard models, including Obsession."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - movement, jumping, swimming and floor contact; space 13 adds shallow-edge swim exit/jump; threshold-controlled homeStride carries players through the bungalow doorway.",
+    "walk.js on you.yml - movement, jumping, swimming and floor contact; space 13 adds shallow-edge swim exit/jump; threshold-controlled homeStride carries players through bungalow doorway.",
     "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; principal.js queues speech; fitting suspends roam.",
     "combat.js / wreck.js and hero controllers - attacks vary by hero; Stripe gets claws/third-strike limbs, water/sun/midnight rules and snow-plow takeover; plunge.js aerial melee/landings and Gannoid rewards.",
     "wishFight.js / wishRig.js / nightCut.js - Nikki hero 23 throws vinyl and masonry, fixates/grabs and uses brick ultimate; profile selects gear and modular body cuts on her own skeleton.",
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Spider cuts dispatch suits/finishers.",
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut.",
     "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives and ultimate; lake/finale and Jason Universe cuts vary gear, wear and weathering.",
-    "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js and wishRig.js - cast forms/poses vary silhouette, outfit and animation; Gizmo bow timing animates in mogRig.js."
+    "voxelTrip.js / hamlets.js / market.js - three village layouts, plots, resident routes and doors vary by hamlet; Pale Garden tile/growth geometry varies by quarry and eyeblossom tile index."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -88,7 +88,7 @@
     "voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13; roam respawn/cast-return and voyage transfer distinguish routes.",
     "Space 13 terrain and chart pins use magnolia.js; land/ground.js delegates space-13 column height to coast(x,z), while sunset.js maintains its scene locally.",
     "threshold.furnish() builds bungalow collision at x≈−195,z≈100; its leaf/temporary bar share the front doorway at z≈105.08, and walk.js/follow.js special-case the same interior crossing.",
-    "Space 12 Orrery hover/focus drives astral state through profiles.hoverVisualProfileBleed and eye.shardGlow; miniature.js also reads astral bleed/power. Obsession uses the same shardGlow for its teal, porch-gold and crimson preview aura."
+    "Space 12 Orrery hover/focus drives astral state through profiles.hoverVisualProfileBleed and eye.shardGlow; miniature.js reads astral bleed/power. Space 10 hamlet plot grids are shared by terrain and builds."
   ],
-  "basedOnManifest": "08abcc11a3b394f61ae1fac89fe0a62da763c4c609259fb89592085219ec90c8"
+  "basedOnManifest": "83e9038a14de2ce3de854940821de84fdac48c0cca9c77247bf1c4c7e01de65e"
 }
