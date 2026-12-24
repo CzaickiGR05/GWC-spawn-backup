@@ -12,15 +12,18 @@ let dm=part/10u;
 if(part==1911u||part==1921u){
  if(c.color.r>.16){
   let R=reflect(normalize(c.at-camera.at),normal);
-  let softbox=pow(max(0.,dot(R,normalize(vec3f(-.48,.42,.88)))),8.);
-  let strip=pow(max(0.,1.-abs(R.x-.51+.17*R.y)),18.);
+  let softbox=pow(max(0.,dot(R,normalize(vec3f(-.48,.42,.88)))),18.);
+  let strip=pow(max(0.,1.-abs(R.x-.51+.17*R.y)),12.);
+  let sweep=exp(-abs(R.y+.14*R.x-.18)*8.);
+  let window=exp(-abs(R.x+.13+.15*R.y)*14.);
   let rim=pow(1.-saturate(abs(dot(normal,normalize(camera.at-c.at)))),3.);
   let up=smoothstep(-.65,.75,R.y);
-  let fill=mix(vec3f(.21,.175,.16),vec3f(.32,.39,.46),up);
-  let shine=fill+vec3f(.62,.73,.86)*softbox+vec3f(.96,.78,.61)*strip+vec3f(.45,.52,.61)*rim;
+  let fill=mix(vec3f(.061,.044,.05),vec3f(.1,.13,.175),up);
+  let shine=fill+vec3f(.32,.48,.55)*softbox+vec3f(.63,.41,.31)*strip+vec3f(.22,.26,.33)*rim+vec3f(.14,.16,.21)*sweep+vec3f(.4,.39,.37)*window;
   let polish=.97+.06*hash(u32(abs(pt.x)*6200.),u32(abs(pt.y)*6000.)).x;
-  let occlusion=(1.-.55*smoothstep(.045,.107,pt.y))*(1.-.48*smoothstep(.074,.11,abs(pt.x)));
-  return Painted_(c.color.rgb*.86,c.at,normal,.215,.87,shine*c.color.rgb*polish*occlusion,1.,false);
+  let occlusion=(1.-.96*smoothstep(.041,.069,pt.y))*(1.-.64*smoothstep(.066,.103,abs(pt.x)));
+  let crease=1.-.38*exp(-abs(pt.y+.101)*360.);
+  return Painted_(c.color.rgb*.085*occlusion,c.at,normal,.225,.98,shine*c.color.rgb*polish*occlusion*crease,1.,false);
  }
  if(c.color.g<c.color.r*1.4){return Painted_(c.color.rgb,c.at,normal,.94,0.,vec3f(0.),1.,false);}
 }
