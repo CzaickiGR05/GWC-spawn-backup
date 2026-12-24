@@ -44,16 +44,17 @@ function valleySounds(p,active){
  if(time.now>birdsAt){birdsAt=time.now+14+Math.random()*17
  birdCall=sound('cdn/sfx-two-brief-bright-finch-chirps-isolated.mp3',[4,a.x+Math.random()*10-5,a.y+4,a.z-4],{gain:.15,rate:.9+Math.random()*.25,loop:false})}
 }
+const gremlinsScore='cdn/music-late-for-work-jerry-goldsmith-fsojviqo.mp3'
 const lakeScore='cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3'
 const malibuDrive='cdn/music-driving-with-the-top-down-umyn71n4.mp3'
 let coastMix=-1
 const betrayed='cdn/music-betrayed-avengers-doomsday-soundtrack-i0rjvihv.mp3'
 let blendWest=-1,scoreTick=-1,tracks=[],last='';export function soundtrack(v,p){let playing=v.destination!==4&&v.inGame&&v.mode>=3&&v.mode!==7,place=v.seat?.at||p.deck?.boat?.at||p.at,here=place.x>950
 const piano='cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3'
-let state=v.mode===2?'orrery':v.inGame&&place.space===10?'overworld':v.destination===4&&v.inGame&&place.space===9?'crystalLake':v.story?'off':!playing?'score':here?'garden':insideWestview(place)?'westview':place.space===7||place.space===6||place.space===1&&place.x< -1500?'marvel_new_york':v.boss>0?'attackShore':'amityLoop'
+let state=v.mode===2?'orrery':v.inGame&&place.space===11?'gremlins':v.inGame&&place.space===10?'overworld':v.destination===4&&v.inGame&&place.space===9?'crystalLake':v.story?'off':!playing?'score':here?'garden':insideWestview(place)?'westview':place.space===7||place.space===6||place.space===1&&place.x< -1500?'marvel_new_york':v.boss>0?'attackShore':'amityLoop'
 valleySounds(p,state==='garden'&&v.mode===3)
 // Stop any old world loop left by a live edit, including a detached music handle.
-for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n===piano?'overworld':n===lakeScore?'crystalLake':n===malibuDrive||n===betrayed?'marvel_new_york':n===newlyweds?'westview':n.includes('hub-base-track-quiet-npbk0hzg')?'marvel_new_york':n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
+for(let o of having('sound/loop')){let l=o.sound.loop,n=l.name,owner=n===gremlinsScore?'gremlins':n===piano?'overworld':n===lakeScore?'crystalLake':n===malibuDrive||n===betrayed?'marvel_new_york':n===newlyweds?'westview':n.includes('hub-base-track-quiet-npbk0hzg')?'marvel_new_york':n.includes('551eaba38102')?'amityLoop':n.includes('tense-maritime')?'attackShore':n.includes('majestic-dimensional')?'score':n.includes('artisans-home')||n.includes('medieval-fantasy-battle-drums')?'garden':null
 let motor=n.includes('engine-idl')||n.includes('engine-idle');let orphan=motor&&(!l.of?.at||l.of!==v.seat&&(!l.of.traffic||l.of.stolen||!l.of.engine))
 let stale=n.includes('medieval-fantasy-battle-drums')||orphan||n.includes('shimmering-magic-hum')||state==='score'&&n.startsWith('cdn/')&&owner!=='score'||state!=='garden'&&n.includes('gentle-waterfall')||state==='garden'&&(n.includes('engine-')||n.includes('summer-breeze-pine')||n.includes('gentle-waterfall'))||!v.story&&(n.includes('panicked-beach')||n.includes('chrissies-death')||n.includes('main-title-beach')||n.includes('detective-noir'))
 if(v.mode!==2&&(stale||owner&&owner!==state)){l.gain=0;destroy(o)}}
@@ -72,6 +73,7 @@ function balance(){
 if(last===state){if(state==='crystalLake'&&tracks[0])tracks[0].gain=.42;if(state==='marvel_new_york'){if(tracks.length>=2&&tracks.every(t=>t.playing!==false)){balance();return}}else if(state==='orrery'||state==='off'||tracks.length===1&&tracks[0].playing!==false)return}
 coastMix=-1;blendWest=-1;let previous=last;last=state;for(let s of tracks){s.gain=0;s.stop(0)};tracks=[];function add(name,gain,group,where=null){tracks.push(sound(name,where,{loop:true,gain,group}))}if(state==='score'){add('cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',.47,'music')}else{
  if(state==='garden'){add('cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3',.48,'music')}
+ if(state==='gremlins')add(gremlinsScore,.29,'music')
  if(state==='crystalLake')add(lakeScore,.42,'music')
  if(state==='westview')add(newlyweds,.36,'music')
  if(state==='marvel_new_york'){add('cdn/hub-base-track-quiet-npbk0hzg.mp3',0,'music');add(betrayed,0,'music');balance()}
