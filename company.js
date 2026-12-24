@@ -60,5 +60,6 @@ export function castVoices(actors){
  for(const actor of actors){
   const pair=parts[actor.id]
   attachPart(actor,pair?.[0],pair?.[1])
+  if(actor.id==="doctor_doom")for(let s of actor.skins)if(s.regalia){actor.dialogue.skinReactions[s.id]=[s.regalia.line];actor.dialogue.clips[s.regalia.line]=s.regalia.file}
  }
 }

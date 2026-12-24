@@ -30,7 +30,7 @@ function collect(t,p){if(!add(p,t.gannoid))return
  if(toast)destroy(toast)
  toast=spawn({text:`+${total}   GANNOIDS     /     ${p.voyage.gannoidsBalance}`,style:`position:absolute;top:18%;left:50%;transform:translateX(-50%);${smokedPanel}border-bottom:1px solid #93dfff88;padding:8px 17px;font:bold 14px Arial;letter-spacing:1px;color:#dff5ff;white-space:nowrap;pointer-events:none;`,ends:time.now+1.6})
  destroy(t)}
-export function step(t,dt){let f=t.flight;if(!f){destroy(t);return}
+export function step(t,dt){if(!ENABLE_GANNOIDS_ECONOMY){destroy(t);return}let f=t.flight;if(!f){destroy(t);return}
  let p;for(let u of having('voyage','player'))if(u.player===me)p=u
  if(!p||!p.voyage.inGame||area(p)!==(t.at.space===11?6:t.at.space===9?4:district(f.x))){destroy(t);return}if(p.voyage.mode!==3)return
  let b=t.at,c=p.voyage.seat?.at||p.deck?.boat?.at||p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
@@ -61,7 +61,7 @@ export const shader=`fn fragment(c:VertexOutput)->vec4f{let n=c.normal;let v=nor
 function district(x){return x< -1500?3:x>950?2:1}
 function area(p){const a=p.voyage.seat?.at||p.deck?.boat?.at||p.at;return a.space===11?6:a.space===9?4:district(a.x)}
 let region=0
-export function trails(p){let id=p.voyage.inGame?area(p):0;if(region===id)return;region=id;if(!id)return
+export function trails(p){if(!ENABLE_GANNOIDS_ECONOMY)return;let id=p.voyage.inGame?area(p):0;if(region===id)return;region=id;if(!id)return
 function gold(x,z,y){y=(y??Math.max(.04,column(x,z,id===3?7:x>950?4:1)))+.69;let a=[id===6?11:id===4?9:id===2?4:id===3?7:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
 if(id===6){
  // My pick: grouped runs of five, alternating lanes between runs.

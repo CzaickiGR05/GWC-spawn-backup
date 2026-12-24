@@ -1,3 +1,4 @@
+import {regalia} from "./regalia"
 import {field} from "./field"
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
@@ -69,6 +70,7 @@ if(part/10u==140u && c.color.g>c.color.r*1.25){color=c.color.rgb*(1.+.13*sin(pt.
  let f=.45+.23*sin(x*9.+1.)+.153*sin(x*17.+.3)+.079*cos(x*5.)-y;
  let fire=mix(vec3f(1.,.64,.095),vec3f(1.,.106,.004),smoothstep(.07,.59,y));color=mix(color,fire,smoothstep(-.012,.012,f)*(1.-smoothstep(.49,.98,y)));}
 }
+if(dm>=190u&&dm<=197u){color=c.color.rgb*(1.+.045*sin(pt.x*1680.)*cos(pt.y*1540.));if(dm>=193u&&dm<=195u){let f=dot(normal,normalize(vec3f(-.45,.72,.49)));let e=abs(dot(normal,normalize(camera.at-c.at)));let modern=dm==194u;let tone=select(select(.24,1.15,f>-.12),1.43,f>.48);color=c.color.rgb*select(tone,.87+.55*f,modern);if(modern){color+=vec3f(.35,.46,.56)*sh;}if(dm==195u&&f<.17&&sin(pt.x*560.)*cos(pt.y*560.)>.55){color*=.49;}if(e<select(.19,.065,modern)){color=vec3f(.003);}}}
 return Painted_(color,`)
 export function mesh(m,l,t){build(m,g=>{let M=Math.floor(t.alloy/10),i=t.alloy%10,R=[.395,.148,23],B=[.26,.068,23],G=[.69,.089,73],S=[.61,.02,245],K=[.219,.021,249],L=[.961,.065,215],F=[.94,.105,67]
 const m5=M===5,m2=M===2,m6=M===6,m11=M===11,m12=M===12,m13=M===13,m15=M===15,m16=M===16,m17=M===17,grey=m12||m13||m15,steel=[.77,.017,247],smoke=[.34,.025,251],black=[.185,.013,256],brass=[.622,.082,92],hot=[.52,.2,25],gold=[.783,.116,79]
@@ -155,6 +157,7 @@ if(M>=120){
  function ring(c,y,w,d=w,h=.009){pad(c,y,w,h,d)}
  function rivets(y,r){for(let a=0;a<6;a++)med(G,r*Math.sin(a-2.5),y,-r*Math.cos(a-2.5),.008)}
  if(M===141){if(i===1){hull(iron,[[-.15,.072],[-.045,.149],[.09,.136],[.17,.071]]);pad([.86,.21,158],.019,.119,.019,.032,-.126);for(let j=-3;j<=3;j++)pad(sl,-.062,.008,.042,.027,-.116,j*.021)}if(i===6){pad(iron,0,.164,.138,.159);pad(sl,.091,.166,.057,.153);for(let j=0;j<3;j++)ring([.86,.2,157],.025-j*.039,.166,.162,.007)}return}
+if(M>=190&&M<=197)return regalia(g,M,i)
  if(M===180)return field(i,g,shell,pad,line,plate)
  if(M===170||M===171){
  const show=M===171,c=[.435,.094,149],d=[.353,.074,149],lap=[.485,.096,149],tee=[.297,.008,278],boot=[.204,.012,248],skin=[.729,.083,49],tan=[.616,.093,41],hair=[.265,.049,49],pepper=[.386,.025,55],glint=[.814,.118,85],frame=[.226,.036,56],amber=[.504,.117,49],chrome=[.715,.016,236],ss=[-1,1]
