@@ -26,6 +26,14 @@ fn shardAir(p:vec2f,kind:f32)->vec3f{
  let bounce=exp(-abs(y+.08)*9.-a*2.8);
  let wash=exp(-length(q-vec2f(-.19,.15))*6.5);
  let lamp=exp(-length((q-vec2f(.125,.04))*vec2f(12.,16.)))+.65*exp(-length((q+vec2f(.15,-.01))*vec2f(15.,21.)));
+ if(kind==6.){
+  // Bungalow at night: slate fill, sodium spill in the marine layer and a slow crimson undertone.
+  let veil=exp(-length(q*vec2f(2.9,5.1)))*(1.+.22*wave);
+  let porch=exp(-length((q-vec2f(.012,.047))*vec2f(7.4,11.)));
+  let pulse=.6+.4*sin(timeB*1.14);
+  let ember=exp(-length((q+vec2f(.183,.043))*vec2f(9.,23.)));
+  return vec3f(.039,.196,.213)*veil+vec3f(.051,.13,.159)*bank*exp(-a*2.55)+vec3f(.81,.346,.088)*porch*(.72+.28*bank)+vec3f(.27,.006,.014)*pulse*ember;
+ }
  if(kind==3.){return vec3f(.04,.11,.245)*halo+vec3f(.086,.147,.224)*bank*exp(-a*1.76)+vec3f(.56,.205,.034)*lamp*(.96+.04*sin(timeB*3.));}
  if(kind==0.){return vec3f(.96,.77,.49)*wash+vec3f(.153,.245,.29)*bank*exp(-a*2.)+vec3f(.006,.09,.29)*bounce;}
  let motes=(driftPrism(q,kind,0.)+driftPrism(q,kind,1.))*exp(-1.4*a-1.9*abs(y));

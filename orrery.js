@@ -33,7 +33,7 @@ on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){cl
  let target=source&&row.length?softness:0,match=a.bleed===idx
  if(!match&&a.power<.055){a.bleed=idx;a.power=0;match=true}
  a.power+=(target*(match?1:0)-a.power)*(1-Math.exp(-dt*16))
- let active=shards.find(o=>o.miniature===a.bleed&&o.pickSize>1)
+ let active=shards.find(o=>o.miniature%1000===a.bleed&&o.pickSize>1)
  if(active){let x=(active.pickX-canvas.width*.5)*.978/canvas.height,y=.057+(.5-active.pickY/canvas.height)*.978;a.center=[x,y]}
  let tint=source?.ink||[.08,.43,.44];a.ink=tint.map((v,i)=>[b.x,b.y,b.z][i]*(1-f)+v*f)
  a.strength=source?.intensity!=null?.22+.46*source.intensity*softness:.79*.46+.25;a.grain=source?source.grain*softness:.0004
