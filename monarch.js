@@ -17,7 +17,7 @@ export function pose(p,b,j,d){let v=p.voyage,m=p.motion.move,t=time.now,a=b.axis
  function airborne(){return m.airborne}
  if(b.aloft&&!m.airborne)b.settle=t;b.aloft=m.airborne
  let land=sin(min(1,(t-(b.settle??-2))/.37)*Math.PI)*flex,contact=Math.floor((ph+1.45)/Math.PI)
- if(w>.55&&b.boot!==contact){b.boot=contact;sound('cdn/sfx-heavy-medieval-armored-boot-stomp-clank.mp3',p,{gain:.33})}
+ if(w>.55&&b.boot!==contact){b.boot=contact;sound('cdn/sfx-heavy-medieval-armored-boot-stomp-clank.mp3',p,{gain:.33*p.walk.footsteps.value})}
  let hit=j.strike>t,u=hit?1-(j.strike-t)/j.duration:0,sweep=sin(u*3.14159),snap=min(1,max(0,(u-.23)*4)),twist=hit?(j.chain===2?-.4:(j.chain?1:-1)*(.95-2*snap))*sweep:spell?-.5*j.side:0
  function turn(o,x,y,z){let f=1-exp(-d*(hit||spell||dive?34:o===b.head?9:18));for(let [axis,val] of [['x',x],['y',y],['z',z]])o.rotation[axis]+=(val-o.rotation[axis])*f}
  let sway=.027*weight+.012*idle*sin(t*1.36),bob=(.031*cos(2*ph)-.04)*w*flex+.006*breath-.102*land

@@ -121,7 +121,7 @@ function hydraulics(p,b,j,t,phase,h,remain,fly,brake,e,blast){
  if(h>.7){
   let pace=min(1,h/5.4)
   if(lift!==old.lift)stroke('knee',.105+.07*pace,.84+.24*pace+(lift?.045:-.045))
-  if(heel!==old.heel)sound('cdn/sfx-heavy-robotic-metal-step-clunk.mp3',p,{gain:.29,rate:heel?1.04:.97})
+  if(heel!==old.heel)sound('cdn/sfx-heavy-robotic-metal-step-clunk.mp3',p,{gain:.29*p.walk.footsteps.value,rate:heel?1.04:.97})
  }
  if(blast!==old.blast)stroke(blast?'brace':'vent',.34,blast?.84:1.2)
  else if(shot&&shot!==old.shot)stroke('wrist',j.chain===2?.29:.21,j.side===1?1.09:.93)

@@ -24,8 +24,8 @@ let foot=0
 // A player's hand on their person (you.yml), and the step that walks them. The stick walks their person the way this device's camera looks, at a walk under a soft push and a run under a full one. This file says where they want to go and how that feels: how quickly they set off and stop, and how a jump goes. The mover takes them there over the land and whatever stands on it, in this step.
 import { move } from "lib/motion/move";
 import {travel as soar} from './wings'
-export const schema = { move: "stick", jump: "button", slow: "button" };
-export const starts = { jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
+export const schema = { footsteps:"range", move: "stick", jump: "button", slow: "button" };
+export const starts = { footsteps:{value:.5,min:0,max:1}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
 const RUN = 5; // meters a second at a full push: a run
 const EASE = 7; // how quickly they come to the speed the stick asks, and to a stop: a second, seven times what is left
 const LEAP = 6.8; // meters a second a jump leaves the ground at
@@ -125,11 +125,11 @@ export function step(own, dt) {
       const stride=dragon?(own.rush?1.85:1.15):own.shoulder?.89:1.56
       const side=(own.heelCount||0)+1;own.heelCount=side
       const weight=mask?1.47:dragon?.76:own.voyage.hero===1?1.1:1
-      const strength=landed?Math.min(.78,.38+fell*.035):own.shoulder?.24:.385
+      const strength=own.walk.footsteps.value*(landed?Math.min(.78,.38+fell*.035):own.shoulder?.24:.385)
       const pitch=(mask?.74:dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
       if(change&&materialUnderfoot){lastStep?.stop(.063);own.stepBlend=materialUnderfoot+' to '+kind}
       materialUnderfoot=kind;own.stepSurface=kind;lastContact=time.now;foot=stride
-      if(own.voyage.hero===11){let a=own.at; sound('cdn/sfx-heavy-armor-ground-impact.mp3',own,{gain:.46,rate:.71});if(a.space===7&&(a.z>3000||a.y>760))spawn({at:[7,a.x,a.y-1.4,a.z],passable:true,ends:time.now+.16,'fx/emit':{dust:a.z>3000?6:0,glow:a.z>3000?0:5,out:2,lasts:.27},color:[.83,.17,65]})}
+      if(own.voyage.hero===11){let a=own.at; sound('cdn/sfx-heavy-armor-ground-impact.mp3',own,{gain:.46*own.walk.footsteps.value,rate:.71});if(a.space===7&&(a.z>3000||a.y>760))spawn({at:[7,a.x,a.y-1.4,a.z],passable:true,ends:time.now+.16,'fx/emit':{dust:a.z>3000?6:0,glow:a.z>3000?0:5,out:2,lasts:.27},color:[.83,.17,65]})}
 lastStep=sound(own.voyage.hero===18?strikes[kind==="grass"?kind:"stone"]||strikes[kind]:own.voyage.hero===11?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':own.voyage.hero===10?(kind==='grass'?'cdn/sfx-short-grassy-turf-crunch.mp3':'cdn/sfx-football-cleats-clack-on-concrete.mp3'):strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
       if(dragon&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)){
         scuff?.stop(.034);scuff=sound(strikes.claw,null,{group:'sfx',gain:strength*.42,rate:pitch*.92})
