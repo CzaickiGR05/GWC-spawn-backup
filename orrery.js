@@ -27,7 +27,7 @@ on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){cl
  let a=sky.astral,f=1-Math.exp(-dt*7),b=a.ink
  // Mouse previews never navigate, change the search result, or switch the music.
  let over=!modal&&sortCursor<0&&!drag&&!pointer.touch&&Math.abs(offset)<.035&&shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<.86)
- let idx=over&&over.miniature!==6&&over.miniature!==1006?over.miniature%1000:chosen
+ let idx=over?over.miniature%1000:chosen
  let source=profiles[worlds[idx]?.profile]?.hoverVisualProfileBleed
  let softness=mainCamera?.eye?.shardGlow?.value??.28
  let target=source&&row.length?softness:0,match=a.bleed===idx

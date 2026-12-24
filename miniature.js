@@ -2,7 +2,14 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const ringBleeds=having('astral')
 export const schema='u16',local=true,shader=material({}, {},0,{fragment:`if(miniature(c.thing)==6. || miniature(c.thing)==1006.){
- let p=c.local/size_y(c.thing);let d=length((p-vec3f(.08,.615,.205))*vec3f(1.,.77,1.16));
+ let p=c.local/max(.001,size_y(c.thing));let d=length((p-vec3f(.08,.615,.205))*vec3f(1.,.77,1.16));
+ if(camera.space==12.&&ringBleeds_count()>0u){
+  let k=ringBleeds_k(0u);let f=astral_power(k)*select(0.,1.,astral_bleed(k)==6.);
+  let rim=pow(1.-saturate(abs(dot(c.normal,normalize(camera.at-c.at)))),3.);
+  let warm=exp(-3.7*d);
+  s.color*=mix(vec3f(1.),mix(vec3f(.36,.62,.68),vec3f(1.1,.99,.85),warm),f);
+  s.emissive+=f*(vec3f(.059,.104,.13)*rim+vec3f(1.1,.54,.18)*warm*(s.color+.18));
+ }
  s.emissive+=s.color*vec3f(2.6,1.45,.53)*exp(-6.3*d)+vec3f(.94,.51,.14)*exp(-17.*d);
 }else if(camera.space==12.&&ringBleeds_count()>0u){
  let k=ringBleeds_k(0u);let i=miniature(c.thing);let f=astral_power(k)*select(0.,1.,astral_bleed(k)==i);
