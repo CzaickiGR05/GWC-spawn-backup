@@ -443,6 +443,14 @@ fn lit(s: Lit) -> vec4f {
  let glint=pow(saturate(dot(N,normalize(view+vec3f(.24,.38,.1)))),105.)*(1.-smoothstep(.21,.43,s.roughness))*(1.-smoothstep(3.,6.,D));col+=vec3f(.68,.81,.88)*glint;
  let leafy=smoothstep(.0,.09,s.color.g-max(s.color.r,s.color.b));let fill=green*vec3f(.63,.56+leafy*.47,.39)+records*vec3f(.47,.56,.59);
  col=mix(col,s.color*(fill*(.72+.26*N.y)+lights*.23)+spec*.56,max(green,records))+s.emissive;
+ if(records>.0){
+  let floorSale=1.-smoothstep(4.08,4.65,p.y);let canopy=smoothstep(7.26,7.82,p.y);
+  let d=length((p.xz+vec2f(165.,54.))/vec2f(10.,7.));
+  let tone=mix(vec3f(1.01,1.03,.99),vec3f(.82,.84,.79),smoothstep(.5,1.24,d));
+  var factor=vec3f(.86-.21*floorSale-.07*canopy)*tone;
+  let accents=vec3f(1.,.66,.32)*.23/(.6+length(p-vec3f(-170.32,5.6,-54.85)))+vec3f(.07,.119,.125)*smoothstep(5.,6.85,p.y);
+  col=mix(col,(col-s.emissive)*factor+s.color*accents+s.emissive,records);
+ }
  if(abs(p.x+195.)<5.36&&abs(p.z-100.)<4.92&&p.y>=4.49&&p.y<7.65){let lampPos=select(select(vec3f(-199.78,6.11,101.66),vec3f(-191.48,6.42,98.52),p.x> -194.),vec3f(-199.61,5.84,96.48),p.z<100.59&&p.x< -195.);let warmth=.43+.7/(1.+distance(p,lampPos));col=s.color*(vec3f(1.,.7,.45)*warmth*(.83+.2*N.y)+min(lights,vec3f(1.3))*.35)+spec*.4+s.emissive;}
  let haze=(1.-exp(-max(0.,D-10.)*.0037))*(1.-.86*valleyLens.z);
  return vec4f(fogged(mix(col,vec3f(.052,.081,.099),haze),p),1.);

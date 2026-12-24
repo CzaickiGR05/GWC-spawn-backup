@@ -33,6 +33,7 @@ function tone(type,n,gain){
 }
 const keyNames=['H','J','K','L'],bindings=['horn','siren','beacons','lamps'],drums=['KICK','SNARE','HAT','CRASH'],chords=['A','C','E','G'],instruments=['Acoustic guitar','Electric guitar','Bass guitar','Upright piano','Drum kit','Acoustic guitar','Electric guitar']
 const keys=keyNames.map(()=>spawn({press:{},style:'display:none'})),title=spawn({press:{},style:'display:none'}),panel=spawn({style:'display:none',children:[title,...keys]})
+let shoulder=0
 let fitting=[],door,pane,angle=0,noteTime=-5,jamIdx=-1,active=-1,seq=0,repeatAt=0,lastAt=0
 export function offstage(){panel.style='display:none';jamIdx=-1;fitting=[];door=null;pane=null;angle=0}
 export function musicShop(add,block,lamp){
@@ -56,6 +57,7 @@ export function musicShop(add,block,lamp){
 function playHit(obj,i,time){obj.hit=time;obj.note=i;obj.ring=true}
 export function audition(p,dt){let v=p.voyage,x=p.at.x+165,z=p.at.z+47,t=time.now,near=x>-13&&x<13&&z<5&&z>-17&&p.at.y<8
  if(!door)return 0
+ p.shopSide=0
  let open=near&&Math.hypot(x+7.6,z+.64)<2.12
  if(!open)for(let guest of having('player','at'))if(guest!==p&&guest.at.space===13&&guest.at.y<8&&Math.hypot(guest.at.x+172.6,guest.at.z+47.64)<1.84)open=true
  let a=angle;angle=Math.min(1,Math.max(0,a+dt*(open?4.21:-2.49)));if(angle!==a){let r=angle*angle*(3-2*angle)*1.59;door.rotation.y=pane.rotation.y=r;pane.at.x=-173.39+.79*Math.cos(r);pane.at.z=-47.64-.79*Math.sin(r);if(near&&a===0)sound('cdn/sfx-metal-latch-click.mp3',null,{gain:.29,rate:1.61})}
@@ -68,10 +70,11 @@ export function audition(p,dt){let v=p.voyage,x=p.at.x+165,z=p.at.z+47,t=time.no
  }
  for(let friend of having('player','jam','at')){if(friend===p)continue;let j=friend.jam;if(!j.beat||friend.heardJam===j.beat)continue;friend.heardJam=j.beat;if(friend.at.space!==13||t-j.when>.6||!near)continue;let item=fitting[j.station];if(!item)continue;let d=Math.hypot(x-item.x,z-item.z);if(d<18){tone(j.which,j.note,.63/(1+d*.13));playHit(item,j.note,t)}}
  if(pick!==jamIdx){seq=0;jamIdx=pick;active=-1;repeatAt=0}
- if(pick<0){panel.style='display:none';return t-noteTime<2?.74:0}
+ shoulder+=((pick===0||pick===1?1:pick>=2?.55:0)-shoulder)*(1-Math.exp(-dt*7));if(near)p.shopSide=shoulder
+ if(pick<0){panel.style='display:none';return near&&t-noteTime<2?.74:0}
  let obj=fitting[pick],k=obj.k,isKit=k===4,notes=isKit?drums:chords
  let w=Math.min(374,canvas.width-30),small=w<326
- panel.style=`position:absolute;bottom:18%;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:${w}px;padding:8px;z-index:15;`+smokedPanel
+ panel.style=`position:absolute;bottom:${pointer.touch?26:13}%;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:${w}px;padding:8px;z-index:15;`+smokedPanel
  title.style=`grid-column:1/5;color:#f6ecd9;text-align:center;font:700 ${small?11:13}px Arial;padding:6px 0 8px;letter-spacing:.3px;`;title.text=instruments[k]+'   ·   '+(pointer.touch?'Hold': 'Hold E / △')+(isKit?' for beat':' for riff')
  let hit=-1;for(let i=0;i<4;i++)if(keys[i].press.pressed||v[bindings[i]].pressed)hit=i
  if(hit<0&&(v.use.pressed||title.press.pressed||(v.use.held||title.press.held)&&repeatAt<=t)){hit=(isKit?[0,2,1,2,0,0,1,3]:k===3?[0,2,1,2,3,2,1,2]:[0,0,2,3,1,1,3,2])[seq++%8]}
