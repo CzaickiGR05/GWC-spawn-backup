@@ -10,7 +10,7 @@ if(i===2||i===5){
  C(212,.47,.11);P(0,-.17,0,1.49,1.43,.19,48)
  for(let j=0;j<76;j++){let x=r()*2.7-1.35,z=r()*2.7-1.35;if(x*x+z*z<1.79){C(204,.64+r()*.21,.09);B(x,.022,z,.03+r()*.105,.004,.009)}}
  const pier=(x,z,a,b,y,h,n)=>P(x,y,z,a,b,h,n)
- function land(x,z,w,d,c){g.save();g.translate(x,0,z);g.scale(w,1,d);ink();pier(0,.024,0,1,1,.08,14);c();pier(0,.104,0,1,.96,.039,14);g.restore()}
+ function land(x,z,w,d,c){g.save();g.translate(x,0,z);g.scale(w,1,d);ink();P(0,.024,0,1,1,.08,14);c();P(0,.104,0,1,.96,.039,14);g.restore()}
  function block(x,z,w,h,hue,l){C(hue,l,.055);B(x,.14,z,w,h,w);steel();B(x,.14+h,z,w*1.04,.024,w*1.04);ink();B(x,.16+h,z,w*.53,.046,w*.42)
  for(let j=.19;j<h+.12;j+=.079){if(r()<.32)lit(r()<.5?65:199);else C(209,.6,.08);B(x,j,z,w+.004,.018,w+.004)}}
  function bridge(x,z,len){ink();B(x,.215,z,len,.048,.17);for(let s of [-1,1]){steel();B(x,.256,z+s*.082,len,.03,.018);for(let m of [-1,1]){let a=x+m*len*.27;B(a,.03,z+s*.075,.036,.56,.036);B(a,.55,z,.042,.04,.18);lit();B(a,.59,z+s*.075,.033,.026,.033);steel();rod([a,.57,z+s*.075],[x+m*len*.5,.27,z+s*.075],.012);rod([a,.57,z+s*.075],[x,.35,z+s*.075],.011)}}}
