@@ -145,8 +145,13 @@ fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}re
 fn fragment(c:VertexOutput)->Lit{
  if(camera.space==13.){let p=c.at.xz;let x=p.x;let z=p.y;let a=surface(road,c,4.);let n=grained(p*.29).r;let dx=abs(x-60.*round(x/60.));let dz=min(min(abs(z-165.),abs(z+108.)),min(abs(z-45.),abs(z-123.)));let d=min(dx,dz);var col=vec3f(.09,.152,.065);var rough=.89;
  if(abs(x)>307.||z< -115.||z>172.){col=select(vec3f(.38,.245,.143),vec3f(.72,.49,.261),c.at.y<3.9);if(z< -116.&&abs(z+132.+9.*sin(x*.052))<2.6){col=vec3f(.58,.36,.21);}}
- else if(d<4.4||abs(z)<9.||z> -82.&&z<38.||x>60.&&x<120.&&z>45.&&z<123.){col=vec3f(.068,.078,.099)+a.color*.13;rough=.33;if(abs(z)<.42&&abs(z)>.12&&dx>5.||abs(z)<9.&&dx<.1&&abs(z)>8.){col=vec3f(.93,.49,.06);}if(abs(abs(z)-4.5)<.08&&fract(x/6.)<.47||abs(dx-6.)<1.3&&abs(z)<8.&&fract(z)>.47||abs(abs(z)-8.6)<.09&&dx>5.){col=vec3f(.73);}}
- else if(d<6.){col=vec3f(.38);}return Lit(col*(.65+.65*n),c.at,normalize(c.normal+a.normal*.22),rough,0.,vec3f(0.));}
+ else if(d<4.4||abs(z)<9.||z> -47.&&z<38.||z> -80.&&x> -178.&&x<58.&&z< -46.||x>60.&&x<120.&&z>45.&&z<123.){col=vec3f(.068,.078,.099)+a.color*.13;rough=.33;if(abs(z)<.42&&abs(z)>.12&&dx>5.||abs(z)<9.&&dx<.1&&abs(z)>8.){col=vec3f(.93,.49,.06);}if(abs(abs(z)-4.5)<.08&&fract(x/6.)<.47||abs(dx-6.)<1.3&&abs(z)<8.&&fract(z)>.47||abs(abs(z)-8.6)<.09&&dx>5.){col=vec3f(.73);}}
+ else if(d<6.){col=vec3f(.38);}
+ if(abs(x)<306.&&z> -106.&&z<168.){
+ let az=abs(z);let joint=min(fract(x*.5),fract(z*.5));
+ if((az>9.&&az<13.&&dx>5.||dx>4.45&&dx<6.35&&az>10.&&dz>4.6||dz>4.45&&dz<6.35&&dx>4.5)){col=vec3f(.44,.4,.36)*select(1.,.44,joint<.017);rough=.8;}
+ if(az>9.&&dz>5.&&dx<.087&&fract(z*.16)<.55||dz<.08&&dx>5.&&fract(x*.16)<.55){col=vec3f(.78,.52,.16);}
+ }return Lit(col*(.65+.65*n),c.at,normalize(c.normal+a.normal*.22),rough,0.,vec3f(0.));}
 
  let wx=c.at.x+5000.;let wz=c.at.z;let wt=-wz-100.;let wd=select(abs(wx-14.*smoothstep(1160.,1300.,wt)-smoothstep(175.,415.,wt)*(1.-smoothstep(1045.,1230.,wt))*(45.*sin(wt*.009)+17.*sin(wt*.016))),abs(length(vec2f(wx-120.,wz+208.))-120.),wz> -208.);
  let offRamp=-200.+405.*(1.-cos(3.141593*clamp((490.-wx)/1330.,0.,1.)))-wz;
