@@ -8,8 +8,8 @@ import {owls} from './marvel'
 import {profiles} from './profiles'
 import {cue} from './menuTone'
 import {sound} from './heroMix'
-const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3','cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3','cdn/hub-base-track-quiet-npbk0hzg.mp3','cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3','cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3','cdn/music-late-for-work-jerry-goldsmith-fsojviqo.mp3']
-const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
+const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3','cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3','cdn/hub-base-track-quiet-npbk0hzg.mp3','cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3','cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3','cdn/music-late-for-work-jerry-goldsmith-fsojviqo.mp3','cdn/sfx-night-crickets-ocean-surf-and-snapping-twig-loop.mp3']
+const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
 const orders=['Franchise A–Z','Franchise Z–A','World name A–Z','Recently visited','Original order']
 let order=0,sortCursor=-1
 function sorted(list){
@@ -24,7 +24,7 @@ function clear(){sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o o
 export function orbitCamera(c){if(!sky)return false;let u=Math.min(1,zoom/.47)**2,d=8-u*6.8;c.camera=.91;c.at=[12,0,1000+d*.29+(canvas.width<canvas.height?-.45:0),d];c.rotation=[-.23,0,0];return true}
 on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){clear();return}offset*=Math.exp(-Math.min(dt,.05)*9);if(Math.abs(offset)<.001)offset=0
  layout()
- let tint=[profiles.amity.skyHaze,[.55,.28,1],[.32,.55,.91],[.12,.44,.55],[.27,.73,.95],[.32,.59,.84]][chosen]||[.3,.55,.8],f=1-Math.exp(-dt*6),a=sky.astral,b=a.ink;a.ink=tint.map((v,i)=>[b.x,b.y,b.z][i]*(1-f)+v*f);a.strength=[profiles.amity.intensity,profiles.artisans.intensity,profiles.marvel.intensity,.43,3.15,light().intensity][chosen]*.46+.25;a.grain=chosen===0?profiles.amity.grain:.008
+ let tint=[profiles.amity.skyHaze,[.55,.28,1],[.32,.55,.91],[.12,.44,.55],[.27,.73,.95],[.32,.59,.84],[.08,.43,.44]][chosen]||[.3,.55,.8],f=1-Math.exp(-dt*6),a=sky.astral,b=a.ink;a.ink=tint.map((v,i)=>[b.x,b.y,b.z][i]*(1-f)+v*f);a.strength=[profiles.amity.intensity,profiles.artisans.intensity,profiles.marvel.intensity,.43,3.15,light().intensity,.79][chosen]*.46+.25;a.grain=chosen===0?profiles.amity.grain:.008
 })
 // Recycle only at the invisible back of the orbit. Keep the fractional
 // travel from the last swipe, including when crossing the index seam.
@@ -87,7 +87,7 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  btn('prev',pointer.touch?'‹':pad?'L1':'Q',at(x,y,4,6)+muted);btn('next',pointer.touch?'›':pad?'R1':'E',at(x+len-4,y,4,6)+muted)
  rings.forEach((name,i)=>btn('tab'+i,name,at(x+4+(len-8)*i/8,y,(len-8)/8,6)+'font-size:.86em;transition:color .2s;'+(tab===i?'color:white;box-shadow:inset 0 -2px #8ae5ff;background:linear-gradient(transparent,#7fdaff1a);':track+muted))) }
  if(row.length>20&&!t)btn('',abc.split('').join('\n'),'left:0;width:4%;height:56%;top:20%;font-size:1.32vh;line-height:2.14vh;color:#7797af')
- if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length][chosen],m=missions(chosen)
+ if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1][chosen],m=missions(chosen)
  let line=t?69:74
  btn('go',w.logo?'':w.franchise,at(5,line,t?30:18,11)+`background:url("${w.logo}") center/contain no-repeat;`)
  let l=t?39:26
