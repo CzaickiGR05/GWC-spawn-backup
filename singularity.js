@@ -3,6 +3,15 @@ import {build} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='bool',local=true,bounds=80
 export function mesh(m){build(m,g=>{for(let [edge,...holes] of letters)g.extrude(edge,.125,.018,holes)})}
-export const shader=`struct VertexOutput{at:vec3f,p:vec3f}
-fn vertex(v:VertexInput,k:Thing)->VertexOutput{let p=v.at;let s=min(1.,camera.resolution.x/camera.resolution.y/1.52);return VertexOutput(camera.at+camera.forward*6.+(camera.right*p.x+camera.up*p.y-camera.forward*p.z)*.51*s*smoothstep(8.,11.35,camera.at.z),p);}
-fn fragment(c:VertexOutput)->vec4f{let p=c.p;let a=fract((p.y+.52)/1.08);let n=dot(c.normal,-camera.forward);let sweep=pow(max(0.,cos(p.x*.38-p.y*.25-camera.time*1.55)),25.);let col=mix(vec3f(.22,.32,.48),vec3f(1.25,1.55,1.94),smoothstep(.31,.95,a))+vec3f(.59,.55,.61)*exp(-6.*a);return vec4f(col*(.08+.9*n*n)+vec3f(.45,.86,1.)*sweep*1.7+vec3f(.35,.45,.7)*pow(1.-abs(n),3.),1.);}`
+export const shader=`struct VertexOutput{at:vec3f,p:vec3f,face:vec3f}
+fn vertex(v:VertexInput,k:Thing)->VertexOutput{let p=v.at;let s=min(1.,camera.resolution.x/camera.resolution.y/1.52);return VertexOutput(camera.at+camera.forward*6.+(camera.right*p.x+camera.up*p.y-camera.forward*p.z)*.51*s*smoothstep(8.,11.35,camera.at.z),p,v.normal.xyz);}
+fn fragment(c:VertexOutput)->vec4f{
+ // Evaluate the brushed finish in the lettering's own frame, including the bevels.
+ let p=c.p;let upper=smoothstep(.59,.70,p.y);
+ let a=clamp((p.y+mix(.554,-.72,upper))/mix(1.13,.61,upper),0.,1.);
+ let n=clamp(abs(c.face.z)/max(.001,length(c.face)),0.,1.);
+ let shine=max(0.,cos(p.x*.38-p.y*.25-camera.time*.92));
+ let col=mix(vec3f(.24,.34,.49),vec3f(1.19,1.41,1.66),smoothstep(.28,.96,a))+vec3f(.54,.54,.57)*exp(-6.*a);
+ let rim=1.-n;
+ return vec4f(col*(.08+.9*n*n)+vec3f(.37,.56,.68)*pow(shine,16.)+vec3f(.35,.45,.7)*rim*rim*rim,1.);
+}`
