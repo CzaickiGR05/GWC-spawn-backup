@@ -1,4 +1,6 @@
 // One clock per screen, independent of portrait refreshes, cursor moves and searches.
+// Edge feather across all cameras, above HUD but transparent to input.
+const edgeFeather=spawn({style:'position:absolute;pointer-events:none;top:-2px;left:0;right:0;height:17px;z-index:25000;background:linear-gradient(to bottom,#030610 0px,#030610 5px,rgba(3,6,16,0) 17px);'})
 let route='',layer=null,base='',elapsed=1,veil=null,strength=0,span=.45,lead=0,lastMode=-1
 const smooth=x=>x*x*(3-2*x)
 function shade(a){
