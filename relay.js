@@ -65,7 +65,7 @@ function close(p,i){let s=p.relay,v=p.voyage;destroy(s.root);p.relay=null
 }
 export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,ready=can(p)
  const touch=pointer.touch,diving=v.hero===3&&p.motion.move.airborne&&!v.spSwap.held&&!v.seat&&!p.deck
- hot.style=ready&&!s?abs+mid+font+`left:${x+8}px;top:${y+(touch?93:Math.min(143,Math.max(103,w*.062+12)))}px;z-index:38;background:#071925de;border:1px solid #dfb67899;border-radius:20px;color:${cream};font-size:12px;height:${touch?44:26}px;padding:0 12px;cursor:pointer;`:'display:none'
+ hot.style=ready&&!s?abs+mid+font+`right:calc(env(safe-area-inset-right) + 18px);bottom:${touch?286:64}px;z-index:38;background:#071925de;border:1px solid #dfb67899;border-radius:20px;color:${cream};font-size:12px;height:${touch?44:26}px;padding:0 12px;cursor:pointer;`:'display:none'
  hot.text=touch?'SWAP':diving&&v.lt.label?'L3   DIVE':v.lt.label?'L3   SWAP':'X   SWAP'
  if(!ready){if(s)close(p);return false}
  remember(v)
