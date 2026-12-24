@@ -65,7 +65,7 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
 }
 import {lake} from '../cunningham'
 import {ground as voxelGround} from '../overworld'
-export function column(x,z,space){let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
+export function column(x,z,space){if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
 import {hill} from '../falls'
 import {coast} from '../magnolia'
 function mainland(x,z,space){if(space===13)return coast(x,z);if(space===11)return hill(x,z);if(space===10)return voxelGround(x,z);if(space===9)return lake(x,z);if(space===7&&z>2600){let a=x+5200,b=z-6000,r=Math.hypot(a,b),edge=1350+95*Math.sin(a*.009+b*.003)+52*Math.cos(.017*b)-r;if(edge< -160)return -32;let f=Math.min(1,Math.max(0,(r-196)/240)),n=Math.sin(a*.018+b*.011+1.4*Math.sin(.012*b))+.6*Math.cos(.028*b-.01*a);return Math.max(-32,Math.min(edge*.2,12+f*(26+15*n+4*Math.sin(a*.05+b*.063))+Math.min(1,Math.max(0,(r-162)/17))*.072*Math.sin(a*.61+b*.32))) }
