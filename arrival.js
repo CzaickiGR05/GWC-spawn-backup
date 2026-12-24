@@ -1,7 +1,6 @@
-import {sound} from './heroMix'
 export const schema='bool',local=true
 export let surge=0
-export function ignite(){surge=.001;sound('cdn/sfx-sci-fi-orchestral-metallic-portal-bass-impact-shimmering-glass-chime.mp3')}
+export function ignite(){surge=.001}
 let age=0,x=0,y=0
 const ease=u=>{u=Math.min(1,Math.max(0,u));return u*u*(3-2*u)}
 export function passage(c){let a=1-ease(surge/.42),d=11.4*Math.max(1,1.52*canvas.height/canvas.width),pan=x*.115*a,tilt=y*.085*a
