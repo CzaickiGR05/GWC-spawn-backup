@@ -7,7 +7,7 @@ import {exposing} from './stills'
 import {raycast} from 'lib/ray'
 import {surge,passage} from './arrival'
 let wind=0,arm=3.45,zoom=0,cling=0
-on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;if(p?.poolGame){poolCam(c);continue}if(v?.inGame&&(v.mode===4||v.mode===5)&&!p.fittingRoom&&!p.crossing){
+on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;if(p?.poolGame){poolCam(c);continue}if(p?.pausedPose?.cameraAt&&v.mode===4&&!p.fittingRoom){c.at=p.pausedPose.cameraAt;c.rotation=[-.112,0,0];c.camera=.31;continue}if(v?.inGame&&(v.mode===4||v.mode===5)&&!p.fittingRoom&&!p.crossing){
  const saved=c.beforeWardrobe
  if(saved){c.at=saved.at;c.rotation=saved.rotation;c.camera=saved.fov;c.beforeWardrobe=null}
  if(c.at.space===p.at.space)continue
