@@ -24,13 +24,17 @@ function layout(){
   let o=shards[j],k=n===1?0:base+j-3,a=k+offset,b=Math.abs(a),i=row[((center+k)%n+n)%n]
   if(o.miniature!==i)o.miniature=i
   o.slot=k
-  let x=6.65*Math.sin(a*.54),u=Math.min(1,Math.max(0,3-b)),s=(tall?.6:1)*(1-.29*Math.min(2,b))*u*u*(3-2*u)
-  o.at=[12,x*(tall?.69:1),1000.17-.11*x+.08*Math.sin(time.now*1.5+a),-b*b*.36];o.rotation.y=.24*Math.sin(time.now*.53)+a*.71;o.size=[s,s,s]
+  // Match the ellipse in the sky in camera coordinates, then unproject the plinth.
+  let radius=Math.min(.84,canvas.width/canvas.height*.455),phase=a*.676
+  let px=radius*Math.sin(phase),py=.078-.11*px-.135*Math.cos(phase)
+  let depth=8.23+.34*b*b,u=Math.min(1,Math.max(0,3-b)),s=Math.min(1,radius/.65)*(1-.29*Math.min(2,b))*u*u*(3-2*u)
+  let c=Math.cos(.23),sn=Math.sin(.23)
+  o.at=[12,px*depth,1002.32-(tall?.45:0)+depth*(py*c-sn),8-depth*(c+py*sn)];o.rotation.y=.24*Math.sin(time.now*.53)+a*.71;o.size=[s,s,s]
  }
 }
 function choose(i,step){if(i==null||chosen===i)return;let d=row.indexOf(i)-row.indexOf(chosen);if(Math.abs(d)>row.length/2)d-=Math.sign(d)*row.length;offset+=step??d;chosen=i;cue(0)}
 function scrub(n){if(!row.length)return;let a=abc.indexOf(worlds[chosen].franchise[0].toUpperCase());for(let j=1;j<=26;j++){let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[(a+j*n+26)%26]);if(i!=null)return choose(i)}}
-export function orrery(p,n){let v=p.voyage;if(!sky){sky=spawn({astral:{ink:[.3,.5,.8]},at:[12,0,1000,0],passable:true});chosen=Math.max(0,v.destination-1);tab=0;lbo=openOnly=false;field.text='';previous=''}
+export function orrery(p,n){let v=p.voyage;if(ui&&!ui.thinMenu){destroy(ui);ui=null;previous=""}if(!sky){sky=spawn({astral:{ink:[.3,.5,.8]},at:[12,0,1000,0],passable:true});chosen=Math.max(0,v.destination-1);tab=0;lbo=openOnly=false;field.text='';previous=''}
  if(zoom){if(time.now-zoomStart>.47){recent.splice(0,recent.length,chosen,...recent.filter(i=>i!==chosen).slice(0,29));v.destination=chosen+1;v.mode=1;clear()}else zoom=time.now-zoomStart+.001;return}
  let key=keys.find(([k,b])=>b.press.pressed)?.[0];if(!key)key=n.pause||n.back?'back':n.search?'search':n.ok?'go':n.info||v.reload.pressed?'random':n.prev||v.ultimate.pressed?'prev':n.next||v.use.pressed?'next':n.left?'left':n.right?'right':n.up?'up':n.down?'down':''
  if(modal&&['random','prev','next'].includes(key))key='';if(modal){if(key==='lbo')lbo=!lbo;if(key==='open')openOnly=!openOnly;if(key==='back'||key==='go'||key==='search'){modal=false;field.textInput.focused=false;field.style='display:none';if(key==='back'){field.text='';lbo=openOnly=false}}}
@@ -53,4 +57,4 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  btn('',abc.split('').join('\n'),'left:1%;width:6%;height:56%;top:20%;font-size:1.94vh;line-height:2.14vh;color:#8bb4ca')
  if(row.length){btn('left','‹','left:9%;top:44%;width:10%;font-size:2em;'+h);btn('right','›','right:6%;top:44%;width:10%;font-size:2em;'+h);let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length][chosen],m=missions(chosen);btn('',w.logo?'':w.franchise,`left:10%;top:69%;width:27%;height:14%;background:url("${w.logo}") center/contain no-repeat;`);btn('',w.name.toUpperCase()+'\n'+count+' OWLs     /     LBO  '+(m.map(o=>p.voyage.cleared&(1<<(o.id-1))?'◆':'◇').join(' ')||'—')+(ENABLE_GANNOIDS_ECONOMY?'   '+p.voyage.gannoidsBalance:''),'left:42%;top:68%;height:16%;line-height:1.9;white-space:pre-wrap;text-shadow:0 2px 4px black;');btn('go','SELECT   →','right:2%;width:25%;color:#a5edff;font-weight:700;'+bottom)}else btn('','NO WORLDS IN THIS RING','left:10%;width:80%;top:48%;')
  ;['back','search','random'].forEach((k,i)=>btn(k,k.toUpperCase(),`left:${2+i*23}%;width:22%;`+bottom));if(modal){btn('','SEARCH BY NAME','inset:0;background:#031120ed;padding-bottom:33vh');field.style='position:absolute;left:18%;width:64%;top:35%;height:10%;background:#143349;color:white;font:18px Arial;z-index:301;';btn('open',(openOnly?'✓ ':'')+'OPEN WORLD','left:13%;top:50%;width:36%;'+h);btn('lbo',(lbo?'✓ ':'')+'HAS LBO','right:13%;top:50%;width:36%;'+h);btn('go','APPLY  /  '+row.length,'left:30%;width:40%;top:66%;'+h)}
- ui=spawn({style:'position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids})}
+ ui=spawn({style:'position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.thinMenu=true}
