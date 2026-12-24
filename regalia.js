@@ -1,7 +1,8 @@
 // Local coordinates of the existing monarch skeleton
 export function regalia(g,m,i){
-const white=m===190,lord=m===191,black=m===192,wild=m===193,iron=m===194,santa=m===195,pand=m===196,abs=m===197,plate=iron||pand||abs||white
-const cloth=['#dddeda','#194133','#29303a','#403334','#1b2535','#cd1727','#076243','#0c4838'][m-190],dark='#111622',gold='#cf9940',silver='#dae4ec',steel=white?'#aabacb':black||abs?'#495562':iron?'#8699b8':'#acb7c3',edge=lord||pand||santa?gold:white?'#b2c2d1':abs?'#73828a':silver,fur=wild?'#483d3b':'#fffaf0',skin='#d6966c',light=iron?'#93faff':'#46ff99',leather='#332832',S=[-1,1],{cos,sin}=Math
+const white=m===190,lord=m===191,ribbed=m===192,wild=m===193,iron=m===194,santa=m===195,pand=m===196,abs=m===197,plate=iron||pand||abs||white
+const court=lord||ribbed,forest='#194133'
+const cloth=['#dddeda',forest,forest,'#403334','#1b2535','#cd1727','#076243','#0c4838'][m-190],dark='#111622',gold='#cf9940',silver='#dae4ec',steel=white?'#aabacb':abs?'#495562':iron?'#8699b8':'#acb7c3',edge=court||pand||santa?gold:white?'#b2c2d1':abs?'#73828a':silver,fur=wild?'#483d3b':'#fffaf0',skin='#d6966c',light=iron?'#93faff':'#46ff99',leather='#332832',S=[-1,1],{cos,sin}=Math
 function paint(c){let metal=[steel,gold,silver,edge].includes(c);g.color(c);g.metalness(metal?.79:0);g.roughness(metal?.34:.84);g.emissive(c,c===light?3:0)}
 function ball(c,x,y,z,a,b=a,d=a){paint(c);g.sphere([x,y,z],[a,b,d],14)}
 function line(c,p,r=.005){paint(c);g.tube(p,r,7)}
@@ -19,16 +20,16 @@ for(let s of S){
  if(pand)for(let j=0;j<4;j++)line(gold,Array.from({length:24},(_,k)=>[s*(.109+(.061-.002*k)*sin(k*.31)),.473-j*.036+.054*cos(k*.31),-.199+.019*sin(k*.31)]),.005)
  if(iron){coin(dark,s*.163,.501,-.168,.045);coin(light,s*.163,.501,-.18,.032)}
  }else if(wild){ball(skin,s*.12,.443,-.109,.138,.093,.084);for(let j=0;j<3;j++)ball(skin,s*.064,.332-j*.074,-.135,.068,.046,.043);line(leather,[[s*.168,.58,-.125],[s*.09,.438,-.212],[-s*.14,.182,-.17]],.021);for(let j=0;j<5;j++){let x=s*(.014+j*.03),y=.526+j*j*.003;paint('#ffebba');g.cylinder([x,y,-.213],[x*.9,y-.077+j*.007,-.224],.013,.001,9)}}
- if(lord||black){box(cloth,s*.127,-.055,-.152,.056,.074,.017);box(cloth,s*.127,-.011,-.17,.061,.023,.012);for(let j=0;j<5;j++)ball(lord?gold:dark,s*.045,.43-j*.064,-.172+j*.007,.009);line(lord?gold:dark,[[s*.12,.58,-.127],[0,.419,-.175],[0,.16,-.147]],.005);if(black)for(let j=1;j<13;j++){let x=j*.014;line('#353c46',[[s*x,.18,-.15+x*x*2],[s*x,.458,-.174+x*x*1.45]],.003)}}
- if(!wild){line(santa?'#113f32':cloth,[[s*.084,.601,.075],[s*.24,.548,.024],[s*.186,.537,-.107]],.078);if(!santa&&(!black||s>0)){coin(edge,s*.187,.543,-.18,.061);coin(steel,s*.187,.543,-.193,.05);coin(edge,s*.187,.543,-.205,.032,6)}}
+ if(court){box(cloth,s*.127,-.055,-.152,.056,.074,.017);box(cloth,s*.127,-.011,-.17,.061,.023,.012);for(let j=0;j<5;j++)ball(gold,s*.045,.43-j*.064,-.172+j*.007,.009);line(gold,[[s*.12,.58,-.127],[0,.419,-.175],[0,.16,-.147]],.005);if(ribbed)for(let j=1;j<13;j++){let x=j*.014;line('#234b3d',[[s*x,.18,-.15+x*x*2],[s*x,.458,-.174+x*x*1.45]],.003)}}
+ if(!wild){line(santa?'#113f32':cloth,[[s*.084,.601,.075],[s*.24,.548,.024],[s*.186,.537,-.107]],.078);if(!santa&&(!ribbed||s>0)){coin(edge,s*.187,.543,-.18,.061);coin(steel,s*.187,.543,-.193,.05);coin(edge,s*.187,.543,-.205,.032,6)}}
  if(white||wild||santa)tufts(s*.213,.554,-.074,.131,.067)
  if(lord&&s<0)for(let j=0;j<3;j++)line(gold,Array.from({length:28},(_,k)=>[-.193+.085*sin(k*.233),.516-(.117+.021*j)*sin(k*.116),-.174+.034*sin(k*.233)]),.007)
 }
-if(lord||black)for(let j=-13;j<=13;j++)ball(edge,j*.014,.46+.076*(j/13)**2,-.195,.01,.007,.008)
+if(court)for(let j=-13;j<=13;j++)ball(edge,j*.014,.46+.076*(j/13)**2,-.195,.01,.007,.008)
 if(iron){coin(dark,0,.409,-.206,.082,6);coin(silver,0,.409,-.216,.068,6);coin(light,0,.409,-.23,.051,6)}
 if(santa){for(let j=0;j<14;j++)ball(fur,0,.47-j*.048,-.184,.039);tufts(0,-.195,-.139,.205,.044)}
-ring(lord?gold:white?cloth:dark,[[.038,.206,.178],[.132,.199,.174]])
-box(edge,0,.086,-.182,.072,.047,.016);box(lord||white?gold:dark,0,.086,-.201,.058,.034,.006);if(!black)line(white?silver:edge,[[0,.126,-.213],[.045,.086,-.213],[0,.047,-.213],[-.045,.086,-.213],[0,.126,-.213]],.006)
+ring(court?gold:white?cloth:dark,[[.038,.206,.178],[.132,.199,.174]])
+box(edge,0,.086,-.182,.072,.047,.016);box(court||white?gold:dark,0,.086,-.201,.058,.034,.006);if(!ribbed)line(white?silver:edge,[[0,.126,-.213],[.045,.086,-.213],[0,.047,-.213],[-.045,.086,-.213],[0,.126,-.213]],.006)
 if(pand||abs)for(let s of S)for(let j=0;j<4;j++)ball(edge,s*(.089+j*.027),.087,-.167+.017*j,.008)
 }
 if(i===1){ball(dark,0,0,0,.126,.161,.121)
@@ -38,16 +39,16 @@ for(let s of S){let pt=(x,y,z)=>[s*x,y,z];panel(steel,[pt(0,.04,-.154),pt(.094,.
  if(wild){line(leather,[pt(.09,0,-.087),pt(.132,0,0),pt(.08,0,.11),pt(.205,-.038,.22),pt(.32,-.022,.29)],.012)} }
 box(steel,0,-.067,-.133,.056,.03,.012);box(iron?light:dark,0,-.065,-.148,.048,.006,.003);if(abs||pand)for(let j=-3;j<=3;j++)box(dark,j*.012,-.071,-.148,.003,.012,.003)
 if(santa){ring(cloth,[[.101,.15,.152],[.171,.143,.14],[.236,.092,.088,0,.052],[.23,.043,.05,0,.153],[.152,.01,.01,0,.2]]);ball(fur,.2,.142,0,.056);for(let j=0;j<25;j++)ball(fur,.135*sin(j*.25),.11,.138*cos(j*.25),.04);for(let j=-6;j<=6;j++){let x=j*.016;ball(fur,x,-.151+Math.abs(x)*.59,-.144,.036,.119-Math.abs(x)*.71,.044);ball(fur,x,-.051-Math.abs(x)*.43,-.186,.025,.021,.03)}}}
-if(i===2||i===4){let arm=i===2,w=arm?.088:.109,c=wild?skin:plate&&arm?steel:arm&&lord?cloth:plate?steel:lord||black?dark:cloth;ring(c,[[arm?-.34:-.443,w*.76,w*.8],[-.22,w,w],[0,w*1.04,w],[.071,w*.69,w*.75]])
+if(i===2||i===4){let arm=i===2,w=arm?.088:.109,c=wild?skin:plate&&arm?steel:arm&&court?cloth:plate?steel:court?dark:cloth;ring(c,[[arm?-.34:-.443,w*.76,w*.8],[-.22,w,w],[0,w*1.04,w],[.071,w*.69,w*.75]])
  if(arm&&plate){ball(steel,0,.015,0,.128,.113,.143);for(let j=0;j<4;j++)ring(j?steel:edge,[[-.063-j*.054,.121-j*.009,.143-j*.013],[-.015-j*.054,.116-j*.009,.135-j*.013]])}
  if(!arm&&plate)for(let j=0;j<4;j++){let y=-.081-j*.079;ring(steel,[[y-.073,.105,.112],[y,.114,.123]]);line(abs?dark:edge,[[-.091,y,-.076],[0,y-.046,-.125],[.091,y,-.076]],.006)}
  if(!arm&&lord)for(let s of S)line(gold,[[s*.105,0,0],[s*.109,-.223,0],[s*.084,-.413,0]],.006)
  if(!arm&&(abs||wild))for(let j=0;j<3;j++)box(wild?leather:steel,0,-.07-j*.057,-.1,.097,.048,.021)
  if(arm&&pand)for(let s of S)line(gold,[[s*.073,.102,-.04],[s*.116,.036,-.059],[s*.122,-.032,-.058],[s*.074,-.091,-.114],[0,-.024,-.149]],.007)
  if(arm&&wild)tufts(0,.031,0,.094,.065)}
-if(i===3||i===5){let hand=i===3,c=black||lord?dark:wild?leather:steel,w=hand?.079:.102;ring(c,[[hand?-.258:-.446,w*.76,w*.83],[-.178,w,w],[-.056,w*1.04,w*1.07],[.018,w*.75,w*.77]])
- for(let j=0;j<4;j++){let y=-.057-j*(hand?.052:.085),r=w*(1.11-j*.079);ring(lord&&hand?gold:plate&&j===0?edge:c,[[y,r,r],[y+.024,r*.97,r*.97]])}
- if(hand){if(wild||santa)tufts(0,-.212,0,.052,.039);ball(wild?skin:c,0,-.301,0,.069,.078,.071);for(let j=-2;j<=2;j++)ball(wild?skin:c,.023*j,-.343,-.031,.016,.044,.029);if(iron)coin(light,0,-.31,-.068,.033)}else{ball(c,0,-.423,-.058,.103,.071,.178);box(dark,0,-.474,-.064,.103,.019,.163);ball(c,0,0,-.081,.097,.094,.051);if(black)for(let j=0;j<3;j++)box(silver,.047,-.081-j*.085,-.078,.019,.011,.008);if(pand)for(let s of S)line(gold,[[s*.071,0,-.125],[0,-.165,-.109],[s*.04,-.35,-.078]],.009)}}
+if(i===3||i===5){let hand=i===3,c=court?dark:wild?leather:steel,w=hand?.079:.102;ring(c,[[hand?-.258:-.446,w*.76,w*.83],[-.178,w,w],[-.056,w*1.04,w*1.07],[.018,w*.75,w*.77]])
+ for(let j=0;j<4;j++){let y=-.057-j*(hand?.052:.085),r=w*(1.11-j*.079);ring(court&&hand?gold:plate&&j===0?edge:c,[[y,r,r],[y+.024,r*.97,r*.97]])}
+ if(hand){if(wild||santa)tufts(0,-.212,0,.052,.039);ball(wild?skin:c,0,-.301,0,.069,.078,.071);for(let j=-2;j<=2;j++)ball(wild?skin:c,.023*j,-.343,-.031,.016,.044,.029);if(iron)coin(light,0,-.31,-.068,.033)}else{ball(c,0,-.423,-.058,.103,.071,.178);box(dark,0,-.474,-.064,.103,.019,.163);ball(c,0,0,-.081,.097,.094,.051);if(ribbed)for(let j=0;j<3;j++)box(gold,.047,-.081-j*.085,-.078,.019,.011,.008);if(pand)for(let s of S)line(gold,[[s*.071,0,-.125],[0,-.165,-.109],[s*.04,-.35,-.078]],.009)}}
 if(i===6){let prev;for(let j=0;j<=24;j++){let v=j/24,q=Array.from({length:41},(_,k)=>{let u=k/20-1;return [u*(.318+.24*v),.59-v*(1.36+(wild?.145*sin(k*8):.033*cos(10*u))),.115+.258*v+.065*cos(15*u)*(.4+v)-u*u*.19]});if(prev)for(let k=0;k<40;k++){paint(pand&&(k===0||k===39||j===24)?gold:santa?'#10362b':abs?'#12382f':cloth);g.quad(prev[k],prev[k+1],q[k+1],q[k])}prev=q}}
 if(i===7||i===8)ball(light,0,0,0,.038,.095,.038)
 }
