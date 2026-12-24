@@ -114,6 +114,8 @@ const proofs={
 import {thorPhotos} from './odinson'
 const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
+const wardrobePrints=new Map()
+export function studioPrint(i,s){return wardrobePrints.get(i+":"+s.id)}
 export function tileBust(i,s){return headshots[s.id]||(s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s))}
 const trailPhotos=new Map([])
 // Yellow & Blue uses the studio capture of the current finish.
@@ -153,7 +155,7 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  for(let n=0;n<v.length;n+=64){let q=v[n]+v[n+1]+v[n+2];lo=Math.min(lo,q);hi=Math.max(hi,q)}
  if(hi-lo<65){s.start=time.now;if(s.i===20)s.age=0;return null}
  }return sheet.convertToBlob({type:'image/webp',quality:.94})
- }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id+(s.i===20?skin.shaderProfile:''),URL.createObjectURL(file));return}if(!s.closed&&file?.size){cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else if(s.i!==20)s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
+ }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id+(s.i===20?skin.shaderProfile:''),URL.createObjectURL(file));return}if(!s.closed&&file?.size){if(s.runway){wardrobePrints.set(s.i+":"+skin.id,URL.createObjectURL(file));s.refresh=true;return}cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else if(s.i!==20)s.failed.add(skin)}).catch(()=>{s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
@@ -182,16 +184,17 @@ export function spin(s,dt){
  }
  if(i===19&&s.scoutBatch!==trailPhotos){s.scoutBatch=trailPhotos;drop(s.photo);s.photo={};s.failed.clear();s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.age=0;s.refresh=true}
  if(!s.photo)s.photo={}
+ if(s.runway&&s.printBatch!==wardrobePrints){s.printBatch=wardrobePrints;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.failed.clear();s.refresh=true}
  let next=s.queue[0]
  if(next){
- if((tileBust(i,next))||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
- let spot=locate(bx+(needsStudio(i,next)?(i===6?.145:-.023)*bw:0),by,(i===21?.72:i===20?.82:i===19?(next.slot===4?1.58:1.32):i===18?1.02:i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?(next.visualOverride.poolCut===30?1.14:[20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:(next.quartz||next.lehighRefit)?.71:i===7?.84:i<2?.635:.81)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.19
+ if((s.runway?studioPrint(i,next):tileBust(i,next))||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
+ let spot=locate(bx+(needsStudio(i,next)?(i===6?.145:-.023)*bw:0),by,(i===21?.72:i===20?.82:i===19?(next.slot===4?1.58:1.32):i===18?1.02:i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?(next.visualOverride.poolCut===30?1.14:[20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:(next.quartz||next.lehighRefit)?.71:i===7?.84:i<2?.635:.81)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.11
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
  model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===21?.53:i===20?1.37:i===19?(next.slot===4?1.45:1.32):i===18?1.475:i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?(next.visualOverride.poolCut===30?1.42:[20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:next.aesir>=11?1.59:next.aesir?1.62:i===13?1.67:(next.quartz||next.lehighRefit)?1.54:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+(dt||1/80)
  if(i===20&&(s.photo.performer?.cut!==(next.visualOverride.howlettCut||0)||s.photo.performer?.finish!==next.shaderProfile)){drop(s.photo);s.age=0;return}
  if(i===19&&s.photo.performer?.cut!==(next.visualOverride.summitCut||0)){drop(s.photo);s.age=0;return}
- if((!s.photo.performer?.heroForge||s.photo.performer.forged)&&(i!==3||s.photo.performer)&&s.age>(i===3?.52:[0,1,6,7,13].includes(i)?.34:i===8?.26:.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ if((!s.photo.performer?.heroForge||s.photo.performer.forged)&&(i!==3||s.photo.performer)&&s.age>(s.runway?(i===3?.24:.125):.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
  }
 }
 
