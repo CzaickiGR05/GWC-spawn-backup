@@ -7,3 +7,6 @@ const detailSounds=['cdn/sfx-hollow-canoe-thud-loon-across-lake.mp3','cdn/sfx-ow
 let tick=0,wet=false
 export function accentsAt(p){let a=p.at;if(last<0)return;if((a.y<-.8)!==wet){wet=!wet;sound('cdn/sfx-water-splash.mp3',null,{gain:.44})}if(time.now>tick){tick=time.now+6+Math.random()*11;let x=a.x+Math.sin(time.now)*5,z=a.z+Math.cos(time.now)*5;sound(detailSounds[last],[9,x,a.y,z],{gain:.47});if(roof||last===7||last===8)echo={x,z,y:a.y,t:time.now+.23,i:last}}if(echo&&time.now>echo.t){sound(detailSounds[echo.i],[9,echo.x,echo.y,echo.z],{gain:.09,rate:.97});echo=null}bed.gain=p.voyage.hit>0?.01:roof?.29:.44}
 let echo
+
+// Light precedes the existing distant thunder. No change to its cadence or gain.
+export function stormLight(){let t=storm-time.now-1.64;return Math.exp(-t*t*58)+.31*Math.exp(-((t+.3)**2)*112)}
