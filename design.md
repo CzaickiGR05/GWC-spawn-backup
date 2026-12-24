@@ -657,3 +657,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-24 — All four MCU looks share the original Doomsday faceplate at creator request. God Emperor retains his white hood and adds throne-inspired silver cape embroidery.
 2026-12-24 — God Emperor keeps the shared MCU mask sculpt with a white finish instead of steel. Hooded looks use a close fitted crown and folded neckline.
 2026-12-24 — Stripe • Villains & Threats, Clamp Center, 0.85 m. Classic slot 1 preserved. Husk and Mogwai share the kit and water pack (1–3, cap 4), +35% sunlight burn, 15 HP floor, midnight frenzy (my pick: 9s). Shift tap shrieks, hold scuttles; Q spends 100 on takeover. No new VU. Skin persistence across worlds, no automatic form change.
+
+2026-12-24 • Nikki Freeman (23) • All existing Free Roam destinations. Boys’ Night plus four Standalone alternates; GWCOG, Obsession, Cassell’s, LBO and Ivy pairing reserved. Fixation: 8s / 12s, +25% melee; chosen costs 6 on mark, 3 on light hits, 10% floor. Q at 100 for Brick by Brick, boss cap 15% above 5%. Every third consecutive throw is masonry.

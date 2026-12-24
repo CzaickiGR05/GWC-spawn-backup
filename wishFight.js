@@ -20,10 +20,10 @@ if(j.until>t&&j.target?.at&&j.target.at.space===s){let b=j.target.at,x=b.x-a.x,y
 if(input.ultimate&&v.charge>=100&&!(j.um>t)){j.um=t+1.72;j.count=0;v.charge=0;j.grab=list.find(b=>b.riot&&dist(b)<5);j.angle=j.grab?atan2(a.x-j.grab.at.x,a.z-j.grab.at.z):r;p.spSafe=j.um;submit(p,23,'emote','brick',[L[16]])}
 if(j.um>t){let f=j.um-t,b=j.grab,x=-sin(j.angle),z=-cos(j.angle);p.rotation.y=j.angle;let drive=f>1.32&&(!b?.at||dist(b)>1.25)?10:0;m.x=x*drive;m.z=z*drive
 if(b?.at&&f<1.32&&f>.24){let l=.97-.35*Math.pow(max(0,cos((f-.24)*15.708)),3);b.silkStop=t+.5;b.valeNext=t+1;b.at.x=a.x+x*l;b.at.z=a.z+z*l;b.rotation.x=-(1-l)*1.13;b.rotation.y=j.angle+3.14}
-if(f<=1.04-.4*j.count&&j.count<3){j.count++;let final=j.count===3;cue(final?1:0);j.punch=t+.135;ring(final?4:1.6);if(b?.at)b.rotation.x=0
+if(f<=1.04-.4*j.count&&j.count<3){j.count++;let final=j.count===3;cue(final?1:0);j.punch=t+.135;p.shotAt=t;ring(final?4:1.6);if(b?.at)b.rotation.x=0
 for(let u of list)if(dist(u)<(final?4:2.6)){u.silkStop=t+.48;u.valeNext=t+.7;if(final)hit(u,155,true);else if(u.riot)hit(u,9,true)}
 for(let i=0;i<2;i++)spawn({at:[s,a.x+(i?1:-1),a.y+1,a.z],color:i?[.8,.17,55]:[.8,.16,186],passable:true,'fx/emit':{glow:9,smoke:.23,lasts:.3},ends:t+.16})
-if(final){j.chips=Array.from({length:22},(_,i)=>spawn({at:[s,a.x+x*.65,a.y+.54,a.z+z*.65],nightCut:13,size:[.31,.23,.39],rotation:[i,i,0],passable:true,ends:t+.57}));j.burst=t}}
+if(final){if(b?.at&&b.riot){b.at.x+=x*1.35;b.at.z+=z*1.35}j.chips=Array.from({length:22},(_,i)=>spawn({at:[s,a.x+x*.65,a.y+.54,a.z+z*.65],nightCut:13,size:[.31,.23,.39],rotation:[i,i,0],passable:true,ends:t+.57}));j.burst=t}}
 return}
 for(let [i,u] of (j.chips||[]).entries())if(u.at){u.at.x+=dt*4*cos(i);u.at.z+=dt*4*sin(i);u.at.y+=dt*(i%6-19*(t-j.burst));u.rotation.x+=12*dt}
 if(j.drop&&!m.airborne){j.drop=false;ring(3);cue(0);for(let b of list)if(dist(b)<3)hit(b,42)}
