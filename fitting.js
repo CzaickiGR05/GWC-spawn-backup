@@ -115,7 +115,7 @@ import {thorPhotos} from './odinson'
 const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
 const wardrobePrints=new Map()
-export function studioPrint(i,s){return wardrobePrints.get(i+":"+s.id)}
+export function studioPrint(i,s){return s&&wardrobePrints.get(i+":"+s.id)}
 export function tileBust(i,s){return headshots[s.id]||(s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s))}
 const trailPhotos=new Map([])
 // Yellow & Blue uses the studio capture of the current finish.
@@ -165,7 +165,7 @@ export function spin(s,dt){
  if(dragon){pos[0]+=Math.sin(s.angle)*z*.46;pos[2]+=Math.cos(s.angle)*z*.46}
  s.cameraAt=[5,-pos[0],50-pos[1]+60,-pos[2]]
  s.cameraAt[2]+=focus
- let suit=s.skin,turn=s.angle
+ let suit=s.skin||s.hero.skins[0],turn=s.angle
  if(!s.prismatic){
  s.inspect=Math.max(0,(s.inspect||0)-dt);turn+=.55*Math.sin(Math.PI*s.inspect/.62)
  s.sweep=Math.min(1,(s.sweep??1)+dt/.52)
