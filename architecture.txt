@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2107,
-  "updatedAt": "2026-12-24T09:09:02.110Z",
-  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage and per-player actor state feed world builders, combat, vehicles and shared UI; local rig tools supply distinct performers. Death now has a shared Out of Sync overlay, with franchise-specific shots retained.",
+  "basedOnSpecVersion": 2128,
+  "updatedAt": "2026-12-24T09:34:34.229Z",
+  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage and per-player actor state feed world builders, combat, vehicles and shared UI; local rig tools supply distinct performers. Obsession adds a detailed San Fernando Valley at space 13.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; land/ground.js and regional builders supply terrain; snow-city districts use falls.js, curbs.js and winter blocks.",
@@ -11,66 +11,66 @@
     "space 4 Artisans Valley and space 6 Xavier’s School lower X corridor/Cerebro; valleyBuild.js builds 4 and city.js links 6 to space 7.",
     "space 5 - fitting/showroom studio; fitting.js stages rigs, plinth and studioWall for portraits/turntables; showroom.js renders fleet selections.",
     "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California/Jersey and Alkali Lake; Weapon X bunker near [-5000,100,-1510].",
-    "space 9 Crystal Lake; 10 Minecraft Overworld; 11 Kingston Falls & NYC. holiday.js builds 11 with Peltzer home and Dorry’s pool table at [-620.35,4.926,-61.15].",
-    "space 12 - dimensional orrery selector; orrery.js places astral sky and miniature worlds around [12,0,1000,0]."
+    "space 9 Crystal Lake; 10 Minecraft Overworld; 11 Kingston Falls & NYC; holiday.js builds 11 with Peltzer home and Dorry’s pool table.",
+    "space 12 dimensional orrery selector; space 13 Obsession’s San Fernando Valley: sunset.js builds Magnolia Blvd, shops, homes, coast and traffic; magnolia.js supplies coast, stops, roads and stores."
   ],
   "kit": [
-    "Interface - chrome.js capKey/hint/heading; colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/hudPlate; interactGlass.js, commandLine.js, searchGlass.js, handoff.js. rewind.js uses smokedPanel, cyan glass, ivory text and red KO reason.",
-    "Screens - titles.js title/settings; select.js world/cast/profile/search roster with eased partial-row scroll; orrery.js worlds; skins.js wardrobe; pad.js HUD/pause; intermission.js pause; chart.js map; showroom.js fleet; rewind.js Out of Sync death overlay.",
+    "Interface - chrome.js capKey/hint/heading; colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/hudPlate; interactGlass.js, commandLine.js, searchGlass.js, handoff.js; rewind.js draws cyan-glass Out of Sync UI.",
+    "Screens - titles.js title/settings; select.js world/cast/profile/search; orrery.js world selector; skins.js wardrobe; pad.js HUD/pause; intermission.js pause; chart.js map; showroom.js fleet; rewind.js death overlay.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
-    "Characters/models - catalog.js cast/world records; actors.js resolves performers; fitting.js previews rigs; wishProfile.js registers Nikki Freeman; wishRig.js builds her distinct hero-23 rig from nightCut.js u8 parts; stripeRig.js includes Gremlin booster riding.",
-    "Pictures - fitting.js rig portraits/skin cards; select.js and skins.js use portraitGrid.js tile framing; uploaded photos or live 3D captures, not generated 2D art; cdn/value.fedda4375c94c03efda084e567954b6acdba051b7a444132f547b4605793ce01.webp.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voice and foley; wishVoice.js supplies Nikki lines; titles.js and orrery.js choose music; winterAir.js spatial ambience; rewind.js uses cdn/sfx-mechanical-powered-armor-dying-power-down-single.mp3.",
-    "Effects/materials - arrival.js/armillary.js/singularity.js portal; forkBolt.js lightning; spill.js bounce; topo.js/topoScreen.js survey; land/ground.js surfaces; nightCut.js draws Nikki’s modular material-colored cuts; scales.js Gremlin meshes.",
-    "Repeated play parts - combat.js/hero controllers attacks; gannoid.js pickups/trails; garage.js/chassis.js rides; showroom.js fleet deploy; pool.js billiards; chart.js fast travel; wreck.js Gremlin combat/vehicle takeover via takeover.js and harvester.js."
+    "Characters/models - catalog.js cast/world records; actors.js resolves performers; fitting.js previews rigs; wishProfile.js registers Nikki; wishRig.js builds her distinct hero-23 body from nightCut.js parts; character rigs retain separate skeletons.",
+    "Pictures - fitting.js rig portraits/skin cards; portraitGrid.js frames tiles; art uses uploaded photos or live 3D captures, not generated 2D art; Obsession logo: cdn/image-u0k237ynq.webp.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voice and foley; titles.js/orrery.js choose music; space 13 sunset.js loops cdn/can-u-sleep-with-me-ambient-knt009nx.mp3 and spatial neighborhood ambience.",
+    "Effects/materials - look.js shares world shader and palettes; land/ground.js surfaces and terrain; relief.js samples chart ground; nightBlock.js and sunsetKit.js provide local environmental meshes/materials.",
+    "Repeated play parts - gannoid.js pickups and wallet; chassis.js/garage.js share VU vehicles; sunset.js places lamps, shops, traffic, signs and buildings in space 13."
   ],
   "roots": [
-    "world.yml tools begin pool → holiday → powder → weaponX → coaster → voxelTrip; gripGauge follows follow; loadVU precedes garage/chassis; performer order blockMan → summitRig → howlettRig → mogRig → stripeRig → wishRig; rewind last.",
-    "you.yml - player properties/tools start walk, voyage and body; owns player movement/session/performer state consumed by scene, combat and drawing tools.",
-    "eye.js - local camera thing; follow.js routes camera among foot, passage, orrery, pool, coaster and piloted VUs; driveView.js provides vehicle view choices.",
-    "land/ground.js - shared terrain/surfaces; relief.js samples terrain for chart; space 7 Alkali north uses alberta.js, 9 cunningham.js, 10 overworld.js, 11 falls.js.",
-    "titles.js, select.js, pad.js and chart.js - title, cast/world selection, HUD/pause and map interfaces; orrery.js world selector; chrome.js/interactGlass.js/commandLine.js shared controls.",
-    "intermission.js / showroom.js - pause and fleet catalog interfaces entered through pad.js and garage.js; garage.js places/deploys selected vehicle; vuWindow.js draws the turntable UI."
+    "world.yml - ordered tools begin sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny, lib/land; performer and world tools follow, rewind is last.",
+    "you.yml - player properties and tools start walk, voyage and body; player movement/session/performer state is read by scene, combat and drawing tools.",
+    "eye.js / follow.js - local camera thing and routing among foot, passage, orrery, pool, coaster and piloted VUs; driveView.js provides vehicle view choices.",
+    "land/ground.js - shared terrain/surfaces; relief.js samples terrain for chart; space 7 Alkali north uses alberta.js, space 9 cunningham.js, 10 overworld.js, 11 falls.js, 13 magnolia.js coast.",
+    "titles.js, select.js, pad.js, chart.js and orrery.js - title, cast/world selection, HUD/pause, map and world selector; chrome.js/interactGlass.js/commandLine.js share controls.",
+    "intermission.js / showroom.js - pause and fleet catalog interfaces; garage.js places/deploys selected vehicle; vuWindow.js renders modal live view."
   ],
   "shared": [
-    "catalog.js - cast/world metadata, economy switch and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; Nikki is hero 23, Stripe 22 and Gizmo 21.",
-    "alpha.js / stripeVoice.js - Stripe cast/skin/world hook and voice; catalog.js registers voice, stripeRig.js reads character data; stripeRig.js also seats Stripe on Gizmo’s booster in full-size vehicles.",
-    "fleet.js / outfits.js - vehicle registry and equipped skins; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them; Corvette RC is motorArt 44.",
-    "fitting.js previews/caches busts and turntables, captures space-5 portraits and roster busts; alloy.js delegates Doom/monarch model cuts to regalia.js and cowlFit.js; wishRig.js supplies Nikki.",
-    "vuDisplay.js local u16 display delegates models to motorArt.sculpt and vuFinish.studioPaint; showroom.js spawns it for fleet tiles/studio subject; vuWindow.js renders modal live view.",
-    "builder.js / blockMan.js / cubeCut.js / craftPixels.js / blockWear.js / skinCells.js - Steve cube rig and skins; item() draws pixel weapons/blocks; blockCut selects skin geometry.",
-    "heroMix.js / foleyBank.js / exertion.js place sounds; voiceCards.js → company.js → linebook.js attaches cast profiles/scripts/clips; principal.js queues dialogue; mogVoice.js and wishVoice.js add cast voices.",
-    "falls.js exports space-11 stops, terrain, hour/light, wet zones, quays and pierDeck to holiday.js, holidayMap.js, profiles.js, threeRules.js and chassis.js; winterBlocks.js adds neighborhoods."
+    "catalog.js - cast/world metadata, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; Obsession is destination 7 at space 13, chapters inactive.",
+    "magnolia.js - Obsession coast, stops, roads and stores; land/ground.js uses coast, chart.js uses stops, sunset.js builds the scene, mapBlocks.js imports stores/homes.",
+    "magnoliaLines.js - Obsession worldReactions and voice clips; catalog.js attaches valleyLines to cast dialogue profiles.",
+    "alpha.js / stripeVoice.js - Stripe cast/skin/world hook and voice; catalog.js registers voice, stripeRig.js reads character data and seats Stripe on Gizmo’s booster.",
+    "fleet.js / outfits.js - vehicle registry and equipped skins; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them.",
+    "fitting.js caches busts and turntables, captures space-5 portraits and roster busts; alloy.js delegates Doom/monarch cuts to regalia.js and cowlFit.js; wishRig.js supplies Nikki previews.",
+    "vuDisplay.js local u16 display delegates to motorArt.sculpt and vuFinish.studioPaint; showroom.js spawns it for fleet tiles/studio subject; vuWindow.js renders modal live view.",
+    "heroMix.js / foleyBank.js / exertion.js place sounds; voiceCards.js → company.js → linebook.js attaches cast dialogue; principal.js queues lines, including valley exploration dialogue."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing and Gannoid balance; gates movement outside play/showroom.",
-    "catalog.js / alpha.js / wishProfile.js - cast and world metadata, economy switch, Stripe hero and Default/Husk/Mogwai records, Nikki Freeman profile; alphaVoice installs Stripe dialogue.",
+    "catalog.js / alpha.js / wishProfile.js - cast and world metadata, economy switch, Stripe hero and Default/Husk/Mogwai records, Nikki Freeman profile; Obsession LevelManager has no active chapters.",
     "lastShot.js - deathSeconds range and franchise ending director; rewind.js draws local death presentation from voyage, cast/world labels and reason, without replacing Amity’s finalTake.",
     "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; universeWard.js adds Jason Universe slot 14 and Realistic look.",
     "spiderProfile.js / spiderBody.js - Spider-Man skin records and body schema gwenFlow, poses1967, ink, cut and rows; Parker refits use cuts 91–95.",
     "leafFall.js - local particles and loose motion/expiry; writes player foliageWake and derives leaf color from contact tint.",
-    "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js and wishRig.js - cast-specific forms/poses; wishRig owns player wishRig/wish state and spawns nightCut body parts; stripeRig animates Gremlin forms and booster seat.",
-    "alloy.js owns alloy-model drawing/shader; regalia.js/cowlFit.js/royalFold.js shape Doom clothing, hood and cape; fitting.js and company.js use regalia records."
+    "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js and wishRig.js - cast-specific forms/poses; wishRig owns player wishRig/wish and spawns Nikki's nightCut parts.",
+    "sunset.js - owns local space-13 scene entities, traffic, lamps, neighborhood ambience, Obsession music and interaction hint; sunsetKit.js, boulevards.js and nightBlock.js draw spawned scenery."
   ],
   "flows": [
-    "world.yml → pool, holiday, powder, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU before garage/chassis; rigs end stripeRig → wishRig → riot; rewind runs last.",
+    "world.yml → sunset, pool, holiday, powder, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU before garage/chassis; rigs end stripeRig → wishRig → riot; rewind runs last.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move; portraitBody syncs actors.js; hero performer tools render bodies.",
-    "voyage.js mode 0 title → titles.js/arrival.js passage and follow.js camera; mode 2 → select.js/orrery.js; chosen destination returns voyage to play mode.",
+    "voyage.js mode 0 title → titles.js/arrival.js and follow.js; mode 2 → select.js/orrery.js; destination choice transfers to play mode.",
     "voyage.js calls gannoid.trails outside transfer; gannoid.js reads voyage region/economy and builds pickups; foot/VU collection updates player wallet.",
-    "select.js draws cast/profile/search with eased partial-row roster scroll; catalog.js feeds select.js/fitting.js/roam.js and rigs; fitting.js caches portraits; portraitGrid.js frames tiles.",
-    "catalog.js → outfits.equipped and cast/skin renderers; skins.js saves active skin per player/character; fitting.js/company.js use Doom regalia/cowl for previews/reactions.",
-    "catalog.js imports Nikki from wishProfile.js; wishRig.js reads equipped(p,nikki), spawns nightCut parts and clears them outside hero 23 or on skin-slot change; fitting.js calls freeman() for previews.",
-    "roam.js calls finalTake() and reads lastShot.duration() on KO; world franchise director runs if present; rewind.js reads local KO state and renders Out of Sync, except mission failure’s short CASE FAILED flow.",
-    "catalog.js imports Stripe from alpha.js and calls alphaVoice; stripeVoice.js supplies clips; stripeRig.js reads Stripe metadata and stripeCuts.js; fitting.js uses gremlin() for portraits.",
-    "combat.js and roam.js call wreck.js for Stripe hero 22; wreck.js uses takeover.js plow, spawning harvester parts and stripeRig Gremlins; cleanup uses goneGremlin().",
-    "voyage.js stages space 2 and clears outgoing scenes → city.js, latveria.js or islandBuild.js; lakeWorld.js builds 9; voxelTrip.js builds/clears local space-10 entities.",
+    "select.js draws cast/profile/search; catalog.js feeds select.js/fitting.js/roam.js and rigs; fitting.js caches portraits; portraitGrid.js frames tiles.",
+    "catalog.js → outfits.equipped and cast/skin renderers; skins.js saves activeSkinId per player/character; fitting.js/company.js use Doom regalia/cowl.",
+    "catalog.js imports Nikki from wishProfile.js; wishRig.js reads equipped(p,nikki), spawns nightCut parts and clears them off hero 23; fitting.js uses freeman() for previews.",
+    "roam.js calls finalTake() and reads lastShot.duration() on KO; world director runs if present; rewind.js reads local KO state except mission retry flow.",
+    "catalog.js imports Stripe from alpha.js and calls alphaVoice; stripeVoice.js supplies clips; stripeRig.js reads character data and stripeCuts.js; fitting.js uses gremlin() portraits.",
+    "voyage.js destination 7 calls prepareValley() from realm.js and enters space 13; sunset.js reads local player's voyage/at and builds or clears city entities and ambience.",
+    "magnolia.js → land/ground.js coast sampling, chart.js space-13 pins, sunset.js scene layout and mapBlocks.js buildings; magnoliaLines.js → catalog.js dialogue clips.",
     "pad.js opens chart/intermission; chart fast travel writes p.at; showroom.js spawns vuDisplay/vuWindow and garage.js reads selection to place/deploy motorArt; handoff.js fades menu roots."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; hero-specific hooks include Stripe dash/drop and Wolverine ledge hooking; rosterGlide controls select.js roster scroll speed.",
     "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; principal.js queues speech; fitting suspends roam.",
     "combat.js / wreck.js and hero controllers - attacks vary by hero; Stripe gets claws/third-strike limbs, water/sun/midnight rules and snow-plow takeover; plunge.js aerial melee/landings and Gannoid rewards vary.",
-    "wishFight.js / wishRig.js / nightCut.js - Nikki hero 23 throws vinyl and masonry, fixates/grabs and uses brick ultimate; the profile selects gear and modular body cuts while preserving her own skeleton.",
+    "wishFight.js / wishRig.js / nightCut.js - Nikki hero 23 throws vinyl and masonry, fixates/grabs and uses brick ultimate; profile selects gear and modular body cuts on her own skeleton.",
     "spiderStage.js / spiderBody.js / silkFight.js - Peter and Gwen traversal, wall crawl, mantle, web attacks, poses and finishers; Spider cuts dispatch suits/finishers.",
     "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut.",
     "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives and ultimate; lake/finale and Jason Universe cuts vary gear, wear and weathering.",
@@ -81,12 +81,12 @@
     "tailoring.js"
   ],
   "migrationNotes": [
-    "Spaces 1, 4, 7, 9, 10 and 11 hold regions; staging space 2, cast preview 3, fitting/showroom studio 5 and world orrery 12 remain distinct.",
-    "world.yml begins pool → holiday → powder → weaponX → coaster → voxelTrip; gripGauge follows follow; rigs end mogRig → stripeRig → wishRig → riot; intermission then rewind are final tools.",
-    "voyage destination 4→space 9, 5→space 10, 6→space 11; roam respawn/cast-return and voyage transfer distinguish routes from other worlds.",
-    "Spaces 9, 10 and 11 couple terrain/map to cunningham.js, overworld.js and falls.js; space 11 also couples districts, snow ambience, road grip and Gannoid trails to winterBlocks/winterAir/winterGrip/lanes.",
+    "Spaces 1, 4, 7, 9, 10, 11 and 13 hold regions; staging space 2, cast preview 3, fitting/showroom studio 5 and world orrery 12 remain distinct.",
+    "world.yml starts sunset → pool → holiday → powder → weaponX → coaster → voxelTrip; gripGauge follows follow; rigs end mogRig → stripeRig → wishRig → riot; rewind remains last.",
+    "voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13; roam respawn/cast-return and voyage transfer distinguish routes.",
+    "Space 13's terrain, chart pins, street scene and dialogue share magnolia.js data; coast is sampled by land/ground.js and built scenery is maintained by sunset.js.",
     "Chart terrain mode renders topo.js at space 14 through topoScreen.js atlas passes; remove both local topo things when leaving the map and preserve chart's marker/terrain linkage.",
     "KO timing is lastShot.deathSeconds (default 4, range 1–9); rewind.js is a separate final tool with local-player UI, while roam.js owns nearest-stop capture, director ending and respawn."
   ],
-  "basedOnManifest": "aa0e0516f4b539774bc093b6881065be36165ec5a9d1b7f586960b3ed9213f6b"
+  "basedOnManifest": "5194e574538debfe1b649613597bf9ffcd483991ae799955f60d90b77e0aadbe"
 }
