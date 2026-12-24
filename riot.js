@@ -6,20 +6,21 @@ import {hurt} from './trauma'
 import {raycast} from 'lib/ray'
 export const schema='bool',local=true
 const {hypot,sin,cos,min,max}=Math, gang=[],taunts=['cdn/value.cc1b55fd99e349bf5ccefe08624a4c499d089adde39e028eb0eac55fb3af811f.mp3','cdn/value.8a9192478e74612900f226609e71094dd5cc48beb4559bf36f902e5c756ed9af.mp3','cdn/value.13e5468021cd7a1d53f4554f5cf14c8d8e67e84e0b84ac127723c2f890393654.mp3'],pain=['cdn/sfx-man-short-punched-in-stomach-grunt.mp3','cdn/sfx-male-rough-pain-yelp.mp3','cdn/sfx-male-knockout-low-groan.mp3','cdn/sfx-man-heavy-last-breath-collapse.mp3']
+let yardBark
 export function mob(){return gang.filter(o=>o.at&&!o.valeDead)}
 function remove(o){for(let b of o.parts)destroy(b);if(o.at)destroy(o);gang.splice(gang.indexOf(o),1)}
 function enter(p,i){const c=mainCamera,a=p.at
-if(!c?.eye||c.at.space!==7&&c.at.space!==13)return
+if(!c?.eye||c.at.space!==7||a.space!==7||p.voyage.destination!==3)return
 // Place the whole body behind the camera plane, even on ultrawide displays.
 const yaw=c.rotation.y,fx=-sin(yaw),fz=-cos(yaw)
 let r,x,z,hit
 for(let k=0;k<12;k++){
  r=yaw+Math.PI+1.14*sin(i*2.4+k*1.74+time.now*.8)
- let D=a.space===13?6+i%3:14+(i*7+k*3)%23
+ let D=14+(i*7+k*3)%23
  x=a.x-sin(r)*D;z=a.z-cos(r)*D
  if((x-c.at.x)*fx+(z-c.at.z)*fz> -2.8||gang.some(g=>g.at&&hypot(g.at.x-x,g.at.z-z)<1.03))continue
  let floor=raycast([mainCamera.at.space,x,110,z],[0,-1,0],110,p)
- if(!floor||Math.abs(floor.y-(a.space===13?4:.31))>.13)continue
+ if(!floor||Math.abs(floor.y-.31)>.13)continue
  const floorY=floor.y
  let wall=raycast([mainCamera.at.space,a.x,a.y+.2,a.z],[-sin(r),0,-cos(r)],D,p)
  if(wall&&wall.distance<D-.1)continue
@@ -42,12 +43,18 @@ export function wound(p,X,Y,Z,R,N,strong,um,only){let hit=false,t=time.now;const
 p.enemyHitAt=time.now;p.riotDamage=(p.riotDamage||0)+n;if(!um)earnUM(p.voyage,min(6,n*.19));if(dead||!(o.grunt>t)){if(dead){o.airStart=o.at.y-o.floorY;collapse(o,n>45)}else sound(pain[(n>45||Math.random()>.55?1:0)],o,{gain:.83,rate:.83+Math.random()*.34});o.grunt=t+.33;showHit(p,o,n,dead,t)}}
 return hit}
 export function aimMob(p){let c=mainCamera,a=c.at,r=c.rotation.y,k=c.rotation.x,best=Infinity,out;for(let o of mob()){let x=o.at.x-a.x,y=o.at.y+1-a.y,z=o.at.z-a.z,l=hypot(x,y,z),dot=(y*sin(k)-(x*sin(r)+z*cos(r))*cos(k))/l,d=l*(1-dot);if(l<85&&dot>.92&&d<best){best=d;out=o}}return out}
-export function step(dt){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=p.at,t=time.now;let local=a.space===13,cap=local?3:250;if(!v.inGame||(local?Math.min(Math.hypot(a.x-115,a.z+30),Math.hypot(a.x+165,a.z+73),Math.hypot(a.x-55,a.z-95))>14+(gang.length?23:0):a.space!==7||Math.abs(a.x+2280)>272||Math.abs(a.z+930)>201)||v.hp<=0){yardSound(p,false,dt);while(gang.length)remove(gang[0]);p.riotActive=false;continue}yardSound(p,!local,dt);if(v.mode!==3||p.fittingRoom||v.seat||p.fallState)return
+export function step(dt){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=p.at,t=time.now;const cap=250
+const onIsland=v.inGame&&v.destination===3&&a.space===7&&Math.abs(a.x+2280)<=272&&Math.abs(a.z+930)<=201&&v.hp>0
+if(!onIsland){
+ yardBark?.stop(.025);yardBark=null;yardSound(p,false,dt)
+ while(gang.length)remove(gang[0]);p.riotActive=false;continue
+}
+yardSound(p,true,dt);if(v.mode!==3||p.fittingRoom||v.seat||p.fallState)return
 if(p.walk.move.forward||p.walk.move.right||v.fire.held||v.fight.held||v.ultimate.pressed||v.umR.held)p.riotActive=true
 if(gang.length<cap&&!(p.nextCon>t)){for(let j=0;j<4&&gang.length<cap;j++)enter(p,(p.conId=(p.conId||0)+1)%250);p.nextCon=t+.095}
 let live=mob().filter(o=>!(o.silkStop>t||o.baggedUntil>t||o.hitAt>t-.35)),dist=o=>hypot(o.at.x-a.x,o.at.z-a.z);live.sort((a,b)=>dist(a)-dist(b));let active=live.filter(o=>o.valeWind>0||o.punch>t)
 for(let o of live)if(active.length<2&&!active.includes(o)&&!(o.valeNext>t)&&!(p.riotRest>t))active.push(o)
-if(live.length&&p.riotActive&&!(p.barkAt>t)){let i=p.riotVoice=(1+(p.riotVoice||0))%3;sound(taunts[i],live[0],{group:'voice',gain:1.1});p.barkAt=t+5+Math.random()*4}
+if(mainCamera.at.space===7&&live.length&&p.riotActive&&!(p.barkAt>t)){let i=p.riotVoice=(1+(p.riotVoice||0))%3;yardBark=sound(taunts[i],live[0],{group:'voice',gain:1.1});p.barkAt=t+5+Math.random()*4}
 const cells=new Map(),cell=(x,z)=>Math.floor(x/1.1)*8192+Math.floor(z/1.1)
 for(let o of live){const id=cell(o.at.x,o.at.z);let list=cells.get(id);if(!list)cells.set(id,list=[]);list.push(o);o.inMob=t}
 const offsets=[-8193,-8192,-8191,-1,0,1,8191,8192,8193]
@@ -59,7 +66,7 @@ if(!o.silkAir&&!o.baggedUntil&&!o.groundVerified){
 }
 if(!stun&&p.riotActive){let gap=ready?1.21:2.95+Math.sqrt(o.slot/250)*6.9,step=min(4.7,max(-2,(D-gap)*4)),side=ready?0:1.28*sin(t*.66+o.slot);let dx=-sin(r)*step+cos(r)*side,dz=-cos(r)*step-sin(r)*side;const bin=cell(b.x,b.z);for(let offset of offsets){let around=cells.get(bin+offset);if(!around)continue;for(let u of around)if(u!==o){let x=b.x-u.at.x,z=b.z-u.at.z,L=hypot(x,z)||.001;if(L<.94){dx+=x/L*(.94-L)*8;dz+=z/L*(.94-L)*8}}}
 walk=min(1,hypot(dx,dz)*.48);if(walk>.02&&!o.valeWind&&!o.silkAir){let x=b.x+dx*dt,z=b.z+dz*dt
- if(!(o.floorCheck>t)){let f=raycast([mainCamera.at.space,x,b.y+.55,z],[0,-1,0],1.25,p);o.floorCheck=t+.085+.012*(o.slot%6);o.canStep=!!f&&Math.abs(f.y-(p.at.space===13?4:.31))<.16;if(o.canStep)b.y=o.floorY=f.y+.01}
+ if(!(o.floorCheck>t)){let f=raycast([mainCamera.at.space,x,b.y+.55,z],[0,-1,0],1.25,p);o.floorCheck=t+.085+.012*(o.slot%6);o.canStep=!!f&&Math.abs(f.y-.31)<.16;if(o.canStep)b.y=o.floorY=f.y+.01}
  if(o.canStep){b.x=x;b.z=z}}
 if(!ready||Math.abs(b.y+.9-a.y)>=1.24)o.valeWind=0;else if(o.valeWind&&t>=o.valeWind){let heavy=o.heavy
  o.punch=t+(heavy?.49:.21);o.valeWind=0;o.valeNext=t+(heavy?3.1:1.6);p.riotRest=t+(heavy?1.4:.85)

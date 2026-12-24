@@ -674,3 +674,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-24 • Cassell’s Music: keep the OWL counter at the back; replace generic centered entry with a recessed left door, 901 awning, sale glass and a packed sales floor. Piano, drums, acoustic, electric and bass play by proximity: E/triangle or tap for next hit, hold for riff, H J K L or individual pads for free play. Nearby visitors hear the notes. Other shops unchanged.
 2026-12-24 • Cassell’s: small lined bin at the right of the upright with the discarded sandwich and handwritten “What's the verdict: Cat?” inside. Hold I / D-pad down or the touch hint to see the physical note up close; release to return to the piano.
 2026-12-24 • Cassell’s staff room opens through the guitar wall left of the glass case. Retain all 21 hanging instruments in two banks. Add a low, warmer office and break area, mug table, uniforms, records, clipboard pockets and framed prints; service bins stay outside.
+
+2026-12-24 • Prisoners audible in Obsession: restrict the riot, inmate taunts, lockdown siren and announcements to Marvel’s Ryker’s Island. Stop outstanding clips on departure.

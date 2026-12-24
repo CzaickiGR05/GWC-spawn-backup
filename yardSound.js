@@ -5,7 +5,11 @@ const orders=['cdn/value.12b920d46bb5d62b66116bb497c107fe01dc3f74d6ba4618216643f
 let drums,horn,pa,line=0,next=0
 export function yardSound(p,inside,dt){
  const t=time.now,v=p.voyage
- if(!inside){if(horn){horn.stop(.75);drums?.stop(.8);pa?.stop(.35);horn=drums=pa=null}p.yardMix=0;return}
+ if(!inside||v.destination!==3||p.at.space!==7){
+  const fade=p.at.space===7&&v.destination===3
+  horn?.stop(fade?.75:.025);drums?.stop(fade?.8:.025);pa?.stop(fade?.35:.025)
+  horn=drums=pa=null;p.yardMix=0;return
+ }
  const live=v.mode===3&&!p.fittingRoom
  if(horn&&!horn.of?.sound?.loop){horn.stop(.04);horn=null}
  if(drums&&!drums.of?.sound?.loop){drums.stop(.04);drums=null}
