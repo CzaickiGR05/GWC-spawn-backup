@@ -1,3 +1,4 @@
+import {wishes} from './willowWhispers'
 import {smokedPanel} from "./colliderUI"
 import {speaker} from 'lib/sound'
 import {cast,worlds} from './catalog'
@@ -7,7 +8,7 @@ import {namesNY,inNY} from './cityVoice'
 import {equipped} from './outfits'
 
 // This device hears its own performer, never a network copy of someone else's queue.
-const rank={roam:0,combat:1,world:2,traffic:2,ride:3,emote:4,skin:5,back:6}
+const rank={willow:7,roam:0,combat:1,world:2,traffic:2,ride:3,emote:4,skin:5,back:6}
 function interval(){return 35+25*Math.random()}
 function state(p){return p.lineDesk??={bags:new Map(),queue:[],active:null,vuAt:-1e6,combatAt:-1e6,alert:-1e6,rest:interval()}}
 // Use the same cheek and jaw controls as the Amity performances. Sample the
@@ -78,6 +79,7 @@ export function submit(p,i,kind,key,options,oneOff){
  if(p.player!==me)return
  const actor=cast[i];if(!actor?.isSpeaking||!actor.dialogue||!options?.length||kind!=='skin'&&muted(p,i))return
  const j=state(p),now=time.now
+ if(j.active?.kind==='willow'&&kind!=='skin'&&kind!=='back')return
  if(kind==='roam'&&(j.active||j.queue.length))return
  if(kind==='combat'&&(j.combatAt>now||j.active&&j.active.kind!=='roam'))return
  if(kind==='ride'&&key!==44&&now-j.vuAt<10)return
@@ -111,6 +113,7 @@ export function principal(p,dt){
  const free=v.inGame&&v.mode===3&&!p.crossing&&!p.fittingRoom&&!p.showroom&&!p.inquiry&&!v.story&&!p.relay
  if(j.active?.kind==='skin'&&(!v.inGame&&v.mode===0||free&&i!==j.active.i))cut(j)
  if(!free){
+  if(j.paper){if(j.paper.style!==undefined)destroy(j.paper);j.paper=null}
   if(j.active?.kind!=='skin')cut(j)
   j.queue.length=0
   if(!v.inGame){j.inWorld=false;j.ride=null;j.arrival=null}
@@ -122,6 +125,17 @@ export function principal(p,dt){
   j.queue.length=0;j.ride=null;j.inWorld=true;j.place=place;j.hero=i;j.spawned=false
   j.rest=interval();j.arrival=now+2;j.afterKO=false;j.hit=null;j.lastHit=p.enemyHitAt;j.alert=-1e6
  }
+ const wish=p.at.space===13&&v.destination===7&&!v.seat&&v.hp>0&&p.willowRequest?.i===i&&p.willowRequest.until>now?p.willowRequest:null
+ if(wish&&wish!==j.wish){
+  clear(j);j.wish=wish;j.twig=true;j.alert=now;j.rest=interval();j.afterKO=false
+  let entry=wishes[i];if(entry){let [text,clip]=entry
+   if(actor?.isSpeaking&&d&&clip&&!muted(p,i))submit(p,i,'willow','twig',[text],clip)
+   else j.paper=spawn({style:`position:absolute;z-index:8899;bottom:16%;left:50%;transform:translateX(-50%) rotate(-1deg);color:#402217;background:linear-gradient(95deg,#ccac7e,#f5e2b9 18%,#f8e8c4 61%,#f4deb4 65%,#ead1a5);font:italic 600 clamp(16px,2.5vh,26px)/1.25 Georgia,serif;border:1px solid #9b592e;outline:1px solid #ad5a3a;outline-offset:-5px;box-shadow:2px 6px 17px #0009;width:max-content;max-width:78%;text-align:center;padding:.75em 1.2em;pointer-events:none`,text,ends:wish.until})
+  }
+ }
+ if(j.paper&&(!wish||j.wish!==wish)){if(j.paper.style!==undefined)destroy(j.paper);j.paper=null}
+ if(wish){pump(p,j);return}
+ if(j.active?.kind==='willow'&&p.at.space!==13)cut(j)
  if(!actor?.isSpeaking||!d||v.hp<=0||p.deathClock||p.fallState){clear(j);j.ride=null;return}
  if(i===20&&p.feral?.hot>now+1.25){cut(j);j.queue.length=0;return}
  if(muted(p,i)){j.arrival=null;j.queue.length=0;j.afterKO=false;if(j.active?.kind!=='skin')cut(j);pump(p,j);return}
