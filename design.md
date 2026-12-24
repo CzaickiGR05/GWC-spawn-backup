@@ -676,3 +676,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-24 • Cassell’s staff room opens through the guitar wall left of the glass case. Retain all 21 hanging instruments in two banks. Add a low, warmer office and break area, mug table, uniforms, records, clipboard pockets and framed prints; service bins stay outside.
 
 2026-12-24 • Prisoners audible in Obsession: restrict the riot, inmate taunts, lockdown siren and announcements to Marvel’s Ryker’s Island. Stop outstanding clips on departure.
+2026-12-24 • The Green Man: 824 recessed wood door swings automatically. Keep the uploaded shop emblems; set the antique counter, jar walls, ivy, ladders, baskets and candles around a clear path on painted flagstones. E / triangle or tap at the front of the $6.99 One Wish Willow case gives a 3.65 s look at the physical display and the existing crimson cue. No purchase or economy change.

@@ -443,6 +443,20 @@ fn lit(s: Lit) -> vec4f {
  let glint=pow(saturate(dot(N,normalize(view+vec3f(.24,.38,.1)))),105.)*(1.-smoothstep(.21,.43,s.roughness))*(1.-smoothstep(3.,6.,D));col+=vec3f(.68,.81,.88)*glint;
  let leafy=smoothstep(.0,.09,s.color.g-max(s.color.r,s.color.b));let fill=green*vec3f(.63,.56+leafy*.47,.39)+records*vec3f(.47,.56,.59);
  col=mix(col,s.color*(fill*(.72+.26*N.y)+lights*.23)+spec*.56,max(green,records))+s.emissive;
+ if(green>.0){
+  let q=p.xz+vec2f(77.,25.);
+  let tile=1.-smoothstep(4.061,4.14,p.y);
+  let edgeWall=min(10.2-abs(q.x),13.68+q.y);
+  let table1=length(q-vec2f(-4.33,-5.));let table2=length(q-vec2f(5.92,-8.47));
+  let rack=max(abs(q.x)-1.11,abs(q.y+7.)-.375);let counter=max(abs(q.x)-2.,abs(q.y+10.72)-.51);
+  let closest=min(min(edgeWall-.45,min(rack,counter)),min(table1,table2)-1.07);
+  let occlusion=mix(1.,.32+.68*smoothstep(-.35,.86,closest),tile);
+  let candle=1./(1.+.64*min(table1*table1,table2*table2));
+  let register=1./(.75+length(p-vec3f(-78.39,5.66,-35.68)));
+  let warmth=vec3f(1.,.61,.27)*(.43*candle+.34*register)+vec3f(.02,.16,.17)*smoothstep(8.,13.,-q.y);
+  let base=(col-s.emissive)*vec3f(.76,.71,.70)+s.color*warmth;
+  col=mix(col,base*occlusion+s.emissive,green);
+ }
  if(records>.0){
   let floorSale=1.-smoothstep(4.08,4.65,p.y);let canopy=smoothstep(7.26,7.82,p.y);
   let d=length((p.xz+vec2f(165.,54.))/vec2f(10.,7.));
