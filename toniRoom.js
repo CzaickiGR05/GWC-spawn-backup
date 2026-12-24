@@ -5,6 +5,7 @@ export const schema='u8',local=true,bounds=38
 export const textures={toniAtlas:toniPrint,toniLogo:{source:'cdn/value.97cf4984bdd0241c57a5d86b80319a2f89c22eeeb7bea5a9c88f4bb28ce9383c.png'}}
 export const surfaces={toniOak:'cdn/texture-walnut.png.pbr.json',toniMortar:'cdn/texture-brick.png.pbr.json'}
 export const shader=material(surfaces,textures,.48,{fragment:`
+ if(c.material.z>.38){s.emissive*=s.color;}
  if(c.local.y<.07 && c.local.y>.047 && c.local.z<0.){s.roughness=.17;}
  if(c.local.y>.68 && c.local.y<2.72 && s.emissive.r>.17){let h=hash(u32((c.at.x+c.at.z+52.)*287.),u32(c.at.y*267.)).x;s.emissive*=.81+.38*h;}
 `})
@@ -21,13 +22,13 @@ function image(k,x,y,z,w,h,e=0,c='#ffffff'){
 }
 function floor(k,x,y,z,w,d,a=0){at(x,y,z,a,()=>{g.rotate(-pi/2,0,0);image(k,0,-d/2,0,w,d)})}
 function masonry(x,y,z,w,h){let n=Math.ceil(w/3.3),r=Math.ceil(h/3.1);for(let j=0;j<r;j++)for(let i=0;i<n;i++)image(0,x+(i+.5-n/2)*w/n,y+j*h/r,z,w/n,h/r,0,'#d8c1aa')}
-function frame(x,z,w=1.62,grape=false,inside=false){let h=1.84,y=.735;b(x,y-.1,z,w+.19,h+.2,.098,coal,.02);b(x,y-.05,z+.053,w+.08,h+.1,.06,wood,.01);image(grape?8:7,x,y,z+.088,w,h,inside?.64:grape?.19:.36);b(x,y-.11,z+.035,w+.23,.087,.195,black,.009);for(let s of [-1,1])b(x+s*(w*.5+.019),y,z+.102,.034,h,.065,coal);if(!inside)for(let i of [-1,0,1])b(x+i*w/4,y,z+.11,.023,h,.026,black);if(!inside)for(let u of [.47,1.4])b(x,y+u,z+.11,w,.023,.027,black)}
+function frame(x,z,w=1.62,grape=false,inside=false){let h=1.84,y=.735;b(x,y-.1,z,w+.19,h+.2,.098,coal,.02);b(x,y-.05,z+.053,w+.08,h+.1,.06,wood,.01);image(grape?8:7,x,y,z+.088,w,h,inside?.53:grape?.22:.39);b(x,y-.11,z+.035,w+.23,.087,.195,black,.009);for(let s of [-1,1])b(x+s*(w*.5+.019),y,z+.102,.034,h,.065,coal);if(!inside)for(let i of [-1,0,1])b(x+i*w/4,y,z+.11,.023,h,.026,black);if(!inside)for(let u of [.47,1.4])b(x,y+u,z+.11,w,.023,.027,black)}
 function goose(x,y,z){at(x,y,z,0,()=>{paint(coal);g.tube([[0,.16,0],[0,.29,.12],[0,.33,.31],[0,.29,.52],[0,.19,.61],[0,.045,.61]],.024,9);pipe([0,.128,0],[0,.128,.058],.102,black);pipe([0,-.07,.61],[0,.075,.61],.211,coal,0,.064,18);pipe([0,-.09,.61],[0,-.069,.61],.181,'#ffebc4',3.85,.195,18)})}
 function shrub(x,z){b(x,0,z,1.28,.49,.77,coal,.018);for(let j=0;j<9;j++)b(x-.565+j*.142,.02,z+.385,.136,.45,.021,wood,.003);b(x,.487,z,1.31,.045,.814,'#8c6955',.01);pipe([x,.49,z],[x,1.27,z],.038,wood);for(let i=0;i<30;i++){let a=i*2.4,r=.32*rand();paint(['#556037','#677441','#38492a'][i%3]);g.sphere([x+Math.sin(a)*r,.77+rand()*.51,z+Math.cos(a)*r],[.16,.195,.143],6)}}
 if(t.toniRoom===0){
  // Road marquee: porcelain pans with cream returns and exposed bulbs.
  pipe([0,0,0],[0,7.28,0],.17,'#6d6a62',0,.14,18);pipe([0,0,0],[0,.62,0],.292,coal);pipe([0,.6,0],[0,.72,0],.292,gold,0,.185)
- for(let i=0;i<4;i++){let y=[6.77,5.7,4.74,3.78][i],w=i?4.31:4.71,h=i?.833:1.32;b(0,y,0,w,h,.445,red,.045,.17);for(let a of [0,pi])at(0,y,0,a,()=>{image(i||-1,0,i?.055:.17,.229,w-.143,h-(i?.111:.34),i%2?.45:1.46);if(!i){for(let sign of sides){for(let j=-13;j<=13;j++){paint(milk,j%7?2.4:.5);g.sphere([j*.164,sign>0?1.246:.082,.256],.028,6)}for(let j=0;j<8;j++){paint(milk,1.69);g.sphere([sign*2.261,.112+.156*j,.256],.029,6)}}b(0,-.112,.262,1.07,.33,.102,coal,.049);image(5,0,-.085,.316,1.01,.279,1)}})}return
+ for(let i=0;i<4;i++){let y=[6.77,5.7,4.74,3.78][i],w=i?4.31:4.71,h=i?.833:1.32;b(0,y,0,w,h,.445,red,.045,.17);for(let a of [0,pi])at(0,y,0,a,()=>{image(i||-1,0,i?.055:.17,.229,w-.143,h-(i?.111:.34),i%2?.59:1.12);if(!i){for(let sign of sides){for(let j=-13;j<=13;j++){paint(milk,j%7?2.4:.5);g.sphere([j*.164,sign>0?1.246:.082,.256],.028,6)}for(let j=0;j<8;j++){paint(milk,1.69);g.sphere([sign*2.261,.112+.156*j,.256],.029,6)}}b(0,-.112,.262,1.07,.33,.102,coal,.049);image(5,0,-.085,.316,1.01,.279,1)}})}return
 }
 if(t.toniRoom===1){
  b(.797,.058,0,1.594,2.52,.108,wood,.014);for(let a of [0,pi])at(.797,0,0,a,()=>{
@@ -46,7 +47,7 @@ if(t.toniRoom===2){
  for(let j=-58;j<=58;j++){let x=j*.183;for(let i=0;i<4;i++){let z=1.51-i*.39,y=2.973+i*.16;pipe([x,y,z],[x,y+.166,z-.404],.11,['#955432','#6c3428','#814430','#844735'][(Math.abs(j)+i)%4],0,.084,8)}}
  b(0,2.807,1.502,21.56,.108,.112,wood);for(let x of [-9,-5,-1.58,1.58,5,9])goose(x,4.173,.115)
  for(let x of [-9,-6.76,-4.56,-2,0,2,4.56,6.76,9])pipe([x,2.81,.92],[x,2.869,.92],.081,milk,3)
- b(0,3.185,1.069,3.38,.617,.244,'#381320',.021);image(4,0,3.221,1.194,3.285,.54,2.54)
+ b(0,3.185,1.069,3.38,.617,.244,'#381320',.021);image(4,0,3.221,1.194,3.285,.54,1.21)
  for(let y of [.32,.77,1.22,1.67,2.12,2.57,3.02,3.47,3.92,4.37,4.82])b(9,y,-14.4,1,.079,.64,coal);for(let s of sides)b(9+s*.471,0,-14.4,.072,4.834,.072,black)
  for(let s of sides){for(let i=0;i<4;i++)b(s*(1.37+i*2.92),.007,4.215,.078,.011,5.88,i?'#e2decd':'#608bb8');for(let j=0;j<6;j++)at(s*.674,.012,1.83+j*.931,s*.49,()=>b(0,0,0,1.423,.013,.079,creamColor()))}
  function creamColor(){return '#ebe4d3'}for(let i=0;i<4;i++)b(11.83+i*2.64,.009,-6,.083,.012,5.89,tin);return
