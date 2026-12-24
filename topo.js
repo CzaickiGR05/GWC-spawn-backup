@@ -15,9 +15,9 @@ export function mesh(m,l,t){let s=t.topo,[X,Z,L]=regions[s],N=180,prev=[]
 export const shader=`struct VertexOutput{at:vec3f,q:vec3f,lane:f32}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  var o:VertexOutput;let a=rotation_y(k);let b=rotation_x(k);let f=cos(a)*v.at.z-sin(a)*v.at.x;let q=vec3f(cos(a)*v.at.x+sin(a)*v.at.z,cos(b)*v.at.y-sin(b)*f,sin(b)*v.at.y+cos(b)*f);let z=q.z*size_z(k);let xy=q.xy*vec2f(size_x(k),size_y(k))+vec2f(at_x(k),at_y(k));o.at=vec3f(xy*(1.-z*.01),z);o.q=v.at;o.lane=v.road;return o;}
-fn fragment(c:VertexOutput)->vec4f{
+fn cartographic(c:VertexOutput)->vec4f{
  let h=c.q.y;let slope=normalize(cross(dpdx(c.q),dpdy(c.q)));let sun=abs(dot(slope,normalize(vec3f(-.6,.75,.35))));let g=abs(fract(c.q.xz*20.+.5)-.5)/max(fwidth(c.q.xz*20.),vec2f(.00001));let grid=1.-smoothstep(.25,1.1,min(g.x,g.y));
  let contour=1.-smoothstep(.1,1.,abs(fract(h*110.+.5)-.5)/max(fwidth(h)*110.,.001));
  var tintMap=mix(vec3f(.034,.21,.31),vec3f(.29,.78,.86),min(1.,h*9.))*(.35+.8*sun)+.08*contour;
  if(h<.000001){tintMap=vec3f(.005,.029,.067);}else if(h<fwidth(h)*1.4){tintMap=vec3f(.14,.7,.77);}
- return vec4f(mix(tintMap+vec3f(.01,.032,.042)*grid,vec3f(.73,.88,.86),c.lane),.7);}`
+ return vec4f(mix(tintMap+vec3f(.01,.032,.042)*grid,vec3f(.73,.88,.86),c.lane),1.);}`
