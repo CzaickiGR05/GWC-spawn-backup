@@ -1,9 +1,13 @@
-export const local=true,bounds=4,pointerEvents='none',schema={anchor:'thing',kind:'u8',a:'thing',b:'thing',c:'thing',bend:'f32'}
+export const local=true,bounds=4,pointerEvents='none',schema={slot:'u8',anchor:'thing',kind:'u8',a:'thing',b:'thing',c:'thing',bend:'f32'}
 export const attributes={normB:'float32x3',mixB:'float32x4',offB:'float32x3',endB:'float32x3'}
 export const shader=`struct VertexOutput{at:vec3f,N:vec3f,style:vec2f,pt:vec3f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let a=parrWeave_a(k);let b=parrWeave_b(k);let d=parrWeave_c(k);let w=v.mixB;let n=v.normB;
  var p=v.at;let curl=parrWeave_bend(k)*w.w; p.x-=curl*.047;p.y+=abs(curl)*.11;
+ let suit=parrWeave_slot(k);let cut=parrWeave_kind(k);
+ if(suit>1.){if(cut==0.){let wide=select(select(1.04,1.17,suit==4.||suit==5.||suit==11.),.92,suit<=3.||suit==8.);p.x*=mix(wide,1.,smoothstep(.14,.46,p.y));}
+ if(cut>=3.&&cut<=4.&&suit>=3.&&suit!=8.&&p.y> -.86){p.x*=1.+.42*smoothstep(.3,.85,-p.y);p.z*=1.+.39*smoothstep(.3,.85,-p.y);}
+ if((cut==1.||cut==2.)&&suit>=3.&&suit!=8.){let cuff=select(-.63,-.23,suit>=5.&&suit<=7.||suit==10.);let f=1.+.09*smoothstep(cuff-.013,cuff+.01,p.y);p.x*=f;p.z*=f;}}
  var c:VertexOutput;c.pt=p;c.style=vec2f(w.z,w.w);
  c.at=mix(mix(toWorld(p,a),toWorld(p-v.offB,b),w.x),toWorld(p-v.endB,d),w.y);
  c.N=mix(mix(rotate(n,a),rotate(n,b),w.x),rotate(n,d),w.y);let part=parrWeave_kind(k);if(part>0. && part<5.){
@@ -18,6 +22,27 @@ fn fragment(c:VertexOutput)->Lit{
  if(m<.5){col=vec3f(.0045,.0045,.007);r=.51;emit=vec3f(.003,.004,.007)+rim*vec3f(.022,.027,.04);}
  else if(m>1.5){col=vec3f(.807,.175,.012);emit=col*.11;}
  else{col*=1.+.034*sin(c.pt.y*1500.)*sin((c.pt.x+c.pt.z)*1350.);}
+ let slot=parrWeave_slot(c.thing);let part=parrWeave_kind(c.thing);let p=c.pt;let y=p.y;let x=abs(p.x);let chest=part==0.;let sleeve=part==1.||part==2.;let leg=part==3.||part==4.;let black=vec3f(.005,.006,.01);let skin=vec3f(.85,.428,.212);let white=vec3f(.91,.91,.86);let blue=vec3f(.06,.45,.83);
+ if(slot>1.){
+ let knit=sin(1250.*y)*sin(1300.*p.x);let ash=fract(sin(dot(floor(p*186.),vec3f(17.,31.,61.)))*713.);
+ col=black;r=.65;
+ if(slot==2.){if((chest&&(m<.5&&y<.1||m==1.&&y<.59+.16*x))||(sleeve&&m<.5)||(leg&&m<.5&&y< -.3)||part>4.){col=blue;}}
+ else if(leg||chest&&y<.118&&slot!=11.){
+ col=vec3f(.023,.025,.03);if(slot==3.){col=black;}if(slot==10.){col=vec3f(.33,.26,.19);}if(slot==6.){col=vec3f(.077,.078,.059);}if(slot==11.){col=vec3f(.64,.52,.36);}
+ if(slot==8.&&leg&&y< -.32){col=select(skin,white,y< -.68);}
+ if(chest&&m>1.5){col=black;}
+ if(leg&&y< -.84){col=black;r=.35;if(slot==6.||slot>=10.){col=vec3f(.067,.026,.015);}if(slot==8.||slot==9.){col=select(vec3f(.04,.07,.106),white,y< -.948||abs(p.z+.075)<.024);}}
+ }else if(part>4.||sleeve&&(y< -.63||slot==8.||(slot==5.||slot==6.||slot==7.||slot==10.)&&y< -.23)){col=skin;if(part==6.&&(slot==4.||slot==11.)&&abs(p.z-.018)<.018&&abs(y+.122)<.007){col=vec3f(.99,.56,.045);r=.23;}}
+ else if(slot==4.){col+=vec3f(.49)*smoothstep(.37,.73,select(y+.61,y,chest))*pow(ash,3.);}
+ else if(slot==5.){col=white;}
+ else if(slot==6.){col=vec3f(.154,.238,.431);}
+ else if(slot==7.){col=vec3f(.48,.012,.018);}
+ else if(slot==8.){col=select(vec3f(.37,.39,.41)*(.92+ash*.16),skin,x>.26+.14*(.7-y)||y>.55+4.8*x*x);}
+ else if(slot==9.){col=vec3f(.47,.48,.054);if(y< -.554||chest&&y<.17){col*=.62+.12*sin(p.x*507.);}}
+ else if(slot==10.){col=vec3f(.89,.786,.622);}
+ else if(slot==11.){let a=abs(fract(vec2f(p.x+p.z*.53,y)*6.)-.5);col=mix(vec3f(.25,.012,.03),vec3f(.014,.078,.05),select(0.,.87,a.x<.21||a.y<.21));if(max(a.x,a.y)>.4){col*=.25;}if(min(a.x,a.y)<.016){col+=vec3f(.38,.29,.19);}}
+ col*=1.+knit*.037;emit=col*.065;
+ }
  return Lit(col,c.at,n,r,0.,emit);}`
 const {sin,cos,PI,hypot,exp,abs,max,min}=Math
 function blend(t){t=min(1,max(0,t));return t*t*(3-2*t)}
