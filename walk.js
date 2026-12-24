@@ -56,7 +56,7 @@ export function step(own, dt) {
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
   if (!(own.closeLink?.end>time.now) && own.voyage.hero!==2 && !(own.voyage.hero===19&&(own.peak?.wall||own.peak?.vault>time.now)) && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
   const turn = mainCamera?.rotation?.y || 0, sin = Math.sin(turn), cos = Math.cos(turn);
-  const pace=own.voyage.hero===21?(own.mog?.roll>time.now?2.1:1.06):own.voyage.hero===20&&go.swims?.48:own.voyage.hero===17?(go.swims?1/(1.4*mainCamera.eye.waterDrag.value):own.voyage.jBag>time.now?0:own.shoulder?.34:hand.slow.held?.92:.62):own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
+  const pace=own.voyage.hero===22?(own.alpha?.dash>time.now?2.45:1.14):own.voyage.hero===21?(own.mog?.roll>time.now?2.1:1.06):own.voyage.hero===20&&go.swims?.48:own.voyage.hero===17?(go.swims?1/(1.4*mainCamera.eye.waterDrag.value):own.voyage.jBag>time.now?0:own.shoulder?.34:hand.slow.held?.92:.62):own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
   const vx = go.x + (wx - go.x) * gain, vz = go.z + (wz - go.z) * gain;
   // within a centimeter a second of what the stick asks they go as it asks
   go.x = Math.abs(wx - vx) < .01 ? wx : vx; go.z = Math.abs(wz - vz) < .01 ? wz : vz;
@@ -64,12 +64,13 @@ export function step(own, dt) {
   if(own.voyage.hero===17&&go.swims){
     if(wants>0&&own.jOnBed&&!own.jLeap){own.jLeap={speed:4.65,start:time.now};own.jOnBed=false;bubbles(own.at,9,-.73)}
     wants=stood=0
-  }else if (wants > 0 && stood > 0) { go.vy = own.voyage.hero===17?5.65:own.voyage.hero===21?LEAP*1.13:LEAP; wants = 0; stood = 0; }
+  }else if (wants > 0 && stood > 0) { go.vy = own.voyage.hero===17?5.65:own.voyage.hero>=21?LEAP*1.13:LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
   if(own.voyage.hero===2){go.step=go.airborne?.18:.78;soar(own,go,dt,hand.jump)}
   }
   if(own.voyage.hero===18&&own.craft?.fly&&go.airborne){let turn=mainCamera.rotation.y,sin=Math.sin(turn),cos=Math.cos(turn);go.x=-sin*12;go.z=-cos*12;go.vy=Math.max(go.vy,-2.1+Math.min(0,mainCamera.rotation.x)*6);own.rotation.y=turn}
   if(own.voyage.hero===19&&!own.plunge)scramble(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed())
+  if(own.voyage.hero===22){go.step=.46;if(own.alpha?.drop)go.vy=-24}
   if(own.voyage.hero===21){go.step=.42;if(own.mog?.drop)go.vy=-23}
   if(own.voyage.hero===20)hookLedge(own,go,forward)
   const fell = !own.plunge&&go.airborne ? -go.vy : 0;

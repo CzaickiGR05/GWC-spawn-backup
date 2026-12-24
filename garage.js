@@ -35,7 +35,7 @@ import {strikes} from "./treads"
 import {take} from "./traffic"
 import {highway} from './linksNY'
 import {cast as drivers} from "./catalog"
-function canDrive(p,t){if(p.voyage.hero===21)return true;if(t?.motorArt===40||t?.motorArt===44)return true;if([11,12,16].includes(p.voyage.hero))return false;if(t?.motorArt===30||t?.motorArt===24||t?.motorArt===26)return true;let hero=drivers[p.voyage.hero];return (hero?.canDrive??hero?.humanoid)===true}
+function canDrive(p,t){if(p.voyage.hero>=21)return true;if(t?.motorArt===40||t?.motorArt===44)return true;if([11,12,16].includes(p.voyage.hero))return false;if(t?.motorArt===30||t?.motorArt===24||t?.motorArt===26)return true;let hero=drivers[p.voyage.hero];return (hero?.canDrive??hero?.humanoid)===true}
 import {electrics} from './runningLight'
 import {floatHull} from './seakeeping'
 import {pedImpact} from './reactions'

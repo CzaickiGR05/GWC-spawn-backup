@@ -67,6 +67,7 @@ export function draw(p,near,driving=false){if(noticeWorld!==p.voyage.destination
  um.style=v.charge>=100&&(active||pointer.touch)?call+'top:91px;min-height:48px;background:#154566;animation:ready 1s infinite alternate;@keyframes ready{to{background:#265272}}':hide;um.text=pointer.touch?'ULTIMATE READY':(v.padCheck.label?'L1 + R1':v.ultimate.label)+' READY';action.style=near?cueGlass+`bottom:${short?"18%":"28%"};`:hide;if(near)action.text=(pointer.touch?'':v.use.label+'  ')+near.name
  if(dp){if(v.charge>=100)um.text=(pointer.touch?'':v.padCheck.label?'L1 + R1   ':'Q   ')+'GALACTIPOOL'
  if(p.merc?.hitUntil>time.now){reticle.style+=`border:2px solid #ff6453;width:19px;height:19px;transform:translate(-50%,-50%) rotate(45deg);border-radius:2px;`}}
+ if(v.hero===22){name.text='STRIPE   '+points(v)+' HP';keys.trick.text='SHRIEK';keys.fire.text='SAW';status.text='SNOW PLOW TAKEOVER   '+Math.floor(v.charge)+'%';rounds.text='ALPHA SHRIEK   '+(v.cool>0?Math.ceil(v.cool)+'s':'READY')}
  if(v.hero===21){name.text='GIZMO   '+points(v)+' HP';keys.trick.text='MELODY';keys.fire.text='BOW';status.text='BRIGHT LIGHT!   '+Math.floor(v.charge)+'%';rounds.text='MELODY   '+(v.cool>0?Math.ceil(v.cool)+'s':'READY')}
  if(v.hero===20){
   let j=p.feral||{},t=time.now,surge=j.surge>t,hot=j.hot>t,locked=!!j.target
