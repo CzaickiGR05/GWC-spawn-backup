@@ -31,7 +31,7 @@ export function mesh(m,lod,t){build(m,g=>{
  g.restore()}return}
  function basket(r,c){g.save();g.texture('herbal',24).color('#fff');g.lathe([[r*.73,0],[r,.91*r],[r*.89,r],[r*.82,.7*r],[0,.7*r]],N);g.restore();if(!mid)return
  paint(rim);if(near)g.torus([0,.95*r,0],[0,1,0],r*.94,.053*r,16,4)
- for(let j=0;j<(near?16:6);j++)at(0,r*(j<10?.79:1),0,j*2.4,()=>{g.translate(0,0,(j<10?.66:.34)*r);g.rotate(R(),0,R());g.color(c||stone[j%6]).roughness(.21);g.sphere([0,0,0],r*(.18+R()*.108),5)})
+ for(let j=0;j<(near?13:6);j++)at(0,r*(j<10?.79:1),0,j*2.4,()=>{g.translate(0,0,(j<10?.66:.34)*r);g.rotate(R(),0,R());g.color(c||stone[j%6]).roughness(.21);g.sphere([0,0,0],r*(.18+R()*.108),5)})
  tag(0,r*.92,r*.91)}
  if(k===4){g.surface('hwood',1);b(0,0,0,3.87,.99,.86,wood,.013);b(0,.98,0,4,.07,1,rim,.015);b(0,.02,0,3.94,.12,.94,wood,.009)
  for(let i=-2;i<=2;i++){b(i*.76,.17,.432,.694,.76,.021,rim,.009);b(i*.76,.2,.445,.628,.7,.016,wood,.009)}g.surface(null)
@@ -54,10 +54,10 @@ export function mesh(m,lod,t){build(m,g=>{
  g.save();if(sage)g.texture('herbal',25).color('#fff');g.quad(p(0,0),p(1,0),p(1,1),p(0,1));g.restore()}
  g.restore();disk(0,.56,H-.05,ink,.56,22)
  if(!mid)return
- if(!sage){for(let i=0;i<11;i++)at(0,0,i*.57,()=>{g.translate(0,0,1.145);basket(.191,stone[i%6]);if(near&&i%2){let path=[];for(let j=0;j<=10;j++)path.push([.183*Math.cos(pi*j/10),.169+.23*Math.sin(pi*j/10),0]);paint(rim);g.tube(path,.01,5)}})
+ if(!sage){for(let i=0;i<11;i++)at(0,0,0,i*.57,()=>{g.translate(0,0,1.145);basket(.191,stone[i%6]);if(near&&i%2){let path=[];for(let j=0;j<=10;j++)path.push([.183*Math.cos(pi*j/10),.169+.23*Math.sin(pi*j/10),0]);paint(rim);g.tube(path,.01,5)}})
  disk(H,.29,.056,ink,.29,20);b(0,H+.056,0,.34,.74,.34,ink)
  for(let j=0;j<5;j++)b(0,H+.056+.18*j,0,.52,.026,.52,ink,.005)
- for(let i=0;i<4;i++)at(0,H+.082,0,i*pi/2,()=>{for(let j=0;j<4;j++)for(let x of [-.104,0,.104])at(x,.18*j,.217,0,()=>{disk(0,.04,.105,j%2?milk:'#5b3d32');disk(.105,.041,.018,ink);print(12+j,0,.02,.041,.056,.068)})})
+ for(let i=0;i<4;i++)at(0,H+.082,0,i*pi/2,()=>{for(let j=0;j<4;j++)for(let x of [-.104,0,.104])at(x,.18*j,.217,0,()=>{disk(0,.04,.105,j%2?milk:'#5b3d32',.04,7);disk(.105,.041,.018,ink,.041,7);print(12+j,0,.02,.041,.056,.068)})})
  for(let i=0;i<5;i++)at(0,H,0,i*1.257+.36,()=>{g.translate(0,0,.666);let h=.48+(i%3)*.092;b(0,0,0,.379,.227,.285,'#48383a',.009)
  for(let j=0;j<3;j++)for(let z of [-.067,.067])at((j-1)*.117,.227,z,z<0?pi:0,()=>{disk(0,.051,h-.227,milk);disk(h-.227,.049,.005,'#dfd3bc');print(26,0,h-.333,.052,.075,.082)})
  tag(0,.168,.145)})
@@ -67,6 +67,6 @@ export function mesh(m,lod,t){build(m,g=>{
  for(let i=0;i<9;i++)at(0,H,0,i*tau/9,()=>{g.translate(0,0,.842);basket(.131,stone[i%6])})
  for(let i=-1;i<=1;i++)at(i*.46,H+(i===0?.17:0),-.08,i*.55,()=>{let h=i===0?.79:.59;disk(0,.139,.045,ink);disk(.045,.017,h,gold);paint(ink);g.cylinder([-.19,h,0],[.19,h,0],.029,.029,9)
  for(let j=0;j<6;j++){let x=-.155+.062*j,y=h-.247-R()*.2;paint(j%2?gold:'#cec7b9');g.tube([[x-.017,h-.012,-.026],[x,y,0],[x+.017,h-.012,.026]],.004,4);g.color(stone[j]);g.sphere([x,y,0],[.024,.043,.019],7)}})
- for(let s of [-1,1])at(0,H,s*.486,s<0?pi:0,()=>{for(let j=-1;j<=1;j++)at(j*.229,0,0,0,()=>{disk(0,.098,.056,wood);paint(milk);g.cylinder([0,.179,-.04],[0,.188,0],.145,.145,24);paint(gold);g.torus([0,.188,.001],[0,-.22,1],.12,.006,22,5);print(26,0,.142,.025,.079,.089)})})
+ for(let s of [-1,1])at(0,H,s*.486,s<0?pi:0,()=>{for(let j=-1;j<=1;j++)at(j*.29,0,0,0,()=>{disk(0,.098,.056,wood);paint(milk);g.cylinder([0,.179,-.04],[0,.188,0],.145,.145,24);paint(gold);g.torus([0,.188,.001],[0,-.22,1],.12,.006,22,5);print(26,0,.142,.025,.079,.089)})})
  }
 })}
