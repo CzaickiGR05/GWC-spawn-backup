@@ -1,4 +1,4 @@
-import {pilot,sport} from './coupe'
+import {pilot,sport,phase} from './coupe'
 import {smokedPanel} from './colliderUI'
 import {viewSwitch} from './driveView'
 import {winterLoose} from './winterGrip'
@@ -246,7 +246,7 @@ function signal(p){let v=p.voyage,t=v.mode===3&&v.hp>0?v.seat:null
  if(!t||t.motorArt===42||t.ruined||!(v.horn.held||honkButton.press.held)){if(honk){honk.stop(.13);honk=null;honking=null}return}
  if(honking!==t){honk?.stop(.08);honking=t;honk=sound(t.motorArt===44?'cdn/sfx-small-toy-beep-beep-horn-loop.mp3':t.motorArt===30?'cdn/sfx-deep-low-utility-van-horn-sustained-loop.mp3':t.motorArt===16?'cdn/sfx-classic-1930s-car-ahooga-horn-loop.mp3':t.motorArt===1?'cdn/sfx-deep-sustained-fishing-boat-air-horn-foghorn-steady-blast-loop.mp3':'cdn/sfx-vintage-american-truck-dual-tone-electric-car-horn-sustained-steady-honk-loop.mp3',t,{loop:true,gain:1.35})}}
 
-function bucket(p,t){let u=p.climb??1,s=u*u*(3-2*u),a=sport(t),turn=t.turnInput||0
- if(t.coupe){t.coupe.door=Math.sin(u*Math.PI)*1.16;t.coupe.wheel=turn}
+function bucket(p,t){let u=p.climb??1,s=u*u*(3-2*u),a=Math.min(1,phase(t)/.81),turn=t.turnInput||0
+ a=a*a*(3-2*a);if(t.coupe){t.coupe.door=Math.sin(u*Math.PI)*1.16;t.coupe.wheel=turn}
  p.rotation.y=.11*turn-.65*(1-s)
- return [t,-1.61+1.22*s,.94-(p.voyage.hero===24?.466:tiny(p)?.07:[11,12,16].includes(p.voyage.hero)?.52:.33)*s-.115*a-.16*Math.sin(u*Math.PI),.21]}
+ return [t,-1.61+1.22*s,.94-(p.voyage.hero===24?.466:tiny(p)?.07:[11,12,16].includes(p.voyage.hero)?.52:.33)*s-.287*a-.16*Math.sin(u*Math.PI),.21+.106*a]}
