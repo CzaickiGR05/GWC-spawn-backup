@@ -36,14 +36,18 @@ function layout(){
 }
 function choose(i,step){if(i==null||chosen===i)return;let d=row.indexOf(i)-row.indexOf(chosen);if(Math.abs(d)>row.length/2)d-=Math.sign(d)*row.length;offset+=step??d;chosen=i;cue(0)}
 function scrub(n){if(!row.length)return;let a=abc.indexOf(worlds[chosen].franchise[0].toUpperCase());for(let j=1;j<=26;j++){let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[(a+j*n+26)%26]);if(i!=null)return choose(i)}}
-export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newRail){destroy(ui);ui=null;previous=""}if(!sky){sky=spawn({astral:{ink:[.3,.5,.8]},at:[12,0,1000,0],passable:true});chosen=Math.max(0,v.destination-1);tab=0;lbo=openOnly=false;field.text='';previous=''}
+export function orrery(p,n){let v=p.voyage;if(ui&&!ui.searchPanel){destroy(ui);ui=null;previous=""}if(!sky){sky=spawn({astral:{ink:[.3,.5,.8]},at:[12,0,1000,0],passable:true});chosen=Math.max(0,v.destination-1);tab=0;lbo=openOnly=false;field.text='';previous=''}
  if(zoom){if(time.now-zoomStart>.47){recent.splice(0,recent.length,chosen,...recent.filter(i=>i!==chosen).slice(0,29));v.destination=chosen+1;v.mode=1;clear()}else zoom=time.now-zoomStart+.001;return}
  let key=keys.find(([k,b])=>b.press.pressed)?.[0];if(!key)key=n.pause||n.back?'back':n.search?'search':n.ok?'go':n.info||v.reload.pressed?'random':n.prev||v.ultimate.pressed?'prev':n.next||v.use.pressed?'next':n.left?'left':n.right?'right':n.up?'up':n.down?'down':''
- if(modal&&!['back','go','search','lbo','open'].includes(key))key='';
+ if(modal){let click=keys.find(([k,b])=>b.press.pressed)?.[0];key=click||(n.pause||n.back&&!field.textInput.focused?'back':n.ok?'go':n.up?'up':n.down?'down':'')
+ if(key==='focus'||key==='wipe'){if(key==='wipe'){field.text='';lbo=openOnly=false;tab=0}field.textInput.focused=true}
+ if(key.startsWith('result')){choose(+key.slice(6));key='go'}
+ if(row.length&&(key==='up'||key==='down'||pointer.wheel)){choose(row[(row.indexOf(chosen)+(key==='up'||pointer.wheel<0?-1:1)+row.length)%row.length]);pointer.wheel=0}
+ }
  if(!modal&&row.length){if(key.startsWith('jump'))choose(Number(key.slice(4)))
  if(!pointer.down&&drag&&!drag.moved&&drag.target!=null&&row.includes(drag.target)){if(chosen===drag.target)key='go';else choose(drag.target)} }
- if(modal){if(key==='lbo')lbo=!lbo;if(key==='open')openOnly=!openOnly;if(key==='back'||key==='go'||key==='search'){modal=false;field.textInput.focused=false;field.style='display:none';if(key==='back'){field.text='';lbo=openOnly=false}}}
- else if(key==='back'){clear();return v.inGame?'resume':'title'}else if(key==='search'){modal=true;field.textInput.focused=true}
+ if(modal){if(key==='lbo')lbo=!lbo;if(key==='open')openOnly=!openOnly;if(key==='back'||key==='go'||key==='search'){modal=false;drag=null;field.textInput.focused=false;field.style='display:none';if(key==='back'){field.text='';lbo=openOnly=false}}}
+ else if(key==='back'){clear();return v.inGame?'resume':'title'}else if(key==='search'){modal=true;drag=null;field.textInput.focused=true}
  else if(key.startsWith('tab')){tab=Number(key.slice(3));cue(1)}else if(key==='prev'||key==='next'){tab=(tab+(key==='prev'?7:1))%8;cue(1)}else if(key==='favorite'&&row.length){if(fav.has(chosen))fav.delete(chosen);else fav.add(chosen);cue(1)}
  let id=[tab,field.text,lbo,openOnly,fav.size].join(':');if(id!==previous){previous=id;offset=0;row=(tab===7?recent:worlds.map((w,i)=>i)).filter(i=>{let w=worlds[i];return (!tab||tab===7||tab===6&&fav.has(i)||types[i]===tab)&&(!openOnly||w.spawn)&&(!lbo||missions(i).length)&&(w.name+' '+w.franchise).toLowerCase().includes(field.text.toLowerCase())});if(row.length&&!row.includes(chosen))chosen=row[0]}
  if(!modal&&row.length){let move=d=>choose(row[(row.indexOf(chosen)+d+row.length)%row.length],Math.abs(d)===1?d:undefined);if(key==='left'||key==='right')move(key==='left'?-1:1);if(key==='random')move(1+Math.floor(Math.random()*Math.max(1,row.length-1)));if(key==='go'){zoom=.001;zoomStart=time.now;cue(3)}
@@ -77,5 +81,28 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  for(let j=0;j<N;j++)btn('jump'+row[start+j],'',at(a+W*(.28+.44*j/N),b,W*.41/N,7)+`background:linear-gradient(${index===start+j?'#9ff3ff,#9ff3ff':'#748da6,#748da6'}) center/100% 2px no-repeat;&:hover{background-size:100% 4px}`)
  }else btn('','NO WORLDS IN THIS RING','left:10%;width:80%;top:48%;')
  kids.push(commands(v,[['back','Back','Esc','○'],['search','Search','/','△'],row.length&&['random','Random','R','□'],row.length&&['favorite',fav.has(chosen)?'★ Saved':'☆ Favorite'],row.length&&['go','Select','Enter','✕',true]],(id,b)=>keys.push([id,b])))
- if(modal){btn('','SEARCH BY NAME','inset:0;background:#031120ed;padding-bottom:33vh');field.style='position:absolute;left:18%;width:64%;top:35%;height:10%;background:#143349;color:white;font:18px Arial;z-index:301;';btn('open',(openOnly?'✓ ':'')+'OPEN WORLD','left:13%;top:50%;width:36%;'+h);btn('lbo',(lbo?'✓ ':'')+'HAS LBO','right:13%;top:50%;width:36%;'+h);btn('go','APPLY  /  '+row.length,'left:30%;width:40%;top:66%;'+h)}
- ui=spawn({style:'position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.newRail=true}
+ if(modal){
+ for(let b of kids)destroy(b);kids=[];keys=[]
+ let [sx,sy,W,H]=canvas.safeArea,A=Math.min(W*.92,850,H*1.55),B=Math.min(720,H*.88),X=(W-A)/2,Y=(H-B)/2,F=Math.max(10,Math.min(A/32,B/37,18)),rect=(x,y,w,h)=>`left:${X+A*x/100}px;top:${Y+B*y/100}px;width:${A*w/100}px;height:${B*h/100}px;font-size:${F}px;`,soft='color:#98b8cf;letter-spacing:.12em;',start=Math.max(0,Math.min(row.length-6,row.indexOf(chosen)-4))
+ btn('back','','inset:0;background:#01091494;backdrop-filter:blur(7px);cursor:default;')
+ btn('','',rect(0,0,100,100)+'background:linear-gradient(130deg,#102539f7,#05101ef7 68%,#112135f7);border:1px solid #9bcdf044;box-shadow:0 20px 60px #010819aa,inset 0 2px #8de7ff;')
+ btn('','WORLD SEARCH',rect(5,1,56,9)+'justify-content:flex-start;letter-spacing:.2em;color:#b3edff;')
+ btn('back',pointer.touch?'×':'Esc   ×',rect(78,1,20,9)+soft)
+ btn('focus','',rect(5,11,90,11)+'background:#050f1cbd;border-bottom:2px solid #79dfff;')
+ btn('','',`left:${X+A*.091-F*.5}px;top:${Y+B*.165-F*.52}px;width:${F}px;height:${F}px;border:2px solid #aaeaff;border-radius:50%;pointer-events:none;`)
+ btn('','',`left:${X+A*.091+F*.25}px;top:${Y+B*.165+F*.43}px;width:${F*.58}px;height:2px;background:#aaeaff;transform:rotate(45deg);pointer-events:none;`)
+ if(!field.text)btn('','Find a world or franchise',rect(15,11,70,11)+'justify-content:flex-start;color:#7c9ab1;pointer-events:none;')
+ else btn('wipe','×',rect(84,11,11,11)+`font-size:${F*1.6}px;`)
+ field.style=`position:absolute;left:${sx+X+A*.15}px;top:${sy+Y+B*.11}px;width:${A*.68}px;height:${B*.11}px;font:500 ${F*1.22}px Arial;background:transparent;border:none;outline:none;color:white;caret-color:#88eeff;z-index:301;`
+ for(let [k,s,on,x] of [['open','Open world',openOnly,5],['lbo','Has LBO',lbo,38]])btn(k,(on?'✓  ':'+  ')+s,rect(x,23,32,8)+'justify-content:flex-start;letter-spacing:.03em;'+(on?accent:muted))
+ btn('',row.length+' / '+worlds.length,rect(73,23,22,8)+soft+'justify-content:flex-end;')
+ row.slice(start,start+6).forEach((i,j)=>{let y=32+j*9.4,o=worlds[i],sel=chosen===i
+ btn('result'+i,'',rect(5,y,90,9)+(sel?'background:linear-gradient(90deg,#3b7a9966,#5682b120);border-left:2px solid #9beaff;':'border-top:1px solid #ceeaff19;')+'&:hover{background:#77cfff2e;}')
+ btn('','',rect(7,y+1.5,19,6)+`background:url("${o.logo}") center/contain no-repeat;pointer-events:none;`)
+ btn('',o.name,rect(30,y,59,9)+'justify-content:flex-start;white-space:normal;pointer-events:none;'+(sel?'color:white;':muted))
+ if(sel)btn('','→',rect(89,y,5,9)+accent+'pointer-events:none;')})
+ if(!row.length)btn('wipe','No matches   /   Reset search',rect(8,46,84,18)+accent)
+ btn('wipe','Reset',rect(5,89,24,10)+'justify-content:flex-start;'+muted)
+ btn('go','Apply filters   →',rect(42,89,53,10)+'justify-content:flex-end;'+accent)
+ }
+ ui=spawn({style:'position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.searchPanel=true}
