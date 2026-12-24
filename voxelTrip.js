@@ -1,4 +1,4 @@
-import {populate,resident,market,useStation} from './market'
+import {hearths,populate,resident,market,useStation} from './market'
 import {cueGlass,keyGlass} from './interactGlass'
 import {structures} from './blocks'
 import {sites,ground,zone} from './overworld'
@@ -26,6 +26,7 @@ if(!items.length||!(items.auditAt>time.now)){
  }
  if(!sea)add([10,0,-41.35,0],{passable:false,color:[.48,.16,255],size:[1800,80,1800],'water/body':{clear:11,waves:[.08,.16]}})
  if(!items.some(o=>o.fieldwork!==undefined))populate(add)
+ if(!items.some(o=>o.cottage))hearths(add)
  for(let i=0;i<10;i++){let o=villagers[i]||add([10,0,6,102],{trader:true,rotation:[0,0,0],passable:true});o.route=i+1}
  // Derive light anchors from existing source blocks, not the biome or the player.
  if(!items.some(o=>o.blockLamp))structures((x,y,z,w,h,d,k)=>{
