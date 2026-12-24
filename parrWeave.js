@@ -5,7 +5,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let a=parrWeave_a(k);let b=parrWeave_b(k);let d=parrWeave_c(k);let w=v.mixB;let n=v.normB;
  var p=v.at;let curl=parrWeave_bend(k)*w.w; p.x-=curl*.047;p.y+=abs(curl)*.11;
  let suit=parrWeave_slot(k);let cut=parrWeave_kind(k);
- if(suit>1.){if(cut==0.){let wide=select(select(1.04,1.17,suit==4.||suit==5.||suit==11.),.92,suit<=3.||suit==8.);p.x*=mix(wide,1.,smoothstep(.14,.46,p.y));}
+ if(suit==12.&&cut==0.){p.x*=1.+.066*smoothstep(.55,.72,p.y);}if(suit==13.&&cut>=1.&&cut<=2.&&p.y> -.43&&p.y< -.357){p.x*=1.17;p.z*=1.17;}if(suit>1.&&suit<12.){if(cut==0.){let wide=select(select(1.04,1.17,suit==4.||suit==5.||suit==11.),.92,suit<=3.||suit==8.);p.x*=mix(wide,1.,smoothstep(.14,.46,p.y));}
  if(cut>=3.&&cut<=4.&&suit>=3.&&suit!=8.&&p.y> -.86){p.x*=1.+.42*smoothstep(.3,.85,-p.y);p.z*=1.+.39*smoothstep(.3,.85,-p.y);}
  if((cut==1.||cut==2.)&&suit>=3.&&suit!=8.){let cuff=select(-.63,-.23,suit>=5.&&suit<=7.||suit==10.);let f=1.+.09*smoothstep(cuff-.013,cuff+.01,p.y);p.x*=f;p.z*=f;}}
  var c:VertexOutput;c.pt=p;c.style=vec2f(w.z,w.w);
@@ -23,7 +23,7 @@ fn fragment(c:VertexOutput)->Lit{
  else if(m>1.5){col=vec3f(.807,.175,.012);emit=col*.11;}
  else{col*=1.+.034*sin(c.pt.y*1500.)*sin((c.pt.x+c.pt.z)*1350.);}
  let slot=parrWeave_slot(c.thing);let part=parrWeave_kind(c.thing);let p=c.pt;let y=p.y;let x=abs(p.x);let chest=part==0.;let sleeve=part==1.||part==2.;let leg=part==3.||part==4.;let black=vec3f(.005,.006,.01);let skin=vec3f(.85,.428,.212);let white=vec3f(.91,.91,.86);let blue=vec3f(.06,.45,.83);
- if(slot>1.){
+ if(slot>1.&&slot!=14.){
  let knit=sin(1250.*y)*sin(1300.*p.x);let ash=fract(sin(dot(floor(p*186.),vec3f(17.,31.,61.)))*713.);
  col=black;r=.65;
  if(slot==2.){if((chest&&(m<.5&&y<.1||m>.5&&m<1.5&&y<.59+.16*x))||(sleeve&&m<.5)||(leg&&m<.5&&y< -.3)||part>4.){col=blue;}}
@@ -32,7 +32,7 @@ fn fragment(c:VertexOutput)->Lit{
  if(slot==8.&&leg&&y< -.32){col=select(skin,white,y< -.68);}
  if(chest&&m>1.5){col=black;}
  if(leg&&y< -.84){col=black;r=.35;if(slot==6.||slot>=10.){col=vec3f(.067,.026,.015);}if(slot==8.||slot==9.){col=select(vec3f(.04,.07,.106),white,y< -.948||abs(p.z+.075)<.024);}}
- }else if(part>4.||sleeve&&(y< -.63||slot==8.||(slot==5.||slot==6.||slot==7.||slot==10.)&&y< -.23)){col=skin;if(part==6.&&(slot==4.||slot==11.)&&abs(p.z-.018)<.018&&abs(y+.122)<.007){col=vec3f(.99,.56,.045);r=.23;}}
+ }else if(part>4.||sleeve&&(y< -.63||slot==13.&&y< -.43||slot==8.||(slot==5.||slot==6.||slot==7.||slot==10.)&&y< -.23)){col=skin;if(part==6.&&(slot==4.||slot==11.)&&abs(p.z-.018)<.018&&abs(y+.122)<.007){col=vec3f(.99,.56,.045);r=.23;}}
  else if(slot==4.){col+=vec3f(.29)*smoothstep(.37,.73,select(y+.61,y,chest))*pow(ash,3.);}
  else if(slot==5.){col=white;}
  else if(slot==6.){col=vec3f(.154,.238,.431);}
@@ -50,6 +50,15 @@ fn fragment(c:VertexOutput)->Lit{
  }
  col*=1.+knit*.037;emit=col*.065;
  }
+ if(slot==12.){
+ let V=normalize(camera.at-c.at);let edge=abs(dot(V,n));let dry=sin(127.*p.x+27.*sin(14.*p.y))*sin(213.*p.z+43.*p.y);let brush=.955+.045*dry;
+ let sun=dot(n,normalize(vec3f(-.45,.76,-.36)));var ink=select(vec3f(.012,.027,.044),vec3f(.093,.493,.8),m>.5);
+ if(chest&&m>1.5){ink=vec3f(.98,.773,.112);}
+ if(chest&&p.z<0.&&y>.15&&y<.375&&(x<.003||x<.067&&abs(sin(49.*y))<.105)){ink*=.44;}
+ ink*=brush*select(.66,select(.87,1.07,sun>.46),sun> -.13);
+ if(edge<.21&&n.y>.29&&dry> -.28){ink=vec3f(.98,.91,.7);}else if(edge<.105){ink*=.23;}
+ return Lit(ink*.09,c.at,n,1.,0.,ink*.79);}
+ if(slot==13.&&((sleeve&&y> -.43)||chest&&y>.07)){col=vec3f(.182,.149,.135)*(.96+.04*sin(102.*y+sin(19.*p.x)*4.));if(sleeve&&y< -.355){col*=1.56;}if(chest&&p.z<0.&&(x<.007||abs(p.x+.161)<.069&&y>.398&&y<.546)){col*=.68;}emit=col*.046;}
  return Lit(col,c.at,n,r,0.,emit);}`
 const {sin,cos,PI,hypot,exp,abs,max,min}=Math
 function blend(t){t=min(1,max(0,t));return t*t*(3-2*t)}
