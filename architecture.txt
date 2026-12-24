@@ -1,28 +1,28 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2235,
-  "updatedAt": "2026-12-24T19:09:58.038Z",
-  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage/player state feeds world builders, combat, vehicles and UI; space 13’s Obsession Valley includes Green Man, Cassell’s Music and Little Toni’s trattoria.",
+  "basedOnSpecVersion": 2247,
+  "updatedAt": "2026-12-24T19:36:27.807Z",
+  "summary": "Gannon’s World Collider combines global cast selection, franchise worlds, missions and free roam. voyage/player state feeds world builders, combat, vehicles and UI; hero 24 Mr. Incredible now has a separate rig, combat and Train Exercise ultimate.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island and Marvel New York; land/ground.js and regional builders supply terrain, snow-city districts use falls.js, curbs.js and winter blocks.",
-    "space 2 - title/arrival staging near [2,0,1000,0]; arrival.js drives portal passage and transitions.",
+    "space 2 - title/arrival staging near [2,0,1000,0]; arrival.js drives portal passage. Space 12 stages the orrery.js world selector.",
     "space 3 - cast selection/profile staging; select.js and fitting.js show live cast rigs; space 5 is capture/studio stage.",
-    "space 4 Artisans Valley and space 6 Xavier’s School lower X corridor/Cerebro; valleyBuild.js builds 4 and city.js links 6 to space 7.",
+    "space 4 Artisans Valley; space 6 Xavier’s School lower X corridor/Cerebro; valleyBuild.js builds 4 and city.js links 6 to space 7.",
     "space 5 - fitting/showroom studio; fitting.js stages rigs, plinth and studioWall for portraits/turntables; showroom.js renders fleet selections.",
     "space 7 - Marvel New York, Ryker’s Island, Latveria, Giza, California/Jersey and Alkali Lake; Weapon X bunker near [-5000,100,-1510].",
-    "space 9 Crystal Lake; 10 Minecraft Overworld with Steve's World, three hamlets, Pale Garden and other sites; 11 Kingston Falls & NYC.",
-    "space 13 - Obsession Valley: Magnolia Blvd, Valley Court, Nikki’s bungalow, Cassell’s Music [-165,*,-47], Green Man [-77,*,-25], Little Toni’s at [21,*,-25], and magnolia.js coast."
+    "space 9 Crystal Lake; space 10 Minecraft Overworld with Steve's World, three hamlets, Pale Garden and other sites; space 11 Kingston Falls & NYC.",
+    "space 13 - Obsession Valley: Magnolia Blvd, Nikki’s bungalow, Cassell’s Music [-165,*,-47], Green Man [-77,*,-25], Little Toni’s [21,*,-25], and magnolia.js coast."
   ],
   "kit": [
     "Interface - chrome.js capKey/hint/heading (cyan-white labels, coral GWC); colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/hudPlate; soundcheck.js smokedPanel instrument keys/bin peek.",
-    "Screens - select.js button()/panel() and glass/nav for world/cast/profile/search; titles.js title/settings; orrery.js selector; skins.js wardrobe; pad.js HUD; intermission.js pause; chart.js map; showroom.js fleet; soundcheck.js shop.",
+    "Screens - select.js button()/panel() world/cast/profile/search; titles.js title/settings; orrery.js selector; skins.js wardrobe; pad.js HUD; intermission.js pause; chart.js map; showroom.js fleet; soundcheck.js shop.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
-    "Characters/models - catalog.js cast, actors.js resolver and fitting.js rigs; storeGear.js/lastSale.js Cassell’s; herbStock.js/wishStock.js/groveHouse.js Green Man; trattoria.js places toniRoom u8 panels, toniHost bool counter, toniTable u8 booths.",
-    "Pictures - fitting.js portraits/skin cards, portraitGrid.js tiles, closingArt.js posters; herbPrint.js, greenInk.js, stockPrint.js, willowWhispers.js; toniArt.js paints signs, toniRoom.js uses cdn/value.97cf4984bdd0241c57a5d86b80319a2f89c22eeeb7bea5a9c88f4bb28ce9383c.png.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; titles.js/orrery.js music; threshold.js bungalow audio; soundcheck.js instrument notes; willowWhispers.js clips; sunset.js dining loop cdn/sfx-italian-restaurant-murmur-plates-loop.mp3; trattoria.js door latch.",
-    "Effects/materials - profiles.js sun/hoverVisualProfileBleed; look.js space grading/pixelSky() and trattoria bounce; quarry.js voxel colors; toniRoom.js walnut/brick PBR and toniPastryArt.js/toniSetting.js procedural encaustic, marble, letterpress and menu textures.",
-    "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VUs; voxelTrip.js hamlets/residents/doors; soundcheck.js instrument hits/co-op notes; Green Man inspection/wish; trattoria entry and ambient dining recur around the player."
+    "Characters/models - catalog.js cast incl. hero 24 Mr. Incredible; fitting.js and parrRig.js place strongman on a distinct articulated rig; superCut.js u8 parts; rigs resolve cast indices.",
+    "Pictures - fitting.js live cast busts/skin cards and portraitGrid.js tiles; procedural signs, handbills and textures; toniRoom.js logo image cdn/value.97cf4984bdd0241c57a5d86b80319a2f89c22eeeb7bea5a9c88f4bb28ce9383c.png.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; titles.js/orrery.js music; threshold.js bungalow audio; soundcheck.js instrument notes; Mr. Incredible profile clip cdn/value.2ca4c629d1386bcf663270aca5527075f45737b2102e02aef8cdfaa5271c2825.mp3.",
+    "Effects/materials - profiles.js sun/hoverVisualProfileBleed; look.js space grading/pixelSky() and trattoria bounce; quarry.js voxel colors; toniRoom.js walnut/brick PBR, toniPastryArt.js/toniSetting.js procedural surfaces; superCut.js material shader.",
+    "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VUs; voxelTrip.js hamlets/residents/doors; soundcheck.js instrument hits/co-op; Green Man wishes; train.js tackles, haymakers, hurled debris and Train Exercise."
   ],
   "roots": [
     "world.yml - ordered tools begin sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny, lib/land; performer/world tools follow, rewind is last.",
@@ -32,7 +32,7 @@
     "titles.js, select.js, pad.js, chart.js and orrery.js - title, cast/world selection, HUD/pause, map and world selector; chrome.js/interactGlass.js/commandLine.js share controls.",
     "intermission.js / showroom.js - pause and fleet catalog interfaces; garage.js places/deploys selected vehicle; vuWindow.js renders modal live view.",
     "sunset.js - local space-13 scene builder; imports supper/entry from trattoria.js, soundcheck.js/Cassell’s, greenWalk.js Green Man and threshold.js bungalow; follow.js frames shop views.",
-    "catalog.js - cast and world registry, economy and LevelManager; feeds selection, voyage, fitting, combat and character rigs."
+    "catalog.js - cast/world registry, economy and LevelManager; feeds selection, voyage, fitting, combat and character rigs."
   ],
   "shared": [
     "catalog.js - cast/world metadata, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; Obsession is destination 7 at space 13, chapters inactive.",
@@ -41,41 +41,41 @@
     "magnoliaLines.js - Obsession worldReactions and voice clips; catalog.js attaches valleyLines to cast dialogue profiles.",
     "alpha.js / stripeVoice.js - Stripe cast/skin/world hook and voice; catalog.js registers voice, stripeRig.js reads character data and seats Stripe on Gizmo’s booster.",
     "fleet.js / outfits.js - vehicle registry and equipped skins; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them.",
-    "fitting.js caches busts/turntables and captures space-5 portraits; alloy.js delegates Doom/monarch cuts and courtVisor.js mask geometry; wishRig.js supplies Nikki previews.",
+    "fitting.js caches busts/turntables and captures space-5 portraits; alloy.js delegates Doom/monarch cuts and courtVisor.js mask geometry; wishRig.js and parrRig.js supply character previews.",
     "hamlets.js owns three village pins, routing, plots and lot placement; overworld.js, blocks.js, fieldwork.js, market.js and voxelTrip.js consume its data."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation/controls, crossing and Gannoid balance; gates movement outside play/showroom.",
-    "catalog.js / alpha.js / wishProfile.js / doomProfile.js - cast/world metadata, economy switch, Stripe, Nikki Freeman and Doctor Doom profiles.",
+    "catalog.js / alpha.js / wishProfile.js / doomProfile.js / parrProfile.js - cast/world metadata, economy switch, character profile/dialogue and Mr. Incredible's id 24 data.",
     "lastShot.js - deathSeconds range and franchise ending director; rewind.js draws local death presentation from voyage, cast/world labels and reason, apart from Amity finalTake.",
     "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; spiderProfile.js / spiderBody.js own Spider skin records, gwenFlow, poses1967, ink, cut and rows.",
-    "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js and wishRig.js - cast forms/poses; wishRig owns player wishRig/wish and spawns Nikki's nightCut parts.",
+    "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js, wishRig.js and parrRig.js - cast forms/poses; parrRig owns articulated bits and reads p.parr/motion/voyage.",
+    "train.js writes p.parr combat/action state; roam.js adds emote fields. combat.js routes hero 24 attacks here; trauma.js, follow.js and parrRig.js read this state.",
     "sunset.js / threshold.js - space-13 scene and bungalow collision/furnishings; threshold owns door/cross state, audio, prompt and p.lastHome; walk.js/follow.js use homeStride.",
-    "profiles.js defines sun/intensity/angle and hover palettes; orrery.js writes astral ink/strength/grain/bleed/power/center; eye.js owns shardGlow.",
-    "toniRoom.js draws t.toniRoom u8 architecture/door/pressed-tin ceiling; toniHost.js draws toniHost bool pastry service; toniTable.js draws t.toniTable u8 tables/booths; trattoria.js controls door rotation."
+    "profiles.js defines sun/intensity/angle and hover palettes; orrery.js writes astral ink/strength/grain/bleed/power/center; toniRoom.js, toniHost.js, toniTable.js draw trattoria properties."
   ],
   "flows": [
-    "world.yml → sunset, pool, holiday, powder, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU before garage/chassis; rigs end stripeRig → wishRig → riot; rewind runs last.",
+    "world.yml → sunset, pool, holiday, powder, weaponX, coaster, voxelTrip; gripGauge follows follow; loadVU before garage/chassis; rigs end mogRig → stripeRig → wishRig → parrRig → riot; rewind runs last.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move; portraitBody syncs actors.js; hero performer tools render bodies.",
     "voyage.js mode 0 title → titles.js/arrival.js and follow.js; mode 2 → select.js/orrery.js; destination choice transfers to play mode.",
     "voyage.js calls gannoid.trails outside transfer; gannoid.js reads voyage region/economy and builds pickups; foot/VU collection updates player wallet.",
-    "select.js draws cast/profile/search; catalog.js feeds selection/fitting/roam/rigs; fitting.js caches portraits; portraitGrid.js frames tiles.",
+    "select.js draws cast/profile/search; catalog.js feeds selection/fitting/roam/rigs; fitting.js caches portraits and creates strongman() for hero 24 previews.",
     "catalog.js → outfits.equipped and cast/skin renderers; skins.js saves activeSkinId per player/character; fitting.js/company.js use Doom regalia/cowl; wishRig.js reads equipped(p,nikki) and spawns nightCut parts.",
-    "roam.js calls finalTake() and reads lastShot.duration() on KO; world director runs if present; rewind.js reads local death state except mission retry; catalog.js imports Stripe/alphaVoice.",
-    "voyage.js destination 7 calls prepareValley() from realm.js and enters space 13; sunset.js reads local voyage/at, builds scenery and calls trattoria.supper/entry; magnolia.js supplies coast/chart stops.",
-    "sunset.js calls soundcheck.musicShop(), greenWalk.apothecary() and trattoria.supper(); trattoria places toniRoom/toniHost/toniTable props and entry(dt) swings oval door for nearby space-13 players.",
-    "toniRoom.js maps t.toniRoom variants and toniPrint/logo into facade, stained glass, brick, tin ceiling and pendants; toniHost.js and toniTable.js use toniPastryArt.js and toniSetting.js textures/dinner().",
-    "look.js shades the dining interior at [21,-25]; follow.js widens its space-13 close framing while willow request/cast wishes remain at Green Man; sunset.js retains willowRequest/willowClose for principal.js.",
-    "Green Man fixtures spawn herbStock/wishStock and groveHouse u8 variants; groveHouse.js draws the matching building/door/interior; herbPrint.js supplies product art and greenInk.js supplies handbill textures."
+    "roam.js dispatches hero emotes and reads lastShot on KO; hero 24 emotes set p.parr; rewind.js reads local death state except mission retry; catalog.js imports Stripe/alphaVoice and adds bob.",
+    "combat.js sends voyage.hero===24 to train.parrFight; train reads p.parr/motion/voyage and calls realmHit, damageCrate, damageShark, landed and smash; effects and superCut debris spawn on impacts.",
+    "walk.js calls train.driveBob for hero 24 motion; parrRig.step creates body cuts only during hero 24 play, reading p.parr, motion, fall and voyage; trauma.js reads p.parr guard/ram for damage.",
+    "parrProfile.js supplies Mr. Incredible dialogue, levels and familyWish; catalog.js adds bob at cast index 24; principal.js uses familyWish and speaker text for Willow wishes.",
+    "pad.js labels hero 24 TACKLE/HURL/TRAIN EXERCISE; follow.js adjusts camera from p.parr ultimate/kick; durability.js adds the hero-24 HP scaling row.",
+    "voyage.js destination 7 calls prepareValley() from realm.js and enters space 13; sunset.js reads local voyage/at, builds scenery and calls trattoria.supper/entry; magnolia.js supplies coast/chart stops."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; space 13 adds shallow-edge swim exit/jump; threshold-controlled homeStride carries players through bungalow doorway.",
     "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; principal.js queues speech; fitting suspends roam.",
     "combat.js / wreck.js and hero controllers - attacks vary by hero; Stripe gets claws/third-strike limbs, water/sun/midnight rules and snow-plow takeover; plunge.js aerial melee/landings and Gannoid rewards.",
+    "train.js / parrRig.js / superCut.js - Mr. Incredible uses tackle, guard, three haymakers, thrown debris and a train-pull ultimate; articulated body parts animate his separate skeleton.",
     "wishFight.js / wishRig.js / nightCut.js - Nikki hero 23 throws vinyl and masonry, fixates/grabs and uses brick ultimate; profile selects gear and modular body cuts on her own skeleton.",
-    "spiderStage.js / spiderBody.js / silkFight.js / aerial.js - Peter, Gwen and Venom movement, wall crawl, mantle, web attacks and poses vary by cast; swing/air-zip requires a current nearby solid contact, otherwise momentum/gravity continue.",
-    "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut.",
-    "friday.js / cleave.js / lakeCuts.js / finalFriday.js - Jason stalking, machete, knives and ultimate; lake/finale and Jason Universe cuts vary gear, wear and weathering.",
+    "spiderStage.js / spiderBody.js / silkFight.js / aerial.js - Peter, Gwen and Venom movement, wall crawl, mantle, web attacks and poses vary by cast; swing/air-zip requires a current nearby solid contact.",
+    "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut; friday.js / cleave.js / lakeCuts.js vary Jason gear and wear.",
     "voxelTrip.js / hamlets.js / market.js - village layouts, plots, routes and doors vary by hamlet; soundcheck.js varies instrument hits/co-op notes; Green Man wish and trattoria entry/dining recur per visiting player."
   ],
   "probableOrphans": [
@@ -84,11 +84,11 @@
   ],
   "migrationNotes": [
     "Spaces 1, 4, 7, 9, 10, 11 and 13 hold regions; staging space 2, cast preview 3, fitting/showroom studio 5 and world orrery 12 remain distinct.",
-    "world.yml starts sunset → pool → holiday → powder → weaponX → coaster → voxelTrip; gripGauge follows follow; rigs end mogRig → stripeRig → wishRig → riot; rewind remains last.",
+    "world.yml starts sunset → pool → holiday → powder → weaponX → coaster → voxelTrip; gripGauge follows follow; rigs end mogRig → stripeRig → wishRig → parrRig → riot; rewind remains last.",
     "voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13; roam respawn/cast-return and voyage transfer distinguish routes.",
-    "Space 13 magnolia.js supplies coast/chart pins; sunset.js builds local scene; Green Man [-77,-25], Cassell’s [-165,-47], and Little Toni’s [21,-25] have their own scene props and close-view framing.",
-    "Cassell’s staff entry is at local z -13.91 in soundcheck.js; afterHours.js shares opening/standX with lastSale.js and builds the breakroom; keep its 1.8 m aisle clear.",
+    "Space 13 magnolia.js supplies coast/chart pins; sunset.js builds local scene; Green Man [-77,-25], Cassell’s [-165,-47], and Little Toni’s [21,-25] have their own props and close-view framing.",
+    "Hero index 24 is Mr. Incredible; catalog.js/fitting.js use cast index 24, durability.js has matching HP row, and combat.js dispatches to train.js; parrRig.js removes its bits on hero switch/crossing.",
     "aerial.js stores swing/zip contact owner and revalidates it during movement; scans favor nearby scenery (swing up to 53 m, zip 39 m), not sky coordinates; broken or missing anchors cancel the action."
   ],
-  "basedOnManifest": "4384d7df700605a6709db6e085c0fc13b0869f0c7dae5aba1fe982def9344fb0"
+  "basedOnManifest": "4fe1c3e00c0e8dd0d2a5714cd9f299bfdfa47f76846d95ea6973b641acc9bb35"
 }
