@@ -25,6 +25,7 @@ export function perform(ids){for(let p of having('player','voyage')){
  // A rig's own timed gesture takes priority over the ambient layer.
  if(h===9&&p.luna?.em>time.now)continue
  let {w,b,l,q,r,u}=idle,D=gestures(h,idle),head=[D[0]+.046*b,D[1]+.16*l,D[2]],chest=[.04*b-(h===15||h===16?.21*q:0),D[3]+.08*l,.046*l]
+ if(h===9)w*=.26
  function arm(s){let i=s>0?4:7;return [D[i]+.064*b*s,-s*.23*D[i],s*(D[i+2]+.055+.049*b),D[i+1]+.06*l]}
  function move(o,x,y,z){if(!o?.rotation)return;let a=o.rotation;if(h===4||h===5)(p.unpose??=[]).push([o,a.x,a.y,a.z]);
  // These three rigs use last frame's angles as the start of their blend.

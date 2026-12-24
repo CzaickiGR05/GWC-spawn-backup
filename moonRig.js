@@ -71,7 +71,7 @@ function baseCastStep(dt){for(let p of having('player','voyage')){
  if(own){if(v.mode!==3&&j.em>t){hushMoon();j.em=0}
  if(j.flights?.length)j.flights=j.flights.filter(f=>{let q=(t-f.start)/f.dur;if(q>=1){if(v.mode===3&&v.hp>0&&!v.seat)f.land();return false}f.fly(q);return true})}
  j.phase=(j.phase||0)+dt*min(15,hypot(m.x,m.z)*2.19)
- let em=j.em>t&&own,turn=em?mainCamera.rotation.y+PI-.15-p.rotation.y:0,diff=turn-o.rotation.y
+ let em=j.em>t&&own&&j.sign!==4,turn=em?mainCamera.rotation.y+PI-.15-p.rotation.y:0,diff=turn-o.rotation.y
  o.rotation.y+=atan2(sin(diff),cos(diff))*(1-exp(-dt*(em?11:28)))
  animate(o,p,dt)
 }}
