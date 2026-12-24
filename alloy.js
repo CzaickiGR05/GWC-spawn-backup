@@ -285,6 +285,20 @@ const royalHead=i===1&&M>=190&&M<=192,robeMark=M
  if(alt){cloth=[[.59,.17,146],[.314,.03,118],[.236,.01,245],[.31,.127,270],[.338,.068,157],[.944,.041,91],red,[.49,.125,161],[.242,.066,247],[.442,.082,41]][D];deep=mut||neo?ink:[cloth[0]*.67,cloth[1]*.71,cloth[2]];steel=iv?[.793,.105,77]:rust?[.487,.078,262]:bio?[.436,.049,63]:neo?[.26,.026,245]:coat?[.733,.023,226]:dead?[.526,.019,228]:ag;silver=neo?sl:iv?sun:ag}
  let cyan=[.86,.154,213],bloodstain=[.364,.14,24],eye=neo?[.86,.27,328]:father?[.86,.23,22]:bio?lit:dead?[.92,.014,98]:ink
  function rim(c,y,w,d){pad(c,y,w,.009,d)}
+ // Scoop the stacked folds below the jaw; carry their full height around the nape.
+ function mantle(w,d){
+ for(let j=0;j<3;j++){
+ paint(j===1?deep:cloth);let prev
+ for(let [dy,r] of [[-.033,.69],[-.018,.97],[0,1],[.014,.98],[.022,.91],[.029,.5]]){
+ let row=[]
+ for(let k=0;k<=48;k++){
+ let a=k*Math.PI/24,c=Math.cos(a),f=Math.max(0,c),drop=f*f*(.034+.012*j)
+ let v=[(w-.021*j)*Math.sin(a)*r,.581+j*.027+dy-drop,-(d-.01*j)*c*r];row.push(v)
+ if(prev&&k)g.quad(prev[k-1],prev[k],v,row[k-1])
+ }prev=row
+ }
+ }
+ }
  if(!i&&alt){let base=sash||bio||father?steel:neo||mut?ink:cloth
  hull(base,[[-.17,.211,.156],[0,.19,.147],[.19,.172,.148],[.45,.26,.175],[.558,.236,.139],[.641,.106,.104]])
  for(let q of [-1,1]){
@@ -299,7 +313,7 @@ const royalHead=i===1&&M>=190&&M<=192,robeMark=M
  if(!bio){pad(sash?ag:ink,.051,.201,.048,.167);pad(gold,.051,.066,.046,.01,-.172);pad(ink,.051,.041,.028,.011,-.18);if(coat)pad(ag,.131,.045,.021,.018,-.164)}
  if(!sash&&!bio)for(let k=-4;k<=4;k++){let h=dead?.12+.06*Math.sin(k*14):.148;pad(father?steel:base,-h,.029,h,.029,-.154+k*k*.003,k*.045)}
  if(dead){for(let k=-6;k<=6;k++){pad(k%2?bloodstain:red,.205+.012*Math.sin(k*8),.018,.055-.003*Math.abs(k),.031,-.157,k*.021);med(gold,k*.023,.465+.001*k*k,-.182,.013)}}
- if(sash){line(red,[-.206,.563,-.221],[.157,.084,-.221],.084);for(let q of [-1,1])line(gold,[-.206+q*.067,.563,-.271],[.157+q*.067,.084,-.271],.009);med(gold,-.206,.554,-.305,.052);pad(ink,-.194,.121,.235,.021,-.17);pad(red,-.19,.11,.227,.017,-.193)}else for(let j=0;j<3;j++)pad(j===1?deep:cloth,.587+j*.028,.233-j*.023,.046,.19-j*.01)
+ if(sash){line(red,[-.206,.563,-.221],[.157,.084,-.221],.084);for(let q of [-1,1])line(gold,[-.206+q*.067,.563,-.271],[.157+q*.067,.084,-.271],.009);med(gold,-.206,.554,-.305,.052);pad(ink,-.194,.121,.235,.021,-.17);pad(red,-.19,.11,.227,.017,-.193)}else mantle(.233,.19)
  if(rust)med(steel,0,.521,-.195,.046)
  }
  if(!i&&!alt){hull(deep,[[-.2,.225,.166],[0,.18,.139],[.245,.174,.143],[.46,.26,.169],[.586,.227,.126],[.64,.104,.098]])
@@ -307,7 +321,7 @@ const royalHead=i===1&&M>=190&&M<=192,robeMark=M
  for(let q of [-1,1]){line(cloth,[q*.14,.081,-.115],[q*.226,.56,-.107],.032);med(gold,q*.171,.544,-.178,.052);med(steel,q*.171,.544,-.189,.041);for(let k=0;k<8;k++)line(gold,[q*.171,.544,-.204],[q*.171+.036*Math.sin(k*.785),.544+.036*Math.cos(k*.785),-.203],.004);pad(cloth,-.176,.055,.214,.024,-.148,q*.13)}
  for(let k=-7;k<=7;k++)med(gold,k*.017,.491+.0007*k*k,-.187,.012,.007)
  pad(hide,.06,.202,.055,.16);for(let j=0;j<4;j++)rim(iron,.025+j*.023,.204,.163);pad(gold,.057,.065,.047,.009,-.17);pad(hide,.057,.055,.038,.011,-.175);pad(hide,.005,.055,.082,.074,0,.202)
- for(let j=0;j<3;j++)pad(j===1?deep:cloth,.587+j*.029,.209-j*.021,.045,.176-j*.011)
+ mantle(.209,.176)
  }
  if(i===1){hull(alt?steel:ink,[[-.134,.063,.091],[-.045,.101,.122],[.08,.113,.119],[.139,.06,.079]])
  for(let q of [-1,1]){pad([.47,.055,47],.009,.034,.012,.009,-.119,q*.045);med(eye,q*.043,.01,-.134,alt?.019:.009,.009);line(silver,[0,.023,-.153],[q*.088,.045,-.109],.018);plate(steel,[[q*.016,-.008],[q*.095,.003],[q*.076,-.086],[q*.046,-.121],[q*.026,-.048]],-.128);for(let j=0;j<3;j++)med(silver,q*(.079-j*.009),-.015-j*.032,-.139,.004)}
