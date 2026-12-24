@@ -5,7 +5,7 @@ export function furnish(add,block,lamp){add(-195,.5,100,{bungalow:true});block(-
 for(let s of [-1,1]){block(-195+s*5.4,2,100,.27,3.2,10);block(-195,2,100+s*4.91,11,3.2,.26);block(-195+s*3.15,2,100.61,4.47,3,.17);block(-195+s*.86,2,96.19,.17,3,2.2);block(-195+s*3,.98,101,3.7,.96,.59)}
 for(let [x,z,w,d,h] of [[-.97,-1.87,.12,1.68,2.7],[-4.4,2.74,1,2.91,1],[-2.52,2.7,.93,1.62,.48],[1.68,-4.25,1.14,1.14,2.29],[3.76,-4.32,3,.94,1.05],[3.52,-1.48,2.51,1.13,.91],[-2.93,-3.21,2.29,2.36,.93],[-2.93,-4.13,2.72,.65,2.99],[-4.82,-3.87,.79,.97,1.43],[-4.64,-2.67,.55,.29,1.38],[-1.03,-3.78,1.23,.91,1.16]])block(x-195,.5+h/2,z+100,w,h,d)
 for(let [x,y,z,p] of [[-4.78,1.61,1.66,3.1],[3.52,1.92,-1.48,4.2],[-4.61,1.34,-3.52,2.2],[-.94,1.78,-3.44,1.34]])lamp(x-195,.5+y,z+100,p,63)
-add(-193.8,2,97.5,{rotation:[0,-1.57,0],text:'',style:'display:none'})
+
 }
 const say=[["Everything's still right where I left it. Come on in—you don't ever have to leave.",'cdn/value.6b16dd2bdbf161b4b0c12b7f4a7f589137395598bbd3895f12311ed3c6d6b2d9.mp3'],["Still stuck on the ending... wait. No. We already fixed the ending, didn't we?",'cdn/value.9ae24dad137c21ce5b5cb843277fdb1de302c7323f8077b6c7d483c204b32a13.mp3'],['Used to write songs in here before I had someone worth writing about.','cdn/value.a9c2533b07bd825279bcea255c7603b633e88d5dd35157154c1777d649ee5554.mp3']]
 let quiet=0,loops=[],stamp=0,note=0,lock=0
