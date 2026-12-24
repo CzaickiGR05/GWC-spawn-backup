@@ -25,7 +25,7 @@ if(!focus){idx+=n.down?1:n.up?-1:0;if(pointer.wheel)idx+=Math.sign(pointer.wheel
 if(action==='next'||action==='prev')idx+=action==='next'?per:-per
 if(action?.startsWith('pick'))idx=+action.slice(4)
 idx=Math.max(0,Math.min(idx,hits.length-1));if(action?.startsWith('save')||!focus&&n.info&&hits.length){let id=action?.startsWith('save')?+action.slice(4):hits[idx].id;stars=stars.includes(id)?stars.filter(i=>i!==id):[id,...stars];p.motorList.stars=JSON.stringify(stars);query=null;sig=''}
-if(action?.startsWith('go')||!focus&&n.ok&&hits.length){let id=action?+action.slice(2):hits[idx].id;close(p);return id}
+if(action?.startsWith('go')||!action&&!focus&&n.ok&&hits.length){let id=action?+action.slice(2):hits[idx].id;close(p);return id}
 let turn=(v.rt.held?1:0)-(v.lt.held?1:0);for(let g of navigator.getGamepads?.()||[])if(Math.abs(g?.axes?.[2]||0)>.15)turn=g.axes[2];angle+=turn*.043+(pointer.down&&drag?Math.max(-.18,Math.min(.18,pointer.dx*.014)):0);drag=pointer.down;if(heroModel)heroModel.rotation.y=angle
 const first=!root;let key=['fleetSheet',touch,pad,tab,idx,q,w,h,x,y,focus].join(':');if(key===sig)return null;sig=key;for(let [b,a] of buttons)if(a==='focus')destroy(b);if(root)destroy(root);buttons=[]
 clearModels();p.vuStudio=true;models.push(spawn({studioWall:true,passable:true,at:[5,0,100,-240],size:[800,500,.1]}))
