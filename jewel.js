@@ -1,6 +1,14 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',local=true,bounds=90,surfaces={rockery:"cdn/texture-salt-weathered-new-england-dark-gray-granite-with-pale-lichen.png.pbr.json",shingles:"cdn/texture-charcoal-cedar-shingle-roof.png.pbr.json",grain:"cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json",ivory:'cdn/texture-warm-ivory-hand-chiseled-castle-masonry.png.pbr.json',leaf:'cdn/texture-stylized-dense-boxwood-leaves.png.pbr.json'},shader=material(surfaces)
+export const schema='u8',local=true,bounds=90,surfaces={rockery:"cdn/texture-salt-weathered-new-england-dark-gray-granite-with-pale-lichen.png.pbr.json",shingles:"cdn/texture-charcoal-cedar-shingle-roof.png.pbr.json",grain:"cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json",ivory:'cdn/texture-warm-ivory-hand-chiseled-castle-masonry.png.pbr.json',leaf:'cdn/texture-stylized-dense-boxwood-leaves.png.pbr.json'},shader=material(surfaces,{},0,{fragment:`if(camera.space==4. && jewel(c.thing)<16.){
+ let honey=smoothstep(.06,.29,min(s.color.r,s.color.g)-1.58*s.color.b);
+ let jewelTone=smoothstep(.23,.61,max(s.color.b,s.color.r)-min(s.color.g,s.color.b));
+ let sheen=max(honey,jewelTone);let view=normalize(camera.at-c.at);
+ let glint=pow(saturate(dot(reflect(-view,c.normal),sunDirection())),68.);
+ let phase=cos(dot(c.at,vec3f(.87,1.64,1.11))-.96*camera.time);
+ s.roughness=mix(s.roughness,.3,sheen);
+ s.emissive+=sheen*(vec3f(1.,.79,.41)*glint*1.62+s.color*(.12+.28*pow(max(0.,phase),13.)));
+}`})
 export function mesh(m,l,t){if(t.riot)return;let k=t.jewel;build(m,g=>{
 let W=[.91,.05,74],G=[.8,.17,72],P=[.46,.17,295],D=[.24,.05,270],R=[.58,.22,20],L=[.56,.16,143],B=[.46,.1,50],C=[.76,.14,203],T=Math.PI*2,{sin,cos}=Math
 function ring(c,x,y,z,r,h,u=r,n=24,f=1){g.save();if(c===P&&k===0)g.surface("shingles",3);if(c===B&&k!==12)g.surface("grain",2);if(c===W&&(k<16||k===18))g.surface('ivory',3);if(c===L&&(k===6||k===7))g.surface('leaf',2);g.color(c);let p=(a,b)=>[x+sin(a)*(b?u:r),y+b*h,z+cos(a)*(b?u:r)*f];for(let i=0;i<n;i++){let a=T*(i+.5)/n,b=a+T/n;g.quad(p(a,0),p(b,0),p(b,1),p(a,1));g.tri(p(a,1),p(b,1),[x,y+h,z]);g.tri(p(b,0),p(a,0),[x,y,z])}g.restore()}

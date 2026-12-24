@@ -15,6 +15,7 @@ export function realmOn(on){if(on===live&&planted===3&&(!on||balloon?.at))return
 planted=3
 let state=492,rnd=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
 for(let i=0;i<4300;i++){let x=rnd()*208-104,z=rnd()*208-104,d=hypot(x,z),y=vale(x,z),edge=min(abs(x-2*sin(z*.12)),abs(z-x*.15+2*sin(x*.14)));if(y<.2||d>104||d<13.4||edge<2.8)continue;let rock=i%11===0,scale=rock?.25+rnd()**3*1.2:.56+rnd()*.83;make({strand:rock?3+i%3:i%3,at:[4,1200+x,y-.09,z],rotation:[0,i,0],size:[scale*1.32,scale*.85,scale],color:rock?[.63,.06,58]:[.56,.16,132]})}
+make({meadowAir:true,at:[4,1200,4,0]})
 make({at:[4,1200,-9.9,0],size:[240,20,240],'water/body':{clear:5,waves:[.08,.1]}})
 put(14,0,0,2);put(5,-5,0,2.13,0,.82);points.push([-5,0,'Golden Guardian'],[68,60,'Balloonist'],[-52,61,'Challenge the Bully Captain'])
 for(let i=0;i<46;i++){let a=i*6.283/46,x=sin(a)*120,z=cos(a)*120;put(11,x*1.5,z*1.5,0,a,.8+.6*sin(i*7)**2);put(12,x,z,7,a,1.25);if(abs(sin(a)*cos(a))>.16)put(13,sin(a)*12,cos(a)*12,2.16)}
