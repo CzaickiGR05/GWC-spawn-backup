@@ -2,6 +2,7 @@ import {neighborhoods} from './winterBlocks'
 import {stops} from './falls'
 import {sites} from './cunningham'
 export function skyline(s,b){
+ if(s===13){for(let j=-5;j<5;j++){let x=j*60+30;for(let z of [-87,-59,65,94,143]){if(z<0&&j<0||z===-59&&j<2||z>45&&z<120&&[0,1].includes(j))continue;for(let k of [-11,11])b(x+k,z,13,10,4,true)}b(x,20,43,13,5);if(j< -3||j>1)b(x,-20,43,13,5)}for(let x of [-165,-77,21,99])b(x,x===-165?-54:-32,21,14,5);b(90,60,39,8,7);for(let x of [75,105])b(x,85,9,47,7);return}
  if(s===11){
  neighborhoods((x,y,z,o)=>{if(o.highrise){let [w,h,d]=o.size;b(x,z,w,d,h,false,0,y-h/2)}},(x,y,z,w,h,d,col,k,solid,r)=>{if(w===12&&d===9&&solid)b(x,z,w,d,h,true,r);return {}},()=>{})
  b(-840,-20,12,9,6,true);b(-533,0,21,43,16);b(-533,0,8,8,10,true,0,16);b(-624,-61,19,17,6,true)

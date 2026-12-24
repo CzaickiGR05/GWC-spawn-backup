@@ -127,7 +127,8 @@ export function principal(p,dt){
  if(muted(p,i)){j.arrival=null;j.queue.length=0;j.afterKO=false;if(j.active?.kind!=='skin')cut(j);pump(p,j);return}
  pump(p,j)
  if(j.afterKO){j.afterKO=false;j.alert=now;submit(p,i,'back','',d.respawnLines)}
- if(j.arrival!=null&&now>=j.arrival){j.arrival=null;submit(p,i,'world',place,d.worldReactions[place]||d.futureWorld)}
+ if(!j.twig&&p.at.space===13&&Math.hypot(p.at.x+77,p.at.z+25)<16&&d.worldReactions[place]?.length>1){j.twig=true;submit(p,i,'world',place+'-twig',d.worldReactions[place].slice(1))}
+ if(j.arrival!=null&&now>=j.arrival){j.arrival=null;submit(p,i,'world',place,place==='obsession_san_fernando_valley'?d.worldReactions[place]?.slice(0,1):d.worldReactions[place]||d.futureWorld);j.twig=false}
  const ride=v.seat||p.deck?.boat||null
  if(j.ride!==ride){j.ride=ride;j.queue=j.queue.filter(a=>a.kind!=='ride')
   if(ride&&!ride.traffic&&!ride.coaster?.wheel){let id=ride.motorArt;submit(p,i,'ride',id,d.vuReactions[id]||d.futureVehicle)}
