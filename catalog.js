@@ -83,3 +83,6 @@ const cosmicSpeech=["Whoa... okay, 'with great power' just went full cosmic. If 
 spider.dialogue.skinReactions[infinity.id]=cosmicSpeech
 spider.dialogue.clips[cosmicSpeech[0]]='cdn/value.d94fcdb45eb9e13c3ee594650c91e24836e1ab45124da60dc3ba5aa4c74a7239.mp3'
 spider.dialogue.clips[cosmicSpeech[1]]='cdn/value.7369e412a18f4e69501cc9ebcb6f2404fb50ffa93ec556d756a064405d589fe1.mp3'
+import {helen} from './helen'
+helen.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
+cast.push(helen)
