@@ -12,7 +12,7 @@ function mount(v){
  const rows=['SUBTITLES','SOUND & VOLUME','BACK'].map((label,i)=>spawn({press:{},style:'',children:[glyph(label),box('pointer-events:none;color:inherit;',label),i===0?box(flex+'margin-left:auto;gap:.7em;pointer-events:none;','',[state,track]):box('margin-left:auto;pointer-events:none;color:#9fbdd4;'+(i===1?'font-size:1.4em;':micro),i===1?'↗':pointer.touch?'':v.padCheck.label?'○':'ESC')]}))
  const picks=[]
  if(me.builds){
- const copy=['High-End PC','M4 iPad Pro','iPhone 16'],notes=['Full effects & reflections','Balanced lighting','Lightest effects']
+ const copy=['High-End PC','M4 iPad Pro','iPhone 16'],notes=['Full effects & reflections','Balanced effects','Lightest effects']
  for(let i=0;i<3;i++){
  const dot=box('',''),label=box('color:inherit;letter-spacing:.01em;',copy[i]);picks.push(dot)
  rows.splice(2+i,0,spawn({press:{},style:'',children:[dot,label,box('margin-left:auto;color:#aac4d9;font-size:.77em;letter-spacing:0;@media(max-width:480px){display:none}',notes[i])]}))

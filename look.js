@@ -295,7 +295,7 @@ fn marvelDay(direction:vec3f)->vec3f{
 }
 fn cloudLayer()->vec2f{return select(vec2f(740.,1680.),vec2f(620.,2350.),hudsonSky());}
 fn clouds(at:vec3f)->vec4f{
- if(gwcBudget.x>1.5){return vec4f(0.);}
+
  if(u32(mainCamera.space)==9u){
   let h=(at.y-740.)/940.;
   let q=(at+vec3f(mainCamera.time*9.+h*240.,0.,mainCamera.time*3.))*vec3f(.00094,.00078,.00094);
@@ -442,8 +442,7 @@ fn lit(s: Lit) -> vec4f {
  let p=s.at;let N=s.normal;let D=distance(p,camera.at);let view=normalize(camera.at-p);let green=valleyShop(p,vec2f(-77.,-32.));let records=valleyShop(p,vec2f(-165.,-54.));
  let lights=lamplight(p,N);let edge=pow(1.-saturate(dot(N,view)),3.)*(1.-smoothstep(5.,13.,D));
  let skyFill=mix(vec3f(.026,.038,.041),vec3f(.118,.17,.19),N.y*.5+.5);
- let ambient=s.color*(1.-s.metalness)*(skyFill+lights*.96);var spec=skyFill*s.color*s.metalness;
- if(gwcBudget.x<.5||(D<gwcBudget.y&&(s.roughness<.62||s.metalness>.1))){spec=specular(p,N,max(.045,s.roughness),mix(vec3f(.04),s.color,s.metalness));}
+ let ambient=s.color*(1.-s.metalness)*(skyFill+lights*.96);let spec=specular(p,N,max(.045,s.roughness),mix(vec3f(.04),s.color,s.metalness));
  var col=ambient*.79+spec+s.color*(vec3f(.019,.023,.031)+lights*.09)+vec3f(.059,.104,.13)*edge;
  let glint=pow(saturate(dot(N,normalize(view+vec3f(.24,.38,.1)))),105.)*(1.-smoothstep(.21,.43,s.roughness))*(1.-smoothstep(3.,6.,D));col+=vec3f(.68,.81,.88)*glint;
  let leafy=smoothstep(.0,.09,s.color.g-max(s.color.r,s.color.b));let fill=green*vec3f(.63,.56+leafy*.47,.39)+records*vec3f(.47,.56,.59);
@@ -506,9 +505,8 @@ fn lit(s: Lit) -> vec4f {
  let reach=distance(camera.at,s.at);var wear=0.;if(gwcBudget.x<.5||reach<gwcBudget.y){if(u32(camera.space)==7u){let uv=s.at.xz+s.at.y*vec2f(.376,.913);wear=((grained(uv*.012).r-.5)*.18+(grained(uv*.119).g-.5)*.12-.12*exp(-abs(s.at.y-.3)*1.95))*smoothstep(.28,.72,s.roughness);}else if(!hudsonSky()&&camera.space!=10.&&camera.space!=4.){wear=shoreWear(s.at)*.13+shoreWear(s.at*3.62)*.053;}}
  let aged=s.color*(vec3f(1.)+vec3f(.84,1.,1.11)*wear*s.roughness);
   var highlight=vec3f(0.);
-  if(gwcBudget.x>.5&&(reach>gwcBudget.y||(s.roughness>.67&&s.metalness<.08))){highlight=aged*s.metalness*.29;}else if(s.roughness<1.||s.metalness!=0.){highlight=specular(s.at,s.normal,s.roughness,mix(vec3f(.04),aged,s.metalness));}
-  let key=sunlight(s.at,s.normal);var fill=vec3f(.25,.28,.33)*(.84+.37*s.normal.y);var lamps=vec3f(0.);
-  if(gwcBudget.x<.5||reach<gwcBudget.z){fill=ambient(s.at,s.normal);lamps=lamplight(s.at,s.normal);}
+  if(s.roughness<1.||s.metalness!=0.){highlight=specular(s.at,s.normal,s.roughness,mix(vec3f(.04),aged,s.metalness));}
+  let key=sunlight(s.at,s.normal);let fill=ambient(s.at,s.normal);let lamps=lamplight(s.at,s.normal);
   if(profiledSky(camera.space)){return vec4f(printLight(Lit(aged,s.at,s.normal,s.roughness,s.metalness,s.emissive),key,fill,lamps,highlight),1.);}
   return vec4f(hazed(highlight+aged*(1.-s.metalness)*(key+fill+lamps)+s.emissive,s.at),1.);
 }
@@ -577,7 +575,7 @@ fn valleyGlass(src:vec3f,uv:vec2f)->vec3f{
 }
 
 fn tonemap(c:vec3f)->vec3f{if(camera.space==14.){let a=max(c,vec3f(0.))*vec3f(.87,.81,.76);return vec3f(.009,.021,.039)+.96*a*(2.51*a+.03)/(a*(2.43*a+.59)+.14);}if(profiledSky(camera.space)){return negative(c);}if(camera.space==13.){return valleyPrint(c);}let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
-fn bloom(c:vec3f)->vec3f{if(gwcBudget.x>1.5){return vec3f(0.);}if(camera.space==14.){return .15*max(vec3f(0.),c-1.28);}if(profiledSky(camera.space)){return stockBloom(c);}if(camera.space==13.){let h=max(c-.7,vec3f(0.));return h*vec3f(.183,.146,.117)+vec3f(.037,.009,.003)*max(h.g,h.r);}return .14*max(c-.85,vec3f(0.));}
+fn bloom(c:vec3f)->vec3f{if(camera.space==14.){return .15*max(vec3f(0.),c-1.28);}if(profiledSky(camera.space)){return stockBloom(c);}if(camera.space==13.){let h=max(c-.7,vec3f(0.));return h*vec3f(.183,.146,.117)+vec3f(.037,.009,.003)*max(h.g,h.r);}return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
 fn colliderUV(q:vec2f)->vec2f{let pad=.5/max(camera.resolution,vec2f(1.));return clamp(q,pad,1.-pad);}
 fn colliderTap(q:vec2f)->vec4f{return scene(colliderUV(q));}
