@@ -9,8 +9,8 @@ import {profiles} from './profiles'
 import {cue} from './menuTone'
 import {sound} from './heroMix'
 const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3','cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3','cdn/hub-base-track-quiet-npbk0hzg.mp3','cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3','cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3','cdn/music-late-for-work-jerry-goldsmith-fsojviqo.mp3','cdn/can-u-sleep-with-me-ambient-knt009nx.mp3']
-import {scores} from './midScore'
-tracks.push(scores[0])
+import {theme} from './midScore'
+tracks[7]=theme
 const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1,3],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
 const orders=['Franchise A–Z','Franchise Z–A','World name A–Z','Recently visited','Original order']
 let order=0,sortCursor=-1
@@ -91,7 +91,7 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newTheme){destroy(ui);ui=n
  if(!modal&&sortCursor<0&&row.length){let move=d=>choose(row[(row.indexOf(chosen)+d+row.length)%row.length],Math.abs(d)===1?d:undefined);if(key==='left'||key==='right')move(key==='left'?-1:1);if(key==='random')move(1+Math.floor(Math.random()*Math.max(1,row.length-1)));if(key==='go'){zoom=.001;zoomStart=time.now;cue(3)}
  if(pointer.wheel||time.now>until&&(v.lt.held||v.rt.held||key==='up'||key==='down')){scrub(pointer.wheel<0||v.lt.held||key==='up'?-1:1);until=time.now+.18;pointer.wheel=0}
  if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y,target:shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<1)?.miniature};if(drag.target>=1000)drag.target%=1000;let dx=pointer.x-drag.x;if(Math.abs(dx)+Math.abs(pointer.y-drag.y)>10)drag.moved=true;if(row.length>20&&canvas.width>canvas.height&&pointer.x<canvas.safeArea[0]+canvas.width*.04){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
- let active=row.length?chosen:-1;if(playing!==active||active===6&&!valleyTrack||active===5&&music&&!ui?.newTheme){music?.stop(.4);playing=active;valleyTrack=active===6;music=active<0?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
+ let active=row.length?chosen:-1;if(playing!==active||active===7&&music?.name!==theme||active===6&&!valleyTrack||active===5&&music&&!ui?.newTheme){music?.stop(.4);playing=active;valleyTrack=active===6;music=active<0?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
  let token=[worlds[7].name,worlds[3].name,sortCursor,active,id,v.padCheck.label,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token&&shards.every(o=>o.boundWorld))return;sig=token
  // Never reassign the mesh key of a live shard, even on a filter change.
  shards=shards.filter(o=>{if(row.includes(o.miniature)&&o.boundWorld)return true;destroy(o);return false})

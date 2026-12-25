@@ -1,1 +1,2 @@
-export const scores=['cdn/music-1960s-spy-jazz-orchestra-brassy-vibraphone-brushed-drums-upright-bass-loop.mp3','cdn/music-tense-volcanic-island-spy-low-brass-bongos-loop.mp3','cdn/music-heroic-1960s-spy-fight-orchestra-trumpet-stabs-loop.mp3']
+export const theme='cdn/music-spy-chase-detective-theme-a0394qve.mp3'
+export const fightScore='cdn/music-heroic-1960s-spy-fight-orchestra-trumpet-stabs-loop.mp3'

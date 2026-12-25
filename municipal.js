@@ -1,6 +1,6 @@
 import {height,stops,streets,route,clear,trackY} from './metro'
 import {loop} from './boulevard'
-import {scores} from './midScore'
+import {theme,fightScore} from './midScore'
 import {sound} from 'lib/sound'
 import {promptKey,cueGlass} from './interactGlass'
 import {hurt} from './trauma'
@@ -44,6 +44,7 @@ for(let [o,path,start,speed,ped] of rides){let train=speed===19,[x,z,angle]=path
 gate.at.x=520+6*Math.max(0,Math.min(1,(12-d(520,-490))/6));let i=stops.findIndex(([,x,z])=>d(x,z)<12),zone=d(1300,506)<48?1:d(-510,425)<42?2:0
 if(zone&&!gang.length)for(let j=0;j<4;j++){let o=art((zone===1?1300:-510)+j*6-10,zone===1?505:435,zone===1?3:4);if(zone===1&&j===3){o.boulevard=33;o.turret=true}o.valeHP=85;o.next=t+3+j;gang.push(o)}if(!zone&&gang.length){for(let o of gang)o.at.y=-60;gang=[]}
 for(let o of bots()){let q=o.at,l=d(q.x,q.z);o.rotation.y=Math.atan2(q.x-a.x,q.z-a.z);if(o.turret){q.y=7.3+.4*sin(t*2);if(l<24&&t>o.next&&!v.seat){hurt(p,5,'HOVER TURRET',0,1,.15);o.next=t+4}continue}if(l>2){q.x+=(a.x-q.x)*dt*2/l;q.z+=(a.z-q.z)*dt*2/l}else if(t>o.next&&!v.seat){hurt(p,4,'MACHINE STRIKE',0,1,.15);o.next=t+4}}
-let k=zone&&bots().length?2:a.x>760&&a.z>220?1:0;if(k!==key){song?.stop(.6);song=sound(scores[k],null,{gain:.27,loop:true,group:'music'});key=k}
+const track=v.mode===2?null:zone&&bots().length?fightScore:theme
+if(track!==key){song?.stop(track?.6:.15);song=track?sound(track,null,{gain:.27,loop:true,group:'music'}):null;key=track}
 if(v.mode===3&&!v.seat&&(i>=0||until>t||zone)){hint.style=cueGlass+'bottom:21%;';hint.text=t<until?msg:i<0?'SECURITY PERIMETER':promptKey(v)+'   '+(i===7?'Launch to Everjust Harbor':i===13?'Ferry to Nomanisan':stops[i][0]);if(i>=0&&(v.use.pressed||hint.press.pressed)){msg=i===3?'No capes!':stops[i][0]+'  /  DISCOVERED';until=t+2;sound('cdn/sfx-soft-electronic-chime.mp3');if(i===7||i===13){let [,x,z]=stops[20-i];p.at=[14,x,height(x,z)+1.4,z];p.motion.move.vy=0;msg=stops[20-i][0]}}}
 }}
