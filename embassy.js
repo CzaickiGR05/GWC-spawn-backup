@@ -17,7 +17,7 @@ export function step(){let a;for(let p of having('player','voyage'))if(p.player=
  if(d<reach&&!row){row=[spawn({embassy:true,consulate:i,at:[15,x,y,z],rotation:[0,yaw,0],passable:true})];active.set(i,row)}
  if(!row)continue
  if(d<(i===6?365:i===14?260:154)&&row.length===1){row[0].passable=false
- let [h,b,w]=({5:[7,22,110],6:[6,11,83],8:[9,35,148],9:[9,13,86],10:[13,10,175],21:[5,9,71],23:[9,17,125],25:[7,15,99]})[i]||[4,7,100]
+ let [h,b,w]=({5:[7,22,110],6:[6,11,83],8:[9,35,148],9:[9,13,86],10:[13,15,175],21:[5,9,71],23:[9,17,125],25:[7,15,99]})[i]||[4,7,100]
  if(labels[i])row.push(spawn({embassy:true,passable:true,at:[15,x,y+h,z+b+.4],rotation:[0,0,0],text:labels[i],style:`font:bold ${w}px Georgia;letter-spacing:.09em;color:#ffdf90;text-shadow:0 0 10px #d55613,0 2px 3px #140e1b;white-space:pre`}))
  row.push(spawn({embassy:true,passable:true,at:[15,x,y+h-1,z+b+2],color:[.83,.14,i===10?340:i===25||i===6?203:67],'light/lamp':{range:13,intensity:44,castShadow:false}}))}
  if(d>(i===6?400:i===14?300:190)&&row.length>1){row[0].passable=true;for(let o of row.splice(1))destroy(o)}
