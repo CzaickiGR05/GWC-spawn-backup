@@ -5,7 +5,7 @@ import {damageCrate,damageShark} from './umRate'
 import {landed} from './principal'
 import {smash} from './fracture'
 const {sin,cos,hypot,min,max,atan2}=Math
-export function elasticMove(p,m,f){let j=p.elasticState||{},t=time.now,r=j.r??p.rotation.y;if(j.end>t||j.um>t||j.zip>t){p.rotation.y=r;let speed=j.zip>t?23:0;m.x=-sin(r)*speed;m.z=-cos(r)*speed}if(j.glide){m.vy=max(-2.4,m.vy);m.x*=1.32;m.z*=1.32}if(j.drop)m.vy=-29;if(f>.4&&m.airborne){let a=p.at,D=[-sin(r),0,-cos(r)],hit=y=>raycast([a.space,a.x,a.y+y,a.z],D,.86,p);if(hit(-.28)&&!hit(.42)){m.vy=6;j.reach=t+.35}}}
+export function elasticMove(p,m,f){let j=p.elasticState||{},t=time.now,r=j.r??p.rotation.y;if(j.end>t||j.um>t||j.zip>t){p.rotation.y=r;let speed=j.zip>t?23:0;m.x=-sin(r)*speed;m.z=-cos(r)*speed}if(j.glide){m.vy=max(-2.4,m.vy);m.x*=1.04;m.z*=1.04}if(j.drop)m.vy=-29;if(f>.4&&m.airborne){let a=p.at,D=[-sin(r),0,-cos(r)],hit=y=>raycast([a.space,a.x,a.y+y,a.z],D,.86,p);if(hit(-.28)&&!hit(.42)){m.vy=6;j.reach=t+.35}}}
 export function stretchFight(p,dt,I,boxes,fish,remove){let t=time.now,j=p.elasticState??={},a=p.at,v=p.voyage,m=p.motion.move,s=a.space,r=mainCamera.rotation.y,c=mainCamera.at,k=mainCamera.rotation.x,dx=-sin(r),dz=-cos(r),ground=a.y-.87,at=(x,y,z)=>[s,x,y,z],part=(superCut,at,life)=>spawn({superCut,at,rotation:[0,r,0],passable:true,ends:t+life}),list=[...foes(),...boxes.map(o=>o.t),fish].filter(o=>o?.at&&o.at.space===s&&!o.valeDead),gain=n=>v.charge=min(100,v.charge+n),dust=(x,y,z,n)=>spawn({at:at(x,y,z),passable:true,'fx/emit':{dust:n,out:min(n,9),lasts:.39},ends:t+.13}),thud=()=>{
  if(j.nextThud>t)return
  j.nextThud=t+.095
@@ -15,6 +15,7 @@ function strike(o,n,um=false){let b=boxes.find(b=>b.t===o),u=o.at;if(o===fish){d
 function area(x,z,R,n,um=false){for(let o of list)if(o.at&&hypot(o.at.x-x,o.at.z-z,o.at.y-a.y)<R)strike(o,n,um)}
 function boom(x,z,R){dust(x,ground,z,36);j.ring=part(14,at(x,ground+.12,z),.39);j.radius=R;part(15,at(x,ground,z),3);thud();j.kick=t+.18}
 if(j.ring?.at){let l=max(.02,j.radius*(1-(j.ring.ends-t)/.39));j.ring.size=[l,1,l]}
+if(j.drop&&!m.airborne){j.drop=false;area(a.x,a.z,6,57);boom(a.x,a.z,6);gain(5);j.land=t+.45}
 if(v.use.pressed)j.reach=t+.29
 j.ready=list.some(o=>hypot(o.at.x-a.x,o.at.z-a.z)<6)
 if(!m.airborne&&j.wasAir)j.land=t+.39;j.wasAir=m.airborne
