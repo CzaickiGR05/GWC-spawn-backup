@@ -113,7 +113,9 @@ export function deployed(p){state(p).spawned=true}
 export function principal(p,dt){
  if(p.player!==me)return
  const j=state(p),v=p.voyage,i=v.hero,actor=cast[i],d=actor?.dialogue,now=time.now
- const free=v.inGame&&v.mode===3&&!p.crossing&&!p.fittingRoom&&!p.showroom&&!p.inquiry&&!v.story&&!p.relay
+ // The Bond portal can still be covering the arrival camera after the handoff.
+ const waitingForBond=v.destination===9&&(p.aligningGate||p.at.space!==15)
+ const free=!waitingForBond&&v.inGame&&v.mode===3&&!p.crossing&&!p.fittingRoom&&!p.showroom&&!p.inquiry&&!v.story&&!p.relay
  if(j.active?.kind==='skin'&&(!v.inGame&&v.mode===0||free&&i!==j.active.i))cut(j)
  if(!free){
   if(j.paper){if(j.paper.style!==undefined)destroy(j.paper);j.paper=null}
