@@ -65,7 +65,8 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
 }
 import {lake} from '../cunningham'
 import {ground as voxelGround} from '../overworld'
-export function column(x,z,space){if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
+import {height as metroHeight} from '../metro'
+export function column(x,z,space){if(space===14)return metroHeight(x,z);if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
 import {hill} from '../falls'
 import {coast} from '../magnolia'
 function mainland(x,z,space){if(space===13)return coast(x,z);if(space===11)return hill(x,z);if(space===10)return voxelGround(x,z);if(space===9)return lake(x,z);if(space===7&&z>2600){let a=x+5200,b=z-6000,r=Math.hypot(a,b),edge=1350+95*Math.sin(a*.009+b*.003)+52*Math.cos(.017*b)-r;if(edge< -160)return -32;let f=Math.min(1,Math.max(0,(r-196)/240)),n=Math.sin(a*.018+b*.011+1.4*Math.sin(.012*b))+.6*Math.cos(.028*b-.01*a);return Math.max(-32,Math.min(edge*.2,12+f*(26+15*n+4*Math.sin(a*.05+b*.063))+Math.min(1,Math.max(0,(r-162)/17))*.072*Math.sin(a*.61+b*.32))) }
@@ -144,6 +145,7 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
+ if(camera.space==14.){let a=surface(grass,c,5.);let h=c.at.y;let g=mix(vec3f(.18,.34,.07),vec3f(.025,.22,.066),smoothstep(720.,920.,c.at.x));let rock=smoothstep(.15,.5,1.-c.normal.y)+smoothstep(54.,113.,h);let col=mix(mix(vec3f(.82,.62,.32),g,smoothstep(2.,4.8,h)),vec3f(.105,.083,.078),saturate(rock));return Lit(col*(.71+grained(c.at.xz*.043).x*.32+a.color.g),c.at,normalize(c.normal+a.normal*.18),.84,0.,vec3f(0.));}
  if(camera.space==13.){let p=c.at.xz;let x=p.x;let z=p.y;let a=surface(road,c,4.);let n=grained(p*.29).r;let dx=abs(x-60.*round(x/60.));let dz=min(min(abs(z-165.),abs(z+108.)),min(abs(z-45.),abs(z-123.)));let d=min(dx,dz);var col=vec3f(.09,.152,.065);var rough=.89;
  if(abs(x)>307.||z< -115.||z>172.){col=select(vec3f(.38,.245,.143),vec3f(.72,.49,.261),c.at.y<3.9);if(z< -116.&&abs(z+132.+9.*sin(x*.052))<2.6){col=vec3f(.58,.36,.21);}}
  else if(d<4.4||abs(z)<9.||z> -47.&&z<38.||z> -80.&&x> -178.&&x<58.&&z< -46.||x>60.&&x<120.&&z>45.&&z<123.){col=vec3f(.068,.078,.099)+a.color*.13;rough=.33;if(abs(z)<.42&&abs(z)>.12&&dx>5.||abs(z)<9.&&dx<.1&&abs(z)>8.){col=vec3f(.93,.49,.06);}if(abs(abs(z)-4.5)<.08&&fract(x/6.)<.47||abs(dx-6.)<1.3&&abs(z)<8.&&fract(z)>.47||abs(abs(z)-8.6)<.09&&dx>5.){col=vec3f(.73);}}

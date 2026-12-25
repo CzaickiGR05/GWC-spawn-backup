@@ -512,7 +512,7 @@ fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(a
 fn fog(at:vec3f)->vec4f{
  if(camera.space==4.){let across=at.xz-sunDirection().xz*at.y/sunDirection().y;let drift=.5+.5*sin(.51*across.x+.216*across.y+camera.time*.24);return vec4f(.98,.742,.36,.00145*drift*drift*(1.-smoothstep(7.,36.,at.y)));}
  if(camera.space==11.){return vec4f(.66,.751,.94,.00128*(1.-.75*winterDay())*(1.-smoothstep(6.,22.,at.y)));}
- if(camera.space==13.){let mist=.0022*(1.-smoothstep(6.,28.,at.y));return vec4f(vec3f(.43,.54,.58),mist);}
+ if(camera.space==14.){let j=smoothstep(760.,980.,at.x)*smoothstep(240.,410.,at.z);return vec4f(mix(vec3f(.43,.69,.91),vec3f(.79,.69,.49),j),.00074+j*.0024);}if(camera.space==13.){let mist=.0022*(1.-smoothstep(6.,28.,at.y));return vec4f(vec3f(.43,.54,.58),mist);}
  if(u32(camera.space)==9u){// Advect the banks in world space, with finer curls lifted off the lake.
  // Broad stationary banks beyond the near field. No moving, narrow
  // density peaks for the coarser fog cells to resample at the horizon.
@@ -569,12 +569,12 @@ fn valleyGlass(src:vec3f,uv:vec2f)->vec3f{
  return max(vec3f(0.),out*(1.-.23*smoothstep(.055,.48,r))+grain);
 }
 
-fn tonemap(c:vec3f)->vec3f{if(profiledSky(camera.space)){return negative(c);}if(camera.space==13.){return valleyPrint(c);}let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
-fn bloom(c:vec3f)->vec3f{if(profiledSky(camera.space)){return stockBloom(c);}if(camera.space==13.){let h=max(c-.7,vec3f(0.));return h*vec3f(.183,.146,.117)+vec3f(.037,.009,.003)*max(h.g,h.r);}return .14*max(c-.85,vec3f(0.));}
+fn tonemap(c:vec3f)->vec3f{if(camera.space==14.){let a=max(c,vec3f(0.))*vec3f(.87,.81,.76);return vec3f(.009,.021,.039)+.96*a*(2.51*a+.03)/(a*(2.43*a+.59)+.14);}if(profiledSky(camera.space)){return negative(c);}if(camera.space==13.){return valleyPrint(c);}let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
+fn bloom(c:vec3f)->vec3f{if(camera.space==14.){return .15*max(vec3f(0.),c-1.28);}if(profiledSky(camera.space)){return stockBloom(c);}if(camera.space==13.){let h=max(c-.7,vec3f(0.));return h*vec3f(.183,.146,.117)+vec3f(.037,.009,.003)*max(h.g,h.r);}return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
 fn colliderUV(q:vec2f)->vec2f{let pad=.5/max(camera.resolution,vec2f(1.));return clamp(q,pad,1.-pad);}
 fn colliderTap(q:vec2f)->vec4f{return scene(colliderUV(q));}
-fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{if(camera.space==13.){return valleyGlass(pixelMoon,uv);}var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,colliderTap(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
+fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{if(camera.space==14.){let p=uv-.5;return mix(vec3f(dot(pixelMoon,vec3f(.24,.64,.12))),pixelMoon,1.09)*(1.-.13*dot(p,p));}if(camera.space==13.){return valleyGlass(pixelMoon,uv);}var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,colliderTap(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
  if(camera.space==5. && prismPulses_count()>0u){
  let pulse=prismPulses_k(0u);let t=spectrum_phase(pulse);let h=spectrum_height(pulse);
  let r=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);
