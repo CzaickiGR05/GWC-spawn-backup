@@ -2,7 +2,7 @@ export const night=`
 if(spiderBody_cut(c.thing)==98.){
  let p=c.cloth.xyz;let r=reflect(-eye,n);let t=dot(p,vec3f(1.,.45,.65));
  let wave=.5+.5*sin(43.*t+sin(p.y*117.)+4.*r.x);
- if(tag==6.){let u=dot(p,select(vec3f(1.,.035,.45),vec3f(.22,1.,.24),p.y>1.38&&p.z<.105));let grain=sin(1280.*u+sin(t*113.)+sin(774.*u));let col=mix(vec3f(.044,.009,.025),vec3f(.13,.042,.132),wave)*(.84+.32*grain);return Lit(col,c.at,n,.54,.13,col*.21+rim*vec3f(.065,.028,.043));}
+ if(tag==6.){let u=dot(p,select(vec3f(1.,.035,.45),vec3f(.22,1.,.24),p.y>1.38&&p.z<.105));let grain=sin(1280.*u+sin(t*113.)+sin(774.*u));let col=mix(vec3f(.022,.006,.016),vec3f(.07,.025,.079),wave)*(.84+.32*grain);return Lit(col,c.at,n,.54,.13,col*.21+rim*vec3f(.065,.028,.043));}
  if(tag==7.){return Lit(vec3f(.46,.245,.075)*(.77+.26*wave),c.at,n,.34,.78,vec3f(.035,.016,.003));}
  if(tag==8.){return Lit(vec3f(.4,.96,1.),c.at,n,.16,.4,vec3f(.31,1.,1.4));}
  if(tag==2.||tag==22.){return Lit(vec3f(.72,.76,.86),c.at,n,.24,.65,vec3f(.22,.23,.26));}
@@ -29,7 +29,7 @@ export function cosmic(grid){
  gem(0,.982,-.112,.042,.039,.014,.09,7);gem(0,.982,-.124,.028,.025,.006,.09,3);for(let i=0;i<10;i++)gem(.031*cos(T*i/10),.982+.032*sin(T*i/10),-.128,.006,.006,.005,.09,7)
  // swept mantle
  for(let i=0;i<13;i++)grid(88,4,(u,v)=>{let a=T*u,c=cos(a),s=sin(a),f=(i+v)/13;return [(.204-.107*f)*s,1.458-.087*Math.max(0,c)**5+.056*f+.017*s,-(.15-.07*f)*c-.007,1,i===4||i===10?7:6]})
- for(let i=0;i<24;i++)grid(6,40,(u,v)=>{let x=(i+u)/12-1,a=x*PI*6+.55*sin(6*v+2*x);return [x*(.177+.154*v)+.027*sin(6*v+x)*v,1.463-v*(1.16+.071*sin(i*17)+.05*cos(x*7)+.046*sin(PI*u)),.112+.126*v+.033*sin(PI*v)+.025*sin(a)+.01*cos(a*3)-.068*x*x*(1-v),25+5.98*v,6]})
+ for(let i=0;i<24;i++)grid(6,40,(u,v)=>{let x=(i+u)/12-1,a=x*PI*6+.55*sin(6*v+2*x);return [x*(.177+.154*v)+.027*sin(6*v+x)*v,1.463-v*(1.16+v**6*(.071*sin(i*17)+.05*cos(x*7)+.046*sin(PI*u))),.112+.126*v+.033*sin(PI*v)+.025*sin(a)+.01*cos(a*3)-.068*x*x*(1-v),25+5.98*v,6]})
  }}
 }
 export function veil(b,B,C,bone,dt,speed,k,air,seat,duck){let f=b.cosmicFlow??=Array(7).fill(0),target=seat?0:k===20||k===3||k===10||k===19?1:k===4?.21:Math.min(.94,.067*speed+(air?.35:0)+duck*.69),m=time.now
