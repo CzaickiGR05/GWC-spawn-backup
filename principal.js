@@ -1,4 +1,3 @@
-import {equipped} from './outfits'
 import {bondWish} from "./commander"
 import {jackWish} from "./jackProfile"
 import {helenWish} from './helen'
