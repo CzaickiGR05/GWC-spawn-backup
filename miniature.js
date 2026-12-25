@@ -1,8 +1,9 @@
+import {bondShard,bondVertex,bondFragment} from "./bondShard"
 import {closeup} from "./shardStories"
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const ringBleeds=having('astral')
-export const schema='u16',local=true,shader=material({}, {},0,{vertex:`if(miniature(k)==7.){if(v.at.y>.475&&v.at.y<.59&&length(v.at.xz)>.85){let a=camera.time; c.at=toWorld(vec3f(cos(a)*v.at.x+sin(a)*v.at.z,v.at.y,cos(a)*v.at.z-sin(a)*v.at.x),k);}if(v.at.x>1.04){c.at.y+=.07*sin(camera.time*1.7);if(v.at.y>.84){c.at.y+=.075*sin(camera.time*2.+v.at.x*10.);c.at.x+=.043*cos(camera.time*2.);}}}`,fragment:`if(miniature(c.thing)==6. || miniature(c.thing)==1006.){
+export const schema='u16',local=true,shader=material({}, {},0,{vertex:`${bondVertex} else if(miniature(k)==7.){if(v.at.y>.475&&v.at.y<.59&&length(v.at.xz)>.85){let a=camera.time; c.at=toWorld(vec3f(cos(a)*v.at.x+sin(a)*v.at.z,v.at.y,cos(a)*v.at.z-sin(a)*v.at.x),k);}if(v.at.x>1.04){c.at.y+=.07*sin(camera.time*1.7);if(v.at.y>.84){c.at.y+=.075*sin(camera.time*2.+v.at.x*10.);c.at.x+=.043*cos(camera.time*2.);}}}`,fragment:`${bondFragment} else if(miniature(c.thing)==6. || miniature(c.thing)==1006.){
  let p=c.local/max(.001,size_y(c.thing));let d=length((p-vec3f(.08,.615,.205))*vec3f(1.,.77,1.16));
  if(camera.space==12.&&ringBleeds_count()>0u){
   let k=ringBleeds_k(0u);let f=astral_power(k)*select(0.,1.,astral_bleed(k)==6.);
@@ -29,6 +30,7 @@ export const schema='u16',local=true,shader=material({}, {},0,{vertex:`if(miniat
 }`})
 export function mesh(m,l,t){build(m,g=>{
 let i=t.miniature%1000,far=t.miniature>=1000,s=98+i,r=()=>((s=s*16807%2147483647)/2147483647),C=(h,b=.6,c=.1)=>{g.color(b,c,h);g.emissive(b,c,h,.16)},B=(x,y,z,w,h,d)=>g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],.007),P=(x,y,z,a,b,h,n=10)=>g.cylinder([x,y,z],[x,y+h,z],a,b,n),tree=(x,z,h)=>{C(53,.33);P(x,0,z,.03,.02,.3);for(let j=0;j<3;j++){C(i===5?205:158,i===5?.88:.35+j*.06,.07);P(x,h*(.12+j*.21),z,h*(.28-j*.04),0,.46*h,7)}}
+if(i===8)return bondShard(g,far||l>=5,r)
 for(let j=0;j<34;j++){let a=j*2.4,d=Math.sqrt(j/34)*1.23,x=d*Math.sin(a),z=d*Math.cos(a);C(223+r()*42,.25+.23*r(),.05);P(x,-.42-r()*(1.4-d*.75),z,.03,.34,.34,5);let h=.28+r()*(1.4-d*.68);P(x,-h,z,.025,.32,h-.04,6)}
 if(i===7){for(let j=0;j<11;j++){C(46,.84);B(-.19+.3*Math.sin(j*.571),.25,.3*Math.cos(j*.571),.026,1.32,.026)}C(190,.78);P(0,0,0,1.21,1.18,.08,16);C(74,.8);P(0,.08,0,1.09,1,.13,10);C(201,.6);P(-.19,.2,0,.29,.19,1.38,24);for(let j=0;j<13;j++){C(186,.94);P(-.19,.28+j*.1,0,.297-j*.007,.297-j*.007,.024,24)}for(let j=0;j<5;j++){C(212,.48+j*.06);B(-.67+j*.3,.19,-.37,.23,.45+.49*r(),.27)}for(let j of [-.53,.45]){C(33,.67);B(j,.2,.4,.41,.17,.24);C(65,.91);B(j,.37,.4,.5,.04,.3)}C(75,.8);g.torus([0,.44,0],[0,1,0],.91,.028,36);C(54,.88);B(0,.49,.91,.4,.084,.085);C(230,.28);P(1.48,-.33,.32,.04,.48,.55,8);P(1.48,.22,.32,.47,.14,.55,9);C(28,.87);g.emissive('#ff4218',4);P(1.48,.77,.32,.14,.12,.04,9);C(192,.9);B(1.48,-.19,.74,.09,.48,.043);if(far)return
 for(let k=0;k<7;k++){C(40,.81,.03);g.sphere([1.5+.09*Math.sin(k*1.6),.98+k*.083,.3],[.115,.082,.091],8)}
