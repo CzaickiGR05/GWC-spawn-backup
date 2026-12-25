@@ -1,4 +1,5 @@
-export const buffers={winterUniform:new Float32Array([1,0,0,0])}
+import {tier} from './renderChoice'
+export const buffers={gwcBudget:new Float32Array(4),winterUniform:new Float32Array([1,0,0,0])}
 // World-level scene treatment. Custom styles can replace either function independently.
 export const profiles={the_incredibles:{sun:[-.82,-.59,-.31],intensity:2.22,angle:.014,hoverVisualProfileBleed:{ink:[.99,.56,.21],intensity:.83,grain:0}},
  lake:{sun:[-Math.atan2(.166,Math.hypot(.18,1)),Math.atan2(.18,-1),0],intensity:.62,angle:.007,hoverVisualProfileBleed:{ink:[.095,.245,.5],intensity:.42,grain:.006}},
@@ -9,6 +10,9 @@ profiles.marvel_new_york=profiles.marvel
 export const profile=profiles.amity
 import {hour,light} from './falls'
 export function step(){
+ const q=tier(mainCamera?.eye?.own?.voyage)
+ const b=buffers.gwcBudget
+ if(b[0]!==q||!b[3]){b[0]=q;b[1]=q===2?14:42;b[2]=q===2?32:86;b[3]=1;gpu.writeBuffer(b)}
  const s=mainCamera?.at?.space
  if(s===11){buffers.winterUniform[0]=Math.min(1,Math.max(0,(hour()-5.55)*2))*Math.max(0,Math.min(1,(19-hour())*2));gpu.writeBuffer(buffers.winterUniform)}
  let u=Math.min(1,Math.max(0,(-(mainCamera?.at?.x||0)-4980)/3160)),v=u*u*(3-2*u)

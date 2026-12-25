@@ -25,7 +25,14 @@ export const local=true
 function ease(o,x,y,z,k){let r=o.rotation;r.x+=(x-r.x)*k;r.y+=(y-r.y)*k;r.z+=(z-r.z)*k}
 function clear(p){let b=p.starkRig;if(b){for(let o of b.bits)destroy(o);if(b.axis)destroy(b.axis);destroy(b);p.starkRig=null}if(p.jetSound){p.jetSound.stop(.2);p.jetSound=null}p.armor=null}
 import {perform as restingCast} from './habits'
-export function step(dt){for(let p of having('voyage','player')){ for(let [b,x,y,z] of p.unpose||[])if(b.rotation)b.rotation=[x,y,z]
+let checkedMantles=false
+export function step(dt){
+ if(!checkedMantles){checkedMantles=true
+ for(let b of having('alloy','at'))if(b.mark>=160&&b.mark<170&&b.links?.length===2&&!b.bits?.length&&!b.armorMantle){
+ for(let l of b.links)for(let o of [l.arm,l.hand,l.leg,l.foot,l.wing])if(o?.at)destroy(o)
+ if(b.head?.at)destroy(b.head);destroy(b)
+ }}
+ for(let p of having('voyage','player')){ for(let [b,x,y,z] of p.unpose||[])if(b.rotation)b.rotation=[x,y,z]
  p.unpose=[];}baseCastStep(dt);restingCast([4, 5, 6])}
 function baseCastStep(dt){for(let p of having('player','voyage')){let v=p.voyage;if(v.hero===6&&v.inGame&&!p.crossing){if(p.starkRig||p.armor)clear(p);if(p.performer?.avatar&&!v.seat&&!p.deck)stance(p,p.performer,dt);continue}
 if(v.hero>=7||v.hero<4||!v.inGame||p.deck||p.crossing){if(p.starkRig||p.armor){clear(p);if(p.player===me){v.hover=false;v.jet=0}}continue}
