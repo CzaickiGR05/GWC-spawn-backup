@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2390,
-  "updatedAt": "2026-12-25T08:34:59.432Z",
-  "summary": "Gannon’s World Collider connects cast/world selection, missions and shared free roam through voyage state, character-specific rigs and vehicle systems. Space 14’s Municiberg & Nomanisan Island uses surveyed terrain and metro routes; its local city adds surveyed residential walks, driveways and curb cuts.",
+  "basedOnSpecVersion": 2402,
+  "updatedAt": "2026-12-25T09:39:00.897Z",
+  "summary": "Gannon’s World Collider connects cast/world selection, missions and shared free roam through voyage state, character-specific rigs and vehicle systems. Space 14’s Municiberg & Nomanisan Island uses surveyed terrain and metro routes; device-specific graphics tiers now shape scene and world-select rendering.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island; land/ground.js regional terrain, JAWS beach, pier and cargo areas.",
@@ -15,14 +15,14 @@
     "space 14 landmarks include Beta Force HQ, Metroville Stadium, Western View Junior High, Nomanisan volcano/waterfall and Parr Family Home; catalog spawn [-226,6.2,79]."
   ],
   "kit": [
-    "Interface - select.js builds cards/nav/tabs and palette; chrome.js capKey/hint/heading, colliderUI.js smoked panels, wiki.js glass/coral controls; pad.js HUD/touch; relay.js swap wheel; Jack flight uses L3/SHIFT BOOST or BRAKE.",
-    "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js worlds; skins.js fitting; pad.js HUD/touch; intermission.js pause; chart.js map; showroom.js vehicles; soundcheck.js shop.",
+    "Interface - select.js cards/nav/tabs and palette; chrome.js capKey/hint/heading, colliderUI.js smoked panels, wiki.js glass/coral controls; speechSettings.js blue glass panel/graphics picks; pad.js HUD/touch; relay.js wheel.",
+    "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js world ring; speechSettings.js subtitles/audio/graphics settings; skins.js fitting; pad.js HUD; intermission.js pause; chart.js map; showroom.js vehicles; soundcheck.js shop; transitGlass.js portal overlay.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast; Gamma Jack id 26 uses showboat.js, radLimb.js, jackCut.js and radFight.js; Helen 25 elastic.js; Mr. Incredible 24 parrRig.js; municipal.js places boulevard.js, pinnacle.js and frontage.js meshes.",
-    "Pictures - fitting.js live busts, portrait captures and GWC photo cards; design.md specifies no generated 2D art; The Incredibles logo cdn/image-u0w3qzn3m.webp.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; jackProfile.js maps Gamma Jack dialogue and B&W/Toxic Waste reactions to clips; titles.js/orrery.js music; garage.js motor loop; municipal.js city cues.",
-    "Effects/materials - look.js grading/collider effects; profiles.js sun/hover palettes; land/ground.js civicMap and space-14 lawn, road and scored-ground shading; frontage.js warm concrete walks/driveways follow surveyed streets; goldFold.js cape shader.",
-    "Repeated play parts - combat.js dispatches hero attacks (radFight.js for Jack); roam.js emotes/respawn; municipal.js traffic, patrols, station interactions and frontage approaches; gannoid.js pickups; garage.js VUs."
+    "Characters/models - catalog.js cast; Gamma Jack id 26 showboat.js/radLimb.js/jackCut.js/radFight.js; Helen 25 elastic.js; Mr. Incredible 24 parrRig.js; iron.js articulated suit/armorMantle; municipal.js meshes.",
+    "Pictures - fitting.js busts/portraits and GWC photo cards: glass navigation, teal background, coral controls, green captions; no generated 2D art; The Incredibles logo cdn/image-u0w3qzn3m.webp.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; jackProfile.js maps Gamma Jack dialogue/skin reactions; titles.js/orrery.js music; garage.js motor loop; municipal.js city cues.",
+    "Effects/materials - look.js grading/collider effects and tiered scene treatment; profiles.js supplies GWC render budgets; land/ground.js civicMap and space-14 surfaces; frontage.js warm concrete walks/driveways.",
+    "Repeated play parts - combat.js hero dispatch; roam.js emotes/respawn; municipal.js traffic, patrols, station interactions and frontage; gannoid.js pickups; garage.js VUs; transitGlass.js touch shard gate."
   ],
   "roots": [
     "world.yml - ordered tools: municipal then world builders; loadVU before garage; showboat follows elastic and precedes riot; rewind last.",
@@ -30,27 +30,28 @@
     "eye.js / follow.js - local camera and routing among foot, passage and worlds; follow.js frames hero flight/ultimates and vehicle views.",
     "land/ground.js - shared terrain and surfaces; space 14 imports surveyInk.js civic map and metro data; regional builders include magnolia.js for space 13.",
     "titles.js, select.js, pad.js, chart.js, orrery.js - title, cast/world selection, HUD, map and world selector; chrome.js/interactGlass.js/commandLine.js share controls.",
-    "municipal.js - local space-14 scene builder; creates surveyed residential frontage.js instances alongside boulevard.js and landmark meshes."
+    "municipal.js - local space-14 scene builder; creates surveyed residential frontage.js instances alongside boulevard.js and landmark meshes.",
+    "voyage.js - player destination/mode state and space transfers; imports transitGlass.js to gate touch-device arrivals until the destination renders."
   ],
   "shared": [
     "catalog.js - cast/world registry, economy and LevelManager; registers Gamma Jack id 26 and space 14; select.js, voyage.js, fitting.js, combat and rigs consume cast data.",
     "jackProfile.js - Gamma Jack id 26 dialogue/voice, Iconic/B&W/Toxic Waste skins, Beta Force HQ OWL and five inactive LBO levels; catalog.js imports jack and toggles unlock with economy.",
-    "metro.js - 2 m-per-survey-unit conversion P, stops/coast/isle/height/routes/runway; Parr Family Home stop/level lot shifted to [-741,18]; municipal.js, frontage.js, topo.js, relief.js and catalog/chart consume it.",
+    "metro.js - 2 m-per-survey-unit conversion P, stops/coast/isle/height/routes/runway; clear() uses 64 m streetGrid candidate buckets for surveyed roads; municipal.js, frontage.js, topo.js, relief.js and catalog/chart consume it.",
     "surveyInk.js - raster civic street/runway map from metro.js; land/ground.js exposes it as civicMap texture for space-14 terrain shading.",
-    "profiles.js - world sun and hoverVisualBleed palettes; profiles.step updates lighting; look.js, orrery.js and world renderers consume profiles/buffers.",
+    "profiles.js - world sun/hover palettes and gwcBudget GPU buffer; step() updates render tier budget; look.js shader reads it, tier() comes from renderChoice.js.",
+    "renderChoice.js - preference() selects desktopLook/tabletLook/phoneLook by device; tier(v) resolves saved creator choice or device default; speechSettings.js and profiles.js import it.",
     "fleet.js / outfits.js - VU registry and equipped skins; motorArt.js, garage.js, showroom.js, actors.js and chassis.js consume vehicle/skin definitions; showboat.js uses equipped(p,jack).",
-    "modular.js - Elasticycle gap/assemble/seat state shared by garage.js, chassis.js, actors.js and hero rigs; fitting.js caches live portraits and stage busts.",
-    "hamlets.js - village pins, routing and lot placement; overworld.js, blocks.js, fieldwork.js, market.js and voxelTrip.js consume it."
+    "modular.js - Elasticycle gap/assemble/seat state shared by garage.js, chassis.js, actors.js and hero rigs; fitting.js caches live portraits and stage busts."
   ],
   "ownership": [
-    "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation, crossing and Gannoid balance; gates movement outside play/showroom.",
+    "voyage.js on you.yml - per-player desktopLook/tabletLook/phoneLook graphics choices plus destination, hero, mode, story, combat/navigation, crossing and Gannoid balance.",
     "catalog.js / jackProfile.js - cast/world metadata; Gamma Jack is hero 26, id gamma_jack, Iconic default plus B&W and locked GWCOG Toxic Waste skins.",
     "radFight.js - writes p.rad radiation, beam, combo, heat, flight-combat and ultimate state; consumes targets and dispatches hit/damage effects for hero 26.",
     "showboat.js - spawns/poses Gamma Jack fitting/live actor body bits; selects jackCut part ranges and goldFold cape slot from equipped skin; radLimb.js draws articulated limbs.",
     "walk.js - player movement schema includes radDown; calls radAir.js for Gamma Jack glide/flight; follow.js adjusts shoulder camera from p.rad.",
     "lastShot.js - deathSeconds range and franchise ending director; rewind.js draws local death presentation from voyage/cast labels and reason.",
     "municipal.js schema bool, local true - creates space-14 scene/traffic and patrol state; spawns frontage {x,z,yaw,type} approach things and landmark meshes.",
-    "frontage.js schema {x:f32,z:f32,yaw:f32,type:u8}, local true - mesh draws terrain-following walk/drive strips from metro.js street edges; type selects ordinary, estate, modern or Parr geometry."
+    "transitGlass.js - writes p.aligningGate and owns temporary touch-gate UI/readiness state; voyage.js starts/gates it, walk.js stops movement while aligningGate is true."
   ],
   "flows": [
     "world.yml → municipal, world builders, libraries and character tools; loadVU precedes garage; showboat follows elastic and precedes riot; rewind last.",
@@ -59,22 +60,22 @@
     "select.js reads catalog.js cast/world data; fitting.js stages live rigs in space 5 and caches portraits; skins.js saves activeSkinId per player/character.",
     "combat.js hero dispatch → radFight.js for hero 26, stretchFight for 25 and parrFight for 24; radFight reads realm/umRate/fracture/principal and writes Jack combat state.",
     "walk.js → radAir.fly for Jack jump-tap flight, cruise and dive; showboat.js reads p.rad and positions his actor; follow.js reads p.rad for camera framing.",
-    "pad.js reads hero 26 flight state p.rad.fly/cruise and displays L3 BRAKE/BOOST (SHIFT BOOST off-pad); otherwise the control is GIMMICK; radFight.js supplies charge/heat for HUD meter.",
-    "relay.js wheel reads hero 26 p.rad.fly/cruise: in flight L3 selects BOOST/BRAKE and opens no swap on L3 alone; on ground the wheel retains hero swap; pad.js also displays flight action.",
+    "pad.js reads hero 26 flight state p.rad.fly/cruise and displays L3 BRAKE/BOOST; relay.js preserves ground L3 swap; radFight.js supplies charge/heat for HUD meter.",
     "catalog.js imports metro.js stops for space-14 world metadata/OWLs; chart.js reads stops; municipal.js builds local city when inGame in space 14.",
     "land/ground.js imports surveyInk.js, which rasterizes metro.js streets/runway; civicMap colors space-14 terrain; lawn/road shading and relief.js sample ground.",
     "municipal.js spawns boulevard/pinnacle/canopy/westView, butterflyHouse and frontage; frontage.js reads metro.js streets/height and draws approaches aligned to surveyed edges.",
-    "municipal.js creates Nomanisan vent, cataract, cotton-cloud and coast-break things; vent.js/cataract.js/cotton.js/surfBreak.js render them; fx/emit supplies plume effects."
+    "speechSettings.js writes the selected per-device voyage graphics field; renderChoice.js tier() reads it; profiles.js writes gwcBudget and look.js consumes budget for lighting, wear and post effects.",
+    "voyage.js starts transitGlass.js for relevant touch arrivals; gate() waits for destination frame/build readiness, sets p.aligningGate; walk.js zeros movement until gate closes."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack double-tap flight, cruise and dive; space 13 retains doorway threshold stride.",
+    "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack double-tap flight, cruise and dive; aligningGate suspends movement during touch arrival.",
     "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; fitting suspends roam.",
     "combat.js / wreck.js and hero controllers - attacks vary by hero; Gamma Jack beams, melee/radiance and radial ultimate in radFight.js; hero powers and enemy rules stay per-controller.",
-    "showboat.js / radLimb.js / jackCut.js - Gamma Jack distinct articulated skeleton and fitted pose; outfits vary his Iconic gold/blue, grayscale B&W and Toxic Waste sludge suit/cape/effects.",
+    "showboat.js / radLimb.js / jackCut.js - Gamma Jack distinct articulated skeleton and fitted pose; outfits vary Iconic gold/blue, grayscale B&W and Toxic Waste sludge suit/cape/effects.",
     "train.js / parrRig.js / superCut.js - Mr. Incredible tackles, guards, haymakers and throws debris; articulated body parts animate his separate skeleton.",
     "sling.js / elastic.js / stretch.js - Helen hero 25 snaps, glides/parachutes, zip-moves and pulls a Runaway Train ultimate on her own modular skeleton.",
     "municipal.js / metro.js - surveyed space-14 terrain and streets; traffic follows route paths; stops, Western View school/stadium, Parr home and island landmarks vary by location.",
-    "municipal.js / boulevard.js / pinnacle.js / frontage.js - city blocks and landmarks vary by index/location; residential frontage types fit sidewalks, curb dips and walks to surveyed street edges."
+    "orrery.js - each world keeps a shard bound to its miniature; selection/filter changes reposition or remove shards rather than reassigning a live shard's model."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -84,9 +85,9 @@
     "Spaces 1, 4, 7, 9, 10, 11, 13 and 14 hold regions; staging 2, cast preview 3, fitting/showroom 5 and world selector 12 remain distinct.",
     "world.yml ordering matters: municipal first, loadVU before garage; character tools end parrRig → elastic → showboat → riot; rewind last.",
     "Voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13, 8→space 14; roam respawn/cast-return and voyage transfer are distinct routes.",
-    "Space-14 surveyed coordinates convert with metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, civicInk, streets/coast/isle/runway, stops and Parr lot share this meter-space.",
+    "Space-14 surveyed coordinates convert with metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, civicInk, streets/coast/isle/runway, stops and Parr lot share this meter-space; clear() uses streetGrid for default streets.",
     "The Incredibles catalog spawn is [14,-226,6.2,79]; first ten of 14 metro.js stops are OWLs; Gamma Jack is hero 26, with five inactive LBO levels.",
-    "Jack flight controller mapping: pad.js HUD shows L3 BOOST/BRAKE or SHIFT BOOST; relay.js reserves L3 for boost/brake while cruising, preserving ground L3 swap behavior."
+    "renderChoice.js maps device class to per-player desktopLook/tabletLook/phoneLook (saved value minus one, otherwise desktop/tablet/phone tier); profiles.gwcBudget is the shared GPU uniform read by look.js."
   ],
-  "basedOnManifest": "e198ed53bbcb85b05f850311d0ef4f9d1893db475174a5735b528d0228d58fb6"
+  "basedOnManifest": "e98543a73b059868f6d91d3ec8219e2a50648fb7000b884bd3c210dd955865b1"
 }
