@@ -7,7 +7,7 @@ import {hitRide} from './damage'
 import {breakable,smash} from './fracture'
 import {alarm} from './reactions'
 import {shockWind} from './breeze'
-import {clearance} from './atlas007'
+import {sites,clearance} from './atlas007'
 import {sound} from './heroMix'
 const {max,min,hypot,sin,cos,abs,atan2}=Math
 function mat(s,h){let {x,y,z,thing:b}=h
@@ -17,9 +17,16 @@ function mat(s,h){let {x,y,z,thing:b}=h
  if(b?.grove007!==undefined||b?.fanPalm!==undefined||b?.tackle===2||b?.royale===5||breakable(b)&&s!==1)return 'wood'
  if(s===1)return surface(b,x,y,z)
  if(s===15){
+  let [,cx,cz,base]=sites[2],X=x-cx,Z=z-cz,R=hypot(X,Z-24)
+  if(abs(X)<86&&Z>-80&&Z<43){
+   if(h.ny>.62&&y>base-.45&&y<base+.36){if(R<18){h.y=base+(R<9?.224:.12);return R<9?'stone':'road'}
+    if(Z<38){h.y=base+.06;return 'stone'}}
+   if(b?.station007&&abs(Z-24)<5.6&&abs(X)<5.6&&h.ny>.65){h.y=base+.92;return 'water'}
+   if(b?.station007&&abs(Z+7)<.14&&abs(abs(X)-8)<3.18&&y-base>1&&y-base<7.7){h.glaze=.202;return 'glass'}
+  }
   if(b?.district007&&abs(h.ny)<.2){let r=b.rotation?.y||0,X=x-b.at.x,Z=z-b.at.z,u=X*cos(r)-Z*sin(r),v=X*sin(r)+Z*cos(r),across=abs(u)>7.77?v:u,dy=y-b.at.y+b.size.y*.5-2
    if(abs(across-Math.round(across/2.88)*2.88)<.77&&dy>0&&abs(dy%3.55-1.88)<1.08){h.glaze=.085;return 'glass'}}
-  if(h.ny>.67&&!b)return clearance(x,z)<10?'road':y<2?'sand':'grass'
+  if(h.ny>.67&&!b){if(clearance(x,z)<9.8){h.y+=.159;return 'road'}return y<2?'sand':'grass'}
   if(b?.offshore||b?.pelagic!==undefined||b?.motorway!==undefined)return 'metal'
   return 'stone'
  }
@@ -77,7 +84,7 @@ export function blastContact(p,A,r,style){let [s,x,y,z]=A,hot=style===2,slam=sty
  if(s===1)for(let type of ['strand','cape'])for(let b of near(A,r+1,type)){let dx=b.at.x-x,dz=b.at.z-z;if(breakable(b))smash(b,(hot?177:slam?82:46)*max(.18,1-hypot(dx,dz)/(r+1)),dx,dz,!hot)}
  let B=raycast([s,x,y+1.24,z],[0,-1,0],3.9,p),ground=B?{...B}:null
  if(ground){let wet=[1,4,7,9,11,13,14,15].includes(s)&&ground.y<level(s,x,z);if(wet){ground.wet=true;ground.y=level(s,x,z)}let kind=impact(p,ground,slam?3.5:hot?4:1.75,true)
- if(!wet&&(slam||hot)&&['road','stone','wood'].includes(kind))spawn({at:[s,x,ground.y+.019,z],rotation:[-Math.atan2(ground.ny,hypot(ground.nx,ground.nz)),atan2(ground.nx,ground.nz),t%6.28],size:hot?[4.5,4.5,1]:[2.6,2.6,1],passable:true,fault007:true,ends:t+30})}
+ if(!wet&&(slam||hot)&&['road','stone','wood'].includes(kind))spawn({at:[s,x,ground.y+.014,z],rotation:[-Math.atan2(ground.ny,hypot(ground.nx,ground.nz)),atan2(ground.nx,ground.nz),t%6.28],size:hot?[4.5,4.5,1]:[2.6,2.6,1],passable:true,fault007:true,ends:t+30})}
  let touched=new Set(),count=0
  for(let i=0;i<14;i++){let angle=i*2.4,D=[sin(angle),i%3*.18-.11,cos(angle)],h=raycast([s,x,y+.62,z],D,r,p);if(!h||!h.thing||h.thing.player||h.thing.pedestrian||h.thing.locals||touched.has(h.thing))continue;touched.add(h.thing);impact(p,{...h},hot?2.65:1.2,count>0);if(++count>=4)break}
 }
