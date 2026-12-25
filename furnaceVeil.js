@@ -10,5 +10,5 @@ fn fragment(c:VertexOutput)->vec4f{
  let q=c.q;let t=camera.time;let strength=max(0.,1.-dot(q,q));
  let d=sin(q.y*21.-t*14.+2.*sin(q.x*12.+t*6.));let offset=vec2f(d,sin(17.*q.x+2.*d-t*5.));
  let uv=c.pixel.xy/camera.resolution;
- return vec4f(scene(uv+offset*strength*.004).rgb+vec3f(.27,.062,.001)*strength,.47*strength);
+ return vec4f(colliderTap(uv+offset*strength*.004).rgb+vec3f(.27,.062,.001)*strength,.47*strength);
 }`
