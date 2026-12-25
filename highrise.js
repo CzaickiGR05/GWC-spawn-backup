@@ -1,3 +1,4 @@
+export const detailRange=[1,1]
 export const rattles=having("paneWave","at")
 export const schema='u8'
 export const surfaces={masonry:'cdn/texture-weathered-new-york-red-brick-mortar.png.pbr.json'}

@@ -1,3 +1,4 @@
+export const detailRange=[1,1]
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='bool',bounds=132
