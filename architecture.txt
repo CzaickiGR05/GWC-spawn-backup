@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2298,
-  "updatedAt": "2026-12-25T06:48:55.418Z",
-  "summary": "Gannon’s World Collider connects cast selection, franchise worlds, missions, free roam and vehicle play. voyage/player state feeds world builders, combat, rigs, vehicles and UI; shared catalogs and finish mapping keep cast, wardrobe and rendering aligned.",
+  "basedOnSpecVersion": 2330,
+  "updatedAt": "2026-12-25T07:13:06.950Z",
+  "summary": "Gannon’s World Collider connects cast selection, franchise worlds, missions, free roam and vehicle play. voyage/player state feeds world builders, combat, rigs, vehicles and UI; catalog and fitting align cast, wardrobe and rendering, now including Helen Parr’s separate elastic body and attacks.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island; land/ground.js and regional builders supply terrain; JAWS beach, pier and cargo areas.",
@@ -16,18 +16,18 @@
   ],
   "kit": [
     "Interface - select.js box/button builds cards, nav/foot tabs and palette; chrome.js capKey/hint/heading; colliderUI.js smoked/active panels; wiki.js backdrop/coastUI/pill/hudPlate: navy, ice-cyan, coral GWC.",
-    "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js selector/dioramas; skins.js wardrobe; pad.js HUD/touch controls; intermission.js pause; chart.js map; showroom.js VU specs; soundcheck.js shop.",
+    "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js selector/dioramas; skins.js fitting wardrobe; pad.js HUD/touch controls; intermission.js pause; chart.js map; showroom.js VU specs; soundcheck.js shop.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
-    "Characters/models - catalog.js cast; fitting.js stages busts/roster actors in space 5; parrRig.js Mr. Incredible; fleet.js id 50, motorArt.js/coachwork.js Incredibile; miniature.js/shardStories.js dioramas.",
-    "Pictures - fitting.js portraits/headshots, live busts and cards; procedural signs/handbills via printBudget.js; toniRoom.js logo cdn/value.97cf4984bdd0241c57a5d86b80319a2f89c22eeeb7bea5a9c88f4bb28ce9383c.png.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; titles.js/orrery.js music; threshold.js bungalow; coupe.js pneumatic-pressure-release-hiss; coupeLines.js cast reactions.",
-    "Effects/materials - profiles.js sun/hoverVisualBleed; look.js grading and bounded colliderTap; materialPool.js interiorPBR stone/oak/brick/walnut/fabric/leather/slate CDN paths; printBudget.js touch canvas scale.",
-    "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VUs; voxelTrip.js hamlets/residents/doors; soundcheck.js instrument hits/co-op; Green Man wishes; train.js attacks and Incredibile transformation."
+    "Characters/models - catalog.js cast; fitting.js stages live busts in space 5; Helen id 25 uses elastic.js, stretch.js body cuts and satin.js sleeves; parrRig.js Mr. Incredible; fleet.js id 50 Incredibile.",
+    "Pictures - fitting.js portraits/headshots, live busts and photo cards; design.md says no generated 2D art; Helen card cdn/value.a76790160552a6a8061a73c23aa41e1af0fcddead7faa3209154d2d651a7701a.webp.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; helenVoice.js maps Helen lines/clips; titles.js/orrery.js music; sling.js train rumble cdn/sfx-high-speed-train-metallic-rumble-and-skidding-sparks.mp3.",
+    "Effects/materials - profiles.js sun/hoverVisualBleed; look.js grading/colliderTap; materialPool.js interior PBR; cosmicThread.js Spider cosmic cape geometry/flow; satin.js custom animated sheen shader.",
+    "Repeated play parts - gannoid.js pickups/wallet; chassis.js/garage.js VUs; voxelTrip.js hamlets/residents/doors; soundcheck.js instrument hits; train.js attacks; sling.js elastic snap, glide/zip and Runaway Train."
   ],
   "roots": [
-    "world.yml - ordered tools start sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny, lib/land; loadVU before garage; rewind last.",
+    "world.yml - ordered tools start sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny, lib/land; loadVU before garage; rigs end parrRig, elastic, riot; rewind last.",
     "you.yml - player properties/tools start walk, voyage and body; movement/session/performer state is read by scene, combat and drawing tools.",
-    "eye.js / follow.js - local camera and routing among foot, passage, orrery, pool, coaster and piloted VUs; follow.js frames shops; driveView.js vehicle views.",
+    "eye.js / follow.js - local camera and routing among foot, passage, orrery, pool, coaster and piloted VUs; follow.js frames shops and Helen’s ultimate/glide; driveView.js vehicle views.",
     "land/ground.js - shared terrain/surfaces; relief.js samples chart ground; space 7 alberta.js, 9 cunningham.js, 10 overworld.js, 11 falls.js, 13 magnolia.js coast.",
     "titles.js, select.js, pad.js, chart.js and orrery.js - title, cast/world selection, HUD, map and world selector; chrome.js/interactGlass.js/commandLine.js share controls.",
     "intermission.js / showroom.js - pause and fleet catalog; garage.js deploys selected vehicles; vuWindow.js renders modal live view.",
@@ -35,48 +35,48 @@
     "catalog.js - cast/world registry, economy and LevelManager; feeds selection, voyage, fitting, combat and character rigs."
   ],
   "shared": [
-    "catalog.js - cast/world registry, economy and LevelManager for select.js, voyage.js, relay.js, fleet.js and crests.js; Marvel is Earth-1205; magnoliaLines.js supplies Obsession dialogue.",
+    "catalog.js - cast/world registry, economy and LevelManager for select.js, voyage.js, relay.js, fleet.js and crests.js; Marvel is Earth-1205; registers Helen id 25 and Obsession dialogue/world metadata.",
     "magnolia.js / mapBlocks.js - Obsession coast, stops, roads, stores, homes and skyline; land/ground.js, chart.js and sunset.js consume it.",
     "profiles.js - world sun and hoverVisualBleed palettes; profiles.step() updates light/sun; look.js, orrery.js, lakeWorld.js, spatter.js and cove.js consume profiles/buffers.",
     "alpha.js / stripeVoice.js - Stripe cast/skin/world hook and voice; catalog.js registers voice, stripeRig.js reads character data and seats Stripe on Gizmo’s booster.",
     "fleet.js / outfits.js - vehicle registry (Incredibile id 50, ownerCharacter Mr. Incredible) and equipped skins; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them.",
     "fitting.js caches busts/turntables and captures space-5 portraits; rosterBusts keeps live actors visible during retries; alloy.js handles Doom/monarch cuts; courtVisor.js mask geometry.",
     "hamlets.js owns three village pins, routing, plots and lot placement; overworld.js, blocks.js, fieldwork.js, market.js and voxelTrip.js consume it.",
-    "finishMap.js resolves wardrobe finish aliases and maps ink passes; catalog.js binds skin finishes, printRun.js maps editions, howlettRig.js/spiderBody.js select ink indices."
+    "finishMap.js resolves wardrobe finish aliases/ink passes; catalog.js binds skin finishes, printRun.js maps editions, howlettRig.js/spiderBody.js select ink; spiderBody.js uses cosmicThread.js for cut 98."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation, crossing and Gannoid balance; gates movement outside play/showroom; favKey/filterKey bind P/Y.",
-    "catalog.js / alpha.js / wishProfile.js / doomProfile.js / parrProfile.js - cast/world metadata, economy, character profile/dialogue and Mr. Incredible id 24 data; catalog binds resolved wardrobe finishes.",
+    "catalog.js / helen.js / alpha.js / wishProfile.js / doomProfile.js / parrProfile.js - cast/world and character metadata; Helen is hero 25 with Standard skin, dialogue and Elasticycle metadata.",
     "lastShot.js - deathSeconds range and franchise ending director; rewind.js draws local death presentation from voyage, cast/world labels and reason, apart from Amity finalTake.",
-    "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; spiderProfile.js / spiderBody.js own Spider skin records, gwenFlow, poses1967, ink, cut and rows.",
-    "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js, wishRig.js and parrRig.js - cast forms/poses; parrRig owns articulated bits and reads p.parr/motion/voyage/outfits.",
-    "train.js writes p.parr combat/action state; roam.js adds emote fields. combat.js routes hero 24 attacks here; trauma.js, follow.js and parrRig.js read it.",
+    "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; spiderProfile.js / spiderBody.js own Spider skin records, poses, ink, cuts and rows.",
+    "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js, wishRig.js and parrRig.js - cast forms/poses; parrRig owns Mr. Incredible parts and reads p.parr/motion/voyage/outfits.",
+    "train.js writes p.parr combat/action state; elastic.js creates Helen’s p.mother body bits and reads p.elasticState; stretch.js owns u8 superCut geometry, satin.js owns joint/tip/leg/side shader fields.",
     "coupe.js schema coupe {start:time, hero:bool, door:f32, wheel:f32}; phase/sport/pilot/axles/panels drive form and parts; coachwork.js defines body layouts; coupeGlass.js panes 53/54.",
     "pad.js draws HUD and writes touchDown/touchWing/touchDash/showGestures and returned action flags; garage.js owns VU placement, seat, driving and local driver controls."
   ],
   "flows": [
-    "world.yml → sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny; loadVU before garage; rigs end mogRig → stripeRig → wishRig → parrRig → riot; rewind last.",
+    "world.yml → sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny; loadVU before garage; rigs end mogRig → stripeRig → wishRig → parrRig → elastic → riot; rewind last.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion draw/move; portraitBody syncs actors.js; performer tools render bodies.",
     "voyage.js mode 0 title → titles.js/arrival.js and follow.js; mode 2 → select.js/orrery.js; destination choice transfers to play mode.",
     "voyage.js calls gannoid.trails outside transfer; gannoid.js reads voyage region/economy and builds pickups; foot/VU collection updates player wallet.",
-    "select.js draws cast/profile/search; catalog.js feeds selection, fitting, roam and rigs; fitting.js caches cards and stages live roster busts in space 5.",
-    "catalog.js → outfits.equipped and cast/skin renderers; skins.js saves activeSkinId per player/character; fitting.js/company.js use Doom regalia; wishRig.js reads equipped(p,nikki) and spawns nightCut parts.",
-    "roam.js dispatches emotes and reads lastShot on KO; hero 24 emotes set p.parr; rewind.js reads local death state except mission retry; catalog.js imports Stripe/alphaVoice.",
+    "select.js draws cast/profile/search; catalog.js feeds selection, fitting, voyage and rigs; fitting.js caches cards and stages live roster busts in space 5.",
+    "catalog.js → outfits.equipped and cast/skin renderers; skins.js saves activeSkinId per player/character; fitting.js captures live rigs; wishRig.js reads equipped(p,nikki) and spawns nightCut parts.",
+    "roam.js dispatches emotes and reads lastShot on KO; hero 25 emotes set p.elasticState; principal.js queues Helen wishes/voice; rewind.js reads local death state except mission retry.",
+    "walk.js calls sling.js elasticMove for hero 25; combat.js calls stretchFight, writing p.elasticState; elastic.js reads it to pose p.mother body bits, while follow.js reframes glide/ultimate.",
     "combat.js sends voyage.hero===24 to train.parrFight; train reads p.parr/motion/voyage and calls realmHit, damageCrate, damageShark, landed and smash; impacts spawn effects/debris.",
-    "walk.js calls train.driveBob for hero 24; parrRig.step creates body cuts during hero 24 play, reading p.parr, motion, fall, voyage and outfit; trauma.js reads p.parr guard/ram.",
     "garage.js spawns fleet VU 50 with coupe; pilot() toggles coupe.hero/start and sends dialogue; panels() lays out coachwork/axles/glass; driveView.js and actors.js follow its seat.",
     "pad.js returns touch actions and wardrobe/emote controls; garage.js handles nearby vehicle interaction and separate driver controls; interactGlass.js supplies active-device prompt labels.",
-    "catalog.js binds skin shaderProfile/resolvedFinish via finishMap.js; printRun.js, howlettRig.js and spiderBody.js resolve that source label at edition/ink dispatch."
+    "catalog.js binds skin shaderProfile/resolvedFinish via finishMap.js; printRun.js, howlettRig.js and spiderBody.js resolve that source label at edition/ink dispatch; spiderBody cut 98 calls cosmicThread.js."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; space 13 adds shallow-edge swim exit/jump; threshold-controlled homeStride carries players through bungalow doorway.",
     "voyage.js and roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle seat vary by destination/hero/state; principal.js queues speech; fitting suspends roam.",
     "combat.js / wreck.js and hero controllers - attacks vary by hero; Stripe gets claws/third-strike limbs, water/sun/midnight rules and snow-plow takeover; plunge.js aerial melee/landings and Gannoid rewards.",
     "train.js / parrRig.js / superCut.js - Mr. Incredible uses tackle, guard, three haymakers, thrown debris and a train-pull ultimate; articulated body parts animate his separate skeleton.",
+    "sling.js / elastic.js / stretch.js - Helen hero 25 snaps, glides/parachutes, zip-moves and pulls a Runaway Train ultimate; elastic.js poses her own changing modular skeleton, distinct from Mr. Incredible.",
     "wishFight.js / wishRig.js / nightCut.js - Nikki hero 23 throws vinyl and masonry, fixates/grabs and uses brick ultimate; profile selects gear and modular body cuts on her own skeleton.",
     "spiderStage.js / spiderBody.js / silkFight.js / aerial.js - Peter, Gwen and Venom movement, wall crawl, mantle, web attacks and poses vary by cast; swing/air-zip needs nearby solid contact.",
-    "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose, attack and cut; friday.js / cleave.js / lakeCuts.js vary Jason gear/wear.",
-    "garage.js / coupe.js / coachwork.js - fleet VUs share handling/body rendering; id 50 Incredibile varies civilian/hero form over 1.8 s, door position and wheel steering through coupe fields."
+    "osborn.js / pumpkin.js and eddie.js / hive.js / nightwear.js - Goblin flight/bombs and Venom traversal/ooze vary by pose and cut; friday.js / cleave.js / lakeCuts.js vary Jason gear/wear; garage.js / coupe.js vary VU form."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -84,11 +84,11 @@
   ],
   "migrationNotes": [
     "Spaces 1, 4, 7, 9, 10, 11 and 13 hold regions; staging 2, cast preview 3, fitting/showroom 5 and world orrery 12 stay distinct.",
-    "world.yml order: sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny; coach follows irisGate; rigs end parrRig → riot; rewind last.",
+    "world.yml order: sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny; coach follows irisGate; rigs end parrRig → elastic → riot; rewind last.",
     "voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13; roam respawn/cast-return and voyage transfer are distinct routes.",
-    "Earth-1205 now starts in space 7; catalog.js binds finishes but preserves source shaderProfile labels, resolving aliases only in material/edition dispatch.",
-    "pad.js separates touch HUD actions from garage.js driver controls; vehicle camera badge and touch prompts must not obscure speedometer or thumb controls.",
+    "Earth-1205 starts in space 7; catalog.js binds finishes but preserves source shaderProfile labels, resolving aliases only in material/edition dispatch.",
+    "Helen is cast id 25 / voyage.hero 25; walk.js and combat.js call sling.js, elastic.js owns the separate body; her home, Elasticycle and five campaign levels are catalog metadata only.",
     "fitting.js rosterBusts stages captures only with the space-5 camera; keep actors visible during capture retries and cached portrait cards behind selection cards."
   ],
-  "basedOnManifest": "1f6bd3672f3a7085c0135a1df40a0543e828d89df9f7265b6102d6851616774f"
+  "basedOnManifest": "d3ddc06e55b3c33f500c88a48b0750f8505c9c0dd99c3c81159d25e585413f10"
 }
