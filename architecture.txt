@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2351,
-  "updatedAt": "2026-12-25T07:31:34.345Z",
-  "summary": "Gannon’s World Collider joins cast/world selection, franchise spaces, missions and free roam with shared voyage state, character rigs and vehicles. Municiberg & Nomanisan Island is a new playable free-roam space built by municipal.js from metro.js data, with catalog and chart integrating its world and stops.",
+  "basedOnSpecVersion": 2357,
+  "updatedAt": "2026-12-25T07:35:16.183Z",
+  "summary": "Gannon’s World Collider joins cast/world selection, franchise spaces, missions and free roam through shared voyage state, character rigs and vehicles. The Incredibles’ Municiberg and Nomanisan Island occupies space 14; metro.js now supplies a surveyed, life-size terrain and street plan consumed by the city builders, terrain/map drawing and catalog.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island; land/ground.js and regional builders supply terrain; JAWS beach, pier and cargo areas.",
@@ -12,13 +12,13 @@
     "space 5 - fitting/showroom studio; fitting.js stages rigs, plinth and studioWall for portraits/turntables; showroom.js renders fleet selections.",
     "space 7 - Marvel Earth-1205 and linked sites; space 9 Crystal Lake; space 10 Minecraft Overworld; space 11 Kingston Falls & NYC.",
     "space 13 - Obsession Valley: Magnolia Blvd, Nikki’s bungalow, Cassell’s Music [-165,*,-47], Green Man [-77,*,-25], Little Toni’s [21,*,-25]; magnolia.js coast.",
-    "space 14 - Municiberg & Nomanisan Island; catalog.js starts at [-219,6.2,91], municipal.js builds city/island, metro.js supplies terrain and 14 stops, chart.js maps pins."
+    "space 14 - Municiberg & Nomanisan Island; municipal.js builds city, roads, buildings, traffic and stops from metro.js; chart.js/relief.js map terrain. Catalog spawn [-226,6.2,79]."
   ],
   "kit": [
     "Interface - select.js box/button builds cards, nav/foot tabs and palette; chrome.js capKey/hint/heading; colliderUI.js smoked panels; wiki.js backdrop/coastUI/pill/hudPlate: navy, ice-cyan, coral GWC.",
     "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js selector/dioramas; skins.js wardrobe; pad.js HUD/touch; intermission.js pause; chart.js map; showroom.js VU specs; soundcheck.js shop.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
-    "Characters/models - catalog.js cast; Helen id 25 uses elastic.js/stretch.js/satin.js; Mr. Incredible hero 24 uses parrRig.js/train.js; boulevard.js and pinnacle.js mesh Municiberg scenery; fleet id 80 Elasticycle via devtech.js.",
+    "Characters/models - catalog.js cast; Helen id 25 uses elastic.js/stretch.js/satin.js; Mr. Incredible hero 24 uses parrRig.js/train.js; boulevard.js/pinnacle.js mesh city, train, buildings and landmarks; fleet id 80 Elasticycle via devtech.js.",
     "Pictures - fitting.js portraits/headshots, live busts and photo cards; design.md says no generated 2D art; world logo cdn/image-u0w3qzn3m.webp identifies The Incredibles selection.",
     "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; helenVoice.js maps Helen clips; titles.js/orrery.js music; garage.js electric-motorcycle loop; municipal.js uses midScore.js tracks and metal/chime cues.",
     "Effects/materials - profiles.js sun/hoverVisualBleed; look.js grading/colliderTap; materialPool.js interior PBR; cosmicThread.js cape; chiffon.js/drape.js cloth shaders; municipal.js places fanPalm, fx/emit and light/lamp scenery.",
@@ -32,11 +32,11 @@
     "titles.js, select.js, pad.js, chart.js and orrery.js - title, cast/world selection, HUD, map and world selector; chrome.js/interactGlass.js/commandLine.js share controls.",
     "intermission.js / showroom.js - pause and fleet catalog; garage.js deploys VUs and owns rider seating; motorArt.js dispatches models, devtech.js builds Elasticycle, modular.js controls its split.",
     "sunset.js - space-13 scene; imports supper/entry from trattoria.js, Cassell’s soundcheck.js, Green Man greenWalk.js and bungalow threshold.js; follow.js frames shops.",
-    "catalog.js - cast/world registry, economy and LevelManager; feeds selection, voyage, fitting, combat and rigs; metro.js provides space-14 world stops."
+    "catalog.js - cast/world registry, economy and LevelManager; feeds selection, voyage, fitting, combat and rigs; metro.js supplies space-14 world stops."
   ],
   "shared": [
-    "catalog.js - cast/world registry, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; The Incredibles world registers space 14, logo, spawn, stops and cast vehicles.",
-    "metro.js - Municiberg stops, coast/streets, height and curve; municipal.js builds world geometry/traffic, chart.js maps all stops, catalog.js registers first ten as OWLs.",
+    "catalog.js - cast/world registry, economy and LevelManager; select.js, voyage.js, relay.js, fleet.js and crests.js consume it; The Incredibles registers space 14, logo, spawn, first ten stops as OWLs and cast vehicles.",
+    "metro.js - 2 m-per-survey-unit map conversion P; stops, coast/isle, height, streets, loop and runway; route(path), clear() and trackY() serve municipal.js, boulevard.js, topo.js and relief.js; catalog/chart use stops.",
     "profiles.js - world sun and hoverVisualBleed palettes; profiles.step() updates light/sun; look.js, orrery.js, lakeWorld.js, spatter.js and cove.js consume profiles/buffers.",
     "alpha.js / stripeVoice.js - Stripe cast/skin/world hook and voice; catalog.js registers voice, stripeRig.js reads character data and seats Stripe on Gizmo’s booster.",
     "fleet.js / outfits.js - VU registry (Incredibile id 50, Elasticycle id 80) and equipped skins; motorArt.js, garage.js, showroom.js, actors.js and chassis.js consume vehicle definitions.",
@@ -52,7 +52,7 @@
     "train.js writes p.parr combat/action state; elastic.js creates Helen’s p.mother body bits and reads p.elasticState; stretch.js owns u8 superCut; chiffon.js/drape.js shade outfit cloth.",
     "modular.js schema {gap,split,bar,foot,mount} drives Elasticycle frame, controls, suspension and rider seat; motorArt.js/devtech.js draw it, chassis.js places six rolling parts.",
     "pad.js draws HUD and writes touchDown/touchWing/touchDash/showGestures and action flags; garage.js owns VU placement, seat, driving and local driver controls.",
-    "municipal.js schema bool, local true - builds space-14 entities and traffic; writes local valeHP, valeDead, next and turret state on patrol actors; boulevard.js and pinnacle.js draw placed city pieces."
+    "municipal.js schema bool, local true - creates space-14 entities/traffic and owns local valeHP, valeDead, next and turret state; boulevard.js/pinnacle.js draw city meshes; metro.js supplies routes and elevations."
   ],
   "flows": [
     "world.yml → municipal first, then sunset/pool/holiday/powder/weaponX/coaster/voxelTrip/bunny/stuffing/fireworkStar/encore/ny; loadVU before garage; rigs end parrRig → elastic → riot; rewind last.",
@@ -64,8 +64,8 @@
     "roam.js dispatches emotes and reads lastShot on KO; hero 25 emotes set p.elasticState; principal.js queues Helen wishes/voice; rewind.js reads local death state except mission retry.",
     "walk.js calls sling.js for Helen movement; combat.js calls stretchFight, writing p.elasticState; elastic.js reads it to pose p.mother body bits; follow.js reframes glide/ultimate.",
     "combat.js sends voyage.hero===24 to train.parrFight; train.js reads p.parr/motion/voyage and calls realmHit, damageCrate, damageShark, landed and smash; impacts spawn effects/debris.",
-    "catalog.js imports metro.js stops for space-14 world metadata/OWLs; chart.js reads metro stops for map pins; municipal.js reads metro terrain/stops and creates local city traffic when voyage is inGame in space 14.",
-    "municipal.js spawns boulevard indices and pinnacle landmarks; boulevard.js, pinnacle.js draw them; municipal.js writes patrol valeHP/valeDead/next and zone state, and reads player location/use for pursuit, combat and stop prompts.",
+    "catalog.js imports metro.js stops for space-14 world metadata/OWLs; chart.js uses stops for pins; municipal.js builds local city when inGame in space 14; topo.js/relief.js draw metro streets and coast/island/runway/loop over sampled terrain.",
+    "municipal.js places boulevard indices and pinnacle landmarks; boulevard.js/pinnacle.js draw them. metro.route(path) moves traffic on loop/street paths; municipal writes patrol valeHP/valeDead/next and reads player position/use for pursuits, combat and stop prompts.",
     "garage.js seats VUs including fleet id 80; modular.unfold writes split/gap/mount/foot/bar; chassis.js and actors.js read ride state; pad.js returns touch actions while garage.js handles vehicle interaction."
   ],
   "behaviorFamilies": [
@@ -76,7 +76,7 @@
     "sling.js / elastic.js / stretch.js - Helen hero 25 snaps, glides/parachutes, zip-moves and pulls a Runaway Train ultimate; elastic.js poses her own modular skeleton, distinct from Mr. Incredible.",
     "wishFight.js / wishRig.js / nightCut.js - Nikki hero 23 throws vinyl and masonry, fixates/grabs and uses brick ultimate; profile selects gear and modular body cuts on her own skeleton.",
     "spiderStage.js / spiderBody.js / silkFight.js / aerial.js - Peter, Gwen and Venom movement, wall crawl, mantle, web attacks and poses vary by cast; swing/air-zip needs nearby solid contact.",
-    "municipal.js / metro.js / boulevard.js - space-14 city scenery, moving trains/cars/pedestrians, stop discoveries, island ferries and optional Rail Yard/fortress patrol encounters vary by location and zone."
+    "municipal.js / metro.js / boulevard.js - life-size surveyed space-14 terrain, streets, loop and runway; traffic follows route paths, while stop discoveries and Rail Yard/fortress patrol encounters vary by location."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -86,9 +86,9 @@
     "Spaces 1, 4, 7, 9, 10, 11, 13 and 14 hold regions; staging 2, cast preview 3, fitting/showroom 5 and world orrery 12 stay distinct.",
     "world.yml begins municipal, then sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny; loadVU before garage; rigs end parrRig → elastic → riot; rewind last.",
     "voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13, 8→space 14; roam respawn/cast-return and voyage transfer are distinct routes.",
-    "The Incredibles catalog world is Municiberg & Nomanisan Island, free roam in space 14; LevelManager.the_incredibles remains unimplemented with inactive chapter triggers; ten of metro.js’s 14 stops are OWLs.",
-    "municipal.js creates/destroys local space-14 scenery only for inGame play, while catalog.js and chart.js use metro.js stop data independently; boulevard indices and pinnacle indices choose mesh variants.",
-    "Helen is cast/voyage.hero 25; walk.js/combat.js call sling.js, elastic.js owns her separate body; fleet id 80 the_elasticycle uses modular ride state for frame, rider, wheels and lamps."
+    "Space-14 surveyed coordinates convert with metro.js P([x,z])=[2*x-1100,2*z-720]; streets/coast/isle and 14 stops share this meter-space with terrain height.",
+    "The Incredibles catalog spawn is [14,-226,6.2,79]; first ten of 14 metro.js stops are OWLs, while LevelManager.the_incredibles has inactive chapter triggers.",
+    "Municipal traffic uses metro.route(paths) and elevated trackY for the loop; topo.js and relief.js overlay streets/runway/loop and coastline on terrain independently of local municipal scenery."
   ],
-  "basedOnManifest": "d4985ef12aabb1ff8fdbf31e2ec4aa927589851f48f025868f7107cb52176790"
+  "basedOnManifest": "86157c9284b91846487502882a038424fb10d73907262a7db04a075271cc85bf"
 }
