@@ -5,7 +5,7 @@ const ids=[5,6,8,9,10,14,21,22,23,24,25,26,27]
 const lots={5:[0,-47],6:[0,-30],8:[-3,-43],9:[12,-39],10:[-17,-31],14:[0,-28],21:[-21,-55],22:[0,-42],23:[-20,-43],24:[0,-38],25:[-29,-45],26:[0,-38],27:[0,-35]}
 const labels={5:'K A P A L I Ç A R Ş I',6:'J A N U S',8:'OLIMPATEC',9:'PALACIO NACIONAL',10:'SÀI GÒN',21:'YEREBATAN SARNICI',23:'S İ R K E C İ',25:'CARVER   MEDIA   GROUP'}
 function harbour(i,x,z){let score=1e9,pos
- for(let j=0;j<96;j++){let a=j*Math.PI/48,c=Math.cos(a),s=Math.sin(a),ok=true;for(let r=90;r<Math.min(500,score);r+=6){let X=x+s*r,Z=z+c*r;if(height(X,Z)>1.6)continue;if(height(X+22*s,Z+22*c)>-1||clearance(X,Z)<23||clearance(X-14*s,Z-14*c)<20)continue;score=r;pos=[X,Z,a];break}}
+ for(let j=0;j<96;j++){let a=j*Math.PI/48,c=Math.cos(a),s=Math.sin(a),ok=true;for(let r=90;r<Math.min(500,score);r+=6){let X=x+s*r,Z=z+c*r;if(height(X,Z)>1.6||height(X-15*s,Z-15*c)<.7)continue;if(height(X+22*s,Z+22*c)>-1||clearance(X,Z)<23||clearance(X-14*s,Z-14*c)<20)continue;score=r;pos=[X,Z,a];break}}
  return pos}
 let ports
 export function step(){let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame){let b=p.voyage.seat?.at||p.at;if(b.space===15)a=b}
