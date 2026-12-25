@@ -1,4 +1,4 @@
-import {axles,panels,sport} from './coupe'
+import {axles,panels,sport,phase} from './coupe'
 import {winterLoose} from './winterGrip'
 import {pierDeck} from './falls'
 import {suspension} from './loadVU'
@@ -31,6 +31,10 @@ if(scooter){
 if(t.flats){let f=t.flats;pitch+=.024*(((f>>2)&1)+((f>>3)&1)-(f&1)-((f>>1)&1));roll-=.036*t.flat}
 let r=t.rotation,b=t.at
 for(let left=dt;left>0;left-=.008){let d=Math.min(left,.008);t.sink+=d*(Math.max(0,15+(y-b.y)*(coupe?99+90*S:van?91:scooter?112:ford?139:buggy?104:165)-t.sink*(coupe?9+5*S:van?8.9:scooter?10.3:ford?11:buggy?9:13))-15);b.y+=t.sink*d;if(b.y<y-.1){b.y=y-.1;t.sink=Math.max(0,-.14*t.sink)}t.nod=(t.nod||0)+((pitch-r.x)*76-(t.nod||0)*9.4)*d;t.lean=(t.lean||0)+((roll-r.z)*80-(t.lean||0)*9.2)*d;r.x+=t.nod*d;r.z+=t.lean*d}
+// Support the moving lip on terrain only. Steep steps remain with the hull test.
+if(coupe){let q=clamp(phase(t)/.81,0,1),e=q*q*(3-2*q),z=-2.14-.63*e,c=Math.cos(r.y),a=Math.sin(r.y),low=(.355*(1-.236*clamp((phase(t)-.45)/.9,0,1))-.094*e)
+ for(let u of [-.96-.14*e,0,.96+.14*e]){let floor=pavement(b.x+c*u+a*z,b.z-a*u+c*z,b.y),lip=b.y+low+u*Math.sin(r.z)-z*Math.sin(r.x)
+ if(floor<=y+.42&&floor+.025>lip)b.y=Math.max(b.y,Math.min(y+.14,b.y+floor+.025-lip))}}
 if(ford)t.burn=(t.burn||0)-dt*Math.max(0,accel-4)*Math.max(0,1-Math.abs(speed)/7)*3;t.spin-=speed*dt/.416;t.contacts=h;t.recent=time.now}
 export function step(dt){for(let r of having('rolling')){let f=r.looseWheel;if(!f){if(!r.at.parent?.at)destroy(r);continue}if(f.rest||!dt)continue
  let a=r.at;f.age+=dt;a.x+=f.x*dt;a.z+=f.z*dt;f.y-=dt*12;a.y+=dt*f.y;let h=pavement(a.x,a.z,a.y)+f.r
