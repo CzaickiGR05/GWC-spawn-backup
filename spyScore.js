@@ -11,17 +11,19 @@ const beds={
  jungle:'cdn/sfx-tropical-rainforest-ambience-cicadas-leaves-rustle-tropical-bird-calls-loop.mp3',
  ocean:'cdn/sfx-open-ocean-rolling-waves-swishing-salt-spray-sea-wind-loop.mp3'
 }
-const stroll='cdn/music-instrumental-cinematic-espionage-exploration-cool-sweeping-strings-twangy-electric-spy-guitar-riffs-subtle-brass-swells-elegant-minor-jazz-100bpm-loop.mp3'
+const stroll='cdn/goldeneye-watch-pause-music-remake-264sc96x.mp3'
 const chase='cdn/music-cinematic-espionage-action-percussion-stem-intense-snare-timpani-rolling-drums-syncopated-orchestral-brass-stabs-100bpm-no-melody-loop.mp3'
 function gain(to,n=0){let g=c.createGain();g.gain.value=n;g.connect(to);return g}
 function fade(param,n,s){param.setTargetAtTime(n,c.currentTime,s)}
 function filter(to,hz){let f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=hz;f.Q.value=-4;f.connect(to);return f}
 // A short, rolled minor-major ninth under a stereo surge of air & water.
-let preview
+let preview,watch
 export function hoverSpy(active){
+ if(active&&!watch)watch=sound(stroll,null,{loop:true,gain:.29,group:"music"})
+ if(!active&&watch){watch.stop(.21);watch=null}
  if(active===!!preview)return
  if(!active){fade(preview.gain,0,.048);preview=null;return}
- const mix=preview=gain(groups.music?.node||output,.085),t=c.currentTime+.01
+ const mix=preview=gain(groups.music?.node||output,.038),t=c.currentTime+.01
  mix.music=true
  for(const [i,n] of [40,47,55,63,66,71].entries()){
   let a=t+.041*i,v=gain(mix),osc=c.createOscillator();osc.type=i>2?'triangle':'sawtooth'
@@ -37,7 +39,7 @@ export function hoverSpy(active){
 const rooms=[[/casin|royal/i, .028,1.42,4600,780,.14],[/mi6|dock|branch/i,.041,2.08,3200,480,.2],[/klinik|hoff|clinic/i,.016,.88,5900,960,.11],[/auric|found/i,.062,2.65,3600,560,.24],[/atlant|dome/i,.076,3.17,2350,295,.26],[/./,.023,1.79,5100,690,.18]]
 function stage(){
  const bus=groups.sfx?.node||output,air=gain(bus,1),outside=filter(air,18600)
- return {air,outside,bus,room:null,region:null,score:sound(stroll,null,{loop:true,gain:.29,group:'music'}),action:null,mix:0,until:0}
+ return {song:stroll,air,outside,bus,room:null,region:null,score:sound(stroll,null,{loop:true,gain:.29,group:'music'}),action:null,mix:0,until:0}
 }
 // Stereo diffuse tail with two angled early returns. Send only this
 // world's effects; music, dialogue and their ducking remain untouched.
@@ -76,6 +78,7 @@ export function step(dt){
  for(let p of having('player','voyage'))if(p.player===me){
   let v=p.voyage,a=v.seat?.at||p.deck?.boat?.at||p.at
   if(!v.inGame||a.space!==15||v.mode===2||p.crossing)break
+  if(current&&current.song!==stroll)leave()
   const s=current??=stage(),key=zoneAt(a.x,a.z)||'ocean'
   if(key!==s.region||time.now>=s.retry)region(s,key)
   roomTone(s,p.bondRoom||null)
