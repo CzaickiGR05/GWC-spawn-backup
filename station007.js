@@ -31,6 +31,9 @@ export function smash007(p,x,y,z,r,only){let hit=false;for(let o of [...targets,
 function fire(p){let v=p.voyage,a=p.at,cam=mainCamera,dir=cam.rotation,dx=-sin(dir.y)*cos(dir.x),dy=sin(dir.x),dz=-cos(dir.y)*cos(dir.x);let best=null,dist=120,err=99
  for(let o of [...targets,...breakable]){if(o.valeDead||!o.at)continue;let b=o.at,x=b.x-cam.at.x,y=b.y+1.2-cam.at.y,z=b.z-cam.at.z,k=dx*x+dy*y+dz*z;let off=hypot(x-k*dx,y-k*dy,z-k*dz),pop=o.royale===5||o.royale===6
   if(k>0&&k<120&&off<(pop?1.62:1.28)&&off+k*.009<err){best=o;dist=k;err=off+k*.009}}
+ // Near the firing desk, compensate for the over-shoulder sight offset.
+ if(!best&&p.bondRoom==='MI6 Vauxhall Cross'&&dz<-.62){let lateral=2.05
+ for(let o of targets){if(o.valeDead||!o.at||o.royale!==5)continue;let range=a.z-o.at.z,miss=Math.abs(o.at.x-a.x+range*dx/dz);if(range>0&&range<17&&miss<lateral){best=o;lateral=miss}}}
  if(best)smash007(p,0,0,0,0,best)}
 export function step(dt){let p;for(let q of having('player','voyage'))if(q.player===me)p=q
  if(!p)return;let tap=p.bondTouch;p.bondTouch=false;let a=p.voyage.seat?.at||p.at,v=p.voyage;hint.style='display:none';p.bondRoom=null
