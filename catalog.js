@@ -36,10 +36,6 @@ dragon.skins[0].shaderProfile='pbr_realistic'
 scout.downAirAttack='Piton Plunge'
 spider.gwcogOriginal.characterId=spider.id
 const originalNames=new Set(['Sir Optix the Radiant','Supremacy Protocol','Darth Claw'])
-for(const hero of cast)for(const s of hero.skins){
- if(s.isGwcogOriginal||originalNames.has(s.name)||[s.category,s.categoryId,s.subcategoryLabel].some(c=>String(c).toLowerCase()==='gwcog')){s.original=true;s.isGwcogOriginal=true;s.category='GWCOG'}
- bindFinish(s)
-}
 dragon.humanoid=false;dragon.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;spider.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;wade.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;wade.vu.isUnlocked=wade.isUnlocked;for(const s of wade.skins)if(s.isGwcogOriginal)s.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;spector.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;for(const s of spector.skins)if(s.isGwcogOriginal)s.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;pro.isUnlocked=pro.vu.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;for(const s of pro.skins)if(s.isGwcogOriginal){s.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;s.eligible=pro.gwcogUnlock.eligible}stane.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;for(const s of stane.skins)if(s.isGwcogOriginal)s.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;cast.push(dragon,spider,iron,doom,scott,steve,wade,spector,pro,stane,banner,thor,ghost,norm,venom,jason,builder,scout,logan,gizmo,stripe);logan.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;scout.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;builder.vu.isUnlocked=builder.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;jason.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;venom.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;norm.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;ghost.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;thor.isUnlocked=!ENABLE_GANNOIDS_ECONOMY;banner.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 for(const skin of venom.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 for(const skin of norm.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
@@ -47,6 +43,11 @@ for(const skin of thor.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GAN
 for(const skin of banner.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 castVoices(cast)
 rideLines(cast);home(cast);alphaVoice();cast.push(nikki,bob)
+for(const hero of cast)for(const s of hero.skins){
+ if(s.isGwcogOriginal||originalNames.has(s.name)||[s.category,s.categoryId,s.subcategoryLabel].some(c=>String(c).toLowerCase()==='gwcog')){s.original=true;s.isGwcogOriginal=true;s.category='GWCOG'}
+ bindFinish(s)
+}
+
 for(let [n,[i,line,path]] of coupeLines.entries()){let d=cast[i].dialogue;if(!cast[i].isSpeaking)continue;d.clips[line]=path;let m=d.vuReactions;if(n===2||n===3)m[n===2?'heroMode':'civilianMode']=[line];else m.the_incredibile=m[50]=n===1?[coupeLines[0][1],line]:[line]}
 for(const [i,[text,clip]] of wishes.entries())if(clip)cast[i].dialogue.oneWishWillowWish=text
 if(gizmo.dialogue){let d=gizmo.dialogue;d.ruleReactions={brightLight:L.slice(27,29),wetSpawn:[L[29]],afterMidnight:[L[30]]};d.worldReactions.jaws=d.worldReactions.amity;d.worldReactions.marvel=d.worldReactions.marvel_new_york;d.vuReactions.spider_mobile=d.vuReactions[8]}
