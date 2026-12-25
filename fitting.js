@@ -180,6 +180,14 @@ export function spin(s,dt){
  let at=model(s.actor,i,suit,[0,60+focus,0],focus,turn),r=dragon?2.53:1.94
  if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
  if(s.prismatic)return
+ if(i===3){
+ let tile=s.tiles?.find(t=>t.t.id==='spiderman_infinite_responsibility'),actor=(s.liveHeads??=[])[0]??={}
+ let x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0
+ if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW&&!studioPrint(i,tile.t)){
+ let y=tile.liveY+tile.h/2,spot=locate(x,y,.68/tile.w)
+ model(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],1.49,Math.PI+Math.atan2(spot[0],-spot[2]),5)
+ }else drop(actor)
+ }
  if(i===23||i===24){
  let heads=s.liveHeads??=[]
  for(let [n,tile] of (s.tiles||[]).entries()){
