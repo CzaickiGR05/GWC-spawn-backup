@@ -13,6 +13,7 @@ function wall(x,y,z,w,h,d){return add(x,y+h/2,z,{size:[w,h,d],passable:false,'ph
 function art(x,z,i){return add(x,height(x,z),z,{boulevard:i,rotation:[0,0,0]})}
 function sign(x,y,z,text,w){add(x,y,z,{text,rotation:[0,0,0],style:`font:900 ${w}px Arial;color:#fff3bc;letter-spacing:.09em;text-shadow:0 0 12px #ff6a18;white-space:pre;text-align:center`})}
 function build(){add(0,-50,0,{size:[7000,100,7000],passable:false,'water/body':{clear:9,waves:[.16,.25]}});art(0,0,0).at.y=0
+add(-220,5,50,{pinnacle:17});for(let s of [-1,1])add(-220+19*s,5,56,{fanPalm:4});for(let x=-320;x<=480;x+=160)for(let z=-160;z<=240;z+=80)add(x-10,5,z-10,{pinnacle:18})
 let seed=123,r=()=> (seed=seed*16807%2147483647)/2147483647
 function block(x,z,i){let h=i<20?4:i===30?145:i===31?116:i===32?70:10+i%10*6;art(x,z,i);wall(x,height(x,z)-.3,z,i<20?20:i>=30?29:26,h+.7,i<20?13:24)}
 for(let x=-300;x<635;x+=40)for(let z=-200;z<=280;z+=80){if(Math.abs(x%160)<35||Math.abs(x%160)>125||stops.some(([,a,b])=>hypot(a-x,b-18-z)<56))continue;block(x,z,20+Math.floor(r()*10));if(r()<.5)sign(x,height(x,z)+5,z+12.3,['ATOMIC • DINER','GAS   66','PALMS','ARCADE'][Math.floor(r()*4)],107);add(x+15,height(x,z),z+22,{fanPalm:2})}
