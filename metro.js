@@ -25,4 +25,16 @@ export const runway=M([[986,609],[1048,670]])
 
 export function trackY(x,z){return 23+31*Math.max(S((-z-120)/104),S((109-hypot(x-330,z+240))/51))*S((x-48)/214)}
 export function route(path){let a=[0];for(let i=1;i<path.length;i++)a.push(a[i-1]+hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));let L=a[a.length-1];return u=>{u=(u%L+L)%L;let j=1;while(a[j]<u)j++;let [x,z]=path[j-1],[X,Z]=path[j],f=(u-a[j-1])/(a[j]-a[j-1]);return [x+(X-x)*f,z+(Z-z)*f,Math.atan2(x-X,z-Z)]}}
-export function clear(x,z,paths=streets){let d=1e8;for(let row of paths)for(let j=1;j<row.length;j++){let [a,b]=row[j-1],[c,e]=row[j];if(x<min(a,c)-50||x>max(a,c)+50||z<min(b,e)-50||z>max(b,e)+50)continue;let u=c-a,v=e-b,t=min(1,max(0,((x-a)*u+(z-b)*v)/(u*u+v*v||1)));d=min(d,(x-a-u*t)**2+(z-b-v*t)**2)}return Math.sqrt(d)}
+// Same 50m candidate box as the survey, indexed once instead of scanning every road for every lot.
+function indexSurvey(paths){
+ const grid=new Map()
+ for(let row of paths)for(let j=1;j<row.length;j++){
+  const [a,b]=row[j-1],[c,e]=row[j],pair=[row[j-1],row[j]]
+  for(let i=Math.floor((min(a,c)-50)/64);i<=Math.floor((max(a,c)+50)/64);i++)for(let k=Math.floor((min(b,e)-50)/64);k<=Math.floor((max(b,e)+50)/64);k++){
+   const id=i*4096+k;if(!grid.has(id))grid.set(id,[]);grid.get(id).push(pair)
+  }
+ }
+ return grid
+}
+const streetGrid=indexSurvey(streets)
+export function clear(x,z,paths=streets){if(paths===streets)paths=streetGrid.get(Math.floor(x/64)*4096+Math.floor(z/64))||[];let d=1e8;for(let row of paths)for(let j=1;j<row.length;j++){let [a,b]=row[j-1],[c,e]=row[j];if(x<min(a,c)-50||x>max(a,c)+50||z<min(b,e)-50||z>max(b,e)+50)continue;let u=c-a,v=e-b,t=min(1,max(0,((x-a)*u+(z-b)*v)/(u*u+v*v||1)));d=min(d,(x-a-u*t)**2+(z-b-v*t)**2)}return Math.sqrt(d)}
