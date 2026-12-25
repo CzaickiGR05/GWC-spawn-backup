@@ -10,7 +10,7 @@ export function mesh(m,l,t){build(m,g=>{
  let track=[];for(let j=1;j<path.length;j++){let [x,z]=path[j-1],dx=path[j][0]-x,dz=path[j][1]-z,n=Math.ceil(Math.hypot(dx,dz)/(bridge?8:4));for(let k=0;k<n;k++)track.push([x+k*dx/n,z+k*dz/n])}track.push(path[path.length-1]);let prev
  for(let j=0;j<track.length;j++){
  let [x,z]=track[j],[a,b]=track[Math.max(0,j-1)],[u,v]=track[Math.min(track.length-1,j+1)],d=Math.hypot(u-a,v-b),dx=(v-b)/d,dz=(a-u)/d
- let y=bridge?(i===1?13:i===2?8:10):deckHeight(x,z),at=(r,h=0)=>[x-X+r*dx,y+.106+h,z-Z+r*dz]
+ let y=bridge?(i===1?13:i===2?8:10):deckHeight(x,z),at=(r,h=0)=>[x-X+r*dx,y+.106+i*.0019+h,z-Z+r*dz]
  if(prev){let strip=(c,r,s,h=0)=>{g.color(c);g.quad(prev(r,h),prev(s,h),at(s,h),at(r,h))}
  g.surface('seal007',6);strip('#474852',-8.7,8.7);g.surface(null);for(let h of [-1,1]){strip('#dad5bb',h*7.55,h*7.71,.024);strip('#b6ac95',h*8.55,h*9.9,.006);if(j%3)strip('#efe5c8',h*.11,h*.21,.03)}
  if(bridge){g.color('#8a98a5');for(let s of [-1,1]){g.quad(prev(s*10),prev(s*10,-1.4),at(s*10,-1.4),at(s*10));g.cylinder(prev(s*9,1.14),at(s*9,1.14),.13,.13,7);g.cylinder(at(s*9),at(s*9,1.14),.12,.12,7);if(j%7===0)g.cylinder(at(s*6,-43),at(s*6),1.64,2.1,8)

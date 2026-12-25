@@ -1,7 +1,7 @@
 import {sites,roads,height,deckHeight,clearance,zoneAt} from './atlas007'
 export const local=true,schema='bool'
 const {floor,sin,cos,hypot,abs,atan2,PI}=Math,tiles=new Map(),paths=[],busy=new Map(),zone=['scotland','alps','riviera','istanbul','udaipur','jungle','saigon','ocean']
-let tick=0,phase=0
+let tick=0
 function add(list,x,y,z,r,opts){let o=spawn({at:[15,x,y,z],rotation:[0,r,0],district007:true,passable:true,...opts});list.push(o);return o}
 function clear(list){for(let o of list)destroy(o)}
 function reserve(x,z,p){return sites.some(([,a,b],i)=>abs(x-a)<p+(i===2?107:i===28?102:i===6?133:65)&&abs(z-b+(i===28?75:i===6?127:34))<p+(i===28?249:i===6?184:59))}
@@ -17,7 +17,7 @@ for(let [i,path]of roads.entries()){let l=0,list=[];for(let j=1;j<path.length;j+
 function streets(a,t){let used=new Set();for(let {i,list,l} of paths)for(let j=0;j<l/91;j++){
  let k=i*1000+j,f=(t*(9+i%6)+j*94+i*129)%(l*2),d=f<l?f:l*2-f,h=f<l?1:-1,q=list[0];for(let e of list){if(e.l>d)break;q=e}let x=q.x+q.c*(d-q.l)-q.s*3.8*h,z=q.z+q.s*(d-q.l)+q.c*3.8*h;if(hypot(x-a.x,z-a.z)>245||d<6||d>l-6)continue
  let y=deckHeight(x,z)+.15,rot=atan2(-q.c*h,-q.s*h);used.add(k);let o=busy.get(k);if(!o){o=add([],x,y,z,rot,{boulevards007:60+k%4});busy.set(k,o)}o.at=[15,x,y,z];o.rotation.y=rot;o.rotation.x=Math.atan((deckHeight(x+q.c*h*2,z+q.s*h*2)-deckHeight(x-q.c*h*2,z-q.s*h*2))/4)}
- for(let [i,[,x,z,y]]of sites.entries()){if([0,6,13,18,28,29].includes(i)||hypot(x-a.x,z-a.z)>144)continue;for(let j=0;j<(i===2?15:8);j++){let k=-1000-i*20-j,h=j%2?1:-1,r=(t*.067+j*2.399+i),X=x+h*((i===2?29:19)+13*sin(r)),Z=z+1+j%3*1.65,Y=height(X,Z),rot=cos(r)*h>0?-PI/2:PI/2;if(clearance(X,Z)<10.7||Y<1)continue;used.add(k);let o=busy.get(k);if(!o){o=add([],X,Y,Z,rot,{boulevards007:50+(i+j)%10});busy.set(k,o)}o.at=[15,X,Y+(i===2?.19:0)+.024*sin(t*11+j),Z];o.rotation.y=rot}}
+ for(let [i,[,x,z,y]]of sites.entries()){if([0,6,13,18,28,29].includes(i)||hypot(x-a.x,z-a.z)>144)continue;for(let j=0;j<(i===2?15:8);j++){let k=-1000-i*20-j,h=j%2?1:-1,r=(t*.067+j*2.399+i),X=x+h*((i===2?29:19)+13*sin(r)),Z=z+(i===2?1:7.4)+j%3*1.24,Y=height(X,Z),rot=cos(r)*h>0?-PI/2:PI/2;if(clearance(X,Z)<10.7||Y<1)continue;used.add(k);let o=busy.get(k);if(!o){o=add([],X,Y,Z,rot,{boulevards007:50+(i+j)%10});busy.set(k,o)}o.at=[15,X,Y+(i===2?.19:0)+.024*sin(t*11+j),Z];o.rotation.y=rot}}
  for(let [k,o]of busy)if(!used.has(k)){destroy(o);busy.delete(k)}}
 export function step(dt){let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  if(a?.space!==15){for(let L of tiles.values())clear(L);tiles.clear();clear(busy.values());busy.clear();return}

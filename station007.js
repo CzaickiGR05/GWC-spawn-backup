@@ -20,7 +20,7 @@ function build(){active=true;make(0,-55,0,{size:[25000,110,25000],passable:false
  roads.forEach((p,i)=>{let [a,b]=p[0];make(a,0,b,{motorway:i});if(i>=1&&i<=3){let [u,v]=p[1],d=hypot(u-a,v-b),r=Math.atan2(u-a,v-b),H=i===1?13:i===2?8:10;solid((u+a)/2,H-1.42,(v+b)/2,20,1.5,d,r);for(let s of sides)solid((u+a)/2+s*9.17*cos(r),H,(v+b)/2-s*9.17*sin(r),.33,1.17,d,r)}})
  let [,A,B]=sites[28];make(A,0,B,{motorway:90});art(17,A+66,6,B-45);solid(A+66,5,B-45,51,17,40)
  for(let i of [19,20]){let [,a,b,h]=sites[i];for(let j=0;j<3;j++)art(14,a,h+j*5,b-15-j*21);solid(a,h,b-36,88,20,55);for(let j=-3;j<4;j++)prop(12,a+j*5,h,b-2)}
- for(let i of [20,9,10,3,11,5,15]){let [,a,b]=sites[i],q=0;while(height(a,b+q)>0&&q<490)q+=3;art(15,a,.7,b+q+7);solid(a,.7,b+q+7,5,.42,38);for(let j of sides)art(16,a+j*11,0,b+q+15)}
+ for(let i of [20,3,11,15]){let [,a,b]=sites[i],q=0;while(height(a,b+q)>0&&q<490)q+=3;art(15,a,.7,b+q+7);solid(a,.7,b+q+7,10,.42,38);for(let j of sides)art(16,a+j*14,0,b+q+15)}
  for(let i of [5,9,10,14,21,22,23,26]){let [,a,b,h]=sites[i];for(let s of sides)for(let j=0;j<4;j++)prop(j===2?11:10,a+s*(8+j*6),h,b+3)}
  for(let i of [0,1,4,11,15]){let [,a,b,h]=sites[i];prop(4,a+7,h,b-11)}
  let [,a,b,h]=sites[15];art(4,a,h,b-10);let [,c,d,u]=sites[11];art(4,c,u,d-10);mirror=art(8,c+22,u+22,d-22);for(let i=0;i<5;i++)mirrors.push(art(7,c-7+i*3.5,u,d-20));let [,e,f,g]=sites[18];art(13,e,g+.12,f+6);solid(e,g-.4,f+6,7,.53,12)
@@ -38,7 +38,7 @@ export function step(dt){let p;for(let q of having('player','voyage'))if(q.playe
  if(close&&!inside.length)casino();if(!close&&inside.length)clear(inside)
  for(let i of [2,15,4,1,0,11]){let [name,x,z,y]=sites[i];if(Math.abs(a.x-x)<12&&a.z<z-6&&a.z>z-41&&Math.abs(a.y-y)<9)p.bondRoom=name}
  if(v.mode!==3||p.showroom||p.fittingRoom||v.seat||p.aligningGate)return
- if((v.fire.held||p.bondShot)&&t>last){fire(p);last=t+.22}p.bondShot=false;if(v.fight.pressed||p.bondPunch)smash007(p,a.x,a.y,a.z,2.1);p.bondPunch=false
+ if((v.fire.held||v.rt.held||p.bondShot)&&t>last){fire(p);last=t+.22}p.bondShot=false;if(v.fight.pressed||p.bondPunch)smash007(p,a.x,a.y,a.z,2.1);p.bondPunch=false
  if(leap){let f=Math.min(1,(t-leap.start)/4.8),[,x,z,y]=sites[18];a.x=x;a.z=z+7+f*161;a.y=y+1+sin(PI*f)*17-f*f*(y-height(x,z+168));p.motion.move.vy=0;if(f===1){leap=null;say('GORGE   /   LANDING CLEAR');page.moment('A 007 leap from the dam')}}
  if(engaged){for(let j=0;j<mirrors.length;j++)mirrors[j].rotation.y=t*(.6+j*.12)%(2*PI);mirror.rotation.y=.64+.37*sin(t*.3);if(beam?.at)beam.rotation.y=mirror.rotation.y}
  for(let o of targets)if(o.at&&!o.valeDead)o.at.y=o.base-1.82*Math.max(0,1-(t-o.start)*4)
