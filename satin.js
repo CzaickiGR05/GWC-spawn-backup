@@ -7,7 +7,7 @@ let t=v.sleeve.x;let w=smoothstep(.71,1.29,t);let axis=normalize(mix(normalize(b
 let q=t-1.;let center=b+b*min(q,0.)+d*max(0.,q)+(d-b)*pow(max(0.,.19-abs(q)),2.)/.76;
 let leg=satin_leg(k)>.5;let slot=satin_slot(k);let edge=select(.73,.55,leg)-.049*v.sleeve.y*satin_side(k)+.04*v.sleeve.z;
 return VertexOutput(toWorld(center+r*v.at.x+f*v.at.z,k),rotate(normalize(r*v.sleeve.y+f*v.sleeve.z-axis*v.sleeve.w),k),vec4f(t-edge,select(-2.,t-.08+.17*v.sleeve.y*satin_side(k),leg),t,slot));}
-fn fragment(c:VertexOutput)->Lit{let n=normalize(c.n);let rim=pow(1.-abs(dot(normalize(camera.at-c.at),n)),3.);let black=c.cut.x>0.||c.cut.y<0.&&c.cut.y> -1.;var col=select(vec3f(.51,.007,.008),vec3f(.004,.004,.006),black);let s=c.cut.w;let arm=c.cut.y< -1.;let t=c.cut.z;let skin=vec3f(1.,.51,.32);let white=vec3f(.89,.815,.68);let jet=vec3f(.004,.004,.006);let grey=vec3f(.23,.205,.24);let fleck=fract(sin(dot(floor(c.at*440.),vec3f(54.,212.,321.)))*237.);
+fn fragment(c:VertexOutput)->Lit{let n=normalize(c.n);let rim=pow(1.-abs(dot(normalize(camera.at-c.at),n)),3.);let black=c.cut.x>0.||c.cut.y<0.&&c.cut.y> -1.;var col=select(vec3f(.51,.007,.008),vec3f(.004,.004,.006),black);let s=round(c.cut.w);let arm=c.cut.y< -1.;let t=c.cut.z;let skin=vec3f(1.,.51,.32);let white=vec3f(.89,.815,.68);let jet=vec3f(.004,.004,.006);let grey=vec3f(.23,.205,.24);let fleck=fract(sin(dot(floor(c.at*440.),vec3f(54.,212.,321.)))*237.);
 if(s==2.){col=select(white,vec3f(.35,.003,.022)*(1.+.85*step(.93,fleck)),select(c.cut.x>.13,t>.39,arm));}
 if(s==3.||s==8.){col=select(select(vec3f(.053,.04,.06),grey,arm||c.cut.y<0.),jet,select(c.cut.x>0.,t>.46,arm));}
 if(s==4.||s==6.){col=select(skin,white,select(t<.85,select(t<1.88,t<.09,s==4.),arm));}
