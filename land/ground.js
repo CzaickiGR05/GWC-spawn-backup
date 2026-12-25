@@ -147,15 +147,15 @@ fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}re
 
 fn fragment(c:VertexOutput)->Lit{
  if(camera.space==14.){
- let p=c.at.xz;let h=c.at.y;let tile=surface(road,c,4.);let lawnA=surface(grass,c,6.);let jungle=p.x>740.&&p.y>220.;let grit=grained(p*.023).x;let fleck=grained(p*.47).x;
- var base=select(vec3f(.088,.145,.042),vec3f(.022,.077,.032),jungle)*(.68+grit*.51+lawnA.color.g*.37);
+ let p=c.at.xz;let h=c.at.y;let tile=surface(road,c,4.);let lawnA=surface(lawn,c,1.38);let jungle=p.x>740.&&p.y>220.;let grit=grained(p*.023).x;let fleck=grained(p*.47).x;
+ let turfD=distance(camera.at,c.at);let mowing=select(.062*clamp(2.*sin(p.x*1.23+p.y*.24),-1.,1.)*(1.-smoothstep(43.,124.,turfD)),0.,jungle);let blades=clamp((lawnA.color.g-.18)*1.53,-.32,.58);var base=select(vec3f(.064,.132,.026),vec3f(.022,.077,.032),jungle)*(.66+grit*.43+fleck*.2+blades+mowing);
  let city=p.x> -353.&&p.x<646.&&p.y> -350.&&p.y<340.&&(p.x<125.||p.y> -118.)&&(p.x> -150.||p.y> -155.);
  if(city||distance(p,vec2f(342.,364.))<48.){base=vec3f(.33,.283,.239)*(.79+tile.color.r*.6+fleck*.14);if(min(fract(p.x/3.),fract(p.y/3.))<.019){base*=.72;}}
  if(p.y>302.&&p.x<40.&&p.x> -710.){base=vec3f(.108,.098,.092)*(.49+fleck+tile.color.r);}
  let rock=max(smoothstep(.062,.36,1.-c.normal.y),smoothstep(49.,95.,h));base=mix(mix(vec3f(.69,.46,.22),base,smoothstep(1.5,4.6,h)),vec3f(.062,.051,.049)*(.46+grit+fleck*.32),rock);
  let ink=civicMap((p+vec2f(1080.,800.))/vec2f(2560.,1600.)).rgb;
  if(ink.r>.13&&h>1.){base=select(vec3f(.28,.24,.2),vec3f(.047,.052,.061),ink.r>.68)*(.76+tile.color.r);if(ink.r<.36){base=vec3f(.21,.128,.057)*(.7+grit);}if(ink.g>.45){base=select(vec3f(.93,.52,.06),vec3f(.8,.78,.71),ink.b>.35);}}
- return Lit(base,c.at,normalize(c.normal+select(lawnA.normal,tile.normal,city||ink.r>.1)*.19),.81,0.,vec3f(0.));}
+ return Lit(base,c.at,normalize(c.normal+select(lawnA.normal*3.4,tile.normal,city||ink.r>.1)*.19),.81,0.,vec3f(0.));}
  if(camera.space==13.){let p=c.at.xz;let x=p.x;let z=p.y;let a=surface(road,c,4.);let n=grained(p*.29).r;let dx=abs(x-60.*round(x/60.));let dz=min(min(abs(z-165.),abs(z+108.)),min(abs(z-45.),abs(z-123.)));let d=min(dx,dz);var col=vec3f(.09,.152,.065);var rough=.89;
  if(abs(x)>307.||z< -115.||z>172.){col=select(vec3f(.38,.245,.143),vec3f(.72,.49,.261),c.at.y<3.9);if(z< -116.&&abs(z+132.+9.*sin(x*.052))<2.6){col=vec3f(.58,.36,.21);}}
  else if(d<4.4||abs(z)<9.||z> -47.&&z<38.||z> -80.&&x> -178.&&x<58.&&z< -46.||x>60.&&x<120.&&z>45.&&z<123.){col=vec3f(.068,.078,.099)+a.color*.13;rough=.33;if(abs(z)<.42&&abs(z)>.12&&dx>5.||abs(z)<9.&&dx<.1&&abs(z)>8.){col=vec3f(.93,.49,.06);}if(abs(abs(z)-4.5)<.08&&fract(x/6.)<.47||abs(dx-6.)<1.3&&abs(z)<8.&&fract(z)>.47||abs(abs(z)-8.6)<.09&&dx>5.){col=vec3f(.73);}}
