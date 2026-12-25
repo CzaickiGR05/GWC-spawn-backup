@@ -1,3 +1,4 @@
+import {inkIndex} from './finishMap'
 import {logan} from './logan'
 import {equipped} from './outfits'
 import {cheer} from './airtime'
@@ -19,7 +20,7 @@ function pose(o,p,dt){
  o.step=(o.step||0)+dt*(5+min(10,speed*1.39));let step=sin(o.step)*run,wave=sin(t*6)
  let out=!p?1:seat?0:j.out?1:max(0,(o.out||0)-dt*4.7);o.out=out
  let heat=hot?min(1,phase*6,(1-phase)*10):0,hp=v?.hp??100
- const ink=Math.max(0,finishes.indexOf(o.finish)),cut=o.cut||0
+ const ink=inkIndex(finishes,o.finish),cut=o.cut||0
  function part(parent,k,x,y,z,a=0,b=0,d=0){let u=o.bits[k];if(!u){u=o.bits[k]=spawn({adamant:{part:k,ink,cut,hp,heat,out},at:[parent,x,y,z],rotation:[a,b,d],passable:true})}else{u.at=[parent,x,y,z];u.rotation=[a,b,d];let h=u.adamant;if(h.cut!==cut)h.cut=cut;if(h.ink!==ink)h.ink=ink;if(h.hp!==hp)h.hp=hp;if(h.heat!==heat)h.heat=heat;if(h.out!==out)h.out=out}return u}
  let bent=leap||drop||grip,guard=aim||attack||j.surge>t||hot
  let py=.777+abs(step)*.039-(seat?.075:down?.19:sw?.16:bent?.097:run*.034+land*.19+(guard?.049:0)),bend=down?1.46:sw?-1.12:leap?-.77:drop?-.69:grip?-.38:seat?.085:-.047-run*.21-land*.43+sniff*.046+.037*laugh+.04*shrug+breathe-.16*stroke-(guard?.108:0)

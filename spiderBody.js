@@ -1,3 +1,4 @@
+import {inkIndex} from './finishMap'
 import {cheer,handsUp} from './airtime'
 import {recut,loom} from "./fiveParker"
 import {oneSave,flatSuit} from './oneSave'
@@ -238,12 +239,12 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(b.spiderBody.cut===105)for(let j=0;j<4;j++)B[28+j]=bone(P,0,.97,-.136,-j*(.29+.41*b.gust),0,.22*j*sin(m-j))
  if(seat?.motorArt===8||seat?.motorArt===16)for(let i=25;i<B.length;i++)if(B[i]&&!(i===28&&b.spiderBody.cut===37))B[i]=bone(C,0,1.44,.13,-.12).map((r,j)=>r.map((v,d)=>d===1?v*.55:d===3?v+.648*r[1]:v));let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
 }
-export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{gwenFlow:{value:1,min:0,max:1.6},poses1967:{value:8,min:4,max:24},ink:Math.max(0,finishes.indexOf(skin?.visualOverride?.shaderProfile)),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
+export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{gwenFlow:{value:1,min:0,max:1.6},poses1967:{value:8,min:4,max:24},ink:inkIndex(finishes,skin?.shaderProfile||skin?.visualOverride?.shaderProfile),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
 export function step(){
  for(let p of having('voyage','player','at')){
   let v=p.voyage,b=p.spSkin
   if((v.hero!==3&&v.hero!==14)||!v.inGame||!p.at.space||p.deck){if(b){destroy(b);p.spSkin=null}continue}
-  let skin=equipped(p,v.hero===14?ghost:spider);if(b?.spiderBody)b.spiderBody.ink=Math.max(0,finishes.indexOf(skin.visualOverride.shaderProfile));if(b?.spiderBody&&b.spiderBody.cut!==(skin.visualOverride?.cut||0))b.spiderBody.cut=skin.visualOverride?.cut||0
+  let skin=equipped(p,v.hero===14?ghost:spider);if(b?.spiderBody)b.spiderBody.ink=inkIndex(finishes,skin.shaderProfile);if(b?.spiderBody&&b.spiderBody.cut!==(skin.visualOverride?.cut||0))b.spiderBody.cut=skin.visualOverride?.cut||0
   if(!b?.spiderBody){b=p.spSkin=spawnSpider([p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z],p.rotation.y,skin);b.driver=p}
  }
  for(let b of having('spiderBody')){if(b.spiderBody.cut===72){if(!b.hellfire)b.hellfire=true}else if(b.hellfire)delete b.hellfire;if(b.driver&&!b.driver.voyage)destroy(b)}
