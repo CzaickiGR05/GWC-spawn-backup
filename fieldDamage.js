@@ -14,7 +14,7 @@ function mat(s,h){let {x,y,z,thing:b}=h
  if(h.wet)return 'water'
  if(b?.motorArt!==undefined||b?.rolling!==undefined||b?.coach!==undefined||b?.dolphin!==undefined||b?.boulevards007>=60)return 'metal'
  if(b?.safetyGlass||b?.royale===6)return 'glass'
- if(b?.grove007!==undefined||b?.tackle===2||b?.royale===5||breakable(b)&&s!==1)return 'wood'
+ if(b?.grove007!==undefined||b?.fanPalm!==undefined||b?.tackle===2||b?.royale===5||breakable(b)&&s!==1)return 'wood'
  if(s===1)return surface(b,x,y,z)
  if(s===15){
   if(b?.district007&&abs(h.ny)<.2){let r=b.rotation?.y||0,X=x-b.at.x,Z=z-b.at.z,u=X*cos(r)-Z*sin(r),v=X*sin(r)+Z*cos(r),across=abs(u)>7.77?v:u,dy=y-b.at.y+b.size.y*.5-2
@@ -36,11 +36,11 @@ function stir(s,x,y,z,r,strong){
  let dx=o.at.x-x,dz=o.at.z-z,d=hypot(dx,dz)||1
  if(k<60){if(o.flee007?.until>t+.9)continue;o.flee007={until:t+3.65,dx:dx/d,dz:dz/d}}
  else if(!(o.brake007>t)){o.brake007=t+(strong?2.65:1.42);if(d<12)sound('cdn/sfx-short-car-horn-beep.mp3',o,{gain:.24})}}
- for(let o of near(a,Math.min(13,r),'grove007')){let dx=o.at.x-x,dz=o.at.z-z,d=hypot(dx,dz)||1
+ for(let name of ['grove007','fanPalm'])for(let o of near(a,Math.min(13,r),name)){let dx=o.at.x-x,dz=o.at.z-z,d=hypot(dx,dz)||1
  o.bend007={until:t+1.6,x:dx/d,z:dz/d,power:(strong?.112:.044)*min(1,6/d)}
  for(let i=0;i<(strong?11:4);i++){let a=i*2.4;spawn({at:[15,o.at.x+.7*sin(a),o.at.y+3+i%3,o.at.z+.7*cos(a)],rotation:[a,2*a,0],passable:true,color:[.52+.14*sin(a),.12,123],size:[.085,.015,.17],strikeFX:{shape:0,life:1.22,speed:[2.5*dx/d+sin(a),.8+cos(a),2.5*dz/d+cos(a)]},ends:t+1.22})}}
 }
-export function recoverTrees(dt){for(let p of having('voyage','player'))if(p.player===me&&p.at.space===15)for(let o of near(p,155,'grove007'))if(o.bend007){let b=o.bend007,u=max(0,b.until-time.now),w=sin((1.6-u)*11)*u*u*.39*b.power,r=o.rotation.y;o.rotation.x=w*(b.z*cos(r)+b.x*sin(r));o.rotation.z=w*(b.z*sin(r)-b.x*cos(r));if(!u)o.bend007=null}}
+export function recoverTrees(dt){for(let p of having('voyage','player'))if(p.player===me&&p.at.space===15)for(let name of ['grove007','fanPalm'])for(let o of near(p,155,name))if(o.bend007){let b=o.bend007,u=max(0,b.until-time.now),w=sin((1.6-u)*11)*u*u*.39*b.power,r=o.rotation.y;o.rotation.x=w*(b.z*cos(r)+b.x*sin(r));o.rotation.z=w*(b.z*sin(r)-b.x*cos(r));if(!u)o.bend007=null}}
 function impact(p,h,power,quiet=false){let s=p.at.space,k=mat(s,h);h.space=s;h.agentImpact=true;h.quiet=quiet;h.forceScale=power
  if(h.glaze){h.x+=h.glaze*h.nx;h.z+=h.glaze*h.nz}
  if(k==='metal'||k==='glass')spawn({passable:true,at:[s,h.x+h.nx*.08,h.y+h.ny*.08,h.z+h.nz*.08],ends:time.now+.075,color:k==='glass'?[.84,.11,206]:[.87,.16,69],'fx/emit':{glow:3*power,out:1.2,lasts:.12}})
@@ -49,8 +49,8 @@ function impact(p,h,power,quiet=false){let s=p.at.space,k=mat(s,h);h.space=s;h.a
 // Include decorative, passable trunks and passing cars in the shot, without adding traffic collision.
 function decorative(s,o,D,end){if(s!==15)return null
  let best=null
- for(let type of ['grove007','boulevards007'])for(let b of near([s,o.x,o.y,o.z],end+6,type)){
- let tree=type==='grove007';if(!tree&&b.boulevards007<60)continue
+ for(let type of ['grove007','fanPalm','boulevards007'])for(let b of near([s,o.x,o.y,o.z],end+6,type)){
+ let tree=type!=='boulevards007';if(!tree&&b.boulevards007<60)continue
  let y0=b.at.y+(tree?2.7:.78),dx=o.x-b.at.x,dz=o.z-b.at.z,dy=o.y-y0,r=tree?.255:1.04,H=tree?2.86:.73,L=tree?r:2.15,yaw=b.rotation.y,U=cos(yaw),V=sin(yaw),px=(dx*U-dz*V)/r,py=dy/H,pz=(dx*V+dz*U)/L,ax=(D[0]*U-D[2]*V)/r,ay=D[1]/H,az=(D[0]*V+D[2]*U)/L,A=ax*ax+ay*ay+az*az,B=ax*px+ay*py+az*pz,C=px*px+py*py+pz*pz-1,disc=B*B-A*C
  if(disc<0)continue;let d=(-B-Math.sqrt(disc))/A;if(d<.01||d>=end)continue
  let i=(px+ax*d)/r,j=(py+ay*d)/H,k=(pz+az*d)/L,n=hypot(i,j,k)||1;end=d;best={x:o.x+d*D[0],y:o.y+d*D[1],z:o.z+d*D[2],nx:(i*U+k*V)/n,ny:j/n,nz:(k*U-i*V)/n,distance:d,thing:b}}

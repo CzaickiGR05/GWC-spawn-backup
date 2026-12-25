@@ -43,7 +43,7 @@ export function step(dt){let p;for(let q of having('player','voyage'))if(q.playe
  for(let i of [2,15,4,1,0,11]){let [name,x,z,y]=sites[i];if(Math.abs(a.x-x)<12&&a.z<z-6&&a.z>z-41&&Math.abs(a.y-y)<9)p.bondRoom=name}
  if((engaged||targets.length)&&d(11)>132&&d(15)>132){clear(targets);if(beam){all.splice(all.indexOf(beam),1);destroy(beam);beam=null}engaged=false;remaining=0}
  if(v.mode!==3||p.showroom||p.fittingRoom||v.seat||p.aligningGate)return
- if((v.fire.held||v.rt.held||p.bondShot)&&t>last){fire(p);last=t+.22}p.bondShot=false;if(v.fight.pressed||p.bondPunch)smash007(p,a.x,a.y,a.z,2.1);p.bondPunch=false
+ if(v.hero!==27&&(v.fire.held||v.rt.held||p.bondShot)&&t>last){fire(p);last=t+.22}p.bondShot=false;if(v.hero!==27&&(v.fight.pressed||p.bondPunch))smash007(p,a.x,a.y,a.z,2.1);p.bondPunch=false
  if(leap){let f=Math.min(1,(t-leap.start)/4.8),[,x,z,y]=sites[18];a.x=x;a.z=z+7+f*161;a.y=y+1+sin(PI*f)*17-f*f*(y-height(x,z+168));p.motion.move.vy=0;if(f===1){leap=null;say('GORGE   /   LANDING CLEAR');page.moment('A 007 leap from the dam')}}
  if(engaged){for(let j=0;j<mirrors.length;j++)mirrors[j].rotation.y=t*(.6+j*.12)%(2*PI);mirror.rotation.y=.64+.37*sin(t*.3);if(beam?.at)beam.rotation.y=mirror.rotation.y}
  for(let o of targets)if(!o.valeDead&&o.at)o.at.y=o.base-1.82*Math.max(0,1-(t-o.start)*4)
