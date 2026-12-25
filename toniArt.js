@@ -1,5 +1,6 @@
+import {printSurface,fitPrint} from './printBudget'
 // The painted lightboxes, rough common brick, leaded glass and the whitewashed boot.
-const sheet=new OffscreenCanvas(2048,2048),p=sheet.getContext('2d')
+const sheet=printSurface(2048,2048),p=sheet.getContext('2d');fitPrint(p)
 export const toniPrint={source:sheet},rects=[]
 let seed=1956;const r=()=>((seed=seed*16807%2147483647)/2147483647)
 function start(x,y,w,h,c){p.restore();p.save();p.translate(x,y);p.beginPath();p.rect(0,0,w,h);p.clip();rects.push([x,y,w,h]);p.fillStyle=c;p.fillRect(0,0,w,h)}

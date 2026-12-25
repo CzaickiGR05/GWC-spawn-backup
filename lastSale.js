@@ -1,10 +1,11 @@
+import {interiorPBR} from './materialPool'
 import {standX} from './afterHours'
 import {build,material} from 'lib/mesh'
 import {textures,paper} from './closingArt'
 export {attributes} from 'lib/mesh'
 export {textures}
 export const schema='u8',local=true,bounds=42
-export const surfaces={stucco:'cdn/texture-stone.png.pbr.json',counter:'cdn/texture-walnut.png.pbr.json',felt:'cdn/texture-fabric.png.pbr.json'}
+export const surfaces={stucco:interiorPBR.stone,counter:interiorPBR.walnut,felt:interiorPBR.fabric}
 export const shader=material(surfaces,textures,.46)
 export function mesh(m,l,t){build(m,g=>{
  const kind=t.lastSale,pi=Math.PI,pair=[-1,1],ivory='#e7e1d4',frost='#c4eee8',teal='#0a919e',red='#9c2323',ink='#181d21',steel='#545354',brass='#ac895e',oak='#573628',mint='#77978c',carton='#ab774b',coal='#222628',box=['#81472f','#a5865b','#8e765e','#98623f'],jackets=[red,ivory,ink,teal,brass,oak,'#374258','#955948']

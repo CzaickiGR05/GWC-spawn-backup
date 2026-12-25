@@ -126,9 +126,10 @@ pen.scale(5.5,5.5);pen.translate(235,183);pen.fillStyle='black';pen.fillRect(-23
 function stripe(width,color,dash=[]){pen.strokeStyle=color;pen.lineWidth=width;pen.setLineDash(dash);for(let route of roads){pen.beginPath();pen.moveTo(...route[0]);for(let i=1;i<route.length-1;i++){let [x,z]=route[i],point=j=>{let [u,v]=route[j],k=Math.min(.31,5/Math.hypot(u-x,v-z));return [x+(u-x)*k,z+(v-z)*k]};pen.lineTo(...point(i-1));pen.quadraticCurveTo(x,z,...point(i+1))}pen.lineTo(...route[route.length-1]);pen.stroke()}}
 stripe(9.6,'#222');stripe(8.7,'#888');stripe(8.05,'white');stripe(7.26,'#0ff');stripe(6.94,'white');stripe(5.66,'#ddd');stripe(4.83,'white');stripe(2.68,'#ddd');stripe(1.94,'white');pen.lineCap='butt';stripe(.215,'#f00',[3.4,4.3]);
 // Fine mineral aggregate and crushed shell. One repeat, 2048 square, with filtered minification.
-const mineral=new OffscreenCanvas(2048,2048),gr=mineral.getContext('2d'),dust=gr.createImageData(2048,2048)
-for(let j=0,seed=217;j<dust.data.length;j+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;dust.data[j]=seed>>>24;dust.data[j+1]=(seed>>>16)&255;dust.data[j+2]=seed&255;dust.data[j+3]=255}gr.putImageData(dust,0,0)
-export const textures={shellDust:{source:mineral},amityPaint:{source:lanes}}
+// Both consumers read only one scalar. Keep the original texel grid and seed.
+function shellMap(){let data=new Uint8Array(2048*2048);for(let j=0,seed=217;j<data.length;j++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[j]=seed>>>24}return {source:data,size:[2048,2048],format:'r8unorm',mipLevelCount:12}}
+function laneMap(){let data=new Uint8Array(4096*3072);for(let y=0;y<3072;y+=128){let a=pen.getImageData(0,y,4096,128).data;for(let n=0;n<a.length;n+=4)data[y*4096+n/4]=Math.max(a[n],a[n+1])}return {source:data,size:[4096,3072],format:'r8unorm',mipLevelCount:13}}
+export const textures={shellDust:shellMap(),amityPaint:laneMap()}
 // Distance to the lane in metres, independent of texture texels.
 let segments=[]
 for(let path of roads){let [x,z]=path[0],run=0

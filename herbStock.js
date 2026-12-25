@@ -1,9 +1,10 @@
+import {interiorPBR} from './materialPool'
 import {build,material} from 'lib/mesh'
 import {textures,inks} from './herbPrint'
 export {attributes} from 'lib/mesh'
 export {textures}
 export const schema='u8',local=true,bounds=6
-export const surfaces={hwood:'cdn/texture-walnut.png.pbr.json',hcloth:'cdn/texture-fabric.png.pbr.json'}
+export const surfaces={hwood:interiorPBR.walnut,hcloth:interiorPBR.fabric}
 export const shader=material(surfaces,textures,0)
 export function mesh(m,lod,t){build(m,g=>{
  const k=t.herbStock,near=lod<3,mid=lod<5,pi=Math.PI,N=near?12:7,ink='#19171a',gold='#d4a752',milk='#fff6db',wood='#754938',rim='#a17046',stone=['#3c3343','#dcbea6','#699f85','#8a638f','#d26837','#c1d7df'],tau=pi*2

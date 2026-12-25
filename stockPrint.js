@@ -1,6 +1,7 @@
+import {printSurface,fitPrint} from './printBudget'
 function willowInk(){
 // Two-colour novelty packaging, one plate for the whole case
-const sheet=new OffscreenCanvas(2048,1536),c=sheet.getContext('2d')
+const sheet=printSurface(2048,1536),c=sheet.getContext('2d');fitPrint(c)
 const textures={willowPress:{source:sheet}},plates=[]
 const ivory='#ffe9bc',ink='#291920',red='#be2922',gold='#efbf72',green='#145452',blue='#132f39'
 let seed=543

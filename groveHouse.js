@@ -1,8 +1,9 @@
+import {interiorPBR} from './materialPool'
 import {build,material} from 'lib/mesh'
 import {handbill,signs} from './greenInk'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true,bounds=37
-export const surfaces={plaster824:'cdn/texture-stone.png.pbr.json',grain824:'cdn/texture-oak.png.pbr.json'}
+export const surfaces={plaster824:interiorPBR.stone,grain824:interiorPBR.oak}
 export const textures={ink824:handbill,greenHead:{source:'cdn/value.84efd3df749be2a6b0e0edb9a474ca05e7e60b7fba72c887c0fb74a7718e902b.png'},greenName:{source:'cdn/value.c94f619d3a64a54fc62561826c3eebcb91791b6ff23c83ad53ab7070734c4ee6.png'}}
 export const shader=material(surfaces,textures,.44,{fragment:`
  if (c.material.z>.38) {s.emissive=s.color*(select(.164,.0,c.local.y<.075)+s.emissive.r);if(raw_==130&&c.local.y>3.86){s.emissive+=vec3f(.016,.124,.077);}}

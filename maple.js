@@ -1,7 +1,8 @@
+import {interiorPBR} from './materialPool'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const local=true,schema='u8'
-export const surfaces={mapleBrick:'cdn/texture-old-new-england-red-brick-white-mortar.png.pbr.json',pineBoards:'cdn/texture-oak.png.pbr.json'}
+export const surfaces={mapleBrick:interiorPBR.old_new_england_red_brick_white_mortar,pineBoards:interiorPBR.oak}
 export const shader=material(surfaces,{},0,{fragment:`s.emissive*=1.3-winterDay();s.color*=.88+.19*grained(c.at.xz+c.at.y).x;`})
 export function mesh(m,lod,t){build(m,g=>{let k=t.maple,C=[[.74,.055,217],[.57,.107,31],[.86,.064,88],[.55,.068,164],[.78,.031,41],[.65,.055,268],[.43,.07,25]][k%7],W=[.95,.014,243],D=[.275,.036,240],B=[.5,.104,38],F=[.31,.078,156],G=[.95,.127,73],H=k%3?6.5:3.55,A=k%2?6:7.6
 function b(c,x,y,z,w,h,d){g.color(...c);g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2])}

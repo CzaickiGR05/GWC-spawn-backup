@@ -1,9 +1,10 @@
+import {interiorPBR} from './materialPool'
 import {build,material} from 'lib/mesh'
 import {textures as novelty,plates} from './stockPrint'
 export const textures={...novelty,willowCarton:{source:'cdn/2855d4a9-56f5-4eb2-9f97-d9049a8688d6-u8a5po22c.webp'}}
 export {attributes} from 'lib/mesh'
 export const local=true,schema='bool',bounds=4
-export const surfaces={caseWood:'cdn/texture-walnut.png.pbr.json',poppet:'cdn/texture-fabric.png.pbr.json'}
+export const surfaces={caseWood:interiorPBR.walnut,poppet:interiorPBR.fabric}
 export const shader=material(surfaces,textures,0,{fragment:`
  let key=1.-.44*min(length(c.local.xy-vec2f(-.11,1.46)),1.);s.emissive+=s.color*vec3f(.23,.15,.09)*key;
 `})

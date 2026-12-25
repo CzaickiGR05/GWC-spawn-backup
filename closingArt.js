@@ -1,5 +1,6 @@
+import {printSurface,fitPrint} from './printBudget'
 // The print shop: hand-lettered vinyl, window posters, cardboard stamps and amp weave.
-const sheet=new OffscreenCanvas(2048,2048),c=sheet.getContext('2d')
+const sheet=printSurface(2048,2048),c=sheet.getContext('2d');fitPrint(c)
 export const textures={cassInk:{source:sheet}}
 export const paper=[]
 const cream='#fff6d6',red='#b4171b',amber='#ffdc35',black='#181918',blue='#074e5f'

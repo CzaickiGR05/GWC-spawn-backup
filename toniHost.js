@@ -1,9 +1,10 @@
+import {interiorPBR} from './materialPool'
 import {build,material} from 'lib/mesh'
 import {textures} from './toniPastryArt'
 export {attributes} from 'lib/mesh'
 export {textures}
 export const local=true,schema='bool',bounds=8
-export const surfaces={toniNoce:'cdn/texture-walnut.png.pbr.json'}
+export const surfaces={toniNoce:interiorPBR.walnut}
 export const shader=material(surfaces,textures,0,{recolor:['toniNoce']})
 export function mesh(m,lod){build(m,g=>{
  const near=lod<3,mid=lod<5,N=near?16:8,pi=Math.PI,ink='#19171a',wood='#49211b',edge='#6a3927',brass='#cb9855',milk='#fff4de',steel='#9da6a5',black='#292528'

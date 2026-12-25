@@ -1,8 +1,9 @@
+import {interiorPBR} from './materialPool'
 import {charEdit} from "./charWood"
 import {build,material} from 'lib/mesh'
 export {attributes,lods} from 'lib/mesh'
 export const schema='bool',local=true
-export const surfaces={pine:'cdn/texture-oak.png.pbr.json',tile:'cdn/texture-slate.png.pbr.json',oak:'cdn/texture-walnut.png.pbr.json'}
+export const surfaces={pine:interiorPBR.oak,tile:interiorPBR.slate,oak:interiorPBR.walnut}
 export const shader=material(surfaces,{},0,{fragment:charEdit})
 const green=[.48,.085,152],ivory=[.91,.022,90],dark=[.235,.019,220],cedar=[.48,.081,54],rust=[.49,.132,31],ash=[.48,.019,232],bronze=[.69,.128,75]
 export function mesh(m,lod){build(m,g=>{

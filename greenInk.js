@@ -1,6 +1,7 @@
+import {printSurface,fitPrint} from './printBudget'
 function lettershop(){
 // Hand-set window glass, leaf shadows and the painted tree behind the reading table.
-const canvas=new OffscreenCanvas(2048,2048),p=canvas.getContext('2d')
+const canvas=printSurface(2048,2048),p=canvas.getContext('2d');fitPrint(p)
 const signs=[]
 let seed=4827;const rnd=()=>((seed=16807*seed%2147483647)/2147483647)
 function tile(x,y,w,h){p.restore();p.save();p.translate(x,y);p.beginPath();p.rect(0,0,w,h);p.clip();signs.push([x,y,w,h])}

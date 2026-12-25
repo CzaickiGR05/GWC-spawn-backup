@@ -1,9 +1,10 @@
+import {interiorPBR} from './materialPool'
 import {build,material} from 'lib/mesh'
 import {textures} from './staffPrint'
 export {textures}
 export {attributes} from 'lib/mesh'
 export const schema='bool',local=true,bounds=20
-export const surfaces={wallpaper:'cdn/texture-stone.png.pbr.json',veneer:'cdn/texture-walnut.png.pbr.json',carpet:'cdn/texture-fabric.png.pbr.json'}
+export const surfaces={wallpaper:interiorPBR.stone,veneer:interiorPBR.walnut,carpet:interiorPBR.fabric}
 export const shader=material(surfaces,textures,0)
 export function mesh(m){build(m,g=>{
  const metal='#93938b',cream='#e3d6ba',paper='#fabf73',brown='#5a3726',black='#201e1c',gold='#b18d54',dark='#312726',mill='#76503b',wall='#b19572',ivory='#fff5d7',pair=[-1,1],pi=Math.PI

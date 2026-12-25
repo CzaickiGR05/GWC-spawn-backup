@@ -1,4 +1,5 @@
-const canvas=new OffscreenCanvas(2048,1536),p=canvas.getContext('2d')
+import {printSurface,fitPrint} from './printBudget'
+const canvas=printSurface(2048,1536),p=canvas.getContext('2d');fitPrint(p)
 export const textures={breakPrint:{source:canvas}}
 const cream='#f3e6c3',ink='#242221'
 const bar=(x,y,w,h,c)=>{p.fillStyle=c;p.fillRect(x,y,w,h)}

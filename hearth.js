@@ -1,8 +1,9 @@
+import {interiorPBR} from './materialPool'
 import {siding} from './sashes'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const local=true,schema='bool'
-export const surfaces={oakRoom:'cdn/texture-oak.png.pbr.json',fireBrick:'cdn/texture-old-new-england-red-brick-white-mortar.png.pbr.json'}
+export const surfaces={oakRoom:interiorPBR.oak,fireBrick:interiorPBR.old_new_england_red_brick_white_mortar}
 export const shader=material(surfaces,{},0,{fragment:`s.color*=.83+.26*grained((c.at.xz+c.at.y)*4.).x;s.emissive+=s.color*.064;`})
 export function mesh(m){build(m,g=>{
 const W=[.9,.032,87],D=[.26,.031,43],B=[.46,.088,51],G=[.43,.066,164],T=[.81,.076,76],R=[.53,.17,28],Y=[.83,.16,68],N=[.32,.062,245],A=[.71,.038,102],K=[.19,.02,259]

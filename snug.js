@@ -1,7 +1,8 @@
+import {interiorPBR} from './materialPool'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='bool',local=true
-export const surfaces={pubOak:'cdn/texture-oak.png.pbr.json',pubBrick:'cdn/texture-old-new-england-red-brick-white-mortar.png.pbr.json'}
+export const surfaces={pubOak:interiorPBR.oak,pubBrick:interiorPBR.old_new_england_red_brick_white_mortar}
 export const shader=material(surfaces,{},0)
 export function tavern(add,box,lamp,detail){
  const X=-621,Z=-52

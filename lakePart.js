@@ -1,9 +1,10 @@
+import {interiorPBR} from './materialPool'
 import {charEdit} from "./charWood"
 import {build,material} from 'lib/mesh'
 export {attributes,lods} from 'lib/mesh'
 import {tree} from 'lib/mesh/trees'
 export const schema='u8',local=true
-export const surfaces={wood:'cdn/texture-oak.png.pbr.json',road:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json',rock:'cdn/texture-slate.png.pbr.json'}
+export const surfaces={wood:interiorPBR.oak,road:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json',rock:interiorPBR.slate}
 export const shader=material(surfaces,{},0,{fragment:charEdit+`
 if(camera.space==9.){
  let kind=lakePart(c.thing);let wet=select(.38,.87,kind==4.||kind==5.||c.normal.y>.52);
