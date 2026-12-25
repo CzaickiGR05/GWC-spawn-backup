@@ -61,3 +61,12 @@ export const worlds=[{logo:'cdn/img-1985-u6o7m0jgz.webp',image:'cdn/value.8f63db
 export const LevelManager={obsession:{chapters:[],isImplemented:false,triggers:[0,1,3,4],bedroom:{at:[13,-198,5.4,99],active:false}},gizmo:gizmo.lbo,wolverine:logan.lbo,scout:scout.lbo,steve:builder.lbo,moonKnight:spector.lbo,deadpool:wade.lbo,captainAmerica:steve.lbo,missions:['First Light','The Boy and The Blood','Teeth in the Hull','Break the Radio','One Shot','Burning Wake','The Tower Incident','Outcast','Wreckage Waters','Electric Justice'].map((name,i)=>({name,id:i+1,start:i===0?[1,211,266]:i===1?[1,326,266]:null,character:0,film:cast[0].lbo[i>=5?1:0],locked:i>1,singlePerspective:true,state:i<2?'Playable':'Coming Soon / Locked for Future Build'} )).concat(levels,spider.lbo.flatMap(chapter=>chapter.levels),iron.lbo.flatMap(c=>c.levels)),canChange(p){return !p.voyage.seat&&!p.paddling&&!p.voyage.story&&!p.voyage.singlePerspective},ready(p,m){return !m.locked&&this.missions.every(t=>t.film!==m.film||t.id>=m.id||!!(p.voyage.cleared&(1<<(t.id-1))))},eligible(p,m){return !!m&&!m.locked&&this.ready(p,m)&&p.voyage.hero===m.character&&!p.voyage.story},trigger(p,id){const m=this.missions[id-1];if(!this.eligible(p,m)||!m.start||p.at.space!==m.start[0]||Math.hypot(p.at.x-m.start[1],p.at.z-m.start[2])>4)return false;p.voyage.story=id;p.voyage.singlePerspective=m.singlePerspective;return true},complete(p){let v=p.voyage;if(!v.story)return;v.cleared|=1<<(v.story-1);if(v.story<=10)v.lastAmity=v.story},end(p,win){if(win)this.complete(p);p.voyage.story=0;p.voyage.singlePerspective=false}}
 import {valleyLines} from './magnoliaLines'
 for(let [i,line,url] of valleyLines){let a=cast[i],d=a.dialogue;if(a.isSpeaking&&d){(d.worldReactions.obsession_san_fernando_valley??=[]).push(line);d.clips[line]=url}}
+
+import {arrivals} from './winterArrivals'
+for(const [id,key,line,file] of arrivals){
+ const actor=cast.find(a=>a.id===id)
+ if(!actor?.isSpeaking)continue
+ const d=actor.dialogue
+ if(!d.worldReactions[key]?.length)d.worldReactions[key]=[line]
+ d.clips[line]??=file
+}

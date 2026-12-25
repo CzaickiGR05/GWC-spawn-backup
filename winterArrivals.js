@@ -1,0 +1,19 @@
+export const arrivals=[
+["spyro", "gremlins", "Snowy little town, giant glass tower, and tiny green troublemakers? Sounds like a job for a little dragon fire.", "cdn/value.d90892a833cde2302916a59087a22ca30c650d0ac95f905d4d0c9e883c813a6a.mp3"],
+["iron_man", "gremlins", "Clamp Center? Cute. Stark Tower has better tech, better architecture, and significantly fewer gremlins chewing the wiring.", "cdn/value.04fa3acad238ee1eac61842bb6c808d64627f58f1010bbcbf762392cfaf1ab9a.mp3"],
+["doctor_doom", "gremlins", "A holiday village overrun by chaotic pests? Even Latveria's winters know better than to tolerate such disorder.", "cdn/value.db1559ef65d9b8a03f1431dc988f61e49beebeee5f185da8547d60f6e76e39df.mp3"],
+["cyclops", "gremlins", "Zero visibility, slick roads, and hostile targets crawling out of the ductwork. Stay sharp—this town's a tactical nightmare.", "cdn/value.322a951553d105bb168f7e1a94bf2a76cf78d1fa05ab08596d4815d773c84087.mp3"],
+["captain_america", "gremlins", "Looks like a postcard from back home—until you hear what's scratching behind the walls. Let's keep these folks safe.", "cdn/value.16d5fe0f38378654a1608b8c08e061641bc72c1eeb293ec8de86db59f40a0ae5.mp3"],
+["deadpool", "gremlins", "Ooh, snow, Christmas lights, and legally distinct little chaos goblins! Just remember the rules—and definitely don't feed me after midnight.", "cdn/value.1419c1708d8c928ff9a357210b6d55fb88432a36a49e651b905d4fa3f0f53074.mp3"],
+["moon_knight", "gremlins", "Quiet snow, flickering neon, and monsters hiding in the dark until midnight. Khonshu would feel right at home here.", "cdn/value.e5ca90507c6695abbfbf9d1376f84761731a387c02c3e47ffdc05d3e6ed20494.mp3"],
+["superpro", "gremlins", "Sub-zero turf, icy pavement, and little green blitzers everywhere—looks like we're playing a snow bowl tonight!", "cdn/value.0cbf18e7ff2ea12dee8475469bdf188afc23a2a605eae2ea7b4e250a757c26ef.mp3"],
+["iron_monger", "gremlins", "Daniel Clamp thinks he built an empire here? Amateur. Wait till he sees what real heavy industry looks like.", "cdn/value.10fe4fddbdb07dc23ebc05cc20344d00ab953da2ba1d3e48ed3cc01f463c4733.mp3"],
+["hulk", "gremlins", "Hulk hate cold! And Hulk REALLY hate loud little green bugs! Hulk smash them all!", "cdn/value.cffcb1085d867cc637b3c0f1e7c66e38177cd5eea7f1ec4d309502d71a198262.mp3"],
+["thor", "gremlins", "A frosted Midgardian hamlet plagued by mischievous imps! By Odin's beard, Mjolnir shall warm this night!", "cdn/value.e36c8e464391f7fa9da8d85533214ff9bf8fd5afd02a09d958ebc02a26b91a10.mp3"],
+["spider_gwen", "gremlins", "Cozy Christmas town on one side, shiny skyscraper on the other—and chaotic little monsters in between. Definitely not my usual gig.", "cdn/value.e9b552da1bc0e7aff9507f6460ca4426b48565339d3efb8f3ac6bc67f28049cf.mp3"],
+["green_goblin", "gremlins", "Ha! Little green maniacs tearing a quiet town to shreds? I admire their enthusiasm—even if they lack my finesse!", "cdn/value.3bc8e04e649b4cc562c580a602d9e8b6d7805c0f04fb6a500882f9748650862a.mp3"],
+["venom", "gremlins", "Small, crunchy, and way too loud. We say we eat the mean green ones—just keep the bright lights away from us.", "cdn/value.d037d9633872b81403d0ed92f3f95945236f2ae30c775821f92058dc0b4e7ee2.mp3"],
+["stripe", "artisans", "Heh-heh-heh! Too bright! Too green! Pretty little castles—we tear 'em down, shred the sheep! Heh-heh!", "cdn/value.f25fe1f8cde7cd5cdcdc67528a72df1b3799db33da697190c584fa2400304f6f.mp3"],
+["stripe", "lake", "Dark woods... big lake... NO WATER! Stay off the dock! Heh-heh—plenty of cabins to wreck!", "cdn/value.7c2ac25a9b16f0022e676c3af62a49ad84d53f2f4b3c44124fd119ddc6add4a4.mp3"],
+["stripe", "voxel", "Blocky trees, blocky houses... weird! Heh-heh-heh! Wonder if a buzzsaw cuts square! Gizmo caca!", "cdn/value.03d2a54938cc3c30b2ed77d93a7620b3af4a1ac7250f926f2e85370e79c7311c.mp3"]
+]
