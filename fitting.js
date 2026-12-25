@@ -193,6 +193,7 @@ export function spin(s,dt){
  }
  if(i===23||i===24||i===25||i===26||i===27){
  let heads=s.liveHeads??=[]
+ while(heads.length>(s.tiles?.length||0))drop(heads.pop())
  for(let [n,tile] of (s.tiles||[]).entries()){
  let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep,y=tile.liveY+tile.h/2,spot=locate(x,y,(i===27?.68:i===26?.92:i===24?1.17:.62)/tile.w),actor=heads[n]??={}
  if(x<s.layout.gx||x>s.layout.gx+s.layout.gridW){drop(actor);continue}

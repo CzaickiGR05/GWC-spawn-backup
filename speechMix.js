@@ -17,6 +17,11 @@ export function speechBus(name){
  const node=groups[name]?.node
  if(!node||shaped.has(node))return
  node.disconnect(output)
- shapeSpeech(context,node,output)
+ if(name==='hood'){
+  const veil=context.createBiquadFilter(),seal=context.createBiquadFilter()
+  veil.type='lowpass';veil.frequency.value=4750;veil.Q.value=-4
+  seal.type='highshelf';seal.frequency.value=1950;seal.gain.value=-3
+  shapeSpeech(context,node,seal);seal.connect(veil);veil.connect(output)
+ }else shapeSpeech(context,node,output)
  shaped.add(node)
 }

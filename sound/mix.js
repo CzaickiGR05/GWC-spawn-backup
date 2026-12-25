@@ -1,7 +1,7 @@
 import {diesel} from '../marine'
 import {single,beep} from '../variator'
 import {exhaust} from '../twinPipe'
-export const groups={music:{duck:{voice:.86,cavern:.86}},cavern:{late:1,spoken:true},voice:{late:0,spoken:true}}
+export const groups={music:{duck:{voice:.86,cavern:.86,hood:.86}},hood:{spoken:true,late:0},cavern:{late:1,spoken:true},voice:{late:0,spoken:true}}
 // Single-channel tube set, band limited at both ends.
 function receiver(c,k){let rate=22050,b=c.createBuffer(1,Math.floor(rate*[.68,1.7,6][k]),rate),d=b.getChannelData(0),seed=1009,r=()=> (seed=seed*16807%2147483647)/2147483647
 let wind=0

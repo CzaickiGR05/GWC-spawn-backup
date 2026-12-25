@@ -1,7 +1,10 @@
+import {equipped} from './outfits'
+import {bond} from './commander'
 import {raycast} from 'lib/ray'
 const {sin,cos,PI,min,max,abs,hypot,atan2,exp}=Math,clamp=n=>min(1,max(0,n)),blend=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),arc=n=>sin(PI*clamp(n)),smooth=n=>clamp(n)**2*(3-2*clamp(n))
-export function agentModel(at,r){let o=spawn({fitting:true,at,rotation:[0,r,0],passable:true});o.tuxStudio=true;o.bits=[];pose(o,null,.016);return o}
+export function agentModel(at,r,skin){let o=spawn({fitting:true,at,rotation:[0,r,0],passable:true});o.cut007=skin?.slot||1;o.tuxStudio=true;o.bits=[];pose(o,null,.016);return o}
 function pose(o,p,dt){
+ let cut=p?equipped(p,bond)?.slot||1:o.cut007||1
  let v=p?.voyage,j=p?.mi6||{},seat=v?.seat,m=p?.motion.move,t=time.now,air=m?.airborne&&!seat,swim=m?.swims&&!seat,spd=m&&!seat?hypot(m.x,m.z):0,gesture=j.em>t?j.g:-1,studio=!p,i=0
  const ease=(name,x,k=14)=>o[name]=(o[name]??x)+(x-(o[name]??x))*(1-exp(-dt*k))
  let speed=ease('paceTux',spd),h=clamp(speed/3),run=clamp((speed-2)/5),phase=o.strideTux=(o.strideTux||0)+dt*speed*PI/(.79+.56*run),q=sin(phase),r=p?.rotation.y||0,dr=atan2(sin(r-(o.oldHeading??r)),cos(r-(o.oldHeading??r)));o.oldHeading=r
@@ -12,9 +15,9 @@ function pose(o,p,dt){
  let y=.95-.34*sit+.004*sin(t*3)-h*.033*(1+cos(phase*2))-.16*land-(air?.09:0),dy=cos(pitch),dz=sin(pitch),lean=shift+.048*bank
  let chest=(x,b,z)=>[lean+x*cos(twist)+z*sin(twist),y+b*dy-z*dz,b*dz+z*cos(twist)-x*sin(twist)]
  function bit(type,data,A,X=0,Y=0,Z=0,w=1){let b=o.bits[i++]??=spawn({at:[o,...A],passable:true,rotation:[0,0,0],size:[1,1,1],[type]:data});b[type]=data;if(type!=='connery'){b.at=[o,...A];b.rotation=[X,Y,Z]}b.size=[w,w,w];return b}
- function limb(A,B,C,leg,side){let diff=P=>P.map((x,k)=>x-A[k]);bit('barathea',{joint:diff(B),tip:diff(C),leg,side},A)}
+ function limb(A,B,C,leg,side){let diff=P=>P.map((x,k)=>x-A[k]);bit('barathea',{joint:diff(B),tip:diff(C),leg,side,cut},A)}
  let drag=ease('cloth',q*h*.62+bank*.25+(air?.55:0)-land*.7+.06*sin(t*3),8)
- let body=bit('savile',{part:0,sway:drag},[lean,y,0],pitch,twist,-bank*.075)
+ let body=bit('savile',{part:0,cut,sway:drag},[lean,y,0],pitch,twist,-bank*.075)
  let speak=p?.lineDesk?.active?.i===27||j.voiceEnd>t,eyes=sin(t*.94)*.67+.15*sin(2.7*t),look=draw>.1?0:eyes,head=[0,.804,-.012],blink=clamp(1-abs((t+.2*sin(t))%3.48-.17)*13)
  let face=bit('connery',{blink,look,brow:.08+.69*weight+.15*sin(t*1.9)**2,speech:speak?.12+.84*sin(t*14)**2:0,smirk:gesture===3?1:.24+weight*.54},head,0,0,0)
  // The head rotates about the atlas, not the eye plane. Carry this socket through the
@@ -33,7 +36,7 @@ function pose(o,p,dt){
   if(p&&!seat&&!air&&!swim&&!braced){let a=p.at,b=raycast([a.space,a.x+F[0]*cos(r)+F[2]*sin(r),a.y-.49,a.z-F[0]*sin(r)+F[2]*cos(r)],[0,-1,0],.78,p);F[1]+=ease('plant'+s,b?.at?max(-.18,min(.21,b.at.y-a.y+.94)):0,28)}
   F=blend(F,[s*(bike?.25:.16),.085,bike?.02:-.53],sit)
   let K=[(F[0]+X)*.5,(F[1]+y)*.5+.2*sit,F[2]*.48-.043-.14*h*lift-.16*land-.2*sit-(air?.16:0)-(right&&attack===2?force*.33:0)]
-  limb([X+lean,y,0],K,F,true,s);bit('savile',{part:1,sway:0},F,swim?-1:-lift*h*.44,-.115*s)
+  limb([X+lean,y,0],K,F,true,s);bit('savile',{part:1,cut,sway:0},F,swim?-1:-lift*h*.44,-.115*s)
   let A=chest(s*.199,.523,0),E=[s*.31,y+.25,A[2]+.053-.12*s*q*h],H=[s*.292,y-.03+.23*run,A[2]-.094-.285*s*q*h],grasp=1,roll=-s*.075,rx=.09+.63*run
   if(studio){H=[s*.083,y+.154+(right?.028:0),-.186-(right?.029:0)];E=[s*.322,y+.246,.034];roll=-s*.61;rx=.24}
   if(air){H=[s*.39,y+.18+s*.17,-s*.22];if(vault&&right)H=[.31,y-.015,-.25]}
@@ -52,10 +55,15 @@ function pose(o,p,dt){
   let dist=hypot(...A.map((x,i)=>H[i]-x)),bend=Math.sqrt(max(0,.315**2-.25*dist**2)),elbow=blend(A,H,.5)
   if(H[1]>y+.09||dist>.68||seat||swim)E=[elbow[0]+s*(.031+.45*bend),elbow[1]-.81*bend,elbow[2]+.31*bend];
   for(let k=0;k<3;k++)E[k]=ease('arm'+s+'d'+k,E[k],30)
-  limb(A,E,H,false,s);bit('cufflinks',3+grasp*2+(right?0:1),H,rx,0,roll)
-  let U=E.map((x,k)=>x-H[k]);if(!right)bit('cufflinks',0,H,atan2(U[2],U[1]),0,-Math.asin(U[0]/max(.001,hypot(...U))))
+  limb(A,E,H,false,s);bit('cufflinks',3+grasp*2+(right?0:1)+(cut===8?40:cut===3&&!right?20:0),H,rx,0,roll)
+  let U=E.map((x,k)=>x-H[k]);if(!right)bit('cufflinks',cut===8?12:[2,3,6,11].includes(cut)?11:0,H,atan2(U[2],U[1]),0,-Math.asin(U[0]/max(.001,hypot(...U))))
   else {let G=[H[0]-.02,H[1]-.04,H[2]-.064];bit('cufflinks',1,G,tilt+.16*recoil+arc(mag)*.24,arc(mag)*.47,0,draw>.41?1:.0001);bit('cufflinks',2,[G[0],G[1]-.038-.135*(1-smooth((mag-.59)*3)),G[2]],-mag*3,0,0,load&&mag>.59&&mag<.89?1:.0001)}
  }
+ if([3,8,10,11].includes(cut)){
+  let cap=bit('savile',{part:2,cut,sway:0},[0,0,0]);cap.at=[face,0,0,0]
+  if(cut===8){let glass=bit('shield007',true,[0,0,0]);glass.at=[face,0,0,0]}
+ }
+ while(o.bits.length>i)destroy(o.bits.pop())
 }
 export function step(dt){for(let o of having('fitting'))if(o.tuxStudio)pose(o,null,dt)
  for(let p of having('player','voyage')){let o=p.dinnerRig,v=p.voyage

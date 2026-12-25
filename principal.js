@@ -1,3 +1,4 @@
+import {equipped} from './outfits'
 import {bondWish} from "./commander"
 import {jackWish} from "./jackProfile"
 import {helenWish} from './helen'
@@ -71,7 +72,7 @@ function pump(p,j){
   if(!bag.length)continue
   a.text=pick(j,a.key,bag);a.city=namesNY(a.text)
   quietEffort();a.file=a.oneOff||actor.dialogue.clips[a.text]
-  a.clip=sound(a.file,null,{group:'voice',gain:1.04,rate:actor.voiceProfile.rate})
+  a.clip=sound(a.file,null,{group:'voice',hood:i===27&&equipped(p,actor)?.voiceOverride==='hood',gain:1.04,rate:actor.voiceProfile.rate})
   a.started=now;j.active=a;if(kind==='roam')j.rest=interval()
   if(kind==='combat')j.combatAt=now+12+6*Math.random()
   if(kind==='ride')j.vuAt=now
