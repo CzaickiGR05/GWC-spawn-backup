@@ -48,7 +48,7 @@ function roomTone(s,key){
  if(s.wet){let {verb,send}=s.wet;fade(send.gain,0,.065);s.bus.disconnect(verb);s.wet=null}
  const [,predelay,rt,cut,lp,level]=rooms.find(r=>r[0].test(key||''))||[]
  fade(s.outside.frequency,lp||18600,.085);fade(s.air.gain,key?.28:1,.14)
- if(!key)return
+ if(!key||s.bus===output)return
  const verb=c.createConvolver(),rate=c.sampleRate,b=c.createBuffer(2,Math.ceil((rt*.72+predelay)*rate),rate)
  let seed=1001
  for(let ch=0;ch<2;ch++){
@@ -80,7 +80,7 @@ export function step(dt){
   const s=current??=stage(),key=zoneAt(a.x,a.z)||'ocean'
   if(key!==s.region||time.now>=s.retry)region(s,key)
   roomTone(s,p.bondRoom||null)
-  if(v.mode===3&&(v.hit>.05||v.fire.held||v.fight.held||v.ultimate.pressed||p.effortTap>time.now-.2||p.lineDesk?.alert>time.now-.2||p.bondCombat>time.now))s.until=time.now+5
+  if(v.mode===3&&(v.hit>.05||v.fire.held||v.fight.held||v.ultimate.pressed||p.effortTap>time.now-.2||p.lineDesk?.alert>time.now-.2))s.until=time.now+5
   let fight=time.now<s.until
   if(fight&&!s.action)s.action=sound(chase,null,{loop:true,gain:0,group:'music'})
   if(s.action){s.mix+=((fight?1:0)-s.mix)*(1-Math.exp(-dt*(fight?5:1.4)));s.score.gain=.29-.145*s.mix;s.action.gain=.32*s.mix;if(!fight&&s.mix<.008){s.action.stop(.15);s.action=null;s.score.gain=.29}}
