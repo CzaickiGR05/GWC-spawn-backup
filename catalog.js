@@ -90,5 +90,7 @@ cast.push(helen)
 import {devLines} from './devLines'
 for(let n=0;n<devLines.length;n++){let [i,line,file]=devLines[n];let d=cast[i].dialogue;if(!cast[i].isSpeaking)continue;d.clips[line]=file;let m=d.vuReactions;if(n===2||n===3)m[n===2?'uncouple':'recouple']=[line];else m.the_elasticycle=m[80]=n===1||n===5?[devLines[n-1][1],line]:[line]}
 import {stops as civic} from './metro'
-worlds.push({id:'the_incredibles',worldId:'the_incredibles',name:'The Incredibles — Municiberg & Nomanisan Island',franchise:'The Incredibles',logo:'cdn/image-u0w3qzn3m.webp',space:14,profile:'the_incredibles',visualStyle:'the_incredibles',spawn:[14,-220,6.2,66],owls:civic.slice(0,10),vehicles:[cast[24].vu,cast[25].vu]})
+worlds.push({id:'the_incredibles',worldId:'the_incredibles',name:'The Incredibles — Municiberg & Nomanisan Island',franchise:'The Incredibles',logo:'cdn/image-u0w3qzn3m.webp',space:14,profile:'the_incredibles',visualStyle:'the_incredibles',spawn:[14,-219,6.2,91],owls:civic.slice(0,10),vehicles:[cast[24].vu,cast[25].vu]})
 LevelManager.the_incredibles={isImplemented:false,chapters:[],triggers:civic.slice(0,10).map(([name,x,z])=>({name,x,z,active:false}))}
+import {metroLines} from './metroLines'
+for(let [i,line,file] of metroLines){let h=cast[i];if(h.isSpeaking){h.dialogue.worldReactions.the_incredibles=[line];h.dialogue.clips[line]=file}}

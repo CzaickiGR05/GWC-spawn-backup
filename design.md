@@ -692,3 +692,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-24 — Marvel — Earth-1205 → Earth-1205 alone. The logo already identifies the franchise.
 
 2026-12-25 — Infinite Responsibility promoted to Peter slot 81; Crystal Lake renamed. Helen Parr joins Free Roam with only her Standard suit. My picks: three-second Runaway Train, 18m snap reach and 6m Anvil Drop. New Parr Home, Elasticycle and five campaign levels are metadata only.
+
+2026-12-25 • The Incredibles — Municiberg & Nomanisan Island. Free roam only, space 14. Arrive across from the cinema. M / Touchpad for 10 OWLs and 4 bonus pins, E / Triangle at Everjust to cross, return from Nomanisan launch pad. Rail Yard and fortress approaches have optional mechanical patrols; chapter hooks inactive. My scale choice: about 2 km across the main island, 18 m avenues. No campaign win state.
