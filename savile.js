@@ -8,7 +8,8 @@ export const shader=material({}, {},0,{
  let p=v.at;let w=savile_sway(k); let skirt=1.-smoothstep(-.18,.1,p.y);
  let roll=smoothstep(.21,.52,p.y)*(1.-smoothstep(.54,.62,p.y))*smoothstep(.085,.14,-p.z);
  let tip=smoothstep(.013,.063,abs(p.x))*smoothstep(.545,.59,p.y)*smoothstep(.108,.128,-p.z);
- c.at=toWorld(p+vec3f(.005*w*skirt,.003*w*tip*sign(p.x)+.009*abs(w)*skirt,(.086+.21*abs(w))*p.z*skirt-.003*roll*w-.004*tip*w),k);
+ var wind=vec3f(0.);if(savile_cut(k)==11.&&abs(p.x)>.055){let flutter=(1.-smoothstep(-.13,.48,p.y))*smoothstep(.01,.11,-p.z);wind=vec3f(sign(p.x)*.024,-.007,-.041)*flutter*(w+.35*sin(camera.time*6.+p.x*17.+p.y*9.));}
+ c.at=toWorld(p+wind+vec3f(.005*w*skirt,.003*w*tip*sign(p.x)+.009*abs(w)*skirt,(.086+.21*abs(w))*p.z*skirt-.003*roll*w-.004*tip*w),k);
  }`,
  fragment:`let p=c.local;let eyeDir=normalize(camera.at-c.at);let edge=1.-clamp(abs(dot(eyeDir,s.normal)),0.,1.);
  let q=vec2f(p.x+.69*p.z,p.y-.23*p.z);
@@ -21,6 +22,16 @@ export const shader=material({}, {},0,{
  let rollShadow=exp(-pow(abs(a-.012-.44*(p.y-.16))/.008,2.))*smoothstep(.16,.32,p.y)*(1.-smoothstep(.46,.51,p.y));
  s.color*=mix(vec3f(shade-.23*rollShadow*front),vec3f(.65,.56,.5),neck);
  }
+ let k=i32(savile_cut(c.thing));
+ if(k>1&&savile_part(c.thing)==0.){
+ let q2=vec2f(p.x+p.z*.86,p.y);let rnd=hash(u32(i32(floor(q2.x*653.))),u32(i32(floor(q2.y*653.)))).x-.5;
+ let yarn=sin(q2.y*1710.)*sin(q2.x*1580.+4.*sin(q2.y*180.));
+ let tweed=sin(1230.*q2.y+abs(fract(q2.x*80.)-.5)*11.);
+ let grain=select(.12*yarn+.14*rnd,select(.27*rnd+.19*tweed,.52*rnd+.16*yarn,k==2),k==2||k==4);
+ s.color*=1.+grain*(1.-smoothstep(.001,.004,length(fwidth(q2))));
+ if(k==11&&s.roughness>.68&&p.y<.626){let ging=step(vec2f(.5),fract(q2*66.));s.color=mix(vec3f(.93,.86,.79),vec3f(.72,.13,.19),.5*(ging.x+ging.y))*(.86+.12*s.normal.y+grain*.44);}
+ }
+ if(savile_part(c.thing)==1.&&(k==4||k==3)){s.color*=vec3f(4.,2.3,1.3);}
  s.emissive+=s.color*(.028+.08*wool*edge*edge)+vec3f(.016,.018,.022)*(1.-wool)*edge*edge;`
 })
 const {sin,cos,abs,max,min,PI,sqrt}=Math,T=2*PI

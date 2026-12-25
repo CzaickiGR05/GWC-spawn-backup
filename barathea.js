@@ -17,7 +17,7 @@ fn fragment(c:VertexOutput)->Lit{
  else if(t>1.88){wool=vec3f(.96,.96,.93);}
  if(abs(t-select(1.875,1.96,leg))<.012){wool*=.76;}
  let k=i32(barathea_cut(c.thing));let arm=!leg;let skin=vec3f(.319,.139,.076);
- if(k>=2){let q=vec2f(atan2(v,u)*.063,t*select(.317,.44,leg));let g=fract(sin(dot(floor(q*680.),vec2f(78.2,16.1)))*3456.);
+ if(k>=2){let q=vec2f(atan2(v,u)*.063,t*select(.317,.44,leg));let g=hash(u32(i32(q.x*680.)),u32(i32(q.y*680.))).x;
  wool=vec3f(.014,.018,.029);rough=.69;
  if(k==2){wool=vec3f(.253,.48,.81)*(.76+.45*g);rough=.92;}
  if(k==3&&arm){wool=vec3f(.076,.019,.044)*(.89+.22*g);rough=.91;}
