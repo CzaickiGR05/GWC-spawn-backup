@@ -7,7 +7,7 @@ import {smash,breakable} from './fracture'
 const {sin,cos,min,max,hypot}=Math
 export function fieldKit(p,dt,I,boxes,fish,remove){
  const j=p.mi6??={},v=p.voyage,a=p.at,s=a.space,t=time.now,m=p.motion.move,r=mainCamera.rotation.y,c=mainCamera.at,k=mainCamera.rotation.x,x=-sin(r),z=-cos(r),floor=a.y-.87
- j.ammo??=7;j.combo??=0
+ j.ammo??=7;j.combo??=0;j.shot??=-10
  const at=(X,Y,Z)=>[s,X,Y,Z],hand=()=>at(a.x+x*.61-z*.24,a.y+.48,a.z+z*.61+x*.24),prop=(qHardware,at,d)=>spawn({qHardware,at,rotation:[0,r,0],passable:true,ends:t+d}),fx=(qPulse,at,w,d,h=w)=>spawn({qPulse,at,size:[w,h,w],passable:true,ends:t+d}),snd=(n,gain=.6,rate=1)=>sound(n,p,{gain,rate})
  function nearby(R){let L=[...foes(),...boxes.map(b=>b.t),fish];if(s===15)for(let o of near(p,R,'royale'))if(o.valeHP>0&&!L.includes(o))L.push(o);return L.filter(o=>o?.at&&o.at.space===s&&!o.valeDead)}
  function strike(o,n,stun=0,um=false,push=0){let b=boxes.find(b=>b.t===o),u=o.at
@@ -23,7 +23,7 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  function launch(hot){let d=hot?5:10,aim=raycast(hand(),[x,min(.2,sin(k)),z],d,p);if(aim)d=max(.65,aim.distance-.12)
  let X=a.x+x*d,Z=a.z+z*d,Y=raycast(at(X,a.y+1,Z),[0,-1,0],12,p)?.y??floor
  if(hot){let D=10;for(let o of nearby(15)){let u=o.at,l=hypot(a.x-u.x,a.z-u.z);if(l<D){X=u.x;Z=u.z;Y=o===fish?0:u.y;D=l}}}
- let A=at(X,Y+.11,Z),B=hand(),life=hot?.48:.5;j.flight={A,B,start:t,life,hot,o:prop(hot?2:1,B,life+1.4)}
+ let A=at(X,Y+(hot?.165:.09),Z),B=hand(),life=hot?.48:.5;j.flight={A,B,start:t,life,hot,o:prop(hot?2:1,B,life+1.4)}
  }
  if(j.flight){let {A,B,start,life,hot,o}=j.flight,u=min(1,(t-start)/life)
  if(A[0]!==s||!o.at)j.flight=null
@@ -37,6 +37,7 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  if(hot&&u<1.28&&!(j.arc>t)){j.arc=t+.095;let o=prop(4,A,.1);o.rotation.y=u*23;o.size=[w/8,1,w/8]}
  for(let i=0;i<puffs.length;i++){let {o,dx,dz}=puffs[i],l=u/(hot?1.37:2.1),W=max(.02,min(1,l*5,(1-l)*3))*3.15;if(o.at){o.at=at(A[1]+dx*w,A[2]+.14+l*(.8+i%4*.45),A[3]+dz*w);o.size=[W,W,W]}}
  if(u>2.1||A[0]!==s)j.cloud=null}
+ if(j.tags&&t>=j.scan)j.tags=null
  if(j.scan>t){let u=4-(j.scan-t),w=min(1,u)*23;if(j.radar?.at)j.radar.size=[w*2,1,w*2];for(let [o,b,h] of j.tags||[])if(b.at){if(!o.at||o.valeDead)b.ends=t;else if(hypot(o.at.x-a.x,o.at.z-a.z)<w+1){b.at=at(o.at.x,o.at.y+h,o.at.z);b.size=h>1.3?[.38,.38,.38]:[.94,1.2,1]}}}
  if(j.shell?.at){let u=t-j.eject,A=j.origin;j.shell.at=at(A[1]-z*u,A[2]+1.25*u-5*u*u,A[3]+x*u);j.shell.rotation.z=u*19}
  if(j.clink&&t>=j.clink){j.clink=0;snd('cdn/sfx-small-brass-shell-casing-clink-on-stone.mp3',.28)}
@@ -51,7 +52,7 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  if(j.press){if(t-j.press>=.37){j.press=0;j.scan=t+4;v.cool=5;j.radar=fx(1,at(a.x,floor+.14,a.z),.1,1.15);j.tags=[];let L=nearby(23);if(s===1)for(let name of ['strand','cape'])for(let o of near(p,23,name))if(breakable(o))L.push(o)
  for(let o of L.slice(0,48)){j.tags.push([o,fx(4,o.at,.01,4),o===fish||o.tackle!==undefined?0:.88]);if(o.riot||o.jewel>=16||o.royale===5||o===fish)j.tags.push([o,fx(5,o.at,.01,4),1.56])}
  snd('cdn/sfx-single-analog-submarine-sonar-ping.mp3');return}
- if(!I.holding){j.press=0;j.toss=t+.45;v.cool=3.8;launch(false);snd('cdn/sfx-heavy-brass-latch-click.mp3');return}}
+ if(!I.holding&&!I.trick){j.press=0;j.toss=t+.45;v.cool=3.8;launch(false);snd('cdn/sfx-heavy-brass-latch-click.mp3');return}}
  if(j.reload>t)return
  if(I.aim||I.fire){j.aim=t+.21;p.rotation.y=r}
  if(j.ammo<7&&(I.reload||!j.ammo&&t-j.shot>.31)){j.reload=t+1.2;snd('cdn/sfx-pistol-magazine-reload-metallic-slide-rack.mp3');j.origin=hand();j.shell=prop(6,j.origin,.62);j.eject=t;return}
