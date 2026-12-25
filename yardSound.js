@@ -18,7 +18,7 @@ export function yardSound(p,inside,dt){
  const fighting=p.riotActive&&!v.seat
  if(fighting&&!drums)drums=sound(fight,null,{loop:true,group:'music',gain:.01})
  let mix=p.yardMix||0;mix+=(Number(!!fighting)-mix)*Math.min(1,dt*2);p.yardMix=mix
- const duck=live?pa?.playing?.52:1:.23
+ const duck=live?pa?.playing?.92:1:.23
  if(drums)drums.gain=.74*mix*duck
  horn.gain=(.12+.055*Math.sin(t*.68))*duck
 }

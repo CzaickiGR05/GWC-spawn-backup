@@ -41,8 +41,8 @@ s.mark=add(s,{at:[1,326,4,264],style:'font:900 44px Arial;color:#dff5ff;text-sha
 function label(css,text='',press=false){return add(s,{style:'position:absolute;font:900 clamp(13px,2vmin,27px) Arial;white-space:pre-line;text-align:center;color:#dff5ff;padding:10px 16px;'+smokedPanel+'border-left:2px solid #90e4ff;'+css,text,...press?{press:{}}:{}})}let mid='left:50%;transform:translateX(-50%);width:max-content;max-width:82%;';s.heading=label(mid+'top:5%;');s.action=label(mid+'bottom:7%;background:#164461;','',true);s.sub=label(mid+'bottom:19%;pointer-events:none;');s.pause=label('right:4%;top:5%;','Ⅱ',true);voice(s,0)}
 export function cove(p,dt,key){let s=p.inquiry,v=p.voyage,a=p.at
 function exit(retry){if(v.hp<=0)v.hp=100;clear(p);if(retry)startCove(p);else LevelManager.end(p,s.win)}
-if(v.mode===4){if(key===0){v.mode=3;s.music.gain=.28;if(s.audio)s.audio.gain=1;if(s.crowd)s.crowd.gain=.22}else if(key===1||key===2)exit(key===1);return}
-if(v.pause.pressed||s.pause.press.pressed){v.mode=4;s.music.gain=.04;if(s.audio)s.audio.gain=0;if(s.crowd)s.crowd.gain=0;return}
+if(v.mode===4){if(key===0){v.mode=3;s.music.gain=.28;if(s.audio)s.audio.gain=s.resumeSpeech??1;if(s.crowd)s.crowd.gain=.22}else if(key===1||key===2)exit(key===1);return}
+if(v.pause.pressed||s.pause.press.pressed){v.mode=4;s.music.gain=.04;if(s.audio){s.resumeSpeech=s.audio.gain;s.audio.gain=0};if(s.crowd)s.crowd.gain=0;return}
 s.t+=dt;if(s.attack&&profiles.amity.gore)v.surfStain=Math.max(.001,s.t-6);let t=s.t-s.start,i=s.n,f=s.phase,click=v.use.pressed||v.ok.pressed||s.action.press.pressed,b=s.fish,head='',act='';if(s.t>s.until||v.hideDialogue)s.sub.text='';p.caseCam=null
 function shot(x,y,z,X,Y,Z,l){p.caseCam={at:[1,x,y,z],r:[Math.atan2(Y-y,Math.hypot(X-x,Z-z)),Math.atan2(x-X,z-Z),0],f:l}}
 function phase(k,line){s.phase=k;s.start=s.t;s.n=0;s.mark.text='';s.stage=k>=1&&k<=4?'search':'end';if(line!=null)voice(s,line)}

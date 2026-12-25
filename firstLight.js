@@ -16,8 +16,8 @@ let s=p.inquiry={photos:[],tasks:[],props:[],time:0,left:650,round:0,index:0,sta
 for(let [i,[x,z]] of sites.entries())s.props.push(spawn({at:[1,x,H(x,z)+.055,z],passable:true,exhibit:i+1}))
 s.heading=box('top:7%;left:50%;transform:translateX(-50%);'+smokedPanel+'border-top:1px solid #93dfff88;padding:9px 17px;color:#dff5ff;font:900 clamp(13px,2.3vmin,28px) Arial;text-align:center;width:max-content;max-width:93%;white-space:pre-line;');s.sub=box('bottom:20%;left:50%;transform:translateX(-50%);font:bold clamp(14px,2.15vmin,28px) Arial;text-align:center;'+smokedPanel+'max-width:84%;width:max-content;');s.action=spawn({press:{},style:'position:absolute;bottom:8%;left:50%;transform:translateX(-50%);background:#154263;border:2px solid #ffd79a;padding:10px 16px;font:900 15px Arial;text-align:center;width:max-content;max-width:78%;'});s.frame=box('');s.exit=spawn({press:{},text:'Ⅱ',style:'position:absolute;right:4%;top:6%;padding:10px;background:#031423aa;font:24px Arial;'});s.props.push(s.heading,s.sub,s.action,s.frame,s.exit);say(s,0)}
 export function investigate(p,dt,key){let s=p.inquiry,v=p.voyage,a=p.at;
-if(v.mode===4){if(key===0){v.mode=3;s.music.gain=.27;if(s.audio)s.audio.gain=1}else if(key===1){clear(s);startCase(p)}else if(key===2)return leave();return}
-if(v.pause.pressed||s.exit.press.pressed){v.mode=4;s.music.gain=.04;if(s.audio)s.audio.gain=0;return}
+if(v.mode===4){if(key===0){v.mode=3;s.music.gain=.27;if(s.audio)s.audio.gain=s.resumeSpeech??1}else if(key===1){clear(s);startCase(p)}else if(key===2)return leave();return}
+if(v.pause.pressed||s.exit.press.pressed){v.mode=4;s.music.gain=.04;if(s.audio){s.resumeSpeech=s.audio.gain;s.audio.gain=0};return}
 s.time+=dt;s.photos??=[];s.tasks??=[];let count=s.photos.filter(Boolean).length
 if(s.stage==='search'){let best=Infinity;for(let [j,[X,Z]] of sites.entries()){let D=Math.hypot(X-a.x,Z-a.z);if(s.photos[j]||j===3&&count<3&&D>3.6)continue;if(D<best){best=D;s.index=j}}}
 let age=s.time-s.since,[x,z,name]=sites[s.index],d=Math.hypot(x-a.x,z-a.z),stage=s.stage,click=s.action.press.pressed||v.use.pressed||v.ok.pressed,back=v.back.pressed

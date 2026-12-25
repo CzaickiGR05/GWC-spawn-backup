@@ -1,3 +1,4 @@
+import {level,speechBus} from './speechMix'
 import {sound as play} from 'lib/sound'
 const lines=new Set(),efforts=new Set()
 export function quietEffort(){for(const clip of efforts)clip.stop(.015);efforts.clear()}
@@ -12,6 +13,10 @@ export function sound(name,where,how){
  const localHero=where?.player===me && where?.voyage!=null
  const dialogue=how?.group==='voice'&&(localHero||where==null)
  if(dialogue){speaking();quietEffort()}
+ if(how?.group==='voice'){
+  speechBus('voice')
+  how={...how,gain:(how.gain??1)*level()}
+ }
  const clip=play(name,localHero?null:where,how)
  if(dialogue&&clip)lines.add(clip)
  return clip

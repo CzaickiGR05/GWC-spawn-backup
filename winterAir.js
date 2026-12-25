@@ -30,7 +30,7 @@ export function winterAir(p,a,dt){
  const {x,y,z}=a,h=hour(),day=fade((h-6)/2)*fade((20-h)/2),nearby=(X,Z,r,b)=>fade((r+b-Math.hypot(x-X,z-Z))/b),room=(X,Z,w,d,H=13)=>fade((w+2-Math.abs(x-X))/3)*fade((d+2-Math.abs(z-Z))/3)*fade((H-y)/2)
  const west=fade((-x-80)/135),east=fade((x-80)/135),shore=fade((.22-coast(x,z))/.26),pier=nearby(745,460,140,145),sky=fade((y-13)/45),town=nearby(-600,-6,47,55),china=nearby(600,110,32,45),apt=nearby(960,0,45,75)
  const rooms={pub:room(-621,-59,9,7),hearth:room(-842,-19.5,8,6,12),film:room(-526,-42,14,15),wing:room(600,78,15,14),clamp:room(600,-170,31,25,23),pool:room(-360,-144,15,15),school:room(-600,216,15,15),retail:room(-480,96,24,15)}
- const indoor=Math.max(...Object.values(rooms)),wet=fade((.6-y)/.75),mix=(p.voyage.seat?.at?.space===11?.6:1)*(speaking()?.45:1),out=(1-indoor*.92)*(1-sky)*(1-wet),woods=fade((Math.abs(z)-235)/120),bay=Math.max(pier*east,shore*(west+east))
+ const indoor=Math.max(...Object.values(rooms)),wet=fade((.6-y)/.75),mix=(p.voyage.seat?.at?.space===11?.6:1)*(speaking()?.86:1),out=(1-indoor*.92)*(1-sky)*(1-wet),woods=fade((Math.abs(z)-235)/120),bay=Math.max(pier*east,shore*(west+east))
  const gains={frost:west*(.078+woods*.1+.04*(1-day)),village:west*(1-woods)*(.038+.095*day),square:town*(.025+.12*day),bridge:(1-west-east)*.19,city:east*(1-.74*bay)*(1-.65*apt)*(.1+.095*day),market:china*(.08+.1*day),apartment:apt*.12,docks:bay*.21,gulls:bay*.09*day}
  for(let k in gains)gains[k]*=out
  for(let k in rooms)gains[k]=rooms[k]*(1-wet)*(k==='school'?.03+.11*day:k==='pub'?.23:.165)
