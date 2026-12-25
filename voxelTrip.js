@@ -43,7 +43,7 @@ let {x,z}=a,r=Math.hypot(x,z),k=zone(x,z),i=sites.findIndex(([,u,w],j)=>Math.hyp
 for(let o of items)if(o.hot&&Math.abs(o.at.x-x)<23&&Math.abs(o.at.z-z)<23){let t=time.now*8+o.at.z*.44;o.light.lamp.intensity=o.blockLamp*(1+.076*Math.sin(t)+.053*Math.cos(t*1.62))}
 for(let o of items){if(o.route)resident(o);if(o.hinge)market(o,x,z,a.y,dt)}
 for(let o of having('voxelTrip'))if(o.spark){o.at.x+=o.spark[0]*dt;o.at.z+=o.spark[2]*dt;o.at.y+=o.spark[1]*dt;o.spark[1]-=dt*11}
-let station=useStation(x,a.y,z,v)
+let station=useStation(x,a.y,z,v,banner?.press?.pressed)
 if(i!==last){last=i;until=time.now+3.2}let gate=Math.hypot(x-137,z-104)<5||Math.hypot(x-210,z-167)<5
 if(gate&&(v.use.pressed||banner?.press?.pressed)&&!v.seat){p.at=k===9?[10,135,ground(135,98)+1,98]:[10,210,25,174];p.motion.move.vy=0;page.moment('Beyond the End portal',3,3)}
 if(!banner)banner=spawn({press:{},style:'display:none'});banner.style=v.mode===3&&(station||gate||i>=0&&time.now<until)?cueGlass+'top:14%;':'display:none';banner.text=station?station:gate?promptKey(v)+'   /   '+(k===9?'Return to shore':'Enter The End'):i>=0?'MINECRAFT    /    '+sites[i][0]:''

@@ -13,7 +13,7 @@ export function viewSwitch(p){
  }
  const touch=pointer.touch
  badge.text=(touch?'VIEW':v.padCheck.label?'□  CAMERA':'C  CAMERA')+'   /   '+views[p.driverAngle||0]
- badge.style=`position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 16px);transform:translateX(-50%);background:linear-gradient(110deg,#06121ff0,#112338d9);border-bottom:1px solid #83ebff9c;color:#dcf9ff;letter-spacing:1.7px;font:700 11px Arial;white-space:pre;padding:${touch?15:10}px 17px;opacity:${touch||time.now<until?1:.54};transition:opacity .28s;`
+ badge.style=`position:absolute;left:${touch?65:50}%;top:calc(env(safe-area-inset-top) + 16px);transform:translateX(-50%);background:linear-gradient(110deg,#06121ff0,#112338d9);border-bottom:1px solid #83ebff9c;color:#dcf9ff;letter-spacing:1.7px;font:700 11px Arial;white-space:pre;padding:${touch?15:10}px 17px;opacity:${touch||time.now<until?1:.54};transition:opacity .28s;`
 }
 export function driveView(c,p,t,model,small,now,dt){
  const i=p.driverAngle||0,b=t.at,id=t.motorArt,k=model.sea,jet=id===42,rc=id===44,look=c.eye.look

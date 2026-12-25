@@ -27,10 +27,10 @@ export function market(o,x,z,y,dt){let h=o.hinge;if(!h)return
  if(s===1&&f!==h.f&&(f===0||h.f===0))sound('cdn/sfx-metal-latch-click.mp3',[10,A,8,C],{gain:.33,rate:f===0?.82:1.24})
  h.f=f;let a=angle-s*1.55*f;o.rotation.y=a;o.at.x=X-.5*s*Math.cos(a);o.at.z=Z+.5*s*Math.sin(a)
 }
-export function useStation(x,y,z,v){if(v.mode!==3||v.seat||y>9.7)return ''
+export function useStation(x,y,z,v,tap){if(v.mode!==3||v.seat||y>9.7)return ''
  for(let i=0;i<3;i++){let [X,Z]=hamlets[i],bell=Math.hypot(x-X-.5,z-Z+2.5)<2.8,forge=i!==2&&Math.hypot(x-X-.5-(i===0?6:-12),z-Z+6.5)<2.8
  if(!bell&&!forge)continue
- if(v.use.pressed){sound(bell?'cdn/sfx-loud-brass-ship-bell.mp3':'cdn/sfx-metallic-impact-snap.mp3',null,{gain:.52,rate:bell?1.32:.76});if(forge){for(let j=0;j<9;j++){let a=j*2.4,o=spawn({voxelTrip:true,at:[10,X+.5+(i===0?6:-12),7.99,Z-6.5],size:[.069,.069,.069],passable:true,'shape/box':true,color:[.93,.17,72],ends:time.now+.46});o.spark=[Math.sin(a)*1.49,1.6+(j%4)*.56,Math.cos(a)*1.49]}}}
+ if(v.use.pressed||tap){sound(bell?'cdn/sfx-loud-brass-ship-bell.mp3':'cdn/sfx-metallic-impact-snap.mp3',null,{gain:.52,rate:bell?1.32:.76});if(forge){for(let j=0;j<9;j++){let a=j*2.4,o=spawn({voxelTrip:true,at:[10,X+.5+(i===0?6:-12),7.99,Z-6.5],size:[.069,.069,.069],passable:true,'shape/box':true,color:[.93,.17,72],ends:time.now+.46});o.spark=[Math.sin(a)*1.49,1.6+(j%4)*.56,Math.cos(a)*1.49]}}}
  return promptKey(v)+'   /   '+(bell?'Ring bell':'Strike anvil')
  }return ''}
 
