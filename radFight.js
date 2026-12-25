@@ -15,13 +15,13 @@ function area(x,z,R,n,um=false){for(let o of list)if(o.at&&hypot(o.at.x-x,o.at.z
 function spark(x,y,z,l=.2){spawn({at:at(x,y,z),passable:true,color:[.9,.28,129],'fx/emit':{glow:9,out:5,lasts:l},ends:t+.09})}
 function pulse(R,n,um=false){area(a.x,a.z,R,n,um);spark(a.x,a.y,a.z);j.radius=R;j.ring=spawn({at:at(a.x,ground+.1,a.z),jackCut:4,passable:true,size:[1,1,1],ends:t+.55});thud()}
 if(j.ring?.at){let w=max(.1,j.radius*(1-(j.ring.ends-t)/.55));j.ring.size=[w,1,w]}
-j.rad??=1;j.heat??=0
+if(v.trick.pressed)j.shortCircle=t+.2;j.rad??=1;j.heat??=0
 if(I.ultimate&&v.charge>=100){v.charge=0;j.um=t+2;j.pop=true;spawn({at:at(a.x,a.y+1,a.z),passable:true,color:[.92,.24,133],"light/lamp":{range:13,intensity:180,castShadow:false},ends:t+1.68});j.drop=false;j.on=false;p.umLeft=75;sound('cdn/sfx-rising-electric-reactor-charge.mp3',p)}
 if(j.um>t){if(j.pop&&j.um-t<.65){j.pop=false;pulse(24,500,true);sound('cdn/sfx-thunder-explosion.mp3',p)}else if(j.pop&&!(j.arc>t)){j.arc=t+.05;for(let e=0;e<5;e++){let w=t*6+e*1.257,l=1.3*(j.um-t);spawn({jackCut:5,at:at(a.x+l*sin(w),a.y+1.45+.24*cos(w*3),a.z+l*cos(w)),size:[.32,.32,l*18],rotation:[.14*cos(w*3),w,.1],passable:true,ends:t+.07});spark(a.x+2*l*sin(w),a.y+1.5,a.z+2*l*cos(w))}};return}
 if(!m.airborne&&j.air){if(j.drop)pulse(7,62);j.drop=false;j.land=t+.19}j.air=m.airborne
 if(I.fight&&m.airborne){j.drop=true;j.pause=t+.14}
-j.glide=m.airborne&&!j.drop&&(v.spDodge.held||I.held||I.trick)
-if(!m.airborne&&I.trick){if(j.on){pulse(5,28);j.rad=0;j.on=false}else if(j.rad>.18)j.on=true}
+j.glide=j.fly&&!j.drop
+if((!m.airborne||j.fly)&&I.trick&&!p.walk.radDown.held||j.fly&&p.walk.radDown.released&&v.trick.released&&j.shortCircle>t){if(j.on){pulse(5,28);j.rad=0;j.on=false}else if(j.rad>.18)j.on=true}
 j.rad=min(1,max(0,j.rad+dt*(j.on?-.16:.095)));if(!j.rad)j.on=false
 if(j.on&&!(j.tick>t)){j.tick=t+.32;area(a.x,a.z,4,10);spark(a.x,a.y,a.z);if([...near(p,10,'motorArt')].length)sound('cdn/sfx-geiger-click.mp3',p)}
 if(I.fight&&!m.airborne&&!(j.end>t)){j.combo=t-j.end<.74?(j.combo+1)%3:0;j.end=t+.39;p.rotation.y=r;let n=[25,34,58][j.combo]*(j.on?1.5:1);if(j.combo===2)pulse(4,n);else area(a.x+dx*1.4,a.z+dz*1.4,2.6,n);spark(a.x+dx,a.y+.4,a.z+dz);sound('cdn/sfx-energy-swish.mp3',p)}

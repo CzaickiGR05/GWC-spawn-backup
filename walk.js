@@ -26,8 +26,9 @@ let foot=0
 // A player's hand on their person (you.yml), and the step that walks them. The stick walks their person the way this device's camera looks, at a walk under a soft push and a run under a full one. This file says where they want to go and how that feels: how quickly they set off and stop, and how a jump goes. The mover takes them there over the land and whatever stands on it, in this step.
 import { move } from "lib/motion/move";
 import {travel as soar} from './wings'
-export const schema = { rosterGlide:"range", footsteps:"range", move: "stick", jump: "button", slow: "button" };
-export const starts = { rosterGlide:{value:.32,min:.12,max:.7}, footsteps:{value:.5,min:0,max:1}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
+import {fly} from "./radAir"
+export const schema = { radDown:"button", rosterGlide:"range", footsteps:"range", move: "stick", jump: "button", slow: "button" };
+export const starts = { radDown:["KeyC","ControlLeft","ControlRight","PadB"], rosterGlide:{value:.32,min:.12,max:.7}, footsteps:{value:.5,min:0,max:1}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
 const RUN = 5; // meters a second at a full push: a run
 const EASE = 7; // how quickly they come to the speed the stick asks, and to a stop: a second, seven times what is left
 const LEAP = 6.8; // meters a second a jump leaves the ground at
@@ -73,7 +74,7 @@ export function step(own, dt) {
   }
   if(own.voyage.hero===18&&own.craft?.fly&&go.airborne){let turn=mainCamera.rotation.y,sin=Math.sin(turn),cos=Math.cos(turn);go.x=-sin*12;go.z=-cos*12;go.vy=Math.max(go.vy,-2.1+Math.min(0,mainCamera.rotation.x)*6);own.rotation.y=turn}
   if(own.voyage.hero===19&&!own.plunge)scramble(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed())
-  if(own.voyage.hero===26){let j=own.rad||{};go.step=.65;if(forward>.4&&go.airborne){let a=own.at,r=own.rotation.y;let hit=y=>jackRay([a.space,a.x,a.y+y,a.z],[-Math.sin(r),0,-Math.cos(r)],.86,own);if(hit(-.28)&&!hit(.42)){go.vy=6;j.vault=time.now+.32}}if(j.glide)go.vy=Math.max(-1.45,go.vy);if(j.drop)go.vy=j.pause>time.now?0:-31;if(j.um>time.now||j.freeze>time.now)go.x=go.z=0}if(own.voyage.hero===25)elasticMove(own,go,forward);if(own.voyage.hero===24)driveBob(own,go,forward);if(own.voyage.hero===22){go.step=.46;if(own.alpha?.drop)go.vy=-24}
+  if(own.voyage.hero===26){let j=own.rad??={};go.step=.65;fly(own,go,j,dt,hand.jump.pressed||pad?.pressed());if(!j.fly&&forward>.4&&go.airborne){let a=own.at,r=own.rotation.y;let hit=y=>jackRay([a.space,a.x,a.y+y,a.z],[-Math.sin(r),0,-Math.cos(r)],.86,own);if(hit(-.28)&&!hit(.42)){go.vy=6;j.vault=time.now+.32}}if(j.drop)go.vy=j.pause>time.now?0:-31;if(j.um>time.now||j.freeze>time.now)go.x=go.z=0}if(own.voyage.hero===25)elasticMove(own,go,forward);if(own.voyage.hero===24)driveBob(own,go,forward);if(own.voyage.hero===22){go.step=.46;if(own.alpha?.drop)go.vy=-24}
   if(own.voyage.hero===21){go.step=.42;if(own.mog?.drop)go.vy=-23}
   if(own.voyage.hero===20)hookLedge(own,go,forward)
   const fell = !own.plunge&&go.airborne ? -go.vy : 0;
