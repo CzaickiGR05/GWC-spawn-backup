@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2402,
-  "updatedAt": "2026-12-25T09:39:00.897Z",
-  "summary": "Gannon’s World Collider connects cast/world selection, missions and shared free roam through voyage state, character-specific rigs and vehicle systems. Space 14’s Municiberg & Nomanisan Island uses surveyed terrain and metro routes; device-specific graphics tiers now shape scene and world-select rendering.",
+  "basedOnSpecVersion": 2404,
+  "updatedAt": "2026-12-25T15:21:51.769Z",
+  "summary": "Gannon’s World Collider connects cast/world selection, missions and shared free roam through voyage state, character-specific rigs and vehicle systems. Space 14’s Municiberg & Nomanisan Island uses surveyed terrain and metro routes; device-specific graphics tiers shape rendering, and menu/wheel audio share a trim.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island; land/ground.js regional terrain, JAWS beach, pier and cargo areas.",
@@ -15,12 +15,12 @@
     "space 14 landmarks include Beta Force HQ, Metroville Stadium, Western View Junior High, Nomanisan volcano/waterfall and Parr Family Home; catalog spawn [-226,6.2,79]."
   ],
   "kit": [
-    "Interface - select.js cards/nav/tabs and palette; chrome.js capKey/hint/heading, colliderUI.js smoked panels, wiki.js glass/coral controls; speechSettings.js blue glass panel/graphics picks; pad.js HUD/touch; relay.js wheel.",
-    "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js world ring; speechSettings.js subtitles/audio/graphics settings; skins.js fitting; pad.js HUD; intermission.js pause; chart.js map; showroom.js vehicles; soundcheck.js shop; transitGlass.js portal overlay.",
+    "Interface - select.js cards/nav/tabs and palette; chrome.js capKey/hint/heading, colliderUI.js smoked panels, wiki.js glass/coral controls; speechSettings.js blue glass; pad.js HUD/touch; relay.js wheel; menuTone.js cues.",
+    "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js world ring; speechSettings.js settings; skins.js fitting; pad.js HUD; intermission.js pause; chart.js map; showroom.js vehicles.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
     "Characters/models - catalog.js cast; Gamma Jack id 26 showboat.js/radLimb.js/jackCut.js/radFight.js; Helen 25 elastic.js; Mr. Incredible 24 parrRig.js; iron.js articulated suit/armorMantle; municipal.js meshes.",
     "Pictures - fitting.js busts/portraits and GWC photo cards: glass navigation, teal background, coral controls, green captions; no generated 2D art; The Incredibles logo cdn/image-u0w3qzn3m.webp.",
-    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; jackProfile.js maps Gamma Jack dialogue/skin reactions; titles.js/orrery.js music; garage.js motor loop; municipal.js city cues.",
+    "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; jackProfile.js dialogue/skin; titles.js/orrery.js music; garage.js motor; municipal.js city; menuTone.js UI cues; relay tick cdn/sfx-short-soft-mechanical-menu-tick.mp3.",
     "Effects/materials - look.js grading/collider effects and tiered scene treatment; profiles.js supplies GWC render budgets; land/ground.js civicMap and space-14 surfaces; frontage.js warm concrete walks/driveways.",
     "Repeated play parts - combat.js hero dispatch; roam.js emotes/respawn; municipal.js traffic, patrols, station interactions and frontage; gannoid.js pickups; garage.js VUs; transitGlass.js touch shard gate."
   ],
@@ -41,7 +41,8 @@
     "profiles.js - world sun/hover palettes and gwcBudget GPU buffer; step() updates render tier budget; look.js shader reads it, tier() comes from renderChoice.js.",
     "renderChoice.js - preference() selects desktopLook/tabletLook/phoneLook by device; tier(v) resolves saved creator choice or device default; speechSettings.js and profiles.js import it.",
     "fleet.js / outfits.js - VU registry and equipped skins; motorArt.js, garage.js, showroom.js, actors.js and chassis.js consume vehicle/skin definitions; showboat.js uses equipped(p,jack).",
-    "modular.js - Elasticycle gap/assemble/seat state shared by garage.js, chassis.js, actors.js and hero rigs; fitting.js caches live portraits and stage busts."
+    "modular.js - Elasticycle gap/assemble/seat state shared by garage.js, chassis.js, actors.js and hero rigs; fitting.js caches live portraits and stage busts.",
+    "menuTone.js - navigationTrim=.8 scales cue() gains; relay.js imports it for quick-swap wheel tick gain, and menu/settings callers import cue()."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player desktopLook/tabletLook/phoneLook graphics choices plus destination, hero, mode, story, combat/navigation, crossing and Gannoid balance.",
@@ -64,8 +65,8 @@
     "catalog.js imports metro.js stops for space-14 world metadata/OWLs; chart.js reads stops; municipal.js builds local city when inGame in space 14.",
     "land/ground.js imports surveyInk.js, which rasterizes metro.js streets/runway; civicMap colors space-14 terrain; lawn/road shading and relief.js sample ground.",
     "municipal.js spawns boulevard/pinnacle/canopy/westView, butterflyHouse and frontage; frontage.js reads metro.js streets/height and draws approaches aligned to surveyed edges.",
-    "speechSettings.js writes the selected per-device voyage graphics field; renderChoice.js tier() reads it; profiles.js writes gwcBudget and look.js consumes budget for lighting, wear and post effects.",
-    "voyage.js starts transitGlass.js for relevant touch arrivals; gate() waits for destination frame/build readiness, sets p.aligningGate; walk.js zeros movement until gate closes."
+    "speechSettings.js writes the selected per-device voyage graphics field; renderChoice.js tier() reads it; profiles.js writes gwcBudget and look.js consumes it for lighting, wear and post effects.",
+    "menuTone.js cue()/pickTone() → menu/settings callers; navigationTrim=.8 scales menu cues and the relay.js quick-swap wheel tick."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack double-tap flight, cruise and dive; aligningGate suspends movement during touch arrival.",
@@ -87,7 +88,7 @@
     "Voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13, 8→space 14; roam respawn/cast-return and voyage transfer are distinct routes.",
     "Space-14 surveyed coordinates convert with metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, civicInk, streets/coast/isle/runway, stops and Parr lot share this meter-space; clear() uses streetGrid for default streets.",
     "The Incredibles catalog spawn is [14,-226,6.2,79]; first ten of 14 metro.js stops are OWLs; Gamma Jack is hero 26, with five inactive LBO levels.",
-    "renderChoice.js maps device class to per-player desktopLook/tabletLook/phoneLook (saved value minus one, otherwise desktop/tablet/phone tier); profiles.gwcBudget is the shared GPU uniform read by look.js."
+    "renderChoice.js maps device class to per-player desktopLook/tabletLook/phoneLook (saved value minus one, otherwise desktop/tablet/phone tier); profiles.gwcBudget is shared by look.js. menuTone.navigationTrim=.8 scales menu and relay wheel audio gains."
   ],
-  "basedOnManifest": "e98543a73b059868f6d91d3ec8219e2a50648fb7000b884bd3c210dd955865b1"
+  "basedOnManifest": "290dcef3333dc1f8c95f8372aaf052aafd913857bfaa7eaac6c8e2089e415778"
 }
