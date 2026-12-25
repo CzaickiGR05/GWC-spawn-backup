@@ -104,7 +104,6 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  if(row.length>20&&!t)btn('',abc.split('').join('\n'),'left:0;width:4%;height:56%;top:20%;font-size:1.32vh;line-height:2.14vh;color:#7797af')
  if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1][chosen],m=missions(chosen)
  let line=t?69:74
- if(w.dimensionalClusterRing)btn('',w.dimensionalClusterRing,at(t?12:26,line-5,t?76:31,4)+'background:linear-gradient(110deg,#162939ee,#0a1221de);border:1px solid #93d7f764;border-radius:5px;color:#bceeff;font-size:.87em;letter-spacing:.07em;')
  btn('go',w.logo?'':w.franchise,at(5,line,t?30:18,11)+`background:url("${w.logo}") center/contain no-repeat;`)
  let l=t?39:26
  btn('',w.name.toUpperCase(),at(l,line,t?59:36,6)+`justify-content:flex-start;letter-spacing:.08em;font-size:${t?1.02:1.37}em;text-shadow:0 2px 6px black;`)
