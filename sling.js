@@ -5,7 +5,7 @@ import {damageCrate,damageShark} from './umRate'
 import {landed} from './principal'
 import {smash} from './fracture'
 const {sin,cos,hypot,min,max,atan2}=Math
-export function elasticMove(p,m,f){let j=p.elasticState||{},t=time.now,r=j.r??p.rotation.y;if(j.end>t||j.um>t||j.zip>t){p.rotation.y=r;let speed=j.zip>t?23:0;m.x=-sin(r)*speed;m.z=-cos(r)*speed}if(j.glide){m.vy=max(-2.4,m.vy);m.x*=1.04;m.z*=1.04}if(j.drop)m.vy=-29;if(f>.4&&m.airborne){let a=p.at,D=[-sin(r),0,-cos(r)],hit=y=>raycast([a.space,a.x,a.y+y,a.z],D,.86,p);if(hit(-.28)&&!hit(.42)){m.vy=6;j.reach=t+.35}}}
+export function elasticMove(p,m,f){let j=p.elasticState||{},t=time.now,r=j.r??p.rotation.y;if(j.end>t||j.um>t||j.zip>t){p.rotation.y=r;let speed=j.zip>t?23:0;m.x=-sin(r)*speed;m.z=-cos(r)*speed}if(j.glide){m.vy=max(-2.4,m.vy);let f=min(1.04,13/max(.1,hypot(m.x,m.z)));m.x*=f;m.z*=f}if(j.drop)m.vy=-29;if(f>.4&&m.airborne){let a=p.at,D=[-sin(r),0,-cos(r)],hit=y=>raycast([a.space,a.x,a.y+y,a.z],D,.86,p);if(hit(-.28)&&!hit(.42)){m.vy=6;j.reach=t+.35}}}
 export function stretchFight(p,dt,I,boxes,fish,remove){let t=time.now,j=p.elasticState??={},a=p.at,v=p.voyage,m=p.motion.move,s=a.space,r=mainCamera.rotation.y,c=mainCamera.at,k=mainCamera.rotation.x,dx=-sin(r),dz=-cos(r),ground=a.y-.87,at=(x,y,z)=>[s,x,y,z],part=(superCut,at,life)=>spawn({superCut,at,rotation:[0,r,0],passable:true,ends:t+life}),list=[...foes(),...boxes.map(o=>o.t),fish].filter(o=>o?.at&&o.at.space===s&&!o.valeDead),gain=n=>v.charge=min(100,v.charge+n),dust=(x,y,z,n)=>spawn({at:at(x,y,z),passable:true,'fx/emit':{dust:n,out:min(n,9),lasts:.39},ends:t+.13}),thud=()=>{
  if(j.nextThud>t)return
  j.nextThud=t+.095
@@ -19,7 +19,7 @@ if(j.drop&&!m.airborne){j.drop=false;area(a.x,a.z,6,57);boom(a.x,a.z,6);gain(5);
 if(v.use.pressed)j.reach=t+.29
 j.ready=list.some(o=>hypot(o.at.x-a.x,o.at.z-a.z)<6)
 if(!m.airborne&&j.wasAir)j.land=t+.39;j.wasAir=m.airborne
-j.glide=m.airborne&&v.spDodge.held&&!j.drop&&!(j.zip>t)
+j.glide=m.airborne&&(v.spDodge.held||I.trick||I.held)&&!j.drop&&!(j.zip>t)
 const snap=()=>sound('cdn/value.9662719b514800d71feb3c4e04aab53e4c6da6ae43009e4fc002aac56109ceba.mp3',p,{gain:.67})
 if(I.ultimate&&v.charge>=100){v.charge=0;j.um=t+3;j.r=r;j.car=spawn({stretch:10,at:at(a.x,a.y,a.z),rotation:[0,r,0],passable:true,ends:t+3});j.hit=new Set();j.flash=spawn({at:at(a.x,a.y+3,a.z),color:[.72,.28,329],'light/lamp':{intensity:460},passable:true,ends:t+3});sound('cdn/sfx-high-speed-train-metallic-rumble-and-skidding-sparks.mp3',p)}
 if(j.um>t&&j.car?.at){let q=3-(j.um-t),d=j.distance=8-4*min(1,q)+max(0,q-1.97)*25,x=a.x-sin(j.r)*d,z=a.z-cos(j.r)*d;j.car.at=at(x,a.y+.32-.84*min(1,max(0,q-2)*3),z);j.car.rotation.y=j.r+.22*sin(q*12)*max(0,q-2);if(j.flash?.at)j.flash.at=at(x,a.y+2,z);if(!(j.spark>t)){j.spark=t+.06;spawn({at:at(x,a.y,z),color:[.9,.2,54],passable:true,'fx/emit':{glow:30,out:9,lasts:.38},ends:t+.13})}if(q>1.97){if(!j.boom){boom(x,z,8);j.boom=true}for(let o of list)if(!j.hit.has(o)&&hypot(o.at.x-x,o.at.z-z)<4.5){j.hit.add(o);strike(o,180,true)}}return}j.boom=false
