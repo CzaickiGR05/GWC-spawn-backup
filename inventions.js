@@ -1,3 +1,4 @@
+import {promptKey,cueGlass as actionGlass} from './interactGlass'
 import {cueGlass,keyGlass} from './interactGlass'
 import {mount,down,hang} from './heirloom'
 import {windows} from './sashes'
@@ -30,7 +31,7 @@ if(!prompt)prompt=spawn({style:'display:none',press:{},text:''})
 let i=-1,d=2.32,labels=['Run egg dispenser','Start Juicerator',on?'Switch off desk light':'Switch on desk light','Rest until next time of day','Play Billy’s radio','Hang sword back up',!open?'Open fridge':bad?'Fried chicken • No food after midnight':t<refill?'Close fridge':'Eat fried chicken']
 if(a.space===11&&p.voyage.mode===3&&!p.voyage.seat&&y<6.1&&z<-.2&&z>-8.9&&Math.abs(x)<5.9)for(let [j,X,Z] of [[0,.5,-7.9],[1,2.28,-8],[2,1.25,-2.23],[3,-2.55,-4.86],[4,-4.14,-5.76],[5,-1.83,-1.32],[6,2.84,-5.74]]){if(j===5&&!down()||(y>3.86)!==(j>1&&j<5))continue;let r=Math.hypot(x-X,z-Z);if(r<d){d=r;i=j}}
 prompt.style=i<0?'display:none':cueGlass+'bottom:19%;';if(i<0){running=0;return}
-prompt.text=i===6&&reply>t?msg:'E / △   '+labels[i]
+prompt.text=i===6&&reply>t?msg:promptKey(v)+ '   '+labels[i]
 if((p.voyage.use.pressed||prompt.press.pressed)&&running<=0){kind=i;
 if(i===1){until=t+10;if(!stain)stain=spawn({zest:1,at:[11,a.x,a.y,a.z],rotation:[0,p.rotation.y,0],size:[p.size.x,p.size.y,p.size.z],passable:true})}
 if(i===6){running=.47;if(!open||t<refill){open=!open;reply=0;sound('cdn/sfx-fridge-door-rubber-seal-pop-and-rattle.mp3',p)}else if(bad){reply=t+2;msg='Rule 3  •  No food after midnight!';(p.mog??={}).no=t+1.5;submit(p,21,'emote',30,[L[30]])}else{refill=t+35;if(p.voyage.hero===22)(p.alpha??={}).snack=true;reply=t+2;let hp=p.voyage.hp;p.voyage.hp=Math.min(100,hp+20);msg='Fried chicken  •  '+(hp<100?'+'+(p.voyage.hp-hp)+' HP':'Full health');sound('cdn/sfx-crunchy-fried-chicken-bite.mp3',p)}return}

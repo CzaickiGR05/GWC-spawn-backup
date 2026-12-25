@@ -1,3 +1,4 @@
+import {promptKey,cueGlass as actionGlass} from './interactGlass'
 import {hearths,populate,resident,market,useStation} from './market'
 import {cueGlass,keyGlass} from './interactGlass'
 import {structures} from './blocks'
@@ -44,8 +45,8 @@ for(let o of items){if(o.route)resident(o);if(o.hinge)market(o,x,z,a.y,dt)}
 for(let o of having('voxelTrip'))if(o.spark){o.at.x+=o.spark[0]*dt;o.at.z+=o.spark[2]*dt;o.at.y+=o.spark[1]*dt;o.spark[1]-=dt*11}
 let station=useStation(x,a.y,z,v)
 if(i!==last){last=i;until=time.now+3.2}let gate=Math.hypot(x-137,z-104)<5||Math.hypot(x-210,z-167)<5
-if(gate&&v.use.pressed&&!v.seat){p.at=k===9?[10,135,ground(135,98)+1,98]:[10,210,25,174];p.motion.move.vy=0;page.moment('Beyond the End portal',3,3)}
-if(!banner)banner=spawn({style:'display:none'});banner.style=v.mode===3&&(station||gate||i>=0&&time.now<until)?cueGlass+'top:14%;':'display:none';banner.text=station?station:gate?v.use.label+'   /   '+(k===9?'Return to shore':'Enter The End'):i>=0?'MINECRAFT    /    '+sites[i][0]:''
+if(gate&&(v.use.pressed||banner?.press?.pressed)&&!v.seat){p.at=k===9?[10,135,ground(135,98)+1,98]:[10,210,25,174];p.motion.move.vy=0;page.moment('Beyond the End portal',3,3)}
+if(!banner)banner=spawn({press:{},style:'display:none'});banner.style=v.mode===3&&(station||gate||i>=0&&time.now<until)?cueGlass+'top:14%;':'display:none';banner.text=station?station:gate?promptKey(v)+'   /   '+(k===9?'Return to shore':'Enter The End'):i>=0?'MINECRAFT    /    '+sites[i][0]:''
 if(!ctx){ctx=new AudioContext();vol=ctx.createGain();vol.gain.value=0;vol.connect(ctx.destination);hum=ctx.createOscillator();hum.connect(vol);hum.start();let buf=ctx.createBuffer(1,44100,22050),samples=buf.getChannelData(0);for(let q=0;q<samples.length;q++)samples[q]=Math.sin(q*6.5123+q*q*.0411);noiseBed=ctx.createBufferSource();noiseBed.buffer=buf;noiseBed.loop=true;windLevel=ctx.createGain();windFilter=ctx.createBiquadFilter();noiseBed.connect(windFilter);windFilter.connect(windLevel);windLevel.connect(ctx.destination);noiseBed.start()}
 windFilter.frequency.value=k===5?830+270*Math.sin(time.now):k===8?2300:290;let air=Math.min(1,Math.max(0,(Math.hypot(x-210,z-167)-39)/24));windLevel.gain.setTargetAtTime(air*(k===5?.06:k===8?.038:.012),ctx.currentTime,.15);if(k===7||k===4)hum.frequency.value=k===7?71:92+Math.sin(time.now*11)*12;vol.gain.setTargetAtTime((k===7||k===4)?.018+.009*Math.sin(time.now*2):0,ctx.currentTime,.09);
 if([9,13,8,4,5].includes(k)&&Math.random()<dt*32){let o=spawn({trader:false,at:[10,x+Math.random()*28-14,a.y+Math.random()*9,z+Math.random()*28-14],passable:true,size:[.13,.09,.12],color:k===13?[.85,.15,354]:k===9?[.61,.26,312]:k===8?[.8,.2,42]:[.95,0,0],'shape/box':true,ends:time.now+4,voxelTrip:true});o.drift=k===13?-1:.65}for(let o of having('voxelTrip'))if(o.drift){o.at.y+=dt*o.drift;o.at.x+=dt*.52}}

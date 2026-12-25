@@ -1,3 +1,4 @@
+import {promptKey,cueGlass as actionGlass} from './interactGlass'
 import {hamlets,plots,lot} from './hamlets'
 import {sound} from 'lib/sound'
 const lane=[[0,0],[16,0],[16,16],[0,16],[0,0],[-16,0],[-16,-16],[0,-16],[0,0],[0,16],[-16,16],[-16,0],[0,0],[0,-16],[16,-16],[16,0]]
@@ -30,7 +31,7 @@ export function useStation(x,y,z,v){if(v.mode!==3||v.seat||y>9.7)return ''
  for(let i=0;i<3;i++){let [X,Z]=hamlets[i],bell=Math.hypot(x-X-.5,z-Z+2.5)<2.8,forge=i!==2&&Math.hypot(x-X-.5-(i===0?6:-12),z-Z+6.5)<2.8
  if(!bell&&!forge)continue
  if(v.use.pressed){sound(bell?'cdn/sfx-loud-brass-ship-bell.mp3':'cdn/sfx-metallic-impact-snap.mp3',null,{gain:.52,rate:bell?1.32:.76});if(forge){for(let j=0;j<9;j++){let a=j*2.4,o=spawn({voxelTrip:true,at:[10,X+.5+(i===0?6:-12),7.99,Z-6.5],size:[.069,.069,.069],passable:true,'shape/box':true,color:[.93,.17,72],ends:time.now+.46});o.spark=[Math.sin(a)*1.49,1.6+(j%4)*.56,Math.cos(a)*1.49]}}}
- return (v.use.label||'E')+'   /   '+(bell?'Ring bell':'Strike anvil')
+ return promptKey(v)+'   /   '+(bell?'Ring bell':'Strike anvil')
  }return ''}
 
 export function hearths(add){for(let i=0;i<2;i++)for(let p of plots[i]){

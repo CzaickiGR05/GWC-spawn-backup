@@ -1,3 +1,4 @@
+import {promptKey,cueGlass as actionGlass} from './interactGlass'
 import {submit} from './principal'
 import {sound} from 'lib/sound'
 import {smokedPanel} from './colliderUI'
@@ -17,7 +18,7 @@ if(inside&&!loops.length)loops=['cdn/sfx-quiet-bungalow-room-tone-loop.mp3','cdn
 if(inside&&p.motion.move.stands&&Math.hypot(p.motion.move.x,p.motion.move.z)>.55&&stamp<t){stamp=t+1.17;sound('cdn/sfx-soft-step-on-creaking-hardwood-floor.mp3',null,{gain:.17,rate:.95+.1*Math.random()})}
 let key=inside?(Math.abs(x)<1.23&&z>3?3:x<-.61&&Math.hypot(x+1.03,z+3.77)<2.19?1:Math.hypot(x+4.64,z+2.67)<2.03?2:-1):Math.abs(x)<1.15&&z>5&&z<7.35&&a.y<7?0:-1
 if(v.mode!==3||v.seat||p.showroom||p.vuPlacement)key=-1
-if(key>=0||note>t&&inside){hint.style='position:absolute;bottom:21%;left:50%;transform:translateX(-50%);padding:12px;font:bold 13px Arial;'+smokedPanel;hint.text=note>t?'TRUE LOVE STORY   /   Unfinished manuscript':'E  /  △    '+["Enter Nikki’s house",'Read manuscript','Strum guitar','Step onto porch'][key];if(key>=0&&t>lock&&(hint.press.pressed||v.use.pressed)){lock=t+.48;note=key===1?t+2.4:0;p.lastHome=key;if(key===0||key===3){cross={start:t,dir:key===0?-1:1};lock=t+1.88}
+if(key>=0||note>t&&inside){hint.style=actionGlass+'bottom:21%;';hint.text=note>t?'TRUE LOVE STORY   /   Unfinished manuscript':promptKey(v)+'   '+["Enter Nikki’s house",'Read manuscript','Strum guitar','Step onto porch'][key];if(key>=0&&t>lock&&(hint.press.pressed||v.use.pressed)){lock=t+.48;note=key===1?t+2.4:0;p.lastHome=key;if(key===0||key===3){cross={start:t,dir:key===0?-1:1};lock=t+1.88}
 sound(key===1?'cdn/sfx-manual-typewriter-key-clack.mp3':key===2?'cdn/sfx-melancholy-clean-electric-guitar-minor-seventh-chord-strum-resonating.mp3':'cdn/sfx-old-wooden-door-latch-open-and-close.mp3',null,{gain:.52});if(key<3&&v.hero===23)submit(p,23,'emote','bungalow'+key,[say[key][0]],say[key][1])}}
 else hint.style='display:none';let dt=Math.min(.05,t-prev);prev=t
 let hold=!!cross||Math.abs(x)<.93&&Math.abs(z-5)<.58

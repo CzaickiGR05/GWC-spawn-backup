@@ -1,3 +1,4 @@
+import {promptKey,cueGlass as actionGlass} from './interactGlass'
 import {standX,breakRoom} from './afterHours'
 import {smokedPanel} from './colliderUI'
 import {sound} from 'lib/sound'
@@ -77,18 +78,18 @@ export function audition(p,dt){let v=p.voyage,x=p.at.x+165,z=p.at.z+47,t=time.no
  shoulder+=((pick===0||pick===1?1:pick>=2?.55:0)-shoulder)*(1-Math.exp(-dt*7));if(near)p.shopSide=shoulder
  if(pick<0){panel.style='display:none';return near&&t-noteTime<2?.74:0}
  let obj=fitting[pick],k=obj.k,isKit=k===4,notes=isKit?drums:chords
- let w=Math.min(374,canvas.width-30),small=w<326
- panel.style=`position:absolute;bottom:${pointer.touch?26:13}%;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:${w}px;padding:8px;z-index:15;`+smokedPanel
- title.style=`grid-column:1/5;color:#f6ecd9;text-align:center;font:700 ${small?11:13}px Arial;padding:6px 0 8px;letter-spacing:.3px;`;title.text=instruments[k]+'   ·   '+(pointer.touch?'Hold': 'Hold E / △')+(isKit?' for beat':' for riff')
+ let w=Math.min(374,canvas.width-30,pointer.touch&&canvas.height<500?canvas.width-310:374),small=w<326
+ panel.style=`position:absolute;bottom:${pointer.touch?(canvas.height<500?33:47):13}%;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:${w}px;padding:8px;z-index:15;`+smokedPanel
+ title.style=`grid-column:1/5;color:#f6ecd9;text-align:center;font:700 ${small?11:13}px Arial;padding:11px 0 12px;letter-spacing:.3px;`;title.text=instruments[k]+'   ·   '+(pointer.touch?'Hold': 'Hold '+promptKey(v))+(isKit?' for beat':' for riff')
  let nearby=pick===0&&Math.hypot(x+4.12,z+8.06)<1.69
  peek.style=nearby?'grid-column:1/5;text-align:center;border-top:1px solid #d8e8df33;padding:9px 0 3px;color:#d7ebac;font:700 12px Arial':'display:none'
- peek.text=(pointer.touch?'Hold':'Hold I / ↓')+'   ·   Look inside bin'
+ peek.text=(pointer.touch?'Hold':v.padCheck.label?'Hold ↓':'Hold I')+'   ·   Look inside bin'
  if(nearby&&(p.jam?.peek.held||peek.press.held)){
   p.binRead=true;panel.style+=';opacity:0;';return .6
  }
  let hit=-1;for(let i=0;i<4;i++)if(keys[i].press.pressed||v[bindings[i]].pressed)hit=i
  if(hit<0&&(v.use.pressed||title.press.pressed||(v.use.held||title.press.held)&&repeatAt<=t)){hit=(isKit?[0,2,1,2,0,0,1,3]:k===3?[0,2,1,2,3,2,1,2]:[0,0,2,3,1,1,3,2])[seq++%8]}
  if(hit>=0&&t-lastAt>.045){tone(k,hit,1);active=hit;lastAt=noteTime=t;repeatAt=t+(isKit?.226:k===3?.271:.392);playHit(obj,hit,t);let j=p.jam;if(j){j.when=t;j.which=k;j.station=pick;j.note=hit;j.beat=j.beat%65535+1}}
- for(let [i,key] of keys.entries()){let lit=i===active&&t-noteTime<.19;key.text=(pointer.touch?'':keyNames[i]+'  ·  ')+notes[i];key.style=`background:${lit?'#8ff0e3':'#152632'};color:${lit?'#102023':'#dbfaf9'};border:1px solid #8fc5bf77;border-radius:5px;text-align:center;font:800 ${small?10:12}px/36px Arial;transform:translateY(${lit?2:0}px)`}
+ for(let [i,key] of keys.entries()){let lit=i===active&&t-noteTime<.19;key.text=(pointer.touch?'':(v[bindings[i]].label||'')+'  ·  ')+notes[i];key.style=`background:${lit?'#8ff0e3':'#152632'};color:${lit?'#102023':'#dbfaf9'};border:1px solid #8fc5bf77;border-radius:5px;text-align:center;font:800 ${small?10:12}px/36px Arial;transform:translateY(${lit?2:0}px)`}
  return t-noteTime<2?1:.5
 }

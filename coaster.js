@@ -1,3 +1,4 @@
+import {promptKey,cueGlass as actionGlass} from './interactGlass'
 import {cueGlass,keyGlass} from './interactGlass'
 import {wheels,boardWheel,period,lift,vista} from './skyline'
 import {lap,pose} from './circuit'
@@ -20,11 +21,11 @@ export function step(){let p=mainCamera?.eye?.own,v=p?.voyage,t=v?.seat,a=t?.at|
 }
 export function ride(p,dt){let v=p.voyage,t=v.seat;if(!t?.coaster){if(t||p.at.space!==10||p.showroom||p.vuPlacement||p.deck||v.hp<=0||v.mode!==3){hide();return false}
  let {x,y,z}=p.at,d=Math.hypot(x-52,z+10,y-9);let w=x<42?-1:1,fd=Math.hypot(x-42-w*34,z-7.5,y-8.2)
- if(fd<19&&fd<d){let near=fd<5.6;sign(near?(v.use.label||'E')+'   /   Ride Ferris wheel':'FERRIS WHEEL   •   '+Math.round(fd)+' m   /   Gold lamps',near)
+ if(fd<19&&fd<d){let near=fd<5.6;sign(near?promptKey(v)+'   /   Ride Ferris wheel':'FERRIS WHEEL   •   '+Math.round(fd)+' m   /   Gold lamps',near)
  if(!near||!(v.use.pressed||label.press.pressed))return false
  t=boardWheel(w);t.coaster.rider=p;mainCamera.eye.look.turn=0;mainCamera.eye.look.tilt=-.1
  }else{if(!parked||d>27){hide();return false}
- let near=d<5.3;sign(near?(v.use.label||'E')+'   /   Ride Minecart':'MINECART COASTER   •   '+Math.round(d)+' m   /   Cyan lamps',near)
+ let near=d<5.3;sign(near?promptKey(v)+'   /   Ride Minecart':'MINECART COASTER   •   '+Math.round(d)+' m   /   Cyan lamps',near)
  if(!near||!(v.use.pressed||label.press.pressed))return false
  t=spawn({coaster:{rider:p},motorArt:40,at:[10,52,8.09,-12],rotation:[0,-Math.PI/2,0],passable:true})}v.hover=false;v.jet=0;v.seat=t;p.at=[t,0,1.04,.17];p.rotation=[0,0,0];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.climb=1;click();hide();return true}
  if(v.mode!==3)return false
@@ -32,7 +33,7 @@ export function ride(p,dt){let v=p.voyage,t=v.seat;if(!t?.coaster){if(t||p.at.sp
  if(v.use.pressed||label?.press.pressed){unload(p,t);return true}
  if(r.wheel){let age=lift(t);if(age>=period){unload(p,t);return true}
  if(age>=period*.5&&!t.summit){t.summit=true;page.moment('On top of Steve’s World',3,3)}
- sign('FERRIS WHEEL   •   '+Math.round(t.at.y-7)+' m    /    '+(v.use.label||'E')+'   Exit ride',true);return true}
+ sign('FERRIS WHEEL   •   '+Math.round(t.at.y-7)+' m    /    '+promptKey(v)+'   Exit ride',true);return true}
  let before=r.s
  for(let left=dt;left>0;left-=1/120){let h=Math.min(left,1/120),s=r.s,q=pose(s),u=r.speed
  // Chain haul, coast under gravity and quadratic drag, trim before hairpin, station brakes.
@@ -44,5 +45,5 @@ export function ride(p,dt){let v=p.voyage,t=v.seat;if(!t?.coaster){if(t||p.at.sp
  if(r.s>=lap){unload(p,t);return true}}
  if(before<49&&r.s>=49)page.moment('Over the crest at Steve’s World',3,5)
  if(Math.floor(before/(r.s<49?1.15:4))!==Math.floor(r.s/(r.s<49?1.15:4)))click(r.s<49?1.4:.72+r.speed*.022)
- drive(t);sign(Math.round(r.speed*3.6)+' KM/H    •    '+(v.use.label||'E')+'   /   Exit ride',true);return true}
+ drive(t);sign(Math.round(r.speed*3.6)+' KM/H    •    '+promptKey(v)+'   /   Exit ride',true);return true}
 export function chase(c,t){if(t.coaster.wheel)return vista(c,t);let s=t.coaster.s,q=pose(s-4),a=pose(s+2),x=a.x-q.x,z=a.z-q.z;c.at=[10,q.x,q.y+3.05,q.z];c.rotation=[Math.atan2(a.y-q.y-1.95,Math.hypot(x,z)),Math.atan2(-x,-z),q.b*.36];c.camera=1.04+t.coaster.speed*.009}
