@@ -698,3 +698,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-25 — Municiberg: replace rough coast and sparse streets with a survey of both island outlines and district streets from the supplied plan. Scale chosen at 2 m per reference unit; 400 m track, 18 m main carriageways. Landmarks follow entrances rather than label centers. Map uses these same roads and gold rail.
 
 2026-12-25 Gamma Jack: Iconic only, Beta Force HQ, inactive Kronos chapter. F combo or dive, mouse beam 2.5s, Shift radiance / glide, Q at full charge. My tuning: 24m burst, 6.25s aura.
+
+2026-12-25 Twin islands revision: integrated surface markings instead of overlapping road meshes; tropical trails, rebuilt architecture, caldera and falls. Preserve all existing discovery and ferry inputs.
