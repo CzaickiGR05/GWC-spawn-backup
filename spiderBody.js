@@ -1,3 +1,4 @@
+import {cosmic,night,veil} from './cosmicThread'
 import {inkIndex} from './finishMap'
 import {cheer,handsUp} from './airtime'
 import {recut,loom} from "./fiveParker"
@@ -24,7 +25,7 @@ export const shader=`
 struct VertexOutput {at:vec3f, normal:vec3f, cloth:vec4f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  var c:VertexOutput;c.flat=false;var i=u32(v.uv.x)*3u;var f=fract(v.uv.x);var j=i+3u;
- if(v.uv.x>=29.){let arm=select(9u,12u,v.at.x<0.);let hose=v.uv.x>=31.;i=select(3u,0u,hose);j=3u*(arm+select(0u,1u,hose));f=clamp(select((abs(v.at.x)*4.-.149)/.075,(.11-v.at.z*4.)/.11,hose),0.,1.);}
+ if(v.uv.x>=29.&&spiderBody_cut(k)!=98.){let arm=select(9u,12u,v.at.x<0.);let hose=v.uv.x>=31.;i=select(3u,0u,hose);j=3u*(arm+select(0u,1u,hose));f=clamp(select((abs(v.at.x)*4.-.149)/.075,(.11-v.at.z*4.)/.11,hose),0.,1.);}
  if(spiderBody_cut(k)==36.&&v.uv.x>=25.&&v.at.y*4.>1.){i=0u;j=3u;f=smoothstep(1.,1.24,v.at.y*4.);}
  let a=mix(spiderBody_rows(k,i),spiderBody_rows(k,j),f);
  let b=mix(spiderBody_rows(k,i+1u),spiderBody_rows(k,j+1u),f);
@@ -38,12 +39,14 @@ ${ink6}
 ${ink7}
 ${ink8}
 fn keep(c:VertexOutput)->bool{
+ if(spiderBody_cut(c.thing)==98.&&round(c.cloth.w)==6.){let d=distance(camera.at,c.at);let u=length(c.pixel.xy/camera.resolution-.5);return fract(dot(floor(c.pixel.xy),vec2f(.75488,.56984)))<smoothstep(.28,.97,d)*smoothstep(.013,.056,u+smoothstep(1.8,2.6,d));}
  if(round(c.cloth.w)==30.){let r=fract(vec2f(c.cloth.x*10.,c.cloth.y*9.+.23*cos(31.*c.cloth.x)));return min(r.x,r.y)<.052||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;}if(c.cloth.w<30.5){return true;}
  let q=fract(c.cloth.xy*65.);return min(q.x,q.y)<.14||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;
 }
 fn fragment(c:VertexOutput)->Lit{
  let tag=select(c.cloth.w,round(c.cloth.w),spiderBody_cut(c.thing)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
  let style=spiderBody_ink(c.thing);
+ ${night}
  ${loom}
  ${flatSuit}
  ${alloy}
@@ -111,7 +114,7 @@ const {sin,cos,PI,abs,min,max}=Math,T=2*PI
 export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
  g.scale(.25,.25,.25);g.smooth(1.15)
  function grid(n,l,F){let last;for(let j=0;j<=l;j++){let row=[];for(let i=0;i<=n;i++){row.push(F(i/n,j/l));if(i*j){let A=last[i-1],B=last[i],C=row[i],D=row[i-1];if(K&&(A[4]!==B[4]||A[4]!==C[4]||A[4]!==D[4])){let t=F((i-.5)/n,(j-.5)/l)[4];g.quad(...[A,B,C,D].map(p=>[p[0],p[1],p[2],p[3],t]))}else g.quad(A,B,C,D)}}last=row}}
- let kit=K>=91&&K<=95?recut(K,grid):K===97?oneSave(grid):K===96?defense(grid):K&&K<101?sewing(K,grid):null
+ let kit=K===98?cosmic(grid):K>=91&&K<=95?recut(K,grid):K===97?oneSave(grid):K===96?defense(grid):K&&K<101?sewing(K,grid):null
  // Hermite lofts through measured cross-sections: height, width, depth, sagittal offset, skin joint, x offset
  function loft(rows,x,N,material,ribs=0,step=.04,shape=null){let L=rows.length-1;kit?.shapeRows?.(rows,x);if(K>=101){ribs=0;let j=rows[0][4];if(j===0){N=112;rows=rows.map(([y,w,d,z,b])=>[y,w*(y<1?1:y<1.23?.69:.82),d*.78,z,b]);material=(y,s,c)=>y>1.27+.17*Math.abs(s)?1:Math.abs(s)>.88&&y>1.04?2:0}else if(j===2)material=()=>1;else if(j<9){rows=rows.map(([y,w,d,z,b])=>[y,w*.86,d*.85,z,b]);material=(y,s,c)=>y<.026||y<.056&&c>.7?1:y<.126?4:0}else if(j<15){rows=rows.map(([y,w,d,z,b])=>[y,w*.74,d*.74,z,b,-.023*Math.sign(x)]);material=y=>y<1.039?2:1}else x-=.023*Math.sign(x)
  if(K===105)material=y=>j<9&&j>2&&y<.06?7:j>=9&&y<.82?5:0
@@ -237,7 +240,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(b.spiderBody.cut===22){let goal=min(1,speed*.075+(air?.34:0)),f=b.flutter=(b.flutter||0)+(goal-(b.flutter||0))*(1-Math.exp(-dt*6));for(let j=0;j<4;j++)B[25+j]=bone(C,0,1.45,.127,-j*(.091+.25*f+.042*sin(m-j)),0,.04*sin(m-j)*j)}
  if([32,36,37].includes(b.spiderBody.cut)){let u=b.spiderBody.cut===32,r=b.spiderBody.cut===36,f=b.flutter=(b.flutter||0)+(min(1,speed*.08+(air?.47:0))-(b.flutter||0))*(1-Math.exp(-dt*7));for(let j=0;j<4;j++)B[25+j]=bone(u?C:P,0,u?1.44:.99,.129,-j*(.026+(r?.17:.34)*f+.024*sin(m-j)),0,.032*sin(m-j)*j);if(!u&&!r)B[28]=bone(B[2],0,1.73,0,-.29*f+.051*sin(m),.096*cos(m),.046*sin(m))}
  if(b.spiderBody.cut===105)for(let j=0;j<4;j++)B[28+j]=bone(P,0,.97,-.136,-j*(.29+.41*b.gust),0,.22*j*sin(m-j))
- if(seat?.motorArt===8||seat?.motorArt===16)for(let i=25;i<B.length;i++)if(B[i]&&!(i===28&&b.spiderBody.cut===37))B[i]=bone(C,0,1.44,.13,-.12).map((r,j)=>r.map((v,d)=>d===1?v*.55:d===3?v+.648*r[1]:v));let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
+ if(b.spiderBody.cut===98)veil(b,B,C,bone,dt,speed,k,air,seat,duck);else if(seat?.motorArt===8||seat?.motorArt===16)for(let i=25;i<B.length;i++)if(B[i]&&!(i===28&&b.spiderBody.cut===37))B[i]=bone(C,0,1.44,.13,-.12).map((r,j)=>r.map((v,d)=>d===1?v*.55:d===3?v+.648*r[1]:v));let rows=b.spiderBody.rows;for(let i=0;i<B.length;i++)for(let j=0;j<3;j++)rows[3*i+j]=B[i][j]
 }
 export function spawnSpider(at,turn,skin){let b=spawn({spiderBody:{gwenFlow:{value:1,min:0,max:1.6},poses1967:{value:8,min:4,max:24},ink:inkIndex(finishes,skin?.shaderProfile||skin?.visualOverride?.shaderProfile),cut:skin?.visualOverride?.cut||0},at,rotation:[0,turn,0],passable:true,size:[1,1,1]});animate(b,null,0);return b}
 export function step(){
