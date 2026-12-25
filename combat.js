@@ -1,3 +1,5 @@
+import {shocking} from "./commander"
+import {fieldKit} from "./fieldKit"
 import {radFight} from "./radFight"
 import {stretchFight} from './sling'
 import {wreck} from './wreck'
@@ -50,7 +52,7 @@ import {linebacker} from './gridFight'
 export function fightStep(p,dt,input){
 if(dt>0)currents(p,input)
 let v=p.voyage,q=v.hero,a=p.at
-if(v.mode<3||v.hp<=0){stowClaws(p);p.plunge=null;p.closeLink=null;endSilk(p);p.roar?.stop(.1);p.roar=null;p.power=p.gates=0;p.fireState=null;p.weaponQuiet=0;if(gun&&q<2){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
+if(v.mode<3||v.hp<=0){if(q===27)p.mi6=null;stowClaws(p);p.plunge=null;p.closeLink=null;endSilk(p);p.roar?.stop(.1);p.roar=null;p.power=p.gates=0;p.fireState=null;p.weaponQuiet=0;if(gun&&q<2){grasp(actor(p),'right',null);grasp(actor(p),'left',null)}for(let t of all)destroy(t);all=[];targets=[];p.dramatic=null;salvo=null;gun=fish=barrel=null;ammo=6;load=0;p.roundsLeft=6;p.loadingGun=false;v.boss=delay=lock=ult=0;return}if(v.mode!==3)return
 if(!mainCamera)return;if((freeze-=dt)>0)dt*=.08
 p.weaponClock=(p.weaponClock||0)+dt
 let clock=p.weaponClock,last=p.lastSwing??-2
@@ -74,7 +76,7 @@ if(q<21&&plunge(p,input,targets,fish,remove)){
 }
 if(q<20)guide(p,input);else {p.closeLink=null;p.strikeYaw=undefined}
 if(q>=3){if(gun){remove(gun);gun=null}if(barrel){remove(barrel);barrel=null}
- if(q===26)radFight(p,dt,input,targets,fish,remove);else if(q===25)stretchFight(p,dt,input,targets,fish,remove);else if(q===24)parrFight(p,dt,input,targets,fish,remove);else if(q===23)devotion(p,dt,input,targets,fish,remove);else if(q===22)wreck(p,dt,input,targets,fish,remove);else if(q===21)brave(p,dt,input,targets,fish,remove);else if(q===20)ferocity(p,dt,input,targets,fish,remove);else if(q===19)trail(p,dt,p.plunge?{}:input,targets,fish,remove);else if(q===18)mine(p,dt,input,targets,fish,remove);else if(q===17)cleave(p,dt,input,targets,fish,remove);else if(q===16)savage(p,dt,input,targets,fish,remove);else if(q===15)terror(p,dt,input,targets,fish,remove);else if(q===13)stormStrike(p,dt,input,targets,fish,remove);else if(q===12)smash(p,dt,input,targets,fish,remove);else if(q===11)siege(p,dt,input,targets,fish,remove);else if(q===10)linebacker(p,dt,input,targets,fish,remove);else if(q===9)vengeance(p,dt,input,targets,fish,remove);else if(q===8)maximum(p,dt,input,targets,fish,remove);else if((q===7||q===4)&&shieldFu(p,dt,input,targets,fish,remove)){}else if(q===6)optic(p,dt,input,targets,fish,remove);else if(q>=4&&q!==14)weapons(p,dt,input,targets,fish,remove);else silkFight(p,dt,input,targets,fish,remove)
+ if(q===27){fieldKit(p,dt,input,targets,fish,remove);let j=p.mi6;if(j?.sayAt&&j.sayAt<=time.now){j.sayAt=0;shocking(p)}if(j?.shot>0)p.shotAt=j.shot}else if(q===26)radFight(p,dt,input,targets,fish,remove);else if(q===25)stretchFight(p,dt,input,targets,fish,remove);else if(q===24)parrFight(p,dt,input,targets,fish,remove);else if(q===23)devotion(p,dt,input,targets,fish,remove);else if(q===22)wreck(p,dt,input,targets,fish,remove);else if(q===21)brave(p,dt,input,targets,fish,remove);else if(q===20)ferocity(p,dt,input,targets,fish,remove);else if(q===19)trail(p,dt,p.plunge?{}:input,targets,fish,remove);else if(q===18)mine(p,dt,input,targets,fish,remove);else if(q===17)cleave(p,dt,input,targets,fish,remove);else if(q===16)savage(p,dt,input,targets,fish,remove);else if(q===15)terror(p,dt,input,targets,fish,remove);else if(q===13)stormStrike(p,dt,input,targets,fish,remove);else if(q===12)smash(p,dt,input,targets,fish,remove);else if(q===11)siege(p,dt,input,targets,fish,remove);else if(q===10)linebacker(p,dt,input,targets,fish,remove);else if(q===9)vengeance(p,dt,input,targets,fish,remove);else if(q===8)maximum(p,dt,input,targets,fish,remove);else if((q===7||q===4)&&shieldFu(p,dt,input,targets,fish,remove)){}else if(q===6)optic(p,dt,input,targets,fish,remove);else if(q>=4&&q!==14)weapons(p,dt,input,targets,fish,remove);else silkFight(p,dt,input,targets,fish,remove)
  if(fish&&!v.boss){lastDive(fish);fish=null}return}
 if(q===2){if(gun){remove(gun);gun=null}flame(p,dt,input,targets,fish,remove);if(fish&&!v.boss){lastDive(fish);fish=null}return}
 if(barrel&&(!fish||lock<=0||!q)){remove(barrel);barrel=null}

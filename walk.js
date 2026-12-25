@@ -76,7 +76,7 @@ export function step(own, dt) {
   if(own.voyage.hero===19&&!own.plunge)scramble(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed())
   if(own.voyage.hero===26){let j=own.rad??={};go.step=.65;fly(own,go,j,dt,hand.jump.pressed||pad?.pressed());if(!j.fly&&forward>.4&&go.airborne){let a=own.at,r=own.rotation.y;let hit=y=>jackRay([a.space,a.x,a.y+y,a.z],[-Math.sin(r),0,-Math.cos(r)],.86,own);if(hit(-.28)&&!hit(.42)){go.vy=6;j.vault=time.now+.32}}if(j.drop)go.vy=j.pause>time.now?0:-31;if(j.um>time.now||j.freeze>time.now)go.x=go.z=0}if(own.voyage.hero===25)elasticMove(own,go,forward);if(own.voyage.hero===24)driveBob(own,go,forward);if(own.voyage.hero===22){go.step=.46;if(own.alpha?.drop)go.vy=-24}
   if(own.voyage.hero===27){
-    let j=own.mi6??={},a=own.at,t=time.now
+    let j=own.mi6??={},a=own.at,t=time.now,sin=Math.sin(mainCamera.rotation.y),cos=Math.cos(mainCamera.rotation.y)
     go.step=.38
     if(go.airborne&&!go.swims&&forward>.38&&!j.drop&&!(j.vault>t-.38)){
       const wall=y=>jackRay([a.space,a.x,a.y+y,a.z],[-sin,0,-cos],.86,own)
@@ -116,7 +116,7 @@ export function step(own, dt) {
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if(own.plunge){}else if(own.voyage.hero>=4&&(own.voyage.hover||own.armor?.shot>time.now||own.armor?.beam>time.now||own.armor?.strike>time.now||own.armor?.ward))own.rotation.y=mainCamera.rotation.y; if(spider){afterWeave(own,go,fell);resolve(own)}
   else if(own.voyage.hero>=8){}else if(own.voyage.hero===7)dropIn(own,fell);else if(own.voyage.hero===6)landed(own,fell);else if(own.voyage.hero>=4)grounded(own,fell);else if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)
-  if(own.voyage.hero===27&&(own.shoulder||own.mi6?.end>time.now||own.mi6?.um>time.now))own.rotation.y=turn; if(own.closeLink?.end>time.now)own.rotation.y=own.closeLink.face
+  if(own.voyage.hero===27&&(own.shoulder||own.mi6?.end>time.now||own.mi6?.um>time.now))own.rotation.y=mainCamera.rotation.y; if(own.closeLink?.end>time.now)own.rotation.y=own.closeLink.face
   if(!me.god){for(let t of near(own,1.55,'locals')){
    let x=own.at.x-t.at.x,z=own.at.z-t.at.z,r=Math.hypot(x,z),gap=t.motion?.limp?.85:.68
    if(r<.001||r>1.36||Math.abs(own.at.y-t.at.y)>1.32)continue

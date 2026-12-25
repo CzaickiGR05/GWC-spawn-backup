@@ -1,3 +1,4 @@
+import {agentModel} from "./doubleO"
 import {idol} from "./showboat"
 import {matriarch} from './elastic'
 import {prints} from './howlettPrints'
@@ -134,7 +135,7 @@ function model(slot,i,skin,point,height,turn,space=5){
  const person=i>=8&&i!==13||i>=2&&i<6?null:costume(rigs,i,skin)
  if(slot.performer?.avatar&&!slot.performer.heroForge||slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
- if(i>=8&&i!==13&&i!==14){if(i===24&&slot.performer&&!slot.performer.bits?.[16])drop(slot);if(!slot.performer)slot.performer=(i===26?idol:i===25?matriarch:i===24?strongman:i===23?freeman:i===22?gremlin:i===21?little:i===20?brawler:i===19?hiker:i===18?playerCube:i===17?killer:i===16?beast:i===15?goblin:i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([space,x,base,z],turn,skin);if(i===25){slot.performer.helenStudio=true;slot.performer.lookSlot=skin.slot;};slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([space,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[space,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3||i===14){
+ if(i>=8&&i!==13&&i!==14){if(i===24&&slot.performer&&!slot.performer.bits?.[16])drop(slot);if(!slot.performer)slot.performer=(i===27?agentModel:i===26?idol:i===25?matriarch:i===24?strongman:i===23?freeman:i===22?gremlin:i===21?little:i===20?brawler:i===19?hiker:i===18?playerCube:i===17?killer:i===16?beast:i===15?goblin:i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([space,x,base,z],turn,skin);if(i===25){slot.performer.helenStudio=true;slot.performer.lookSlot=skin.slot;};slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([space,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[space,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3||i===14){
  if(!slot.performer?.at&&typeof spawnSpider==="function")slot.performer=spawnSpider([space,x,base,z],turn,skin)
  if(slot.performer){if(i===25){slot.performer.helenStudio=true;slot.performer.lookSlot=skin.slot;};slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}
  }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
@@ -167,7 +168,7 @@ export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
  let {cx,cy,sw,sh,bx,by,bw}=s.layout,i=s.i,dragon=i===2,z=s.zoom
  let k=Math.max((dragon?1.83:2.32)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
- if(i===24)k*=1.19;if(i===12)k*=1.52;if(i===11)k*=1.92;if(i===16)k*=1.23;if(i===22)k*=.61;if(i===21)k*=.54;let focus=i===24?1.08+.61*z:i===22?.43+.19*z:i===21?.36+.16*z:i===20?.86+.48*z:i===17?.98+.75*z:i===16?1.11+.72*z:i===12?1.31+.88*z:i===11?1.62+.84*z:(dragon?.69:.98)+z*(dragon?.19:.50),pos=locate(cx,cy,k)
+ if(i===24)k*=1.19;if(i===12)k*=1.52;if(i===11)k*=1.92;if(i===16)k*=1.23;if(i===22)k*=.61;if(i===21)k*=.54;let focus=i===27?.96+.665*z:i===24?1.08+.61*z:i===22?.43+.19*z:i===21?.36+.16*z:i===20?.86+.48*z:i===17?.98+.75*z:i===16?1.11+.72*z:i===12?1.31+.88*z:i===11?1.62+.84*z:(dragon?.69:.98)+z*(dragon?.19:.50),pos=locate(cx,cy,k)
  if(dragon){pos[0]+=Math.sin(s.angle)*z*.46;pos[2]+=Math.cos(s.angle)*z*.46}
  s.cameraAt=[5,-pos[0],50-pos[1]+60,-pos[2]]
  s.cameraAt[2]+=focus
@@ -190,12 +191,12 @@ export function spin(s,dt){
  model(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],1.49,Math.PI+Math.atan2(spot[0],-spot[2]),5)
  }else drop(actor)
  }
- if(i===23||i===24||i===25||i===26){
+ if(i===23||i===24||i===25||i===26||i===27){
  let heads=s.liveHeads??=[]
  for(let [n,tile] of (s.tiles||[]).entries()){
- let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep,y=tile.liveY+tile.h/2,spot=locate(x,y,(i===26?.92:i===24?1.17:.62)/tile.w),actor=heads[n]??={}
+ let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep,y=tile.liveY+tile.h/2,spot=locate(x,y,(i===27?.68:i===26?.92:i===24?1.17:.62)/tile.w),actor=heads[n]??={}
  if(x<s.layout.gx||x>s.layout.gx+s.layout.gridW){drop(actor);continue}
- model(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
+ model(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
  }
  return
  }
@@ -234,8 +235,8 @@ export function portraitSession(list){
  if(sitter&&pending.has(sitter.skin))return
  let [i,skin]=next,w=canvas.width,h=canvas.height,l=Math.min(w,h)*.92
  if(!sitter)sitter={i,skin,directory:true,actor:{},wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
- let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.795,1.455][i]
- let span=i===25?.69:i===24?1.12:i===22?.74:i===21?.72:i===20?.83:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:i===13?1.05:.92
+ let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.795,1.455,1.5,1.635][i]
+ let span=i===27?.68:i===25?.69:i===24?1.12:i===22?.74:i===21?.72:i===20?.83:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:i===13?1.05:.92
  let cam=mainCamera.at;l=Math.min(w*.28,h*.213);let px=w*.25,py=h*(w<h?.73:.42);let spot=locate(px,py,span/l)
  model(sitter.actor,i,skin,[cam.x+spot[0],cam.y+spot[1]-50,cam.z+spot[2]],i===22&&skin.slot===3?.524:height||.93,Math.PI-.22,5)
  let body=sitter.actor.performer
@@ -253,8 +254,8 @@ export function rosterBusts(p,tiles){
  if(!cam||mainCamera?.at.space!==5)return
  let ready=[]
  for(let {i,skin,x,y,l} of tiles){let a=lineUp.get(i);if(!a){a={actor:{},skin,i,directory:true,start:time.now,age:0,failed:new Set()};lineUp.set(i,a)}
- let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71][i]||1.5
- let span=i===25?.595:i===24?1.17:i===22?.74:i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
+ let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635][i]||1.5
+ let span=i===27?.68:i===25?.595:i===24?1.17:i===22?.74:i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
  let q=locate(x,y,span/l);model(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],i===22&&skin.slot===3?.524:h,Math.PI+Math.atan2(q[0],-q[2]),5)
  let body=a.actor.performer;if(!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>.35&&++a.age>6)ready.push([a,skin,x,y,l])
  }

@@ -105,3 +105,9 @@ wireBond(cast)
 const [,bx,bz,by]=agentSites[2]
 worlds.push({id:profileKey,worldId:profileKey,playSpaceId,profileKey,name:'James Bond',franchise:'007 (James Bond)',cluster:'Espionage & Action',ring:'Cinema',logo:'cdn/image-u0zqkarg7.webp',space:stage007,profile:profileKey,visualStyle:profileKey,spawn:[stage007,bx+13,by+1.04,bz+35],owls:agentSites.slice(0,15),fastTravel:agentSites,worldSelectDiorama:{ring:'Cinema',profileKey,hoverVisualProfileBleed:profileKey,playSpaceId}})
 LevelManager.james_bond_007={isImplemented:false,chapters:[],triggers:agentSites.slice(0,15).map(([name,x,z])=>({name,x,z,active:false}))}
+
+import {bond} from './commander'
+Object.assign(bond,{isUnlocked:!ENABLE_GANNOIDS_ECONOMY,humanoid:true,canDrive:true,vehicle:bond.vu.name,coOpUltimateMove:bond.coOpUltimate,logo:'cdn/image-u0zqkarg7.webp',rosterNumber:25})
+for(let arc of bond.lbo)arc.levels.forEach((l,i)=>l.number=i+1)
+cast[27]=bond
+LevelManager.bond_connery={status:'stubbed',isImplemented:false,chapters:bond.lbo,lockedPerspective:true}
