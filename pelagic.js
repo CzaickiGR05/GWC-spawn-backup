@@ -11,7 +11,7 @@ export function mesh(m,l,t){build(m,g=>{
  function rail(x,z,d,y=0){if(!F)return;for(let u=0;u<=d;u+=2)B(S,x,y,z+u,.07,1.1,.07);for(let j of [.42,1.05])B(j>1?W:S,x,y+j,z,.1,.08,.1),T(j>1?W:S,[x,y+j,z],[x,y+j,z+d],.055)}
  // shared stern landing, inclined gangway and flight deck
  if(i===0||i===13){let w=i?12:18
- B(i?'oceanWood:#dbaa71':'oceanSteel:#617985',0,-.44,-15,w*2,.44,50,.08);B(S,0,-1,18,19,1,16,.15);C(D,0,0,17,8.8,.018,8.8,48);ring(Y,0,.02,17,6.8,.13);for(let s of sign){B(W,s*1.6,.024,17,.65,.02,5.8);rail(w*s,-39,48);for(let j=0;j<8;j++)O('+'+L,s*8.6*cos(j*.39),.06,17+8.6*sin(j*.39),.12)}B(W,0,.03,17,3,.02,.66)
+ B(i?'oceanWood:#dbaa71':'oceanSteel:#617985',0,-.44,-15,w*2,.44,50,.08);B(S,0,-1,18,19,.99,16,.15);C(D,0,0,17,8.8,.018,8.8,48);ring(Y,0,.02,17,6.8,.13);for(let s of sign){B(W,s*1.6,.024,17,.65,.02,5.8);rail(w*s,-39,48);for(let j=0;j<8;j++)O('+'+L,s*8.6*cos(j*.39),.06,17+8.6*sin(j*.39),.12)}B(W,0,.03,17,3,.02,.66)
  B('oceanWood:#98603c',0,-5.2,47,21,1,10,.14);g.save().translate(0,-2.1,34).rotate(.257,0,0);B(S,0,-.6,0,7,.6,16.7);for(let s of sign)rail(s*3.35,-8,16);g.restore()
  for(let s of sign)for(let x of [5,9]){C(D,s*x,-6,47,.28,2.4);C(W,s*x,-3.7,47,.33,.14)}
  }
@@ -31,9 +31,9 @@ export function mesh(m,l,t){build(m,g=>{
  if(i===13){
  // knife prow with boot stripe
  for(let s of sign){let p=(z,r,y)=>[s*r,y,z],rows=[[25,9],[9,12],[-45,12],[-58,10],[-67,6.8],[-76,.12]]
- for(let j=1;j<rows.length;j++){let [z,r]=rows[j-1],[v,b]=rows[j];for(let [h,k,c] of [[-8,-4.8,D],[-4.8,-4.35,R],[-4.35,-3.5,W],[-3.5,-2.8,A],[-2.8,-.03,W]]){let u=(z,r,y)=>p(z,r+y*.19,y);ink(c).quad(u(z,r,h),u(v,b,h),u(v,b,k),u(z,r,k))}if(j>=3)ink('oceanWood:#dbaa71').quad(p(z,0,0),p(v,0,0),p(v,b,0),p(z,r,0))}
+ for(let j=1;j<rows.length;j++){let [z,r]=rows[j-1],[v,b]=rows[j];for(let [h,k,c] of [[-8,-4.8,D],[-4.8,-4.35,R],[-4.35,-3.5,W],[-3.5,-2.8,A],[-2.8,-.03,W]]){let u=(z,r,y)=>p(z,r+y*.19,y);ink(c).quad(u(z,r,h),u(v,b,h),u(v,b,k),u(z,r,k))}if(j>=4)ink('oceanWood:#dbaa71').quad(p(z,0,0),p(v,0,0),p(v,b,0),p(z,r,0))}
  if(F)for(let j=0;j<18;j++)O(A,s*11.8,-1.55,6-j*2.8,.16,.36,.36,8)}
- B(W,0,-5,24.96,17,4,.3);B('oceanWood:#dbaa71',0,-.4,-45,22,.4,10)
+ B(W,0,-5,24.96,17,4,.3);B('oceanWood:#dbaa71',0,-.4,-49,24,.4,18)
  for(let j=0;j<4;j++){let w=18-j*1.35,d=42-j*8,z=-28-j*1.3,y=j*3.6;B(W,0,y,z,w,3.6,d,.48);B(A,0,y+.92,z,w+.12,2,d+.16,.45);B(W,0,y+3.06,z,w+2,.54,d+3,.23)
  for(let s of sign){rail(s*(w/2+.9),z-d/2,d,y+3.6);if(F)for(let k=1;k<d;k+=3)B(W,s*w/2,y+.82,z-d/2+k,.27,2.3,.32)}for(let x=-6;x<=6;x+=3)B(Y,x,y+.9,z+d/2,.14,2.2,.34)}
  for(let s of sign){O(W,s*4,15,-34,2);C(D,s*3,14,-28,1.77,4,1.47);C(Y,s*3,16,-28,1.7,.5);for(let j=0;j<4;j++){let x=s*8,z=-3+j*3;B('oceanWood:#74462c',x,0,z,3,.44,1.5,.19);B(W,x,.44,z,3,.21,1.49,.1);B(R,x+s,.64,z,.85,.28,1.31,.12)}}C(S,0,14,-32,.86,12,.12);for(let j=0;j<3;j++)B(W,0,19+2*j,-32,10-j*2,.25,.62);O('+'+R,0,26,-32,.2)
@@ -45,7 +45,7 @@ export function mesh(m,l,t){build(m,g=>{
  function cliff(x,z,h,r){let a=karst?'oceanRock:#a29574':'oceanCast:#474747';C(a,x,-4,z,r*.75,h*.61,r,9);C(a,x,h*.61-4,z,r,h*.4,r*.65,9);O(G,x,h-4,z,r*.66,r*.33,r*.67,9);if(F)for(let k=0;k<9;k++){let u=x+r*.72*sin(k*.7),v=z+r*.72*cos(k*.7);C(a,u,1,v,r*.24,h*(.7+.23*sin(k*13)),r*.14,6);O('#324f25',u,h*.41,v,r*.31,r*.19,r*.32,7)}}
  for(let j=-3;j<=3;j++)cliff(j*13,-55+6*cos(j),karst?58+21*cos(2*j):42+13*sin(j),15)
  if(karst){cliff(-27,-19,66,14);cliff(25,-22,19,11);cliff(-8,-46,28,13);cliff(6,-44,19,10);B('oceanRock:#998267',0,9,-13,41,4,16,1);for(let s of sign){cliff(s*20,-9,18,7);for(let j=0;j<6;j++)B('oceanWood:#985538',s*8,1+j*.78,-5.2,8.4,.27,.4,.08)}}
- else{let P='oceanCast:#c4b99f';B(P,0,0,-23,46,14,28,.4);C(P,19,0,-39,13,22);O(W,19,22,-39,13,12,13,24);for(let j=0;j<3;j++){let x=-30+j*8;C(P,x,0,-36,4,43-j*4,2);for(let k=0;k<3;k++)C(R,x,41-j*4-k*4,-36,2.3,2)}
+ else{let P='oceanCast:#c4b99f';B(P,0,0,-23,46,14,28,.4);C(P,19,0,-39,13,22);O(W,19,22,-39,13,12,13,24);for(let j=0;j<3;j++){let x=-30+j*8;C(P,x,0,-36,4,43-j*4,2);for(let k=0;k<3;k++)C(R,x,41-j*4-k*4,-36,2.3,2.15)}
  B(A,0,8,-9,46,4,.34);B(W,0,12,-9,48,.48,4);for(let x=-22;x<=22;x+=2)B(S,x,8,-8.74,.13,4,.18);B(D,0,0,-8.6,12,7,.94);for(let j=0;j<15;j++)B(S,0,.4*j,-8.08,10,.36,.17);for(let s of sign){for(let j=0;j<4;j++)C(R,s*(9+j*3),0,-8,.58,8);B(Y,s*6,0,-8,.34,7,.52);O('+'+R,s*6,7,-8,.26)}
  C(Y,0,14,-22,3,.5);T(Y,[-5,5,-7.8],[-5,6,-7.8],.4)
  }
