@@ -86,3 +86,6 @@ spider.dialogue.clips[cosmicSpeech[1]]='cdn/value.7369e412a18f4e69501cc9ebcb6f24
 import {helen} from './helen'
 helen.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 cast.push(helen)
+
+import {devLines} from './devLines'
+for(let [n,[i,line,file]] of devLines.entries()){let d=cast[i].dialogue;if(!cast[i].isSpeaking)continue;d.clips[line]=file;let m=d.vuReactions;if(n===2||n===3)m[n===2?'uncouple':'recouple']=[line];else m.the_elasticycle=m[80]=[...(m[80]||[]),line]}
