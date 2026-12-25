@@ -25,9 +25,9 @@ export function mesh(m,l,t){build(m,g=>{
  for(let i=-width+2;i<width;i+=2)rows.push(i+.032)
  rows.sort((a,b)=>a-b)
  function strip(a,k){let gap=Math.abs(a-dx)-half,dip=Math.min(1,Math.max(0,(gap-.1)/1.26)),h=.045+dip*.087
- let [off,y]=[[2.56,.104],[.48,.097],[.44,.09],[.3,h],[.09,h],[0,.036],[-.17,.025],[-.17,-.13]][k];return point(a,edge(a)-off,y)}
+ let [off,y]=[[2.56,.104],[.48,.097],[.44,.09],[.3,h],[.09,h],[0,.036],[-.17,.025],[-.17,-.13]][k];if(Math.abs(a-dx)<half+1.6)y-=.041*(1-dip)*(1-off/2.56);return point(a,edge(a)-off,y)}
  for(let j=1;j<rows.length;j++){let a=rows[j-1],b=rows[j];if(Math.max(edge(a),edge(b))>29||Math.abs(edge(a)-edge(b))>2)continue
- for(let k=0;k<7;k++)band(b-a<.04?seam:[slab,seam,rim,rim,'#baa893','#938a80',seam][k],strip(a,k),strip(b,k),strip(b,k+1),strip(a,k+1))}
+ for(let k=0;k<7;k++)band(b-a<.04?seam:[Math.abs((a+b)/2-dx)<half+.45?drive:slab,seam,rim,rim,'#baa893','#938a80',seam][k],strip(a,k),strip(b,k),strip(b,k+1),strip(a,k+1))}
  function pave(mid,w,start,walk){let n=Math.max(2,Math.ceil((edge(mid)-2.56-start)/(walk?1.55:2.35))),r=[0];for(let i=1;i<n;i++)r.push(i/n-.012/n,i/n);r.push(1)
  let cols=walk?[-1,0,1]:[-1,-.66,-.33,-.005,.005,.33,.66,1]
  function pt(f,u){let a=mid+u*(w+(walk?0:.42)*Math.pow(f,6)),end=Math.min(30,edge(a)-2.56),b=start+(end-start)*f

@@ -154,7 +154,10 @@ fn fragment(c:VertexOutput)->Lit{
  if(p.y>302.&&p.x<40.&&p.x> -710.){base=vec3f(.108,.098,.092)*(.49+fleck+tile.color.r);}
  let rock=max(smoothstep(.062,.36,1.-c.normal.y),smoothstep(49.,95.,h));base=mix(mix(vec3f(.69,.46,.22),base,smoothstep(1.5,4.6,h)),vec3f(.062,.051,.049)*(.46+grit+fleck*.32),rock);
  let ink=civicMap((p+vec2f(1080.,800.))/vec2f(2560.,1600.)).rgb;
- if(ink.r>.13&&h>1.){base=select(vec3f(.28,.24,.2),vec3f(.047,.052,.061),ink.r>.68)*(.76+tile.color.r);if(ink.r<.36){base=vec3f(.21,.128,.057)*(.7+grit);}if(ink.g>.45){base=select(vec3f(.93,.52,.06),vec3f(.8,.78,.71),ink.b>.35);}}
+ if(ink.r>.13&&h>1.){base=select(vec3f(.28,.24,.2),vec3f(.047,.052,.061),ink.r>.68)*(.76+tile.color.r);if(ink.r<.68){
+  if(p.x>790.&&p.y>220.){base=vec3f(.21,.128,.057)*(.7+grit);}
+  else if(!city){let axis=p.x;let cut=min(fract(axis*.5),fract(p.y*.5));base=vec3f(.576,.477,.386)*(.975+.05*fleck)*mix(.77,1.,smoothstep(.0,.018,cut));}
+ }if(ink.g>.45){base=select(vec3f(.93,.52,.06),vec3f(.8,.78,.71),ink.b>.35);}}
  return Lit(base,c.at,normalize(c.normal+select(lawnA.normal*3.4,tile.normal,city||ink.r>.1)*.19),.81,0.,vec3f(0.));}
  if(camera.space==13.){let p=c.at.xz;let x=p.x;let z=p.y;let a=surface(road,c,4.);let n=grained(p*.29).r;let dx=abs(x-60.*round(x/60.));let dz=min(min(abs(z-165.),abs(z+108.)),min(abs(z-45.),abs(z-123.)));let d=min(dx,dz);var col=vec3f(.09,.152,.065);var rough=.89;
  if(abs(x)>307.||z< -115.||z>172.){col=select(vec3f(.38,.245,.143),vec3f(.72,.49,.261),c.at.y<3.9);if(z< -116.&&abs(z+132.+9.*sin(x*.052))<2.6){col=vec3f(.58,.36,.21);}}
