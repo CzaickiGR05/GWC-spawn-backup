@@ -11,12 +11,18 @@ function pose(o,p,dt){
  let sit=seat?smooth(p.climb??1):0,bike=[24,26,80].includes(seat?.motorArt),shift=sin(t*1.36)*.006*(1-h),twist=ease('torque',attack>=0?(attack===0?-.56:.71)*sin(PI*(prog*1.6-.15)):draw*.27+.13*q*h+(studio?.15:0),24),pitch=ease('bend',sit*(bike?-.34:-.08)-.21*h-.09*run-.35*land-(braced?.6:0)-force*.19+(v?.hit||0)*.4+(swim?-1.13:0),20)
  let y=.95-.34*sit+.004*sin(t*3)-h*.033*(1+cos(phase*2))-.16*land-(air?.09:0),dy=cos(pitch),dz=sin(pitch),lean=shift+.048*bank
  let chest=(x,b,z)=>[lean+x*cos(twist)+z*sin(twist),y+b*dy-z*dz,b*dz+z*cos(twist)-x*sin(twist)]
- function bit(type,data,A,X=0,Y=0,Z=0,w=1){let b=o.bits[i++]??=spawn({at:[o,...A],passable:true,rotation:[0,0,0],size:[1,1,1],[type]:data});b[type]=data;b.at=[o,...A];b.rotation=[X,Y,Z];b.size=[w,w,w];return b}
+ function bit(type,data,A,X=0,Y=0,Z=0,w=1){let b=o.bits[i++]??=spawn({at:[o,...A],passable:true,rotation:[0,0,0],size:[1,1,1],[type]:data});b[type]=data;if(type!=='connery'){b.at=[o,...A];b.rotation=[X,Y,Z]}b.size=[w,w,w];return b}
  function limb(A,B,C,leg,side){let diff=P=>P.map((x,k)=>x-A[k]);bit('barathea',{joint:diff(B),tip:diff(C),leg,side},A)}
  let drag=ease('cloth',q*h*.62+bank*.25+(air?.55:0)-land*.7+.06*sin(t*3),8)
- bit('savile',{part:0,sway:drag},[lean,y,0],pitch,twist,-bank*.075)
- let speak=p?.lineDesk?.active?.i===27||j.voiceEnd>t,eyes=sin(t*.94)*.67+.15*sin(2.7*t),look=draw>.1?0:eyes,head=chest(0,.803,-.012),blink=clamp(1-abs((t+.2*sin(t))%3.48-.17)*13)
- bit('connery',{blink,look,brow:.08+.69*weight+.15*sin(t*1.9)**2,speech:speak?.12+.84*sin(t*14)**2:0,smirk:gesture===3?1:.24+weight*.54},head,pitch*.36+tilt*draw*.65-(act===1?.46*weight:0)+(gesture===3?.18:0),.25*look+twist*.24+(seat?.turnInput||0)*.33,.02+.02*sin(t))
+ let body=bit('savile',{part:0,sway:drag},[lean,y,0],pitch,twist,-bank*.075)
+ let speak=p?.lineDesk?.active?.i===27||j.voiceEnd>t,eyes=sin(t*.94)*.67+.15*sin(2.7*t),look=draw>.1?0:eyes,head=[0,.804,-.012],blink=clamp(1-abs((t+.2*sin(t))%3.48-.17)*13)
+ let face=bit('connery',{blink,look,brow:.08+.69*weight+.15*sin(t*1.9)**2,speech:speak?.12+.84*sin(t*14)**2:0,smirk:gesture===3?1:.24+weight*.54},head,0,0,0)
+ // The head rotates about the atlas, not the eye plane. Carry this socket through the
+ // same transforms as the wool collar and neck even at the extremes of a bank.
+ let nod=max(-.43,min(.48,-pitch*.56+tilt*draw*.57-(act===1?.35*weight:0)+(gesture===3?.16:0))),pan=.23*look-twist*.7+(seat?.turnInput||0)*.31,cant=.02+.02*sin(t)+bank*.043
+ let Y=.078*cos(cant)*cos(nod)+.012*sin(nod),Z=.078*cos(cant)*sin(nod)-.012*cos(nod),X=-.078*sin(cant)
+ face.at=[body,X*cos(pan)+Z*sin(pan),.726+Y,Z*cos(pan)-X*sin(pan)]
+ face.rotation=[nod,pan,cant]
  let ux=(m?.x||0)*cos(r)-(m?.z||0)*sin(r),uz=(m?.z||0)*cos(r)+(m?.x||0)*sin(r)
  for(let s of [-1,1]){
   const right=s>0,X=.084*s,step=phase+(right?0:PI),lift=max(0,cos(step)),stride=(.395+.28*run)*sin(step)*h,idle=(1-h)*s*.039
