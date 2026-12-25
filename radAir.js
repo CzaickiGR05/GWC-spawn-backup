@@ -1,9 +1,11 @@
+import {equipped as radWear} from './outfits'
+import {jack as radStar} from './jackProfile'
 import {sound} from 'lib/sound'
 const {sin,cos,exp,min,max,atan2}=Math
 let wind,hum,alive=0
 on('frame',()=>{if(hum&&time.now>alive){hum.stop(.2);wind.stop(.25);hum=wind=null}})
-export function fly(p,m,j,dt,tap){let t=time.now,v=p.voyage,w=p.walk,r=mainCamera.rotation.y,k=mainCamera.eye.look.tilt,a=p.at
-function flare(){sound('cdn/sfx-energy-swish.mp3',p);j.brake=t+.38;spawn({at:[a.space,a.x,a.y-.66,a.z],jackCut:4,passable:true,ends:t+.21});spawn({at:[a.space,a.x,a.y-.6,a.z],color:[.88,.25,134],passable:true,'fx/emit':{glow:7,out:5,lasts:.24},ends:t+.25})}
+export function fly(p,m,j,dt,tap){let coat=radWear(p,radStar).slot,t=time.now,v=p.voyage,w=p.walk,r=mainCamera.rotation.y,k=mainCamera.eye.look.tilt,a=p.at
+function flare(){sound('cdn/sfx-energy-swish.mp3',p);j.brake=t+.38;spawn({at:[a.space,a.x,a.y-.66,a.z],jackCut:4+10*(coat-1),passable:true,ends:t+.21});spawn({at:[a.space,a.x,a.y-.6,a.z],color:coat===2?[1,0,0]:[.88,.25,134],passable:true,'fx/emit':{glow:7,out:5,lasts:.24},ends:t+.25})}
 if(tap&&!j.drop){if(t-(j.tap??-2)<.34){j.tap=-2;j.fly=!j.fly;j.launch=t+.32;j.toggle=false;j.vx=m.x;j.vz=m.z;j.up=j.fly?12:-2;flare()}else j.tap=t}
 if(j.drop||m.swims||m.stands&&j.launch<t&&j.up<0){j.fly=false;j.toggle=false}
 j.glide=!!j.fly
