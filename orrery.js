@@ -10,6 +10,7 @@ import {cue} from './menuTone'
 import {sound} from './heroMix'
 const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3','cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3','cdn/hub-base-track-quiet-npbk0hzg.mp3','cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3','cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3','cdn/music-late-for-work-jerry-goldsmith-fsojviqo.mp3','cdn/can-u-sleep-with-me-ambient-knt009nx.mp3']
 import {theme} from './midScore'
+import {hoverSpy} from './spyScore'
 tracks[7]=theme
 const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1,3],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
 const orders=['Franchise A–Z','Franchise Z–A','World name A–Z','Recently visited','Original order']
@@ -22,14 +23,15 @@ function sorted(list){
 let ui,sky,keys=[],tab=0,chosen=0,row=[],shards=[],sig='',music,playing=-1,zoom=0,modal=false,lbo=false,openOnly=false,drag=null,offset=0,until=0,previous='',slot=0
 const field=spawn({text:'',textInput:{},style:'display:none'})
 const missions=i=>LevelManager.missions.filter(m=>!m.locked&&(i===0?m.character<2:i===2&&m.character>=3))
-function clear(){sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];music?.stop(.32);playing=-1;music=null;ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null;offset=0}
+function clear(){hoverSpy(false);sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];music?.stop(.32);playing=-1;music=null;ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null;offset=0}
 export function orbitCamera(c){if(!sky)return false;let u=Math.min(1,zoom/.47)**2,d=8-u*6.8;c.camera=.91;c.at=[12,0,1000+d*.29+(canvas.width<canvas.height?-.45:0),d];c.rotation=[-.23,0,0];return true}
 on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){clear();return}offset*=Math.exp(-Math.min(dt,.05)*9);if(Math.abs(offset)<.001)offset=0
  layout()
  let a=sky.astral,f=1-Math.exp(-dt*7),b=a.ink
- // Mouse previews never navigate, change the search result, or switch the music.
+ // Mouse previews never navigate or change search results.
  let over=!modal&&sortCursor<0&&!drag&&!pointer.touch&&Math.abs(offset)<.035&&shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<.86)
  let idx=over?over.miniature%1000:chosen
+ let spy=idx===8&&row.length>0;hoverSpy(spy);if(music)music.gain=spy?.055:.32
  let source=profiles[worlds[idx]?.profile]?.hoverVisualProfileBleed
  let softness=mainCamera?.eye?.shardGlow?.value??.28
  let target=source&&row.length?softness:0,match=a.bleed===idx
@@ -91,7 +93,7 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newTheme){destroy(ui);ui=n
  if(!modal&&sortCursor<0&&row.length){let move=d=>choose(row[(row.indexOf(chosen)+d+row.length)%row.length],Math.abs(d)===1?d:undefined);if(key==='left'||key==='right')move(key==='left'?-1:1);if(key==='random')move(1+Math.floor(Math.random()*Math.max(1,row.length-1)));if(key==='go'){zoom=.001;zoomStart=time.now;cue(3)}
  if(pointer.wheel||time.now>until&&(v.lt.held||v.rt.held||key==='up'||key==='down')){scrub(pointer.wheel<0||v.lt.held||key==='up'?-1:1);until=time.now+.18;pointer.wheel=0}
  if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y,target:shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<1)?.miniature};if(drag.target>=1000)drag.target%=1000;let dx=pointer.x-drag.x;if(Math.abs(dx)+Math.abs(pointer.y-drag.y)>10)drag.moved=true;if(row.length>20&&canvas.width>canvas.height&&pointer.x<canvas.safeArea[0]+canvas.width*.04){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
- let active=row.length?chosen:-1;if(playing!==active||active===7&&music?.name!==theme||active===6&&!valleyTrack||active===5&&music&&!ui?.newTheme){music?.stop(.4);playing=active;valleyTrack=active===6;music=active<0?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
+ let active=row.length?chosen:-1;if(playing!==active||active===7&&music?.name!==theme||active===6&&!valleyTrack||active===5&&music&&!ui?.newTheme){music?.stop(.4);playing=active;valleyTrack=active===6;music=active<0||active===8?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
  let token=[worlds[7].name,worlds[3].name,sortCursor,active,id,v.padCheck.label,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token&&shards.every(o=>o.boundWorld))return;sig=token
  // Never reassign the mesh key of a live shard, even on a filter change.
  shards=shards.filter(o=>{if(row.includes(o.miniature)&&o.boundWorld)return true;destroy(o);return false})
