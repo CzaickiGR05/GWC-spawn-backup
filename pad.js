@@ -37,7 +37,7 @@ export function draw(p,near,driving=false){if(noticeWorld!==p.voyage.destination
  p.spTouchHold=sp&&pointer.touch&&keys.focusGun.press.held;p.spTouchDive=sp&&pointer.touch&&webButtons.DIVE.press.held;p.spTouchPerch=sp&&pointer.touch&&webButtons.ZIP.press.pressed
  webTouch.style=sp?'display:block':hide
  keys.fire.text=sp?'WEB':'FIRE'
- p.shoulder=v.hero>=20?!!(v.focusGun.held||v.lt.held||v.fire.held||v.umR.held&&!v.umL.held||pointer.touch&&(p.touchAim||keys.fire.press.held)):v.hero===19?!!(v.lt.held||v.fire.held||v.umR.held||p.peak?.aim>time.now):v.hero===18?!!(v.lt.held||v.fire.held||v.spHold.held||p.craft?.release>time.now||p.craft?.burst):v.hero===17?!!(v.fire.held||v.jThrow>time.now||(v.spHold.held&&!v.umL.held)||v.lt.held):v.hero===15?!!(v.fire.held||p.gob?.aim>time.now||(v.spHold.held&&!v.umL.held)||v.lt.held):v.hero===13&&(v.fire.held||p.storm?.aim>time.now)?true:v.hero===12&&(v.fire.held||p.gamma?.aim>time.now)?true:v.hero===11&&(v.fire.held||p.steel?.aim>time.now)?true:v.hero===10&&(v.fire.held||p.grid?.aim>time.now)?true:mk&&(v.fire.held||p.luna?.aim>time.now)?true:dp&&(v.fire.held||p.merc?.aim>time.now)?true:sp?!!(!(v.spHold.held&&!v.umL.held)&&!p.spTouchHold&&(v.lt.held||v.fire.held||pointer.touch&&keys.fire.press.held)):!!(v.focusGun.held||v.lt.held||pointer.touch&&p.touchAim)
+ p.shoulder=v.hero===27?!!(v.focusGun.held||v.lt.held||v.fire.held||pointer.touch&&(p.touchAim||keys.fire.press.held)):v.hero>=20?!!(v.focusGun.held||v.lt.held||v.fire.held||v.umR.held&&!v.umL.held||pointer.touch&&(p.touchAim||keys.fire.press.held)):v.hero===19?!!(v.lt.held||v.fire.held||v.umR.held||p.peak?.aim>time.now):v.hero===18?!!(v.lt.held||v.fire.held||v.spHold.held||p.craft?.release>time.now||p.craft?.burst):v.hero===17?!!(v.fire.held||v.jThrow>time.now||(v.spHold.held&&!v.umL.held)||v.lt.held):v.hero===15?!!(v.fire.held||p.gob?.aim>time.now||(v.spHold.held&&!v.umL.held)||v.lt.held):v.hero===13&&(v.fire.held||p.storm?.aim>time.now)?true:v.hero===12&&(v.fire.held||p.gamma?.aim>time.now)?true:v.hero===11&&(v.fire.held||p.steel?.aim>time.now)?true:v.hero===10&&(v.fire.held||p.grid?.aim>time.now)?true:mk&&(v.fire.held||p.luna?.aim>time.now)?true:dp&&(v.fire.held||p.merc?.aim>time.now)?true:sp?!!(!(v.spHold.held&&!v.umL.held)&&!p.spTouchHold&&(v.lt.held||v.fire.held||pointer.touch&&keys.fire.press.held)):!!(v.focusGun.held||v.lt.held||pointer.touch&&p.touchAim)
  if(mk&&(p.luna?.swing>time.now||p.luna?.ult>time.now||p.luna?.dash>time.now))p.shoulder=false
  if(dp&&(p.merc?.slash>time.now||p.merc?.super>time.now||p.merc?.blinkPose>time.now))p.shoulder=false
  keys.focusGun.text=sp?'SWING':p.shoulder?'WIDE':'AIM'
@@ -112,6 +112,18 @@ export function draw(p,near,driving=false){if(noticeWorld!==p.voyage.destination
  dock.text=[bind('fight')+(air?(v.hero===19?'  PITON PLUNGE':'  DOWN AIR'):'  MELEE'),bind('fire')+'  RANGED',v.hero===26&&p.rad?.fly?(pad?(p.rad.cruise?'L3  BRAKE':'L3  BOOST'):'SHIFT  BOOST'):bind(sp||v.hero>=17?'spDodge':'trick')+'  GIMMICK',bind(sp&&!pad?'spGarage':'open')+'  VU',...(w>920?[(pad?'D-Pad':bind('one')+'–'+bind('four'))+'  EMOTES']:[])].join('    ·    ')
  rounds.style=(!active&&!mobile||v.hero!==0&&!dp&&!iron&&!sp)?hide:`position:absolute;bottom:${78+(mobile?Math.min(170,h*.35):0)}px;left:${d+6}px;padding:7px;`+type+glass
  um.style=v.charge>=100&&mobile?`position:absolute;left:${d+5}px;bottom:110px;padding:12px 7px;`+glass+type:hide
+ if(v.hero===27){
+  const j=p.mi6||{},t=time.now,n=j.ammo??7,hit=j.hit>t,crit=j.crit>t,loading=j.reload>t,live=j.um>t
+  let code=pad?'○':'G',kit=j.scan>t?'00   /   INTEL SCAN':j.toss>t?'Q   /   BRIEFCASE':v.cool>0?'KIT  '+v.cool.toFixed(1)+' s':mobile?'TAP CASE · HOLD SCAN':code+'   CASE   /   HOLD TO SCAN'
+  status.text=(mobile?'':pad?'L1 + R1   ':'Q   ')+'POSITIVELY SHOCKING';status.style+='font-size:9px;letter-spacing:.01em;'
+  name.text=air?'LICENCE TO DROP':live?'00   /   MI6':kit;name.style+='letter-spacing:.02em;font-size:9px;'
+  rounds.style=`position:absolute;bottom:${78+(mobile?Math.min(170,h*.35):0)}px;left:${d+6}px;padding:7px 10px;height:${mobile?44:30}px;`+type+glass+mid+'cursor:pointer;color:'+(n?'#def9ff':'#ff816d')+';'
+  rounds.text=loading?'PPK    /    RELOADING':('PPK   '+('▮ '.repeat(n)+'▯ '.repeat(7-n))+'  '+n+'/7   '+(mobile?'RELOAD':pad?'L1':'R'))
+  keys.trick.text=keys.trick.press.held?'SCAN':'CASE';keys.fight.text=air?'DROP':'HIT';keys.focusGun.text=p.touchAim?'WIDE':'AIM';um.text='ULTIMATE';a.holding=mobile&&keys.trick.press.held
+  if(mobile&&v.charge>=100)um.style=`position:absolute;right:156px;bottom:16px;height:48px;padding:0 10px;`+type+glass+mid+'color:#ffcdaf;border-color:#fc795d;'
+  if(!mobile){dock.style+='line-height:1.65;text-align:right;white-space:pre-line;font-size:clamp(9px,.81vw,13px);';dock.text=(air?(pad?'✕ + □':'SPACE + F')+'   LICENCE TO DROP':(pad?'□':'F')+'   MI6 CQC')+'    ·    '+(pad?'L2':'RMB')+'   AIM    ·    '+(pad?'R2':'LMB')+'   FIRE    ·    '+(pad?'L1':'R')+'   RELOAD'+(w<1100?'\n':'    ·    ')+code+'   CASE / HOLD SCAN    ·    '+(pad?'R3':'V')+'   VU'}
+  reticle.style+='width:'+(crit?23:hit?18:aim?10:5)+'px;border-color:'+(crit?'#ff5940':hit?'#ffdd87':'#fff')+';'+(hit||crit?'transform:translate(-50%,-50%) rotate(45deg);border-width:2px;border-radius:2px;':'')
+ }
  wardButton.style=mobile?glass+type+mid+'height:43px;padding:0 10px;':hide
  a.ward=mobile&&wardButton.press.pressed
  if(mobile&&a.pose)p.showGestures=!p.showGestures
