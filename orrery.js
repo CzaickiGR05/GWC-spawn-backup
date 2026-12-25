@@ -44,15 +44,17 @@ on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){cl
 // Recycle only at the invisible back of the orbit. Keep the fractional
 // travel from the last swipe, including when crossing the index seam.
 function layout(){
- let n=row.length,tall=canvas.width<canvas.height,center=row.indexOf(chosen),base=Math.round(-offset)
+ let n=row.length,tall=canvas.width<canvas.height,center=row.indexOf(chosen)
  for(let j=0;j<shards.length;j++){
-  let o=shards[j],k=n===1?0:base+j-3,a=k+offset,b=Math.abs(a),i=row[((center+k)%n+n)%n]
-  let model=b>1.45?1000+i:i;if(o.miniature!==model)o.miniature=model
-  o.slot=k
+  let o=shards[j],k=row.indexOf(o.miniature)-center
+  let a=k+offset;a-=n*Math.floor((a+n/2)/n)
+  let b=Math.abs(a),edge=Math.min(3,n/2)
+  if(b>=edge){if(o.pickSize!==0){o.at=[12,0,1000,30];o.pickSize=0}continue}
+  o.slot=a-offset
   // Match the ellipse in the sky in camera coordinates, then unproject the plinth.
   let radius=Math.min(.84,canvas.width/canvas.height*.377),phase=a*.676
   let px=radius*Math.sin(phase),py=.078-.11*px-.135*Math.cos(phase)
-  let depth=8.23+.34*b*b,u=Math.min(1,Math.max(0,3-b)),s=Math.min(1,radius/.65)*(1-.29*Math.min(2,b))*u*u*(3-2*u)
+  let depth=8.23+.34*b*b,u=Math.min(1,Math.max(0,(edge-b)/Math.min(1,edge))),s=Math.min(1,radius/.65)*(1-.29*Math.min(2,b))*u*u*(3-2*u)
   o.pickX=canvas.width*.5+px*canvas.height/.978;o.pickY=canvas.height*(.5-py/.978);o.pickSize=s*canvas.height*1.6/depth
   let c=Math.cos(.23),sn=Math.sin(.23)
   o.at=[12,px*depth,1002.32-(tall?.45:0)+depth*(py*c-sn),8-depth*(c+py*sn)];o.rotation.y=.24*Math.sin(time.now*.53)+a*.71;o.size=[s,s,s]
@@ -90,9 +92,12 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newTheme){destroy(ui);ui=n
  if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y,target:shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<1)?.miniature};if(drag.target>=1000)drag.target%=1000;let dx=pointer.x-drag.x;if(Math.abs(dx)+Math.abs(pointer.y-drag.y)>10)drag.moved=true;if(row.length>20&&canvas.width>canvas.height&&pointer.x<canvas.safeArea[0]+canvas.width*.04){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
  let active=row.length?chosen:-1;if(playing!==active||active===6&&!valleyTrack||active===5&&music&&!ui?.newTheme){music?.stop(.4);playing=active;valleyTrack=active===6;music=active<0?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
  let token=[worlds[7].name,worlds[3].name,sortCursor,active,id,v.padCheck.label,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token)return;sig=token
- let count=row.length>1?7:row.length
- while(shards.length>count)destroy(shards.pop())
- while(shards.length<count)shards.push(spawn({at:[12,0,1000,0],rotation:[0,0,0],size:[.01,.01,.01],passable:true,miniature:chosen}))
+ // Never reassign the mesh key of a live shard, even on a filter change.
+ for(let o of shards)if(!row.includes(o.miniature)||!o.boundWorld)destroy(o)
+ shards=shards.filter(o=>row.includes(o.miniature)&&o.boundWorld)
+ for(let i of row)if(!shards.some(o=>o.miniature===i)){
+  let o=spawn({at:[12,0,1000,30],rotation:[0,0,0],size:[.01,.01,.01],passable:true,miniature:i});o.boundWorld=true;shards.push(o)
+ }
  layout()
  renderRing(p)}
 let zoomStart=0
