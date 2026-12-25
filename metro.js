@@ -10,7 +10,7 @@ let n=sin(x*.028+z*.016)*5+sin(z*.071)*2+sin(x*.13-z*.08)*2
 if(x>740&&z>220){let d=shore(x,z,isle)+n,r=hypot(x-1140,z-410);return max(-50,min(5,d*.25))+S(d/62)*(151*S((169-r+n*.42)/138)-19*S((39-r)/17)+S((520-z)/90)*max(0,n))}
 let d=shore(x,z,coast)+n*(z>320?.25:1),h=5+31*S((-z-120)/104)*S((x-48)/214)+11*S((-877-x)/68);return max(-50,min(h,d*.29+S((h-6)/20)*max(0,d)*.74))}
 function survey(){const streets=[]
-export function curve(p){let a=[];for(let i=0;i<p.length;i++){let [x,z]=p[i],b=p[(i+1)%p.length],c=p[(i+2)%p.length];for(let j=0;j<10;j++){let t=j/10,u=1-t;a.push([x*u*u/2+b[0]*(.5+t*u)+c[0]*t*t/2,z*u*u/2+b[1]*(.5+t*u)+c[1]*t*t/2])}}return [...a,a[0]]}
+function curve(p){let a=[];for(let i=0;i<p.length;i++){let [x,z]=p[i],b=p[(i+1)%p.length],c=p[(i+2)%p.length];for(let j=0;j<10;j++){let t=j/10,u=1-t;a.push([x*u*u/2+b[0]*(.5+t*u)+c[0]*t*t/2,z*u*u/2+b[1]*(.5+t*u)+c[1]*t*t/2])}}return [...a,a[0]]}
 const loop=curve(M([[284,406],[302,343],[451,230],[628,234],[714,137],[835,181],[945,178],[1016,234],[990,309],[890,313],[852,358],[852,492],[743,533],[646,467],[494,468],[398,520]]))
 const road=(...p)=>streets.push(M(p)),ring=(...p)=>streets.push(curve(M(p)))
 for(let z of [355,392,423,476,503])road([410,z],[850,z]);for(let x of [455,492,555,584,630,675,717,760,804,850])road([x,x<630?314:355],[x,x===850?485:x===717?503:523])
