@@ -20,7 +20,7 @@ function open(i,mode){let [,X,Z,Y]=sites[i],list=[]
  }return list}
 export function step(){let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  for(let i of [1,4,7,12,15,16,17,18]){let [,x,z]=sites[i],r=a?.space===15?Math.hypot(a.x-x,a.z-z+32):Infinity
- for(let j=0;j<([1,4,15].includes(i)?3:2);j++){let id=i*3+j,b=zones.get(id),R=[1450,204,95][j];if(!b&&r<R){b=open(i,j);zones.set(id,b)}if(b&&r>R+32){for(let t of b)destroy(t);zones.delete(id);continue}if(j||!b)continue
+ for(let j=0;j<([1,4,15].includes(i)?3:2);j++){let id=i*3+j,b=zones.get(id),R=[2930,204,95][j];if(!b&&r<R){b=open(i,j);zones.set(id,b)}if(b&&r>R+32){for(let t of b)destroy(t);zones.delete(id);continue}if(j||!b)continue
  if(i===17)b[1].rotation.y=time.now*.035
  if(i===7){let t=.5+.48*Math.sin(time.now*.15);b[1].at=[15,x-45+90*t,sites[i][3]+14+72*t,z-40-38*t]}
  }}}

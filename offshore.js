@@ -8,7 +8,7 @@ export function step(dt){
  let [,x,z,y]=sites[i],d=a?.space===15?Math.hypot(a.x-x,a.z-z+20):Infinity
  for(let level=0;level<3;level++){
  let key=i*3+level,list=groups[key]
- if(d>[1500,220,78][level]+(list?32:0)){if(list){for(let o of list)destroy(o);delete groups[key]}continue}
+ if(d>[2930,220,78][level]+(list?32:0)){if(list){for(let o of list)destroy(o);delete groups[key]}continue}
  if(list)continue
  list=groups[key]=[]
  function add(u,v,w,opt){list.push(spawn({offshore:true,at:[15,x+u,y+v,z+w],passable:true,...opt}))}

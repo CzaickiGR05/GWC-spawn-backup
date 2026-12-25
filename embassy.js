@@ -12,7 +12,7 @@ export function step(){let a;for(let p of having('player','voyage'))if(p.player=
  if(!a){for(let row of active.values())for(let o of row)destroy(o);active.clear();return}
  if(!ports)ports=[5,9,10,26].map(i=>harbour(i,sites[i][1],sites[i][2]))
  for(let i of [...ids,30,31,32,33]){let [,x,z,y]=sites[i]||[],yaw=0;if(i>=30){if(!ports[i-30])continue;[x,z,yaw]=ports[i-30];y=0}else{x+=lots[i][0];z+=lots[i][1]}
- let d=Math.hypot(a.x-x,a.z-z),row=active.get(i),reach=i===25?2000:i===6?1450:i>29?540:940
+ let d=Math.hypot(a.x-x,a.z-z),row=active.get(i),reach=i===25?4000:i>29?1580:2930
  if(d>reach+80&&row){for(let o of row)destroy(o);active.delete(i);continue}
  if(d<reach&&!row){row=[spawn({embassy:true,consulate:i,at:[15,x,y,z],rotation:[0,yaw,0],passable:true})];active.set(i,row)}
  if(!row)continue
