@@ -1,0 +1,12 @@
+export const stops=[['Beta Force HQ',340,-270],['Burning Building and Jewelry Store',180,50],['DevTech Building',340,360],['Edna’s Mansion',520,-490],['Movie Theater',-220,50],['Municiberg Chapel',-60,-110],['New Parr Home',870,-340],['Nomanisan Island',1020,540],['Parr Family Home',-750,-30],['School & Stadium',-460,-230],['Insuricare HQ',500,210],['Municiberg Bank',-180,210],['Rail Yard',-500,370],['Everjust Harbor',-60,396]]
+const coast=[[-960,-430],[-790,-600],[-430,-650],[-160,-500],[90,-450],[310,-590],[570,-625],[790,-490],[1020,-450],[1130,-310],[1030,-90],[760,50],[665,300],[410,467],[80,391],[-150,540],[-510,640],[-820,520],[-995,220],[-980,-90],[-870,-280]]
+const {min,max,hypot,sin,cos}=Math,S=x=>{x=min(1,max(0,x));return x*x*(3-2*x)}
+export function height(x,z){let n=sin(x*.028+z*.016)*8+sin(z*.071)*4+sin(x*.13-z*.08)*3
+if(x>730&&z>220){let d=300-hypot((x-1140)*.89,(z-465)*1.36)+n*2+18*sin(x*.04);let r=hypot(x-1140,z-410);return max(-45,min(5,d*.25))+S(d/80)*(154*S((178-r+n*.34)/145)-23*S((43-r)/18)+S((525-z)/70)*max(0,n))}
+let d=9999,inside=false;for(let i=0,j=coast.length-1;i<coast.length;j=i++){let [a,b]=coast[i],[c,e]=coast[j];if((b>z)!=(e>z)&&x<a+(z-b)*(c-a)/(e-b))inside=!inside;let u=c-a,v=e-b,t=min(1,max(0,((x-a)*u+(z-b)*v)/(u*u+v*v)));d=min(d,(x-a-u*t)**2+(z-b-v*t)**2)}d=Math.sqrt(d)*(inside?1:-1)+n;let h=5+39*S((-z-180)/210)*S((x+80)/290)+16*S((-810-x)/88);return max(-50,min(h,d*.26+S((h-6)/20)*max(0,d)*.74))}
+export const streets=[]
+for(let x=-320;x<=640;x+=160)streets.push([[x,-240],[x,320]])
+for(let z=-240;z<=320;z+=80)streets.push([[-320,z],[640,z]])
+export function curve(p){let a=[];for(let i=0;i<p.length;i++){let [x,z]=p[i],b=p[(i+1)%p.length],c=p[(i+2)%p.length];for(let j=0;j<10;j++){let t=j/10,u=1-t;a.push([x*u*u/2+b[0]*(.5+t*u)+c[0]*t*t/2,z*u*u/2+b[1]*(.5+t*u)+c[1]*t*t/2])}}return [...a,a[0]]}
+streets.push(curve([[-860,-470],[-540,-555],[-140,-359],[160,-330],[475,-550],[980,-331],[923,-130],[610,35],[600,300],[380,395],[55,320],[-465,560],[-810,390],[-915,75],[-735,-240]]),[[-880,0],[0,0]], [[-811,160],[0,160]],[[-765,-240],[0,-240]],[[-320,320],[-649,409]],[[0,320],[0,365],[-60,380]],[[480,-240],[480,-475],[570,-475]],[[320,-225],[320,-251],[410,-251]],[[640,-160],[800,-320],[940,-320]],[[0,-240],[0,-355]],[[945,560],[1320,560]],[[1210,560],[1270,510],[1310,495]])
+for(let [x,z,r] of [[-670,0,165],[-620,-410,104],[795,-154,94]])streets.push(curve(Array.from({length:12},(_,i)=>[x+r*cos(i*.524),z+r*sin(i*.524)])))
