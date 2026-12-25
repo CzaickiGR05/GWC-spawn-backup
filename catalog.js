@@ -70,3 +70,10 @@ for(const [id,key,line,file] of arrivals){
  if(!d.worldReactions[key]?.length)d.worldReactions[key]=[line]
  d.clips[line]??=file
 }
+import {boarding} from './boarding'
+for(const [i,id,line,path] of boarding){
+ const d=cast[i].dialogue
+ if(!cast[i].isSpeaking||!d||d.vuReactions[id]?.length)continue
+ d.clips[line]??=path
+ d.vuReactions[id]=[line]
+}
