@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2287,
-  "updatedAt": "2026-12-25T06:41:36.937Z",
-  "summary": "Gannon’s World Collider joins cast selection, franchise worlds, missions and free roam. voyage/player state feeds builders, combat, vehicles and UI; fitting caches character portraits, while shared helpers pool interior PBR surfaces and budget painted canvases.",
+  "basedOnSpecVersion": 2298,
+  "updatedAt": "2026-12-25T06:48:55.418Z",
+  "summary": "Gannon’s World Collider connects cast selection, franchise worlds, missions, free roam and vehicle play. voyage/player state feeds world builders, combat, rigs, vehicles and UI; shared catalogs and finish mapping keep cast, wardrobe and rendering aligned.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity Island and Marvel Earth-1205; land/ground.js and regional builders supply terrain; snow-city districts use falls.js, curbs.js and winter blocks.",
+    "space 1 - Amity Island; land/ground.js and regional builders supply terrain; JAWS beach, pier and cargo areas.",
     "space 2 - title/arrival staging near [2,0,1000,0]; arrival.js drives portal passage. Space 12 stages the orrery.js world selector.",
     "space 3 - cast selection/profile staging; select.js and fitting.js show live cast rigs; space 5 is capture/studio stage.",
     "space 4 Artisans Valley; space 6 Xavier’s School lower X corridor/Cerebro; valleyBuild.js builds 4 and city.js links 6 to space 7.",
     "space 5 - fitting/showroom studio; fitting.js stages rigs, plinth and studioWall for portraits/turntables; showroom.js renders fleet selections.",
     "space 7 - Marvel Earth-1205, Ryker’s Island, Latveria, Giza, California/Jersey and Alkali Lake; Weapon X bunker near [-5000,100,-1510].",
     "space 9 Crystal Lake; space 10 Minecraft Overworld with Steve's World, three hamlets, Pale Garden and other sites; space 11 Kingston Falls & NYC.",
-    "space 13 - Obsession Valley: Magnolia Blvd, Nikki’s bungalow, Cassell’s Music [-165,*,-47], Green Man [-77,*,-25], Little Toni’s [21,*,-25], magnolia.js coast."
+    "space 13 - Obsession Valley: Magnolia Blvd, Nikki’s bungalow, Cassell’s Music [-165,*,-47], Green Man [-77,*,-25], Little Toni’s [21,*,-25]; magnolia.js coast."
   ],
   "kit": [
-    "Interface - select.js box/button builds cards, nav/foot tabs and palette; chrome.js capKey/hint/heading; colliderUI.js smokedPanel/activePanel; wiki.js backdrop/coastUI/pill/hudPlate: navy, ice-cyan, coral GWC.",
-    "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js selector/dioramas; skins.js wardrobe; pad.js HUD; intermission.js pause; chart.js map; showroom.js VU specs; soundcheck.js shop.",
+    "Interface - select.js box/button builds cards, nav/foot tabs and palette; chrome.js capKey/hint/heading; colliderUI.js smoked/active panels; wiki.js backdrop/coastUI/pill/hudPlate: navy, ice-cyan, coral GWC.",
+    "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js selector/dioramas; skins.js wardrobe; pad.js HUD/touch controls; intermission.js pause; chart.js map; showroom.js VU specs; soundcheck.js shop.",
     "Mods - no mods/<name> directory or mod catalog is represented in the tree.",
     "Characters/models - catalog.js cast; fitting.js stages busts/roster actors in space 5; parrRig.js Mr. Incredible; fleet.js id 50, motorArt.js/coachwork.js Incredibile; miniature.js/shardStories.js dioramas.",
     "Pictures - fitting.js portraits/headshots, live busts and cards; procedural signs/handbills via printBudget.js; toniRoom.js logo cdn/value.97cf4984bdd0241c57a5d86b80319a2f89c22eeeb7bea5a9c88f4bb28ce9383c.png.",
@@ -42,19 +42,17 @@
     "fleet.js / outfits.js - vehicle registry (Incredibile id 50, ownerCharacter Mr. Incredible) and equipped skins; motorArt.js, garage.js, showroom.js and actor/skin renderers consume them.",
     "fitting.js caches busts/turntables and captures space-5 portraits; rosterBusts keeps live actors visible during retries; alloy.js handles Doom/monarch cuts; courtVisor.js mask geometry.",
     "hamlets.js owns three village pins, routing, plots and lot placement; overworld.js, blocks.js, fieldwork.js, market.js and voxelTrip.js consume it.",
-    "shardStories.js exports closeup(g,i), franchise detail geometry; miniature.js imports it for near dioramas with indices 0–5.",
-    "materialPool.js exports interiorPBR texture paths shared by Obsession Valley room and prop meshes including maple, hearth, snug, lakePart, packanack, staffRoom and Toni.",
-    "printBudget.js exports printSurface(w,h)/fitPrint(ctx); signs, packaging, staff and Toni canvas art share its touch/detail scaling."
+    "finishMap.js resolves wardrobe finish aliases and maps ink passes; catalog.js binds skin finishes, printRun.js maps editions, howlettRig.js/spiderBody.js select ink indices."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, hero, mode, story, combat/navigation, crossing and Gannoid balance; gates movement outside play/showroom; favKey/filterKey bind P/Y.",
-    "catalog.js / alpha.js / wishProfile.js / doomProfile.js / parrProfile.js - cast/world metadata, economy, character profile/dialogue and Mr. Incredible id 24 data.",
+    "catalog.js / alpha.js / wishProfile.js / doomProfile.js / parrProfile.js - cast/world metadata, economy, character profile/dialogue and Mr. Incredible id 24 data; catalog binds resolved wardrobe finishes.",
     "lastShot.js - deathSeconds range and franchise ending director; rewind.js draws local death presentation from voyage, cast/world labels and reason, apart from Amity finalTake.",
     "friday.js / hockey.js - Jason profile/Standalone skins and local u8 hockey mesh/shader; spiderProfile.js / spiderBody.js own Spider skin records, gwenFlow, poses1967, ink, cut and rows.",
     "heroForge.js, blockMan.js, summitRig.js, mogRig.js, stripeRig.js, wishRig.js and parrRig.js - cast forms/poses; parrRig owns articulated bits and reads p.parr/motion/voyage/outfits.",
     "train.js writes p.parr combat/action state; roam.js adds emote fields. combat.js routes hero 24 attacks here; trauma.js, follow.js and parrRig.js read it.",
     "coupe.js schema coupe {start:time, hero:bool, door:f32, wheel:f32}; phase/sport/pilot/axles/panels drive form and parts; coachwork.js defines body layouts; coupeGlass.js panes 53/54.",
-    "miniature.js schema u16, local mesh; orrery assigns model indices (1000+index for far shards); shardStories.js supplies closeup geometry for first six near dioramas."
+    "pad.js draws HUD and writes touchDown/touchWing/touchDash/showGestures and returned action flags; garage.js owns VU placement, seat, driving and local driver controls."
   ],
   "flows": [
     "world.yml → sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny; loadVU before garage; rigs end mogRig → stripeRig → wishRig → parrRig → riot; rewind last.",
@@ -66,9 +64,9 @@
     "roam.js dispatches emotes and reads lastShot on KO; hero 24 emotes set p.parr; rewind.js reads local death state except mission retry; catalog.js imports Stripe/alphaVoice.",
     "combat.js sends voyage.hero===24 to train.parrFight; train reads p.parr/motion/voyage and calls realmHit, damageCrate, damageShark, landed and smash; impacts spawn effects/debris.",
     "walk.js calls train.driveBob for hero 24; parrRig.step creates body cuts during hero 24 play, reading p.parr, motion, fall, voyage and outfit; trauma.js reads p.parr guard/ram.",
-    "parrProfile.js supplies Mr. Incredible dialogue/levels/familyWish; catalog.js adds bob at cast index 24; principal.js uses familyWish and speaker text for Willow wishes.",
-    "garage.js spawns fleet VU 50 with coupe; pilot() toggles coupe.hero/start and sends dialogue; panels() lays out coachwork/axles/glass; driveView.js and parrRig.js read its seat.",
-    "orrery.js assigns miniature base/far indices; miniature.js renders indices 0–5 via shardStories.js; materialPool.js feeds room meshes and printBudget.js scales print canvases."
+    "garage.js spawns fleet VU 50 with coupe; pilot() toggles coupe.hero/start and sends dialogue; panels() lays out coachwork/axles/glass; driveView.js and actors.js follow its seat.",
+    "pad.js returns touch actions and wardrobe/emote controls; garage.js handles nearby vehicle interaction and separate driver controls; interactGlass.js supplies active-device prompt labels.",
+    "catalog.js binds skin shaderProfile/resolvedFinish via finishMap.js; printRun.js, howlettRig.js and spiderBody.js resolve that source label at edition/ink dispatch."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; space 13 adds shallow-edge swim exit/jump; threshold-controlled homeStride carries players through bungalow doorway.",
@@ -88,9 +86,9 @@
     "Spaces 1, 4, 7, 9, 10, 11 and 13 hold regions; staging 2, cast preview 3, fitting/showroom 5 and world orrery 12 stay distinct.",
     "world.yml order: sunset, pool, holiday, powder, weaponX, coaster, voxelTrip, bunny, stuffing, fireworkStar, encore, ny; coach follows irisGate; rigs end parrRig → riot; rewind last.",
     "voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13; roam respawn/cast-return and voyage transfer are distinct routes.",
-    "Space 13 magnolia.js supplies coast/chart pins; sunset.js builds local scene; Green Man [-77,-25], Cassell’s [-165,-47], Little Toni’s [21,-25] have close-view props.",
-    "fitting.js rosterBusts stages captures only with the space-5 camera; keep actors visible during capture retries and cached portrait cards behind selection cards.",
-    "Interior props share materialPool.js interiorPBR; print canvases use printBudget.js. look.js colliderTap clamps displaced screen UVs to half-pixel bounds."
+    "Earth-1205 now starts in space 7; catalog.js binds finishes but preserves source shaderProfile labels, resolving aliases only in material/edition dispatch.",
+    "pad.js separates touch HUD actions from garage.js driver controls; vehicle camera badge and touch prompts must not obscure speedometer or thumb controls.",
+    "fitting.js rosterBusts stages captures only with the space-5 camera; keep actors visible during capture retries and cached portrait cards behind selection cards."
   ],
-  "basedOnManifest": "f7a11500c4ac68dfdf814d424fa57c1a4df74577d0ef737cfa863934e31cf069"
+  "basedOnManifest": "1f6bd3672f3a7085c0135a1df40a0543e828d89df9f7265b6102d6851616774f"
 }
