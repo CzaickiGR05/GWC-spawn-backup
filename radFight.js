@@ -21,7 +21,7 @@ if(j.um>t){if(j.pop&&j.um-t<.65){j.pop=false;pulse(24,500,true);sound('cdn/sfx-t
 if(!m.airborne&&j.air){if(j.drop)pulse(7,62);j.drop=false;j.land=t+.19}j.air=m.airborne
 if(I.fight&&m.airborne){j.drop=true;j.pause=t+.14}
 j.glide=j.fly&&!j.drop
-if((!m.airborne||j.fly)&&I.trick&&!p.walk.radDown.held||j.fly&&p.walk.radDown.released&&v.trick.released&&j.shortCircle>t){if(j.on){pulse(5,28);j.rad=0;j.on=false}else if(j.rad>.18)j.on=true}
+if((!m.airborne||j.fly&&!v.dash.held)&&I.trick&&!p.walk.radDown.held||j.fly&&p.walk.radDown.released&&v.trick.released&&j.shortCircle>t){if(j.on){pulse(5,28);j.rad=0;j.on=false}else if(j.rad>.18)j.on=true}
 j.rad=min(1,max(0,j.rad+dt*(j.on?-.16:.095)));if(!j.rad)j.on=false
 if(j.on&&!(j.tick>t)){j.tick=t+.32;area(a.x,a.z,4,10);spark(a.x,a.y,a.z);if([...near(p,10,'motorArt')].length)sound('cdn/sfx-geiger-click.mp3',p)}
 if(I.fight&&!m.airborne&&!(j.end>t)){j.combo=t-j.end<.74?(j.combo+1)%3:0;j.end=t+.39;p.rotation.y=r;let n=[25,34,58][j.combo]*(j.on?1.5:1);if(j.combo===2)pulse(4,n);else area(a.x+dx*1.4,a.z+dz*1.4,2.6,n);spark(a.x+dx,a.y+.4,a.z+dz);sound('cdn/sfx-energy-swish.mp3',p)}

@@ -14,7 +14,7 @@ export const shader=material({},textures,0,{})
 export function mesh(m){build(m,g=>{
 const W='#fbf2d9',D='#2c3443',G='#518ba6',Y='#efbb37',S='#b8ad9b',A='#d6cdbd',T='#174956',B=(col,x,y,z,w,h,d,b=0)=>g.color(col).box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],b),L=(a,b,r=.04,col=D)=>g.color(col).cylinder(a,b,r,r,8),print=(x,y,z,w,h,t,b,u=0,v=1)=>{g.save().color('#fff').texture('spartansInk').quad([x-w/2,y,z,u,(b-1)/1536],[x+w/2,y,z,v,(b-1)/1536],[x+w/2,y+h,z,v,(t+1)/1536],[x-w/2,y+h,z,u,(t+1)/1536]);g.restore()}
 // Western View: locally aligned to the front walk
- g.save().translate(-30,0,0)
+ g.save().translate(-38,0,-23).rotate(0,-.896,0).translate(30,0,0);g.save().translate(-30,0,0)
 B('#50743d',0,-.35,-11,67,.44,19);B(A,0,-.27,-2,70,.42,3);B(A,0,-.15,-9,5,.31,12);B('#efe0bf',0,0,-27,65,10,14);B('#a9957d',0,0,-19.96,65,1.95,.15);B(W,0,10,-27,65.5,.24,14.6)
 function window(x,y,z,w,h,n){g.save().roughness(.22).metalness(.32);B(G,x,y,z,w,h,.16);g.restore();for(let i=0;i<=n;i++)B('#385867',x-w/2+i*w/n,y,z+.095,.044,h,.06);B(W,x,y-.09,z,w+.2,.1,.38)}
 for(let s of [-1,1]){for(let k=0;k<3;k++){let x=s*(11.5+k*8);for(let y of [2.36,6.35])window(x,y,-19.88,6.95,2.22,4)}
@@ -25,6 +25,7 @@ for(let s of [-1,1]){B(T,s*.72,1.36,-17.7,1.41,2.79,.18);B('#84afbf',s*.38,2.04,
 for(let j=0;j<8;j++)B(A,0,0,-15.56-j*.168,5.6,.17*(j+1),4.43-j*.336);g.restore()
 // visitor lot and roadside sign
 B('#505359',20,-.4,-9,39,.52,20);for(let i=0;i<13;i++)B(W,2+i*3,.121,-15,.1,.01,6);for(let x of [7,15])B(D,x,0,-4,.27,8,.33);B('#22222b',11,4,-4,13,.32+3.6,.47);print(11,4.16,-3.75,12.67,3.58,0,432);B(D,11,1.18,-4,12.1,2.55,.41);print(11,1.29,-3.78,11.84,2.32,432,732)
+g.restore()
 // Two 84.39 m straights, concentric turns, physical lane marks
  g.save().translate(-2,0,-116).rotate(0,-.76,0)
 const R='#ae462d',F='#447438',q=42.195
