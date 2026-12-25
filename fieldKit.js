@@ -13,7 +13,7 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  function strike(o,n,stun=0,um=false,push=0){let b=boxes.find(b=>b.t===o),u=o.at
  if(o===fish){damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/10),um);o.white.pain=1;if(!v.boss)j.victory=t+1.5}
  else if(b){if(damageCrate(v,b,n,um)<=0){remove(o);b.t=null;b.resp=13}}
- else {if(!realmHit(p,u.x,u.y+.8,u.z,1,n,true,um,false,o))return
+ else {if(um&&s===4&&o.jewel===22&&o.valeHP>25)n=min(n,75,max(0,o.valeHP-1));if(!realmHit(p,u.x,u.y+.8,u.z,1,n,true,um,false,o))return
  if(s===15&&!um)v.charge=min(100,v.charge+6);if(o.valeDead&&!o.royale)j.victory=t+1.5}
  if(!b&&o.at&&!o.valeDead&&stun){o.silkStop=t+stun;if(s===14)o.next=max(o.next||0,t+stun)
  if(push&&o.jewel!==22&&(o.riot||o.jewel>=16)){let dist=push*.035;o.silkAir={start:t,span:.55,height:push*.021,floor:o.floorY??u.y};if(!raycast(at(u.x,u.y+.7,u.z),[x,0,z],dist+.35,p)){u.x+=x*dist;u.z+=z*dist}}}
