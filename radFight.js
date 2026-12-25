@@ -33,3 +33,5 @@ if(j.until>t&&list.includes(j.burn)&&!(j.btick>t)){j.btick=t+.31;strike(j.burn,3
 if(s===14&&!speeding(m)&&t%12<1&&[...near(p,12,'boulevard')].some(o=>o.boulevard===2))j.wave=t+.6
 }
 function speeding(m){return hypot(m.x,m.z)>.3}
+const meter=spawn({style:'display:none'})
+on('frame',()=>{meter.style='display:none';for(let p of having('player','voyage'))if(p.player===me&&p.voyage.hero===26&&p.voyage.mode===3&&!p.voyage.seat&&p.rad){let j=p.rad;meter.style='position:absolute;bottom:15%;left:50%;transform:translateX(-50%);padding:6px 12px;background:#041929cc;color:#bdff65;font:700 11px Arial;letter-spacing:1px;border-radius:5px;pointer-events:none';meter.text='RAD  '+Math.round(j.rad*100)+'%    /    HEAT  '+Math.min(100,Math.round(j.heat*100))+'%'}})

@@ -94,3 +94,7 @@ worlds.push({id:'the_incredibles',worldId:'the_incredibles',name:'Municiberg & N
 LevelManager.the_incredibles={isImplemented:false,chapters:[],triggers:civic.slice(0,10).map(([name,x,z])=>({name,x,z,active:false}))}
 import {metroLines} from './metroLines'
 for(let [i,line,file] of metroLines){let h=cast[i];if(h.isSpeaking){h.dialogue.worldReactions.the_incredibles=[line];h.dialogue.clips[line]=file}}
+import {jack} from './jackProfile'
+jack.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
+cast.push(jack)
+LevelManager.gamma_jack={isImplemented:false,chapters:jack.lbo,lockedPerspective:true}

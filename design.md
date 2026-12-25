@@ -696,3 +696,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-25 • The Incredibles — Municiberg & Nomanisan Island. Free roam only, space 14. Arrive across from the cinema. M / Touchpad for 10 OWLs and 4 bonus pins, E / Triangle at Everjust to cross, return from Nomanisan launch pad. Rail Yard and fortress approaches have optional mechanical patrols; chapter hooks inactive. My scale choice: about 2 km across the main island, 18 m avenues. No campaign win state.
 
 2026-12-25 — Municiberg: replace rough coast and sparse streets with a survey of both island outlines and district streets from the supplied plan. Scale chosen at 2 m per reference unit; 400 m track, 18 m main carriageways. Landmarks follow entrances rather than label centers. Map uses these same roads and gold rail.
+
+2026-12-25 Gamma Jack: Iconic only, Beta Force HQ, inactive Kronos chapter. F combo or dive, mouse beam 2.5s, Shift radiance / glide, Q at full charge. My tuning: 24m burst, 6.25s aura.
