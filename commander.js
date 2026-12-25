@@ -4,7 +4,7 @@ import {submit} from './principal'
 const L=takes.map(pair=>pair[0]),one=i=>[L[i]]
 export const bondWish=takes[23]
 const wardrobe='bond_connery_goldfinger_white_tux'
-const collections=['Goldfinger','Dr. No','From Russia with Love','Thunderball']
+const collections=['Goldfinger','Dr. No','From Russia with Love','Thunderball','You Only Live Twice','Standalone']
 const cuts=[["Resort Relaxer", "bond_connery_goldfinger_resort_relaxer", 0, "A bit breezy for fieldwork, but when in Miami...", "cdn/value.1da606f862b8cb88449922ba62af0e58a20e15a4fa1495497702f479873b94e3.mp3"],
  ["Golf-Finger", "bond_connery_goldfinger_golf_finger", 0, "Strict rules of golf, mind you. No cheating.", "cdn/value.4704695f4eff18b5fa2d2929e4e29bb0896ec7285895145e2ce7951945f05eb5.mp3"],
  ["Brown Suit", "bond_connery_goldfinger_brown_suit", 0, "Tweed for the Alps—practical, understated, and still impeccably cut.", "cdn/value.45886a18c35482cf9df9769f551b4b3e213f492c9977e244840571a9c721c2d8.mp3"],
@@ -14,9 +14,9 @@ const cuts=[["Resort Relaxer", "bond_connery_goldfinger_resort_relaxer", 0, "A b
  ["Safety First", "bond_connery_dr_no_safety_first", 1, "Hardly Savile Row, but it keeps the radiation off the skin.", "cdn/value.593c971218007eaf3638ddcac53ae0c53bf902aad547ee889212b2c10546f73d.mp3"],
  ["Black Suit", "bond_connery_frwl_black_suit", 2, "Standard MI6 issue—ready for Istanbul and the Orient Express.", "cdn/value.e7b67599917d4ebefc36d9e8af38c02de7c2516e9e6147023aa914ac05537e36.mp3"],
  ["Speedboat Captain", "bond_connery_frwl_speedboat_captain", 2, "All aboard. Let's see how fast we can outrun SPECTRE.", "cdn/value.99e46171512eb767076632bad5c64d9ec234afc431884a2ed92365f88674c2ea.mp3"],
- ["Sunglasses", "bond_connery_thunderball_sunglasses", 3, "Shades on, trouble ahead. Nassau never stays quiet for long.", "cdn/value.fbb3bea01a3a1461d242bb8c1e5f4dc48d42c3d5f7a8dfce416b8248572c6f8e.mp3"]]
+ ["Sunglasses", "bond_connery_thunderball_sunglasses", 3, "Shades on, trouble ahead. Nassau never stays quiet for long.", "cdn/value.fbb3bea01a3a1461d242bb8c1e5f4dc48d42c3d5f7a8dfce416b8248572c6f8e.mp3"],["Red Scuba", "bond_connery_thunderball_red_scuba", 3, "Into the deep end—just watch out for Largo's sharks.", "cdn/value.3262d4bbe07014b11aad23bb13966369edd825267ff7aa33fa875f6d90257bf4.mp3"], ["Yukata", "bond_connery_yolt_yukata", 4, "Tiger Tanaka certainly knows how to make a guest feel at home.", "cdn/value.bd502e17e52b7d5d81e850cf7dd42e0a177f6975ac98689ab9706e4bcabd1e96.mp3"], ["Becoming Japanese", "bond_connery_yolt_becoming_japanese", 4, "Blending in with the locals. Let's hope Blofeld buys the disguise.", "cdn/value.1853fa57a594e770b19079136e127361a228e938e0c5b82817351dd60ef896d0.mp3"], ["Heli-Pilot", "bond_connery_yolt_heli_pilot", 4, "Helmet on, camera rolling—time to take Little Nellie for a spin.", "cdn/value.e5b03ee4a6c3dfb927422a86f8aa8aae62ea26fa0c21ba3e61696b3c985d497c.mp3"], ["Turtleneck", "bond_connery_yolt_turtleneck", 4, "Simple, quiet, and built for infiltrating a volcano.", "cdn/value.f30a9d4a6921b9917186a96914f24a5ed38e9c55231a15ca69110ce01de152e3.mp3"], ["Lab Inspector", "bond_connery_standalone_lab_inspector", 5, "Just a routine inspection, gentlemen. Carry on with the diamonds.", "cdn/value.a61d93e176e5fd60c9691f883b0d2ed60cfc159f04f05c04306cd1540b9a1106.mp3"], ["Never Say Never Again", "bond_connery_standalone_nsna", 5, "A little grey at the temples, perhaps—but I've still got the touch. Never say never again.", "cdn/value.50879f39079a13ffea449a127319119e11e8637f1704eab63965998297f8316c.mp3"]]
 const alternates=cuts.map(([name,id,j,description],n)=>{
- const category=collections[j],source=category+' ('+[1964,1962,1963,1965][j]+')'
+ const category=collections[j],source=j===5?(n===15?'Diamonds Are Forever (1971)':'Never Say Never Again (1983)'):category+' ('+[1964,1962,1963,1965,1967][j]+')'
  return {name,id,skinId:id,slot:n+2,isUnlocked:true,isDefault:false,category,categoryId:category,source,firstAppearance:source,description,displayPath:category+' > '+name,shaderProfile:'pbr_realistic',visualOverride:{},voiceOverride:n===6?'hood':null}
 })
 const dialogue={

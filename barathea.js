@@ -49,7 +49,7 @@ export function mesh(m,lod,o){let leg=o.barathea.leg
  if(k===8||k===10&&!leg)for(let r of rows)r[1]*=1.12+.036*Math.sin(r[0]*89)
  if((k===13||k===14)&&!leg)rows.splice(2,rows.length,[.5,.1],[.94,.115],[1.49,.145],[1.5,.147],[1.53,.049],[1.84,.04],[2,.035],[2.01,0]);if(k===14&&leg)for(let a of rows)a[1]*=1.5;if(k===12)for(let a of rows)a[1]*=.91
  let N=lod>1?16:36
- function v(i,j){let [t,r]=rows[i],A=rows[Math.max(i-1,0)],B=rows[Math.min(rows.length-1,i+1)],a=j*Math.PI*2/N,x=Math.sin(a),z=Math.cos(a),f=leg?.93:1,crease=leg?Math.pow(Math.abs(z),20)*.007:0;let fold=(k===14&&leg?.006*sin(18*a):0)+.0026*Math.sin(t*52+x*3)*Math.exp(-((t-1)**2)*31)
+ function v(i,j){let [t,r]=rows[i],A=rows[Math.max(i-1,0)],B=rows[Math.min(rows.length-1,i+1)],a=j*Math.PI*2/N,x=Math.sin(a),z=Math.cos(a),f=leg?.93:1,crease=leg?Math.pow(Math.abs(z),20)*.007:0;let fold=(k===14&&leg?.006*Math.sin(18*a):0)+.0026*Math.sin(t*52+x*3)*Math.exp(-((t-1)**2)*31)
  m.vertex(x*(r+fold)*f,0,z*(r+fold+crease)*1.07,t,x/f,z/1.07,(B[1]-A[1])/(B[0]-A[0])/(leg?.435:.31))}
  for(let i=0;i<rows.length-1;i++)for(let j=0;j<N;j++){v(i,j);v(i+1,j);v(i+1,j+1);v(i,j);v(i+1,j+1);v(i,j+1)}
 }
