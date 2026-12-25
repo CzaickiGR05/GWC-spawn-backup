@@ -1,5 +1,5 @@
 // Cut on a bent two-bone centreline. A blended elbow tangent preserves volume.
-export const schema={joint:'vec3f',tip:'vec3f',leg:'bool',side:'f32'},local=true,pointerEvents='none',bounds=4
+export const schema={cut:'u8',joint:'vec3f',tip:'vec3f',leg:'bool',side:'f32'},local=true,pointerEvents='none',bounds=4
 export const attributes={dart:'float32x4'}
 export const shader=`struct VertexOutput{at:vec3f,n:vec3f,meas:vec4f}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{
@@ -16,9 +16,28 @@ fn fragment(c:VertexOutput)->Lit{
  if(leg){wool=select(vec3f(.011,.012,.016),vec3f(.02,.024,.03),stripe)*(1.+weave*3.);rough=select(.64,.24,stripe);}
  else if(t>1.88){wool=vec3f(.96,.96,.93);}
  if(abs(t-select(1.875,1.96,leg))<.012){wool*=.76;}
+ let k=i32(barathea_cut(c.thing));let arm=!leg;let skin=vec3f(.319,.139,.076);
+ if(k>=2){let q=vec2f(atan2(v,u)*.063,t*select(.317,.44,leg));let g=fract(sin(dot(floor(q*680.),vec2f(78.2,16.1)))*3456.);
+ wool=vec3f(.014,.018,.029);rough=.69;
+ if(k==2){wool=vec3f(.253,.48,.81)*(.76+.45*g);rough=.92;}
+ if(k==3&&arm){wool=vec3f(.076,.019,.044)*(.89+.22*g);rough=.91;}
+ if(k==4){wool=vec3f(.096,.065,.041)*(.67+.55*g+weave);rough=.84;}
+ if(k==5){wool=vec3f(.009,.011,.021);rough=select(.57,.22,leg&&stripe);}
+ if(k==6){wool=select(vec3f(.43,.52,.65),vec3f(.46,.642,.87),arm);}
+ if(k==7){wool=vec3f(.064,.032,.025);rough=.47;}
+ if(k==8){wool=vec3f(.592,.518,.381)*(.94+.09*g);rough=.44;if(t>select(1.62,1.68,leg)){wool=vec3f(.014,.015,.021);rough=.23;}}
+ if(k==10&&arm){wool=vec3f(.014,.029,.062)*(.8+.39*g);rough=.89;}
+ if(k==11){let a=step(vec2f(.5),fract(q*66.));wool=select(vec3f(.78,.256,.238),mix(vec3f(.96,.87,.8),vec3f(.62,.15,.19),.5*(a.x+a.y)),arm);}
+ if(((k==2||k==11)||(arm&&k==6))&&t>select(.55,.65,arm)){wool=skin*(.94+.11*g);rough=.59;}
+ if(arm&&t>1.88&&(k==4||k==5||k==9||k==10)){wool=vec3f(.92,.92,.9);}
+ wool*=.96+.09*c.n.y+weave;
+ }
  return Lit(wool,c.at,normalize(c.n),rough,0.,wool*.036);}`
 export function mesh(m,lod,o){let leg=o.barathea.leg
  const rows=leg?[[-.14,.025],[0,.074],[.26,.079],[.56,.086],[.83,.078],[.95,.079],[1,.075],[1.05,.078],[1.31,.081],[1.61,.072],[1.84,.062],[1.91,.067],[1.96,.061],[2.02,.064],[2.045,.058],[2.046,0]]:[[-.213,.006],[-.19,.037],[-.124,.062],[0,.079],[.32,.075],[.67,.066],[.91,.059],[.96,.061],[.99,.058],[1.03,.062],[1.08,.058],[1.23,.061],[1.76,.052],[1.87,.052],[1.89,.05],[1.891,.042],[1.99,.042],[2,.035],[2.002,0]]
+ let k=o.barathea.cut
+ if(k===2||k===11||k===6&&!leg){rows.splice(2,rows.length,...(leg?[[.22,.093],[.52,.091],[.549,.09],[.551,.075],[.69,.069],[.94,.055],[1,.059],[1.11,.051],[1.34,.061],[1.52,.055],[1.83,.036],[2,.035],[2.01,0]]:[[.32,.08],[.61,.079],[.649,.081],[.651,.06],[.8,.061],[1,.043],[1.24,.054],[1.42,.051],[1.94,.032],[2,.033],[2.01,0]]))}
+ if(k===8||k===10&&!leg)for(let r of rows)r[1]*=1.12+.036*Math.sin(r[0]*89)
  let N=lod>1?16:36
  function v(i,j){let [t,r]=rows[i],A=rows[Math.max(i-1,0)],B=rows[Math.min(rows.length-1,i+1)],a=j*Math.PI*2/N,x=Math.sin(a),z=Math.cos(a),f=leg?.93:1,crease=leg?Math.pow(Math.abs(z),20)*.007:0;let fold=.0026*Math.sin(t*52+x*3)*Math.exp(-((t-1)**2)*31)
  m.vertex(x*(r+fold)*f,0,z*(r+fold+crease)*1.07,t,x/f,z/1.07,(B[1]-A[1])/(B[0]-A[0])/(leg?.435:.31))}
