@@ -15,11 +15,11 @@ function pose(o,p,dt){
  let y=.95-.34*sit+.004*sin(t*3)-h*.033*(1+cos(phase*2))-.16*land-(air?.09:0),dy=cos(pitch),dz=sin(pitch),lean=shift+.048*bank
  let chest=(x,b,z)=>[lean+x*cos(twist)+z*sin(twist),y+b*dy-z*dz,b*dz+z*cos(twist)-x*sin(twist)]
  function bit(type,data,A,X=0,Y=0,Z=0,w=1){let b=o.bits[i++]??=spawn({at:[o,...A],passable:true,rotation:[0,0,0],size:[1,1,1],[type]:data});b[type]=data;if(type!=='connery'){b.at=[o,...A];b.rotation=[X,Y,Z]}b.size=[w,w,w];return b}
- function limb(A,B,C,leg,side){let diff=P=>P.map((x,k)=>x-A[k]);bit('barathea',{joint:diff(B),tip:diff(C),leg,side,cut},A)}
+ function limb(A,B,C,leg,side){let diff=P=>P.map((x,k)=>x-A[k]);bit('barathea',{joint:diff(B),tip:diff(C),leg,side,cut,billow:drag},A)}
  let drag=ease('cloth',q*h*.62+bank*.25+(air?.55:0)-land*.7+.06*sin(t*3),8)
  let body=bit('savile',{part:0,cut,sway:drag},[lean,y,0],pitch,twist,-bank*.075)
  let speak=p?.lineDesk?.active?.i===27||j.voiceEnd>t,eyes=sin(t*.94)*.67+.15*sin(2.7*t),look=draw>.1?0:eyes,head=[0,.804,-.012],blink=clamp(1-abs((t+.2*sin(t))%3.48-.17)*13)
- let face=bit('connery',{blink,look,brow:.08+.69*weight+.15*sin(t*1.9)**2,speech:speak?.12+.84*sin(t*14)**2:0,smirk:gesture===3?1:.24+weight*.54},head,0,0,0)
+ let face=bit('connery',{era:cut,blink,look,brow:.08+.69*weight+.15*sin(t*1.9)**2,speech:speak?.12+.84*sin(t*14)**2:0,smirk:gesture===3?1:.24+weight*.54},head,0,0,0)
  // The head rotates about the atlas, not the eye plane. Carry this socket through the
  // same transforms as the wool collar and neck even at the extremes of a bank.
  let nod=max(-.43,min(.48,-pitch*.56+tilt*draw*.57-(act===1?.35*weight:0)+(gesture===3?.16:0))),pan=.23*look-twist*.7+(seat?.turnInput||0)*.31,cant=.02+.02*sin(t)+bank*.043
@@ -56,10 +56,10 @@ function pose(o,p,dt){
   if(H[1]>y+.09||dist>.68||seat||swim)E=[elbow[0]+s*(.031+.45*bend),elbow[1]-.81*bend,elbow[2]+.31*bend];
   for(let k=0;k<3;k++)E[k]=ease('arm'+s+'d'+k,E[k],30)
   limb(A,E,H,false,s);bit('cufflinks',3+grasp*2+(right?0:1)+(cut===8?40:cut===3&&!right?20:0),H,rx,0,roll)
-  let U=E.map((x,k)=>x-H[k]);if(!right)bit('cufflinks',cut===8?12:[2,3,6,11].includes(cut)?11:0,H,atan2(U[2],U[1]),0,-Math.asin(U[0]/max(.001,hypot(...U))))
+  let U=E.map((x,k)=>x-H[k]);if(!right)bit('cufflinks',cut===8?12:[2,3,6,11,12,13,14,15,16].includes(cut)?11:0,H,atan2(U[2],U[1]),0,-Math.asin(U[0]/max(.001,hypot(...U))))
   else {let G=[H[0]-.02,H[1]-.04,H[2]-.064];bit('cufflinks',1,G,tilt+.16*recoil+arc(mag)*.24,arc(mag)*.47,0,draw>.41?1:.0001);bit('cufflinks',2,[G[0],G[1]-.038-.135*(1-smooth((mag-.59)*3)),G[2]],-mag*3,0,0,load&&mag>.59&&mag<.89?1:.0001)}
  }
- if([3,8,10,11].includes(cut)){
+ if([3,8,10,11,15].includes(cut)){
   let cap=bit('savile',{part:2,cut,sway:0},[0,0,0]);cap.at=[face,0,0,0]
   if(cut===8){let glass=bit('shield007',true,[0,0,0]);glass.at=[face,0,0,0]}
  }

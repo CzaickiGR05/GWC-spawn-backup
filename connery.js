@@ -1,5 +1,5 @@
 // Goldfinger • millimetres from the eye plane, D forward
-export const schema={blink:'f32',look:'f32',brow:'f32',speech:'f32',smirk:'f32'},local=true,pointerEvents='none'
+export const schema={era:"u8",blink:'f32',look:'f32',brow:'f32',speech:'f32',smirk:'f32'},local=true,pointerEvents='none'
 export const attributes={scNormal:'float32x3',scPigment:'float32x4',scPose:'float32x4'}
 export const shader=`
 struct VertexOutput{at:vec3f,n:vec3f,p:vec3f,dye:vec4f,uv:vec2f}
@@ -11,6 +11,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
  let seal=mix(1.,max(.0,1.-a*a/900.),smoothstep(56.,69.,-p.y)*(1.-smoothstep(77.,100.,-p.y)));
  q.y+=w.x*connery_blink(k)+brow+6.*grin-jaw*w.y*seal;
  q.z+=jaw*w.y*seal*.22;q.x+=sign(p.x)*grin*3.;
+ if(connery_era(k)==14.&&v.scPigment.w==2.&&p.y>30.){q.y-=smoothstep(38.,79.,-p.z)*(1.-smoothstep(77.,108.,p.y))*(21.+3.*sin(p.x*2.));q.z-=6.*smoothstep(40.,82.,-p.z);}
  return VertexOutput(toWorld(q*.001,k),rotate(v.scNormal,k),p,v.scPigment,w.zw);
 }
 fn fragment(c:VertexOutput)->Lit{
@@ -33,6 +34,9 @@ fn fragment(c:VertexOutput)->Lit{
  let shadow=clamp(1.-front*(.33*socket+.17*naso+.25*cheek+.22*cleft),.4,1.);
  rgb*=vec3f(.72,.58,.49)*shadow*(.84+.22*clamp(n.y-.52*n.x,-1.,1.));glow*=.47;
  }else if(kind<1.5){glow*=.64*(1.-connery_blink(c.thing));rgb*=.78;}else if(kind<2.5){rgb*=vec3f(.56,.49,.49);}else{rgb*=.73;}
+ if(connery_era(c.thing)==18.){
+ if(kind==2.){let silver=smoothstep(49.,76.,abs(p.x))*(1.-smoothstep(32.,90.,p.y));rgb+=vec3f(.78,.76,.75)*(.038+silver*.48)*grain;}
+ if(kind==0.){let lines=sin(.91*p.y+.7*sin(p.x*.12));rgb*=1.-(.13+.15*lines)*smoothstep(19.,32.,p.y)*smoothstep(45.,85.,-p.z)-.24*exp(-pow(abs(p.y+11.)/4.,2.))*smoothstep(25.,42.,abs(p.x));}}
  return Lit(rgb,c.at,n,rough,0.,glow);
 }`
 const {cos,sin,sqrt,abs,exp,PI,min,max}=Math
