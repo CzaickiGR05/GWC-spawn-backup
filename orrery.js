@@ -31,7 +31,7 @@ on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){cl
  // Mouse previews never navigate or change search results.
  let over=!modal&&sortCursor<0&&!drag&&!pointer.touch&&Math.abs(offset)<.035&&shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<.86)
  let idx=over?over.miniature%1000:chosen
- let spy=idx===8&&row.length>0;hoverSpy(spy);if(music)music.gain=spy?.055:.32
+ let spy=(idx===8||chosen===8)&&row.length>0;hoverSpy(spy);if(music)music.gain=spy?0:.32
  let source=profiles[worlds[idx]?.profile]?.hoverVisualProfileBleed
  let softness=mainCamera?.eye?.shardGlow?.value??.28
  let target=source&&row.length?softness:0,match=a.bleed===idx
