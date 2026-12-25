@@ -10,7 +10,12 @@ export const shader=material(surfaces,{},0,{recolor:['graphite'],fragment:`
    let tintBlue=mix(vec3f(.009,.013,.018),vec3f(.119,.167,.212),smoothstep(-.2,.65,ray.y));
    s.emissive+=tintBlue*(.42+.63*pow(1.-abs(dot(s.normal,normalize(c.at-camera.at))),2.));
  }
-`})
+`})+`
+fn keep(c:VertexOutput)->bool{
+ // Tinted exterior; look out through the inner faces from the helm.
+ let p=mainCamera.at-vec3f(at_x(c.thing),at_y(c.thing),at_z(c.thing));
+ return c.material.y<.85 || p.y<8. || p.y>12.8 || abs(p.x)>10.8 || p.z< -8. || p.z>14.;
+}`
 const steel='#394653',black='#111921',carbon='#222c36',edge='#515f69',glass='#102733',chalk='#a4b1b4',red='#c43626',brass='#dfa13d',cold='+#94e5ff',warm='+#ff7348',side=[-1,1]
 const mix=(p,q,u)=>p.map((v,i)=>v+(q[i]-v)*u)
 export function mesh(m,l){build(m,g=>{
@@ -37,7 +42,7 @@ export function mesh(m,l){build(m,g=>{
   let gun=P(20.3,.65,14.7),top=P(11.4,10.45,6)
   panel(tip,chine,wing,crest,6,0);panel(chine,gun,top,wing,3,1)
   plate(black,tip,chine,P(14.8,-.84,10),P(0,-.84,12));plate(black,P(0,-.84,12),P(14.8,-.84,10),P(14.8,-.84,0),P(0,-.84,0))
-  plate(black,P(0,-.84,12),tip,crest,P(0,0,12));plate(carbon,chine,gun,P(15.4,-.84,10),P(14.8,-.84,10))
+  plate(carbon,chine,gun,P(15.4,-.84,10),P(14.8,-.84,10))
   // Split wave piercing pontoons; the points extend out beyond the bow visor.
   const stations=[// nose, outside knuckle, below, inside knuckle, undercut
    [P(21,-4.14,31),P(21.12,-4.94,31.15),P(21,-7.3,30.3),P(20.8,-4.92,31),P(20.94,-7,30)],
@@ -75,10 +80,17 @@ export function mesh(m,l){build(m,g=>{
   panel(P(0,10.45,-9.4),P(0,10.45,-39),P(11.4,10.45,-39),P(11.4,10.45,-9.4),8,0)
   skin(steel,P(0,10.45,-39),P(11.4,10.45,-39),P(10,7.4,-49),P(0,7.4,-49))
   // Deck ends, internal ribs, rails on raised working galleries.
-  b(carbon,s*13.55,0,-48,8.2,7.43,1.15);b(edge,s*9.2,0,-48,.52,7.52,1.51);b(warm,s*8.91,.24,-48.72,.11,6.67,.16)
+  b(carbon,s*10.79,0,-48,3,7.43,1.15);
+  plate(steel,P(9.8,7.4,-48.8),P(12.29,7.4,-48.8),P(17.86,0,-48.8),P(9.8,0,-48.8));b(edge,s*9.2,0,-48,.52,7.52,1.51);b(warm,s*8.91,.24,-48.72,.11,6.67,.16)
   for(let j=0;j<6;j++){let z=-42+j*9;pipe('#4e5963',P(14.82,.23,z),P(9.56,9.98,z),.27,.27,6);pipe(cold,P(13.18,3.5,z),P(11.51,6.61,z),.087);b(carbon,s*14.65,0,z,1,2.19,.81,.1)}
-  b(carbon,s*11.6,0,12.5,9.5,6.44,.4);b(carbon,s*3.49,0,12.5,7.2,6.44,.4)
-  if(s>0)b(steel,0,0,13,25,8.63,.54)
+  b(carbon,s*6.76,0,11.94,13.5,6.44,.4)
+  if(s>0)b(steel,0,0,12.47,19,8.63,.54)
+  plate(carbon,P(15.4,1.67,20),P(15.4,-.73,20),P(14.72,-.82,14.7),P(14.8,-.84,10))
+  plate(carbon,P(14.8,-.84,10),P(14.72,-.82,14.7),P(14.72,-.82,0),P(14.8,-.84,0))
+  // Ledge inside the windscreen follows the prow, no square corners through the armour.
+  plate(carbon,P(0,8.52,11.9),P(0,10.46,15.35),P(9.16,10.46,11.58),P(9,8.52,10.2))
+  plate(carbon,P(9,8.5,10.2),P(9.16,10.46,11.58),P(11.37,10.45,6),P(9,8.56,5.84))
+  plate(steel,P(9,8.56,5.84),P(11.37,10.45,6),P(11.37,10.45,-6),P(9,8.56,-6))
   for(let z of [-30,-18,-6]){
    b(steel,s*13,0,z,3.1,3.29,6.43,.17);b(black,s*11.41,.25,z,.14,2.73,6.1)
    for(let j=0;j<11;j++){b(edge,s*11.29,.44+j*.206,z,.14,.09,5.84);b(j%3?cold:warm,s*11.19,.44+j*.206,z-2.6,.08,.07,.18)}
@@ -89,6 +101,12 @@ export function mesh(m,l){build(m,g=>{
   for(let j=0;j<6;j++){let z=-53-2.9*j;b(black,s*12.3,.02,z,.5,.055,.64);b(cold,s*12.3,.071,z,.12,.03,.34)}
   b(chalk,s*1.59,.025,-59,.57,.016,5.93);b(steel,s*11,-.22,-69,1.23,.51,1.13,.14)
  }
+ // Cable runs, inspection hatches and hazard-edged service bays.
+ for(let s of side){
+  for(let k=0;k<3;k++)pipe(k===2?'#824438':edge,[s*(3.7+k*.38),10.07,-38],[s*(3.7+k*.38),10.07,-10],.134)
+  for(let z of [-38,-26,-14,-2]){b(carbon,s*10,.012,z,2.36,.014,4.7);for(let k=0;k<16;k++)b(edge,10*s,.028,z-2.15+k*.29,1.96,.012,.124)}
+  for(let k=0;k<4;k++){let z=2-k*2;pipe(black,[s*13.46,0,z],[s*13.46,4.1,z],.73,.73,12);for(let y of [.46,3.6])pipe(brass,[s*13.46,y,z],[s*13.46,y+.16,z],.77,.77,12)}
+ }
  // The hangar and platform roof over a navigable sea tunnel.
  b('#303b44',0,-.89,-20,30,.89,65.2);b('#303b44',0,-.86,-60,26,.86,20)
  set('#c1b08f').torus([0,.029,-59],[0,1,0],8.05,.059,56);b(chalk,0,.025,-59,3.24,.022,.65)
@@ -96,13 +114,13 @@ export function mesh(m,l){build(m,g=>{
  // turn right or left and double back through the raised wheelhouse.
  let angle=Math.atan(7/26)
  g.save().translate(0,3.5,-17).rotate(angle,0,0);b(edge,0,-.34,0,5,.34,Math.hypot(7,26));for(let k=-16;k<=16;k++)b(carbon,0,0,k*.806,4.8,.018,.088);g.restore()
- for(let s of side){rail(s*2.4,-4,-30,0,7);b(steel,s*6.52,6.74,-23,4.13,.26,19);rail(s*4.53,-28,-14,7);rail(s*8.47,-32,-14,7)
+ for(let s of side){rail(s*2.4,-4,-30,0,7);b(steel,s*6.52,6.74,-21.95,4.13,.26,15.9);rail(s*4.53,-28,-14,7);rail(s*8.47,-32,-14,7)
   g.save().translate(s*6.5,7.85,-10.5).rotate(-Math.atan(1.7/7),0,0);b(edge,0,-.26,0,4,.26,Math.hypot(1.7,7));g.restore()
   for(let a of [-2,2])rail(s*6.5+a,-14,-7,7,8.7)
   for(let j=0;j<4;j++){let z=-30+5*j;pipe(black,[s*8,0,z],[s*8,6.8,z],.18);b(cold,s*6.5,6.62,z,3.72,.09,.23)}
  }
- b(steel,0,6.66,-31.6,16.98,.34,3.41);b(chalk,0,8,-33.24,16.9,.08,.08);for(let k=-4;k<=4;k++)b(edge,k*2,7,-33.23,.096,1,.096)
- b(steel,0,8.34,2.63,18,.36,19.4);b(carbon,0,8.36,-6.55,7.8,1.32,.36)
+ b(steel,0,6.66,-31.65,16.98,.34,3.3);b(chalk,0,8,-33.24,16.9,.08,.08);for(let k=-4;k<=4;k++)b(edge,k*2,7,-33.23,.096,1,.096)
+ b(steel,0,8.34,2.5,18,.36,19);b(carbon,0,8.36,-6.55,7.8,1.32,.36)
  for(let k=-2;k<=2;k++){
   let x=k*3.29,z=9.8-Math.abs(k)*.82
   b(black,x,8.7,z,2.98,1.1,1.5,.094);b(steel,x,9.8,z,3.18,.14,1.63,.05);b(black,x,9.87,z+.55,2.51,1.02,.15,.05);b('#154450',x,9.93,z+.455,2.26,.87,.038)
