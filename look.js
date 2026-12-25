@@ -514,7 +514,7 @@ fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(a
 fn fog(at:vec3f)->vec4f{
  if(camera.space==4.){let across=at.xz-sunDirection().xz*at.y/sunDirection().y;let drift=.5+.5*sin(.51*across.x+.216*across.y+camera.time*.24);return vec4f(.98,.742,.36,.00145*drift*drift*(1.-smoothstep(7.,36.,at.y)));}
  if(camera.space==11.){return vec4f(.66,.751,.94,.00128*(1.-.75*winterDay())*(1.-smoothstep(6.,22.,at.y)));}
- if(camera.space==14.){let j=smoothstep(760.,980.,at.x)*smoothstep(240.,410.,at.z);return vec4f(mix(vec3f(.43,.69,.91),vec3f(.79,.69,.49),j),.00024+j*.00019);}if(camera.space==13.){let mist=.0022*(1.-smoothstep(6.,28.,at.y));return vec4f(vec3f(.43,.54,.58),mist);}
+ if(camera.space==14.){return vec4f(.43,.69,.91,.00024);}if(camera.space==13.){let mist=.0022*(1.-smoothstep(6.,28.,at.y));return vec4f(vec3f(.43,.54,.58),mist);}
  if(u32(camera.space)==9u){// Advect the banks in world space, with finer curls lifted off the lake.
  // Broad stationary banks beyond the near field. No moving, narrow
  // density peaks for the coarser fog cells to resample at the horizon.
