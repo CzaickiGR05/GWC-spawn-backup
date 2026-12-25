@@ -1,26 +1,54 @@
 import {sites,roads,height,deckHeight,clearance,zoneAt} from './atlas007'
 export const local=true,schema='bool'
-const {floor,sin,cos,hypot,abs,atan2,PI}=Math,tiles=new Map(),paths=[],busy=new Map(),zone=['scotland','alps','riviera','istanbul','udaipur','jungle','saigon','ocean']
+const {floor,sin,cos,hypot,abs,atan2,PI}=Math,paths=[],busy=new Map(),zone=['scotland','alps','riviera','istanbul','udaipur','jungle','saigon','ocean']
 let tick=0
 function add(list,x,y,z,r,opts){let o=spawn({at:[15,x,y,z],rotation:[0,r,0],district007:true,passable:true,...opts});list.push(o);return o}
 function clear(list){for(let o of list)destroy(o)}
 function reserve(x,z,p){return sites.some(([,a,b],i)=>abs(x-a)<p+(i===2?107:i===28?102:i===6?133:65)&&abs(z-b+(i===28?75:i===6?127:34))<p+(i===28?249:i===6?184:59))}
-function lay(X,Z){let list=[],seed=10000000+(X+198)*14713+(Z+105)*7331,R=()=>((seed=seed*16807%2147483647)/2147483647),lots=[]
+// The skyline, planting and street collision have different lifetimes. Keep
+// the original lot survey (including its RNG state at the first tree).
+const plots=new Map(),green=new Map(),solids=new Map(),survey=new Map()
+function lotsAt(X,Z){let key=X*1024+Z,old=survey.get(key);if(old)return old
+ let seed=10000000+(X+198)*14713+(Z+105)*7331,R=()=>((seed=seed*16807%2147483647)/2147483647),lots=[]
  for(let k=0;k<16;k++){let x=X*112+k%4*28+14,z=Z*112+floor(k/4)*28+14,y=height(x,z),b=zone.indexOf(zoneAt(x,z));if(y<3||y>159||reserve(x,z,13))continue
  let d=clearance(x,z),urban=b===3||b===6||b===4||b===5&&x< -1260&&x> -1840&&z<1050||b===2;if(d<23||d>(urban?147:54)||R()>(urban?.87:.27))continue
  let yaw=0,best=Infinity;for(let j=0;j<12;j++){let a=j*PI/6,q=clearance(x+16*sin(a),z+16*cos(a));if(q<best){best=q;yaw=a}}
  if([[-9,9],[9,9],[9,-9],[-9,-9]].some(([a,c])=>abs(y-height(x+a,z+c))>2.2))continue
- let n=floor(R()*4);add(list,x,y,z,yaw,{boulevards007:b*4+n});add(list,x,y+4,z,yaw,{passable:false,size:[15.6,12,14],'physics/body':{shape:'box',fixed:true}});lots.push([x,z])}
- for(let k=0;k<31;k++){let x=X*112+R()*112,z=Z*112+R()*112,y=height(x,z);if(y<1.9||y>171||reserve(x,z,3)||clearance(x,z)<14||lots.some(([u,v])=>hypot(x-u,z-v)<16))continue;let b=zone.indexOf(zoneAt(x,z));if(b===0&&R()>.35||b!==5&&b!==1&&R()>.44)continue;let n=floor(R()*4);add(list,x,y,z,R()*6,b<2?{boulevards007:40+n}:b>2&&R()<.18?{fanPalm:n}:{canopy:(b===5?5:0)+n})}
+ let n=floor(R()*4);lots.push([x,z,y,yaw,b*4+n])}
+ let data={seed,lots};survey.set(key,data);return data}
+function skyline(X,Z){let list=[];for(let [x,z,y,r,i] of lotsAt(X,Z).lots)add(list,x,y,z,r,{boulevards007:i});return list}
+function walls(X,Z){let list=[];for(let [x,z,y,r] of lotsAt(X,Z).lots)add(list,x,y+4,z,r,{passable:false,size:[15.6,12,14],'physics/body':{shape:'box',fixed:true}});return list}
+function grove(X,Z){let list=[],{seed,lots}=lotsAt(X,Z),R=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let k=0;k<31;k++){let x=X*112+R()*112,z=Z*112+R()*112,y=height(x,z);if(y<1.9||y>171||reserve(x,z,3)||clearance(x,z)<14||lots.some(([u,v])=>hypot(x-u,z-v)<16))continue;let b=zone.indexOf(zoneAt(x,z));if(b===0&&R()>.35||b!==5&&b!==1&&R()>.44)continue;let n=floor(R()*4);add(list,x,y,z,R()*6,{grove007:b<2?10+n:b>2&&R()<.18?20+n:(b===5?5:0)+n})}
  return list}
 for(let [i,path]of roads.entries()){let l=0,list=[];for(let j=1;j<path.length;j++){let [x,z]=path[j-1],[u,v]=path[j],d=hypot(u-x,v-z);list.push({l,x,z,c:(u-x)/d,s:(v-z)/d});l+=d}paths.push({i,list,l})}
 function streets(a,t){let used=new Set();for(let {i,list,l} of paths)for(let j=0;j<l/91;j++){
- let k=i*1000+j,f=(t*(9+i%6)+j*94+i*129)%(l*2),d=f<l?f:l*2-f,h=f<l?1:-1,q=list[0];for(let e of list){if(e.l>d)break;q=e}let x=q.x+q.c*(d-q.l)-q.s*3.8*h,z=q.z+q.s*(d-q.l)+q.c*3.8*h;if(hypot(x-a.x,z-a.z)>245||d<6||d>l-6)continue
+ let k=i*1000+j,f=(t*(9+i%6)+j*94+i*129)%(l*2),d=f<l?f:l*2-f,h=f<l?1:-1,q=list[0];for(let e of list){if(e.l>d)break;q=e}let x=q.x+q.c*(d-q.l)-q.s*3.8*h,z=q.z+q.s*(d-q.l)+q.c*3.8*h;if(hypot(x-a.x,z-a.z)>485||d<6||d>l-6)continue
  let y=deckHeight(x,z)+.15,rot=atan2(-q.c*h,-q.s*h);used.add(k);let o=busy.get(k);if(!o){o=add([],x,y,z,rot,{boulevards007:60+k%4});busy.set(k,o)}o.at=[15,x,y,z];o.rotation.y=rot;o.rotation.x=Math.atan((deckHeight(x+q.c*h*2,z+q.s*h*2)-deckHeight(x-q.c*h*2,z-q.s*h*2))/4)}
- for(let [i,[,x,z,y]]of sites.entries()){if([0,6,13,18,28,29].includes(i)||hypot(x-a.x,z-a.z)>144)continue;for(let j=0;j<(i===2?15:8);j++){let k=-1000-i*20-j,h=j%2?1:-1,r=(t*.067+j*2.399+i),X=x+h*((i===2?29:19)+13*sin(r)),Z=z+(i===2?1:7.4)+j%3*1.24,Y=height(X,Z),rot=cos(r)*h>0?-PI/2:PI/2;if(clearance(X,Z)<10.7||Y<1)continue;used.add(k);let o=busy.get(k);if(!o){o=add([],X,Y,Z,rot,{boulevards007:50+(i+j)%10});busy.set(k,o)}o.at=[15,X,Y+(i===2?.19:0)+.024*sin(t*11+j),Z];o.rotation.y=rot}}
+ for(let [i,[,x,z,y]]of sites.entries()){if([0,6,13,18,28,29].includes(i)||hypot(x-a.x,z-a.z)>245)continue;for(let j=0;j<(i===2?15:8);j++){let k=-1000-i*20-j,h=j%2?1:-1,r=(t*.067+j*2.399+i),X=x+h*((i===2?29:19)+13*sin(r)),Z=z+(i===2?1:7.4)+j%3*1.24,Y=height(X,Z),rot=cos(r)*h>0?-PI/2:PI/2;if(clearance(X,Z)<10.7||Y<1)continue;used.add(k);let o=busy.get(k);if(!o){o=add([],X,Y,Z,rot,{boulevards007:50+(i+j)%10});busy.set(k,o)}o.at=[15,X,Y+(i===2?.19:0)+.024*sin(t*11+j),Z];o.rotation.y=rot}}
  for(let [k,o]of busy)if(!used.has(k)){destroy(o);busy.delete(k)}}
-export function step(dt){let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
- if(a?.space!==15){for(let L of tiles.values())clear(L);tiles.clear();clear(busy.values());busy.clear();return}
- tick-=dt;if(tick<=0){tick=.035;streets(a,time.now)}let X=floor(a.x/112),Z=floor(a.z/112),n=0
- for(let [key,L] of tiles)if(abs(X-L.x)>5||abs(Z-L.z)>5){clear(L);tiles.delete(key)}
- for(let r=0;r<=4;r++)for(let x=X-r;x<=X+r;x++)for(let z=Z-r;z<=Z+r;z++){let key=x*1024+z;if(tiles.has(key))continue;let L=lay(x,z);L.x=x;L.z=z;tiles.set(key,L);if(++n===3)return}}
+// One sorted queue per layer. Re-plan only at a cell crossing. The outer
+// buffer lets a fast flyer turn back before we retire the last row.
+function stream(layer,X,Z,reach,make,budget){
+ if(layer.cx!==X||layer.cz!==Z){
+  layer.cx=X;layer.cz=Z
+  for(let [key,L] of layer)if((L.x-X)**2+(L.z-Z)**2>(reach+2)**2){clear(L);layer.delete(key)}
+  const queue=[]
+  for(let x=Math.max(-28,X-reach);x<=Math.min(27,X+reach);x++)for(let z=Math.max(-16,Z-reach);z<=Math.min(15,Z+reach);z++){
+   const d=(x-X)**2+(z-Z)**2,key=x*1024+z
+   if(d<=reach*reach&&!layer.has(key))queue.push({x,z,key,d})
+  }
+  layer.pending=queue.sort((a,b)=>b.d-a.d)
+ }
+ while(layer.pending.length&&budget-->0){let {x,z,key}=layer.pending.pop(),L=make(x,z);L.x=x;L.z=z;layer.set(key,L)}
+}
+let live=false,adopt=false
+export function step(dt){if(!adopt){adopt=true;for(let t of having('district007'))destroy(t);busy.clear()}
+ let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
+ if(a?.space!==15){if(live){for(let layer of [plots,green,solids]){for(let L of layer.values())clear(L);layer.clear();layer.cx=null;layer.pending=[]}clear(busy.values());busy.clear();live=false}return}
+ live=true
+ tick-=dt;if(tick<=0){tick=.035;streets(a,time.now)}let X=floor(a.x/112),Z=floor(a.z/112)
+ stream(solids,X,Z,4,walls,9)
+ stream(plots,X,Z,25,skyline,42)
+ stream(green,X,Z,11,grove,10)
+}
