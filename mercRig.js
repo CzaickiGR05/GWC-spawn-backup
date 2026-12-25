@@ -10,7 +10,7 @@ function ease(n){let a=min(1,max(0,n));return a*a*(3-2*a)}
 export function mannequin(at,r,skin){let root=spawn({fitting:true,passable:true,at,rotation:[0,r,0]});root.bits=[];root.cut=skin?.visualOverride?.poolCut||0;pose(root);return root}
 function pose(root,p,dt){
  const v=p?.voyage,m=p?.motion?.move,t=time.now,j=p?.merc||{},act=p?j.action:'rest'
- const seat=act==='ride',scoot=seat&&v.seat?.motorArt===26,yaw=scoot?v.seat.barYaw||0:0,bike=seat&&v.seat?.motorArt===24,swim=act==='swim',air=act==='air'||act==='vault',run=act==='stride'||swim?min(1,hypot(m.x,m.z)/6):0,phase=j.phase||0,step=sin(phase)*run
+ const seat=act==='ride',scoot=seat&&v.seat?.motorArt===26,yaw=scoot?v.seat.barYaw||0:0,bike=seat&&(v.seat?.motorArt===24||v.seat?.motorArt===80),swim=act==='swim',air=act==='air'||act==='vault',run=act==='stride'||swim?min(1,hypot(m.x,m.z)/6):0,phase=j.phase||0,step=sin(phase)*run
  const em=act==='emote'?j.face:-1,look=em>=0||act==='aside',slash=act==='slash',sw=slash?1-(j.slash-t)/.43:0,cut=sin(sw*PI),sweep=ease((sw-.12)/.56),spin=slash&&j.combo===1,heavy=slash&&j.combo===2
  const gun=act==='gun'||act==='load',fire=max(0,1-(t-(j.shot??-10))/.17)**2,cosmic=act==='cosmic'?1-(j.super-t)/1.65:0,grow=cosmic?ease(min(cosmic*3.8,(1-cosmic)*3)):0,S=1+grow*4,roll=act==='roll'?1-(j.roll-t)/.54:0,vault=act==='vault'?sin(PI*(j.vault-t)/.52):0
  const blink=act==='blink'?ease((j.blinkPose-t)/.17):0

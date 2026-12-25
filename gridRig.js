@@ -10,7 +10,7 @@ const {sin,cos,exp,hypot,min,max,abs,PI,atan2}=Math
 function smooth(x){x=min(1,max(0,x));return x*x*(3-2*x)}
 export function quarterback(at,yaw,skin){let root=spawn({at,rotation:[0,yaw,0],fitting:true,passable:true});root.cut=skin?.visualOverride?.gridCut||0;root.bits=[];root.open=0;animate(root,null,0);return root}
 function animate(root,p,dt){
- let m=p?.motion.move,v=p?.voyage,j=p?.grid||{},t=time.now,ride=v?.seat,scoot=ride?.motorArt===26,bike=ride?.motorArt===24,swim=!ride&&m?.swims,air=!ride&&!swim&&m?.airborne,hurt=p?.fallState
+ let m=p?.motion.move,v=p?.voyage,j=p?.grid||{},t=time.now,ride=v?.seat,scoot=ride?.motorArt===26,bike=(ride?.motorArt===24||ride?.motorArt===80),swim=!ride&&m?.swims,air=!ride&&!swim&&m?.airborne,hurt=p?.fallState
  let guard=!ride&&j.dash>t,ult=!ride&&j.ult>t?2.85-j.ult+t:0,slash=!ride&&j.swing>t,heavy=slash&&j.combo===2,spin=slash&&j.combo===1,shoot=!ride&&(j.aim>t||p?.shoulder)&&!guard&&!slash&&!ult
  let face=!hurt&&!ride&&!air&&!swim&&!shoot&&!guard&&!ult&&!slash&&j.em>t?j.sign:-1,em=face>=0,idle=face===4,cheer=face===1,chuckle=face===3,bow=idle?smooth((t-j.spoke)*3)*smooth((j.em-t)*5):0
  if(j.stop>t&&p&&!ult)return

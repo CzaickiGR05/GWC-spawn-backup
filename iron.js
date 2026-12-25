@@ -59,7 +59,7 @@ let diff=Math.atan2(sin(yaw-q),cos(yaw-q)),turn=b.prevYaw==null?0:Math.atan2(sin
 let bank=max(-.82,min(.82,turn*.27+(j.bank||0)*.55)),brake=max(0,min(1,((j.brake||0)-t)*3)),lean=v.hover&&!seat?(1-fly)*min(1,h/14):0
 b.roll=(b.roll||0)+(bank*fly-(b.roll||0))*k
 // The pitch axis points local +Y down the velocity vector. Roll about +Y, never across it.
-let scoot=seat?.motorArt===26,bar=scoot?seat.barYaw||0:0,bike=seat?.motorArt===24,ford=seat?.motorArt===16,nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
+let scoot=seat?.motorArt===26,bar=scoot?seat.barYaw||0:0,bike=(seat?.motorArt===24||seat?.motorArt===80),ford=seat?.motorArt===16,nyCar=seat?.taxi!==undefined,buggy=seat?.motorArt===8,boat=seat?.motorArt===1
 if(seat){k=1;e=0;brake=0;blast=false;b.roll=0}
 if(mark===140||mark>=150){fly*=.21;tilt=0;if(seat){j.ward=false;j.start=null}}
 if(dt>0&&v.hero===4)hydraulics(p,b,j,t,phase,walking?h:0,remain,fly,brake,e,blast)

@@ -219,7 +219,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  }
  if(gw){if(!k&&!air&&!sw){U+=flow*(.1*sin(beat-.5*s)*(1-run)+run*.25*cos(m)*s);F+=flow*(.15*sin(beat-.6*s-.9)*(1-run)+run*.26*sin(m-.9)*s);W+=.08*flow*cos(beat+s);L+=.09*flow*s*(1-run);K-=.1*flow*(1-run)}
  if(sail||air&&!k){let held=sail&&s===(k===1?1:-1);if(!held){W+=flow*.38*sin(beat+s);U+=flow*.59*cos(beat+.5*s);F+=flow*.34*(1+sin(beat-.8))}L+=flow*.47*s*sin(beat-.22);K-=flow*.38*(.7+sin(beat-.92+s));H+=flow*.22*cos(beat+s);R+=flow*.26*sin(beat-1)}if(k===19||k===3||k===10)W+=flow*.93*sin(r-.45*s);if(k>=11&&k<=16){U+=flow*.69*s*sin(r-.81);F+=flow*.48*(1-h)}}
- if(seat?.motorArt===24){L=1.33;K=-1.26;H=.33;U=.78;F=.65;W=.36;Y=R=J=0;shot=false;fist=1.22}else if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8||seat.motorArt===16){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
+ if(seat?.modular){let d=s<0?seat.modular.foot:0;L=1.31-d+s*Math.sin(Math.PI*seat.modular.mount);K=-1.57+d*1.23;H=.29;U=.89;F=.46;W=.27;Y=R=J=0;shot=false;fist=1.22}else if(seat?.motorArt===24){L=1.33;K=-1.26;H=.33;U=.78;F=.65;W=.36;Y=R=J=0;shot=false;fist=1.22}else if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8||seat.motorArt===16){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
  if(scoot){[U,Y,F]=reachBar(seat,s,1.044,-.25,.16*bar,.204,.324,.283,.331);W=R=J=0;L=1.206;K=-1.33;H=.095;shot=false;fist=1.39}
  if(k===26){L=(gw?1.12+s*.46:1.51+s*.22)*t;K=-(gw?1.91:2.14)*t;H=.18+.51*t;U=(gw?-1.03+s*.48:s>0?1.21:-.94)*t;W=.22+(gw?.83:.34)*t;F=.26;fist=.04}
  if(k===27){U=gw?2.8:s>0?2.85:-.71;W=gw?.25:.49;L=s>0?.98:-.42;K=s>0?-1.27:-.34;F=.22;H=.21;fist=.08}
@@ -261,7 +261,7 @@ on('frame',(now,elapsed)=>{
   const diff=goal-b.rotation.y,turn=Math.atan2(sin(diff),cos(diff)),rate=v.spPose>=11&&v.spPose<=20?46:25
   b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
   b.turn65=max(-1,min(1,turn*2));b.riding=!!seat
-  b.at=seat?.coupe?[p,0,-.54,0]:seat?.motorArt===44?[seat,-.11,.216,.08]:seat?.motorArt===40?[seat,0,.07,.16]:seat?.motorArt===26?[seat,0,-.03,.18]:seat?.motorArt===24?[seat,0,-.063,.18]:seat?.motorArt===16?[seat,-.347,-.071,.123]:seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
+  b.at=seat?.modular?[p,0,-.9,0]:seat?.coupe?[p,0,-.54,0]:seat?.motorArt===44?[seat,-.11,.216,.08]:seat?.motorArt===40?[seat,0,.07,.16]:seat?.motorArt===26?[seat,0,-.03,.18]:seat?.motorArt===24?[seat,0,-.063,.18]:seat?.motorArt===16?[seat,-.347,-.071,.123]:seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
   const retro=b.spiderBody.cut===29,hold=1/(b.spiderBody.poses1967.value||8),elapsedPose=(b.exposure||0)+dt
   const state=v.spPose+100*(+!!p.motion.move.airborne)+200*(+!!seat)
   if(!retro||state!==b.celState||elapsedPose>=hold){

@@ -84,7 +84,7 @@ export function submit(p,i,kind,key,options,oneOff){
  if(j.active?.kind==='willow'&&kind!=='skin'&&kind!=='back')return
  if(kind==='roam'&&(j.active||j.queue.length))return
  if(kind==='combat'&&(j.combatAt>now||j.active&&j.active.kind!=='roam'))return
- if(kind==='ride'&&key!==44&&key!==50&&now-j.vuAt<10)return
+ if(kind==='ride'&&key!==44&&key!==50&&key!==80&&now-j.vuAt<10)return
  if(kind==='back')clear(j)
  if(kind==='skin'){cut(j);j.queue.length=0}
  if(kind==='ride'&&j.active?.kind!=='back')cut(j)

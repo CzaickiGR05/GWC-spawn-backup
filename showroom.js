@@ -15,7 +15,7 @@ let root,buttons=[],sig='',tab=0,idx=0,all=[],hits=[],query=null,stars=[],recent
 const clean=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 export function remember(p,id){recent=[id,...recent.filter(i=>i!==id)].slice(0,24);p.motorList.recent=JSON.stringify(recent)}
 function read(s){try{let a=JSON.parse(s);return Array.isArray(a)?a:[]}catch{return []}}
-export function show(p,wet){p.showroom=true;angle=2.44;field.text='';tab=idx=0;query=null;stars=read(p.motorList.stars);recent=read(p.motorList.recent);all=fleet.filter(o=>allowed(p,o.id)).map(o=>({...o,key:clean([o.name,cast[o.hero].name,cast[o.hero].universe,o.id===42?'air airplane plane aircraft turboprop n821pk':o.id===40?'land iron cart railcar':o.id===26?'land scooter bike motorcycle vespa primavera cvt':o.id===24?'land motorcycle bike cruiser':o.sea?'water boat':o.id===8?'land car buggy':'land car police'].join(' '))})).sort((a,b)=>Number(b.sea===wet)-Number(a.sea===wet)||a.name.localeCompare(b.name))}
+export function show(p,wet){p.showroom=true;angle=2.44;field.text='';tab=idx=0;query=null;stars=read(p.motorList.stars);recent=read(p.motorList.recent);all=fleet.filter(o=>allowed(p,o.id)).map(o=>({...o,key:clean([o.name,cast[o.hero].name,cast[o.hero].universe,o.id===42?'air airplane plane aircraft turboprop n821pk':o.id===40?'land iron cart railcar':o.id===26?'land scooter bike motorcycle vespa primavera cvt':o.id===80?'land electric motorcycle bike superbike':o.id===24?'land motorcycle bike cruiser':o.sea?'water boat':o.id===8?'land car buggy':'land car police'].join(' '))})).sort((a,b)=>Number(b.sea===wet)-Number(a.sea===wet)||a.name.localeCompare(b.name))}
 export function close(p){p.showroom=false;clearModels();p.vuStudio=false;for(let [b,a] of buttons)if(a==='focus')destroy(b);if(root)destroy(root);root=null;sig='';buttons=[];field.textInput.focused=false;field.style='display:none'}
 export function catalog(p,n){let v=p.voyage,focus=field.textInput.focused,action=buttons.find(([b])=>b.press.pressed)?.[1], [x,y,w,h]=canvas.safeArea,W=Math.min(610,w-24),H=Math.min(210+55*Math.min(7,Math.max(2,all.length)),h-18),L=x+(w-W)/2,T=y+(h-H)/2,rows=Math.max(1,Math.floor((H-210)/55))
 pickTone(action??(pointer.wheel?'scroll':undefined),n);if(action==='close'||n.pause||!focus&&(n.back||v.open.pressed)){close(p);return null}
@@ -48,7 +48,7 @@ if(o){
  add(rect(lx+.9*span,base,.10*span,line)+center,stars.includes(o.id)?'★':'☆','save'+o.id)
  label(0,1,1,'color:#9beaff;font-size:.93em;',actor.name+'   /   '+actor.universe)
  // Terminal speed estimates from steady drive force vs rolling and quadratic drag on level ground.
- let speed=({0:60,1:34,8:60,16:81,24:46,26:48,30:51,40:40,44:31})[o.id],dual=o.id===50,air=o.id===42
+ let speed=({0:60,1:34,8:60,16:81,24:46,26:48,30:51,40:40,44:31,80:82})[o.id],dual=o.id===50,air=o.id===42
  let metrics=[[dual?'CIVIL / HERO':air?'SPAN':'EST. SPEED',dual?'58 / 80 mph':air?'22.72 m':speed+' mph'],['LENGTH',dual?'4.62–5.26 m':(o.l*2).toFixed(2)+' m'],[air?'CLASS':'WIDTH',air?'Turboprop':dual?'2.26–2.52 m':(o.w*2).toFixed(2)+' m']]
  metrics.forEach(([key,value],i)=>{label(i/3,2.08,1/3,'border-top:1px solid #87c5ec50;color:#9db6cb;font:700 .74em Arial;letter-spacing:.06em;',key);label(i/3,2.96,1/3,'font-size:.94em;font-variant-numeric:tabular-nums;',value)})
 }else add(rect(.1,.35,.8,.1)+center,'NO MATCHING VEHICLES')
