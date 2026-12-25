@@ -133,7 +133,7 @@ function tailor(g,k){let col=['','','#89b8eb','#511e39','#60513e','#191b29','#b2
  if(short)for(let i=1;i<290;i++){let y=320+i*.93,x=sin(i*237)*min(51,(y-300)*.2),z=front(x,y,-2)[2];g.color('#583628').tube([[x,y,z],[x+3,y+3,z-2],[x+2,y+6,z]],.45,4)}
  g.color(short?'#ae7054':shirt);shell(g,[[550,79,85],[611,80,79],[646,68,68],[649,61,61]])}
  for(let s of [-1,1]){
- function piece(u,y){let [,w,d,b]=row(cut,y),a=Math.asin((gap(y)/w)**1.325)+u*(PI-Math.asin((gap(y)/w)**1.325)),c=cos(a),f=(k===8?9:casual?3:1.6)*sin(a*16+y*.018)*sin(PI*(y-low)/(623-low));return [s*(w+f)*max(0,sin(a))**.755,y,-(c>0?d:b)*Math.sign(c)*abs(c)**.755-f*c]}
+ function piece(u,y){let [,w,d,b]=row(cut,y),a=Math.asin(min(.99,gap(y)/w)**1.325)+u*(PI-Math.asin(min(.99,gap(y)/w)**1.325)),c=cos(a),f=(k===8?9:casual?3:1.6)*sin(a*16+y*.018)*sin(PI*(y-low)/(623-low));return [s*(w+f)*max(0,sin(a))**.755,y,-(c>0?d:b)*Math.sign(c)*abs(c)**.755-f*c]}
  g.color(col).roughness(k===7?.46:k===8?.42:k===3?.94:.78).parametric((u,v)=>piece(u,low+(623-low)*v),44,60);path(g,u=>piece(u,low),40,2,col);path(g,v=>piece(0,low+(623-low)*v),48,2,col)
  g.color(col).parametric((u,v)=>{let [x,y,z]=piece(u,623);return [x*v,y,z*v]},36,2)
  if(k===8)continue
