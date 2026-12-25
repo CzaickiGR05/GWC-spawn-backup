@@ -32,21 +32,21 @@ function fire(p){let v=p.voyage,a=p.at,cam=mainCamera,dir=cam.rotation,dx=-sin(d
  for(let o of [...targets,...breakable]){if(!o.at||o.valeDead)continue;let b=o.at,x=b.x-cam.at.x,y=b.y+1.2-cam.at.y,z=b.z-cam.at.z,k=dx*x+dy*y+dz*z;if(k>0&&k<dist&&hypot(x-k*dx,y-k*dy,z-k*dz)<(o.royale===5?.94:1.36)){best=o;dist=k}}
  if(best)smash007(p,0,0,0,0,best)}
 export function step(dt){let p;for(let q of having('player','voyage'))if(q.player===me)p=q
- if(!p)return;let a=p.voyage.seat?.at||p.at,v=p.voyage;hint.style='display:none';p.bondRoom=null
+ if(!p)return;let tap=p.bondTouch;p.bondTouch=false;let a=p.voyage.seat?.at||p.at,v=p.voyage;hint.style='display:none';p.bondRoom=null
  if(!v.inGame||a.space!==15){if(active)reset();return}if(!active)build()
  let t=time.now,d=(i,x=0,z=0)=>hypot(a.x-sites[i][1]-x,a.z-sites[i][2]-z),close=d(2)<115
  if(close&&!inside.length)casino();if(!close&&inside.length)clear(inside)
  for(let i of [2,15,4,1,0,11]){let [name,x,z,y]=sites[i];if(Math.abs(a.x-x)<12&&a.z<z-6&&a.z>z-41&&Math.abs(a.y-y)<9)p.bondRoom=name}
  if(v.mode!==3||p.showroom||p.fittingRoom||v.seat||p.aligningGate)return
- if(v.fire.held&&t>last){fire(p);last=t+.22}if(v.fight.pressed)smash007(p,a.x,a.y,a.z,2.1)
+ if((v.fire.held||p.bondShot)&&t>last){fire(p);last=t+.22}p.bondShot=false;if(v.fight.pressed||p.bondPunch)smash007(p,a.x,a.y,a.z,2.1);p.bondPunch=false
  if(leap){let f=Math.min(1,(t-leap.start)/4.8),[,x,z,y]=sites[18];a.x=x;a.z=z+7+f*161;a.y=y+1+sin(PI*f)*17-f*f*(y-height(x,z+168));p.motion.move.vy=0;if(f===1){leap=null;say('GORGE   /   LANDING CLEAR');page.moment('A 007 leap from the dam')}}
- if(engaged){for(let j=0;j<mirrors.length;j++)mirrors[j].rotation.y=t*(.6+j*.12);mirror.rotation.y=.64+.37*sin(t*.3);if(beam?.at)beam.rotation.y=mirror.rotation.y}
+ if(engaged){for(let j=0;j<mirrors.length;j++)mirrors[j].rotation.y=t*(.6+j*.12)%(2*PI);mirror.rotation.y=.64+.37*sin(t*.3);if(beam?.at)beam.rotation.y=mirror.rotation.y}
  for(let o of targets)if(o.at&&!o.valeDead)o.at.y=o.base-1.82*Math.max(0,1-(t-o.start)*4)
  if(drink){let f=(t-drink.start)/2.1;if(f>=1){destroy(drink);drink=null}else{let u=sin(PI*f),r=p.rotation.y;drink.at=[15,a.x-.52*sin(r)+.29*cos(r),a.y+.03+.53*u,a.z-.52*cos(r)-.29*sin(r)];drink.rotation.z=-.26*u}}
  if(focus){let f=(t-focus.start)/2.3;if(f>=1){destroy(focus);focus=null}else{focus.rotation.y=f*PI*2;focus.at.y=9.04+.67*sin(PI*f)}}
- let code=d(2,-4,-16)<4.6?'Inspect the high-stakes table':d(2,5,-17)<4.3?'Order a shaken martini':d(15,0,-10)<4?'Raise Q Branch targets':d(18,0,6)<7&&!leap?'Leap into the gorge':d(11,0,-10)<5?(engaged?'Disarm solar mirror':'Engage solar mirror'):null
+ let code=d(2,-4,-16)<4.6?'Inspect the high-stakes table':d(2,5,-17)<4.3?'Order a shaken martini':d(15,0,-10)<4.7?'Raise Q Branch targets':d(18,0,6)<7&&!leap?'Leap into the gorge':d(11,0,-10)<5?(engaged?'Disarm solar mirror':'Engage solar mirror'):null
  if(code){hint.style=cueGlass+'bottom:22%;z-index:130;';hint.text=(pointer.touch?'ACT':promptKey(v))+'    /    '+code
- if(v.use.pressed||hint.press.pressed||p.bondTouch){p.bondTouch=false;let [,x,z,y]=sites[2]
+ if(v.use.pressed||hint.press.pressed||tap){p.bondTouch=false;let [,x,z,y]=sites[2]
  if(code.startsWith('Inspect')){if(focus)destroy(focus);focus=art(18,x-4,y+1.16,z-16);focus.start=t;say('ROYALE   /   ACES HIGH');sound('cdn/sfx-playing-cards-flip-poker-chips-clink.mp3')}
  else if(code.startsWith('Order')){if(drink)destroy(drink);drink=art(3,a.x,a.y,a.z);drink.start=t;say('SHAKEN, NOT STIRRED');sound('cdn/sfx-cocktail-shaker-ice-glass-clink.mp3')}
  else if(code.startsWith('Leap')){leap={start:t};p.rotation.y=PI;mainCamera.eye.look.turn=PI;mainCamera.eye.look.tilt=-.31;sound('cdn/sfx-fast-rushing-wind-whoosh.mp3')}
