@@ -19,8 +19,8 @@ function mount(v){
  }
  rows.splice(2,0,box(micro+'padding:1.4em 1em .8em;color:#94dff9;','GRAPHICS   /   THIS DEVICE'))
  }
- const panel=box('position:relative;width:min(91vw,31em);padding:clamp(5px,2vh,1.5em) 1.3em;max-height:98vh;@media(max-height:400px){font-size:11px;}border:1px solid #a5cce351;border-radius:5px;background:linear-gradient(122deg,#1b3143f2,#0a1422f5 57%,#0c1120fa);box-shadow:0 1em 4em #000a,inset 0 1px #ffffff22;backdrop-filter:blur(20px);animation:prefOpen .17s ease-out;@keyframes prefOpen{from{opacity:0;transform:translateY(.4em)}}','',[box('position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#86edff 19%,#d8f8ff 36%,#afa8fc 62%,transparent);'),heading,...rows])
- const root=spawn({press:{},style:'position:absolute;inset:0;background:radial-gradient(ellipse,#03091457,#020713cc);display:flex;align-items:center;justify-content:center;z-index:20000;animation:prefsIn .26s ease-out;@keyframes prefsIn{from{opacity:0}}font:600 clamp(13px,2.45vmin,23px) Arial;',children:[panel]})
+ const panel=box('position:relative;width:min(95%,31em);padding:clamp(5px,2vh,1.5em) 1.3em;max-height:98vh;@media(max-height:400px){font-size:11px;}border:1px solid #a5cce351;border-radius:5px;background:linear-gradient(122deg,#1b3143f2,#0a1422f5 57%,#0c1120fa);box-shadow:0 1em 4em #000a,inset 0 1px #ffffff22;backdrop-filter:blur(20px);animation:prefOpen .17s ease-out;@keyframes prefOpen{from{opacity:0;transform:translateY(.4em)}}','',[box('position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#86edff 19%,#d8f8ff 36%,#afa8fc 62%,transparent);'),heading,...rows])
+ const root=spawn({press:{},style:'position:absolute;inset:0;padding-right:env(safe-area-inset-right);background:radial-gradient(ellipse,#03091457,#020713cc);display:flex;align-items:center;justify-content:center;z-index:20000;animation:prefsIn .26s ease-out;@keyframes prefsIn{from{opacity:0}}font:600 clamp(13px,2.45vmin,23px) Arial;',children:[panel]})
  sheet={root,rows:rows.filter(b=>b.press),state,track,handle,picks};focus=0
 }
 export function closePrefs(){if(sheet)leaveGlass(sheet.root);sheet=null}
