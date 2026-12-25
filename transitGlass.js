@@ -1,4 +1,4 @@
-const names=['','AMITY ISLAND','ARTISANS VALLEY','MARVEL EARTH-1205','CRYSTAL LAKE','THE OVERWORLD','KINGSTON FALLS & NYC','OBSESSION VALLEY','MUNICIBERG & NOMANISAN']
+const names=['','AMITY ISLAND','ARTISANS VALLEY','MARVEL EARTH-1205','CRYSTAL LAKE','THE OVERWORLD','KINGSTON FALLS & NYC','OBSESSION VALLEY','MUNICIBERG & NOMANISAN','007  /  JAMES BOND']
 let trip,usedTouch=false
 // The first complete frame can be the street labels alone. Wait for the
 // set builder, then ask for the actual placed variants, sharing repeated meshes.

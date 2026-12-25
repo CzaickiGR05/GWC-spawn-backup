@@ -12,7 +12,7 @@ const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc
 import {theme} from './midScore'
 import {hoverSpy} from './spyScore'
 tracks[7]=theme
-const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1,3],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
+const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1,3,1],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
 const orders=['Franchise A–Z','Franchise Z–A','World name A–Z','Recently visited','Original order']
 let order=0,sortCursor=-1
 function sorted(list){
@@ -89,7 +89,7 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newTheme){destroy(ui);ui=n
  if(modal){if(key==='lbo')lbo=!lbo;if(key==='open')openOnly=!openOnly;if(key==='back'||key==='go'||key==='search'){modal=false;drag=null;field.textInput.focused=false;field.style='display:none';if(key==='back'){field.text='';lbo=openOnly=false}}}
  else if(key==='back'){clear();return v.inGame?'resume':'title'}else if(key==='search'){modal=true;drag=null;field.textInput.focused=true}
  else if(key.startsWith('tab')){tab=Number(key.slice(3));cue(1)}else if(key==='prev'||key==='next'){tab=(tab+(key==='prev'?7:1))%8;cue(1)}else if(key==='favorite'&&row.length){if(fav.has(chosen))fav.delete(chosen);else fav.add(chosen);cue(1)}
- let id=[order,tab,field.text,lbo,openOnly,fav.size].join(':');if(id!==previous){previous=id;offset=0;drag=null;row=(tab===7?recent:worlds.map((w,i)=>i)).filter(i=>{let w=worlds[i];return (!tab||tab===7||tab===6&&fav.has(i)||types[i]===tab)&&(!openOnly||w.spawn)&&(!lbo||missions(i).length)&&(w.name+' '+w.franchise).toLowerCase().includes(field.text.toLowerCase())});sorted(row);if(row.length&&!row.includes(chosen))chosen=row[0];if(chosen<0)chosen=0}
+ let id=[worlds.length,order,tab,field.text,lbo,openOnly,fav.size].join(':');if(id!==previous){previous=id;offset=0;drag=null;row=(tab===7?recent:worlds.map((w,i)=>i)).filter(i=>{let w=worlds[i];return (!tab||tab===7||tab===6&&fav.has(i)||types[i]===tab)&&(!openOnly||w.spawn)&&(!lbo||missions(i).length)&&(w.name+' '+w.franchise).toLowerCase().includes(field.text.toLowerCase())});sorted(row);if(row.length&&!row.includes(chosen))chosen=row[0];if(chosen<0)chosen=0}
  if(!modal&&sortCursor<0&&row.length){let move=d=>choose(row[(row.indexOf(chosen)+d+row.length)%row.length],Math.abs(d)===1?d:undefined);if(key==='left'||key==='right')move(key==='left'?-1:1);if(key==='random')move(1+Math.floor(Math.random()*Math.max(1,row.length-1)));if(key==='go'){zoom=.001;zoomStart=time.now;cue(3)}
  if(pointer.wheel||time.now>until&&(v.lt.held||v.rt.held||key==='up'||key==='down')){scrub(pointer.wheel<0||v.lt.held||key==='up'?-1:1);until=time.now+.18;pointer.wheel=0}
  if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y,target:shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<1)?.miniature};if(drag.target>=1000)drag.target%=1000;let dx=pointer.x-drag.x;if(Math.abs(dx)+Math.abs(pointer.y-drag.y)>10)drag.moved=true;if(row.length>20&&canvas.width>canvas.height&&pointer.x<canvas.safeArea[0]+canvas.width*.04){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
@@ -111,7 +111,7 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  btn('prev',pointer.touch?'‹':pad?'L1':'Q',at(x,y,4,6)+muted);btn('next',pointer.touch?'›':pad?'R1':'E',at(x+len-4,y,4,6)+muted)
  rings.forEach((name,i)=>btn('tab'+i,name,at(x+4+(len-8)*i/8,y,(len-8)/8,6)+'font-size:.86em;transition:color .2s;'+(tab===i?'color:white;box-shadow:inset 0 -2px #8ae5ff;background:linear-gradient(transparent,#7fdaff1a);':track+muted))) }
  if(row.length>20&&!t)btn('',abc.split('').join('\n'),'left:0;width:4%;height:56%;top:20%;font-size:1.32vh;line-height:2.14vh;color:#7797af')
- if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1,10][chosen],m=missions(chosen)
+ if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1,10,15][chosen],m=missions(chosen)
  let line=t?69:74
  btn('go',w.logo?'':w.franchise,at(5,line,t?30:18,11)+`background:url("${w.logo}") center/contain no-repeat;`)
  let l=t?39:26

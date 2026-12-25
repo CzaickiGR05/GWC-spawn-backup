@@ -98,3 +98,10 @@ import {jack} from './jackProfile'
 jack.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 cast.push(jack)
 LevelManager.gamma_jack={isImplemented:false,chapters:jack.lbo,lockedPerspective:true}
+
+import {sites as agentSites,playSpaceId,stage007,profileKey} from './atlas007'
+import {wireBond} from './bondLines'
+wireBond(cast)
+const [,bx,bz,by]=agentSites[2]
+worlds.push({id:profileKey,worldId:profileKey,playSpaceId,profileKey,name:'James Bond',franchise:'007 (James Bond)',cluster:'Espionage & Action',ring:'Cinema',logo:'cdn/image-u0zqkarg7.webp',space:stage007,profile:profileKey,visualStyle:profileKey,spawn:[stage007,bx,by+1.04,bz],owls:agentSites.slice(0,15),fastTravel:agentSites,worldSelectDiorama:{ring:'Cinema',profileKey,hoverVisualProfileBleed:profileKey,playSpaceId}})
+LevelManager.james_bond_007={isImplemented:false,chapters:[],triggers:agentSites.slice(0,15).map(([name,x,z])=>({name,x,z,active:false}))}

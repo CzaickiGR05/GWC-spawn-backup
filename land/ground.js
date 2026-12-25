@@ -66,8 +66,9 @@ export function outerNY(x,z){let wav=11*Math.sin(x*.042+z*.018)+8*Math.cos(z*.05
 }
 import {lake} from '../cunningham'
 import {ground as voxelGround} from '../overworld'
+import {height as spyHeight} from '../atlas007'
 import {height as metroHeight} from '../metro'
-export function column(x,z,space){if(space===14)return metroHeight(x,z);if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
+export function column(x,z,space){if(space===15)return spyHeight(x,z);if(space===14)return metroHeight(x,z);if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
 import {hill} from '../falls'
 import {coast} from '../magnolia'
 function mainland(x,z,space){if(space===13)return coast(x,z);if(space===11)return hill(x,z);if(space===10)return voxelGround(x,z);if(space===9)return lake(x,z);if(space===7&&z>2600){let a=x+5200,b=z-6000,r=Math.hypot(a,b),edge=1350+95*Math.sin(a*.009+b*.003)+52*Math.cos(.017*b)-r;if(edge< -160)return -32;let f=Math.min(1,Math.max(0,(r-196)/240)),n=Math.sin(a*.018+b*.011+1.4*Math.sin(.012*b))+.6*Math.cos(.028*b-.01*a);return Math.max(-32,Math.min(edge*.2,12+f*(26+15*n+4*Math.sin(a*.05+b*.063))+Math.min(1,Math.max(0,(r-162)/17))*.072*Math.sin(a*.61+b*.32))) }
@@ -146,6 +147,20 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
+ if(camera.space==15.){
+ let p=c.at.xz;let h=c.at.y;let g=surface(lawn,c,1.72);let r=surface(road,c,5.);let s=surface(beach,c,4.);let rock=surface(court,c,6.);
+ let q=grained(p*.027).rg;let slope=1.-c.normal.y;let fleck=grained(p*.006).x;let hot=p.y>220.||p.x>780.;
+ let shore=1.-smoothstep(1.2,5.7,h+q.r);let scree=smoothstep(.08,.44,slope+.1*q.g)*smoothstep(4.,24.,h);
+ let snow=smoothstep(105.,165.,h+fleck*24.-slope*55.)*step(p.y,-503.);
+ var turf=mix(vec3f(.106,.202,.046),vec3f(.029,.103,.033),fleck);
+ if(p.x< -1170.&&p.y< -201.){turf=mix(vec3f(.134,.161,.046),vec3f(.184,.089,.085),smoothstep(.26,.82,fleck));}
+ if(hot){turf=mix(vec3f(.034,.123,.029),vec3f(.106,.195,.072),fleck);}
+ var base=turf*(.48+g.color.g*1.65+q.x*.3);var n=g.normal;
+ base=mix(base,vec3f(.17,.152,.14)*(.48+rock.color.r+q.y),scree);n=mix(n,rock.normal,scree);
+ base=mix(base,vec3f(.79,.85,.89)*(.83+.23*q.r+.07*r.color.r),snow);n=mix(n,s.normal,snow);
+ base=mix(base,s.color*vec3f(1.07,1.,.87),shore);n=mix(n,s.normal,shore);
+ if(h<0.){base=mix(base,vec3f(.019,.114,.132),smoothstep(0.,6.,-h));}
+ return Lit(base,c.at,normalize(c.normal+.63*n),mix(.84,.48,smoothstep(.3,.84,snow)),0.,vec3f(0.));}
  if(camera.space==14.){
  let p=c.at.xz;let h=c.at.y;let tile=surface(road,c,4.);let lawnA=surface(lawn,c,1.38);let jungle=p.x>740.&&p.y>220.;let grit=grained(p*.023).x;let fleck=grained(p*.47).x;
  let turfD=distance(camera.at,c.at);let mowing=select(.062*clamp(2.*sin(p.x*1.23+p.y*.24),-1.,1.)*(1.-smoothstep(43.,124.,turfD)),0.,jungle);let blades=clamp((lawnA.color.g-.18)*1.53,-.32,.58);var base=select(vec3f(.064,.132,.026),vec3f(.022,.077,.032),jungle)*(.66+grit*.43+fleck*.2+blades+mowing);

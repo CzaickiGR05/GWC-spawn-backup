@@ -1,7 +1,6 @@
 import {context as c,groups,output} from 'lib/sound/core'
 import {sound} from 'lib/sound'
-// Replace with import {zoneAt} from './atlas007' when the survey lands.
-const zoneAt=()=> 'riviera'
+import {zoneAt} from './atlas007'
 const beds={
  scotland:'cdn/sfx-scottish-moor-heather-rustling-wind-loch-rippling-water-distant-curlew-loop.mp3',
  alps:'cdn/sfx-alpine-mountain-breeze-whistling-through-firs-distant-waterfall-loop.mp3',
