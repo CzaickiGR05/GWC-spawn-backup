@@ -83,9 +83,9 @@ function coat(g){
 // Last sections through the quarter, vamp and almond toe
 function oxford(g){
  const last=[[-228,0,-59],[-225,17,-43],[-218,32,-33],[-199,44,-26],[-172,51,-23],[-145,55,-20],[-119,54,-13],[-94,49,1],[-71,45,17],[-49,44,35],[-27,45,45],[0,46,43],[33,45,27],[56,41,21],[68,29,12],[74,16,0],[77,0,-32]]
- function upper(z,t,out=0){let [,r,h]=row(last,z),a=cos(t),d=sin(t);return [(r+out)*Math.sign(d)*abs(d)**.8,-62+(h+62)*(a>0?.31+.69*a**.8:.31*(1+a)),z]}
+ function upper(z,t,out=0){let [,r,h]=row(last,z),a=cos(t),d=sin(t);return [(r+out)*Math.sign(d)*abs(d)**(a<0?.18:.8),-62+(h+62)*(a>0?.31+.69*a**.8:.31*(1+a)**3),z]}
  g.color('#101117').roughness(.178).smooth(1).parametric((u,v)=>upper(last[Math.round(v*(last.length-1))][0],u*T),32,last.length-1)
- g.color('#191820').roughness(.42);g.parametric((u,v)=>{let [z,r]=last[Math.round(v*(last.length-1))],t=T*u,a=cos(t),f=max(0,min(1,(z+111)/86));return [(r+3)*(1-.06*a*a)*Math.sign(sin(t))*abs(sin(t))**.33,-73+8*f+12*Math.sign(a)*abs(a)**.36+max(0,-z-183)*.25,z]},20,last.length-1)
+ g.color('#191820').roughness(.42);g.parametric((u,v)=>{let [z,r]=last[Math.round(v*(last.length-1))],t=T*u,a=cos(t),f=max(0,min(1,(z+111)/86));return [r*1.04*(1-.06*a*a)*Math.sign(sin(t))*abs(sin(t))**.33,-72+9*f+14*Math.sign(a)*abs(a)**.36+max(0,-z-183)*.25,z]},20,last.length-1)
  g.color('#101114').box([-40,-88,-7],[40,-66,64],6)
  for(let s of [-1,1]){
  path(g,v=>upper(-161+v*6,s*v*1.77,1),16,1.2,'#292933')
