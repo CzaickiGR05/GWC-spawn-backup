@@ -159,6 +159,16 @@ fn fragment(c:VertexOutput)->Lit{
  base=mix(base,vec3f(.17,.152,.14)*(.48+rock.color.r+q.y),scree);n=mix(n,rock.normal,scree);
  base=mix(base,vec3f(.79,.85,.89)*(.83+.23*q.r+.07*r.color.r),snow);n=mix(n,s.normal,snow);
  base=mix(base,s.color*vec3f(1.07,1.,.87),shore);n=mix(n,s.normal,shore);
+ // Saigon: mineral paving, shaded service lanes and the old market's terracotta apron.
+ if(p.x>1196. && p.y> -114. && p.y<996.){
+  let distSG=length((p-vec2f(1656.,357.))*vec2f(.92,1.));
+  let built=(1.-smoothstep(336.,520.,distSG+fleck*57.))*(1.-shore)*(1.-scree);
+  let gridSG=abs(fract(p/28.)-.5)*28.;let curb=max(gridSG.x,gridSG.y);
+  let groutSG=abs(fract(p*vec2f(.58,1.16))-.5);
+  let paving=vec3f(.418,.368,.313)*(.76+.32*rock.color.g+.15*q.y-.16*smoothstep(.46,.5,max(groutSG.x,groutSG.y)));
+  let service=vec3f(.179,.169,.161)*(.7+.44*r.color.r+.11*q.x);
+  base=mix(base,mix(paving,service,smoothstep(11.7,12.,curb)),built);n=mix(n,rock.normal,built*.78);
+ }
  let market=min(min(length((p-vec2f(594.,-24.))*vec2f(.66,1.)),length((p-vec2f(1584.,480.))*vec2f(.69,1.))),min(length((p-vec2f(-1596.,720.))*vec2f(.65,1.)),length((p-vec2f(1770.,-426.))*vec2f(.85,1.))));
  let plaza=(1.-smoothstep(47.,52.,market+q.x*2.))*(1.-shore)*(1.-scree);
  let slab=abs(fract(p*vec2f(.83,1.66))-.5);let joint=smoothstep(.47,.5,max(slab.x,slab.y));
