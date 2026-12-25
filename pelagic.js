@@ -10,8 +10,8 @@ export function mesh(m,l,t){build(m,g=>{
  function turn(x,y,z,a,f){g.save().translate(x,y,z).rotate(0,a,0);f();g.restore()}
  function rail(x,z,d,y=0){if(!F)return;for(let u=0;u<=d;u+=2)B(S,x,y,z+u,.07,1.1,.07);for(let j of [.42,1.05])B(j>1?W:S,x,y+j,z,.1,.08,.1),T(j>1?W:S,[x,y+j,z],[x,y+j,z+d],.055)}
  // shared stern landing, inclined gangway and flight deck
- if(i===0||i===13){let w=i?12:18
- B(i?'oceanWood:#dbaa71':'oceanSteel:#617985',0,-.44,-15,w*2,.44,50,.08);B(S,0,-1,18,19,.99,16,.15);C(D,0,0,17,8.8,.018,8.8,48);ring(Y,0,.02,17,6.8,.13);for(let s of sign){B(W,s*1.6,.024,17,.65,.02,5.8);rail(w*s,-39,48);for(let j=0;j<8;j++)O('+'+L,s*8.6*cos(j*.39),.06,17+8.6*sin(j*.39),.12)}B(W,0,.03,17,3,.02,.66)
+ if(i===0){let w=18
+ B('oceanSteel:#617985',0,-.44,-15,w*2,.44,50,.08);B(S,0,-1,18,19,.99,16,.15);C(D,0,0,17,8.8,.018,8.8,48);ring(Y,0,.02,17,6.8,.13);for(let s of sign){B(W,s*1.6,.024,17,.65,.02,5.8);rail(w*s,-39,48);for(let j=0;j<8;j++)O('+'+L,s*8.6*cos(j*.39),.06,17+8.6*sin(j*.39),.12)}B(W,0,.03,17,3,.02,.66)
  B('oceanWood:#98603c',0,-5.2,47,21,1,10,.14);g.save().translate(0,-2.1,34).rotate(.257,0,0);B(S,0,-.6,0,7,.6,16.7);for(let s of sign)rail(s*3.35,-8,16);g.restore()
  for(let s of sign)for(let x of [5,9]){C(D,s*x,-6,47,.28,2.4);C(W,s*x,-3.7,47,.33,.14)}
  }
@@ -27,19 +27,6 @@ export function mesh(m,l,t){build(m,g=>{
  for(let j=0;j<24;j++)turn(0,0,-20,j*PI/12,()=>{B(D,0,12,24.35,.5,3,1);if(F){let pts=[];for(let k=0;k<8;k++)pts.push([0,15+16*sin(k*.2),24*cos(k*.2)]);ink(D).tube(pts,.21,5)}
  if(j%3!==1)return;T(D,[0,13,21],[0,20,36],3,2.4);T(S,[0,21,36],[0,-11,50],2.9,1.5);O(A,0,20,36,3.45);ring('+'+L,0,20,36,3.45,.22);for(let s of sign)T(W,[s*1.8,16,36],[s*1.3,-5,45],.42,.28)})
  C(D,0,29,-20,10,3,7);C(L,0,32,-20,6,.4);C(S,0,32.4,-20,7,2,3);C(S,0,34,-20,.42,9,.1);O('+'+R,0,43,-20,.31)
- }
- if(i===13){
- // knife prow with boot stripe
- for(let s of sign){let p=(z,r,y)=>[s*r,y,z],rows=[[25,9],[9,12],[-45,12],[-58,10],[-67,6.8],[-76,.12]]
- for(let j=1;j<rows.length;j++){let [z,r]=rows[j-1],[v,b]=rows[j];for(let [h,k,c] of [[-8,-4.8,D],[-4.8,-4.35,R],[-4.35,-3.5,W],[-3.5,-2.8,A],[-2.8,-.03,W]]){let u=(z,r,y)=>p(z,r+y*.19,y);ink(c).quad(u(z,r,h),u(v,b,h),u(v,b,k),u(z,r,k))}if(j>=4)ink('oceanWood:#dbaa71').quad(p(z,0,0),p(v,0,0),p(v,b,0),p(z,r,0))}
- if(F)for(let j=0;j<18;j++)O(A,s*11.8,-1.55,6-j*2.8,.16,.36,.36,8)}
- B(W,0,-5,24.96,17,4,.3);B('oceanWood:#dbaa71',0,-.4,-49,24,.4,18)
- for(let j=0;j<4;j++){let w=18-j*1.35,d=42-j*8,z=-28-j*1.3,y=j*3.6;B(W,0,y,z,w,3.6,d,.48);B(A,0,y+.92,z,w+.12,2,d+.16,.45);B(W,0,y+3.06,z,w+2,.54,d+3,.23)
- for(let s of sign){rail(s*(w/2+.9),z-d/2,d,y+3.6);if(F)for(let k=1;k<d;k+=3)B(W,s*w/2,y+.82,z-d/2+k,.27,2.3,.32)}for(let x=-6;x<=6;x+=3)B(Y,x,y+.9,z+d/2,.14,2.2,.34)}
- for(let s of sign){O(W,s*4,15,-34,2);C(D,s*3,14,-28,1.77,4,1.47);C(Y,s*3,16,-28,1.7,.5);for(let j=0;j<4;j++){let x=s*8,z=-3+j*3;B('oceanWood:#74462c',x,0,z,3,.44,1.5,.19);B(W,x,.44,z,3,.21,1.49,.1);B(R,x+s,.64,z,.85,.28,1.31,.12)}}C(S,0,14,-32,.86,12,.12);for(let j=0;j<3;j++)B(W,0,19+2*j,-32,10-j*2,.25,.62);O('+'+R,0,26,-32,.2)
- B(D,0,0,-6.84,6,3,.25);for(let x of [-2,0,2]){B(Y,x,.1,-6.68,1.86,2.78,.16);B(A,x,.18,-6.57,1.65,2.54,.09)}
- // open air gaming tables
- for(let x of [-4,4]){C(D,x,0,4,.36,1);C(Y,x,.94,4,1.65,.12);C('#14755b',x,1.06,4,1.54,.04);ring(W,x,1.1,4,1,.014);for(let j=0;j<6;j++){let a=x+2*cos(j*PI/3),b=4+2*sin(j*PI/3);C(S,a,0,b,.1,.54);C(R,a,.54,b,.37,.16);C(j%2?R:W,(x+a)*.5,1.1,(4+b)*.5,.084,.14)}}
  }
  if(i===3||i===11){let karst=i===11
  function cliff(x,z,h,r){let a=karst?'oceanRock:#a29574':'oceanCast:#474747';C(a,x,-4,z,r*.75,h*.61,r,9);C(a,x,h*.61-4,z,r,h*.4,r*.65,9);O(G,x,h-4,z,r*.66,r*.33,r*.67,9);if(F)for(let k=0;k<9;k++){let u=x+r*.72*sin(k*.7),v=z+r*.72*cos(k*.7);C(a,u,1,v,r*.24,h*(.7+.23*sin(k*13)),r*.14,6);O('#324f25',u,h*.41,v,r*.31,r*.19,r*.32,7)}}
