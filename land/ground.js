@@ -1,3 +1,4 @@
+import {surveyInk} from "../surveyInk"
 import {north} from '../alberta'
 import {west,routeZ} from '../pacific'
 import {highway,linkWG,spanAt} from '../linksNY'
@@ -130,7 +131,7 @@ stripe(9.6,'#222');stripe(8.7,'#888');stripe(8.05,'white');stripe(7.26,'#0ff');s
 // Both consumers read only one scalar. Keep the original texel grid and seed.
 function shellMap(){let data=new Uint8Array(2048*2048);for(let j=0,seed=217;j<data.length;j++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[j]=seed>>>24}return {source:data,size:[2048,2048],format:'r8unorm',mipLevelCount:12}}
 function laneMap(){let data=new Uint8Array(4096*3072);for(let y=0;y<3072;y+=128){let a=pen.getImageData(0,y,4096,128).data;for(let n=0;n<a.length;n+=4)data[y*4096+n/4]=Math.max(a[n],a[n+1])}return {source:data,size:[4096,3072],format:'r8unorm',mipLevelCount:13}}
-export const textures={shellDust:shellMap(),amityPaint:laneMap()}
+export const textures={civicMap:{source:surveyInk()},shellDust:shellMap(),amityPaint:laneMap()}
 // Distance to the lane in metres, independent of texture texels.
 let segments=[]
 for(let path of roads){let [x,z]=path[0],run=0
@@ -145,7 +146,16 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
- if(camera.space==14.){let a=surface(grass,c,5.);let h=c.at.y;let g=mix(vec3f(.18,.34,.07),vec3f(.025,.22,.066),smoothstep(720.,920.,c.at.x));let rock=smoothstep(.15,.5,1.-c.normal.y)+smoothstep(54.,113.,h);let col=mix(mix(vec3f(.82,.62,.32),g,smoothstep(2.,4.8,h)),vec3f(.105,.083,.078),saturate(rock));return Lit(col*(.71+grained(c.at.xz*.043).x*.32+a.color.g),c.at,normalize(c.normal+a.normal*.18),.84,0.,vec3f(0.));}
+ if(camera.space==14.){
+ let p=c.at.xz;let h=c.at.y;let tile=surface(road,c,4.);let lawnA=surface(grass,c,6.);let jungle=p.x>740.&&p.y>220.;let grit=grained(p*.023).x;let fleck=grained(p*.47).x;
+ var base=select(vec3f(.088,.145,.042),vec3f(.022,.077,.032),jungle)*(.68+grit*.51+lawnA.color.g*.37);
+ let city=p.x> -353.&&p.x<646.&&p.y> -350.&&p.y<340.&&(p.x<125.||p.y> -118.)&&(p.x> -150.||p.y> -155.);
+ if(city||distance(p,vec2f(342.,364.))<48.){base=vec3f(.33,.283,.239)*(.79+tile.color.r*.6+fleck*.14);if(min(fract(p.x/3.),fract(p.y/3.))<.019){base*=.72;}}
+ if(p.y>302.&&p.x<40.&&p.x> -710.){base=vec3f(.108,.098,.092)*(.49+fleck+tile.color.r);}
+ let rock=max(smoothstep(.062,.36,1.-c.normal.y),smoothstep(49.,95.,h));base=mix(mix(vec3f(.69,.46,.22),base,smoothstep(1.5,4.6,h)),vec3f(.062,.051,.049)*(.46+grit+fleck*.32),rock);
+ let ink=civicMap((p+vec2f(1080.,800.))/vec2f(2560.,1600.)).rgb;
+ if(ink.r>.13&&h>1.){base=select(vec3f(.28,.24,.2),vec3f(.047,.052,.061),ink.r>.68)*(.76+tile.color.r);if(ink.r<.36){base=vec3f(.21,.128,.057)*(.7+grit);}if(ink.g>.45){base=select(vec3f(.93,.52,.06),vec3f(.8,.78,.71),ink.b>.35);}}
+ return Lit(base,c.at,normalize(c.normal+select(lawnA.normal,tile.normal,city||ink.r>.1)*.19),.81,0.,vec3f(0.));}
  if(camera.space==13.){let p=c.at.xz;let x=p.x;let z=p.y;let a=surface(road,c,4.);let n=grained(p*.29).r;let dx=abs(x-60.*round(x/60.));let dz=min(min(abs(z-165.),abs(z+108.)),min(abs(z-45.),abs(z-123.)));let d=min(dx,dz);var col=vec3f(.09,.152,.065);var rough=.89;
  if(abs(x)>307.||z< -115.||z>172.){col=select(vec3f(.38,.245,.143),vec3f(.72,.49,.261),c.at.y<3.9);if(z< -116.&&abs(z+132.+9.*sin(x*.052))<2.6){col=vec3f(.58,.36,.21);}}
  else if(d<4.4||abs(z)<9.||z> -47.&&z<38.||z> -80.&&x> -178.&&x<58.&&z< -46.||x>60.&&x<120.&&z>45.&&z<123.){col=vec3f(.068,.078,.099)+a.color*.13;rough=.33;if(abs(z)<.42&&abs(z)>.12&&dx>5.||abs(z)<9.&&dx<.1&&abs(z)>8.){col=vec3f(.93,.49,.06);}if(abs(abs(z)-4.5)<.08&&fract(x/6.)<.47||abs(dx-6.)<1.3&&abs(z)<8.&&fract(z)>.47||abs(abs(z)-8.6)<.09&&dx>5.){col=vec3f(.73);}}

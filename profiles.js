@@ -1,6 +1,6 @@
 export const buffers={winterUniform:new Float32Array([1,0,0,0])}
 // World-level scene treatment. Custom styles can replace either function independently.
-export const profiles={the_incredibles:{sun:[-.82,-.73,0],intensity:2.65,angle:.014,hoverVisualProfileBleed:{ink:[.93,.43,.15],intensity:.83,grain:0}},
+export const profiles={the_incredibles:{sun:[-.82,-.59,-.31],intensity:2.22,angle:.014,hoverVisualProfileBleed:{ink:[.99,.56,.21],intensity:.83,grain:0}},
  lake:{sun:[-Math.atan2(.166,Math.hypot(.18,1)),Math.atan2(.18,-1),0],intensity:.62,angle:.007,hoverVisualProfileBleed:{ink:[.095,.245,.5],intensity:.42,grain:.006}},
  voxel:{sun:[-.88,.67,0],intensity:2.14,angle:.005,hoverVisualProfileBleed:{ink:[.19,.56,.93],intensity:1.88,grain:0}},
  gremlins:{hoverVisualProfileBleed:{ink:[.056,.168,.54],intensity:.63,grain:.003}},
