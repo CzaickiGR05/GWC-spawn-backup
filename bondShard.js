@@ -8,7 +8,7 @@ export const bondVertex=`if(miniature(k)==8.||miniature(k)==1008.){
 }`
 export const bondFragment=`if(miniature(c.thing)==8.||miniature(c.thing)==1008.){
  let p=c.local/max(.001,size_y(c.thing));let t=camera.time;
- if(c.color.a>.73&&c.color.a<.89 && c.normal.y>.6){
+ if(c.color.a>.73&&c.color.a<.89 && abs(c.normal.y)>.6){
   let ripple=sin(p.z*104.+sin(p.x*24.+t)*1.9+t*3.)*.54+.46*sin(p.z*78.-t*2.+p.x*6.);
   let reef=1.-smoothstep(.34,.97,length(p.xz-vec2f(-.58,.18)));
   s.emissive+=vec3f(.01,.37,.39)*(.27+reef+.24*ripple)+vec3f(.62,1.,1.)*smoothstep(.79,1.,ripple);
@@ -30,14 +30,14 @@ export function bondShard(g,far,r){
  radial=(x,y,z,a,d)=>[x+d*Math.cos(a),y,z+d*Math.sin(a)]
  // Three split geodes. Dark tapered basalt faces and a thin turquoise water cap.
  g.flat()
- for(let [x,z,rad,h] of [[-.65,.16,.89,1.35],[.72,.12,.82,1.07],[.01,-.61,.88,1.64]]){
+ for(let [x,z,rad,h] of [[-.65,.16,.89,1.35],[.72,.12,.82,1.07],[.01,-.61,.88,1.64],[.025,.76,.74,.94]]){
   let edge=[],base=[],N=far?9:16
   for(let j=0;j<N;j++){let a=j*tau/N,d=rad*(.92+r()*.13);edge.push(radial(x,.04,z,a,d));base.push(radial(x,-.24-r()*.39,z,a+.13,d*.86))}
   for(let j=0;j<N;j++){
    let k=(j+1)%N,A=edge[j],B=edge[k],D=base[j],E=base[k],F=[x*.88,-h,z*.9]
    c(j%3?'#254263':'#0d5e75');g.tri(D,E,F);c(j%2?'#183155':'#39748e');g.tri(D,A,E);g.tri(A,B,E)
    c('#00779a',.29,.24);g.opacity(.8);g.tri(A,B,[x,.04,z]);g.opacity(1)
-   if(!far){c(j%5?ink:teal);p(D[0],D[1]-.17-r()*.5,D[2],0,.19,.64,5)}
+   if(!far){c(j%5?ink:teal);let depth=.24+r()*.48;p(D[0],D[1]-depth,D[2],0,.19,depth+.09,5)}
   }
  }
  // snow cornices above dark rock spurs
@@ -61,7 +61,7 @@ export function bondShard(g,far,r){
  for(let x of [-.48,0,.48]){let center=x===0,y=center?.74:.81,w=center?.206:.129
  c(cream);b(x,.22,0,w*2,y-.22,.29);c(gold,.6);b(x,y,0,w*2+.042,.036,.33);c(teal);ball(x,y+.035,0,w*1.08,.16,.157);c(gold,.91);p(x,y+.17,0,.046,0,.142,6)
  c(ink);b(x,.22,.151,w*1.34,.274,.018);ball(x,.494,.155,w*.67,w*.67,.017)
- if(!far){c(gold,1.4);b(x,.259,.166,w*.94,.241,.018);c(red);b(x,.436,.19,w*1.47,.036,.133);c(cream);for(let s of [-1,1])p(x+s*w*.83,.22,.17,.021,.021,.43,7)}
+ if(!far){c(teal);b(x,.62,.15,w*.9,.084,.019);c(gold,1.4);b(x,.259,.166,w*.94,.241,.018);c(red);b(x,.436,.19,w*1.47,.036,.133);c(cream);for(let s of [-1,1])p(x+s*w*.83,.22,.17,.021,.021,.43,7)}
  }
  if(!far){for(let x of [-.29,.29]){c(ink);b(x,.28,.054,.112,.245,.022);c(gold,1);b(x,.305,.072,.068,.16,.012)}
  c(red);b(0,.23,.36,.178,.012,.41);for(let x of [-.53,-.34,.34,.53]){let z=.58-Math.abs(x)*.39;c('#955430');p(x,.225,z,.068,.082,.089,6);c('#287051');ball(x,.42,z,.079,.161,.081)}
@@ -72,7 +72,7 @@ export function bondShard(g,far,r){
  c(ink,.16,.4);ball(X,.61,Z,.446,.395,.446);c(steel,.22,.51);p(X,.58,Z,.478,.485,.088);c(blue,1.46);p(X,.67,Z,.44,.414,.076);c('#264966',.29,.51);ball(X,.727,Z,.42,.298,.42);c(steel);p(X,.734,Z,.453,.453,.038);p(X,.999,Z,.145,.106,.064);c(red,2);p(X,1.062,Z,.033,.024,.067,6)
  if(!far)for(let j=0;j<12;j++){let a=j*tau/12;c(ink);line(radial(X,.67,Z,a,.44),radial(X,.75,Z,a,.426),.017);c(steel,.24,.46);line(radial(X,.762,Z,a,.418),radial(X,.913,Z,a,.335),.012);line(radial(X,.913,Z,a,.335),radial(X,1.012,Z,a,.122),.012)}
  // Tender with flared prow, raked glazing and twin radomes
- g.save();g.opacity(.4);g.translate(-.02,.032,1.035);g.rotate(0,-.16,0)
+ g.save();g.opacity(.4);g.translate(-.02,.045,1.019);g.rotate(0,-.16,0)
  function deck(x,y,w,d,h,flare){g.hull([[x-w,y,-d],[x-w,y,d],[x+w*.6,y,d],[x+w*.6,y,-d],[x+w,y,0],[x-w,y+h,-d],[x-w,y+h,d],[x+w*.62,y+h,d],[x+w*.62,y+h,-d],[x+w+flare,y+h,0]])}
  c(ink);deck(0,-.044,.41,.133,.139,.132);c(snow);deck(0,.094,.412,.135,.033,.134);c(cream);deck(-.061,.126,.293,.113,.06,.024);c(ink);deck(-.061,.186,.286,.109,.067,-.075);c(snow);deck(-.121,.25,.247,.12,.036,.028);c(steel);p(-.13,.28,0,.036,.009,.18,6);if(!far){c(gold,1);for(let i=0;i<8;i++)b(-.35+i*.078,.051,.133,.037,.019,.009);c(snow);for(let x of [-.22,-.054])ball(x,.307,0,.048,.047,.048)}g.restore()
 }
