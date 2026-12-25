@@ -65,12 +65,12 @@ function close(p,i){let s=p.relay,v=p.voyage;destroy(s.root);p.relay=null
  p.spTouchDive=p.spTouchHold=p.spTouchPerch=false;p.spEmote=null;p.spActionUntil=0;v.spPose=0;surfaceSwap(p,v.hero,i);reveal();v.hero=i;v.panic=!i&&p.motion.move.swims;remember(v);dress(p,i);tick(.82)
 }
 export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,ready=can(p)
- const touch=pointer.touch,diving=v.hero===3&&p.motion.move.airborne&&!v.spSwap.held&&!v.seat&&!p.deck
+ const cruising=v.hero===26&&p.rad?.fly&&!v.seat&&!p.deck, touch=pointer.touch,diving=v.hero===3&&p.motion.move.airborne&&!v.spSwap.held&&!v.seat&&!p.deck
  hot.style=ready&&!s?abs+mid+font+`right:calc(env(safe-area-inset-right) + 10px);bottom:${touch?Math.min(286,canvas.height-105):64}px;z-index:38;${smokedPanel}border:1px solid #9ac7dc66;border-radius:3px;color:#dff5ff;font-size:12px;height:${touch?44:26}px;padding:0 12px;cursor:pointer;`:'display:none'
- hot.text=touch?'SWAP':diving&&v.padCheck.label?'L3   DIVE':v.padCheck.label?'L3   SWAP':'X   SWAP'
+ hot.text=touch?'SWAP':cruising&&v.padCheck.label?(p.rad.cruise?'L3   BRAKE':'L3   BOOST'):diving&&v.padCheck.label?'L3   DIVE':v.padCheck.label?'L3   SWAP':'X   SWAP'
  if(!ready){if(s)close(p);return false}
  remember(v)
- if(!s){if((!v.quick.pressed||diving)&&!hot.press.pressed)return false;show(p,hot.press.pressed);return true}
+ if(!s){if((!v.quick.pressed||diving||(cruising&&!v.spSwap.held))&&!hot.press.pressed)return false;show(p,hot.press.pressed);return true}
  if(w!==s.w||h!==s.h||n.pause||n.back||s.cancel.press.pressed){close(p);return true}
  let index=s.index,dx=pointer.x-s.cx,dy=pointer.y-s.cy
  const hover=pointer.x!==s.ox||pointer.y!==s.oy
