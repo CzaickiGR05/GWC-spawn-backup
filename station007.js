@@ -52,4 +52,4 @@ export function step(dt){let p;for(let q of having('player','voyage'))if(q.playe
  else if(code.startsWith('Leap')){leap={start:t};p.rotation.y=PI;mainCamera.eye.look.turn=PI;mainCamera.eye.look.tilt=-.31;sound('cdn/sfx-fast-rushing-wind-whoosh.mp3')}
  else{let q=code.startsWith('Raise'),[,X,Z,Y]=sites[q?15:11];clear(targets);if(!q){engaged=!engaged;if(beam){destroy(beam);beam=null}if(engaged)beam=art(9,X+22,Y+22,Z-22)}if(q||engaged){remaining=5;for(let j=0;j<5;j++){let o=art(q?5:6,X+(j-2)*2.2,Y,Z-(q?18:15)-Math.abs(j-2),0,targets);o.base=Y;o.start=t+j*.075;o.valeHP=1}}say(q?'Q BRANCH   /   5 TARGETS':engaged?'SOLAR ARRAY   /   LIVE':'SOLAR ARRAY   /   OFFLINE');sound('cdn/sfx-servo-motor-hydraulic-switch-clank.mp3')}}}
  if(until>t){hint.style=cueGlass+'bottom:22%;z-index:130;';hint.text=notice}
-}}
+}
