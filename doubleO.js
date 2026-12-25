@@ -8,7 +8,7 @@ function pose(o,p,dt){
  let bank=ease('turnTux',max(-1,min(1,dr/max(.02,dt)*.3)))*h,attack=j.end>t?j.combo:-1,prog=clamp(1-(j.end-t)/.46)||0,force=arc(prog*1.15)**2,load=j.reload>t,mag=load?1-(j.reload-t)/1.2:0,ult=j.um>t?2.6-j.um+t:-1,toss=j.toss>t?1-(j.toss-t)/.45:ult>=0&&ult<1?ult/.95:-1
  let aiming=(j.aim>t||p?.shoulder||load)&&!seat&&attack<0&&ult<0&&!j.drop&&!swim,draw=ease('drawTux',aiming?1:0,21),recoil=clamp(1-(t-(j.shot??-10))/.16)**2,tilt=aiming&&p.player===me?mainCamera.rotation.x:0,watch=j.scan>t,braced=j.drop,land=clamp(((j.land||0)-t)*5),vault=j.vault>t
  let stand=!air&&!seat&&!swim&&!braced&&draw<.05&&attack<0&&ult<0&&gesture<0&&toss<0,loop=t%8,act=watch?1:j.victory>t?2:stand&&loop>5.65&&h<.05?Math.floor(t/8)%3:-1,weight=watch||j.victory>t?1:act>=0?arc((loop-5.65)/2.35):0
- let sit=seat?smooth(p.climb??1):0,bike=[24,26,80].includes(seat?.motorArt),shift=sin(t*1.36)*.011*(1-h),twist=ease('torque',attack>=0?(attack===0?-.56:.71)*sin(PI*(prog*1.6-.15)):draw*.27+.13*q*h+(studio?.15:0),24),pitch=ease('bend',sit*(bike?-.34:-.08)-.21*h-.09*run-.35*land-(braced?.6:0)-force*.19+(v?.hit||0)*.4+(swim?-1.13:0),20)
+ let sit=seat?smooth(p.climb??1):0,bike=[24,26,80].includes(seat?.motorArt),shift=sin(t*1.36)*.006*(1-h),twist=ease('torque',attack>=0?(attack===0?-.56:.71)*sin(PI*(prog*1.6-.15)):draw*.27+.13*q*h+(studio?.15:0),24),pitch=ease('bend',sit*(bike?-.34:-.08)-.21*h-.09*run-.35*land-(braced?.6:0)-force*.19+(v?.hit||0)*.4+(swim?-1.13:0),20)
  let y=.95-.34*sit+.004*sin(t*3)-h*.033*(1+cos(phase*2))-.16*land-(air?.09:0),dy=cos(pitch),dz=sin(pitch),lean=shift+.048*bank
  let chest=(x,b,z)=>[lean+x*cos(twist)+z*sin(twist),y+b*dy-z*dz,b*dz+z*cos(twist)-x*sin(twist)]
  function bit(type,data,A,X=0,Y=0,Z=0,w=1){let b=o.bits[i++]??=spawn({at:[o,...A],passable:true,rotation:[0,0,0],size:[1,1,1],[type]:data});b[type]=data;b.at=[o,...A];b.rotation=[X,Y,Z];b.size=[w,w,w];return b}
@@ -19,17 +19,17 @@ function pose(o,p,dt){
  bit('connery',{blink,look,brow:.08+.69*weight+.15*sin(t*1.9)**2,speech:speak?.12+.84*sin(t*14)**2:0,smirk:gesture===3?1:.24+weight*.54},head,pitch*.36+tilt*draw*.65-(act===1?.46*weight:0)+(gesture===3?.18:0),.25*look+twist*.24+(seat?.turnInput||0)*.33,.02+.02*sin(t))
  let ux=(m?.x||0)*cos(r)-(m?.z||0)*sin(r),uz=(m?.z||0)*cos(r)+(m?.x||0)*sin(r)
  for(let s of [-1,1]){
-  const right=s>0,X=.097*s,step=phase+(right?0:PI),lift=max(0,cos(step)),stride=(.395+.28*run)*sin(step)*h,idle=(1-h)*s*.077
-  let F=[X+s*(.045*(1-h))-(ux/max(.1,spd))*stride,.088+h*lift*(.15+.16*run),idle-uz/max(.1,spd)*stride]
+  const right=s>0,X=.084*s,step=phase+(right?0:PI),lift=max(0,cos(step)),stride=(.395+.28*run)*sin(step)*h,idle=(1-h)*s*.039
+  let F=[X+s*(.034*(1-h))-(ux/max(.1,spd))*stride,.088+h*lift*(.15+.16*run),idle-uz/max(.1,spd)*stride]
   if(air)F=[X,.23+(right?.17:0)+(vault?.11:0),right?-.22:.24];if(braced)F=[X,right?.08:.24,right?-.16:.22]
   if(attack===2&&right)F=[X,.088+.4*force,-.17*force]
   if(swim)F=[X,.85+.18*s*sin(8*t),.79]
   if(p&&!seat&&!air&&!swim&&!braced){let a=p.at,b=raycast([a.space,a.x+F[0]*cos(r)+F[2]*sin(r),a.y-.49,a.z-F[0]*sin(r)+F[2]*cos(r)],[0,-1,0],.78,p);F[1]+=ease('plant'+s,b?.at?max(-.18,min(.21,b.at.y-a.y+.94)):0,28)}
   F=blend(F,[s*(bike?.25:.16),.085,bike?.02:-.53],sit)
   let K=[(F[0]+X)*.5,(F[1]+y)*.5+.2*sit,F[2]*.48-.043-.14*h*lift-.16*land-.2*sit-(air?.16:0)-(right&&attack===2?force*.33:0)]
-  limb([X,y,0],K,F,true,s);bit('savile',{part:1,sway:0},F,swim?-1:-lift*h*.44,-.115*s)
-  let A=chest(s*.214,.55,0),E=[s*.31,y+.25,A[2]+.053-.12*s*q*h],H=[s*.292,y-.03+.23*run,A[2]-.094-.285*s*q*h],grasp=1,roll=-s*.075,rx=.09+.63*run
-  if(studio){H=[s*.071,y+.13,-.196];E=[s*.322,y+.246,.034];roll=-s*.81;rx=.22}
+  limb([X+lean,y,0],K,F,true,s);bit('savile',{part:1,sway:0},F,swim?-1:-lift*h*.44,-.115*s)
+  let A=chest(s*.209,.521,0),E=[s*.31,y+.25,A[2]+.053-.12*s*q*h],H=[s*.292,y-.03+.23*run,A[2]-.094-.285*s*q*h],grasp=1,roll=-s*.075,rx=.09+.63*run
+  if(studio){H=[s*.083,y+.154+(right?.028:0),-.186-(right?.029:0)];E=[s*.322,y+.246,.034];roll=-s*.61;rx=.24}
   if(air){H=[s*.39,y+.18+s*.17,-s*.22];if(vault&&right)H=[.31,y-.015,-.25]}
   if(swim){let e=t*5.8+s*1.57;H=[s*.29,y+.47*cos(e),-.53-.5*sin(e)];grasp=0}
   if(act>=0){let target=act===2?right?[-.125,y+.521-.133*weight,-.18]:[-.29,y,-.07]:[s*.074,y+(act===1?.39:.22),-.315];H=blend(H,target,weight);roll-=s*weight*.89;rx+=.3*weight}
@@ -48,7 +48,7 @@ function pose(o,p,dt){
   for(let k=0;k<3;k++)E[k]=ease('arm'+s+'d'+k,E[k],30)
   limb(A,E,H,false,s);bit('cufflinks',3+grasp*2+(right?0:1),H,rx,0,roll)
   let U=E.map((x,k)=>x-H[k]);if(!right)bit('cufflinks',0,H,atan2(U[2],U[1]),0,-Math.asin(U[0]/max(.001,hypot(...U))))
-  else {let G=[H[0]-.02,H[1]-.04,H[2]-.064];bit('cufflinks',1,G,tilt+.16*recoil+arc(mag)*.24,arc(mag)*.47,0,draw>.41?1:.0001);bit('cufflinks',2,[G[0],G[1]-.038-.48*smooth((mag-.18)*3),G[2]],-mag*3,0,0,load&&mag>.18&&mag<.58?1:.0001)}
+  else {let G=[H[0]-.02,H[1]-.04,H[2]-.064];bit('cufflinks',1,G,tilt+.16*recoil+arc(mag)*.24,arc(mag)*.47,0,draw>.41?1:.0001);bit('cufflinks',2,[G[0],G[1]-.038-.135*(1-smooth((mag-.59)*3)),G[2]],-mag*3,0,0,load&&mag>.59&&mag<.89?1:.0001)}
  }
 }
 export function step(dt){for(let o of having('fitting'))if(o.tuxStudio)pose(o,null,dt)
