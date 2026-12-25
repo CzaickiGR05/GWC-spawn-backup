@@ -119,7 +119,7 @@ import {thorPhotos} from './odinson'
 const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
 const wardrobePrints=new Map([])
-function outfitKey(i,s){return i+':'+s.id+(i===25?':helenSilk3':i===24?':parrWeave3':i===23?':nikkiDrape6':i===22?':stripeBatch2':i===5?([191,192].includes(s.visualOverride?.mark)?':courtSilver1':':scoopedCollar'):'')}
+function outfitKey(i,s){return i+':'+s.id+(i===25?':helenSilk4':i===24?':parrWeave3':i===23?':nikkiDrape6':i===22?':stripeBatch2':i===5?([191,192].includes(s.visualOverride?.mark)?':courtSilver1':':scoopedCollar'):'')}
 export function studioPrint(i,s){return s&&wardrobePrints.get(outfitKey(i,s))}
 export function tileBust(i,s){return (i!==25&&i!==22&&headshots[s.id])||(s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s))}
 const trailPhotos=new Map([])
@@ -150,7 +150,7 @@ function model(slot,i,skin,point,height,turn,space=5){
 export function cleanup(s){for(let a of s.liveHeads||[])drop(a);if(s.beam)destroy(s.beam);if(s.toast){destroy(s.toast);s.toast=null}drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
 const headshots={"brody_beach": "cdn/value.be340c8e945aa17c1732f8a59a299c851726487f4d6efec5a51690d7ee2d3f59.webp", "quint_town": "cdn/value.4dc359435deb65201e5d78fcf1b88d17ab4b6e3553bbf4660647f6c5beea0a6b.webp", "cyclops_doomsday": "cdn/value.98c399ee863de70b496d6865699dee2418234bb0ba367034779d97d79e3b43ee.webp", "captain_america_comics_cap_wolf": "cdn/value.c5b5b63b4544e97c5c8e5709e625f6ac502588250e3e1d263e3905c87b9c0ff9.webp", "hulk_mcu_brand_new_day": "cdn/value.bbe763238cd5190de7999d0aef78b6bd8258ba9939b2fd09467f4b651b0347f5.webp", "standalone_classic": "cdn/value.c351aae6f502465475c7d793b1d21e560ca9ca5aeed8fcf40762c3e6f63ca74c.webp", "standalone_zombie": "cdn/value.48605c220e291035737524a9b4c24ce2b2a57eabcb50669859b587e6f6a37431.webp", "thor_mcu_vanaheim_battle": "cdn/value.b7c3e587979adc2d64e7f78b96c0be7655966b67983a76b00be1b6d5b13405e9.webp", "iron_man_comics_model_2": "cdn/value.6d984a43472b34c8dcbf3189bd09acb06139a7cc24a19774073c48d76807b195.webp", "doctor_doom_fan4stic": "cdn/value.e3ca187dd14947f1a1b5fc5f04e9eaa33acda63499e1fd2e02607a9a15eae5ea.webp", "dp_comics_iconic": "cdn/value.b7c4eb39121702f3a585f90a0bf6e6ba8a39c6a2036ec68d7957838ef506f623.webp", "mk_standalone_viking": "cdn/value.ba24f0a61302a24fe833d5da1f9ab449415bac32534bc9a6e7ed469252682d87.webp", "spiderman_comics_ditko": "cdn/value.a8a09bd3eaa61d2f65d0a3ca2015e166ed9f9636cc0e4775e5aa5b649e73d88f.webp", "superpro_iconic": "cdn/value.6ad4c627fce20ca4a2e4a0e859d142f6308280e2d7942aa9b0c8e517824c68f5.webp", "iron_monger_2008": "cdn/value.32b01f260baaf169fa2de95df6f6da66af5b1f28009b0430e0edd8a7136c1351.webp", "spider_gwen_sv_unmasked": "cdn/value.8f377de864b753447399fbfe8537d4881b48eb07d3b59b0b069364a3df2d2ddc.webp", "green_goblin_1967_cartoon": "cdn/value.d929aae0790be21edcb83a5b8785c4e60ce978da4943ff70e0d7541511d47cb2.webp", "venom_spumc": "cdn/value.45c39f12ac98985540b5f6c7b2b5ea24ff238f95896f54557b4576128be48b40.webp", "jason_nes": "cdn/value.245b2acd6d2211317327a7b4ccdb01b114482e9b7b0904f946042840dbab0c41.webp", "steve_default": "cdn/value.65f5859489260d9f76153ef57182ef0fcc461c95d4d607f96a46b8aff4bb0f51.webp", "scout_purple_soldier": "cdn/value.2178021a96e0e117418090999b6f90ac652579b52e929b7167599418bbae3bf9.webp", "spyro_concept": "cdn/value.dff7a2bc0a74a28b05ac0eb0578007aa315f7610bc7d6116b5d51cf002367e8b.webp"}
 const gallery=new Map([['24:the_incredibles:parrWeave3','cdn/value.d9a565a7d1597e2dea30362e99fa971770d36932865b9bb2336c5771aae8b47a.webp']])
-export function card(i,skin){return (i!==25&&i!==22&&headshots[skin.id])||gallery.get(i+':'+skin.id+(i===25?':helenSilk3':i===24?':parrWeave3':i===20?skin.shaderProfile:''))||tileBust(i,skin)||bust(i,skin)}
+export function card(i,skin){return (i!==25&&i!==22&&headshots[skin.id])||gallery.get(i+':'+skin.id+(i===25?':helenSilk4':i===24?':parrWeave3':i===20?skin.shaderProfile:''))||tileBust(i,skin)||bust(i,skin)}
 export function cardRevision(){return gallery.size}
 function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.height
  createImageBitmap(canvas,{hud:false}).then(im=>{
@@ -160,7 +160,7 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  for(let n=0;n<v.length;n+=64){let q=v[n]+v[n+1]+v[n+2];lo=Math.min(lo,q);hi=Math.max(hi,q)}
  if(hi-lo<65){s.start=time.now;if(s.i===20)s.age=0;return null}
  }return sheet.convertToBlob()
- }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id+(s.i===25?':helenSilk3':s.i===24?':parrWeave3':s.i===20?skin.shaderProfile:''),URL.createObjectURL(file));return}if(!s.closed&&file?.size){if(s.runway){wardrobePrints.set(outfitKey(s.i,skin),URL.createObjectURL(file));s.refresh=true;return}cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(e=>{s.printError=String(e);s.failed.add(skin)}).finally(()=>pending.delete(skin))
+ }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id+(s.i===25?':helenSilk4':s.i===24?':parrWeave3':s.i===20?skin.shaderProfile:''),URL.createObjectURL(file));return}if(!s.closed&&file?.size){if(s.runway){wardrobePrints.set(outfitKey(s.i,skin),URL.createObjectURL(file));s.refresh=true;return}cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(e=>{s.printError=String(e);s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
@@ -227,7 +227,7 @@ export function spin(s,dt){
 // Its existing 0.48 rad lens in studio 3 also supplies the quick-change wheel.
 let sitter=null
 export function portraitSession(list){
- let next=list?.find(([i,t])=>!gallery.has(i+':'+t.id+(i===25?':helenSilk3':i===24?':parrWeave3':i===20?t.shaderProfile:''))&&!pending.has(t))
+ let next=list?.find(([i,t])=>!gallery.has(i+':'+t.id+(i===25?':helenSilk4':i===24?':parrWeave3':i===20?t.shaderProfile:''))&&!pending.has(t))
  if(sitter&&(!list||sitter.done||!pending.has(sitter.skin)&&sitter.skin!==next?.[1])){sitter.closed=true;drop(sitter.actor);destroy(sitter.wall);sitter=null}
  if(!next||mainCamera?.at?.space!==5||!spawnSpider)return
  if(sitter&&pending.has(sitter.skin))return
@@ -253,9 +253,9 @@ export function rosterBusts(p,tiles){
  let ready=[]
  for(let {i,skin,x,y,l} of tiles){let a=lineUp.get(i);if(!a){a={actor:{},skin,i,directory:true,start:time.now,age:0,failed:new Set()};lineUp.set(i,a)}
  let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71][i]||1.5
- let span=i===25?.69:i===24?1.17:i===22?.74:i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
+ let span=i===25?.595:i===24?1.17:i===22?.74:i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
  let q=locate(x,y,span/l);model(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],i===22&&skin.slot===3?.524:h,Math.PI+Math.atan2(q[0],-q[2]),5)
  let body=a.actor.performer;if(!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>.35&&++a.age>6)ready.push([a,skin,x,y,l])
  }
- if(ready.length&&!pending.size){let job=ready[(p.captureCursor=(p.captureCursor||0)+1)%ready.length];job[0].age=0;job[0].start=time.now;shoot(...job)}
+ if(ready.length&&!pending.size){let job=ready.find(r=>r[0].i===25)||ready[(p.captureCursor=(p.captureCursor||0)+1)%ready.length];job[0].age=0;job[0].start=time.now;shoot(...job)}
 }
