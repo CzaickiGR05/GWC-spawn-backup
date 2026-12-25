@@ -7,7 +7,7 @@ const {min,max,hypot,sin,cos}=Math,S=x=>{x=min(1,max(0,x));return x*x*(3-2*x)}
 function shore(x,z,row){let d=1e9,inside=false;for(let i=0,j=row.length-1;i<row.length;j=i++){let [a,b]=row[i],[c,e]=row[j];if((b>z)!=(e>z)&&x<a+(z-b)*(c-a)/(e-b))inside=!inside;let u=c-a,v=e-b,t=min(1,max(0,((x-a)*u+(z-b)*v)/(u*u+v*v)));d=min(d,(x-a-u*t)**2+(z-b-v*t)**2)}return Math.sqrt(d)*(inside?1:-1)}
 export function height(x,z){if(x< -1100||x>1570||z< -750||z>800)return -50
 let n=sin(x*.028+z*.016)*5+sin(z*.071)*2+sin(x*.13-z*.08)*2
-if(x>740&&z>220){let d=shore(x,z,isle)+n,r=hypot(x-1140,z-410);return max(-50,min(5,d*.25))+S(d/62)*((147+n*1.4+12*sin(Math.atan2(z-410,x-1140)*13+r*.026))*S((179-r+n*1.8)/129)-49*S((37-r)/13)+38*S((74-hypot(x-1140,z-553))/36)+34*S((86-hypot(x-1310,z-407))/48)+S((520-z)/90)*max(0,n))}
+if(x>740&&z>220){let d=shore(x,z,isle)+n,r=hypot(x-1140,z-410);let lagoon=S((46-hypot(x-1140,z-607))/21)*S((z-575)/12);return (1-lagoon)*(max(-50,min(5,d*.25))+S(d/62)*((147+n*1.4+12*sin(Math.atan2(z-410,x-1140)*13+r*.026))*S((179-r+n*1.8)/129)-49*S((37-r)/13)+38*S((74-hypot(x-1140,z-553))/36)+34*S((86-hypot(x-1310,z-407))/48)+S((520-z)/90)*max(0,n)))-lagoon*3}
 let d=shore(x,z,coast)+n*(z>320?.25:1),h=5+S((-x-350)/250)*(2+2*sin(z*.019)+1.6*cos(x*.023))+31*S((-z-120)/104)*S((x-48)/214)+11*S((-877-x)/68);return max(-50,min(h,d*.29+S((h-6)/20)*max(0,d)*.74))}
 function survey(){const streets=[]
 function curve(p){let a=[];for(let i=0;i<p.length;i++){let [x,z]=p[i],b=p[(i+1)%p.length],c=p[(i+2)%p.length];for(let j=0;j<10;j++){let t=j/10,u=1-t;a.push([x*u*u/2+b[0]*(.5+t*u)+c[0]*t*t/2,z*u*u/2+b[1]*(.5+t*u)+c[1]*t*t/2])}}return [...a,a[0]]}

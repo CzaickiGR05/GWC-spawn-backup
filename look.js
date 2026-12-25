@@ -265,7 +265,7 @@ fn crystalSky(ray:vec3f)->vec3f{
  return mix(vec3f(.022,.046,.082),storm,smoothstep(.045,.15,ray.y))+disc;
 }
 fn sky(direction: vec3f) -> vec3f {
- if(camera.space==14.){let d=direction;let skyC=mix(vec3f(.78,.87,.91),vec3f(.045,.27,.64),smoothstep(-.05,.56,d.y));let p=d.xz/(max(.01,d.y)+.09)*1.7+camera.time*.003;let f=grained(p*.68).x*.63+grained(p*1.7).x*.25+grained(p*4.8).x*.12;let sun=saturate(dot(d,normalize(vec3f(.82,.59,.31))));return mix(skyC,mix(vec3f(.55,.67,.82),vec3f(1.68,1.52,1.22),smoothstep(.5,.73,f)),smoothstep(.52,.605,f)*smoothstep(.03,.17,d.y))+vec3f(1.,.77,.4)*(pow(sun,32.)*.54+pow(sun,650.)*4.);}
+ if(camera.space==14.){let d=direction;let skyC=mix(vec3f(.78,.87,.91),vec3f(.045,.27,.64),smoothstep(-.05,.56,d.y));let p=d.xz/(max(.01,d.y)+.09)*1.7+camera.time*.003;let f=grained(p*.68).x*.63+grained(p*1.7).x*.25+grained(p*4.8).x*.12;let sun=saturate(dot(d,normalize(vec3f(.82,.59,.31))));let u=atan2(d.x,d.z)*3.183+camera.time*.004;let w=fract(u)-.5;let h=d.y+.029*sin(u*3.);let cloud=max(.095-length(vec2f(w*.32,h-.095)),max(.077-length(vec2f((w+.23)*.45,h-.069)),.062-length(vec2f((w-.23)*.46,h-.063))))+.026*(f-.48);let billow=mix(vec3f(.53,.67,.83),vec3f(1.52,1.47,1.3),smoothstep(.02,.112,h+.02*sin(w*21.)));return mix(mix(skyC,billow,smoothstep(.0,.008,cloud)*smoothstep(.006,.038,h)),mix(vec3f(.55,.67,.82),vec3f(1.68,1.52,1.22),smoothstep(.5,.73,f)),smoothstep(.52,.605,f)*smoothstep(.03,.17,d.y))+vec3f(1.,.77,.4)*(pow(sun,32.)*.54+pow(sun,650.)*4.);}
 
  if(camera.space==10.){return pixelSky(direction);}
  if(camera.space==4.){let painted=valeHeavens(direction);return mix(painted,clouded(painted,direction),.75);}
@@ -514,7 +514,7 @@ fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(a
 fn fog(at:vec3f)->vec4f{
  if(camera.space==4.){let across=at.xz-sunDirection().xz*at.y/sunDirection().y;let drift=.5+.5*sin(.51*across.x+.216*across.y+camera.time*.24);return vec4f(.98,.742,.36,.00145*drift*drift*(1.-smoothstep(7.,36.,at.y)));}
  if(camera.space==11.){return vec4f(.66,.751,.94,.00128*(1.-.75*winterDay())*(1.-smoothstep(6.,22.,at.y)));}
- if(camera.space==14.){let j=smoothstep(760.,980.,at.x)*smoothstep(240.,410.,at.z);return vec4f(mix(vec3f(.43,.69,.91),vec3f(.79,.69,.49),j),.00033+j*.00034);}if(camera.space==13.){let mist=.0022*(1.-smoothstep(6.,28.,at.y));return vec4f(vec3f(.43,.54,.58),mist);}
+ if(camera.space==14.){let j=smoothstep(760.,980.,at.x)*smoothstep(240.,410.,at.z);return vec4f(mix(vec3f(.43,.69,.91),vec3f(.79,.69,.49),j),.00024+j*.00019);}if(camera.space==13.){let mist=.0022*(1.-smoothstep(6.,28.,at.y));return vec4f(vec3f(.43,.54,.58),mist);}
  if(u32(camera.space)==9u){// Advect the banks in world space, with finer curls lifted off the lake.
  // Broad stationary banks beyond the near field. No moving, narrow
  // density peaks for the coarser fog cells to resample at the horizon.
