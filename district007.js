@@ -1,3 +1,4 @@
+import {recoverTrees} from './fieldDamage'
 import {rowPlan} from './saigon'
 import {sites,roads,height,deckHeight,clearance,zoneAt} from './atlas007'
 export const local=true,schema='bool'
@@ -36,9 +37,12 @@ function grove(X,Z){let list=[],{seed,lots}=lotsAt(X,Z),R=()=>((seed=seed*16807%
 for(let [i,path]of roads.entries()){let l=0,list=[];for(let j=1;j<path.length;j++){let [x,z]=path[j-1],[u,v]=path[j],d=hypot(u-x,v-z);list.push({l,x,z,c:(u-x)/d,s:(v-z)/d});l+=d}paths.push({i,list,l})}
 function streets(a,t){let used=new Set();for(let {i,list,l} of paths)for(let j=0;j<l/91;j++){
  let k=i*1000+j,f=(t*(9+i%6)+j*94+i*129)%(l*2),d=f<l?f:l*2-f,h=f<l?1:-1,q=list[0];for(let e of list){if(e.l>d)break;q=e}let x=q.x+q.c*(d-q.l)-q.s*3.8*h,z=q.z+q.s*(d-q.l)+q.c*3.8*h;if(hypot(x-a.x,z-a.z)>485||d<6||d>l-6)continue
- let y=deckHeight(x,z)+.15,rot=atan2(-q.c*h,-q.s*h);used.add(k);let o=busy.get(k);if(!o){o=add([],x,y,z,rot,{boulevards007:60+k%4});busy.set(k,o)}o.at=[15,x,y,z];o.rotation.y=rot;o.rotation.x=Math.atan((deckHeight(x+q.c*h*2,z+q.s*h*2)-deckHeight(x-q.c*h*2,z-q.s*h*2))/4)}
+ let y=deckHeight(x,z)+.15,rot=atan2(-q.c*h,-q.s*h);used.add(k);let o=busy.get(k);if(!o){o=add([],x,y,z,rot,{boulevards007:60+k%4});busy.set(k,o)}if(o.brake007>t){o.delay007=(o.delay007||0)+.045;continue}
+ if(o.delay007){let delay=o.delay007;let f2=(f-delay*(9+i%6)+2*l)%(2*l),d2=f2<l?f2:2*l-f2;let q2=list[0];for(let e of list){if(e.l>d2)break;q2=e}let h2=f2<l?1:-1;x=q2.x+q2.c*(d2-q2.l)-q2.s*3.8*h2;z=q2.z+q2.s*(d2-q2.l)+q2.c*3.8*h2;y=deckHeight(x,z)+.15;rot=atan2(-q2.c*h2,-q2.s*h2);q=q2;h=h2}
+ o.at=[15,x,y,z];o.rotation.y=rot;o.rotation.x=Math.atan((deckHeight(x+q.c*h*2,z+q.s*h*2)-deckHeight(x-q.c*h*2,z-q.s*h*2))/4)}
  for(let [i,[,x,z,y]]of sites.entries()){if([0,6,13,18,28,29].includes(i)||hypot(x-a.x,z-a.z)>245)continue;for(let j=0;j<(i===10?19:i===2?15:8);j++){let k=-1000-i*20-j,h=j%2?1:-1,r=(t*.067+j*2.399+i),X=x+h*((i===2?29:19)+13*sin(r)),Z=z+(i===2?1:7.4)+j%3*1.24,Y=height(X,Z),rot=cos(r)*h>0?-PI/2:PI/2;if(i===10&&j>=7){X=x+h*(j<11?4: j<15?15:28)+.55*sin(r*2);Z=z-25+19*sin(r);Y=7.1;rot=cos(r)>0?PI:0}
- if(clearance(X,Z)<10.7||Y<1)continue;used.add(k);let o=busy.get(k);if(!o){o=add([],X,Y,Z,rot,{boulevards007:50+(i+j)%10});busy.set(k,o)}o.at=[15,X,Y+(i===2?.19:0)+.024*sin(t*11+j),Z];o.rotation.y=rot}}
+ if(clearance(X,Z)<10.7||Y<1)continue;used.add(k);let o=busy.get(k);if(!o){o=add([],X,Y,Z,rot,{boulevards007:50+(i+j)%10});busy.set(k,o)}let panic=o.flee007;if(panic){let u=3.65-(panic.until-t);if(u>=3.65)o.flee007=null;else{let d=4.7*Math.min(1,u/.85,(3.65-u)/2.14),xx=X+panic.dx*d,zz=Z+panic.dz*d;let yy=height(xx,zz);if(abs(yy-Y)<.65){X=xx;Z=zz;Y=yy;rot=atan2(-panic.dx,-panic.dz)+(u>1.51?PI:0);Y+=.075*abs(sin(u*12))}}}
+ o.at=[15,X,Y+(i===2?.19:0)+.024*sin(t*11+j),Z];o.rotation.y=rot}}
  for(let [k,o]of busy)if(!used.has(k)){destroy(o);busy.delete(k)}}
 // One sorted queue per layer. Re-plan only at a cell crossing. The outer
 // buffer lets a fast flyer turn back before we retire the last row.
@@ -59,7 +63,7 @@ let live=false,marketAdopt=false
 export function step(dt){if(!marketAdopt){marketAdopt=true;for(let t of having('district007'))destroy(t);busy.clear();survey.clear();for(let l of [plots,green,solids]){l.clear();l.cx=null}}
  let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  if(a?.space!==15){if(live){for(let layer of [plots,green,solids]){for(let L of layer.values())clear(L);layer.clear();layer.cx=null;layer.pending=[]}clear(busy.values());busy.clear();live=false}return}
- live=true
+ live=true;recoverTrees(dt)
  tick-=dt;if(tick<=0){tick=.035;streets(a,time.now)}let X=floor(a.x/112),Z=floor(a.z/112)
  stream(solids,X,Z,4,walls,9)
  stream(plots,X,Z,25,skyline,42)

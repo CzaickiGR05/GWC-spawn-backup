@@ -34,15 +34,15 @@ export function surface(t,x,y,z){
  return 'wood'
 }
 function facing(x,y,z){return [-Math.atan2(y,Math.hypot(x,z)),Math.atan2(x,z),0]}
-function wake(x,y,z,width,fall){
- spawn({strikeFX:{shape:2,life:.16,speed:[0,-fall,0]},passable:true,ends:time.now+.16,at:[x >950?4:1,x,y+width*.42,z],size:[width,width,width],'water/wake':{wide:width}})
+function wake(x,y,z,width,fall,space){
+ spawn({strikeFX:{shape:2,life:.16,speed:[0,-fall,0]},passable:true,ends:time.now+.16,at:[space||(x >950?4:1),x,y+width*.42,z],size:[width,width,width],'water/wake':{wide:width}})
 }
-export function strikeAt(m,h,mark=true){if(puff(h))return;if(m!=="water")lightOil(h);
- if(!h.visor&&m!=="water"&&pit(h,h.forceScale>=5?.46:.225)){m="sand";mark=false}
+export function strikeAt(m,h,mark=true){if(puff(h))return;if(m!=="water"&&(!h.agentImpact||h.space===1))lightOil(h);
+ if((!h.agentImpact||h.space===1||h.space===9||h.space===11)&&!h.visor&&m!=="water"&&pit(h,h.forceScale>=5?.46:.225)){m="sand";mark=false}
  let {x,y,z,nx,ny,nz}=h,at=[h.space||(x < -1500?7:x >950?4:1),x+nx*.005,y+ny*.005,z+nz*.005],col=palette[m],spark=m==='metal',wet=m==='water',wood=m==='wood',glass=m==='glass',soft=m==='grass'||m==='sand',r=Math.random
- if(!h.quiet)sound(clips[m],at,{gain:1.15,rate:.92+r()*.16})
+ if(!h.quiet)sound(clips[m],at,{gain:h.agentImpact?.63:1.15,rate:.92+r()*.16})
  function chip(shape,life,color,size,rotation,speed){spawn({strikeFX:{shape,life,speed},passable:true,ends:time.now+life,at,color,size,rotation})}
- if(wet){wake(x,y,z,.46,3.6)}
+ if(wet){wake(x,y,z,.46,3.6,h.space)}
  else if(mark)scar(m,h)
  if(!spark&&!glass)spawn({portraitVoice:true,passable:true,at,ends:time.now+.16,size:[.24,.19,.24],color:col,'fx/emit':{lasts:.09,mist:wet?2:0,dust:wet?0:soft?3.2:m==='stone'?5.5:.94,push:[nx*1.4,ny*1.8+.45,nz*1.4],out:1.6}})
  for(let i=0;i<(wet?98:spark?17:32);i++){

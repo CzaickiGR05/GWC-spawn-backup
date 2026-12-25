@@ -1,3 +1,4 @@
+import {bulletContact,closeContact,blastContact} from './fieldDamage'
 import {sound} from './heroMix'
 import {raycast} from 'lib/ray'
 import {realmHit,foes} from './realm'
@@ -28,7 +29,7 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  if(j.flight){let {A,B,start,life,hot,o}=j.flight,u=min(1,(t-start)/life)
  if(A[0]!==s||!o.at)j.flight=null
  else {o.at=at(B[1]+(A[1]-B[1])*u,B[2]+(A[2]-B[2])*u+sin(u*Math.PI)*(hot?1.3:.55),B[3]+(A[3]-B[3])*u);o.rotation.x=u*(hot?6.04:1.53)
- if(u>=1){j.flight=null;let R=hot?8:4.6;area(A,R,hot?600:14,hot?1.35:3,hot);j.cloud={A,hot,start:t,R,ring:fx(hot?2:3,A,.25,hot?1.37:.32),puffs:[]}
+ if(u>=1){j.flight=null;let R=hot?8:4.6;blastContact(p,A,R,hot?2:0);area(A,R,hot?600:14,hot?1.35:3,hot);j.cloud={A,hot,start:t,R,ring:fx(hot?2:3,A,.25,hot?1.37:.32),puffs:[]}
  for(let i=0;i<16;i++){let b=i*2.4,d=.13+.7*(i%7)/7;j.cloud.puffs.push({o:fx(hot?7:6,A,.1,hot?1.37:2.1),dx:d*sin(b),dz:d*cos(b)})}
  snd(hot?'cdn/sfx-arcane-electric-spell-crack-burst.mp3':'cdn/sfx-sharp-car-tire-blowout-pop-with-short-air-hiss.mp3',.65);snd(hot?'cdn/sfx-hot-steam-hiss.mp3':'cdn/sfx-pressure-steam-hiss.mp3',.45)
  if(hot)spawn({at:A,passable:true,color:[.76,.24,29],'light/lamp':{range:8,intensity:310,castShadow:false},ends:t+1.24})
@@ -44,8 +45,8 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  if(j.reload&&j.reload<=t){j.reload=0;j.ammo=7}
  if(I.ultimate&&v.charge>=100&&!(j.um>t)){v.charge=0;p.umLeft=75;j.um=t+2.6;j.sayAt=t+1.2;j.cast=true;j.drop=false;j.wind=j.press=j.reload=0;j.flight=null;snd('cdn/sfx-short-dramatic-sixties-spy-brass-chord-sting.mp3',.62)}
  if(j.um>t){if(j.cast&&j.um-t<=1.88){launch(true);j.cast=false}return}
- if(j.drop&&!m.airborne){j.drop=false;j.land=t+.39;let A=at(a.x,floor+.09,a.z);area(A,3.4,64,1,false,64);fx(3,A,6.8,.31);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.9,.77)}
- if(j.wind&&t>=j.wind){j.wind=0;area(at(a.x+x*1.14,a.y-.3,a.z+z*1.14),1.62,[23,34,56][j.combo],.49,false,j.combo===2?72:0);if(j.hit>t){j.freeze=t+(j.combo===2?.075:.035);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.8,1.2-j.combo*.18)}}
+ if(j.drop&&!m.airborne){j.drop=false;j.land=t+.39;let A=at(a.x,floor+.09,a.z);blastContact(p,A,3.4,1);area(A,3.4,64,1,false,64);fx(3,A,6.8,.31);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.9,.77)}
+ if(j.wind&&t>=j.wind){j.wind=0;closeContact(p,x,z,j.combo);area(at(a.x+x*1.14,a.y-.3,a.z+z*1.14),1.62,[23,34,56][j.combo],.49,false,j.combo===2?72:0);if(j.hit>t){j.freeze=t+(j.combo===2?.075:.035);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.8,1.2-j.combo*.18)}}
  if(j.end>t||j.land>t||j.drop||j.toss>t)return
  if(I.fight){j.reload=j.press=0;if(m.airborne){j.drop=true;j.hang=t+.165}else{j.combo=t-j.end<.72?(j.combo+1)%3:0;j.end=t+.46;j.wind=t+.18;p.rotation.y=r}snd('cdn/sfx-low-swirling-whoosh-quick-fabric-snap.mp3');return}
  if((I.trick||I.holding&&!j.press&&!(j.scan>t))&&!v.cool)j.press=t
@@ -58,9 +59,9 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  if(j.ammo<7&&(I.reload||!j.ammo&&t-j.shot>.31)){j.reload=t+1.2;snd('cdn/sfx-pistol-magazine-reload-metallic-slide-rack.mp3');j.origin=hand();j.shell=prop(6,j.origin,.62);j.eject=t;return}
  if(!I.fire||!j.ammo||t-j.shot<.235)return
  j.ammo--;j.aim=t+.46;j.shot=t;snd('cdn/sfx-single-suppressed-pistol-pfft-snap.mp3',.72);j.origin=hand();prop(3,j.origin,.066);j.shell=prop(5,j.origin,.65);j.eject=t;j.clink=t+.21
- let D=[x*cos(k),sin(k),z*cos(k)],hit=raycast(c,D,120,p),best=hit?.distance??120,target,crit=false
+ let D=[x*cos(k),sin(k),z*cos(k)],raw=raycast(c,D,120,p),hit=raw?{...raw}:null,best=hit?.distance??120,target,crit=false
  for(let o of nearby(120)){let b=o.at,X=b.x-c.x,Z=b.z-c.z,crate=boxes.some(B=>B.t===o),Y=b.y+(crate||o===fish?0:.98)-c.y,u=X*D[0]+Y*D[1]+Z*D[2],off=hypot(X-u*D[0],Z-u*D[2]),dy=u*D[1]-Y
  if(u<=0||u>best+(hit?.thing===o?1:.05)||off>(o===fish?2.4:.5+min(.22,u*.006))||Math.abs(dy)>(crate?.59:1.02))continue
  target=o;best=u;crit=!crate&&dy>.39}
- if(target){strike(target,crit?78:32);if(crit){j.crit=t+.32;snd('cdn/sfx-sharp-metal-target-ping.mp3',.35)}}else if(hit?.thing)smash(hit.thing,34,x,z)
+ if(target){strike(target,crit?78:32);if(crit){j.crit=t+.32;snd('cdn/sfx-sharp-metal-target-ping.mp3',.35)}}else bulletContact(p,c,D,hit)
 }
