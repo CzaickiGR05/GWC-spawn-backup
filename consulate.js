@@ -1,8 +1,11 @@
+import {cho,carver} from './cho'
+import {textures as market} from './saigon'
+export const textures=market
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 export const surfaces={sultan:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',delta:'cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json',relaySteel:'cdn/texture-steel.png.pbr.json',bosphorus:'cdn/texture-old-new-england-red-brick-white-mortar.png.pbr.json',ghat:'cdn/texture-stone.png.pbr.json'}
-export const shader=material(surfaces,{},0,{recolor:Object.keys(surfaces)})
+export const shader=material(surfaces,textures,0,{recolor:Object.keys(surfaces)})
 export function mesh(m,l,t){build(m,g=>{
 const i=t.consulate,near=l<2,n=near?20:10,W='#fff0d2',Y='#e3a94f',D='#182530',A='#426268',R='#b95032',T='#168787',F='#ff417c',S='#c1ced1',B='#835340',sides=[-1,1],pi=Math.PI,{sin,cos}=Math
 function paint(c){g.surface(null).roughness(.79).metalness(0).emissive('#000',0).color(c)
@@ -30,8 +33,9 @@ if(i===14||i===24){let lake=i===14;plaza(94,lake?46:65);let fort=(z,h)=>{palace(
 if(i===6){let P=(a,r,y)=>[sin(a)*r,y,cos(a)*r-155],h=r=>-10+r*r*.0021;for(let k=0;k<64;k++){let a=k*pi/32,b=a+pi/32;for(let j=0;j<10;j++){let r=j*12,q=r+12;paint((j+k)%3?S:'#8799a2').quad(P(a,r,h(r)),P(a,q,h(q)),P(b,q,h(q)),P(b,r,h(r)));if(near)rod(A,P(a,q,h(q)),P(b,q,h(q)),.17)}rod(D,P(a,120,20),P(b,120,20),1);if(k%16===0){let [x,,z]=P(a,119,0);col(S,x,-15,z,4,114,1);for(let t of [-1,1])rod(D,[x,96,z],P(a+t*.86,18,54),.46);col(F,x,98,z,1,1);for(let t of sides)rod(S,P(a+t*.15,119,-10),[x,85,z],1.38)}}col(D,0,49,-155,18,6);col(S,0,43,-155,3,6,13);col('#58fdff',0,47,-155,11,.71);dome(W,0,55,-155,12,6);box(S,0,54,-95,5,1.3,120);for(let s of sides){box(A,s*17,-2,0,9,13,13);box(D,s*17,7,0,9.2,3,13.25);box(S,s*17,10,0,11,.4,15)}box(D,0,5,9,29,2.1,4);box(F,0,5,11,15,.08,.13)}
 if(i===8){for(let s of sides)box('#625747',s*24,-1,0,21,9,61);for(let j=0;j<10;j++){let w=69-j*5,y=8+3*j;box('#918770',0,y,0,w,3,w-8,.29);box(W,0,y+2.6,0,w+.7,.42,w-7.3);for(let s of sides)box(A,s*9,y+.52,w/2-4,2,1.65,.21)}box(D,0,8,33,27,2.9,4);for(let s of sides){box(Y,13*s,0,33,.45,9,4);for(let j=-3;j<=3;j++)box('#58fdff',s*12.9,5,j*8,1,.3,3)}palace(0,38,0,17,6,12,W,1)}
 if(i===9){plaza(47,36);palace(0,0,-4,43,12,17,W,3);for(let j=-3;j<=3;j++)col(W,3*j,0,10,.5,8,.39);box(T,0,8,9,22,2,8);dome(T,0,12.55,-3,8,8);for(let s of sides){let x=18*s;box('#7d3641',x,0,9,8,15,12,.38);for(let k=0;k<5;k++)box(Y,x,k*3,9,8.2,.28,12.2);for(let j of sides)box(F,x+j*3,0,15,.14,15,.16);arch(D,x,0,15.12,4,5);for(let k=0;k<4;k++)rod(Y,[x+2*cos(k*pi/2),9+3*sin(k*pi/2),15.2],[x+2*cos((k+1)*pi/2),9+3*sin((k+1)*pi/2),15.2],.11)}}
-if(i===10||i===25){let car=i===25,w=car?29:23,h=car?186:43;plaza(w+3,34);box(A,0,0,0,w,h,w*.78,.53);for(let j=0;j<h/4;j++){let y=j*4;box(j%5?D:car?'#58fdff':F,0,y,0,w+.3,.32,w*.78+.35);if(near||!car)for(let k=-4;k<=4;k++)if((j*7+k*11)%5===1)box('#d5b675',k*w/10,y+.81,w*.39,w/11,2,.13)}for(let s of sides){box(S,s*(w*.5-1),0,0,1,h+5,w*.78+1);box(car?'#58fdff':F,s*(w*.5-1),0,w*.39+.54,.17,h+4,.21);if(!car){stall(s*7,14,3);box(D,s*8,6,10,3,24,2);for(let j=0;j<7;j++)paint(j%2?F:'#58fdff').torus([s*8,8+3*j,11.2],[0,0,1],1,.14,9)}}box(D,0,car?6:12,11,w,2.5,8);box(car?'#58fdff':F,0,car?6:12,15,w,.11,.12);if(car){for(let j=0;j<5;j++)col(j%2?S:D,0,h+j*3,0,14-j*2,3);col(S,0,h,0,1,48,.12);for(let j=0;j<3;j++)paint(S).torus([0,h+23,0],[1,j*.4,.4],9,.51,26)}else for(let j=-2;j<=2;j++)arch(T,j*4,0,9.2,3.3,6)}
+if(i===10)cho(g,near)
+if(i===25)carver(g,near)
 if(i===26){box(B,0,.05,0,5,.14,74);for(let j=0;j<38;j++){let x=(8+33*Math.abs(sin(34*j)))*(j%2?1:-1),z=-31+j*1.65,h=3+3*sin(j)**2;for(let k=0;k<5;k++)rod(B,[x+2*sin(k*5),-.4,z+2*cos(k*5)],[x,h,z],.17);paint(j%3?'#557033':'#325d42').sphere([x,h+1,z],[4,2,3],7)}for(let s of sides){box(B,s*9,0,12,11,6,11);box(R,s*9,6,12,13,.5,13);arch(D,s*9,1,17.6,3,4)}}
 if(i===27){plaza(84,64);palace(0,0,-12,71,10,18,'#d59b6a',2);for(let s of sides){palace(s*29,0,8,13,6,28,W,1);for(let j=0;j<6;j++)col(W,19*s,0,j*5,.29,4);box(R,s*26,4,10,16,.53,26);for(let j=0;j<3;j++)box(W,s*14,.15,j*5+6,2,.48,4,.2)}box(W,0,.09,13,21,.26,25);box(T,0,.34,13,19,.03,23);for(let j=-4;j<=4;j++)box('#429da3',0,.37,13+j*2,19,.01,.07)}
 if(i>=30){box(B,0,1,7,10,.51,46);box(B,0,1,29,34,.56,4);for(let s of sides){for(let j=0;j<9;j++)col(B,4.85*s,-7,j*5-11,.23,9);let x=11*s;box(i===30?W:B,x,-.84,19,5,2.7,15,.85);box(W,x,1.78,18,4,2.4,10,.3);box(A,x,2.79,18,4.13,1,10.12);box(R,x,4,18,4.64,.26,11);col(S,x,4,18,.07,5)}}
-},surfaces,{})}
+},surfaces,textures)}
