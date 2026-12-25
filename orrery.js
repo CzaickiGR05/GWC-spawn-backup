@@ -89,7 +89,7 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newTheme){destroy(ui);ui=n
  if(pointer.wheel||time.now>until&&(v.lt.held||v.rt.held||key==='up'||key==='down')){scrub(pointer.wheel<0||v.lt.held||key==='up'?-1:1);until=time.now+.18;pointer.wheel=0}
  if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y,target:shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<1)?.miniature};if(drag.target>=1000)drag.target%=1000;let dx=pointer.x-drag.x;if(Math.abs(dx)+Math.abs(pointer.y-drag.y)>10)drag.moved=true;if(row.length>20&&canvas.width>canvas.height&&pointer.x<canvas.safeArea[0]+canvas.width*.04){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
  let active=row.length?chosen:-1;if(playing!==active||active===6&&!valleyTrack||active===5&&music&&!ui?.newTheme){music?.stop(.4);playing=active;valleyTrack=active===6;music=active<0?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
- let token=["lakeShort",worlds[3].name,sortCursor,active,id,v.padCheck.label,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token)return;sig=token
+ let token=[worlds[7].name,worlds[3].name,sortCursor,active,id,v.padCheck.label,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token)return;sig=token
  let count=row.length>1?7:row.length
  while(shards.length>count)destroy(shards.pop())
  while(shards.length<count)shards.push(spawn({at:[12,0,1000,0],rotation:[0,0,0],size:[.01,.01,.01],passable:true,miniature:chosen}))
@@ -108,7 +108,7 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  let line=t?69:74
  btn('go',w.logo?'':w.franchise,at(5,line,t?30:18,11)+`background:url("${w.logo}") center/contain no-repeat;`)
  let l=t?39:26
- btn('',w.name.toUpperCase(),at(l,line,t?59:36,6)+`justify-content:flex-start;letter-spacing:.08em;font-size:${chosen===7?.82:t?1.02:1.37}em;text-shadow:0 2px 6px black;`)
+ btn('',w.name.toUpperCase(),at(l,line,t?59:36,6)+`justify-content:flex-start;letter-spacing:.08em;font-size:${t?1.02:1.37}em;text-shadow:0 2px 6px black;`)
  btn('',count+' OWLs     /     LBO  '+(m.map(o=>v.cleared&(1<<(o.id-1))?'◆':'◇').join(' ')||'—')+(ENABLE_GANNOIDS_ECONOMY?'   '+v.gannoidsBalance:''),at(l,line+6,50,4)+'justify-content:flex-start;letter-spacing:.13em;font-size:.9em;'+muted)
  let a=t?8:65,b=t?81:76,W=t?84:31,index=row.indexOf(chosen),N=Math.min(10,row.length),start=Math.max(0,Math.min(row.length-N,index-4)),num=n=>String(n).padStart(2,'0')
  btn('left','←',at(a,b,W*.16,7)+'font-size:1.6em;');btn('right','→',at(a+W*.84,b,W*.16,7)+'font-size:1.6em;')
