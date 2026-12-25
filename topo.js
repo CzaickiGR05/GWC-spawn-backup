@@ -1,3 +1,4 @@
+import {streets,loop,runway} from "./metro"
 import {skyline} from './mapBlocks'
 import {roads as laRoads} from './magnolia'
 import {regions,sample} from './relief'
@@ -19,8 +20,8 @@ export function mesh(m,l,t){let s=t.topo,[X,Z,L]=regions[s],N=180,prev=[]
  })
  function emit(p){m.vertex(...p)}
  for(let j=0;j<=N;j++){let row=[];for(let i=0;i<=N;i++){let a=i/N-.5,b=j/N-.5,x=X+L*a,z=Z+L*b,h=sample(s,x,z),r=s===10&&path(x,z)||s===7&&x>-3500&&x<-2220&&Math.abs(z)<600&&avenues(x+3000,z)<14;let p=[a,h,b,r&&h>0?.78:0];row.push(p);if(i&&j){let u=prev[i-1],v=prev[i],w=row[i-1];emit(u);emit(w);emit(v);emit(v);emit(w);emit(p)}}prev=row}
- let ways=s===13?laRoads:s===11?routes:s===1?[...roads,...paths]:s===9?lines.map(([x,z,u,v])=>[[x,z],[x+u,z+v]]):[]
- for(let way of ways)for(let i=1;i<way.length;i++){let [x,z]=way[i-1],u=way[i][0]-x,v=way[i][1]-z,d=Math.hypot(u,v);if(!d)continue;let w=(s===11?.0019:.0014)/d,n=Math.ceil(d/L*200);function p(j,k){let a=x+u*j/n,b=z+v*j/n;return [(a-X)/L+k*v*w,sample(s,a,b)+.0016,(b-Z)/L-k*u*w,1]}
+ let ways=s===14?[...streets,runway,loop]:s===13?laRoads:s===11?routes:s===1?[...roads,...paths]:s===9?lines.map(([x,z,u,v])=>[[x,z],[x+u,z+v]]):[]
+ for(let way of ways)for(let i=1;i<way.length;i++){let [x,z]=way[i-1],u=way[i][0]-x,v=way[i][1]-z,d=Math.hypot(u,v);if(!d)continue;let w=(s===14?(way===loop?.0017:.0025):s===11?.0019:.0014)/d,n=Math.ceil(d/L*200);function p(j,k){let a=x+u*j/n,b=z+v*j/n;return [(a-X)/L+k*v*w,sample(s,a,b)+(way===loop?.003:.0016),(b-Z)/L-k*u*w,way===loop?6:1]}
  for(let j=0;j<n;j++){emit(p(j,-1));emit(p(j,1));emit(p(j+1,1));emit(p(j,-1));emit(p(j+1,1));emit(p(j+1,-1))}}
 }
 export const shader=`struct VertexOutput{at:vec3f,q:vec3f,lane:f32}
@@ -31,5 +32,5 @@ fn cartographic(c:VertexOutput)->vec4f{
  let contour=1.-smoothstep(.1,1.,abs(fract(h*110.+.5)-.5)/max(fwidth(h)*110.,.001));
  var tintMap=mix(vec3f(.034,.21,.31),vec3f(.29,.78,.86),min(1.,h*9.))*(.35+.8*sun)+.08*contour;
  if(h<.000001){tintMap=vec3f(.005,.029,.067);}else if(h<fwidth(h)*1.4){tintMap=vec3f(.14,.7,.77);}
- if(c.lane>1.5){var col=select(vec3f(.039,.22,.34),vec3f(.094,.4,.52),c.lane>2.5);if(c.lane>3.5){col=select(vec3f(.56,.94,1.),vec3f(.27,.68,.83),c.lane>4.5);}return vec4f(col,1.);}
+ if(c.lane>5.5){return vec4f(1.,.52,.09,1.);}if(c.lane>1.5){var col=select(vec3f(.039,.22,.34),vec3f(.094,.4,.52),c.lane>2.5);if(c.lane>3.5){col=select(vec3f(.56,.94,1.),vec3f(.27,.68,.83),c.lane>4.5);}return vec4f(col,1.);}
  return vec4f(mix(tintMap+vec3f(.01,.032,.042)*grid,vec3f(.73,.88,.86),c.lane),1.);}`
