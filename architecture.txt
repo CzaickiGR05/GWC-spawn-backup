@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2388,
-  "updatedAt": "2026-12-25T08:03:00.805Z",
-  "summary": "Gannon’s World Collider connects cast/world selection, missions and shared free roam through voyage state, character-specific rigs and vehicle systems. Space 14’s Municiberg & Nomanisan Island uses surveyed terrain and metro routes; its local city now adds surveyed, curved residential walks, driveways and curb cuts.",
+  "basedOnSpecVersion": 2390,
+  "updatedAt": "2026-12-25T08:34:59.432Z",
+  "summary": "Gannon’s World Collider connects cast/world selection, missions and shared free roam through voyage state, character-specific rigs and vehicle systems. Space 14’s Municiberg & Nomanisan Island uses surveyed terrain and metro routes; its local city adds surveyed residential walks, driveways and curb cuts.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island; land/ground.js regional terrain, JAWS beach, pier and cargo areas.",
@@ -15,13 +15,13 @@
     "space 14 landmarks include Beta Force HQ, Metroville Stadium, Western View Junior High, Nomanisan volcano/waterfall and Parr Family Home; catalog spawn [-226,6.2,79]."
   ],
   "kit": [
-    "Interface - select.js builds cards/nav/tabs and palette; chrome.js capKey/hint/heading, colliderUI.js smoked panels, wiki.js glass/coral controls and HUD plates share GWC styling.",
+    "Interface - select.js builds cards/nav/tabs and palette; chrome.js capKey/hint/heading, colliderUI.js smoked panels, wiki.js glass/coral controls; pad.js HUD/touch; relay.js swap wheel; Jack flight uses L3/SHIFT BOOST or BRAKE.",
     "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js worlds; skins.js fitting; pad.js HUD/touch; intermission.js pause; chart.js map; showroom.js vehicles; soundcheck.js shop.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
     "Characters/models - catalog.js cast; Gamma Jack id 26 uses showboat.js, radLimb.js, jackCut.js and radFight.js; Helen 25 elastic.js; Mr. Incredible 24 parrRig.js; municipal.js places boulevard.js, pinnacle.js and frontage.js meshes.",
     "Pictures - fitting.js live busts, portrait captures and GWC photo cards; design.md specifies no generated 2D art; The Incredibles logo cdn/image-u0w3qzn3m.webp.",
     "Sounds - heroMix.js/foleyBank.js/exertion.js voices/foley; jackProfile.js maps Gamma Jack dialogue and B&W/Toxic Waste reactions to clips; titles.js/orrery.js music; garage.js motor loop; municipal.js city cues.",
-    "Effects/materials - look.js grading/collider effects; profiles.js sun/hover palettes; land/ground.js civicMap and space-14 lawn, road and scored-ground shading; frontage.js warm concrete walks/driveways follow surveyed streets; goldFold.js cape variants.",
+    "Effects/materials - look.js grading/collider effects; profiles.js sun/hover palettes; land/ground.js civicMap and space-14 lawn, road and scored-ground shading; frontage.js warm concrete walks/driveways follow surveyed streets; goldFold.js cape shader.",
     "Repeated play parts - combat.js dispatches hero attacks (radFight.js for Jack); roam.js emotes/respawn; municipal.js traffic, patrols, station interactions and frontage approaches; gannoid.js pickups; garage.js VUs."
   ],
   "roots": [
@@ -59,12 +59,12 @@
     "select.js reads catalog.js cast/world data; fitting.js stages live rigs in space 5 and caches portraits; skins.js saves activeSkinId per player/character.",
     "combat.js hero dispatch → radFight.js for hero 26, stretchFight for 25 and parrFight for 24; radFight reads realm/umRate/fracture/principal and writes Jack combat state.",
     "walk.js → radAir.fly for Jack jump-tap flight, cruise and dive; showboat.js reads p.rad and positions his actor; follow.js reads p.rad for camera framing.",
-    "pad.js reads hero 26 and presents RADIANCE/BEAM/EXTREME RADBURST controls; radFight.js updates charge/heat used by its HUD meter.",
+    "pad.js reads hero 26 flight state p.rad.fly/cruise and displays L3 BRAKE/BOOST (SHIFT BOOST off-pad); otherwise the control is GIMMICK; radFight.js supplies charge/heat for HUD meter.",
+    "relay.js wheel reads hero 26 p.rad.fly/cruise: in flight L3 selects BOOST/BRAKE and opens no swap on L3 alone; on ground the wheel retains hero swap; pad.js also displays flight action.",
     "catalog.js imports metro.js stops for space-14 world metadata/OWLs; chart.js reads stops; municipal.js builds local city when inGame in space 14.",
     "land/ground.js imports surveyInk.js, which rasterizes metro.js streets/runway; civicMap colors space-14 terrain; lawn/road shading and relief.js sample ground.",
     "municipal.js spawns boulevard/pinnacle/canopy/westView, butterflyHouse and frontage; frontage.js reads metro.js streets/height and draws approaches aligned to surveyed edges.",
-    "municipal.js creates Nomanisan vent, cataract, cotton-cloud and coast-break things; vent.js/cataract.js/cotton.js/surfBreak.js render them; fx/emit supplies plume effects.",
-    "skins.js/outfits.js equipped(p,jack) → showboat.js chooses skin slot; slot changes jackCut.js body parts and goldFold.js cape shader, with jackProfile.js skinReactions supplying lines/clips."
+    "municipal.js creates Nomanisan vent, cataract, cotton-cloud and coast-break things; vent.js/cataract.js/cotton.js/surfBreak.js render them; fx/emit supplies plume effects."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack double-tap flight, cruise and dive; space 13 retains doorway threshold stride.",
@@ -86,7 +86,7 @@
     "Voyage destination 4→space 9, 5→space 10, 6→space 11, 7→space 13, 8→space 14; roam respawn/cast-return and voyage transfer are distinct routes.",
     "Space-14 surveyed coordinates convert with metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, civicInk, streets/coast/isle/runway, stops and Parr lot share this meter-space.",
     "The Incredibles catalog spawn is [14,-226,6.2,79]; first ten of 14 metro.js stops are OWLs; Gamma Jack is hero 26, with five inactive LBO levels.",
-    "Space-14 municipal scene cache keys on things[0].curbSurvey; frontage.js geometry uses local +Z toward the street, metro.js height/streets and type-specific offsets."
+    "Jack flight controller mapping: pad.js HUD shows L3 BOOST/BRAKE or SHIFT BOOST; relay.js reserves L3 for boost/brake while cruising, preserving ground L3 swap behavior."
   ],
-  "basedOnManifest": "70bc11f9dbb55069b58979fce2b210832a3b1d4096d697b88f8a883b2c42b514"
+  "basedOnManifest": "e198ed53bbcb85b05f850311d0ef4f9d1893db475174a5735b528d0228d58fb6"
 }
