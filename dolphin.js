@@ -61,7 +61,6 @@ export function mesh(m,l){build(m,g=>{
   panel(gun,P(20.3,.65,-44),P(11.4,10.45,-39),top,14,1)
   panel(P(20.3,.65,-44),P(17,-.2,-56),P(10,7.4,-49),P(11.4,10.45,-39),4,1)
   plate(carbon,P(17,-.2,-56),P(13,0,-51),P(9,7.4,-49),P(10,7.4,-49))
-  plate(steel,P(9,7.4,-49),P(10,7.4,-49),P(11.4,10.45,-39),P(8.9,10.45,-39))
   for(let [z,w,y,h] of [[-5,12,6.3,2.6],[-22,14,3.3,3.35],[-36,6,5.6,2.2]]){
    let p=(dy,dz,off)=>P(20.3-(y+dy-.65)*8.9/9.8+off,y+dy,z+dz+dy*.44)
    let u=w/2;plate(black,p(0,-u,.06),p(0,u,.06),p(h,u,.06),p(h,-u,.06));plate(steel,p(h,-u,.08),p(h,u,.08),p(h-.45,u,1.03),p(h-.45,-u,1.03));
@@ -108,8 +107,8 @@ export function mesh(m,l){build(m,g=>{
   for(let k=0;k<4;k++){let z=2-k*2;pipe(black,[s*13.46,0,z],[s*13.46,4.1,z],.73,.73,12);for(let y of [.46,3.6])pipe(brass,[s*13.46,y,z],[s*13.46,y+.16,z],.77,.77,12)}
  }
  // The hangar and platform roof over a navigable sea tunnel.
- b('#303b44',0,-.89,-20,30,.89,65.2);b('#303b44',0,-.86,-60,26,.86,20)
- set('#c1b08f').torus([0,.029,-59],[0,1,0],8.05,.059,56);b(chalk,0,.025,-59,3.24,.022,.65)
+ b('#303b44',0,-.89,-18.74,30,.89,62.52);b('#303b44',0,-.86,-60,26,.86,20)
+ set('#c1b08f').torus([0,.029,-59],[0,1,0],8.05,.059,56);b(chalk,0,.025,-59,2.61,.016,.65)
  // Observation platform: from the arrival point walk straight ahead up to its head,
  // turn right or left and double back through the raised wheelhouse.
  let angle=Math.atan(7/26)
