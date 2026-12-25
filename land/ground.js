@@ -159,6 +159,10 @@ fn fragment(c:VertexOutput)->Lit{
  base=mix(base,vec3f(.17,.152,.14)*(.48+rock.color.r+q.y),scree);n=mix(n,rock.normal,scree);
  base=mix(base,vec3f(.79,.85,.89)*(.83+.23*q.r+.07*r.color.r),snow);n=mix(n,s.normal,snow);
  base=mix(base,s.color*vec3f(1.07,1.,.87),shore);n=mix(n,s.normal,shore);
+ let market=min(min(length((p-vec2f(594.,-24.))*vec2f(.66,1.)),length((p-vec2f(1584.,480.))*vec2f(.69,1.))),min(length((p-vec2f(-1596.,720.))*vec2f(.65,1.)),length((p-vec2f(1770.,-426.))*vec2f(.85,1.))));
+ let plaza=(1.-smoothstep(47.,52.,market+q.x*2.))*(1.-shore)*(1.-scree);
+ let slab=abs(fract(p*vec2f(.83,1.66))-.5);let joint=smoothstep(.47,.5,max(slab.x,slab.y));
+ base=mix(base,vec3f(.55,.443,.335)*(.65+rock.color.r*.64+.14*q.x-.27*joint),plaza);n=mix(n,rock.normal,plaza*.6);
  if(h<0.){base=mix(base,vec3f(.019,.114,.132),smoothstep(0.,6.,-h));}
  return Lit(base,c.at,normalize(c.normal+.63*n),mix(.84,.48,smoothstep(.3,.84,snow)),0.,vec3f(0.));}
  if(camera.space==14.){
