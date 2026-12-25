@@ -12,7 +12,7 @@ fn vertex(v:VertexInput,k:Thing)->VertexOutput{
 fn fragment(c:VertexOutput)->Lit{
  let t=c.meas.x;let u=c.meas.y;let v=c.meas.z;let leg=c.meas.w>.5;let stripe=u>.94&&abs(v)<.105;
  let weave=.027*sin(u*212.)*cos(t*880.)*clamp(1.5-distance(c.at,camera.at)*.36,0.,1.);
- var wool=vec3f(.82,.772,.675)*(1.+weave);var rough=.76;
+ var wool=vec3f(.69,.651,.579)*(.96+weave+.12*n.y-.057*n.x);var rough=.76;
  if(leg){wool=select(vec3f(.011,.012,.016),vec3f(.02,.024,.03),stripe)*(1.+weave*3.);rough=select(.64,.24,stripe);}
  else if(t>1.88){wool=vec3f(.96,.96,.93);}
  if(abs(t-select(1.875,1.96,leg))<.012){wool*=.76;}

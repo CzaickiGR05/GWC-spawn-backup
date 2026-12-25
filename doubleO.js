@@ -15,7 +15,7 @@ function pose(o,p,dt){
  function limb(A,B,C,leg,side){let diff=P=>P.map((x,k)=>x-A[k]);bit('barathea',{joint:diff(B),tip:diff(C),leg,side},A)}
  let drag=ease('cloth',q*h*.62+bank*.25+(air?.55:0)-land*.7+.06*sin(t*3),8)
  bit('savile',{part:0,sway:drag},[lean,y,0],pitch,twist,-bank*.075)
- let speak=p?.lineDesk?.active?.i===27||j.voiceEnd>t,eyes=sin(t*.94)*.67+.15*sin(2.7*t),look=draw>.1?0:eyes,head=chest(0,.812,-.015),blink=clamp(1-abs((t+.2*sin(t))%3.48-.17)*13)
+ let speak=p?.lineDesk?.active?.i===27||j.voiceEnd>t,eyes=sin(t*.94)*.67+.15*sin(2.7*t),look=draw>.1?0:eyes,head=chest(0,.803,-.012),blink=clamp(1-abs((t+.2*sin(t))%3.48-.17)*13)
  bit('connery',{blink,look,brow:.08+.69*weight+.15*sin(t*1.9)**2,speech:speak?.12+.84*sin(t*14)**2:0,smirk:gesture===3?1:.24+weight*.54},head,pitch*.36+tilt*draw*.65-(act===1?.46*weight:0)+(gesture===3?.18:0),.25*look+twist*.24+(seat?.turnInput||0)*.33,.02+.02*sin(t))
  let ux=(m?.x||0)*cos(r)-(m?.z||0)*sin(r),uz=(m?.z||0)*cos(r)+(m?.x||0)*sin(r)
  for(let s of [-1,1]){
@@ -28,7 +28,7 @@ function pose(o,p,dt){
   F=blend(F,[s*(bike?.25:.16),.085,bike?.02:-.53],sit)
   let K=[(F[0]+X)*.5,(F[1]+y)*.5+.2*sit,F[2]*.48-.043-.14*h*lift-.16*land-.2*sit-(air?.16:0)-(right&&attack===2?force*.33:0)]
   limb([X+lean,y,0],K,F,true,s);bit('savile',{part:1,sway:0},F,swim?-1:-lift*h*.44,-.115*s)
-  let A=chest(s*.209,.521,0),E=[s*.31,y+.25,A[2]+.053-.12*s*q*h],H=[s*.292,y-.03+.23*run,A[2]-.094-.285*s*q*h],grasp=1,roll=-s*.075,rx=.09+.63*run
+  let A=chest(s*.199,.523,0),E=[s*.31,y+.25,A[2]+.053-.12*s*q*h],H=[s*.292,y-.03+.23*run,A[2]-.094-.285*s*q*h],grasp=1,roll=-s*.075,rx=.09+.63*run
   if(studio){H=[s*.083,y+.154+(right?.028:0),-.186-(right?.029:0)];E=[s*.322,y+.246,.034];roll=-s*.61;rx=.24}
   if(air){H=[s*.39,y+.18+s*.17,-s*.22];if(vault&&right)H=[.31,y-.015,-.25]}
   if(swim){let e=t*5.8+s*1.57;H=[s*.29,y+.47*cos(e),-.53-.5*sin(e)];grasp=0}
@@ -40,7 +40,7 @@ function pose(o,p,dt){
   if(braced){H=[s*.113,y+.14,-.72];rx=.74;grasp=3}
   if(toss>=0&&right){H=[.293,y+.19-.19*sin(PI*toss*2),.17-.82*smooth(toss)];grasp=toss>.55?0:2}
   if(ult>1.04&&right){H=blend(H,[.056,y+.558,-.187],arc((ult-1.04)/1.56)**.45);roll=-1.42}
-  if(draw>.01){let az=.65*cos(tilt),ay=.519+.64*sin(tilt)+.069*recoil,aimH=right?[.172,y+ay,-az+.07*recoil]:[.082,y+ay-.045,-az+.036];if(load)aimH=[right?.125:.097,y+.41-(right?0:.22*arc(mag)),-.376];H=blend(H,aimH,draw);H[0]-=right?arc(draw)*.23:0;grasp=2;rx=(right?.2:.47)+tilt*draw;roll=0}
+  if(draw>.01){let az=.62*cos(tilt),ay=.61+.64*sin(tilt)+.069*recoil,aimH=right?[.235,y+ay,-az+.07*recoil]:[.158,y+ay-.045,-az+.036];if(load)aimH=[right?.125:.097,y+.41-(right?0:.22*arc(mag)),-.376];H=blend(H,aimH,draw);H[0]-=right?arc(draw)*.23:0;grasp=2;rx=(right?.71:.73)+tilt*draw;roll=0}
   if(seat){let wheel=seat.turnInput||0;H=blend(H,[s*(bike?.31:.162)-wheel*.028,y+(bike?.34:.345)-wheel*.12*s,bike?-.554:-.467],sit);grasp=2;rx=1.21}
   for(let k=0;k<3;k++)H[k]=ease('fist'+s+'d'+k,H[k],attack>=0?47:23)
   let dist=hypot(...A.map((x,i)=>H[i]-x)),bend=Math.sqrt(max(0,.315**2-.25*dist**2)),elbow=blend(A,H,.5)

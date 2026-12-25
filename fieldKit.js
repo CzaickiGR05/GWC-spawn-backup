@@ -6,7 +6,7 @@ import {landed} from './principal'
 import {smash,breakable} from './fracture'
 const {sin,cos,min,max,hypot}=Math
 export function fieldKit(p,dt,I,boxes,fish,remove){
- const j=p.mi6??={},v=p.voyage,a=p.at,s=a.space,t=time.now,m=p.motion.move,r=mainCamera.rotation.y,c=mainCamera.at,k=mainCamera.rotation.x,x=-sin(r),z=-cos(r),floor=a.y-.87
+ const j=p.mi6??={},v=p.voyage,a=p.at,s=a.space,t=time.now,m=p.motion.move,r=mainCamera.rotation.y,c=mainCamera.at,k=mainCamera.rotation.x,x=-sin(r),z=-cos(r),floor=a.y-.938
  j.ammo??=7;j.combo??=0;j.shot??=-10
  const at=(X,Y,Z)=>[s,X,Y,Z],hand=()=>at(a.x+x*.61-z*.24,a.y+.48,a.z+z*.61+x*.24),prop=(qHardware,at,d)=>spawn({qHardware,at,rotation:[0,r,0],passable:true,ends:t+d}),fx=(qPulse,at,w,d,h=w)=>spawn({qPulse,at,size:[w,h,w],passable:true,ends:t+d}),snd=(n,gain=.6,rate=1)=>sound(n,p,{gain,rate})
  function nearby(R){let L=[...foes(),...boxes.map(b=>b.t),fish];if(s===15)for(let o of near(p,R,'royale'))if(o.valeHP>0&&!L.includes(o))L.push(o);return L.filter(o=>o?.at&&o.at.space===s&&!o.valeDead)}
@@ -14,7 +14,7 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  if(o===fish){damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/10),um);o.white.pain=1;if(!v.boss)j.victory=t+1.5}
  else if(b){if(damageCrate(v,b,n,um)<=0){remove(o);b.t=null;b.resp=13}}
  else {if(!realmHit(p,u.x,u.y+.8,u.z,1,n,true,um,false,o))return
- if(o.valeDead&&!o.royale)j.victory=t+1.5}
+ if(s===15&&!um)v.charge=min(100,v.charge+6);if(o.valeDead&&!o.royale)j.victory=t+1.5}
  if(!b&&o.at&&!o.valeDead&&stun){o.silkStop=t+stun;if(s===14)o.next=max(o.next||0,t+stun)
  if(push&&o.jewel!==22&&(o.riot||o.jewel>=16)){let dist=push*.035;o.silkAir={start:t,span:.55,height:push*.021,floor:o.floorY??u.y};if(!raycast(at(u.x,u.y+.7,u.z),[x,0,z],dist+.35,p)){u.x+=x*dist;u.z+=z*dist}}}
  landed(p);j.hit=t+.23
@@ -23,7 +23,7 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  function launch(hot){let d=hot?5:10,aim=raycast(hand(),[x,min(.2,sin(k)),z],d,p);if(aim)d=max(.65,aim.distance-.12)
  let X=a.x+x*d,Z=a.z+z*d,Y=raycast(at(X,a.y+1,Z),[0,-1,0],12,p)?.y??floor
  if(hot){let D=10;for(let o of nearby(15)){let u=o.at,l=hypot(a.x-u.x,a.z-u.z);if(l<D){X=u.x;Z=u.z;Y=o===fish?0:u.y;D=l}}}
- let A=at(X,Y+(hot?.165:.09),Z),B=hand(),life=hot?.48:.5;j.flight={A,B,start:t,life,hot,o:prop(hot?2:1,B,life+1.4)}
+ let A=at(X,Y+(hot?.052:.09),Z),B=hand(),life=hot?.48:.5;j.flight={A,B,start:t,life,hot,o:prop(hot?2:1,B,life+1.4)}
  }
  if(j.flight){let {A,B,start,life,hot,o}=j.flight,u=min(1,(t-start)/life)
  if(A[0]!==s||!o.at)j.flight=null
@@ -47,8 +47,8 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  if(j.drop&&!m.airborne){j.drop=false;j.land=t+.39;let A=at(a.x,floor+.09,a.z);area(A,3.4,64,1,false,64);fx(3,A,6.8,.31);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.9,.77)}
  if(j.wind&&t>=j.wind){j.wind=0;area(at(a.x+x*1.14,a.y-.3,a.z+z*1.14),1.62,[23,34,56][j.combo],.49,false,j.combo===2?72:0);if(j.hit>t){j.freeze=t+(j.combo===2?.075:.035);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.8,1.2-j.combo*.18)}}
  if(j.end>t||j.land>t||j.drop||j.toss>t)return
- if(I.fight){j.reload=j.press=0;if(m.airborne)j.drop=true;else{j.combo=t-j.end<.72?(j.combo+1)%3:0;j.end=t+.46;j.wind=t+.18;p.rotation.y=r}snd('cdn/sfx-low-swirling-whoosh-quick-fabric-snap.mp3');return}
- if(I.trick&&!v.cool)j.press=t
+ if(I.fight){j.reload=j.press=0;if(m.airborne){j.drop=true;j.hang=t+.165}else{j.combo=t-j.end<.72?(j.combo+1)%3:0;j.end=t+.46;j.wind=t+.18;p.rotation.y=r}snd('cdn/sfx-low-swirling-whoosh-quick-fabric-snap.mp3');return}
+ if((I.trick||I.holding&&!j.press&&!(j.scan>t))&&!v.cool)j.press=t
  if(j.press){if(t-j.press>=.37){j.press=0;j.scan=t+4;v.cool=5;j.radar=fx(1,at(a.x,floor+.14,a.z),.1,1.15);j.tags=[];let L=nearby(23);if(s===1)for(let name of ['strand','cape'])for(let o of near(p,23,name))if(breakable(o))L.push(o)
  for(let o of L.slice(0,48)){j.tags.push([o,fx(4,o.at,.01,4),o===fish||o.tackle!==undefined?0:.88]);if(o.riot||o.jewel>=16||o.royale===5||o===fish)j.tags.push([o,fx(5,o.at,.01,4),1.56])}
  snd('cdn/sfx-single-analog-submarine-sonar-ping.mp3');return}

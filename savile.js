@@ -8,7 +8,7 @@ export const shader=material({}, {},0,{
  let p=v.at;let w=savile_sway(k); let skirt=1.-smoothstep(-.18,.1,p.y);
  let roll=smoothstep(.21,.52,p.y)*(1.-smoothstep(.54,.62,p.y))*smoothstep(.085,.14,-p.z);
  let tip=smoothstep(.013,.063,abs(p.x))*smoothstep(.545,.59,p.y)*smoothstep(.108,.128,-p.z);
- c.at=toWorld(p+vec3f(.012*w*skirt,.003*w*tip*sign(p.x)+.009*abs(w)*skirt,.055*p.z*abs(w)*skirt-.003*roll*w-.004*tip*w),k);
+ c.at=toWorld(p+vec3f(.005*w*skirt,.003*w*tip*sign(p.x)+.009*abs(w)*skirt,(.086+.21*abs(w))*p.z*skirt-.003*roll*w-.004*tip*w),k);
  }`,
  fragment:`let p=c.local;let eyeDir=normalize(camera.at-c.at);let edge=1.-clamp(abs(dot(eyeDir,s.normal)),0.,1.);
  let q=vec2f(p.x+.69*p.z,p.y-.23*p.z);
@@ -16,6 +16,11 @@ export const shader=material({}, {},0,{
  let fine=1.-smoothstep(.0006,.0025,length(fwidth(q)));
  let wool=smoothstep(.46,.68,s.roughness);s.color*=1.+fiber*fine*.065*wool;
  s.roughness+=.039*fine*fiber;
+ if(savile_part(c.thing)<.5){let front=smoothstep(.02,.1,-p.z);let a=abs(p.x);
+ let shade=.82+.14*clamp(s.normal.y-.53*s.normal.x,-1.,1.);let neck=smoothstep(.638,.68,p.y);
+ let rollShadow=exp(-pow(abs(a-.012-.44*(p.y-.16))/.008,2.))*smoothstep(.16,.32,p.y)*(1.-smoothstep(.46,.51,p.y));
+ s.color*=mix(vec3f(shade-.23*rollShadow*front),vec3f(.65,.56,.5),neck);
+ }
  s.emissive+=s.color*(.028+.08*wool*edge*edge)+vec3f(.016,.018,.022)*(1.-wool)*edge*edge;`
 })
 const {sin,cos,abs,max,min,PI,sqrt}=Math,T=2*PI

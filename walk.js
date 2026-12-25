@@ -82,7 +82,7 @@ export function step(own, dt) {
       const wall=y=>jackRay([a.space,a.x,a.y+y,a.z],[-sin,0,-cos],.86,own)
       if(wall(-.42)&&!wall(.45)&&!wall(.93)){go.vy=Math.max(4.2,go.vy);j.vault=t+.39}
     }
-    if(j.drop&&!go.swims)go.vy=-24
+    if(j.drop&&!go.swims)go.vy=j.hang>t?.25:-20
     if(j.um>t||j.freeze>t){let back=j.um-t<1.84&&j.um-t>1.42?1.18:0;go.x=sin*back;go.z=cos*back}
   }
   if(own.voyage.hero===21){go.step=.42;if(own.mog?.drop)go.vy=-23}

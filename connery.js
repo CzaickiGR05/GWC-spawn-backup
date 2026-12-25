@@ -26,6 +26,13 @@ fn fragment(c:VertexOutput)->Lit{
  rgb=mix(iris,rgb,smoothstep(6.,6.4,r))*c.uv.y;glow=rgb*.13+vec3f(1.55)*exp(-dot(d-vec2f(1.9,1.8),d-vec2f(1.9,1.8))*1.43);rough=.29;
  }else if(kind<2.5){let strand=sin(c.uv.x*458.+2.*sin(c.uv.y*12.));rgb*=1.+focus*(.26*strand+.36*(grain-.5));rough=.46+strand*.042*focus;}
  else{rough=.54;rgb*=1.+(grain-.5)*focus*.083;}
+ if(kind<.5){
+ let a=abs(p.x);let front=smoothstep(18.,75.,-p.z);let socket=exp(-pow(abs(a-31.)/23.,2.)-pow(abs(p.y-2.)/11.,2.));
+ let naso=exp(-pow(abs(a-19.+.41*(p.y+43.))/3.6,2.)-pow(abs(p.y+61.)/18.,2.));
+ let cheek=exp(-pow(abs(a-54.)/14.,2.)-pow(abs(p.y+53.)/25.,2.));let cleft=exp(-pow(abs(p.y+91.)/5.,2.)-pow(a/20.,2.));
+ let shadow=clamp(1.-front*(.33*socket+.17*naso+.25*cheek+.22*cleft),.4,1.);
+ rgb*=vec3f(.72,.58,.49)*shadow*(.84+.22*clamp(n.y-.52*n.x,-1.,1.));glow*=.47;
+ }else if(kind<1.5){glow*=.64*(1.-connery_blink(c.thing));rgb*=.78;}else if(kind<2.5){rgb*=vec3f(.56,.49,.49);}else{rgb*=.73;}
  return Lit(rgb,c.at,n,rough,0.,glow);
 }`
 const {cos,sin,sqrt,abs,exp,PI,min,max}=Math
@@ -33,11 +40,11 @@ const G=(x,r)=>exp(-x*x/(r*r)),mix=(a,b,f)=>a+(b-a)*f,clip=x=>min(1,max(0,x)),sk
 function curve(rows,y,i){let j=0;while(j+2<rows.length&&rows[j+1][0]<y)j++
  let a=rows[max(0,j-1)],b=rows[j],c=rows[j+1],d=rows[min(rows.length-1,j+2)],h=c[0]-b[0],s=clip((y-b[0])/h);return mix(b[i],c[i],s*s*(3-2*s))+s*(1-s)*h*((1-s)*(c[i]-a[i])/(c[0]-a[0])-s*(d[i]-b[i])/(d[0]-b[0]))}
 // mandibular angle, malar arch, temples, occiput
-const skull=[[-135,1,71,-70],[-132,24,86,-44],[-125,40,94,0],[-112,59,96,28],[-94,69,91,48],[-72,72,94,67],[-52,74,93,86],[-28,78,90,98],[-10,77,88,104],[4,76,88,106],[18,77,93,106],[38,78,91,102],[63,74,84,92],[83,64,69,77],[98,44,47,55],[106,23,23,31],[109,.1,-4,4]]
+const skull=[[-135,1,71,-70],[-132,24,86,-44],[-125,40,94,0],[-112,55,98,28],[-94,67,91,48],[-72,72,94,67],[-52,74,93,86],[-28,78,90,98],[-10,77,88,104],[4,76,88,106],[18,77,93,106],[38,78,91,102],[63,74,84,92],[83,64,69,77],[98,44,47,55],[106,23,23,31],[109,.1,-4,4]]
 const ridge=[[-57,0,10],[-50,3,9],[-46,16,10],[-42,29,12],[-36,35,14],[-30,32,13],[-19,25,11],[-7,17,10],[6,9,9],[16,4,10],[31,0,11]]
 function relief(x,y){let a=abs(x),f=(X,Y,w,h)=>G(a-X,w)*G(y-Y,h)
  return curve(ridge,y,1)*G(a,curve(ridge,y,2))+11*f(14,-40,6.4,6.7)-2*f(19,-44,3,7)
- +5*f(29,13,20,9)-7*f(32,0,18,10)-2*f(18,-8,8,12)+2.6*f(48,-23,19,17)-2.5*f(55,-55,14,19)
+ +7*f(29,13,20,9)-7*f(32,0,18,10)-2*f(18,-8,8,12)+2.6*f(48,-23,19,17)-2.5*f(55,-55,14,19)
  +3*f(20,-60,19,16)-2.2*f(18-.43*(y+43),-61,3.1,16)+1.3*f(5,-56,3,9)-1.3*f(0,-55,4,9)
  -2.6*f(30,-77,5,5)-2.4*f(0,-91,18,5)+3*f(12,-110,15,14)-1.8*f(0,-113,4,8)-1.4*f(6,22,2,9)
 }
