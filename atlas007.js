@@ -44,14 +44,19 @@ let nearD,nearY,nearID
 function nearest(x,z,cell){nearD=1e6;nearY=0;nearID=-1;if(!cell)return
  for(let s of cell.r){let a=x-s.x,b=z-s.z,t=cl((a*s.dx+b*s.dz)*s.l),d=(a-t*s.dx)**2+(b-t*s.dz)**2;if(d<nearD){nearD=d;nearY=s.h+s.dh*t;nearID=s.id}}
  nearD=sqrt(nearD)
+ if(nearD<15){let total=0,sum=0
+ for(let s of cell.r){let a=x-s.x,b=z-s.z,t=cl((a*s.dx+b*s.dz)*s.l),d=(a-t*s.dx)**2+(b-t*s.dz)**2;if(d>625)continue;let h=s.h+s.dh*t;if(abs(h-nearY)>12)continue;let w=(1-d/625)**2;total+=w;sum+=w*h}
+ if(total>0)nearY+=(sum/total-nearY)*(1-ease((nearD-9)/6))
+ }
 }
 export function clearance(x,z){nearest(x,z,index.get(key(x,z)));return nearD}
-export function bridgeAt(x,z){nearest(x,z,index.get(key(x,z)));return nearID>0&&nearID<=3&&nearD<10?nearY:null}
+export function bridgeAt(x,z){nearest(x,z,index.get(key(x,z)));return nearID>0&&nearID<=3&&nearD<10?(nearID===1?13:nearID===2?8:10):null}
 // Signed shore grid, 12m cells; ridge folds are evaluated at full resolution.
 import {rows} from './coast007'
 const field=new Float32Array(512*288)
 for(let j=0;j<rows.length;j++){let a=rows[j],x=0,y=a.charCodeAt(1)-232;for(let k=2;k<a.length;k+=2){let u=a.charCodeAt(k)-192,h=a.charCodeAt(k+1)-232;for(let m=x;m<=u;m++)field[512*j+m]=y+(h-y)*(m-x)/(u-x);x=u;y=h}}
 function bank(x,z){let a=x/12+256,b=z/12+144,i=floor(a),j=floor(b);if(i<0||i>=511||j<0||j>=287)return -500;let n=i+512*j;a-=i;b-=j;return 12*((1-b)*(field[n]*(1-a)+field[n+1]*a)+b*(field[n+512]*(1-a)+field[n+513]*a))+9*sin(x*.024+z*.04)+4*cos(x*.079-z*.061)+2*sin(z*.19+x*.13)}
+const landings=[...roads[1].map(([x,z])=>[x,z,13]),...roads[2].map(([x,z])=>[x,z,8]),...roads[3].map(([x,z])=>[x,z,10])]
 export function height(x,z){
  let cell=index.get(key(x,z)),f=1,Y=0,cut=1
  if(cell)for(let s of cell.s){let dx=abs(x-s.x)-s.w,dz=abs(z-s.z)-s.d,d=max(dx,dz);let n=ease(d/(s.id===6||s.id===14?37:85));if(n<f){f=n;Y=s.y;cut=ease((d+17)/44)}}
@@ -69,6 +74,8 @@ export function height(x,z){
  // Keep the engineered crossfall on alpine passes beyond the apron.
  t=Y+(t-Y)*f
  if(u>420&&u<500&&v>401&&v<470||u>770&&u<844&&v>155&&v<217){let j=u>700,dx=x-(j?1770:-312),dz=z-(j?-605:943),k=ease((1-hypot(dx/(j?155:216),dz/(j?131:145)))*4);t+=(-9-t)*k}
- return t+road*(nearY-t)*cut
+ let ground=t+road*(nearY-t)*cut
+ if(nearD<55){for(let [u,v,h] of landings){let d=(x-u)**2+(z-v)**2;if(d<2704)ground+=(h-ground)*(1-ease((sqrt(d)-19)/33))}}
+ return ground
 }
 export function deckHeight(x,z){return bridgeAt(x,z)??height(x,z)}
