@@ -4,6 +4,7 @@ import {portraitGrid,portraitFace} from './portraitGrid'
 import {commands} from './commandLine'
 import {show,glide,closeStage} from './prism'
 let matrix=true,sub=0,pick=0,jumpAt=0;const stars=new Set()
+const warmBust={'brody_default': 'cdn/value.108923e29fcdcf4817219a744378fed2d1715b0d609c9542cbd97fb6b865fb91.png', 'boys_night': 'cdn/value.dd9da92f68b6e9c6c6369ac61248c5ce8c0ac812dc75fe1391541d809bfbc556.png', 'cyclops_grootlactus': 'cdn/value.9d67e64c4149e74ec88c3b6341b6590a125f36971cef9243387f00c04fa82373.png', 'mcu_god_emperor': 'cdn/value.7d8771482351007279b80b0d858f9964c93f7472aacc03f5f47d7ef9e05e6a81.png'}
 import {orrery} from "./orrery"
 import {reveal} from "./colliderShift"
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
@@ -207,6 +208,7 @@ export function select(p,nav,photos=[]){
  const cards=[]
  visible.forEach((i,j)=>{let px=origin+j%span*(tw+gap),py=4+Math.floor(j/span)*dy,pic=bust(i,equipped(p,cast[i])),name=names[i]
  if(!pic&&py+(startRow-offset/span)*dy>=0&&py+(startRow-offset/span)*dy<trackH)p.liveTiles.push({i,skin:equipped(p,cast[i]),x:x+px+tw/2,y:y+gridTop+py-4+(startRow-offset/span)*dy+th/2,l:tw})
+ pic=pic||warmBust[equipped(p,cast[i]).id]
  let css=`position:absolute;left:${px}px;top:${py}px;width:${tw}px;height:${th}px;border:1px solid ${idx===i?'#ddfbff':'#91b4cd80'};border-radius:5px;overflow:hidden;`+(pic?'background:linear-gradient(105deg,#0e263a,#1e3648);':'background:radial-gradient(transparent 52%,#0c1d3033);')+(idx===i?'box-shadow:0 0 0 2px #74dafc,0 0 12px #ad83ff;':'')
  cards.push(button(i,css,'',pic?[box(portraitFace(pic,idx===i),'')]:[]))
  cards.push(box(`position:absolute;left:${px}px;top:${py+th}px;width:${tw}px;height:${dy-th-1}px;white-space:nowrap;overflow:hidden;${center}font-size:${Math.max(8,Math.min(th*.15,tw/(name.length*.61)))}px;color:${i===idx?'white':'#bfd4e6'};text-align:center;line-height:1;`,name))})
