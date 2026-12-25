@@ -1,0 +1,35 @@
+import {height,stops,streets} from './metro'
+import {loop} from './boulevard'
+import {scores} from './midScore'
+import {sound} from 'lib/sound'
+import {promptKey,cueGlass} from './interactGlass'
+import {hurt} from './trauma'
+import {earnUM} from './umRate'
+export const schema='bool',local=true
+let things=[],rides=[],gang=[],song,key,until=0,msg='',hint=spawn({style:'display:none',press:{}}),gate
+const {hypot,sin,cos}=Math
+function add(x,y,z,opt){let t=spawn({at:[14,x,y,z],municipal:true,passable:true,...opt});things.push(t);return t}
+function wall(x,y,z,w,h,d){return add(x,y+h/2,z,{size:[w,h,d],passable:false,'physics/body':{shape:'box',fixed:true}})}
+function art(x,z,i){return add(x,height(x,z),z,{boulevard:i,rotation:[0,0,0]})}
+function sign(x,y,z,text,w){add(x,y,z,{text,rotation:[0,0,0],style:`font:900 ${w}px Arial;color:#fff3bc;letter-spacing:.09em;text-shadow:0 0 12px #ff6a18;white-space:pre;text-align:center`})}
+function build(){add(0,-50,0,{size:[7000,100,7000],passable:false,'water/body':{clear:9,waves:[.16,.25]}});art(0,0,0).at.y=0
+let seed=123,r=()=> (seed=seed*16807%2147483647)/2147483647
+function block(x,z,i){let h=i<20?4:i===30?145:i===31?116:i===32?70:10+i%10*6;art(x,z,i);wall(x,height(x,z)-.3,z,i<20?20:i>=30?29:26,h+.7,i<20?13:24)}
+for(let x=-300;x<635;x+=40)for(let z=-200;z<=280;z+=80){if(Math.abs(x%160)<35||Math.abs(x%160)>125||stops.some(([,a,b])=>hypot(a-x,b-18-z)<56))continue;block(x,z,20+Math.floor(r()*10));if(r()<.5)sign(x,height(x,z)+5,z+12.3,['ATOMIC • DINER','GAS   66','PALMS','ARCADE'][Math.floor(r()*4)],107);add(x+15,height(x,z),z+22,{fanPalm:2})}
+for(let path of streets.slice(-3))for(let j=0;j<path.length-1;j+=4){let [x,z]=path[j],a=j*.05236;for(let s of [-32,32]){let u=x+s*cos(a),v=z+s*sin(a);if(height(u,v)<5||stops.some(([,x,z])=>hypot(u-x,v-z)<60)||Math.abs(v)<24||Math.abs(v-160)<25)continue;block(u,v,10+j%5)}}
+for(let j=0;j<530;j++){let x=j<330?834+r()*620:-970+r()*1920,z=j<330?250+r()*420:-640+r()*240,y=height(x,z);if(y>2&&y<95&&Math.abs(z-560)>16&&hypot(x-1300,z-475)>50)add(x,y,z,{fanPalm:j%5})}
+for(let [i,[name,x,z]] of stops.entries()){let y=height(x,z);add(x,y,z,{pinnacle:i});if([1,2,10].includes(i))block(x,z-[0,16,23,0,0,0,0,0,0,0,24][i],i===1?32:i===2?30:31);if([3,6,8].includes(i)){let w=i===8?11:19,h=i===8?4:7;for(let s of [-1,1]){wall(x+s*(w/2+1),y,z-6,w-2,h,.25);wall(x+s*w,y,z-14,.4,h,16)}wall(x,y,z-22,w*2,h,.4);wall(x,y+h,z-14,w*2,.55,20);add(x,y+3,z-13,{color:[.86,.13,64],'light/lamp':{intensity:54,range:11,castShadow:false}})}else if(![7,13].includes(i))wall(x,y,z-(i===9?28:i===0?23:16),i===9?62:29,[12,65,130,0,17,14,0,0,0,11,105,18,5][i],22)
+if(i===3)gate=add(x,y+2,z-1,{size:[6,4,.46],'shape/box':true,color:[.36,.03,230]});if(i===4){sign(x,y+6.2,z+2.6,'THE GOLDEN AGE    •    7:30',118);sign(x-12,y+16,z+1.6,'C\nI\nN\nE\nM\nA',210)}if([0,1,2,9,10,11].includes(i))sign(x+(i===1?24:0),y+(i===11?16:i===9?7:9),z+(i===11?-1.8:i===9?-12:1),['BETA FORCE','DIAMONDS','DevTech','','','','','','','MUNICIBERG HIGH','INSURICARE','MUNICIBERG BANK'][i],142)}
+for(let j=0;j<4;j++)add(-76+32*(j%2),0,415+19*Math.floor(j/2),{boulevard:5});wall(-60,4,416,13,1,57)
+add(1300,5,475,{pinnacle:14});wall(1300,5,451,46,18,42);add(1140,149,410,{pinnacle:15});add(1130,1,662,{pinnacle:16});for(let [x,y,z] of [[1140,150,410],[1130,2,666],[180,67,47],[174,71,46]])add(x,y,z,{'fx/emit':{smoke:z===666?0:4,fire:z===666?0:3,mist:z===666?6:0,out:3,lasts:6,push:[1,6,0]}})
+for(let i=0;i<105;i++){let train=i<4,ped=i>53;rides.push([art(0,0,train?1:ped?2:6+i%3),train?loop:streets[7+i%8],train?-i*15:i*67,train?19:ped?1.2:10,ped])}}
+export function bots(){return gang.filter(o=>!o.valeDead)}
+export function strike(p,x,y,z,r,n,s,u,f,only){let hit=false;for(let o of bots()){if(only?only!==o:hypot(o.at.x-x,o.at.y+1-y,o.at.z-z)>r+1)continue;hit=true;o.valeHP-=n;earnUM(p.voyage,3);sound('cdn/sfx-metal-clank.mp3',o);if(o.valeHP<=0){o.valeDead=true;o.at.y=-60}}return hit}
+export function step(dt){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage,a=v.seat?.at||p.at;hint.style='display:none';if(a.space!==14||!v.inGame){if(things.length){for(let o of things)destroy(o);things=[];rides=[];gang=[];song?.stop(.4);key=null}return}if(!things.length)build();let d=(x,z)=>hypot(a.x-x,a.z-z),t=time.now
+for(let [o,path,start,speed,ped] of rides){let train=path===loop,u=start+t*speed,idx=train?Math.floor((u/54%60+60)%60):0,f=train?(u/54+600)%1:(u%960)/960,[x,z]=path[idx],[X,Z]=path[idx+1];x+=(X-x)*f;z+=(Z-z)*f;if(!train)z+=ped?10:3;o.at=[14,x,train?67:height(x,z)+.1,z];o.rotation.y=Math.atan2(path[idx][0]-X,path[idx][1]-Z)}
+gate.at.x=520+6*Math.max(0,Math.min(1,(12-d(520,-490))/6));let i=stops.findIndex(([,x,z])=>d(x,z)<12),zone=d(1300,506)<48?1:d(-500,370)<42?2:0
+if(zone&&!gang.length)for(let j=0;j<4;j++){let o=art((zone===1?1300:-500)+j*6-10,zone===1?505:380,zone===1?3:4);o.valeHP=85;o.next=t+3+j;gang.push(o)}if(!zone&&gang.length){for(let o of gang)o.at.y=-60;gang=[]}
+for(let o of bots()){let q=o.at,l=d(q.x,q.z);o.rotation.y=Math.atan2(q.x-a.x,q.z-a.z);if(l>2){q.x+=(a.x-q.x)*dt*2/l;q.z+=(a.z-q.z)*dt*2/l}else if(t>o.next&&!v.seat){hurt(p,4,'MACHINE STRIKE',0,1,.15);o.next=t+4}}
+let k=zone&&bots().length?2:a.x>760&&a.z>220?1:0;if(k!==key){song?.stop(.6);song=sound(scores[k],null,{gain:.27,loop:true,group:'music'});key=k}
+if(v.mode===3&&!v.seat&&(i>=0||until>t||zone)){hint.style=cueGlass+'bottom:21%;';hint.text=t<until?msg:i<0?'SECURITY PERIMETER':promptKey(v)+'   '+(i===7?'Launch to Everjust Harbor':i===13?'Ferry to Nomanisan':stops[i][0]);if(i>=0&&(v.use.pressed||hint.press.pressed)){msg=i===3?'No capes!':stops[i][0]+'  /  DISCOVERED';until=t+2;sound('cdn/sfx-soft-electronic-chime.mp3');if(i===7||i===13){let [,x,z]=stops[20-i];p.at=[14,x,height(x,z)+1.4,z];p.motion.move.vy=0;msg=stops[20-i][0]}}}
+}}
