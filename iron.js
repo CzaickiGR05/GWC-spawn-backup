@@ -94,7 +94,7 @@ let boost=v.hover&&z>.28&&(v.umR.held&&!v.umL.held||v.dash.held)&&!v.lt.held&&!v
 if(v.jet>.62&&!(j.streak>t)){j.streak=t+.038;let a=p.at,u=t*117,b={x:a.x+cos(r)*cos(u)*3-sin(r)*7,y:a.y+sin(u)*2.25+sin(k)*7,z:a.z-sin(r)*cos(u)*3-cos(r)*7};line(b,{x:b.x+sin(r)*4,y:b.y-sin(k)*4,z:b.z+cos(r)*4},.011,.047)}
 if(j.dash>t){f=j.f;l=j.l}if(j.beam>t)f=l=0
 m.x+=(l*cos(r)-f*sin(r)-m.x)*g;m.z+=(-l*sin(r)-f*cos(r)-m.z)*g
-if(v.hover){let y=j.command>t?(j.command-t>2.43?2:0):(h.held||p.touchWing?16:v.downJet.held&&!v.umR.held?-16:0)+v.jet*top*sin(k);m.vy+=((j.beam>t?0:y)-m.vy)*g+9.81*d;if(!air&&y<=0)v.hover=false}else if(air)m.vy-=10*d
+if(v.hover){let y=j.command>t?(j.command-t>2.43?2:0):(h.held||p.touchWing?16:(v.downJet.held||p.touchDown)&&!v.umR.held?-16:0)+v.jet*top*sin(k);m.vy+=((j.beam>t?0:y)-m.vy)*g+9.81*d;if(!air&&y<=0)v.hover=false}else if(air)m.vy-=10*d
 if(j.slam)m.vy=-55
 if(v.hover||j.shot>t||j.beam>t)p.rotation.y=r
 }
