@@ -88,4 +88,4 @@ helen.isUnlocked=!ENABLE_GANNOIDS_ECONOMY
 cast.push(helen)
 
 import {devLines} from './devLines'
-for(let [n,[i,line,file]] of devLines.entries()){let d=cast[i].dialogue;if(!cast[i].isSpeaking)continue;d.clips[line]=file;let m=d.vuReactions;if(n===2||n===3)m[n===2?'uncouple':'recouple']=[line];else m.the_elasticycle=m[80]=[...(m[80]||[]),line]}
+for(let n=0;n<devLines.length;n++){let [i,line,file]=devLines[n];let d=cast[i].dialogue;if(!cast[i].isSpeaking)continue;d.clips[line]=file;let m=d.vuReactions;if(n===2||n===3)m[n===2?'uncouple':'recouple']=[line];else m.the_elasticycle=m[80]=n===1||n===5?[devLines[n-1][1],line]:[line]}

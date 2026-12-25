@@ -4,7 +4,7 @@ export const fleet=[{id:0,dial:'pursuit',name:"Brody's Blazer",hero:0,sea:false,
 fleet.push({...cast[21].vu,id:44,vuId:'corvette_rc',hero:21,dial:'pink',w:.262,l:.54,sea:false})
 export function tiny(p){let h=cast[p.voyage.hero];return h.isTinyCharacter||h.characterHeightMeters<=.95||p.size.y<=.95}
 fleet.push({...cast[24].vu,id:50,vuId:'the_incredibile',ownerCharacter:'Mr. Incredible',universe:'The Incredibles',hero:24,dial:'hero',w:1.23,l:2.92,sea:false,isUnlocked:true,physicsProfile:'gta_iv_locked',defaultForm:'civilian'})
-fleet.push({...cast[25].vu,id:80,vuId:'the_elasticycle',hero:25,ownerCharacter:'Elastigirl',universe:'The Incredibles',vehicleClass:'motorcycle',physicsProfile:'gta_iv_motorcycle_locked',isUnlocked:true,sea:false,dial:'wla',w:.39,l:1.167})
+fleet.push({...cast[25].vu,id:80,vuId:'the_elasticycle',hero:25,ownerCharacter:'Elastigirl',universe:'The Incredibles',vehicleClass:'motorcycle',physicsProfile:'gta_iv_motorcycle_locked',isUnlocked:true,sea:false,dial:'devtech',w:.39,l:1.167})
 export const byId=new Map(fleet.map(v=>[v.id,v]))
 let list=[],index=0
 export function browse(p,sea){list=fleet.filter(v=>(v.id===24||unlocked(p,v.hero))).sort((a,b)=>Number(b.sea===sea)-Number(a.sea===sea)||a.name.localeCompare(b.name));index=0;return list[0]?.id??0}

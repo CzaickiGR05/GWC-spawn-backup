@@ -26,7 +26,7 @@ function pose(o,p,dt){
  let py=.777+abs(step)*.039-(seat?.075:down?.19:sw?.16:bent?.097:run*.034+land*.19+(guard?.049:0)),bend=down?1.46:sw?-1.12:leap?-.77:drop?-.69:grip?-.38:seat?.085:-.047-run*.21-land*.43+sniff*.046+.037*laugh+.04*shrug+breathe-.16*stroke-(guard?.108:0)
  let yaw=spin?sweep*.7:attack?(c===2?.14:c===0?1:-1)*sweep*.72:idle===1?-.32:em===2?.33:!p?.17:step*.16
  if(cut===25&&hp<85&&time.now>(o.weld||0)){o.weld=time.now+.09+hp*.002;let a=o.bits[[0,1,4,5,8,10,11][Math.floor(time.now*13)%7]];if(a)spawn({at:[a,0,a.adamant.part===0?.31:a.adamant.part===1?.14:-.1,-.07],size:[.17,.17,.17],rend:{kind:3,life:.21,heat:true},ends:time.now+.21,passable:true})}
- let skate=seat?.motorArt===44?balance(seat):null;if(skate){py=.78;bend=skate.bend}let hip=part(o,12,0,py,0,down?1.35:sw?-.95:0,seat?0:-step*.14)
+ let skate=seat?.motorArt===44?balance(seat):null;if(seat?.modular){py=.897;bend=-.31}if(skate){py=.78;bend=skate.bend}let hip=part(o,12,0,py,0,down?1.35:sw?-.95:0,seat?0:-step*.14)
  let trunk=part(o,0,0,py,0,bend,yaw,skate?skate.lean:down?.44:sw?wave*.26:em===2?-.1:step*.045)
  let head=part(trunk,1,0,.54,0,sw?.94:leap?.74:drop?-.3:aim?.14+mainCamera.rotation.x*.62:cross?.37:em===0?.13*wave:idle===1?-.31:sniff*.15+.02-.05*wave*!!p,-yaw*.86+(idle===1?-.3:idle===2?.49*wave:em===2?.31*wave:0),em===3?.11:0)
  for(let i=0;i<2;i++){
@@ -46,7 +46,7 @@ function pose(o,p,dt){
   let arm=part(trunk,2+i,s*.246,.46+shrug*.034,0,a,b,d),fore=part(arm,4+i,0,-.29,0,e,f,g)
   part(fore,6+i,0,-.26,0,wrist,0,0);if(seat)cheer(seat,s,arm,fore)}
   let knee=seat?1.32:sw?.25:air||grip?1.2+s*.48:land*1.25+.13+(guard?.51:0)+run*max(0,-cos(o.step)*s)*1.02
-  let thigh=part(hip,8+i,s*.114,0,0,skate?skate.leg(s):seat?1.46:sw?st*.42:air||grip?.84+s*.72:S*.73+knee*.54-.02,seat?0:-s*.14,s*(seat?.105:guard?.27:.149))
+  let thigh=part(hip,8+i,s*.114,0,0,skate?skate.leg(s):seat?.modular?1.32+s*sin(3.14*seat.modular.mount)-(s<0?seat.modular.foot:0):seat?1.46:sw?st*.42:air||grip?.84+s*.72:S*.73+knee*.54-.02,seat?0:-s*.14,s*(seat?.105:guard?.27:.149))
   part(thigh,10+i,0,-.37,0,skate?skate.knee(s):-knee)
  }
 }
