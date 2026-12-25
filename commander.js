@@ -43,5 +43,5 @@ export const bond={
  lbo:films.map(([name,chapters])=>({name,mediaTitle:name,status:'stubbed',implemented:false,levels:chapters.map(title=>({title,name:title,status:'stubbed',implemented:false}))})),
  melee:'MI6 Close-Quarters Combat',downAirAttack:'Licence to Drop',primary:'Suppressed Walther PPK',gimmick:'Q-Branch Field Kit',ultimate:'Positively Shocking',
  coOpUltimate:{name:'Bond Eras',partner:'James Bond (Craig)',status:'stubbed_pending_partner'},
- isSpeaking:true,voiceProfile:{speaker:'Mark',rate:.96,direction:'Warm Scottish baritone, unhurried and dry, understated menace'},dialogue
+ isSpeaking:true,voiceProfile:{speaker:'Mark',rate:1,direction:'Warm Scottish baritone, unhurried and dry, understated menace'},dialogue
 }
