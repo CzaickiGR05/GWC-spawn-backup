@@ -26,6 +26,10 @@ fn shardAir(p:vec2f,kind:f32)->vec3f{
  let bounce=exp(-abs(y+.08)*9.-a*2.8);
  let wash=exp(-length(q-vec2f(-.19,.15))*6.5);
  let lamp=exp(-length((q-vec2f(.125,.04))*vec2f(12.,16.)))+.65*exp(-length((q+vec2f(.15,-.01))*vec2f(15.,21.)));
+ if(kind==8.){
+  let filament=exp(-abs(y-.079-.014*wave)*114.-abs(q.x+.154)*3.);
+  return vec3f(.034,.093,.239)*halo+vec3f(.014,.205,.275)*bounce+vec3f(.35,.52,.71)*bank*exp(-2.85*a)+vec3f(1.14,.69,.296)*(wash+.29*filament);
+ }
  if(kind==6.){
   // Bungalow at night: slate fill, sodium spill in the marine layer and a slow crimson undertone.
   let veil=exp(-length(q*vec2f(2.9,5.1)))*(1.+.22*wave);

@@ -1,7 +1,7 @@
 import {tier} from './renderChoice'
-export const buffers={gwcBudget:new Float32Array(4),winterUniform:new Float32Array([1,0,0,0])}
+export const buffers={spyWeather:new Float32Array(8),gwcBudget:new Float32Array(4),winterUniform:new Float32Array([1,0,0,0])}
 // World-level scene treatment. Custom styles can replace either function independently.
-export const profiles={the_incredibles:{sun:[-.82,-.59,-.31],intensity:2.22,angle:.014,hoverVisualProfileBleed:{ink:[.99,.56,.21],intensity:.83,grain:0}},
+export const profiles={james_bond_007:{sun:[-.61,-.76,0],intensity:2.36,angle:.009,hoverVisualProfileBleed:{ink:[.18,.38,.57],intensity:1.32,grain:.0026}},the_incredibles:{sun:[-.82,-.59,-.31],intensity:2.22,angle:.014,hoverVisualProfileBleed:{ink:[.99,.56,.21],intensity:.83,grain:0}},
  lake:{sun:[-Math.atan2(.166,Math.hypot(.18,1)),Math.atan2(.18,-1),0],intensity:.62,angle:.007,hoverVisualProfileBleed:{ink:[.095,.245,.5],intensity:.42,grain:.006}},
  voxel:{sun:[-.88,.67,0],intensity:2.14,angle:.005,hoverVisualProfileBleed:{ink:[.19,.56,.93],intensity:1.88,grain:0}},
  gremlins:{hoverVisualProfileBleed:{ink:[.056,.168,.54],intensity:.63,grain:.003}},
@@ -20,6 +20,20 @@ export function step(){
  let current=s===14?profiles.the_incredibles:s===13?profiles.obsession_san_fernando_valley:s===11?light():s===10?profiles.voxel:s===9?profiles.lake:s===4?profiles.artisans:
  s===7?{sun:[-.86+.47*v,.56-1.27*v,0],intensity:2.97-1.87*v,angle:.012}:
  mainCamera?.eye?.own?.voyage?.story===1?{sun:[-.18,3.07,0],intensity:1.8}:s===1?profile:{sun:[-.88,1.04,0],intensity:3.69}
+ if(s===15||s===12){
+  const w=buffers.spyWeather,spy=profiles.james_bond_007
+  let hover=0
+  if(s===12)for(const a of having('astral'))if(a.astral.bleed===8)hover=a.astral.power
+  const x=mainCamera.at.x/6+512,z=mainCamera.at.z/6+288
+  function zone(cx,cz,rx,rz){let t=Math.max(0,Math.min(1,(1.2-Math.hypot((x-cx)/rx,(z-cz)/rz))*2));return t*t*(3-2*t)}
+  // Soft overlapping air masses: loch, glacier, jungle, neon river delta.
+  const hill=zone(203,135,151,129),ice=zone(454,108,156,119),forest=zone(411,438,149,115),delta=zone(777,365,111,86)
+  const gold=Math.max(zone(469,251,151,59),zone(607,269,126,115),zone(795,197,159,112))
+  const weather=.5+.5*Math.sin(time.now*.033+x*.011+z*.018)
+  if(s===15){w.set([hill,ice,forest,delta,gold,weather,0,0]);current={...spy,intensity:spy.intensity*(1-hill*(.24+.19*weather)-.25*forest-.84*delta)}}
+  else w.set([0,.33,0,0,.74,0,hover,0])
+  gpu.writeBuffer(w)
+ }
  for(let t of having('light/sun')){
   let radius=current.angle??.017
   if(Math.abs(t.light.sun.angle-radius)>.0001)t.light.sun.angle=radius

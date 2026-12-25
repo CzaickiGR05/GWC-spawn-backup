@@ -16,6 +16,45 @@ fn highDye(c:vec3f)->f32{return max(c.r,max(c.g,c.b));}
 fn printCurve(c:vec3f)->vec3f{
  let x=max(vec3f(0.),c);return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);
 }
+struct SpyClimate { land:vec4f, air:vec4f }
+var<uniform> spyWeather:SpyClimate;
+fn spySun()->vec3f{return mix(mix(vec3f(1.075,1.,.879),vec3f(1.18,1.,.735),spyWeather.air.x),vec3f(.966,1.,1.051),spyWeather.land.y);}
+fn spyAir()->vec3f{
+ let w=spyWeather.land;
+ let coast=mix(vec3f(.51,.713,.882),vec3f(.93,.776,.53),spyWeather.air.x*.65);
+ let air=mix(coast,vec3f(.61,.702,.796),w.x);
+ return mix(mix(mix(air,vec3f(.685,.814,.98),w.y),vec3f(.485,.721,.656),w.z),vec3f(.157,.183,.323),w.w);
+}
+fn spyHaze(c:vec3f,at:vec3f)->vec3f{
+ let d=max(0.,distance(camera.at,at)-36.);
+ let w=spyWeather.land;
+ let rho=.00074+dot(w,vec4f(.00129,.00032,.00143,.00077))*(.72+.48*spyWeather.air.y);
+ return fogged(mix(c,spyAir(),1.-exp(-rho*d)),at);
+}
+// Analytical three-way dye transform, shared with the hover print.
+fn spyPrint(src:vec3f)->vec3f{
+ let c=max(src,vec3f(0.));let l=printY(c);let toe=1.-smoothstep(.023,.29,l);let hi=smoothstep(.39,1.91,l);
+ let cyan=smoothstep(.05,.42,min(c.b,c.g)-c.r);
+ let scarlet=smoothstep(.02,.32,c.r-max(c.g,c.b));let gold=smoothstep(.063,.39,min(c.r,c.g)-c.b);
+ let dye=mix(vec3f(l),c,1.024+.135*max(cyan,max(scarlet,gold)));
+ let mid=vec3f(1.028,1.,.974)+vec3f(.022,.0,-.024)*spyWeather.air.x;
+ let gain=mix(mix(mid,spySun(),.61*hi),vec3f(.89,1.,1.131),toe);
+ let x=printCurve(dye*gain*(.805+.175*toe));
+ return mix(x,vec3f(printY(x)),.15*hi*(1.-max(cyan,gold)))+vec3f(.002,.005,.011)*toe;
+}
+fn spyLens(c:vec3f,uv:vec2f)->vec3f{
+ let p=uv-.5;let d=depth(uv);let px=1./camera.resolution;
+ let focus=smoothstep(235.,700.,d);var color=c;
+ // Elongated anamorphic highlights. The defocus taps only contribute at the horizon.
+ let stepX=vec2f(px.x*1.46,0.);
+ let a=colliderTap(uv+stepX).rgb;let b=colliderTap(uv-stepX).rgb;
+ color=mix(color,(a+b)*.5,.27*focus);
+ var streak=max(vec3f(0.),a-.78)+max(vec3f(0.),b-.78);
+ if(gwcBudget.x<1.5){streak+=.61*(max(vec3f(0.),colliderTap(uv+stepX*3.7).rgb-.84)+max(vec3f(0.),colliderTap(uv-stepX*3.7).rgb-.84));}
+ color+=min(streak,vec3f(2.))*vec3f(.075,.058,.053)*(1.-saturate(printY(c)));
+ let h=hash(u32(uv.x*camera.resolution.x)+u32(camera.time*24.)*193u,u32(uv.y*camera.resolution.y));
+ return max(vec3f(0.),color*(1.-.095*smoothstep(.083,.52,dot(p,p)))+(h.x+h.y-1.)*(.002+.008*sqrt(saturate(printY(c)))));
+}
 fn negative(c:vec3f)->vec3f{
  let x=max(vec3f(0.),c);let l=printY(x);let hi=highDye(x);let grey=vec3f(l);
  let red=smoothstep(.012,.12,x.r-max(x.g,x.b)*2.1);
@@ -197,6 +236,7 @@ fn grained(uv: vec2f) -> vec2f { return textureSampleLevel(grain, repeatSampler,
 fn sunOff(direction: vec3f) -> f32 { let sun = sunDirection(); return 1. - (dot(direction, sun) + 3. * direction.y * sun.y) * inverseSqrt((1. + 3. * direction.y * direction.y) * (1. + 3. * sun.y * sun.y)); }
 var<uniform> winterUniform:vec4f;fn winterDay()->f32{return winterUniform.x;}fn wintersky(d:vec3f)->vec3f{let sun=sunDirection();let n=grained(floor(d.xy*480.+d.z*90.)*.037).x;let day=smoothstep(.02,.5,sun.y);let band=smoothstep(-.08,.55,d.y);let blue=mix(vec3f(1.12,.43,.26),vec3f(.66,.83,1.),day);let night=mix(vec3f(.074,.112,.21),vec3f(.006,.012,.047),band)+smoothstep(.91,.98,n)*.6;return mix(night,mix(blue,vec3f(.093,.29,.59),band),winterDay())+smoothstep(.9995,.99989,dot(sun,d))*3.;}
 fn environment(direction: vec3f) -> vec3f {
+ if(camera.space==15.){return mix(vec3f(.054,.058,.069),mix(spyAir(),vec3f(.114,.319,.634),.56),smoothstep(-.56,.14,direction.y))*(1.-.6*spyWeather.land.w);}
  if(camera.space==10.){return mix(vec3f(.09,.13,.22),vec3f(.36,.61,.96),smoothstep(-.54,.68,direction.y));}
  if(camera.space==4.){return mix(vec3f(.14,.065,.22),vec3f(.54,.48,.86),smoothstep(-.75,.64,direction.y));}
  if(camera.space==13.){return mix(vec3f(.012,.031,.058),vec3f(.091,.124,.129),exp(-abs(direction.y)*7.));}if(camera.space==11.){return wintersky(direction);}if(u32(camera.space)==9u){return vec3f(.038,.065,.098);}
@@ -266,6 +306,13 @@ fn crystalSky(ray:vec3f)->vec3f{
  return mix(vec3f(.022,.046,.082),storm,smoothstep(.045,.15,ray.y))+disc;
 }
 fn sky(direction: vec3f) -> vec3f {
+ if(camera.space==15.){
+  let w=spyWeather.land;let u=saturate(dot(direction,sunDirection()));
+  let blue=mix(vec3f(.029,.163,.445),vec3f(.212,.326,.455),w.x)*(1.-.81*w.w);
+  let vault=mix(spyAir(),blue,smoothstep(-.022,.63,direction.y));
+  let disk=spySun()*(.37*pow(u,14.)+.83*pow(u,225.)+8.*smoothstep(.99991,.999975,u))*(1.-.9*w.w);
+  return clouded(vault+disk,direction);
+ }
  if(camera.space==14.){let d=direction;let skyC=mix(vec3f(.78,.87,.91),vec3f(.045,.27,.64),smoothstep(-.05,.56,d.y));let sun=saturate(dot(d,normalize(vec3f(.82,.59,.31))));return skyC+vec3f(1.,.77,.4)*(pow(sun,32.)*.54+pow(sun,650.)*4.);}
 
  if(camera.space==10.){return pixelSky(direction);}
@@ -295,6 +342,12 @@ fn marvelDay(direction:vec3f)->vec3f{
 }
 fn cloudLayer()->vec2f{return select(vec2f(740.,1680.),vec2f(620.,2350.),hudsonSky());}
 fn clouds(at:vec3f)->vec4f{
+ if(mainCamera.space==15.){
+  let w=spyWeather.land;let h=(at.y-740.)/940.;let q=(at+vec3f(mainCamera.time*8.+170.*h,0.,mainCamera.time*2.))/1080.;
+  let n=.72*cloudNoise(q).x+dot(cloudNoise(q*3.3).yzw,vec3f(.18,.07,.03));
+  let edge=.636-.113*w.x-.064*w.z-.05*spyWeather.air.y+.34*abs(h-.36);
+  return vec4f(mix(spyAir(),spySun()*(1.-.68*w.w),smoothstep(.06,.47,h)),.007*smoothstep(edge,edge+.14,n)*smoothstep(.0,.119,h)*(1.-smoothstep(.72,1.,h)));
+ }
 
  if(u32(mainCamera.space)==9u){
   let h=(at.y-740.)/940.;
@@ -339,6 +392,18 @@ fn water(w:Water)->vec4f{
  return vec4f(mix(sea,vec3f(.44,.62,.85),mist)*.83,.83);
  }
  let surface=waveFinish(w);
+ if(camera.space==15. && camera.at.y>0.){
+  let eye=normalize(w.at-camera.at);let refl=reflect(eye,w.normal);
+  let depthSea=w.thick*max(.23,-eye.y);
+  let teal=mix(vec3f(.008,.394,.392),vec3f(.004,.049,.149),smoothstep(.95,12.,depthSea));
+  let sea=mix(teal,vec3f(.055,.108,.14),spyWeather.land.x*.82)*(1.-.61*spyWeather.land.w);
+  let haze=pow(1.-saturate(-eye.y),5.);
+  let roll=.93+.84*w.normal.x+.63*w.normal.z;
+  let sun=pow(saturate(dot(refl,sunDirection())),514.);
+  let dyed=mix(surface.rgb,mix(sea*roll,spyAir(),.3*haze)*surface.a,(.42+.33*smoothstep(2.,8.,depthSea))*(1.-smoothstep(.02,.31,w.foam)));
+  let far=1.-exp(-.001*max(0.,distance(camera.at,w.at)-96.));
+  return vec4f(mix(dyed+spySun()*surface.a*sun*4.6,spyAir()*surface.a,far),surface.a);
+ }
  if(camera.space==4.){let v=normalize(w.at-camera.at);let spec=pow(saturate(dot(reflect(v,w.normal),sunDirection())),128.);return vec4f(mix(surface.rgb,surface.a*vec3f(.007,.55,.61),.54)+spec*vec3f(1.81,1.44,.65),surface.a);}
  
  if(u32(camera.space)==1u && camera.at.y>0.){
@@ -438,6 +503,21 @@ fn shoreWear(p:vec3f)->f32{
 fn metroStreet(siteAt:vec3f,p:vec2f,D:vec2f,baseTar:vec3f,roadNorm:vec3f,width:f32)->Lit{let d=min(D.x,D.y);var a=baseTar*.52+vec3f(.025);if(d>width){a=vec3f(.32,.311,.29)*(.87+baseTar.r);if(min(fract(p.x/2.),fract(p.y/2.))<.016){a*=.68;}}else if(max(D.x,D.y)>10.){if(abs(d-.16)<.078){a=vec3f(.93,.51,.04);}if(d>width-.4||width>6.&&abs(d-4.4)<.09&&fract((p.x+p.y)/6.)<.52||max(D.x,D.y)<13.&&fract(d*.82)<.55&&!(p.x>132.&&p.x<268.)){a=vec3f(.82);}}let grime=grained(p*.0027);let fineNY=grained(p*.023);let tracks=abs(abs(d-width*.48)-1.02);a*=.88+.48*grime.x+.26*fineNY.y-.28*(1.-smoothstep(.09,.42,tracks))-.32*exp(-abs(d-width+.1)*1.8);let drain=length(fract((p+vec2f(1.,5.))/20.)*20.-10.);if(drain<.48&&d<8.){a=vec3f(.044+.02*sin(drain*118.));}if(d>width&&min(fract(p.x/2.),fract(p.y/2.))<.018){a*=.59;}return Lit(a,siteAt,roadNorm,.84,0.,a*.09);}
 fn gLamp(q:vec3f,n:vec3f,p:vec3f)->vec3f{let v=p-q;return vec3f(4.*(.08+max(0.,dot(normalize(v),n)))/(1.+.2*dot(v,v)));}
 fn lit(s: Lit) -> vec4f {
+ if(camera.space==15.){
+  let n=s.normal;let q=s.at;
+  let fill=ambient(q,n)*vec3f(.86,.93,1.)+vec3f(.054,.063,.087)*(.85+.15*n.y);
+  let key=sunlight(q,n)*spySun();let practical=lamplight(q,n);
+  let shine=specular(q,n,max(.04,s.roughness),mix(vec3f(.04),s.color,s.metalness));
+  let shade=s.color*(1.-s.metalness)*(key+fill+practical*1.16)+shine+s.emissive;
+  return vec4f(spyHaze(shade,q),1.);
+ }
+ if(camera.space==12. && spyWeather.air.z>.001){
+  let n=s.normal;let v=normalize(camera.at-s.at);let lamp=vec3f(-.565,.573,.594);
+  let flash=pow(saturate(dot(n,normalize(lamp+v))),72.);
+  let fill=vec3f(.38,.45,.57)+vec3f(.24,.25,.29)*n.y;
+  let key=mix(vec3f(1.28,1.14,.97)*saturate(dot(n,vec3f(-.48,.76,.44))),spySun()*2.36*saturate(dot(n,lamp)),spyWeather.air.z);
+  return vec4f(s.color*(key+fill)+s.emissive+spySun()*.29*flash,1.);
+ }
  if(camera.space==12. && gwcBudget.x>.5){
   let n=s.normal;let view=normalize(camera.at-s.at);
   let key=vec3f(-.48,.76,.44);let rim=1.-saturate(dot(view,n));
@@ -521,6 +601,13 @@ fn matteOf(color: vec3f, at: vec3f, normal: vec3f) -> vec3f { let key=sunlight(a
  if(hudsonSky()){return color*(key*vec3f(1.12,1.035,.943)+lamps+fill*vec3f(.99,1.055,1.105));}
  return color*(key+lamps+fill); }
 fn fog(at:vec3f)->vec4f{
+ if(camera.space==15.){
+  let w=spyWeather.land;let drift=grained((at.xz+camera.time*vec2f(1.95,.74))*.00016).x;
+  let shelf=1.-smoothstep(28.,126.,at.y-47.*drift);
+  let snow=1.-smoothstep(42.,154.,abs(at.y-138.-62.*drift));
+  let density=.000031+shelf*(.00098*w.x+.00076*w.z+.00047*w.w)+snow*.00082*w.y;
+  return vec4f(spyAir(),density*(.89+.86*drift));
+ }
  if(camera.space==4.){let across=at.xz-sunDirection().xz*at.y/sunDirection().y;let drift=.5+.5*sin(.51*across.x+.216*across.y+camera.time*.24);return vec4f(.98,.742,.36,.00145*drift*drift*(1.-smoothstep(7.,36.,at.y)));}
  if(camera.space==11.){return vec4f(.66,.751,.94,.00128*(1.-.75*winterDay())*(1.-smoothstep(6.,22.,at.y)));}
  if(camera.space==14.){return vec4f(.43,.69,.91,.00024);}if(camera.space==13.){let mist=.0022*(1.-smoothstep(6.,28.,at.y));return vec4f(vec3f(.43,.54,.58),mist);}
@@ -581,12 +668,12 @@ fn valleyGlass(src:vec3f,uv:vec2f)->vec3f{
  return max(vec3f(0.),out*(1.-.23*smoothstep(.055,.48,r))+grain);
 }
 
-fn tonemap(c:vec3f)->vec3f{if(camera.space==14.){let a=max(c,vec3f(0.))*vec3f(.87,.81,.76);return vec3f(.009,.021,.039)+.96*a*(2.51*a+.03)/(a*(2.43*a+.59)+.14);}if(profiledSky(camera.space)){return negative(c);}if(camera.space==13.){return valleyPrint(c);}let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
-fn bloom(c:vec3f)->vec3f{if(camera.space==14.){return .15*max(vec3f(0.),c-1.28);}if(profiledSky(camera.space)){return stockBloom(c);}if(camera.space==13.){let h=max(c-.7,vec3f(0.));return h*vec3f(.183,.146,.117)+vec3f(.037,.009,.003)*max(h.g,h.r);}return .14*max(c-.85,vec3f(0.));}
+fn tonemap(c:vec3f)->vec3f{if(camera.space==15.){return spyPrint(c);}if(camera.space==12.&&spyWeather.air.z>.001){return mix(printCurve(c),spyPrint(c),spyWeather.air.z);}if(camera.space==14.){let a=max(c,vec3f(0.))*vec3f(.87,.81,.76);return vec3f(.009,.021,.039)+.96*a*(2.51*a+.03)/(a*(2.43*a+.59)+.14);}if(profiledSky(camera.space)){return negative(c);}if(camera.space==13.){return valleyPrint(c);}let x=max(c,vec3f(0.));return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14);}
+fn bloom(c:vec3f)->vec3f{if(camera.space==15.){return min(vec3f(6.),max(vec3f(0.),c-1.54))*vec3f(.114,.094,.093);}if(camera.space==14.){return .15*max(vec3f(0.),c-1.28);}if(profiledSky(camera.space)){return stockBloom(c);}if(camera.space==13.){let h=max(c-.7,vec3f(0.));return h*vec3f(.183,.146,.117)+vec3f(.037,.009,.003)*max(h.g,h.r);}return .14*max(c-.85,vec3f(0.));}
 fn exposure(luminance:f32)->f32{return .92;}
 fn colliderUV(q:vec2f)->vec2f{let pad=.5/max(camera.resolution,vec2f(1.));return clamp(q,pad,1.-pad);}
 fn colliderTap(q:vec2f)->vec4f{return scene(colliderUV(q));}
-fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{if(camera.space==14.){let p=uv-.5;return mix(vec3f(dot(pixelMoon,vec3f(.24,.64,.12))),pixelMoon,1.09)*(1.-.13*dot(p,p));}if(camera.space==13.){return valleyGlass(pixelMoon,uv);}var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,colliderTap(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
+fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{if(camera.space==15.){return spyLens(pixelMoon,uv);}if(camera.space==14.){let p=uv-.5;return mix(vec3f(dot(pixelMoon,vec3f(.24,.64,.12))),pixelMoon,1.09)*(1.-.13*dot(p,p));}if(camera.space==13.){return valleyGlass(pixelMoon,uv);}var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,colliderTap(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
  if(camera.space==5. && prismPulses_count()>0u){
  let pulse=prismPulses_k(0u);let t=spectrum_phase(pulse);let h=spectrum_height(pulse);
  let r=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);
