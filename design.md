@@ -700,3 +700,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-25 Gamma Jack: Iconic only, Beta Force HQ, inactive Kronos chapter. F combo or dive, mouse beam 2.5s, Shift radiance / glide, Q at full charge. My tuning: 24m burst, 6.25s aura.
 
 2026-12-25 Twin islands revision: integrated surface markings instead of overlapping road meshes; tropical trails, rebuilt architecture, caldera and falls. Preserve all existing discovery and ferry inputs.
+
+2026-12-25 • 007 / James Bond. Cinema, destination 9, profile james_bond_007; the requested logical playSpaceId 14 maps to isolated scene 15 because Municiberg already lives in 14. Sea around three principal landmasses, three bridges and four offshore destinations. My scale: 6 m per survey pixel, 20 m bridge decks. Start at the fountain facing Casino Royale, explore on foot or by VU, travel with M. E / Triangle / Act at the table, bar, testing dock, dam and funhouse. Shoot five pop-ups to clear the range. No mission gate, new roster or unlock. 24 speaking profiles, three silent, Weapon XI muted. Music and atmospheric tint follow travel and interiors. Blueprint only, player-supplied logo.
