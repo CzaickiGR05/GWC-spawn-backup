@@ -1,3 +1,6 @@
+import {sites as survey007,stage007,profileKey,playSpaceId} from './atlas007'
+// Q Branch shares the Vauxhall Cross approach. One pin per entrance.
+export const travel007={profileKey,playSpaceId,space:stage007,ring:'Cinema',entries:survey007.filter(([,x,z],i,a)=>a.findIndex(t=>t[1]===x&&t[2]===z)===i).map(([name,x,z,y])=>[x,z,name,0,y+1.15])}
 import {present,approach,leaveGlass} from './handoff'
 import {commands} from './commandLine'
 import {holiday} from './holidayMap'
@@ -30,6 +33,7 @@ const valleyStops=[[1200,9,'Central Plaza',0],[1200,-47,'Artisans Castle',0],[12
 import {owls as cityStops} from './marvel'
 export function closestStop(p){
  let v=p.voyage,a=v.seat?.at||p.deck?.boat?.at||p.at,dist=Infinity,best
+ if(v.destination===9){for(let [x,z,name,r,y] of travel007.entries){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[stage007,x,y,z],name,r}}}return best}
  if(v.destination===7){for(let [name,x,z] of la){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[13,x,5,z],name,r:0}}}return best}if(v.destination===6||v.destination===5||v.destination===4)return null;if(v.destination===3){
  for(let o of cityStops){let d=Math.hypot(a.x-o.door[1],a.z-o.door[3]);if(d<dist){dist=d;best={at:o.door,name:o.name,r:0}}}
  return best
@@ -45,21 +49,21 @@ import {regions,relief,sample} from './relief'
 let view,guide,way,seen=new Set()
 import {stops as la} from './magnolia'
 import {stops as metroPins} from './metro'
-function pins(s){if(s===14)return metroPins.map(([n,x,z])=>[x,z,n,0]);return s===13?la.map(([name,x,z])=>[x,z,name,0]): s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
+function pins(s){if(s===stage007)return travel007.entries;if(s===14)return metroPins.map(([n,x,z])=>[x,z,n,0]);return s===13?la.map(([name,x,z])=>[x,z,name,0]): s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
 function found(p,s,i){return seen.has(s+':'+i)||s===7&&p.voyage.nyFound.includes('|'+i+'|')}
 export function counts(p){let s=p.at.space,q=pins(s);return q.filter((_,i)=>found(p,s,i)).length+' / '+q.length}
 const plate='background:linear-gradient(125deg,#192f42ed,#091220ef);border:1px solid #88c8e766;border-radius:5px;',abs='position:absolute;',center='display:flex;align-items:center;justify-content:center;'
 let terrain,glassMap
 function removeTerrain(){if(terrain)destroy(terrain);if(glassMap)destroy(glassMap);terrain=glassMap=null}
 export function chart(p,n){if(p.voyage.mode!==5&&terrain)removeTerrain();let v=p.voyage,a=p.at,s=a.space;if(!regions[s])s=worlds[v.destination-1]?.space||1
- let list=pins(s),dist=i=>Math.hypot(list[i][0]-a.x,list[i][1]-a.z),closest=0
+ let bond=s===stage007,list=pins(s),dist=i=>Math.hypot(list[i][0]-a.x,list[i][1]-a.z),closest=0
  if(v.mode===3||v.mode===5)list.forEach((q,i)=>{if(dist(i)<dist(closest))closest=i;if(dist(i)<38)seen.add(s+':'+i)})
  if(guide)guide.style='display:none';if(v.mode!==5){if(view?.root)leaveGlass(view.root);view=null;if(v.mode===3&&way?.s===s){let i=way.i;if(dist(i)<15){way=null;return}if(!guide)guide=box('');let [X,Z,T]=list[i];guide.style=abs+plate+'left:50%;top:9%;transform:translateX(-50%);padding:8px;font:bold 12px Arial;color:white;pointer-events:none;';guide.text=['↑','↗','→','↘','↓','↙','←','↖'][(8+Math.round((Math.atan2(X-a.x,a.z-Z)+mainCamera.rotation.y)*4/Math.PI))%8]+' '+T+' • '+Math.round(dist(i))+' m'}return}
  let [x,y,w,h]=canvas.safeArea,t=w<h,m=pointer.touch,pad=!!v.padCheck.label,[cx,cz,L]=regions[s],art=relief(s);art.draw?.()
  if(!view)view={yaw:0,tilt:.83,pan:false,i:closest,z:1,dx:0,dy:0,f:0,keys:[]};let r=view,k=r.keys.find(q=>q[1].press.pressed)?.[0],mission=i=>LevelManager.missions.find(o=>o.start?.[0]===s&&o.start[1]===list[i][0]&&o.start[2]===list[i][1]),exit=()=>{removeTerrain();if(r.root)leaveGlass(r.root);view=null;cue(2);return 0}
  if(n.back||n.pause||v.map.pressed||k==='close')return exit()
- if(v.pageRight.pressed||v.pageLeft.pressed||typeof k==='string'&&k.startsWith('filter')){r.f=k?+k.slice(6):(r.f+(v.pageRight.pressed?1:3))%4;cue()}
- let ids=list.map((_,i)=>i).filter(i=>r.f===2?mission(i):r.f===1?!mission(i):true)
+ if(v.pageRight.pressed||v.pageLeft.pressed||typeof k==='string'&&k.startsWith('filter')){r.f=typeof k==='string'?+k.slice(6):(r.f+(v.pageRight.pressed?1:3))%4;cue()}
+ let ids=list.map((_,i)=>i).filter(i=>bond?(r.f===2?i>=15:r.f===1?i<15:true):r.f===2?mission(i):r.f===1?!mission(i):true)
  if(!ids.includes(r.i))r.i=ids[0]??-1
  if(typeof k==='number')r.i=k
  let step=n.left||n.up||k==='prev'?-1:n.right||n.down||k==='next'?1:0
@@ -67,31 +71,34 @@ export function chart(p,n){if(p.voyage.mode!==5&&terrain)removeTerrain();let v=p
  let i=r.i,q=list[i],mis=q&&mission(i),[X,Z,T,R]=q||[cx,cz,'No markers',0]
  if(q&&(k==='way'||v.info.pressed||v.quick.pressed||s===11&&v.fight.pressed)){way={s,i};return exit()}
  if(q&&(k==='go'||n.ok)&&!v.seat&&!p.deck){let u=X,b=Z;if(s===9){u+=i===6?21:0;b+=i===6?-5:23;R=i===6?1.34:0}if(s===10)b+=[62,9,11,22,6,8,8,12,7,8][i]||0;if(s===7){unthread(p);R=i===53||i===54?Math.PI:0}
- p.at=s===7?(i===51?[7,-9009,7.22,166]:cityStops[i].door):[s,u,s===11?5:column(u,b,s)+1.15,b];p.rotation.y=R;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;mainCamera.eye.look.turn=s===11&&i===3?-2.12:s===7&&i===49?-.56:R;mainCamera.eye.look.tilt=s===7&&i===52?.32:0;way=null;return exit()}
- let W=w*(t?.9:.695),H=h*(t?.455:.715),D=Math.min(W*.96,H*1.3),scale=r.z
+ p.at=bond?[s,u,q[4],b]:s===7?(i===51?[7,-9009,7.22,166]:cityStops[i].door):[s,u,s===11?5:column(u,b,s)+1.15,b];p.rotation.y=R;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;mainCamera.eye.look.turn=s===11&&i===3?-2.12:s===7&&i===49?-.56:R;mainCamera.eye.look.tilt=s===7&&i===52?.32:0;way=null;return exit()}
+ let W=w*(t?.9:.695),H=h*(t?.455:.715),D=Math.min(W*.96,H*(bond?1.67:1.3)),scale=r.z
  r.z=Math.min(12,Math.max(.75,r.z*Math.exp(-pointer.wheel*.0018+(k==='+'?.28:k==='-'?-.28:0)+(v.rt.held?.028:v.lt.held?-.028:0))))
  r.dx*=r.z/scale;r.dy*=r.z/scale
+ if(bond&&r.z<=1&&scale>1)r.dx=r.dy=0
  if(k==='pan')r.pan=!r.pan
  if(k==='reset'){r.yaw=0;r.tilt=.83;r.dx=r.dy=0;r.z=1}
  if(pointer.down&&r.drag){let dx=pointer.x-r.px,dy=pointer.y-r.py;if(r.pan||pointer.buttons===2){r.dx+=dx;r.dy+=dy}else{r.yaw+=dx*.008;r.tilt=Math.min(1.56,Math.max(.19,r.tilt-dy*.007))}}r.drag=pointer.down;r.px=pointer.x;r.py=pointer.y
  let C=Math.cos(r.yaw),S=Math.sin(r.yaw),B=Math.sin(r.tilt),A=Math.cos(r.tilt)
  function projectMap(x,z,h){return [C*x+S*z,B*(C*z-S*x)-A*h]}
- let mx=(X-cx)/L,my=(Z-cz)/L*8/11-sample(s,X,Z);if(step){let [du,dv]=projectMap(mx,(Z-cz)/L,sample(s,X,Z));r.dx=-du*D*r.z;r.dy=-dv*D*r.z}
- let sig=[w,h,i,r.f,m,pad,r.pan,art.url,!!v.seat].join();if(sig!==r.sig){if(r.root)destroy(r.root);r.sig=sig;r.keys=[];let nodes=[],pinsUI=[],button=(id,txt,style)=>{let b=box(style+(typeof id==='string'?';font-weight:500;cursor:pointer;&:hover{color:#b7f7ff}':''),txt,[],true);r.keys.push([id,b]);return b},rect=(a,b,c,d)=>abs+`left:${a}px;top:${b}px;width:${c}px;height:${d}px;`,f=Math.max(11,Math.min(17,h/47,w/34))
+ let mx=(X-cx)/L,my=(Z-cz)/L*8/11-sample(s,X,Z);if(step&&(!bond||r.z>1.04)){let [du,dv]=projectMap(mx,(Z-cz)/L,sample(s,X,Z));r.dx=-du*D*r.z;r.dy=-dv*D*r.z}
+ let sig=[s,w,h,i,r.f,m,pad,r.pan,art.url,!!v.seat].join();if(sig!==r.sig){if(r.root)destroy(r.root);r.sig=sig;r.keys=[];let nodes=[],pinsUI=[],button=(id,txt,style)=>{let b=box(style+(typeof id==='string'?';font-weight:500;cursor:pointer;&:hover{color:#b7f7ff}':''),txt,[],true);r.keys.push([id,b]);return b},rect=(a,b,c,d)=>abs+`left:${a}px;top:${b}px;width:${c}px;height:${d}px;`,f=Math.max(11,Math.min(17,h/47,w/34))
  nodes.push(box(abs+'left:4%;top:3%;font-size:1.35em;font-weight:900;','DIMENSIONAL MAP  //  '+(worlds.find(o=>o.space===s)?.name||'WORLD').toUpperCase()))
- ;['ALL MARKERS','OWLs','LBO MISSIONS','FAST TRAVEL'].forEach((a,j)=>nodes.push(button('filter'+j,a,rect(w*.03+j*W*.237,h*.087,W*.232,h*.058)+center+`font-size:.9em;color:${r.f===j?'white':'#91acbf'};border-bottom:2px solid ${r.f===j?'#88ffff':'#294355'};`)))
+ ;['ALL MARKERS','OWLs',bond?'HUBS':'LBO MISSIONS','FAST TRAVEL'].forEach((a,j)=>nodes.push(button('filter'+j,a,rect(w*.03+j*W*.237,h*.087,W*.232,h*.058)+center+`font-size:.9em;color:${r.f===j?'white':'#91acbf'};border-bottom:2px solid ${r.f===j?'#88ffff':'#294355'};`)))
  let image=art.url?`url("${art.url}") center/100% 100% no-repeat`:'none';r.image=image;r.land=box('');pinsUI.push(r.land);r.mark=[]
- for(let j of ids){let [u,b]=list[j],pin=button(j,mission(j)?'★':r.f===3?'↗':'◇','');pinsUI.push(pin);r.mark.push([pin,(u-cx)/L,(b-cz)/L,j,sample(s,u,b)])}
+ for(let j of ids){let [u,b]=list[j],pin=button(j,mission(j)?'★':r.f===3?'↗':bond&&j>=15?'•':'◇','');pinsUI.push(pin);r.mark.push([pin,(u-cx)/L,(b-cz)/L,j,sample(s,u,b)])}
  r.player=box('','▲');pinsUI.push(r.player);nodes.push(box(rect(0,h*.16,W,H)+'overflow:hidden;','',pinsUI))
  let left=t?w*.04:w*.7,top=t?h*.63:h*.205,cw=t?w*.92:w*.255,ch=t?h*.254:h*.61
  nodes.push(box(rect(left,top,cw,ch)+plate+'border-left:2px solid #9decff;overflow:hidden;','',[
- box(abs+`right:0;top:0;width:${t?33:100}%;height:${t?60:37}%;background:${image};background-size:300%;background-position:${50+mx*150}% ${50+my*165}%;opacity:.72;`),box(abs+`left:6%;top:${t?8:38}%;width:${t?63:90}%;color:#91e4ff;font-size:.91em;white-space:pre-line;`,q?(mis?'LBO MISSION':'OWL LANDMARK')+'  /  '+(found(p,s,i)?'DISCOVERED':'UNEXPLORED')+'\n\n'+T+'  •  '+Math.round(dist(i))+' m'+(mis?'\n'+(v.cleared&(1<<(mis.id-1))?'COMPLETE':mis.id===2&&!(v.cleared&1)?'LOCKED':'AVAILABLE'):''):T),button('prev','◀',abs+center+'bottom:6%;left:1%;width:17%;height:20%;'),button('next','▶',abs+center+'bottom:6%;right:1%;width:17%;height:20%;'),button('go',v.seat||p.deck?'EXIT VEHICLE':q?(m?'':v.ok.label+'  ')+'FAST TRAVEL':'—',abs+center+plate+'bottom:6%;left:18%;width:64%;height:20%;background:#205775;')]))
+ box(abs+`right:0;top:0;width:${t?33:100}%;height:${t?60:bond?30:37}%;background:${image};background-size:300%;background-position:${50+mx*150}% ${50+my*165}%;opacity:.72;`),box(abs+`left:6%;top:${t?8:bond?32:38}%;width:${t?63:90}%;color:#91e4ff;font-size:.91em;white-space:pre-line;`,q?(mis?'LBO MISSION':bond&&i>=15?'TRAVEL HUB':'OWL LANDMARK')+'  /  '+(found(p,s,i)?'DISCOVERED':'UNEXPLORED')+(bond?'\n':'\n\n')+T+'  •  '+Math.round(dist(i))+' m'+(mis?'\n'+(v.cleared&(1<<(mis.id-1))?'COMPLETE':mis.id===2&&!(v.cleared&1)?'LOCKED':'AVAILABLE'):''):T),button('prev','◀',abs+center+'bottom:6%;left:1%;width:17%;height:20%;'),button('next','▶',abs+center+'bottom:6%;right:1%;width:17%;height:20%;'),button('go',v.seat||p.deck?'EXIT VEHICLE':q?(m?'':v.ok.label+'  ')+'FAST TRAVEL':'—',abs+center+plate+'bottom:6%;left:18%;width:64%;height:20%;background:#205775;')]))
  nodes.push(commands(v,[['close','Close','M','Touchpad'],['pan',r.pan?'Pan':'Orbit'],['reset','Reset'],['-','−'],!t&&[null,'Zoom','Scroll','L2 / R2'],['+','+'],['way','Waypoint','I','□',true]],(k,b)=>r.keys.push([k,b]),'left:0;right:0;bottom:0;height:9%;'))
  r.root=box(rect(x,y,w,h)+`font:700 ${f}px Arial;color:#ecfbff;background:transparent;z-index:55;`,'',nodes);present('map',r.root)}
  let d=D*r.z,u=W/2+r.dx,b=H/2+r.dy;r.land.style='display:none'
  if(!terrain||terrain.topo!==s){removeTerrain();terrain=spawn({topo:s,at:[14,0,0,0],size:[1,1,1],rotation:[0,0,0],passable:true});glassMap=spawn({topoScreen:[0,0,1,1],at:[0,0,0,0],size:[1,1,1],passable:true})}
  glassMap.at=[0,canvas.width/2,canvas.height/2,0];glassMap.size=[canvas.width,canvas.height,1];glassMap.topoScreen=[x/canvas.width,(y+h*.16)/canvas.height,W/canvas.width,H/canvas.height]
  terrain.rotation=[r.tilt,0,0];terrain.rotation.z=0;terrain.at=[14,r.dx/W*16/9,-r.dy/H,0];terrain.size=[d/W*16/9,d/H,1];terrain.rotation.y=r.yaw
- for(let [pin,ax,az,j,alt] of r.mark){let [px,py]=projectMap(ax,az,alt);pin.style=abs+center+`left:${u+d*px}px;top:${b+d*py}px;transform:translate(-50%,-50%);width:${j===i?31:23}px;aspect-ratio:1;border-radius:50%;border:1px solid #91efff;background:${j===i?'#934eaa':'#102e44'};box-shadow:0 0 9px #63efff77;font:bold 17px Arial;cursor:pointer;z-index:${j===i?3:1};`
+ for(let [pin,ax,az,j,alt] of r.mark){let [px,py]=projectMap(ax,az,alt);if(bond){let hub=j>=15,size=j===i?28:hub?15:21,color=j===i?'#fff':hub?'#ffcf87':'#91efff'
+  pin.style=abs+center+`left:${u+d*px}px;top:${b+d*py}px;transform:translate(-50%,-50%);width:${size}px;height:${size}px;border-radius:50%;border:1px solid ${color};color:${color};background:${j===i?'#ba463e':'#071b2e'};box-shadow:0 0 0 2px #01102177,0 0 9px #63efff66;font:bold ${hub?13:17}px Arial;cursor:pointer;z-index:${j===i?3:hub?1:2};&:hover{z-index:5;background:#186588;}`;continue}
+ pin.style=abs+center+`left:${u+d*px}px;top:${b+d*py}px;transform:translate(-50%,-50%);width:${j===i?31:23}px;aspect-ratio:1;border-radius:50%;border:1px solid #91efff;background:${j===i?'#934eaa':'#102e44'};box-shadow:0 0 9px #63efff77;font:bold 17px Arial;cursor:pointer;z-index:${j===i?3:1};`
  }
  let [xx,zz]=projectMap((a.x-cx)/L,(a.z-cz)/L,sample(s,a.x,a.z));r.player.style=abs+`left:${u+d*xx}px;top:${b+d*zz}px;color:cyan;transform:translate(-50%,-50%) rotate(${-p.rotation.y-r.yaw}rad);font-size:21px;z-index:4;pointer-events:none;text-shadow:0 0 6px #00cfff;`;return -1}
