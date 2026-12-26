@@ -1,6 +1,6 @@
 import {height,clearance} from './atlas007'
 // Coordinates relative to the fast travel court
-export function institute(g,wall){
+export function institute(g,wall,l=0){
  const stone='ghat:#968675',slab='sultan:#aa9278',terra='ghat:#a56347',w='#ded2b7',m='relaySteel:#89949b',d='#202830',c='#b48144',yellow='#e59c25',p=Math.PI,{sin,cos}=Math
  function paint(k){let a=k.split(':');return g.surface(a.length>1?a[0]:null,4).color(a.pop()).metalness(k===m?.66:.07).roughness(k===m?.25:.83).emissive('#ffe6bc',k==='#fff4dd'?1.45:0)}
  function b(k,x,y,z,W,H,D,r=0){if(g)paint(k).box([x-W/2,y,z-D/2],[x+W/2,y+H,z+D/2],r)}
@@ -9,24 +9,26 @@ export function institute(g,wall){
  function col(k,x,y,z,r,h,s=r,n=16){t(k,[x,y,z],[x,y+h,z],r,s,n)}
  function ring(k,x,y,z,r,v){if(g)paint(k).torus([x,y,z],[0,1,0],r,v,28)}
  function steps(x,y,z,width,n,rise,run){for(let i=0;i<n;i++)b(stone,x,y+i*rise-.26,z-(i+.5)*run,width,.26+rise,run+.01);if(wall)wall(x,y+n*rise/2-.36,z-n*run/2,width,.46,Math.hypot(run,rise)*n,Math.atan(rise/run))}
+ function fir(x,y,z,h,r){if(!g)return;col('relaySteel:#514132',x,y-.38,z,.16,h*.86,.039,8);let N=l<2?91:l===2?46:19;for(let i=0;i<N;i++){let u=i/N,a=i*2.39+x,R=r*(1-u*.87)*(.8+.21*sin(i*17+x)),Y=y+h*(.16+.81*u),X=x+R*cos(a),Z=z+R*sin(a),v=R*.33;let k=['#233c30','#32513a','#19362f','#426044','#274633'][i%5];t(k,[x,Y+.27,z],[X,Y-.19,Z],v*1.5,.046,5);col(k,X,Y-.32,Z,v,.38+v*1.9,.008,5);if(l<2)t(k,[X,Y-.27,Z],[X+v*cos(a),Y+.28,Z+v*sin(a)],v*.71,.02,4)}}
  const sides=[-1,1]
- B('#414144',0,-.35,-15.75,15,.46,63.5)
+ B('gateTar:#50515a',0,-.35,-15.75,15,.46,63.5)
  for(let s of sides){B(stone,s*9.5,0,9,2.7,8.5,2.7);B(stone,s*20,0,9,19,3.1,1.8);b(slab,s*20,3.1,9,19.2,.22,2);for(let j=0;j<7;j++)b(stone,s*(10.7-j*.13),j*1.2,9,1.7,1.2,2.55)}
  B(terra,0,8,9,22,1.72,2.8,.13);if(g){let q=[[-11,9.56],[11,9.56]];for(let i=10;i>=-10;i--)q.push([i,11.35-i*i*.0136]);g.save().translate(0,0,9);paint(terra).extrude(q,2.64,.06);g.restore()}
  for(let j=-1;j<=1;j++){let x=.75*j;t(d,[x-.32,9.92,10.55],[x,11,10.55],.1);t(d,[x+.32,9.92,10.55],[x,11,10.55],.1)}
  for(let k of [-1,1]){
  B(stone,k*8.4,0,-17,1,1.1,50);b(slab,k*8.4,1.1,-17,1.1,.15,50)
- for(let j=0;j<9;j++){let x=k*(12+2*sin(3*j)),z=3-5*j,h=6+4*sin(7*j);col('#493529',x,0,z,.18,3);for(let a=0;a<4;a++)col('#223b29',x,1+h*.16*a,z,1.74-a*.27,h*.53,.014,10)} }
+ for(let j=0;j<9;j++){let x=k*(12+2*sin(3*j)),z=3-5*j,h=6+4*sin(7*j);fir(x,0,z,h*1.16,1.94)} }
+ if(g){for(let a of sides){for(let j=0;j<9;j++){let z=4-j*5;b(slab,a*7.5,.09,z,.42,.16,4.98,.018);b(d,a*6.96,.12,z,.51,.025,.83);for(let k=-4;k<5;k++)b(m,a*6.96,.148,z+k*.089,.48,.012,.036);if(j%2===0){let x=a*8.4;col(d,x,1.23,z,.14,.45);col('#fff4dd',x,1.68,z,.16,.33,.21,6);col(d,x,2.01,z,.27,.23,.028,6)}}b(w,a*6.4,.113,-13,.087,.012,54)}}
  if(g)g.translate(0,0,-46)
  if(wall){let place=wall;wall=(x,y,z,...rest)=>place(x,y,z-46,...rest)}
- B('#414144',17,-.35,-9,38,.48,12);B('#414144',28,-.4,-28,12,.49,35)
+ B('gateTar:#50515a',17,-.35,-9,38,.48,12);B('gateTar:#50515a',28,-.4,-28,12,.49,35)
  // terraces, truck portal facing south
  B(stone,0,12,-49,110,1.2,58);B(stone,0,0,-77,110,12,1);B(stone,-19,0,-21,72,12,2);B(stone,20,0,-21,6,12,2);B(stone,44,0,-21,22,12,2);B(stone,28,7,-21,10,5,2)
  for(let s of sides){B(stone,s*54,0,-49,2,12,56);B(stone,s*50,13,-49,8,5,54);B(slab,s*50,18,-49,8.6,.5,55)
  for(let i=0;i<6;i++){let z=-26-i*9;col(slab,s*50,18.5,z,2.72,6.6,.06,10)}
  for(let j=0;j<5;j++){let x=s*(14+8*j);B(stone,x,13.2,-65,8,10,17);col(slab,x,23.2,-60,3.12,7.8,.04,12);b(terra,x,22.8,-56.5,8,.48,.4)}
  for(let j=0;j<7;j++){let x=s*(14+j*5.3);col(terra,x,13.2,-23,.85,6.1,.7,7);if(g)for(let i=0;i<2;i++)paint(terra).tube(Array.from({length:25},(_,k)=>[x+.79*cos(i*p+k*.32),13.3+k*.24,-23+.79*sin(i*p+k*.32)]),.21,6)}
- for(let j=0;j<9;j++){let x=s*(39+j*2),z=-5-12*sin(j*5);col('#493629',x,0,z,.29,6);for(let k=0;k<4;k++)col('#274032',x,2+k*2,z,2.46-.36*k,5,0,9)}
+ for(let j=0;j<9;j++){let x=s*(39+j*2),z=-5-12*sin(j*5);fir(x,0,z,13,2.63)}
  b(stone,28+4.75*s,0,-20,.7,7,1);for(let j=0;j<6;j++)b(slab,28+s*(.37+j*.76),6.91-.035*j*j,-19.87,.79,1.4,.53)
  }
  steps(0,0,2,15,55,.24,.401)

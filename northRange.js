@@ -18,6 +18,7 @@ function roof(x,y,z,w,d,h,c){set(wood);for(let k of S){let v=z+k*(d/2-.68);g.tri
 function pine(x,z,h){r(wood,x,0,z,.2,h,.08,6);for(let k=0;k<3;k++)r(['#16332e','#244936','#486347'][k],x,h*(.13+k*.2),z,h*(.26-k*.045),h*.5,0,8)}
 if([1,4,15].includes(i)){
  let a=i===1,q=i===15,c=a?rust:q?wall:snow
+ if(q){b(wall,0,-.2,7,28,.52,12);for(let j=-6;j<=6;j++)b(steel,2*j,.061,7,.032,.014,12);for(let j=0;j<6;j++)b(dark,0,.062,2+j*2,28,.014,.028)}
  if(near||q){for(let s of S){
  for(let j=0;j<4;j++){let z=-11-j*5;for(let y of [.57,6.35,7.15])b(steel,s*12.32,y,z,.24,.16,4.95);b(steel,s*12.19,4,z,.49,8,.38);b(dark,s*12,3,z,.5,1.6,.75,.08);b(gold,s*11.7,3.49,z,.11,.41,.44)}
  for(let j=0;j<3;j++){let x=s*(5.3+j*2.86);b(steel,x,1.96,-5.07,.37,3.92,.59,.05);b(dark,x,4.06,-4.98,.53,.43,.89,.08);line(glass,[x,4,-4.56],[x,4,-4.41],.116);for(let y=0;y<8;y++)b(steel,x+.69,.66+y*.41,-5.27,.79,.086,.28)}
