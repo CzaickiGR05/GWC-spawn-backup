@@ -10,7 +10,7 @@ export function mount(s){let {t,beat:b,age:u,h,water:w}=s,intro=s.stage==='intro
  let pitch=s.pitch=tilt+.022*S(1.71*t)+.029*s.impact,roll=s.roll=(.06+.052*k)*C(t*1.16)+.028*S(2.35*t)+.21*s.impact*S(t*14),y=s.y=fall+.083*S(t*1.92)
  const A=s.A=(x,h,z)=>{let n=x*S(roll)+h*C(roll);return P(x*C(roll)-h*S(roll),y+n*C(pitch)-z*S(pitch),z*C(pitch)+n*S(pitch))}
  for(let o of [...s.boat,s.stays])place(o,A(0,0,0),[pitch,0,roll])
- if(!b&&!intro||intro&&u>4.9){place(s.boat[1],down);place(s.stays,down)}
+ if(!b&&!intro||intro&&u>10.96){place(s.boat[1],down);place(s.stays,down)}
  s.stern=A(0,.4,5.5)
  let bob=i=>.15+.11*S(t*1.93+i)
  for(let [i,o] of s.drift.entries()){let a=i*2.4,r=4.6+i*.81;place(o,P(S(a)*r,bob(i)-.11,2+r*C(a)),[.17*S(i+t),a+t*.06,.13*C(i+t)])}
@@ -33,7 +33,7 @@ export function frame(s){let {stage:g,t,age:u,A,foot:a,beat:b,x,z,h,aim}=s,port=
  s.marker=null
  if(g==='intro'){
  if(u<4.9)return cam(P(14-u,4.7-.31*u,12+u),P(0,1.55,1.45),port?1.55:.96)
- if(u<8.6)return cam(A(.33,1.74,.49),A(-.1,1.13,-1.42),port?1.43:1.2,s.roll)
+ if(u<8.6)return cam(A(.49,1.61,.42),A(-.1,1.13,-1.34),port?1.43:1.2,s.roll)
  if(u<11)return cam(P(-1.86,1.1,5.2),s.shark,1.03)
  let f=E((u-11)/3);return cam(blend(A(.2,1.97,.75),P(0,4.8,2.05),f),A(.04,.75,-1.23),1.2,s.roll*.3)}
  if(g==='out'){
@@ -41,9 +41,9 @@ export function frame(s){let {stage:g,t,age:u,A,foot:a,beat:b,x,z,h,aim}=s,port=
  if(u<8.4)return cam(P(-7,2.8,1),P(1,.47,4.2),port?1.68:1.04)
  if(u<13)return cam(plus(s.swim(0),.9,1.04,-3.85),plus(s.swim(0),.91,.23,.22),port?1.59:.97)
  return cam(plus(s.swim(0),1.1+.32*(u-13),1.5+.53*(u-13),4+.89*(u-13)),plus(s.swim(0),1.4,.67,-1.25),port?1.42:.98)}
- if(!b){if(aim){cam(plus(a,-.71,1.96,-.91),P(5.4,.32,1.84),port?1.5:1.08,s.roll*.44);return}
+ if(!b){if(aim){cam(plus(a,-.16,2.12,-1.41),P(5.4,.32,1.84),port?1.5:1.08,s.roll*.44);return}
  let q=sat((-z-1.4)/2);cam(P(x*.59,4.8+q,2.05-2.03*q),A(.07+.46*q,.75,-1.23-2.25*q),port?1.45:1.2,s.roll*.3);if(!s.carry)s.marker=s.project(s.loose);else if(z> -3)s.marker=s.project(A(.69,.76,-2.89));return}
  if(b===1){let k=E((h-1.8)/3.4),d=E((h-8)/4);cam(plus(a,3.58+1.32*k,1.86+1.49*k,-2.86+4.6*d),plus(a,0,1.21,0),port?1.56:1.22,s.roll*.51);return}
- let off=aim?.62:1.27,back=aim?1.12:2.24,base=plus(a,off,aim?1.67:2.06,-back),l=s.final?1:0
+ let off=aim?1.22:1.54,back=aim?.54:2.24,base=plus(a,off,aim?1.67:2.06,-back),l=s.final?1:0
  cam(base,P(0,.35,l?14:21),aim?(l?port?1.05:.64:port?1.38:.86):port?1.5:1.19,s.roll*(s.focus?.08:.43))
 }
