@@ -44,6 +44,8 @@ for(const skin of banner.skins)if(skin.isGwcogOriginal)skin.isUnlocked=!ENABLE_G
 castVoices(cast)
 import {winterize} from "./solstice"
 winterize(cast)
+import {duskCast} from "./duskCast"
+duskCast(cast)
 rideLines(cast);home(cast);alphaVoice();cast.push(nikki,bob)
 for(const hero of cast)for(const s of hero.skins){
  if(s.isGwcogOriginal||originalNames.has(s.name)||[s.category,s.categoryId,s.subcategoryLabel].some(c=>String(c).toLowerCase()==='gwcog')){s.original=true;s.isGwcogOriginal=true;s.category='GWCOG'}
