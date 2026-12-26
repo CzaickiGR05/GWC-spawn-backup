@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2589,
-  "updatedAt": "2026-12-26T07:09:31.134Z",
-  "summary": "Gannon’s World Collider joins franchise selection and shared free roam through per-player voyage state, character rigs and VU vehicles. The 007 cast now includes Roger Moore’s Bond at cast[29], with a bespoke rig, wardrobe, voice takes and field kit alongside Connery and Lazenby.",
+  "basedOnSpecVersion": 2594,
+  "updatedAt": "2026-12-26T07:12:18.753Z",
+  "summary": "Gannon’s World Collider links franchise selection and shared free roam through voyage state, character rigs and VU vehicles. Moore’s Bond has a bespoke rig, face, wardrobe and voice takes; his 16 looks include five new Octopussy/standalone outfits.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island; land/ground.js builds regional terrain, beach, pier and cargo; optional shark encounter.",
@@ -18,14 +18,14 @@
     "Interface - select.js draws cards/nav/tabs and sets selection palette; chrome.js capKey/hint/heading, colliderUI.js panels, wiki.js glass/coral; pad.js HUD; xrDrive.js car controls/dial; relay.js wheel; menuTone.js cues.",
     "Screens - select.js world/cast/profile/search; titles.js title/settings; orrery.js world ring; skins.js fitting; pad.js HUD; intermission.js pause; chart.js map/OWLs; showroom.js vehicles.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast[0..29]; Connery 27, Lazenby 28 and Moore 29 use doubleO.js agent rigs; mayfair.js Moore face, barathea.js/savile.js wardrobe; motorArt.js Cougar VU 52, birch.js DB5, sterling.js.",
-    "Pictures - fitting.js live rig busts, photo cards and gallery; teal background, coral controls, green captions; Bond logo cdn/image-u0zqkarg7.webp; Moore bust cdn/value.cd4f76c3e6b03a44f7b0f123948a73780d0a34a6a9c2b347f970a8a1fb7b682a.webp.",
-    "Sounds - heroMix.js/speechMix.js voice bus; commanderTakes.js, alpineLines.js, rp73.js and mooreWear.js voice takes; spyScore.js regional Bond music; fieldKit.js pistol, pulse and parachute cues.",
-    "Effects/materials - fieldDamage.js impacts/debris; patina.js stone/wood shader; motorArt.js vehicle surfaces; qPulse.js combat pulse; sanRail.js Moore’s scope/flag; barathea.js layered cloth shader; land/ground.js terrain and mews.js asphalt.",
-    "Repeated play parts - combat.js hero attacks; fieldKit.js Bond weapons, Moore dart/pulse, seven-shot ultimate and Union Jack Drop; station007.js targets/crates; municipal.js traffic; garage.js VUs; chassis.js road response; contact007.js collision shells."
+    "Characters/models - catalog.js cast[0..29]; Connery 27, Lazenby 28 and Moore 29 use doubleO.js agent rigs; mayfair.js Moore face, barathea.js/savile.js wardrobe (Moore cuts 35–39); motorArt.js Cougar VU 52, birch.js DB5, sterling.js.",
+    "Pictures - fitting.js live rig busts, photo cards/gallery; teal background, coral controls, green captions; Bond logo cdn/image-u0zqkarg7.webp; Moore bust cdn/value.cd4f76c3e6b03a44f7b0f123948a73780d0a34a6a9c2b347f970a8a1fb7b682a.webp.",
+    "Sounds - heroMix.js/speechMix.js voice bus; commanderTakes.js, alpineLines.js, rp73.js and mooreWear.js voice takes including finalWear’s five new individual equip clips; spyScore.js regional Bond music; fieldKit.js pistol/pulse/parachute cues.",
+    "Effects/materials - fieldDamage.js impacts/debris; patina.js stone/wood shader; motorArt.js vehicle surfaces; qPulse.js combat pulse; sanRail.js Moore’s scope/flag; barathea.js cloth shader with new knit, military, vest, clown and snow patterns; savile.js cut meshes; mayfair.js Moore face shader.",
+    "Repeated play parts - combat.js hero attacks; fieldKit.js Bond weapons, Moore dart/pulse, seven-shot ultimate and Union Jack Drop; station007.js targets/crates; municipal.js traffic; garage.js VUs; chassis.js road response; contact007.js collision."
   ],
   "roots": [
-    "world.yml - ordered tools include spyScore, district007, embassy, offshore, northBond, station007, contact007, municipal and builders; loadVU before garage, xrDrive then qDrive; doubleO follows showboat; rewind last.",
+    "world.yml - ordered tools include spyScore, district007, embassy, offshore, northBond, station007, contact007 and world builders; loadVU before garage, xrDrive then qDrive; doubleO follows showboat; rewind last.",
     "you.yml - player properties/tools begin walk, voyage and body; movement/session/performer state feeds scene, combat and drawing; dbKeys and xrKeys hold per-player vehicle bindings.",
     "eye.js / follow.js - local camera and routing among foot, passage and worlds; follow.js frames hero flight/ultimates and vehicle views.",
     "land/ground.js - shared terrain/surfaces; imports atlas007.js height for space 15 and metro survey data for Municiberg; regional builders include magnolia.js.",
@@ -39,14 +39,14 @@
     "atlas007.js / coast007.js - 6 m per surveyed pixel; profileKey, logical playSpaceId 14, stage007 15, sites, roads and terrain; relief, chassis, district, chart and builders consume it.",
     "metro.js / surveyInk.js - 2 m-per-survey-unit Municiberg survey and raster civic map; municipal.js, frontage.js, topo.js, relief.js and land/ground.js consume it.",
     "commander.js / commanderTakes.js and singleMission.js / alpineLines.js - Connery/Lazenby Bond profiles, combat/wardrobe metadata and voice takes; combat.js, principal.js, heroMix.js and fitting.js use them.",
-    "savoy.js / rp73.js / mooreWear.js - Moore profile, 35 stubbed chapter records, voice takes and outfit reactions; catalog.js, fitting.js, principal.js and combat.js consume the profile or dialogue.",
+    "savoy.js / rp73.js / mooreWear.js - Moore profile, 35 chapter records, dialogue/voice takes and outfit reactions; finalWear supplies five new outfit reactions/clips; catalog.js, fitting.js, principal.js and combat.js consume profile/dialogue.",
     "doubleO.js / mayfair.js / fitting.js - Bond agent rig, Moore face shader and portrait capture; Connery, Lazenby and Moore wardrobe/face selection varies by hero and equipped skin.",
     "spiderBody.js / frost.js - character body properties/shaders; fitting.js creates Spider-Man bodies; frost.js renders skin-specific cast body parts and poses.",
     "fleet.js / motorArt.js / cougar.js - motorArt 52 Alpine Cougar sculpt and layoutXR vehicle parts; balanceRC.js balance(t) reads roadV, corner and rotation.x for shared rider posture used across actor/hero rigs."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, saved graphics choices and active character skins.",
-    "catalog.js / commander.js / singleMission.js / savoy.js - world/cast metadata and Bond combat, wardrobe, voice profiles; Moore cast[29] has ten added outfit variants and 35 unimplemented chapters.",
+    "catalog.js / commander.js / singleMission.js / savoy.js - world/cast metadata and Bond combat, wardrobe, voice profiles; Moore cast[29] has 16 looks (slots 1–16), including five new Octopussy/standalone looks; 35 chapters remain metadata.",
     "district007.js - local true streamed 007 buildings, Saigon rows, groves, traffic and mews sets; spawns parcel car variants and streams paving separately from lots.",
     "parcels.js - seeded lot/building survey, reserve tests and plans for vacant cells; no thing fields; district007.js owns streaming and instance creation.",
     "mews.js - local mews property {x,z}; draws parcel walks, alleys, curb dips and parking; consumes plans/height/clearance from parcels.js and atlas007.js.",
@@ -62,7 +62,7 @@
     "catalog.js Winter skin records → frost.js reads cast index and skin/part code to draw comic clothing/body variants; fitting.js creates preview bodies.",
     "voyage.js destination 9 → transitGlass.js arrival → space 15; principal.js waits for Bond gate/space readiness before free-roam controls.",
     "combat.js dispatches Bond heroes to fieldKit.js → weapon/effect properties; Moore uses PPK, dart/pulse, seven-pulse Under the Table and Union Jack Drop; fieldKit reads nearby targets and updates combat state.",
-    "savoy.js profile skin ids → doubleO.js chooses mayfair.js face and barathea.js/savile.js garment cuts; fitting.js turns the same rig/skins into busts and gallery cards.",
+    "savoy.js skin ids and skinCategories → doubleO.js selects mayfair.js face and barathea.js/savile.js cuts; fitting.js reuses the agent rig for busts/cards; mooreWear.js finalWear pairs five new looks with clips.",
     "atlas007.js → land/ground.js, relief.js, chassis.js and topo.js read height/road/deck data for terrain, vehicle pavement and road overlays.",
     "district007.js reads atlas007.js and parcels.js → skyline uses lotsAt, grove excludes plans, streamed paving spawns mews cells and parking cars.",
     "parcels.js plans(X,Z) → mews.js draws walks/alleys/curbs/parking and district007.js creates car instances; atlas007 height/clearance shape cells.",
@@ -72,7 +72,7 @@
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; aligningGate suspends movement during touch arrival.",
     "voyage.js / roam.js - title, world, cast, mission, combat, map, respawn, inspection and vehicle-seat behavior varies by destination, hero and state; fitting suspends roam.",
     "combat.js / wreck.js and hero controllers - attacks vary by hero; Gamma Jack beams/radiance, Helen elastic snaps, Parr melee, Connery/Lazenby field kit and Moore dart, magnet pulse and ultimate have distinct actions.",
-    "showboat.js / radLimb.js / jackCut.js, elastic.js, parrRig.js and doubleO.js - articulated hero skeletons, posing and attacks are character-specific; Bond wardrobe and faces vary on agent rig.",
+    "showboat.js / radLimb.js / jackCut.js, elastic.js, parrRig.js and doubleO.js - articulated hero skeletons, posing and attacks are character-specific; Bond wardrobe cuts/faces vary by hero and equipped skin.",
     "municipal.js / metro.js - surveyed space-14 terrain, traffic routes, stops and landmarks; local streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 roads and surveyed blocks; seeded vacant parcels select buildings, paving/parking and vegetation by terrain, clearance and zone.",
     "station007.js - Q Branch and landmark interactions, five pop-up targets, breakable crates and outcomes vary by selected landmark action; fieldKit.js attacks nearby targets.",
@@ -88,7 +88,7 @@
     "007 scene population tools in world.yml precede municipal.js; contact007 follows station007; loadVU before garage and xrDrive before qDrive; doubleO follows showboat; rewind stays last.",
     "Municiberg surveyed coordinates use metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, civicInk, streets/coast/isle/runway, stops and Parr lot share meter-space.",
     "Connery Bond is cast index 27/rosterNumber 25; Lazenby 28/26 with stable standalone Tuxedo id bond_lazenby_standalone_tuxedo; Moore is cast[29]/rosterNumber 27; solstice.js appends Winter variants.",
-    "motorArt 52 Alpine Cougar uses cougar.js/layoutXR; xrDrive follows garage and you.yml xrKeys binds controls. chassis.js keeps model-specific wheelbase/track, tire physics and independent Orca buoyancy while loadAx/loadSide damp road pitch."
+    "Moore wardrobe: savoy.js appends standalone cuts 35/39 (slots 12/16), Octopussy cuts 36–38 (slots 13–15); doubleO.js maps cuts into savile.js/barathea.js, glove variants use cufflinks.js values 80+."
   ],
-  "basedOnManifest": "2ff055efde41b2c660a45ae70f21e45548c8bea8e3bc82e185e3f515743f9b6d"
+  "basedOnManifest": "d4770786d4fd41c58daf9f3ae298083c78716e0d0fd1c94cb4345fcf2e34c802"
 }
