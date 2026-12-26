@@ -39,7 +39,7 @@ if(coupe){let q=clamp(phase(t)/.81,0,1),e=q*q*(3-2*q),z=-2.14-.63*e,c=Math.cos(r
  for(let u of [-.96-.14*e,0,.96+.14*e]){let floor=pavement(b.x+c*u+a*z,b.z-a*u+c*z,b.y),lip=b.y+low+u*Math.sin(r.z)-z*Math.sin(r.x)
  if(floor<=y+.42&&floor+.025>lip)b.y=Math.max(b.y,Math.min(y+.14,b.y+floor+.025-lip))}}
 if(ford)t.burn=(t.burn||0)-dt*Math.max(0,accel-4)*Math.max(0,1-Math.abs(speed)/7)*3;t.spin-=speed*dt/.416;t.contacts=h;t.recent=time.now}
-export function step(dt){for(let r of having('rolling')){let f=r.looseWheel;if(!f){if(!r.at.parent?.at)destroy(r);continue}if(f.rest||!dt)continue
+export function step(dt){for(let r of having('rolling')){let f=r.looseWheel;if(!f){if(!r.at.parent?.at&&!(r.rolling>=161&&r.rolling<=164))destroy(r);continue}if(f.rest||!dt)continue
  let a=r.at;f.age+=dt;a.x+=f.x*dt;a.z+=f.z*dt;f.y-=dt*12;a.y+=dt*f.y;let h=pavement(a.x,a.z,a.y)+f.r
  r.rotation.x+=dt*Math.hypot(f.x,f.z)/f.r
  if(a.y<h){a.y=h;f.y=Math.max(0,-f.y*.37);f.x*=Math.exp(-dt*2);f.z*=Math.exp(-dt*2);if(f.age>4)f.rest=true}}

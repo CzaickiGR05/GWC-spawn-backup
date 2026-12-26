@@ -78,7 +78,7 @@ if(k===80&&car)l+=gap(car);let coupeHull=k===50,extension=coupeHull?Math.min(1,p
 extension*=extension*(3-2*extension)
 let offset=0
 if(coupeHull){let nose=2.21+.64*extension;w=1.13+.132*extension;l=(nose+2.41)/2;offset=2.41-l;x+=s*offset;z+=c*offset}
-reason='';k=def.sea;let voxel=mainCamera.at.space===10&&!def.sea;let skip=t=>coupeHull&&(t===car||t.at?.parent===car&&!!car||t.player&&t.voyage?.seat===car&&!!car)||def.id===44&&(t?.player||t?.rolling!==undefined)||voxel&&(t?.quarry<256||t?.quarry>=512)||!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
+reason='';k=def.sea;let voxel=mainCamera.at.space===10&&!def.sea;let skip=t=>(def.id===51||coupeHull)&&(t===car||t.at?.parent===car&&!!car||t.player&&t.voyage?.seat===car&&!!car)||def.id===44&&(t?.player||t?.rolling!==undefined)||voxel&&(t?.quarry<256||t?.quarry>=512)||!placing&&!!(t?.pedestrian||t?.locals)||t?.coach!==undefined||t?.water?.body||placing&&t?.motorArt===def.id||car?.coast&&(t?.player||t?.portraitBody)||t===car||t===ghost||t.at?.parent===car&&car!=null
 for(let u of [-w,0,w])for(let v of [-l,0,l]){let X=x+c*u+s*v,Z=z-s*u+c*v,y=!k&&car&&car.at.y>deck-2&&runway(x,z)?deck:k?column(X,Z,mainCamera.at.space):pavement(X,Z,car?.at.y??mainCamera.at.y-2);if(def.id===44){let ground=raycast([mainCamera.at.space,X,car?car.at.y+.54:mainCamera.at.y+.4,Z],[0,-1,0],4,skip);if(ground)y=ground.y}if(k){if(placing&&(y> -2.16||mainCamera.at.y>770&&runway(x,z)))reason='Find deeper water';hi=Math.max(hi,y)}else{if(placing&&y<-.47)reason='Find dry ground';lo=Math.min(lo,y);hi=Math.max(hi,y);h+=y/9;if(v<0)front+=y/3;if(v>0)back+=y/3;if(u<0)left+=y/3;if(u>0)right+=y/3}}
 // Terrain and props are separate: sweep the chassis against props, test individual ledges against the previous footprint.
 if(voxel&&!placing&&car){
@@ -268,4 +268,4 @@ function bucket(p,t){let u=p.climb??1,s=u*u*(3-2*u),a=Math.min(1,phase(t)/.81),t
  p.rotation.y=.11*turn-.65*(1-s)
  return [t,-1.61+1.22*s,.94-(p.voyage.hero===24?.466:tiny(p)?.07:[11,12,16].includes(p.voyage.hero)?.52:.33)*s-.287*a-.16*Math.sin(u*Math.PI),.21+.106*a]}
 
-function dbSeat(p,t){let a=p.climb??1,u=a*a*(3-2*a),h=p.voyage.hero,big=[11,12,24].includes(h),small=tiny(p);if(t.dbFive){t.dbFive.boost=small;t.dbFive.door=Math.sin(a*Math.PI)*1.27}p.rotation.y=-.6*(1-u);return [t,-.36-1.04*(1-u),h===27?.619:small?.805:h===2?.58:big?.345:h===18?.52:.604,.23+(big?.19:0)]}
+function dbSeat(p,t){let a=p.climb??1,u=a*a*(3-2*a),h=p.voyage.hero,big=[11,12,24].includes(h),small=tiny(p);if(t.dbFive){t.dbFive.boost=small;t.dbFive.door=Math.sin(a*Math.PI)*1.27}p.rotation.y=-.6*(1-u);return [t,-.36-1.04*(1-u),h===27?.574:small?.805:h===2?.58:big?.345:h===18?.52:.604,.23+(big?.19:0)]}

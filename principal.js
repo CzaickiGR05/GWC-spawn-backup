@@ -115,7 +115,7 @@ export function principal(p,dt){
  if(p.player!==me)return
  const j=state(p),v=p.voyage,i=v.hero,actor=cast[i],d=actor?.dialogue,now=time.now
  // The Bond portal can still be covering the arrival camera after the handoff.
- const waitingForBond=v.destination===9&&(p.aligningGate||p.at.space!==15)
+ const waitingForBond=v.destination===9&&(p.aligningGate||(v.seat?.motorArt===51?v.seat.at.space:p.at.space)!==15)
  const free=!waitingForBond&&v.inGame&&v.mode===3&&!p.crossing&&!p.fittingRoom&&!p.showroom&&!p.inquiry&&!v.story&&!p.relay
  if(j.active?.kind==='skin'&&(!v.inGame&&v.mode===0||free&&i!==j.active.i))cut(j)
  if(!free){
