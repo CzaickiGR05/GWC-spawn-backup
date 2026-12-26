@@ -225,6 +225,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(scoot){[U,Y,F]=reachBar(seat,s,1.044,-.25,.16*bar,.204,.324,.283,.331);W=R=J=0;L=1.206;K=-1.33;H=.095;shot=false;fist=1.39}
  if(k===26){L=(gw?1.12+s*.46:1.51+s*.22)*t;K=-(gw?1.91:2.14)*t;H=.18+.51*t;U=(gw?-1.03+s*.48:s>0?1.21:-.94)*t;W=.22+(gw?.83:.34)*t;F=.26;fist=.04}
  if(k===29){U=.61+1.11*h;W=.13;F=1.31*(1-h);L=.4*h;K=-.66*h;fist=0}
+ if(k===26&&v.story===11){U=.74;W=.11;F=.23;L=1.84+s*.43;K=-2.37;H=.49}
  if(k===27){U=gw?2.8:s>0?2.85:-.71;W=gw?.25:.49;L=s>0?.98:-.42;K=s>0?-1.27:-.34;F=.22;H=.21;fist=.08}
  if(k===28){U=gw?.33+s*.81*h:.38+.88*h;F=gw?.15:.42+.94*h;W=gw?1.42:.95-.71*h;L=gw?s*1.41*h:.46+1.78*h;K=gw?-.11:-.61-1.91*h;H=gw?.22+.28*h:.46;fist=.12;R=-.25}
  if(k===1||k===2){b.lastLine=time.now;b.lineSide=k===1?-1:1;[L,K,H,toe]=swingLeg(v,s,gw?1:0)}
