@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2811,
-  "updatedAt": "2026-12-26T23:30:13.686Z",
-  "summary": "Gannon’s World Collider combines franchise free roam, character and vehicle systems, and per-player campaign progress. Spider-Man (2002) chapters and their shared movement/combat/camera systems coexist with Magneto as roster hero 30 and cross-world metal manipulation.",
+  "basedOnSpecVersion": 2825,
+  "updatedAt": "2026-12-26T23:38:48.389Z",
+  "summary": "Gannon’s World Collider combines franchise free roam, character and vehicle systems, and per-player campaign progress. Jaws, Bond and Spider-Man chapters share world systems; Magneto (hero 30) has magnetic gameplay and a 21-skin wardrobe with custom fitted meshes and voiced reactions.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js supplies terrain, shore, pier and harbor; cove.js uses the beach for its rescue chapter.",
@@ -18,10 +18,10 @@
     "Interface - select.js button(key,style,text,children) uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions. pad.js box/btn/round HUD uses dark glass, red health and gold power bars.",
     "Screens - titles.js; select.js world/cast/profile; storyDesk.js/storyPC.js catalogs; storyReel.js; leadStage.js; fitting.js; pad.js HUD; chart.js map; Jaws scenes; threeMinutes.js, watch.js, festival.js, ash.js, river.js chapters.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast/skin records include Magneto hero 30; regent.js animates his rig and magnus.js draws indexed body parts with comic/Fox skin variation; fluxArt.js draws magnetic effects and lifted debris.",
+    "Characters/models - catalog.js has Magneto hero 30 with 21 skins; regent.js animates his rig, magnus.js selects comic/Fox and later suits, erikCut.js cuts, forge.js builds later armor, erikFace.js supplies the shared sculpt.",
     "Pictures - fitting.js live cast busts; arcs.js campaign thumbnailAsset webp stills; fitting.js reuses campaign thumbnails. Spider-Man chapter 2: cdn/value.ea843b85fc51b48e1fef681fdc5ca6a9d777ac9ff02a0630a8e0b1d9fabd1702.webp.",
-    "Sounds - heroMix.js/speechMix.js voice bus; watchLines.js, unityAudio.js/unityLines.js, ashSound.js/ashLines.js, riverAudio.js/riverLines.js and ringsound.js serve chapter cues; erikVoice.js maps Magneto dialogue to clips, e.g. cdn/value.f1e01e251c9cc4e74dffd6a950f7c985ae1de809b24922ce6296b514ba31ad77.mp3.",
-    "Effects/materials - look.js water, bloom, rain/night, road reflections and lamp pools; watchArt.js PBR stone/leather/brick/iron/oak/asphalt/denim; pressRoom.js oak/parquet. magnus.js metallic custom shader; polarity.js spawns fluxArt.js arcs and thrown-object effects.",
+    "Sounds - heroMix.js/speechMix.js voice bus; chapter audio modules serve cues; erikVoice.js/ironSpeech.js map Magneto takes to clips; polarity.js uses cdn/sfx-deep-electric-magnetic-shockwave-steel-clatter.mp3.",
+    "Effects/materials - look.js water, bloom, rain/night, road reflections and lamp pools; watchArt.js PBR stone/leather/brick/iron/oak/asphalt/denim; magnus.js metallic custom shader; polarity.js spawns fluxArt.js arcs and lifted debris.",
     "Repeated play parts - garage.js vehicle seats/handling; combat.js/fieldKit.js weapons; Spider-Man chapters repeat zip/swing, counter, rescue and fight loops; polarity.js gathers, shields with, and throws nearby metal for Magneto."
   ],
   "roots": [
@@ -42,7 +42,9 @@
     "atlas007.js / coast007.js - six metres per surveyed pixel; profileKey, logical playSpaceId 14, stage007 15, sites, roads and terrain feed relief/chassis/chart/builders.",
     "metro.js / surveyInk.js - Municiberg survey and civic raster; municipal.js, frontage.js, topo.js, relief.js and land/ground.js consume it.",
     "avenue.js - tension(m,...) shares tangential pump, rope constraint and speed cap between aerial.js and Spider-Man chase(); chase(s,I,d) owns space-22 sedan flight and ring traversal.",
-    "reelOrbit.js - steering(p), recoil(s,g,q), comboDamage(s,a,heavy), director(c,p,d) shared by Spider-Man chapters/follow.js; ensemble.js extra() shared by watchArt.js/unityArt.js, watson.js by unityArt.js/east.js."
+    "reelOrbit.js - steering(p), recoil(s,g,q), comboDamage(s,a,heavy), director(c,p,d) shared by Spider-Man chapters/follow.js; ensemble.js extra() shared by watchArt.js/unityArt.js, watson.js by unityArt.js/east.js.",
+    "erikFace.js - millimetre-scale face sculpt shared by magnus.js, erikCut.js and forge.js across Magneto mesh variants.",
+    "ironSpeech.js - Magneto skins 12–21 reaction text and voice clips; erik.js adds these to dialogue skinReactions/clips, consumed by principal.js."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics choices and active character skins.",
@@ -52,7 +54,7 @@
     "wet.js / wetKeys.js on you.yml - Wet Nellie fields and per-player bindings; wetLocal.js / wetPane.js own local submarine lamp and glass rendering.",
     "firstLight.js / cove.js / nightWatch.js / hunt.js / oneShot.js - p.inquiry owns Jaws chapter phase, timers, actors/props, audio, objectives and results; roam.js dispatches chapters.",
     "hunt.js + batter.js - hunt session, combat and crew-rescue state; huntCalls.js supplies lines/sounds, huntCrew.js actors, huntGlass.js controls/HUD, squall.js environment setup.",
-    "threeMinutes.js / watch.js / festival.js / ash.js / river.js - Spider-Man p.inquiry chapter states, actors, timers, objectives, HUD and audio; reelOrbit.js writes comboAt/lastHeavy/chain. regent.js draws Magneto rig; polarity.js owns p.polarity and magnetic field state."
+    "threeMinutes.js / watch.js / festival.js / ash.js / river.js - Spider-Man p.inquiry chapter states, actors, timers, objectives, HUD and audio; reelOrbit.js writes comboAt/lastHeavy/chain. regent.js draws Magneto rig; polarity.js owns p.polarity."
   ],
   "flows": [
     "world.yml → ordered scene/world and shared tools; loadVU before garage, dive after garage/before xrDrive and qDrive; regent after showboat; rewind last.",
@@ -66,7 +68,7 @@
     "garage.js reads fleet.js and motorArt.js vehicle IDs; VU 53 uses dive.js wetSeat/swimCar while seated, with wet.js state and wetKeys.js bindings.",
     "roam.js LevelManager → Spider-Man stories 11–15: threeMinutes.js, watch.js, festival.js, ash.js and river.js; arcs.js IDs/prerequisites gate launches and handlers write p.inquiry.",
     "Chapter movement reads p.walk.move and inquiry.yaw → reelOrbit.steering(); chapter combat stores s.impact/s.force → recoil() offsets actors; p.caseCam → follow.js/reelOrbit.director().",
-    "combat.js runs magnet() for hero 30 → polarity.js finds nearby metal via isMetallic/metalness and motor flags; it writes p.polarity, lifts or spawns fluxArt effects; regent.js reads the state to pose Magneto."
+    "combat.js runs magnet() for hero 30 → polarity.js writes p.polarity and lifts/spawns fluxArt; regent.js reads it for poses. erik.js/ironSpeech.js add per-skin lines/clips; principal.js, heroMix.js and speechMix.js play and shape the voice."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; aligningGate suspends movement during touch arrival.",
@@ -88,7 +90,7 @@
     "Municiberg coordinates use metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, civicInk, streets/coast/isle/runway, stops and Parr lot share meter-space.",
     "Bond cast indices 27/28/29 are Connery/Lazenby/Moore; Lotus Esprit S1 is VU id 53 and wet controls are wet.js fields with wetKeys.js bindings.",
     "Jaws story 1–5 dispatch First Light/cove/Teeth in the Hull/Break the Radio/One Shot; gale.yml starts space 19, goldSea.yml space 20; chapterView uses stills unless thumbnailAsset is set.",
-    "Spider-Man (2002) chapter IDs 1–5 are spiderman_2002_ch1_wrestler_and_thief through ch5_final_choice_on_the_bridge; watch.js uses watchSolid.js collision and watchArt.js parcels; Magneto roster 30 uses regent.js/magnus.js and polarity.js."
+    "Spider-Man chapter IDs 1–5 map to threeMinutes.js/watch.js/festival.js/ash.js/river.js. Magneto roster 30 has 21 skins; magnus.js uses ids >=20 for erikCut.js and >=220 for forge.js, sharing erikFace.js; preserve this skin-to-mesh encoding."
   ],
-  "basedOnManifest": "038f65e5f2e2b1fa2bfd25fc9dad45d385421c3fcc69559ee237f4970345e8e7"
+  "basedOnManifest": "1debdf7a8f145becd455b8d2838f98c750510912992218b362aa0eff92527cda"
 }
