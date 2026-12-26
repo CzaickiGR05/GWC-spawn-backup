@@ -70,7 +70,7 @@ export function dress(g,cut,k,kit){
   return
  }
  if(k===4||k===5){
-  let sleeve=tux||film||mar
+  let sleeve=tux||film||mar||kit.dusk
   let at=shell(tux?linen:sleeve?black:skin,[[-.287,0,0],[-.265,.048,.054],[-.24,.05,.057],[-.194,.056,.064],[-.145,.071,.077],[-.103,.082,.087],[-.066,.085,.089],[-.027,.079,.082],[.014,.062,.068],[.047,0,0]])
   if(!sleeve)hair(at,-.014,brown||dp?.083:manga?.114:.201)
   if(brown||dp||tux||mar||film){let c=tux?linen:dp?blue:glove

@@ -30,7 +30,7 @@ export function regalia(b,j,skin,dt,p){
  let target=fly?-.32+.42*g+flow*(.08*sin(t*5)+.16*lift-.23*brake):-s*.36-.13-.05*sin(t*4);b.thorDrapeAngle=(b.thorDrapeAngle??target)+(target-(b.thorDrapeAngle??target))*(1-Math.exp(-7*dt))
  let C=R.place(R.rig.bones.chest),H=R.place(R.rig.bones.head)
  const cut=skin.visualOverride?.thorCut,half=cut===7||cut===8
- let cloak=mount(cut===22?25:cut===25?26:cut===26?27:cut===18?21:cut===11?22:cut>=19?23:cut===4||cut===17?18:cut?17:8,'chest',half?-.12:0,.625-C[1]*b.size.y,.219-C[2]*b.size.y,max(-.63,min(.12,b.thorDrapeAngle)),fluid*(.068*bank+.026*sway),.022*sin(t*3)+fluid*(.083*bank+.04*sin(t*4)),![2,5,9,10,12,13,15,23,24].includes(cut))
+ let cloak=mount(skin.dusk?30:cut===22?25:cut===25?26:cut===26?27:cut===18?21:cut===11?22:cut>=19?23:cut===4||cut===17?18:cut?17:8,'chest',half?-.12:0,.625-C[1]*b.size.y,.219-C[2]*b.size.y,max(-.63,min(.12,b.thorDrapeAngle)),fluid*(.068*bank+.026*sway),.022*sin(t*3)+fluid*(.083*bank+.04*sin(t*4)),![2,5,9,10,12,13,15,23,24].includes(cut))
  if(cut===26&&!seat)cloak.size=[.86,.82,.76];if(half&&!seat)cloak.size=[.54,.83,1]
  mount(cut===25?28:cut===26?29:cut===8?(gold?20:19):gold?10:9,'head',0,((cut===18||cut>=25)?.793:.735)-H[1]*b.size.y,cut>=25?.009:-.004,0,0,0,(glow||cut===8||cut===18||cut>=25)&&!(skin.aesir===19||skin.aesir>=21))
  if(cut===12&&!skin.aesir)mount(24,"head",0,.956-H[1]*b.size.y,-.165,0,0,0,true)
