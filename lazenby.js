@@ -25,14 +25,14 @@ fn fragment(c:VertexOutput)->Lit{
  let d=vec2f(p.x-sign(p.x)*32.-lazenby_look(c.thing)*4.3,p.y-.14);let r=length(d);let gold=.5+.5*sin(atan2(d.y,d.x)*34.);
  let iris=vec3f(.013,.006,.004)+vec3f(.155,.064,.021)*smoothstep(2.1,3.2,r)*(1.-smoothstep(4.7,5.7,r))*(.62+gold*.38);
  rgb=mix(iris,rgb,smoothstep(6.,6.4,r))*c.uv.y;glow=rgb*.13+vec3f(1.55)*exp(-dot(d-vec2f(1.9,1.8),d-vec2f(1.9,1.8))*1.43);rough=.29;
- }else if(kind<2.5){let strand=sin(c.uv.x*458.+2.*sin(c.uv.y*12.));rgb*=1.+focus*(.26*strand+.36*(grain-.5));rough=.46+strand*.042*focus;}
+ }else if(kind<2.5){let strand=sin(c.uv.x*458.+2.*sin(c.uv.y*12.));rgb*=1.+focus*(.26*strand+.36*(grain-.5));rough=.62+strand*.042*focus;}
  else{rough=.54;rgb*=1.+(grain-.5)*focus*.083;}
  if(kind<.5){
  let a=abs(p.x);let front=smoothstep(18.,75.,-p.z);let socket=exp(-pow(abs(a-31.)/23.,2.)-pow(abs(p.y-2.)/11.,2.));
  let naso=exp(-pow(abs(a-19.+.41*(p.y+43.))/3.6,2.)-pow(abs(p.y+61.)/18.,2.));
  let cheek=exp(-pow(abs(a-54.)/14.,2.)-pow(abs(p.y+53.)/25.,2.));let cleft=exp(-pow(abs(p.y+91.)/5.,2.)-pow(a/20.,2.));
  let shadow=clamp(1.-front*(.33*socket+.17*naso+.25*cheek+.22*cleft),.4,1.);
- rgb*=vec3f(.78,.65,.59)*shadow*(.84+.22*clamp(n.y-.52*n.x,-1.,1.));glow*=.47;
+ rgb*=vec3f(.68,.61,.61)*shadow*(.84+.22*clamp(n.y-.52*n.x,-1.,1.));glow*=.47;
  }else if(kind<1.5){glow*=.64*(1.-lazenby_blink(c.thing));rgb*=.78;}else if(kind<2.5){rgb*=vec3f(.56,.49,.49);}else{rgb*=.73;}
  if(lazenby_era(c.thing)==18.){
  if(kind==2.){let silver=smoothstep(49.,76.,abs(p.x))*(1.-smoothstep(32.,90.,p.y));rgb+=vec3f(.78,.76,.75)*(.038+silver*.48)*grain;}
