@@ -1,7 +1,7 @@
 import {institute} from './institute'
 import {sites,height,clearance} from './atlas007'
 export const schema='bool',local=true
-let active=new Map(),firstMarket=true,rebuildWalls=14
+let active=new Map(),firstMarket=true,rebuildWalls=15
 const ids=[5,6,8,9,10,14,21,22,23,24,25,26,27]
 const lots={5:[0,-47],6:[0,-30],8:[0,0],9:[12,-39],10:[0,0],14:[0,-28],21:[-21,-55],22:[0,-42],23:[-20,-43],24:[0,-38],25:[-29,-45],26:[0,-38],27:[0,-35]}
 const labels={5:'K A P A L I Ç A R Ş I',6:'J A N U S',8:'OLYMPATEC MEDITATION INSTITUTE',9:'PALACIO NACIONAL',21:'YEREBATAN SARNICI',23:'S İ R K E C İ',}

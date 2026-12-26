@@ -10,7 +10,7 @@ export function institute(g,wall){
  function ring(k,x,y,z,r,v){if(g)paint(k).torus([x,y,z],[0,1,0],r,v,28)}
  function steps(x,y,z,width,n,rise,run){for(let i=0;i<n;i++)b(stone,x,y+i*rise-.26,z-(i+.5)*run,width,.26+rise,run+.01);if(wall)wall(x,y+n*rise/2-.36,z-n*run/2,width,.46,Math.hypot(run,rise)*n,Math.atan(rise/run))}
  const sides=[-1,1]
- B('#414144',0,-.35,-15.75,15,.46,63.5);B('#454444',17,-.37,-9,38,.45,12);B('#434444',28,-.4,-28,12,.47,35)
+ B('#414144',0,-.35,-15.75,15,.46,63.5)
  for(let s of sides){B(stone,s*9.5,0,9,2.7,8.5,2.7);B(stone,s*20,0,9,19,3.1,1.8);b(slab,s*20,3.1,9,19.2,.22,2);for(let j=0;j<7;j++)b(stone,s*(10.7-j*.13),j*1.2,9,1.7,1.2,2.55)}
  B(terra,0,8,9,22,1.72,2.8,.13);if(g){let q=[[-11,9.56],[11,9.56]];for(let i=10;i>=-10;i--)q.push([i,11.35-i*i*.0136]);g.save().translate(0,0,9);paint(terra).extrude(q,2.64,.06);g.restore()}
  for(let j=-1;j<=1;j++){let x=.75*j;t(d,[x-.32,9.92,10.55],[x,11,10.55],.1);t(d,[x+.32,9.92,10.55],[x,11,10.55],.1)}
