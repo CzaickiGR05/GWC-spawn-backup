@@ -1,0 +1,1 @@
+export const takes=[["A city of supers? I suppose my cover will have to be extraordinary.", "cdn/value.a52151685fd69a9afe5957fad5e79a4029073b7504be9a4431699ebccfd36691.mp3"], ["Two wheels and no doors. Just right for a quick escape.", "cdn/value.ad4c86b006d0242c3a36a06d4223c9953fd6dbfe367dfafee9f1d0d234c78245.mp3"]]
