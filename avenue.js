@@ -26,7 +26,7 @@ export function chase(s,I,d){if(!d)return
  if(along< -14||u>1.9||dy<2){f.line=null;f.free=.41}
  }else if(f.zip>0)f.pose=5;else{f.vy-=d*(I.f?70:32);if(I.f){f.vy=min(-14,f.vy);f.pose=8;f.phase=.5}else if(f.roll>0){f.pose=3;f.phase=1-f.roll/.58}
  let target=drive*(edge?17:12);f.z+=(target-f.z)*(1-exp(-d*(low?7:drive<0?5:.38)))}
- f.x+=(I.side*15-f.x)*(1-exp(-d*5));f.z=cl(f.z,38);if(s.boost>0)f.z=-43
+ f.x+=(I.side*15-f.x)*(1-exp(-d*5));f.z=cl(f.z,38);if(s.boost>0)f.z=-43;else if(gap<10&&h&&I.up<=0)f.z=max(f.z,-pace+min(14,(10-gap)*.48))
  let X=cl(s.x+d*f.x,17.6);if(abs(X)<10||s.y>=8||edge)s.x=X;else if(h)f.vy=max(f.vy,10)
  ground=abs(s.x)>=10?8.04:0;s.y=max(ground,min(32,s.y+f.vy*d));if(s.y===ground||s.y===32)f.vy=0
  s.z=max(-2611,min(60,s.z+f.z*d));f.air=s.y>ground+.1
@@ -35,7 +35,7 @@ export function chase(s,I,d){if(!d)return
  if(a>32)s.say(4);if(s.car>2250)s.say(5)
  for(let o of s.city){if(o.at.z>s.z+146)o.at.z-=540;if(o.at.z<s.z-395)o.at.z+=540}
  for(let o of s.rings)if(o.at.z>s.z){if(H(s.x-o.at.x,s.y-12)<5){s.boost=1.55;s.fx(6);s.chain=(s.chain||0)+1}o.at.z-=420}
- if(s.boost>0)s.warn='SLIPSTREAM  × '+s.chain
+ if(gap<0)s.warn='SEDAN BEHIND  •  DIVE TO INTERCEPT';if(s.boost>0)s.warn='SLIPSTREAM  × '+s.chain
  for(let [i,o] of s.cars.entries()){let q=s.car-i*13;o.at=[22,lot?i*3:3.9*sin(q*.045-i),0,-q];o.rotation.y=lot?1.12:-.17*Math.cos(q*.045-i)}
  if(lot){s.warn='DIVE TO THE LOT';if(abs(gap)<48&&I.f&&s.y<5)return true}
 }
