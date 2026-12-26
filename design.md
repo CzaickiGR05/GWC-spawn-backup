@@ -763,3 +763,5 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 
 2026-12-26 • Spider-Man (2002) chapter 1 only. Story 11, independent clear bit 10; no rewards. Cage 180s then enrage, Blossom capped at 15% and stops at 5% above threshold. My tuning: 1000 boss health, 2600m run with 155m leash, six guards or overhead bypass. Three isolated stages 21–23. Retry checkpoint, replay or restore prior roster on exit.
 2026-12-26 • Chapter 1 revision by request: Ben dies on the street, Peter pushes Carradine through office glazing. Replace forced tail position with free-roam web tension, lateral steering, launch and dive. My tuning: 175m escape, car alternates 16/23 m/s.
+
+2026-12-26 • Chase correction: forward runs toward the sedan (-Z), back brakes and releases web tension, even holding swing.
