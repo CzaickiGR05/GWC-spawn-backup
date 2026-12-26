@@ -1,3 +1,4 @@
+import {steering} from './reelOrbit'
 import {LevelManager as M,cast} from './catalog'
 import {dress} from './actors'
 import {equip} from './outfits'
@@ -10,7 +11,7 @@ import {squall,setup,P,face} from './squall'
 const ease=a=>sat(a)**2*(3-2*sat(a)),mix=(a,b,f)=>a+(b-a)*f
 export function launchHunt(p,retry=-1){let v=p.voyage,s=p.inquiry={stage:'intro',beat:0,wave:0,t:0,age:0,props:[],before:v.activeSkinIds,x:.48,z:2.87,heading:0,qx:0,qz:-1.75,mx:1.4,mz:3.6,impact:0,integrity:100,flares:2,rounds:12,gun:0,shot:-20,spearAt:-20,smash:-20,slam:-20,chop:-20,idx:0,gas:-1,fires:[0,0,0],stagger:0,charge:0,action:'idle',beds:[0,1,2,7,12].map(i=>sound(sounds[i],null,{loop:true,gain:0,group:i===2?'music':'sfx'}))};v.mode=3;v.hp=100;equip(p,cast[0],cast[0].skins.find(k=>k.id==='brody_default')||cast[0].skins[0]);dress(p,0);p.at=P(s.x,2.04,s.z);p.rotation=[0,0,0];let add=o=>{let a=spawn(o);s.props.push(a);return a};setup(s,add);s.actors=crew(p,add);createGlass(s,add);if(retry>=0)begin(s,retry);else speak(s,0)}
 function leave(p,s,i){let v=p.voyage;for(let a of [...s.beds,s.voice])a?.stop(.1);for(let o of s.props)destroy(o);p.performer?.leaveHunt?.();v.activeSkinIds=s.before;p.inquiry=p.caseCam=null;p.rotation=[0,0,0];p.at=[1,211,1.6,266];p.motion.move.vy=0;v.mode=3;dress(p,0);if(i<2)launchHunt(p,i===0?s.beat:-1);else{M.end(p,s.stage==='win');p.returnDesk=i===2}}
-function move(p,s,dt,I){let m=p.walk.move,a=m.right,b=-m.forward,f=dt*(I.aim?1.98:3.25),x=s.x,z=s.z
+function move(p,s,dt,I){let m=steering(p,dt),a=m.right,b=-m.forward,f=dt*(I.aim?1.98:5),x=s.x,z=s.z
  function clear(x,z){if(z>5.17||z< -5.69||Math.abs(x)>1.68-Math.max(0,-2.82-z)*.49)return false
  if(z>=-.02&&z<.79&&Math.abs(x)>.53&&Math.abs(x)<1.37)return false
  if(z<=.11&&z> -2.99&&Math.abs(x)<1.38&&(z< -1.52?(x<.45||x>.88):Math.abs(x)>.53))return false

@@ -1,3 +1,4 @@
+import {steering} from './reelOrbit'
 import {LevelManager as M,cast} from './catalog'
 import {equip} from './outfits'
 import {dress} from './actors'
@@ -13,7 +14,7 @@ export function castOff(p,b=-1){let v=p.voyage,s=p.inquiry={before:v.activeSkinI
  v.mode=3;v.hp=100;equip(p,cast[0],cast[0].skins.find(k=>k.id==='brody_default')||cast[0].skins[0]);dress(p,0);p.at=P(0,1,0);p.rotation=[0,PI,0];const add=o=>{let q=spawn(o);s.props.push(q);return q};score(s);fit(s,add);s.actors=lastCrew(p,add);spray(s,add);makeHUD(s,add);if(b<0)s.say('intro');else checkpoint(s,b)}
 function leave(p,s,i){let v=p.voyage;s.stop();s.actors.clear();for(let o of s.props)destroy(o);v.activeSkinIds=s.before;p.inquiry=p.caseCam=null;p.rotation=[0,0,0];p.at=[1,211,1.6,266];p.motion.move.vy=0;v.mode=3;dress(p,0);if(i<2)castOff(p,i===0?s.beat:-1);else{M.end(p,s.stage==='win');p.returnDesk=i===2}}
 function die(s,reason){s.reason=reason;s.stage='fall';s.idx=0;s.age=0;s.fx('fail');s.fx('splash');s.fall=s.foot;s.impact=1}
-function cabin(s,p,dt,I){let {K}=I,m=p.walk.move,x=s.x,z=s.z,dx=m.right,dz=-m.forward,step=dt*(s.carry?.44:.66),q=s.age%28
+function cabin(s,p,dt,I){let {K}=I,m=steering(p,dt),x=s.x,z=s.z,dx=m.right,dz=-m.forward,step=dt*(s.carry?.44:.66),q=s.age%28
  s.water=sat(s.age/112);if(s.water>=1)return die(s,'The cabin went under')
  let clear=(x,z)=>z<=.27&&z>=-4.83&&(z< -3.08?Math.abs(x)<1.25-(Math.max(0,-3.66-z)*.53):z< -1.92?x>.39&&x<.94:Math.abs(x)<.67)
  // Slide along the sill into the open starboard door, never through the console.
