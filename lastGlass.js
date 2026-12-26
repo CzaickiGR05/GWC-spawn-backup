@@ -20,8 +20,8 @@ export function hud(s,v,I){let t=pointer.touch,{K}=I,live=s.stage==='live',b=s.b
  const meter=(o,label,val,col,right)=>draw(o,label,glass+`top:3%;${right?'right:9':'left:2'}%;width:${tall?38:20}%;color:${col};padding:.5em .15em .79em;background:linear-gradient(90deg,${col} ${val}%,#35516f ${val}%) bottom/100% 4px no-repeat,linear-gradient(120deg,#112636f2,#061323ec);`)
  meter(s.barA,boss?'BRUCE   '+Math.ceil(s.hp)+'%':climb?'MAST    '+Math.floor(s.h/12*100)+'%':s.carry?'O₂    /    IN HAND':'O₂    /    CABIN',boss?s.hp:climb?s.h/12*100:s.carry?100:0,boss?coral:pale,false)
  meter(s.barB,boss?(s.tired?'RECOVER':'BREATH')+'    '+Math.ceil(s.breath*100)+'%':climb?'RAMS    '+s.rams+' / 2':'FLOOD    '+Math.floor(s.water*100)+'%',boss?s.breath*100:climb?s.rams*50:s.water*100,boss?s.tired?coral:pale:gold,true)
- draw(s.task,s.title+'\n'+s.goal,center+glass+`top:${top}%;width:${tall?91:39}%;border-left:3px solid ${c};padding:.54em .35em;white-space:pre-line;`)
- if(s.danger)draw(s.clock,s.danger,center+glass+`top:${tall?19:short?20:15}%;color:${coral};padding:.34em .9em;white-space:nowrap;`)
+ draw(s.task,s.title+'\n'+s.goal,center+glass+`top:${t&&tall&&boss?'calc(3% + 6.42em)':top+'%'};width:${tall?91:39}%;border-left:3px solid ${c};padding:.54em .35em;white-space:pre-line;`)
+ if(s.danger)draw(s.clock,s.danger,center+glass+`top:${t&&tall&&boss?'calc(3% + 11em)':(tall?19:short?20:15)+'%'};color:${coral};padding:.34em .9em;white-space:nowrap;`)
  if(s.impact>.05||s.final)draw(s.border,'',`inset:0;pointer-events:none;box-shadow:inset 0 0 14vmin #fd55395c;opacity:${Math.max(s.final?.53:0,s.impact)}`)
  if(s.marker&&!s.aim)draw(s.mark,'◇',`left:${s.marker.x*100}%;top:${s.marker.y*100}%;font:700 28px Arial;color:${gold};text-shadow:0 0 6px black,0 0 2px #010101;transform:translate(-50%,-50%);`)
  if(s.aim){let loc=`left:${100*s.ux}%;top:${100*s.uy}%;transform:translate(-50%,-50%);pointer-events:none;`,a=s.onTarget?coral:s.focus?gold:pale
