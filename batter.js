@@ -73,7 +73,7 @@ export function survival(p,s,dt,I){let {beat:b,wave:w,t,age:u}=s,K=I.labels,dist
  else if(b===1&&!s.assault){goal=!s.radio?'Cabin VHF   /   Call for help   '+K[0]:s.broken?'Radio destroyed   /   Get aft':'Mayday   /   Coast Guard';if(!s.radio)point=[1,-1.28,1]}
  else if(s.done)goal='Pass repelled   /   Check the deck'
  else if(target){let rifle=s.final&&s.scared;goal=(s.z<1.08?'Move aft':rifle?'Rifle into jaws   '+s.volley+'/4':s.gun&&b===2&&!s.final?'Rifle barrage':'Flare the fin')+'   /   '+(s.gun&&!rifle&&(b<2||s.final)?K[5]+'   Swap':K[3]+' + '+K[4])}
- else {goal=(b===2?'Wave '+(s.wave+1)+'/3   •   '+s.side:'Flare passes   '+s.wave+'/2')+'   /   '+s.warning+'s';hint=s.marks<4?`${K[5]}   Rifle     •     ${K[3]} + ${K[4]}   Stagger to slow the charge`:`${K[5]}   Swap    •    Save flares for the charge`}
+ else {goal=(b===1?'Guard the transom':b===2?'Wave '+(s.wave+1)+'/3   •   '+s.side:'Flare passes   '+s.wave+'/2')+'   /   '+s.warning+'s';hint=s.marks<4?`${K[5]}   Rifle     •     ${K[3]} + ${K[4]}   Stagger to slow the charge`:`${K[5]}   Swap    •    Save flares for the charge`}
  if(locker||radio){context=radio&&(!locker||right<=left)?'Radio':'Refill';hint=K[0]+'   '+context+'   /   '+(context==='Radio'?'Coast Guard':'2 flares   •   12 rounds')}
  if(close&&s.pin)context='Haul';if(s.gas!==-1)point=zones[fire];if(I.aim&&s.z<=1.08)hint='Return aft to aim'
  Object.assign(s,{context,action,phase,goal,hint,point})}

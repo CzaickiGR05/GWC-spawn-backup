@@ -21,7 +21,7 @@ function stageCrew(p,s,at,dt){let {actors:A,t,age:u,beat:b,x,z}=s,out=s.stage===
  let wheel=intro||!b&&s.elapsed<11||!b&&s.done,aiming=!bat&&!wheel&&!out&&!qpin,active=aiming&&s.elapsed>14&&s.elapsed<18
  let Q=steer('q',qpin?pin.x:bat?.1:wheel?0:-1.16,qpin?pin.z:bat?-.58:wheel?-1.75:out?4.86:3.23,qpin?6:bat?3:1.58),T=steer('m',mpin?pin.x:out?-.62:1.4,mpin?pin.z:out?2.68:intro?3.8:3.31+1.25*S(.48*t),mpin?6:out?2.2:1.48)
  if(out&&s.mx>.05&&s.mz>3.2)s.mz=3.1
- let heading=face(s.sx-s.qx,s.sz-s.qz);A.quint.at=at(s.qx,s.qz,1);A.quint.rotation=[0,bat?face(.96-s.qx,-1.17-s.qz):wheel?0:Q?Math.PI:heading,0];A.matt.at=at(s.mx,s.mz,1);A.matt.rotation=[0,mpin?1.53:out?1.82:intro?.4:face(s.sx-s.mx,s.sz-s.mz),0]
+ let heading=face(s.sx-s.qx,s.sz-s.qz);A.quint.at=at(s.qx,s.qz,1);A.quint.rotation=[0,bat?face(.96-s.qx,-1.17-s.qz):wheel?0:Q?Math.PI:heading,0];A.matt.at=at(s.mx,s.mz,1);A.matt.rotation=[0,mpin?1.53:out?1.82:intro?-.24:face(s.sx-s.mx,s.sz-s.mz),0]
  if(active&&!s.harpooned&&s.elapsed>16){s.harpooned=true;play(8);s.spearAt=t;s.spearFrom=at(s.qx,s.qz,1.44);s.spearTo=P(s.sx,s.sy,s.sz)}
  let action=out||intro?'brace':s.action,tilt=0
  if(s.aiming&&!out){s.heading=face(s.sx-x,s.sz-z);tilt=Math.atan2(s.sy-s.y-1.19,Math.hypot(s.sx-x,s.sz-z))}else if(s.gas!==-1)s.heading=face(zones[s.gas][0]-x,zones[s.gas][1]-z);else if(action==='radio')s.heading=face(.91-x,-1.19-z);else if((action==='rescue'||action==='hack')&&pin)s.heading=face(pin.x-x,pin.z-z)
@@ -34,7 +34,7 @@ function camera(p,s){let {age:u,t,x,z,roll,y}=s,tall=canvas.width<canvas.height,
  if(s.stage==='intro'){
  if(u<4.55)return shot(12-u,5.73-u*.41,15,0,1.75,3.24,tall?1.64:1.03)
  if(u<7.3)return shot(-.55,y+1.69,-2.28,.01,y+1.47,-1.71,tall?1.35:1.07)
- if(u<10.6)return shot(-.75,y+1.61,1.88,1.3,y+1.25,3.82,.94)
+ if(u<10.6)return shot(2.26,y+1.6,2.22,1.36,y+1.32,3.79,.91)
  let f=ease((u-10.6)/3.4);return shot(mix(-.22,x*.62,f),mix(y+1.7,camY,f),mix(4.36,camZ,f),x*.7,mix(y+1.32,lookY,f),lookZ,mix(.95,1.16,f))}
  if(s.stage==='out'){if(u<4.5)return shot(6,2.7,12,1,1.04,8+u*1.3,1.09);if(u<9.3)return shot(2.48,y+1.52,5.18,-.94,y+1.08,3.27,1.04);return shot(-3-u*.33,2.68,9+u*.61,0,1.43,4.5,tall?1.57:1.1)}
  if(s.aiming){let a=s.heading,d=Math.min(1.85,Math.max(.34,z-1)),x1=x+d*S(a)+.55*C(a),z1=z+d*C(a)-.55*S(a),l=s.mouth?2.84:1.48;return shot(x1,y+1.84,z1,s.sx-l*S(s.yaw),Math.max(.42,s.sy+.21),s.sz-l*C(s.yaw),s.mouth?1.02:.84)}
