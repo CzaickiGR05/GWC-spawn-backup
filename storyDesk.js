@@ -45,3 +45,12 @@ export function desk(p,n){if(f&&!M.franchises.includes(f)){f=M.franchises.find(a
  if(search&&ps){let board=[];for(let i=0;i<29;i++)board.push(box(glass+center+'height:100%;'+(i===letter?hot+'background:#22688a;':''),i===26?'SPACE':buttonsPad[i]));nodes.push(box(pos(w*.18,bar*1.3+51,w*.64,Math.min(h*.56,345))+'background:#061322;display:grid;grid-template-columns:repeat(6,1fr);padding:8px;gap:5px;','',board))}
  if(root)destroy(root);root=box(pos(x,y,w,h)+`z-index:500;background:radial-gradient(ellipse at 20% 0%,#17314bfa,#030913fc 80%);color:#f2f8ff;font:700 ${fs}px Arial;@keyframes rift{from{left:-70%}to{left:100%}}`,'',nodes)
 }
+
+// Earlier poster rows created a loose ordinal before replacing their children.
+let repairedOrdinals=false
+on('frame',()=>{
+ if(repairedOrdinals)return
+ repairedOrdinals=true
+ if(Array.from(having('voyage')).some(p=>p.player===me&&p.voyage.mode===6))clear()
+ for(const b of having('style','text'))if(/^font:600 \.84em monospace;letter-spacing:\.06em;color:#(9cefff|69819b)$/.test(b.style)&&/^\d{2}$/.test(b.text))destroy(b)
+})
