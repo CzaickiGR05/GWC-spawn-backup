@@ -12,8 +12,8 @@ function line(c,P,r){g.color(c).tube(P,r.map(v=>v*.001),8)}
 function mark(c,s,A,r,z=.6){line(c,A.map(([x,y])=>pt(s*x,y,z)),r)}
 function orb(c,x,y,d,a,b,h){g.color(c).sphere([x*.001,y*.001,-d*.001],[a*.001,b*.001,h*.001],24)}
 g.save().scale(open?1.035:1,open?.905:1,open?.91:1).metalness(0).roughness(.64)
-if(!eyes){function skull(a,y){let [w,f,h]=row(y),x=w*sin(a);if(cos(a)>=0)return pt(x,y);return [x*.001,y*.001,-.001*((h+f)*.5+(f-h)*.5*cos(a))]}
-g.color(skin).smooth().parametric((u,v)=>skull((u-.5)*2*PI,v*261-125),128,116)
+if(!eyes){function skull(a,y){if(!open){let x=Math.min(67,row(y)[0]*.97)*sin(a);return pt(x,y)}let [w,f,h]=row(y),x=w*sin(a);if(cos(a)>=0)return pt(x,y);return [x*.001,y*.001,-.001*((h+f)*.5+(f-h)*.5*cos(a))]}
+g.color(skin).smooth().parametric((u,v)=>skull((u-.5)*(open?2:1)*PI,open?v*261-125:v*160-122),128,116)
 if(open){
 function lock(a,v,extra=0){let c=cos(a),y0= c>0?18+49*c**1.35-9*exp(-((c-.65)**2)*43)+3*sin(a*6):18+78*c;
 let y=y0+(136-y0)*v,angle=a+.23*sin(v*PI),[x,h,z]=skull(angle,y),weight=Math.min(1,v*12),r=(.003+weight*(.005+.002*cos(38*a)+.001*sin(73*a))+extra)*sqrt(1-v);return [x+r*sin(angle),h+(.004+.009*weight)*v+.004*weight+extra,z-r*cos(angle)]}
