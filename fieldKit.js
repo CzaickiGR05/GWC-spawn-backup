@@ -45,7 +45,7 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  if(j.reload&&j.reload<=t){j.reload=0;j.ammo=capacity}
  if(I.ultimate&&v.charge>=100&&!(j.um>t)){v.charge=0;p.umLeft=75;j.um=t+2.6;j.sayAt=t+1.2;j.cast=true;j.drop=false;j.wind=j.press=j.reload=0;j.flight=null;snd('cdn/sfx-short-dramatic-sixties-spy-brass-chord-sting.mp3',.62)}
  if(rp&&j.um>t){let age=t+2.6-j.um
- if(j.cast){j.cast=false;j.volley=0;j.pierced=new Set();snd('cdn/sfx-glass-tube-metallic-slide-click.mp3');j.rail=spawn({quartz:0,at:[p,.21,.49,-.79],passable:true,ends:j.um,size:[1,1,.01]})}
+ if(j.cast){j.cast=false;j.volley=0;j.pierced=new Set();snd('cdn/sfx-glass-tube-metallic-slide-click.mp3');j.rail=spawn({sanRail:0,at:[p,.21,.49,-.79],passable:true,ends:j.um,size:[1,1,.01]})}
  if(j.rail?.at)j.rail.size=[1,1,max(.01,min(1,age*2,(j.um-t)*3))]
  if(j.volley<7&&age>.73+.19*j.volley){j.volley++;j.shot=t;snd('cdn/sfx-echoing-pistol-crack.mp3',.7);prop(3,at(a.x+x*2.22-z*.21,a.y+.49,a.z+z*2.22+x*.21),.105)
  for(let o of nearby(90)){let b=o.at,X=b.x-a.x,Z=b.z-a.z,d=X*x+Z*z;if(d>0&&d<85&&Math.abs(X*z-Z*x)<1.25+.04*d&&Math.abs(b.y-a.y)<3&&!j.pierced.has(o)){j.pierced.add(o);strike(o,600,1.6,true,104);if(o.at)fx(3,o.at,2,.25)}}
@@ -61,7 +61,7 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  for(let f of b.mist){if(!f.o.at)continue;f.o.ends=min(f.o.ends,j.um);let l=(t-f.a)/1.3,h=.57+l*(6+f.k),w=.68+(1+f.k*.47)*l;f.o.at=at(f.X-b.z*h+b.x*(l*(5+f.k)-.84),f.Y+1.78+l*(18+f.k)-26*l*l,f.Z+b.x*h+b.z*(l*(5+f.k)-.84));f.o.size=[w,w,w]}
  return}
  if(j.um>t){if(j.cast&&j.um-t<=1.88){launch(true);j.cast=false}return}
- if(j.drop&&!m.airborne){if(rp){spawn({quartz:1,at:at(a.x,a.y+1.12,a.z),rotation:[0,r,0],passable:true,ends:t+.54});snd("cdn/sfx-silk-parachute-billowing-snap.mp3")}j.drop=false;j.land=t+.39;let A=at(a.x,floor+.09,a.z);blastContact(p,A,laz?3.5:3.4,1);area(A,laz?3.5:3.4,64,1,false,rp?62:laz?68:64);fx(3,A,6.8,.31);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.9,.77)}
+ if(j.drop&&!m.airborne){if(rp){spawn({sanRail:1,at:at(a.x,a.y+1.12,a.z),rotation:[0,r,0],passable:true,ends:t+.54});snd("cdn/sfx-silk-parachute-billowing-snap.mp3")}j.drop=false;j.land=t+.39;let A=at(a.x,floor+.09,a.z);blastContact(p,A,laz?3.5:3.4,1);area(A,laz?3.5:3.4,64,1,false,rp?62:laz?68:64);fx(3,A,6.8,.31);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.9,.77)}
  if(j.wind&&t>=j.wind){j.wind=0;closeContact(p,x,z,j.combo);area(at(a.x+x*1.14,a.y-.3,a.z+z*1.14),1.62,[23,34,56][j.combo],.49,false,j.combo===2?72:0);if(j.hit>t){j.freeze=t+(j.combo===2?.075:.035);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.8,1.2-j.combo*.18)}}
  if(j.end>t||j.land>t||j.drop||j.toss>t)return
  if(I.fight){j.reload=j.press=0;if(m.airborne){j.drop=true;j.hang=t+.165}else{j.combo=t-j.end<.72?(j.combo+1)%3:0;j.end=t+(laz?.36:.46);j.wind=t+(laz?.14:.18);p.rotation.y=r}snd('cdn/sfx-low-swirling-whoosh-quick-fabric-snap.mp3');return}
