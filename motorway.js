@@ -7,10 +7,16 @@ export const shader=material(surfaces,{},0,{recolor:['seal007']})
 export function mesh(m,l,t){build(m,g=>{
  let i=t.motorway,path=roads[i],bridge=i>=1&&i<=3,origin=path?.[0]||sites[28].slice(1,3),[X,Z]=origin
  if(i===90){g.color('#434751');g.box([-32,5.96,-300],[32,6.14,153]);g.color('#f6eee0');for(let j=0;j<21;j++)g.box([-.6,6.14,-295+j*21],[.6,6.19,-283+j*21]);for(let s of [-1,1]){g.box([s*30,6.14,-298],[s*30+.3,6.17,149]);for(let k=0;k<5;k++)g.box([s*4+k*4-9,6.14,118],[s*4+k*4-7,6.17,146])}return}
- let track=[];for(let j=1;j<path.length;j++){let [x,z]=path[j-1],dx=path[j][0]-x,dz=path[j][1]-z,n=Math.ceil(Math.hypot(dx,dz)/(bridge?8:4));for(let k=0;k<n;k++)track.push([x+k*dx/n,z+k*dz/n])}track.push(path[path.length-1]);let prev
+ // Institute fork: meet at one pavement instead of overlapping three road ribbons.
+ let gate=i===16||i===18
+ if(gate){path=path.slice();let node=path.findIndex(([x,z])=>x===-888&&z===870)
+ if(i===16){let A=path.slice(0,node),B=path.slice(node+1);A.push([-912,870]);B.unshift([-888+24*9/Math.sqrt(202),870+24*11/Math.sqrt(202)]);path=[...A,null,...B];court(g,X,Z)}else path[0]=[-888-24*7/Math.sqrt(170),870+24*11/Math.sqrt(170)]}
+ let track=[];for(let j=1;j<path.length;j++){if(!path[j]){track.push(path[j-1],null);continue}if(!path[j-1])continue;let [x,z]=path[j-1],dx=path[j][0]-x,dz=path[j][1]-z,n=Math.ceil(Math.hypot(dx,dz)/(bridge?8:4));for(let k=0;k<n;k++)track.push([x+k*dx/n,z+k*dz/n])}track.push(path[path.length-1]);let prev
  for(let j=0;j<track.length;j++){
- let [x,z]=track[j],[a,b]=track[Math.max(0,j-1)],[u,v]=track[Math.min(track.length-1,j+1)],d=Math.hypot(u-a,v-b),dx=(v-b)/d,dz=(a-u)/d
+ if(!track[j]){prev=null;continue}
+ let [x,z]=track[j],[a,b]=track[j-1]||track[j],[u,v]=track[j+1]||track[j],d=Math.hypot(u-a,v-b),dx=(v-b)/d,dz=(a-u)/d
  let y=bridge?(i===1?13:i===2?8:10):deckHeight(x,z),at=(r,h=0)=>[x-X+r*dx,y+.106+i*.0019+h,z-Z+r*dz]
+ if(gate&&(!track[j-1]||!track[j+1])&&Math.hypot(x+888,z-870)<25){if(!track[j-1]){let L=Math.hypot(x+888,z-870);dx=(z-870)/L;dz=-(x+888)/L}}
  if(prev){let strip=(c,r,s,h=0)=>{g.color(c);g.quad(prev(r,h),prev(s,h),at(s,h),at(r,h))}
  g.surface('seal007',6);strip('#474852',-8.7,8.7);g.surface(null);for(let h of [-1,1]){strip('#dad5bb',h*7.55,h*7.71,.024);strip('#b6ac95',h*8.55,h*9.9,.006);if(j%3)strip('#efe5c8',h*.11,h*.21,.03)}
  if(bridge){g.color('#8a98a5');for(let s of [-1,1]){g.quad(prev(s*10),prev(s*10,-1.4),at(s*10,-1.4),at(s*10));g.cylinder(prev(s*9,1.14),at(s*9,1.14),.13,.13,7);g.cylinder(at(s*9),at(s*9,1.14),.12,.12,7);if(j%7===0)g.cylinder(at(s*6,-43),at(s*6),1.64,2.1,8)
@@ -18,3 +24,17 @@ export function mesh(m,l,t){build(m,g=>{
  }prev=at
  }
 },surfaces,{},l)}
+
+function court(g,X,Z){
+ const arms=[[0,-1,7.5,9],[9,11,8.55,24],[-7,11,8.55,24],[-1,0,8.55,24]].map(([a,b,w,r])=>{let l=Math.hypot(a,b);return (s,d=r,h=0)=>[-888-X+(a*d-b*s)/l,45.14+h,870-Z+(b*d+a*s)/l]})
+ let center=[-888-X,45.14,870-Z]
+ for(let j=0;j<4;j++){
+ let A=arms[j],B=arms[(j+1)%4],w=j?8.55:7.5,v=j===3?7.5:8.55
+ let a=A(w),b=B(-v),da=A(w,0),db=B(-v,0),u=a[0]-da[0],q=a[2]-da[2],r=b[0]-db[0],s=b[2]-db[2],k=((db[0]-da[0])*s-(db[2]-da[2])*r)/(u*s-q*r),m=[da[0]+u*k,45.14,da[2]+q*k]
+ g.surface('seal007',6).color('#474852').tri(center,A(-w),a)
+ let last=a,edge=A(w+1.35),line=A(w-.93)
+ for(let i=1;i<=16;i++){let f=i/16,t=1-f,pt=a.map((x,h)=>x*t*t+2*m[h]*t*f+b[h]*f*f),dx=(m[0]-a[0])*t+(b[0]-m[0])*f,dz=(m[2]-a[2])*t+(b[2]-m[2])*f,L=Math.hypot(dx,dz),off=(d,h)=>[pt[0]-d*dz/L,pt[1]+h,pt[2]+d*dx/L],e=off(1.35,.006),l=off(-.93,.024)
+ g.surface('seal007',6).color('#474852').tri(center,last,pt);g.surface(null).color('#b6ac95').quad(last,edge,e,pt);g.color('#dad5bb').quad(line,[line[0]+(last[0]-line[0])*.17,45.164,line[2]+(last[2]-line[2])*.17],off(-.77,.024),l);last=pt;edge=e;line=l}
+ if(j)g.color('#efe5c8').quad(A(.2,22,.03),A(7.2,22,.03),A(7.2,22.48,.03),A(.2,22.48,.03))
+ }
+}
