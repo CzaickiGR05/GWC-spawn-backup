@@ -308,7 +308,7 @@ fn crystalSky(ray:vec3f)->vec3f{
 fn sky(direction: vec3f) -> vec3f {
  if(camera.space==19.){
  let q=direction.xz/(abs(direction.y)+.091)*.095+vec2f(.0015,-.0028)*camera.time;
- let stratus=grained(q).x+.48*grained(q*3.2).y+.19*grained(q*11.).x+.08*grained(35.*q).x;
+ let stratus=.84+grained(q).x+.48*grained(q*3.2).y+.19*grained(q*11.).x+.08*grained(35.*q).x;
  let veil=smoothstep(.52,1.22,stratus);
  let band=exp(-abs(direction.y)*8.);
  let silver=pow(max(0.,dot(direction,normalize(vec3f(-.66,.25,.91)))),11.);
@@ -405,7 +405,7 @@ var<uniform> diveRay:vec4f;fn water(w:Water)->vec4f{
  let surface=waveFinish(w);
  if(camera.space==19.){
  let q=w.at.xz;
- let rip=grained(q*.14-camera.time*.048).x+.42*grained(q*.44).y;
+ let rip=.69+grained(q*.14-camera.time*.048).x+.42*grained(q*.44).y;
  let wake=abs(abs(q.x)-2.07-.26*max(0.,q.y));
  let rush=exp(-wake*1.3)*smoothstep(-5.,0.,q.y)*(1.-smoothstep(6.,23.,q.y));
  let v=normalize(w.at-camera.at);let r=reflect(v,w.normal);
