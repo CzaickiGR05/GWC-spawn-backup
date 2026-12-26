@@ -45,6 +45,7 @@ fn keep(c:VertexOutput)->bool{
 }
 fn fragment(c:VertexOutput)->Lit{
  let tag=select(c.cloth.w,round(c.cloth.w),select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
+ if(spiderBody_cut(c.thing)==99.){let p=c.cloth.xyz;let f=round(tag);var col=select(vec3f(.013,.012,.024),vec3f(.76,.009,.025),f==1.&&p.y>.87||f==1.&&p.y<.41);if(f==5.||f==9.){col=vec3f(1.);}if(f==2.){col=vec3f(.039,.012,.018);}return Lit(col*select(.52,1.,n.y>-.2),c.at,n,.54,0.,.09*col);}
  let style=spiderBody_ink(c.thing);
  ${night}
  ${loom}
