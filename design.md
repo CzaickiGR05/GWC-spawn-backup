@@ -781,3 +781,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-26 • Magneto 30, Iconic only. First Class, Magna-Car and Asteroid M reserved. Hold jump to fly; tap pulse to draw four pieces; aim and fire to throw. My tuning: shield 2s, cooldown 3.8s, bullet radius 22m.
 2026-12-26 — Magneto batch 1: slot 1 unchanged. Slots 2–5 comic, 6–11 Fox; no cape links in 8, 9, 11. Two voice takes per alternate.
 2026-12-26 — Face revision across all Magneto slots by request, including Iconic. Costume choices remain unchanged.
+2026-12-26 — Helmetless face proportions corrected; swept hair now follows the scalp to the nape.
