@@ -117,7 +117,7 @@ export function roam(p,dt,n,photos){p.profileLive=cast[p.voyage.hero]?.dialogue!
 import {unthread as detachWeb} from './aerial'
 import {neighborhood} from './nyAtlas'
 function playRoam(p,dt,n,photos){if(p.voyage.mode===6)return desk(p,n);if(wheel(p,n)){if(who)hush();if(p.relay)veilHUD(p);return}if(p.fittingRoom){if(p.fittingRoom.i>=28)veilHUD(p);skinStep(p,dt,n);return}let v=p.voyage,a=p.at,m=v.mode;pinsNear(p,p.player===me&&m===3&&!p.inquiry&&v.inGame)
-if(p.inquiry){let k=overlay(p,n),chapter=v.story,toMenu=k===2;if(k===3)k=2;if(k===8){hidePause();openSkins(p,0);return}if(v.story===3)nightWatch(p,dt,k);else if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(p.nextCove){p.nextCove=false;v.story=2;v.singlePerspective=true;startCove(p);return}if(p.returnDesk){toMenu=true;p.returnDesk=false}if(!p.inquiry){hidePause();let r=p.storyHome;if(r){v.hero=r.hero;v.destination=r.dest;p.at=r.at;v.hp=r.hp;v.charge=r.charge;p.rotation.y=r.yaw;p.storyHome=null;p.motion.move.vy=0;p.caseCam=null;dress(p,v.hero)}if(toMenu)openStory(p,chapter)}else if(v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3&&cast[v.hero]?.isSpeaking&&!cast[v.hero].dialogue){visitor(p);if(a.x> -1500&&a.x<950&&v.hero<2)remarks(p)}if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.space!==15&&a.x>950?site(p,dt):null;if(m===3&&v.destination===1&&a.space===1&&!v.seat&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
+if(p.inquiry){let k=overlay(p,n),chapter=v.story,toMenu=k===2;if(k===3)k=2;if(k===8){hidePause();openSkins(p,0);return}if(v.story===4)hunt(p,dt,k);else if(v.story===3)nightWatch(p,dt,k);else if(v.story===2)cove(p,dt,k);else investigate(p,dt,k);if(p.nextCove){p.nextCove=false;v.story=2;v.singlePerspective=true;startCove(p);return}if(p.returnDesk){toMenu=true;p.returnDesk=false}if(!p.inquiry){hidePause();let r=p.storyHome;if(r){v.hero=r.hero;v.destination=r.dest;p.at=r.at;v.hp=r.hp;v.charge=r.charge;p.rotation.y=r.yaw;p.storyHome=null;p.motion.move.vy=0;p.caseCam=null;dress(p,v.hero)}if(toMenu)openStory(p,chapter)}else if(v.mode===3&&m===4)overlay(p,{});return}if(who&&(m!==3||!who.portraitBody))hush();if(who)talking();if(m===3&&cast[v.hero]?.isSpeaking&&!cast[v.hero].dialogue){visitor(p);if(a.x> -1500&&a.x<950&&v.hero<2)remarks(p)}if(m===3&&refreshed!==v.hero){dress(p,v.hero);refreshed=v.hero}let near=m===3&&!v.seat&&a.space!==15&&a.x>950?site(p,dt):null;if(m===3&&v.destination===1&&a.space===1&&!v.seat&&a.x<950)for(let stop of [bell,...ports])if(!(stop===bell&&v.boss>0)&&Math.hypot(stop.x-a.x,stop.z-a.z)<(stop===bell?5.6:3.8)){near=stop;break}
  let door=neighborhood(p,m,tell);if(door)near=door;
  if(m===3&&!v.seat&&!p.deck&&v.destination===3){let X=a.x+3000,Z=a.z,Y=a.y;let gate=(name,x,y,z,r)=>({nyDoor:true,name,lift:[7,x-3000,y,z],r});
  if(Math.hypot(a.x+5213,Z-6004)<4&&Y<18)near={nyDoor:true,name:'Inspect  •  Ushabti',note:'CHAMBER OF THE ENNEAD   /   Ushabti   •   Vessels for imprisoned gods.'};if(Y<5&&Math.hypot(X+1410.35,Z+515.2)<5)near={nyDoor:true,name:'Inspect  •  Vision residence',note:'2800 Sherwood Drive   /   Wanda & Vision   •   Westview, NJ'}
@@ -243,7 +243,7 @@ import {openStory,desk} from './storyDesk'
 LevelManager.routes.set('world_slice',(p,l)=>{
  let v=p.voyage,a=p.at;if(l.sourcePlaySpaceId!==1)return false
  p.storyHome=v.inGame?{hero:v.hero,dest:v.destination,at:[a.space,a.x,a.y,a.z],yaw:p.rotation.y,hp:v.hp||100,charge:v.charge}:null
- hush();holster(p);detachWeb(p);v.seat=null;v.boss=0;v.hover=false;v.jet=0;v.inGame=true;v.story=l.chapterNumber;v.singlePerspective=true;v.destination=1;v.hero=0;v.charge=0;dress(p,0);v.mode=4;draw(p,null);hidePause();if(v.story===1)startCase(p);else if(v.story===3)startAurora(p);else startCove(p);return true
+ hush();holster(p);detachWeb(p);v.seat=null;v.boss=0;v.hover=false;v.jet=0;v.inGame=true;v.story=l.chapterNumber;v.singlePerspective=true;v.destination=1;v.hero=0;v.charge=0;dress(p,0);v.mode=4;draw(p,null);hidePause();if(v.story===1)startCase(p);else if(v.story===4)launchHunt(p);else if(v.story===3)startAurora(p);else startCove(p);return true
 })
 
 LevelManager.routes.set('jaws_lbo_01_first_light',LevelManager.routes.get('world_slice'))
@@ -252,3 +252,6 @@ LevelManager.routes.set('jaws_lbo_02_boy_and_blood',LevelManager.routes.get('wor
 
 import {aboard as startAurora,nightWatch} from './nightWatch'
 LevelManager.routes.set('jaws_lbo_03_teeth_in_the_hull',LevelManager.routes.get('world_slice'))
+
+import {launchHunt,hunt} from './hunt'
+LevelManager.routes.set('jaws_lbo_04_break_the_radio',LevelManager.routes.get('world_slice'))

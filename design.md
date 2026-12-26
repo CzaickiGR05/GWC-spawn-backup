@@ -735,3 +735,7 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 
 2026-12-26 — Chapter 2: custom holiday cove, Brody alone triggers 3 horns and clears each, escorts four and clears jetty (my pick: 165s), 120s from flare pickup, 11s dive, haul raft home. Three checkpoints.
 2026-12-26 — Teeth in the Hull: gate on chapter 2; separate space 18, helm sonar, restoring power and winching Hooper in 90s. Tuning picks: 135s blackout, 4 missed braces, 30s jam, 41s reel.
+
+### 2026-12-26 — Break the Radio
+Creator: story/LBO only, 03 → 04 → stubbed 05; isolated Atlantic deck (19), Brody only, Bigger Boat on launch. Quint swings live, never a mid-level camera lock. Finish all six passes, rescue both men and put out all fires; lose at zero integrity, danger timeout or exposed heavy ram. No boss HP damage channel, including UM. Brody alone can stagger Bruce. Reuse the authored Orca reference and Amity shark and cast; no generated 2D art.
+My tuning: 14s bookends, three barrels rise before Quint floors it, 34–42 s patrols plus 11–15 s charge windows. Hold aim on open deck to track; R/L1 or Swap alternates two flares and twelve rounds. Four setup rounds can slow the approach; final flare opens the jaws for four rifle hits. CO₂ 5.6–7s; crew rescue 4s or four cuts within 39/47s. Retry rebuilds a full boat at beat start. All mission inventory temporary.
