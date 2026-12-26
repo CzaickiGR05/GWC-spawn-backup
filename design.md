@@ -745,3 +745,4 @@ Creator: Chapter 5 replaces the Jaws (1975) stub only after 04; Story / LBO excl
 My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mast 12m of travel. Hold forward + climb; stop and grip through the crunch. Four-second breath, eight rounds, 10/11/12 hits with 7.8s dives every two hits; 15s slow breach, 18s reunion. Fail on bite, sinking, missed brace or mast loss. Retry resets the current beat.
 
 2026-12-26 • Story / LBO now lists a media title only with named levels, not every media placeholder. Hide empty franchises, including Obsession. Confirmed outlines stay Coming Soon; character profile counts and Has LBO use the same list. Free Roam unaffected.
+2026-12-26 • Desktop Story / LBO moves from oversized touch tiles to a mouse-hover and keyboard franchise index, campaign poster library and chapter briefing. Phones keep touch targets.
