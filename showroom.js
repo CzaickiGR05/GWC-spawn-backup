@@ -22,7 +22,7 @@ pickTone(action??(pointer.wheel?'scroll':undefined),n);if(action==='close'||n.pa
 if(action==='focus'||!focus&&n.search)field.textInput.focused=true
 if(focus&&n.ok){field.textInput.focused=false;return null}
 if(!focus&&(v.pageLeft.pressed||v.pageRight.pressed)||action?.startsWith('tab')){tab=action?.startsWith('tab')?Number(action.slice(3)):(tab+(v.pageRight.pressed?1:names.length-1))%names.length;idx=0;query=null}
-let q=clean(field.text);if(query!==q){query=q;let terms=q.split(' ');hits=all.filter(o=>(!tab||tab===1&&!o.sea&&o.id!==42||tab===2&&[0,8,44].includes(o.id)||tab===4&&o.sea||tab===5&&o.id===42||tab===3&&stars.includes(o.id)||tab===6&&recent.includes(o.id))&&terms.every(t=>o.key.includes(t)));if(tab===6)hits.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));idx=0;sig=''}
+let q=clean(field.text);if(query!==q){query=q;let terms=q.split(' ');hits=all.filter(o=>(!tab||tab===1&&!o.sea&&o.id!==42||tab===2&&[0,8,44].includes(o.id)||tab===4&&(o.sea||o.id===53)||tab===5&&o.id===42||tab===3&&stars.includes(o.id)||tab===6&&recent.includes(o.id))&&terms.every(t=>o.key.includes(t)));if(tab===6)hits.sort((a,b)=>recent.indexOf(a.id)-recent.indexOf(b.id));idx=0;sig=''}
 const tall=w<h,pad=!!v.padCheck.label,touch=pointer.touch,per=h<510?3:6
 if(!focus){if(n.right||v.right.pressed)idx++;else if(n.left||v.left.pressed)idx--;else if(n.down||v.down.pressed){if((Math.floor(idx/3)+1)*3<hits.length)idx+=3;else if(hits.length<=3)idx++}else if(n.up||v.up.pressed){if(idx>=3)idx-=3;else if(hits.length<=3)idx--};if(pointer.wheel)idx+=Math.sign(pointer.wheel)*3}
 if(action==='next'||action==='prev')idx+=action==='next'?per:-per

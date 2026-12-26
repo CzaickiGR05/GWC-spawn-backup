@@ -16,7 +16,7 @@ fn fragment(c:VertexOutput)->vec4f{
  let edge=pow(1.-abs(dot(normalize(camera.at-c.at),c.normal)),3.);
  return vec4f(mix(vec3f(.047,.125,.16)+edge*.18,vec3f(.63,.86,.94),fracture),.14+.37*edge+.49*fracture);
 }`
-const layouts={0:[[0,1.68,-.58,1.77,.736,.57]],16:[[0,1.425,-.542,1.48,.408,.291]],8:[[0,1.465,-.636,1.52,.68,.26]],30:[[0,1.76,-1.147,1.97,.936,.548],...[-1,1].flatMap(s=>[[s*.995,1.76,-.32,1.27,.79,0,1.571],[s*.5,1.7,2.53,.73,.69]])],1:[...[-1,1].flatMap(s=>[[s*.665,3.26,-1.67,1.25,.81],...Array.from({length:4},(_,i)=>[s*1.38,3.26,-1.15+i*.96,.876,.81,0,1.571])])]}
+const layouts={53:[[0,.946,-.303,1.407,.794,1.106]],0:[[0,1.68,-.58,1.77,.736,.57]],16:[[0,1.425,-.542,1.48,.408,.291]],8:[[0,1.465,-.636,1.52,.68,.26]],30:[[0,1.76,-1.147,1.97,.936,.548],...[-1,1].flatMap(s=>[[s*.995,1.76,-.32,1.27,.79,0,1.571],[s*.5,1.7,2.53,.73,.69]])],1:[...[-1,1].flatMap(s=>[[s*.665,3.26,-1.67,1.25,.81],...Array.from({length:4},(_,i)=>[s*1.38,3.26,-1.15+i*.96,.876,.81,0,1.571])])]}
 export function panes(t){if(t.windowsVU||t.traffic||t.ruined)return;t.windowsVU=(layouts[t.motorArt]||[]).map(([x,y,z,w,h,pitch=0,yaw=0],i)=>{let o=spawn({safetyGlass:{},at:[t,x,y,z],size:[w,h,.01],rotation:[pitch,yaw,0],passable:false});o.laminated=i===0&&t.motorArt!==1;return o})}
 function world(t,x,y,z){let r=t.rotation,c=Math.cos,s=Math.sin,u=x*c(r.z)-y*s(r.z),v=y*c(r.z)+x*s(r.z),b=z*c(r.x)+v*s(r.x);return [t.at.space,t.at.x+u*c(r.y)+b*s(r.y),t.at.y+v*c(r.x)-z*s(r.x),t.at.z+b*c(r.y)-u*s(r.y)]}
 export function crack(o,n,h){if(!o?.at||o.gonePane)return;let t=o.at.parent;if(!t?.at)return;let a=o.at,g=o.safetyGlass,pos=world(t,a.x,a.y,a.z)

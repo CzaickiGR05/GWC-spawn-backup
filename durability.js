@@ -4,4 +4,4 @@ export const buildsHP=[[100,1,1,1,1],[120,.95,.9,.89,.93],[135,.69,.46,.91,.84],
 buildsHP[27]=[100,1,1,1,1]
 buildsHP[28]=[100,1,1,1,1]
 export function points(v){return Math.ceil(v.hp*(buildsHP[v.hero]||buildsHP[8]||buildsHP[0])[0]/100)}
-export function injury(v,n,cause){let [max,blast,fall,impact]=buildsHP[v.hero];return n*100/max*(cause==='BLAST'?blast:cause==='HARD FALL'||cause==='BAILOUT'?fall:impact)}
+export function injury(v,n,cause){let [max,blast,fall,impact]=buildsHP[v.hero]||buildsHP[0];return n*100/max*(cause==='BLAST'?blast:cause==='HARD FALL'||cause==='BAILOUT'?fall:impact)}
