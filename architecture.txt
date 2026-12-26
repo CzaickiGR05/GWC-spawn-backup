@@ -1,41 +1,42 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2622,
-  "updatedAt": "2026-12-26T07:58:54.112Z",
-  "summary": "Gannon’s World Collider is shared franchise free roam with per-player voyage, character and vehicle state. Jaws campaigns lead to Amity investigations: First Light in space 16 and the cove story in space 1; NPCs use sculpted rigs.",
+  "basedOnSpecVersion": 2645,
+  "updatedAt": "2026-12-26T08:15:41.329Z",
+  "summary": "Gannon’s World Collider is shared franchise free roam with per-player voyage, character and vehicle state. Jaws campaigns now route into three Brody-only chapters: First Light, the holiday beach rescue, and Teeth in the Hull, using Amity terrain plus dedicated sea spaces 17 and 18.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity Island; land/ground.js builds shore, pier and cargo, locals.js populates harbor; cove.js runs the beach attack chapter, with optional shark content.",
-    "space 16 - First Light beach crime scene; firstLight.js places clues, Lenny, Hendricks, evidence and the moving tide on land/ground.js column terrain.",
+    "space 1 - Amity Island free roam; land/ground.js builds terrain, shore, pier and harbor, while cove.js uses a dedicated holiday rescue stage in space 17.",
+    "space 16 - First Light beach crime scene; firstLight.js places clues and evidence on land/ground.js terrain.",
+    "space 17 - holiday cove chapter / rip: cove.js builds beach crowds, towers, fin, flare gun and raft over the choppy rip.yml water; land/ground.js supplies the beach column.",
+    "space 18 - Teeth in the Hull midnight offshore wreck; nightWatch.js aboard() places wreck, Hooper/rescue props and aurora meshes over offshoreNight.yml water; terrain column is deep sea.",
     "spaces 2, 3, 5, 12 - title/arrival, cast/profile, fitting and world-selector staging; titles.js, select.js, skins.js and orrery.js draw these views.",
-    "spaces 4, 6, 7 - Artisans Valley, Xavier’s School and linked Marvel Earth-1205; valleyBuild.js and city.js build/connect locations.",
-    "spaces 9, 10, 11, 13 - Crystal Lake, Minecraft Overworld, Kingston Falls & NYC, Obsession Valley; regional builders and catalog.js world records place their scenes.",
-    "space 14 - Municiberg & Nomanisan Island; metro.js survey and municipal.js civic/traffic scene, with Western View and Parr home.",
-    "space 15 - 007 free roam and offshore sites; atlas007.js, district007.js, embassy.js, offshore.js and contact007.js build terrain, roads, sites and collision. Logical playSpaceId 14 routes here."
+    "spaces 4, 6, 7 - Artisans Valley, Xavier’s School and linked Marvel Earth-1205; spaces 9, 10, 11, 13 - Crystal Lake, Overworld, Kingston Falls & NYC, Obsession Valley.",
+    "space 14 - Municiberg & Nomanisan Island survey/traffic; space 15 - 007 free roam and offshore sites, built by municipal.js and Bond survey/site builders respectively.",
+    "space 16 is separate from roam space 1; the Jaws standalone chapter instance uses space 18, while chapter 2's dedicated environment is 17."
   ],
   "kit": [
-    "Interface - select.js draws selection cards/nav/tabs and palette; chrome.js headings/hints, colliderUI.js panels and wiki.js glass; pad.js HUD; firstLight.js/cove.js add story overlays, photo focus and controls.",
-    "Screens - titles.js title/settings; select.js world/cast/profile; storyDesk.js franchise/campaign/chapter catalog; skins.js fitting; pad.js HUD/pause; chart.js map; showroom.js vehicle browser; firstLight.js and cove.js story play.",
+    "Interface - select.js draws cards/nav/tabs in teal, coral and green; chrome.js headings/hints, colliderUI.js panels and wiki.js glass; intermission.js shares menuGlyph.js and pad.js controls/HUD, with chapter-aware pause/results UI.",
+    "Screens - titles.js title/settings; select.js world/cast/profile; storyDesk.js franchise/campaign/chapter catalog; skins.js fitting; pad.js HUD/pause; chart.js map; showroom.js vehicle browser; firstLight.js, cove.js and nightWatch.js Jaws play.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast; actors.js rigs/posing, doubleO.js Bond rig; ingot.js routes Amity hero/NPC meshes to islandTailoring.js; towns.js supplies hidden avatar skeletons with heroForge variants.",
+    "Characters/models - catalog.js cast; actors.js rigs/posing, doubleO.js Bond rig; ingot.js routes Amity hero/NPC meshes to islandTailoring.js; aurora.js models wreck/ship debris and rescue gear, cabana.js builds cove props and flare tools.",
     "Pictures - fitting.js rig busts/cards; storyDesk.js campaign posters and lead portraits; teal/coral/green selection palette; campaign poster cdn/image-u0jyi0jdw.webp.",
-    "Sounds - heroMix.js/speechMix.js voice bus and regional music; shoreCalls.js pairs First Light lines with clips, e.g. cdn/value.99ee89b47192f2bed6473d4d59380d350e9bfb9b7aa92677e74685720bdf3c11.mp3.",
-    "Effects/materials - dive.js spray/bubbles/torpedoes/underwater lights; fx/emit and strikeFX; patina.js shared surface treatment, motorArt.js PBR textures, strand.js oak-recolored Amity props, safetyGlass.js glass.",
-    "Repeated play parts - garage.js vehicle seats/handling; dive.js Wet Nellie; combat.js/fieldKit.js weapons; station007.js targets; firstLight.js clue photography, crowd/tide and evidence; cove.js beach attack/search."
+    "Sounds - heroMix.js/speechMix.js voice bus and regional music; summerSound.js and ripCalls.js serve chapter 2 ambience/lines, sound18.js and echoCalls.js chapter 3; example cdn/sfx-waves-lapping-hull-loop.mp3.",
+    "Effects/materials - land/ground.js beach/scrub/road/lawn surfaces and custom space-17 rip; look.js water/bloom effects; dive.js spray/bubbles/torpedoes; patina.js and motorArt.js shared PBR; aurora.js recolors oak with cdn/texture-oak.png.pbr.json.",
+    "Repeated play parts - garage.js vehicle seats/handling; dive.js Wet Nellie; combat.js/fieldKit.js weapons; station007.js targets; First Light clue photography; cove.js alarms/rescues/fin/flare/raft; nightWatch.js sonar, hull repair and tether rescue."
   ],
   "roots": [
     "world.yml - ordered tools begin spyScore, 007 scene builders and world builders; loadVU → garage → dive → xrDrive → qDrive; doubleO follows showboat, frost follows heroForge, rewind last.",
     "you.yml - per-player walk/voyage/body plus motorList, xrKeys, wetKeys and dbKeys; player begins at [2,0,900,0].",
     "eye.js / follow.js - local camera and routing among foot, passage and worlds; follow.js frames hero flight/ultimates and vehicle views.",
-    "land/ground.js - shared terrain/surfaces; reads atlas007.js for space 15, metro.js for Municiberg and defines the space-16 First Light shore column; regional builders include magnolia.js.",
+    "land/ground.js - shared terrain/surfaces; space 15 reads atlas007, 14 metro, 16 First Light, 17 rip beach and 18 deep offshore; regional builders include magnolia.js.",
     "titles.js, select.js, storyDesk.js, pad.js, chart.js, orrery.js - title, world/cast, campaigns, HUD, maps and selector; chrome.js/interactGlass.js/commandLine.js share controls.",
     "municipal.js - local space-14 scene builder; creates surveyed frontage, traffic and landmark meshes.",
     "voyage.js - per-player mode/destination state and transfers; destination 9 enters Bond scene 15 through transitGlass.js arrival gating.",
     "atlas007.js - Bond survey for height, roads, bridges, clearances, site pins and zones; coast007.js supplies encoded shoreline."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; cast[27..29] Connery/Lazenby/Moore, destination 9, Cougar 52 and Lotus Esprit 53.",
-    "arcs.js - bindStories builds M.franchises/campaigns and level records; catalog.js invokes it, storyDesk.js reads it; Jaws levels route to First Light and cove play. shoreCalls.js supplies First Light dialogue to firstLight.js.",
+    "catalog.js - cast/world/economy/LevelManager registry; cast[27..29] Connery/Lazenby/Moore, destination 9, Cougar 52 and Lotus Esprit 53; Jaws LBO enables three chapter records.",
+    "arcs.js - bindStories builds M.franchises/campaigns and level records; catalog.js invokes it, storyDesk.js reads it; three Jaws chapters map to First Light, cove and Teeth in the Hull routes.",
     "wetLines.js - character-specific dialogue and clips for VU 53; catalog.js adds these to speaking cast reactions.",
     "atlas007.js / coast007.js - six metres per surveyed pixel; profileKey, logical playSpaceId 14, stage007 15, sites, roads and terrain feed relief/chassis/chart/builders.",
     "metro.js / surveyInk.js - Municiberg survey and civic raster; municipal.js, frontage.js, topo.js, relief.js and land/ground.js consume it.",
@@ -45,11 +46,11 @@
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics choices and active character skins.",
-    "catalog.js / arcs.js - world/cast and campaign metadata; Moore cast[29], campaign franchise and level records; wetLines.js attaches VU 53 voice reactions.",
+    "catalog.js / arcs.js - world/cast and campaign metadata; Jaws LBO level records and prerequisites; wetLines.js attaches VU 53 voice reactions.",
     "garage.js - vehicle seat/drive session and road handling state; reads fleet.js vehicle definitions and dispatches vehicle-specific seating, drivetrain and sound.",
     "wet.js / wetKeys.js on you.yml - Lotus sub fields fold, door, nose, mast, light, lamps, small, big, spin, yaw, sub, fire, sam, ink and per-player wet button bindings.",
     "wetLocal.js / wetPane.js - local submarine lamp property and glass mesh; dive.js spawns/animates them and transforms the car.",
-    "firstLight.js / cove.js - p.inquiry holds per-player chapter stage, clues/photos, evidence, NPC/crowd, timer, audio and story objects; roam.js advances the active chapter.",
+    "firstLight.js / cove.js / nightWatch.js - p.inquiry owns chapter stage, objectives, timers, props, audio and results; roam.js dispatches active chapter, while each story module creates its scene things.",
     "district007.js - local streamed buildings, groves, traffic and mews; creates parcel car variants and streams paving separately from lots.",
     "station007.js / fieldKit.js - Q Branch/landmark interaction, range targets and breakable state; Bond combat handles gadget, ammo, shot and ultimate state."
   ],
@@ -57,25 +58,25 @@
     "world.yml → 007 scene and world builders; loadVU before garage, dive after garage and before xrDrive/qDrive; doubleO follows showboat; rewind last.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion; portraitBody syncs actors.js; performer tools draw character rigs.",
     "voyage.js mode/destination → titles.js, orrery.js, select.js and roam.js; catalog.js provides worlds/cast, and selection transfers to play.",
-    "roam.js imports storyDesk.js openStory/desk → catalog.js M.franchises/campaigns from arcs.js bindStories; selected Jaws levels start firstLight.js or cove.js.",
+    "roam.js imports storyDesk.js openStory/desk → catalog.js M.franchises/campaigns from arcs.js bindStories; selected Jaws levels route to firstLight.js, cove.js or nightWatch.js.",
     "catalog.js imports commander.js, singleMission.js and savoy.js as Bond cast[27..29] → fitting/skins and doubleO.js; Moore voice/outfits use rp73.js/mooreWear.js.",
     "catalog.js attaches wetLines.js dialogue/clips to speaking cast reactions for vehicle 53 → principal.js/heroMix.js voice them when the character drives it.",
     "voyage.js destination 9 → transitGlass.js arrival → space 15; principal.js waits for Bond gate/space readiness before free-roam controls.",
     "garage.js reads fleet.js and motorArt.js vehicle ids; VU 53 uses dive.js wetSeat/swimCar while seated, with wet.js state and wetKeys.js input.",
     "dive.js swimCar reads water level/terrain and wetKeys; writes wet/sub transform and movement, launches torpedo/SAM things and effects; dive.js step advances shots and draws controls.",
-    "firstLight.js builds its chapter on space 16 and writes p.inquiry; roam.js calls investigate, which reads controls, moves crowds, captures scene photos and completes LevelManager state.",
-    "cove.js builds story props/NPCs on space 1, reads p.inquiry and player actions, advances attack/search phases and LevelManager; roam.js calls cove for story 2.",
-    "towns.js assigns heroForge/avatar template to NPC things → ingot.js selects islandTailoring.js meshes; locals.js, traffic.js, city.js and cove.js place those rigs."
+    "firstLight.js builds on space 16 and writes p.inquiry; roam.js calls investigate, which reads controls, moves crowds, captures photos and completes LevelManager state.",
+    "cove.js builds space-17 props/NPCs, reads p.inquiry and player actions, advances alarm/rescue/flare/raft phases; ripCalls.js and summerSound.js supply voice and beds.",
+    "nightWatch.js aboard() builds the space-18 wreck from aurora.js and reads/writes p.inquiry for sonar, repairs and tether rescue; echoCalls.js and sound18.js provide voice and beds."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; aligningGate suspends movement during touch arrival.",
     "voyage.js / roam.js - title, world, cast, story catalog, combat, map, respawn, inspection and vehicle-seat behavior varies by destination, hero and mode.",
     "combat.js / wreck.js and hero controllers - attacks vary by hero; Gamma Jack beams, Helen elastic snaps, Parr melee, Bond field kit and Moore dart/pulse/ultimate.",
-    "showboat.js, elastic.js, parrRig.js, doubleO.js and islandTailoring.js - articulated hero and NPC meshes vary by character, skin and Amity tailoring; towns.js uses a hidden avatar skeleton under sculpted surfaces.",
+    "showboat.js, elastic.js, parrRig.js, doubleO.js and islandTailoring.js - articulated hero and NPC meshes vary by character, skin and Amity tailoring; towns.js uses hidden avatar skeletons.",
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded vacant parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
     "station007.js / fieldKit.js - Q Branch landmarks, five pop-up targets and breakable scenery vary by selected action and attack.",
-    "firstLight.js / cove.js - Jaws chapters vary clue/evidence tasks, tide and crowd events; garage.js / chassis.js / balanceRC.js / dive.js vary vehicle handling, with VU 53 converting to Wet Nellie."
+    "Jaws chapters in firstLight.js, cove.js and nightWatch.js vary evidence, beach rescues and offshore repair objectives; garage.js/chassis.js/dive.js vary vehicle handling and Wet Nellie conversion."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -86,8 +87,8 @@
     "007 scene tools retain order: world builders before municipal.js; contact007 after station007; loadVU before garage; dive after garage and before xrDrive/qDrive; rewind last.",
     "Municiberg coordinates use metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, civicInk, streets/coast/isle/runway, stops and Parr lot share meter-space.",
     "Bond cast indices 27/28/29 are Connery/Lazenby/Moore; Lotus Esprit S1 is motorArt/VU id 53 and its wet controls live in you.yml wetKeys.",
-    "Wet Nellie sub controls use wet.js fields (not per-player); wetKeys.js owns button bindings; dive.js handles fold/sub movement, shots, effects and lamp spawns.",
-    "First Light uses Amity terrain in space 16, separate from roam space 1; its NPCs use towns.js heroForge templates and ingot.js/islandTailoring.js sculpted meshes, not stock visible avatars."
+    "Jaws LBO story numbers 1/2/3 dispatch First Light / cove / Teeth in the Hull; chapter 2 runs on space 17, chapter 3 on space 18, both separate from free-roam space 1.",
+    "Wet Nellie uses wet.js fields (not per-player); wetKeys.js owns button bindings. Amity story NPCs use towns.js/ingot.js/islandTailoring.js; aurora.js and cabana.js are chapter-specific model properties."
   ],
-  "basedOnManifest": "71f1cdb09bd31779c62838e3e6a37974b549b5dcb826cbdb6fc64b292db3e2cc"
+  "basedOnManifest": "97a91a4b3727abb3cb364d68f3e04c8984e03e2c99396d25aa0be7349123ff47"
 }
