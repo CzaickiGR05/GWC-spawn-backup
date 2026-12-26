@@ -1,3 +1,4 @@
+import {clip} from './watchSolid'
 const {sin,cos,min,max,hypot,atan2,exp}=Math
 export function steering(p){let a=p.inquiry.yaw||0,{right:x,forward:z}=p.walk.move;return {right:x*cos(a)-z*sin(a),forward:z*cos(a)+x*sin(a)}}
 export function recoil(s,g,q){let u=(time.now-(s.impact??-1))/.43;if(u>=1)return g;let dir=atan2(g[0]-q[0],g[2]-q[2]),kick=sin(u*3.14159)*s.force;return [g[0]+sin(dir)*kick,g[1],g[2]+cos(dir)*kick]}
@@ -11,7 +12,7 @@ if(h===12&&s.goal===3&&Math.abs(x+78)<13&&Math.abs(z-48)<16){lim(x+78,dx,12.2);l
 let boss=s.boss?.h??s.boss;if(typeof boss==='number'&&s.lastBoss>boss){s.impact=time.now;s.force=p.walk.impact.value};s.lastBoss=boss
 let kick=max(0,1-(time.now-(s.impact??-1))*6)*p.walk.impact.value;len+=kick*.18
 let y=ground+(bridge?(s.step===3?-2:-1):climb?2:1.25);s.cy+=max(-3,min(3,y-s.cy))*(1-exp(-16*d));if(Math.abs(y-s.cy)>3)s.cy=y
-if(!bridge&&dy<0)len=min(len,max(1,(s.cy-(h===15?5:h===14&&b===2?40:0)-.25)/-dy));c.at=[a.space,x+dx*len,s.cy+dy*len,z+dz*len];c.rotation=[t+.024*kick,yaw,0];c.camera=1.1+.08*kick
+if(!bridge&&dy<0)len=min(len,max(1,(s.cy-(h===15?5:h===14&&b===2?40:0)-.25)/-dy));if(h===12)len=clip(s,x,s.cy,z,dx,dy,dz,len);c.at=[a.space,x+dx*len,s.cy+dy*len,z+dz*len];c.rotation=[t+.024*kick,yaw,0];c.camera=1.1+.08*kick
 if(h>=13&&s.gob&&kick>0)s.gob.rotation.x=-kick*.38
 return true}
 
