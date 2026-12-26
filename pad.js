@@ -23,11 +23,11 @@ round('jump',10,12,58,'JUMP');round('fight',77,19,54,'HIT');round('fire',15,80,7
 const webButtons={}
 for(let [k,x,y] of [['DIVE',14,218],['ZIP',80,220]]){let o=webButtons[k]=btn(panel+`position:absolute;bottom:${y}px;right:${x}px;width:54px;height:51px;background:#091526dc;border-radius:50%;`,k)}
 const webTouch=box(hide,'',Object.values(webButtons))
-const downButton=btn(panel+'width:52px;height:45px;','↓'),wardButton=btn(panel+'height:43px;padding:0 9px;','SKINS'),gestures=[1,2,3,4].map(i=>btn(panel+'height:44px;width:46px;',String(i))),strip=box(hide,'',gestures)
+const levitate=btn(hide,'FLY'),boostMag=btn(hide,'BOOST'),downButton=btn(panel+'width:52px;height:45px;','↓'),wardButton=btn(panel+'height:43px;padding:0 9px;','SKINS'),gestures=[1,2,3,4].map(i=>btn(panel+'height:44px;width:46px;',String(i))),strip=box(hide,'',gestures)
 const touch=box(hide,'',[...Object.values(keys),webTouch]),pause=btn(panel+'width:44px;height:44px;font-size:19px;','Ⅱ'),map=btn(panel+'width:53px;height:44px;','MAP'),top=box('position:absolute;top:0;right:0;display:flex;gap:5px;','',[wardButton,map,pause]);
 let name=box(font+'font-weight:900;letter-spacing:.075em;'),health=box(''),power=box(''),status=box(font+'font-size:clamp(10px,.95vw,14px);color:#dff5ff;letter-spacing:.015em;'),vitals=box(`width:clamp(164px,15vw,245px);padding:11px 14px;${panel}border-left:7px solid #ed483b;display:flex;flex-direction:column;gap:5px;${pass}`,'',[name,...[health,power].map(t=>box((t===power?'order:2;':'')+'width:100%;height:8px;background:#010c17;box-shadow:0 1px #ceeaf347;border-radius:1px;overflow:hidden;','',[t])),status]);
 const um=btn('','ULTIMATE'),action=btn('','USE'),notice=box(''),reticle=box(`position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:17px;height:17px;border:1px solid white;border-radius:50%;box-shadow:0 0 3px #14171f;${mid}${pass}`,'',[box('width:3px;height:3px;border-radius:100%;background:white;')]);
-const dock=box(hide),rounds=btn(panel+'position:absolute;left:0;top:clamp(84px,6vw,98px);width:clamp(164px,15vw,245px);height:34px;color:#f8db96;', ''),boss=box(''),hurt=box(''),hud=box(hide,'',[hurt,dock,vitals,rounds,touch,top,reticle,um,action,notice,boss,strip,downButton]);
+const dock=box(hide),rounds=btn(panel+'position:absolute;left:0;top:clamp(84px,6vw,98px);width:clamp(164px,15vw,245px);height:34px;color:#f8db96;', ''),boss=box(''),hurt=box(''),hud=box(hide,'',[hurt,dock,vitals,rounds,touch,top,reticle,um,action,notice,boss,strip,levitate,boostMag,downButton]);
 const portraits={Jaws:['cdn/value.f65444328f848c6ac40323a0d7d1532e97cb23c48b5a442184dbb8fa5b28715c.png','cdn/value.38337044a3e8052a36a4ce9284f7d1fb43362e81ed5f2980c14f9e7739382c26.png']},face=box(hide)
 let noticeWorld,toast='',until=0;export function tell(text,duration=2.8){toast=text;until=time.now+duration}
 export function veilHUD(p){hud.style=hide;face.style=hide;track(p)}
@@ -136,6 +136,7 @@ export function draw(p,near,driving=false){if(noticeWorld!==p.voyage.destination
  let descend=mobile&&[4,5,11,13,15,30].includes(v.hero)
  downButton.style=descend?'position:absolute;right:12px;bottom:215px;width:58px;height:44px;'+glass+mid+type:hide
  downButton.text='↓ DOWN';p.touchDown=descend&&downButton.press.held
+ levitate.style=boostMag.style=hide;if(mobile&&v.hero===30){levitate.style=downButton.style+'right:78px;';boostMag.style=downButton.style+'right:144px;';levitate.text=p.polarity?.fly?'LAND':'FLY';p.magToggle=levitate.press.pressed;p.magFast=boostMag.press.held;um.text='BULLET'}
  if(mobile&&v.hero<27){if(sp)keys.trick.text='DODGE';keys.fight.text=air?'↓ AIR':'HIT';if(v.hero===0||dp)rounds.text=p.loadingGun?'Loading…':'↻ Reload';if(sp)rounds.style=hide;if(v.hero===0||dp)rounds.style='position:absolute;bottom:244px;left:6px;height:44px;padding:0 10px;'+glass+type+mid;um.style=v.charge>=100?'position:absolute;left:6px;top:5px;height:43px;width:74px;'+mid+glass+type:hide;um.text='ULTIMATE'}
  if(near)action.style+=glass+(mobile?'bottom:auto;top:18%;':'')
  return a}

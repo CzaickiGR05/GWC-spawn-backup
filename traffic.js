@@ -23,7 +23,7 @@ if(at.x< -1500){
  cityTraffic(p,car,at,dt);return
 }
 if(!active){active=true;for(let i=0;i<20;i++){let d=(i+.26)*length/20,dir=i%2?-1:1,[x,z,r]=route(d,dir,1.95),t=spawn({traffic:i%3+1,motorArt:0,passable:false,at:[1,x,pavement(x,z),z],rotation:[0,r,0]});t.routeD=d;t.dir=dir;t.offset=1.95;t.cruise=8+i%5;t.roadV=5;driver(t,i)}return}
-for(let t of having('traffic','motorArt')){if(t.stolen||!t.dir)continue;let a=t.at,r=t.rotation.y,dist=Math.hypot(at.x-a.x,at.z-a.z),old=t.roadV||0
+for(let t of having('traffic','motorArt')){if(t.lifted||t.stolen||!t.dir)continue;let a=t.at,r=t.rotation.y,dist=Math.hypot(at.x-a.x,at.z-a.z),old=t.roadV||0
 let audible=p.voyage.mode===3&&dist<23&&old>1&&!t.ruined
 if(audible&&!t.engine)t.engine=sound('cdn/sfx-vintage-v8-truck-engine-idle-low-growl-loop.mp3',t,{loop:true,gain:.01});if(t.engine){t.engine.rate=.72+old*.045;if(!audible){t.engine.stop(.12);t.engine=null}else t.engine.gain=.14*Math.min(1,(old-1)/4)*Math.min(1,(23-dist)/14)}
 if(t.ruined){t.roadV=0;continue}
@@ -127,7 +127,7 @@ function trafficPlan(t,dt,old,p,car,dist){
 function cityTraffic(p,car,at,dt){
  for(let t of having('taxi','ny')){
  let a=t.at,d=Math.hypot(a.x-at.x,a.z-at.z,a.y-at.y),lane=t.lane
- if(t.stolen)continue
+ if(t.lifted||t.stolen)continue
  if(d<55&&t.motorArt===undefined){
  t.motorArt=0;t.traffic=10+t.taxi;t.passable=false
  if(lane){driver(t,Math.abs(lane[0]+lane[2]));t.driver.ny=true}
