@@ -18,21 +18,24 @@ if(n===2){obj(5,0,0,0,true);for(let j of [-1,1]){s.pipes.push(tool(11,j*5,5,-7,'
 }
 function near(a,b){return H(a.x-b.x,a.z-b.z)}
 export function ironStory(p,d,k,menu){let s=p.inquiry,v=p.voyage,a=p.at,m=p.motion.move,[title,sub,prompt,button,win]=s.ui;for(let o of s.ui)o.style=hide
+let floor=100+p.size.y*.5+(s.n?0:hill(a.x,a.z));if(a.y<floor){a.y=floor;if(m.vy<0)m.vy=0}
 if(v.mode===4){if(k===0)v.mode=3;if(k===1){quit(p,s,false);v.story=16;v.singlePerspective=true;beginIron(p)}if(k===2)quit(p,s,menu);return}
 let I=draw(p,null),t=s.t+=d,n=s.n,u=t-s.start,x=a.x,z=a.z,y=a.y-100,j=p.polarity,at=s.at,base='position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:pre-line;color:#fff;font:bold 13px Arial;padding:8px 14px;background:#091221df;border-bottom:2px solid #bba47b;border-radius:4px;',pad=v.padCheck.label,touch=pointer.touch
 function label(o,text,style){o.text=text;o.style=base+style}
 if(s.until>t)label(sub,s.caption,'bottom:22%;width:70%')
-if(s.out){let h=t-s.out;p.caseCam={at:at(1.8,2.6,-26),r:[-.42,.42,0],f:.76};s.coin.at=at(0,1.24,-29.62);s.coin.rotation=[min(1,h/6)*1.57,h<6?h*12:72,0];s.file.at.y=101.28+min(1,h*.35);if(h>14){draw(p,null,true);label(win,`LEVEL COMPLETE\nREVENGE IS MAGNETIC\n\n${s.kills} defeated    •    ${s.stealth} disarms    •    ${s.retries} retries\n${Math.floor(t/60)}m ${Math.floor(t%60)}s\n\n${pad?'✕':touch?'TAP':'ENTER'}    RETURN TO STORY`,'top:32%;padding:32px;line-height:2;font-size:17px;cursor:pointer');if(win.press.pressed||v.ok.pressed)quit(p,s,true)}return}
+if(s.out){let h=t-s.out;p.caseCam={at:at(1.8,2.6,-26),r:[-.42,.42,0],f:.76};s.coin.at=at(0,1.24,-29.62);s.coin.rotation=[min(1,h/6)*1.57,h<6?h*12:0,0];s.file.at.y=101.28+min(1,h*.35);if(h>14){draw(p,null,true);label(win,`LEVEL COMPLETE\nREVENGE IS MAGNETIC\n\n${s.kills} defeated    •    ${s.stealth} disarms    •    ${s.retries} retries\n${Math.floor(t/60)}m ${Math.floor(t%60)}s\n\n${pad?'✕':touch?'TAP':'ENTER'}    RETURN TO STORY`,'top:32%;padding:32px;line-height:2;font-size:17px;cursor:pointer');if(win.press.pressed||v.ok.pressed)quit(p,s,true)}return}
 if(v.pause.pressed||I.pause){v.mode=4;draw(p,null);return}
-if(!n&&u<16&&!s.play){let f=u/16,r=2.75*(1-f*f*(3-2*f)),l=1+f*5;p.caseCam={at:at(x+sin(r)*l,y+.52+f,z+cos(r)*l),r:[-.17,r,0],f:.83};s.coin.at=at(x+.35,y+.18+.12*abs(sin(t*3)),z-.39);s.coin.rotation.y=t*5;if(H(p.walk.move.forward,p.walk.move.right)||v.fire.pressed||p.walk.jump.held||I.fire||v.focusGun.held)s.play=true;else return}
+if(!n&&u<16&&!s.play){let f=u/16,r=.74*(1-f*f*(3-2*f)),l=4+f*2;p.caseCam={at:at(x+sin(r)*l,y+.52+f,z+cos(r)*l),r:[-.10,r,0],f:.83};s.coin.at=at(x+.35,y+.18+.12*abs(sin(t*3)),z-.39);s.coin.rotation.y=t*5;if(H(p.walk.move.forward,p.walk.move.right)||v.fire.pressed||p.walk.jump.held||I.fire||v.focusGun.held)s.play=true;else return}
 p.caseCam=null;s.coin.at=at(0,-90,0);if(!n&&z<72)line(s,1);if(n===1&&u>5){line(s,10);if(!s.reinforced){s.reinforced=true;for(let side of [-1,1])for(let z of [7,9])s.enemy(20,side*1.45,z)}}
-if(!n){a.x=max(-32,min(32,x));a.z=max(-25,min(106,z));a.y=min(142,a.y);if(z<10.5&&z>7&&abs(x)<2&&y<5){zone(p,s,1);return}}
+if(!n){if(!s.gate&&z<21.4&&z>20&&y<4.6)a.z=21.4;a.x=max(-32,min(32,x));a.z=max(-25,min(106,z));a.y=min(142,a.y);if(z<10.5&&z>7&&abs(x)<2&&y<5){zone(p,s,1);return}}
 if(n===1){a.z=min(9.6,z);if(s.key&&z< -7&&abs(x)<2){zone(p,s,2);return}}
+if(n===2){a.x=max(-14,min(14,x));a.z=max(-46,min(s.opened?12:12,z));if(!s.opened&&a.z< -11.2)a.z=-11.2;a.y=min(a.y,106.7)}
+if(n===1){a.x=max(-10.5,min(10.5,x));a.z=max(-9.2,min(9.3,z));a.y=min(a.y,104.35)}
 if(n===2&&z< -12){line(s,6);s.meet??=t;if(t-s.meet>6)line(s,7)}
 let shield=s.coils.some(c=>c.hp>0),cam=mainCamera.rotation,dx=-sin(cam.y),dz=-cos(cam.y),best=-1,target,focus,aim=v.lt.held||v.focusGun.held||p.ripTouch,live=e=>e.hp>0&&e.o.at&&(!n||n!==2||s.opened||e.o.at.z> -12),available=s.en.filter(live),remain=s.en.filter(e=>e.hp>0).length
 function score(o){let b=o.at,l=near(a,b)||.01;return l>36?-2:((b.x-x)*dx+(b.z-z)*dz)/l-.006*l}
 for(let e of [...available,...s.coils.filter(c=>c.hp)]){let h=score(e.o);if(h>best&&h>.48){best=h;target=e}}
-for(let e of s.tools)if(!e.done&&e.o.at&&near(a,e.o.at)<19&&(score(e.o)>.48||near(a,e.o.at)<4)&&(!focus||score(e.o)>score(focus.o)))focus=e
+for(let e of s.tools)if(!(e.name==='OVERRIDE'&&(remain||!s.reinforced))&&!e.done&&e.o.at&&near(a,e.o.at)<19&&(score(e.o)>.48||near(a,e.o.at)<4)&&(!focus||score(e.o)>score(focus.o)))focus=e
 let stealth=!s.alert&&!n,strip=stealth&&target?.gun&&target.armed,action=focus?.name||(strip?'SILENT DISARM':stealth?'COIN PING':'');if(action)label(prompt,(touch?'RIP + HURL':pad?'L2 + R2':'RMB + LMB')+'   /   '+action,'top:64%;color:#9bfaff;')
 function hurt(e,h,um){if(e.hp<=0||e===s.boss&&shield)return;let b=e.o.at;e.hp=max(0,e.hp-(e===s.boss&&um?e.hp>35?min(105,e.hp-1):e.hp:h));e.stun=t+.34;e.o.rotation.x=-.28;sound(snap,undefined,{gain:.32});if(!e.hp){s.kills++;e.ray.at.y=1;e.o.rotation.x=-1.55;e.o.at.y+=.21;if(e.gun&&!e.gun.lifted)e.gun.at.y-=.92;if(e===s.boss){s.out=t;v.cleared|=32768;s.file=s.obj(17,0,1.24,-30);line(s,9);page.moment('Miami. The Hellfire Club.',10,9)}}}
 s.pullIron=held=>{if(!held){s.alert=true;return false}if(focus){if(focus.name==='OVERRIDE'&&(remain||!s.reinforced))return false;focus.done=true;let o=focus.o;sound(tear);if(focus.name==='IRON GATE'){s.gate=true;o.at.x=12}else if(focus.name==='OVERRIDE'){s.key=true;s.hatch.at.x=3;o.at.y+=1}else if(focus.name==='CONDUIT'){o.at.y=101;o.rotation.y=1.57;if(s.pipes.every(q=>q.done)){s.opened=true;s.door.at.y+=9;sound(blast)}}else{let e=s.en.find(q=>q.o===o);hurt(e,180);o.at.y=101;o.isMetallic=true}return true}
@@ -50,6 +53,6 @@ if(sneak){let q=s.lure?.end>t?s.lure:{x:e.x+4*sin(t*.44+e.z),z:e.z};o.rotation.y
 else{let l=e.armed?13:1.8;o.rotation.y=ang;if(!boss&&!gun&&L>l){b.x+=(x-b.x)/L*d*2.6;b.z+=(z-b.z)/L*d*2.6}if(L<l+4&&(!boss||!shield)&&(!gun||z< -11)){if(t>e.next-.74){let dy=a.y-b.y-(gun?0:1);e.ray.patagonia=25;e.ray.at=at((b.x+x)/2,(b.y+a.y+(gun?0:1))/2-100,(z+b.z)/2);e.ray.rotation=[-atan2(dy,L),ang,0];e.ray.size=[1,1,H(L,dy)]}if(t>e.next){e.next=t+2.4+abs(sin(b.x));if(j?.shield>time.now)hurt(e,42);else if(e.armed||L<2.3)damage(gun?9:6)}}else e.next=t+1}
 if(!n)b.y=100+hill(b.x,b.z);if(e.armed&&e.gun){e.gun.at=at(b.x,b.y-100,b.z);e.gun.rotation.y=o.rotation.y}}
 if(n===2&&[-4,-20,-34].some(h=>abs(h-z)<1)&&abs(x)<7&&y<1.2)damage(4)
-if(!v.hp||a.y<93){s.retries++;s.reinforced=false;zone(p,s,n);return}
+if(!v.hp){s.retries++;s.reinforced=false;zone(p,s,n);return}
 s.task=!n?(s.gate?'Reach the tavern':'Infiltrate the lodge'):n===1?remain||!s.reinforced?'Clear the tavern   /   '+remain:s.key?'Descend behind the bar':'Pull the bar override':!s.opened?'Short both conduits   /   '+s.pipes.filter(q=>q.done).length+' of 2':shield?'Overload coils   /   '+s.coils.map(c=>c.hp).join('  •  '):'Vault Director   /   '+Math.ceil(s.boss.hp/7)+'%';label(title,'0'+(n+1)+'   //   '+s.task,'top:5%;color:#ffe0a1;')
 }
