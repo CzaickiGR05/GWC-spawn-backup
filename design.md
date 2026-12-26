@@ -770,3 +770,5 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 2026-12-26 • Neighborhood Watch: story 12 / space 24 only, gated by bit 10. Map selects six jobs, four zips then mount and leap, three patrols, return to Bugle. My tuning: 100 HP captain, 15 cap above 5.
 2026-12-26 • Panic at the Festival, story 13 space 25. Chapter 2 prerequisite. 90s defense, six ascent links, diving rescue, two-phase 100 HP glider duel. My tuning: six seconds to catch; 10–13 second attack cycles. No rewards.
 2026-12-26 • Story 14, space 26. The Goblin’s Ultimatum after Festival. My tuning: 12 exterior links, 20 rafters, 7s attack rhythm, checkpoints on breach and attic. No rewards.
+
+2026-12-26 • Creator: finish only Spider-Man (2002) 05 after 04 via LBO. Space 27. Both drop at 14s. My tuning: 5.55s catch chain, dual damped anchors + 136s braced descent, repel passes, final web by hand. Ruins checkpoint at touchdown. Counter at 65/30 phase gates, Blossom stops at 5 for mandatory vault. Empty HP retries beat. No rewards beyond chapter completion.
