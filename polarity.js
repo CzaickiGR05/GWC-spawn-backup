@@ -1,3 +1,5 @@
+import {equipped} from './outfits'
+import {erik} from './erik'
 import {raycast} from 'lib/ray'
 import {sound} from 'lib/sound'
 import {realmHit,foes} from './realm'
@@ -5,13 +7,14 @@ import {damageCrate,damageShark} from './umRate'
 import {landed} from './principal'
 const {sin,cos,min,max,hypot:H,atan2}=Math
 const pulse='cdn/sfx-deep-electric-magnetic-shockwave-steel-clatter.mp3',rip='cdn/sfx-steel-groaning-metal-tear.mp3',shot='cdn/sfx-metallic-snap-zing.mp3',boom='cdn/sfx-thunderous-metal-crash-sub-bass-impact.mp3'
-function art(k,at,w=1,life=2){return spawn({at,rotation:[0,0,0],size:[w,w,w],fluxArt:k,passable:true,ends:time.now+life})}
+let shade=0
+function art(k,at,w=1,life=2){return spawn({at,rotation:[0,0,0],size:[w,w,w],fluxArt:k===4?k:k+shade*8,passable:true,ends:time.now+life})}
 function ring(a,w){for(let i=1;i<=4;i++)art(2,a,w*i/4,.07*i)}
 export function EnvironmentalMagnetismSystem(p,dir){let L=[],a=p.at;if(a.space===13&&a.z< -24&&a.z> -40&&(Math.abs(a.x-21)<12||Math.abs(a.x+77)<12))return L
 for(let o of near(p,42,'at')){if(o===p||o.at.parent||o.player||o.fluxArt!==undefined||o.magnus!==undefined||o.lifted)continue;let car=o.motorArt!==undefined||o.taxi!==undefined||o.traffic!==undefined,metal=car||o.isMetallic||o.metalness>=.45||['stoop','royale','irisGate','ensign','skyRail','sanRail','light/lamp','mainStreet','clampGlass','castSteel','finalMetal','rolling','jewel','lamp','sign','rail','chain','gate','iron','barrel','hydrant','fence','steel','weapon','flatiron','orca','frontage','bridge','street','dumpster','motor'].some(k=>o[k]!==undefined);if(!metal)continue;let x=o.at.x-a.x,y=o.at.y-a.y,z=o.at.z-a.z,r=H(x,y,z)||1,b=(x*dir[0]+y*dir[1]+z*dir[2])/r;if(car&&[...having('voyage')].some(t=>t.voyage.seat===o))continue;L.push({o,score:b-r*.002,b,r,car,loose:car&&o.motorArt!==1||o.isMetallic===true||o.barrel!==undefined||o.hydrant!==undefined||o.dumpster!==undefined})}return L.sort((a,b)=>b.score-a.score)}
 function restore(u){if(!u.o?.at)return;if(u.home){u.o.at=u.home;u.o.rotation=u.rot;u.o.lifted=false}else destroy(u.o)}
 export function resetField(p){let j=p.polarity;if(!j)return;for(let u of [...j.halo||[],...j.shots||[],j.held])if(u)restore(u);if(j.bullet?.at)destroy(j.bullet);j.hum?.stop(.2);p.polarity=null}
-export function magnet(p,d,I,boxes,fish,remove){let v=p.voyage,j=p.polarity??={},t=time.now,m=p.motion.move,a=p.at,s=a.space,at=(x,y,z)=>[s,x,y,z],here=at(a.x,a.y,a.z),r=mainCamera.rotation.y,k=mainCamera.rotation.x,x=-sin(r),z=-cos(r),dir=[x*cos(k),sin(k),z*cos(k)],aim=v.focusGun.held||v.lt.held||p.ripTouch,fire=I.fire||v.fire.pressed||v.rt.pressed||p.ripRelease&&j.held
+export function magnet(p,d,I,boxes,fish,remove){shade=Math.max(0,Math.min(4,equipped(p,erik).slot-2));let v=p.voyage,j=p.polarity??={},t=time.now,m=p.motion.move,a=p.at,s=a.space,at=(x,y,z)=>[s,x,y,z],here=at(a.x,a.y,a.z),r=mainCamera.rotation.y,k=mainCamera.rotation.x,x=-sin(r),z=-cos(r),dir=[x*cos(k),sin(k),z*cos(k)],aim=v.focusGun.held||v.lt.held||p.ripTouch,fire=I.fire||v.fire.pressed||v.rt.pressed||p.ripRelease&&j.held
 j.halo??=[];j.shots??=[];if(v.seat||j.space&&j.space!==s){resetField(p);return}j.space=s
 function area(q,R,n,um=false){let hit=false;for(let o of [...foes(),...boxes.map(b=>b.t),fish]){if(!o?.at||o.at.space!==s||o.valeDead)continue;let u=o.at,X=u.x-q[1],Z=u.z-q[3],l=H(X,Z)||.1;if(H(l,u.y-q[2])>R+(o===fish?3:1))continue;let b=boxes.find(b=>b.t===o);if(o===fish)damageShark(v,um?v.boss<=5?0:v.boss-15:max(0,v.boss-n/10),um);else if(b){if(damageCrate(v,b,n,um)<=0){remove(o);b.t=null;b.resp=13}}else{realmHit(p,u.x,u.y+.8,u.z,1,um&&o.jewel===22&&o.valeHP>25?min(75,o.valeHP-1):n,true,um,false,o);o.silkStop=t+1;if(o.at&&o.jewel!==22&&o.riot){o.at.x+=X/l*1.8;o.at.z+=Z/l*1.8}}hit=true}if(hit){landed(p);p.impactTime=t;v.charge=min(100,v.charge+(um?0:9))}}
 let jump=p.walk.jump,up=jump.held||p.touchWing,down=v.spDive.held||v.magDown.held||v.trick.held||p.touchDown,fast=v.dash.held||v.magFast.held||p.magFast
