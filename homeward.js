@@ -19,11 +19,19 @@ export function mesh(m){
    if(j===2&&h>3){block(x,h-2,z+1,1+r()*2,2+r()*4,blue,0);block(x,0,z+2,1.2,h*.46,bark,1.5)}
   }
  }
- for(let i=0;i<79;i++){
+ for(let i=0;i<170;i++){
+  let x=i*1.8-152
+  block(x,-6,64,2,12+1.7*Math.cos(.08*x)+1.1*r(),[.079,.088,.105],1.6)
+ }
+ for(let i=0;i<101;i++){
   let x=(r()-.5)*270,h=2+3*r(),y=1+r()*6,z=65+i*.18
-  block(x,y,z,2,h,r()<.55?[.35,.277,.222]:blue);block(x,y+h,z,2.4,2,roof,0)
+  let w=1+r()*2
+  block(x,-2,z,w,h+y+2,r()<.39?[.26,.213,.187]:blue);block(x,y+h,z,w+.35,1+r(),roof,r()*w)
+  block(x-w*.5,y+h,z,.32,2,blue)
+  block(x,0,86,2.5,1+r()*3,bark,1)
   if(r()<.68)block(x+.7,y+h*.48,z+.1,.42,.77,[2.8,1.16,.22])
  }
+ for(let i=0;i<125;i++)block(r()*288-144,-3,89,2,4+r()*2,[.065,.077,.094],1)
  let x=-62
  block(x,12,69,4,26,chalk,2);block(x,12,70,2,26,blue,1);block(x,38,70,3,1.5,bark);block(x,39,70,1.8,3,bark);block(x,42,70,2.6,2,bark,0);block(x,39.6,71,1.25,2,[9,5,1.6]);block(x,43,71,.2,3,bark)
 }

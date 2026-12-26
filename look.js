@@ -309,7 +309,7 @@ fn lastSun()->vec3f{return normalize(vec3f(-.204,.121,1.));}
 fn goldAir(d:vec3f)->vec3f{
  let edge=exp(-max(d.y,0.)*6.8);
  let towards=pow(saturate(dot(d,lastSun())),6.);
- return mix(vec3f(.052,.219,.436),vec3f(1.39,.709,.394),edge)+vec3f(1.34,.58,.153)*towards;
+ return mix(vec3f(.052,.219,.436),vec3f(1.39,.631,.286),edge)+vec3f(1.42,.49,.075)*towards;
 }
 fn sky(direction: vec3f) -> vec3f {
  if(camera.space==20.){
@@ -425,7 +425,7 @@ var<uniform> diveRay:vec4f;fn water(w:Water)->vec4f{
   let mirrors=.028+grazing*.363;
   let thru=exp(-.28*max(0.,w.thick))*(1.-mirrors)*.86;
   let line=smoothstep(.65,.97,high+.3*chop.x)*.53;
-  let foam=smoothstep(.84,1.22,lace.r+line+.49*w.foam+.25*abs(w.ring))*fine;
+  let foam=smoothstep(.84,1.22,lace.r+line-.056+.49*w.foam+.25*abs(w.ring))*fine;
   let color=mix(teal*(1.-thru),goldAir(vec3f(ref.x,abs(ref.y),ref.z)),mirrors);
   let glare=vec3f(1.,.599,.217)*(6.8*glint+sunward*(.067+1.5*line)*saturate(1.+v.y*2.));
   return mix(vec4f(mix(color+glare,vec3f(.49,.435,.39)+vec3f(.7,.36,.15)*sunward,haze*.69),1.-thru),vec4f(.84,.95,.97,1.),foam*.87);
