@@ -721,3 +721,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-26 — VU 52 Alpine Cougar replaces Lazenby’s stub. Shared road branch; my pick: 1.5 s roof travel, 1/3 s lamp doors. L/K/H or ↑/←/L3. Heavy drivers auto-fold. 26 speaking entry clips.
 
 2026-12-26 — Creator: road VUs rocked like seesaws. Replace exaggerated pitch with filtered load transfer and damped recovery, retain tire physics and independent Orca buoyancy. Driver seated by default; oversized-for-RC drivers skate on Gizmo's car, little drivers sit.
+2026-12-26 — Moore in free roam, Red Tie only. Tap G dart, hold pulse; seven round PPK; Union Jack Drop; Under the Table (my pick: seven pulses, one UM damage event per target). Udaipur, Lotus and 35 chapters metadata only.
