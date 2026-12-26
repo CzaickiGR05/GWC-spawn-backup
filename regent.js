@@ -1,3 +1,4 @@
+import {sound} from 'lib/sound'
 import {equipped} from './outfits'
 import {erik} from './erik'
 import {resetField} from './polarity'
@@ -7,5 +8,10 @@ function pose(o,p,d){let i=0,j=p?.polarity||{},m=p?.motion.move,t=time.now,v=p?.
 function part(k,parent,x,y,z,a=0,r=0,b=0){let q=o.bits[i++]??=spawn({magnus:k+20*(o.cut007-1),at:[parent,x,y,z],rotation:[a,r,b],passable:true});q.at=[parent,x,y,z];let h=1-Math.exp(-18*d);q.rotation.x+=(a-q.rotation.x)*h;q.rotation.y+=(r-q.rotation.y)*h;q.rotation.z+=(b-q.rotation.z)*h;return q}
 let dip=j.land>t?sin((j.land-t)*7.48):0;let root=part(1,o,0,.91-.22*dip+.007*sin(t*2)+.034*Math.abs(w)+(fold?.14:air?.07:0),-.01,-walk*.15-.52*dip+(U?.16:0),A*(j.combo===1?2.6:.45),bank),head=part(2,root,0,.788,0,.034*sin(t*1.8),.124*sin(t*1.31)),eyes=part(3,head,.002*sin(t*2),0,0);let lid=min(1,.035+Math.abs(t%4.7-.085)*12);eyes.size.y=lid;eyes.at.y=-.006*(1-lid)
 for(let s of [-1,1]){let up=part(4,root,.256*s,.451,0,seat?.82:U?min(2.85,(j.end-t)*5):j.down?2:fold?.93:aim||s>0&&(f>4&&f<6||f>15&&f<17||em===0)?1.28:-s*w*.61+A*1.61,0,s*(open||em===1?1.48:air?.79:.21+A*.63)),el=part(5,up,0,-.295,0,fold?.52:seat?.84:f>15&&f<17?1.66:.29+walk*.51,fold?s*1.5:0,fold?-s*1.62:0),hand=part(6,el,0,-.26,0);for(let n=0;n<5;n++)part(7,hand,n===4?-s*.027:0,n===4?-.035:-.079,(n-1.5)*.022,A||seat?1.32:(n-2)*.111,0,n===4?-s*.8:s*.18);let thigh=part(8,root,s*.114,0,0,seat?1.5:dip?dip*.9:air?s*.37+.32:w*s*.77,0,s*.08);part(9,thigh,0,-.425,0,seat?-1.25:dip?-dip*1.55:air?-.59:-.06-.81*max(0,-s*cos(phase))*walk)}
-if([8,9,11].includes(o.cut007))return;let a=root;for(let n=0;n<8;n++){let q=part(10+n,a,0,n?seat?-.001:-.185:.54,n?0:.117,n?.012+.067*sin(5*t-n*.7):-.25-min(.79,spd*.047)-(air?.23:0),bank*.18,.034*sin(t*3-n*.5));q.size.y=seat?.01:1;a=q}}
+let slot=o.cut007
+if(slot===14||slot===18){let h=part(18,head,0,0,0,-.08-.13*sin(t*3)-min(.6,spd*.05),.08*sin(4*t));h.size.y=seat?.72:1}
+if(slot===18){for(let s of [-1,1]){let q=part(s<0?10:11,root,0,.1,0,seat?1.3:.18+s*w*.54+(air?.26:0),0,s*.08);q.size.y=seat?.62:1}return}
+if([8,9,11,19].includes(slot))return;
+let steel=slot===21;if(steel&&p?.player===me&&!seat&&(air||A||spd>1)&&!(o.noise>t)){sound('cdn/sfx-short-heavy-rusted-chain-rattle-and-metal-clinks.mp3',p,{gain:.24});o.noise=t+1.7}
+let a=root;for(let n=0;n<8;n++){let q=part(10+n,a,0,n?seat?-.001:-.185:.54,n?0:steel?.19+.016*sin(t*4):.117,n?.012+.067*sin(5*t-n*.7):-.25-(steel?.35*(A||open||air?1:0):0)-min(.79,spd*.047)-(air?.23:0),bank*.18,.034*sin(t*3-n*.5));q.size.y=seat?.01:1;if(steel){q.size.x=seat?.02:1+.12*sin(t*4-n)*(.3+Math.abs(A));q.size.z=seat?.02:1};a=q}}
 export function step(d){for(let o of having('fitting'))if(o.lord&&!o.actor)pose(o,null,d);for(let p of having('voyage','walk')){let v=p.voyage,o=p.erikRig;if(v.hero!==30||!v.inGame||p.crossing){if(p.polarity)resetField(p);if(o){for(let q of o.bits)destroy(q);destroy(o);p.erikRig=null;if(p.player===me)p.size=[.6,1.8,.6]}continue}let skin=equipped(p,erik);if(o&&o.cut007!==skin.slot){for(let q of o.bits)destroy(q);destroy(o);o=null}if(!o){o=p.erikRig=sovereign([p,0,-.94,0],0,skin);o.actor=true}if(p.player===me&&p.size.y<1.879)p.size=[.56,1.88,.56];o.at=[p,0,v.seat?-.69:-.94,0];pose(o,p,d)}}
