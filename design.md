@@ -768,3 +768,4 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 2026-12-26 • Dive near sedan to intercept early or at lot. Skippable roof ride through loading door, zip to rafters at checkpoint 3.
 
 2026-12-26 • Neighborhood Watch: story 12 / space 24 only, gated by bit 10. Map selects six jobs, four zips then mount and leap, three patrols, return to Bugle. My tuning: 100 HP captain, 15 cap above 5.
+2026-12-26 • Panic at the Festival, story 13 space 25. Chapter 2 prerequisite. 90s defense, six ascent links, diving rescue, two-phase 100 HP glider duel. My tuning: six seconds to catch; 10–13 second attack cycles. No rewards.
