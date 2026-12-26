@@ -6,6 +6,9 @@ export function glyph(name){
  function path(x,y,...ps){for(let i=0;i<ps.length;i+=2){line(x,y,ps[i],ps[i+1]);x=ps[i];y=ps[i+1]}}
  function oval(x,y,w,h=w,fill=false){strokes.push(box(`position:absolute;left:${unit(x-w/2)};top:${unit(y-h/2)};width:${unit(w)};height:${unit(h)};border-radius:50%;`+(fill?'background:currentColor;':'border:.07em solid currentColor;')))}
  switch(name){
+ case 'RESTART LEVEL':path(3,4,3,11,10,11);path(3,11,6,6,11,4,17,5,21,10,20,16,16,20,10,21,5,18);break
+ case 'RETURN TO LBO MENU':for(let y of [5,12,19]){line(3,y,5,y);line(9,y,21,y)}break
+ case 'QUIT TO FREE ROAM':path(12,3,3,3,3,21,12,21);line(9,12,22,12);path(17,7,22,12,17,17);break
  case 'SUBTITLES':path(2,4,22,4,22,20,2,20,2,4);line(6,12,9,12);line(13,12,18,12);line(6,16,18,16);break
  case 'SOUND & VOLUME':path(2,9,6,9,12,4,12,20,6,15,2,15,2,9);path(16,9,17,12,16,15);path(19,5,21,8,22,12,21,16,19,19);break
  case 'RESUME':path(6,3,21,12,6,21,6,3);break
