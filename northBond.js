@@ -6,6 +6,7 @@ function open(i,mode){let [,X,Z,Y]=sites[i],list=[]
  function solid(x,z,w,h,d,y=0){add(x,y+h/2,z,{size:[w,h,d],passable:false,'physics/body':{fixed:true,shape:'box'}})}
  if(mode===0){add(0,0,0,{northRange:i});if(i===17)add(0,0,-41,{northRange:30,rotation:[0,0,0]});if(i===7)add(0,0,0,{northRange:31,rotation:[0,0,0]})}
  if(mode===2){add(0,0,0,{northRange:i+100});for(let s of [-1,1]){add(s*6,5,-19,{color:i===1?[.8,.17,46]:[.93,.055,210],'light/lamp':{range:15,intensity:185,castShadow:false}});for(let z of [-13,-24])solid(s*9,z,3,i===1?5:1.3,6)}}
+ if(mode===1&&i===15)for(let s of [-1,1])for(let x of [4.15,6.49,8.83])solid(x*s,-2.65,.41,1.18,1.62)
  if(mode===1){if([1,4,15].includes(i)){
  solid(0,-34,27,9,1);solid(0,-20,27,2,28,8);solid(0,-6,6,4,1,4)
  for(let s of [-1,1]){solid(s*13,-20,1,8,28);solid(s*8,-6,10,8,1)}
