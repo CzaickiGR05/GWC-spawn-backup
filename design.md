@@ -716,3 +716,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-26 — Street-Verse > Winter. Six appended, unlocked modern comic skins. Same id scoped by hero, live fitting busts only while in view. Two new recorded lines each. No cover scenery, snowman or dog. No weapon or combat overrides.
 
 2026-12-26 — Lazenby, cast 28. Standalone Tuxedo only, 34-round Sterling, 3.5 m / 68 drop kick, Piz Gloria slide (my pick: .52 s) and Never Eat Red Snow. Lauterbrunnen, Cougar and five chapters metadata only.
+2026-12-26 — Lazenby Standalone now complete: slot 1 unchanged, Puffy Shirt, Secret Service HQ, White Suit and Skier in slots 2–5 with 3D busts and spoken reactions. No skis.

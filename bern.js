@@ -29,7 +29,7 @@ export const shader=material({}, {},0,{
  let tweed=sin(1230.*q2.y+abs(fract(q2.x*80.)-.5)*11.);
  let grain=select(.12*yarn+.14*rnd,select(.27*rnd+.19*tweed,.52*rnd+.16*yarn,k==2),k==2||k==4);
  s.color*=1.+grain*(1.-smoothstep(.001,.004,length(fwidth(q2))));
- if(k==21&&s.roughness>.64&&p.y<.61){let chalk=cos((p.x+p.z*.46)*419.+.7*sin(p.y*19.));s.color+=vec3f(.039,.045,.058)*smoothstep(.91,.997,chalk);}
+ if(k==21&&s.roughness>.64&&s.roughness<.79&&p.y<.61){let chalk=cos((p.x+p.z*.46)*419.+.7*sin(p.y*19.));s.color+=vec3f(.039,.045,.058)*smoothstep(.91,.997,chalk);}
  if(k==13&&s.roughness>.65){let cell=fract(q2*13.)-.5;let ink=cos(atan2(cell.y,cell.x)*6.)*.058+.177-length(cell);s.color=mix(vec3f(.82,.84,.92),vec3f(.043,.065,.137),max(smoothstep(-.02,.01,ink),step(.92,cos((q2.x+q2.y)*151.))));}
  if(k==11&&s.roughness>.68&&p.y<.626){let ging=step(vec2f(.5),fract(q2*66.));s.color=mix(vec3f(.93,.86,.79),vec3f(.72,.13,.19),.5*(ging.x+ging.y))*(.86+.12*s.normal.y+grain*.44);}
  }
@@ -175,7 +175,7 @@ function bernCoat(g,k){
  for(let s of [-1,1])g.color('#234883').metalness(0).tube([[s*80,603,-71],[s*139,571,-77],[s*192,538,-57],[s*211,481,-42]],2,6);return}
  g.color(frill?'#202027':cotton).roughness(.58).parametric((u,v)=>front((u-.5)*180,130+490*v,-3),30,44)
  if(frill){for(let y of [201,246,291,336])stud(g,0,y,6);for(let s of [-1,1])for(let y of [112,163,214])stud(g,s*121,y,9)}else{
- g.color('#101728').roughness(.8).parametric((u,v)=>{let y=162+419*v;return front((u-.5)*(37+13*sin(v*PI)),y,3+4*sin(PI*u))},16,42);g.color('#111829').box([-21,574,-123],[21,613,-98],8)}
+ g.color('#101728').roughness(.8).parametric((u,v)=>{let y=170+411*v;return front((u-.5)*(37+13*sin(v*PI))*min(1,v*4),y,3+4*sin(PI*u))},16,42);g.color('#111829').box([-21,574,-123],[21,613,-98],8)}
  for(let s of [-1,1]){
  // Split foreparts over one continuous back, with soft suppression at waist.
  function body(u,y){let [,r,a,b,o]=row(cut,y),ang=Math.asin(Math.sign(o)*abs(o/r)**1.325),t=ang+(PI-ang)*u,c=cos(t),x=s*r*max(0,abs(sin(t)))**(1/1.325)*Math.sign(sin(t));let z=-(c>0?a:-b)*abs(c)**(1/1.325);
