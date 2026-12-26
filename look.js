@@ -571,7 +571,7 @@ fn gLamp(q:vec3f,n:vec3f,p:vec3f)->vec3f{let v=p-q;return vec3f(4.*(.08+max(0.,d
 var<uniform> deckRay:vec4f;
 fn watchBeam(q:vec3f)->f32{let d=q-vec3f(0.,3.,-2.);return smoothstep(.969,.996,dot(normalize(d),normalize(vec3f(deckRay.x,-.15,deckRay.y))))*deckRay.z;}
 fn lit(s: Lit) -> vec4f {
- if(camera.space>=21.&&camera.space<=23.){let n=s.normal;let p=s.at;let ring=camera.space==21.;let road=camera.space==22.;let fog=1.-exp(-distance(camera.at,p)*select(.027,.009,road));let a=select(vec3f(.34,.43,.7),vec3f(.85,.82,.85),ring);let key=normalize(vec3f(.45,1.,.46));let eye=normalize(camera.at-p);let rim=pow(1.-saturate(dot(n,eye)),3.);let lamp=select(1.,.23+.77*exp(-.027*dot(p.xz,p.xz)),ring);let sheen=pow(saturate(dot(normalize(eye+key),n)),24.);return mix(s.emissive+lamp*(s.color*(a*(.44+1.42*saturate(dot(key,n)))+vec3f(.36,.19,.11)*saturate(dot(n,eye)))+vec3f(.075,.24,.45)*rim+sheen*(1.-s.roughness)*.47),vec3f(.048,.113,.21),fog);}
+ if(camera.space>=21.&&camera.space<=23.){let n=s.normal;let p=s.at;let ring=camera.space==21.;let road=camera.space==22.;let fog=1.-exp(-distance(camera.at,p)*select(.027,.009,road));let a=select(vec3f(.34,.43,.7),vec3f(.85,.82,.85),ring);let key=normalize(vec3f(.45,1.,.46));let eye=normalize(camera.at-p);let rim=pow(1.-saturate(dot(n,eye)),3.);let lamp=select(select(.32+1.14*exp(-.14*pow(abs(p.z+28.),2.))+.83*exp(-.24*pow(abs(fract((p.z-1.)/7.)-.5)*7.,2.)),.68,road),.23+.77*exp(-.027*dot(p.xz,p.xz)),ring);let sheen=pow(saturate(dot(normalize(eye+key),n)),24.);return mix(s.emissive+lamp*(s.color*(a*(.44+1.42*saturate(dot(key,n)))+vec3f(.36,.19,.11)*saturate(dot(n,eye)))+vec3f(.075,.24,.45)*rim+sheen*(1.-s.roughness)*.47),vec3f(.015,.037,.08),fog);}
 
  if(camera.space==20.){
   let n=s.normal;let eye=normalize(s.at-camera.at);let ref=reflect(eye,n);
@@ -770,6 +770,8 @@ fn exposure(luminance:f32)->f32{return .92;}
 fn colliderUV(q:vec2f)->vec2f{let pad=.5/max(camera.resolution,vec2f(1.));return clamp(q,pad,1.-pad);}
 fn colliderTap(q:vec2f)->vec4f{return scene(colliderUV(q));}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{
+ if(camera.space>=21.&&camera.space<=23.){let road=camera.space==22.;let streak=fract((uv.x+.08*uv.y)*162.);let drops=fract(uv.y*7.-camera.time*6.+sin(floor((uv.x+.08*uv.y)*162.)*38.));let rain=select(0.,.088,road&&streak<.15&&drops<.21);return pixelMoon*(1.-.78*dot(uv-.5,uv-.5))+rain;}
+
  if(camera.space==20.){
   let d=depth(uv);let fogSea=1.-exp(-.127*select(120.,d,d>0.));
   let wet=mix(pixelMoon*vec3f(.39,.85,.89),vec3f(.004,.135,.159),fogSea);
