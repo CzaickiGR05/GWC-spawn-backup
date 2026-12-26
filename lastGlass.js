@@ -14,10 +14,10 @@ export function summary(s,v){let win=s.stage==='win',list=['Retry Checkpoint','R
 export function hud(s,v,I){let t=pointer.touch,{K}=I,live=s.stage==='live',b=s.beat,tall=canvas.width<canvas.height,short=canvas.height<530,top=tall?10:3,climb=b===1,boss=b===2,c=s.danger?coral:pale
  if(!live){draw(s.border,'','inset:0;pointer-events:none;border-top:7.5vh solid #010508;border-bottom:7.5vh solid #010508;');draw(s.buttons[0],t?'Skip':K[0]+'   Skip',btn+'bottom:2%;right:6%;')}
  else{
- const meter=(o,label,val,col,right)=>draw(o,label,glass+`top:3%;${right?'right:10':'left:2'}%;width:${tall?42:21}%;color:${col};padding:.5em .15em .79em;background:linear-gradient(90deg,${col} ${val}%,#35516f ${val}%) bottom/100% 4px no-repeat,linear-gradient(120deg,#112636f2,#061323ec);`)
+ const meter=(o,label,val,col,right)=>draw(o,label,glass+`top:3%;${right?'right:6':'left:2'}%;width:${tall?40:20}%;color:${col};padding:.5em .15em .79em;background:linear-gradient(90deg,${col} ${val}%,#35516f ${val}%) bottom/100% 4px no-repeat,linear-gradient(120deg,#112636f2,#061323ec);`)
  meter(s.barA,boss?'BRUCE   '+Math.ceil(s.hp)+'%':climb?'MAST    '+Math.floor(s.h/12*100)+'%':s.carry?'O₂    /    IN HAND':'O₂    /    CABIN',boss?s.hp:climb?s.h/12*100:s.carry?100:0,boss?coral:pale,false)
  meter(s.barB,boss?(s.tired?'RECOVER':'BREATH')+'    '+Math.ceil(s.breath*100)+'%':climb?'RAMS    '+s.rams+' / 2':'FLOOD    '+Math.floor(s.water*100)+'%',boss?s.breath*100:climb?s.rams*50:s.water*100,boss?s.tired?coral:pale:gold,true)
- draw(s.task,s.title+'\n'+s.goal,center+glass+`top:${top}%;width:${tall?91:43}%;border-left:3px solid ${c};padding:.54em .35em;white-space:pre-line;`)
+ draw(s.task,s.title+'\n'+s.goal,center+glass+`top:${top}%;width:${tall?91:41}%;border-left:3px solid ${c};padding:.54em .35em;white-space:pre-line;`)
  if(s.danger)draw(s.clock,s.danger,center+glass+`top:${tall?19:short?20:15}%;color:${coral};padding:.34em .9em;white-space:nowrap;`)
  if(s.impact>.05||s.final)draw(s.border,'',`inset:0;pointer-events:none;box-shadow:inset 0 0 14vmin #fd55395c;opacity:${Math.max(s.final?.53:0,s.impact)}`)
  if(s.marker&&!s.aim)draw(s.mark,'◇',`left:${s.marker.x*100}%;top:${s.marker.y*100}%;font:700 28px Arial;color:${gold};text-shadow:0 0 6px black,0 0 2px #010101;transform:translate(-50%,-50%);`)

@@ -23,7 +23,7 @@ export function mount(s){let {t,beat:b,age:u,h,water:w}=s,intro=s.stage==='intro
  else if(s.air){let q=sat((t-s.air.time)/.8);loc=blend(s.air.from,s.air.ok?s.mouth:s.air.to,q);loc[2]+=3.4*S(q*PI);rot=[3*q,s.yaw,.6*S(PI*q)]}
  else if(!s.carry){loc=s.loose=A(.37-.56*slide,.23+.67*slide+.074*S(t*3),-1.65+1.67*slide);rot=[pitch+2.3*slide,-.44+.17*S(t),roll]}
  else loc=down
- place(s.tank,loc,rot);place(s.glint,P(loc[1],loc[2]+.27,loc[3]));s.glint.light.lamp.intensity=5+4*C(t*5)
+ place(s.tank,loc,rot);place(s.glint,P(loc[1],loc[2]+.27,loc[3]));s.glint.light.lamp.intensity=1.7+1.4*C(t*5)
 }
 export function rig(s){let k=s.h,A=s.A;if(k<2.69)return A(.7,k,-3.51);if(k<6){let f=(k-2.69)/3.31;return A(.7*(1-f),2.69+.5*f,-3.51+3.39*f)}return A(0,3.19+.987*(k-6),-.12+E((k-10.65)/1.35)*.76)}
 export function shot(s,a,b,f,roll=0){let dx=b[1]-a[1],dy=b[2]-a[2],dz=b[3]-a[3],pitch=Math.atan2(dy,Math.hypot(dx,dz)),yaw=face(dx,dz),ratio=canvas.width/canvas.height

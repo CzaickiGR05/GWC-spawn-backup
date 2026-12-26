@@ -12,7 +12,7 @@ function checkpoint(s,b){Object.assign(s,{stage:'live',age:0,beat:b,aim:false,to
 export function castOff(p,b=-1){let v=p.voyage,s=p.inquiry={before:v.activeSkinIds,stage:'intro',t:0,age:0,beat:0,props:[],h:0,x:0,z:0,water:0,idx:0,hp:100,breath:1,impact:0,rounds:8,pass:0,final:false,reload:0,tag:-1,fired:10,heading:PI,grab:-10,pace:0,elapsed:0,turn:0,pressure:0,hitCount:0,slide:0,miss:0,passAge:0,swim:i=>P(1.85+i*1.48,.155+.104*S(s.t*2+i),3+i*.25-.66*Math.max(0,s.age-10))}
  v.mode=3;v.hp=100;equip(p,cast[0],cast[0].skins.find(k=>k.id==='brody_default')||cast[0].skins[0]);dress(p,0);p.at=P(0,1,0);p.rotation=[0,PI,0];const add=o=>{let q=spawn(o);s.props.push(q);return q};score(s);fit(s,add);s.actors=lastCrew(p,add);spray(s,add);makeHUD(s,add);if(b<0)s.say('intro');else checkpoint(s,b)}
 function leave(p,s,i){let v=p.voyage;s.stop();s.actors.clear();for(let o of s.props)destroy(o);v.activeSkinIds=s.before;p.inquiry=p.caseCam=null;p.rotation=[0,0,0];p.at=[1,211,1.6,266];p.motion.move.vy=0;v.mode=3;dress(p,0);if(i<2)castOff(p,i===0?s.beat:-1);else{M.end(p,s.stage==='win');p.returnDesk=i===2}}
-function die(s,reason){s.reason=reason;s.stage='fail';s.idx=0;s.age=0;s.fx('fail');s.mix(0)}
+function die(s,reason){s.reason=reason;s.stage='fail';s.idx=0;s.age=0;s.fx('fail');s.mix(1)}
 function cabin(s,p,dt,I){let {K}=I,m=p.walk.move,x=s.x,z=s.z,dx=m.right,dz=-m.forward,step=dt*(s.carry?.44:.66),q=s.age%28
  s.water=sat(s.age/112);if(s.water>=1)return die(s,'The cabin went under')
  let clear=(x,z)=>z<=.27&&z>=-4.83&&(z< -3.08?Math.abs(x)<1.25-(Math.max(0,-3.66-z)*.53):z< -1.92?x>.39&&x<.94:Math.abs(x)<.67)
@@ -38,10 +38,10 @@ function climb(s,p,dt,I){let {K}=I,hold=I.brace,m=p.walk.move,up=I.climb&&m.forw
 // No connection to free-roam damage or ultimate handlers. Only a sighted round
 // can lower a pass floor, never below 5. The cylinder is a distinct final hit.
 const floors=[70,38,5],needs=[10,11,12]
-function rifle(s,dt,I){let {t,pass:w,final,K}=s;s.aim=I.aim;s.walk=false;s.title=final?'03   /   FINAL BREACH':`03   /   ONE SHOT    •    ${w+1} / 3`;s.danger='';s.goal=final?'Hit the silver tank':s.turn>0?'Bruce dives   /   Reload and breathe':'Shoot Bruce before impact';s.help=`${K[3]}   Aim     ${K[4]}   Fire     ${K[2]}   Steady     ${K[1]}   Reload`
+function rifle(s,dt,I){let {t,pass:w,final}=s,{K}=I;s.aim=I.aim;s.walk=false;s.title=final?'03   /   FINAL BREACH':`03   /   ONE SHOT    •    ${w+1} / 3`;s.danger='';s.goal=final?'Hit the silver tank':s.turn>0?'Bruce dives   /   Reload and breathe':'Shoot Bruce before impact';s.help=`${K[3]}   Aim     ${K[4]}   Fire     ${K[2]}   Steady     ${K[1]}   Reload`
  s.focus=s.aim&&I.brace&&!s.tired;s.breath=sat(s.breath+dt*(s.focus?-.25:.128));if(!s.breath)s.tired=true;if(s.breath>.66)s.tired=false
  if(s.reload>0){s.reload-=dt;if(s.reload<=0){s.rounds=8;s.fx('reload')}}else if(I.alt&&s.rounds<8){s.reload=2.15;s.fx('ping')}
- if(final){s.elapsed+=dt;s.danger='MAST BREAKS   /   '+(Math.max(0,15-s.elapsed)).toFixed(1)+'s';if(s.elapsed>=7&&!s.spoke){s.spoke=true;s.say('smile')}if(s.elapsed>15){s.fx('ram');s.impact=1;die(s,'The mast shattered')}}
+ if(final){s.elapsed+=dt;s.danger='MAST BREAKS   /   '+(Math.max(0,15-s.elapsed)).toFixed(1)+'s';if(s.elapsed>=3.5&&!s.spoke){s.spoke=true;s.say('smile')}if(s.elapsed>15){s.fx('ram');s.impact=1;die(s,'The mast shattered')}}
  else if(s.turn>0){s.turn-=dt;if(s.turn<=0){s.passAge=0;s.pressure=0;s.hitCount=0;if(w===2){s.final=true;s.elapsed=0;s.say('blow');s.breath=1;s.tired=false}else{s.pass++;s.fx('lunge')}}}
  else{let d=[56,51,47][w];s.passAge+=dt;s.pressure+=dt/d;s.slide=Math.max(0,s.slide-dt);s.goal=s.slide>0?'Sounding   /   Watch the wake':`Hit Bruce    ${s.hitCount} / ${needs[w]}    •    ${Math.ceil((1-s.pressure)*d)}s`;if(s.pressure>.78)s.danger='RAM IN   '+Math.ceil((1-s.pressure)*d)+'s';if(s.pressure>=1){s.fx('ram');die(s,'Bruce broke the mast')}}}
 function stalk(s){let {stage,age:u,t,beat:b,pass:w}=s,q=u%28,x=0,y=-.67,z=15,a=0,l=.08,wide=false
@@ -83,7 +83,7 @@ export function finale(p,dt,key){let s=p.inquiry,v=p.voyage;clearHUD(s)
  let I=read(s,p);if(I.pause){v.mode=4;s.mute(true);return}
  s.t+=dt;s.age+=dt;s.fired+=dt;s.impact=Math.max(0,s.impact-dt*.82);let u=s.age;s.grip=I.brace
  if(s.stage==='intro'){s.x=.08;s.z=mix(.26,-1.58,E((u-2)/4.6));if(u>=14||I.use||v.ok.pressed)checkpoint(s,0)}
- else if(s.stage==='out'){if(u>8&&!s.reunion){s.reunion=true;s.say('reunion')}if(u>12&&!s.home){s.home=true;s.say('shore')}if(u>18||I.use||v.ok.pressed){s.stage='win';M.complete(p);s.fx('win');s.mix(0);return}}
+ else if(s.stage==='out'){if(u>8&&!s.reunion){s.reunion=true;s.say('reunion')}if(u>12&&!s.home){s.home=true;s.say('shore')}if(u>18||I.use||v.ok.pressed){s.stage='win';M.complete(p);s.fx('win');s.mix(1);return}}
  else if(!s.beat)cabin(s,p,dt,I);else if(s.beat===1)climb(s,p,dt,I);else rifle(s,dt,I)
  if(s.stage==='fail')return
  stalk(s);mount(s);s.foot=s.beat?rig(s):s.A(s.x,.02,s.z);frame(s);p.caseCam=s.cam
