@@ -308,7 +308,7 @@ fn crystalSky(ray:vec3f)->vec3f{
 fn sky(direction: vec3f) -> vec3f {
  if(camera.space==19.){
  let q=direction.xz/(abs(direction.y)+.091)*.095+vec2f(.0015,-.0028)*camera.time;
- let stratus=grained(q).x+.48*grained(q*3.2).y+.19*grained(q*11.).z+.08*grained(35.*q).x;
+ let stratus=grained(q).x+.48*grained(q*3.2).y+.19*grained(q*11.).x+.08*grained(35.*q).x;
  let veil=smoothstep(.52,1.22,stratus);
  let band=exp(-abs(direction.y)*8.);
  let silver=pow(max(0.,dot(direction,normalize(vec3f(-.66,.25,.91)))),11.);

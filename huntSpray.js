@@ -1,7 +1,7 @@
 // Local wind-sheared salt, soot and CO2. Instance count adapts before simulation.
 export const schema={mode:'u8',power:'f32',age:'f32'},local=true,vertexCount=6,bounds=21,pointerEvents='none'
 export const detailRange=[.35,1],instances=d=>Math.ceil(68*d*d)
-export const pipeline={blend:'alpha',depthWriteEnabled:false}
+export const pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha',operation:'add'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha',operation:'add'}},depthWriteEnabled:false}
 export const shader=`
 struct VertexOutput { at:vec3f, uv:vec2f, rgba:vec4f, seed:f32 }
 fn vertex(v:VertexInput,k:Thing,j:u32)->VertexOutput{
