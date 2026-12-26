@@ -17,7 +17,7 @@ export function step(dt){
  prev=a?[a.x,a.z]:null;wait=.08
  const live=new Set(),trees=new Set()
  function hard(o,r){if(Math.hypot(o.at.x-a.x,o.at.z-a.z)>r+(current.has(o)?24:0))return
- live.add(o);if(o.passable!==false)o.passable=false}
+ live.add(o);if(o.passable!==false)o.passable=false;if(!o["physics/body"])o["physics/body"]={fixed:true}}
  if(a){
  for(let o of near([15,a.x,a.y,a.z],320,'district007')){
  if(o.grove007!==undefined){if(Math.hypot(o.at.x-a.x,o.at.z-a.z)<145)trees.add(o)}
@@ -31,7 +31,7 @@ export function step(dt){
  for(let o of having('northBond','northRange'))hard(o,245)
  for(let o of having('offshore','pelagic'))hard(o,245)
  }
- for(let o of current)if(!live.has(o)&&o.at)o.passable=true
+ for(let o of current)if(!live.has(o)&&o.at){o.passable=true;delete o["physics/body"]}
  current.clear();for(let o of live)current.add(o)
  for(let [o,t] of trunks)if(!trees.has(o)){if(t.at)destroy(t);trunks.delete(o)}
  for(let o of trees)if(!trunks.has(o))trunks.set(o,trunk(o,o.grove007??20+o.fanPalm))
