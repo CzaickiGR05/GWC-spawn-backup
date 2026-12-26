@@ -46,7 +46,7 @@ fn fragment(c:VertexOutput)->Lit{
  let naso=exp(-pow(abs(a-19.+.41*(p.y+43.))/3.6,2.)-pow(abs(p.y+61.)/18.,2.));
  let cheek=exp(-pow(abs(a-54.)/14.,2.)-pow(abs(p.y+53.)/25.,2.));let cleft=exp(-pow(abs(p.y+91.)/5.,2.)-pow(a/20.,2.));
  let shadow=clamp(1.-front*(.33*socket+.17*naso+.25*cheek+.22*cleft),.4,1.);
- let detailSkin=golfGrain(p);rough+=detailSkin*.18;
+ let detailSkin=.74*golfGrain(p)*smoothstep(55.,80.,-p.z);rough+=detailSkin*.18;
  let fold=exp(-pow(abs(p.y+10.8-.009*(a-31.)*(a-31.))/1.5,2.)-pow(abs(a-33.)/17.,2.));
  rgb*=vec3f(.731,.593,.623)*(1.+detailSkin-.18*fold*front)*shadow*(.84+.22*clamp(n.y-.52*n.x,-1.,1.));glow*=.47;
  }else if(kind<1.5){glow*=.64*(1.-connery_blink(c.thing));rgb*=.78;}else if(kind<2.5){rgb*=vec3f(.56,.49,.49);}else{rgb*=.73;}
@@ -111,8 +111,8 @@ export function mesh(m,lod){
  patch(42,4,(u,v)=>{let [x,y,w]=mouth(.19+.62*u);return [x,y,D(x,y)+1.88*w,shade([.56,.431,.32],.84+.12*cos(10*PI*u)),3,0,(1-v)*3.2]})
  // combed side part; the swept mass returns into the crown, temple points and nape
  const line=[[0,68],[.32,70],[.65,65],[.92,53],[1.13,40],[1.22,18],[1.3,-16],[1.41,-15],[1.51,8],[1.72,6],[2,-37],[2.44,-57],[PI,-61]]
- patch(178,66,(u,v)=>{let t=(2*u-1)*PI,base=curve(line,abs(t),1)+1.0*sin(121*t)+13*G(t-.52,.35)-3*G(t+.36,.48),part=G(t-.62,.054),sweep=G(t-.13,.79),w=sin(v*PI),a=t-.72*w*sweep-.13*w*sin(t),y=mix(base,108.99,sin(v*PI*.5)),[x,,d]=hull(a,y)
- let comb=.7*cos(t*78-v*7)+.28*cos(t*156-v*13),r=(4.5+4.3*sweep+comb-3.9*part)*clip(v*12)*cos(v*PI*.5)-.45*(1-v)
+ patch(178,66,(u,v)=>{let t=(2*u-1)*PI,base=curve(line,abs(t),1)+1.0*sin(121*t)+13*G(t-.52,.35)-3*G(t+.36,.48),part=G(t-.62,.054),sweep=G(t-.13,.79),w=sin(v*PI),a=t-.51*w*sweep-.13*w*sin(t),y=mix(base,108.99,sin(v*PI*.5)),[x,,d]=hull(a,y)
+ let comb=.7*cos(t*78-v*7)+.28*cos(t*156-v*13),r=(4.5+3.6*sweep+comb-2.4*part)*clip(v*12)*cos(v*PI*.5)-.45*(1-v)
  return [x+sin(a)*r,y+clip(v*11)*(6*v+w*(8*sweep+comb-4*part)),d+cos(a)*r,shade([.016,.008,.004],1+.22*comb-.7*part+.19*sweep),2,0,0,t,v]
  })
 }
