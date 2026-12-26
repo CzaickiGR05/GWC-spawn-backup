@@ -174,7 +174,7 @@ for(let axis=0;axis<2;axis++)for(let x of axis?[-280,-200,-120,-40,40,120,200,28
 let west=axis&&[40,120].includes(x)?160:0;let start=axis?-3195-west:x< -2800?-416:-185,len=axis?([-120,40,200].includes(x)?850:310)+west:x< -2800?760:539
 if(axis&&x<0&&x!==-40)continue
 if(!axis&&x===-3040){start=-37;len=378}
-function run(j,walk){if(!walk&&!axis&&(x===-3040||x===-2960))return;let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?10.65+j%3*.29:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
+function run(j,walk){if(!walk&&!axis&&(x===-3040||x===-2960))return;let i=Math.abs(x*17+j*3+s*8)%22,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?10.65+j%3*.29:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
 let d=((j*59.57+x*5.283+s*13+900000-s*time.now*speed)%len)+start
 let t=spawn({ny:true,...(walk?{...towns(7+i%8),size:[.53,H,.53]}:{taxi:(j+Math.abs(x)+s+6)%6}),at:[7,axis?d:side,walk?.31+H/2:.18,axis?side:d],rotation:[0,a,0],passable:true});t.lane=[x,s,j,axis,start,len,speed]}
 for(let j=0;j<len/79;j++)run(j,false)
