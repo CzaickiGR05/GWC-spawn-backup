@@ -11,10 +11,10 @@ export function step(){
  for(let t of changed('adamant'))set(t,t.adamant.cut===60?2000+t.adamant.part:0)
  for(let t of changed('spiderBody'))set(t,t.spiderBody.cut===99?300:0)
 }
-export const shader=material({}, {},0,{vertex:`let code=frost(c.thing);var q=v.at;let tm=camera.time;
+export const shader=material({}, {},0,{vertex:`let code=frost(k);var q=v.at;let tm=camera.time;
 if(code==802.){q.x+=.029*sin(tm*6.+q.x*6.)*smoothstep(.18,.31,q.y);}
 if(code==500.||code==1600.){let w=smoothstep(.0,.68,-q.y);q.z+=w*(.06+.059*sin(tm*4.+q.x*9.));q.x+=w*.037*sin(tm*3.);}
-if(code==300.){var j=select(1u,2u,q.y>1.584);if(q.y<.98){j=select(3u,6u,q.x<0.)+select(0u,1u,q.y<.5)+select(0u,1u,q.y<.137);}if(q.y<1.&&abs(q.x)>.197&&q.y>.72){j=select(11u,14u,q.x<0.);}if(q.z<-.164&&q.y>1.28){q.x+=.016*sin(tm*4.)*smoothstep(0.,.15,1.52-q.y);}let a=spiderBody_rows(c.thing,j*3u);let b=spiderBody_rows(c.thing,j*3u+1u);let d=spiderBody_rows(c.thing,j*3u+2u);let p=vec4f(q,1);q=vec3f(dot(a,p),dot(b,p),dot(d,p));}c.at=toWorld(q,c.thing);`,fragment:`let lightCut=dot(c.normal,normalize(vec3f(-.42,.74,-.5)));let edge=abs(dot(c.normal,normalize(camera.at-c.at)));s.color*=select(.69,1.11,lightCut>-.08)*smoothstep(.01,.155,edge)+.07; s.color*=1.+.052*sin(c.local.y*1390.)*sin(c.local.x*1230.);`})
+if(code==300.){var j=select(1u,2u,q.y>1.584);if(q.y<.92){j=select(3u,6u,q.x<0.)+select(0u,1u,q.y<.5)+select(0u,1u,q.y<.137);}if(q.y<1.&&abs(q.x)>.197&&q.y>.731){j=select(11u,14u,q.x<0.);}if(q.z<-.164&&q.y>1.28){q.x+=.016*sin(tm*4.)*smoothstep(0.,.15,1.52-q.y);}let a=spiderBody_rows(k,j*3u);let b=spiderBody_rows(k,j*3u+1u);let d=spiderBody_rows(k,j*3u+2u);let p=vec4f(q,1);q=vec3f(dot(a,p),dot(b,p),dot(d,p));}c.at=toWorld(q,k);`,fragment:`let lightCut=dot(c.normal,normalize(vec3f(-.42,.74,-.5)));let edge=abs(dot(c.normal,normalize(camera.at-c.at)));s.color*=select(.69,1.11,lightCut>-.08)*smoothstep(.01,.155,edge)+.07; s.color*=1.+.052*sin(c.local.y*1390.)*sin(c.local.x*1230.);`})
 export function mesh(m,l,t){build(m,g=>{
 const h=Math.floor(t.frost/100),k=t.frost%100,cap=h===7,dp=h===8,sp=h===3,v=h===16,w=h===20,d=h===5,S=[-1,1],{sin,cos,PI}=Math,B='#151722',K='#31323a',W='#faf6ed',M='#bdc6cd',R='#ba1532',N='#304664',G='#21483d',D='#102c27',T='#a06c3d',F='#412c25',O='#e87829',A=cap?N:dp?R:w?T:d?G:sp?'#d5ba91':'#687182'
 function paint(c){g.color(c);g.roughness(c===M?.24:c===W?.68:c===F?.89:c===B?.4:.52);g.metalness(c===M?.85:0)}
