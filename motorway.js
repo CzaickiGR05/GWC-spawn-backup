@@ -33,7 +33,7 @@ function court(g,X,Z){
  let a=A(w),b=B(-v),da=A(w,0),db=B(-v,0),u=a[0]-da[0],q=a[2]-da[2],r=b[0]-db[0],s=b[2]-db[2],k=((db[0]-da[0])*s-(db[2]-da[2])*r)/(u*s-q*r),m=[da[0]+u*k,45.14,da[2]+q*k]
  g.surface('seal007',6).color('#474852').tri(center,A(-w),a)
  let last=a,edge=A(w+1.35),line=A(w-.93)
- for(let i=1;i<=16;i++){let f=i/16,t=1-f,pt=a.map((x,h)=>x*t*t+2*m[h]*t*f+b[h]*f*f),dx=(m[0]-a[0])*t+(b[0]-m[0])*f,dz=(m[2]-a[2])*t+(b[2]-m[2])*f,L=Math.hypot(dx,dz),off=(d,h)=>[pt[0]-d*dz/L,pt[1]+h,pt[2]+d*dx/L],e=off(1.35,.006),l=off(-.93,.024)
+ for(let i=1;i<=16;i++){let f=i/16,t=1-f,pt=a.map((x,h)=>x*t*t+2*m[h]*t*f+b[h]*f*f),dx=(m[0]-a[0])*t+(b[0]-m[0])*f,dz=(m[2]-a[2])*t+(b[2]-m[2])*f,L=Math.hypot(dx,dz),off=(d,h)=>[pt[0]+d*dz/L,pt[1]+h,pt[2]-d*dx/L],e=off(1.35,.006),l=off(-.93,.024)
  g.surface('seal007',6).color('#474852').tri(center,last,pt);g.surface(null).color('#b6ac95').quad(last,edge,e,pt);g.color('#dad5bb').quad(line,[line[0]+(last[0]-line[0])*.17,45.164,line[2]+(last[2]-line[2])*.17],off(-.77,.024),l);last=pt;edge=e;line=l}
  if(j)g.color('#efe5c8').quad(A(.2,22,.03),A(7.2,22,.03),A(7.2,22.48,.03),A(.2,22.48,.03))
  }
