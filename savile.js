@@ -151,7 +151,7 @@ function tailor(g,k){let col=k===24?'#59697d':['','','#89b8eb','#511e39','#60513
  if(k===7){g.color(col).roughness(.45);shell(g,[[582,102,95],[622,82,85],[661,77,79],[662,65,65]])}
  if(k===24)for(let s of [-1,1]){let flap=(u,v)=>front(s*(90+84*u),68+26*u-38*v,7+4*sin(PI*v));g.color(col).roughness(.74).parametric(flap,24,12);path(g,u=>flap(u,1),28,1.4,col)}if(k>=12&&k!==24)kit(g,k,col)
  if(k===15)for(let y=101;y<445;y+=63)g.color('#8c7a66').sphere(front(0,y,6),6,12)
- if(suit){let tie=k===24?'#531522':k===18?'#959da9':k===4?'#32231c':'#101223';g.color(tie).roughness(k===4?.81:.24).sphere([0,600,-134],k===24?[24,24,16]:[17,16,11],20);if(k!==5)g.parametric((u,v)=>front((u-.5)*(32+(k===24?38:k===17?43:16)*v),596-390*v,5+(k===24?5*sin(PI*u)+4*sin(PI*v):0)+19*(1-v)**9),10,42)}
+ if(suit){let tie=k===24?'#531522':k===18?'#959da9':k===4?'#32231c':'#101223';if(k===24){g.color(tie).roughness(.26);g.parametric((u,v)=>[(24-11*v)*Math.cos(u*T),619-42*v,-132-(14-4*v)*Math.sin(u*T)-4*v],36,10)}else g.color(tie).roughness(k===4?.81:.24).sphere([0,600,-134],k===24?[24,24,16]:[17,16,11],20);if(k!==5)g.parametric((u,v)=>front((u-.5)*(k===24?Math.min(27+76*v,Math.max(1,(1-v)*188)):32+(k===17?43:16)*v),596-390*v,5+(k===24?5*sin(PI*u)+4*sin(PI*v):0)+19*(1-v)**9),10,42)}
  if(k===8||k===2||k===7)path(g,v=>front(0,low+v*((k===2?454:603)-low),3),42,3,k===7?'#251e18':'#a39f94')
  for(let y of suit?[155]:k===7?[144,233,322,411,500,589]:open?[143,235,327,419,511]:k===2?[443]:[])g.color(open?'#faf5eb':'#292425').roughness(.28).sphere(front(open?gap(y)+9:0,y,7),[8,9,4],14)
 }
