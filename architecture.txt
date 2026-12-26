@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2825,
-  "updatedAt": "2026-12-26T23:38:48.389Z",
-  "summary": "Gannon’s World Collider combines franchise free roam, character and vehicle systems, and per-player campaign progress. Jaws, Bond and Spider-Man chapters share world systems; Magneto (hero 30) has magnetic gameplay and a 21-skin wardrobe with custom fitted meshes and voiced reactions.",
+  "basedOnSpecVersion": 2834,
+  "updatedAt": "2026-12-26T23:49:31.718Z",
+  "summary": "Gannon’s World Collider combines franchise free roam, character and vehicle systems, and per-player campaign progress. Shared tools route Jaws, Bond and Spider-Man chapters; the VU fleet now includes Magneto’s Magna-Car 81 with a custom pod rig, controls and dialogue.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js supplies terrain, shore, pier and harbor; cove.js uses the beach for its rescue chapter.",
@@ -15,18 +15,18 @@
     "space 27 - Spider-Man Final Choice on the Bridge; river.js stages MJ/tram rescue, cable balance and island-ruins Goblin fight; east.js supplies chapter meshes."
   ],
   "kit": [
-    "Interface - select.js button(key,style,text,children) uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions. pad.js box/btn/round HUD uses dark glass, red health and gold power bars.",
-    "Screens - titles.js; select.js world/cast/profile; storyDesk.js/storyPC.js catalogs; storyReel.js; leadStage.js; fitting.js; pad.js HUD; chart.js map; Jaws scenes; threeMinutes.js, watch.js, festival.js, ash.js, river.js chapters.",
+    "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad.js glass HUD. pod.js LAMP/BEACON/KLAXON/HORN dash: purple glass, #c99cff trim.",
+    "Screens - titles.js; select.js world/cast/profile; storyDesk.js/storyPC.js catalog; storyReel.js; leadStage.js; fitting.js; pad.js HUD; chart.js map; showroom.js vehicles; Jaws and Spider-Man chapters.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js has Magneto hero 30 with 21 skins; regent.js animates his rig, magnus.js selects comic/Fox and later suits, erikCut.js cuts, forge.js builds later armor, erikFace.js supplies the shared sculpt.",
+    "Characters/models - Magneto hero 30 has 21 skins; regent.js animates his rig. Magna-Car 81 uses motorArt.js → egg.js for chassis/parts 211–219 and dome.js for translucent blue canopy; vuDisplay.js maps preview 81 to model 211.",
     "Pictures - fitting.js live cast busts; arcs.js campaign thumbnailAsset webp stills; fitting.js reuses campaign thumbnails. Spider-Man chapter 2: cdn/value.ea843b85fc51b48e1fef681fdc5ca6a9d777ac9ff02a0630a8e0b1d9fabd1702.webp.",
-    "Sounds - heroMix.js/speechMix.js voice bus; chapter audio modules serve cues; erikVoice.js/ironSpeech.js map Magneto takes to clips; polarity.js uses cdn/sfx-deep-electric-magnetic-shockwave-steel-clatter.mp3.",
-    "Effects/materials - look.js water, bloom, rain/night, road reflections and lamp pools; watchArt.js PBR stone/leather/brick/iron/oak/asphalt/denim; magnus.js metallic custom shader; polarity.js spawns fluxArt.js arcs and lifted debris.",
-    "Repeated play parts - garage.js vehicle seats/handling; combat.js/fieldKit.js weapons; Spider-Man chapters repeat zip/swing, counter, rescue and fight loops; polarity.js gathers, shields with, and throws nearby metal for Magneto."
+    "Sounds - heroMix.js/speechMix.js voice bus; chapter audio modules serve cues; erikVoice.js/ironSpeech.js map Magneto takes to clips; pod.js uses magnetic motor, toggle, klaxon and horn sounds; poleTalk.js supplies ride dialogue clips for VU 81.",
+    "Effects/materials - look.js water, bloom, rain/night, road reflections and lamp pools; watchArt.js PBR stone/leather/brick/iron/oak/asphalt/denim; magnus.js metallic custom shader; pod.js spawns scrape sparks/smoke and dome.js uses translucent #8abbff canopy.",
+    "Repeated play parts - garage.js vehicle seats/handling and showroom.js deployment; VU 81 pod.js adds lamp, beacon, klaxon and horn toggles with per-hero seats; combat.js/fieldKit.js weapons; Spider-Man chapters repeat zip/swing, counter, rescue and fight loops."
   ],
   "roots": [
-    "world.yml - ordered tools start spyScore, Bond/world builders and shared environment; loadVU before garage, dive after garage/before xrDrive and qDrive; regent follows showboat; rewind last.",
-    "you.yml - per-player walk/voyage/body and motorList, xrKeys, wetKeys, dbKeys; player starts at [2,0,900,0].",
+    "world.yml - ordered tools start spyScore, Bond/world builders and shared environment; loadVU before garage, pod immediately after garage, dive after pod/before xrDrive and qDrive; regent follows showboat; rewind last.",
+    "you.yml - per-player walk/voyage/body and motorList, xrKeys, wetKeys, podKeys, dbKeys; player starts at [2,0,900,0].",
     "eye.js / follow.js - local camera and routing among foot, passage and worlds; follow.js offers Spider-Man case-camera framing to reelOrbit.director before applying p.caseCam.",
     "land/ground.js - shared terrain/surfaces; spaces 14–20 use survey, First Light, cove, offshore wreck, gale and goldSea environments.",
     "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, orrery.js - title, catalog, HUD, maps and selector; chrome.js/interactGlass.js/commandLine.js share controls.",
@@ -35,40 +35,38 @@
     "roam.js - dispatches active story IDs through LevelManager; threeMinutes.js, watch.js, festival.js, ash.js and river.js are Spider-Man chapter handlers."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; cast[27..29] Connery/Lazenby/Moore, Magneto is roster 30; destination 9, Cougar 52, Lotus Esprit 53; campaign records include Jaws and Spider-Man chapters.",
+    "catalog.js - cast/world/economy/LevelManager registry; cast[27..29] Connery/Lazenby/Moore, Magneto is roster 30; destination 9, Cougar 52, Lotus Esprit 53, Magna-Car 81; campaign records include Jaws and Spider-Man chapters.",
+    "fleet.js - VU records and lookup/browse; appends id 81 Magna-Car from Magneto cast[30].vu as a Marvel > X-Men land road vehicle; garage.js and showroom.js consume it.",
     "arcs.js / chapterView.js - bindStories builds campaigns/level records and custom thumbnailAsset metadata; view(l,on,width,large) displays thumbnails or chapter stills for storyDesk.js/storyPC.js.",
     "campaignArt.js - campaign title aliases, release years and cover URLs; arcs.js normalizes displayed campaign titles and poster metadata.",
     "wetLines.js - character-specific dialogue and clips for VU 53; catalog.js adds these to speaking cast reactions.",
+    "poleTalk.js - rows of character-indexed Magna-Car 81 reaction text and voice clips; catalog.js attaches each to speaking cast dialogue.vuReactions[81].",
     "atlas007.js / coast007.js - six metres per surveyed pixel; profileKey, logical playSpaceId 14, stage007 15, sites, roads and terrain feed relief/chassis/chart/builders.",
-    "metro.js / surveyInk.js - Municiberg survey and civic raster; municipal.js, frontage.js, topo.js, relief.js and land/ground.js consume it.",
-    "avenue.js - tension(m,...) shares tangential pump, rope constraint and speed cap between aerial.js and Spider-Man chase(); chase(s,I,d) owns space-22 sedan flight and ring traversal.",
-    "reelOrbit.js - steering(p), recoil(s,g,q), comboDamage(s,a,heavy), director(c,p,d) shared by Spider-Man chapters/follow.js; ensemble.js extra() shared by watchArt.js/unityArt.js, watson.js by unityArt.js/east.js.",
-    "erikFace.js - millimetre-scale face sculpt shared by magnus.js, erikCut.js and forge.js across Magneto mesh variants.",
-    "ironSpeech.js - Magneto skins 12–21 reaction text and voice clips; erik.js adds these to dialogue skinReactions/clips, consumed by principal.js."
+    "avenue.js / reelOrbit.js - shared Spider-Man rope/chase motion, steering, recoil, combo damage and case-camera framing across chapter tools and follow.js."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics choices and active character skins.",
     "walk.js on you.yml - movement/jump/swim fields and impact range; movement writes player position and floor/contact state.",
     "catalog.js / arcs.js - world/cast and campaign metadata, prerequisites and LevelManager routes; duskCast.js adds Doomsday skins and dialogue reactions.",
-    "garage.js - vehicle seat/drive session and road handling state; reads fleet.js vehicle definitions and dispatches vehicle seating, drivetrain and sound.",
+    "garage.js - vehicle seat/drive session and road handling state; reads fleet.js vehicle IDs, dispatches vehicle seating, drivetrain and sound; pod.js handles Magna-Car controls and rig.",
+    "podKeys.js on you.yml - per-player lamp/pulse/alarm/horn button inputs; starts KeyL/PadUp, KeyK/PadLeft, KeyJ/PadRight, KeyH/PadL3. pod.js writes t.pod toggles and draws local dash.",
     "wet.js / wetKeys.js on you.yml - Wet Nellie fields and per-player bindings; wetLocal.js / wetPane.js own local submarine lamp and glass rendering.",
     "firstLight.js / cove.js / nightWatch.js / hunt.js / oneShot.js - p.inquiry owns Jaws chapter phase, timers, actors/props, audio, objectives and results; roam.js dispatches chapters.",
-    "hunt.js + batter.js - hunt session, combat and crew-rescue state; huntCalls.js supplies lines/sounds, huntCrew.js actors, huntGlass.js controls/HUD, squall.js environment setup.",
-    "threeMinutes.js / watch.js / festival.js / ash.js / river.js - Spider-Man p.inquiry chapter states, actors, timers, objectives, HUD and audio; reelOrbit.js writes comboAt/lastHeavy/chain. regent.js draws Magneto rig; polarity.js owns p.polarity."
+    "threeMinutes.js / watch.js / festival.js / ash.js / river.js - Spider-Man p.inquiry chapter states, actors, timers, objectives, HUD and audio; reelOrbit.js writes comboAt/lastHeavy/chain; regent.js draws Magneto rig and polarity.js owns p.polarity."
   ],
   "flows": [
-    "world.yml → ordered scene/world and shared tools; loadVU before garage, dive after garage/before xrDrive and qDrive; regent after showboat; rewind last.",
+    "world.yml → ordered scene/world and shared tools; loadVU before garage, pod after garage, dive after pod/before xrDrive and qDrive; regent follows showboat; rewind last.",
     "you.yml creates player walk/voyage/body → lib/avatar and lib/motion; portraitBody syncs actors.js; performer tools draw character rigs.",
     "voyage.js mode/destination → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers to play.",
     "roam.js opens storyDesk.js → catalog.js M.franchises/campaigns from arcs.js; leadStage.js chooses campaign lead; LevelManager routes chapter IDs to scene handlers.",
     "storyDesk.js/storyPC.js → chapterView.view for list/focused thumbnails; storyReel.js updates touch campaign title, synopsis and lead portrait; arcs.js supplies campaign records/poster metadata.",
     "catalog.js applies duskCast.js → adds Doomsday skins and voice clips; fitting.js previews records and skins.js saves selection.",
     "catalog.js attaches wetLines.js dialogue/clips for VU 53 → principal.js/heroMix.js voice them when character drives it.",
+    "catalog.js binds poleTalk.js rows to speaking cast dialogue.vuReactions[81] → principal.js/heroMix.js play Magna-Car reactions while the character rides it.",
     "voyage.js destination 9 → transitGlass.js arrival → space 15; principal.js waits for Bond gate/space readiness before free-roam controls.",
-    "garage.js reads fleet.js and motorArt.js vehicle IDs; VU 53 uses dive.js wetSeat/swimCar while seated, with wet.js state and wetKeys.js bindings.",
+    "garage.js reads fleet.js/motorArt.js; VU 53 uses dive.js wetSeat/swimCar, VU 81 uses pod.js sitPod and pod controls; pod.js spawns rolling parts, dome and lamp rig.",
     "roam.js LevelManager → Spider-Man stories 11–15: threeMinutes.js, watch.js, festival.js, ash.js and river.js; arcs.js IDs/prerequisites gate launches and handlers write p.inquiry.",
-    "Chapter movement reads p.walk.move and inquiry.yaw → reelOrbit.steering(); chapter combat stores s.impact/s.force → recoil() offsets actors; p.caseCam → follow.js/reelOrbit.director().",
-    "combat.js runs magnet() for hero 30 → polarity.js writes p.polarity and lifts/spawns fluxArt; regent.js reads it for poses. erik.js/ironSpeech.js add per-skin lines/clips; principal.js, heroMix.js and speechMix.js play and shape the voice."
+    "Chapter movement reads p.walk.move and inquiry.yaw → reelOrbit.steering(); chapter combat stores s.impact/s.force → recoil() offsets actors; p.caseCam → follow.js/reelOrbit.director()."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; aligningGate suspends movement during touch arrival.",
@@ -78,7 +76,7 @@
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
     "station007.js / fieldKit.js - Q Branch/landmark interaction, range targets and breakable scenery vary by selected action and attack.",
-    "aerial.js / avenue.js share web-rope motion; Spider-Man chapters vary by cage/chase, photo/hideouts, festival rescue, breach/boss and cable rescue/boss; reelOrbit.js shares steering/recoil/camera."
+    "garage.js / chassis.js / pod.js - VU handling varies by fleet record; Magna-Car 81 uses a no-wheel magnetic chassis, hero-specific sitPod height, opening canopy and lamp/beacon/alarm/horn toggles."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -86,11 +84,11 @@
   ],
   "migrationNotes": [
     "007 franchise profile is james_bond_007, logical playSpaceId 14, isolated playable room stage007=15; destination index is 9.",
-    "007 tool order remains significant: scene builders before municipal.js; contact007 after station007; loadVU before garage; dive after garage/before xrDrive and qDrive; rewind last.",
+    "007 tool order remains significant: scene builders before municipal.js; contact007 after station007; loadVU before garage; pod after garage; dive after pod/before xrDrive and qDrive; rewind last.",
     "Municiberg coordinates use metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, civicInk, streets/coast/isle/runway, stops and Parr lot share meter-space.",
     "Bond cast indices 27/28/29 are Connery/Lazenby/Moore; Lotus Esprit S1 is VU id 53 and wet controls are wet.js fields with wetKeys.js bindings.",
     "Jaws story 1–5 dispatch First Light/cove/Teeth in the Hull/Break the Radio/One Shot; gale.yml starts space 19, goldSea.yml space 20; chapterView uses stills unless thumbnailAsset is set.",
-    "Spider-Man chapter IDs 1–5 map to threeMinutes.js/watch.js/festival.js/ash.js/river.js. Magneto roster 30 has 21 skins; magnus.js uses ids >=20 for erikCut.js and >=220 for forge.js, sharing erikFace.js; preserve this skin-to-mesh encoding."
+    "Magneto roster 30; Magna-Car is VU 81, model preview maps to 211 and pod.js components use 212–219 plus dome; preserve ids and podKeys button fields."
   ],
-  "basedOnManifest": "1debdf7a8f145becd455b8d2838f98c750510912992218b362aa0eff92527cda"
+  "basedOnManifest": "0afbeb0cb5aa0cc1ec5af63af193e3fb8936ee6ffd8c7ac4f37094520bdeb3ec"
 }
