@@ -5,7 +5,7 @@ export function esprit(g,k,live){
  const box=(c,x,y,z,w,h,d,b=.004)=>g.color(c).roughness(c===W?.2:c===M?.26:.72).metalness(c===M?.83:0).box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],b),rod=(c,a,b,r)=>g.color(c).metalness(c===M?.8:0).cylinder(a,b,r,r,24),both=[-1,1]
  if(k===181){g.color(B).roughness(.87).lathe([[0,-.106],[.28,-.106],[.306,-.09],[.313,-.06],[.313,.06],[.306,.09],[.28,.106],[0,.106]],56);for(let s of both){g.color(M).metalness(.87).roughness(.24).cylinder([0,s*.1,0],[0,s*.112,0],.21,.21,48);g.torus([0,s*.114,0],[0,1,0],.193,.012,48);for(let i=0;i<5;i++){g.save().rotate(0,T*i/5,0).color(B).sphere([0,s*.114,.14],[.063,.005,.036],16).color(M).sphere([0,s*.12,.055],.014,10).restore()}g.sphere([0,s*.114,0],[.039,.016,.039],18)}return}
  if(k===182){box(W,0,0,0,.72,.038,.51,.016);box(B,0,.021,0,.046,.005,.51);return}
- if(k===183){box(W,0,0,0,.027,.45,.48);return}
+ if(k===183){g.color(W).roughness(.27).hull([[-.019,-.23,-.29],[.019,-.23,-.29],[.019,-.23,.25],[-.019,-.23,.25],[.014,.29,.21],[-.014,.29,.21],[.014,.27,.04],[-.014,.27,.04]]);return}
  if(k===184){rod(M,[0,0,0],[0,.37,0],.022);box(B,0,.379,-.033,.095,.06,.14);return}
  if(k===185){box(B,0,0,0,1.36,.027,.078);return}
  if(k===186){box(B,0,0,0,.025,.034,1.02);return}
