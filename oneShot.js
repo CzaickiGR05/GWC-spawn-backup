@@ -71,7 +71,7 @@ function sight(p,s,I,dt){let {t,beat:b,final,aim}=s,ratio=canvas.width/canvas.he
  if(s.hitCount>=needs[w]){s.turn=6;if(w===2)s.say('blow');s.fx('splash');say(s,'PASS REPELLED    '+(w+1)+' / 3',2.6)}else if(s.hitCount%2===0){s.slide=7.8;s.fx('splash')}}
 function actors(p,s,dt){let {t,age:u,stage:g,beat:b,foot:a}=s,phase=0,action='wade'
  if(g==='intro'){action=u<6?'scramble':u<8?'grab':'wade';phase=sat((u-6)/2);s.walk=u<6}
- else if(g==='out'){if(u>4.8){action='swim';s.heading=0;let q=s.swim(0),m=s.swim(1);a=P(q[1],q[2]-.87,q[3]+.82);place(s.actors.matt,P(m[1],m[2]+.14-2*(1-E((u-6.1)/1.86)),m[3]+.8),[.23,0,0])}else action='perch'}
+ else if(g==='out'){if(u>4.8){action='swim';s.heading=0;let q=s.swim(0),m=s.swim(1);a=P(q[1],q[2]-.87,q[3]+.82);place(s.actors.matt,P(m[1],m[2]-.14-2*(1-E((u-6.1)/1.86)),m[3]+.77),[0,0,0])}else action='perch'}
  else if(!b){if(s.air){action='throw';phase=(t-s.air.time)/.8}else if(t-s.grab<.71){action='grab';phase=(t-s.grab)/.71}else if(s.carry)action='carry'}
  else if(b===1){action=s.grip?'brace':'climb';phase=s.h}
  else{action=s.reload>0?'reload':s.aim?'rifle':'perch';phase=s.reload>0?1-s.reload/2.15:sat(s.fired)}

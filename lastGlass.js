@@ -25,8 +25,8 @@ export function hud(s,v,I){let t=pointer.touch,{K}=I,live=s.stage==='live',b=s.b
  if(s.impact>.05||s.final)draw(s.border,'',`inset:0;pointer-events:none;box-shadow:inset 0 0 14vmin #fd55395c;opacity:${Math.max(s.final?.53:0,s.impact)}`)
  if(s.marker&&!s.aim)draw(s.mark,'◇',`left:${s.marker.x*100}%;top:${s.marker.y*100}%;font:700 28px Arial;color:${gold};text-shadow:0 0 6px black,0 0 2px #010101;transform:translate(-50%,-50%);`)
  if(s.aim){let loc=`left:${100*s.ux}%;top:${100*s.uy}%;transform:translate(-50%,-50%);pointer-events:none;`,a=s.onTarget?coral:s.focus?gold:pale
- draw(s.scope,'',loc+`width:clamp(28px,5vmin,56px);aspect-ratio:1;border:1.5px solid ${a};border-radius:50%;outline:1px solid #0522407d;box-shadow:0 0 6px #001a33a8;`)
- draw(s.pip,s.t-s.tag<.24?'×':'',loc+`color:white;text-shadow:0 1px 3px black;font-size:28px;width:4px;height:4px;line-height:4px;text-indent:-6px;border-radius:50%;background:${a};box-shadow:0 0 3px black;`)
+ draw(s.scope,'',loc+`width:clamp(28px,5vmin,56px);aspect-ratio:1;border:1.5px solid ${a};border-radius:50%;box-shadow:0 0 3px 1px #061223, inset 0 0 3px #061223;`)
+ draw(s.pip,s.t-s.tag<.24?'×':'',loc+`color:white;text-shadow:0 1px 3px black;font-size:28px;width:4px;height:4px;line-height:4px;border-radius:50%;background:${a};box-shadow:0 0 3px black;`)
  draw(s.line,'',loc+`width:clamp(48px,8vmin,84px);height:2px;background:linear-gradient(90deg,${a} 26%,transparent 26%,transparent 74%,${a} 74%);filter:drop-shadow(0 1px 2px #070e18);`)}
  if(boss)draw(s.shells,s.reload>0?'↻   RELOAD':'M1    '+('▮'.repeat(s.rounds)+'·'.repeat(8-s.rounds))+'   '+s.rounds,glass+`bottom:${t?short?42:25:4}%;left:2%;padding:.52em .75em;color:${s.rounds?gold:coral};`)
  if(s.flash>s.t)draw(s.feed,s.msg,center+glass+`bottom:${t?32:21}%;padding:.4em .9em;color:${gold};width:max-content;max-width:75%;`)
