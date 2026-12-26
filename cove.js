@@ -1,70 +1,51 @@
 import {towns} from './towns'
-import {smokedPanel} from './colliderUI'
-import {takes as revoice} from './radioEdits'
-import {delivery} from './delivery'
-
-import {act} from 'lib/avatar/acts'
-const cries=['0 crouch, hands nape, lean ahead a little|1.3 hands guard, shake head x3','0 hands up, lean left a little, wave x4|1.5 hands high, lean right','0 right hand ahead point, left hand mouth|1.2 right hand high, wave x4','0 hands guard, crouch a little|1 hands stop, lean back, shake head x3','0 right hand mouth, left hand belly, lean ahead a little|1.3 hands wide, look away']
-function fear(o,j,t,dt,called,a){
- if(!o.motion?.body||t<0)return
- let x=t-.08*(j*7%11),w=Math.min(1,Math.max(0,x*3)),u=x*(1+.038*(j%7))+j*4.23,beat=Math.sin(u*5),rock=Math.sin(u*2.3),scan=Math.sin(u*1.8),flinch=Math.pow(Math.max(0,Math.cos(u*1.35)),8),k=(j*3+Math.floor(j/6))%5
- let q=o.at,dest=called?Math.atan2(q.x-a.x,q.z-a.z):Math.atan2(q.x-326,q.z-285),turn=dest-o.rotation.y
- if(!o.run)o.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*Math.min(1,dt*6)*w
- if(!o.run&&x>0){o.baseZ??=q.z;q.z=o.baseZ-.5*(1-Math.cos(Math.min(3.14,x*3)))-.23*Math.sin(u*2);q.y=H(q.x,q.z)+.86;o.rotation.x=.22*rock+.24*flinch;o.rotation.z=.12*beat}else if(o.run){o.rotation.x=o.rotation.z=0}if(o.run||x<0||x<(o.againAt||0))return
- act(o,cries[k],{here:true});o.againAt=x+2.3+(j%6)*.18
-
-}
-
-import {level} from 'lib/water'
-import {profiles} from './profiles'
-function paddler(s,t){
- if(!s.rider){s.rider=item(s,9,326,285,-1);s.arms=[item(s,10,326,285,-1),item(s,10,326,285,-1)]}
- let u=t*4,roll=.043*Math.sin(u),y=level(1,326,285);if(!(y<0&&y>-2))y=-1.38
- s.raft.at.y=y+.025;s.raft.rotation.z=roll;s.rider.at=[1,326,y+.183,285.12];s.rider.rotation.z=roll
- for(let d of [-1,1]){let o=s.arms[(d+1)/2];o.at=[1,326+d*.15-.35*roll,y+.54+d*.15*roll,285.12];o.rotation=[d*.82*Math.sin(u),0,d*(.92+.27*d*Math.cos(u))]}
-}
-import {radio} from './coveRadio'
-import {LevelManager} from './catalog'
 import {column} from './land/ground'
+import {LevelManager as M,cast} from './catalog'
 import {sound} from './heroMix'
-const H=(x,z)=>column(x,z,1),posts=[326,356,296],groups=[310,335,353,332,314,295,318,342,359,338,316,301],lane=[[303,277],[316,284],[328,278],[341,289],[329,298],[315,295],[327,285]]
-function voice(s,i){let [name,line,url]=radio[i];s.audio?.stop(.08);s.audio=sound(revoice['cove'+i]||url,null,{group:'voice',rate:delivery(name==='QUINT'?1:0)});s.sub.text=name+'    /    '+line;s.until=s.t+4.9}
-function add(s,o){let t=spawn(o);s.props.push(t);return t}
-function item(s,k,x,z,y=H(x,z)){return add(s,{at:[1,x,y,z],passable:true,exhibit:k,rotation:[0,0,0]})}
-function home(p){p.voyage.surfStain=0;p.at=[1,326,H(326,266)+1,266];p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;p.caseCam=null;p.voyage.panic=false;for(let e of having('eye')){e.eye.look.turn=-1.57;e.eye.look.tilt=0}}
-function clear(p){let s=p.inquiry;s.audio?.stop(.1);s.music.stop(.3);s.crowd?.stop(.2);for(let t of s.props)destroy(t);home(p);p.inquiry=null;p.voyage.mode=3}
-export function startCove(p){let v=p.voyage;if(v.hero!==0||v.story!==2&&!LevelManager.trigger(p,2)){v.mode=3;return}home(p);v.hp=100;v.mode=3;let s=p.inquiry={stage:'intro',phase:0,t:0,start:0,n:0,saved:0,props:[],people:[],music:sound('cdn/music-main-title-beach-attacks-uk0lzydc.mp3',null,{group:'music',loop:true,gain:.28})}
-for(let x of posts)item(s,5,x,262)
-for(let [i,x] of groups.entries())for(let j=0;j<3;j++){let X=x+(j-1)*1.38,Z=267+(i%3)*1.45+j*.6+1.7*Math.sin(i*2+j*5);s.people.push(add(s,{exhibit:0,passable:true,at:[1,X,Math.max(-1.52,H(X,Z))+.86,Z],rotation:[0,3,0],size:[.53,1.72,.53],...towns(1+(i+j)%6)}))}
-s.raft=item(s,6,326,285,-1.35);s.fish=add(s,{white:{},size:[8,8,8],passable:true,rotation:[0,0,0],at:[1,326,-2,300]});s.buoy=item(s,7,326,285,-10);s.cover=item(s,8,326,285,-10)
-s.mark=add(s,{at:[1,326,4,264],style:'font:900 44px Arial;color:#dff5ff;text-shadow:0 3px 6px black;',text:''})
-function label(css,text='',press=false){return add(s,{style:'position:absolute;font:900 clamp(13px,2vmin,27px) Arial;white-space:pre-line;text-align:center;color:#dff5ff;padding:10px 16px;'+smokedPanel+'border-left:2px solid #90e4ff;'+css,text,...press?{press:{}}:{}})}let mid='left:50%;transform:translateX(-50%);width:max-content;max-width:82%;';s.heading=label(mid+'top:5%;');s.action=label(mid+'bottom:7%;background:#164461;','',true);s.sub=label(mid+'bottom:19%;pointer-events:none;');s.pause=label('right:4%;top:5%;','Ⅱ',true);voice(s,0)}
-export function cove(p,dt,key){let s=p.inquiry,v=p.voyage,a=p.at
-function exit(retry){if(v.hp<=0)v.hp=100;clear(p);if(retry)startCove(p);else LevelManager.end(p,s.win)}
-if(v.mode===4){if(key===0){v.mode=3;s.music.gain=.28;if(s.audio)s.audio.gain=s.resumeSpeech??1;if(s.crowd)s.crowd.gain=.22}else if(key===1||key===2)exit(key===1);return}
-if(v.pause.pressed||s.pause.press.pressed){v.mode=4;s.music.gain=.04;if(s.audio){s.resumeSpeech=s.audio.gain;s.audio.gain=0};if(s.crowd)s.crowd.gain=0;return}
-s.t+=dt;if(s.attack&&profiles.amity.gore)v.surfStain=Math.max(.001,s.t-6);let t=s.t-s.start,i=s.n,f=s.phase,click=v.use.pressed||v.ok.pressed||s.action.press.pressed,b=s.fish,head='',act='';if(s.t>s.until||v.hideDialogue)s.sub.text='';p.caseCam=null
-function shot(x,y,z,X,Y,Z,l){p.caseCam={at:[1,x,y,z],r:[Math.atan2(Y-y,Math.hypot(X-x,Z-z)),Math.atan2(x-X,z-Z),0],f:l}}
-function phase(k,line){s.phase=k;s.start=s.t;s.n=0;s.mark.text='';s.stage=k>=1&&k<=4?'search':'end';if(line!=null)voice(s,line)}
-function finish(win){s.win=win;s.crowd?.stop(.3);phase(5,win?16:17);v.panic=false;if(win){LevelManager.complete(p);page.moment('The cove falls silent',6,5)}}
-function target(x,z,y,name,button,r){let d=Math.hypot(x-a.x,z-a.z),angle=Math.atan2(x-a.x,a.z-z)+(mainCamera?.rotation.y||0);s.mark.at=[1,x,y+.13*Math.sin(s.t*4),z];s.mark.text='▼';head+='\n'+['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(angle*4/Math.PI)+8)%8]+'  '+name+'   /   '+Math.ceil(d)+' m';act=d<=r?button+'   /   E':'Reach the marker';return d<=r&&click}
-function ping(){sound('cdn/sfx-shrill-lifeguard-whistle-two-short-blasts.mp3',null,{gain:.38})}
-b.white.beat+=dt*6
-for(let [j,o] of s.people.entries()){let q=o.at;if(f||s.attack)fear(o,j,s.t-(s.attack?6:0),dt,f===2&&Math.floor(j/3)===i,a);if(o.run){q.z=Math.max(246,q.z-dt*(3+j%3*.22));q.y=H(q.x,q.z)+.86;o.rotation.y=0}}
-if(s.failure&&f!==5){finish(false);return}if(f===0){head='02    /    The Boy and The Blood\nAMITY BEACH   •   INDEPENDENCE DAY';act='Skip   /   E';if(t<2.3)shot(311+t*3,5,260,326,0,276,.96);else if(t<5.5)shot(324.6+.19*(t-2),-.23,282.9,326,-.89,285,.61);else shot(322.7-.21*(t-5),1.65,280,326,-1,285,.83);b.at.z=306-2.96*t;b.at.y=-2.45+1.31*Math.exp(-((t-6.31)**2)*6);b.rotation.y=Math.PI;b.white.bite=t>5&&t<6.4?.88:0;s.raft.at.y=-1.37+.09*Math.sin(t*4)+Math.max(0,1-Math.abs(t-6.4)*2)*2;s.raft.rotation.z=Math.min(1.4,Math.max(0,t-6)*3);if(t<6&&!click)paddler(s,t);else if(s.rider){s.rider.at.y=-30;for(let arm of s.arms)arm.at.y=-30}if(t>=6&&!s.attack){s.attack=true;sound('cdn/sfx-huge-ocean-splash.mp3');voice(s,2);s.crowd=sound('cdn/sfx-panicked-beach-crowd-screaming-and-running-loop.mp3',null,{loop:true,gain:.22})}if(t>9.2||click){phase(1,1);b.at.y=-4;b.white.bite=0;s.raft.at.y=-1.4;s.raft.rotation.z=.45;if(!s.crowd)s.crowd=sound('cdn/sfx-panicked-beach-crowd-screaming-and-running-loop.mp3',null,{loop:true,gain:.22})}}
-else if(f===1||f===2){
- s.alert??=[];s.evacs??=[];s.deadline??=445
- let left=s.deadline-s.t,alerts=s.alert.filter(Boolean).length,cleared=s.evacs.filter(Boolean).length
- let opts=[];for(let [j,x] of posts.entries())if(!s.alert[j])opts.push([x,262,j,true]);for(let [j,x] of groups.entries())if(!s.evacs[j])opts.push([x,s.people[3*j+1].at.z,j,false]);let D=([x,z])=>Math.hypot(a.x-x,a.z-z);opts.sort((a,b)=>D(a)-D(b))
- let ready=alerts>=2&&cleared>=8
- head='COVE   /   '+Math.ceil(left)+'s   •   posts '+alerts+'/2   •   groups '+cleared+'/8\nAny order   /   G signals nearby families'
- function send(j){s.evacs[j]=true;for(let m=0;m<3;m++)s.people[3*j+m].run=true}
- if(s.flare)for(let opt of opts)if(!opt[3]&&D(opt)<12)send(opt[2])
- if(ready&&a.z>273||!opts.length){s.penalty=0;s.hold=0;s.limit=Math.min(160,left);phase(3,10);s.crowd?.stop(.35);for(let o of s.people)o.run=true}
- else {let [x,z,j,post]=opts[0];if(ready)head+='\nEnter the surf or continue clearing';if(target(x,z,post?5:3,post?'Guard post':'Family '+(j+1),post?'Sound alarm':'Send inland',post?4.8:4)){ping();if(post){s.alert[j]=true;voice(s,[3,4,18][j])}else{send(j);voice(s,[6,7,8,9][j%4])};} }
- if(left<0){s.failure='Evacuation window closed';finish(false)}
-}
-else if(f===3){let j=Math.floor(t/15);if(s.sector!==j){s.hold=0;s.sector=j}let [x,z]=lane[Math.min(6,j)],wave=.21*Math.sin(t*3)+.12*Math.cos(t*4.8),left=(s.limit||145)-t-s.penalty;v.panic=p.motion.move.swims;if(t>5.4&&!s.inWater){voice(s,11);s.inWater=true}if(t>30&&!s.warn){voice(s,13);s.warn=true}b.at=[1,324+21*Math.sin(t*.28),-1.84+wave,288+10*Math.sin(t*.56)];b.rotation.y=Math.atan2(5.88*Math.cos(t*.28),5.6*Math.cos(t*.56));if(s.repel>s.t)b.at.y=-6;else if(Math.hypot(a.x-b.at.x,a.z-b.at.z)<4&&t>(s.last??-10)+6){s.penalty+=6;s.last=t;sound('cdn/sfx-huge-ocean-splash.mp3');s.sub.text='Close pass   /   lost 6 seconds';s.until=s.t+2}if(v.panic)a.x+=dt*(.48+.75*Math.sin(t*1.5));s.buoy.at=[1,x,-1.35+wave,z];s.buoy.rotation.z=.21*Math.sin(t*2);head='SURF SEARCH    /    '+Math.ceil(left)+'s    •    '+s.n+' fixes   /   need 4';if(j<6){let d=Math.hypot(a.x-x,a.z-z);if(s.fixed!==j){s.hold=d<5?s.hold+dt:0;target(x,z,1,'Sector '+(j+1)+'  •  '+Math.ceil(15-t%15)+'s','Search',5);if(d<5)act='Stay close   /   '+Math.min(100,Math.floor(s.hold*50))+'%';if(s.hold>=2){s.fixed=j;s.n++;s.mark.text='';s.hold=0;ping();if(j===0||j===3||j===5)voice(s,j===0?12:14)}}else{head+='\nNext buoy in '+Math.ceil(15-t%15)+'s   /   '+(lane[j+1][0]>x?'east':'west');act='Sector logged'}}else if(i<4)return finish(false);else{if(target(x,z,1,'Alex Kintner','Recover',5)){phase(4,15);s.limit=left;s.buoy.at.y=-10;b.at.y=-6}}if(left<=0)finish(false)}
-else if(f===4){s.cover.at=[1,a.x+Math.sin(p.rotation.y)*1.15,Math.max(-1.37,H(a.x,a.z))+.12,a.z+Math.cos(p.rotation.y)*1.15];s.cover.rotation.y=p.rotation.y;head='RETURN TO SHORE    /    '+Math.ceil(s.limit-t)+'s';if(target(326,264,H(326,264)+5,'Center post','Hand over to medics',5))finish(true);else if(t>s.limit)finish(false)}
-else{head=s.win?'02    /    BEACH CLOSED\nAlex Kintner   •   Recovered   /   '+(s.evacs?.filter(Boolean).length||0)+' of 12 groups personally cleared':'02   /   SEARCH SUSPENDED\n'+(s.failure||'The rescue window closed');act=s.win?'Return to Amity   /   E':'Retry   /   E     •     Esc to quit';shot(317+t*.18,2.4,271,326,0,264,.85);if(click&&t>.55)return exit(!s.win)}
-s.heading.text=head;s.action.text=act;if(v.hideDialogue)s.sub.text=''}
+import {act} from 'lib/avatar/acts'
+import {calls} from './ripCalls'
+import {beds} from './summerSound'
+import {equip} from './outfits'
+import {dress} from './actors'
+const H=(x,z)=>column(x,z,17),P=(x,z,h=0)=>[17,x,H(x,z)+h,z],D=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z),hide='display:none',css='position:absolute;color:#eefaff;font:700 clamp(11px,1.7vmin,20px) Arial;text-align:center;',glass='background:linear-gradient(110deg,#203244ed,#071221ed);border:1px solid #95bbd75e;border-left:2px solid #87efff;border-radius:4px;padding:.75em;',mid='left:50%;transform:translateX(-50%);',sin=Math.sin,cos=Math.cos
+function voice(s,i){s.line?.stop(.08);s.line=sound(calls[i][1],null,{group:'voice'});s.sub.text=calls[i][0];s.until=s.t+3.5}
+function add(s,o){let b=spawn(o);s.props.push(b);return b}
+function prop(s,k,x,z,y=H(x,z),ex=false){return add(s,{[ex?'exhibit':'cabana']:k,passable:true,at:[17,x,y,z],rotation:[0,0,0]})}
+function face(p){for(let c of having('eye'))if(c.eye.own===p)return c.eye.look}
+function reset(p){let s=p.inquiry;for(let b of s.props)destroy(b);for(let a of [...s.beds,s.line])a?.stop(.15);p.voyage.activeSkinIds=s.before;p.inquiry=null;p.caseCam=null;dress(p,0);p.at=[1,211,.6,266];p.motion.move.vy=0;p.voyage.mode=3}
+function phase(s,i){s.beat=i;s.left=i===1?165:120;s.stage='search';s.beds[0].gain=0;s.beds[2].gain=i===0?.27:i===1?.14:0;voice(s,[0,4,5][i]);s.chair.at.y=-10}
+export function startCove(p,retry=-1){let v=p.voyage;if(v.story!==2)return;let s=p.inquiry={props:[],people:[],posts:[],swim:[],jet:[],before:v.activeSkinIds,stage:'intro',t:0,beat:0,hold:0,idx:0,next:0,buoys:[],beds:beds.slice(0,5).map((u,i)=>sound(u,null,{loop:true,gain:i===0?.42:i===1?.31:0,group:i===4?'music':'sfx'}))};equip(p,cast[0],cast[0].skins.find(b=>b.id==='brody_beach'));dress(p,0);v.mode=3;v.hp=100;p.at=P(retry===2?277:220,259,.94);p.rotation.y=Math.PI;let eye=face(p);if(eye){eye.turn=Math.PI;eye.tilt=-.21}
+function person(x,z,i){return add(s,{...towns(i),passable:true,size:[.54,1.8,.54],rotation:[0,Math.PI,0],at:P(x,z,.9)})}
+for(let i=0;i<3;i++){let x=162+i*58,o=prop(s,5,x,262,H(x,262),true);o.num=i+1;s.posts.push(o);prop(s,4,x,249);if(retry>0){o.on=o.clear=true;prop(s,13,x,262,o.at.y+3.8)}else for(let j=0;j<10;j++){let q=person(x+sin(j*33)*8,265+j%4*1.7,1+j%6);q.post=o;s.people.push(q)}}
+for(let j=0;j<60;j++){let x=142+j%30*5.4,z=251+Math.floor(j/30)*6+sin(j)*1.2;if(Math.min(...s.posts.map(o=>Math.abs(o.at.x-x)))>3)prop(s,j%4,x,z).rotation.y=j*4}
+for(let j=0;j<8;j++)s.buoys.push(prop(s,7,146+j*21,296,0,true));for(let j=0;j<3;j++)prop(s,5,147,266+20*j);if(retry<2){for(let x of [175,205,244,277])s.swim.push(person(x,284+.0018*(x-220)**2,1+s.swim.length));for(let j=0;j<5;j++)s.jet.push(person(152+j,279+j*.6,1+j))}
+s.L=person(215,257,0);s.raft=prop(s,7,233,309,0);s.bloom=prop(s,8,233,309,0);s.fin=prop(s,6,240,310,-5);s.chair=prop(s,9,220,259);s.tool=prop(s,10,220,259,-9);s.kit=prop(s,11,278,262,H(278,262)+1.7);s.mark=add(s,{at:P(220,262,4),text:'',style:hide});function ui(text='',btn=false){return add(s,{text,style:hide,...btn?{press:{}}:{}})}s.sub=ui();s.head=ui();s.tip=ui();s.bars=ui();s.pause=ui('Ⅱ',true);s.ret=ui('⊕');s.buttons=['Use','Whistle','Push','Aim','Fire'].map(x=>ui(x,true));s.opts=[0,1,2,3].map(()=>ui('',true));if(retry>=0)phase(s,retry);else voice(s,9)}
+function walk(o,x,z,d){let a=o.at,r=Math.hypot(a.x-x,a.z-z);if(r<.15)return;o.rotation.y=Math.atan2(a.x-x,a.z-z);let k=Math.min(1,d/r);o.at=P(a.x+(x-a.x)*k,a.z+(z-a.z)*k,.9)}
+function pose(o,line){if(o?.motion?.body)act(o,line,{here:true})}
+export function cove(p,dt,key){let s=p.inquiry,v=p.voyage,a=p.at,b=s.beat,L=s.L,touch=pointer.touch,pad=v.padCheck.label,eye=face(p),yaw=eye?.turn||0,hit=i=>s.buttons[i].press.pressed,use=v.use.pressed||hit(0),whistle=v.dash.pressed||v.back.pressed||hit(1),push=v.fight.pressed||hit(2),keys=touch?['Use','Whistle','Push','Aim','Fire']:pad?['△','○','□','L2','R2']:['E','Shift','F','RMB','LMB']
+function exit(k){let win=s.stage==='win';reset(p);if(k<2)startCove(p,k===0?b:-1);else{M.end(p,win);p.returnDesk=k===2}}
+for(let u of [s.head,s.tip,s.sub,s.pause,s.bars,s.ret,s.mark,...s.buttons,...s.opts])u.style=hide
+if(v.mode===4){if(key===0){v.mode=3;s.beds.forEach((o,i)=>o.gain=s.mix?.[i]||0);if(s.line)s.line.gain=1}else if(key===1||key===2)exit(key);return}
+if(v.pause.pressed||s.pause.press.pressed){v.mode=4;s.mix=s.beds.map(o=>o.gain);s.beds.forEach(o=>o.gain=0);if(s.line)s.line.gain=0;return}
+let t=s.t+=dt,win=s.stage==='win',intro=s.stage==='intro',out=s.stage==='out',live=s.stage==='search',show=(o,c,text)=>{o.style=css+c;if(text!==undefined)o.text=text},shot=(x,y,z,X,Y,Z,f)=>p.caseCam={at:[17,x,y,z],r:[Math.atan2(Y-y,Math.hypot(x-X,z-Z)),Math.atan2(x-X,z-Z),0],f}
+if(win||s.stage==='fail'){let labels=['Retry Checkpoint','Restart Level','Return to LBO Menu','Quit to Free Roam'].slice(win?2:0);show(s.bars,'inset:0;background:#031123bb;');show(s.head,mid+glass+'top:18%;width:74%;font-size:1.3em;',win?'LEVEL COMPLETE   /   4 RESCUED • RAFT RECOVERED':'MISSION FAILED   /   '+s.reason);if(v.up.pressed||v.down.pressed)s.idx=(s.idx+labels.length+(v.up.pressed?-1:1))%labels.length;for(let [i,label] of labels.entries()){let o=s.opts[i];show(o,mid+glass+`top:${35+i*12}%;width: sixty%;width:58%;cursor:pointer;`+(s.idx===i?'background:#245470;':''),label);if(o.press.pressed||s.idx===i&&v.ok.pressed){exit(i+(win?2:0));return}}return}
+function fail(reason){s.reason=reason;s.stage='fail';s.beds.forEach(o=>o.gain*=.15);p.caseCam=null}
+show(s.pause,glass+'left:2%;top:3%;cursor:pointer;');if(t<s.until)show(s.sub,mid+'bottom:15%;max-width:58%;text-shadow:0 2px 3px black;background:#07111e99;padding:.45em;pointer-events:none;');s.tool.at.y=-10
+s.buoys.forEach((o,i)=>o.at.y=.13*sin(t*3+i));let raft=s.raft.at;raft.y=.12+.14*sin(t*3);s.raft.rotation.z=.23*sin(t*2);s.bloom.at.y=intro&&t<7?-5:.055
+if(intro||out){let u=intro?t:t-s.cut;show(s.bars,'inset:0;border-top:9vh solid black;border-bottom:9vh solid black;pointer-events:none;'+(out?'background:#29395433;':''));show(s.buttons[0],glass+'right:6%;bottom:4%;cursor:pointer;',keys[0]+'   Skip');if(intro){if(!s.sat&&p.performer?.motion?.body){pose(p.performer,'sit');s.sat=true}if(u<6)shot(197+u*4,6-u*.46,273,220,2,259,.88);else if(u<9){if(!s.scream){s.scream=true;s.beds[0].gain=0;s.beds[2].gain=.5;voice(s,10);sound(beds[8])}shot(230,1.3,303,233,.6,309,.75);s.raft.rotation.z=Math.min(6.28,(u-6)*3);raft.y+=1.6*Math.max(0,sin((u-6)*2.3))}else{let d=5-.99*(u-9);shot(220,2.67,259+d,220,2.62,259,1.08/d)}}else{let z=276-Math.min(10,2*u);p.at=P(220,z,.93);p.rotation.y=u<6?0:Math.PI;s.raft.at=P(221,z,.26);shot(214+u*.38,2.1+u*.14,261,220,1.52,z,.8);if(u>6&&!s.vow){voice(s,7);s.vow=true}}
+if(use||v.ok.pressed||u>=13){p.caseCam=null;if(intro){pose(p.performer,'wave');phase(s,0)}else{s.stage='win';M.complete(p)}}return}
+let nearest=list=>list.sort((x,y)=>D(a,x.at)-D(a,y.at))[0],goal,label,action,dist,fin=s.fin.at,water=H(a.x,a.z)<-.35,aim=false,brg=o=>Math.atan2(sin(Math.atan2(a.x-o.x,a.z-o.z)-yaw),cos(Math.atan2(a.x-o.x,a.z-o.z)-yaw)),arrow=o=>['↑','↖','←','↙','↓','↘','→','↗'][(Math.round(brg(o)*4/Math.PI)+8)%8]
+if(touch)for(let i=0;i<(s.gun?5:3);i++)show(s.buttons[i],glass+`right:${i%2?24:5}%;bottom:${5+Math.floor(i/2)*12}%;min-width:16%;`,keys[i])
+if(whistle){pose(p.performer,'right hand mouth');sound(beds[5]);s.blast=t+1}if(push)pose(p.performer,'hands stop, lean ahead');if(s.blast>t){s.tool.cabana=10;s.tool.at=[17,a.x,a.y+.55,a.z];s.tool.rotation.y=p.rotation.y;s.tool.at.x-=.3*sin(p.rotation.y);s.tool.at.z-=.3*cos(p.rotation.y)}
+for(let o of [...s.people,...s.jet,...s.swim]){if(o.run){walk(o,o.exit,230,dt*4);if(o.at.z<235)o.at.y=-12;continue}if(o===s.pull)continue;if(t>(o.next||0)){pose(o,'hands up, wave x3');o.next=t+2+Math.abs(sin(o.at.x))}if(o.post&&!o.post.clear&&D(a,o.at)<1.2&&!push){a.x+=(a.x-o.at.x)*dt;a.z+=(a.z-o.at.z)*dt}if(o.post&&(o.post.clear||push&&D(a,o.at)<4||whistle&&D(a,o.at)<14&&Math.abs(brg(o.at))<1.4)){o.run=true;o.exit=o.post.at.x}}
+walk(L,b===2?219:220+56*sin(t*.11),b===2?266:251,dt*5);if(t>(s.wave||0)){pose(L,'wave');s.wave=t+4}
+if(b===0){goal=nearest(s.posts.filter(o=>!o.clear));label='Tower '+goal.num;action=goal.on?keys[1]+'  Clear shore':keys[0]+'  Sound horn';if(D(a,goal.at)<5){if(!goal.on&&use){goal.on=true;sound(beds[6]);prop(s,13,goal.at.x,262,goal.at.y+3.8);pose(p.performer,'right hand ahead point')}else if(goal.on&&whistle){goal.clear=true;voice(s,11);if(s.posts.every(o=>o.clear))phase(s,1)}}}
+if(b===1){s.left-=dt;if(s.left<=0)return fail('Shallows overrun');goal=nearest(s.swim.filter(o=>!o.run));if(s.pull){goal=s.pull;label='Dry sand';action='Head inland';walk(goal,a.x+.6,a.z+.5,dt*7);if(H(a.x,a.z)>.24){goal.run=true;goal.exit=a.x;s.pull=null;sound(beds[8])}goal={at:{x:a.x,z:268}}}else if(goal){label='Swimmer';action=keys[0]+'  Rescue';if(use&&D(a,goal.at)<3.6){s.pull=goal;pose(p.performer,'hands guard');voice(s,3)}}else{goal=s.jet[2];label='Jetty';action=keys[1]+'  Clear jetty';if(whistle&&D(a,goal.at)<10){for(let o of s.jet){o.run=true;o.exit=162}phase(s,2)}}}
+if(b<2||!s.gun){fin.x=220+64*sin(t*.32);fin.z=304+5*cos(t);fin.y=b?.02:-8;s.fin.rotation.y=-Math.sign(cos(t*.32))*1.57}
+if(b===2){goal=s.posts[2];label='Tower 3';action=keys[0]+'  Take flare gun';if(!s.gun){if(use&&D(a,goal.at)<5){s.gun=true;s.kit.at.y=-12;sound(beds[6]);s.next=t+6}}else{if((s.left-=dt)<=0)return fail('Rip current');s.beds[3].gain=water?.42:0;if(hit(3))s.aim=!s.aim;aim=touch?s.aim:v.lt.held||v.spHold.held;if(aim){p.rotation.y=yaw;s.tool.cabana=11;s.tool.rotation.y=yaw;s.tool.at=[17,a.x-.71*sin(yaw),a.y+.36,a.z-.71*cos(yaw)];show(s.ret,mid+'top:46%;font-size:32px;text-shadow:0 1px 4px black;color:'+(Math.abs(brg(fin))<.48?'#70ffff':'white'));if(!s.held)pose(p.performer,'right hand ahead point, hands guard')}s.held=aim
+if(!s.haul){raft.x=226+10*sin(t*.11);raft.z=310+(120-s.left)*.17;s.bloom.at.x=raft.x;s.bloom.at.z=raft.z;goal=s.raft;label='Yellow raft';action=keys[0]+'  Hold to secure';if(D(a,raft)<4&&(v.use.held||s.buttons[0].press.held)){s.hold+=dt;action+=' '+Math.floor(s.hold*66)+'%';if(s.hold>=1.5){s.haul=true;s.next=t+.4;s.rush=false;sound(beds[8])}}else s.hold=0}else{raft.x=a.x+1;raft.z=a.z+1;raft.y=Math.max(raft.y,H(raft.x,raft.z)+.2);goal=L;label='Hendricks';action='Bring raft ashore';if(D(a,L.at)<4){s.stage='out';s.cut=t;voice(s,6);s.beds[3].gain=s.beds[4].gain=0;fin.y=-9;return}}
+if(!s.rush&&water&&t>s.next){s.rush=true;fin.x=a.x+(s.haul?-19:19);fin.z=a.z+11;voice(s,Math.abs(brg(fin))>2?8:brg(fin)>0?1:2)}
+if(s.rush){fin.y=.14;s.fin.rotation.y=Math.atan2(fin.x-a.x,fin.z-a.z);fin.x-=dt*3.65*sin(s.fin.rotation.y);fin.z-=dt*3.65*cos(s.fin.rotation.y);if(!water){s.rush=false;s.next=t+4}if(water&&D(a,fin)<1.9){sound(beds[8]);return fail('Caught in the surf')}}else fin.y=-6
+s.beds[4].gain=s.rush?.55:.12;if(aim&&(v.fire.pressed||hit(4))&&t>(s.reload||0)){s.reload=t+1;sound(beds[7]);let hitFin=s.rush&&Math.abs(brg(fin))<.48,d=hitFin?Math.max(2,D(a,fin)-2):12;let f=prop(s,12,a.x-d*sin(yaw),a.z-d*cos(yaw),.55);f.ends=time.now+1.4;if(hitFin){s.next=t+11;s.rush=false;sound(beds[8])}}}}
+let q=goal.at;dist=Math.round(D(a,q));s.mark.at=[17,q.x,Math.max(.5,q.y||0)+2,q.z];s.mark.style=glass+'font:bold 16px Arial;color:white;';s.mark.text=label
+show(s.head,mid+glass+'top:3%;max-width:73%;', ['01   /   Alarms  '+s.posts.filter(o=>o.clear).length+'/3','02   /   Rescued  '+s.swim.filter(o=>o.run).length+'/4','03   /   Recovery'][b]+(b===1||s.gun?'   •   '+Math.ceil(s.left)+'s':'')+(s.rush?'    FIN '+arrow(fin)+' '+Math.ceil(D(a,fin))+'m':''));show(s.tip,mid+glass+`bottom:${touch?32:5}%;pointer-events:none;`+(s.rush?'border-color:#ff5938;':''),s.rush?'FIN '+arrow(fin)+'   '+keys[3]+' Aim  +  '+keys[4]+' Fire':arrow(q)+'  '+label+'  '+dist+'m   /   '+action)}

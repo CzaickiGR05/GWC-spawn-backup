@@ -732,3 +732,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-26 • First Light now uses custom dawn variant 16 from Amity, five real photographs, four stakes, whistle and escort, three checkpoints and a 90-second tide. Jacketed patrol uniform at entry; wardrobe override ends on exit. A sealed file unlocks chapter 2.
 
 2026-12-26 — Creator rejected stock NPC looks. Hendricks and future NPCs use bespoke playable-character modeling, never standard Spawn appearances.
+
+2026-12-26 — Chapter 2: custom holiday cove, Brody alone triggers 3 horns and clears each, escorts four and clears jetty (my pick: 165s), 120s from flare pickup, 11s dive, haul raft home. Three checkpoints.
