@@ -74,6 +74,12 @@ export function height(x,z){
  let ground=t+road*(nearY-t)*cut
  if(nearD<55){for(let [u,v,h] of landings){let d=(x-u)**2+(z-v)**2;if(d<2704)ground+=(h-ground)*(1-ease((sqrt(d)-19)/33))}}
  if(abs(x+2298)<158&&z>1141&&z<1400){let a=x+2298,d=z-1110,k=ease((158-abs(a))/46)*ease((290-d)/60),shore=82+6*sin(a*.08)+3*cos(a*.15),h=12-11*ease((d-34)/35)-.11*max(0,d-69)-7*ease((d-shore)/38);ground+=k*(h-ground)*ease((d-31)/6)}
+ if(abs(x+888)<165&&z>617&&z<854){
+ let X=x+888,Z=846-z,A=abs(X),rim=ease((165-A)/55)*ease((229-Z)/60)*ease((Z+8)/27),beyond=ease(max((Z-78)/51,(A-54)/42)),ridge=27+6*sin(X*.055+Z*.03)+5*cos(Z*.092-X*.018)
+ let rise=rim*beyond*ridge*ease((nearD-15)/26)
+ let front=ease((Z+4)/22)*ease((23-Z)/5)*ease((A-9)/9)*ease((62-A)/14)*(X>0?ease((abs(X-28)-7)/7)*ease((Z-13)/6):1)
+ ground+=rise+front*8.3
+ }
  return ground
 }
 export function deckHeight(x,z){return bridgeAt(x,z)??height(x,z)}

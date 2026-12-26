@@ -1,3 +1,4 @@
+import {height,clearance} from './atlas007'
 // Coordinates relative to the fast travel court
 export function institute(g,wall){
  const stone='ghat:#968675',slab='sultan:#aa9278',terra='ghat:#a56347',w='#ded2b7',m='relaySteel:#89949b',d='#202830',c='#b48144',yellow='#e59c25',p=Math.PI,{sin,cos}=Math
@@ -9,7 +10,7 @@ export function institute(g,wall){
  function ring(k,x,y,z,r,v){if(g)paint(k).torus([x,y,z],[0,1,0],r,v,28)}
  function steps(x,y,z,width,n,rise,run){for(let i=0;i<n;i++)b(stone,x,y+i*rise-.26,z-(i+.5)*run,width,.26+rise,run+.01);if(wall)wall(x,y+n*rise/2-.36,z-n*run/2,width,.46,Math.hypot(run,rise)*n,Math.atan(rise/run))}
  const sides=[-1,1]
- B('#414144',0,-.35,-3,15,.41,44);B('#454444',17,-.37,-9,38,.45,12);B('#434444',28,-.4,-28,12,.47,35)
+ B('#414144',0,-.35,-2,15,.41,47);B('#454444',17,-.37,-9,38,.45,12);B('#434444',28,-.4,-28,12,.47,35)
  for(let s of sides){B(stone,s*9.5,0,9,2.7,8.5,2.7);B(stone,s*20,0,9,19,3.1,1.8);b(slab,s*20,3.1,9,19.2,.22,2);for(let j=0;j<7;j++)b(stone,s*(10.7-j*.13),j*1.2,9,1.7,1.2,2.55)}
  B(terra,0,8,9,22,1.72,2.8,.13);if(g){let q=[[-11,9.56],[11,9.56]];for(let i=10;i>=-10;i--)q.push([i,11.35-i*i*.0136]);g.save().translate(0,0,9);paint(terra).extrude(q,2.67,.06);g.restore()}
  for(let j=-1;j<=1;j++){let x=.75*j;t(d,[x-.32,9.92,10.43],[x,11,10.43],.1);t(d,[x+.32,9.92,10.43],[x,11,10.43],.1)}
@@ -40,4 +41,17 @@ export function institute(g,wall){
  for(let s of sides){for(let i=0;i<3;i++){let x=s*(11+i*4);if(g)paint(stone).hull([[x-1,0,-20],[x+1,0,-20],[x-1,0,-15],[x+1,0,-15],[x-.6,12,-20],[x+.6,12,-20],[x-.6,12,-19],[x+.6,12,-19]])}
  for(let x of [19,37]){let z=x===19?-37:-56;b(m,x, .78,z+7.92,3.1,.32,.32);b('#fff4dd',x+s*1.18,1.52,z+7.91,.44,.34,.14);col(m,x+s*1.53,1,z+3,.11,3.42);b(m,x+s*1.72,2.7,z+5,.15,.54,.29);for(let i=-4;i<=4;i++)b(d,x+i*.19,1.13,z+8,.067,.94,.06)}
  for(let i=0;i<4;i++){let x=s*(3+i*3);b(yellow,x,.13,-31,.1,.012,17);b(yellow,x,.13,-61,.1,.012,20)} }
+
+ // Conifer belts above the sanctuary and along the western shoulder
+ if(g){let seed=37;const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let j=0;j<600;j++){
+ let x=rnd()*262-131,z=4-rnd()*169
+ if(Math.abs(x)<57&&z> -81||clearance(x-888,z+846)<14)continue
+ let y=height(x-888,z+846)-45,h=6+rnd()*10,r=h*(.13+.09*rnd());if(y< -13)continue
+ col('#493b2f',x,y-1,z,.21,h*.76,.09,6)
+ let shade=['#1e392e','#294432','#324e38','#223e35'][j%4];for(let i=0;i<4;i++)col(shade,x,y+h*(.12+i*.18),z,r*(1-i*.17),h*(.47-i*.035),.035,8)
+ }
+ }
+ for(let j=0;j<3;j++){let z=-2-j*5;B(stone,-32,j*1.55,z,43,1.8,1.2);b(slab,-32,j*1.55+1.8,z,43,.16,1.42)}
+ for(let s of sides){for(let i=0;i<6;i++){let x=s*(14+5*i);col('#51412b',x,13.2,-35,.18,4);for(let k=0;k<4;k++)col('#304527',x,14+k*1.15,-35,1.3-.17*k,3,.04,10)}}
 }
