@@ -81,6 +81,7 @@ export function height(x,z){
  let front=ease((Z+4)/22)*ease((23-Z)/5)*ease((A-9)/9)*ease((62-A)/14)*(X>0?ease((abs(X-28)-7)/7)*ease((Z-13)/6):1)
  ground+=(45-ground)*(1-ease((A-57)/34))*(1-ease((Z-79)/24))*ease((Z+49)/9)+rise+front*8.3
  }
+ if(Math.abs(x+888)<55&&Math.abs(z-870)<52)ground+=(45-ground)*ease((53-hypot(x+888,z-870))/19)
  return ground
 }
 export function deckHeight(x,z){return bridgeAt(x,z)??height(x,z)}
