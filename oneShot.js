@@ -41,9 +41,9 @@ const floors=[70,38,5],needs=[10,11,12]
 function rifle(s,dt,I){let {t,pass:w,final}=s,{K}=I;s.aim=I.aim;s.walk=false;s.title=final?'03   /   FINAL BREACH':`03   /   ONE SHOT    •    ${w+1} / 3`;s.danger='';s.goal=final?'Hit the silver tank':s.turn>0?'Bruce dives   /   Reload and breathe':'Shoot Bruce before impact';s.help=`${K[3]}   Aim     ${K[4]}   Fire     ${K[2]}   Steady     ${K[1]}   Reload`
  s.focus=s.aim&&I.brace&&!s.tired;s.breath=sat(s.breath+dt*(s.focus?-.25:.128));if(!s.breath)s.tired=true;if(s.breath>.66)s.tired=false
  if(s.reload>0){s.reload-=dt;if(s.reload<=0){s.rounds=8;s.fx('reload')}}else if(I.alt&&s.rounds<8){s.reload=2.15;s.fx('ping')}
- if(final){s.elapsed+=dt;s.danger='MAST BREAKS   /   '+(Math.max(0,15-s.elapsed)).toFixed(1)+'s';if(s.elapsed>=0&&!s.spoke){s.spoke=true;s.say('smile')}if(s.elapsed>15){s.fx('ram');s.impact=1;die(s,'The mast shattered')}}
+ if(final){s.elapsed+=dt;s.danger='MAST BREAKS   /   '+(Math.max(0,15-s.elapsed)).toFixed(1)+'s';if(!s.spoke){s.spoke=true;s.say('smile')}if(s.elapsed>15){s.fx('ram');s.impact=1;die(s,'The mast shattered')}}
  else if(s.turn>0){s.turn-=dt;if(s.turn<=0){s.passAge=0;s.pressure=0;s.hitCount=0;if(w===2){s.final=true;s.elapsed=0;s.breath=1;s.tired=false}else{s.pass++;s.fx('lunge')}}}
- else{let d=[68,64,60][w];s.passAge+=dt;s.pressure+=dt/d;s.slide=Math.max(0,s.slide-dt);s.goal=s.slide>0?'Sounding   /   Watch the wake':`Hit Bruce    ${s.hitCount} / ${needs[w]}    •    ${Math.ceil((1-s.pressure)*d)}s`;if(s.pressure>.78)s.danger='RAM IN   '+Math.ceil((1-s.pressure)*d)+'s';if(s.pressure>=1){s.fx('ram');die(s,'Bruce broke the mast')}}}
+ else{let d=[68,64,60][w];s.passAge+=dt;s.pressure+=dt/d;s.slide=Math.max(0,s.slide-dt);s.goal=s.slide>0?(s.rounds<4?K[1]+'   Reload':'Watch the wake')+'   /   '+Math.ceil(s.slide)+'s':`Hit Bruce    ${s.hitCount} / ${needs[w]}    •    ${Math.ceil((1-s.pressure)*d)}s`;if(s.pressure>.78)s.danger='RAM IN   '+Math.ceil((1-s.pressure)*d)+'s';if(s.pressure>=1){s.fx('ram');die(s,'Bruce broke the mast')}}}
 function stalk(s){let {stage,age:u,t,beat:b,pass:w}=s,q=u%28,x=0,y=-.67,z=15,a=0,l=.08,wide=false
  if(stage==='intro'){x=-3.4+S(u);z=23-u*1.21;y=-.86+.18*S(t*2)}
  else if(!b){if(q<10){x=.37*S(t);z=3.16+Math.min(15,Math.abs(7.85-q)*2.3);wide=q>6;l=wide?.22:.02}
@@ -71,7 +71,7 @@ function sight(p,s,I,dt){let {t,beat:b,final,aim}=s,ratio=canvas.width/canvas.he
  if(s.hitCount>=needs[w]){s.turn=6;if(w===2)s.say('blow');s.fx('splash');say(s,'PASS REPELLED    '+(w+1)+' / 3',2.6)}else if(s.hitCount%2===0){s.slide=7.8;s.fx('splash')}}
 function actors(p,s,dt){let {t,age:u,stage:g,beat:b,foot:a}=s,phase=0,action='wade'
  if(g==='intro'){action=u<6?'scramble':u<8?'grab':'wade';phase=sat((u-6)/2);s.walk=u<6}
- else if(g==='out'){if(u>4.8){action='swim';s.heading=0;let q=s.swim(0),m=s.swim(1);a=P(q[1],q[2]-.87,q[3]+.82);place(s.actors.matt,P(m[1],m[2]-.14-2*(1-E((u-6.1)/1.86)),m[3]+.77),[0,0,0])}else action='perch'}
+ else if(g==='out'){if(u>4.8){action='swim';s.heading=0;let q=s.swim(0),m=s.swim(1);a=P(q[1],q[2]-.87,q[3]+.82);place(s.actors.matt,P(m[1],m[2]-.033-2*(1-E((u-6.1)/1.86)),m[3]+.77),[0,0,0])}else action='perch'}
  else if(!b){if(s.air){action='throw';phase=(t-s.air.time)/.8}else if(t-s.grab<.71){action='grab';phase=(t-s.grab)/.71}else if(s.carry)action='carry'}
  else if(b===1){action=s.grip?'brace':'climb';phase=s.h}
  else{action=s.reload>0?'reload':s.aim?'rifle':'perch';phase=s.reload>0?1-s.reload/2.15:sat(s.fired)}

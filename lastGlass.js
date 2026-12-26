@@ -28,10 +28,10 @@ export function hud(s,v,I){let t=pointer.touch,{K}=I,live=s.stage==='live',b=s.b
  draw(s.scope,'',loc+`width:clamp(28px,5vmin,56px);aspect-ratio:1;border:1.5px solid ${a};border-radius:50%;box-shadow:0 0 3px 1px #061223, inset 0 0 3px #061223;`)
  draw(s.pip,s.t-s.tag<.24?'×':'',loc+`color:white;text-shadow:0 1px 3px black;font-size:28px;width:4px;height:4px;line-height:4px;border-radius:50%;background:${a};box-shadow:0 0 3px black;`)
  draw(s.line,'',loc+`width:clamp(48px,8vmin,84px);height:2px;background:linear-gradient(90deg,${a} 26%,transparent 26%,transparent 74%,${a} 74%);filter:drop-shadow(0 1px 2px #070e18);`)}
- if(boss)draw(s.shells,s.reload>0?'↻   RELOAD':'M1    '+('▮'.repeat(s.rounds)+'·'.repeat(8-s.rounds))+'   '+s.rounds,glass+`bottom:${t?short?42:25:4}%;left:2%;padding:.52em .75em;color:${s.rounds?gold:coral};`)
- if(s.flash>s.t)draw(s.feed,s.msg,center+glass+`bottom:${t?32:21}%;padding:.4em .9em;color:${gold};width:max-content;max-width:75%;`)
+ if(boss)draw(s.shells,s.reload>0?'↻   RELOAD':'M1    '+('▮'.repeat(s.rounds)+'·'.repeat(8-s.rounds))+'   '+s.rounds,glass+`bottom:${t?short?42:21:4}%;left:2%;padding:.52em .75em;color:${s.rounds?gold:coral};`)
+ if(s.flash>s.t)draw(s.feed,s.msg,center+glass+`bottom:${t?35:21}%;padding:.4em .9em;color:${gold};width:max-content;max-width:75%;`)
  if(!t)draw(s.hint,s.help,center+glass+'bottom:3%;padding:.65em 1em;width:max-content;max-width:63%;')
  if(t){let d=Math.min(82,canvas.width*.168,canvas.height*.16),gap=d+6,keys=climb?[2,5]:boss?[1,2,3,4]:s.carry?[3,4]:[0],labels=['Take','Reload',boss?'Steady':'Brace',s.toggle?'Lower':'Aim',boss?'Fire':'Throw','Climb'];for(let i of keys){let row=i===1||i===2&&boss?1:0,col=i===3||i===1||i===2&&!boss?1:0;draw(s.buttons[i],labels[i],glass+`right:${12+gap*col}px;bottom:${18+gap*row}px;width:${d}px;height:${d}px;line-height:${d-2}px;border-radius:33%;background:${i===4?'#973e36ed':i===3&&s.toggle||i===2&&I.brace?'#196685e8':'#091c2feb'};`)}}
  }
- if(s.until>s.t&&!v.hideDialogue)draw(s.subtitle,s.words,center+`bottom:${!live?10:t?short?5:12:12}%;background:#040d19ce;text-shadow:0 1px 2px black;padding:.4em .75em;border-radius:4px;width:max-content;max-width:${t&&live?43:82}%;`)
+ if(s.until>s.t&&!v.hideDialogue)draw(s.subtitle,s.words,center+`bottom:${!live?t?25:10:t?short?5:26:12}%;background:#040d19ce;text-shadow:0 1px 2px black;padding:.4em .75em;border-radius:4px;width:max-content;max-width:${t&&live?43:82}%;`)
  draw(s.pause,'Ⅱ',btn+'right:.6%;top:3%;padding:.58em .74em;')}
