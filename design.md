@@ -725,3 +725,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-26 — Moore Batch 1 adds slots 2–11 across four categories, live rig busts, individual equip takes. Red Tie remains default.
 
 2026-12-26 — Moore complete: preserve 1–11, standalone 12/16, Octopussy 13–15, live busts and individual equip takes.
+
+2026-12-26 — VU 53 Esprit. Existing road drive, 1.8s conversion, Ctrl dive / Space rise, LMB / Q / K / J / L / H. My pick 17 m\/s underwater. 27 speaking slots.
