@@ -11,6 +11,8 @@ export function harbor(g,k,q,t,n=-1){
  function line(c,r,...p){paint(c);g.tube(p,r,7)}
  function panel(c,...p){paint(c);for(let j=2;j<p.length;j++)g.tri(p[0],p[j-1],p[j])}
  function loft(c,rows,fold=0,modify=null,N=32){paint(c);let last;for(let [y,w,d,z=0,gap=0] of rows){let P=[];for(let i=0;i<=N;i++){let a=gap+i/N*(2*pi-2*gap),f=fold*(S(a*7+y*.024)+.55*C(11*a-y*.047)),x=(w+f)*S(a),Z=z-(d+f)*C(a);P.push(modify?modify(x,y,Z,a):[x,y,Z])}if(last)for(let i=0;i<N;i++)g.quad(last[i],last[i+1],P[i+1],P[i]);last=P}}
+ if(n===14&&k!==0){let b='101820',a='184e9a';if(k===1){loft(b,[[-191,174,130],[0,201,153],[104,236,149],[162,170,104],[207,77,78]],2);line(metal,3,[0,-164,-142],[0,112,-154]);oval(metal,0,32,206,99,326,99);for(let d of [-1,1]){line(ink,22,[d*156,-110,-96],[d*176,105,-115],[d*138,174,0],[d*62,179,230]);box(metal,d*176,78,-127,49,33,11);box(ink,0,d*104,202,208,25,208)}line(ink,14,[0,222,239],[-240,160,60],[-260,64,-162],[0,176,-204])}else if(k===2)oval(b,0,-16,0,179,109,123);else{let j=(k-3)%6;if(j===2){oval(face,0,-62,0,43,69,59);if(k===11)line(ink,37,[0,-74,80],[0,-74,-143])}else if(j===5)oval(b,0,-44,-133,93,37,262);else{let h=[326,284,0,450,435][j],r=[88,62,0,103,76][j];loft(j<2?a:b,[[-h,r*.69,r*.72],[-h*.6,r,r],[0,r,r],[28,r*.52,r*.52]],1)}}return}
+ if(n===14){box(ink,0,68,-118,212,103,57);for(let d of [-1,1])box('436071',d*51,68,-149,89,79,9);oval(ink,0,-17,-124,57,56,48);oval(metal,0,-17,-170,40,40,13);oval(navy,0,-17,-183,26,26,8)}
  if(civ)g.scale(woman?.91:n===4?1.08:1,1,woman?.94:1)
  if(dep&&k===1){
  for(let d of [-1,1]){g.save();g.translate(d*123,0,-128);g.rotate(0,-d*.57,0);box('152436',0,-13,-5,92,102,13);box(coat,0,26,-14,97,31,11);oval(metal,0,22,-21,5,5,3)
