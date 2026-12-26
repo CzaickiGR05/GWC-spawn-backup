@@ -13,7 +13,7 @@ import {crest} from './crests'
 import {worlds,LevelManager} from './catalog'
 import {coast,spit,roads,paths,ponds} from './geography'
 import {column} from './land/ground'
-const islandStops=[[0,1,'Menemsha Harbor',0,'⚓'],[370,153,'Downtown Amity',0,'★'],[380,85,'The Pond & Bridge',0],[482,158,'Chappaquiddick',-.45],[326,266,'The Boy and The Blood',-1.57,'★'],[211,266,'First Light',-1.57,'★'],[-71,266,'Welcome sign',-2.5],[-167,235,'Gay Head Cliffs',1.22],[111,119,'State Forest',0],[310,-75,'North Bluff',0]]
+const islandStops=[[0,1,'Menemsha Harbor',0,'⚓'],[370,153,'Downtown Amity',0,'★'],[380,85,'The Pond & Bridge',0],[482,158,'Chappaquiddick',-.45],[-71,266,'Welcome sign',-2.5],[-167,235,'Gay Head Cliffs',1.22],[111,119,'State Forest',0],[310,-75,'North Bluff',0]]
 let root,marks,arrow,selected,signature,go,exit,title,url
 const X=x=>(x+280)/860,Y=z=>(z+200)/600
 function print(){let c=new OffscreenCanvas(1720,1200),g=c.getContext('2d');g.scale(2,2);g.translate(280,200);g.fillStyle='#153b4b';g.fillRect(-280,-200,860,600);g.strokeStyle='#99dbed29';g.lineWidth=.55;for(let i=-300;i<=600;i+=40){g.beginPath();g.moveTo(i,-200);g.lineTo(i,400);g.moveTo(-280,i);g.lineTo(580,i);g.stroke()}function line(points,color,w,fill){g.beginPath();for(let [x,z] of points)g.lineTo(x,z);if(fill){g.closePath();g.fillStyle=fill;g.fill()}g.strokeStyle=color;g.lineWidth=w;g.lineJoin='round';g.stroke()}

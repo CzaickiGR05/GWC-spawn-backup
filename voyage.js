@@ -12,7 +12,7 @@ export const starts={favKey:'KeyP',filterKey:'KeyY',partner:['KeyT'],downJet:['K
 let init=false,navTime=0,heldNav=null
 on('frame',(_,dt)=>{navTime+=Math.min(dt,.08)})
 function repeatOptions(p,v,n){
- const context=p.fittingRoom?'skins':p.showroom?'fleet':[1,2,4,5].includes(v.mode)?v.mode:null
+ const context=p.fittingRoom?'skins':p.showroom?'fleet':[1,2,4,5,6].includes(v.mode)?v.mode:null
  if(context===null){heldNav=null;return}
  const X=p.walk.move.right,Y=p.walk.move.forward,mag=Math.max(Math.abs(X),Math.abs(Y)),keys=['left','right','up','down']
  const press=keys.find(k=>n[k]);let k=press||keys.find(k=>v[k].held)

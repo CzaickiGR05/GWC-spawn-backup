@@ -17,7 +17,7 @@ export function glyph(name){
  case 'QUIT TO TITLE':path(12,3,3,3,3,21,12,21);line(9,12,22,12);path(17,7,22,12,17,17);break
  case 'CONTROLS':path(7,5,17,5,20,7,23,18,21,20,16,15,8,15,3,20,1,18,4,7,7,5);line(6,10,10,10);line(8,8,8,12);oval(15,11,2.4,2.4,true);oval(18,9,2.4,2.4,true);break
  case 'SETTINGS':oval(12,12,9);oval(12,12,17);for(let i=0;i<8;i++){let a=i*Math.PI/4,x=Math.cos(a),y=Math.sin(a);line(12+x*8,12+y*8,12+x*11,12+y*11)}break
- case 'MISSION BOARD':path(8,4,4,4,4,22,20,22,20,4,16,4);path(8,2,16,2,16,6,8,6,8,2);path(8,14,11,17,16,11);break
+ case 'STORY / LBO':path(8,4,4,4,4,22,20,22,20,4,16,4);path(8,2,16,2,16,6,8,6,8,2);path(8,14,11,17,16,11);break
  case 'BACK':line(3,12,21,12);path(11,4,3,12,11,20);break
  }
  return spawn({class:'pauseIcon',style:'position:relative;flex:none;font-size:1.35em;width:1em;height:1em;pointer-events:none;transition:color .14s;',children:strokes})

@@ -69,6 +69,7 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newTheme){destroy(ui);ui=n
  if(zoom){approach((time.now-zoomStart-.21)/.25);if(time.now-zoomStart>.47){recent.splice(0,recent.length,chosen,...recent.filter(i=>i!==chosen).slice(0,29));v.destination=chosen+1;v.mode=1;clear()}else zoom=time.now-zoomStart+.001;return}
  let key=keys.find(([k,b])=>b.press.pressed)?.[0];if(!key)key=n.pause||n.back?'back':n.search?'search':n.ok?'go':n.info||v.reload.pressed?'random':n.prev||v.ultimate.pressed?'prev':n.next||v.use.pressed?'next':n.left?'left':n.right?'right':n.up?'up':n.down?'down':''
  if(!modal){
+ if(sortCursor<0&&(key==='story'||v.quick.pressed)){clear();return 'story'}
  if(v.settings.pressed||v.open.pressed)key='sort'
  if(sortCursor<0&&!row.length&&(key==='go'||key==='allRings')){key='tab0';field.text='';lbo=openOnly=false}
  if(sortCursor<0&&v.favKey.pressed)key='favorite'
@@ -128,7 +129,7 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  btn('',field.text||lbo||openOnly?'No worlds match these filters':'No worlds deployed in this ring yet',at(a,44,w,8)+'font-size:clamp(11px,2.9vw,1.16em);font-weight:600;')
  btn('allRings','←   All Worlds',at(a+w*.23,55,w*.54,6)+accent+'border:1px solid #87dbff77;border-radius:5px;background:#37617f40;&:hover{background:#37617f90}')
  }
- kids.push(commands(v,[['back','Back','Esc','○'],['search','Search','/','△'],row.length&&['random','Random','R','□'],row.length&&['favorite',fav.has(chosen)?'★ Saved':'☆ Favorite'],row.length&&['go','Select','Enter','✕',true]],(id,b)=>keys.push([id,b])))
+ kids.push(commands(v,[['back','Back','Esc','○'],['story','Story / LBO','X','L3'],['search','Search','/','△'],row.length&&['random','Random','R','□'],row.length&&['favorite',fav.has(chosen)?'★ Saved':'☆ Favorite'],row.length&&['go','Select','Enter','✕',true]],(id,b)=>keys.push([id,b])))
  if(modal){
  for(let b of kids)destroy(b);kids=[];keys=[]
  let [sx,sy,W,H]=[0,0,canvas.width,canvas.height],A=Math.min(W*.92,850,H*1.55),B=Math.min(720,H*.88),X=(W-A)/2,Y=(H-B)/2,F=Math.max(10,Math.min(A/32,B/37,18)),rect=(x,y,w,h)=>`left:${X+A*x/100}px;top:${Y+B*y/100}px;width:${A*w/100}px;height:${B*h/100}px;font-size:${F}px;`,soft='color:#98b8cf;letter-spacing:.12em;',start=Math.max(0,Math.min(row.length-6,row.indexOf(chosen)-4))
