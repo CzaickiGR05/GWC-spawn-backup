@@ -3,7 +3,10 @@ import {roads,deckHeight,sites} from './atlas007'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 export const surfaces={seal007:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
-export const shader=material(surfaces,{},0,{recolor:['seal007']})
+export const shader=material(surfaces,{},0,{recolor:['seal007'],fragment:`
+let damp=smoothstep(.46,.72,grained(c.at.xz*.106).r*.65+grained(c.at.xz*.49).g*.35);
+s.color*=.95-.33*damp;s.roughness=mix(.73,.17,damp);
+`})
 export function mesh(m,l,t){build(m,g=>{
  let i=t.motorway,path=roads[i],bridge=i>=1&&i<=3,origin=path?.[0]||sites[28].slice(1,3),[X,Z]=origin
  if(i===90){g.color('#434751');g.box([-32,5.96,-300],[32,6.14,153]);g.color('#f6eee0');for(let j=0;j<21;j++)g.box([-.6,6.14,-295+j*21],[.6,6.19,-283+j*21]);for(let s of [-1,1]){g.box([s*30,6.14,-298],[s*30+.3,6.17,149]);for(let k=0;k<5;k++)g.box([s*4+k*4-9,6.14,118],[s*4+k*4-7,6.17,146])}return}
@@ -18,7 +21,9 @@ export function mesh(m,l,t){build(m,g=>{
  let y=bridge?(i===1?13:i===2?8:10):deckHeight(x,z),at=(r,h=0)=>[x-X+r*dx,y+.106+i*.0019+h,z-Z+r*dz]
  if(gate&&(!track[j-1]||!track[j+1])&&Math.hypot(x+888,z-870)<25){if(!track[j-1]){let L=Math.hypot(x+888,z-870);dx=(z-870)/L;dz=-(x+888)/L}}
  if(prev){let strip=(c,r,s,h=0)=>{g.color(c);g.quad(prev(r,h),prev(s,h),at(s,h),at(r,h))}
- g.surface('seal007',6);strip('#474852',-8.7,8.7);g.surface(null);for(let h of [-1,1]){strip('#dad5bb',h*7.55,h*7.71,.024);strip('#b6ac95',h*8.55,h*9.9,.006);if(j%3)strip('#efe5c8',h*.11,h*.21,.03)}
+ g.surface('seal007',6);for(let sign of [-1,1]){for(let [a,b] of [[0,2.65],[2.65,3.16],[3.16,4.79],[4.79,5.31],[5.31,8.7]]){let crown=r=>bridge?0:.067*(1-r/8.7);g.color(a===2.65||a===4.79?'#42434b':'#474852').quad(prev(sign*a,crown(a)),prev(sign*b,crown(b)),at(sign*b,crown(b)),at(sign*a,crown(a)))}}g.surface(null);for(let h of [-1,1]){strip('#dad5bb',h*7.55,h*7.71,.032);strip('#b6ac95',h*8.55,h*9.9,.006);if(j%3)strip('#efe5c8',h*.11,h*.21,.085)}
+ if(!bridge&&j%13===4){let v=at(6.75,.047);g.color('#272a30').cylinder(v,[v[0],v[1]+.017,v[2]],.37,.37,14);g.color('#59595a').cylinder([v[0],v[1]+.017,v[2]],[v[0],v[1]+.024,v[2]],.309,.309,14);for(let k=-3;k<=3;k++){let w=.28-.016*k*k;g.color('#272933').box([v[0]-w,v[1]+.024,v[2]+k*.066],[v[0]+w,v[1]+.03,v[2]+k*.066+.027])}}
+ if(!bridge&&j%9===2){g.color('#26272a').quad(prev(-8.41,.042),prev(-7.86,.042),at(-7.86,.042),at(-8.41,.042));for(let k=0;k<4;k++)strip('#535158',-8.38+k*.15,-8.33+k*.15,.057)}
  if(bridge){g.color('#8a98a5');for(let s of [-1,1]){g.quad(prev(s*10),prev(s*10,-1.4),at(s*10,-1.4),at(s*10));g.cylinder(prev(s*9,1.14),at(s*9,1.14),.13,.13,7);g.cylinder(at(s*9),at(s*9,1.14),.12,.12,7);if(j%7===0)g.cylinder(at(s*6,-43),at(s*6),1.64,2.1,8)
  if(i===1){let n=track.length-1,h=k=>1.6+49*Math.pow(Math.min(1,Math.abs(k/n-.5)*3.02),2);g.color('#eee1cb');g.cylinder(prev(s*10,h(j-1)),at(s*10,h(j)),.39,.39,9);g.cylinder(at(s*10),at(s*10,h(j)),.085,.085,6);if(j===Math.round(n/6)||j===Math.round(n*5/6)){g.color('#b44334');g.cylinder(at(s*11,-40),at(s*11,59),2.42,1.6,8);for(let k of [19,50])g.cylinder(at(11,k),at(-11,k),1.55,1.55,7)}}}}
  }prev=at

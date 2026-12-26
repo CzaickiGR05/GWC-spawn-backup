@@ -4,6 +4,7 @@ import {mesh as fan} from './fanPalm'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true,lods=[125,54,23]
 export const shader=material({},{},0,{vertex:`
+ if(grove007(k)<20.){let h=c.at.y-at_y(k);let gust=sin(camera.time*1.26+c.at.x*.29+c.at.z*.13);c.at+=vec3f(.147,0.,.04)*gust*smoothstep(2.,11.,h);}
  if(grove007(k)>=20.){
   let p=c.at-toWorld(vec3f(0.),k);let r=length(p.xz);let t=camera.time;let phase=at_x(k)*.12+at_z(k)*.07;
   let gust=.64*sin(t*1.23+phase)+.36*sin(t*1.97+phase*.5);
@@ -33,6 +34,7 @@ export function mesh(m,l,t){const id=t.grove007,n=id%10
    }
   }else if(id>=10){let h=7+n*1.6,steps=far?3:mid?5:7
    g.color('#624533').cylinder([0,-1,0],[0,h*.51,0],.39,.27,far?4:7)
+   if(!far)for(let j=0;j<(mid?32:102);j++){let a=j*2.4,f=j/(mid?32:102),y=h*(.22+.87*f),r=(1-f*.81)*(2.57+.45*Math.sin(j*55)),x=r*Math.cos(a),z=r*Math.sin(a);g.color(['#294334','#375343','#203833','#4a6047'][j%4]).cylinder([x,y-.32,z],[x*.12,y+1.63,z*.12],.31+.36*(1-f),.08,5)}
    for(let k=0;k<steps;k++){let f=k/(steps-1);g.color(k===steps-1&&n>1?'#d2e2ee':k%2?'#1b4337':'#33533b').cylinder([0,h*(.24+f*.666),0],[0,h*(.57+f*.648),0],3-f*1.92,.06,far?5:mid?7:9)}
   }else{let h=5+n%5
    g.color('#604338').cylinder([0,-1,0],[0,h,0],.43,.22,far?4:6)

@@ -174,7 +174,10 @@ fn fragment(c:VertexOutput)->Lit{
  let slab=abs(fract(p*vec2f(.83,1.66))-.5);let joint=smoothstep(.47,.5,max(slab.x,slab.y));
  base=mix(base,vec3f(.55,.443,.335)*(.65+rock.color.r*.64+.14*q.x-.27*joint),plaza);n=mix(n,rock.normal,plaza*.6);
  if(h<0.){base=mix(base,vec3f(.019,.114,.132),smoothstep(0.,6.,-h));}
- return Lit(base,c.at,normalize(c.normal+.63*n),mix(.84,.48,smoothstep(.3,.84,snow)),0.,vec3f(0.));}
+ let tide=1.-smoothstep(.55,2.6,h+.66*q.r);let pebbles=smoothstep(.19,.72,slope+q.g*.33)*shore;
+ let mud=smoothstep(.58,.81,q.r*.6+fleck*.4)*(1.-plaza)*(1.-snow)*(1.-shore);
+ base=mix(base,vec3f(.14,.094,.056)*(.43+.67*r.color.g),mud*.8);base=mix(base,rock.color*vec3f(.45,.52,.46),pebbles);base*=1.-.42*tide;
+ return Lit(base,c.at,normalize(c.normal+.87*mix(n,rock.normal,pebbles)),mix(.84,.48,smoothstep(.3,.84,snow))-.53*tide-.25*mud-.33*plaza*q.r,0.,vec3f(0.));}
  if(camera.space==14.){
  let p=c.at.xz;let h=c.at.y;let tile=surface(road,c,4.);let lawnA=surface(lawn,c,1.38);let jungle=p.x>740.&&p.y>220.;let grit=grained(p*.023).x;let fleck=grained(p*.47).x;
  let turfD=distance(camera.at,c.at);let mowing=select(.062*clamp(2.*sin(p.x*1.23+p.y*.24),-1.,1.)*(1.-smoothstep(43.,124.,turfD)),0.,jungle);let blades=clamp((lawnA.color.g-.18)*1.53,-.32,.58);var base=select(vec3f(.064,.132,.026),vec3f(.022,.077,.032),jungle)*(.66+grit*.43+fleck*.2+blades+mowing);
