@@ -190,6 +190,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  let delta=linear?d:Math.atan2(sin(d),cos(d)),limit=linear?6:i===0||i===1?24:32
  let move=delta*(1-Math.exp(-rate*dt/(1+flow*(tight?.11:.57)))),n=last+min(limit*dt,max(-limit*dt,move));current.push(n);return n})}
  if(k===26){lift=-(gw?.34:.48)*t;bend=-(gw?.51:.86)*t;twist=(gw?.75:-.38)*t;look=.56*t}
+ if(k===29){bend=.18-.58*h;lift=-.13*h;twist=.12*(1-t)}
  if(k===27){bend=.16;twist=gw?-.45:.23;roll=gw?.23:-.12;look=.34}
  if(k===28){let u=t*t*(3-2*t);if(gw){spin=T*u;roll=.47*h;bend=.19*h;twist=-.36*h}else{tilt=-T*u;bend=-.85*h;look=-.32*h;roll=-.23*h}}
  const still=!air&&!seat&&!k&&p?.quiet
@@ -223,6 +224,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(seat?.modular){let d=s<0?seat.modular.foot:0;L=1.31-d+s*Math.sin(Math.PI*seat.modular.mount);K=-1.57+d*1.23;H=.29;U=.89;F=.46;W=.27;Y=R=J=0;shot=false;fist=1.22}else if(seat?.motorArt===24){L=1.33;K=-1.26;H=.33;U=.78;F=.65;W=.36;Y=R=J=0;shot=false;fist=1.22}else if(seat){L=1.43;K=-1.09;U=1.03;F=.82;W=.06;if(seat.motorArt===8||seat.motorArt===16){U=.64-s*.205*(seat.turnInput||0);F=1.46+s*.26*(seat.turnInput||0);W=-.013;Y=R=H=J=0;shot=false}fist=1.21}
  if(scoot){[U,Y,F]=reachBar(seat,s,1.044,-.25,.16*bar,.204,.324,.283,.331);W=R=J=0;L=1.206;K=-1.33;H=.095;shot=false;fist=1.39}
  if(k===26){L=(gw?1.12+s*.46:1.51+s*.22)*t;K=-(gw?1.91:2.14)*t;H=.18+.51*t;U=(gw?-1.03+s*.48:s>0?1.21:-.94)*t;W=.22+(gw?.83:.34)*t;F=.26;fist=.04}
+ if(k===29){U=.61+1.11*h;W=.13;F=1.31*(1-h);L=.4*h;K=-.66*h;fist=0}
  if(k===27){U=gw?2.8:s>0?2.85:-.71;W=gw?.25:.49;L=s>0?.98:-.42;K=s>0?-1.27:-.34;F=.22;H=.21;fist=.08}
  if(k===28){U=gw?.33+s*.81*h:.38+.88*h;F=gw?.15:.42+.94*h;W=gw?1.42:.95-.71*h;L=gw?s*1.41*h:.46+1.78*h;K=gw?-.11:-.61-1.91*h;H=gw?.22+.28*h:.46;fist=.12;R=-.25}
  if(k===1||k===2){b.lastLine=time.now;b.lineSide=k===1?-1:1;[L,K,H,toe]=swingLeg(v,s,gw?1:0)}
