@@ -14,7 +14,7 @@ function resetPass(s){Object.assign(s,{elapsed:0,charge:0,stagger:0,scared:false
 export function begin(s,b){Object.assign(s,{beat:b,stage:'deck',age:0,wave:0,held:0,radio:0,broken:b===2,done:false,visited:false,flared:false,burst:0,tracking:false})
  resetPass(s);speak(s,[2,4,9][b],true);if(b===2){burn(s,0);ram(s,0);s.crack=true}}
 function fail(s,reason){s.stage='fail';s.reason=reason;s.idx=0;s.voice?.stop(.15);for(let a of s.beds)a.gain=0}
-function driveOff(s){s.peel=s.t;s.attacking=false;s.charge=0;s.stagger=100;s.done=true;s.tracking=false;s.turned=[s.sx,s.sy,s.sz,s.yaw];note(s,'BRUCE REPELLED',2);play(3);if(!s.beat&&s.wave===0)speak(s,18);if(s.beat===2&&s.wave===2)page.moment('Right down his throat',10,9)}
+function driveOff(s){s.peel=s.t;s.attacking=false;s.charge=0;s.stagger=100;s.done=true;s.tracking=false;s.turned=[s.sx,s.sy,s.sz,s.yaw];note(s,'BRUCE REPELLED',2);play(3);if(!s.beat&&s.wave===0)speak(s,18);if(!s.flares)s.reloadAt=s.t+2.3;if(s.beat===2&&s.wave===2)page.moment('Right down his throat',10,9)}
 export function patrol(s,dt){let {beat:b,wave:w,t}=s,closing=s.stage==='out',final=b===2&&w===2,side=b===2?w-1:0;
  s.side=side<0?'PORT':side>0?'STARBOARD':'ASTERN';s.final=final
  // Each approach crosses behind the transom. The last seconds bring the head up.
@@ -36,8 +36,9 @@ export function patrol(s,dt){let {beat:b,wave:w,t}=s,closing=s.stage==='out',fin
  Object.assign(s,{sx:x,sy:h,sz:z,yaw,mouth})}
 export function survival(p,s,dt,I){let {beat:b,wave:w,t,age:u}=s,K=I.labels,dist=(x,z)=>Math.hypot(x-s.x,z-s.z),left=dist(-1,-.72),right=dist(1,-1.28),inside=s.z<.54&&s.z> -2.6&&Math.abs(s.x)<1.02,locker=inside&&left<1.27,radio=inside&&right<1.26&&b===1&&!s.radio,close=s.pin&&dist(s.pin.x,s.pin.z)<1.52
  const location=i=>zones[i],hot=[0,1,2].filter(i=>s.fires[i]>0).sort((a,b)=>dist(...location(a))-dist(...location(b))),fire=hot[0],ext=fire!==undefined&&dist(...location(fire))<1.65&&s.z>.56
- let aim=I.aim&&s.z>1.08,goal='',hint='',point=null,context='',busy=false,action='idle',phase=0
+ if(s.z<=1.08)s.tracking=false;let aim=I.aim&&s.z>1.08,goal='',hint='',point=null,context='',busy=false,action='idle',phase=0
  s.impact=Math.max(0,s.impact-dt*1.6);s.nearFire=ext;s.gas=-1;s.integrity-=dt*hot.length*(b===1?.59:.46)
+ if(t>s.reloadAt){s.reloadAt=0;if(!s.flares)speak(s,16);delete s.reloadAt}
  if(I.swap){s.gun=1-s.gun;play(10,.37)}
  if(I.use&&radio&&(!locker||right<=left)){s.radio=t;speak(s,5,true);s.tracking=false}
  else if(I.use&&locker){s.flares=2;s.rounds=12;s.visited=true;play(10);note(s,'+   FULL AMMO')}
@@ -67,7 +68,7 @@ export function survival(p,s,dt,I){let {beat:b,wave:w,t,age:u}=s,K=I.labels,dist
  else if(s.final){s.stage='out';s.age=0;speak(s,14,true);s.tracking=false;return}
  else{s.wave++;resetPass(s);s.done=false;s.repeat=false}}
  const target=s.attacking,empty=s.flares===0&&(!b||b===1||s.final&&!s.scared)||!s.rounds&&s.final&&s.scared||!s.rounds&&!s.flares,need=empty&&!s.done||!b&&s.done&&w===1&&!s.visited
- if(need){goal='Cabin locker   /   Restock '+K[0];point=[-1,-.72,1]}
+ if(need&&!s.pin&&!hot.length){goal='Cabin locker   /   Restock '+K[0];point=[-1,-.72,1]}
  else if(s.pin&&!target){goal='Free '+s.pin.name+'   /   Hold '+K[0]+' or '+K[1]+' × '+(4-s.pin.cut);point=[s.pin.x,s.pin.z,1];if(s.pin.haul)goal+='   '+Math.floor(s.pin.haul*25)+'%'}
  else if(hot.length&&(!target||s.gas!==-1)){goal=zones[fire][2]+'   /   Hold '+K[2]+'   '+Math.ceil(s.fires[fire]*100)+'%';point=zones[fire]}
  else if(b===1&&!s.assault){goal=!s.radio?'Cabin VHF   /   Call for help   '+K[0]:s.broken?'Radio destroyed   /   Get aft':'Mayday   /   Coast Guard';if(!s.radio)point=[1,-1.28,1]}

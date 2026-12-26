@@ -16,8 +16,8 @@ export function hud(s,v,I){let K=I.labels,t=pointer.touch,tall=canvas.width<canv
  else{
  if(s.impact>.18)show(s.frame,'',`inset:0;pointer-events:none;box-shadow:inset 0 0 12vmin #ff5c3d77;opacity:${s.impact}`)
  let meter=(o,x,label,f,col)=>show(o,label,glass+`top:3%;left:${x}%;width:${tall?40:21}%;padding:.54em .15em .76em;background:linear-gradient(90deg,${col} ${f}%,#3b5468 ${f}%) bottom/100% 4px no-repeat,linear-gradient(115deg,#15283df5,#040d1ded);`)
- meter(s.hull,2,'ORCA   /   '+Math.ceil(s.integrity)+'%',s.integrity,s.integrity<36?hot:ice);meter(s.repel,tall?45:72,'REPEL   /   '+Math.round(s.stagger)+'%',s.stagger,c)
- show(s.head,'0'+(s.beat+1)+'    /    '+['REDLINING THE ORCA','BREAK THE RADIO','CHAOS IN THE SPRAY'][s.beat]+'\n'+s.goal,mid+glass+pad+`top:${y}%;width:${tall?92:46}%;line-height:1.42;white-space:pre-line;border-left:2px solid ${c};`)
+ meter(s.hull,2,'ORCA   /   '+Math.ceil(s.integrity)+'%',s.integrity,s.integrity<36?hot:ice);meter(s.repel,tall?45:73,'REPEL   /   '+Math.round(s.stagger)+'%',s.stagger,c)
+ show(s.head,'0'+(s.beat+1)+'    /    '+['REDLINING THE ORCA','BREAK THE RADIO','CHAOS IN THE SPRAY'][s.beat]+'\n'+s.goal,mid+glass+pad+`top:${y}%;width:${tall?92:42}%;line-height:1.42;white-space:pre-line;border-left:2px solid ${c};`)
  if(s.pin||s.charge>0)show(s.timer,[s.pin?`${s.pin.name.toUpperCase()}   ${Math.ceil(s.pin.left)}s`:'',s.charge>0?`${s.side}    ${Math.ceil(s.charge)}s`:''].filter(Boolean).join('   /   '),mid+glass+pad+`top:${tall?21:small?23:16}%;color:${hot};white-space:nowrap;`)
  for(let [i,o] of [s.flare,s.rifle].entries()){let n=i?s.rounds:s.flares;show(o,(i?'▰  RIFLE    ':'◈  FLARE    ')+String(n).padStart(2,'0'),glass+`padding:.5em .6em;${i?'right':'left'}:${t?5:3}%;${t?'top:'+(tall?17:14):'bottom:4'}%;color:${n?i===s.gun?ice:'#a6b6c9':hot};${i===s.gun?'border-bottom:2px solid '+ice+';':''}`)}
  if(!t)show(s.tip,s.hint||`${K[3]}   Aim     ${K[4]}   Fire     ${K[5]}   Swap     ${K[2]}   Brace`,mid+glass+pad+'bottom:3%;max-width:64%;')
