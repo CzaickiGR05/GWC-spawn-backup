@@ -22,10 +22,10 @@ export function mesh(m,l,o){build(m,g=>{
  g.color('#1e252e').tube([[0,.018,-.059],[0,-.009,-.053],[0,-.012,-.028],[0,-.007,-.014]],.003,9);return}
  if(n===2){g.color('#393f46').metalness(.68).box([-.011,-.045,-.012],[.011,.041,.012],.003);return}
  // mirrored anatomical hands: open, half-curled, gripping, fist. Local fingers point down.
- let glove=n>=20
+ let insulated=n>=60,glove=n>=20
  if(glove){skin=n>=40?'#171821':'#b11a24';warm=n>=40?'#31323a':'#ea4c3a';n%=20;g.scale(1.14,1.05,1.12).color(skin).roughness(.32).lathe([[.026,-.04],[.039,-.02],[.044,.028],[.045,.035],[.036,.038]],28)}
  let s=n%2?1:-1,pose=Math.floor((n-3)/2),grip=pose===2,flex=[.08,.55,1.12,1.55][pose]
- g.smooth().roughness(glove?.29:.6).color(skin)
+ g.smooth().roughness(insulated?.67:glove?.29:.6).color(skin)
  g.parametric((u,v)=>{let a=u*2*pi,f=Math.sin(v*pi*.87),d=Math.sin(a);return [s*(.024+.004*f)*Math.cos(a),.031-v*.121,(.028+.019*f)*d-.004*v]},32,12)
  for(let k=0;k<4;k++){
   let z=(k-1.55)*.0215,y=-.073+Math.max(0,k-1)*.004,len=[.088,.097,.089,.071][k],r=[.0114,.0118,.0105,.0096][k],x=.011*s,pts=[[x,y+.016,z]],a=grip&&k===0?.26:flex

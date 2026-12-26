@@ -214,6 +214,7 @@ export function spin(s,dt){
  if(s.runway&&i===22&&!s.stripeBatch2){s.stripeBatch2=true;s.queue=[...s.hero.skins];s.refresh=true;s.failed.clear()}
  if(s.runway&&i===5&&!s.courtSilver){s.courtSilver=true;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.refresh=true}
  if(s.runway&&s.printBatch!==wardrobePrints){s.failed.clear();s.printBatch=wardrobePrints;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.failed.clear();s.refresh=true}
+ if(i===28&&s.runway&&pointer.touch&&s.cols){let start=Math.floor(s.first);let want=new Set([s.skin,...s.list.slice(start,start+s.cols+1)]);s.queue=[...want].filter(t=>!studioPrint(i,t)&&!s.failed.has(t));if(!s.queue.length)drop(s.photo)}
  while(s.queue[0]?.winter)s.queue.shift();let next=s.queue[0]
  if(next){
  if((s.runway?studioPrint(i,next):tileBust(i,next))||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}

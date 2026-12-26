@@ -38,10 +38,15 @@ fn fragment(c:VertexOutput)->Lit{
  if(k==16&&arm){wool=vec3f(.158,.179,.223)*(.97+.08*cos(u*176.));rough=.88;}
  if(k==17){wool=select(vec3f(.19,.203,.219),vec3f(.87,.84,.75),arm);}
  if(k==18){wool=vec3f(.65,.591,.497)*(.95+.12*g);}
+ if(k==20){wool=vec3f(.009,.009,.014)*(.75+.5*g);rough=.82;if(leg){wool+=vec3f(.006,.015,.011)*step(.45,fract(q.x*18.))+vec3f(.025,.004,.006)*step(.84,fract(q.y*18.));}else if(t>1.88){wool=vec3f(.92);}}
+ if(k==21){wool=vec3f(.012,.018,.033)+vec3f(.043,.046,.061)*smoothstep(.91,.997,cos(q.x*419.));if(arm&&t>1.88){wool=vec3f(.62,.78,.95);}}
+ if(k==22){wool=vec3f(.84,.795,.704)*(.96+.08*g);if(arm&&t>1.88){wool=vec3f(.92,.63,.68);}}
+ if(k==23){wool=vec3f(.035,.155,.51)*(.9+.16*g);rough=.48;if(t>1.85){wool*=.55;}}
  if(k==19){wool=vec3f(.009,.01,.016)*(.87+.31*g+weave);if(leg&&stripe){rough=.21;wool*=1.8;}if(arm&&t>1.88){wool=vec3f(.89);}}
  if(arm&&t>1.88&&(k==4||k==5||k==9||k==10)){wool=vec3f(.92,.92,.9);}
  wool*=.96+.09*c.n.y+weave;
  }
+ if(k==20&&arm&&u>1.5){return Lit(vec3f(.84,.89,.97),c.at,normalize(c.n),.2,.65,vec3f(.19));}
  return Lit(wool,c.at,normalize(c.n),rough,0.,wool*.036);}`
 export function mesh(m,lod,o){let leg=o.barathea.leg
  const rows=leg?[[-.14,.025],[0,.074],[.26,.079],[.56,.086],[.83,.078],[.95,.079],[1,.075],[1.05,.078],[1.31,.081],[1.61,.072],[1.84,.062],[1.91,.067],[1.96,.061],[2.02,.064],[2.045,.058],[2.046,0]]:[[-.213,.006],[-.19,.037],[-.124,.062],[0,.079],[.32,.075],[.67,.066],[.91,.059],[.96,.061],[.99,.058],[1.03,.062],[1.08,.058],[1.23,.061],[1.76,.052],[1.87,.052],[1.89,.05],[1.891,.042],[1.99,.042],[2,.035],[2.002,0]]
@@ -49,7 +54,9 @@ export function mesh(m,lod,o){let leg=o.barathea.leg
  if(k===2||k===11||(k===6||k===15)&&!leg){rows.splice(2,rows.length,...(leg?[[.22,.093],[.52,.091],[.549,.09],[.551,.075],[.69,.069],[.94,.055],[1,.059],[1.11,.051],[1.34,.061],[1.52,.055],[1.83,.036],[2,.035],[2.01,0]]:[[.32,.08],[.61,.079],[.649,.081],[.651,.06],[.8,.061],[1,.043],[1.24,.054],[1.42,.051],[1.94,.032],[2,.033],[2.01,0]]))}
  if(k===8||k===10&&!leg)for(let r of rows)r[1]*=1.12+.036*Math.sin(r[0]*89)
  if((k===13||k===14)&&!leg)rows.splice(2,rows.length,[.5,.1],[.94,.115],[1.49,.145],[1.5,.147],[1.526,.048],[1.53,.049],[1.84,.04],[2,.035],[2.01,0]);if(k===14&&leg)for(let a of rows)a[1]*=1.5;if(k===12)for(let a of rows)a[1]*=.91
+ if(k===23)for(let r of rows)r[1]*=leg?.87:.95
  let N=lod>1?16:36
+ if(k===20&&!leg){for(let t of [1.61,1.71,1.81])for(let i=0;i<4;i++){let emit=j=>{let a=j*Math.PI/2;m.vertex(.056*o.barathea.side,0,.009*Math.sin(a),t+.03*Math.cos(a),2*o.barathea.side,Math.sin(a)*.45,-Math.cos(a)*.45)};emit(i);emit(i+1);m.vertex(.062*o.barathea.side,0,0,t,2*o.barathea.side,0,0)}}
  function v(i,j){let [t,r]=rows[i],A=rows[Math.max(i-1,0)],B=rows[Math.min(rows.length-1,i+1)],a=j*Math.PI*2/N,x=Math.sin(a),z=Math.cos(a),f=leg?.93:1,crease=leg?Math.pow(Math.abs(z),20)*.007:0;let fold=(k===14&&leg?.006*Math.sin(18*a):0)+.0026*Math.sin(t*52+x*3)*Math.exp(-((t-1)**2)*31)
  m.vertex(x*(r+fold)*f,0,z*(r+fold+crease)*1.07,t,x/f,z/1.07,(B[1]-A[1])/(B[0]-A[0])/(leg?.435:.31))}
  for(let i=0;i<rows.length-1;i++)for(let j=0;j<N;j++){v(i,j);v(i+1,j);v(i+1,j+1);v(i,j);v(i+1,j+1);v(i,j+1)}
