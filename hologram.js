@@ -2,7 +2,7 @@ import {sculpt} from './motorArt'
 export {surfaces,textures} from "./motorArt"
 export {attributes} from 'lib/mesh'
 export const local=true,schema='u16',bounds=24,pointerEvents='none',pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
-export function mesh(m,l,t){sculpt(m,t.hologram)}
+export function mesh(m,l,t){sculpt(m,t.hologram===51?150:t.hologram)}
 export const shader=`fn fragment(c:VertexOutput)->vec4f{let k=c.thing;let u=transfer_phase(k);
  if(u>0.){let h=(c.at.y-at_y(k))/transfer_height(k);let d=h-u*1.2+.1;
  let edge=exp(-abs(d)*42.);let band=.5+.5*cos(h*190.-u*23.);

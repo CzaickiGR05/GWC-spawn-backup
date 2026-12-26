@@ -1,3 +1,4 @@
+import {db} from './birch'
 import {dev} from './devtech'
 import {coach} from './coachwork'
 import {toyCar} from './toyCar'
@@ -24,8 +25,9 @@ export const textures={bingLogo:{source:airline},broadcastMark:{source:news},sta
  let wrinkle=.8+.2*sin(13.*p.x+21.*p.y+8.*p.z);
  c.at+=rotate(vec3f(-p.x*crush*.22,-roof*.32-buckle*.09,-p.z*buckle*.134)*wrinkle,k);
  `}).replace('return Painted_(color,',`let scorch=damage_burn(c.thing);let scars=damage_wear(c.thing)*clamp(.48+shoreWear(c.at*5.),0.,1.);color=mix(color,vec3f(.019,.016,.014),max(scorch*.96,scars));return Painted_(color,`)
-export function mesh(m,l,t){if(t.motorArt===40&&t.coaster?.wheel)return;sculpt(m,t.motorArt,true,-1,t.traffic)}
+export function mesh(m,l,t){if(t.motorArt===40&&t.coaster?.wheel)return;sculpt(m,t.motorArt===51?150:t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
+if(k===150||k>=151&&k<=165)return db(g,k,body)
 if(k>=80&&k<=86)return k===80&&body?undefined:dev(g,k)
 if(k>=50&&k<=74)return coach(g,k,body)
 if(k>=44&&k<=46)return toyCar(g,k,body);if(k===42){g.scale(2,2,2);return plane(g)}
