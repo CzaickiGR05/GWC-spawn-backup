@@ -3,7 +3,7 @@ export function winterize(cast){
  const id='street_verse_winter',category='Street-Verse',shaderProfile='cel_comic_modern'
  for(let [n,i] of [3,7,5,16,20,8].entries()){
  let h=cast[i];if(h.skins.some(s=>s.id===id))continue
- let visualOverride=[{cut:99},{service:0,shield:0},{mark:199},{vnCut:60},{howlettCut:60},{poolCut:60}][n]
+ let visualOverride=[{cut:99},{service:0,shield:0},{mark:199},{vnCut:60},{howlettCut:60},{poolCut:90}][n]
  h.skinCategories.push({id:category,label:category,sortOrder:9999})
  h.skins.push({id,slot:h.skins.length+1,category,categoryId:category,name:'Winter',displayName:'Winter',winter:true,isDefault:false,isUnlocked:true,gannoidsValue:0,source:'Marvel Comics — Street-Verse by InHyuk Lee (Winter)',shaderProfile,visualOverride:{...visualOverride,shaderProfile}})
  h.dialogue.skinReactions[id]=takes.slice(n*2,n*2+2).map(([text,url])=>{h.dialogue.clips[text]=url;return text})

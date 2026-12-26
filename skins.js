@@ -45,7 +45,7 @@ function layout(p,s){
  if(s.reelIndex!==index||s.reelTab!==s.tab){s.reelIndex=index;s.reelTab=s.tab;let visible=s.list.slice(Math.floor(s.first),Math.floor(s.first)+cols);s.queue=[...new Set([skin,...visible,...s.queue])].filter(t=>!bust(s.i,t));s.age=0}
  s.first=clamp(s.first,0,max);s.slide=clamp(s.slide??s.first,0,max)
  s.liveStep=step
- if((s.i===23||s.i===24||s.i===25||s.i===26||s.i===27||s.skin.id==="spiderman_infinite_responsibility")){let y0=gy+header,y1=y0+height
+ if((s.i===23||s.i===24||s.i===25||s.i===26||s.i===27||s.skin.winter||s.skin.id==="spiderman_infinite_responsibility")){let y0=gy+header,y1=y0+height
  nodes.push(box(rect(0,0,canvas.width,y0)+'background:linear-gradient('+(tall?'0deg,#04101d,transparent 35%':'90deg,#040d19,#071626 32%,transparent 59%')+');'),box(rect(0,y1,canvas.width,canvas.height-y1)+(s.i===27?(tall?'background:#051424;':`background:linear-gradient(90deg,#051424 ${left+gridW+10}px,transparent ${left+gridW+48}px);`):'background:linear-gradient(90deg,#051424 47%,transparent 59%);')))
  }else nodes.push(box(abs+'inset:0;pointer-events:none;background:linear-gradient('+(tall?'0deg,#04101d 52%,transparent 65%':'90deg,#040d19,#071626 32%,transparent 59%')+');'))
  nodes.push(box(rect(left,y,w*.89,h*.105)+row+cap+f(14)+'gap:1.25em;','',[box(ink,'WARDROBE'),box('width:3em;height:1px;background:#95dfff66;'),box('color:#d3dfec;',hero.name.toUpperCase()),...(!tall?[box('margin-left:auto;'+muted,hero.universe.toUpperCase())]:[])]))
@@ -57,7 +57,7 @@ function layout(p,s){
  let view=tabW-L*2;s.limit=Math.max(0,off-view);s.tabGoal=clamp(mid-view/2,0,s.limit);s.shift=clamp(s.shift??s.tabGoal,0,s.limit);s.track=q=>rect(-q,0,off,header);s.strip=box(s.track(s.shift),'',items)
  nodes.push(button('prev',rect(left,gy,L,header-gap)+center+muted+f(13),touch?'‹':pad?'L1':'Q'),box(rect(left+L,gy,view,header)+'overflow:hidden;','',[s.strip]),button('next',rect(left+tabW-L,gy,L,header-gap)+center+muted+f(13),touch?'›':pad?'R1':'E'))}
  nodes.push(box(rect(left+tabW,gy,gridW-tabW,header-gap)+row+'justify-content:flex-end;'+f(14)+muted,num(index+1)+' / '+num(s.list.length)))
- let items=s.list.map((t,j)=>{let a=t===skin,src=bust(s.i,t)||fallback(s.i,t)||backupBust(t);s.tiles.push({dx:left+j*step,liveY:gy+header,dy:gy,w:cell,h:height,t});return button('pick'+j,rect(j*step,0,cell,height+caption)+`opacity:${a?1:.76};transition:opacity .16s;&:hover{opacity:1;}`,'',[box(rect(0,0,cell,height)+'overflow:hidden;','',[(s.i===23||s.i===24||s.i===25||s.i===26||s.i===27||t.id==="spiderman_infinite_responsibility"&&!src)?box(abs+'inset:0;border:1px solid #a9ddff55;'):src?box(portraitFace(src,a)):box(abs+center+cap+f(17)+'inset:0;background:linear-gradient(120deg,#153044,#0a192c);color:#789db6;',num(j+1)),...(!enabled(t,p)?[padlock()]:[]),...(own===t?[box(abs+'top:0;right:0;border-top:1em solid #94fada;border-left:1em solid transparent;')]:[]),...(a?[box(abs+'inset:0;border:2px solid #a7f1ff;')]:[])]),box(rect(0,height,cell,caption)+center+f(12)+'text-align:center;line-height:1.05;overflow:hidden;'+(a?ink:'color:#d6e3ed;'),t.name)])})
+ let items=s.list.map((t,j)=>{let a=t===skin,src=bust(s.i,t)||fallback(s.i,t)||backupBust(t);s.tiles.push({dx:left+j*step,liveY:gy+header,dy:gy,w:cell,h:height,t});return button('pick'+j,rect(j*step,0,cell,height+caption)+`opacity:${a?1:.76};transition:opacity .16s;&:hover{opacity:1;}`,'',[box(rect(0,0,cell,height)+'overflow:hidden;','',[(s.i===23||s.i===24||s.i===25||s.i===26||s.i===27||t.winter||t.id==="spiderman_infinite_responsibility"&&!src)?box(abs+'inset:0;border:1px solid #a9ddff55;'):src?box(portraitFace(src,a)):box(abs+center+cap+f(17)+'inset:0;background:linear-gradient(120deg,#153044,#0a192c);color:#789db6;',num(j+1)),...(!enabled(t,p)?[padlock()]:[]),...(own===t?[box(abs+'top:0;right:0;border-top:1em solid #94fada;border-left:1em solid transparent;')]:[]),...(a?[box(abs+'inset:0;border:2px solid #a7f1ff;')]:[])]),box(rect(0,height,cell,caption)+center+f(12)+'text-align:center;line-height:1.05;overflow:hidden;'+(a?ink:'color:#d6e3ed;'),t.name)])})
  s.moveGrid=q=>rect(-q*step,0,step*s.list.length,height+caption);s.sheet=box(s.moveGrid(s.slide),'',items)
  nodes.push(box(rect(left,gy+header,gridW,height+caption)+'overflow:hidden;','',[s.sheet]))
  s.moveThumb=q=>rect(q*gridW/s.list.length,0,gridW*cols/s.list.length,2)+'background:#8ddeff;';s.thumb=box(s.moveThumb(s.slide));if(max){nodes.push(box(rect(left,gy+header+height+caption+2,gridW,2)+'background:#8293aa55;','',[s.thumb]));for(let d of [-1,1])nodes.push(button(d<0?'earlier':'later',rect(d<0?left-L:left+gridW,gy+header,L,height)+center+f(27)+ink,d<0?'‹':'›'))}
@@ -69,9 +69,9 @@ import {thorPhotos} from './odinson'
 let wardrobeTime=0,wardrobeFrame=0
 on("frame",(_,elapsed)=>{wardrobeTime+=Math.min(.065,elapsed)})
 export function skinStep(p,dt,n){
- let current=p.fittingRoom;if(current&&(!current.skin||current.i===27&&current.hero!==cast[27]||current.i===22&&current.hero!==cast[22]||current.i===5&&current.tabs.length!==5)){cleanup(current);if(current.root?.style!==undefined)destroy(current.root);openSkins(p,current.i);return}
+ let current=p.fittingRoom;if(current&&(!current.skin||current.i===27&&current.hero!==cast[27]||current.i===22&&current.hero!==cast[22]||current.i===5&&current.hero!==cast[5])){cleanup(current);if(current.root?.style!==undefined)destroy(current.root);openSkins(p,current.i);return}
  if(p.fittingRoom.i===20&&p.fittingRoom.printsReady!==31){p.fittingRoom.refresh=true;p.fittingRoom.printsReady=31;filter(p.fittingRoom)}
- if(p.player===me&&p.fittingRoom.i===20&&(p.fittingRoom.hero.skins.length!==cast[20].skins.length||p.fittingRoom.hero!==cast[20]||p.fittingRoom.tabs.length!==4)){let old=p.fittingRoom;cleanup(old);destroy(old.root);openSkins(p,20)}
+ if(p.player===me&&p.fittingRoom.i===20&&(p.fittingRoom.hero.skins.length!==cast[20].skins.length||p.fittingRoom.hero!==cast[20]||p.fittingRoom.hero!==cast[20])){let old=p.fittingRoom;cleanup(old);destroy(old.root);openSkins(p,20)}
  if(p.player===me&&p.fittingRoom.i===3&&!p.fittingRoom.refitFive){let s=p.fittingRoom;if(s.hero!==cast[3]){cleanup(s);destroy(s.root);openSkins(p,3);s=p.fittingRoom}s.refitFive=true;s.queue.sort((a,b)=>Number(!!b.parkerRefit)-Number(!!a.parkerRefit));s.refresh=true}
  if(p.player===me&&p.fittingRoom.i===19&&p.fittingRoom.hero!==cast[19]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,19)}
  if(p.player===me&&p.fittingRoom.i===18&&p.fittingRoom.hero!==cast[18]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,18)}
@@ -112,7 +112,7 @@ export function skinStep(p,dt,n){
  if(priorSkin!==s.skin){s.oldLook=s.actor.previewSkin||priorSkin;s.sweep=0}
  if(key==='voice'||v.info.pressed)wardrobeLine(p,s.i,s.skin)
  if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){const prior=equipped(p,s.hero);s.swapped=true;s.inspect=.62;equip(p,s.hero,s.skin);
- if(s.i>=22||s.skin.id==="spiderman_infinite_responsibility"||s.skin.regalia&&prior!==s.skin)wardrobeLine(p,s.i,s.skin)
+ if(s.skin.winter||s.i>=22||s.skin.id==="spiderman_infinite_responsibility"||s.skin.regalia&&prior!==s.skin)wardrobeLine(p,s.i,s.skin)
  if(v.mode===1&&prior!==equipped(p,s.hero)){
   s.deploy=true
  }

@@ -38,6 +38,7 @@ let ink=select(1.,.035,edge<.21);s.color=(s.color*tone+vec3f(gleam))*ink;s.emiss
 }else{let p=c.local*880.;let grain=sin(p.x+p.y*.37+p.z)*sin(p.y-p.z*.6);s.color*=1.+grain*.062*(1.-smoothstep(2.,6.,distance(camera.at,c.at)));}`})
 const black='#16151b',steel='#939ca5',gold='#d7a64c',red='#a5232b',snow='#e5e2d7'
 export function mesh(m,l,t){let id=t.ingot,k=id%16,n=Math.floor(id/16)-1,i=Math.floor(n/100),skin=cast[i].skins[n%100],v=skin.visualOverride||{},a=JSON.parse(rawLook(rigs,i,skin)),c=i===7,o=i===6,h=i===13,q=i===1,b=i===0,j=i<2,side=k>=9?1:-1
+if(skin.winter)return
 if(i===13&&skin.aesir)return build(m,g=>aesir(g,k,skin.aesir-1),{},{},l)
 if(i===6&&skin.quartz>7)return build(m,g=>parallels(g,k,skin.quartz-1),{},{},l)
 if(i===6&&skin.quartz)return build(m,g=>quartz(g,k,skin.quartz),{},{},l)

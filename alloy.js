@@ -121,6 +121,7 @@ if(part==1906u){
 }
 return Painted_(color,`)
 export function mesh(m,l,t){build(m,g=>{let M=Math.floor(t.alloy/10),i=t.alloy%10,R=[.395,.148,23],B=[.26,.068,23],G=[.69,.089,73],S=[.61,.02,245],K=[.219,.021,249],L=[.961,.065,215],F=[.94,.105,67]
+if(M===199){if(i!==1&&i!==3)return;M=140}
 const m5=M===5,m2=M===2,m6=M===6,m11=M===11,m12=M===12,m13=M===13,m15=M===15,m16=M===16,m17=M===17,grey=m12||m13||m15,steel=[.77,.017,247],smoke=[.34,.025,251],black=[.185,.013,256],brass=[.622,.082,92],hot=[.52,.2,25],gold=[.783,.116,79]
 if(M){R=m2?[.705,.021,257]:grey?m12?[.265,.015,246]:m13?[.407,.019,245]:[.316,.036,261]:m16||m11?[.425,.173,22]:hot;G=m2||m5||grey?steel:gold;B=m2||grey?smoke:m16?black:[.305,.112,22];S=steel}
 const batch=M>=20,py=M===20,mid=M===21,rod=M===22,des=M===23,tank=M===24,dis=M===27,jack=M===28,blue=M===30,pis=M===31,rom=M===32,heavy=tank||rom

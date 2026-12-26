@@ -111,7 +111,7 @@ fn fragment(c:VertexOutput)->Lit{
  return Lit(base,c.at,n,.65+.12*h*detail,.045,base*.075+vec3f(.025,.044,.073)*rim);
 }`
 const {sin,cos,PI,abs,min,max}=Math,T=2*PI
-export function mesh(m,lod,thing){let K=thing.spiderBody.cut;build(m,g=>{
+export function mesh(m,lod,thing){let K=thing.spiderBody.cut===99?0:thing.spiderBody.cut;build(m,g=>{
  g.scale(.25,.25,.25);g.smooth(1.15)
  function grid(n,l,F){let last;for(let j=0;j<=l;j++){let row=[];for(let i=0;i<=n;i++){row.push(F(i/n,j/l));if(i*j){let A=last[i-1],B=last[i],C=row[i],D=row[i-1];if(K&&(A[4]!==B[4]||A[4]!==C[4]||A[4]!==D[4])){let t=F((i-.5)/n,(j-.5)/l)[4];g.quad(...[A,B,C,D].map(p=>[p[0],p[1],p[2],p[3],t]))}else g.quad(A,B,C,D)}}last=row}}
  let kit=K===98?cosmic(grid):K>=91&&K<=95?recut(K,grid):K===97?oneSave(grid):K===96?defense(grid):K&&K<101?sewing(K,grid):null

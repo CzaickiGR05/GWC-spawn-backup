@@ -153,7 +153,7 @@ export function mesh(m,l,t){build(m,g=>{
  const cut=t.adamant.cut
  if(cut>0){
    const kit={s,both,paint,loft,ball,line,box,shard,range,Y,D,B,N,S,F,H,R,G,M,A,W,I,rand,fur}
-   g.save();(cut>=21?finalMetal:cut>=11?k===0?coat2:k===1?mask2:limb2:k===0?coat:k===1?face:limb)(g,cut,k,kit);g.restore()
+   g.save();if(cut===60){if(k===1)face(g,3,k,kit);if(k===6||k===7)limb(g,3,k,kit)}else (cut>=21?finalMetal:cut>=11?k===0?coat2:k===1?mask2:limb2:k===0?coat:k===1?face:limb)(g,cut,k,kit);g.restore()
    if(cut===25)return
    if(cut>=11&&k>=8&&k<=11){let y=k>=10?-.36:-.37;line(M,[[0,0,0],[0,y,0]],[.029,.024]);ball(M,0,0,0,.051);ball(M,0,y,0,.043);if(k>=10)line(M,[[0,y,0],[0,y,-.137]],.029)}
    // Reuse the stock internal skeleton, including separate floating ribs and spine.
