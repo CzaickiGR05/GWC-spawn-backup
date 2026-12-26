@@ -1,3 +1,4 @@
+import {atlantis} from './abyss'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
@@ -9,24 +10,15 @@ export function mesh(m,l,t){build(m,g=>{
  const B=(c,x,y,z,w,h,d,b=0)=>ink(c).box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],F?b:0),T=(c,a,b,r,s=r,n=8)=>ink(c).cylinder(a,b,r,s,n),C=(c,x,y,z,r,h,s=r,n=24)=>T(c,[x,y,z],[x,y+h,z],r,s,n),O=(c,x,y,z,r,h=r,d=r,n=12)=>ink(c).sphere([x,y,z],[r,h,d],n),ring=(c,x,y,z,r,h)=>ink(c).torus([x,y,z],[0,1,0],r,h,40)
  function turn(x,y,z,a,f){g.save().translate(x,y,z).rotate(0,a,0);f();g.restore()}
  function rail(x,z,d,y=0){if(!F)return;for(let u=0;u<=d;u+=2)B(S,x,y,z+u,.07,1.1,.07);for(let j of [.42,1.05])B(j>1?W:S,x,y+j,z,.1,.08,.1),T(j>1?W:S,[x,y+j,z],[x,y+j,z+d],.055)}
- // shared stern landing, inclined gangway and flight deck
- if(i===0){let w=18
- B('oceanSteel:#617985',0,-.44,-15,w*2,.44,50,.08);B(S,0,-1,18,19,.99,16,.15);C(D,0,0,17,8.8,.018,8.8,48);ring(Y,0,.02,17,6.8,.13);for(let s of sign){B(W,s*1.6,.024,17,.65,.02,5.8);rail(w*s,-39,48);for(let j=0;j<8;j++)O('+'+L,s*8.6*cos(j*.39),.06,17+8.6*sin(j*.39),.12)}B(W,0,.03,17,3,.02,.66)
- B('oceanWood:#98603c',0,-5.2,47,21,1,10,.14);g.save().translate(0,-2.1,34).rotate(.257,0,0);B(S,0,-.6,0,7,.6,16.7);for(let s of sign)rail(s*3.35,-8,16);g.restore()
- for(let s of sign)for(let x of [5,9]){C(D,s*x,-6,47,.28,2.4);C(W,s*x,-3.7,47,.33,.14)}
+ if(i===0){g.save().translate(0,0,-20).rotate(0,PI/4,0);atlantis(g,l);g.restore()
+ B('oceanSteel:#474851',0,-.6,-.6,9,.6,10,.12)
+ g.save().translate(0,-2.1,12).rotate(.257,0,0);B(S,0,-.6,0,6,.6,16.7);for(let s of sign)rail(s*2.88,-8,16);g.restore()
+ B('oceanSteel:#40434b',0,-5.2,23,14,1,6,.18);for(let s of sign){C(D,s*6,-6,23,.31,2.6);C(W,s*6,-3.4,23,.34,.14)}
  }
  if(i===0||i===11){let gold=i?Y:L,c=i?'oceanWood:#6a3723':'oceanSteel:#334856'
  B(c,0,10,-19,27,1,27);B(c,0,0,-32,26,10,.7);B(c,0,5,-6,6,5,.7)
  for(let s of sign){B(c,s*8,0,-6,10,10,.7);B(c,s*13,0,-19,.7,10,26);B(D,s*3.28,0,-5.6,.84,5,.75,.14);B('+'+gold,s*3.08,.16,-5.18,.12,4.7,.08);B(S,s*8,.3,-5.56,8.5,.21,.5);for(let j=0;j<7;j++)B(i?Y:S,s*(4.2+j*1.3),1,-5.6,.19,6,.38)}
  B(D,0,4.92,-5.45,7.4,.67,1.1,.14);B('+'+gold,0,5.08,-4.87,5.8,.18,.07)
- }
- if(i===0){
- C(D,0,-9,-20,17,8.55,26,40);C(S,0,-2,-20,27,1,26,40)
- // vaulted shell and eight bent outriggers
- C('oceanSteel:#73838e',0,9,-20,22,3,26,48);C(A,0,12,-20,25,3,24,48);ring('+'+L,0,12.4,-20,24.99,.15);g.save().translate(0,15,-20);ink('oceanSteel:'+S).lathe(Array.from({length:13},(_,k)=>[24*cos(k*PI/24),16*sin(k*PI/24)]),F?48:18);g.restore()
- for(let j=0;j<24;j++)turn(0,0,-20,j*PI/12,()=>{B(D,0,12,24.35,.5,3,1);if(F){let pts=[];for(let k=0;k<8;k++)pts.push([0,15+16*sin(k*.2),24*cos(k*.2)]);ink(D).tube(pts,.21,5)}
- if(j%3!==1)return;T(D,[0,13,21],[0,20,36],3,2.4);T(S,[0,21,36],[0,-11,50],2.9,1.5);O(A,0,20,36,3.45);ring('+'+L,0,20,36,3.45,.22);for(let s of sign)T(W,[s*1.8,16,36],[s*1.3,-5,45],.42,.28)})
- C(D,0,29,-20,10,3,7);C(L,0,32,-20,6,.4);C(S,0,32.4,-20,7,2,3);C(S,0,34,-20,.42,9,.1);O('+'+R,0,43,-20,.31)
  }
  if(i===3||i===11){let karst=i===11
  function cliff(x,z,h,r){let a=karst?'oceanRock:#a29574':'oceanCast:#474747';C(a,x,-4,z,r*.75,h*.61,r,9);C(a,x,h*.61-4,z,r,h*.4,r*.65,9);O(G,x,h-4,z,r*.66,r*.33,r*.67,9);if(F)for(let k=0;k<9;k++){let u=x+r*.72*sin(k*.7),v=z+r*.72*cos(k*.7);C(a,u,1,v,r*.24,h*(.7+.23*sin(k*13)),r*.14,6);O('#324f25',u,h*.41,v,r*.31,r*.19,r*.32,7)}}

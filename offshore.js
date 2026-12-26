@@ -1,10 +1,10 @@
 import {sites} from './atlas007'
 export const local=true,schema='bool'
 const groups={}
-let refit=true
+let refit=2
 export function step(dt){
  let a
- if(refit){refit=false;for(let key of [39,40,41]){if(groups[key]){for(let o of groups[key])destroy(o);delete groups[key]}}}
+ if(refit){refit=false;for(let key of [0,1,2,39,40,41]){if(groups[key]){for(let o of groups[key])destroy(o);delete groups[key]}}}
  for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  for(let i of [0,3,11,13]){
  let [,x,z,y]=sites[i],d=a?.space===15?Math.hypot(a.x-x,a.z-z+20):Infinity
@@ -26,10 +26,12 @@ export function step(dt){
  if(!level){add(0,0,0,{pelagic:i});continue}
  if(level===2){if(i===0||i===11){add(0,0,0,{pelagic:i+20});for(let j of [0,1,2])add(0,4,-9-j*9,{color:[.9,.11,i?j===1?317:68:202], 'light/lamp':{range:16,intensity:92,castShadow:false}})}continue}
  if(i===0||i===11){for(let s of [-1,1]){wall(s*8,0,-6,10,10,.7);wall(s*13,0,-19,.55,10,26)}wall(0,0,-32,26,10,.6);wall(0,5,-6,6,5,.65);wall(0,10,-19,26,.5,26)}
- if(i===0){let w=18
- wall(0,-4,-15,w*2,4,50);wall(0,-1,18,19,1,16)
- wall(0,-5.2,47,21,1,10);wall(0,-2.64,34,7,.72,16.65,.257)
- wall(0,0,-36,26,9,7);wall(0,10,-20,33,9,32)
+ if(i===0){
+ wall(0,-1,-.6,9,1,10);wall(0,-5.2,23,14,1,6);wall(0,-2.7,12,6,.6,16.7,.257)
+ function radial(a,r,b,w,h,d,tilt=0){add(Math.sin(a)*r,b+h/2,Math.cos(a)*r-20,{size:[w,h,d],passable:false,rotation:[tilt,a,0],'physics/body':{shape:'box',fixed:true}})}
+ for(let j=0;j<16;j++){let a=j*Math.PI/8;radial(a,11,-1.6,8,1.6,17.6);radial(a,17,21,11,4.55,20);if(j)radial(a,17,0,6.4,11,1);if(j%4===2)radial(a,27,25,3,9,2)}
+ wall(0,-2,-20,7,2,7);wall(0,11,-20,30,12,30);wall(0,25,-20,9,7,9);wall(0,32,-20,15,9,15)
+ for(let j=0;j<4;j++){let a=j*Math.PI/2;radial(a,56,-6,11,45,12,-.245);radial(a,35,21,8,6,27);radial(a+Math.PI/4,20,25,8,5,8);radial(a,7,40,14,1.75,11,.16)}
  }else if(i===3){wall(0,0,-23,46,14,28);wall(-28,0,-37,12,33,14);wall(19,0,-39,23,30,19);wall(0,0,-57,88,37,31)}else{wall(0,0,-49,60,27,33);for(let s of [-1,1])wall(s*23,0,-18,18,17,25)}
  }
  }
