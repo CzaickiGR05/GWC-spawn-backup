@@ -305,7 +305,17 @@ fn crystalSky(ray:vec3f)->vec3f{
  }
  return mix(vec3f(.022,.046,.082),storm,smoothstep(.045,.15,ray.y))+disc;
 }
-fn sky(direction: vec3f) -> vec3f {if(camera.space==18.){return vec3f(.004,.009,.023)+vec3f(.039,.069,.11)*exp(-7.*abs(direction.y));}
+fn sky(direction: vec3f) -> vec3f {
+ if(camera.space==19.){
+ let q=direction.xz/(abs(direction.y)+.091)*.095+vec2f(.0015,-.0028)*camera.time;
+ let stratus=grained(q).x+.48*grained(q*3.2).y+.19*grained(q*11.).z+.08*grained(35.*q).x;
+ let veil=smoothstep(.52,1.22,stratus);
+ let band=exp(-abs(direction.y)*8.);
+ let silver=pow(max(0.,dot(direction,normalize(vec3f(-.66,.25,.91)))),11.);
+ let cloud=mix(vec3f(.34,.435,.51),vec3f(.072,.111,.157),veil)+vec3f(.97,.72,.46)*silver*(1.-veil*.88);
+ return mix(cloud,vec3f(.56,.63,.655),band*.95);
+ }
+ if(camera.space==18.){return vec3f(.004,.009,.023)+vec3f(.039,.069,.11)*exp(-7.*abs(direction.y));}
  if(camera.space==15.){
   let w=spyWeather.land;let u=saturate(dot(direction,sunDirection()));
   let blue=mix(vec3f(.029,.163,.445),vec3f(.212,.326,.455),w.x)*(1.-.81*w.w);
@@ -393,6 +403,19 @@ var<uniform> diveRay:vec4f;fn water(w:Water)->vec4f{
  }
  if(camera.space==18.){let q=w.at;let p=q.xz;let r=reflect(normalize(q-camera.at),w.normal);let shine=pow(saturate(dot(r,normalize(vec3f(.2,.34,1.)))),60.);let c=vec3f(.004,.014,.033)+vec3f(.39,.62,.83)*(shine+.28*watchBeam(q))+vec3f(.025,.89,.78)*exp(-.54*distance(p,diveRay.xy))*diveRay.z+vec3f(.73,.31,.072)*exp(-.87*abs(length(p)-2.8))*abs(w.normal.x)*3.;return vec4f(mix(c,vec3f(.04,.071,.11),smoothstep(15.,58.,length(p))),.89);}
  let surface=waveFinish(w);
+ if(camera.space==19.){
+ let q=w.at.xz;
+ let rip=grained(q*.14-camera.time*.048).x+.42*grained(q*.44).y;
+ let wake=abs(abs(q.x)-2.07-.26*max(0.,q.y));
+ let rush=exp(-wake*1.3)*smoothstep(-5.,0.,q.y)*(1.-smoothstep(6.,23.,q.y));
+ let v=normalize(w.at-camera.at);let r=reflect(v,w.normal);
+ let l=exp(-6.*abs(w.normal.x+.33*w.normal.z));
+ let foam=smoothstep(.88,1.41,rip+.51*rush+max(0.,w.at.y)*.8+.38*abs(w.normal.z));
+ let teal=mix(vec3f(.013,.059,.092),vec3f(.079,.207,.231),.46+.54*w.normal.x);
+ let waterBlue=mix(teal,sky(r),.09+.62*pow(1.-saturate(-v.y),3.)*l);
+ let white=mix(waterBlue,surface.rgb,.18)+foam*(.13+.54*rush)*vec3f(.75,.9,1.);
+ return vec4f(mix(white,vec3f(.52,.61,.65),smoothstep(28.,196.,length(q))),.91);
+ }
  if(camera.space==17.){
  let d=w.at.xz-vec2f(233.,309.);let swirl=sin(d.x*2.+d.y*3.+camera.time)+sin(5.*d.y+w.normal.x*6.)*.45;
  let stain=(1.-smoothstep(1.,6.,length(d)+swirl))*smoothstep(.02,.7,voyage_surfStain(eye_own(camera.thing)));
@@ -511,6 +534,17 @@ fn gLamp(q:vec3f,n:vec3f,p:vec3f)->vec3f{let v=p-q;return vec3f(4.*(.08+max(0.,d
 var<uniform> deckRay:vec4f;
 fn watchBeam(q:vec3f)->f32{let d=q-vec3f(0.,3.,-2.);return smoothstep(.969,.996,dot(normalize(d),normalize(vec3f(deckRay.x,-.15,deckRay.y))))*deckRay.z;}
 fn lit(s: Lit) -> vec4f {
+ if(camera.space==19.){
+ let q=s.at;let n=s.normal;let eye=normalize(q-camera.at);let ref=reflect(eye,n);
+ let rim=pow(1.-saturate(-dot(n,eye)),3.);
+ let wet=(1.-smoothstep(1.21,2.13,q.y))*(1.-smoothstep(.38,.92,s.roughness));
+ let sheen=sky(ref)*(.046+.57*rim)*wet;
+ let amber=max(dot(n,normalize(vec3f(-.66,.52,.91))),0.);
+ let irradiance=vec3f(.51,.61,.72)*(.8+.56*n.y)+vec3f(.81,.62,.4)*amber;
+ let bounce=lamplight(q,n);
+ let co=s.color*(irradiance+bounce)+sheen+s.emissive+vec3f(.12,.17,.19)*rim+.135*s.metalness*sky(ref);
+ return vec4f(mix(co,vec3f(.51,.6,.64),smoothstep(18.,105.,distance(q,camera.at))),1.);
+ }
  if(camera.space==18.){let q=s.at;let lamp=mix(vec3f(1.7,.035,.009),vec3f(1.32,.73,.34),deckRay.z);let d=length(q.xz-vec2f(0.,1.));let light=vec3f(.048,.094,.19)*(.8+.5*s.normal.y)+lamp*exp(-d*.33)*(.72+.46*s.normal.y)+watchBeam(q)*.85;return vec4f(mix(s.color*light+s.emissive,vec3f(.034,.063,.103),smoothstep(4.,47.,distance(camera.at,q))),1.);}
  if(camera.space==15.){
   let n=s.normal;let q=s.at;

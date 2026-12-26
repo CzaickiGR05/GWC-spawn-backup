@@ -1,0 +1,6 @@
+whitecaps:
+  at: [19,0,-16,0]
+  size: [1500,32,1500]
+  rotation: [0,0,0]
+  color: [.49,.058,228]
+  water/body: { waves: [.64,.17], clear: 6 }
