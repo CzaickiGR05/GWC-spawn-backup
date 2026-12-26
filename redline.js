@@ -32,7 +32,7 @@ export function mesh(m,l,t){build(m,g=>{
  for(let d of both){for(let j=1;j<zs.length;j++){
  let a=zs[j-1],b=zs[j],p=(z,i)=>pt(d,z,...bands[i]);for(let i=0;i<coats.length;i++)paint(coats[i]).quad(p(a,i),p(b,i),p(b,i+1),p(a,i+1))
  if(j===zs.length-1)for(let i=0;i<8;i++)paint(dark).quad(p(b,i),p(b,i+1),[0,bands[i+1][0],b],[0,bands[i][0],b]);if(j===1)for(let i=0;i<14;i++)paint(dark).quad(p(a,i),p(a,i+1),[0,...p(a,i+1).slice(1)],[0,...p(a,i).slice(1)])
- paint(ink).quad([0,-.022,a],[0,-.022,b],[d*width(b),-.022,b],[d*width(a),-.022,a]);
+ paint(ink).quad([0,-.022,a],[0,-.022,b],[d*(width(b)-.016),-.022,b],[d*(width(a)-.016),-.022,a]);
  }
  for(let i=0;i<11;i++){let z=5.19-.85*i;B(bone,d*(width(z)-.1),.176,z,.077,.345,.104,.009);L(bronze,[d*(width(z)-.145),.22,z],[d*(width(z)-.13),.22,z],.017)}
  for(let z of [4.96,2,-.26,-2.6]){let x=d*(width(z)-.055);B(iron,x,.431,z,.1,.036,.22,.01);for(let e of both)L(alloy,[x,.45,z+e*.051],[x,.52,z+e*.071],.023);L(alloy,[x,.53,z-.18],[x,.53,z+.18],.027)}
@@ -40,7 +40,7 @@ export function mesh(m,l,t){build(m,g=>{
  let top=[];for(let z of [-3.4,-4.3,-5.1,-5.65,-6.1]){let x=d*(width(z)-.049),a=[x,1.18,z];L(alloy,[x,.38,z],a,.024);top.push(a)}line(alloy,top,.028);line(iron,top.map(([x,y,z])=>[x,y-.28,z]),.012)
  }
  L(teak,[0,-1.86,-4.56],[0,.694,-6.22],.1,.059);L(iron,[0,-1.81,4.6],[0,-1.81,5.81],.08);B(iron,0,-1.68,5.68,.1,.65,.36,.03)
- for(let i=-12;i<=12;i++){let x=.157*i,h=Math.abs(x)+.074,a=-2.5-3.7*((1-h/1.975)/.977)**(1/2.25),b=3+Math.min(2.6,Math.sqrt((1.975-h)*6.76/.12));let col=['@#996a49','@#865d42','@#a27858','@#926449'][Math.abs(i*3)%4];B(col,x,-.048,(a+b)/2,.152,.096,b-a,.005);for(let z of [-3.5,1,3.36,5.21])if(z>a&&z<b){B(dark,x,.001,z+(i%2)*.18,.152,.002,.005);for(let q of both)B(iron,x+.04*q,.002,z+.028+(i%2)*.18,.012,.003,.012)}}
+ for(let i=-12;i<=12;i++){let x=.157*i,h=Math.abs(x)+.088,a=-2.5-3.7*((1-h/1.975)/.977)**(1/2.25),b=3+Math.min(2.6,Math.sqrt((1.975-h)*6.76/.12));let col=['@#996a49','@#865d42','@#a27858','@#926449'][Math.abs(i*3)%4];B(col,x,-.048,(a+b)/2,.152,.096,b-a,.005);for(let z of [-3.5,1,3.36,5.21])if(z>a&&z<b){B(dark,x,.001,z+(i%2)*.18,.152,.002,.005);for(let q of both)B(iron,x+.04*q,.002,z+.028+(i%2)*.18,.012,.003,.012)}}
  // engine grille
  B(ink,0,.009,1.72,1.19,.018,1.36);for(let d of both){B(alloy,d*.565,.026,1.72,.06,.034,1.37,.007);B(alloy,0,.026,1.72+d*.646,1.14,.034,.073,.006);B(iron,.21*d,.025,1.72,.043,.02,1.3)}for(let i=-10;i<=10;i++)B(i%3?iron:'#715444',0,.034,1.72+.057*i,1.084,.022,.029);for(let x of [-.56,.56])for(let i=-2;i<=2;i++)L(bronze,[x,.042,1.72+i*.293],[x,.052,1.72+i*.293],.015)
  // wheelhouse. open casements and a forward door to starboard
