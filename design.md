@@ -757,3 +757,4 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 2026-12-26 • Remove chapter diamonds beside OWLs in World Select to keep franchise LBO buttons clear. Progress remains on the campaign and levels screens.
 
 2026-12-26 • Story / LBO: instead of opening all titles with an optional lead filter, both entrances to a franchise with multiple distinct campaign leads start on a non-looping, swipeable row of the playable models on pedestals. Select a lead to see only their titles. Single-lead franchises still open directly on titles. No changes to free roam loadout.
+2026-12-26 • Match all Story / LBO headers to World Select: spaced white labels and active cyan tab rule, visited tabs return to the corresponding stage. No lead step for a single-character franchise.
