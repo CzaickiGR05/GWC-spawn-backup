@@ -159,7 +159,7 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut===99?0:thing.spider
 function dot(a,x,y,z){return a[0]*x+a[1]*y+a[2]*z+a[3]}
 function bone(P,x,y,z,u=0,v=0,w=0,X=0,Y=0,Z=0){let A=cos(u),B=sin(u),C=cos(v),D=sin(v),E=cos(w),F=sin(w),M=[[C*E+D*B*F,-C*F+D*B*E,D*A,0],[A*F,A*E,-B,0],[-D*E+C*B*F,D*F+C*B*E,C*A,0]];return P.map(p=>{let r=M[0].map((_,i)=>p[0]*M[0][i]+p[1]*M[1][i]+p[2]*M[2][i]);r[3]=dot(p,x+X,y+Y,z+Z)-dot(r,x,y,z);return r})}
 const I=[[1,0,0,0],[0,1,0,0],[0,0,1,0]]
-function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0,t=v.spPhase||0,h=sin(t*PI),r=T*t,speed=v.story===11&&p.inquiry?p.inquiry.run||0:Math.hypot(g.x||0,g.z||0),stride=min(1,speed/5),run=b.stride=(b.stride??stride)+(stride-(b.stride??stride))*(1-Math.exp(-dt*17)),m=b.cycle=((b.cycle||0)+dt*(5+run*6+min(4,max(0,speed-6)*.54)))%T,q=sin(m),air=v.story===11&&p.inquiry?p.inquiry.air:g.airborne,sw=g.swims,seat=v.seat,B=[],lift=0,tilt=0,spin=0,roll=0,bend=-.04-.22*run,twist=-.11+.2*q*run,look=.07,duck=k===25?1:k===9?h:0
+function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0,t=v.spPhase||0,h=sin(t*PI),r=T*t,speed=v.story>=11&&p.inquiry?p.inquiry.run||0:Math.hypot(g.x||0,g.z||0),stride=min(1,speed/5),run=b.stride=(b.stride??stride)+(stride-(b.stride??stride))*(1-Math.exp(-dt*17)),m=b.cycle=((b.cycle||0)+dt*(5+run*6+min(4,max(0,speed-6)*.54)))%T,q=sin(m),air=v.story>=11&&p.inquiry?p.inquiry.air:g.airborne,sw=g.swims,seat=v.seat,B=[],lift=0,tilt=0,spin=0,roll=0,bend=-.04-.22*run,twist=-.11+.2*q*run,look=.07,duck=k===25?1:k===9?h:0
  if(k===1||k===2){tilt=v.spLean??.35;bend=.13;twist=k===1?.33:-.33}
  if(k===3||k===10||k===19){tilt=-r;bend=-.57*h;lift=k===10?-.42*h:k===19?.49*h:0;roll=k===19?.65*h:0}
  if(k===4){tilt=-2.99;bend=-.08}
@@ -225,7 +225,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(scoot){[U,Y,F]=reachBar(seat,s,1.044,-.25,.16*bar,.204,.324,.283,.331);W=R=J=0;L=1.206;K=-1.33;H=.095;shot=false;fist=1.39}
  if(k===26){L=(gw?1.12+s*.46:1.51+s*.22)*t;K=-(gw?1.91:2.14)*t;H=.18+.51*t;U=(gw?-1.03+s*.48:s>0?1.21:-.94)*t;W=.22+(gw?.83:.34)*t;F=.26;fist=.04}
  if(k===29){U=.61+1.11*h;W=.13;F=1.31*(1-h);L=.4*h;K=-.66*h;fist=0}
- if(k===26&&v.story===11){U=.74;W=.11;F=.23;L=1.84+s*.43;K=-2.37;H=.49}
+ if(k===26&&v.story>=11){U=.74;W=.11;F=.23;L=1.84+s*.43;K=-2.37;H=.49}
  if(k===27){U=gw?2.8:s>0?2.85:-.71;W=gw?.25:.49;L=s>0?.98:-.42;K=s>0?-1.27:-.34;F=.22;H=.21;fist=.08}
  if(k===28){U=gw?.33+s*.81*h:.38+.88*h;F=gw?.15:.42+.94*h;W=gw?1.42:.95-.71*h;L=gw?s*1.41*h:.46+1.78*h;K=gw?-.11:-.61-1.91*h;H=gw?.22+.28*h:.46;fist=.12;R=-.25}
  if(k===1||k===2){b.lastLine=time.now;b.lineSide=k===1?-1:1;[L,K,H,toe]=swingLeg(v,s,gw?1:0)}
@@ -266,7 +266,7 @@ on('frame',(now,elapsed)=>{
   b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
   b.turn65=max(-1,min(1,turn*2));b.riding=!!seat
   b.at=seat?.wet||seat?.xrState||seat?.dbFive?[p,0,-.91,0]:seat?.modular?[p,0,-.9,0]:seat?.coupe?[p,0,-.54,0]:seat?.motorArt===44?[seat,-.11,.216,.08]:seat?.motorArt===40?[seat,0,.07,.16]:seat?.motorArt===26?[seat,0,-.03,.18]:seat?.motorArt===24?[seat,0,-.063,.18]:seat?.motorArt===16?[seat,-.347,-.071,.123]:seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
-  if(v.story===11&&p.inquiry?.stage==="live"&&p.inquiry.beat!==1){let a=b.at,u=b.glide;if(u&&u[0]===a.space){let h=1-Math.exp(-19*dt);a.x=u[1]+(a.x-u[1])*h;a.y=u[2]+(a.y-u[2])*h;a.z=u[3]+(a.z-u[3])*h}b.glide=[a.space,a.x,a.y,a.z]}else b.glide=null
+  if(v.story>=11&&p.inquiry?.stage==="live"&&p.inquiry.beat!==1){let a=b.at,u=b.glide;if(u&&u[0]===a.space){let h=1-Math.exp(-19*dt);a.x=u[1]+(a.x-u[1])*h;a.y=u[2]+(a.y-u[2])*h;a.z=u[3]+(a.z-u[3])*h}b.glide=[a.space,a.x,a.y,a.z]}else b.glide=null
   const retro=b.spiderBody.cut===29,hold=1/(b.spiderBody.poses1967.value||8),elapsedPose=(b.exposure||0)+dt
   const state=v.spPose+100*(+!!p.motion.move.airborne)+200*(+!!seat)
   if(!retro||state!==b.celState||elapsedPose>=hold){

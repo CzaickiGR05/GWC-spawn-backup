@@ -766,3 +766,5 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 
 2026-12-26 • Chase correction: forward runs toward the sedan (-Z), back brakes and releases web tension, even holding swing.
 2026-12-26 • Dive near sedan to intercept early or at lot. Skippable roof ride through loading door, zip to rafters at checkpoint 3.
+
+2026-12-26 • Neighborhood Watch: story 12 / space 24 only, gated by bit 10. Map selects six jobs, four zips then mount and leap, three patrols, return to Bugle. My tuning: 100 HP captain, 15 cap above 5.
