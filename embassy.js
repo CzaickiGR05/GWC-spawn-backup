@@ -1,7 +1,7 @@
 import {institute} from './institute'
 import {sites,height,clearance} from './atlas007'
 export const schema='bool',local=true
-let active=new Map(),firstMarket=true,rebuildWalls=12
+let active=new Map(),firstMarket=true,rebuildWalls=13
 const ids=[5,6,8,9,10,14,21,22,23,24,25,26,27]
 const lots={5:[0,-47],6:[0,-30],8:[0,0],9:[12,-39],10:[0,0],14:[0,-28],21:[-21,-55],22:[0,-42],23:[-20,-43],24:[0,-38],25:[-29,-45],26:[0,-38],27:[0,-35]}
 const labels={5:'K A P A L I Ç A R Ş I',6:'J A N U S',8:'OLYMPATEC MEDITATION INSTITUTE',9:'PALACIO NACIONAL',21:'YEREBATAN SARNICI',23:'S İ R K E C İ',}
@@ -18,7 +18,7 @@ export function step(){if(firstMarket||rebuildWalls){rebuildWalls=false;firstMar
  if(d<reach&&!row){row=[spawn({embassy:true,consulate:i,at:[15,x,y,z],rotation:[0,yaw,0],passable:true})];active.set(i,row)}
  if(!row)continue
  if(d<(i===6?365:i===14||i===8?260:154)&&row.length===1){row[0].passable=false
- if(i===8){institute(null,(u,v,w,L,H,D,r=0)=>row.push(spawn({embassy:true,passable:false,at:[15,x+u,y+v+H/2,z+w],rotation:[r,0,0],size:[L,H,D],'physics/body':{shape:'box',fixed:true}})));for(let u of [-24,0,20,31,43])for(let w of [-29,-47,-65])row.push(spawn({embassy:true,passable:true,at:[15,x+u,y+8,z+w-46],color:[.91,.043,220],'light/lamp':{range:23,intensity:190,castShadow:false}}))}
+ if(i===8){institute(null,(u,v,w,L,H,D,r=0)=>row.push(spawn({embassy:true,passable:false,at:[15,x+u,y+v+H/2,z+w],rotation:[r,0,0],size:[L,H,D],'physics/body':{shape:'box',fixed:true}})));for(let u of [-24,0,20,31,43])for(let w of [-29,-47,-65])row.push(spawn({embassy:true,passable:true,at:[15,x+u,y+8,z+w-46],color:[.91,.043,220],'light/lamp':{range:23,intensity:110,castShadow:false}}))}
  if(i===10||i===25){if(i===10)for(let s of [-1,1])for(let j=0;j<4;j++)row.push(spawn({embassy:true,passable:true,at:[15,x+s*9,y+4.1,z-9-j*10],color:[.8,.16,46],'light/lamp':{intensity:72,range:11,castShadow:false}}))}
  let [h,b,w]=({5:[7,22,110],6:[6,11,83],8:[8.92,10.05,81],9:[9,13,86],21:[5,9,71],23:[9,17,125],25:[8,25,99]})[i]||[4,7,100]
  if(labels[i])row.push(spawn({embassy:true,passable:true,at:[15,x,y+h,z+b+.4],rotation:[0,0,0],text:labels[i],style:`font:900 ${w}px ${i===8?"sans-serif":"Georgia"};letter-spacing:.09em;color:${i===8?"#ddc4a9":"#ffdf90"};text-shadow:0 0 10px #d55613,0 2px 3px #140e1b;white-space:pre`}))
