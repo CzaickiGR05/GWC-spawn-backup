@@ -1,3 +1,3 @@
-export const schema='bool',local=true,vertexCount=6,bounds=6,pipeline={blend:'alpha',depthWriteEnabled:false}
+export const schema='bool',local=true,vertexCount=6,bounds=6,pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
 export const shader=`fn vertex(v:VertexInput,k:Thing)->VertexOutput{let q=quad(v.vertexIndex);return VertexOutput(toWorld(vec3f(q.x-.5,.5-q.y,0.),k),q);}struct VertexOutput{at:vec3f,uv:vec2f}
 fn fragment(c:VertexOutput)->vec4f{let t=camera.time*6.+c.at.x;let h=1.-c.uv.y;let x=c.uv.x*8.;let a=sin(x*4.+sin(t+h*7.))*sin(t*1.3-h*12.)+.6*sin(x*9.+t-h*9.);let f=1.-h*1.45-abs(x-4.)*.18+a*.26;return vec4f(mix(vec3f(.12,.05,.03),vec3f(5.,.29+f*f*2.,.027),smoothstep(-.07,.12,f)),smoothstep(-.36,.18,f));}`
