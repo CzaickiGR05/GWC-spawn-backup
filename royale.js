@@ -16,6 +16,14 @@ export function mesh(m,l,t){build(m,g=>{
  function pillar(x,z,h){p(w,x,.12,z,.54,h-.65,.4);for(let [r,y,k] of [[.84,.03,.31],[.73,.33,.21],[.58,.54,.22],[.5,h-.72,.17],[.61,h-.56,.21],[.78,h-.35,.32]])p(y===.54||y===h-.56?gold:iv,x,y,z,r,k);b(w,x,h-.1,z,1.62,.25,1.62,.04)}
  function dome(x,y,z,r){p(w,x,y,z,r,.85);p(sl,x,y+.85,z,r*1.05,.48);ball('#247274',x,y+.96,z,[r,r*1.13,r]);for(let i=0;i<14;i++){let a=i*T/14,A=[];for(let k=0;k<=10;k++){let f=pi*k/20;A.push([x+r*1.006*cos(f)*sin(a),y+.96+r*1.14*sin(f),z+r*1.006*cos(f)*cos(a)])}paint(gold);g.tube(A,.079,5)}p(gold,x,y+1+r*1.13,z,.48,2.4,.035);ball(gold,x,y+2+r*1.13,z,.4)}
  if(id===0){
+ if(near)for(let s of S){
+ for(let j=0;j<6;j++){let x=s*(19+j*10),z=11;p(blk,x,.05,z,.23,.28);p(blk,x,.3,z,.137,3.42,.073);for(let h of [.42,.63,3.34,3.78])p(gold,x,h,z,.145,.075);p(blk,x,3.78,z,.17,.24,.32);p(lit,x,4,z,.227,.59,.3,6,2);p(blk,x,4.59,z,.39,.37,.045,6);ball(gold,x,5,z,.068);for(let a=0;a<6;a++){let t=a*T/6;rod(blk,[x+.227*sin(t),4,z+.227*cos(t)],[x+.305*sin(t),4.59,z+.305*cos(t)],.025)}
+ if(j===0)continue;let u=x-4*s;p(gold,u,0,6,.11,.85);p(w,u,.84,6,.72,.09);p(wood,u,.9,6,.045,2.1);p(j%2?jade:red,u,2.47,6,1.97,.59,.07,10);for(let a of S){p(wood,u+a*1.17,.04,6,.069,.46);p(red,u+a*1.17,.49,6,.36,.11);b(wood,u+a*1.47,.48,6,.1,.61,.59,.046)}for(let a of S){p(w,u+a*.31,.93,6,.119,.029);p(w,u+a*.31,.95,6,.068,.102,.08);p(wood,u+a*.31,1.052,6,.062,.005)} }
+ let X=s*4.4;b(wood,X,.06,3,1.04,1.12,.65,.04);b(gold,X,1.14,3,1.11,.06,.72,.016);b(red,X,.2,3.326,.81,.83,.032);p(gold,X,.4,3.35,.06,.46);b(w,X,1.2,3,.56,.04,.38);p(gold,X+.37,1.19,3,.087,.1,.024)
+ for(let j=0;j<8;j++){let x=s*(15+j*5.45);for(let y of [1.36,8.71]){for(let k of S){for(let u=0;u<4;u++)p(u%2?red:'#78152a',x+k*(1.16+u*.126),y+.07,-11.39,.092,3.63,.077,7);b(gold,x+1.42*k,y+1.74,-11.3,.52,.12,.19)}for(let u=-2;u<3;u++)ball(lit,x+u*.26,y+3.31-.23*Math.abs(u),-11.29,[.05,.16,.06],1.4)}}
+ for(let j=0;j<5;j++){let y=1+j*.83;b(gold,s*3.03,y,-8,.084,.066,2.7)}b(gold,s*3.02,1,-6.83,.093,1.15,.099)
+ for(let j=0;j<3;j++)b(w,s*8,.06,-4.56-j*.43,6,.14*(1+j),.46,.036)
+ }
  // South front. Axial ballroom with twin conservatories, mansards and lanterns.
  b(w,0,-.17,-21,171,.21,118);for(let x=-78;x<=78;x+=6)b(iv,x,.04,-1,.085,.016,46)
  for(let z=-6;z<20;z+=5)b(iv,0,.04,z,152,.016,.076)
@@ -54,8 +62,8 @@ export function mesh(m,l,t){build(m,g=>{
  if(id===12){p(sl,0,0,0,.14,.86);p(w,0,.85,0,.84,.09);p(gold,0,.92,0,.04,1.4);p(red,0,2.23,0,1.66,.53,.08,12);return}
  if(id===13){b(sl,0,-.39,0,7,.39,12,.11);for(let s of S){b(gold,3*s,0,0,.2,.04,12);b(lit,3.26*s,.1,0,.12,.13,11,.03,2)}return}
  if(id===14){for(let j=-5;j<=5;j++){let x=j*8,h=12+(j*73+420)%12;b(j%2?w:iv,x,-7,0,8,h+7,13);b('#b35334',x,h,0,8.6,1,13.6);for(let y=2;y<h-2;y+=3)for(let k of S)b(blue,x+k*1.56,y,6.58,1.62,2.1,.2)}return}
- if(id===15){b(wood,0,0,0,10,.42,38);for(let j=-17;j<=17;j++)b(iv,0,.42,j,10,.014,.035);for(let j=-4;j<=4;j++)for(let s of S)p(wood,4.75*s,-11,j*4,.19,12);return}
- if(id===16){ball(w,0,0,0,[4.2,2,15]);b(w,0,1,0,6,2,17,.48);b(blue,0,2.51,0,5.75,1.25,12,.26);b(w,0,3.7,0,6,.37,13,.15);p(blk,0,4,0,.12,6);return}
+ if(id===15){if(near)for(let a of S){for(let j=-3;j<=3;j++){let x=4.67*a,z=j*5;p(wood,x,-3,z,.24,4.12);p(blk,x,1.1,z,.29,.13);if(j<3){paint(iv);g.tube([[x,1,z],[x,.78,z+2.5],[x,1,z+5]],.043,7)}b(blk,x,.43,z,.48,.13,.74,.04);b(gold,x,.58,z,.14,.1,.92,.04);if(j%3===0){g.save().translate(x-a*.31,.96,z).rotate(0,0,1.57);ring('#da4315',0,0,0,.39,.117);for(let k of S)b(w,.39*k,-.12,0,.23,.24,.16,.04);g.restore()}}}b(wood,0,0,0,10,.42,38);for(let j=-17;j<=17;j++)b(iv,0,.42,j,10,.014,.035);for(let j=-4;j<=4;j++)for(let s of S)p(wood,4.75*s,-11,j*4,.19,12);return}
+ if(id===16){if(near){for(let a of S){for(let j=-5;j<=5;j++){let z=j*2,x=a*Math.sqrt(1-z*z/225)*3.6;rod(gold,[x,1,z],[x,2.24,z],.045);if(j<5)rod(gold,[x,2.24,z],[a*Math.sqrt(1-(z+2)**2/225)*3.6,2.24,z+2],.052);rod(blk,[x*1.16,.48,z],[x*1.16,.48,z+.24],.14);if(Math.abs(j)<3)b(w,a*2.89,2.5,z,.12,1.24,.15)}}p(w,0,4,0,1,1,.58);b(blk,0,7,0,4,.18,.33);ball(red,0,10,0,.11,2)}ball(w,0,0,0,[4.2,2,15]);b(w,0,1,0,6,2,17,.48);b(blue,0,2.51,0,5.75,1.25,12,.26);b(w,0,3.7,0,6,.37,13,.15);p(blk,0,4,0,.12,6);return}
  if(id===17){b(iv,0,0,0,51,16,40);b(blue,0,0,20,45,13,.42);b(sl,0,16,0,53,1,42);for(let j=-3;j<=3;j++)p('#dddddb',j*6,0,-32,2.67,7);return}
  if(id===18){b(blk,0,0,0,.36,.56,.21);for(let j=-2;j<=2;j++){b(w,0,.59+j*.005,0,.32,.006,.19);p(red,.25,.59,0,.075,.13)}return}
 },surfaces,{},l)}

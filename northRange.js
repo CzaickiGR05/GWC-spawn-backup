@@ -18,6 +18,13 @@ function roof(x,y,z,w,d,h,c){set(wood);for(let k of S){let v=z+k*(d/2-.68);g.tri
 function pine(x,z,h){r(wood,x,0,z,.2,h,.08,6);for(let k=0;k<3;k++)r(['#16332e','#244936','#486347'][k],x,h*(.13+k*.2),z,h*(.26-k*.045),h*.5,0,8)}
 if([1,4,15].includes(i)){
  let a=i===1,q=i===15,c=a?rust:q?wall:snow
+ if(near){for(let s of S){
+ for(let j=0;j<4;j++){let z=-11-j*5;for(let y of [.57,6.35,7.15])b(steel,s*12.32,y,z,.24,.16,4.95);b(steel,s*12.19,4,z,.49,8,.38);b(dark,s*12,3,z,.5,1.6,.75,.08);b(gold,s*11.7,3.49,z,.11,.41,.44)}
+ for(let j=0;j<3;j++){let x=s*(5.3+j*2.86);b(steel,x,1.96,-5.07,.37,3.92,.59,.05);b(dark,x,4.06,-4.98,.53,.43,.89,.08);line(glass,[x,4,-4.56],[x,4,-4.41],.116);for(let y=0;y<8;y++)b(steel,x+.69,.66+y*.41,-5.27,.79,.086,.28)}
+ if(q){for(let x of [4.15,6.49,8.83]){b(steel,x*s,.57,-2.65,.41,1.12,1.62,.094);b(glass,x*s,1.16,-2.36,.35,.08,.44);b('#7efcff',x*s,1.2,-2.27,.18,.05,.09);line(steel,[x*s,.8,-2.36],[(x+.94)*s,.8,-2.36],.044)}
+ for(let k=0;k<3;k++){let x=s*(13+6*k);b(steel,x,34,-55,4.3,2,4,.14);for(let a=0;a<12;a++)b(dark,x,33.23+.13*a,-52.94,3.74,.071,.13);r(steel,x,35,-55,1.33,.36);r(dark,x,35.35,-55,1.15,.09)}
+ for(let u=0;u<4;u++){let x=s*(14+4.45*u);b(wall,x,3.99,-13.84,.59,8,.83);b(glass,x+1.32*s,4.7,-13.82,2.11,4.29,.47);for(let y=0;y<6;y++)b(steel,x+1.32*s,3+y*.63,-13.54,2.16,.046,.14)}
+ }}if(q){r(steel,0,73,-45,3,.42);for(let s of S)line(steel,[s*1.6,73,-45],[0,78,-45],.16);b(steel,0,78,-45,11,1.8,.49,.24);for(let j=-6;j<=6;j++)b(dark,j*.8,78,-44.74,.08,1.6,.07)}}
  b(a?steel:wall,0,0,-16,27,.1,34);b(c,0,9,-20,27,2,29,.2);b(c,0,4,-34,27,8,1);b(dark,0,6,-6,6,4,1)
  for(let s of S){b(c,s*13,4,-20,1,8,28);b(c,s*8,4,-6,10,8,1);b(steel,s*3.05,2,-5.44,.25,4,.32);for(let y of [.44,1.04,6.38,7.22])b(q?steel:dark,s*8.15,y,-5.48,9.94,.05,.05);b(dark,s*3.83,1.43,-5.37,.52,.79,.33,.06);b(trimLight(a),s*3.83,1.62,-5.18,.29,.15,.05);b(a?gold:'#7efcff',s*3.04,2,-5.25,.09,3.94,.07);b(a?dark:glass,s*8.2,4,-5.44,8.9,3.9,.18);for(let u=4;u<=12;u+=2)b(c,s*u,4,-5.27,.17,4,.2)}
  b(steel,0,4.1,-4.9,7,.3,2.2,.06);print(q?2:a?0:1,0,5.23,-5.31,9)
@@ -30,7 +37,7 @@ if([1,4,15].includes(i)){
  for(let s of S){b(trim,s*5,.084,-20,.08,.01,26);for(let z=-9;z>-34;z-=4){b(steel,s*12.1,4,z,.65,8,.5);b(dark,s*6,7.4,z,12,.5,.47);b(a?gold:'#7efcff',s*6,7.11,z,8,.1,.24);b(q?dark:a?rust:glass,s*12.37,3.3,z-1.9,.21,6.5,3.6)}
  for(let z of [-13,-24]){let x=s*9;if(a){r(rust,x,0,z,1.6,5,2);r(steel,x,4.75,z,2.2,.4);r('#ff5411',x,5.15,z,2,.07);r(rust,x,6,z,2,2,.65);b('#ff5411',x,2,z+1.7,1.3,.5,.3);for(let j=0;j<4;j++)b('#efa61d',x+.4*j-.6,.29,z+2.4,.35,.45,.85,.06)}else{b(q?steel:snow,x,.66,z,3,1.2,6,.2);b(q?dark:wood,x,1.31,z,3.1,.17,6.1,.06);for(let j=-2;j<3;j+=2){b(q?dark:snow,x,2,z+j,.23,1.36,1.7,.06);b(glass,x-s*.126,2,z+j,.04,1,1.56);for(let k=0;k<5;k++)b('#7efcff',x-s*.15,2.3-.14*k,z+j,.02,.026,1-.5*Math.sin(k));b(steel,x-s,1.45,z+j,.53,.1,1)}}}
  if(q){for(let k=0;k<7;k++){b(steel,s*(.66+k*1.35),3,-33.3,1.23,5,.14);b(dark,s*(.66+k*1.35),3,-33.18,1,4.85,.14)}b(steel,s*3,6,-23,.12,.14,19);for(let k=0;k<12;k++)b(snow,s*4,.09,-10-k*2,1,.01,.08)}
- if(i===104){for(let k=0;k<3;k++)b('#296969',s*10,1.6+k*.23,-31,3,.2,1,.08);b(snow,s*10,.81,-31,3,1.5,1)}}
+ if(q&&near){for(let j=0;j<3;j++){let x=s*11.86,z=-10-j*2;b(dark,x,1.53,z,1,3,1.78,.07);for(let k=0;k<13;k++){let y=.25+k*.21;b(steel,x-.52*s,y,z,.09,.13,1.64);for(let t=0;t<3;t++)b(t===1?gold:trim,x-.58*s,y,z+.42+t*.11,.045,.062,.059)}}}if(i===104){for(let k=0;k<3;k++)b('#296969',s*10,1.6+k*.23,-31,3,.2,1,.08);b(snow,s*10,.81,-31,3,1.5,1)}}
 }else if(i===16||i===7){let swiss=i===7
  function house(x,z,w,d,c,top){b(c,x,4,z,w,8,d);roof(x,8,z,w+2,d+2,4,top);b(rock,x+w*.31,10,z-2,1.6,7,1.4);b(wood,x,1.53,z+d/2,2,3.1,.47);for(let u=-w/2+2;u<w/2;u+=3.5)for(let y of [2,5.7]){if(y===2&&Math.abs(u)<2)continue;let f=z+d/2;b(snow,x+u,y,f,1.7,2.5,.26);b(glass,x+u,y,f+.16,1.39,2.2,.18);b(snow,x+u,y,f+.27,.08,2.2,.08);b(snow,x+u,y,f+.27,1.45,.08,.08)}if(swiss){b(wood,x,4,z+d/2+.6,w,.35,2);b(wood,x,5,z+d/2+1.6,w,.14,.17);for(let u=0;u<w;u+=.6)b(wood,x-w/2+u,4.5,z+d/2+1.6,.15,1,.15)}else for(let s of S){r(rock,x+s*w*.46,0,z+d/2,2,11);r(dark,x+s*w*.46,11,z+d/2,2.35,6,0)}}
  if(swiss){for(let x of [-13,13,36,-36])for(let z of (x===-36?[-54]:[-26,-55]))house(x,z,15,14,z===-26?wood:'#efdeb7',x>0?snow:dark);print(4,13,7.5,-17,12);line(dark,[-45,14,-40],[45,86,-78],.1);for(let s of S){for(let k=0;k<6;k++){let x=s*(8+k*8),h=84+18*Math.sin(x);r(rock,x,0,-74,10,h,7,7);r(snow,x,h,-74,7,9,1,7)}for(let k=0;k<6;k++)pine(s*(20+5*k),-40,10+3*Math.sin(k))}
