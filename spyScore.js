@@ -18,8 +18,9 @@ function fade(param,n,s){param.setTargetAtTime(n,c.currentTime,s)}
 function filter(to,hz){let f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=hz;f.Q.value=-4;f.connect(to);return f}
 // A short, rolled minor-major ninth under a stereo surge of air & water.
 let preview,watch
+export function watchLoop(){return watch?.of}
 export function hoverSpy(active){
- if(active&&!watch)watch=sound(stroll,null,{loop:true,gain:.29,group:"music"})
+ if(active&&!watch?.of?.sound?.loop)watch=sound(stroll,null,{loop:true,gain:.29,group:"music"})
  if(!active&&watch){watch.stop(.21);watch=null}
  if(active===!!preview)return
  if(!active){fade(preview.gain,0,.048);preview=null;return}

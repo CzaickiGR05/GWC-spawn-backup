@@ -10,7 +10,7 @@ import {cue} from './menuTone'
 import {sound} from './heroMix'
 const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3','cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3','cdn/hub-base-track-quiet-npbk0hzg.mp3','cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3','cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3','cdn/music-late-for-work-jerry-goldsmith-fsojviqo.mp3','cdn/can-u-sleep-with-me-ambient-knt009nx.mp3']
 import {theme} from './midScore'
-import {hoverSpy} from './spyScore'
+import {hoverSpy,watchLoop} from './spyScore'
 tracks[7]=theme
 const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1,3,1],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
 const orders=['Franchise A–Z','Franchise Z–A','World name A–Z','Recently visited','Original order']
@@ -99,7 +99,8 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.cleanCount){destroy(ui);ui
  if(!modal&&sortCursor<0&&row.length){let move=d=>choose(row[(row.indexOf(chosen)+d+row.length)%row.length],Math.abs(d)===1?d:undefined);if(key==='left'||key==='right')move(key==='left'?-1:1);if(key==='random')move(1+Math.floor(Math.random()*Math.max(1,row.length-1)));if(key==='go'){zoom=.001;zoomStart=time.now;cue(3)}
  if(pointer.wheel||time.now>until&&(v.lt.held||v.rt.held||key==='up'||key==='down')){scrub(pointer.wheel<0||v.lt.held||key==='up'?-1:1);until=time.now+.18;pointer.wheel=0}
  if(pointer.down){if(!drag)drag={x:pointer.x,y:pointer.y,target:shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<1)?.miniature};if(drag.target>=1000)drag.target%=1000;let dx=pointer.x-drag.x;if(Math.abs(dx)+Math.abs(pointer.y-drag.y)>10)drag.moved=true;if(row.length>20&&canvas.width>canvas.height&&pointer.x<canvas.safeArea[0]+canvas.width*.04){let a=Math.floor((pointer.y/canvas.height-.2)*46);let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[a]);if(i!=null&&chosen!==i)choose(i)}else if(Math.abs(dx)>62){move(dx<0?1:-1);drag.x=pointer.x}}else drag=null}
- let active=row.length?chosen:-1;if(playing!==active||active===7&&music?.name!==theme||active===6&&!valleyTrack||active===5&&music&&!ui?.newTheme){music?.stop(.4);playing=active;valleyTrack=active===6;music=active<0||active===8?null:sound(tracks[active]||'cdn/music-majestic-dimensional-odyssey-slow-orchestral-synth-strings-brass-arpeggios-sweeping-title-theme-loop.mp3',null,{loop:true,gain:.32,group:'music'})}
+ let active=row.length?chosen:-1
+ menuTrack(active)
  let token=['storyInline',!!centered(),worlds[7].name,worlds[3].name,sortCursor,active,id,v.padCheck.label,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token&&shards.every(o=>o.boundWorld))return;sig=token
  // Never reassign the mesh key of a live shard, even on a filter change.
  shards=shards.filter(o=>{if(row.includes(o.miniature)&&o.boundWorld)return true;destroy(o);return false})
@@ -173,20 +174,36 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  }
  }
  ui=spawn({style:'position:absolute;inset:0;font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.cleanCount=true;ui.newTheme=true;ui.searchCentered=true;present(modal?'world/search':'world',ui,modal)}
-let valleyTrack=false
 
-// One music handle follows an archive even when the diorama itself has gone.
-export function archiveScore(p,franchise){
- const active=p.voyage.mode===6&&franchise?worlds.findIndex(w=>w.profile===franchise.franchiseId):-1
- if(active<0){
-  if(p.lboScore&&p.voyage.mode!==2){hoverSpy(false);music?.stop(.25);music=null;playing=-1}
-  p.lboScore=false;return
+
+// Both surfaces select the same loop; prefer the actual attached sound to a cached index.
+function menuTrack(index){
+ const name=tracks[index]
+ if(music?.of?.sound?.loop?.name!==name||playing!==index){
+  music?.stop(.18);music=null;playing=index
  }
- p.lboScore=true
- hoverSpy(active===8)
- if(playing!==active){music?.stop(.25);music=null;playing=active}
- if(active!==8){
-  if(!music||music.playing===false)music=sound(tracks[active],null,{loop:true,gain:.32,group:'music'})
-  else music.gain=.32
+ if(name&&!music)music=sound(name,null,{loop:true,gain:.32,group:'music'})
+}
+export function archiveScore(p,franchise){
+ const world=p.voyage.mode===2
+ const active=p.voyage.mode===6&&franchise?worlds.findIndex(w=>w.profile===franchise.franchiseId):-1
+ p.lboScore=active>=0
+ if(!world){
+  hoverSpy(active===8)
+  menuTrack(active)
+  if(music)music.gain=.32
+ }else if(!sky&&ringHome){
+  // One tick on the way back from a direct archive, before the ring is rebuilt.
+  hoverSpy(ringHome.chosen===8);menuTrack(ringHome.chosen)
+ }
+ const menu=world||p.lboScore
+ const keep=music?.of,spy=watchLoop()
+ // Old local menu sounds can outlive the handle that started them after a live edit.
+ // Never retire the world or mission score outside these menus.
+ for(const t of having('sound/loop')){
+  if(t===keep||t===spy)continue
+  const l=t.sound.loop
+  if(l.group!=='music')continue
+  if(menu||(l.gain===Math.fround(.32)&&tracks.includes(l.name))){l.gain=0;destroy(t)}
  }
 }
