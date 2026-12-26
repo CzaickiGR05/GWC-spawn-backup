@@ -69,11 +69,11 @@ export function lastCrew(p,add){
    const turns=o.lastTurns||(o.lastTurns={}),w=1-Math.exp(-dt*(held?33:18))
    function set(name,x,y=0,z=0){const v=turns[name]||(turns[name]=[x,y,z]);v[0]+=(x-v[0])*w;v[1]+=(y-v[1])*w;v[2]+=(z-v[2])*w;pose(o,name,...v,1,false,true)}
    let sway=S(3.3*u),step=S(6.283*stride)*pace,pull=S(h*6.283),dip=a==='grab'?S(Math.PI*f):0
-   let bow=swim?-.59:held?.34*aim-.05+.087*kick:brace?-.32:climb?-.09:a==='throw'?-.12-.31*S(f*Math.PI):a==='scramble'?.13:-.136-.58*dip
+   let bow=swim?-.49:held?.34*aim-.05+.087*kick:brace?-.32:climb?-.09:a==='throw'?-.12-.31*S(f*Math.PI):a==='scramble'?.13:-.136-.58*dip
    if(!held&&!swim){let side=S(heading||0),face=C(heading||0);bow+=.32*((pitch||0)*face+(roll||0)*side)}
    let twist=held?-.148:climb?.166*pull:.153*step,bank=brace?.14*sway:climb?.125*pull:.04*sway
    set('hips',swim?-.19:0);set('spine',bow*.43,twist*.36,bank*.5);set('chest',bow*.57+.018*S(5*u),twist*.64,bank*.5)
-   set('head',swim?.58:held?(reload?-.41:aim*.61):climb?.42:-.22*dip+.043*sway-.44*bow,held?-twist:swim?.46*S(2*u):.28*S(1.6*u),-bank)
+   set('head',swim?.92:held?(reload?-.41:aim*.61):climb?.42:-.22*dip+.043*sway-.44*bow,held?-twist:swim?(o===matt?1:-1)*(.44+.14*S(2*u)):.28*S(1.6*u),-bank)
    for(let d of [-1,1]){
     let side=d>0?'right':'left',lift=Math.max(0,d*C(stride*6.283))*pace
     let bend=held?.39+d*.172:brace?.63:climb?.56-.35*d*pull:.21+.24*dip+.44*lift
