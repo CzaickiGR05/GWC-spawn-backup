@@ -14,6 +14,6 @@ fn fragment(c:VertexOutput)->vec4f{
  if(k<3.5){return vec4f(2.,1.41,.78,edge*smoothstep(.69,.97,d));}
  if(k<5.5){let p=abs(u);let line=step(.75,max(p.x,p.y))*step(min(p.x,p.y),.41);return vec4f(select(vec3f(.04,2.,.39),vec3f(2.,.53,.04),k>4.5),.93*line+.2*step(.5,sin(u.y*57.+t*10.)));}
  let w=d+.055*sin(14.*u.x+t*4.)*sin(15.*u.y-t*2.)+.045*sin(u.x*9.+u.y*8.+t*4.);
- if(k>7.5){return vec4f(1.05,.085,.13,.84*(1.-smoothstep(.23,1.,w)));}
+ if(k>7.5){return vec4f(1.05,.22,.24,.84*(1.-smoothstep(.23,1.,w)));}
  return vec4f(select(vec3f(.68,.84,.43),vec3f(1.35,1.34,1.3),k>6.5),.59*(1.-smoothstep(.25,1.,w)));
 }`

@@ -50,8 +50,8 @@ export function fieldKit(p,dt,I,boxes,fish,remove){
  let b=j.plow,d=1.7+min(1,(u-.32)/1.86)*18,X=b.start[0]+b.x*d,Z=b.start[1]+b.z*d,Y=(raycast(at(X,floor+2,Z),[0,-1,0],5,p)?.y??floor)+.65
  for(let i of [0,1])if(b[i]?.at){b[i].at=at(X,Y,Z);b[i].rotation=[i*u*21,b.r,0]}
  for(let o of nearby(27)){let h=o.at;if(!b.targets.has(o)&&hypot(h.x-X,h.y-Y,h.z-Z)<(o===fish?6:4)){b.targets.add(o);strike(o,600,1.5,true,99)}}
- if(t>b.last){b.last=t+.085;blastContact(p,at(X,Y,Z),3,1);for(let i=0;i<6;i++)b.mist.push({o:fx(i%3?8:7,at(X,Y,Z),.2,1.3),a:t,X,Y,Z,k:i})}
- for(let f of b.mist){if(!f.o.at)continue;let l=(t-f.a)/1.3,h=l*(7+f.k),w=.48+(1+f.k*.47)*l;f.o.at=at(f.X-b.z*h+b.x*l*f.k,f.Y+1.8+l*(22+f.k)-29*l*l,f.Z+b.x*h+b.z*l*f.k);f.o.size=[w,w,w]}
+ if(t>b.last&&u<2.22){b.last=t+.051;blastContact(p,at(X,Y,Z),3,1);for(let i=0;i<6;i++)b.mist.push({o:fx(i%3?8:7,at(X,Y,Z),.2,1.3),a:t,X,Y,Z,k:i})}
+ for(let f of b.mist){if(!f.o.at)continue;f.o.ends=min(f.o.ends,j.um);let l=(t-f.a)/1.3,h=.57+l*(6+f.k),w=.68+(1+f.k*.47)*l;f.o.at=at(f.X-b.z*h+b.x*(l*(5+f.k)-.84),f.Y+1.78+l*(18+f.k)-26*l*l,f.Z+b.x*h+b.z*(l*(5+f.k)-.84));f.o.size=[w,w,w]}
  return}
  if(j.um>t){if(j.cast&&j.um-t<=1.88){launch(true);j.cast=false}return}
  if(j.drop&&!m.airborne){j.drop=false;j.land=t+.39;let A=at(a.x,floor+.09,a.z);blastContact(p,A,laz?3.5:3.4,1);area(A,laz?3.5:3.4,64,1,false,laz?68:64);fx(3,A,6.8,.31);snd('cdn/sfx-heavy-swing-whoosh-thud.mp3',.9,.77)}
