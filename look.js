@@ -305,7 +305,7 @@ fn crystalSky(ray:vec3f)->vec3f{
  }
  return mix(vec3f(.022,.046,.082),storm,smoothstep(.045,.15,ray.y))+disc;
 }
-fn sky(direction: vec3f) -> vec3f {
+fn sky(direction: vec3f) -> vec3f {if(camera.space==18.){return vec3f(.004,.009,.023)+vec3f(.039,.069,.11)*exp(-7.*abs(direction.y));}
  if(camera.space==15.){
   let w=spyWeather.land;let u=saturate(dot(direction,sunDirection()));
   let blue=mix(vec3f(.029,.163,.445),vec3f(.212,.326,.455),w.x)*(1.-.81*w.w);
@@ -382,7 +382,7 @@ fn wisped(light:vec3f,direction:vec3f,off:f32)->vec3f{return mix(light,clouded(l
 struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: f32, emissive: vec3f }
 // Offshore: wind combs the shorter waves across the longer Atlantic swell.
 var<storage,read> orcaWash:array<f32>;
-fn water(w:Water)->vec4f{
+var<uniform> diveRay:vec4f;fn water(w:Water)->vec4f{
  if(u32(camera.space)==10u && camera.at.y> -1.35){
  let grid=floor(w.at.xz*8.);
  let wave=sin(grid.x*.19+floor(camera.time*6.)*.33+sin(grid.y*.13))+cos(grid.y*.39+grid.x*.06);
@@ -391,6 +391,7 @@ fn water(w:Water)->vec4f{
  let mist=smoothstep(110.,570.,distance(camera.at,w.at));
  return vec4f(mix(sea,vec3f(.44,.62,.85),mist)*.83,.83);
  }
+ if(camera.space==18.){let q=w.at;let p=q.xz;let r=reflect(normalize(q-camera.at),w.normal);let shine=pow(saturate(dot(r,normalize(vec3f(.2,.34,1.)))),60.);let c=vec3f(.004,.014,.033)+vec3f(.39,.62,.83)*(shine+.28*watchBeam(q))+vec3f(.025,.89,.78)*exp(-.54*distance(p,diveRay.xy))*diveRay.z+vec3f(.73,.31,.072)*exp(-.87*abs(length(p)-2.8))*abs(w.normal.x)*3.;return vec4f(mix(c,vec3f(.04,.071,.11),smoothstep(15.,58.,length(p))),.89);}
  let surface=waveFinish(w);
  if(camera.space==17.){
  let d=w.at.xz-vec2f(233.,309.);let swirl=sin(d.x*2.+d.y*3.+camera.time)+sin(5.*d.y+w.normal.x*6.)*.45;
@@ -507,7 +508,10 @@ fn shoreWear(p:vec3f)->f32{
 }
 fn metroStreet(siteAt:vec3f,p:vec2f,D:vec2f,baseTar:vec3f,roadNorm:vec3f,width:f32)->Lit{let d=min(D.x,D.y);var a=baseTar*.52+vec3f(.025);if(d>width){a=vec3f(.32,.311,.29)*(.87+baseTar.r);if(min(fract(p.x/2.),fract(p.y/2.))<.016){a*=.68;}}else if(max(D.x,D.y)>10.){if(abs(d-.16)<.078){a=vec3f(.93,.51,.04);}if(d>width-.4||width>6.&&abs(d-4.4)<.09&&fract((p.x+p.y)/6.)<.52||max(D.x,D.y)<13.&&fract(d*.82)<.55&&!(p.x>132.&&p.x<268.)){a=vec3f(.82);}}let grime=grained(p*.0027);let fineNY=grained(p*.023);let tracks=abs(abs(d-width*.48)-1.02);a*=.88+.48*grime.x+.26*fineNY.y-.28*(1.-smoothstep(.09,.42,tracks))-.32*exp(-abs(d-width+.1)*1.8);let drain=length(fract((p+vec2f(1.,5.))/20.)*20.-10.);if(drain<.48&&d<8.){a=vec3f(.044+.02*sin(drain*118.));}if(d>width&&min(fract(p.x/2.),fract(p.y/2.))<.018){a*=.59;}return Lit(a,siteAt,roadNorm,.84,0.,a*.09);}
 fn gLamp(q:vec3f,n:vec3f,p:vec3f)->vec3f{let v=p-q;return vec3f(4.*(.08+max(0.,dot(normalize(v),n)))/(1.+.2*dot(v,v)));}
+var<uniform> deckRay:vec4f;
+fn watchBeam(q:vec3f)->f32{let d=q-vec3f(0.,3.,-2.);return smoothstep(.969,.996,dot(normalize(d),normalize(vec3f(deckRay.x,-.15,deckRay.y))))*deckRay.z;}
 fn lit(s: Lit) -> vec4f {
+ if(camera.space==18.){let q=s.at;let lamp=mix(vec3f(1.7,.035,.009),vec3f(2.,1.23,.55),deckRay.z);let d=length(q.xz-vec2f(0.,1.));let light=vec3f(.09,.17,.32)*(.8+.5*s.normal.y)+lamp*exp(-d*.33)*(.72+.46*s.normal.y)+watchBeam(q)*1.65;return vec4f(mix(s.color*light+s.emissive,vec3f(.034,.063,.103),smoothstep(4.,47.,distance(camera.at,q))),1.);}
  if(camera.space==15.){
   let n=s.normal;let q=s.at;
   let fill=ambient(q,n)*vec3f(.86,.93,1.)+vec3f(.054,.063,.087)*(.85+.15*n.y);
