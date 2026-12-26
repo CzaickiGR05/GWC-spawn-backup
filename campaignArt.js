@@ -75,5 +75,14 @@ const covers=[
  ['Octopussy',1983,'cdn/yooszitm9igsk3sd0sbxihklah1-u4pflyfup.webp'],
  ['A View to a Kill',1985,'cdn/image-u9ibpiumc.webp'],
 ]
-const art=new Map(covers.map(([n,year,url])=>[key(n),{year,url}]))
+const official={
+ 'Spectacular Spider-Man':'The Spectacular Spider-Man','Amazing Spider-Man':'The Amazing Spider-Man','Amazing Spider-Man 2':'The Amazing Spider-Man 2',
+ 'Spider-Man Homecoming':'Spider-Man: Homecoming','Spider-Man Far From Home':'Spider-Man: Far From Home','Spider-Man No Way Home':'Spider-Man: No Way Home','Spider-Man Brand New Day':'Spider-Man: Brand New Day',
+ 'Invincible Iron Man':'The Invincible Iron Man',Avengers:'The Avengers','Captain America The First Avenger':'Captain America: The First Avenger','Captain America The Winter Soldier':'Captain America: The Winter Soldier','Captain America Civil War':'Captain America: Civil War','Avengers Endgame':'Avengers: Endgame','Deadpool and Wolverine':'Deadpool & Wolverine',
+ 'Incredible Hulk Ultimate Destruction':'The Incredible Hulk: Ultimate Destruction','Incredible Hulk':'The Incredible Hulk','Hulk and the Agents of SMASH':'Marvel’s Hulk and the Agents of S.M.A.S.H.',
+ 'Thor The Dark World':'Thor: The Dark World','Thor Ragnarok':'Thor: Ragnarok','Thor Love and Thunder':'Thor: Love and Thunder','Avengers Infinity War':'Avengers: Infinity War','Spider Gwen Vol 1':'Spider-Gwen Vol. 1',
+ 'Let There Be Carnage':'Venom: Let There Be Carnage','The Last Dance':'Venom: The Last Dance',X2:'X2: X-Men United','Days of Future Past':'X-Men: Days of Future Past','Friday the 13th Part 6: Jason Lives':'Friday the 13th Part VI: Jason Lives'
+}
+const art=new Map(covers.map(([n,year,url])=>[key(n),{year,url,name:official[n]||n}]))
+for(const entry of [...art.values()])art.set(key(entry.name),entry)
 export function campaignArt(title){return art.get(key(title))}
