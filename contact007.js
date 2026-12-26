@@ -1,3 +1,4 @@
+import {roads} from './atlas007'
 import {rowPlan} from './saigon'
 // Physical mesh only in the play bubble. Keep distant scenery cheap and
 // leaves, particle systems, water, beams and lettering out of the solver.
@@ -28,10 +29,28 @@ function fit(o){let parts=[],i=o.boulevards007,id=o.royale
  else if(id===5||id===6)box(0,0,0,.8,2,.16)
  else if(id===4)box(0,0,0,1.52,1.07,.83)
  else if(o.motorway===90)box(0,5.96,-73.5,64,.18,453)
+ if(o.motorway>=1&&o.motorway<=3){let [[x,z],[u,v]]=roads[o.motorway],D=Math.hypot(u-x,v-z),n=Math.ceil(D/8),r=Math.atan2(u-x,v-z),y=[0,13,8,10][o.motorway]
+ for(let j=1;j<=n;j++)for(let side of [-1,1]){
+ let a=(u-x)*j/n,b=(v-z)*j/n,c=side*Math.cos(r),d=-side*Math.sin(r)
+ if(j%7===0)box(a+6*c,y-43,b+6*d,3.4,43,3.4)
+ if(o.motorway===1&&(j===Math.round(n/6)||j===Math.round(n*5/6))){box(a+11*c,y-40,b+11*d,3.5,99,3.5);parts.push(spawn({contact007:true,at:[o,a,y+(side>0?50:19),b],size:[22,2.8,2.8],rotation:[0,r,0],passable:false,'physics/body':{shape:'box',fixed:true}}))}
+ }}
+ let k=o.consulate
+ if(k===25){box(0,-2,0,65,26,49);box(0,24,0,40,142,40);box(0,166,0,26,15,26)}
+ if(k===10){for(let s of [-1,1]){box(21*s,0,-63,32,8.5,24);box(4*s,0,-56,2,9,10);for(let j=0;j<4;j++)for(let x of [10,22])box(x*s,0,-9-j*10,3.72,1.19,1.89)}box(0,6,-56,11.7,14,11);box(0,0,-75,75,8,1.1)}
+ if(k===5){box(0,-.4,-5,67,9.4,32);box(0,0,12,17,14,14)}
+ if(k===22){box(0,0,-4,68,19,60);box(0,19,-5,40,15,41)}
+ if(k===21)box(0,0,-2,27,6,15)
+ if(k===23){box(0,0,8,39,10,12);for(let x of [-15,0,15])box(x,0,10,9,14,11)}
+ if(k===14||k===24){let z=k===14?-151:-8,y=k===14?-10:0;box(0,y,z,69,13,24);box(0,y+13,z-3,39,8,16);if(k===14){box(0,-20,-151,91,10,51);for(let s of [-1,1])box(s*32,0,-2,16,12,31)}}
+ if(k===8){for(let s of [-1,1])box(s*24,-1,0,21,9,61);for(let j=0;j<10;j++)box(0,8+j*3,0,69-j*5,3,61-j*5)}
+ if(k===9){box(0,0,-4,43,12,17);for(let s of [-1,1])box(s*18,0,9,8,15,12)}
+ if(o.northRange===31)box(0,-4.5,0,4,3,3)
  shells.set(o,parts)
 }
-let prev,wait=0
+let prev,wait=0,refit=true
 export function step(dt){
+ if(refit){refit=false;for(let t of having("contact007"))destroy(t);trunks.clear();shells.clear()}
  let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  if(a?.space!==15)a=null
  wait-=dt
@@ -51,10 +70,11 @@ export function step(dt){
  if(o.royale!==undefined&&o.royale!==9)hard(o,o.royale===0?235:155)
  if(o.motorway!==undefined)hard(o,Infinity)
  }
+ for(let o of having('embassy','consulate'))hard(o,o.consulate===6?380:265)
  for(let o of having('northBond','northRange'))hard(o,245)
  for(let o of having('offshore','pelagic'))hard(o,245)
  }
- for(let o of current)if(!live.has(o)&&o.at){o.passable=true;delete o["physics/body"]}
+ for(let o of current)if(!live.has(o)&&o.at){o.passable=true;}
  for(let [o,L] of shells)if(!live.has(o)){for(let t of L)if(t.at)destroy(t);shells.delete(o)}
  current.clear();for(let o of live)current.add(o)
  for(let [o,t] of trunks)if(!trees.has(o)){if(t.at)destroy(t);trunks.delete(o)}
