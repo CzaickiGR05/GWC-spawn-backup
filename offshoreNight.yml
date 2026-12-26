@@ -1,0 +1,6 @@
+midnight:
+  at: [18,0,-12,0]
+  size: [1000,24,1000]
+  rotation: [0,0,0]
+  color: [.38,.08,223]
+  water/body: { waves: [.36,.1], clear: 5 }
