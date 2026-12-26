@@ -305,7 +305,22 @@ fn crystalSky(ray:vec3f)->vec3f{
  }
  return mix(vec3f(.022,.046,.082),storm,smoothstep(.045,.15,ray.y))+disc;
 }
+fn lastSun()->vec3f{return normalize(vec3f(-.204,.121,1.));}
+fn goldAir(d:vec3f)->vec3f{
+ let edge=exp(-max(d.y,0.)*6.8);
+ let towards=pow(saturate(dot(d,lastSun())),6.);
+ return mix(vec3f(.052,.219,.436),vec3f(1.39,.709,.394),edge)+vec3f(1.34,.58,.153)*towards;
+}
 fn sky(direction: vec3f) -> vec3f {
+ if(camera.space==20.){
+  let d=direction;let off=distance(d,lastSun());
+  let q=d.xz/(abs(d.y)+.063)*vec2f(.009,.027)+camera.time*vec2f(.0012,.0008);
+  let tuft=grained(q).x+.5*grained(q*2.8).y+.19*grained(q*8.).x+.076*grained(q*22.).y;
+  let veil=smoothstep(.117,.42,tuft)*smoothstep(.014,.13,d.y);
+  let tint=mix(vec3f(1.79,.992,.511),vec3f(.51,.374,.35),smoothstep(.32,.7,tuft));
+  let glow=vec3f(1.,.56,.158)*(4.*exp(-off*19.)+12.*exp(-off*55.)+21.*(1.-smoothstep(.023,.026,off)));
+  return mix(goldAir(d),tint,veil*.75)+glow;
+ }
  if(camera.space==19.){
  let q=direction.xz/(abs(direction.y)+.091)*.095+vec2f(.0015,-.0028)*camera.time;
  let stratus=.84+grained(q).x+.48*grained(q*3.2).y+.19*grained(q*11.).x+.08*grained(35.*q).x;
@@ -393,6 +408,28 @@ struct Lit { color: vec3f, at: vec3f, normal: vec3f, roughness: f32, metalness: 
 // Offshore: wind combs the shorter waves across the longer Atlantic swell.
 var<storage,read> orcaWash:array<f32>;
 var<uniform> diveRay:vec4f;fn water(w:Water)->vec4f{
+ if(camera.space==20.){
+  let v=normalize(w.at-camera.at);let p=w.rest;let t=camera.time;
+  let swell=grained(p*vec2f(.0022,.0042)+t*.002);
+  let chop=grained(p*vec2f(.008,.021)+.012*swell+t*.009);
+  let lace=waterPattern(w,2.35);
+  let fine=1.-smoothstep(.05,.76,w.foot);
+  let slope=.29*swell+.25*chop*fine;
+  let n=normalize(w.normal+vec3f(slope.x,0.,slope.y));let ref=reflect(v,n);
+  let sunward=pow(saturate(dot(normalize(v.xz+.00001),lastSun().xz)),22.);
+  let glint=pow(saturate(dot(ref,lastSun())),520.);
+  let high=saturate(.42+.86*w.at.y+.57*n.x+.85*n.z+.41*swell.x+.19*chop.y);
+  let teal=mix(vec3f(.002,.046,.079),vec3f(.009,.337,.307),high*high);
+  let grazing=pow(1.-saturate(-dot(v,n)),4.);
+  let haze=smoothstep(55.,460.,distance(camera.at,w.at));
+  let mirrors=.028+grazing*.363;
+  let thru=exp(-.28*max(0.,w.thick))*(1.-mirrors)*.86;
+  let line=smoothstep(.65,.97,high+.3*chop.x)*.53;
+  let foam=smoothstep(.84,1.22,lace.r+line+.49*w.foam+.25*abs(w.ring))*fine;
+  let color=mix(teal*(1.-thru),goldAir(vec3f(ref.x,abs(ref.y),ref.z)),mirrors);
+  let glare=vec3f(1.,.599,.217)*(6.8*glint+sunward*(.067+1.5*line)*saturate(1.+v.y*2.));
+  return mix(vec4f(mix(color+glare,vec3f(.49,.435,.39)+vec3f(.7,.36,.15)*sunward,haze*.69),1.-thru),vec4f(.84,.95,.97,1.),foam*.87);
+ }
  if(u32(camera.space)==10u && camera.at.y> -1.35){
  let grid=floor(w.at.xz*8.);
  let wave=sin(grid.x*.19+floor(camera.time*6.)*.33+sin(grid.y*.13))+cos(grid.y*.39+grid.x*.06);
@@ -534,6 +571,20 @@ fn gLamp(q:vec3f,n:vec3f,p:vec3f)->vec3f{let v=p-q;return vec3f(4.*(.08+max(0.,d
 var<uniform> deckRay:vec4f;
 fn watchBeam(q:vec3f)->f32{let d=q-vec3f(0.,3.,-2.);return smoothstep(.969,.996,dot(normalize(d),normalize(vec3f(deckRay.x,-.15,deckRay.y))))*deckRay.z;}
 fn lit(s: Lit) -> vec4f {
+ if(camera.space==20.){
+  let n=s.normal;let eye=normalize(s.at-camera.at);let ref=reflect(eye,n);
+  let rim=pow(1.-saturate(-dot(n,eye)),4.);
+  let wet=1.-smoothstep(.13,1.32,s.at.y);
+  let rough=max(.08,s.roughness*(1.-.38*wet));
+  let sun=vec3f(2.17,1.214,.509);let amber=saturate(dot(n,lastSun()));
+  let fill=vec3f(.378,.471,.579)*(.85+.49*n.y)+vec3f(.002,.08,.074)*(1.-n.y);
+  let shine=pow(saturate(dot(ref,lastSun())),6./(rough*rough));
+  let f0=mix(vec3f(.04),s.color,s.metalness);
+  let light=s.color*((1.-s.metalness)*(fill+sun*amber)+lamplight(s.at,n));
+  let sheen=(goldAir(ref)*(.63-.48*rough)+sun*shine/(.12+rough))*mix(f0,vec3f(1.),rim*.83);
+  let co=light+sheen+s.emissive;
+  return vec4f(mix(co,vec3f(.014,.119,.13),.79*smoothstep(.0,4.,-s.at.y)),1.);
+ }
  if(camera.space==19.){
  let q=s.at;let n=s.normal;let eye=normalize(q-camera.at);let ref=reflect(eye,n);
  let rim=pow(1.-saturate(-dot(n,eye)),3.);
@@ -716,7 +767,13 @@ fn bloom(c:vec3f)->vec3f{if(camera.space==15.){return min(vec3f(6.),max(vec3f(0.
 fn exposure(luminance:f32)->f32{return .92;}
 fn colliderUV(q:vec2f)->vec2f{let pad=.5/max(camera.resolution,vec2f(1.));return clamp(q,pad,1.-pad);}
 fn colliderTap(q:vec2f)->vec4f{return scene(colliderUV(q));}
-fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{if(camera.space==15.){return spyLens(pixelMoon,uv);}if(camera.space==14.){let p=uv-.5;return mix(vec3f(dot(pixelMoon,vec3f(.24,.64,.12))),pixelMoon,1.09)*(1.-.13*dot(p,p));}if(camera.space==13.){return valleyGlass(pixelMoon,uv);}var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,colliderTap(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
+fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{
+ if(camera.space==20.){
+  let d=depth(uv);let fogSea=1.-exp(-.127*select(120.,d,d>0.));
+  let wet=mix(pixelMoon*vec3f(.39,.85,.89),vec3f(.004,.135,.159),fogSea);
+  return mix(pixelMoon,wet,smoothstep(.09,.54,-camera.at.y))*(1.-.29*dot(uv-.5,uv-.5));
+ }
+ if(camera.space==15.){return spyLens(pixelMoon,uv);}if(camera.space==14.){let p=uv-.5;return mix(vec3f(dot(pixelMoon,vec3f(.24,.64,.12))),pixelMoon,1.09)*(1.-.13*dot(p,p));}if(camera.space==13.){return valleyGlass(pixelMoon,uv);}var c=pixelMoon*mix(vec3f(1.),vec3f(1.15,1.03,.89),sunsetCA());if(camera.space==7.){let iceX=(1.-smoothstep(240.,1050.,distance(camera.at.xz,vec2f(-5000.,-1510.))))*smoothstep(96.,104.,camera.at.y+5.);c=mix(c,c*vec3f(.83,.94,1.09),iceX);c=mix(c,vec3f(.54,.66,.78),iceX*.69*(1.-exp(-depth(uv)*.005)));}if(gizaSun()>0.){let a=grained(uv*vec2f(.53,1.5)+vec2f(camera.time*.04,camera.time*.23));let b=grained(uv*3.+vec2f(camera.time*.13,.03*camera.time));let e=gizaSun()*smoothstep(55.,160.,depth(uv));c=mix(c,colliderTap(uv+vec2f(.0014*a.x,.001*a.y)).rgb,e*.29)+vec3f(.43,.29,.095)*smoothstep(.88,1.,b.x)*gizaSun();}
  if(camera.space==5. && prismPulses_count()>0u){
  let pulse=prismPulses_k(0u);let t=spectrum_phase(pulse);let h=spectrum_height(pulse);
  let r=(uv-.5)*vec2f(camera.resolution.x/camera.resolution.y,-1.)*2.*tan(camera.fov*.5);

@@ -1,0 +1,10 @@
+lastSwell:
+  at: [20,0,-16,0]
+  size: [2400,32,2400]
+  rotation: [0,0,0]
+  color: [.48,.075,196]
+  water/body: { waves: [.56,.39], clear: 10 }
+menemshaLight:
+  at: [20,0,0,-355]
+  passable: true
+  homeward: true
