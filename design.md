@@ -783,3 +783,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-26 — Face revision across all Magneto slots by request, including Iconic. Costume choices remain unchanged.
 2026-12-26 — Helmetless face proportions corrected; swept hair now follows the scalp to the nape.
 2026-12-26 — Helmeted Magneto: fit only the exposed face inside the shell; close the nape across all seven variants.
+2026-12-26 — Magneto slots 12–21 use live wardrobe busts, custom armor and two voiced reactions each. Metal Warlord is selectable now; future gate is First Class completion or five hours.
