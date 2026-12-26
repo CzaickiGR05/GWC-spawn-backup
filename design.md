@@ -751,3 +751,5 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 2026-12-26 • World Select: replace the wide franchise button with a compact inline LBO link and stop detached campaign ordinals from leaking into other screens.
 
 2026-12-26 • Story / LBO media titles: replace the flat poster grid with a perspective ribbon. Center is face-on at full brightness; other titles turn and dim. Click or tap a side cover to center it, center again to view levels. Wheel, swipe, arrows and D-pad browse. Keep franchise and chapter lists.
+
+2026-12-26 • LBO campaigns stop at the first and last title. Retain covers, position and velocity across quick inputs, replacing the restarting slide. My pick: titleGlide .34 s. Shared GWC command strip, smoked briefing, orrery arcs and lit cyan selection.

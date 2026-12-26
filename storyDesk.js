@@ -1,4 +1,4 @@
-import {reel,stopReel} from './storyReel'
+import {reel,stopReel,focusReel} from './storyReel'
 import {LevelManager as M,cast} from './catalog'
 import {backupBust,card} from './fitting'
 import {cue} from './menuTone'
@@ -31,21 +31,21 @@ export function desk(p,n){if(f&&!M.franchises.includes(f)){f=M.franchises.find(a
  if(shelf&&!drop&&!search){
   if(k==='prev'||n.left||n.up)step=-1
   if(k==='next'||n.right||n.down)step=1
-  if(pointer.wheel&&localY>=0&&localY<end-top){if(time.now>wheelAt){step=Math.sign(pointer.wheel);wheelAt=time.now+.11}pointer.wheel=0}
+  if(pointer.wheel&&localY>=0&&localY<end-top){if(time.now>wheelAt){step=Math.sign(pointer.wheel);wheelAt=time.now+.065}pointer.wheel=0}
   if(k?.startsWith('seek'))focus=+k.slice(4)
-  if(step&&list.length)focus=(focus+step+list.length)%list.length
+  if(step&&list.length)focus=Math.max(0,Math.min(list.length-1,focus+step))
   step=0
  }
  if(!shelf&&!touch&&!drop&&!search&&pt!==mouse&&localX>=0&&localX<cw*cols&&localY>=0&&localY<end-top){let j=Math.floor((localY+scroll)/rh)*cols+Math.floor(localX/cw);if(list[j])focus=j}mouse=pt
  if(k?.startsWith('item'))focus=+k.slice(4);focus=Math.max(0,Math.min(list.length-1,focus+step));if(shelf&&prior!==focus)cue(0);let a=list[focus],row=Math.floor(focus/cols)*rh;if(step){scroll=Math.max(0,Math.min(row,Math.max(scroll,row+rh-end+top)));if(grid)grid.scroll.y=scroll;cue(0)}
  let lock=l=>l.status==='coming_soon'?'COMING SOON':M.done(p,l)?'✓ COMPLETED':l.prerequisiteLevelId&&!M.done(p,M.levelsById.get(l.prerequisiteLevelId))?'LOCKED':'PLAYABLE'
  if(a&&!drop&&!search&&(n.ok||k==='go'||k?.startsWith('item')&&(!c||!touch)&&(!shelf||prior===focus))){if(c){if(M.launchLevel(a.levelId,p)){clear();cue(1);return}}else{reset();if(f)c=a;else f=a;cue(1);return}}
- let start=Math.max(0,Math.floor(scroll/rh)-1),key=['reel2',M.franchises.length,f?.title,c?.title,w,h,focus,start,q,filter,group,drop,search,letter,touch,ps,v.cleared].join();if(sig===key)return;sig=key;buttons=[];let nodes=[],cells=[],add=(id,css,text='',kids=[],arr=nodes)=>{let b=spawn({style:css+';cursor:pointer;&:hover{border-color:#8fefff;color:white}',text,children:kids,press:{}});buttons.push([id,b]);arr.push(b)},btn=(id,x,y,w,h,text,on=false)=>add(id,pos(x,y,w,h)+glass+center+(on?hot:'')+'font-size:.85em;overflow:hidden;',text)
- if(pc){if(root)destroy(root);let ui=renderDesk({x,y,w,h,L,nodes,add,list,f,c,a,focus,start,scroll,filters,filter,names,group,drop,ps,search,letter,buttonsPad,q,lock,portrait,p});root=ui.root;grid=ui.grid;return}
+ let start=Math.max(0,Math.floor(scroll/rh)-1),key=['glide3',M.franchises.length,f?.title,c?.title,w,h,shelf?0:focus,start,q,filter,group,drop,search,letter,touch,ps,v.cleared].join();if(sig===key){if(shelf)focusReel(focus);return}sig=key;buttons=[];let nodes=[],cells=[],add=(id,css,text='',kids=[],arr=nodes)=>{let b=spawn({style:css+';cursor:pointer;&:hover{border-color:#8fefff;color:white}',text,children:kids,press:{}});buttons.push([id,b]);arr.push(b)},btn=(id,x,y,w,h,text,on=false)=>add(id,pos(x,y,w,h)+glass+center+(on?hot:'')+'font-size:.85em;overflow:hidden;',text)
+ if(pc){if(root)destroy(root);let ui=renderDesk({x,y,w,h,L,nodes,register:(id,b)=>buttons.push([id,b]),add,list,f,c,a,focus,start,scroll,filters,filter,names,group,drop,ps,search,letter,buttonsPad,q,lock,portrait,p});root=ui.root;grid=ui.grid;return}
  let bw=w*.17;btn('back',7,5,bw,bar,touch?'‹ BACK':ps?'○ BACK':'ESC  ‹');btn('home',bw+12,5,w*.23,bar,'STORY / LBO',!f);if(f)btn('parent',w*.41+10,5,w*.19,bar,f.title,!c);if(c&&!tall)nodes.push(box(pos(w*.61,5,w*.17,bar)+center,'›  '+c.title));btn('search',w*.79,5,w*.2,bar,search?'DONE':q||(touch?'SEARCH':ps?'△ FIND':'T  /  FIND'))
- if(f&&!c){filters.forEach((s,i)=>btn('filter'+i,6+i*w*.181,bar+10,w*.176,bar*.86,s,i===filter));btn('group',w*.74,bar+10,w*.25,bar*.86,names[group]+' ▾')}
+ if(f&&!c){filters.forEach((s,i)=>add('filter'+i,pos(6+i*w*.181,bar+10,w*.176,bar*.86)+center+'font-size:.82em;'+(i===filter?'box-shadow:inset 0 -2px #8ae5ff;background:linear-gradient(transparent,#7fdaff28);':'border-bottom:1px solid #8fc9ff36;color:#bdd4e7;'),s));add('group',pos(w*.74,bar+10,w*.25,bar*.86)+center+'font-size:.82em;color:#96ebff;',names[group]+' ▾')}
  
- if(shelf){grid=null;let sx=tall?9:12,sy=bar*1.86+16;reel({nodes,add,list,focus,portrait,p,ps,touch,area:[sx,sy,w-sx-(tall?55:53),bottom-sy],small:true})}
+ if(shelf){grid=null;let sx=tall?9:12,sy=bar*1.86+16;reel({nodes,add,list,f,focus,portrait,p,ps,touch,area:[sx,sy,w-sx-(tall?55:53),bottom-sy],small:true})}
  else {
  let total=Math.ceil(list.length/cols)*rh;cells.push(box(pos(0,0,1,total)));if(!list.length)cells.push(box('padding:24px;color:#aad6ec;',q?'No results • clear search to reset':c?'Chapters coming soon':'No matching campaigns'))
  for(let j=start*cols;j<Math.min(list.length,(start+Math.ceil((end-top)/rh)+2)*cols);j++){
