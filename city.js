@@ -1,3 +1,4 @@
+import {towns} from './towns'
 import {coastBuild} from './california'
 import {launch} from './flagship'
 import {jersey} from "./jersey"
@@ -175,9 +176,8 @@ if(axis&&x<0&&x!==-40)continue
 if(!axis&&x===-3040){start=-37;len=378}
 function run(j,walk){if(!walk&&!axis&&(x===-3040||x===-2960))return;let i=Math.abs(x*17+j*3+s*8)%folk.length,H=1.63+i%7*.041,a=axis?s*Math.PI/2:s===1?0:Math.PI,side=x+(axis?-1:1)*s*(walk?10.65+j%3*.29:2.3+j%2*3.2),speed=walk?1.18+i%4*.127:9.6
 let d=((j*59.57+x*5.283+s*13+900000-s*time.now*speed)%len)+start
-let t=spawn({ny:true,...(walk?{avatar:{person:folk[i],grounded:true},size:[.53,H,.53]}:{taxi:(j+Math.abs(x)+s+6)%6}),at:[7,axis?d:side,walk?.31+H/2:.18,axis?side:d],rotation:[0,a,0],passable:true});t.lane=[x,s,j,axis,start,len,speed]}
+let t=spawn({ny:true,...(walk?{...towns(7+i%8),size:[.53,H,.53]}:{taxi:(j+Math.abs(x)+s+6)%6}),at:[7,axis?d:side,walk?.31+H/2:.18,axis?side:d],rotation:[0,a,0],passable:true});t.lane=[x,s,j,axis,start,len,speed]}
 for(let j=0;j<len/79;j++)run(j,false)
 if(!axis)for(let j=0;j<len/86;j++)run(j,true)
 }}
-const folk=Array.from({length:22},(_,i)=>JSON.stringify({skin:{tone:['#704531','#bd7650','#efbd91','#824f37','#ce9272'][i%5]},face:{kind:i%2?'woman':'man',age:20+i*2},hair:{like:['bob','side part','side part','bob'][i%4],tone:['#251d1c','#483327','#14121b','#ca9b65','#342421'][i%5]},wear:[{kind:'top',tone:['#27364b','#d08431','#892f3e','#37544d','#18171c','#e5dacf','#3e6390','#995351'][i%8],sleeve:i%3?.62:.34,neck:'crew'},{kind:'legs',tone:['#343338','#284065','#a7927b'][i%3],hem:'ankle'},{kind:'shoes',tone:i%3?'#17181e':'#eeeeec'}]}))
 

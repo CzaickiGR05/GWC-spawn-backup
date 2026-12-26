@@ -1,3 +1,4 @@
+import {towns} from './towns'
 import {smokedPanel} from './colliderUI'
 import {takes as revoice} from './radioEdits'
 import {delivery} from './delivery'
@@ -24,7 +25,6 @@ function paddler(s,t){
 }
 import {radio} from './coveRadio'
 import {LevelManager} from './catalog'
-import {people} from './locals'
 import {column} from './land/ground'
 import {sound} from './heroMix'
 const H=(x,z)=>column(x,z,1),posts=[326,356,296],groups=[310,335,353,332,314,295,318,342,359,338,316,301],lane=[[303,277],[316,284],[328,278],[341,289],[329,298],[315,295],[327,285]]
@@ -35,7 +35,7 @@ function home(p){p.voyage.surfStain=0;p.at=[1,326,H(326,266)+1,266];p.motion.mov
 function clear(p){let s=p.inquiry;s.audio?.stop(.1);s.music.stop(.3);s.crowd?.stop(.2);for(let t of s.props)destroy(t);home(p);p.inquiry=null;p.voyage.mode=3}
 export function startCove(p){let v=p.voyage;if(v.hero!==0||v.story!==2&&!LevelManager.trigger(p,2)){v.mode=3;return}home(p);v.hp=100;v.mode=3;let s=p.inquiry={stage:'intro',phase:0,t:0,start:0,n:0,saved:0,props:[],people:[],music:sound('cdn/music-main-title-beach-attacks-uk0lzydc.mp3',null,{group:'music',loop:true,gain:.28})}
 for(let x of posts)item(s,5,x,262)
-for(let [i,x] of groups.entries())for(let j=0;j<3;j++){let X=x+(j-1)*1.38,Z=267+(i%3)*1.45+j*.6+1.7*Math.sin(i*2+j*5);s.people.push(add(s,{exhibit:0,passable:true,at:[1,X,Math.max(-1.52,H(X,Z))+.86,Z],rotation:[0,3,0],size:[.53,1.72,.53],avatar:{person:people[(i+j)%6],grounded:true}}))}
+for(let [i,x] of groups.entries())for(let j=0;j<3;j++){let X=x+(j-1)*1.38,Z=267+(i%3)*1.45+j*.6+1.7*Math.sin(i*2+j*5);s.people.push(add(s,{exhibit:0,passable:true,at:[1,X,Math.max(-1.52,H(X,Z))+.86,Z],rotation:[0,3,0],size:[.53,1.72,.53],...towns(1+(i+j)%6)}))}
 s.raft=item(s,6,326,285,-1.35);s.fish=add(s,{white:{},size:[8,8,8],passable:true,rotation:[0,0,0],at:[1,326,-2,300]});s.buoy=item(s,7,326,285,-10);s.cover=item(s,8,326,285,-10)
 s.mark=add(s,{at:[1,326,4,264],style:'font:900 44px Arial;color:#dff5ff;text-shadow:0 3px 6px black;',text:''})
 function label(css,text='',press=false){return add(s,{style:'position:absolute;font:900 clamp(13px,2vmin,27px) Arial;white-space:pre-line;text-align:center;color:#dff5ff;padding:10px 16px;'+smokedPanel+'border-left:2px solid #90e4ff;'+css,text,...press?{press:{}}:{}})}let mid='left:50%;transform:translateX(-50%);width:max-content;max-width:82%;';s.heading=label(mid+'top:5%;');s.action=label(mid+'bottom:7%;background:#164461;','',true);s.sub=label(mid+'bottom:19%;pointer-events:none;');s.pause=label('right:4%;top:5%;','Ⅱ',true);voice(s,0)}

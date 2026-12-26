@@ -1,7 +1,9 @@
 // Amity tailoring. Measurements in millimetres from the articulated pivots.
-export function harbor(g,k,q,t){
+export function harbor(g,k,q,t,n=-1){
+ const dep=n===0,civ=n>0,woman=civ&&n%2===1
+
  const band=t==='bandana',cozy=t==='cozy',town=t==='town',raft=k!==0&&t==='raft',summer=t==='summer',pat=t==='patrol',pol=pat||summer,boat=!q&&!t,beach=t==='beach',short=summer||beach,field=q&&!cozy&&!town,open=boat||pat||q&&!cozy
- const face=q?'bc7955':'c78a68',shade=q?'94583e':'a96c50',hair=q?'45332b':raft?'241c1a':'402c23',salted='86776a',ink='19191e',navy='203044',metal='b7b4a7',gold='e1b362',cream='e6e1cd',blue='5881a2',tan='c9b790',coat=field?'646346':town?'302e30':cozy?'99958b':boat?'b0b2ac':raft?'5a6047':summer?tan:navy,pants=beach?'b7a27b':town?'454144':q?'29282b':'282c39',glove=band?'734930':boat?'766659':face,shoe=band?'704734':beach?'d3cbb1':'28272a',s=k>=9?1:-1,pi=Math.PI,S=Math.sin,C=Math.cos
+ const face=civ?['bc7955','905939','e0a87b','b77955','cf9473'][n%5]:dep?'cd9070':q?'bc7955':'c78a68',shade=civ?'875036':dep?'ae6b54':q?'94583e':'a96c50',hair=civ?['32201a','231b1d','a77642','552f21','797369'][n%5]:dep?'372622':q?'45332b':raft?'241c1a':'402c23',salted='86776a',ink='19191e',navy='203044',metal='b7b4a7',gold='e1b362',cream='e6e1cd',blue='5881a2',tan='c9b790',coat=civ?['375447','983d38','b47f33','357279','403e45','ebe1ce','384767','73435b'][n%8]:dep?'1d3049':field?'646346':town?'302e30':cozy?'99958b':boat?'b0b2ac':raft?'5a6047':summer?tan:navy,pants=civ?['b2a287','3e5468','413632'][n%3]:beach?'b7a27b':town?'454144':q?'29282b':'282c39',glove=band?'734930':boat?'766659':face,shoe=band?'704734':beach?'d3cbb1':'28272a',s=k>=9?1:-1,pi=Math.PI,S=Math.sin,C=Math.cos
  g.scale(.001,.001,.001);g.smooth(1.2)
  function paint(c,r=c===metal||c===gold?.27:c===face?.56:c===coat&&raft?.39:c===coat&&cozy?.97:c==='262c32'?.31:.87){let [x,y,z]=[0,2,4].map(i=>(parseInt(c.slice(i,i+2),16)/255)**2.2),a=Math.cbrt(.412*x+.536*y+.052*z),b=Math.cbrt(.212*x+.681*y+.107*z),d=Math.cbrt(.088*x+.282*y+.63*z),u=1.978*a-2.429*b+.451*d,v=.026*a+.783*b-.809*d;g.color(.21*a+.79*b,Math.hypot(u,v),Math.atan2(v,u)*180/pi);g.roughness(r);g.metalness(c===metal||c===gold?.78:0)}
  function oval(c,x,y,z,w,h,d,a=0){paint(c);g.save();g.translate(x,y,z);g.rotate(0,0,a);g.sphere([0,0,0],[w,h,d],16);g.restore()}
@@ -9,19 +11,33 @@ export function harbor(g,k,q,t){
  function line(c,r,...p){paint(c);g.tube(p,r,7)}
  function panel(c,...p){paint(c);for(let j=2;j<p.length;j++)g.tri(p[0],p[j-1],p[j])}
  function loft(c,rows,fold=0,modify=null,N=32){paint(c);let last;for(let [y,w,d,z=0,gap=0] of rows){let P=[];for(let i=0;i<=N;i++){let a=gap+i/N*(2*pi-2*gap),f=fold*(S(a*7+y*.024)+.55*C(11*a-y*.047)),x=(w+f)*S(a),Z=z-(d+f)*C(a);P.push(modify?modify(x,y,Z,a):[x,y,Z])}if(last)for(let i=0;i<N;i++)g.quad(last[i],last[i+1],P[i+1],P[i]);last=P}}
- if(k===0){g.translate(0,-65,0);g.scale(q?1.14:1.07,1.09,1.06)
+ if(civ)g.scale(woman?.91:n===4?1.08:1,1,woman?.94:1)
+ if(dep&&k===1){
+ for(let d of [-1,1]){g.save();g.translate(d*123,0,-128);g.rotate(0,-d*.57,0);box('152436',0,-13,-5,92,102,13);box(coat,0,26,-14,97,31,11);oval(metal,0,22,-21,5,5,3)
+ if(d<0){oval(gold,0,69,-10,27,34,8);oval(navy,0,69,-18,18,21,3);oval(gold,0,69,-21,12,13,2);for(let j=0;j<8;j++)oval(gold,20*S(j*pi/4),69+26*C(j*pi/4),-18,2,2,2)}else{box(metal,0,59,-10,72,16,6);for(let j=-4;j<=4;j++)box(ink,j*7,59,-14,4,8,1)}g.restore()}
+ }
+ if(dep&&k===5){g.save();g.translate(-49,-128,-54);g.rotate(.18,.33,-.1);box('62432f',0,0,0,19,323,225);box(cream,-11,0,0,5,293,204);box(metal,-16,135,0,11,38,94);for(let j=0;j<13;j++)box('838282',-14,79-j*16,0,1,1,168);g.restore()}
+ if(dep&&k===11){line('7f6445',5,[11,-240,-61],[-17,-87,0],[11,-240,63]);box('bca474',14,-298,0,53,214,182);box('795b40',14,-200,0,57,22,184);box(cream,42,-282,0,3,89,132);box('9e3829',45,-254,0,3,14,124);for(let j=0;j<4;j++)box('68534a',45,-271-j*11,0,3,2,91)}
+ if(k===0){g.translate(0,-65,0);g.scale(dep?1.01:q?1.14:1.07,dep?1.13:woman?1.02:1.09,1.06)
+ if(dep){
+ // Pinched crown, pressed brim and strap.
+ let felt='27374b';loft(felt,[[37,98,119],[49,98,119],[108,95,111],[127,85,99],[137,62,78],[135,0,0]],0,(x,y,z,a)=>[x,y+Math.max(0,y-79)*.17*C(4*a),z]);loft('141721',[[40,101,121],[65,100,121]]);loft(felt,[[36,98,119],[34,156,178],[37,157,179],[41,97,120]],0,(x,y,z,a)=>[x,y+7*S(a)**2+z*.047,z]);line('526078',1.6,...Array.from({length:65},(_,i)=>[156*S(i*pi/32),35+7*S(i*pi/32)**2-8*C(i*pi/32),-178*C(i*pi/32)]));oval(metal,0,72,-120,20,27,5);oval(navy,0,73,-125,13,17,2);oval(metal,0,73,-127,8,11,2);for(let d of [-1,1]){oval(gold,d*94,51,-42,6,6,5);for(let j=0;j<10;j++)line(j%4?hair:'503b30',[5,6,2],[d*83,31,-28+j*6],[d*84,-6,-26+j*6],[d*77,-37+j,-25+j*7])}}
+ if(woman)for(let d of [-1,1])for(let j=0;j<19;j++)line(hair,[8,15,14,6],[d*58,65,-36+j*6],[d*82,23,-32+j*6],[d*85,-48,-22+j*6],[d*75,-94+8*S(j),-14+j*6]);
+
  // Brody: carry the upper neck with the jaw; bury its rounded foot inside the collar-side neck even when looking up.
  if(!q)loft(face,[[-173,0,0,6],[-161,34,34,6],[-141,45,45,6],[-115,48,49,7],[-86,51,53,6],[-57,54,57,4],[-34,47,48,2]])
  // Orbital recess, cheekbones, jaw, nasolabial planes and chin in one surface.
  let rows=[[-104,5,10,-60],[-99,31,36,-40],[-90,48,54,-28],[-77,61,65,-17],[-63,67,74,-10],[-49,70,80,-6],[-35,74,84,-3],[-22,78,89,-1],[-12,79,91],[0,79,91],[9,80,92],[18,81,95],[26,82,96],[40,83,96,2],[62,81,94,5],[85,72,80,8],[103,53,63,9],[117,22,28,9],[119,0,0,9]]
+ if(dep)for(let r of rows){if(r[0]<-45)r[1]*=.92;if(r[0]<-75)r[3]-=5}
  loft(face,rows,0,(x,y,z,a)=>{let X=Math.abs(x),l=(u,v,w,h)=>Math.exp(-(((X-u)/w)**2+((y-v)/h)**2));return [x,y,z-Math.max(0,C(a))*(10*l(47,-22,25,21)+7*l(0,-56,32,22)+9*l(0,-89,26,12)+5*l(31,19,24,10)-7*l(33,2,19,10)-4*l(54,-52,14,20))]},64)
- loft(face,[[-38,6,6,-99],[-33,15,13,-101],[-27,14,16,-103],[-20,11,15,-100],[1,9,10,-94],[18,9,7,-90],[23,4,3,-89]])
+ loft(face,[[-38,6,6,-99],[-33,15,13,-101],[-27,dep?12:14,dep?19:16,-103],[-20,11,15,-100],[1,9,10,-94],[18,9,7,-90],[23,4,3,-89]])
  for(let d of [-1,1]){let M=(x,y,z)=>[x*d,y,z];oval(face,...M(79,-10,1),14,31,17,-d*.14);oval(shade,...M(86,-8,-10),6,18,7);oval(face,...M(85,-14,-16),4,10,4);oval(face,...M(12,-31,-99),8,6,9);oval('603729',...M(11,-35,-106),4,2,3)
- oval('d6c6ac',...M(32,0,-83),15,5.8,6);oval(q?'46585a':'4a3426',...M(32,0,-89),5.7,5.5,2);oval('171515',...M(32,0,-91),3,3.7,1);oval(cream,...M(30,2,-92),1.2,1,1)
- line(hair,[1,2,2,1],M(16,-1,-88),M(26,6,-90),M(39,6,-88),M(50,0,-81));line(shade,[.6,1.6,1,.4],M(18,-3,-89),M(30,-9,-90),M(43,-8,-85),M(55,-4,-78));line(hair,[2,5,4,1],M(11,13,-96),M(28,17,-94),M(45,20,-86),M(62,13,-70));line(shade,[.6,1.3,.5],M(17,-33,-97),M(29,-46,-90),M(36,-64,-80));line(shade,1,M(7,19,-96),M(10,34,-95))
+ oval('d6c6ac',...M(32,0,-83),15,5.8,6);oval(dep?'526565':q?'46585a':'4a3426',...M(32,0,-89),5.7,5.5,2);oval('171515',...M(32,0,-91),3,3.7,1);oval(cream,...M(30,2,-92),1.2,1,1)
+ line(hair,[1,2,2,1],M(16,-1,-88),M(26,6,-90),M(39,6,-88),M(50,0,-81));line(shade,[.6,1.6,1,.4],M(18,-3,-89),M(30,-9,-90),M(43,-8,-85),M(55,-4,-78));line(hair,[2,5,4,1],M(11,13,-96),M(28,dep?21:17,-94),M(45,dep?17:20,-86),M(62,13,-70));line(shade,[.6,1.3,.5],M(17,-33,-97),M(29,-46,-90),M(36,-64,-80));line(shade,1,M(7,19,-96),M(10,34,-95))
  if(q){for(let i=0;i<10;i++){let x=i*2.9;line(i%5===3?'624736':hair,[3,4,1],M(x+2,-40-x*.22,-96+x*.14),M(x+5,-47-x*.24,-98+x*.18),M(x+9,-52-x*.33,-96+x*.24))}for(let i=0;i<10;i++)line(i%3?hair:salted,[6,6,2],M(74,26,-11-i*3),M(76-i*.8,-13,-14-i*4),M(71-i,-48+i*.9,-20-i*4))}
- else if(!raft){let a=[];for(let j=0;j<=32;j++){let u=j*pi/16;a.push(M(36+31*C(u)+3*S(u),-2+24*S(u)-3*C(u)**2,-107+5*C(u)))}line('645543',1.55,...a);line(metal,1.15,M(6,15,-112),M(35,22,-107),M(65,15,-102));line('574434',1.8,M(66,9,-102),M(86,9,-38),M(87,11,7),M(85,-3,24))}}
- if(!q&&!raft)for(let y of [5,18])line(metal,1.55,[-12,y,-112],[0,y+2,-114],[12,y,-112]);oval('ad6453',0,-60,-92,22,4,4);line('64342b',[.8,1.6,1.4,1.6,.8],[-27,-59,-87],[-12,-56,-95],[0,-57,-96],[12,-56,-95],[27,-59,-87]);
+ else if(!raft&&n<0){let a=[];for(let j=0;j<=32;j++){let u=j*pi/16;a.push(M(36+31*C(u)+3*S(u),-2+24*S(u)-3*C(u)**2,-107+5*C(u)))}line('645543',1.55,...a);line(metal,1.15,M(6,15,-112),M(35,22,-107),M(65,15,-102));line('574434',1.8,M(66,9,-102),M(86,9,-38),M(87,11,7),M(85,-3,24))}}
+ if(!q&&!raft&&n<0)for(let y of [5,18])line(metal,1.55,[-12,y,-112],[0,y+2,-114],[12,y,-112]);oval('ad6453',0,-60,-92,22,4,4);line('64342b',[.8,1.6,1.4,1.6,.8],[-27,-59,-87],[-12,-56,-95],[0,-57,-96],[12,-56,-95],[27,-59,-87]);
+ if(dep)return
  loft(hair,[[0,84,102,6],[21,88,105,6],[48,85,96,8],[61,68,79,9],[72,40,48,10],[75,0,0]],1.4,(x,y,z,a)=>[x,y+(47*C(a)+8*C(2*a)-7+9*S(a))*(1-y/78)+y*.67,z]);for(let i=-9;i<=9;i++){let x=i*8;line(i%4?hair:raft?'372923':'574034',[2,10,12,6], [x,65-x*x*.004,-92+x*x*.009],[x*.93+(raft?0:x>38?6:16),raft?89:96,-61+x*x*.006],[x*.83,121-x*x*.007,6],[x*.78,87,78-x*x*.006])}
  if(q){if(band){loft('182031',[[26,89,104],[33,92,107],[54,92,109],[64,90,106]],1);for(let i=0;i<30;i++){let a=i*pi/15,P=[];for(let j=0;j<16;j++){let b=j*pi/7,u=a+.053*S(b)*(1-.65*C(b))+.035*C(b);P.push([95*S(u),44+8*C(b),-112*C(u)])}line('b8b4a1',1,...P);oval('b8b4a1',95*S(a),40,-112*C(a),2,2,2)}for(let d of [-1,1])line(navy,[13,11,5],[42,45,96],[65+d*18,2,111],[74+d*26,-47,102])}else{let hat='555143';loft(hat,[[35,90,112],[43,96,117],[49,95,115],[90,99,116],[122,84,96],[140,52,62],[146,0,0]],2);oval(hat,0,32,-111,94,8,71);for(let i=-2;i<=2;i++)line('716957',1.7,[0,146,0],[43*S(i),142,-51*C(i)],[80*S(i),124,-95*C(i)],[98*S(i),53,-117*C(i)])}}
  return}
