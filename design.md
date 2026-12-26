@@ -734,3 +734,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-26 — Creator rejected stock NPC looks. Hendricks and future NPCs use bespoke playable-character modeling, never standard Spawn appearances.
 
 2026-12-26 — Chapter 2: custom holiday cove, Brody alone triggers 3 horns and clears each, escorts four and clears jetty (my pick: 165s), 120s from flare pickup, 11s dive, haul raft home. Three checkpoints.
+2026-12-26 — Teeth in the Hull: gate on chapter 2; separate space 18, helm sonar, restoring power and winching Hooper in 90s. Tuning picks: 135s blackout, 4 missed braces, 30s jam, 41s reel.

@@ -243,12 +243,12 @@ import {openStory,desk} from './storyDesk'
 LevelManager.routes.set('world_slice',(p,l)=>{
  let v=p.voyage,a=p.at;if(l.sourcePlaySpaceId!==1)return false
  p.storyHome=v.inGame?{hero:v.hero,dest:v.destination,at:[a.space,a.x,a.y,a.z],yaw:p.rotation.y,hp:v.hp||100,charge:v.charge}:null
- hush();holster(p);detachWeb(p);v.seat=null;v.boss=0;v.hover=false;v.jet=0;v.inGame=true;v.story=l.chapterNumber;v.singlePerspective=true;v.destination=1;v.hero=0;v.charge=0;dress(p,0);v.mode=4;draw(p,null);hidePause();if(v.story===1)startCase(p);else if(v.story===3)aboard(p);else startCove(p);return true
+ hush();holster(p);detachWeb(p);v.seat=null;v.boss=0;v.hover=false;v.jet=0;v.inGame=true;v.story=l.chapterNumber;v.singlePerspective=true;v.destination=1;v.hero=0;v.charge=0;dress(p,0);v.mode=4;draw(p,null);hidePause();if(v.story===1)startCase(p);else if(v.story===3)startAurora(p);else startCove(p);return true
 })
 
 LevelManager.routes.set('jaws_lbo_01_first_light',LevelManager.routes.get('world_slice'))
 
 LevelManager.routes.set('jaws_lbo_02_boy_and_blood',LevelManager.routes.get('world_slice'))
 
-import {aboard,nightWatch} from './nightWatch'
+import {aboard as startAurora,nightWatch} from './nightWatch'
 LevelManager.routes.set('jaws_lbo_03_teeth_in_the_hull',LevelManager.routes.get('world_slice'))
