@@ -746,3 +746,4 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 
 2026-12-26 • Story / LBO now lists a media title only with named levels, not every media placeholder. Hide empty franchises, including Obsession. Confirmed outlines stay Coming Soon; character profile counts and Has LBO use the same list. Free Roam unaffected.
 2026-12-26 • Desktop Story / LBO moves from oversized touch tiles to a mouse-hover and keyboard franchise index, campaign poster library and chapter briefing. Phones keep touch targets.
+2026-12-26 • Centered World Select dioramas link directly to their named Story / LBO campaigns (L, Create, or click/tap); the separate X hub remains. Back restores the ring, not a deployment. No link for empty franchises.
