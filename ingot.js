@@ -26,7 +26,7 @@ if(r>.93){s.color*=.44+1.14*fleck+.32*cos((v.x+v.z)*.99)+.12*fiber;}
 else if(r>.84){s.color*=1.+.15*stain+close*(fiber*.14+.23*(fleck-.5));}
 else if(r>.36&&r<.42){let wet=smoothstep(-.55,.55,stain+.38*sin(v.x*.019+v.y*.034));s.color*=.44+.62*wet;s.roughness=.24+.38*wet;}
 else {s.color*=1.+close*(fleck-.5)*.13;}
-}else if(ingot(c.thing)>=11216. && (rod== -100. || rod== -98. || rod== -97. || rod==28. || rod==40. || rod==13. || (rod>=16. && rod<=18.) || rod==39. || ingot(c.thing)<11408. || (ingot(c.thing)>=11696. && ingot(c.thing)<11712.) || (ingot(c.thing)>=11824. && ingot(c.thing)<11840.))){
+}else if(ingot(c.thing)>=11216. && ((ingot(c.thing)>=11888. && ingot(c.thing)<11904.) || rod== -100. || rod== -98. || rod== -97. || rod==28. || rod==40. || rod==13. || (rod>=16. && rod<=18.) || rod==39. || ingot(c.thing)<11408. || (ingot(c.thing)>=11696. && ingot(c.thing)<11712.) || (ingot(c.thing)>=11824. && ingot(c.thing)<11840.))){
 let v=c.local*1000.;let loom=sin(v.y*2.18+v.z)*cos(v.x*2.44-v.z);let grit=hash(bitcast<u32>(i32(v.x+v.z)),bitcast<u32>(i32(v.y))).x-.5;
 let fabric=smoothstep(.56,.77,s.roughness);let wear=sin(v.x*.14+sin(v.y*.04))*sin(v.y*.19+v.z*.13);
 s.color*=1.+(loom*fabric*.19+grit*.19)*(1.-smoothstep(1.,4.,distance(c.at,camera.at)))+wear*.13*fabric;
