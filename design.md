@@ -772,3 +772,4 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 2026-12-26 • Story 14, space 26. The Goblin’s Ultimatum after Festival. My tuning: 12 exterior links, 20 rafters, 7s attack rhythm, checkpoints on breach and attic. No rewards.
 
 2026-12-26 • Creator: finish only Spider-Man (2002) 05 after 04 via LBO. Space 27. Both drop at 14s. My tuning: 5.55s catch chain, dual damped anchors + 136s braced descent, repel passes, final web by hand. Ruins checkpoint at touchdown. Counter at 65/30 phase gates, Blossom stops at 5 for mandatory vault. Empty HP retries beat. No rewards beyond chapter completion.
+2026-12-26 • Creator: cramped, floaty and overdirected. Spider stories 11–15 use aim orbit in live play except through the F-1. Camera-relative steering, less HUD, stronger counters, visible stagger, adjustable impact. Both launch and zip allowed between burning ledges. Supersedes previous timing and damage picks.

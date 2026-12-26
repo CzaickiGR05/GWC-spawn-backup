@@ -1,3 +1,4 @@
+import {director} from './reelOrbit'
 import {driveView} from './driveView'
 import {orbitCamera} from "./orrery"
 import {poolCam} from "./pool"
@@ -15,7 +16,7 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  }else if(!p?.fittingRoom)c.beforeWardrobe=null
  if(p?.fittingRoom&&v.mode===4&&!c.beforeWardrobe&&c.at.space===p.at.space){const a=c.at,r=c.rotation;c.beforeWardrobe={at:[a.space,a.x,a.y,a.z],rotation:[r.x,r.y,r.z],fov:c.camera}}
  if(p?.prismStage?.cameraAt&&v.mode===1){c.at=p.prismStage.cameraAt;c.rotation=[-.112,0,0];c.camera=.31;continue}if(p?.fittingRoom){c.at=p.fittingRoom.cameraAt||[5,0,50,0];c.rotation=[-.112,0,0];c.camera=.31;continue}if(v?.mode===2&&orbitCamera(c))continue;if(v&&(v.mode===0||surge>0&&v.mode===2)){passage(c);continue}if(!v||v.mode===2||v.mode===7||(!v.destination&&v.mode===1)){let a=.19*Math.sin(now*.31);let d=(canvas.width<canvas.height?13:10)-surge*7;c.at=[2,d*Math.sin(a),1000+.42*Math.sin(now*.55),d*Math.cos(a)];c.rotation=[-.03*Math.sin(now*.55),a,0];continue}if(!p.at)continue;if(v.mode===1){if(p.showOwl&&exposing(c,dt))continue;c.at=[3,0,50,5];c.rotation=[0,0,0];c.camera=.48;continue}
- if(p.crossing){c.at=[2,0,900,0];c.rotation=[0,0,0];continue}if(p.caseCam){c.at=p.caseCam.at;c.rotation=p.caseCam.r;c.camera=p.caseCam.f;continue}if(p.finalShot){p.finalShot.director.frame(p,c,p.finalShot);continue}
+ if(p.crossing){c.at=[2,0,900,0];c.rotation=[0,0,0];continue}if(p.caseCam&&director(c,p,dt))continue;if(p.caseCam){c.at=p.caseCam.at;c.rotation=p.caseCam.r;c.camera=p.caseCam.f;continue}if(p.finalShot){p.finalShot.director.frame(p,c,p.finalShot);continue}
  if(p.deck?.boat?.at){let d=p.deck,t=d.boat,b=t.at,a=t.rotation.y,x=d.x,z=d.z,y=d.floor+1.49+.016*Math.sin(d.steps*9.52),s=Math.sin(a),q=Math.cos(a);c.at=[b.space,b.x+x*q+z*s,b.y+y-t.rotation.x*z+t.rotation.z*x,b.z+z*q-x*s];c.rotation=[c.eye.look.tilt,c.eye.look.turn,t.rotation.z];c.camera=1.31;continue}
  const ride=p.voyage?.seat;if(ride?.coaster){chase(c,ride);continue}if(ride?.at){driveView(c,p,ride,byId.get(ride.motorArt),tiny(p),now,dt);continue}
  if(p.at.x< (p.at.y>4.15?-3.22:-5.34)&&p.at.x> -13.2&&p.at.z> -18.67&&p.at.z< -11.32&&p.at.y>3.1&&p.at.y<9.8){let a=c.eye.look.turn;c.at=[p.at.space,p.at.x-.23*Math.sin(a),p.at.y+.68,p.at.z-.23*Math.cos(a)];c.rotation=[c.eye.look.tilt,a,0];c.camera=1.21;arm=.37;continue}
