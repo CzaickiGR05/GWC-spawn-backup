@@ -17,7 +17,7 @@ function build(id){
  add(`left:${100-w/2}px;top:${100-r}px;width:${w}px;height:${major?11:5}px;transform-origin:50% ${r}px;transform:rotate(${angle}deg);background:${!boat&&i>=40?'#ff7847':ink};`)
  if(major)label(100+Math.sin(a)*d,100-Math.cos(a)*d,boat?17:14,''+Math.round(max*i/count))
  }
- label(100,76,10,id==='pink'?'RC • 84':id==='rail'?'MINECART':id==='broadcast'?'ON AIR V8':id==='devtech'?'DEVTECH':id==='wla'?'★ WLA 42':ford?'DEUCE V8':web?'SPIDER 74':boat?'ORCA':id==='hero'?'INCREDIBILE':'AMITY PD','letter-spacing:1px;')
+ label(100,76,10,id==='pink'?'RC • 84':id==='rail'?'MINECART':id==='broadcast'?'ON AIR V8':id==='devtech'?'DEVTECH':id==='wla'?'★ WLA 42':ford?'DEUCE V8':web?'SPIDER 74':boat?'ORCA':id==='smiths'?'SMITHS':id==='hero'?'INCREDIBILE':'AMITY PD','letter-spacing:1px;')
  label(100,121,10,boat?'KNOTS':'MPH','letter-spacing:2px;')
  let status=label(100,boat?158:155,13,'',`left:64px;width:72px;background:${boat?'#193745':'#050909'};border:1px solid ${metal};border-radius:${boat?10:2}px;color:${boat?'#ffedc4':'#ffba60'};letter-spacing:1px;`)
  let needle=add(''),base=abs+`left:98px;top:24px;width:4px;height:94px;transform-origin:50% 76px;border-radius:60% 60% 2px 2px;background:${web?'#ff244c':boat?'#b42c20':'#ff5931'};box-shadow:1px 2px 2px #0009;`
