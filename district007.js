@@ -1,5 +1,5 @@
 import {recoverTrees} from './fieldDamage'
-import {rowPlan} from './saigon'
+
 import {sites,roads,height,deckHeight,clearance,zoneAt} from './atlas007'
 export const local=true,schema='bool'
 const {floor,sin,cos,hypot,abs,atan2,PI}=Math,paths=[],busy=new Map(),zone=['scotland','alps','riviera','istanbul','udaipur','jungle','saigon','ocean']
@@ -25,12 +25,6 @@ function lotsAt(X,Z){let key=X*1024+Z,old=survey.get(key);if(old)return old
 
  let data={seed,lots};survey.set(key,data);return data}
 function skyline(X,Z){let list=[];for(let [x,z,y,r,i] of lotsAt(X,Z).lots)add(list,x,y,z,r,i>=100?{saigon:i-100}:{boulevards007:i});return list}
-function walls(X,Z){let list=[];for(let [x,z,y,r,i] of lotsAt(X,Z).lots){
-  function body(dx,w,h,d){add(list,x+dx*cos(r),y+(h-2)*.5,z-dx*sin(r),r,{passable:false,size:[w,h+2,d],'physics/body':{shape:'box',fixed:true}})}
-  if(i===132)body(0,23,86,20)
-  else if(i>=100)for(let j=0;j<3;j++)body((j-1)*7.6,7.6,rowPlan(i-100,j).h,18)
-  else body(0,15.6,10,14)
- }return list}
 function grove(X,Z){let list=[],{seed,lots}=lotsAt(X,Z),R=()=>((seed=seed*16807%2147483647)/2147483647)
  for(let k=0;k<31;k++){let x=X*112+R()*112,z=Z*112+R()*112,y=height(x,z);if(y<1.9||y>171||reserve(x,z,3)||clearance(x,z)<14||lots.some(([u,v])=>hypot(x-u,z-v)<16))continue;let b=zone.indexOf(zoneAt(x,z));if(b===0&&R()>.35||b!==5&&b!==1&&R()>.44)continue;let n=floor(R()*4);add(list,x,y,z,R()*6,{grove007:b<2?10+n:b>2&&R()<.18?20+n:(b===5?5:0)+n})}
  return list}
@@ -59,13 +53,13 @@ function stream(layer,X,Z,reach,make,budget){
  }
  while(layer.pending.length&&budget-->0){let {x,z,key}=layer.pending.pop(),L=make(x,z);L.x=x;L.z=z;layer.set(key,L)}
 }
-let live=false,marketAdopt=false
-export function step(dt){if(!marketAdopt){marketAdopt=true;for(let t of having('district007'))destroy(t);busy.clear();survey.clear();for(let l of [plots,green,solids]){l.clear();l.cx=null}}
+let live=false,marketAdopt=false,renewCollision=true
+export function step(dt){if(!marketAdopt||renewCollision){renewCollision=false;marketAdopt=true;for(let t of having('district007'))destroy(t);busy.clear();survey.clear();for(let l of [plots,green,solids]){l.clear();l.cx=null}}
  let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  if(a?.space!==15){if(live){for(let layer of [plots,green,solids]){for(let L of layer.values())clear(L);layer.clear();layer.cx=null;layer.pending=[]}clear(busy.values());busy.clear();live=false}return}
  live=true;recoverTrees(dt)
  tick-=dt;if(tick<=0){tick=.035;streets(a,time.now)}let X=floor(a.x/112),Z=floor(a.z/112)
- stream(solids,X,Z,4,walls,9)
+
  stream(plots,X,Z,25,skyline,42)
  stream(green,X,Z,11,grove,10)
 }

@@ -14,12 +14,12 @@ function say(s,t=2){until=time.now+t;notice=s}
 function prop(i,x,y,z){let o=art(i,x,y,z);o.valeHP=15;breakable.push(o);return o}
 function casino(){const [,x,z,y]=sites[2];art(1,x,y,z,0,inside);for(let dz of [-14,-26,-36])light(x,y+5,z+dz,338,14,inside);light(x+8,y+3,z-17,88,8,inside);for(let [a,b] of [[-4,-16],[-4,-26],[4,-30],[0,-36]])solid(x+a,y,z+b,4,1.1,2,0,inside);solid(x+7,y,z-17,2.6,1.26,11,0,inside)}
 function build(){active=true;make(0,-55,0,{size:[25000,110,25000],passable:false,'water/body':{clear:12,waves:[.27,.39]}})
- const [,x,z,y]=sites[2];art(0,x,y,z);art(2,x,y,z+24);solid(x,y,z+24,11,.88,11);solid(x,y,z-42,24,12,1);solid(x,y+9,z-24,25,19,36)
+ const [,x,z,y]=sites[2];art(0,x,y,z);art(2,x,y,z+24);solid(x,y,z-42,24,12,1);solid(x,y+9,z-24,25,19,36)
  for(let s of sides){solid(x+s*34,y,z-31,44,19,38);solid(x+8*s,y,z-9,9,9,4);solid(x+77*s,y,z-42,32,30,43);solid(x+12*s,y,z-27,.8,11,33);for(let j=0;j<6;j++){make(x+s*(16+j*11),y,z+6,{fanPalm:j%4,rotation:[0,j,0]});prop(12,x+s*(19+j*11),y,z-3)}light(x+3*s,y+4,z-4,47,9)}
  make(x,y+8.7,z-4.65,{style:'font:700 116px Georgia;letter-spacing:.105em;color:#ffe6ac;text-shadow:0 0 15px #f9b74d;',text:'CASINO ROYALE',rotation:[0,0,0]});light(x,y+3,z+24,60,10)
  roads.forEach((p,i)=>{let [a,b]=p[0];make(a,0,b,{motorway:i});if(i>=1&&i<=3){let [u,v]=p[1],d=hypot(u-a,v-b),r=Math.atan2(u-a,v-b),H=i===1?13:i===2?8:10;solid((u+a)/2,H-1.42,(v+b)/2,20,1.5,d,r);for(let s of sides)solid((u+a)/2+s*9.17*cos(r),H,(v+b)/2-s*9.17*sin(r),.33,1.17,d,r)}})
  let [,A,B]=sites[28];make(A,0,B,{motorway:90});art(17,A+66,6,B-45);solid(A+66,5,B-45,51,17,40)
- for(let i of [19,20]){let [,a,b,h]=sites[i];for(let j=0;j<3;j++)art(14,a,h+j*5,b-15-j*21);solid(a,h,b-36,88,20,55);for(let j=-3;j<4;j++)prop(12,a+j*5,h,b-2)}
+ for(let i of [19,20]){let [,a,b,h]=sites[i];for(let j=0;j<3;j++)art(14,a,h+j*5,b-15-j*21);for(let j=-3;j<4;j++)prop(12,a+j*5,h,b-2)}
  for(let i of [20,3,11,15]){let [,a,b]=sites[i],q=0;while(height(a,b+q)>0&&q<490)q+=3;art(15,a,.7,b+q+7);solid(a,.7,b+q+7,10,.42,38);for(let j of sides)art(16,a+j*14,0,b+q+15)}
  for(let i of [5,9,10,14,21,22,23,26]){let [,a,b,h]=sites[i];for(let s of sides)for(let j=0;j<4;j++)prop(j===2?11:10,a+s*(8+j*6),h,b+3)}
  for(let i of [0,1,4,11,15]){let [,a,b,h]=sites[i];prop(4,a+7,h,b-11)}
@@ -35,7 +35,8 @@ function fire(p){let v=p.voyage,a=p.at,cam=mainCamera,dir=cam.rotation,dx=-sin(d
  if(!best&&p.bondRoom==='MI6 Vauxhall Cross'&&dz<-.62){let lateral=2.05
  for(let o of targets){if(o.valeDead||!o.at||o.royale!==5)continue;let range=a.z-o.at.z,miss=Math.abs(o.at.x-a.x+range*dx/dz);if(range>0&&range<17&&miss<lateral){best=o;lateral=miss}}}
  if(best)smash007(p,0,0,0,0,best)}
-export function step(dt){let p;for(let q of having('player','voyage'))if(q.player===me)p=q
+let refreshSurfaces=true
+export function step(dt){if(refreshSurfaces){refreshSurfaces=false;if(active)reset()}let p;for(let q of having('player','voyage'))if(q.player===me)p=q
  if(!p)return;let tap=p.bondTouch;p.bondTouch=false;let a=p.voyage.seat?.at||p.at,v=p.voyage;hint.style='display:none';p.bondRoom=null
  if(!v.inGame||a.space!==15){if(active)reset();return}if(!active)build()
  let t=time.now,d=(i,x=0,z=0)=>hypot(a.x-sites[i][1]-x,a.z-sites[i][2]-z),close=d(2)<115
