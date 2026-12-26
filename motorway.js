@@ -24,6 +24,8 @@ export function mesh(m,l,t){build(m,g=>{
  g.surface('seal007',6);for(let sign of [-1,1]){for(let [a,b] of [[0,2.65],[2.65,3.16],[3.16,4.79],[4.79,5.31],[5.31,8.7]]){let crown=r=>bridge?0:.067*(1-r/8.7);g.color(a===2.65||a===4.79?'#42434b':'#474852').quad(prev(sign*a,crown(a)),prev(sign*b,crown(b)),at(sign*b,crown(b)),at(sign*a,crown(a)))}}g.surface(null);for(let h of [-1,1]){strip('#dad5bb',h*7.55,h*7.71,.032);strip('#b6ac95',h*8.55,h*9.9,.006);if(j%3)strip('#efe5c8',h*.11,h*.21,.085)}
  if(!bridge&&!gate&&(['riviera','saigon','istanbul','udaipur'].includes(zoneAt(x,z))||Math.hypot(x+1902,z+318)<235||Math.hypot(x+1596,z-720)<340)){
  for(let h of [-1,1]){let [u,,v]=at(h*11.6);if(clearance(X+u,Z+v)<10.9)continue
+ let gap=Math.min(Math.abs(u-28*Math.round(u/28)),Math.abs(v-28*Math.round(v/28)))
+ if(gap<2.58){strip('#807e77',h*8.69,h*11.63,.035);continue}
  strip('#bcb6a7',8.69*h,8.99*h,.127);strip('#706a5d',8.99*h,9.04*h,.121);strip('#a49e93',9.04*h,11.63*h,.117)
  for(let r of [8.69,11.63])g.color('#736f66').quad(prev(r*h,.126),at(r*h,.126),at(r*h,-.14),prev(r*h,-.14))
  }}

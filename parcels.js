@@ -27,7 +27,7 @@ export function plans(X,Z){let key=X*1024+Z;if(cache.has(key))return cache.get(k
  if(y<3||d>138||reserve(x,z,14)||!(b===2||b===3||b===4||b===6||b===5&&x< -1250&&x> -1850&&z<1050||Math.hypot(x+1902,z+318)<240))continue
  let house=occupied(x,z),near=0
  for(let [a,c] of [[28,0],[-28,0],[0,28],[0,-28]])if(occupied(x+a,z+c))near++
- if(!house&&!near)continue
+ if(!house&&!near&&d>28)continue
  let slope=0,min=999;for(let u of [-13,0,13])for(let v of [-13,0,13]){slope=Math.max(slope,abs(y-height(x+u,z+v)));min=Math.min(min,clearance(x+u,z+v))}
  if(slope>3.3)continue
  let seed=abs(x*13+z*31+floor(x/28)*17),lot=!house&&min>10&&slope<.96&&d<78&&near>=1&&seed%5!==0,cars=[]

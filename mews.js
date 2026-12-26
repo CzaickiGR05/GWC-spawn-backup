@@ -9,9 +9,10 @@ if(c.at.y>0. && c.color.a<.98){
  let a=abs(fract(c.at.xz/28.)-.5)*28.;let edge=max(a.x,a.y);
  let grid=abs(fract(c.at.xz/vec2f(1.2,.66))-.5);
  let joint=smoothstep(.463,.5,max(grid.x,grid.y));
+ let entry=smoothstep(9.,11.6,a.x)*(1.-smoothstep(3.4,4.4,a.y));
  let curb=1.-smoothstep(.08,.135,abs(edge-11.48));
- s.color*=mix(1.-.25*joint,.34+.062*grained(c.at.xz*.5).r,smoothstep(11.51,11.56,edge));
- s.color+=vec3f(.087)*curb;s.roughness=.68+.15*grained(c.at.xz*.45).g;
+ s.color*=mix(1.-.25*joint,.34+.062*grained(c.at.xz*.5).r,max(entry,smoothstep(11.51,11.56,edge)));
+ s.color+=vec3f(.087)*curb*(1.-entry);s.roughness=.68+.15*grained(c.at.xz*.45).g;
 }`})
 export function mesh(m,l,t){let {x:X,z:Z}=t.mews;build(m,g=>{
  for(let {x,z,lot,b,house,d} of plans(X,Z)){
@@ -20,7 +21,12 @@ export function mesh(m,l,t){let {x:X,z:Z}=t.mews;build(m,g=>{
  g.surface(lot?'mewsSeal':'pavers007',lot?5:3).color(lot?'#43484b':b===6?'#988f83':b===3?'#b4a691':b===4?'#c89770':'#a79e91').opacity(lot?1:.9)
  for(let i=-14;i<14;i+=3.5)for(let j=-14;j<14;j+=3.5){if(d<30&&clearance(x+i+1.75,z+j+1.75)<10)continue;rect(i,j,3.5,3.5)}
  g.surface(null).opacity(1)
- if(lot){for(let sign of [-1,1]){
+ if(lot){
+ for(let sign of [-1,1]){
+ let a=sign*8.6;g.color('#e4dbbc');rect(a-1.15,-.073,2.3,.146,.032)
+ for(let j of [-1,1])g.quad(p(a+.98*sign,0,.037),p(a+.54*sign,0,.037),p(a-.1*sign,j*.62,.037),p(a+.22*sign,j*.62,.037))
+ }
+ for(let sign of [-1,1]){
  let v=sign*6.25
  for(let k=-3;k<=4;k++){let a=(k-.5)*2.85;g.color('#e8dfbf');for(let j=-2;j<=1;j++)rect(a-.052,v+j*1.32,.104,1.32,.029)
  if(k===4)continue
