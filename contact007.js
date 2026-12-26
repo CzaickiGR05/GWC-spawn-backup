@@ -36,6 +36,15 @@ function fit(o){let parts=[],i=o.boulevards007,id=o.royale
  if(o.motorway===1&&(j===Math.round(n/6)||j===Math.round(n*5/6))){box(a+11*c,y-40,b+11*d,3.5,99,3.5);parts.push(spawn({contact007:true,at:[o,a,y+(side>0?50:19),b],size:[22,2.8,2.8],rotation:[0,r,0],passable:false,'physics/body':{shape:'box',fixed:true}}))}
  }}
  let k=o.consulate
+ if(o.dolphin){
+ box(0,-.89,-18.74,30,.89,62.52);box(0,-.86,-60,26,.86,20);box(0,-5.22,-91,16,.82,10)
+ function ramp(x,y,z,w,d,h){box(x,y-.32,z,w,.32,Math.hypot(h,d));parts[parts.length-1].rotation.x=Math.atan(h/d)}
+ ramp(0,3.5,-17,5,26,7);ramp(0,-2.19,-78,5,16,-4.38)
+ for(let s of [-1,1]){box(s*6.52,6.74,-21.95,4.13,.26,15.9);ramp(s*6.5,7.85,-10.5,4,7,-1.7);box(18.8*s,-8,-13,7,7.4,63);box(15*s,-8,-57,3,7,23);box(15.9*s,-.4,-17,1,10,52,s*.735)}
+ box(0,6.66,-31.65,16.98,.34,3.3);box(0,8.34,2.5,18,.36,19)
+ }
+ if(k===6){for(let s of [-1,1])box(s*17,-2,0,9,13,13);box(0,5,9,29,2.1,4);box(0,54,-95,5,1.3,120);for(let j=0;j<4;j++)box(119*Math.sin(j*Math.PI/2),-15,-155+119*Math.cos(j*Math.PI/2),4,114,4)}
+ if(o.pelagic===3||o.pelagic===11)for(let j=-3;j<=3;j++)box(j*13,-4,-55+6*Math.cos(j),15,o.pelagic===11?58+21*Math.cos(2*j):42+13*Math.sin(j),15)
  if(k===25){box(0,-2,0,65,26,49);box(0,24,0,40,142,40);box(0,166,0,26,15,26)}
  if(k===10){for(let s of [-1,1]){box(21*s,0,-63,32,8.5,24);box(4*s,0,-56,2,9,10);for(let j=0;j<4;j++)for(let x of [10,22])box(x*s,0,-9-j*10,3.72,1.19,1.89)}box(0,6,-56,11.7,14,11);box(0,0,-75,75,8,1.1)}
  if(k===5){box(0,-.4,-5,67,9.4,32);box(0,0,12,17,14,14)}
@@ -51,9 +60,9 @@ function fit(o){let parts=[],i=o.boulevards007,id=o.royale
  if(o.northRange===31)box(0,-4.5,0,4,3,3)
  shells.set(o,parts)
 }
-let prev,wait=0,refitPort=true
+let prev,wait=0,refitSea=true
 export function step(dt){
- if(refitPort){refitPort=false;for(let t of having("contact007"))destroy(t);trunks.clear();shells.clear()}
+ if(refitSea){refitSea=false;for(let t of having("contact007"))destroy(t);trunks.clear();shells.clear()}
  let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  if(a?.space!==15)a=null
  wait-=dt
@@ -75,6 +84,7 @@ export function step(dt){
  }
  for(let o of having('embassy','consulate'))hard(o,o.consulate===6?380:265)
  for(let o of having('northBond','northRange'))hard(o,245)
+ for(let o of having('offshore','dolphin'))hard(o,225)
  for(let o of having('offshore','pelagic'))hard(o,245)
  }
  for(let o of current)if(!live.has(o)&&o.at){o.passable=true;}
