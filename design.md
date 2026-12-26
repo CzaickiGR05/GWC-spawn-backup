@@ -780,3 +780,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-26 • LBO free roam feel: camera-relative deck movement outside aimed and scripted shots, 5 m/s standard run and gain 7, speed FOV and user FOV, Neighborhood Watch swing tension, wall run and dive. Tap right or V to zip; hold right to swing.
 2026-12-26 • Magneto 30, Iconic only. First Class, Magna-Car and Asteroid M reserved. Hold jump to fly; tap pulse to draw four pieces; aim and fire to throw. My tuning: shield 2s, cooldown 3.8s, bullet radius 22m.
 2026-12-26 — Magneto batch 1: slot 1 unchanged. Slots 2–5 comic, 6–11 Fox; no cape links in 8, 9, 11. Two voice takes per alternate.
+2026-12-26 — Face revision across all Magneto slots by request, including Iconic. Costume choices remain unchanged.
