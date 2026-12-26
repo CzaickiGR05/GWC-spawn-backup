@@ -25,7 +25,7 @@ fn bernDetail(p:vec3f)->f32{
  let avg=.25*(bernStill(coord+d).r+bernStill(coord-d).r+bernStill(coord+d*vec2f(-1.,1.)).r+bernStill(coord-d*vec2f(-1.,1.)).r);
  let mask=smoothstep(55.,80.,-p.z)*(1.-smoothstep(51.,67.,a))*(1.-smoothstep(55.,64.,y))*smoothstep(-121.,-108.,y);
  let eye=smoothstep(7.,12.,abs(y)) + 1.-smoothstep(9.,16.,a);
- return mask*min(eye,1.)*clamp((mid-avg)*1.52+(avg-.34)*.38,-.29,.26);
+ return mask*smoothstep(-115.,-94.,y)*min(eye,1.)*clamp((mid-avg)*1.52+(avg-.34)*.38,-.29,.26);
 }
 fn fragment(c:VertexOutput)->Lit{
  let p=c.p;let kind=c.dye.w;var rgb=c.dye.xyz;var n=normalize(c.n);var glow=rgb*.037;var rough=.56;
@@ -48,7 +48,7 @@ fn fragment(c:VertexOutput)->Lit{
  let split=exp(-pow(a/3.6,2.)-pow(abs(p.y+109.)/10.,2.));
  let under=exp(-pow(abs(p.y+12.+.12*(a-32.))/2.4,2.)-pow(abs(a-32.)/16.,2.));
  let tone=bernDetail(p);rough+=tone*.16;
- rgb*=vec3f(.73,.615,.666)*(1.+tone-.33*split-.15*under)*shadow*(.84+.22*clamp(n.y-.52*n.x,-1.,1.));glow*=.47;
+ rgb*=vec3f(.73,.615,.666)*(1.+tone-.4*split*smoothstep(45.,75.,-p.z)-.15*under)*shadow*(.84+.22*clamp(n.y-.52*n.x,-1.,1.));glow*=.47;
  }else if(kind<1.5){glow*=.64*(1.-lazenby_blink(c.thing));rgb*=.78;}else if(kind<2.5){rgb*=vec3f(.56,.49,.49);}else{rgb*=.73;}
  if(lazenby_era(c.thing)==18.){
  if(kind==2.){let silver=smoothstep(49.,76.,abs(p.x))*(1.-smoothstep(32.,90.,p.y));rgb+=vec3f(.78,.76,.75)*(.038+silver*.48)*grain;}
@@ -91,13 +91,13 @@ export function mesh(m,lod){
  // sclera and two lid surfaces share a mobile wet line
  function eye(u){let a=u*2-1,x=s*(33+14.8*a),w=Math.pow(max(.0001,1-a*a),.72),y=-.52-a*.48;return [x,y,w,a]}
  function orbit(x,y){let a=abs(x)-33;return 85.6-.31*a-.018*a*a-.031*y*y}
- patch(38,14,(u,v)=>{let [x,y,w]=eye(u);y+=(-3.2+7.9*v)*w;return [x,y,orbit(x,y),[.49,.384,.324],1,(.29-v)*7.91*w,0,0,.39+.58*sin(PI*v)]},s)
+ patch(38,14,(u,v)=>{let [x,y,w]=eye(u);y+=(-3.2+7.9*v)*w;return [x,y,orbit(x,y),[.36,.272,.232],1,(.29-v)*7.91*w,0,0,.39+.58*sin(PI*v)]},s)
  for(let h of [-1,1])patch(38,15,(u,v)=>{let [x,y,w,a]=eye(u);let y0=y+(h>0?4.7:-3.2)*w;y=y0+h*v*(1.5+10.2*w);let roll=sin(PI*v),upper=h>0
  let d=mix(orbit(x,y0)+.25,D(x,y)-.45,v)+w*(roll*(upper?1.7:1.4)-G(v-.64,.12)*.55);let ao=(upper?.77:.9)-.24*G(v-.65,.095)-.17*G(v,.16)
  return [x,y,d,shade([.56,.26,.154],ao),0,(upper?-5.68:2.31)*w*(1-v),0]},s*h)
  patch(36,4,(u,v)=>{let [x,y,w]=eye(u);y+=4.7*w;return [x,y+v*w*1.3,orbit(x,y)+.72,[.035,.014,.009],3,-5.68*w,0]},s)
  // dense lifted inner brows, taper through the temples
- patch(44,9,(u,v)=>{let x=s*(8+54*u),w=Math.pow(sin(u*PI),.43),y=13.6+3.6*sin(PI*u)-6*u*u+(v-.5)*(11-6*u)*w+1.0*s*w+.58*sin(89*u+v*4)+.31*sin(181*u)
+ patch(44,9,(u,v)=>{let x=s*(8+54*u),w=Math.pow(sin(u*PI),.43),y=13.6+3.6*sin(PI*u)-6*u*u+(v-.5)*(9-5*u)*w+1.0*s*w+.26*sin(89*u+v*4)+.19*sin(181*u)
  return [x,y,D(x,y)+.48+1.55*w*sin(PI*v),shade([.038,.017,.009],.65+.58*v+.32*cos(114*u+v*4)),2,0,0,u,v]},s)
  patch(21,9,(u,v)=>{let a=2*u-1,x=s*(10.1+5.2*a),y=-42+2*a-1.2*a*a+(v-.5)*4*sqrt(max(0,1-a*a));return [x,y,D(x,y)+.48,[.05,.013,.008],3]},s)
  // pinna, concha and rolled helix
@@ -111,8 +111,8 @@ export function mesh(m,lod){
  patch(42,4,(u,v)=>{let [x,y,w]=mouth(.19+.62*u);return [x,y,D(x,y)+1.88*w,shade([.56,.431,.32],.84+.12*cos(10*PI*u)),3,0,(1-v)*3.2]})
  // combed side part; the swept mass returns into the crown, temple points and nape
  const line=[[0,65],[.32,65],[.65,66],[.92,57],[1.13,37],[1.22,10],[1.3,-30],[1.41,-27],[1.51,8],[1.72,6],[2,-37],[2.44,-57],[PI,-61]]
- patch(178,66,(u,v)=>{let t=(2*u-1)*PI,base=curve(line,abs(t),1)+1.0*sin(121*t)-5*G(t-.59,.27),part=G(t+.64,.065),sweep=G(t-.13,.79),w=sin(v*PI),a=t+.96*w*sweep-.13*w*sin(t),y=mix(base,108.99,sin(v*PI*.5)),[x,,d]=hull(a,y)
- let comb=.7*cos(t*79+v*7)+.28*cos(t*171+v*13),r=(7+6*sweep+comb-6.7*part)*clip(v*12)*cos(v*PI*.5)-.45*(1-v)
- return [x+sin(a)*r,y+clip(v*11)*(9*v+w*(7*sweep+comb-8*part)),d+cos(a)*r,shade([.016,.008,.004],1+.22*comb-.7*part+.19*sweep),2,0,0,t,v]
+ patch(178,66,(u,v)=>{let t=(2*u-1)*PI,base=curve(line,abs(t),1)+1.0*sin(121*t)-5*G(t-.59,.27),part=G(t+.64,.065),sweep=G(t-.13,.79),w=sin(v*PI),a=t+.79*w*sweep-.13*w*sin(t),y=mix(base,108.99,sin(v*PI*.5)),[x,,d]=hull(a,y)
+ let comb=.7*cos(t*79+v*7)+.28*cos(t*171+v*13),r=(7+6*sweep+comb-4.2*part)*clip(v*12)*cos(v*PI*.5)-.45*(1-v)
+ return [x+sin(a)*r,y+clip(v*11)*(9*v+w*(7*sweep+comb-4.5*part)),d+cos(a)*r,shade([.016,.008,.004],1+.22*comb-.7*part+.19*sweep),2,0,0,t,v]
  })
 }
