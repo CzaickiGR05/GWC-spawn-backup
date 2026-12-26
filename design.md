@@ -723,3 +723,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-26 — Creator: road VUs rocked like seesaws. Replace exaggerated pitch with filtered load transfer and damped recovery, retain tire physics and independent Orca buoyancy. Driver seated by default; oversized-for-RC drivers skate on Gizmo's car, little drivers sit.
 2026-12-26 — Moore in free roam, Red Tie only. Tap G dart, hold pulse; seven round PPK; Union Jack Drop; Under the Table (my pick: seven pulses, one UM damage event per target). Udaipur, Lotus and 35 chapters metadata only.
 2026-12-26 — Moore Batch 1 adds slots 2–11 across four categories, live rig busts, individual equip takes. Red Tie remains default.
+
+2026-12-26 — Moore complete: preserve 1–11, standalone 12/16, Octopussy 13–15, live busts and individual equip takes.

@@ -44,6 +44,7 @@ fn fragment(c:VertexOutput)->Lit{
  if(mayfair_era(c.thing)==18.){
  if(kind==2.){let silver=smoothstep(49.,76.,abs(p.x))*(1.-smoothstep(32.,90.,p.y));rgb+=vec3f(.78,.76,.75)*(.019+silver*.21)*(.7+.3*grain);}
  if(kind==0.){let lines=sin(.91*p.y+.7*sin(p.x*.12));rgb*=1.-(.13+.15*lines)*smoothstep(19.,32.,p.y)*smoothstep(45.,85.,-p.z)-.24*exp(-pow(abs(p.y+11.)/4.,2.))*smoothstep(25.,42.,abs(p.x));}}
+ if(mayfair_era(c.thing)==38.){let x=abs(p.x);if(kind==0.){let base=smoothstep(-15.,47.,-p.z);rgb=mix(rgb,vec3f(.89,.864,.83)*(.86+.1*grain),base);rough=.94;let tear=abs(p.x+32.-.23*p.y);if(p.z< -43.&&((tear<3.5+.067*p.y&&p.y<0.&&p.y> -41.)||length(vec2f(tear,p.y+42.))<3.5||length(vec2f(x-32.,p.y*2.))<18.)){rgb=vec3f(.009);}if(p.z< -50.&&x<38.&&abs(p.y+72.+.008*x*x)<13.-.2*x){rgb=vec3f(.49,.005,.013);}}if(kind==2.&&p.y<26.&&p.z< -40.){rgb=vec3f(.004);}if(kind==3.&&p.y< -60.){rgb*=vec3f(1.5,.14,.17);}}
  return Lit(rgb,c.at,n,rough,0.,glow);
 }`
 const {cos,sin,sqrt,abs,exp,PI,min,max}=Math

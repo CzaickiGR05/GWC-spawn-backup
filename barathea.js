@@ -52,6 +52,9 @@ fn fragment(c:VertexOutput)->Lit{
  if(k==31){wool=vec3f(.005,.005,.009);rough=select(.73,.18,leg&&stripe);}
  if(k==32){wool=vec3f(.013,.019,.034);}
  if(k==33){wool=vec3f(.006,.013,.032);rough=.91;}
+ if(k==35){wool=vec3f(.006,.014,.083)*(1.+.15*sin(q.x*1120.));rough=.93;if(arm&&(abs(t-.39)<.038||abs(t-.56)<.038)){wool=vec3f(.99);}}
+ if(k==36){wool=vec3f(.061,.067,.034);rough=.86;}if(k==37){wool=select(vec3f(.025,.023,.019),vec3f(.31,.36,.418),arm);}
+ if(k==38){let a=abs(fract(q*8.)-.5);wool=select(select(vec3f(.91,.48,.038),vec3f(.65,.03,.012),min(a.x,a.y)<.123),vec3f(.009,.126,.073),max(a.x,a.y)>.447);rough=.86;}if(k==39){wool=vec3f(.81,.86,.91);rough=.41;}
  if(k==34){let dark=(arm&&t>1.77)||(abs(v)<.46&&u>.7);return Lit(select(vec3f(.63,.29,.038),vec3f(.008),dark)*(.9+weave+.2*g),c.at,normalize(c.n),.32,.34,vec3f(0.));}
  if(arm&&t>1.88&&(k==26||k==27||k==31||k==32)){wool=vec3f(.9);}
  wool*=.91+.18*g;}
@@ -71,6 +74,7 @@ export function mesh(m,lod,o){let leg=o.barathea.leg
  if(k===28&&!leg)rows.splice(9,rows.length,[1.06,.064],[1.08,.071],[1.2,.069],[1.22,.068],[1.221,.051],[1.47,.05],[1.86,.033],[2,.031],[2.01,0]);
  if(k===30||k===34||k===25&&!leg)for(let r of rows)r[1]*=1.1+.053*Math.sin(71*r[0]);
  if(leg&&[28,30,33,34].includes(k))for(let r of rows)if(r[0]>1.61)r[1]*=r[0]>1.8?.61:.85;
+ if(k===35&&!leg)rows.splice(12,rows.length,[1.68,.058],[1.71,.059],[1.73,.047],[1.92,.044],[1.93,.033],[1.94,0]);if(k===38||k===39)for(let r of rows)r[1]*=1.14+.044*Math.sin(r[0]*32);if(k>=35&&leg)for(let r of rows)if(r[0]>1.61)r[1]*=.65
  let N=k>=25?36:lod>1?16:36
  if((k===24||k===20||k===27)&&!leg){for(let t of [1.61,1.71,1.81])for(let i=0;i<4;i++){let emit=j=>{let a=j*Math.PI/2;m.vertex(.056*o.barathea.side,0,.009*Math.sin(a),t+.03*Math.cos(a),2*o.barathea.side,Math.sin(a)*.45,-Math.cos(a)*.45)};emit(i);emit(i+1);m.vertex(.062*o.barathea.side,0,0,t,2*o.barathea.side,0,0)}}
  function v(i,j){let [t,r]=rows[i],A=rows[Math.max(i-1,0)],B=rows[Math.min(rows.length-1,i+1)],a=j*Math.PI*2/N,x=Math.sin(a),z=Math.cos(a),f=leg?.93:1,crease=leg?Math.pow(Math.abs(z),20)*.007:0;let fold=(k===14&&leg?.006*Math.sin(18*a):0)+.0026*Math.sin(t*52+x*3)*Math.exp(-((t-1)**2)*31)

@@ -9,3 +9,10 @@ red.skinCategories.push('The Man with the Golden Gun','The Spy Who Loved Me','St
  red.skins.push({name,id,skinId:id,slot:i+2,category,categoryId:category,displayPath:category+' > '+name,isDefault:false,isUnlocked:true,shaderProfile:'pbr_realistic',visualOverride:{},source,firstAppearance:source,description})
  red.dialogue.clips[description]=clip;red.dialogue.skinReactions[id]=[description]
 })
+import {finalWear} from './mooreWear'
+red.skinCategories.splice(3,0,'Octopussy')
+;['For Your Eyes Only','Military Disguise','Vest','Clown','A View to a Kill'].forEach((name,i)=>{
+ const solo=i===0||i===4, category=solo?'Standalone':'Octopussy',id='bond_moore_'+category.toLowerCase()+'_'+['fyeo','military_disguise','vest','clown','avtak'][i],source=solo?name+(i?' (1985)':' (1981)'):'Octopussy (1983)',[description,clip]=finalWear[i]
+ red.skins.push({name,id,skinId:id,slot:12+i,category,categoryId:category,displayPath:category+' > '+name,isDefault:false,isUnlocked:true,shaderProfile:'pbr_realistic',visualOverride:{},source,firstAppearance:source,description})
+ red.dialogue.clips[description]=clip;red.dialogue.skinReactions[id]=[description]
+})
