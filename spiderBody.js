@@ -159,7 +159,7 @@ export function mesh(m,lod,thing){let K=thing.spiderBody.cut===99?0:thing.spider
 function dot(a,x,y,z){return a[0]*x+a[1]*y+a[2]*z+a[3]}
 function bone(P,x,y,z,u=0,v=0,w=0,X=0,Y=0,Z=0){let A=cos(u),B=sin(u),C=cos(v),D=sin(v),E=cos(w),F=sin(w),M=[[C*E+D*B*F,-C*F+D*B*E,D*A,0],[A*F,A*E,-B,0],[-D*E+C*B*F,D*F+C*B*E,C*A,0]];return P.map(p=>{let r=M[0].map((_,i)=>p[0]*M[0][i]+p[1]*M[1][i]+p[2]*M[2][i]);r[3]=dot(p,x+X,y+Y,z+Z)-dot(r,x,y,z);return r})}
 const I=[[1,0,0,0],[0,1,0,0],[0,0,1,0]]
-function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0,t=v.spPhase||0,h=sin(t*PI),r=T*t,speed=Math.hypot(g.x||0,g.z||0),stride=min(1,speed/5),run=b.stride=(b.stride??stride)+(stride-(b.stride??stride))*(1-Math.exp(-dt*17)),m=b.cycle=((b.cycle||0)+dt*(5+run*6+min(4,max(0,speed-6)*.54)))%T,q=sin(m),air=g.airborne,sw=g.swims,seat=v.seat,B=[],lift=0,tilt=0,spin=0,roll=0,bend=-.04-.22*run,twist=-.11+.2*q*run,look=.07,duck=k===25?1:k===9?h:0
+function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0,t=v.spPhase||0,h=sin(t*PI),r=T*t,speed=v.story===11&&p.inquiry?p.inquiry.run||0:Math.hypot(g.x||0,g.z||0),stride=min(1,speed/5),run=b.stride=(b.stride??stride)+(stride-(b.stride??stride))*(1-Math.exp(-dt*17)),m=b.cycle=((b.cycle||0)+dt*(5+run*6+min(4,max(0,speed-6)*.54)))%T,q=sin(m),air=v.story===11&&p.inquiry?p.inquiry.air:g.airborne,sw=g.swims,seat=v.seat,B=[],lift=0,tilt=0,spin=0,roll=0,bend=-.04-.22*run,twist=-.11+.2*q*run,look=.07,duck=k===25?1:k===9?h:0
  if(k===1||k===2){tilt=v.spLean??.35;bend=.13;twist=k===1?.33:-.33}
  if(k===3||k===10||k===19){tilt=-r;bend=-.57*h;lift=k===10?-.42*h:k===19?.49*h:0;roll=k===19?.65*h:0}
  if(k===4){tilt=-2.99;bend=-.08}
