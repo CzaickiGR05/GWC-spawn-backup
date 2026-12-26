@@ -11,8 +11,8 @@ function dial(){let a=[];for(let j=0;j<5;j++)a.push(box(`position:absolute;inset
 function stars(w,h){
  let dots=[],seed=815
  const rand=()=>((seed=Math.imul(seed,16807)>>>0)/4294967296)
- for(let i=0;i<Math.min(640,Math.ceil(w*h/2600));i++)dots.push(`${Math.round(rand()*w)}px ${Math.round(rand()*h)}px 0 rgba(197,233,255,${.08+rand()*.38})`)
- return box('position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 37% 42%,#ffc88a24,transparent 43%),linear-gradient(180deg,#030817ba,#27436342 53%,#060c1cc4);','',[box('width:1px;height:1px;box-shadow:'+dots.join(',')+';')])
+ for(let i=0;i<Math.min(108,Math.ceil(w*h/8800));i++){let r=i%8?1:2;dots.push(box(pos(Math.round(rand()*w),Math.round(rand()*h),r,r)+`border-radius:50%;background:#b8ecff;opacity:${.14+rand()*.44};`))}
+ return box('position:absolute;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 37% 42%,#ffc88a24,transparent 43%),linear-gradient(180deg,#030817ba,#27436342 53%,#060c1cc4);','',dots)
 }
 export function renderDesk({x,y,w,h,L,nodes,register,add,list,f,c,a,focus,start,scroll,filters,filter,names,group,drop,ps,search,letter,buttonsPad,q,lock,portrait,p}){
  let {x:X,u,r,top,end,gap,width:W,cols,cw,rh}=L,Y=end-top,R=X+W+gap,V=r-W-gap,cells=[],sel=(id,css,t,kids)=>add(id,css,t,kids,cells),put=(css,t,k)=>nodes.push(box(css,t,k)),nav='font-weight:700;letter-spacing:.07em;font-size:.84em;',bar=3.5*u

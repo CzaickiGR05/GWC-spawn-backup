@@ -67,7 +67,7 @@ function layout(){
 }
 function choose(i,step){if(i==null||chosen===i)return;let d=row.indexOf(i)-row.indexOf(chosen);if(Math.abs(d)>row.length/2)d-=Math.sign(d)*row.length;offset+=step??d;chosen=i;cue(0)}
 function scrub(n){if(!row.length)return;let a=abc.indexOf(worlds[chosen].franchise[0].toUpperCase());for(let j=1;j<=26;j++){let i=row.find(k=>worlds[k].franchise[0].toUpperCase()===abc[(a+j*n+26)%26]);if(i!=null)return choose(i)}}
-export function orrery(p,n){let v=p.voyage;if(ui&&!ui.newTheme){destroy(ui);ui=null;previous=""}if(!sky){sky=spawn({astral:{ink:[.3,.5,.8]},at:[12,0,1000,0],passable:true});chosen=ringHome?.chosen??(v.destination?v.destination-1:-1);tab=ringHome?.tab??0;lbo=ringHome?.lbo??false;openOnly=ringHome?.openOnly??false;field.text=ringHome?.text||'';ringHome=null;previous=''}
+export function orrery(p,n){let v=p.voyage;if(ui&&!ui.cleanCount){destroy(ui);ui=null;previous=""}if(!sky){sky=spawn({astral:{ink:[.3,.5,.8]},at:[12,0,1000,0],passable:true});chosen=ringHome?.chosen??(v.destination?v.destination-1:-1);tab=ringHome?.tab??0;lbo=ringHome?.lbo??false;openOnly=ringHome?.openOnly??false;field.text=ringHome?.text||'';ringHome=null;previous=''}
  if(zoom){approach((time.now-zoomStart-.21)/.25);if(time.now-zoomStart>.47){recent.splice(0,recent.length,chosen,...recent.filter(i=>i!==chosen).slice(0,29));v.destination=chosen+1;v.mode=1;clear()}else zoom=time.now-zoomStart+.001;return}
  let key=keys.find(([k,b])=>b.press.pressed)?.[0];if(!key)key=n.pause||n.back?'back':n.search?'search':n.ok?'go':n.info||v.reload.pressed?'random':n.prev||v.ultimate.pressed?'prev':n.next||v.use.pressed?'next':n.left?'left':n.right?'right':n.up?'up':n.down?'down':''
  if(!modal){
@@ -117,14 +117,14 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  btn('prev',pointer.touch?'‹':pad?'L1':'Q',at(x,y,4,6)+muted);btn('next',pointer.touch?'›':pad?'R1':'E',at(x+len-4,y,4,6)+muted)
  rings.forEach((name,i)=>btn('tab'+i,name,at(x+4+(len-8)*i/8,y,(len-8)/8,6)+'font-size:.86em;transition:color .2s;'+(tab===i?'color:white;box-shadow:inset 0 -2px #8ae5ff;background:linear-gradient(transparent,#7fdaff1a);':track+muted))) }
  if(row.length>20&&!t)btn('',abc.split('').join('\n'),'left:0;width:4%;height:56%;top:20%;font-size:1.32vh;line-height:2.14vh;color:#7797af')
- if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1,10,15][chosen],local=archive(chosen),m=local?.campaigns.flatMap(c=>c.levels).filter(l=>l.status!=='coming_soon')||[]
+ if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1,10,15][chosen],local=archive(chosen)
  let line=t?69:74
  btn('go',w.logo?'':w.franchise,at(5,line,t?30:18,11)+`background:url("${w.logo}") center/contain no-repeat;`)
  let l=t?39:26
  btn('',w.name.toUpperCase(),at(l,line,t?59:36,6)+`justify-content:flex-start;letter-spacing:.08em;font-size:${t?1.02:1.37}em;text-shadow:0 2px 6px black;`)
- btn('',count+' OWLs'+(m.length?'    /    '+m.map(o=>LevelManager.done(p,o)?'◆':'◇').join(' '):'')+(ENABLE_GANNOIDS_ECONOMY?'   '+v.gannoidsBalance:''),at(l,line+6,t?55:20,4)+'justify-content:flex-start;letter-spacing:.13em;font-size:.9em;'+muted)
+ btn('',count+' OWLs'+(ENABLE_GANNOIDS_ECONOMY?'   '+v.gannoidsBalance:''),at(l,line+6,t?55:20,4)+'justify-content:flex-start;letter-spacing:.13em;font-size:.9em;'+muted)
  if(centered()){
-  let label=spawn({text:'LBO',style:'font-weight:700;letter-spacing:.12em;'}),arrow=spawn({text:'⟶',style:'font-weight:400;font-size:1.4em;color:#9eedff;'}),link=spawn({style:'position:absolute;'+(t?at(69,74,29,6):at(m.length?Math.max(39,26+16500/canvas.width):Math.max(32,26+8300/canvas.width),line+5,14,6))+'cursor:pointer;display:flex;align-items:center;justify-content:flex-start;gap:.63em;color:#b4ecff;font-size:.94em;&:hover{color:white;text-shadow:0 0 8px #60cfff;}',press:{},children:[spawn({style:'width:1px;height:1.1em;background:#9cc8de66;margin-right:.4em;'}),...pointer.touch?[]:[spawn({text:pad?'CREATE':'L',style:'font:600 .88em Arial;padding:.14em .44em;border:1px solid #a5c7d780;border-bottom-width:2px;color:#c8e1ed;border-radius:3px;'})],label,arrow]});keys.push(['localLBO',link]);kids.push(link)
+  let label=spawn({text:'LBO',style:'font-weight:700;letter-spacing:.12em;'}),arrow=spawn({text:'⟶',style:'font-weight:400;font-size:1.4em;color:#9eedff;'}),link=spawn({style:'position:absolute;'+(t?at(69,74,29,6):at(Math.max(32,26+8300/canvas.width),line+5,14,6))+'cursor:pointer;display:flex;align-items:center;justify-content:flex-start;gap:.63em;color:#b4ecff;font-size:.94em;&:hover{color:white;text-shadow:0 0 8px #60cfff;}',press:{},children:[spawn({style:'width:1px;height:1.1em;background:#9cc8de66;margin-right:.4em;'}),...pointer.touch?[]:[spawn({text:pad?'CREATE':'L',style:'font:600 .88em Arial;padding:.14em .44em;border:1px solid #a5c7d780;border-bottom-width:2px;color:#c8e1ed;border-radius:3px;'})],label,arrow]});keys.push(['localLBO',link]);kids.push(link)
  }
  let a=t?8:65,b=t?81:76,W=t?84:31,index=row.indexOf(chosen),N=Math.min(10,row.length),start=Math.max(0,Math.min(row.length-N,index-4)),num=n=>String(n).padStart(2,'0')
  btn('left','←',at(a,b,W*.16,7)+'font-size:1.6em;');btn('right','→',at(a+W*.84,b,W*.16,7)+'font-size:1.6em;')
@@ -172,5 +172,5 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  orders.forEach((o,i)=>btn('order'+i,(order===i?'✓    ':'      ')+o,at(L,top+i*H,A,H)+'padding-left:1em;justify-content:flex-start;font-size:.95em;&:hover{background-color:#8cdcff25;}'+(i===sortCursor?'box-shadow:inset 2px 0 #92eeff;background:#7bbefa20;color:white;':'')))
  }
  }
- ui=spawn({style:'position:absolute;inset:0;font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.newTheme=true;ui.searchCentered=true;present(modal?'world/search':'world',ui,modal)}
+ ui=spawn({style:'position:absolute;inset:0;font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.cleanCount=true;ui.newTheme=true;ui.searchCentered=true;present(modal?'world/search':'world',ui,modal)}
 let valleyTrack=false
