@@ -786,3 +786,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-26 — Magneto slots 12–21 use live wardrobe busts, custom armor and two voiced reactions each. Metal Warlord is selectable now; future gate is First Class completion or five hours.
 2026-12-26 — Young Leather: replaced overlapping jacket halves with one fitted open wrap and reattached seams.
 2026-12-26 — Magna-Car 81 joins the existing fleet, road handling, showroom and 28 speaking characters’ ride dialogue. L/K/J/H lights, beacon, warning and horn.
+
+2026-12-26 — Revenge Is Magnetic, First Class (2011). Standalone story 16, three checkpoints in 28–30. Free roam Magneto, Leather on entry, return skin restored. My tuning: six perimeter guards, four reinforcements, two conduit pulls, three hits per column, director 700 HP (UM capped at 105 above 35). Death retries the zone. No gear rewards. Test pacing against requested 5–8 min.
