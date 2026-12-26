@@ -729,3 +729,4 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-26 — VU 53 Esprit. Existing road drive, 1.8s conversion, Ctrl dive / Space rise, LMB / Q / K / J / L / H. My pick 17 m\/s underwater. 27 speaking slots.
 
 2026-12-26 • Story / LBO replaces Amity beach mission starts, map pins and the police station board. Open from world or cast selection or Free Roam pause. Franchise → campaign → briefing. First Light unlocks The Boy and The Blood; both retain Brody lock and their existing objectives. Return to the chapter list or quit to the prior Free Roam hero and world. All other outlines are non-launchable. Uploaded Jaws poster; wardrobe captures and prism fallback elsewhere.
+2026-12-26 • First Light now uses custom dawn variant 16 from Amity, five real photographs, four stakes, whistle and escort, three checkpoints and a 90-second tide. Jacketed patrol uniform at entry; wardrobe override ends on exit. A sealed file unlocks chapter 2.

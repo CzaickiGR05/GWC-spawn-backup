@@ -68,7 +68,7 @@ import {lake} from '../cunningham'
 import {ground as voxelGround} from '../overworld'
 import {height as spyHeight} from '../atlas007'
 import {height as metroHeight} from '../metro'
-export function column(x,z,space){if(space===15)return spyHeight(x,z);if(space===14)return metroHeight(x,z);if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
+export function column(x,z,space){if(space===16)return Math.max(-15,Math.min(1.6,(273-z)*.062)+Math.max(0,1-Math.abs(z-243)/11)*(.6+.4*Math.sin(x*.28))+.04*Math.sin(x*.28+z*.47));if(space===15)return spyHeight(x,z);if(space===14)return metroHeight(x,z);if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
 import {hill} from '../falls'
 import {coast} from '../magnolia'
 function mainland(x,z,space){if(space===13)return coast(x,z);if(space===11)return hill(x,z);if(space===10)return voxelGround(x,z);if(space===9)return lake(x,z);if(space===7&&z>2600){let a=x+5200,b=z-6000,r=Math.hypot(a,b),edge=1350+95*Math.sin(a*.009+b*.003)+52*Math.cos(.017*b)-r;if(edge< -160)return -32;let f=Math.min(1,Math.max(0,(r-196)/240)),n=Math.sin(a*.018+b*.011+1.4*Math.sin(.012*b))+.6*Math.cos(.028*b-.01*a);return Math.max(-32,Math.min(edge*.2,12+f*(26+15*n+4*Math.sin(a*.05+b*.063))+Math.min(1,Math.max(0,(r-162)/17))*.072*Math.sin(a*.61+b*.32))) }
@@ -178,6 +178,7 @@ fn fragment(c:VertexOutput)->Lit{
  let mud=smoothstep(.58,.81,.5+q.r*.6+fleck*.4)*(1.-plaza)*(1.-snow)*(1.-shore);
  base=mix(base,vec3f(.14,.094,.056)*(.43+.67*r.color.g),mud*.8);base=mix(base,rock.color*vec3f(.45,.52,.46),pebbles);base*=1.-.42*tide;
  return Lit(base,c.at,normalize(c.normal+.87*mix(n,rock.normal,pebbles)),mix(.84,.48,smoothstep(.3,.84,snow))-.53*tide-.25*mud-.33*plaza*(.5+q.r),0.,vec3f(0.));}
+ if(camera.space==16.){let dune=surface(beach,c,3.);let wet=smoothstep(.15,.85,c.at.y);return Lit(dune.color*mix(vec3f(.34,.31,.28),vec3f(.85,.8,.76),wet),c.at,dune.normal,.25+.65*wet,0.,vec3f(0.));}
  if(camera.space==14.){
  let p=c.at.xz;let h=c.at.y;let tile=surface(road,c,4.);let lawnA=surface(lawn,c,1.38);let jungle=p.x>740.&&p.y>220.;let grit=grained(p*.023).x;let fleck=grained(p*.47).x;
  let turfD=distance(camera.at,c.at);let mowing=select(.062*clamp(2.*sin(p.x*1.23+p.y*.24),-1.,1.)*(1.-smoothstep(43.,124.,turfD)),0.,jungle);let blades=clamp((lawnA.color.g-.18)*1.53,-.32,.58);var base=select(vec3f(.064,.132,.026),vec3f(.022,.077,.032),jungle)*(.66+grit*.43+fleck*.2+blades+mowing);
