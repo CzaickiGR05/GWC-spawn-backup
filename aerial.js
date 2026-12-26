@@ -1,3 +1,4 @@
+import {tension} from './avenue'
 import {raycast} from 'lib/ray'
 import {approach,climb} from './facade'
 import {sound} from './heroMix'
@@ -97,14 +98,8 @@ function swing(p,s,x,z,dt){let m=p.motion.move,a=p.at,v=p.voyage,t=time.now
  }
  let b=s.pivot,dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,r=max(.01,hypot(dx,dy,dz)),u=t-b.start,along=x*dx+z*dz
  // Pump tangentially; remove radial speed and reel in to clear ground on the first half arc.
- let gain=1-exp(-dt*2.5),pace=hypot(m.x,m.z)
- m.x+=(x*(pace+3)-m.x)*gain;m.z+=(z*(pace+3)-m.z)*gain;m.vy-=32*dt
- let reel=b.short*unit((u+dt)/.48),radial=(dx*m.x+dy*m.vy+dz*m.z)/r
- let pull=clamp((r-b.r+reel)/dt,-4,17)
  let ground=cast(a,a.x,a.y,a.z,0,-1,0,4.6)
- if(ground&&dy>1.2){let rise=clamp((2.95-ground.distance)*3.5,-5,6);pull=max(pull,radial+(rise-m.vy)*r/dy)}
- let adjust=(pull-radial)/r;m.x+=dx*adjust;m.z+=dz*adjust;m.vy+=dy*adjust
- let speed=hypot(m.x,m.z,m.vy);if(speed>48){m.x*=48/speed;m.z*=48/speed;m.vy*=48/speed}
+ tension(m,x,z,dt,b,dx,dy,dz,r,u,ground?ground.distance:99)
  m.wings=.999;v.spLean=clamp(atan2(along,dy),-.9,.95);v.spPitch=atan2(dy,along);pose(p,s.hand===1?1:2,unit(.5-along/(b.r*1.5)));cords(s,s.hand===1?b:null,s.hand===-1?b:null)
  if(along< -min(b.r*.56,15)||u>2.05||dy<2){s.pivot=null;s.release=t;s.free=t+.49+.49*unit((a.y-18)/13)}
  return true
