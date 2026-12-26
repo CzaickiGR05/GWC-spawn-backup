@@ -1,3 +1,4 @@
+import {balance as footwork} from './balanceRC'
 import {single} from './singleMission'
 import {equipped} from './outfits'
 import {bond} from './commander'
@@ -14,9 +15,9 @@ function pose(o,p,dt){
  let stand=!air&&!seat&&!swim&&!braced&&draw<.05&&attack<0&&ult<0&&gesture<0&&toss<0,loop=t%8,act=watch?1:j.victory>t?2:stand&&loop>5.65&&h<.05?Math.floor(t/8)%3:-1,weight=watch||j.victory>t?1:act>=0?arc((loop-5.65)/2.35):0
  let skid=ease('sled',j.slide>t?1:0,19),cold=laz&&(p?.at.space===11||p?.at.space===15&&p.at.y>60),posh=laz&&p?.at.space===15&&!cold
  if(laz){toss=-1;if(cold&&act===0)act=3}
- let sit=seat?smooth(p.climb??1):0,bike=[24,26,80].includes(seat?.motorArt),shift=sin(t*1.36)*.006*(1-h),twist=ease('torque',attack>=0?(attack===0?-.56:.71)*sin(PI*(prog*1.6-.15)):draw*.27+.13*q*h+(studio?.15:0),24),pitch=ease('bend',sit*(bike?-.34:-.08)-.21*h-.09*run-.35*land-(braced?.6:0)-force*.19+(v?.hit||0)*.4+(swim?-1.13:0),20)
+ let skate=seat?.motorArt===44?footwork(seat):null,sit=seat&&!skate?smooth(p.climb??1):0,bike=[24,26,80].includes(seat?.motorArt),shift=sin(t*1.36)*.006*(1-h),twist=ease('torque',attack>=0?(attack===0?-.56:.71)*sin(PI*(prog*1.6-.15)):draw*.27+.13*q*h+(studio?.15:0),24),pitch=ease('bend',sit*(bike?-.34:-.08)-.21*h-.09*run-.35*land-(braced?.6:0)-force*.19+(v?.hit||0)*.4+(swim?-1.13:0),20)
  if(laz){pitch+=.62*skid+(braced?.99:0)+(posh?.04:0);twist+=attack===2?force*1.62:attack===1?force*.44:0}
- let y=.95-skid*.55-.34*sit+.004*sin(t*3)-h*.033*(1+cos(phase*2))-.16*land-(air?.09:0),dy=cos(pitch),dz=sin(pitch),lean=shift+.048*bank
+ if(skate)pitch=skate.bend;let y=.95-skid*.55-.34*sit+.004*sin(t*3)-h*.033*(1+cos(phase*2))-.16*land-(air?.09:0),dy=cos(pitch),dz=sin(pitch),lean=shift+.048*bank
  let chest=(x,b,z)=>[lean+x*cos(twist)+z*sin(twist),y+b*dy-z*dz,b*dz+z*cos(twist)-x*sin(twist)]
  function bit(type,data,A,X=0,Y=0,Z=0,w=1){let b=o.bits[i++]??=spawn({at:[o,...A],passable:true,rotation:[0,0,0],size:[1,1,1],[type]:data});b[type]=data;if(type!=='connery'&&type!=='lazenby'){b.at=[o,...A];b.rotation=[X,Y,Z]}b.size=[w,w,w];return b}
  function limb(A,B,C,leg,side){let diff=P=>P.map((x,k)=>x-A[k]);bit('barathea',{joint:diff(B),tip:diff(C),leg,side,cut,billow:drag},A)}
@@ -41,7 +42,7 @@ function pose(o,p,dt){
   if(p&&!seat&&!air&&!swim&&!braced){let a=p.at,b=raycast([a.space,a.x+F[0]*cos(r)+F[2]*sin(r),a.y-.49,a.z-F[0]*sin(r)+F[2]*cos(r)],[0,-1,0],.78,p);F[1]+=ease('plant'+s,b?.at?max(-.18,min(.21,b.at.y-a.y+.94)):0,28)}
   F=blend(F,[s*(bike?.25:.16),.085,bike?.02:-.53],sit)
   let K=[(F[0]+X)*.5,(F[1]+y)*.5+.2*sit,F[2]*.48-.043-.14*h*lift-.16*land-.2*sit-(air?.16:0)-(right&&attack===2?force*.33:0)]
-  limb([X+lean,y,0],K,F,true,s);bit(cut>=20?'bern':'savile',{part:1,cut:laz&&cut===19?1:cut,sway:0},F,swim?-1:-lift*h*.44,-.115*s)
+  if(skate){F=s>0?[.114,.09,0]:[-.26,.26+.12*skate.kick,.42];K=[X,y-.43,s>0?-.11:-.13]}limb([X+lean,y,0],K,F,true,s);bit(cut>=20?'bern':'savile',{part:1,cut:laz&&cut===19?1:cut,sway:0},F,swim?-1:-lift*h*.44,-.115*s)
   let A=chest(s*.199,.523,0),E=[s*.31,y+.25,A[2]+.053-.12*s*q*h],H=[s*.292,y-.03+.23*run,A[2]-.094-.285*s*q*h],grasp=1,roll=-s*.075,rx=.09+.63*run
   if(studio){H=[s*.083,y+.154+(right?.028:0),-.186-(right?.029:0)];E=[s*.322,y+.246,.034];roll=-s*.61;rx=.24}
   if(air){H=[s*.39,y+.18+s*.17,-s*.22];if(vault&&right)H=[.31,y-.015,-.25]}
@@ -56,7 +57,7 @@ function pose(o,p,dt){
   if(ult>1.04&&right){H=blend(H,[.056,y+.558,-.187],arc((ult-1.04)/1.56)**.45);roll=-1.42}
   if(draw>.01){let az=.62*cos(tilt),ay=.61+.64*sin(tilt)+.069*recoil,aimH=right?[.235,y+ay,-az+.07*recoil]:[.158,y+ay-.045,-az+.036];if(load)aimH=[right?.125:.097,y+.41-(right?0:.22*arc(mag)),-.376];H=blend(H,aimH,draw);H[0]-=right?arc(draw)*.23:0;grasp=2;rx=(right?.71:.73)+tilt*draw;roll=0}
   if(laz){if(act===1||act===3)H=blend(H,act===1?[s*.042,y+.59,-.173]:[-s*.19,y+.52,-.09],weight);if(act===0&&right&&loop>6.8)H=blend(H,[-.19,y+.19,-.23],weight);if(braced||skid>.1)H=[s*.4,y+.18,.23];if(attack===2||ult>=0)H=[s*.24,y+.36,-.36];if(load&&!right)H=[-.13,y+.39-.15*arc(mag),-.55];if(draw>.4&&!right&&!load)H=[-.04,y+.52+.6*sin(tilt),-.63];if(attack>=0)grasp=3}
-  if(seat){let wheel=seat.turnInput||0;H=blend(H,[s*(bike?.31:.162)-wheel*.028,y+(seat.xrState?.36:seat.dbFive?.327:bike?.34:.345)-wheel*.12*s,bike?-.554:seat.dbFive?-.462:-.467],sit);grasp=2;rx=1.21}
+  if(skate){H=[s*.72,y+.1+s*skate.lean,.03];E=[s*.47,y+.23,-.06]}else if(seat){let wheel=seat.turnInput||0;H=blend(H,[s*(bike?.31:.162)-wheel*.028,y+(seat.xrState?.36:seat.dbFive?.327:bike?.34:.345)-wheel*.12*s,bike?-.554:seat.dbFive?-.462:-.467],sit);grasp=2;rx=1.21}
   for(let k=0;k<3;k++)H[k]=ease('fist'+s+'d'+k,H[k],attack>=0?47:23)
   let dist=hypot(...A.map((x,i)=>H[i]-x)),bend=Math.sqrt(max(0,.315**2-.25*dist**2)),elbow=blend(A,H,.5)
   if(H[1]>y+.09||dist>.68||seat||swim)E=[elbow[0]+s*(.031+.45*bend),elbow[1]-.81*bend,elbow[2]+.31*bend];
@@ -79,5 +80,5 @@ export function step(dt){for(let o of having('fitting'))if(o.tuxStudio)pose(o,nu
  if(o&&v.hero===28&&o.cut007!==equipped(p,single)?.slot){for(let b of o.bits)destroy(b);destroy(o);o=null}
  if(!o)o=p.dinnerRig=agentModel([p,0,-.94,0],0,v.hero===28?equipped(p,single):null);o.tuxStudio=false
  let seat=v.seat,u=seat?smooth(p.climb??1):0,side=seat&&![50,51,52,80].includes(seat.motorArt)?-1.03*(1-u):0
- o.at=[p,side,-.94+.14*u+.21*sin(PI*u),0];o.rotation=[0,-.63*sin(PI*u),0];pose(o,p,dt)
+ o.at=[p,side,-.94+(seat?.motorArt===44?0:seat?.xrState||seat?.dbFive?.33:.22)*u+.21*sin(PI*u),0];o.rotation=[0,-.63*sin(PI*u),0];pose(o,p,dt)
  }}

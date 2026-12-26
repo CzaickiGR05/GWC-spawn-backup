@@ -16,7 +16,7 @@ export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=
  b.at=v.seat?.motorArt===44?[v.seat,0,.66,.1]:v.seat?.motorArt===24?[v.seat,0,1.15,.15]:[p.previewSkin?5:a.space,a.x,a.y-p.size.y*.5+.407+.018*sin(t*3)+s*.034*sin(u*2)+j*.86+(hit&&f.combo===2?.46*sin(hit*3):0),a.z];b.rotation=[p.rush?-.48:v.hit*.3,r+(hit&&f.combo===1?hit*6.283:0),k===1?e*6.283:.05*s*sin(u)-.17*p.walk.move.right]
  function finish(o,n){let alt=style.edition&&n!==14&&n!==7&&n!==8?style.edition*20+n:0;if(alt){if(o.dragonCut!==alt)o.dragonCut=alt}else if(o.dragonCut)delete o.dragonCut;let ink=palette?.scales;if(ink){if(!o.dyeScales)o.dyeScales={tone:ink};else o.dyeScales.tone=ink}else if(o.dyeScales)delete o.dyeScales}
  finish(b,0);let i=0;function part(n,parent,x,y,z,A=0,H=0,Z=0,w=1){let o=b.bits[i];if(!o||o.drake!==n){if(o)destroy(o);o=b.bits[i]=spawn({drake:n,passable:true,at:[parent,x,y,z],rotation:[0,0,0],size:[1,1,1]})}i++;o.at=[parent,x,y,z];o.rotation=[A,H,Z];o.size=parts?.[n]===false?[.001,.001,.001]:[w,1,1];finish(o,n);return o}
- if(v.seat?.motorArt===52){let yaw=v.seat.turnInput||0;b.at=[p,0,.131,.04];b.rotation=[-.1,0,0];let head=part(1,b,0,.411,-.245,.11,yaw*.3,0);part(2,head,0,-.17,-.137);part(4,b,0,0,.29,-.15,.21);for(let d of [-1,1]){let paw=part(3,b,d*.16,.05,-.185,1.46-yaw*d*.32);paw.size=[1,.92,1];part(14,b,d*.148,-.055,.105,1.02,0,0);part(3,b,d*.145,-.09,.01,.57);part(5+(d<0?10:0),b,.13*d,.146,-.12,0,-d*1.28,.27*d,.56)}return}
+ if(v.seat&&![26,40,44].includes(v.seat.motorArt)){let yaw=v.seat.turnInput||0;b.at=[p,0,.131,.04];b.rotation=[-.1,0,0];let head=part(1,b,0,.411,-.245,.11,yaw*.3,0);part(2,head,0,-.17,-.137);part(4,b,0,0,.29,-.15,.21);for(let d of [-1,1]){let paw=part(3,b,d*.16,.05,-.185,1.46-yaw*d*.32);paw.size=[1,.92,1];part(14,b,d*.148,-.055,.105,1.02,0,0);part(3,b,d*.145,-.09,.01,.57);part(5+(d<0?10:0),b,.13*d,.146,-.12,0,-d*1.28,.27*d,.56)}return}
  if(v.seat?.motorArt===26||v.seat?.motorArt===40){
   let seat=v.seat,yaw=seat.barYaw||0
   b.at=[seat,0,1.025,.18];b.rotation=[-.13,0,.18*yaw]
@@ -42,7 +42,7 @@ export function animate(p){let b=rig(p),t=time.now,v=p.voyage,m=p.motion.move,a=
  let closest=5,prize
  for(let type of ['boon','gannoid'])for(let item of near(p,5,type)){let l=hypot(item.at.x-a.x,item.at.y-a.y,item.at.z-a.z);if(l<closest){closest=l;prize=item}}
  if(prize){if(p.flyTo!==prize){p.flyTo=prize;p.zip=t;sound('cdn/sfx-tiny-crystalline-fairy-chime.mp3',p)}let f=min(1,(t-p.zip)*3),X=prize.at.x-a.x,Z=prize.at.z-a.z;dart=f;dx=X*cos(r)-Z*sin(r)+.65;dz=Z*cos(r)+X*sin(r)+.19;if(f>=1&&prize.boon){v.hp=min(100,v.hp+6);;;destroy(prize);p.flyTo=null}}
- let fly=part(7,b,(v.hp<15?-.34:-.65)+.42*rest+dart*dx+.36*j*cos(t*6),.56+.12*sin(5*t)+j*.59,-.19-.47*rest+dart*dz+j*.4*sin(t*6),0,.47*sin(t*4));fly.color=v.hp>=75?[.88,.17,86]:v.hp>=40?[.65,.21,250]:[v.hp<15?.38:.78,.18,147];part(8,fly,0,.036,.046,0,0,.69*sin(76*t));if(p.voyage.seat)b.at=[2,0,0,0]
+ let fly=part(7,b,(v.hp<15?-.34:-.65)+.42*rest+dart*dx+.36*j*cos(t*6),.56+.12*sin(5*t)+j*.59,-.19-.47*rest+dart*dz+j*.4*sin(t*6),0,.47*sin(t*4));fly.color=v.hp>=75?[.88,.17,86]:v.hp>=40?[.65,.21,250]:[v.hp<15?.38:.78,.18,147];part(8,fly,0,.036,.046,0,0,.69*sin(76*t));if(p.voyage.seat&&v.seat.motorArt!==44)b.at=[2,0,0,0]
 }
 export function travel(p,m,dt,jump){let v=p.voyage,t=time.now,r=mainCamera.rotation.y,fly=p.power>0
  if(!m.airborne){p.glide=p.flapped=false;p.canFlap=false}

@@ -25,16 +25,20 @@ export const schema='range'
 export function settle(t,dt,speed,old,yaw){let h=sample(t),y=h.reduce((s,v)=>s+v,0)/4-.012;contacts(t)
 let van=t.motorArt===30,scooter=t.motorArt===26,ford=t.motorArt===16,buggy=t.motorArt===8;if(t.depth>.5){let lift=Math.min(1,(t.depth-.5)*2.6)*(1-(t.flood||0));y+=Math.max(0,t.depth-.56+.065*Math.sin(time.now*3))*lift}
 if(t.flats){y-=.15*t.flatCount/4;y+=.009*Math.sin(t.spin*5)}
-let coupe=t.motorArt===50,S=coupe?sport(t):0,accel=clamp((speed-old)/Math.max(dt,.001),-12,9),pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/6.12)+accel*(coupe?.017-.008*S:van?.019:ford?.016:buggy?.014:.011)*tuning.chassis.value,roll=Math.atan((h[1]+h[3]-h[0]-h[2])/3.56)+clamp((t.corner??-speed*yaw)*(coupe?.026-.013*S:van?.032:buggy?.023:.018)*tuning.chassis.value,-.18,.18)
-if(t.motorArt===52){pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/5.64)+accel*.015;roll+=clamp(speed*yaw*.005,-.057,.057)}if(t.motorArt===80){pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/(3.08+4*gap(t)))+accel*.012;roll=clamp(Math.atan(speed*yaw*.115),-.72,.72)}if(t.motorArt===24){pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/2.96)+accel*.009;roll=clamp(speed*yaw*.098,-.57,.57)}
-if(t.motorArt===44){pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/1.34)+accel*.009;roll=Math.atan((h[1]+h[3]-h[0]-h[2])/.88)+clamp(t.corner*.015||0,-.15,.15)}if(t.motorArt===40){pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/2.88)+accel*.014;roll=Math.atan((h[1]+h[3]-h[0]-h[2])/2.56)+clamp(t.corner*.022||0,-.16,.16)}
-if(scooter){
- pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/2.64)+accel*.0125*tuning.chassis.value
- roll=clamp(Math.atan(speed*yaw/9.81),-.51,.51)
-}
+let coupe=t.motorArt===50,S=coupe?sport(t):0,accel=clamp((speed-old)/Math.max(dt,.001),-12,9)
+// Axle plane follows the road; only sprung load transfer responds to throttle.
+let id=t.motorArt,bike=scooter||id===24||id===80,wb=id===52?2.82:id===51?2.49:coupe?1.47-axles(t)[0][1]:id===44?.673:id===40?1.44:scooter?1.32:id===24?1.48:id===80?1.54+2*gap(t):3.06
+let track=id===52?1.58:id===51?1.44:coupe?2*axles(t)[1][0]:id===44?.44:id===40?1.28:1.78
+let scale=tuning.chassis.value,compliance=van?.0044:id===52?.00385:coupe?.0034-.0016*S:ford?.0038:bike?.005:id===44?.0028:.0032
+let response=1-Math.exp(-dt*14)
+t.loadAx=(t.loadAx||0)+(accel-(t.loadAx||0))*response
+t.loadSide=(t.loadSide||0)+((t.corner??-speed*yaw)-(t.loadSide||0))*response
+let pitch=Math.atan((h[0]+h[1]-h[2]-h[3])/(2*wb))+clamp(t.loadAx*compliance*scale,-.063,.05)
+let roll=Math.atan((h[1]+h[3]-h[0]-h[2])/(2*track))+clamp(t.loadSide*(van?.011:coupe?.008-.004*S:id===52?.0085:.007)*scale,-.105,.105)
+if(bike)roll=clamp(Math.atan(speed*yaw*(id===80?.115:.1)),id===80?-.72:-.57,id===80?.72:.57)
 if(t.flats){let f=t.flats;pitch+=.024*(((f>>2)&1)+((f>>3)&1)-(f&1)-((f>>1)&1));roll-=.036*t.flat}
 let r=t.rotation,b=t.at
-for(let left=dt;left>0;left-=.008){let d=Math.min(left,.008);t.sink+=d*(Math.max(0,15+(y-b.y)*(coupe?99+90*S:van?91:scooter?112:ford?139:buggy?104:165)-t.sink*(coupe?9+5*S:van?8.9:scooter?10.3:ford?11:buggy?9:13))-15);b.y+=t.sink*d;if(b.y<y-.1){b.y=y-.1;t.sink=Math.max(0,-.14*t.sink)}t.nod=(t.nod||0)+((pitch-r.x)*76-(t.nod||0)*9.4)*d;t.lean=(t.lean||0)+((roll-r.z)*80-(t.lean||0)*9.2)*d;r.x+=t.nod*d;r.z+=t.lean*d}
+for(let left=dt;left>0;left-=.008){let d=Math.min(left,.008);t.sink+=d*(Math.max(0,15+(y-b.y)*(coupe?99+90*S:van?91:scooter?112:ford?139:buggy?104:165)-t.sink*(coupe?16+6*S:van?15:scooter?15:ford?19:buggy?16:21))-15);b.y+=t.sink*d;if(b.y<y-.1){b.y=y-.1;t.sink=Math.max(0,-.14*t.sink)}t.nod=(t.nod||0)+((pitch-r.x)*125-(t.nod||0)*20)*d;t.lean=(t.lean||0)+((roll-r.z)*105-(t.lean||0)*17)*d;r.x+=t.nod*d;r.z+=t.lean*d}
 // Support the moving lip on terrain only. Steep steps remain with the hull test.
 if(coupe){let q=clamp(phase(t)/.81,0,1),e=q*q*(3-2*q),z=-2.14-.63*e,c=Math.cos(r.y),a=Math.sin(r.y),low=(.355*(1-.236*clamp((phase(t)-.45)/.9,0,1))-.094*e)
  for(let u of [-.96-.14*e,0,.96+.14*e]){let floor=pavement(b.x+c*u+a*z,b.z-a*u+c*z,b.y),lip=b.y+low+u*Math.sin(r.z)-z*Math.sin(r.x)
