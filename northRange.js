@@ -1,10 +1,11 @@
+import {patina} from './patina'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 export const surfaces={croft:'cdn/texture-weathered-grey-brown-rough-cut-fieldstone-block-wall-lime-mortar.png.pbr.json',forge:'cdn/texture-weathered-dark-rusted-industrial-steel-with-peeling-black-paint.png.pbr.json',ring:'cdn/texture-steel.png.pbr.json',quay:'cdn/texture-stone.png.pbr.json',cedarN:'cdn/texture-oak.png.pbr.json'}
 let labels=['A U R I C   /   E N T E R P R I S E S','✚    H O F F L E R   K L I N I K','Q   /   TESTING DOCK     06','VAUXHALL CROSS','LAUTERBRUNNEN','S K Y F A L L','P I Z    G L O R I A','▼   BUNGEE   /   01','FIRING LINE     •     25 M','GOLD   /   999.9','HIGHLANDS']
 export const textures={northLetter:{source:labels.map((text,i)=>{let a=new OffscreenCanvas(512,80),c=a.getContext('2d');c.fillStyle=['#251f1f','#176d72','#1d3243','#183b3c','#9d2327'][i%5];c.fillRect(0,0,512,80);c.fillStyle=i===0?'#ffca6a':'white';c.font='bold 44px Arial';c.textAlign='center';c.fillText(text,256,56,481);return a})}}
-export const shader=material(surfaces,textures,0,{recolor:['croft','quay','ring','cedarN','forge']})
+export const shader=material(surfaces,textures,0,{fragment:patina(.052,.26),recolor:['croft','quay','ring','cedarN','forge']})
 export function mesh(m,lod,t){let i=t.northRange;build(m,g=>{
 let S=[-1,1],dark='#202835',glass='#285664',gold='#ffb639',snow='#eef5ff',steel='ring',wall='quay',rock='croft',wood='cedarN',rust='forge',near=lod<2
 function trimLight(a){return a?gold:"#7efcff"}

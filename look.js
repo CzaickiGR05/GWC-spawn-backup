@@ -28,7 +28,7 @@ fn spyAir()->vec3f{
 fn spyHaze(c:vec3f,at:vec3f)->vec3f{
  let d=max(0.,distance(camera.at,at)-36.);
  let w=spyWeather.land;
- let rho=.00074+dot(w,vec4f(.00129,.00032,.00143,.00077))*(.72+.48*spyWeather.air.y);
+ let rho=.00051+.00051*(1.-smoothstep(1.,22.,at.y))+dot(w,vec4f(.00129,.00032,.00143,.00077))*(.72+.48*spyWeather.air.y);
  return fogged(mix(c,spyAir(),1.-exp(-rho*d)),at);
 }
 // Analytical three-way dye transform, shared with the hover print.
@@ -38,8 +38,8 @@ fn spyPrint(src:vec3f)->vec3f{
  let scarlet=smoothstep(.02,.32,c.r-max(c.g,c.b));let gold=smoothstep(.063,.39,min(c.r,c.g)-c.b);
  let dye=mix(vec3f(l),c,1.024+.135*max(cyan,max(scarlet,gold)));
  let mid=vec3f(1.028,1.,.974)+vec3f(.022,.0,-.024)*spyWeather.air.x;
- let gain=mix(mix(mid,spySun(),.61*hi),vec3f(.89,1.,1.131),toe);
- let x=printCurve(dye*gain*(.805+.175*toe));
+ let gain=mix(mix(mid,spySun(),.61*hi),vec3f(.83,.977,1.19),toe);
+ let film=max(vec3f(0.),dye*gain*(.69+.31*toe));let x=saturate(film*(2.51*film+.03)/(film*(2.43*film+.59)+.14));
  return mix(x,vec3f(printY(x)),.15*hi*(1.-max(cyan,gold)))+vec3f(.002,.005,.011)*toe;
 }
 fn spyLens(c:vec3f,uv:vec2f)->vec3f{
@@ -53,7 +53,7 @@ fn spyLens(c:vec3f,uv:vec2f)->vec3f{
  if(gwcBudget.x<1.5){streak+=.61*(max(vec3f(0.),colliderTap(uv+stepX*3.7).rgb-.84)+max(vec3f(0.),colliderTap(uv-stepX*3.7).rgb-.84));}
  color+=min(streak,vec3f(2.))*vec3f(.075,.058,.053)*(1.-saturate(printY(c)));
  let h=hash(u32(uv.x*camera.resolution.x)+u32(camera.time*24.)*193u,u32(uv.y*camera.resolution.y));
- return max(vec3f(0.),color*(1.-.095*smoothstep(.083,.52,dot(p,p)))+(h.x+h.y-1.)*(.002+.008*sqrt(saturate(printY(c)))));
+ return max(vec3f(0.),color*(1.-.095*smoothstep(.083,.52,dot(p,p)))+(h.x+h.y-1.)*(.0016+.0056*sqrt(saturate(printY(c)))));
 }
 fn negative(c:vec3f)->vec3f{
  let x=max(vec3f(0.),c);let l=printY(x);let hi=highDye(x);let grey=vec3f(l);
@@ -395,7 +395,7 @@ fn water(w:Water)->vec4f{
  if(camera.space==15. && camera.at.y>0.){
   let eye=normalize(w.at-camera.at);let refl=reflect(eye,w.normal);
   let depthSea=w.thick*max(.23,-eye.y);
-  let teal=mix(vec3f(.008,.394,.392),vec3f(.004,.049,.149),smoothstep(.95,12.,depthSea));
+  let teal=mix(vec3f(.007,.295,.318),vec3f(.004,.056,.134),smoothstep(.95,12.,depthSea));
   let sea=mix(teal,vec3f(.055,.108,.14),spyWeather.land.x*.82)*(1.-.61*spyWeather.land.w);
   let haze=pow(1.-saturate(-eye.y),5.);
   let roll=.93+.84*w.normal.x+.63*w.normal.z;
@@ -508,7 +508,7 @@ fn lit(s: Lit) -> vec4f {
   let fill=ambient(q,n)*vec3f(.86,.93,1.)+vec3f(.054,.063,.087)*(.85+.15*n.y);
   let key=sunlight(q,n)*spySun();let practical=lamplight(q,n);
   let shine=specular(q,n,max(.04,s.roughness),mix(vec3f(.04),s.color,s.metalness));
-  let shade=s.color*(1.-s.metalness)*(key+fill+practical*1.16)+shine+s.emissive;
+  let shade=s.color*(1.-s.metalness)*(key+fill+practical*1.1)+shine+s.emissive;
   return vec4f(spyHaze(shade,q),1.);
  }
  if(camera.space==12. && spyWeather.air.z>.001){

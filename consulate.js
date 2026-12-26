@@ -1,3 +1,4 @@
+import {patina} from './patina'
 import {institute} from './institute'
 import {cho,carver} from './cho'
 import {textures as market} from './saigon'
@@ -6,7 +7,7 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 export const surfaces={sultan:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',delta:'cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json',relaySteel:'cdn/texture-steel.png.pbr.json',bosphorus:'cdn/texture-old-new-england-red-brick-white-mortar.png.pbr.json',ghat:'cdn/texture-stone.png.pbr.json'}
-export const shader=material(surfaces,textures,0,{recolor:Object.keys(surfaces)})
+export const shader=material(surfaces,textures,0,{fragment:patina(.063,.25),recolor:Object.keys(surfaces)})
 export function mesh(m,l,t){build(m,g=>{
 const i=t.consulate,near=l<2,n=near?20:10,W='#fff0d2',Y='#e3a94f',D='#182530',A='#426268',R='#b95032',T='#168787',F='#ff417c',S='#c1ced1',B='#835340',sides=[-1,1],pi=Math.PI,{sin,cos}=Math
 function paint(c){g.surface(null).roughness(.79).metalness(0).emissive('#000',0).color(c)

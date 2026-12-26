@@ -1,3 +1,4 @@
+import {patina} from './patina'
 // A run of three narrow buildings on a common lot. Local +Z faces the street.
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
@@ -7,7 +8,7 @@ const signColors=['#922f29','#12524e','#1a3651','#be5b32','#7b3055','#245867']
 const signs=shops.map((s,i)=>{let a=new OffscreenCanvas(512,104),c=a.getContext('2d');c.fillStyle=i===12?'#efe2c3':i===13?'#212228':signColors[i%6];c.fillRect(0,0,512,104);c.strokeStyle=c.fillStyle=i===12?'#883623':'#ffeed2';c.lineWidth=2;c.strokeRect(6,6,500,92);c.textAlign='center';c.font='bold 63px Arial';c.fillText(s,256,78,471);return a})
 export const textures={hieu:{source:signs}}
 export const surfaces={limecoat:'cdn/texture-stone.png.pbr.json'}
-export const shader=material(surfaces,textures,0,{recolor:['limecoat']})+`
+export const shader=material(surfaces,textures,0,{fragment:patina(.078,.31),recolor:['limecoat']})+`
 fn keep(c:VertexOutput)->bool{
  let k=c.thing;let d=distance(mainCamera.at.xz,vec2f(at_x(k),at_z(k)));
  if(d<1860.){return true;}

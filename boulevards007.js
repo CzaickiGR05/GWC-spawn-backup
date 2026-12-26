@@ -1,10 +1,11 @@
+import {patina} from './patina'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 // Pixel thresholds: joinery, relief, flat window panes, filtered facade.
 export const lods=[265,127,62]
 export const surfaces={tufa:'cdn/texture-warm-creamy-gold-limestone-cobblestone.png.pbr.json',cedar:'cdn/texture-weathered-gray-brown-salt-stained-oak-grain.png.pbr.json',moor:'cdn/texture-stone.png.pbr.json',marseilles:'cdn/texture-old-new-england-red-brick-white-mortar.png.pbr.json'}
-export const shader=material(surfaces,{},0,{recolor:['tufa','cedar','moor','marseilles'],vertex:`if(boulevards007(k)>=50. && boulevards007(k)<60.){let a=v.at;let q=sin(camera.time*5.8+at_x(k)*.25)*sign(a.x);c.at+=rotate(vec3f(0.,abs(q)*max(0.,.38-a.y)*.22,q*(.43*max(0.,.9-a.y)-select(0.,.22,abs(a.x)>.2&&a.y<1.3))),k);}`,fragment:`
+export const shader=material(surfaces,{},0,{recolor:['tufa','cedar','moor','marseilles'],vertex:`if(boulevards007(k)>=50. && boulevards007(k)<60.){let a=v.at;let q=sin(camera.time*5.8+at_x(k)*.25)*sign(a.x);c.at+=rotate(vec3f(0.,abs(q)*max(0.,.38-a.y)*.22,q*(.43*max(0.,.9-a.y)-select(0.,.22,abs(a.x)>.2&&a.y<1.3))),k);}`,fragment:`${patina(.056,.28)}
 // Far faces carry the same glass grid as the raised windows. Integrate
 // subpixel slats into a stable average rather than drop whole storeys.
 let feet=c.local;let across=select(feet.x,feet.z,abs(feet.x)>7.77);

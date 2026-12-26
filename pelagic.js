@@ -1,10 +1,11 @@
+import {patina} from './patina'
 import {keyWorks} from './keyWorks'
 import {atlantis} from './abyss'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 export const surfaces={oceanSteel:'cdn/texture-steel.png.pbr.json',oceanRock:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',oceanWood:'cdn/texture-oak.png.pbr.json',oceanCast:'cdn/texture-cracked-weathered-mossy-concrete.png.pbr.json'}
-export const shader=material(surfaces,{},0,{recolor:['oceanSteel','oceanRock','oceanWood','oceanCast']})
+export const shader=material(surfaces,{},0,{fragment:patina(.041,.33,1),recolor:['oceanSteel','oceanRock','oceanWood','oceanCast']})
 export function mesh(m,l,t){build(m,g=>{
  const i=t.pelagic,F=l<3,{sin,cos,PI}=Math,D='#122031',S='#79909b',W='#faf3de',A='#0e495d',Y='#ffc64e',R='#c73324',L='#5ffaff',G='#47702f',sign=[-1,1]
  function ink(c){g.surface(null).roughness(.48).metalness(0).emissive('#000',0);if(c[0]==='+'){c=c.slice(1);g.emissive(c,2)}else if(c[0]!=='#'){let [a,b]=c.split(':');g.surface(a,a==='oceanRock'?8:a==='oceanCast'?5:2);c=b}if(c===S||c===Y||c===A)g.roughness(.22).metalness(.58);return g.color(c)}

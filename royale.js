@@ -1,8 +1,9 @@
+import {patina} from './patina'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 export const surfaces={vein007:'cdn/texture-white-marble-with-fine-grey-gold-veins.png.pbr.json',mason007:'cdn/texture-warm-creamy-gold-limestone-cobblestone.png.pbr.json',cloth007:'cdn/texture-fabric.png.pbr.json',oak007:'cdn/texture-walnut.png.pbr.json',gold007:'cdn/texture-brass.png.pbr.json'}
-export const shader=material(surfaces,{},0,{recolor:['vein007','mason007','cloth007','oak007','gold007'],vertex:`if(royale(k)==2. && v.at.y>.75 && v.at.x*v.at.x+v.at.z*v.at.z>2.6){c.at.y+=.055*sin(camera.time*4.+v.at.x*5.+v.at.z*3.);}`})
+export const shader=material(surfaces,{},0,{fragment:patina(.069,.14),recolor:['vein007','mason007','cloth007','oak007','gold007'],vertex:`if(royale(k)==2. && v.at.y>.75 && v.at.x*v.at.x+v.at.z*v.at.z>2.6){c.at.y+=.055*sin(camera.time*4.+v.at.x*5.+v.at.z*3.);}`})
 export function mesh(m,l,t){build(m,g=>{
  const id=t.royale,pi=Math.PI,T=2*pi,{sin,cos}=Math,S=[-1,1],w='#fff1d2',iv='#e2c198',sl='#193649',gold='#efb34c',red='#a4102d',blue='#28475a',aqua='#64dcdf',blk='#151823',jade='#086e58',lit='#ffe3a4',wood='#6d2c24'
  function paint(c,e=0){let ore=c===gold;g.color(c).surface(ore?'gold007':c===w?'vein007':c===iv?'mason007':c===red||c===jade?'cloth007':c===wood?'oak007':null,c===w?3.4:2).roughness(ore?.22:c===blue||c===aqua?.13:c===w?.34:.69).metalness(ore?.74:c===blue?.48:0).emissive(c,e)}
