@@ -18,7 +18,7 @@ export {attributes} from 'lib/mesh'
 export const local=true,schema='u16',bounds=16,pointerEvents='none'
 // Object-space bias weave. Fade out both thread and hide grain before they shimmer.
 export const shader=material().replace('c.at = afloat(toWorld(v.at, k), k);',writhe).replace('uv: vec2f }','uv: vec2f, warp: vec3f }').replace('c.uv = v.uv;', 'c.uv = v.uv; c.warp = v.at;').replace('return Painted_(',`
-  if(mercPart(c.thing)>=1200.){
+  if(mercPart(c.thing)>=1200.&&mercPart(c.thing)<1800.){
    let edge=abs(dot(normal,normalize(camera.at-c.at)));
    let base=c.color.rgb;let tone=select(.79,1.,dot(normal,vec3f(-.33,.82,-.21))>-.53);
    let flatRed=select(vec3f(.0016,.0007,.0015),base*tone,edge>.21);
@@ -122,7 +122,7 @@ function ribbon(a,rows,trim=F,r=1.6){let sides=pair.map(s=>rows.map(([x,y,z,w,h=
  for(let k=1;k<rows.length;k++)g.quad(sides[0][k-1],sides[1][k-1],sides[1][k],sides[0][k]);for(let p of sides)seam(trim,p,r)
 }
 g.scale(.001,.001,.001);g.smooth(.82)
-if(t.mercPart>=1200&&i!==8&&i!==9&&i!==15&&i!==16)return family(g,i,t.mercPart>=1220?1:-1)
+if(t.mercPart>=1200&&t.mercPart<1800&&i!==8&&i!==9&&i!==15&&i!==16)return family(g,i,t.mercPart>=1220?1:-1)
 const kit={g,id,i,side,W,near,c,b,e,line,seam,shell,ribbon,pin,plate,pair,R,H,C,K,B,F,T,U,L,M,G,gold,nickel,ink,scarlet}
 if(id===29&&summer(kit))return
 if((id===21||id===22)&&ronin(kit))return

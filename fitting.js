@@ -168,7 +168,7 @@ export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
  let {cx,cy,sw,sh,bx,by,bw}=s.layout,i=s.i,dragon=i===2,z=s.zoom
  let k=Math.max((dragon?1.83:2.32)/sh,(dragon?2.52:1.37)/sw)*(1-z)+Math.max((dragon?.93:.68)/sh,(dragon?1.12:.72)/sw)*z
- if(i===24)k*=1.19;if(i===12)k*=1.52;if(i===11)k*=1.92;if(i===16)k*=1.23;if(i===22)k*=.61;if(i===21)k*=.54;let focus=i===27?.96+.665*z:i===24?1.08+.61*z:i===22?.43+.19*z:i===21?.36+.16*z:i===20?.86+.48*z:i===17?.98+.75*z:i===16?1.11+.72*z:i===12?1.31+.88*z:i===11?1.62+.84*z:(dragon?.69:.98)+z*(dragon?.19:.50),pos=locate(cx,cy,k)
+ if(i===24)k*=1.19;if(i===12)k*=1.52;if(i===11)k*=1.92;if(i===16)k*=s.skin?.winter?1.38:1.23;if(i===22)k*=.61;if(i===21)k*=.54;let focus=i===27?.96+.665*z:i===24?1.08+.61*z:i===22?.43+.19*z:i===21?.36+.16*z:i===20?.86+.48*z:i===17?.98+.75*z:i===16?1.11+.72*z:i===12?1.31+.88*z:i===11?1.62+.84*z:(dragon?.69:.98)+z*(dragon?.19:.50),pos=locate(cx,cy,k)
  if(dragon){pos[0]+=Math.sin(s.angle)*z*.46;pos[2]+=Math.cos(s.angle)*z*.46}
  s.cameraAt=[5,-pos[0],50-pos[1]+60,-pos[2]]
  s.cameraAt[2]+=focus

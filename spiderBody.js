@@ -44,18 +44,18 @@ fn keep(c:VertexOutput)->bool{
  let q=fract(c.cloth.xy*65.);return min(q.x,q.y)<.14||fract(dot(floor(c.pixel.xy),vec2f(.5,.5)))<.25;
 }
 fn fragment(c:VertexOutput)->Lit{
- let tag=select(c.cloth.w,round(c.cloth.w),spiderBody_cut(c.thing)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
+ let tag=select(c.cloth.w,round(c.cloth.w),select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.)>=31.);var n=normalize(c.normal);let eye=normalize(camera.at-c.at);let rim=pow(1.-abs(dot(n,eye)),3.);
  let style=spiderBody_ink(c.thing);
  ${night}
  ${loom}
  ${flatSuit}
  ${alloy}
- if(spiderBody_cut(c.thing)>=101.){
+ if(select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.)>=101.){
  var col=vec3f(.009,.006,.021);let p=c.cloth.xyz;let l=dot(faceForward(n,-eye,n),normalize(vec3f(-.7,.8,-.3)));let edge=abs(dot(n,eye));
  if(tag==1.&&p.y>1.52&&p.z<-.06){col=vec3f(.68,.72,.89);}else if(tag==1.||tag==5.){col=vec3f(.94,.96,1.);}
  if(tag==4.){col=vec3f(.005,.54,.55);}
  if(tag==2.||tag==3.){let a=select(p.x+p.z*.67,atan2(p.x,p.z+.001)*.14,tag==3.);let u=a*22.+3.*p.y;let q=fract(vec2f(u,p.y*22.+.2*sin(fract(u)*3.14)));col=mix(vec3f(.94,.004,.17),vec3f(.04,.96,1.),1.-smoothstep(.022,.063,min(q.x,q.y)));}
- let code=spiderBody_cut(c.thing);
+ let code=select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.);
  if(code==105.&&tag==3.){col=vec3f(.033,.001,.022);}
  if(tag==6.){col=vec3f(.84,.45,.326);}if(tag==7.){col=vec3f(.89,.003,.14);}
  if(tag==8.||tag==12.||tag==16.){col=select(vec3f(.98,.69,.31),vec3f(.69,.38,.14),tag==12.);if(code==102.){col=mix(vec3f(.96,.123,.25),col,smoothstep(1.46,1.57,p.y));}}
@@ -66,12 +66,12 @@ fn fragment(c:VertexOutput)->Lit{
  if(code>=104.&&edge<.13){col*=.09;}if((code==104.||code==105.)&&tag==0.){col+=vec3f(.11,.076,.23)*pow(max(0.,dot(reflect(-eye,n),normalize(vec3f(-.6,.8,.3)))),12.);}
  let dots=length(fract((c.pixel.xy+vec2f(c.pixel.y,-c.pixel.x)*.4)/4.)-.5);if(tag!=5.){col*=mix(vec3f(.48,.49,.72),vec3f(1.),smoothstep(-.24,-.15,l))*(1.-.16*step(dots,.24)*step(l,.32));if(edge<.21){col+=select(vec3f(.45,.01,.23),vec3f(.0,.32,.37),n.x>0.)*(1.-edge*4.7);} }
  return Lit(vec3f(0.),c.at,eye,1.,0.,col);}
- if(spiderBody_cut(c.thing)>=71.){return eighth(c,n,eye,tag,spiderBody_cut(c.thing));}
- if(spiderBody_cut(c.thing)>=61.){return seventh(c,n,eye,tag,spiderBody_cut(c.thing),style);}
- if(spiderBody_cut(c.thing)>=51.){return sixth(c,n,eye,tag,spiderBody_cut(c.thing),style);}
- if(spiderBody_cut(c.thing)>=41.){return fifth(c,n,eye,tag,spiderBody_cut(c.thing),style);}
+ if(select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.)>=71.){return eighth(c,n,eye,tag,select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.));}
+ if(select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.)>=61.){return seventh(c,n,eye,tag,select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.),style);}
+ if(select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.)>=51.){return sixth(c,n,eye,tag,select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.),style);}
+ if(select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.)>=41.){return fifth(c,n,eye,tag,select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.),style);}
  if(style>0.){let p=c.cloth.xyz;
- var col=vec3f(.003,.003,.007);let cut=spiderBody_cut(c.thing);
+ var col=vec3f(.003,.003,.007);let cut=select(spiderBody_cut(c.thing),0.,spiderBody_cut(c.thing)==99.);
  switch i32(round(tag)){
  case 4,10:{col=vec3f(.88,.021,.034);}
  case 5,9:{col=select(vec3f(.98,.985,1.),vec3f(1.,.92,.72),style==4.);}
