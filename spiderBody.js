@@ -265,6 +265,7 @@ on('frame',(now,elapsed)=>{
   b.rotation.y=seat||b.riding||p.crossing?goal:b.rotation.y+turn*(1-Math.exp(-rate*dt))
   b.turn65=max(-1,min(1,turn*2));b.riding=!!seat
   b.at=seat?.wet||seat?.xrState||seat?.dbFive?[p,0,-.91,0]:seat?.modular?[p,0,-.9,0]:seat?.coupe?[p,0,-.54,0]:seat?.motorArt===44?[seat,-.11,.216,.08]:seat?.motorArt===40?[seat,0,.07,.16]:seat?.motorArt===26?[seat,0,-.03,.18]:seat?.motorArt===24?[seat,0,-.063,.18]:seat?.motorArt===16?[seat,-.347,-.071,.123]:seat?.motorArt===8?[seat,-.42,.064,.123]:seat?[seat,seat.motorArt===1?-.13:-.45,seat.motorArt===1?1.4:seat.taxi!==undefined?-.32:.02,seat.motorArt===1?3.45:.095]:[p.at.space,p.at.x,p.at.y-p.size.y*.5,p.at.z]
+  if(v.story===11&&p.inquiry?.stage==="live"&&p.inquiry.beat!==1){let a=b.at,u=b.glide;if(u&&u[0]===a.space){let h=1-Math.exp(-19*dt);a.x=u[1]+(a.x-u[1])*h;a.y=u[2]+(a.y-u[2])*h;a.z=u[3]+(a.z-u[3])*h}b.glide=[a.space,a.x,a.y,a.z]}else b.glide=null
   const retro=b.spiderBody.cut===29,hold=1/(b.spiderBody.poses1967.value||8),elapsedPose=(b.exposure||0)+dt
   const state=v.spPose+100*(+!!p.motion.move.airborne)+200*(+!!seat)
   if(!retro||state!==b.celState||elapsedPose>=hold){
