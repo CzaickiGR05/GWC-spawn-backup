@@ -8,7 +8,7 @@ export function xr(g,k,body){
  if(k===176){black();ring([0,0,0],.174,.014);silver();for(let a of [0,P,-P/2])line([0,0,0],[.173*C(a),.173*S(a),0],.016);red();oval(0,0,0,.052,.052,.03);return}
  if(k===177){hide();b(0,0,0,.524,.157,.54,.071);b(0,.245,.235,.54,.59,.132,.061);for(let i=-4;i<=4;i++){m('#80212d');line([i*.048,.102,.162],[i*.048,.49,.162],.012)}black();b(0,.588,.23,.32,.131,.128,.045);return}
  if(k===178){black();b(0,0,0,.421,.23,.385,.08);return}
- if(k===179){m('#fff5cd').emissive('#fff0bb',6);oval(0,0,0,.08,.08,.018);return}
+ if(k===179){m('#fff5cd').emissive('#fff0bb',6);oval(0,0,0,.073,.073,.013);return}
  const width=z=>.92-.046*C(z*2.47)-.053*Math.max(0,A(z)-2),high=z=>.937-.019*z*z+.048*S(z*3.4),side=(s,z,v)=>{let w=width(z),a=A(z)-1.41,y=.22+.13*Math.max(0,1-(a/.5)**8)+R(Math.max(0,.423**2-a*a));return [s*(w+.016*S(v*6)-.052*v**5),high(z)*(1-v)+y*v,z]}
  black();b(0,.228,0,1.58,.09,4.6,.04);b(0,.47,-1.52,1.48,.46,1.72,.06);b(0,.47,1.84,1.48,.47,1.11,.08)
  for(let s of D){red();for(let [a,d] of s<0?[[-2.44,-.605],[.575,2.44]]:[[-2.44,2.44]])g.parametric((u,v)=>side(s,a+(d-a)*u,v),112,15)
@@ -32,5 +32,5 @@ export function xr(g,k,body){
  if(!body)layoutXR({},(i,x,y,z,a=0,r=0,c=0,w=1,h=1,d=1)=>{g.save().translate(x,y,z).rotate(a,r,c).scale(w,h,d);xr(g,i,true);g.restore()})
 }
 export function layoutXR(t,add,h){let q=t.xrState||{},u=q.fold||0,v=q.open||0,b=q.large,l=q.small;for(let i=0;i<4;i++){let x=i%2?.79:-.79,z=i<2?-1.41:1.41,f=t.flats&(1<<i);add(171,x,.354+(h?Math.max(-.134,Math.min(.134,h[i]-t.at.y+z*S(t.rotation.x)-x*S(t.rotation.z))):0),z,(t.spin||0)*1.17,i<2?-(t.turnInput||0)*.45:0,f?.095:0,1,f?.74:1,f?.74:1)}
- for(let s of D){add(s>0?172:173,s*.615,.773,-2.499,-v*1.56);for(let d of D)add(179,s*.615+d*.093,.672,-2.494,0,0,0,v,v,v)}
+ for(let s of D){add(s>0?172:173,s*.615,.773,-2.499,-v*1.57);for(let d of D)add(179,s*.615+d*.093,.672,-2.487,0,0,0,Math.max(.001,(v-.7)/.3),Math.max(.001,(v-.7)/.3),Math.max(.001,(v-.7)/.3))}
  add(174,0,1.4-.43*u**3,-.176+1.002*u,0,0,0,1,1-.89*u**3,1-.735*u);add(175,-.87,.61,-.605,0,-(q.door||0));let x=b?-.269:-.37;add(176,x,l?.87:.772,l?.002:-.215,-.22,0,-(t.turnInput||0)*.72,l?.72:1,l?.72:1,1);add(177,x,b?.309:.384,b?.425:.204,0,0,0,b?1.32:1);add(177,.4,.384,.204);add(178,x,.567,.2,0,0,0,l?1:.001,l?1:.001,l?1:.001)}
