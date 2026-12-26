@@ -184,7 +184,7 @@ export function spin(s,dt){
  if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
  if(s.prismatic)return
  if(s.runway&&[7,13,20].includes(i)){let tile=s.tiles?.find(t=>t.t.dusk),actor=s.duskBust??={},x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0
- if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW){let spot=locate(x,tile.liveY+tile.h/2,.82/tile.w);displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===20?1.36:1.59,Math.PI+Math.atan2(spot[0],-spot[2]),5)}else drop(actor)}
+ if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW){let spot=locate(x,tile.liveY+tile.h/2,.82/tile.w);displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===20?1.36:1.59,Math.PI+Math.atan2(spot[0],-spot[2]),5);if(actor.shield)actor.shield.size=[.001,.001,.001];if(i===13)for(let bit of actor.performer?.bits||[])if(bit.uru===6)bit.size=[.001,.001,.001]}else drop(actor)}
  if(s.runway){let tile=s.tiles?.find(t=>t.t.winter),actor=s.snowBust??={},x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0;if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW){let spot=locate(x,tile.liveY+tile.h/2,(i===16?1.34:i===8?1.12:.87)/tile.w);displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===16?1.92:i===20?1.36:1.533,Math.PI+Math.atan2(spot[0],-spot[2]),5)}else drop(actor);if(s.skin.winter){drop(s.photo);return}}
  if(i===3){
  let tile=s.tiles?.find(t=>t.t.id==='spiderman_infinite_responsibility'),actor=(s.liveHeads??=[])[0]??={}
