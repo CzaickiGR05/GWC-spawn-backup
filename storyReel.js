@@ -74,7 +74,7 @@ export function reel({nodes,add,list,f,focus,portrait,p,ps,touch,area:[X,Y,W,H],
  const select=i=>{
   const a=list[i],count=a.levels.length,done=a.levels.filter(l=>M.done(p,l)).length,live=a.levels.some(l=>l.status!=='coming_soon'),who=cast[a.leadCharacterId]
   ordinal.text=pad(i+1);info.scroll.y=0
-  label.text=(a.posterAsset?a.mediaType.toUpperCase()+' '+a.releaseYear+'   ·   ':'')+(live?`${done} / ${count} COMPLETE`:`${count} LEVELS   ·   COMING SOON`)+(tall?'   /   '+who.name.toUpperCase():'')
+  label.text=(a.posterAsset?a.mediaType.toUpperCase()+'   ·   ':'')+(live?`${done} / ${count} COMPLETE`:`${count} LEVELS   ·   COMING SOON`)+(tall?'   /   '+who.name.toUpperCase():'')
   title.text=a.title;summary.text=a.synopsis
   if(lead){lead.text=who.name;face.style=frame+portrait(a.leadCharacterId,a)}
   for(let {b,style,sign} of arrows)b.style=style+(i+sign<0||i+sign>=n?';opacity:.18;cursor:default;':'')
