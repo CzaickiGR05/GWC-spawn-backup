@@ -9,12 +9,12 @@ export function institute(g,wall){
  function ring(k,x,y,z,r,v){if(g)paint(k).torus([x,y,z],[0,1,0],r,v,28)}
  function steps(x,y,z,width,n,rise,run){for(let i=0;i<n;i++)b(stone,x,y+i*rise-.26,z-(i+.5)*run,width,.26+rise,run+.01);if(wall)wall(x,y+n*rise/2-.36,z-n*run/2,width,.46,Math.hypot(run,rise)*n,Math.atan(rise/run))}
  const sides=[-1,1]
- B('#414144',0,-.35,-5,15,.41,41);B('#454444',17,-.37,-9,38,.45,12);B('#434444',28,-.4,-28,12,.47,35)
+ B('#414144',0,-.35,-3,15,.41,44);B('#454444',17,-.37,-9,38,.45,12);B('#434444',28,-.4,-28,12,.47,35)
  for(let s of sides){B(stone,s*9.5,0,9,2.7,8.5,2.7);B(stone,s*20,0,9,19,3.1,1.8);b(slab,s*20,3.1,9,19.2,.22,2);for(let j=0;j<7;j++)b(stone,s*(10.7-j*.13),j*1.2,9,1.7,1.2,2.55)}
  B(terra,0,8,9,22,1.72,2.8,.13);if(g){let q=[[-11,9.56],[11,9.56]];for(let i=10;i>=-10;i--)q.push([i,11.35-i*i*.0136]);g.save().translate(0,0,9);paint(terra).extrude(q,2.67,.06);g.restore()}
  for(let j=-1;j<=1;j++){let x=.75*j;t(d,[x-.32,9.92,10.43],[x,11,10.43],.1);t(d,[x+.32,9.92,10.43],[x,11,10.43],.1)}
  // terraces, truck portal facing south
- B(stone,0,12,-49,110,1.2,57);B(stone,0,0,-77,110,12,1);B(stone,-19,0,-21,72,12,2);B(stone,20,0,-21,6,12,2);B(stone,44,0,-21,22,12,2);B(stone,28,7,-21,10,5,2)
+ B(stone,0,12,-49,110,1.2,58);B(stone,0,0,-77,110,12,1);B(stone,-19,0,-21,72,12,2);B(stone,20,0,-21,6,12,2);B(stone,44,0,-21,22,12,2);B(stone,28,7,-21,10,5,2)
  for(let s of sides){B(stone,s*54,0,-49,2,12,56);B(stone,s*50,13,-49,8,5,54);B(slab,s*50,18,-49,8.6,.5,55)
  for(let i=0;i<6;i++){let z=-26-i*9;col(slab,s*50,18.5,z,2.72,6.6,.06,10)}
  for(let j=0;j<5;j++){let x=s*(14+8*j);B(stone,x,13.2,-65,8,10,17);col(slab,x,23.2,-60,3.12,7.8,.04,12);b(terra,x,22.8,-56.5,8,.48,.4)}
@@ -22,8 +22,8 @@ export function institute(g,wall){
  for(let j=0;j<9;j++){let x=s*(39+j*2),z=-5-12*sin(j*5);col('#493629',x,0,z,.29,6);for(let k=0;k<4;k++)col('#274032',x,2+k*2,z,2.46-.36*k,5,0,9)}
  b(stone,28+4.75*s,0,-20,.7,7,1);for(let j=0;j<6;j++)b(slab,28+s*(.37+j*.76),6.91-.035*j*j,-19.87,.79,1.4,.53)
  }
- steps(0,0,-4,15,55,.24,.515)
- for(let s of sides)for(let i=0;i<11;i++)B(stone,8.3*s,0,-5.29-i*2.575,1.6,(i+1)*1.2+.41,2.6)
+ steps(0,0,2,15,55,.24,.401)
+ for(let s of sides)for(let i=0;i<11;i++)B(stone,8.3*s,0,.9975-i*2.005,1.6,(i+1)*1.2+.41,2.01)
  B(stone,0,13.2,-52,53,8,17);B(stone,0,21.2,-54,40,6,14);B(slab,0,27.2,-54,43,.8,17);B(stone,0,28,-55,26,3,12);b(d,0,22,-46.87,38,3,.4)
  for(let i=-6;i<=6;i++)b(slab,i*3,21.2,-46.64,.61,6,.6)
  // twin winged stone reliefs
@@ -37,4 +37,7 @@ export function institute(g,wall){
  B(d,2,5,-50,63,.43,1);for(let j=-28;j<32;j+=2)b(w,j,5.43,-50,.77,.3,.56,.05)
  for(let j=0;j<3;j++){let x=-22+j*12;B(m,x,5,-55,11,3.6,5);b('#253842',x,6,-52.4,10,2,.23);for(let k=-2;k<=2;k++)b(w,x+k*2,6,-52.21,.11,2,.16)}
  for(let x of [19,37]){let z=x===19?-37:-56;B(d,x,.58,z,2.8,.6,13);t(m,[x,2.46,z-6],[x,2.46,z+3],1.31,1.31,32);B(w,x,1.18,z+5,2.94,2.58,3,.19);b(d,x,2.52,z+5,3,1.01,3.06);b(w,x,1,z+7,2.87,1.34,1.77,.1);b(m,x,1.12,z+7.92,1.8,1,.14);for(let s of sides){b(c,x+s*1.32,2.21,z-1.5,.11,.34,9);for(let j of [-5,-3,2,6]){t(d,[x+s, .76,z+j],[x+s*1.65,.76,z+j],.65);t(m,[x+s*1.65,.76,z+j],[x+s*1.69,.76,z+j],.34)}}}
+ for(let s of sides){for(let i=0;i<3;i++){let x=s*(11+i*4);if(g)paint(stone).hull([[x-1,0,-20],[x+1,0,-20],[x-1,0,-15],[x+1,0,-15],[x-.6,12,-20],[x+.6,12,-20],[x-.6,12,-19],[x+.6,12,-19]])}
+ for(let x of [19,37]){let z=x===19?-37:-56;b(m,x, .78,z+7.92,3.1,.32,.32);b('#fff4dd',x+s*1.18,1.52,z+7.91,.44,.34,.14);col(m,x+s*1.53,1,z+3,.11,3.42);b(m,x+s*1.72,2.7,z+5,.15,.54,.29);for(let i=-4;i<=4;i++)b(d,x+i*.19,1.13,z+8,.067,.94,.06)}
+ for(let i=0;i<4;i++){let x=s*(3+i*3);b(yellow,x,.13,-31,.1,.012,17);b(yellow,x,.13,-61,.1,.012,20)} }
 }
