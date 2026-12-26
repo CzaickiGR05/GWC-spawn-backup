@@ -1,0 +1,2 @@
+export const scores=['cdn/music-festival-marching-band-bright-parade-loop.mp3','cdn/music-tense-urgent-orchestral-rescue-strings-loop.mp3','cdn/music-bombastic-orchestral-brass-boss-fight-loop.mp3']
+export const fx=['cdn/sfx-web-thwip-whoosh.mp3','cdn/sfx-heavy-punch-smack.mp3','cdn/sfx-cinematic-bomb-explosion.mp3','cdn/sfx-piercing-jet-turbine-flyby.mp3','cdn/sfx-crumbling-stone-building.mp3','cdn/sfx-parade-crowd-cheering.mp3']
