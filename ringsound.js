@@ -1,0 +1,5 @@
+import {lines} from './ringLines'
+import {sound} from 'lib/sound'
+const beds=[['cdn/music-intense-underground-wrestling-percussion-loop.mp3','cdn/sfx-large-stadium-crowd-roaring-cheering-loop.mp3'],['cdn/music-urgent-night-chase-staccato-strings-loop.mp3','cdn/sfx-rain-and-distant-police-sirens-loop.mp3'],['cdn/music-tense-creeping-dark-cello-pulses-loop.mp3','cdn/sfx-warehouse-creaking-wood-echoing-water-drips-loop.mp3']]
+const fx=['cdn/sfx-heavy-steel-cage-slam.mp3','cdn/sfx-heavy-punch-smack.mp3','cdn/sfx-web-thwip-whoosh.mp3','cdn/sfx-pistol-crack-echo.mp3','cdn/sfx-window-glass-shattering.mp3','cdn/sfx-wrestling-bell.mp3','cdn/sfx-rushing-air-swish.mp3']
+export function mix(s){s.fx=i=>sound(fx[i],null,{gain:.56});s.say=i=>{if(s.said[i])return;s.said[i]=1;s.voice?.stop(.1);s.voice=sound(lines[i][1],null,{group:'voice'});s.line=lines[i][0];s.until=s.t+3.6};s.stop=()=>{for(let a of s.beds||[])a.stop(.18);s.voice?.stop(.1)};s.music=b=>{s.stop();s.until=0;s.said={};s.beds=beds[b].map((a,i)=>sound(a,null,{loop:true,gain:i?.21:.25}))}}
