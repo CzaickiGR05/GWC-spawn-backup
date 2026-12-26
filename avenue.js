@@ -23,7 +23,7 @@ export function chase(s,I,d){if(!d)return
  let b=f.line;f.pose=0;f.phase=0;f.lean=0
  if(b){let dx=b.x-s.x,dy=b.y-s.y,dz=b.z-s.z,r=max(.1,H(dx,dy,dz)),along=-dz,u=a-b.start
  tension(f,I.side*.54,-1,d,b,dx,dy,dz,r,u,s.y-ground+1);f.pose=f.hand===1?1:2;f.phase=unit(.5-along/(b.r*1.5));f.lean=cl(atan2(along,dy),.92);s.end=b;s.web=.07
- if(along< -14||u>1.9||dy<2){f.line=null;f.free=.41}
+ if(along< -14||u>1.9||dy<2){f.line=null;f.free=s.y>19?.89:.41;f.vy=min(f.vy,s.y>19?1:12)}
  }else if(f.zip>0)f.pose=5;else{f.vy-=d*(I.f?70:32);if(I.f){f.vy=min(-14,f.vy);f.pose=8;f.phase=.5}else if(f.roll>0){f.pose=3;f.phase=1-f.roll/.58}
  let target=drive*(edge?17:12);f.z+=(target-f.z)*(1-exp(-d*(low?7:drive<0?5:.38)))}
  f.x+=(I.side*15-f.x)*(1-exp(-d*5));f.z=cl(f.z,38);if(s.boost>0)f.z=-43;else if(gap<10&&h&&I.up<=0)f.z=max(f.z,-pace+min(14,(10-gap)*.48))
