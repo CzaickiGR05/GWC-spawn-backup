@@ -1,3 +1,4 @@
+import {red} from './savoy'
 import {balance as footwork} from './balanceRC'
 import {single} from './singleMission'
 import {equipped} from './outfits'
@@ -6,7 +7,7 @@ import {raycast} from 'lib/ray'
 const {sin,cos,PI,min,max,abs,hypot,atan2,exp}=Math,clamp=n=>min(1,max(0,n)),blend=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),arc=n=>sin(PI*clamp(n)),smooth=n=>clamp(n)**2*(3-2*clamp(n))
 export function agentModel(at,r,skin){let o=spawn({fitting:true,at,rotation:[0,r,0],passable:true});o.rp73=skin?.id?.startsWith('bond_moore_');o.bern69=skin?.id?.startsWith('bond_lazenby_');o.cut007=skin?.slot||1;o.tuxStudio=true;o.bits=[];pose(o,null,.016);return o}
 function pose(o,p,dt){
- let rp=p?p.voyage.hero===29:o.rp73,laz=p?p.voyage.hero===28:o.bern69,cut=rp?24:laz?18+(p?equipped(p,single)?.slot||1:o.cut007||1):p?equipped(p,bond)?.slot||1:o.cut007||1
+ let rp=p?p.voyage.hero===29:o.rp73,laz=p?p.voyage.hero===28:o.bern69,cut=rp?23+(p?equipped(p,red).slot:o.cut007):laz?18+(p?equipped(p,single)?.slot||1:o.cut007||1):p?equipped(p,bond)?.slot||1:o.cut007||1
  let v=p?.voyage,j=p?.mi6||{},seat=v?.seat,m=p?.motion.move,t=time.now,air=m?.airborne&&!seat,swim=m?.swims&&!seat,spd=m&&!seat?hypot(m.x,m.z):0,gesture=j.em>t?j.g:-1,studio=!p,i=0
  const ease=(name,x,k=14)=>o[name]=(o[name]??x)+(x-(o[name]??x))*(1-exp(-dt*k))
  let speed=ease('paceTux',spd),h=clamp(speed/3),run=clamp((speed-2)/5),phase=o.strideTux=(o.strideTux||0)+dt*speed*PI/(.79+.56*run),q=sin(phase),r=p?.rotation.y||0,dr=atan2(sin(r-(o.oldHeading??r)),cos(r-(o.oldHeading??r)));o.oldHeading=r
@@ -67,7 +68,7 @@ function pose(o,p,dt){
   else {let G=[H[0]-.02,H[1]-.04,H[2]-.064];bit(laz?'sterling':'cufflinks',laz?2:1,G,tilt+.16*recoil+arc(mag)*.24,arc(mag)*.47,0,draw>.41?1:.0001);if(laz)bit('sterling',1,[G[0]-.046-.19*arc(mag),G[1]-.1*arc(mag)+.116*sin(tilt),G[2]-.116*cos(tilt)],tilt,0,0,draw>.41?1:.0001);else bit('cufflinks',2,[G[0],G[1]-.038-.135*(1-smooth((mag-.59)*3)),G[2]],-mag*3,0,0,load&&mag>.59&&mag<.89?1:.0001)}
  }
  if(cut===23){let b=bit('bern',{cut,part:2,sway:0},[0,0,0]);b.at=[face,0,0,0]}
- if([3,8,10,11,15].includes(cut)){
+ if([3,8,10,11,15,30].includes(cut)){
   let cap=bit('savile',{part:2,cut,sway:0},[0,0,0]);cap.at=[face,0,0,0]
   if(cut===8){let glass=bit('shield007',true,[0,0,0]);glass.at=[face,0,0,0]}
  }
