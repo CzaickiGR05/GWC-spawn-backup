@@ -61,6 +61,7 @@ const covers=[
  ['The Incredibles: Rise of the Underminer',2005,'cdn/4d36f677e6fa67c7652f8bdf9fc6b012-u8d4x5h4x.webp'],
  ['Dr. No',1962,'cdn/9zcoljmlnst0scpzlkw1iroh65e-u5umso97e.webp'],
  ['From Russia with Love',1963,'cdn/ifokjnz9ggn8zkintmxs8tjc8oe-u95u9xo3y.webp'],
+ ['Goldfinger',1964,'cdn/image-u3bvh40w2.webp'],
  ['Thunderball',1965,'cdn/xqwif0mocoxur5hagxsolisrmuj-u19jsl541.webp'],
  ['You Only Live Twice',1967,'cdn/fdrbvrcexcf2rc4ghlfzzcwpsmb-u0po7roxf.webp'],
  ['Diamonds Are Forever',1971,'cdn/oodt0ekrwcxjcsn9jehpkd0qynj-u743541ew.webp'],
