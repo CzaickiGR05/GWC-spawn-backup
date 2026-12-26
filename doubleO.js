@@ -16,7 +16,7 @@ function pose(o,p,dt){
  let stand=!air&&!seat&&!swim&&!braced&&draw<.05&&attack<0&&ult<0&&gesture<0&&toss<0,loop=t%8,act=watch?1:j.victory>t?2:stand&&loop>5.65&&h<.05?Math.floor(t/8)%3:-1,weight=watch||j.victory>t?1:act>=0?arc((loop-5.65)/2.35):0
  let skid=ease('sled',j.slide>t?1:0,19),cold=laz&&(p?.at.space===11||p?.at.space===15&&p.at.y>60),posh=laz&&p?.at.space===15&&!cold
  if(rp){toss=-1;if(ult>=0)draw=smooth(ult*2.2);if(act===2)act=0;if(act<0&&!p)weight=0}if(laz){toss=-1;if(cold&&act===0)act=3}
- let skate=seat?.motorArt===44?footwork(seat):null,sit=seat&&!skate?smooth(p.climb??1):0,bike=[24,26,80].includes(seat?.motorArt),shift=sin(t*1.36)*.006*(1-h),twist=ease('torque',attack>=0?(attack===0?-.56:.71)*sin(PI*(prog*1.6-.15)):draw*.27+.13*q*h+(studio?.15:0),24),pitch=ease('bend',sit*(bike?-.34:-.08)-.21*h-.09*run-.35*land-(braced?.6:0)-force*.19+(v?.hit||0)*.4+(swim?-1.13:0),20)
+ let skate=seat?.motorArt===44?footwork(seat):null,sit=seat&&!skate?smooth(p.climb??1):0,bike=[24,26,80].includes(seat?.motorArt),shift=sin(t*1.36)*.006*(1-h),twist=ease('torque',attack>=0?(attack===0?-.56:.71)*sin(PI*(prog*1.6-.15)):draw*.27+.13*q*h+(studio?.15:0),24),pitch=ease('bend',sit*(seat?.wet?.29:bike?-.34:-.08)-.21*h-.09*run-.35*land-(braced?.6:0)-force*.19+(v?.hit||0)*.4+(swim?-1.13:0),20)
  if(rp){pitch*=.72;if(attack===2)twist+=force*1.73;if(p?.at.space===15&&!h)pitch+=.036}if(laz){pitch+=.62*skid+(braced?.99:0)+(posh?.04:0);twist+=attack===2?force*1.62:attack===1?force*.44:0}
  if(skate)pitch=skate.bend;let y=.95-skid*.55-.34*sit+.004*sin(t*3)-h*.033*(1+cos(phase*2))-.16*land-(air?.09:0),dy=cos(pitch),dz=sin(pitch),lean=shift+.048*bank
  let chest=(x,b,z)=>[lean+x*cos(twist)+z*sin(twist),y+b*dy-z*dz,b*dz+z*cos(twist)-x*sin(twist)]
@@ -58,7 +58,7 @@ function pose(o,p,dt){
   if(ult>1.04&&right){H=blend(H,[.056,y+.558,-.187],arc((ult-1.04)/1.56)**.45);roll=-1.42}
   if(draw>.01){let az=.62*cos(tilt),ay=.61+.64*sin(tilt)+.069*recoil,aimH=right?[.235,y+ay,-az+.07*recoil]:[.158,y+ay-.045,-az+.036];if(load)aimH=[right?.125:.097,y+.41-(right?0:.22*arc(mag)),-.376];H=blend(H,aimH,draw);H[0]-=right?arc(draw)*.23:0;grasp=2;rx=(right?.71:.73)+tilt*draw;roll=0}
   if(rp){if(ult>=0&&!right)H=[.135,y+.44,-.56];if(j.gadget>t&&!right){H=[-.18,y+.48,-.67];rx=1.57;grasp=3}if(act===0)H=blend([s*.272,y-.04,-.018],right?[.013,y+.52,-.178]:[-.27,y-.06,-.022],weight);if(act===1)H=blend([s*.272,y-.04,-.018],[s*.055,y+.415,-.283],weight);if(ult>=0&&right)H=[.23,y+.49,-.59+.23*(1-draw)]}if(laz){if(act===1||act===3)H=blend(H,act===1?[s*.042,y+.59,-.173]:[-s*.19,y+.52,-.09],weight);if(act===0&&right&&loop>6.8)H=blend(H,[-.19,y+.19,-.23],weight);if(braced||skid>.1)H=[s*.4,y+.18,.23];if(attack===2||ult>=0)H=[s*.24,y+.36,-.36];if(load&&!right)H=[-.13,y+.39-.15*arc(mag),-.55];if(draw>.4&&!right&&!load)H=[-.04,y+.52+.6*sin(tilt),-.63];if(attack>=0)grasp=3}
-  if(skate){H=[s*.72,y+.1+s*skate.lean,.03];E=[s*.47,y+.23,-.06]}else if(seat){let wheel=seat.turnInput||0;H=blend(H,[s*(bike?.31:.162)-wheel*.028,y+(seat.xrState?.36:seat.dbFive?.327:bike?.34:.345)-wheel*.12*s,bike?-.554:seat.dbFive?-.462:-.467],sit);grasp=2;rx=1.21}
+  if(skate){H=[s*.72,y+.1+s*skate.lean,.03];E=[s*.47,y+.23,-.06]}else if(seat){let wheel=seat.turnInput||0;H=blend(H,[s*(bike?.31:.162)-wheel*.028,y+(seat.wet?.415:seat.xrState?.36:seat.dbFive?.327:bike?.34:.345)-wheel*.12*s,bike?-.554:seat.dbFive?-.462:-.467],sit);grasp=2;rx=1.21}
   for(let k=0;k<3;k++)H[k]=ease('fist'+s+'d'+k,H[k],attack>=0?47:23)
   let dist=hypot(...A.map((x,i)=>H[i]-x)),bend=Math.sqrt(max(0,.315**2-.25*dist**2)),elbow=blend(A,H,.5)
   if(H[1]>y+.09||dist>.68||seat||swim)E=[elbow[0]+s*(.031+.45*bend),elbow[1]-.81*bend,elbow[2]+.31*bend];
@@ -80,6 +80,6 @@ export function step(dt){for(let o of having('fitting'))if(o.tuxStudio)pose(o,nu
  let tall=v.hero===29?1.85:1.88;if(p.player===me&&Math.abs(p.size.y-tall)>.001){if(!v.seat)p.at.y+=(tall-p.size.y)*.5;p.size=[.552,tall,.552]}
  if(o&&v.hero===28&&o.cut007!==equipped(p,single)?.slot){for(let b of o.bits)destroy(b);destroy(o);o=null}
  if(!o)o=p.dinnerRig=agentModel([p,0,-.94,0],0,v.hero===29?{id:"bond_moore_lald_red_tie",slot:1}:v.hero===28?equipped(p,single):null);o.tuxStudio=false
- let seat=v.seat,u=seat?smooth(p.climb??1):0,side=seat&&![50,51,52,80].includes(seat.motorArt)?-1.03*(1-u):0
- o.at=[p,side,-tall*.5+(seat?.motorArt===44?0:seat?.xrState||seat?.dbFive?.33:.22)*u+.21*sin(PI*u),0];o.rotation=[0,-.63*sin(PI*u),0];pose(o,p,dt)
+ let seat=v.seat,u=seat?smooth(p.climb??1):0,side=seat&&![50,51,52,53,80].includes(seat.motorArt)?-1.03*(1-u):0
+ o.at=[p,side,-tall*.5+(seat?.motorArt===44?0:seat?.wet?.21:seat?.xrState||seat?.dbFive?.33:.22)*u+.21*sin(PI*u),0];o.rotation=[0,-.63*sin(PI*u),0];pose(o,p,dt)
  }}

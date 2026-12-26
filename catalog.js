@@ -127,3 +127,4 @@ for(let [i,line,path] of xrLines){let h=cast[i];if(h.isSpeaking){h.dialogue.vuRe
 import {red} from './savoy'
 cast[29]=red
 LevelManager.bond_moore={status:'stubbed',isImplemented:false,chapters:red.lbo,lockedPerspective:true}
+Object.assign(red.vu,{status:'live',id:53,vuId:53,hero:29,ownerCharacter:red.name,universe:'007',dial:'veglia',sea:false,w:.93,l:2.12,isUnlocked:true,physicsBranch:'road',waterBranch:'watercraft',vehicleClass:'Amphibious Q-Branch Sports Car'})
