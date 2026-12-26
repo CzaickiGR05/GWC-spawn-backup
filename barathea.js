@@ -42,7 +42,7 @@ fn fragment(c:VertexOutput)->Lit{
  if(k==21){wool=vec3f(.012,.018,.033)+vec3f(.043,.046,.061)*smoothstep(.91,.997,cos(q.x*419.));if(arm&&t>1.88){wool=vec3f(.62,.78,.95);}}
  if(k==22){wool=vec3f(.84,.795,.704)*(.96+.08*g);if(arm&&t>1.88){wool=vec3f(.92,.63,.68);}}
  if(k==23){wool=vec3f(.035,.155,.51)*(.9+.16*g);rough=.48;if(t>1.85){wool*=.55;}}
- if(k==24){wool=vec3f(.242,.305,.402)*(.94+.1*g+weave);rough=.76;if(arm&&t>1.88){wool=vec3f(.95);}}if(k==19){wool=vec3f(.009,.01,.016)*(.87+.31*g+weave);if(leg&&stripe){rough=.21;wool*=1.8;}if(arm&&t>1.88){wool=vec3f(.89);}}
+ if(k==24){wool=vec3f(.100,.140,.205)*(.94+.1*g+weave);rough=.76;if(arm&&t>1.88){wool=vec3f(.95);}}if(k==19){wool=vec3f(.009,.01,.016)*(.87+.31*g+weave);if(leg&&stripe){rough=.21;wool*=1.8;}if(arm&&t>1.88){wool=vec3f(.89);}}
  if(arm&&t>1.88&&(k==4||k==5||k==9||k==10)){wool=vec3f(.92,.92,.9);}
  wool*=.96+.09*c.n.y+weave;
  }

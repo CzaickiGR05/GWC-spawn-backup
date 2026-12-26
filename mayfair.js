@@ -99,6 +99,6 @@ export function mesh(m,lod){
  const line=[[0,54],[.32,57],[.65,62],[.92,58],[1.13,40],[1.22,18],[1.3,-16],[1.41,-15],[1.51,8],[1.72,6],[2,-37],[2.44,-57],[PI,-61]]
  patch(178,66,(u,v)=>{let t=(2*u-1)*PI,base=curve(line,abs(t),1)+1.0*sin(121*t)+6*G(t-.52,.35)-3*G(t+.36,.48),part=G(t-.62,.054),sweep=G(t-.13,.79),w=sin(v*PI),a=t-.51*w*sweep-.13*w*sin(t),y=mix(base,108.99,sin(v*PI*.5)),[x,,d]=hull(a,y)
  let comb=.7*cos(t*78-v*7)+.28*cos(t*156-v*13),r=(8+8*sweep+2*sin(21*t-6*v)+comb-2.4*part)*clip(v*12)*cos(v*PI*.5)+1.05*(1-v)
- return [x+sin(a)*r,y+clip(v*11)*(10*v+w*(17*sweep+comb-4*part)+1.1*(1-v)),d+cos(a)*r,shade([.119,.051,.019],1+.37*comb-.7*part+.19*sweep),2,0,0,t,v]
+ return [x+sin(a)*r,y+clip(v*11)*(10*v+w*(17*sweep+comb-4*part)+1.1*(1-v)),d+cos(a)*r,shade([.067,.033,.015],1+.37*comb-.7*part+.19*sweep),2,0,0,t,v]
  })
 }
