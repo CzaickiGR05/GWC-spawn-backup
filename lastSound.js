@@ -75,7 +75,7 @@ export function score(s){
   let b=a.beds[key]
   if(!b){
    if(!gain)return
-   const clip=sound(beds[key],null,{group:key==='home'||key==='hunt'?'music':'sfx',loop:true,gain:.001,rate})
+   const clip=sound(beds[key],null,{group:key==='home'||key==='hunt'?'music':'sfx',loop:true,gain:gain*speed,rate})
    if(!clip)return
    b=a.beds[key]={clip,value:0,rate}
   }
