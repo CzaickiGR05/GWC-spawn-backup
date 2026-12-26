@@ -64,7 +64,7 @@ function pose(o,p,dt){
   if(H[1]>y+.09||dist>.68||seat||swim)E=[elbow[0]+s*(.031+.45*bend),elbow[1]-.81*bend,elbow[2]+.31*bend];
   for(let k=0;k<3;k++)E[k]=ease('arm'+s+'d'+k,E[k],30)
   limb(A,E,H,false,s);bit('cufflinks',3+grasp*2+(right?0:1)+(cut===23?60:cut===8?40:cut===3&&!right?20:0),H,rx,0,roll)
-  let U=E.map((x,k)=>x-H[k]);if(!right)bit('cufflinks',cut===23?12:cut===8?12:[2,3,6,11,12,13,14,15,16].includes(cut)?11:0,H,atan2(U[2],U[1]),0,-Math.asin(U[0]/max(.001,hypot(...U))))
+  let U=E.map((x,k)=>x-H[k]);if(!right)bit('cufflinks',cut===23||cut===34?12:cut===8?12:[2,3,6,11,12,13,14,15,16,25,28,29,30,33].includes(cut)?11:0,H,atan2(U[2],U[1]),0,-Math.asin(U[0]/max(.001,hypot(...U))))
   else {let G=[H[0]-.02,H[1]-.04,H[2]-.064];bit(laz?'sterling':'cufflinks',laz?2:1,G,tilt+.16*recoil+arc(mag)*.24,arc(mag)*.47,0,draw>.41?1:.0001);if(laz)bit('sterling',1,[G[0]-.046-.19*arc(mag),G[1]-.1*arc(mag)+.116*sin(tilt),G[2]-.116*cos(tilt)],tilt,0,0,draw>.41?1:.0001);else bit('cufflinks',2,[G[0],G[1]-.038-.135*(1-smooth((mag-.59)*3)),G[2]],-mag*3,0,0,load&&mag>.59&&mag<.89?1:.0001)}
  }
  if(cut===23){let b=bit('bern',{cut,part:2,sway:0},[0,0,0]);b.at=[face,0,0,0]}

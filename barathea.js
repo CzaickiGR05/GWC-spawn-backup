@@ -48,11 +48,11 @@ fn fragment(c:VertexOutput)->Lit{
  if(k==27){wool=vec3f(.345,.385,.43);rough=.54;}
  if(k==28){wool=select(select(vec3f(.146,.19,.109),skin,t>1.22),vec3f(.068,.041,.023),leg);}
  if(k==29){wool=select(vec3f(.804,.727,.563),vec3f(.008,.009,.012),leg);}
- if(k==30){wool=vec3f(.91,.415,.004)*(1.-.12*max(step(.88,fract(q.x*170.)),step(.88,fract(q.y*170.))));rough=.47;}
+ if(k==30){wool=vec3f(.78,.302,.004)*(1.-.12*max(step(.88,fract(q.x*170.)),step(.88,fract(q.y*170.))));rough=.47;}
  if(k==31){wool=vec3f(.005,.005,.009);rough=select(.73,.18,leg&&stripe);}
  if(k==32){wool=vec3f(.013,.019,.034);}
  if(k==33){wool=vec3f(.006,.013,.032);rough=.91;}
- if(k==34){let dark=(arm&&t>1.77)||(abs(v)<.46&&u>.7);return Lit(select(vec3f(.74,.395,.05),vec3f(.008),dark)*(.9+weave+.2*g),c.at,normalize(c.n),.32,.34,vec3f(0.));}
+ if(k==34){let dark=(arm&&t>1.77)||(abs(v)<.46&&u>.7);return Lit(select(vec3f(.63,.29,.038),vec3f(.008),dark)*(.9+weave+.2*g),c.at,normalize(c.n),.32,.34,vec3f(0.));}
  if(arm&&t>1.88&&(k==26||k==27||k==31||k==32)){wool=vec3f(.9);}
  wool*=.91+.18*g;}
  if(k==24){wool=vec3f(.100,.140,.205)*(.94+.1*g+weave);rough=.76;if(arm&&t>1.88){wool=vec3f(.95);}}if(k==19){wool=vec3f(.009,.01,.016)*(.87+.31*g+weave);if(leg&&stripe){rough=.21;wool*=1.8;}if(arm&&t>1.88){wool=vec3f(.89);}}
@@ -70,6 +70,7 @@ export function mesh(m,lod,o){let leg=o.barathea.leg
  if(k===23)for(let r of rows)r[1]*=leg?.87:.95
  if(k===28&&!leg)rows.splice(9,rows.length,[1.06,.064],[1.08,.071],[1.2,.069],[1.22,.068],[1.221,.051],[1.47,.05],[1.86,.033],[2,.031],[2.01,0]);
  if(k===30||k===34||k===25&&!leg)for(let r of rows)r[1]*=1.1+.053*Math.sin(71*r[0]);
+ if(leg&&[28,30,33,34].includes(k))for(let r of rows)if(r[0]>1.61)r[1]*=r[0]>1.8?.61:.85;
  let N=k>=25?36:lod>1?16:36
  if((k===24||k===20||k===27)&&!leg){for(let t of [1.61,1.71,1.81])for(let i=0;i<4;i++){let emit=j=>{let a=j*Math.PI/2;m.vertex(.056*o.barathea.side,0,.009*Math.sin(a),t+.03*Math.cos(a),2*o.barathea.side,Math.sin(a)*.45,-Math.cos(a)*.45)};emit(i);emit(i+1);m.vertex(.062*o.barathea.side,0,0,t,2*o.barathea.side,0,0)}}
  function v(i,j){let [t,r]=rows[i],A=rows[Math.max(i-1,0)],B=rows[Math.min(rows.length-1,i+1)],a=j*Math.PI*2/N,x=Math.sin(a),z=Math.cos(a),f=leg?.93:1,crease=leg?Math.pow(Math.abs(z),20)*.007:0;let fold=(k===14&&leg?.006*Math.sin(18*a):0)+.0026*Math.sin(t*52+x*3)*Math.exp(-((t-1)**2)*31)
