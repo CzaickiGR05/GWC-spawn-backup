@@ -7,10 +7,12 @@ if(s.viewId!==id){s.viewId=id;e.turn=0;e.tilt=climb?.35:bridge?-.28:-.08;s.cy=gr
 s.yaw=e.turn;let yaw=e.turn,t=max(-1.21,min(1.12,e.tilt-.18)),len=bridge?(s.step>=3?16:12):climb?7:h===11&&b===1?9:cage?3.55:5.6
 if(pointer.wheel)s.zoom=max(.65,min(1.55,s.zoom+pointer.wheel*.001));len*=s.zoom
 let x=a.x,z=a.z,dx=sin(yaw)*cos(t),dz=cos(yaw)*cos(t),dy=-sin(t),lim=(q,r,w)=>{if(Math.abs(r)>.001)len=min(len,max(.86,(w-Math.sign(r)*q)/Math.abs(r)))}
-if(cage){lim(x,dx,3.87);lim(z,dz,3.87)}if(h===15&&b){lim(x-100,dx,9.35);lim(z,dz,9.35)}if(h===14){if(b)lim(x+80,dx,9.6);if(dz<0)len=min(len,max(1,(z+(b?6.4:-.35))/-dz))}
+if(cage){lim(x,dx,3.87);lim(z,dz,3.87)}if(h===13&&b===1&&dz<0)len=min(len,max(.92,(z+27.36)/-dz));if(h===15&&b){lim(x-100,dx,9.35);lim(z,dz,9.35)}if(h===14){if(b)lim(x+80,dx,9.6);if(dz<0)len=min(len,max(1,(z+(b?6.4:-.35))/-dz))}
 let boss=s.boss?.h??s.boss;if(typeof boss==='number'&&s.lastBoss>boss){s.impact=time.now;s.force=p.walk.impact.value};s.lastBoss=boss
 let kick=max(0,1-(time.now-(s.impact??-1))*6)*p.walk.impact.value;len+=kick*.18
 let y=ground+(bridge?(s.step===3?-2:-1):climb?2:1.25);s.cy+=max(-3,min(3,y-s.cy))*(1-exp(-16*d));if(Math.abs(y-s.cy)>3)s.cy=y
 if(!bridge&&dy<0)len=min(len,max(1,(s.cy-(h===15?5:h===14&&b===2?40:0)-.25)/-dy));c.at=[a.space,x+dx*len,s.cy+dy*len,z+dz*len];c.rotation=[t+.024*kick,yaw,0];c.camera=1.1+.08*kick
 if(h>=13&&s.gob&&kick>0)s.gob.rotation.x=-kick*.38
 return true}
+
+export function comboDamage(s,a,heavy){let dt=a-(s.comboAt??-10),fresh=dt>2||dt<0,change=s.lastHeavy!==heavy;s.lastHeavy=heavy;s.comboAt=a;s.chain=fresh?1:s.chain+1;return fresh?10:change?14:dt>.72?8:2}

@@ -1,3 +1,4 @@
+import {extra} from './ensemble'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const local=true,schema='u8',surfaces={lime:'cdn/texture-stone.png.pbr.json',hide:'cdn/texture-leather.png.pbr.json',brick:'cdn/texture-brick.png.pbr.json',iron:'cdn/texture-iron.png.pbr.json',oak:'cdn/texture-oak.png.pbr.json',wet:'cdn/texture-wet-asphalt.png.pbr.json',cloth:'cdn/texture-denim.png.pbr.json'},shader=material(surfaces,{},0,{recolor:Object.keys(surfaces)})
@@ -17,7 +18,7 @@ if(k===10){b(N,0,0,0,.37,.22,.12,'hide',.024);b(N,0,.115,0,.17,.09,.11,null,.024
 if(k===11){b('#67412b',0,.46,0,2,.92,1.3,'oak',.04);for(let j of D)b(N,j*.7,.46,0,.1,.94,1.33)}
 if(k===12){rod('#c43231',[0,0,0],[0,1.18,0],.49);for(let y of [.18,.94])rod(M,[0,y,0],[0,y+.08,0],.5)}
 if(k===13){b('#634136',0,-.15,0,12,.3,10,'oak');b('#68829a',0,2,-2,10,6,.3);for(let j of D){b('#d4b99c',j*3,2,-1.7,2.7,6,.5,'lime');b(N,j,1.6,-1.72,.08,4,.14)}for(let i=0;i<32;i++){let a=i*.1;b(L,1.75*Math.cos(a),1.25+1.75*Math.sin(a),-1.55,.29,.29,.29,'lime')}b(N,0,.72,-.55,.88,1.42,.25,'hide',.09);b('#674632',0,.78,.93,3,.14,1.1,'oak',.04);for(let j of D)b('#eee4ce',j,.94,.88,.5,.18,.7)}
-if(k>=20&&k<=27){let boss=k===20,c=['#665347','#895634','#21395b','#eeeeea','#6a2850','#284960','#253055','#703728'][k-20],f=k%2?'#945239':F;b(c,0,1.19,0,.55,.69,.36,'cloth',.108);b(boss?'#adcae3':k%2?'#b03121':N,0,1.25,.19,.25,.55,.05);for(let j of D){b(N,j*.11,1.25,.221,.026,.5,.015);ball(f,.147*j,1.714,0,.032,.05,.03)}ball(f,0,1.71,0,.15,.207,.152);b(boss?N:k%2?'#982637':N,0,1.879,-.018,.294,.133,.28,null,.034);for(let j of D){ball('#e7ddd1',j*.059,1.731,.139,.035,.014,.012);ball(N,j*.059,1.731,.15,.012,.012,.006);b('#422526',j*.059,1.76,.138,.087,.014,.02)}ball(f,0,1.696,.157,.026,.047,.029);b('#73332a',0,1.631,.136,.08,.018,.012);if(boss){b(N,0,1.657,.147,.079,.026,.017);b(N,0,1.28,.23,.073,.44,.02);for(let i=0;i<5;i++)b(M,0,1.13+i*.075,.245,.07,.013,.01);b(Y,0,1.28,.253,.1,.018,.009)}}
+if(k>=20&&k<=27)extra(g,k-20,false)
 if(k===28){rod('#693726',[0,0,0],[.04,0,.18],.015);ball(R,.04,0,.18,.016,.016,.016)}
 if(k>=30&&k<=33){if(k===33){b(N,0,0,.15,.105,.145,.55,'iron');b(N,0,-.12,.2,.07,.25,.11)}else{rod(k===30?L:M,[0,0,0],[0,.85,0],k===30?.049:.029,'iron');if(k===31)b(M,0,.8,0,.18,.13,.08);if(k===32)rod(M,[0,.85,0],[.13,.78,0],.032)}}
 })}
