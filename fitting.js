@@ -201,7 +201,7 @@ export function spin(s,dt){
  for(let [n,tile] of (s.tiles||[]).entries()){
  let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep,y=tile.liveY+tile.h/2,spot=locate(x,y,(i>=27?.68:i===26?.92:i===24?1.17:.62)/tile.w),actor=heads[n]??={}
  if(x<s.layout.gx||x>s.layout.gx+s.layout.gridW){drop(actor);continue}
- displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i>=27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
+ displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===30?1.682:i>=27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
  }
  return
  }
