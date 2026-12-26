@@ -392,6 +392,11 @@ fn water(w:Water)->vec4f{
  return vec4f(mix(sea,vec3f(.44,.62,.85),mist)*.83,.83);
  }
  let surface=waveFinish(w);
+ if(camera.space==17.){
+ let d=w.at.xz-vec2f(233.,309.);let swirl=sin(d.x*2.+d.y*3.+camera.time)+sin(5.*d.y+w.normal.x*6.)*.45;
+ let stain=(1.-smoothstep(1.,6.,length(d)+swirl))*smoothstep(.02,.7,voyage_surfStain(eye_own(camera.thing)));
+ return vec4f(mix(surface.rgb,vec3f(.31,.009,.019)+surface.rgb*.09,stain*.92),max(surface.a,stain*.9));
+ }
  if(camera.space==15. && camera.at.y>0.){
   let eye=normalize(w.at-camera.at);let refl=reflect(eye,w.normal);
   let depthSea=w.thick*max(.23,-eye.y);
