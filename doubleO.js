@@ -56,7 +56,7 @@ function pose(o,p,dt){
   if(ult>1.04&&right){H=blend(H,[.056,y+.558,-.187],arc((ult-1.04)/1.56)**.45);roll=-1.42}
   if(draw>.01){let az=.62*cos(tilt),ay=.61+.64*sin(tilt)+.069*recoil,aimH=right?[.235,y+ay,-az+.07*recoil]:[.158,y+ay-.045,-az+.036];if(load)aimH=[right?.125:.097,y+.41-(right?0:.22*arc(mag)),-.376];H=blend(H,aimH,draw);H[0]-=right?arc(draw)*.23:0;grasp=2;rx=(right?.71:.73)+tilt*draw;roll=0}
   if(laz){if(act===1||act===3)H=blend(H,act===1?[s*.042,y+.59,-.173]:[-s*.19,y+.52,-.09],weight);if(act===0&&right&&loop>6.8)H=blend(H,[-.19,y+.19,-.23],weight);if(braced||skid>.1)H=[s*.4,y+.18,.23];if(attack===2||ult>=0)H=[s*.24,y+.36,-.36];if(load&&!right)H=[-.13,y+.39-.15*arc(mag),-.55];if(draw>.4&&!right&&!load)H=[-.04,y+.52+.6*sin(tilt),-.63];if(attack>=0)grasp=3}
-  if(seat){let wheel=seat.turnInput||0;H=blend(H,[s*(bike?.31:.162)-wheel*.028,y+(seat.dbFive?.327:bike?.34:.345)-wheel*.12*s,bike?-.554:seat.dbFive?-.462:-.467],sit);grasp=2;rx=1.21}
+  if(seat){let wheel=seat.turnInput||0;H=blend(H,[s*(bike?.31:.162)-wheel*.028,y+(seat.xrState?.36:seat.dbFive?.327:bike?.34:.345)-wheel*.12*s,bike?-.554:seat.dbFive?-.462:-.467],sit);grasp=2;rx=1.21}
   for(let k=0;k<3;k++)H[k]=ease('fist'+s+'d'+k,H[k],attack>=0?47:23)
   let dist=hypot(...A.map((x,i)=>H[i]-x)),bend=Math.sqrt(max(0,.315**2-.25*dist**2)),elbow=blend(A,H,.5)
   if(H[1]>y+.09||dist>.68||seat||swim)E=[elbow[0]+s*(.031+.45*bend),elbow[1]-.81*bend,elbow[2]+.31*bend];
@@ -78,6 +78,6 @@ export function step(dt){for(let o of having('fitting'))if(o.tuxStudio)pose(o,nu
  if(p.player===me&&Math.abs(p.size.y-1.88)>.001){if(!v.seat)p.at.y+=(1.88-p.size.y)*.5;p.size=[.552,1.88,.552]}
  if(o&&v.hero===28&&o.cut007!==equipped(p,single)?.slot){for(let b of o.bits)destroy(b);destroy(o);o=null}
  if(!o)o=p.dinnerRig=agentModel([p,0,-.94,0],0,v.hero===28?equipped(p,single):null);o.tuxStudio=false
- let seat=v.seat,u=seat?smooth(p.climb??1):0,side=seat&&![50,51,80].includes(seat.motorArt)?-1.03*(1-u):0
+ let seat=v.seat,u=seat?smooth(p.climb??1):0,side=seat&&![50,51,52,80].includes(seat.motorArt)?-1.03*(1-u):0
  o.at=[p,side,-.94+.14*u+.21*sin(PI*u),0];o.rotation=[0,-.63*sin(PI*u),0];pose(o,p,dt)
  }}

@@ -119,3 +119,7 @@ for(let [i,line,clip] of birchLines){let h=cast[i];if(h.isSpeaking){h.dialogue.v
 import {single} from './singleMission'
 cast[28]=single
 LevelManager.bond_lazenby={status:'stubbed',isImplemented:false,chapters:single.lbo,lockedPerspective:true}
+
+import {xrLines} from './xrLines'
+Object.assign(single.vu,{status:'live',id:52,vuId:52,hero:28,ownerCharacter:single.name,universe:'007',dial:'xr7',sea:false,w:.97,l:2.56,isUnlocked:true,physicsBranch:'road',vehicleClass:'1969 Alpine Muscle Convertible'})
+for(let [i,line,path] of xrLines){let h=cast[i];if(h.isSpeaking){h.dialogue.vuReactions[52]=[line];h.dialogue.clips[line]=path}}
