@@ -88,14 +88,6 @@ function coat(g){
  g.roughness(.7);path(g,u=>bodySeam(u),48,1,'#24242b');function bodySeam(u){let y=-160+784*u;return [0,y,row(cut,y)[3]]}
  g.color('#b3a999').sphere([0,160,-120],[11,11,4],18);g.color(silk).roughness(.3).sphere([0,160,-124],[10,10,3],18)
  path(g,t=>front(-107-23*t,515+7*t,15),7,1.9,'#8c8076');path(g,t=>front(-107-23*t,513+7*t,15),7,1.1,ivory)
- // Carnation with curled and finely scalloped petal rims
- g.color('#49502b').roughness(.8).sphere([-116,529,-132],[13,21,10],12)
- for(let j=0;j<4;j++)for(let i=0;i<10-j*2;i++){
- let angle=T*i/(10-2*j)+1.7*j
- g.color(['#a61024','#ca1825','#d42d31','#8a091e','#bd0a16'][(3*i+j)%5]).roughness(.82).parametric((u,v)=>{
- let t=angle+(u-.5)*(.7+j*.28)*(.5+v),r=3+(32-j*8+2*sin(u*35+i)+3*cos(i*6.9))*v;
- return [-117+r*cos(t),545+r*sin(t),-134-6*j-v*(9+5*cos(u*14+i)+3*sin(26*u))-6*sin(PI*v)]},14,5)
- }
 }
 // Last sections through the quarter, vamp and almond toe
 function oxford(g){

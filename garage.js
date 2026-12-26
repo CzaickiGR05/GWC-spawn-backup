@@ -268,4 +268,4 @@ function bucket(p,t){let u=p.climb??1,s=u*u*(3-2*u),a=Math.min(1,phase(t)/.81),t
  p.rotation.y=.11*turn-.65*(1-s)
  return [t,-1.61+1.22*s,.94-(p.voyage.hero===24?.466:tiny(p)?.07:[11,12,16].includes(p.voyage.hero)?.52:.33)*s-.287*a-.16*Math.sin(u*Math.PI),.21+.106*a]}
 
-function dbSeat(p,t){let a=p.climb??1,u=a*a*(3-2*a),h=p.voyage.hero,big=[11,12,24].includes(h),small=tiny(p);if(t.dbFive){t.dbFive.boost=small;t.dbFive.door=Math.sin(a*Math.PI)*1.27}p.rotation.y=-.6*(1-u);return [t,-.36-1.04*(1-u),h===27?.574:small?.805:h===2?.58:big?.345:h===18?.52:.604,.23+(big?.19:0)]}
+function dbSeat(p,t){let a=p.climb??1,u=a*a*(3-2*a),h=p.voyage.hero,big=[11,12,24].includes(h),small=tiny(p);if(t.dbFive){t.dbFive.boost=small;t.dbFive.door=Math.sin(a*Math.PI)*1.27}p.rotation.y=-.6*(1-u);return [t,-.36-1.04*(1-u),h>=27?.574:small?.805:h===2?.58:big?.345:h===18?.52:.604,.23+(big?.19:0)]}

@@ -38,6 +38,7 @@ fn fragment(c:VertexOutput)->Lit{
  if(k==16&&arm){wool=vec3f(.158,.179,.223)*(.97+.08*cos(u*176.));rough=.88;}
  if(k==17){wool=select(vec3f(.19,.203,.219),vec3f(.87,.84,.75),arm);}
  if(k==18){wool=vec3f(.65,.591,.497)*(.95+.12*g);}
+ if(k==19){wool=vec3f(.009,.01,.016)*(.87+.31*g+weave);if(leg&&stripe){rough=.21;wool*=1.8;}if(arm&&t>1.88){wool=vec3f(.89);}}
  if(arm&&t>1.88&&(k==4||k==5||k==9||k==10)){wool=vec3f(.92,.92,.9);}
  wool*=.96+.09*c.n.y+weave;
  }

@@ -116,3 +116,6 @@ LevelManager.bond_connery={status:'stubbed',isImplemented:false,chapters:bond.lb
 
 import {birchLines} from './birchLines'
 for(let [i,line,clip] of birchLines){let h=cast[i];if(h.isSpeaking){h.dialogue.vuReactions[51]=[line];h.dialogue.clips[line]=clip}}
+import {single} from './singleMission'
+cast[28]=single
+LevelManager.bond_lazenby={status:'stubbed',isImplemented:false,chapters:single.lbo,lockedPerspective:true}
