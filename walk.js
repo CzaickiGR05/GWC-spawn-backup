@@ -58,9 +58,9 @@ export function step(own, dt) {
   if(own.plunge){if(own.weaving)unthread(own);descend(own,go)}else if(own.voyage.hero===15)surf(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===13)ascend(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===12)bound(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===11)stomp(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if((own.voyage.hero===9||own.voyage.hero===10))stalk(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===8)acrobat(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===7)rush(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y);else if(own.voyage.hero===6){steps(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if((own.voyage.hero===4||own.voyage.hero===5)){thrust(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed(),mainCamera.rotation.y)}else if(own.voyage.hero===16&&Math.max(own.voyage.vnCar,own.voyage.vnDash)>time.now){let r=mainCamera.rotation.y,h=own.voyage.vnCar>time.now?32:27;own.rotation.y=r;go.x=-h*Math.sin(r);go.z=-h*Math.cos(r);go.vy=Math.min(0,go.vy)-30*dt;own.voyage.spPose=0}else if(spider){wants=stood=0;weave(own,go,dt,right,forward,!!pad?.pressed()||hand.jump.pressed,mainCamera?.rotation?.y||0)}else{
   if (pad?.pressed() || hand.jump.pressed) wants = LATE; else if (wants > 0) wants -= dt;
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
-  if (!(own.closeLink?.end>time.now) && own.voyage.hero!==27 && own.voyage.hero!==25 && own.voyage.hero!==24 && own.voyage.hero!==2 && !(own.voyage.hero===19&&(own.peak?.wall||own.peak?.vault>time.now)) && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
+  if (!(own.closeLink?.end>time.now) && own.voyage.hero<27 && own.voyage.hero!==25 && own.voyage.hero!==24 && own.voyage.hero!==2 && !(own.voyage.hero===19&&(own.peak?.wall||own.peak?.vault>time.now)) && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
   const turn = mainCamera?.rotation?.y || 0, sin = Math.sin(turn), cos = Math.cos(turn);
-  const pace=own.voyage.hero===27?(go.swims?.78:own.shoulder?.36:own.voyage.dash.held?1.47:1):own.voyage.hero===22?(own.alpha?.dash>time.now?2.45:1.14):own.voyage.hero===21?(own.mog?.roll>time.now?2.1:1.06):own.voyage.hero===20&&go.swims?.48:own.voyage.hero===17?(go.swims?1/(1.4*mainCamera.eye.waterDrag.value):own.voyage.jBag>time.now?0:own.shoulder?.34:hand.slow.held?.92:.62):own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
+  const pace=own.voyage.hero>=27?(go.swims?.78:own.shoulder?.36:own.voyage.dash.held?1.47:1):own.voyage.hero===22?(own.alpha?.dash>time.now?2.45:1.14):own.voyage.hero===21?(own.mog?.roll>time.now?2.1:1.06):own.voyage.hero===20&&go.swims?.48:own.voyage.hero===17?(go.swims?1/(1.4*mainCamera.eye.waterDrag.value):own.voyage.jBag>time.now?0:own.shoulder?.34:hand.slow.held?.92:.62):own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
   const vx = go.x + (wx - go.x) * gain, vz = go.z + (wz - go.z) * gain;
   // within a centimeter a second of what the stick asks they go as it asks
   go.x = Math.abs(wx - vx) < .01 ? wx : vx; go.z = Math.abs(wz - vz) < .01 ? wz : vz;
@@ -75,7 +75,7 @@ export function step(own, dt) {
   if(own.voyage.hero===18&&own.craft?.fly&&go.airborne){let turn=mainCamera.rotation.y,sin=Math.sin(turn),cos=Math.cos(turn);go.x=-sin*12;go.z=-cos*12;go.vy=Math.max(go.vy,-2.1+Math.min(0,mainCamera.rotation.x)*6);own.rotation.y=turn}
   if(own.voyage.hero===19&&!own.plunge)scramble(own,go,dt,right,forward,hand.jump.pressed||!!pad?.pressed())
   if(own.voyage.hero===26){let j=own.rad??={};go.step=.65;fly(own,go,j,dt,hand.jump.pressed||pad?.pressed());if(!j.fly&&forward>.4&&go.airborne){let a=own.at,r=own.rotation.y;let hit=y=>jackRay([a.space,a.x,a.y+y,a.z],[-Math.sin(r),0,-Math.cos(r)],.86,own);if(hit(-.28)&&!hit(.42)){go.vy=6;j.vault=time.now+.32}}if(j.drop)go.vy=j.pause>time.now?0:-31;if(j.um>time.now||j.freeze>time.now)go.x=go.z=0}if(own.voyage.hero===25)elasticMove(own,go,forward);if(own.voyage.hero===24)driveBob(own,go,forward);if(own.voyage.hero===22){go.step=.46;if(own.alpha?.drop)go.vy=-24}
-  if(own.voyage.hero===27){
+  if(own.voyage.hero>=27){
     let j=own.mi6??={},a=own.at,t=time.now,sin=Math.sin(mainCamera.rotation.y),cos=Math.cos(mainCamera.rotation.y)
     go.step=.38
     if(go.airborne&&!go.swims&&forward>.38&&!j.drop&&!(j.vault>t-.38)){
@@ -83,6 +83,7 @@ export function step(own, dt) {
       if(wall(-.42)&&!wall(.45)&&!wall(.93)){go.vy=Math.max(4.2,go.vy);j.vault=t+.39}
     }
     if(j.drop&&!go.swims)go.vy=j.hang>t?.25:-20
+    if(own.voyage.hero===28&&(j.slide>t||j.drop)){let skid=j.drop?8:16;go.x=-sin*skid;go.z=-cos*skid}
     if(j.um>t||j.freeze>t){let back=j.um-t<1.84&&j.um-t>1.42?1.18:0;go.x=sin*back;go.z=cos*back}
   }
   if(own.voyage.hero===21){go.step=.42;if(own.mog?.drop)go.vy=-23}
@@ -116,7 +117,7 @@ export function step(own, dt) {
   if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if(own.plunge){}else if(own.voyage.hero>=4&&(own.voyage.hover||own.armor?.shot>time.now||own.armor?.beam>time.now||own.armor?.strike>time.now||own.armor?.ward))own.rotation.y=mainCamera.rotation.y; if(spider){afterWeave(own,go,fell);resolve(own)}
   else if(own.voyage.hero>=8){}else if(own.voyage.hero===7)dropIn(own,fell);else if(own.voyage.hero===6)landed(own,fell);else if(own.voyage.hero>=4)grounded(own,fell);else if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)
-  if(own.voyage.hero===27&&(own.shoulder||own.mi6?.end>time.now||own.mi6?.um>time.now))own.rotation.y=mainCamera.rotation.y; if(own.closeLink?.end>time.now)own.rotation.y=own.closeLink.face
+  if(own.voyage.hero>=27&&(own.shoulder||own.mi6?.end>time.now||own.mi6?.um>time.now))own.rotation.y=mainCamera.rotation.y; if(own.closeLink?.end>time.now)own.rotation.y=own.closeLink.face
   if(!me.god){for(let t of near(own,1.55,'locals')){
    let x=own.at.x-t.at.x,z=own.at.z-t.at.z,r=Math.hypot(x,z),gap=t.motion?.limp?.85:.68
    if(r<.001||r>1.36||Math.abs(own.at.y-t.at.y)>1.32)continue
@@ -149,7 +150,7 @@ export function step(own, dt) {
       if(change&&materialUnderfoot){lastStep?.stop(.063);own.stepBlend=materialUnderfoot+' to '+kind}
       materialUnderfoot=kind;own.stepSurface=kind;lastContact=time.now;foot=stride
       if(own.voyage.hero===11){let a=own.at; sound('cdn/sfx-heavy-armor-ground-impact.mp3',own,{gain:.46*own.walk.footsteps.value,rate:.71});if(a.space===7&&(a.z>3000||a.y>760))spawn({at:[7,a.x,a.y-1.4,a.z],passable:true,ends:time.now+.16,'fx/emit':{dust:a.z>3000?6:0,glow:a.z>3000?0:5,out:2,lasts:.27},color:[.83,.17,65]})}
-lastStep=sound(own.voyage.hero===27&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)?'cdn/sfx-single-sharp-leather-oxford-dress-shoe-heel-click-on-stone.mp3':own.voyage.hero===18?strikes[kind==="grass"?kind:"stone"]||strikes[kind]:own.voyage.hero===11?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':own.voyage.hero===10?(kind==='grass'?'cdn/sfx-short-grassy-turf-crunch.mp3':'cdn/sfx-football-cleats-clack-on-concrete.mp3'):strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
+lastStep=sound(own.voyage.hero>=27&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)?'cdn/sfx-single-sharp-leather-oxford-dress-shoe-heel-click-on-stone.mp3':own.voyage.hero===18?strikes[kind==="grass"?kind:"stone"]||strikes[kind]:own.voyage.hero===11?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':own.voyage.hero===10?(kind==='grass'?'cdn/sfx-short-grassy-turf-crunch.mp3':'cdn/sfx-football-cleats-clack-on-concrete.mp3'):strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
       if(dragon&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)){
         scuff?.stop(.034);scuff=sound(strikes.claw,null,{group:'sfx',gain:strength*.42,rate:pitch*.92})
       }

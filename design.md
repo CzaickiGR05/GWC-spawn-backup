@@ -714,3 +714,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-25 — Connery wardrobe expanded by request from White Tux to 18 slots, six collections. Visible live portraits share the selected garment rig. Only Safety First routes speech through hood EQ. The default, combat and world lines stay as before.
 
 2026-12-26 — Street-Verse > Winter. Six appended, unlocked modern comic skins. Same id scoped by hero, live fitting busts only while in view. Two new recorded lines each. No cover scenery, snowman or dog. No weapon or combat overrides.
+
+2026-12-26 — Lazenby, cast 28. Standalone Tuxedo only, 34-round Sterling, 3.5 m / 68 drop kick, Piz Gloria slide (my pick: .52 s) and Never Eat Red Snow. Lauterbrunnen, Cougar and five chapters metadata only.
