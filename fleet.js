@@ -8,6 +8,7 @@ fleet.push({...cast[25].vu,id:80,vuId:'the_elasticycle',hero:25,ownerCharacter:'
 fleet.push({id:51,vuId:51,name:'Aston Martin DB5',hero:27,universe:'007',ownerCharacter:'James Bond (Connery)',dial:'smiths',sea:false,w:.84,l:2.285,isUnlocked:true,physicsBranch:'road',vehicleClass:'Q-Branch Grand Tourer'})
 fleet.push(cast[28].vu)
 fleet.push(cast[29].vu)
+fleet.push({...cast[30].vu,id:81,hero:30,owner:"Magneto",ownerCharacter:"Magneto",universe:"Marvel",subcategory:"Marvel > X-Men",category:"land",physicsBranch:"road",vehicleClass:"Road / Magnetic Drive",sea:false,w:1.46,l:1.82,dial:"polarity",isUnlocked:true})
 export const byId=new Map(fleet.map(v=>[v.id,v]))
 let list=[],index=0
 export function browse(p,sea){list=fleet.filter(v=>(v.id===24||unlocked(p,v.hero))).sort((a,b)=>Number(b.sea===sea)-Number(a.sea===sea)||a.name.localeCompare(b.name));index=0;return list[0]?.id??0}

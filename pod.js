@@ -1,0 +1,18 @@
+import {sound} from 'lib/sound'
+export const schema={lamp:'bool',pulse:'bool',alarm:'bool'}
+const buttons=['LAMP','BEACON','KLAXON','HORN'].map(text=>spawn({style:'display:none',text,press:{}})),dash=spawn({style:'display:none',text:''})
+function rig(p){let i=p?.voyage.hero;return [11,12,17].includes(i)?2:[19,21,22].includes(i)?1:i===2?3:i===18?4:0}
+export function sitPod(p,t){let r=rig(p),a=p.climb??1;return [t,-1.8*(1-a),[1.19,1.54,1.03,1.39,1.19][r]+.21*Math.sin(a*Math.PI),[.12,.015,.34,.16,.18][r]]}
+let active,loop,previous=0
+export function step(dt){let show=false
+for(let t of having('motorArt'))if(t.motorArt===81){if(!t.pod){t.pod={};continue}let p;for(let u of having('voyage'))if(u.voyage.seat===t)p=u
+let v=t.pod,r=rig(p),now=time.now,s=Math.abs(t.roadV||0),open=Math.sin((p?.climb??1)*Math.PI),rise=open*.68+(r===2?.53:0),wear=Math.min(1,t.damage?.engine||0),lit=v.lamp&&p,pulse=v.pulse&&p&&Math.sin(now*7)>.1
+if(!t.parts81){t.parts81=[212,213,215,216,217,219].map(rolling=>spawn({rolling,passable:true,at:[t,0,0,0],rotation:[0,0,0]}));t.parts81.push(spawn({dome:true,at:[t,0,0,0],passable:true}),spawn({at:[t,0,2.32,-1.48],rotation:[-.15,0,0],passable:true,'light/lamp':{range:52,angle:.46,intensity:0,castShadow:false}}))}
+let [roof,nose,seat,yoke,field,scratch,glass,beam]=t.parts81;roof.at.y=rise;glass.size.y=1+rise/.81;glass.at.y=-rise*1.38/.81;beam.at.y=2.32+rise;beam.light.lamp.intensity=lit?64:0;nose.rolling=pulse?214:213;seat.at.y=r===1?.38:r===2?-.21:r===3?.19:0;seat.at.z=r===2?.32:0;yoke.at=[t,0,r===1?1.56:r===2?1.43:1.39,r===1?-.23:r===2?-.49:-.36];yoke.rotation.z=(p?.walk.move.right||0)*-.36;let q=r===1?.61:r===2?1.34:1;yoke.size=[q,q,q];field.rolling=pulse?218:217;let f=!p?.voyage?.seat?.at?.parent&&p?(lit||pulse?1:.83)+.036*Math.sin(now*5):.001;field.size=[f,1,f];scratch.size=wear||t.scraped?[1,1,1]:[.001,.001,.001]
+if(!p||p.player!==me||p.voyage.mode!==3)continue;show=true;active=t
+for(let [j,key] of ['lamp','pulse','alarm','horn'].entries()){let b=buttons[j];b.style=pointer.touch?`position:absolute;left:${8+j*72}px;top:calc(env(safe-area-inset-top) + 70px);width:69px;padding:14px 0;text-align:center;background:${v[key]?'#ad285b':'#221436ef'};border:1px solid #c99cff;font:800 10px Arial;`: 'display:none';if(p.podKeys[key].pressed||b.press.pressed){if(j===3)sound('cdn/sfx-deep-metallic-electromagnetic-horn-reverberant-blast.mp3',t);else{v[key]=!v[key];sound('cdn/sfx-vintage-dashboard-toggle-switch-click.mp3',t)}}}
+if(v.alarm&&!loop)loop=sound('cdn/sfx-retro-scifi-warning-resonant-bell-klaxon-loop.mp3',t,{loop:true,gain:.42});if(!v.alarm&&loop){loop.stop(.1);loop=null}
+if(previous-s>3){t.scraped=true;sound('cdn/sfx-violent-static-electric-crackle.mp3',t);for(let n=0;n<18*detail;n++)spawn({at:[t,Math.sin(n),.7,-1.56],fluxArt:3,size:[.35,.35,.21],rotation:[n*5,n,0],passable:true,ends:now+.17})}previous=s
+let touch=pointer.touch;dash.style=`position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 9px);transform:translateX(-50%);text-align:center;background:linear-gradient(100deg,#130e28ee,#512564ed);border:1px solid #cfacff;border-bottom:3px solid #ff365e;border-radius:18px 18px 6px 6px;padding:8px 14px;font:800 ${touch?10:13}px Arial;color:#f1deff;white-space:pre;line-height:1.6;`;dash.text=`${Math.round(s*2.237)} MPH    /    FLUX ${Math.min(100,Math.round(12+s*3))}%    /    WEAR ${Math.round(wear*100)}%`+(touch?'':'\n'+(p.voyage.padCheck.label?'↑ Lamp   ← Beacon   → Klaxon   L3 Horn   × Brake':'L Lamp   K Beacon   J Klaxon   H Horn   SPACE Brake'))}
+if(!show&&active){for(let b of [...buttons,dash])b.style='display:none';loop?.stop(.1);loop=null;active=null;previous=0}
+for(let t of gone('motorArt'))for(let o of t.parts81||[])destroy(o)}
