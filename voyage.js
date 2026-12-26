@@ -1,3 +1,5 @@
+import {archiveScore} from './orrery'
+import {currentArchive} from './storyDesk'
 import {gate,startGlass} from "./transitGlass"
 import {smokedPanel} from './colliderUI'
 import {principal} from './principal'
@@ -28,7 +30,7 @@ export function step(p,dt){if(p.player!==me||p.poolGame)return;let v=p.voyage;li
 if(v.inGame&&p.at.space===1&&p.at.x>950)p.at=[4,p.at.x,p.at.y,p.at.z];if(transfer(p)){principal(p,dt);return}let before=v.mode,show=!!p.showroom;if(v.mode!==0||v.inGame)roam(p,dt,n,photos);if(before===3&&(v.mode!==3||!show&&p.showroom))cue(1);else if(before>=4&&v.mode===3)cue(2);
 title(p,dt,n);
 if(!v.inGame&&v.mode<3){if(v.mode!==1)v.destination=0;p.motion.move.vy=0;if(p.at.space!==2||p.at.y<899.98)p.at=[2,0,900,0]}
-if(!transfer(p)){soundtrack(v,p);trails(p)}principal(p,dt)}
+archiveScore(p,currentArchive());if(!transfer(p)){soundtrack(v,p);trails(p)}principal(p,dt)}
 
 
 let city,royal,active=-1,buildIsland

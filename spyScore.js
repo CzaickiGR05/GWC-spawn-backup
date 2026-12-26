@@ -77,7 +77,7 @@ function leave(){if(!current)return;roomTone(current,null);endBed(current,.25);c
 export function step(dt){
  for(let p of having('player','voyage'))if(p.player===me){
   let v=p.voyage,a=v.seat?.at||p.deck?.boat?.at||p.at
-  if(!v.inGame||a.space!==15||v.mode===2||p.crossing)break
+  if(!v.inGame||a.space!==15||v.mode===2||p.lboScore||p.crossing)break
   if(current&&current.song!==stroll)leave()
   const s=current??=stage(),key=zoneAt(a.x,a.z)||'ocean'
   if(key!==s.region||time.now>=s.retry)region(s,key)

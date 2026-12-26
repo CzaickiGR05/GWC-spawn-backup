@@ -758,3 +758,4 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 
 2026-12-26 • Story / LBO: instead of opening all titles with an optional lead filter, both entrances to a franchise with multiple distinct campaign leads start on a non-looping, swipeable row of the playable models on pedestals. Select a lead to see only their titles. Single-lead franchises still open directly on titles. No changes to free roam loadout.
 2026-12-26 • Match all Story / LBO headers to World Select: spaced white labels and active cyan tab rule, visited tabs return to the corresponding stage. No lead step for a single-character franchise.
+2026-12-26 • Selecting a franchise carries its World Select ambient track through Story / LBO characters, titles and chapters instead of playing the title screen or previous free roam score. Release on launch or back to the index; keep position on direct return to the same diorama.

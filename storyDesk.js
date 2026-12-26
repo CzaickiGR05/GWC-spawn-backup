@@ -88,3 +88,5 @@ on('frame',()=>{
  if(Array.from(having('voyage')).some(p=>p.player===me&&p.voyage.mode===6))clear()
  for(const b of having('style','text'))if(/^font:600 \.84em monospace;letter-spacing:\.06em;color:#(9cefff|69819b)$/.test(b.style)&&/^\d{2}$/.test(b.text))destroy(b)
 })
+
+export function currentArchive(){return f}

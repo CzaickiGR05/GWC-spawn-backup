@@ -25,7 +25,7 @@ const field=spawn({text:'',textInput:{},style:'display:none'})
 const archive=i=>LevelManager.franchises.find(f=>f.franchiseId===worlds[i]?.profile)
 const centered=()=>!modal&&sortCursor<0&&row.includes(chosen)&&Math.abs(offset)<.035&&!drag?.moved&&archive(chosen)
 let ringHome
-function clear(){hoverSpy(false);sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];music?.stop(.32);playing=-1;music=null;ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null;offset=0}
+function clear(carry=false){if(!carry)hoverSpy(false);sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];if(!carry){music?.stop(.32);playing=-1;music=null;}ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null;offset=0}
 export function orbitCamera(c){if(!sky)return false;let u=Math.min(1,zoom/.47)**2,d=8-u*6.8;c.camera=.91;c.at=[12,0,1000+d*.29+(canvas.width<canvas.height?-.45:0),d];c.rotation=[-.23,0,0];return true}
 on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){clear();return}offset*=Math.exp(-Math.min(dt,.05)*9);if(Math.abs(offset)<.001)offset=0
  layout()
@@ -72,7 +72,7 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.cleanCount){destroy(ui);ui
  let key=keys.find(([k,b])=>b.press.pressed)?.[0];if(!key)key=n.pause||n.back?'back':n.search?'search':n.ok?'go':n.info||v.reload.pressed?'random':n.prev||v.ultimate.pressed?'prev':n.next||v.use.pressed?'next':n.left?'left':n.right?'right':n.up?'up':n.down?'down':''
  if(!modal){
  if((key==='localLBO'||v.storyLink.pressed)&&centered()){
-   let id=archive(chosen).franchiseId;ringHome={chosen,tab,lbo,openOnly,text:field.text};clear();cue(1);return {storyArchive:id}
+   let id=archive(chosen).franchiseId;ringHome={chosen,tab,lbo,openOnly,text:field.text};clear(true);cue(1);return {storyArchive:id}
  }
  if(sortCursor<0&&(key==='story'||v.quick.pressed)){ringHome={chosen,tab,lbo,openOnly,text:field.text};clear();return 'story'}
  if(v.settings.pressed||v.open.pressed)key='sort'
@@ -174,3 +174,19 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  }
  ui=spawn({style:'position:absolute;inset:0;font:600 clamp(10px,1.8vmin,18px) Arial;color:white;z-index:200;',children:kids});ui.cleanCount=true;ui.newTheme=true;ui.searchCentered=true;present(modal?'world/search':'world',ui,modal)}
 let valleyTrack=false
+
+// One music handle follows an archive even when the diorama itself has gone.
+export function archiveScore(p,franchise){
+ const active=p.voyage.mode===6&&franchise?worlds.findIndex(w=>w.profile===franchise.franchiseId):-1
+ if(active<0){
+  if(p.lboScore&&p.voyage.mode!==2){hoverSpy(false);music?.stop(.25);music=null;playing=-1}
+  p.lboScore=false;return
+ }
+ p.lboScore=true
+ hoverSpy(active===8)
+ if(playing!==active){music?.stop(.25);music=null;playing=active}
+ if(active!==8){
+  if(!music||music.playing===false)music=sound(tracks[active],null,{loop:true,gain:.32,group:'music'})
+  else music.gain=.32
+ }
+}
