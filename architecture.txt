@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2738,
-  "updatedAt": "2026-12-26T21:08:45.966Z",
-  "summary": "Gannon’s World Collider combines franchise free roam, character and vehicle systems, and per-player campaign progress. Catalog campaigns route into dedicated scenes; a new Spider-Man campaign adds a three-stage chapter across spaces 21–23, while cast skin catalogs also include Doomsday variants.",
+  "basedOnSpecVersion": 2746,
+  "updatedAt": "2026-12-26T21:23:21.601Z",
+  "summary": "Gannon’s World Collider combines franchise free roam, character and vehicle systems, and per-player campaign progress. Catalog campaigns route into dedicated scenes; the Spider-Man chapter spans spaces 21–23 with a detailed NYC chase and shared web-swing motion, alongside its cage and stealth stages.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js supplies terrain, shore, pier and harbor; cove.js uses the beach for its rescue chapter.",
@@ -12,17 +12,17 @@
     "space 19 - Break the Radio sea stage; gale.yml starts whitecaps; hunt.js, batter.js, squall.js and hunt* modules run the Orca/crew hunt.",
     "space 20 - One Shot sea setting; goldSea.yml starts lastSwell and menemshaLight; oneShot.js builds flooding-boat finale and homeward.js its distant diorama.",
     "spaces 2, 3, 5, 12 - title/arrival, cast/profile, fitting and world-selector staging; titles.js, select.js, fitting.js and orrery.js draw these views.",
-    "spaces 21–23 - Spider-Man Wrestler and Thief chapter stages: Bonesaw cage, Midtown car chase and waterfront rafters/warehouse; threeMinutes.js spawns each beat, look.js shades rain/night."
+    "spaces 21–23 - Spider-Man Wrestler and Thief chapter: Bonesaw cage, elevated Manhattan sedan chase over streets/bridge to waterfront, then rafters/warehouse stealth; threeMinutes.js places beats, look.js lights rain/night."
   ],
   "kit": [
-    "Interface - select.js owns navy world/cast cards with gold headings and coral-red active controls; pad.js draws HUD/pause and Spider-Man control guide; storyHeader.js is shared story chrome.",
+    "Interface - select.js owns navy world/cast cards with gold headings and coral-red active controls; pad.js draws HUD/pause and Spider-Man guide; threeMinutes.js draws chapter controls, alerts and objectives.",
     "Screens - titles.js; select.js world/cast/profile; storyDesk.js/storyPC.js catalogs; storyReel.js touch reel; leadStage.js; fitting.js; pad.js HUD; chart.js map; Jaws chapters and threeMinutes.js Spider-Man chapter.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast and skin records; duskCast.js adds Thor, Captain America and Wolverine Doomsday variants; fitting.js runway previews; threeMinutes.js creates Spider-Man, Bonesaw, guards and pursuers.",
+    "Characters/models - catalog.js cast and skin records; duskCast.js adds Thor, Captain America and Wolverine Doomsday variants; fitting.js runway previews; threeMinutes.js assembles Spider-Man's segmented articulated body, Bonesaw, guards, pursuers and Uncle Ben.",
     "Pictures - fitting.js cards and live cast-bust runway previews; campaignArt.js posters; chapterView.js cyan-framed chapter thumbnails with focused zoom; e.g. cdn/value.a671ca8e2f32ef40b656197b61dce6524fbb2f6f676128ce9df4961e645d966d.webp.",
     "Sounds - heroMix.js/speechMix.js voice bus; huntCalls.js Break the Radio audio; lastSound.js One Shot; ringsound.js mixes Spider-Man chapter score and ringLines.js supplies dialogue clips.",
-    "Effects/materials - land/ground.js terrain surfaces; look.js water/bloom plus rain-night lighting for spaces 21–23; prize.js builds chapter props with canvas, iron, brick, oak, denim, asphalt and rust PBR surfaces.",
-    "Repeated play parts - garage.js vehicle seats/handling; dive.js Wet Nellie; combat.js/fieldKit.js weapons; Jaws chapter objectives; threeMinutes.js Spider-Man checkpoint fights, chase and stealth stages."
+    "Effects/materials - look.js water/bloom and rain-night lighting plus road reflections, lamp pools and colored flashes in space 22; prize.js uses canvas, iron, brick, oak, denim, wet asphalt and rust PBR surfaces.",
+    "Repeated play parts - garage.js vehicle seats/handling; dive.js Wet Nellie; combat.js/fieldKit.js weapons; Jaws chapter objectives; threeMinutes.js Spider-Man checkpoints, web traversal, sedan interception, cage fights and stealth."
   ],
   "roots": [
     "world.yml - ordered tools start spyScore, 007 scene and world builders; loadVU before garage, dive after garage and before xrDrive/qDrive; doubleO follows showboat, frost follows heroForge, rewind last.",
@@ -42,7 +42,7 @@
     "wetLines.js - character-specific dialogue and clips for VU 53; catalog.js adds these to speaking cast reactions.",
     "atlas007.js / coast007.js - six metres per surveyed pixel; profileKey, logical playSpaceId 14, stage007 15, sites, roads and terrain feed relief/chassis/chart/builders.",
     "metro.js / surveyInk.js - Municiberg survey and civic raster; municipal.js, frontage.js, topo.js, relief.js and land/ground.js consume it.",
-    "duskCast.js - adds unlocked Doomsday skin records and spoken reactions for cast[7], [13] and [20]; catalog.js applies it to cast."
+    "avenue.js - tension(m,...) shares tangential pump, rope constraint and speed cap between aerial.js and Spider-Man's chase(); chase(s,I,d) owns the space-22 moving sedan, flight, city loop and ring traversal."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics choices and active character skins.",
@@ -52,7 +52,7 @@
     "firstLight.js / cove.js / nightWatch.js / hunt.js / oneShot.js - p.inquiry owns chapter phase, timers, actors/props, audio, objectives and results; roam.js dispatches active chapter.",
     "hunt.js + batter.js - hunt session, combat and crew-rescue state; huntCalls.js supplies lines/sounds, huntCrew.js actors, huntGlass.js controls/HUD, squall.js environment setup.",
     "oneShot.js - One Shot encounter and per-player inquiry; wreckage.js places/fits/rigs things, lastCrew.js creates crew, lastGlass.js HUD/results, lastSound.js score, geyser.js spray.",
-    "threeMinutes.js - Spider-Man chapter's p.inquiry stage, timer, health, checkpoints, actors/props, UI and score; prize.js draws its typed prize things."
+    "threeMinutes.js - Spider-Man chapter's p.inquiry stage, timer, health, checkpoints, actors/props, UI and score; avenue.js updates chase flight state, prize.js draws its typed props."
   ],
   "flows": [
     "world.yml → 007 scene and world builders; loadVU before garage, dive after garage and before xrDrive/qDrive; doubleO follows showboat; rewind last.",
@@ -65,8 +65,8 @@
     "catalog.js attaches wetLines.js dialogue/clips to speaking cast reactions for vehicle 53 → principal.js/heroMix.js voice them when character drives it.",
     "voyage.js destination 9 → transitGlass.js arrival → space 15; principal.js waits for Bond gate/space readiness before free-roam controls.",
     "garage.js reads fleet.js and motorArt.js vehicle IDs; VU 53 uses dive.js wetSeat/swimCar while seated, with wet.js state and wetKeys.js input.",
-    "roam.js route for Spider-Man chapter → threeMinutes.js cageStart/round; p.inquiry beat spawns things via prize.js in spaces 21–23 and advances checkpoint/completion state.",
-    "threeMinutes.js → ringsound.js mix and ringLines.js dialogue clips; look.js reads camera.space 21–23 for chapter lighting and rain post effect."
+    "roam.js route for Spider-Man chapter → threeMinutes.js cageStart/round; p.inquiry beat selects spaces 21–23 and spawns props via prize.js; beat 1 delegates chase physics to avenue.js.",
+    "aerial.js and avenue.js → tension() shared web-rope motion; threeMinutes.js → ringsound.js mix/ringLines.js dialogue and look.js scene lighting/post for spaces 21–23."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; aligningGate suspends movement during touch arrival.",
@@ -76,7 +76,7 @@
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
     "station007.js / fieldKit.js - Q Branch/landmark interaction, range targets and breakable scenery vary by selected action and attack.",
-    "Jaws chapters in firstLight.js, cove.js, nightWatch.js, hunt.js and oneShot.js vary investigation, rescue, sonar, Orca combat and flooding escape; threeMinutes.js varies Spider-Man cage, chase and stealth checkpoints."
+    "aerial.js / avenue.js - Spider-Man and Gamma Jack web swings share tensioned rope pump; threeMinutes.js varies poses, route traversal, ring boosts, cage combat, office takedowns and stealth by chapter beat."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -88,7 +88,7 @@
     "Municiberg coordinates use metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, civicInk, streets/coast/isle/runway, stops and Parr lot share meter-space.",
     "Bond cast indices 27/28/29 are Connery/Lazenby/Moore; Lotus Esprit S1 is VU id 53 and wet controls are wet.js fields with wetKeys.js bindings.",
     "Jaws story 1–5 dispatch First Light/cove/Teeth in the Hull/Break the Radio/One Shot; gale.yml starts space 19, goldSea.yml space 20; chapterView maps five stills unless thumbnailAsset is set.",
-    "Spider-Man chapter route is spiderman_2002_ch1_wrestler_and_thief; story code 11 runs threeMinutes.js stages at spaces 21–23, and voyage transfer stays gated while its inquiry exists."
+    "Spider-Man chapter route is spiderman_2002_ch1_wrestler_and_thief; story code 11 runs threeMinutes.js in spaces 21–23; avenue.js tension() is imported by both its chase and aerial.js."
   ],
-  "basedOnManifest": "42840fd6ea51f4964c070fcc4f81a75818b3c4d9640f7cfb9ec614059185dbf0"
+  "basedOnManifest": "b96aed3a5be42a504e5a1d807dc3859957e644a3ef7a641ced8287433cbfb15b"
 }
