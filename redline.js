@@ -6,7 +6,7 @@ export const surfaces={vuOak:'cdn/texture-weathered-gray-brown-salt-stained-oak-
 let sign=new OffscreenCanvas(1024,256),ctx=sign.getContext('2d')
 ctx.fillStyle='#231916';ctx.font='bold 209px serif';ctx.textAlign='center';ctx.fillText('O R C A',512,194)
 export const textures={hunter:{source:sign}}
-export const shader=material(surfaces,textures,.45,{recolor:['vuOak','vuCream','steel'],wear:.32,fragment:`
+export const shader=material(surfaces,textures,.45,{recolor:['vuOak','vuCream','steel'],fragment:`
 let saltLine=1.-smoothstep(-.92,-.27,c.local.y);
 s.color*=1.-saltLine*.34;
 s.roughness=mix(s.roughness,.18,saltLine);
