@@ -24,7 +24,7 @@ function pose(o,p,dt){
  let drag=ease('cloth',q*h*.62+bank*.25+(air?.55:0)-land*.7+.06*sin(t*3),8)
  let body=bit(laz?'bern':'savile',{part:0,cut:laz&&cut===19?1:cut,sway:drag},[lean,y,0],pitch,twist,-bank*.075)
  let speak=p?.lineDesk?.active?.i===(rp?29:laz?28:27)||j.voiceEnd>t,eyes=sin(t*.94)*.67+.15*sin(2.7*t),look=draw>.1?0:eyes,head=[0,.804,-.012],blink=clamp(1-abs((t+.2*sin(t))%3.48-.17)*13)
- let face=bit(rp?'mayfair':laz?'lazenby':'connery',{era:cut,blink,look,brow:.08+.69*weight+.15*sin(t*1.9)**2,speech:speak?.12+.84*sin(t*14)**2:0,smirk:gesture===3?1:.24+weight*.54},head,0,0,0)
+ let face=bit(rp?'mayfair':laz?'lazenby':'connery',{era:cut,blink,look,brow:rp?.03+.83*(gesture===2?1:act===0?weight:0):.08+.69*weight+.15*sin(t*1.9)**2,speech:speak?.12+.84*sin(t*14)**2:0,smirk:gesture===3?1:rp?.06+.44*weight:.24+weight*.54},head,0,0,0)
  // The head rotates about the atlas, not the eye plane. Carry this socket through the
  // same transforms as the wool collar and neck even at the extremes of a bank.
  let nod=max(-.43,min(.48,-pitch*.56+tilt*draw*.57-(act===1?.35*weight:0)+(gesture===3?.16:0))),pan=(laz&&act===2?weight*1.35:0)+.23*look-twist*.7+(seat?.turnInput||0)*.31,cant=.02+.02*sin(t)+bank*.043
