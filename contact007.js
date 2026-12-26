@@ -17,7 +17,7 @@ function fit(o){let parts=[],i=o.boulevards007,id=o.royale
  if(j<2){for(let s of [-1,1])box(4*s,h+2,0,9.7,j?.69:.42,16,-s*.45);box(-5,h,3,1.4,5,1.4)}else box(2,h,1,6,2.5,5)
  if(j>0)box(0,3.55,7.63,14,.2,1.3)
  if(j>=2)for(let s of [-1,1])box(s*4.3,2.85,7.85,5.7,.25,1.8)
- }else if(o.saigon===32){box(0,-1,0,24,10,23);box(0,9,0,21,79,18)}else if(o.saigon!==undefined){for(let j=0;j<3;j++)box((j-1)*7.6,-2,0,7.6,rowPlan(o.saigon,j).h+2,18)}
+ }else if(o.saigon===32){box(0,-1,0,24,10,23);box(0,9,0,21,79,18)}else if(o.saigon!==undefined){for(let j=0;j<3;j++){let {kind,h}=rowPlan(o.saigon,j),x=(j-1)*7.6;box(x,-3,0,7.6,h+3,18);if([0,4,6].includes(kind)){for(let s of [-1,1])box(x+s*1.95,h+.65,0,4.3,.26,18.6,-s*.35)}else{box(x,h,0,7.79,.39,18.45);if(kind%2)box(x+1,h,-2,4,2.34,6)}}}
  else if(i>=60){box(0,.22,0,1.92,.76,4.69);box(0,.95,.22,1.72,.56,2.56)}else if(i>=50)box(0,.04,0,.43,1.72,.33)
  else if(id===14){for(let j=-5;j<=5;j++)box(j*8,-7,0,8,20+(j*73+420)%12,13)}
  else if(id===2){box(0,.15,0,10,.6,10);box(0,.7,0,2,2.6,2)}
@@ -45,12 +45,15 @@ function fit(o){let parts=[],i=o.boulevards007,id=o.royale
  if(k===14||k===24){let z=k===14?-151:-8,y=k===14?-10:0;box(0,y,z,69,13,24);box(0,y+13,z-3,39,8,16);if(k===14){box(0,-20,-151,91,10,51);for(let s of [-1,1])box(s*32,0,-2,16,12,31)}}
  if(k===8){for(let s of [-1,1])box(s*24,-1,0,21,9,61);for(let j=0;j<10;j++)box(0,8+j*3,0,69-j*5,3,61-j*5)}
  if(k===9){box(0,0,-4,43,12,17);for(let s of [-1,1])box(s*18,0,9,8,15,12)}
+ if(k===27){box(0,0,-12,71,10,18);for(let s of [-1,1])box(s*29,0,8,13,6,28)}
+ if(k===26)box(0,.05,0,5,.14,74)
+ if(k>=30){box(0,1,7,10,.51,46);box(0,1,29,34,.56,4);for(let s of [-1,1]){box(s*11,-.84,19,5,2.7,15);box(s*11,1.78,18,4,2.4,10)}}
  if(o.northRange===31)box(0,-4.5,0,4,3,3)
  shells.set(o,parts)
 }
-let prev,wait=0,refit=true
+let prev,wait=0,refitPort=true
 export function step(dt){
- if(refit){refit=false;for(let t of having("contact007"))destroy(t);trunks.clear();shells.clear()}
+ if(refitPort){refitPort=false;for(let t of having("contact007"))destroy(t);trunks.clear();shells.clear()}
  let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  if(a?.space!==15)a=null
  wait-=dt
