@@ -39,7 +39,7 @@ export function keyWorks(g,wall,add,f){
  for(let s of side){for(let j=0;j<5;j++){let z=-9-j*2.8;B('#deb779',s*6.5,0,z,5,2.25,.12);b(black,s*4,2.2,z-1.4,.22,.44,2.8);b(red,s*3.85,2.3,z-1.4,.1,.21,.62);t('#999999',[s*6,4.9,z-1],[s*6,3,z-1],.065);o('#555555',s*6,3,z-1,.36,.08,.36);if(f)for(let k=0;k<8;k++)t('#94dbe0',[s*6,3,z-1],[s*6+.47*sin(k),.15,z-1+.5*cos(k)],.012)}
  for(let j=1;j<10;j++)b('#78918e',s*9.71,j*.5,-15,.08,.016,15)}
  B('#788484',0,-.2,-32,84,.25,50)
- if(f){for(let x=-41;x<42;x++)b('#4b555d',x,.05,-32,.018,.003,50);for(let z=-56;z<-7;z++)b('#4b555d',0,.05,z,84,.003,.018)}
+ {for(let x=-41;x<42;x++)b('#4b555d',x,.05,-32,.018,.003,50);for(let z=-56;z<-7;z++)b('#4b555d',0,.05,z,84,.003,.018)}
  for(let s of side){for(let z of [-39,-45])b(wood,-28+s,.06,z,.24,.76,.24);for(let j=0;j<9;j++){let x=-28+s*(9.3+.16*sin(j));b(wood,x,.1,-54.3,.4,6,.36)}
  for(let z of [-38,-44,-50]){b('#832f23',s*8,3.5,z,4,1.2,.14);for(let k=-2;k<=2;k++){o(tile,s*8+k*.7,4,z+.1,.25,.25,.05);t(black,[s*8+k*.7,4,z+.16],[s*8+k*.7+.12,4.15,z+.16],.027)}}}
  o(brass,-28,1.08,-42,.59,.13,.59);for(let j=0;j<12;j++)o(j%2?'#a93219':'#ebad38',-28+.34*sin(j*4),1.23+.13*sin(j),-42+.29*cos(j*4),.116)
@@ -58,4 +58,38 @@ export function keyWorks(g,wall,add,f){
  B(black,28,0,-44,14,.35,18);b('#255869',28,.35,-44,13.9,.03,17.8);B(black,28,0,-55,19,12,1);t(iron,[28,4,-55],[28,4,-53],3,36);t(black,[28,4,-53],[28,4,-52.9],2.64,36);for(let j=-4;j<5;j++)b(iron,28+j*.56,1,-52.8,.09,6,.12);for(let j=0;j<28;j++)t('#719dad',[27+j*.07,2,-53],[27+j*.07,.36,-50+sin(j)],.091);lamp(28,5,-49,197);lamp(24,4,-30,50)
  for(let x of [-32,23]){t(brass,[x,2.2,-23],[x,2.2,-22.47],2.22,36);if(g)paint(black).torus([x,2.2,-22.22],[0,0,1],.68,.078,24);for(let j=0;j<6;j++)t(black,[x,2.2,-22.22],[x+.68*sin(j*PI/3),2.2+.68*cos(j*PI/3),-22.22],.044)}
  for(let s of side)for(let x of [19,28,36]){lamp(x*s,5,-15,58);B(iron,x*s,0,-12,5,2,4);b(rust,x*s,2,-12,5.1,.22,4.1)}
+ // Structural and set dressing pass
+ const chrome='#9da6a7',coal='#232526',ox='#703529',oak='oceanWood:#45251e',steel='oceanSteel:#455361'
+ function rail(x,z,X,Z,y,n){for(let j=0;j<=n;j++){let u=j/n;t(chrome,[x+(X-x)*u,y,z+(Z-z)*u],[x+(X-x)*u,y+1,z+(Z-z)*u],.039)}for(let h of [.46,1])t(chrome,[x,y+h,z],[X,y+h,Z],.044)}
+ for(let s of side){
+ // pool service gallery with suspended gauges, conduits and overhead bridge
+ for(let z of [-38,-44,-50]){b(steel,8*s,3.38,z,4.24,1.48,.47,.06);b(ox,8*s,3.46,z+.245,4.06,1.32,.04);for(let k of [-1.65,1.65])t(steel,[8*s+k,4.78,z],[8*s+k,14,z],.072)
+ for(let k=-2;k<=2;k++){let x=8*s+k*.7;t(coal,[x,4,z+.26],[x,4,z+.37],.321,24);t('#e8dcb9',[x,4,z+.38],[x,4,z+.39],.27,24);for(let i=-5;i<=5;i++){let a=i*.31;t(coal,[x+.195*sin(a),4+.195*cos(a),z+.4],[x+.25*sin(a),4+.25*cos(a),z+.4],.012)}t(ox,[x,4,z+.41],[x+.2*sin(x*z),4+.16*cos(x*z),z+.41],.019);o(red,x,4.52,z+.29,.049)}}
+ for(let i=0;i<4;i++){let z=-36-i*5;for(let j=0;j<6;j++){let Z=z-1.55+j*.6;b(coal,s*8.52,1.23,Z,.81,.04,.51);for(let k=0;k<3;k++){let x=s*(8.23+k*.26);o(k===0?red:chrome,x,1.3,Z,.069);b(tile,x,1.26,Z+.16,.14,.016,.057)}}
+ for(let j=0;j<3;j++)t(j===0?ox:chrome,[s*(10.5+j*.43),8,-24],[s*(10.5+j*.43),8,-56],.13)
+ t(steel,[s*6,12,z],[s*6,14,z],.16);b(steel,0,12,z,25,.39,.48);b(white,0,11.94,z,7,.066,.25)}
+ for(let z of [-37,-42,-47]){let x=s*6.9;t(coal,[x,.06,z],[x,.63,z],.086);b(coal,x,.56,z,.66,.14,.71,.06);b(coal,x-s*.32,.66,z,.12,.62,.68,.04);for(let k of side)t(steel,[x,.16,z],[x+k*.27,.1,z+.28],.049)}
+ for(let i=0;i<4;i++){let X=s*(2+i*.7);t(chrome,[X,6,-50],[X,10,-50],.12);t(black,[X,6,-50],[X,1,-50],.055);o(chrome,X,1,-50,.19,.55,.19)}
+ // intake: duckboards, drain channels, shower valves, backlit louvers
+ for(let j=0;j<5;j++){let z=-10.32-j*2.8;b(steel,s*5.95,.06,z,4,.05,2.6);for(let k=0;k<14;k++)b('#a6abaa',s*5.95,.11,z-1.18+k*.18,3.9,.027,.134);t(chrome,[s*8,.15,z],[s*8,4.91,z],.055);t(chrome,[s*8,3.55,z],[s*6,3.55,z],.062);for(let k of side){o(k>0?red:blue,s*7.93,1.25,z+k*.21,.099);t(chrome,[s*8,1.25,z],[s*8,1.25,z+k*.22],.049)}
+ b(steel,s*4,2.6,z,.12,1.75,.1);for(let k=0;k<7;k++)b('#adbcb7',s*4,2.83+k*.19,z,.12,.084,2.73);b(chrome,s*4,.05,z+1.32,.09,4.84,.1)}
+ for(let i=0;i<3;i++)t(i===1?ox:chrome,[s*(2+i*.28),4.41,-7],[s*(2+i*.28),4.41,-23],.083)
+ // spillway vanishing ribs
+ for(let j=0;j<6;j++){let z=-25-j*5;t(steel,[s*15,3,z],[s*25,11,z],.45);b(steel,27,11,z,28,.58,.64);b(white,27,10.65,z,2,.12,.32);for(let k=0;k<3;k++)t(k===0?ox:steel,[28+s*(10+k*.66),4,-24],[28+s*(10+k*.66),4,-56],.31);b(chrome,28+s*10.5,3.6,z,3,.18,.19)}
+ rail(28+s*7,-35,28+s*7,-53,.37,12)
+ }
+ b(steel,0,5.7,-50,16,.37,2.8);rail(-8,-48.67,8,-48.67,6,15);rail(-8,-51.33,8,-51.33,6,15)
+ for(let z=-53;z<=-38;z+=.62)b('#367f90',0,.346,z,10,.012,.022)
+ // salon: built-in wainscot and coffers, carpet, rock strata, occasional lighting
+ for(let i=0;i<8;i++){let z=-25-i*4.2;b(oak,-27.5,5.58,z,28,.42,.38);b(brass,-27.5,5.56,z,28,.04,.05);if(z< -35){b(oak,-13.52,.07,z,.39,5.9,4.18);b(wood,-13.77,.42,z,.14,4.7,3.72);for(let y of [.4,5.1])b(brass,-13.87,y,z,.07,.08,3.78)}
+ for(let k=0;k<3;k++){let x=-38+.61*sin(i*8+k);if(g)paint(rock).hull(Array.from({length:22},(_,q)=>[x+1.5*sin(q*72+i),1+k*2+1.58*cos(q*23),z+3.52*sin(q*13+k)]))}}
+ for(let i=0;i<7;i++)b(oak,-40+i*4.2,5.65,-40,.4,.4,33)
+ b('#732920',-28,.084,-42,9,.025,14);for(let s of side){for(let d of [.15,.28,.61]){b(brass,-28+s*(4.5-d),.11,-42,.056,.008,14);b(brass,-28,.11,-42+s*(7-d),9,.008,.056)}
+ for(let i=0;i<5;i++){let z=-45+i*1.5;for(let k of side){let x=-28+s;t(chrome,[x,1.03,z+k*.38],[x+s*.5,1.03,z+k*.38],.019);o(brass,x,1.036,z+k*.38,.08,.018,.052)}b(oak,-28+s*2.29,.17,z,.06,1.25,.93,.024);b('#672920',-28+s*2.25,.64,z,.09,.69,.72,.034)}
+ for(let z of [-29,-50]){let x=-28+s*6.2;t(brass,[x,.09,z],[x,1.72,z],.046);o(oak,x,.16,z,.43,.09,.43);if(g)paint('+#ebbd7b').cylinder([x,1.6,z],[x,2.23,z],.53,.36,24);lamp(x,2.44,z,62,64)}
+ for(let i=0;i<3;i++){let x=-28+s*(6+i);b(oak,x,0,-54,.18,6,.27)} }
+ for(let j=0;j<38;j++){let x=-36+j*.44;o(rock,x,.33,-54,.52,.41+.28*sin(j),.57);for(let k=0;k<3;k++)t('#226654',[x,.28,-54],[x+.21*sin(j+k*3),.86+.24*k+.37*cos(j*11),-54],.038)}
+ for(let x of [-34,-33,-32,-31,-30,-29,-28,-27,-26,-25,-24,-23,-22])b(oak,x,.11,-54,.99,.46,.41)
+ for(let j=0;j<5;j++)for(let k=0;k<6;k++){let x=-19.57+k*.62,y=.24+j*.46;b(oak,x,y,-45.38,.58,.42,.17,.021);o(brass,x,y+.21,-45.26,.047)}
+ for(let i=0;i<6;i++){b(coal,-36+i*.8,.69,-32,.79,.14,1,.06);b(coal,-36+i*.8,.73,-32.46,.79,.72,.28,.09)}
 }
