@@ -17,6 +17,7 @@ export function speechBus(name){
  const node=groups[name]?.node
  if(!node||shaped.has(node))return
  node.disconnect(output)
+ if(name==='forge'){let delay=context.createDelay(),ring=context.createGain();delay.delayTime.value=.063;ring.gain.value=.34;shapeSpeech(context,node,output);node.connect(delay);delay.connect(ring);ring.connect(delay);ring.connect(output);shaped.add(node);return}
  if(name==='hood'){
   const veil=context.createBiquadFilter(),seal=context.createBiquadFilter()
   veil.type='lowpass';veil.frequency.value=4750;veil.Q.value=-4
