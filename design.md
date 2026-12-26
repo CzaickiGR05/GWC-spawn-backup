@@ -760,3 +760,5 @@ My tuning: 14s opening, stern gives way by 6s. 112s flood, 28s bite circuit, mas
 2026-12-26 • Match all Story / LBO headers to World Select: spaced white labels and active cyan tab rule, visited tabs return to the corresponding stage. No lead step for a single-character franchise.
 2026-12-26 • Selecting a franchise carries its World Select ambient track through Story / LBO characters, titles and chapters instead of playing the title screen or previous free roam score. Release on launch or back to the index; keep position on direct return to the same diorama.
 2026-12-26 — Doomsday: append Thor MCU with Stormbreaker, Captain America MCU with standard shield, Wolverine Standalone with back-mounted device. Two spoken reactions each, live busts only.
+
+2026-12-26 • Spider-Man (2002) chapter 1 only. Story 11, independent clear bit 10; no rewards. Cage 180s then enrage, Blossom capped at 15% and stops at 5% above threshold. My tuning: 1000 boss health, 2600m run with 155m leash, six guards or overhead bypass. Three isolated stages 21–23. Retry checkpoint, replay or restore prior roster on exit.
