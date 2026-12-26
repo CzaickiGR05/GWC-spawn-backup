@@ -133,5 +133,6 @@ Object.assign(red.vu,{status:'live',id:53,vuId:53,hero:29,ownerCharacter:red.nam
 import {wetLines} from './wetLines'
 for(let [i,line,path] of wetLines){let h=cast[i];if(h.isSpeaking){h.dialogue.vuReactions[53]=[line];h.dialogue.clips[line]=path}}
 
+import {erik} from './erik';cast[30]=erik
 import {bindStories} from './arcs'
 bindStories(LevelManager,cast,worlds)
