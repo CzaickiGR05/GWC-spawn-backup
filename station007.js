@@ -20,7 +20,7 @@ function build(){active=true;make(0,-55,0,{size:[25000,110,25000],passable:false
  roads.forEach((p,i)=>{let [a,b]=p[0];make(a,0,b,{motorway:i});if(i>=1&&i<=3){let [u,v]=p[1],d=hypot(u-a,v-b),r=Math.atan2(u-a,v-b),H=i===1?13:i===2?8:10;solid((u+a)/2,H-1.42,(v+b)/2,20,1.5,d,r);for(let s of sides)solid((u+a)/2+s*9.17*cos(r),H,(v+b)/2-s*9.17*sin(r),.33,1.17,d,r)}})
  let [,A,B]=sites[28];make(A,0,B,{motorway:90});art(17,A+66,6,B-45);solid(A+66,5,B-45,51,17,40)
  for(let i of [19,20]){let [,a,b,h]=sites[i];for(let j=0;j<3;j++)art(14,a,h+j*5,b-15-j*21);for(let j=-3;j<4;j++)prop(12,a+j*5,h,b-2)}
- for(let i of [20,3,11,15]){let [,a,b]=sites[i],q=0;while(height(a,b+q)>0&&q<490)q+=3;art(15,a,.7,b+q+7);solid(a,.7,b+q+7,10,.42,38);for(let j of sides)art(16,a+j*14,0,b+q+15)}
+ for(let i of [20,11,15]){let [,a,b]=sites[i],q=0;while(height(a,b+q)>0&&q<490)q+=3;art(15,a,.7,b+q+7);solid(a,.7,b+q+7,10,.42,38);for(let j of sides)art(16,a+j*14,0,b+q+15)}
  for(let i of [5,9,10,14,21,22,23,26]){let [,a,b,h]=sites[i];for(let s of sides)for(let j=0;j<4;j++)prop(j===2?11:10,a+s*(8+j*6),h,b+3)}
  for(let i of [0,1,4,11,15]){let [,a,b,h]=sites[i];prop(4,a+7,h,b-11)}
  let [,a,b,h]=sites[15];art(4,a,h,b-10);solid(a,h,b-10,1.52,1.07,.83);let [,c,d,u]=sites[11];art(4,c,u,d-10);solid(c,u,d-10,1.52,1.07,.83);mirror=art(8,c+22,u+22,d-22);for(let i=0;i<5;i++)mirrors.push(art(7,c-7+i*3.5,u,d-20));let [,e,f,g]=sites[18];art(13,e,g+.12,f+6);solid(e,g-.4,f+6,7,.53,12)
@@ -35,7 +35,7 @@ function fire(p){let v=p.voyage,a=p.at,cam=mainCamera,dir=cam.rotation,dx=-sin(d
  if(!best&&p.bondRoom==='MI6 Vauxhall Cross'&&dz<-.62){let lateral=2.05
  for(let o of targets){if(o.valeDead||!o.at||o.royale!==5)continue;let range=a.z-o.at.z,miss=Math.abs(o.at.x-a.x+range*dx/dz);if(range>0&&range<17&&miss<lateral){best=o;lateral=miss}}}
  if(best)smash007(p,0,0,0,0,best)}
-let refreshSurfaces=true
+let refreshSurfaces=2
 export function step(dt){if(refreshSurfaces){refreshSurfaces=false;if(active)reset()}let p;for(let q of having('player','voyage'))if(q.player===me)p=q
  if(!p)return;let tap=p.bondTouch;p.bondTouch=false;let a=p.voyage.seat?.at||p.at,v=p.voyage;hint.style='display:none';p.bondRoom=null
  if(!v.inGame||a.space!==15){if(active)reset();return}if(!active)build()

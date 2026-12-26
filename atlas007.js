@@ -73,6 +73,7 @@ export function height(x,z){
  if(u>420&&u<500&&v>401&&v<470||u>770&&u<844&&v>155&&v<217){let j=u>700,dx=x-(j?1770:-312),dz=z-(j?-605:943),k=ease((1-hypot(dx/(j?155:216),dz/(j?131:145)))*4);t+=(-9-t)*k}
  let ground=t+road*(nearY-t)*cut
  if(nearD<55){for(let [u,v,h] of landings){let d=(x-u)**2+(z-v)**2;if(d<2704)ground+=(h-ground)*(1-ease((sqrt(d)-19)/33))}}
+ if(abs(x+2298)<158&&z>1141&&z<1400){let a=x+2298,d=z-1110,k=ease((158-abs(a))/46)*ease((290-d)/60),shore=82+6*sin(a*.08)+3*cos(a*.15),h=12-11*ease((d-34)/35)-.11*max(0,d-69)-7*ease((d-shore)/38);ground+=k*(h-ground)*ease((d-31)/6)}
  return ground
 }
 export function deckHeight(x,z){return bridgeAt(x,z)??height(x,z)}

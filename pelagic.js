@@ -1,3 +1,4 @@
+import {keyWorks} from './keyWorks'
 import {atlantis} from './abyss'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
@@ -20,7 +21,8 @@ export function mesh(m,l,t){build(m,g=>{
  for(let s of sign){B(c,s*8,0,-6,10,10,.7);B(c,s*13,0,-19,.7,10,26);B(D,s*3.28,0,-5.6,.84,5,.75,.14);B('+'+gold,s*3.08,.16,-5.18,.12,4.7,.08);B(S,s*8,.3,-5.56,8.5,.21,.5);for(let j=0;j<7;j++)B(i?Y:S,s*(4.2+j*1.3),1,-5.6,.19,6,.38)}
  B(D,0,4.92,-5.45,7.4,.67,1.1,.14);B('+'+gold,0,5.08,-4.87,5.8,.18,.07)
  }
- if(i===3||i===11){let karst=i===11
+ if(i===3)return keyWorks(g,null,null,l<5)
+ if(i===11){let karst=i===11
  function cliff(x,z,h,r){let a=karst?'oceanRock:#a29574':'oceanCast:#474747';C(a,x,-4,z,r*.75,h*.61,r,9);C(a,x,h*.61-4,z,r,h*.4,r*.65,9);O(G,x,h-4,z,r*.66,r*.33,r*.67,9);if(F)for(let k=0;k<9;k++){let u=x+r*.72*sin(k*.7),v=z+r*.72*cos(k*.7);C(a,u,1,v,r*.24,h*(.7+.23*sin(k*13)),r*.14,6);O('#324f25',u,h*.41,v,r*.31,r*.19,r*.32,7)}}
  for(let j=-3;j<=3;j++)cliff(j*13,-55+6*cos(j),karst?58+21*cos(2*j):42+13*sin(j),15)
  if(karst){cliff(-27,-19,66,14);cliff(25,-22,19,11);cliff(-8,-46,28,13);cliff(6,-44,19,10);B('oceanRock:#998267',0,9,-13,41,4,16,1);for(let s of sign){cliff(s*20,-9,18,7);for(let j=0;j<6;j++)B('oceanWood:#985538',s*8,1+j*.78,-5.2,8.4,.27,.4,.08)}}

@@ -6,7 +6,7 @@ const {floor,sin,cos,hypot,abs,atan2,PI}=Math,paths=[],busy=new Map(),zone=['sco
 let tick=0
 function add(list,x,y,z,r,opts){let o=spawn({at:[15,x,y,z],rotation:[0,r,0],district007:true,passable:true,...opts});list.push(o);return o}
 function clear(list){for(let o of list)destroy(o)}
-function reserve(x,z,p){return sites.some(([,a,b],i)=>abs(x-a)<p+(i===2?107:i===28?102:i===6?133:65)&&abs(z-b+(i===28?75:i===6?127:34))<p+(i===28?249:i===6?184:59))}
+function reserve(x,z,p){return Math.abs(x+2298)<72&&z>1024&&z<1181||sites.some(([,a,b],i)=>abs(x-a)<p+(i===2?107:i===28?102:i===6?133:65)&&abs(z-b+(i===28?75:i===6?127:34))<p+(i===28?249:i===6?184:59))}
 // The skyline, planting and street collision have different lifetimes. Keep
 // the original lot survey (including its RNG state at the first tree).
 const plots=new Map(),green=new Map(),solids=new Map(),survey=new Map()
@@ -53,7 +53,7 @@ function stream(layer,X,Z,reach,make,budget){
  }
  while(layer.pending.length&&budget-->0){let {x,z,key}=layer.pending.pop(),L=make(x,z);L.x=x;L.z=z;layer.set(key,L)}
 }
-let live=false,marketAdopt=false,renewCollision=true
+let live=false,marketAdopt=false,renewCollision=2
 export function step(dt){if(!marketAdopt||renewCollision){renewCollision=false;marketAdopt=true;for(let t of having('district007'))destroy(t);busy.clear();survey.clear();for(let l of [plots,green,solids]){l.clear();l.cx=null}}
  let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  if(a?.space!==15){if(live){for(let layer of [plots,green,solids]){for(let L of layer.values())clear(L);layer.clear();layer.cx=null;layer.pending=[]}clear(busy.values());busy.clear();live=false}return}
