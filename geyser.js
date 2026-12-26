@@ -34,19 +34,19 @@ fn vertex(v:VertexInput,k:Thing,j:u32)->VertexOutput{
   alpha*=smoothstep(0.,.05,life)*smoothstep(-.1,.24,p.y);
   w=.009+.043*q.y*q.y;h=w+.013*length(V);
   if(band<3u){
-   kind=1.;w=(.36+q.w*.47+life*.42);h=w*(1.+.081*length(V));alpha*=.89*(1.-smoothstep(.63,2.8,life));
-   col=mix(vec3f(.21,.47,.58),vec3f(1.54,1.53,1.28),saturate(.34*q.y+.064*p.y+.26*side.x));
+   kind=1.;w=(.26+q.w*.41+life*.21);h=w*(1.+.081*length(V));alpha*=.71*(1.-smoothstep(.63,2.8,life));
+   col=mix(vec3f(.21,.47,.58),vec3f(1.54,1.53,1.28),saturate(.32*q.y+.045*p.y+.38*side.x));
   }else if(band==3u){
    // The pressure front sheets out across the surface, followed by spindrift.
    let radius=(1.-exp(-1.26*t))*(12.+q.x*4.)+t*1.6;
    p=vec3f(O.x,.14+q.z*sin(min(3.14,t*3.)),O.z)+ray*radius;
-   V=cross(ray,Y);w=.18+q.w*.35;h=.8+q.y;alpha=.88*(1.-smoothstep(.42,2.37,t));kind=1.;
+   V=cross(ray,Y);w=.10+q.w*.27;h=.8+q.y;alpha=.61*(1.-smoothstep(.42,2.37,t));kind=1.;
   }else if(band==4u){
    let f=saturate(life*.6);p=vec3f(O.x,.32,O.z)+ray*(r.y*7.*f)+wind*.34+Y*(.27+r.z*5.6*f*(1.-life*.12));
-   w=.5+2.5*f;h=w;kind=1.;alpha=.34*smoothstep(.1,.93,life)*(1.-smoothstep(2.,7.6,life));
+   w=.4+1.96*f;h=w;kind=1.;alpha=.21*smoothstep(.1,.93,life)*(1.-smoothstep(2.,7.6,life));
    col=mix(vec3f(.52,.72,.82),vec3f(1.7,1.31,.84),q.z);
   }else if(band==5u&&r.w<.29){
-   kind=2.;V=vec3f(sin(17.*life+theta),cos(19.*life),sin(theta));w=.04+.078*q.y;h=.09+.23*r.w;
+   kind=2.;p+=ray*life*3.;V=vec3f(sin(17.*life+theta),cos(19.*life),sin(theta));w=.04+.078*q.y;h=.09+.23*r.w;
    col=mix(vec3f(.024,.042,.052),vec3f(.38,.22,.11),q.w)+pow(abs(V.x),40.)*vec3f(1.8,1.2,.69);
   }else if(j==19u){p=O;w=2.+15.*t;h=w;alpha=1.-smoothstep(.03,.32,t);col=vec3f(9.,9.,7.);}
  }else if(mode==1.){
