@@ -42,6 +42,15 @@ export function mesh(m,l,t){build(m,g=>{
  for(let r=0;r<3;r++)box(r===1?wall:W,0,h-.57+r*.19,0,16+r*.24,.165,14.4+r*.25,0,stone)
  if(!roof){for(let k=0;k<n+1;k++){let X=-5.8+k*3.3;box(K,X,h+.4,-3,2,1.34,2,.05,'moor');for(let y=0;y<7;y++)box('#80837e',X,h+.6+y*.13,-1.96,1.8,.052,.12);box(wall,X,h+.39,3,.83,2.4+k*.38,.8,.02,stone);box(W,X,h+2.72+k*.38,3,1.06,.22,1.07)}}}
  if(far){if(j===6){box(K,7,3,7.3,1.6,10,.67);box('#f03576',7,4,7.7,.8,7,.14,0,null,.72)}return}
+ if(near){let s=n%2?1:-1,x=s*6.37
+ function pipe(u,y,z,r,h,r2=r,c=K){g.color(c).surface(null).metalness(.47).roughness(.36).emissive(c,0).cylinder([u,y,z],[u,y+h,z],r,r2,10)}
+ pipe(x,-.24,9,.21,.64);pipe(x,.4,9,.104,3.12,.062);pipe(x,3.52,9,.12,.21,.28);pipe(x,3.73,9,.19,.47,.24,W);pipe(x,4.2,9,.33,.31,.03);pipe(x,4.51,9,.054,.13);box(G,x,3.42,9,.23,.05,.23);box(K,x,2.36,9,1.61,.42,.13);box(G,x,2.39,9.07,1.5,.032,.035);box(G,x,2.71,9.07,1.5,.032,.035)
+ for(let k of sides){pipe(k*1.82,-.16,8.54,.096,.98,.074);pipe(k*1.82,.68,8.54,.09,.06,.09,G);box(K,k*1.77,2,7.38,.22,.61,.19);box('#ffd297',k*1.77,2.19,7.52,.167,.34,.18,.02,null,1.8)}
+ for(let u of [-5.98,-3.87])box('#97948a',s*u,-.41,8.42,.28,.89,.62,.03,'moor');box(W,s*-4.93,.47,8.42,2.8,.16,.76,.034,'moor')
+ for(let k=0;k<11;k++){let u=s*(3.47+k*.24);pipe(u,.19,7.56,.026,.89);pipe(u,1.08,7.56,.065,.14,0)}box(K,s*4.67,.96,7.56,2.53,.06,.07)
+ for(let k=0;k<18;k++){let u=s*(3.34+Math.sin(k*4)*.64),v=8.48+.33*Math.cos(2*k);g.surface(null).metalness(0).color(k%2?'#37552a':'#63803b').sphere([u,.64+.19*Math.sin(k),v],[.22,.28,.22],6)}box('#9c6342',s*3.34,-.22,8.48,1.77,.73,1.14,.062,'moor')
+ for(let k=0;k<22;k++){let u=s*(7.13+.26*Math.sin(k)),v=.46+k*.22;g.color(k%3?'#354e23':'#647736').surface(null).sphere([u,v,7.46],[.23,.23,.116],5)}
+ }
  for(let side=0;side<4;side++){g.save().rotate(0,side*1.570796,0);let z=side%2?7.8:7
  for(let f=0;f<h/3.55-.1;f++){let y=f*3.55;if(j===6){if(near)box(V,0,y+.45,z,13.8,2.72,.19);else panel(V,0,y+.45,z+.095,13.8,2.72);if(near)for(let a=-3;a<4;a++)box(K,a*2,y+.42,z+.1,.1,2.85,.2);continue}
  if(f>0)box(roof?'#603e33':W,0,y,z,14.2,.23,.62)

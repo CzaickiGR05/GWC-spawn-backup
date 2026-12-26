@@ -1,8 +1,8 @@
 // Different exposures for salt spray, dusty masonry, and polished interiors.
 export function patina(scale,wear,salt=0){return `
 let stonePos=c.at.xz+vec2f(.37,1.)*c.at.y;
-let vein=grained(stonePos*${scale}).rg;
-let grime=grained(vec2f(c.at.x+c.at.z,c.at.y*.16)*.233).r;
+let vein=.5+grained(stonePos*${scale}).rg;
+let grime=.5+grained(vec2f(c.at.x+c.at.z,c.at.y*.16)*.233).r;
 let oxide=smoothstep(.38,.84,grime*.62+vein.g*.38)*${wear};
 let wet=${salt}.0*(1.-smoothstep(1.,6.,c.at.y+vein.r));
 let glazing=(1.-smoothstep(.16,.31,s.roughness))*smoothstep(.01,.12,s.color.b-s.color.r);

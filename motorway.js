@@ -4,7 +4,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 export const surfaces={seal007:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
 export const shader=material(surfaces,{},0,{recolor:['seal007'],fragment:`
-let damp=smoothstep(.46,.72,grained(c.at.xz*.106).r*.65+grained(c.at.xz*.49).g*.35);
+let damp=smoothstep(.46,.72,.5+grained(c.at.xz*.106).r*.65+grained(c.at.xz*.49).g*.35);
 s.color*=.95-.33*damp;s.roughness=mix(.73,.17,damp);
 `})
 export function mesh(m,l,t){build(m,g=>{
