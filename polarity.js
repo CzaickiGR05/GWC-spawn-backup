@@ -1,0 +1,32 @@
+import {raycast} from 'lib/ray'
+import {sound} from 'lib/sound'
+import {realmHit,foes} from './realm'
+import {damageCrate,damageShark} from './umRate'
+import {landed} from './principal'
+const {sin,cos,min,max,hypot:H,atan2}=Math
+const pulse='cdn/sfx-deep-electric-magnetic-shockwave-steel-clatter.mp3',rip='cdn/sfx-steel-groaning-metal-tear.mp3',shot='cdn/sfx-metallic-snap-zing.mp3',boom='cdn/sfx-thunderous-metal-crash-sub-bass-impact.mp3'
+function art(k,at,w=1,life=2){return spawn({at,rotation:[0,0,0],size:[w,w,w],fluxArt:k,passable:true,ends:time.now+life})}
+function ring(a,w){for(let i=1;i<=4;i++)art(2,a,w*i/4,.07*i)}
+export function EnvironmentalMagnetismSystem(p,dir){let L=[],a=p.at;if(a.space===13&&a.z< -24&&a.z> -40&&Math.abs(Math.abs(a.x)-21)<12)return L
+for(let o of near(p,42,'at')){if(o===p||o.at.parent||o.player||o.fluxArt!==undefined||o.magnus!==undefined||o.lifted)continue;let car=o.motorArt!==undefined||o.taxi!==undefined||o.traffic!==undefined,metal=car||o.isMetallic||o.metalness>=.45||['stoop','royale','jewel','lamp','sign','rail','chain','gate','iron','barrel','hydrant','fence','steel','weapon','flatiron','orca','frontage','bridge','street','dumpster','motor'].some(k=>o[k]!==undefined);if(!metal)continue;let x=o.at.x-a.x,y=o.at.y-a.y,z=o.at.z-a.z,r=H(x,y,z)||1,b=(x*dir[0]+y*dir[1]+z*dir[2])/r;if(car&&[...having('voyage')].some(t=>t.voyage.seat===o))continue;L.push({o,score:b-r*.002,b,r,car,loose:car&&o.motorArt!==1||o.isMetallic===true||o.barrel!==undefined||o.hydrant!==undefined||o.dumpster!==undefined})}return L.sort((a,b)=>b.score-a.score)}
+function restore(u){if(!u.o?.at)return;if(u.home){u.o.at=u.home;u.o.rotation=u.rot;u.o.lifted=false}else destroy(u.o)}
+export function resetField(p){let j=p.polarity;if(!j)return;for(let u of [...j.halo||[],...j.shots||[],j.held])if(u)restore(u);j.hum?.stop(.2);p.polarity=null}
+export function magnet(p,d,I,boxes,fish,remove){let v=p.voyage,j=p.polarity??={},t=time.now,m=p.motion.move,a=p.at,s=a.space,at=(x,y,z)=>[s,x,y,z],here=at(a.x,a.y,a.z),r=mainCamera.rotation.y,k=mainCamera.rotation.x,x=-sin(r),z=-cos(r),dir=[x*cos(k),sin(k),z*cos(k)],aim=v.focusGun.held||v.lt.held||p.ripTouch,fire=I.fire||v.fire.pressed||v.rt.pressed||p.ripRelease&&j.held
+j.halo??=[];j.shots??=[];if(v.seat||j.space&&j.space!==s){resetField(p);return}j.space=s
+function area(q,R,n,um=false){let hit=false;for(let o of [...foes(),...boxes.map(b=>b.t),fish]){if(!o?.at||o.at.space!==s||o.valeDead)continue;let u=o.at,X=u.x-q[1],Z=u.z-q[3],l=H(X,Z)||.1;if(H(l,u.y-q[2])>R+(o===fish?3:1))continue;let b=boxes.find(b=>b.t===o);if(o===fish)damageShark(v,um?v.boss<=5?0:v.boss-15:max(0,v.boss-n/10),um);else if(b){if(damageCrate(v,b,n,um)<=0){remove(o);b.t=null;b.resp=13}}else{realmHit(p,u.x,u.y+.8,u.z,1,um&&o.jewel===22&&o.valeHP>25?min(75,o.valeHP-1):n,true,um,false,o);o.silkStop=t+1;if(o.at&&o.jewel!==22&&o.riot){o.at.x+=X/l*1.8;o.at.z+=Z/l*1.8}}hit=true}if(hit){landed(p);p.impactTime=t;v.charge=min(100,v.charge+(um?0:9))}}
+let jump=p.walk.jump,up=jump.held||p.touchWing,down=v.spDive.held||v.magDown.held||v.trick.held||p.touchDown,fast=v.dash.held||v.magFast.held||p.magFast
+if(up&&!j.up){if(j.fly&&t-j.tap<.35)j.fly=false;else if(m.airborne&&t-j.tap<.48)j.fly=true;j.tap=t}j.up=up;if(up&&t-j.tap>.32&&!j.down)j.fly=true;if(p.magToggle){j.fly=!j.fly;p.magToggle=false}j.glide=fast&&!j.fly
+if(j.fly||j.glide){let b=p.walk.move,h=fast?24:10,f=1-Math.exp(-9*d);m.x+=((x*b.forward-z*b.right)*h-m.x)*f;m.z+=((z*b.forward+x*b.right)*h-m.z)*f;if(j.fly){m.vy=up?10:down?-10:.18;p.rotation.y=r;if(down&&!m.airborne)j.fly=false}}
+if(I.fight||v.fight.pressed){if(m.airborne&&!j.down){j.down=t;j.fly=false}else if(!(j.swing>t)){j.combo=j.swing>t-.65?(j.combo+1)%3:0;j.swing=t+.5;sound(pulse);ring(here,4+j.combo);area(here,2.8+j.combo,25+j.combo*11)}}
+if(j.down){m.vy=t-j.down<.22?0:-32;ring(here,2);if(!m.airborne||t-j.down>5){j.down=0;area(here,4.5,65);ring(at(a.x,a.y-.8,a.z),9);sound(boom);p.impactTime=t}}
+let scan=()=>EnvironmentalMagnetismSystem(p,dir);function pull(b){let o=b?.o,u={};if(o&&b.loose){u.home=at(o.at.x,o.at.y,o.at.z);u.rot=o.rotation?[o.rotation.x,o.rotation.y,o.rotation.z]:[0,0,0];o.lifted=true;u.car=b.car}else{let start=o?at(o.at.x,o.at.y+1,o.at.z):at(a.x,a.y-1,a.z);ring(start,1.4);o=art(s===10?1:0,start,1,600);if(b?.o)b.o.silkStop=t+2}u.o=o;return u}
+if((I.trick||v.trick.pressed)&&!(v.cool>0)){v.cool=3.8;j.shield=t+2;let L=scan().filter(b=>b.r<16&&!b.car);while(j.halo.length<4)j.halo.push(pull(L.shift()));ring(here,7);sound(pulse)}
+if(j.reflect){j.reflect=false;area(here,24,29);sound(shot)}
+if(aim&&!j.held){let b=scan()[0];j.lock=b?.b>.91;if(j.lock){j.held=pull(b);sound(rip)}}if(!aim&&!fire&&j.held){restore(j.held);j.held=null}
+function float(u,X,Y,Z){let o=u.o;if(!o.at)return;let w=1-Math.exp(-d*11);o.at=at(o.at.x+(X-o.at.x)*w,o.at.y+(Y-o.at.y)*w,o.at.z+(Z-o.at.z)*w);o.rotation=[.28,t*2,.15*sin(t*4)]}
+j.halo.forEach((u,i)=>{let w=t*2+i*1.571;float(u,a.x+1.55*sin(w),a.y+.5*cos(w*2),a.z+1.55*cos(w))});if(j.held){float(j.held,a.x+x*3,a.y+2.5,a.z+z*3);let o=art(3,at(a.x+x*1.5,a.y+1.25,a.z+z*1.5),1,.05);o.rotation=[.695,r,0];o.size.z=3.9}
+if(fire&&!(j.fire>t)){let u=j.held||j.halo.pop()||pull();j.held=null;j.lock=false;j.fire=t+.26;sound(shot);u.dir=dir;u.life=2;u.o.at=at(a.x+x,a.y+.49,a.z+z);j.shots.push(u)}
+for(let u of j.shots.slice()){let o=u.o;if(!o.at){j.shots.splice(j.shots.indexOf(u),1);continue}let q=at(o.at.x,o.at.y,o.at.z),l=d*(u.car?29:61),hit=raycast(q,u.dir,l+.12,o);if(hit&&hit.thing!==p||(u.life-=d)<0){area(q,u.car?6:2,u.car?90:38);ring(q,u.car?9:2);sound(boom,q);restore(u);j.shots.splice(j.shots.indexOf(u),1)}else{o.at=q.map((n,i)=>i?n+l*u.dir[i-1]:n);o.rotation.x+=d*8}}
+if((I.ultimate||v.ultimate.pressed||v.umL.held&&v.umR.held)&&v.charge>=100&&!j.bullet){v.charge=0;j.end=t+3.5;let h=raycast(here,dir,80,p),l=h?.distance||28;j.target=at(a.x+x*l,h?.y??a.y-1,a.z+z*l);j.bullet=art(4,j.target,44,4);sound('cdn/sfx-ominous-metallic-orchestral-swell-sonic-boom.mp3')}
+if(j.bullet){let q=j.target,u=max(0,(j.end-t)/3.5);m.vy=u>.6?9:.12;j.bullet.at=at(q[1]+50*u*u,q[2]+200*u*u,q[3]);j.bullet.rotation.z=-.24;ring(q,37);if(!u){destroy(j.bullet);j.bullet=null;area(q,22,450,true);sound(boom);ring(q,76);p.impactTime=t;page.moment('Breakworld Bullet',10,8)}}
+let buzz=j.fly||j.glide||j.halo.length;if(buzz&&!j.hum)j.hum=sound('cdn/sfx-low-electromagnetic-60hz-hum.mp3',p,{loop:true,gain:.21});if(!buzz&&j.hum){j.hum.stop(.2);j.hum=null}}

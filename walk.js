@@ -149,7 +149,7 @@ export function step(own, dt) {
       const pitch=(own.voyage.hero===24?.74:mask?.74:dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
       if(change&&materialUnderfoot){lastStep?.stop(.063);own.stepBlend=materialUnderfoot+' to '+kind}
       materialUnderfoot=kind;own.stepSurface=kind;lastContact=time.now;foot=stride
-      if(own.voyage.hero===11){let a=own.at; sound('cdn/sfx-heavy-armor-ground-impact.mp3',own,{gain:.46*own.walk.footsteps.value,rate:.71});if(a.space===7&&(a.z>3000||a.y>760))spawn({at:[7,a.x,a.y-1.4,a.z],passable:true,ends:time.now+.16,'fx/emit':{dust:a.z>3000?6:0,glow:a.z>3000?0:5,out:2,lasts:.27},color:[.83,.17,65]})}
+      if(own.voyage.hero===11||own.voyage.hero===30){let a=own.at; sound('cdn/sfx-heavy-armor-ground-impact.mp3',own,{gain:.46*own.walk.footsteps.value,rate:.71});if(a.space===7&&(a.z>3000||a.y>760))spawn({at:[7,a.x,a.y-1.4,a.z],passable:true,ends:time.now+.16,'fx/emit':{dust:a.z>3000?6:0,glow:a.z>3000?0:5,out:2,lasts:.27},color:[.83,.17,65]})}
 lastStep=sound(own.voyage.hero>=27&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)?'cdn/sfx-single-sharp-leather-oxford-dress-shoe-heel-click-on-stone.mp3':own.voyage.hero===18?strikes[kind==="grass"?kind:"stone"]||strikes[kind]:own.voyage.hero===11?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':own.voyage.hero===10?(kind==='grass'?'cdn/sfx-short-grassy-turf-crunch.mp3':'cdn/sfx-football-cleats-clack-on-concrete.mp3'):strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
       if(dragon&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)){
         scuff?.stop(.034);scuff=sound(strikes.claw,null,{group:'sfx',gain:strength*.42,rate:pitch*.92})

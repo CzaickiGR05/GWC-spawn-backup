@@ -778,3 +778,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-26 • Chapter 02 reuses the Marvel Flatiron and furnished newsroom. Midtown exteriors use layered shop bays, window surrounds, cornices, fire escapes and roof equipment. Restart chapter for the new set.
 2026-12-26 • Chapter 2: collision volumes for city, routes, hideouts, traffic and props. Orbit retracts at obstructions, zip rises to clear the skyline.
 2026-12-26 • LBO free roam feel: camera-relative deck movement outside aimed and scripted shots, 5 m/s standard run and gain 7, speed FOV and user FOV, Neighborhood Watch swing tension, wall run and dive. Tap right or V to zip; hold right to swing.
+2026-12-26 • Magneto 30, Iconic only. First Class, Magna-Car and Asteroid M reserved. Hold jump to fly; tap pulse to draw four pieces; aim and fire to throw. My tuning: shield 2s, cooldown 3.8s, bullet radius 22m.
