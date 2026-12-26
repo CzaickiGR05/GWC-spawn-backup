@@ -262,5 +262,5 @@ export function rosterBusts(p,tiles){
  let q=locate(x,y,span/l);model(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],i===22&&skin.slot===3?.524:h,Math.PI+Math.atan2(q[0],-q[2]),5)
  let body=a.actor.performer;if(!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>.35&&++a.age>6)ready.push([a,skin,x,y,l])
  }
- if(ready.length&&!pending.size){let job=ready[(p.captureCursor=(p.captureCursor||0)+1)%ready.length];job[0].age=0;job[0].start=time.now;shoot(...job)}
+ if(ready.length&&!pending.size){let job=ready.find(a=>a[0].i===29)||ready[(p.captureCursor=(p.captureCursor||0)+1)%ready.length];job[0].age=0;job[0].start=time.now;shoot(...job)}
 }
