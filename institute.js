@@ -10,10 +10,16 @@ export function institute(g,wall){
  function ring(k,x,y,z,r,v){if(g)paint(k).torus([x,y,z],[0,1,0],r,v,28)}
  function steps(x,y,z,width,n,rise,run){for(let i=0;i<n;i++)b(stone,x,y+i*rise-.26,z-(i+.5)*run,width,.26+rise,run+.01);if(wall)wall(x,y+n*rise/2-.36,z-n*run/2,width,.46,Math.hypot(run,rise)*n,Math.atan(rise/run))}
  const sides=[-1,1]
- B('#414144',0,-.35,-2,15,.41,47);B('#454444',17,-.37,-9,38,.45,12);B('#434444',28,-.4,-28,12,.47,35)
+ B('#414144',0,-.35,-14,15,.41,67);B('#454444',17,-.37,-9,38,.45,12);B('#434444',28,-.4,-28,12,.47,35)
  for(let s of sides){B(stone,s*9.5,0,9,2.7,8.5,2.7);B(stone,s*20,0,9,19,3.1,1.8);b(slab,s*20,3.1,9,19.2,.22,2);for(let j=0;j<7;j++)b(stone,s*(10.7-j*.13),j*1.2,9,1.7,1.2,2.55)}
- B(terra,0,8,9,22,1.72,2.8,.13);if(g){let q=[[-11,9.56],[11,9.56]];for(let i=10;i>=-10;i--)q.push([i,11.35-i*i*.0136]);g.save().translate(0,0,9);paint(terra).extrude(q,2.67,.06);g.restore()}
- for(let j=-1;j<=1;j++){let x=.75*j;t(d,[x-.32,9.92,10.43],[x,11,10.43],.1);t(d,[x+.32,9.92,10.43],[x,11,10.43],.1)}
+ B(terra,0,8,9,22,1.72,2.8,.13);if(g){let q=[[-11,9.56],[11,9.56]];for(let i=10;i>=-10;i--)q.push([i,11.35-i*i*.0136]);g.save().translate(0,0,9);paint(terra).extrude(q,2.64,.06);g.restore()}
+ for(let j=-1;j<=1;j++){let x=.75*j;t(d,[x-.32,9.92,10.55],[x,11,10.55],.1);t(d,[x+.32,9.92,10.55],[x,11,10.55],.1)}
+ for(let k of [-1,1]){
+ B(stone,k*8.4,0,-17,1,1.1,50);b(slab,k*8.4,1.1,-17,1.1,.15,50)
+ for(let j=0;j<9;j++){let x=k*(12+2*sin(3*j)),z=3-5*j,h=6+4*sin(7*j);col('#493529',x,0,z,.18,3);for(let a=0;a<4;a++)col('#223b29',x,1+h*.16*a,z,1.74-a*.27,h*.53,.014,10)} }
+ if(g)g.translate(0,0,-46)
+ if(wall){let place=wall;wall=(x,y,z,...rest)=>place(x,y,z-46,...rest)}
+ B('#414144',17,-.35,-9,38,.48,12);B('#414144',28,-.4,-28,12,.49,35)
  // terraces, truck portal facing south
  B(stone,0,12,-49,110,1.2,58);B(stone,0,0,-77,110,12,1);B(stone,-19,0,-21,72,12,2);B(stone,20,0,-21,6,12,2);B(stone,44,0,-21,22,12,2);B(stone,28,7,-21,10,5,2)
  for(let s of sides){B(stone,s*54,0,-49,2,12,56);B(stone,s*50,13,-49,8,5,54);B(slab,s*50,18,-49,8.6,.5,55)
@@ -46,8 +52,8 @@ export function institute(g,wall){
  if(g){let seed=37;const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
  for(let j=0;j<600;j++){
  let x=rnd()*262-131,z=4-rnd()*169
- if(Math.abs(x)<57&&z> -81||clearance(x-888,z+846)<14)continue
- let y=height(x-888,z+846)-45,h=6+rnd()*10,r=h*(.13+.09*rnd());if(y< -13)continue
+ if(Math.abs(x)<57&&z> -81||clearance(x-888,z+800)<14)continue
+ let y=height(x-888,z+800)-45,h=6+rnd()*10,r=h*(.13+.09*rnd());if(y< -13)continue
  col('#493b2f',x,y-1,z,.21,h*.76,.09,6)
  let shade=['#1e392e','#294432','#324e38','#223e35'][j%4];for(let i=0;i<4;i++)col(shade,x,y+h*(.12+i*.18),z,r*(1-i*.17),h*(.47-i*.035),.035,8)
  }
