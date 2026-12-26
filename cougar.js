@@ -32,5 +32,5 @@ export function xr(g,k,body){
  if(!body)layoutXR({},(i,x,y,z,a=0,r=0,c=0,w=1,h=1,d=1)=>{g.save().translate(x,y,z).rotate(a,r,c).scale(w,h,d);xr(g,i,true);g.restore()})
 }
 export function layoutXR(t,add,h){let q=t.xrState||{},u=q.fold||0,v=q.open||0,b=q.large,l=q.small;for(let i=0;i<4;i++){let x=i%2?.79:-.79,z=i<2?-1.41:1.41,f=t.flats&(1<<i);add(171,x,.354+(h?Math.max(-.134,Math.min(.134,h[i]-t.at.y+z*S(t.rotation.x)-x*S(t.rotation.z))):0),z,(t.spin||0)*1.17,i<2?-(t.turnInput||0)*.45:0,f?.095:0,1,f?.74:1,f?.74:1)}
- for(let s of D){add(s>0?172:173,s*.615,.773,-2.499,v*1.56);for(let d of D)add(179,s*.615+d*.093,.672,-2.494,0,0,0,v,v,v)}
- add(174,0,1.4-.43*u,-.176+1.002*u,0,0,0,1,1-.89*u,1-.735*u);add(175,-.87,.61,-.605,0,-(q.door||0));let x=b?-.269:-.37;add(176,x,l?.87:.772,l?.002:-.215,-.22,0,-(t.turnInput||0)*.72,l?.72:1,l?.72:1,1);add(177,x,b?.309:.384,b?.425:.204,0,0,0,b?1.32:1);add(177,.4,.384,.204);add(178,x,.567,.2,0,0,0,l?1:.001,l?1:.001,l?1:.001)}
+ for(let s of D){add(s>0?172:173,s*.615,.773,-2.499,-v*1.56);for(let d of D)add(179,s*.615+d*.093,.672,-2.494,0,0,0,v,v,v)}
+ add(174,0,1.4-.43*u**3,-.176+1.002*u,0,0,0,1,1-.89*u**3,1-.735*u);add(175,-.87,.61,-.605,0,-(q.door||0));let x=b?-.269:-.37;add(176,x,l?.87:.772,l?.002:-.215,-.22,0,-(t.turnInput||0)*.72,l?.72:1,l?.72:1,1);add(177,x,b?.309:.384,b?.425:.204,0,0,0,b?1.32:1);add(177,.4,.384,.204);add(178,x,.567,.2,0,0,0,l?1:.001,l?1:.001,l?1:.001)}
