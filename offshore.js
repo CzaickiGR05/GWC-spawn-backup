@@ -2,7 +2,7 @@ import {keyWorks} from './keyWorks'
 import {sites} from './atlas007'
 export const local=true,schema='bool'
 const groups={}
-let refit=4
+let refit=5
 export function step(dt){
  let a
  if(refit){refit=false;for(let key of [9,10,11,39,40,41]){if(groups[key]){for(let o of groups[key])destroy(o);delete groups[key]}}}

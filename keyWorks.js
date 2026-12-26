@@ -6,7 +6,7 @@ export function keyWorks(g,wall,add,f){
  function B(c,...a){b(c,...a);if(wall)wall(...a.slice(0,6))}
  function t(c,a,b,r,n=8){if(g)paint(c).cylinder(a,b,r,r,n)}
  function o(c,x,y,z,w,h=w,d=w){if(g)paint(c).sphere([x,y,z],[w,h,d],16)}
- function lamp(x,y,z,hue,power=165){if(add)add(x,y,z,{color:[.88,.102,hue],'light/lamp':{intensity:power,range:15,castShadow:false}})}
+ function lamp(x,y,z,hue,power=165){if(add)add(x,y,z,{color:[.88,.102,hue],'light/lamp':{intensity:power*.19,range:15,castShadow:false}})}
  // Ore jetty, return conveyors and battered concrete piles
  B(sand,0,-9,126,134,1,18);B(rust,0,-8,126,106,10,6)
  for(let s of side){
@@ -38,13 +38,18 @@ export function keyWorks(g,wall,add,f){
  B(tile,0,5,-15,20,.3,15);for(let z of [-10,-16,-21]){b(white,0,4.88,z,13,.1,.3);lamp(0,3.6,z,185)}
  for(let s of side){for(let j=0;j<5;j++){let z=-9-j*2.8;B('#deb779',s*6.5,0,z,5,2.25,.12);b(black,s*4,2.2,z-1.4,.22,.44,2.8);b(red,s*3.85,2.3,z-1.4,.1,.21,.62);t('#999999',[s*6,4.9,z-1],[s*6,3,z-1],.065);o('#555555',s*6,3,z-1,.36,.08,.36);if(f)for(let k=0;k<8;k++)t('#94dbe0',[s*6,3,z-1],[s*6+.47*sin(k),.15,z-1+.5*cos(k)],.012)}
  for(let j=1;j<10;j++)b('#78918e',s*9.71,j*.5,-15,.08,.016,15)}
+ B('#788484',0,-.2,-32,84,.25,50)
+ if(f){for(let x=-41;x<42;x++)b('#4b555d',x,.05,-32,.018,.003,50);for(let z=-56;z<-7;z++)b('#4b555d',0,.05,z,84,.003,.018)}
+ for(let s of side){for(let z of [-39,-45])b(wood,-28+s,.06,z,.24,.76,.24);for(let j=0;j<9;j++){let x=-28+s*(9.3+.16*sin(j));b(wood,x,.1,-54.3,.4,6,.36)}
+ for(let z of [-38,-44,-50]){b('#832f23',s*8,3.5,z,4,1.2,.14);for(let k=-2;k<=2;k++){o(tile,s*8+k*.7,4,z+.1,.25,.25,.05);t(black,[s*8+k*.7,4,z+.16],[s*8+k*.7+.12,4.15,z+.16],.027)}}}
+ o(brass,-28,1.08,-42,.59,.13,.59);for(let j=0;j<12;j++)o(j%2?'#a93219':'#ebad38',-28+.34*sin(j*4),1.23+.13*sin(j),-42+.29*cos(j*4),.116)
  // reactor, overhead rails and analog consoles
  B('#177785',0,.02,-45,11,.29,15);b('+#168ead',0,.32,-45,10.7,.02,14.7);lamp(0,3,-45,210,430)
  for(let s of side){for(let i=0;i<4;i++){let z=-36-i*5;t(blue,[s*11,0,z],[s*7,12,z],.65);B(blue,s*9,0,z,2,1.2,4,.14);B(black,s*9.7,1,z,.6,2,4);for(let k=0;k<7;k++){let Z=z-1.5+.5*k;o(tile,s*9.36,2,Z,.1,.2,.2);o(k%2?red:white,s*9.33,1.5,Z,.08);b(brass,s*8.8,1.21,Z,.45,.08,.15)}lamp(s*6,5,z,213)}B(blue,s*8,10,-42,4,1,28);b(white,s*6,9.85,-42,.18,.17,28);for(let j=0;j<12;j++)b(blue,s*5.4,.3,-38-j*1.25,.07,1,.07);t(blue,[s*5.4,1.3,-38],[s*5.4,1.3,-52],.05)}
  for(let i=-5;i<=5;i++)b('+#b1cbef',i*2,5,-56.42,1.84,8,.1)
  B(black,0,0,-35,2.3,.5,2);o('#fee5a2',0,1.88,-35,1.37);if(g)for(let i=0;i<6;i++)paint(brass).torus([0,1.88,-35],[cos(i),0,sin(i)],1.4,.025,36)
  // west salon: aquarium, gilt cabinet, leather banquette, silver service
- B(rock,-28,6,-40,27,.4,33);B(wood,-28,0,-40,27,.045,33);B(wood,-28,.8,-42,2.8,.19,9,.06);B('#074969',-28,0,-55,18,6,1);lamp(-28,3,-52,202,450)
+ B(rock,-28,6,-40,27,.4,33);B(wood,-27.5,0,-40,28,.075,33);B(wood,-28,.8,-42,2.8,.19,9,.06);B('#074969',-28,0,-55,18,6,1);lamp(-28,3,-52,202,450)
  for(let i=0;i<17;i++){let x=-36+i; o('#72c6ca',x,3+sin(i*3),-54.38,.46,.17,.12);o(brass,x+.46,3+sin(i*3),-54.38,.13,.18,.12);o(rock,-40,2,-25-i*1.84,2,4,2)}
  for(let s of side)for(let i=0;i<5;i++){let z=-45+i*1.5;B(wood,-28+s*1.85,0,z,.8,.56,.86,.09);b(black,-28+s*2.2,.5,z,.15,.84,.84,.09);t(tile,[-28+s,1,z],[-28+s,1.04,z],.29,20);t(brass,[-28+s*.65,1,z],[-28+s*.65,1.36,z],.035);o('#ece0c8',-28+s*.65,1.4,z,.112)}
  for(let z of [-39,-44]){lamp(-28,2.3,z,54,130);for(let k=-2;k<=2;k++){let x=-28+k*.26;t(brass,[-28,1,z],[x,1.7,z],.045);t(tile,[x,1.7,z],[x,2,z],.045);o('+#ff9e30',x,2.1,z,.053,.13,.05)}}
