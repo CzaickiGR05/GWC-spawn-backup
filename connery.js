@@ -51,7 +51,7 @@ fn fragment(c:VertexOutput)->Lit{
  rgb*=vec3f(.731,.593,.623)*(1.+detailSkin-.18*fold*front)*shadow*(.84+.22*clamp(n.y-.52*n.x,-1.,1.));glow*=.47;
  }else if(kind<1.5){glow*=.64*(1.-connery_blink(c.thing));rgb*=.78;}else if(kind<2.5){rgb*=vec3f(.56,.49,.49);}else{rgb*=.73;}
  if(connery_era(c.thing)==18.){
- if(kind==2.){let silver=smoothstep(49.,76.,abs(p.x))*(1.-smoothstep(32.,90.,p.y));rgb+=vec3f(.78,.76,.75)*(.038+silver*.48)*grain;}
+ if(kind==2.){let silver=smoothstep(49.,76.,abs(p.x))*(1.-smoothstep(32.,90.,p.y));rgb+=vec3f(.78,.76,.75)*(.019+silver*.21)*(.7+.3*grain);}
  if(kind==0.){let lines=sin(.91*p.y+.7*sin(p.x*.12));rgb*=1.-(.13+.15*lines)*smoothstep(19.,32.,p.y)*smoothstep(45.,85.,-p.z)-.24*exp(-pow(abs(p.y+11.)/4.,2.))*smoothstep(25.,42.,abs(p.x));}}
  return Lit(rgb,c.at,n,rough,0.,glow);
 }`
@@ -112,7 +112,7 @@ export function mesh(m,lod){
  // combed side part; the swept mass returns into the crown, temple points and nape
  const line=[[0,68],[.32,70],[.65,65],[.92,53],[1.13,40],[1.22,18],[1.3,-16],[1.41,-15],[1.51,8],[1.72,6],[2,-37],[2.44,-57],[PI,-61]]
  patch(178,66,(u,v)=>{let t=(2*u-1)*PI,base=curve(line,abs(t),1)+1.0*sin(121*t)+13*G(t-.52,.35)-3*G(t+.36,.48),part=G(t-.62,.054),sweep=G(t-.13,.79),w=sin(v*PI),a=t-.51*w*sweep-.13*w*sin(t),y=mix(base,108.99,sin(v*PI*.5)),[x,,d]=hull(a,y)
- let comb=.7*cos(t*78-v*7)+.28*cos(t*156-v*13),r=(4.5+3.6*sweep+comb-2.4*part)*clip(v*12)*cos(v*PI*.5)-.45*(1-v)
- return [x+sin(a)*r,y+clip(v*11)*(6*v+w*(8*sweep+comb-4*part)),d+cos(a)*r,shade([.016,.008,.004],1+.22*comb-.7*part+.19*sweep),2,0,0,t,v]
+ let comb=.7*cos(t*78-v*7)+.28*cos(t*156-v*13),r=(4.5+3.6*sweep+comb-2.4*part)*clip(v*12)*cos(v*PI*.5)+1.05*(1-v)
+ return [x+sin(a)*r,y+clip(v*11)*(6*v+w*(8*sweep+comb-4*part)+1.1*(1-v)),d+cos(a)*r,shade([.016,.008,.004],1+.22*comb-.7*part+.19*sweep),2,0,0,t,v]
  })
 }
