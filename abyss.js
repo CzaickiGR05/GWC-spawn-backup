@@ -7,7 +7,7 @@ export function atlantis(g,l){
  function rail(y,r,n){band(y+1,r,.068,S);band(y+.35,r,.06,S);for(let i=0;i<n;i++){let x=r*sin(i*2*p/n),z=r*cos(i*2*p/n);tube([x,y,z],[x,y+1,z],.063,S)}}
  // Flooded ballast chamber, circular tender platform, split elevator shrouds
  disc(-18,11,16,K,15);disc(-2,15,2,F,20);band(-.28,19.33,.19,M)
- for(let s of [-1,1]){coat(F).parametric((u,v)=>{let a=s*(.28+u*(p-.28)),r=18.75-2.5*sin(v*p);return [r*sin(a),v*13,r*cos(a)]},N/2,12)}
+ for(let s of [-1,1]){coat(F).parametric((u,v)=>{let a=-p/4+s*(.28+u*(p-.28)),r=19.18-.6*sin(v*p);return [r*sin(a),v*13,r*cos(a)]},N/2,12)}
  disc(10.8,18.4,2.4,K,16);for(let i=0;i<6;i++)band(11+i*.47,18.35-i*.43,.23,M)
  // Flared pressure bowl
  coat(F).smooth().lathe([[0,13],[12,13],[15,13.4],[17,14.4],[19,16],[22,18.7],[25.5,21],[27.6,23],[28.25,24.4],[28.4,25.4],[28,26.4],[27.65,26.65],[27.1,26.45],[26.8,25.9],[26,25.5],[0,25.5]],N)
@@ -15,8 +15,8 @@ export function atlantis(g,l){
  // Cut-away crown: four true open ovals, with a continuous rim above and below.
  function point(a,h){let r=28*sqrt(Math.max(0,1-h*h));return [r*sin(a),26+16*h,r*cos(a)]}
  for(let j=0;j<4;j++)spin(j*p/2,()=>{
- for(let k=0;k<2;k++)coat(M).parametric((u,v)=>{let a=(u-.5)*p/2,h=sqrt(Math.max(0,1-(a/.744)**2)),lo=.44-.425*h,hi=.44+.425*h;return point(a,k?hi+(1-hi)*v:lo*v)},near?64:32,12)
- if(near)coat(K).tube(Array.from({length:96},(_,i)=>point(.744*cos(i*p/48),.44+.425*sin(i*p/48))),.099,6,true)
+ for(let k=0;k<2;k++)coat(M).parametric((u,v)=>{let a=(u-.5)*p/2,h=sqrt(Math.max(0,1-(a/.711)**2)),lo=.44-.361*h,hi=.44+.361*h;return point(a,k?hi+(1-hi)*v:lo*v)},near?64:32,12)
+ if(near)coat(K).tube(Array.from({length:96},(_,i)=>point(.711*cos(i*p/48),.44+.361*sin(i*p/48))),.099,6,true)
  // observation blister
  g.save().translate(0,25.55,20.3);disc(0,6,.58,M);band(.68,5.63,.17);ball(0,.44,0,5.5,5.18,G)
  if(near)for(let a of [0,p/2])spin(a,()=>coat(K).tube(Array.from({length:33},(_,i)=>[0,.5+5.2*sin(i*p/32),5.51*cos(i*p/32)]),.072,6));g.restore()
@@ -27,7 +27,7 @@ export function atlantis(g,l){
  if(near){rail(32.67,10.9,36);rail(25.6,12,44);for(let i=0;i<28;i++)spin(i*p/14,()=>{tube([0,33,9],[0,37,9],.2,M);tube([0,35.8,9],[1.85,35.8,8.8],.066,W)})}
  for(let j=0;j<4;j++)spin(j*p/2,()=>{
  // swept webs: rounded outer shoulder and a deep concave underside
- coat(F).parametric((u,v)=>{let a=2*p*v,r=10+41*u,top=27+11*(u**7)+.9*cos(2*p*u),bottom=-6+30*(1-(1-u)**3.8),w=4.2+5*(1-u)**4+1.8*u**6;return [w*Math.tanh(2*sin(a)),(top+bottom+(top-bottom)*Math.tanh(2.4*cos(a)))/2,r]},36,24)
+ coat(F).parametric((u,v)=>{let a=2*p*v,r=10+41*u,top=27+11*(u**7)+.9*cos(2*p*u),bottom=11+13*(1-(1-u)**3.8),w=4.2+5*(1-u)**4+1.8*u**6;return [w*Math.tanh(2*sin(a)),(top+bottom+(top-bottom)*Math.tanh(2.4*cos(a)))/2,r]},36,24)
  tube([0,-11,9],[0,-11,64],1.7,K)
  g.save().translate(0,0,61).rotate(-.245,0,0)
  coat(F).lathe([[0,-32],[11,-32],[11,-22],[8,-17],[7.5,-14],[7.5,-2],[7.25,0],[6.86,16],[6.42,24],[6.3,28],[5.8,33],[4.65,38],[4.2,39],[0,39]],near?48:24)
