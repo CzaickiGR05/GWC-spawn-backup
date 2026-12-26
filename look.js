@@ -511,7 +511,7 @@ fn gLamp(q:vec3f,n:vec3f,p:vec3f)->vec3f{let v=p-q;return vec3f(4.*(.08+max(0.,d
 var<uniform> deckRay:vec4f;
 fn watchBeam(q:vec3f)->f32{let d=q-vec3f(0.,3.,-2.);return smoothstep(.969,.996,dot(normalize(d),normalize(vec3f(deckRay.x,-.15,deckRay.y))))*deckRay.z;}
 fn lit(s: Lit) -> vec4f {
- if(camera.space==18.){let q=s.at;let lamp=mix(vec3f(1.7,.035,.009),vec3f(2.,1.23,.55),deckRay.z);let d=length(q.xz-vec2f(0.,1.));let light=vec3f(.09,.17,.32)*(.8+.5*s.normal.y)+lamp*exp(-d*.33)*(.72+.46*s.normal.y)+watchBeam(q)*1.65;return vec4f(mix(s.color*light+s.emissive,vec3f(.034,.063,.103),smoothstep(4.,47.,distance(camera.at,q))),1.);}
+ if(camera.space==18.){let q=s.at;let lamp=mix(vec3f(1.7,.035,.009),vec3f(1.32,.73,.34),deckRay.z);let d=length(q.xz-vec2f(0.,1.));let light=vec3f(.048,.094,.19)*(.8+.5*s.normal.y)+lamp*exp(-d*.33)*(.72+.46*s.normal.y)+watchBeam(q)*.85;return vec4f(mix(s.color*light+s.emissive,vec3f(.034,.063,.103),smoothstep(4.,47.,distance(camera.at,q))),1.);}
  if(camera.space==15.){
   let n=s.normal;let q=s.at;
   let fill=ambient(q,n)*vec3f(.86,.93,1.)+vec3f(.054,.063,.087)*(.85+.15*n.y);
