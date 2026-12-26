@@ -40,7 +40,7 @@ export function survival(p,s,dt,I){let {beat:b,wave:w,t,age:u}=s,K=I.labels,dist
  const location=i=>zones[i],hot=[0,1,2].filter(i=>s.fires[i]>0).sort((a,b)=>dist(...location(a))-dist(...location(b))),fire=hot[0],ext=fire!==undefined&&dist(...location(fire))<1.65&&s.z>.56
  if(s.z<=1.08)s.tracking=false;let aim=I.aim&&s.z>1.08,goal='',hint='',point=null,context='',busy=false,action='idle',phase=0
  s.impact=Math.max(0,s.impact-dt*1.6);s.nearFire=ext;s.gas=-1;s.integrity-=dt*hot.length*(b===1?.59:.46)
- if(t>s.reloadAt){s.reloadAt=0;if(!s.flares)speak(s,16);delete s.reloadAt}
+ if(t>s.reloadAt){if(!s.flares)speak(s,16);s.reloadAt=Infinity}
  if(I.swap){s.gun=1-s.gun;play(10,.37)}
  if(I.use&&radio&&(!locker||right<=left)){s.radio=t;speak(s,5,true);s.tracking=false}
  else if(I.use&&locker){s.flares=2;s.rounds=12;s.visited=true;play(10);note(s,'+   FULL AMMO')}
@@ -53,7 +53,7 @@ export function survival(p,s,dt,I){let {beat:b,wave:w,t,age:u}=s,K=I.labels,dist
  s.aiming=aim&&!busy;s.inRange=s.attacking&&!s.done
  if(s.aiming){action=s.gun?'rifle':'flare';phase=sat((t-s.shot)/.42)}
  if(I.shot&&!aim)note(s,s.z<1.08?'Move aft to shoot':'Hold '+K[3]+' to aim')
- if(s.aiming&&(I.shot||s.gun&&I.fire)&&t-s.shot>(s.gun?.49:.82)){
+ if(s.aiming&&!s.done&&(I.shot||s.gun&&I.fire)&&t-s.shot>(s.gun?.49:.82)){
  if(!(s.gun?s.rounds:s.flares)){if(I.shot){note(s,'Empty   /   Cabin locker');speak(s,16)}}
  else{phase=0;s.shot=t;s.projectile=s.gun;s.tracer=[s.sx-S(s.yaw)*2.8,s.sy+.2,s.sz-C(s.yaw)*2.8];play(s.gun?6:5);if(s.gun)s.rounds--;else s.flares--
  if(s.inRange){s.tagged=t+.19
