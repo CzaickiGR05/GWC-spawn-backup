@@ -37,5 +37,6 @@ export function chase(s,I,d){if(!d)return
  for(let o of s.rings)if(o.at.z>s.z){if(H(s.x-o.at.x,s.y-12)<5){s.boost=1.55;s.fx(6);s.chain=(s.chain||0)+1}o.at.z-=420}
  if(gap<0)s.warn='SEDAN BEHIND  •  DIVE TO INTERCEPT';if(s.boost>0)s.warn='SLIPSTREAM  × '+s.chain
  for(let [i,o] of s.cars.entries()){let q=s.car-i*13;o.at=[22,lot?i*3:3.9*sin(q*.045-i),0,-q];o.rotation.y=lot?1.12:-.17*Math.cos(q*.045-i)}
+ if(!lot&&abs(gap)<16){s.warn='DIVE ONTO THE SEDAN';if(I.f&&s.y<10&&abs(s.x-s.cars[0].at.x)<7)return true}
  if(lot){s.warn='DIVE TO THE LOT';if(abs(gap)<48&&I.f&&s.y<9)return true}
 }
