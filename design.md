@@ -712,3 +712,5 @@ Scout portraits: discard pre-model captures, key by skin ID and verify the stage
 2026-12-25 · Bond attacks now interact with solids across Free Roam. Material hit effects, scars, tyre and vehicle damage, breakable prop stress, crack patterns on hard landings, and local 007 crowd, foliage and traffic reactions. Preserve 007 mission objects, building shells and traversal. My pick: ground fractures fade out after 30 seconds.
 
 2026-12-25 — Connery wardrobe expanded by request from White Tux to 18 slots, six collections. Visible live portraits share the selected garment rig. Only Safety First routes speech through hood EQ. The default, combat and world lines stay as before.
+
+2026-12-26 — Street-Verse > Winter. Six appended, unlocked modern comic skins. Same id scoped by hero, live fitting busts only while in view. Two new recorded lines each. No cover scenery, snowman or dog. No weapon or combat overrides.
