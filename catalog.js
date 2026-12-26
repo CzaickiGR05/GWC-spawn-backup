@@ -128,3 +128,5 @@ import {red} from './savoy'
 cast[29]=red
 LevelManager.bond_moore={status:'stubbed',isImplemented:false,chapters:red.lbo,lockedPerspective:true}
 Object.assign(red.vu,{status:'live',id:53,vuId:53,hero:29,ownerCharacter:red.name,universe:'007',dial:'veglia',sea:false,w:.93,l:2.12,isUnlocked:true,physicsBranch:'road',waterBranch:'watercraft',vehicleClass:'Amphibious Q-Branch Sports Car'})
+import {wetLines} from './wetLines'
+for(let [i,line,path] of wetLines){let h=cast[i];if(h.isSpeaking){h.dialogue.vuReactions[53]=[line];h.dialogue.clips[line]=path}}
