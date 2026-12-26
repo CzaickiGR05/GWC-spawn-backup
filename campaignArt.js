@@ -72,6 +72,7 @@ const covers=[
  ['Moonraker',1979,'cdn/6lrjdxnmu5uhovalzxvyd44lva0-u8uh21s6s.webp'],
  ['For Your Eyes Only',1981,'cdn/xv4nnr6djjerlqnikqdqx8lugua-u70w3r9zk.webp'],
  ['Octopussy',1983,'cdn/yooszitm9igsk3sd0sbxihklah1-u4pflyfup.webp'],
+ ['A View to a Kill',1985,'cdn/image-u9ibpiumc.webp'],
 ]
 const art=new Map(covers.map(([n,year,url])=>[key(n),{year,url}]))
 export function campaignArt(title){return art.get(key(title))}
