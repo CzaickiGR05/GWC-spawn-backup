@@ -12,7 +12,7 @@ export function result(s,v){let win=s.stage==='win',options=['Retry Checkpoint',
  if(v.up.pressed||v.down.pressed)s.idx=(s.idx+options.length+(v.up.pressed?-1:1))%options.length
  for(let [i,x] of options.entries()){let b=s.options[i];show(b,x,mid+glass+pad+'top:'+(39+12*i)+'%;width:min(80%,500px);cursor:pointer;'+(i===s.idx?'border-left:3px solid '+ice+';background:#244f69ee;':''));if(b.press.pressed||i===s.idx&&v.ok.pressed)return i+(win?2:0)}return -1}
 export function hud(s,v,I){let K=I.labels,t=pointer.touch,tall=canvas.width<canvas.height,live=s.stage==='deck',small=canvas.height<510,y=tall?10:3,btn=glass+pad+'cursor:pointer;',c=s.charge>0?hot:ice
- if(!live){show(s.frame,'','inset:0;border-top:8vh solid #02050b;border-bottom:8vh solid #02050b;pointer-events:none;');show(s.buttons[0],K[0]+'   Skip',btn+'right:9%;bottom:2%')}
+ if(!live){show(s.frame,'','inset:0;border-top:8vh solid #02050b;border-bottom:8vh solid #02050b;pointer-events:none;');show(s.buttons[0],t?'Skip':K[0]+'   Skip',btn+'right:9%;bottom:2%')}
  else{
  if(s.impact>.18)show(s.frame,'',`inset:0;pointer-events:none;box-shadow:inset 0 0 12vmin #ff5c3d77;opacity:${s.impact}`)
  let meter=(o,x,label,f,col)=>show(o,label,glass+`top:3%;left:${x}%;width:${tall?40:21}%;padding:.54em .15em .76em;background:linear-gradient(90deg,${col} ${f}%,#3b5468 ${f}%) bottom/100% 4px no-repeat,linear-gradient(115deg,#15283df5,#040d1ded);`)

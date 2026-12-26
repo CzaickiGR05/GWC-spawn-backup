@@ -15,10 +15,11 @@ export function begin(s,b){Object.assign(s,{beat:b,stage:'deck',age:0,wave:0,hel
  resetPass(s);speak(s,[2,4,9][b],true);if(b===2){burn(s,0);ram(s,0);s.crack=true}}
 function fail(s,reason){s.stage='fail';s.reason=reason;s.idx=0;s.voice?.stop(.15);for(let a of s.beds)a.gain=0}
 function driveOff(s){s.peel=s.t;s.attacking=false;s.charge=0;s.stagger=100;s.done=true;s.tracking=false;s.turned=[s.sx,s.sy,s.sz,s.yaw];note(s,'BRUCE REPELLED',2);play(3);if(!s.beat&&s.wave===0)speak(s,18);if(!s.flares)s.reloadAt=s.t+2.3;if(s.beat===2&&s.wave===2)page.moment('Right down his throat',10,9)}
-export function patrol(s,dt){let {beat:b,wave:w,t}=s,closing=s.stage==='out',final=b===2&&w===2,side=b===2?w-1:0;
+function easeExit(u){return sat(u/1.65)}
+export function patrol(s,dt){let {beat:b,wave:w,t}=s,closing=s.stage==='out',final=b===2&&w===2,side=b===2?[-1,1,0][w]:0;
  s.side=side<0?'PORT':side>0?'STARBOARD':'ASTERN';s.final=final
  // Each approach crosses behind the transom. The last seconds bring the head up.
- let duration=s.repeat?12:[34,40,35][b]+w*2,driving=s.stage==='deck'&&(!b||b===1&&s.assault||b===2)&&!s.done
+ let duration=s.repeat?12:[39,42,40][b]+w*2,driving=s.stage==='deck'&&(!b||b===1&&s.assault||b===2)&&!s.done
  if(driving)s.elapsed+=dt
  let timeLeft=duration-s.elapsed;s.warning=Math.max(0,Math.ceil(timeLeft));let arc=side*1.52+Math.min(1,timeLeft/Math.max(duration,1))*Math.PI*1.74*(w===1?-1:1)
  if(!driving)arc=t*.25
@@ -32,7 +33,8 @@ export function patrol(s,dt){let {beat:b,wave:w,t}=s,closing=s.stage==='out',fin
  if(s.stunned>t)s.charge=Math.max(s.charge,4.4);else s.charge-=dt
  let f=sat(1-s.charge/s.window);x=side?(5.15+14*(1-f))*side:1.9*S(f*6)*(1-f);z=side?3.44+1.2*S(f*4):8.12+13*(1-f);h=-.32+1.55*f**4+(final?.61:0)*Math.min(1,f*4)+.17*S(t*3);yaw=side*Math.PI/2;mouth=final||f>.65
  }}
- if(s.done||closing){let d=t-s.peel,f=sat(d/5),[X,Y,Z,A]=s.turned;x=X+S(f*2.45)*6;z=Z+f*8;h=Y-3.4*S(Math.PI*f)-f*.6;yaw=A+f*3.2;if(d>5){x=X+S(2.45)*6+S((d-5)*.28)*9;z=Z+8+(d-5)*.54;h=-1.1+.35*S(t);yaw=-1.94}}
+ if(closing){let f=easeExit(s.age);x=6.9*S(s.age*.38);z=10.8+3.1*C(s.age*.38);yaw=-1.57-s.age*.38;h=-.69-.9*(1-f)+.16*S(t);mouth=false}
+ else if(s.done){let d=t-s.peel,f=sat(d/5),[X,Y,Z,A]=s.turned;x=X+S(f*2.45)*6;z=Z+f*8;h=Y-3.4*S(Math.PI*f)-f*.6;yaw=A+f*3.2;if(d>5){x=X+S(2.45)*6+S((d-5)*.28)*9;z=Z+8+(d-5)*.54;h=-1.1+.35*S(t);yaw=-1.94}}
  Object.assign(s,{sx:x,sy:h,sz:z,yaw,mouth})}
 export function survival(p,s,dt,I){let {beat:b,wave:w,t,age:u}=s,K=I.labels,dist=(x,z)=>Math.hypot(x-s.x,z-s.z),left=dist(-1,-.72),right=dist(1,-1.28),inside=s.z<.54&&s.z> -2.6&&Math.abs(s.x)<1.02,locker=inside&&left<1.27,radio=inside&&right<1.26&&b===1&&!s.radio,close=s.pin&&dist(s.pin.x,s.pin.z)<1.52
  const location=i=>zones[i],hot=[0,1,2].filter(i=>s.fires[i]>0).sort((a,b)=>dist(...location(a))-dist(...location(b))),fire=hot[0],ext=fire!==undefined&&dist(...location(fire))<1.65&&s.z>.56

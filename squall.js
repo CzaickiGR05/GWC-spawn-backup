@@ -14,7 +14,7 @@ export function squall(s,at,dt){let {t,pitch,roll,y,wash:W,parts:O,sx:x,sy:h,sz:
  if(intro){xx=-.45+d*1.65+t*.15;zz=8+i*1.19+.51*S(t)}
  let yy=.19+.22*S(2.3*t+i)-(intro?2*sat(1.65+i*.75-t):0);let o=s.barrels[i];o.at=P(xx,yy,zz);o.rotation=[.25*S(3*t+i),a+.11*C(t+i),.19*C(i+t)];ray(s.rope[i],o.at,P(x,h+.34,z));}
  let q=s.pin;s.tangle.at=q?at(q.x,q.z):down;s.tangle.rotation=rot
- plume(W[0],at(-2,-3),t);plume(W[1],at(2,-3),t+.5);plume(W[2],P(x,h+.63,z),t,s.attacking?1:.54);plume(W[3],at(0,5),t,sat(1-(t-s.slam)*.48));plume(W[4],at(.02,1.7),t,s.beat===2?.72:s.beat?.4:s.spark?.22:.085);plume(W[5],at(s.x,s.z,1.18),t,s.gas>=0?1:0);W[5].rotation=[-.66,s.heading,0];let elapsed=t-s.shot
+ plume(W[0],at(-2,-3),t);plume(W[1],at(2,-3),t+.5);plume(W[2],P(x,h+.63,z),t,s.attacking?1:.54);plume(W[3],at(0,5),t,sat(1-(t-s.slam)*.48));plume(W[4],at(.02,1.7),t,s.beat===2?(end?.42:s.aiming?.26:.72):s.beat?.4:s.spark?.22:.085);plume(W[5],at(s.x,s.z,1.18),t,s.gas>=0?1:0);W[5].rotation=[-.66,s.heading,0];let elapsed=t-s.shot
  if(elapsed<(s.projectile?.081:.36)&&s.tracer){let [X,H,Z]=s.tracer,from=at(s.x,s.z,1.38),to=P(X,H,Z),r=sat(elapsed/.32);ray(s.trace,from,to);if(!s.projectile){s.trace.size.z*=r;plume(W[6],P(from[1]+(X-from[1])*r,from[2]+(H-from[2])*r,from[3]+(Z-from[3])*r),t,1);W[6].rotation=[0,s.heading+Math.PI,0]}}else{s.trace.at=down;W[6].at=down}
  plume(W[7],at(1,-1.28,1.2),t,sat(1-(t-s.smash)*2.5));plume(W[8],P(x,h+.8,z),t,s.done?sat(1-(t-s.peel)*.52):s.stunned>t?.76:0)
  for(let [i,o] of s.blaze.entries()){let k=Math.sqrt(s.fires[i]);plume(o,at(...zones[i].slice(0,2)),t+.3*i,k);o.light.lamp.intensity=k*(7+S(t*21));o.fx.emit.fire=k*.65;o.fx.emit.smoke=k*.28}
