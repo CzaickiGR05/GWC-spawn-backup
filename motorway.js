@@ -1,5 +1,5 @@
 import {build,material} from 'lib/mesh'
-import {roads,deckHeight,sites} from './atlas007'
+import {clearance,zoneAt,roads,deckHeight,sites} from './atlas007'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 export const surfaces={seal007:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
@@ -22,6 +22,11 @@ export function mesh(m,l,t){build(m,g=>{
  if(gate&&(!track[j-1]||!track[j+1])&&Math.hypot(x+888,z-870)<25){if(!track[j-1]){let L=Math.hypot(x+888,z-870);dx=(z-870)/L;dz=-(x+888)/L}}
  if(prev){let strip=(c,r,s,h=0)=>{g.color(c);g.quad(prev(r,h),prev(s,h),at(s,h),at(r,h))}
  g.surface('seal007',6);for(let sign of [-1,1]){for(let [a,b] of [[0,2.65],[2.65,3.16],[3.16,4.79],[4.79,5.31],[5.31,8.7]]){let crown=r=>bridge?0:.067*(1-r/8.7);g.color(a===2.65||a===4.79?'#42434b':'#474852').quad(prev(sign*a,crown(a)),prev(sign*b,crown(b)),at(sign*b,crown(b)),at(sign*a,crown(a)))}}g.surface(null);for(let h of [-1,1]){strip('#dad5bb',h*7.55,h*7.71,.032);strip('#b6ac95',h*8.55,h*9.9,.006);if(j%3)strip('#efe5c8',h*.11,h*.21,.085)}
+ if(!bridge&&!gate&&(['riviera','saigon','istanbul','udaipur'].includes(zoneAt(x,z))||Math.hypot(x+1902,z+318)<235||Math.hypot(x+1596,z-720)<340)){
+ for(let h of [-1,1]){let [u,,v]=at(h*11.6);if(clearance(X+u,Z+v)<10.9)continue
+ strip('#bcb6a7',8.69*h,8.99*h,.127);strip('#706a5d',8.99*h,9.04*h,.121);strip('#a49e93',9.04*h,11.63*h,.117)
+ for(let r of [8.69,11.63])g.color('#736f66').quad(prev(r*h,.126),at(r*h,.126),at(r*h,-.14),prev(r*h,-.14))
+ }}
  if(!bridge&&i!==90&&j%53===22&&Math.hypot(u-a,v-b)>6.8){for(let k=-6;k<=6;k++)strip('#a7a494',k*1.13-.29,k*1.13+.29,.089)}
  if(!bridge&&j%13===4){let v=at(6.75,.047);g.color('#272a30').cylinder(v,[v[0],v[1]+.017,v[2]],.37,.37,14);g.color('#59595a').cylinder([v[0],v[1]+.017,v[2]],[v[0],v[1]+.024,v[2]],.309,.309,14);for(let k=-3;k<=3;k++){let w=.28-.016*k*k;g.color('#272933').box([v[0]-w,v[1]+.024,v[2]+k*.066],[v[0]+w,v[1]+.03,v[2]+k*.066+.027])}}
  if(!bridge&&j%9===2){g.color('#26272a').quad(prev(-8.41,.042),prev(-7.86,.042),at(-7.86,.042),at(-8.41,.042));for(let k=0;k<4;k++)strip('#535158',-8.38+k*.15,-8.33+k*.15,.057)}

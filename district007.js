@@ -6,27 +6,15 @@ const {floor,sin,cos,hypot,abs,atan2,PI}=Math,paths=[],busy=new Map(),zone=['sco
 let tick=0
 function add(list,x,y,z,r,opts){let o=spawn({at:[15,x,y,z],rotation:[0,r,0],district007:true,passable:true,...opts});list.push(o);return o}
 function clear(list){for(let o of list)destroy(o)}
-function reserve(x,z,p){return Math.abs(x+888)<65&&z>707&&z<855||Math.abs(x+2298)<72&&z>1024&&z<1181||sites.some(([,a,b],i)=>abs(x-a)<p+(i===2?107:i===28?102:i===6?133:65)&&abs(z-b+(i===28?75:i===6?127:34))<p+(i===28?249:i===6?184:59))}
-// The skyline, planting and street collision have different lifetimes. Keep
-// the original lot survey (including its RNG state at the first tree).
-const plots=new Map(),green=new Map(),solids=new Map(),survey=new Map()
-function lotsAt(X,Z){let key=X*1024+Z,old=survey.get(key);if(old)return old
- let seed=10000000+(X+198)*14713+(Z+105)*7331,R=()=>((seed=seed*16807%2147483647)/2147483647),lots=[]
- for(let k=0;k<16;k++){let x=X*112+k%4*28+14,z=Z*112+floor(k/4)*28+14,y=height(x,z),b=zone.indexOf(zoneAt(x,z));if(y<3||y>159||reserve(x,z,13))continue
- let d=clearance(x,z),urban=b===3||b===6||b===4||b===5&&x< -1260&&x> -1840&&z<1050||b===2;if(d<23||d>(urban?147:54)||R()>(urban?.87:.27))continue
- let yaw=0,best=Infinity;for(let j=0;j<12;j++){let a=j*PI/6,q=clearance(x+16*sin(a),z+16*cos(a));if(q<best){best=q;yaw=a}}
- if([[-9,9],[9,9],[9,-9],[-9,-9]].some(([a,c])=>abs(y-height(x+a,z+c))>2.2))continue
- let n=floor(R()*4);if(b===6){let r=Math.round(yaw/(PI/2))*PI/2;lots.push([x,z,y,r,100+(x*7+z*11+13*n+98763)%24])}else lots.push([x,z,y,yaw,b*4+n])}
- // The sides of the square face inward. Leave room for the arch and the lanes behind it.
- function row(dx,dz,r,index){let x=1584+dx,z=480+dz;if(floor(x/112)===X&&floor(z/112)===Z)lots.push([x,z,height(x,z),r,index+100])}
- for(let s of [-1,1])for(let j=0;j<4;j++)row(s*52,1-25*j,-s*PI/2,11+j*2+s)
- row(-54,-102,0,32)
- for(let i=-1;i<=1;i++)row(i*25,-97,0,6+i)
-
- let data={seed,lots};survey.set(key,data);return data}
+import {lotsAt,reserve,survey,plans} from './parcels'
+const plots=new Map(),green=new Map(),solids=new Map()
+function paving(X,Z){let list=[],cells=plans(X,Z);if(!cells.length)return list
+ add(list,X*112,0,Z*112,0,{mews:{x:X,z:Z}})
+ for(let {x,z,cars} of cells)for(let [u,v,r,n] of cars)add(list,x+u,height(x+u,z+v)+.115,z+v,r,{boulevards007:60+n})
+ return list}
 function skyline(X,Z){let list=[];for(let [x,z,y,r,i] of lotsAt(X,Z).lots)add(list,x,y,z,r,i>=100?{saigon:i-100}:{boulevards007:i});return list}
 function grove(X,Z){let list=[],{seed,lots}=lotsAt(X,Z),R=()=>((seed=seed*16807%2147483647)/2147483647)
- for(let k=0;k<31;k++){let x=X*112+R()*112,z=Z*112+R()*112,y=height(x,z);if(y<1.9||y>171||reserve(x,z,3)||clearance(x,z)<14||lots.some(([u,v])=>hypot(x-u,z-v)<16))continue;let b=zone.indexOf(zoneAt(x,z));if(b===0&&R()>.35||b!==5&&b!==1&&R()>.44)continue;let n=floor(R()*4);add(list,x,y,z,R()*6,{grove007:b<2?10+n:b>2&&R()<.18?20+n:(b===5?5:0)+n})}
+ for(let k=0;k<31;k++){let x=X*112+R()*112,z=Z*112+R()*112,y=height(x,z);if(y<1.9||y>171||reserve(x,z,3)||clearance(x,z)<14||plans(X,Z).some(p=>abs(x-p.x)<14.6&&abs(z-p.z)<14.6)||lots.some(([u,v])=>hypot(x-u,z-v)<16))continue;let b=zone.indexOf(zoneAt(x,z));if(b===0&&R()>.35||b!==5&&b!==1&&R()>.44)continue;let n=floor(R()*4);add(list,x,y,z,R()*6,{grove007:b<2?10+n:b>2&&R()<.18?20+n:(b===5?5:0)+n})}
  return list}
 for(let [i,path]of roads.entries()){let l=0,list=[];for(let j=1;j<path.length;j++){let [x,z]=path[j-1],[u,v]=path[j],d=hypot(u-x,v-z);list.push({l,x,z,c:(u-x)/d,s:(v-z)/d});l+=d}paths.push({i,list,l})}
 function streets(a,t){let used=new Set();for(let {i,list,l} of paths)for(let j=0;j<l/91;j++){
@@ -53,7 +41,7 @@ function stream(layer,X,Z,reach,make,budget){
  }
  while(layer.pending.length&&budget-->0){let {x,z,key}=layer.pending.pop(),L=make(x,z);L.x=x;L.z=z;layer.set(key,L)}
 }
-let live=false,marketAdopt=false,renewCollision=3
+let live=false,marketAdopt=false,renewCollision=4
 export function step(dt){if(!marketAdopt||renewCollision){renewCollision=false;marketAdopt=true;for(let t of having('district007'))destroy(t);busy.clear();survey.clear();for(let l of [plots,green,solids]){l.clear();l.cx=null}}
  let a;for(let p of having('player','voyage'))if(p.player===me&&p.voyage.inGame)a=p.voyage.seat?.at||p.at
  if(a?.space!==15){if(live){for(let layer of [plots,green,solids]){for(let L of layer.values())clear(L);layer.clear();layer.cx=null;layer.pending=[]}clear(busy.values());busy.clear();live=false}return}
@@ -61,5 +49,6 @@ export function step(dt){if(!marketAdopt||renewCollision){renewCollision=false;m
  tick-=dt;if(tick<=0){tick=.035;streets(a,time.now)}let X=floor(a.x/112),Z=floor(a.z/112)
 
  stream(plots,X,Z,25,skyline,42)
+ stream(solids,X,Z,6,paving,6)
  stream(green,X,Z,11,grove,10)
 }
