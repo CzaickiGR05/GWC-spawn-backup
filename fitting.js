@@ -131,7 +131,7 @@ export function backupBust(s){return s.isMogwaiForm===false?null:proofs[s.id]}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 export function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){if(b.heroForge)for(let o of b.shell||[])if(o.at)destroy(o);for(let o of b.bits||[])if(o)destroy(o);destroy(b);actor.performer=null}}
-export function model(slot,i,skin,point,height,turn,space=5){
+export function displayRig(slot,i,skin,point,height,turn,space=5){
  const person=i>=8&&i!==13||i>=2&&i<6?null:costume(rigs,i,skin)
  if(i>=27&&slot.performer&&slot.performer.cut007!==skin.slot||slot.performer?.avatar&&!slot.performer.heroForge||slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
@@ -180,16 +180,16 @@ export function spin(s,dt){
  if(!s.beam)s.beam=spawn({spectrum:{}})
  let pulse=s.beam.spectrum;pulse.phase=s.sweep;pulse.height=i===22?.85:i===21?.71:i===11?3.12:i===12?2.66:i===16?2.38:i===2?1.26:i===20?1.68:1.98;pulse.ink=/cel|comic|ink|toon|verse/i.test(suit.shaderProfile||'')
  }
- let at=model(s.actor,i,suit,[0,60+focus,0],focus,turn),r=dragon?2.53:1.94
+ let at=displayRig(s.actor,i,suit,[0,60+focus,0],focus,turn),r=dragon?2.53:1.94
  if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
  if(s.prismatic)return
- if(s.runway){let tile=s.tiles?.find(t=>t.t.winter),actor=s.snowBust??={},x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0;if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW){let spot=locate(x,tile.liveY+tile.h/2,(i===16?1.34:i===8?1.12:.87)/tile.w);model(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===16?1.92:i===20?1.36:1.533,Math.PI+Math.atan2(spot[0],-spot[2]),5)}else drop(actor);if(s.skin.winter){drop(s.photo);return}}
+ if(s.runway){let tile=s.tiles?.find(t=>t.t.winter),actor=s.snowBust??={},x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0;if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW){let spot=locate(x,tile.liveY+tile.h/2,(i===16?1.34:i===8?1.12:.87)/tile.w);displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===16?1.92:i===20?1.36:1.533,Math.PI+Math.atan2(spot[0],-spot[2]),5)}else drop(actor);if(s.skin.winter){drop(s.photo);return}}
  if(i===3){
  let tile=s.tiles?.find(t=>t.t.id==='spiderman_infinite_responsibility'),actor=(s.liveHeads??=[])[0]??={}
  let x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0
  if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW&&!studioPrint(i,tile.t)){
  let y=tile.liveY+tile.h/2,spot=locate(x,y,.68/tile.w)
- model(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],1.49,Math.PI+Math.atan2(spot[0],-spot[2]),5)
+ displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],1.49,Math.PI+Math.atan2(spot[0],-spot[2]),5)
  }else drop(actor)
  }
  if(i===23||i===24||i===25||i===26||i>=27){
@@ -198,7 +198,7 @@ export function spin(s,dt){
  for(let [n,tile] of (s.tiles||[]).entries()){
  let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep,y=tile.liveY+tile.h/2,spot=locate(x,y,(i>=27?.68:i===26?.92:i===24?1.17:.62)/tile.w),actor=heads[n]??={}
  if(x<s.layout.gx||x>s.layout.gx+s.layout.gridW){drop(actor);continue}
- model(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i>=27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
+ displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i>=27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
  }
  return
  }
@@ -220,7 +220,7 @@ export function spin(s,dt){
  if((s.runway?studioPrint(i,next):tileBust(i,next))||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
  let spot=locate(bx+(needsStudio(i,next)?(i===6?.145:-.023)*bw:0),by,(i===22?.74:i===21?.72:i===20?.82:i===19?(next.slot===4?1.58:1.32):i===18?1.02:i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?(next.visualOverride.poolCut===30?1.14:[20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:(next.quartz||next.lehighRefit)?.71:i===7?.84:i<2?.635:.81)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.11
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
- model(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===22?(next.slot===3?.524:.635):i===21?.53:i===20?1.37:i===19?(next.slot===4?1.45:1.32):i===18?1.475:i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?(next.visualOverride.poolCut===30?1.42:[20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:next.aesir>=11?1.59:next.aesir?1.62:i===13?1.67:(next.quartz||next.lehighRefit)?1.54:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
+ displayRig(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===22?(next.slot===3?.524:.635):i===21?.53:i===20?1.37:i===19?(next.slot===4?1.45:1.32):i===18?1.475:i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?(next.visualOverride.poolCut===30?1.42:[20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:next.aesir>=11?1.59:next.aesir?1.62:i===13?1.67:(next.quartz||next.lehighRefit)?1.54:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+(dt||1/80)
  if(i===20&&(s.photo.performer?.cut!==(next.visualOverride.howlettCut||0)||s.photo.performer?.finish!==next.shaderProfile)){drop(s.photo);s.age=0;return}
  if(i===19&&s.photo.performer?.cut!==(next.visualOverride.summitCut||0)){drop(s.photo);s.age=0;return}
@@ -241,7 +241,7 @@ export function portraitSession(list){
  let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.795,1.455,1.5,1.635,1.635,1.635][i]
  let span=i>=27?.68:i===25?.69:i===24?1.12:i===22?.74:i===21?.72:i===20?.83:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:i===13?1.05:.92
  let cam=mainCamera.at;l=Math.min(w*.28,h*.213);let px=w*.25,py=h*(w<h?.73:.42);let spot=locate(px,py,span/l)
- model(sitter.actor,i,skin,[cam.x+spot[0],cam.y+spot[1]-50,cam.z+spot[2]],i===22&&skin.slot===3?.524:height||.93,Math.PI-.22,5)
+ displayRig(sitter.actor,i,skin,[cam.x+spot[0],cam.y+spot[1]-50,cam.z+spot[2]],i===22&&skin.slot===3?.524:height||.93,Math.PI-.22,5)
  let body=sitter.actor.performer
  if((i===2||body&&(!body.heroForge||body.forged))&&++sitter.age>9&&time.now-sitter.start>(i===7?1.4:.55))shoot(sitter,skin,px,py,l)
 }
@@ -259,7 +259,7 @@ export function rosterBusts(p,tiles){
  for(let {i,skin,x,y,l} of tiles){let a=lineUp.get(i);if(!a){a={actor:{},skin,i,directory:true,start:time.now,age:0,failed:new Set()};lineUp.set(i,a)}
  let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635][i]||1.5
  let span=i>=27?.68:i===25?.595:i===24?1.17:i===22?.74:i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
- let q=locate(x,y,span/l);model(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],i===22&&skin.slot===3?.524:h,Math.PI+Math.atan2(q[0],-q[2]),5)
+ let q=locate(x,y,span/l);displayRig(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],i===22&&skin.slot===3?.524:h,Math.PI+Math.atan2(q[0],-q[2]),5)
  let body=a.actor.performer;if(!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>.35&&++a.age>6)ready.push([a,skin,x,y,l])
  }
  if(ready.length&&!pending.size){let job=ready.find(a=>a[0].i===29)||ready[(p.captureCursor=(p.captureCursor||0)+1)%ready.length];job[0].age=0;job[0].start=time.now;shoot(...job)}

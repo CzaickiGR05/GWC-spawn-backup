@@ -1,5 +1,5 @@
 import {cast} from './catalog'
-import {model,drop} from './fitting'
+import {displayRig,drop} from './fitting'
 import {commands} from './commandLine'
 import {cue} from './menuTone'
 const box=(style,text='',children=[])=>spawn({style,text,children}),pos=(x,y,w,h)=>`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;`,mid='display:flex;align-items:center;justify-content:center;',row='display:flex;align-items:center;',ice='#a3efff',coral='#ff7468',pad=i=>String(i).padStart(2,'0'),limit=(x,a,b)=>Math.min(b,Math.max(a,x))
@@ -50,7 +50,7 @@ function draw(m,dt){
   let x=(m.x+cx-canvas.width*.5)*meters,y=62-Math.sin(.112)*D-Math.cos(.112)*dy,z=-Math.cos(.112)*D+Math.sin(.112)*dy
   let turn=Math.PI+Math.atan2(x,-z)+.55*Math.tanh(d*1.6)+.062*Math.sin(time.now*.9+j)
   if(!t.slot){t.slot={};let r=height*.379;t.base=spawn({leadDisc:true,passable:true,at:[5,x,y,z],size:[r,r,r]})}
-  t.base.at=[5,x,y,z];model(t.slot,id,skin,[x,y+1,z],1,turn,5)
+  t.base.at=[5,x,y,z];displayRig(t.slot,id,skin,[x,y+1,z],1,turn,5)
   let lw=Math.min(m.w*.27,m.gap*.96),opacity=limit((a-.55)*2,0,.92)*limit(2.4-a,0,1)
   t.label.style=pos(cx-lw*.5,baseY+size*.117,lw,Math.min(m.u*2.6,32))+mid+`text-align:center;opacity:${opacity};font:700 ${Math.min(m.u*.95,lw/11)}px/1.16 Arial;text-shadow:0 2px 5px #02091a;color:#c4deed;`
  }
