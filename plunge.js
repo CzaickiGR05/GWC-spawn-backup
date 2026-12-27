@@ -27,7 +27,7 @@ const kits=[
  [4,82,34,3,0,183],[3.6,72,38,0,0,64],[4.4,89,42,6,0,46]] // Diamond Drop, tuning pick
 const {sin,cos,hypot,min,max,PI}=Math
 function mark(p,d,land){if(d.id===20)return diveCut(p,d.yaw,land);let a=p.at,h=d.id,r=land?kits[h][0]:.52,y=a.y-(land?p.size.y*.5-.08:0)
- spawn({diveMark:land?h+1:0,at:[a.space,a.x,y,a.z],size:[r,r,r],rotation:[0,d.yaw,0],color:[.82,.18,kits[h][5]],passable:true,ends:time.now+(land?.36:.13)})}
+ spawn({strikeRing:land?h+1:0,at:[a.space,a.x,y,a.z],size:[r,r,r],rotation:[0,d.yaw,0],color:[.82,.18,kits[h][5]],passable:true,ends:time.now+(land?.36:.13)})}
 export function descend(p,m){let d=p.plunge,h=p.voyage.hero;if(!d)return
  if(d.id!==h||d.space!==p.at.space||m.swims||p.voyage.seat){p.plunge=null;return}
  let t=time.now,u=t-d.start,k=kits[h],f=min(1,u/.34),r=d.yaw
