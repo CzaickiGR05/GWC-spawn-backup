@@ -25,7 +25,7 @@ C('#272935',S);box(0,-1,-33,80,21,2);for(let j=-9;j<=9;j++){p(j*4,-1,-27+Math.si
 if(i===114){iron();p(0,-.3,0,2.7,.34,2.7,20);side(a=>{p(a*2.3,0,0,.12,3.6);C(G,null,1.2);p(a*2.19,.12,0,.044,3.37);iron()});ring(0,3.5,0,2.38,.11);return}
 if(i===113){C(R,null,1.6);g.torus([0,0,0],[0,0,1],27,.55,42);for(let j=0;j<16;j++){let x=27*Math.sin(j*.3927),y=27*Math.cos(j*.3927);C(A,M);rod([0,0,0],[x,y,0]);C(j%2?G:R,null,.7);box(x,y,0,3,2,3)}return}
 if(k==='bridge')return
-if(k==='lake'){stone();box(0,.1,0,7,.4,100);side(s=>box(s*3,0,0,.4,1.6,100));return}
+if(k==='lake'){stone();box(0,.1,0,7,.4,92);side(s=>box(s*3,0,0,.4,1.6,92));return}
 if(['clock','manor','club','asylum'].includes(k)){
 stone();box(0,12,0,40,2,32);box(0,0,-15,40,12,2);side(s=>{box(s*19,0,0,2,12,32);box(s*12,0,15,16,12,2);spire(s*18,-14,k==='manor'?36:21,5,15)});C(k==='club'?G:L,null,1);for(let j=0;j<6;j++)g.torus([0,11-j*.32,0],[0,1,0],6-j*.7,.1,24)
 if(k==='clock'){
