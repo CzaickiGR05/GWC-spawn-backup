@@ -75,7 +75,7 @@ function hide(){for(let b of [menu,swap,accept,cancel,line])b.style='display:non
 let placingFor
 function clear(){if(placingFor){placingFor.vuPlacement=false;placingFor.autoVU=false}placingFor=null;sending=false;if(ghost)destroy(ghost);ghost=null}
 import {ground as blockHeight} from './overworld'
-function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=1000,hi=-1000,h=0,front=0,back=0,left=0,right=0;
+function check(x,z,a,k,car,placing){let def=byId.get(k),w=def.w,l=def.l,s=sin(a),c=cos(a),lo=10000,hi=-10000,h=0,front=0,back=0,left=0,right=0;
 if(k===80&&car)l+=gap(car);let coupeHull=k===50,extension=coupeHull?Math.min(1,phase(car||{})/.81):0
 extension*=extension*(3-2*extension)
 let offset=0
