@@ -50,6 +50,7 @@ export function step(own, dt) {
   if(own.weaving&&(!spider||own.relay||own.crossing||own.fallState||own.showroom||own.voyage.mode!==3||own.voyage.hp<=0||own.at.parent!==null||own.voyage.seat))unthread(own)
   // Release the previous hold on live players as well as fresh spawns.
   if(own.hipWeight!==undefined){pose(own,'hips',0,0,0,0);own.hipWeight=undefined}
+  if(own.voyage.story===23&&own.inquiry&&!own.inquiry.phase&&own.inquiry.door?.hp>0){let a=own.at;if(a.y<12.85){a.x=0;a.z=3;a.y=12.91}if(a.y<=12.92&&go.vy<=0){go.vy=0;go.airborne=false;go.stands=true;a.y=12.9}}
   if (own.aligningGate||own.relay||own.crossing||own.inquiry&&own.inquiry.stage!=='search'&&own.inquiry.stage!=='patrol'&&(own.inquiry.stage!=='club'||own.inquiry.out)||own.fallState||own.showroom||own.voyage.mode!==3||own.voyage.hp<=0) {go.x=go.z=0;return}
   // the hand is let go of as its player walks on into another game, and while they ride a thing: they stop
   if (dt === 0 || own.at.parent !== null) { if (go.x !== 0 || go.z !== 0) go.x = go.z = 0; return; }
