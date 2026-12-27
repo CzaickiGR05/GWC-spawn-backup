@@ -121,7 +121,7 @@ h+=sat((x-314)/20)*sat((455-x)/25)*sat((50-Math.abs(z-156))/23)*Math.max(0,(445-
 if(Math.abs(x)<58&&z<34){let w=sat((58-Math.abs(x))/12)*sat((34-z)/8);h=h*(1-w)+w*Math.min(0,(z+3+Math.min(14,.009*x*x)+1.4*Math.sin(x*.22))*.19)}
 if(x>434&&x<486&&Math.abs(z-156)<8)h=Math.max(h,-Math.max(0,Math.min(x-447,474-x))*.44);if(Math.abs(x-380)<6&&z>32&&z<91)h=Math.max(h,-Math.max(0,Math.min(z-44,78-z))*.42);if(z>242&&x>165&&x<414&&d>0)return Math.min(0,(d-5)*.27)+sat((d-2)/8)*(.18*noise2(x/11,z/5)+.055*Math.sin(z*2+x*.21+noise2(x/3,z/4))+.44*sat((251-z)/9)*noise2(x/14,z/9));return h+sat((d-2)/4)*sat((21-d)/7)*sat((roadsD(x,z)-5)/4)*sat((Math.abs(x)-4)/9)*(.16*noise2(x/7,z/4)+.048*Math.sin(z*1.6+x*.35+n))+n*.38*sat((roadsD(x,z)-5)/9)*sat((Math.abs(x)-48)/16)}
 export function land(x,y,z,h,cell,space){if(space===21&&x> -866&&x< -611&&z> -774&&z< -624&&y<42){let u=x+780,v=z+700,X=Math.abs(u),Z=Math.abs(v),field=h-y
-if(x>=-744&&Z<10){let road=Math.max(-31,Math.min(6,-31+(x+740)*.37));field=Math.min(field,Math.max(Z-5.9,road-y-.6,y-road-(x> -638?40:8)))}
+if(x>=-744&&Z<10){let road=Math.max(-31,Math.min(6,-31+(x+740)*.37));field=Math.min(field,Math.max(Z-5.9,road-y-.6,y-road-(x> -634?40:8)))}
 let grain=2.4*Math.sin(.31*u+.09*y)*Math.cos(.28*v)+1.4*Math.cos(.55*v+.26*u-.18*y)+.65*Math.sin(.9*u+.58*v+.44*y)
 let wall=Math.min(Math.hypot(u*.88,v*1.13)-52,Math.hypot(u+42,v+22)-26,Math.hypot(u-21,v-28)-22,Math.hypot(u+26,v-32)-23)+grain+4*Math.sin(.12*u+.14*v)+.009*(y+25)**2
 let vault=Math.max(wall,-46-y,y+1+.003*(u*u+v*v)+grain+3*Math.cos(.16*u-.084*v));let shaft=Math.max(X-3,Math.abs(z+672)-3,-33-y,y-37);return Math.min(field,vault,shaft)}return space===10?-60-y:h-y}
