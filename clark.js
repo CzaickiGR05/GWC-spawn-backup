@@ -16,7 +16,7 @@ if(!eyes){function skull(a,y){if(!open){let x=Math.min(67,row(y)[0]*.97)*sin(a);
 g.color(skin).smooth().parametric((u,v)=>skull((u-.5)*(open?2:1)*PI,open?v*261-125:v*160-122),128,116)
 if(open){
 function lock(a,v,extra=0){let c=cos(a),y0= c>0?16+61*c**.86-9*exp(-((c-.65)**2)*43)+3*sin(a*6):18+78*c;
-let y=y0+(136-y0)*v,angle=a+.39*sin(v*PI),[x,h,z]=skull(angle,y),weight=Math.min(1,v*12),r=(.003+weight*(.009+.003*cos(26*a+3*v)+.0007*sin(73*a))+extra)*sqrt(1-v);return [x+r*sin(angle),h+(.004+.009*weight)*v+.004*weight+extra,z-r*cos(angle)]}
+let y=y0+(136-y0)*v,angle=a+.39*sin(v*PI),[x,h,z]=skull(angle,y),weight=Math.min(1,v*12),r=(.003+weight*(.006+.002*cos(26*a+3*v)+.0007*sin(73*a))+extra)*sqrt(1-v);return [x+r*sin(angle),h+(.004+.009*weight)*v+.004*weight+extra,z-r*cos(angle)]}
 g.color(old?'#98999c':i===10?'#70432c':'#16121a').roughness(.57).parametric((u,v)=>lock((u-.5)*2*PI,v),180,36)
 for(let j=0;j<96;j++){let a=j*2*PI/96;line(old?(j%3?'#bbbabc':'#808183'):i===10?(j%3?'#885838':'#553124'):(j%3?'#281b20':'#191412'),Array.from({length:17},(_,n)=>lock(a,n*.061,.0006)),Array.from({length:17},(_,n)=>.15+1.45*sin(n*PI/16)))}
 }
@@ -25,9 +25,9 @@ for(let s of [-1,1]){
  mark(brow,s,[[11,11],[18,12],[30,13],[43,14],[51,13],[59,10],[64,6]],[.5,3.5,3.9,3.4,2.7,1.6,.2],1.1)
  mark('#c18769',s,[[18,0],[24,4],[33,6],[43,5],[51,0]],[.2,.65,.8,.6,.2]);mark('#bc8067',s,[[20,-10],[31,-12],[41,-12],[49,-9]],[.1,.54,.47,.1]);
  mark('#623427',s,[[5,-42],[9,-40],[13,-40],[16,-42]],[.4,1.35,1.15,.15],1.1)
- mark('#c18b71',s,[[18,-39],[21,-45],[27,-52],[32,-62],[34,-68]],[.2,.45,.52,.42,.1]);
+ mark('#d49a76',s,[[18,-39],[21,-45],[27,-52],[32,-62],[34,-68]],[.2,.45,.52,.42,.1]);
  const seam=u=>-65+.8*Math.sin(u*4)-.7*u
- for(let top of [false,true])g.color(top?'#aa584a':'#c67465').parametric((u,v)=>{let w=(1-u*u)**.8;return pt(s*u*29,seam(u)+w*v*(top?5+2*sin(8*u):-8),1.2+2*w*sin(v*PI))},32,8)
+ for(let top of [false,true])g.color(top?'#b96a57':'#c67465').parametric((u,v)=>{let w=(1-u*u)**.8;return pt(s*u*29,seam(u)+w*v*(top?5+2*sin(8*u):-8),1.2+2*w*sin(v*PI))},32,8)
  line('#682e29',Array.from({length:16},(_,n)=>pt(s*29*n/15,seam(n/15),1.9)),Array.from({length:16},(_,n)=>.83-.65*(n/15)**4))
  mark('#bc8065',s,[[0,-79],[9,-79],[16,-78]],[.48,.42,.1]);
 }}
