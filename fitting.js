@@ -192,7 +192,7 @@ export function spin(s,dt){
  if(i===3){
  let portrait=s.tiles?.find(t=>t.t.visualOverride?.cut===96),slot=(s.liveHeads??=[])[1]??={}
  let cx=portrait?portrait.dx+portrait.w/2-(s.slide||0)*s.liveStep:0
- if(portrait&&cx>=s.layout.gx&&cx<=s.layout.gx+s.layout.gridW){let q=locate(cx,portrait.liveY+portrait.h/2,.756/portrait.w);displayRig(slot,3,portrait.t,[q[0]-pos[0],q[1]-pos[1]+60+focus,q[2]-pos[2]],1.49,Math.PI+Math.atan2(q[0],-q[2]),5)}else drop(slot)
+ if(portrait&&cx>=s.layout.gx&&cx<=s.layout.gx+s.layout.gridW){let q=locate(cx,portrait.liveY+portrait.h/2,.835/portrait.w);displayRig(slot,3,portrait.t,[q[0]-pos[0],q[1]-pos[1]+60+focus,q[2]-pos[2]],1.468,Math.PI+Math.atan2(q[0],-q[2]),5)}else drop(slot)
  let tile=s.tiles?.find(t=>t.t.id==='spiderman_infinite_responsibility'),actor=(s.liveHeads??=[])[0]??={}
  let x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0
  if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW&&!studioPrint(i,tile.t)){
