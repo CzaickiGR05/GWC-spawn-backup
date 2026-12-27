@@ -1,0 +1,8 @@
+export const schema='bool',local=true,vertexCount=6,bounds=120,pointerEvents='none',instances=d=>Math.floor(9800*Math.min(1,d*d)),pipeline={depthWriteEnabled:false,blend:'add'}
+export const shader=`struct VertexOutput{at:vec3f,q:vec2f,glint:vec3f}
+fn vertex(v:VertexInput,k:Thing,j:u32)->VertexOutput{
+let st=quad(v.vertexIndex);let h=hash(j,793u);let t=camera.time;let speed=13.+5.*h.w;let span=vec3f(46.,29.,46.);let drift=vec3f(1.6,-speed,.52);let p=camera.at+(fract(h.xyz+(drift*t-camera.at)/span+.5)-.5)*span;
+let lampDist=length(abs(fract(p.xz/120.+.5)-.5)*120.-vec2f(12.4,28.));let glow=exp(-.19*lampDist);let near=distance(camera.at,p);var gain=(.033+h.x*.066)*smoothstep(1.2,4.,near)*(1.-smoothstep(15.,23.,near));
+let home=abs(p.xz-vec2f(-780.,-756.));if((p.y<28.&&home.x<42.&&home.y<37.)||(p.y<21.&&(distance(p.xz,vec2f(-780.,-660.))<25.||distance(p.xz,vec2f(-180.,-60.))<25.||distance(p.xz,vec2f(60.,180.))<25.||distance(p.xz,vec2f(900.,-420.))<25.))){gain=0.;}
+let pt=p+camera.right*(st.x-.5)*(.013+.001*near)+drift*st.y*.021;return VertexOutput(pt,st,(vec3f(.56,.72,.94)+glow*vec3f(2.,1.,.3))*gain);}
+fn fragment(c:VertexOutput)->vec4f{return vec4f(c.glint*sin(c.q.y*3.14159),1.);}`
