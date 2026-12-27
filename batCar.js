@@ -16,10 +16,10 @@ function visible(o,v){let k=v?1:.001;o.size=[k,k,k]}
 function feedback(p,t,dt){let b=t.batCar,s=b.style,q=models[s],v=p.voyage,now=time.now,retro=s===2,touch=pointer.touch,padMode=!!v.padCheck.label,a=canvas.safeArea,W=min(459,a[2]-16),mp=abs(t.roadV||0)*2.237
  let rpm=max(.1,min(1,((t.rpm||.8)-.6)/1.33)),spool=b.special>now
  b.turbine+=(55+rpm*356+(spool?428:0)-b.turbine)*min(1,dt*(spool?4.6:.89))
- title.text='◢   '+q.name.toUpperCase()+'   /   '+(spool?retro?'SIREN':'AFTERBURNER':retro?'BATMOBILE':'PURSUIT')
+ title.text='◢   '+q.name.toUpperCase()+(spool?retro?' / SIREN':' / JET':'')
  speed.text=String(Math.round(mp)).padStart(3,'0')+' MPH   ·   '+(t.roadV<-.05?'R':'D'+((t.gear||0)+1));fill.style=`height:100%;width:${rpm*100}%;background:repeating-linear-gradient(90deg,${rpm>.86?'#ff635b':'#5ae7fe'} 0px 5px,transparent 5px 7px);`
  temp.text=`${Math.round(rpm*8100)} RPM   ${retro?'ENGINE':'TURBINE'} ${Math.round(b.turbine)}°C`
- display.style=`position:absolute;right:${canvas.width-a[0]-a[2]+12}px;bottom:${canvas.height-a[1]-a[3]+(touch&&a[3]<460?76:14)}px;z-index:13;display:flex;flex-direction:column;gap:5px;padding:10px 13px;border-left:3px solid #ff5b53;pointer-events:none;${slab}transform-origin:bottom right;transform:scale(${touch?.78:1});`
+ display.style=`position:absolute;right:${canvas.width-a[0]-a[2]+12}px;${touch?'top:'+(a[1]+109)+'px':'bottom:'+(canvas.height-a[1]-a[3]+14)+'px'};z-index:13;display:flex;flex-direction:column;gap:5px;white-space:nowrap;padding:10px 13px;border-left:3px solid #ff5b53;pointer-events:none;${slab}transform-origin:${touch?'top':'bottom'} right;transform:scale(${touch?.74:a[2]<1030?.86:1});`
  for(let i=0;i<4;i++){let key=v[keys[i]],o=button[i],name=i===2?(retro?'BEACON':s===3?'DOOR':s===4?'HATCH':'CANOPY'):i===1?(retro?'SIREN':'TURBINE'):label[i],on=[b.lamp,spool,retro?b.beacon:b.open,false][i]
  o.text=(touch?'':(padMode?pad:kb)[i]+'  ')+name;o.style=`position:absolute;top:${a[1]+(touch?61:14)}px;left:${a[0]+(a[2]-W)/2+i*W/4}px;z-index:33;width:${W/4-3}px;height:${touch?43:31}px;display:flex;align-items:center;justify-content:center;font:bold ${W<360?10:11}px Arial;cursor:pointer;${slab}`+(on?'border-color:#6bfaff;color:#80ffff;':'')
  if(!key.pressed&&!o.press.pressed)continue
