@@ -95,11 +95,11 @@ function draw(g,id){
  for(let s of sides)rod(iron,[s*.26,.63,.65],[s*.26,.008,.65],.023)
 }
 export function mesh(m,l,t){build(m,g=>draw(g,t.bell66))}
-function part(id,parent=41,x=0,y=0,z=0){return spawn({at:[parent,x,y,z],rotation:[0,0,0],passable:true,bell66:id})}
+function part(id,parent=66,x=0,y=0,z=0){return spawn({at:[parent,x,y,z],rotation:[0,0,0],passable:true,bell66:id})}
 export function makeCan(){return part(4)}
 export function makeBell(){let root=part(0);return {root,glass:spawn({at:[root,0,0,0],bellDome:true,passable:true}),main:part(1,root,0,2.71,.679),tail:part(2,root,.277,1.671,7.44),can:part(5,root,.5555,1.235,-1.231),rope:[]}}
 export function poseBell(o,x,y,z,yaw,pitch,roll,len,t,taken){
- let {root,main,tail,rope}=o;root.at=[41,x,y,z];root.rotation=[pitch,yaw,roll];main.rotation.y=t*34;tail.rotation=[0,t*79,1.570796]
+ let {root,main,tail,rope}=o;root.at=[66,x,y,z];root.rotation=[pitch,yaw,roll];main.rotation.y=t*34;tail.rotation=[0,t*79,1.570796]
  if(taken&&o.can){destroy(o.can);o.can=null}else if(!taken&&!o.can)o.can=part(5,root,.5555,1.235,-1.231)
  let n=Math.ceil(Math.max(0,len)/.325)
  while(rope.length>n)destroy(rope.pop())
