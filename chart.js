@@ -1,3 +1,4 @@
+import {dispatchPlot} from "./dispatchHud"
 import {sites as dc} from "./dcAtlas"
 import {sites as survey007,stage007,profileKey,playSpaceId} from './atlas007'
 // Q Branch shares the Vauxhall Cross approach. One pin per entrance.
@@ -103,4 +104,5 @@ export function chart(p,n){if(p.voyage.mode!==5&&terrain)removeTerrain();let v=p
   pin.style=abs+center+`left:${u+d*px}px;top:${b+d*py}px;transform:translate(-50%,-50%);width:${size}px;height:${size}px;border-radius:50%;border:1px solid ${color};color:${color};background:${j===i?'#ba463e':'#071b2e'};box-shadow:0 0 0 2px #01102177,0 0 9px #63efff66;font:bold ${hub?13:17}px Arial;cursor:pointer;z-index:${j===i?3:hub?1:2};&:hover{z-index:5;background:#186588;}`;continue}
  pin.style=abs+center+`left:${u+d*px}px;top:${b+d*py}px;transform:translate(-50%,-50%);width:${j===i?31:23}px;aspect-ratio:1;border-radius:50%;border:1px solid #91efff;background:${j===i?'#934eaa':'#102e44'};box-shadow:0 0 9px #63efff77;font:bold 17px Arial;cursor:pointer;z-index:${j===i?3:1};`
  }
+ if(s===21)dispatchPlot(projectMap,sample,cx,cz,L,u,b,d,W,H)
  let [xx,zz]=projectMap((a.x-cx)/L,(a.z-cz)/L,sample(s,a.x,a.z));r.player.style=abs+`left:${u+d*xx}px;top:${b+d*zz}px;color:cyan;transform:translate(-50%,-50%) rotate(${-p.rotation.y-r.yaw}rad);font-size:21px;z-index:4;pointer-events:none;text-shadow:0 0 6px #00cfff;`;return -1}
