@@ -1,26 +1,15 @@
-// Added only to Quint's non-default performers; values are visual, not wardrobe state.
-export const schema='u8',local=true
-export function loftOf(s){return ({bandana:1,cozy:2,town:3})[s.visualOverride?.cut]||0}
-// One square of twisted two-ply yarn. R: alternating flecks, G: scale scuffs, B: loop relief.
-function yarn(){
- const n=512,c=new OffscreenCanvas(n,n),g=c.getContext('2d'),im=g.createImageData(n,n)
- let seed=805;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)
- const field=Float32Array.from({length:65536},rand)
- function noise(x,y,m){const i=Math.floor(x),j=Math.floor(y),f=x-i,h=y-j,read=(a,b)=>field[(a&(m-1))+256*(b&(m-1))];return (read(i,j)*(1-f)+read(i+1,j)*f)*(1-h)+(read(i,j+1)*(1-f)+read(i+1,j+1)*f)*h}
- for(let y=0;y<n;y++)for(let x=0;x<n;x++){
- let u=x/n,v=y/n,w=noise(32*u,32*v,32),t=noise(128*u,128*v,128),k=4*(x+n*y),leg=Math.abs(2*((u*16)%1)-1),loop=6.283185*(v*24+.5*leg+w*.19),p=Math.cos(loop)
- let twist=Math.sin(loop*3+21*leg+12*t),marl=180*(noise(128*u,128*v+p*.8,128)-.5)+56*twist+95*(rand()-.5)
- im.data[k]=119+marl+p*23;im.data[k+1]=130+114*(noise(u*8,v*8,8)-.5)+86*(w-.5)+55*(t-.5)+65*(rand()-.5);im.data[k+2]=128+80*p-29*Math.cos(leg*6.28)+20*twist;im.data[k+3]=255
- }
- g.putImageData(im,0,0);return c
-}
-function printBand(){
- const c=new OffscreenCanvas(512,128),g=c.getContext('2d');g.strokeStyle='#ffffff';g.fillStyle='#ffffff';g.lineWidth=5;g.lineJoin='round';g.lineCap='round';
- for(let i=0;i<4;i++){
-  g.save();g.translate(i*128+64,64);if(i%2)g.scale(-1,-1);
-  g.beginPath();g.moveTo(-53,40);g.bezierCurveTo(-32,30,-38,-35,4,-39);g.bezierCurveTo(61,-49,65,35,6,28);g.bezierCurveTo(-30,26,-28,54,-53,40);g.stroke();
-  g.beginPath();g.moveTo(-18,15);g.bezierCurveTo(-16,-15,7,-36,23,-18);g.bezierCurveTo(37,2,9,19,-18,15);g.stroke();
-  for(let [x,y] of [[5,-3],[-44,-21],[46,38],[-29,-37],[60,-7]]){g.beginPath();g.arc(x,y,5,0,Math.PI*2);g.fill()}g.restore()
- }return c
-}
-export const textures={quintMarl:{source:yarn(),format:'rgba8unorm'},kerchiefInk:{source:printBand()}}
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export const local=true,schema='u8',surfaces={oak67:'cdn/texture-oak.png.pbr.json',brick67:'cdn/texture-brick.png.pbr.json'}
+function sign(text){let a=new OffscreenCanvas(768,112),c=a.getContext('2d');c.fillStyle='#214643';c.fillRect(0,0,768,112);c.fillStyle='#ffe2a6';c.font='bold 85px serif';c.textAlign='center';c.fillText(text,384,88,735);return a}
+export const textures={title67:{source:['PRIVATE','RIDDLES ??','JOKES','TODAY GOTHAM TOMORROW THE WORLD','UNITED UNDERWORLD','PIER  04','BAT • CACHE'].map(sign)}},shader=material(surfaces,textures,0,{recolor:Object.keys(surfaces)})
+export function mesh(m,l,t){build(m,g=>{let k=t.loft,W='#ffe0ac',A='#ba6739',B='#221a2a',D='#166560',R='#9c2142',Y='#ffbd53',H='#83efff',X=(c,x,y,z,w,h,d,s)=>{g.surface(s||null,2).color(c).box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],.014);g.surface(null)},O=(c,x,y,z,r,h=r,d=r)=>g.color(c).sphere([x,y,z],[r,h,d],16),L=(c,a,b,r,h=r)=>g.color(c).cylinder(a,b,r,h,16),T=(i,x,y,z,w)=>{g.texture('title67',i).color('#fff').quad([x-w/2,y-w*.08,z,0,1],[x+w/2,y-w*.08,z,1,1],[x+w/2,y+w*.08,z,1,0],[x-w/2,y+w*.08,z,0,0]);g.texture(null)},both=f=>[-1,1].forEach(f)
+if(k===0){X(A,0,-.22,0,18,.44,16,'oak67');X(R,0,.01,0,9,.04,8);for(let i=0;i<4;i++)g.color(Y).torus([0,.04,0],[0,1,0],3+i*.1,.018);X('#e29a69',0,3,8,18,6,.25);X(B,0,6,0,18,.2,16);both(s=>{X('#d66b58',s*9,3,0,.25,6,16);X('#d4865d',s*5.5,3,-8,7,6,.22);X('#71253b',s*7,.55,1,2,1,5);for(let j=-2;j<=2;j++)O('#c65043',s*7.7,1.1,1+j,.51,.79,.56);for(let j=0;j<5;j++){X(Y,s*8.8,3,j*3-6,.06,5.6,.058);O(W,s*8.6,3,j*3-6,.23,.47,.22)}for(let j of [-4,5]){L(Y,[s*6,0,j],[s*6,2,j],.052);L(W,[s*6,1.65,j],[s*6,2.39,j],.63,.36)}X(B,s*5,2,-7.85,3.8,4,.1);for(let j=-1;j<=1;j++)X(Y,s*5+j,2,-7.74,.048,4,.06)});for(let i=0;i<18;i++){let a=i*.349;L(Y,[0,5.8,0],[1.4*Math.cos(a),4.1,1.4*Math.sin(a)],.027);O(W,1.4*Math.cos(a),4.1,1.4*Math.sin(a),.15,.36,.15)}}
+if(k===1){for(let i=-6;i<=6;i++)L(i%2?R:'#72123e',[i*.23,0,0],[i*.23,5,0],.19,.15)}
+if(k===2){X('#467186',0,1.9,0,4,3.8,.12);for(let i=-2;i<=2;i++)X(Y,i,2,.09,.08,4,.08);for(let i=0;i<4;i++)X(B,0,i,.1,4,.08,.08)}
+if(k===3){X('#30334a',0,.69,0,3,1.38,1.25);X(Y,0,1.29,0,3.08,.09,1.35);T(6,0,.81,.66,2.6)}
+if(k===4){X('#974f49',0,-10,0,20,20,24,'brick67');X('#4c5066',0,-.08,0,20.4,.16,24.4);for(let j=0;j<5;j++)for(let i=-3;i<=3;i++)both(s=>{let y=-2-j*3.4;X((i*j+7)%3?W:B,i*2.6,y,s*12.02,1.37,1.95,.07);X(B,i*2.6,y,s*12.07,.07,2,.08);X((i+j)%3?B:Y,s*10.02,y,i*3, .07,1.74,1.47)});L('#62372a',[6,1,6],[6,5,6],2.2);L(B,[6,5,6],[6,6.4,6],2.35,.01);for(let i=0;i<5;i++)g.color(B).torus([6,i+1,6],[0,1,0],2.2,.067);both(s=>L(B,[6+s,0,6],[6+s,2,6],.13))}
+if(k===5){X('#925539',0,-.2,0,27,.4,26,'oak67');X('#985042',0,5,-13,27,11,.38,'brick67');both(s=>{X('#ae6253',13*s,3,0,.4,6,26,'brick67');X('#9a5545',s*7,3,13,14,6,.4,'brick67');for(let z=-12;z<=12;z+=4){L('#58331d',[s*13,5,z],[0,11,z],.24);L(A,[s*12,0,z],[s*12,6,z],.2);if(z!==0)L(A,[s*13,6,z],[0,6,z],.12)}g.save();g.translate(s*8,7.4,0).rotate(0,0,-s*.43);X('#573433',0,0,0,11.7,.22,26,'oak67');g.restore();for(let z of [-8,8])X('#483044',s*1.5,10.55,z,3,.23,10);X('#305667',s*3,9.65,0,.17,.25,7);X('#a76031',s*10,3.3,-6,6,.32,13,'oak67')});X(W,-4,5,-12.7,8,10,.1);T(3,-4,9,-12.56,8);T(4,-4,1,-12.56,8);O('#417d82',-4,5.9,-12.55,2.78,2.78,.09);for(let i=0;i<7;i++)O('#779853',-4+Math.sin(i*7)*1.6,6+Math.cos(i*5)*1.5,-12.42,.8,.62,.03);O(B,-4,4.6,-12.3,1,1.33,.12);both(s=>{O(W,-4+s*.32,4.7,-12.14,.19,.24,.04);for(let i=0;i<4;i++)g.color(B).tube(Array.from({length:22},(_,j)=>[-4+s*(.5+j*.13),4.3+Math.sin(j*.28+i)*.71+i*.79-1.63,-12.2]),.125,8)});L(Y,[-4,4.4,-12.1],[-4,3.82,-12.04],.25,.01)
+for(let i=0;i<3;i++){let x=1.6+3.3*i;X(D,x,2.45,-12,3.28,4.9,.6,'oak67');for(let j=0;j<5;j++){X(D,x,j+.23,-11.6,3.24,.14,.86);for(let h=-6;h<=6;h++)X([A,B,R,W,D][(h+7+j*i)%5],x+h*.23,j+.62,-11.48,.194,.58+.16*Math.sin(h*j),.52)}T(i,x,4.72,-11.09,3)}X(A,4,.7,-8,2,1.4,1.25);L(B,[4,1.41,-8],[4,1.47,-8],.58);L(Y,[4,1.45,-8],[4,2,-8],.059);L(Y,[4,2,-8],[3.3,2.61,-7.6],.09,.71);L('#925418',[3.29,2.62,-7.59],[3.27,2.63,-7.58],.63);for(let i=0;i<4;i++){X(Y,7+i,1.5,-5+i*.28,.98,3,.13);X(R,7+i,1.5,-4.9+i*.28,.84,2.78,.12);O(Y,7+i,1.8,-4.8+i*.28,.27,.57,.05)}X(A,-6,1,-9,3,2,1);for(let i=0;i<8;i++)O(B,-7+i*.3,1.5,-8.46,.11);X(B,-6,.75,-8.45,2.55,.8,.08)}
+if(k===6){L(B,[0,-1,0],[0,0,0],.09);L(Y,[0,0,0],[0,0,-.66],.34,.54);L(W,[0,0,-.66],[0,0,-.68],.49)}if(k===7){L(R,[0,-1,0],[0,0,0],.04);L(Y,[0,0,0],[0,.47,0],.47,.25)}if(k===8){X(D,0,0,0,1.8,1.8,1.8);T(1,0,.11,.92,1.82)}if(k===9){L(B,[0,-1,0],[0,1,0],.04);L('#2c183a',[0,.62,0],[0,1.27,0],1.3,.03);g.color(A).tube([[0,-1,0],[.1,-1.1,0],[.2,-1,0],[.2,-.87,0]],.053,8)}if(k===10){O(B,0,0,0,.46);L(A,[0,.43,0],[.23,.74,0],.047);O(Y,.23,.74,0,.099)}if(k===11)O('#c1acbf',0,0,0,1)
+})}
