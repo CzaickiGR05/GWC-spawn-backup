@@ -1,13 +1,14 @@
+import {casements} from './manorGlass'
 export function rooms(g,i,l,{C,box:b,p,rod:r,side,M,S}){
-const oak=()=>C('#733c24','oakDC'),dark=()=>C('#351c17','oakDC'),gold=()=>C('#dfaa55',M,.09),light=()=>C('#ffd493',null,2),velvet=()=>C('#87212a'),orb=(x,y,z,a,h,d)=>g.sphere([x,y,z],[a,h,d],12),loop=(x,y,z,a,t)=>g.torus([x,y,z],[0,1,0],a,t,20)
+const oak=()=>C('#733c24','oakDC'),dark=()=>C('#351c17','oakDC'),gold=()=>C('#ba8847',M,.008),light=()=>C('#ffcd82',null,1.32),velvet=()=>C('#87212a'),orb=(x,y,z,a,h,d)=>g.sphere([x,y,z],[a,h,d],12),loop=(x,y,z,a,t)=>g.torus([x,y,z],[0,1,0],a,t,20)
 function frame(x,y,z,w,h,t){for(let a of [-1,1]){b(x+a*w/2,y,z,t,h,t);b(x,y+(a+1)*h/2,z,w+t,t,t)}}
 if(i!==195){let x=i===196?1:-1;dark();b(x,.08,0,2,4.64,.22,.04);side(s=>{for(let y of [.32,1.74,3.16]){oak();b(x,y,s*.11,1.57,1.26,.1,.04);gold();frame(x,y+.1,s*.166,1.38,1.04,.055)}gold();p(x*1.77,1.08,s*.25,.068,.69);for(let y of [1.11,1.72])r([x*1.77,y,0],[x*1.77,y,s*.25],.07);for(let y of [.7,3.7])b(x*.41,y,s*.2,.79,.09,.06)});return}
-// marble and walnut
+casements(g,{C,box:b,M,S},true)
 C('#191821',S);b(0,-.06,0,44,.15,28);for(let x=-22;x<22;x++)for(let z=-14;z<14;z++)if((x+z)%2===0){C('#d6c6ac',S);g.quad([x,.097,z],[x+1,.097,z],[x+1,.097,z+1],[x,.097,z+1])}
 side(s=>{oak();b(s*3,0,15,2,8,1);dark();b(s*2.1,0,15.55,.29,5.1,.45);gold();b(s*2.1,0,15.81,.05,5,.06)})
 oak();b(0,4.72,15,4,3.3,1);gold();frame(0,4.82,15.56,4.16,2.82,.15);for(let a=-4;a<=4;a++)r([0,5,15.6],[2*Math.sin(a*.37),5+2.25*Math.cos(a*.37),15.6],.045)
 function lamp(x,y,z){gold();p(x,y,z,.09,.7);light();p(x,y+.54,z,.32,.45,.2,10);gold();loop(x,y+.55,z,.34,.03)}
-for(let j=0;j<4;j++){g.save();g.rotate(0,j*Math.PI/2,0);let w=j%2?14:22,z=-(j%2?22:14)+.15;for(let x=2-w;x<w;x+=4){if(j===2&&Math.abs(x)<4)continue;dark();b(x,0,z,4,12,.26);oak();b(x,0,z+.22,.34,12,.41);for(let y of [.2,2.6,5.2,10.8,11.54])b(x,y,z+.22,4,.23,.42);gold();frame(x,6.38,z+.4,3.37,4,.108);C('#263438');b(x,6.46,z+.42,3.2,3.83,.06);gold();orb(x,9.04,z+.52,.47,.66,.1);C(x%3?'#743121':'#163449');orb(x,7.39,z+.54,1,.9,.12);lamp(x,3.4,z+.57)}g.restore()}
+for(let j=0;j<4;j++){g.save();g.rotate(0,j*Math.PI/2,0);let w=j%2?14:22,z=-(j%2?22:14)+.15;for(let x=2-w;x<w;x+=4){if(j===2&&Math.abs(x)<4)continue;dark();b(x,0,z,4,12,.26);oak();b(x,0,z+.22,.34,12,.41);for(let y of [.2,2.6,5.2,10.8,11.54])b(x,y,z+.22,4,.23,.42);if(j===2&&Math.abs(x)>4)lamp(x,3.4,z+.57)}g.restore()}
 for(let x=-20;x<=20;x+=4){dark();b(x,11.45,0,.46,.56,28);gold();b(x,11.43,0,.08,.08,28)}for(let z=-12;z<=12;z+=4){oak();b(0,11.42,z,44,.58,.41);gold();b(0,11.4,z,44,.06,.08)}
 for(let z of [7,-3]){gold();p(0,7,z,.075,5);for(let j=0;j<10;j++){let a=j*.6283,x=1.64*Math.cos(a),u=z+1.64*Math.sin(a);gold();r([0,9,z],[x,7.2,u],.053);r([0,7,z],[x,7.2,u],.079);lamp(x,7.17,u)}gold();loop(0,7.2,z,1.69,.1);orb(0,6.84,z,.4,.5,.4)}
 // gallery
