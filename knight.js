@@ -16,7 +16,7 @@ function tether(o,p,hand,hook){
 const driverHip={0:.676,16:.414,30:.49,50:.335,51:.256,52:.239,53:.209,81:.51,82:.49}
 function pose(o,p,d){let t=time.now,j=p?.dark||{},v=p?.voyage,m=p?.motion.move,seat=v?.seat,air=m?.airborne&&!seat,spd=m&&!seat?hypot(m.x,m.z):0,w=air?0:min(1,spd/4),a=o.phase=(o.phase||0)+min(15.6,spd*2.55)*d,f=t%24,e=j.em>t?j.sign:-1,hit=j.swing>t?sin((j.swing-t)*7.85):0,cast=j.throw>t?sin((j.throw-t)*10):0,dip=j.land>t?sin((j.land-t)*8):0,gl=o.gl=((o.gl||0)+d*9*(j.glide?1:0))/(1+d*9),prep=j.end>t,i=0
 // Driver hip relative to chassis floor; recline the torso in low coupes and counter-rotate the head.
-let cab=seat&&driverHip[seat.motorArt],recline=cab?(cab<.39?.43:.22):0
+let cab=seat?.batCar?[.27,.26,.43,.31,.49][seat.batCar.style]:seat&&driverHip[seat.motorArt],recline=cab?(cab<.39?.43:.22):0
 let move=!seat&&!air&&!prep&&j.melee,side=0
 let id=move?.id,phase=move?min(1,(t-move.start)/move.duration):0,ext=sin(Math.PI*max(0,min(1,(phase-.1)/.76)))**1.45,wind=sin(Math.PI*min(1,phase/.31)),lead=[-1,1,-1,1,-1,1][id],twist=(ext-.54*wind)*(id===2?.98:id===0?.38:.71)*(lead||0)
 if(move)hit=0
@@ -43,5 +43,5 @@ let pc=part(22,root,0,.33,-.56,.17);pc.size=prep?[1,1,1]:[.001,.001,.001]
 if(o.cut007===25){let h=min(.033,d),r=o.swingJar??={x:0,v:0,s:0,y:0},y=p?.velocity?.y||0;r.v+=.062*(r.s-spd)+.023*(y-r.y)+h*(11*w*sin(a)+12*twist+9*gl-33*sin(r.x)-3.8*r.v);r.x=max(-.88,min(.88,r.x+r.v*h));r.y=y;r.s=spd;part(18,root,.255,.059,.135,r.x,twist*.4,.22+.08*cos(a)*w)}
 if(o.cut007===26){let parent=root;for(let j=0;j<5;j++){let target=j?.24*sin(t*6-j)*(.25+w+gl):-.48-.87*w-.97*gl,q=part(19,parent,j?0:-.113,j?-.124:.54,j?0:.117,target,0,-.14);let f=q.windTail??={v:0,x:target},h=min(d,.032);f.v+=h*(95*(target-f.x)-13*f.v);q.rotation.x=f.x+=h*f.v;parent=q}}
 while(o.bits.length>i+(o.cut007===15?1:0)){let old=o.bits.pop();if(old)destroy(old)}}
-export function step(d){for(let o of having('fitting'))if(o.knight&&!o.actor)pose(o,null,d);for(let p of having('voyage','walk')){let v=p.voyage,o=p.wayneRig;if(v.hero!==32||!v.inGame||p.crossing){if(o){if(o.cord)destroy(o.cord);for(let q of o.bits)destroy(q);destroy(o);p.wayneRig=null;p.dark=null}continue}if(!o){o=p.wayneRig=knight([p,0,-.9,0],0);o.actor=true}o.cut007=equipped(p,bruce).slot;let hip=v.seat&&driverHip[v.seat.motorArt],driving=hip&&p.at.parent===v.seat
+export function step(d){for(let o of having('fitting'))if(o.knight&&!o.actor)pose(o,null,d);for(let p of having('voyage','walk')){let v=p.voyage,o=p.wayneRig;if(v.hero!==32||!v.inGame||p.crossing){if(o){if(o.cord)destroy(o.cord);for(let q of o.bits)destroy(q);destroy(o);p.wayneRig=null;p.dark=null}continue}if(!o){o=p.wayneRig=knight([p,0,-.9,0],0);o.actor=true}o.cut007=equipped(p,bruce).slot;let hip=v.seat?.batCar?p.at.y:v.seat&&driverHip[v.seat.motorArt],driving=hip&&p.at.parent===v.seat
  o.at=[p,0,driving?hip-.91-p.at.y:v.seat?-.71:-.9,driving?(hip<.39?-.14:-.06):0];pose(o,p,d)}}

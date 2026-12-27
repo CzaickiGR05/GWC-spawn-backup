@@ -1,3 +1,4 @@
+export {surfaces} from './batWorkshop'
 import {displayBat} from './batStage'
 export {attributes} from 'lib/mesh'
 export {pipeline,shader} from './hologram'
