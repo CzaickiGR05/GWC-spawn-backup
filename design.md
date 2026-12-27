@@ -806,3 +806,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 • Superman slots 12–21: DCEU and Standalone, 20 Eric lines, distinct profiles and mechanical voice, original eleven and gameplay unchanged.
 2026-12-27 • Superman final four slots 22–25. GWCOG original Kryptonite Sovereign: complete all Superman levels or play five hours; selectable with economy disabled. Four new VFX palettes, eight reactions.
 2026-12-27 • Face seam correction: single continuous front surface except the Cyborg metal split, with consistent winding on both sides.
+
+2026-12-27 • Supermobile 82 in Air, aircraft VTOL instead of runway takeoff. My tuning: cruise 87 m/s above 5 m, boost 377 above 8 m, alternating hydraulic strike every .63 s. E auto-lands then opens the ruby canopy. D-pad down is horn while seated only.

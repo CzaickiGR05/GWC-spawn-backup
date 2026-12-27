@@ -140,3 +140,6 @@ import {bindStories} from './arcs'
 bindStories(LevelManager,cast,worlds)
 import {rows as magneticLines} from './poleTalk'
 for(let [i,line,file] of magneticLines){let h=cast[i];if(h.isSpeaking){h.dialogue.vuReactions[81]=[line];h.dialogue.clips[line]=file}}
+
+import {rows as jetLines} from './skyTalk'
+for(let [i,h] of cast.entries())if(h?.isSpeaking&&![17,18,19].includes(i)){let row=jetLines.find(a=>a[0]===i);if(row){h.dialogue.vuReactions[82]=[row[1]];h.dialogue.clips[row[1]]=row[2]}}
