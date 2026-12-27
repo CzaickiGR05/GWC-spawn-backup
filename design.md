@@ -792,3 +792,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 • A New Weapon: allow standard walking and jumping during club gameplay, previously blocked by story movement gate.
 2026-12-27 • Unlikely Allies, story 18 after chapter 2. Spaces 34–35, completion bit 17. My tuning: 2 seconds per steel ring, 5 for dish. Companions assist only, never open cells or finish the vehicle. Checkpoints at estate, infiltration and lockdown. No unlocks.
 2026-12-27 — Magneto Unleashed, story 19 after 18. Isolated spaces 36–39. My tuning: five seconds per pull, eleven seconds feedback. Player-only breach, helmet and coin. Bit 18, no rewards.
+2026-12-27 — The Break: story 20 after 19, space 40. My tuning: 24/36 missiles then stray salvos and final 48. Player catches and releases, downs the trio. Completion bit 19 only; no unlocks.
