@@ -8,7 +8,7 @@ const {sin,cos,min,max,hypot:H,atan2}=Math
 const boom='cdn/sfx-supersonic-sonic-boom-thunder-crack.mp3',ice='cdn/sfx-ice-shattering-chiming.mp3'
 export function superKit(p,d,I,boxes,fish,remove){let v=p.voyage,j=p.solar??={},t=time.now,m=p.motion.move,a=p.at,s=a.space,at=(x,y,z)=>[s,x,y,z],here=at(a.x,a.y,a.z),r=mainCamera.rotation.y,k=mainCamera.rotation.x,x=-sin(r),z=-cos(r),dir=[x*cos(k),sin(k),z*cos(k)],c=mainCamera.at
 if(v.seat||j.space&&j.space!==s){p.solar=null;return}j.space=s;j.focus??=100
-function fx(i,at,w,life=.14,rot=[k,r,0],len=w){return spawn({at,solarFx:i===1?({2:6,3:7,7:8,14:10,20:11,21:12}[p.kalRig?.cut007]||1):i===2?({3:9,14:13,21:14}[p.kalRig?.cut007]||2):i,passable:true,size:[w,w,len],rotation:rot,ends:t+life})}
+function fx(i,at,w,life=.14,rot=[k,r,0],len=w){return spawn({at,solarFx:i===1?({2:6,3:7,7:8,14:10,20:11,21:12,22:15,23:16,24:17,25:18}[p.kalRig?.cut007]||1):i===2?({3:9,14:13,21:14,22:19,23:20,24:21,25:22}[p.kalRig?.cut007]||2):i===4&&p.kalRig?.cut007===25?23:i,passable:true,size:[w,w,len],rotation:rot,ends:t+life})}
 function ring(q,w,h=false){for(let i=1;i<=5;i++)fx(2,q,w*i/5,.055*i,h?[1.57,0,0]:[k,r,0])}
 function cloud(q,w,hot=false){spawn({at:q,passable:true,ends:t+.22,'fx/emit':{dust:w,glow:hot?3:.5,out:w,lasts:.34},color:hot?[.77,.2,34]:[.9,.05,210]})}
 function attack(n,R,type,q=here){let cone=type==='cold'||type==='um',um=type==='um',hit=false
