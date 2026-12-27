@@ -22,7 +22,7 @@ function sorted(list){
 }
 let ui,sky,keys=[],tab=0,chosen=0,row=[],shards=[],sig='',music,playing=-1,zoom=0,modal=false,lbo=false,openOnly=false,drag=null,offset=0,until=0,previous='',slot=0
 const field=spawn({text:'',textInput:{},style:'display:none'})
-const archive=i=>LevelManager.franchises.find(f=>f.franchiseId===worlds[i]?.profile)
+const archive=i=>LevelManager.franchises.find(f=>f.franchiseId===(worlds[i]?.id==='gotham_city'?'dc':worlds[i]?.profile))
 const centered=()=>!modal&&sortCursor<0&&row.includes(chosen)&&Math.abs(offset)<.035&&!drag?.moved&&archive(chosen)
 let ringHome
 function clear(carry=false){if(!carry)hoverSpy(false);sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];if(!carry){music?.stop(.32);playing=-1;music=null;}ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null;offset=0}
