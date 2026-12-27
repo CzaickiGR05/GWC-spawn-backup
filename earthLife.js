@@ -19,16 +19,18 @@ for(let a=0;a<count;a++){let t=(a+.5)/count,X=x+t*dx,Z=z+t*dz;if(links.some(([l,
 for(let [x,z,r] of [[-474,454,3.14159],[-434,454,3.14159],[-394,454,3.14159],[-124,867,0],[-84,867,0],[28,293,0],[88,293,0],[899,676,0],[699,-326,0],[-766,-548,0]]){put(root,186,x,4,z,r);block(root,x,3.9,z+Math.cos(r)*17.5,8,.3,35,r);put(root,176,x+11,0,z+Math.cos(r)*23,r)}
 for(let [x,z] of [[640,189],[-733,429],[971,-299],[997,668],[-846,-524]])put(root,188,x,0,z)
 for(let [x,z] of lots){if(sites.some(o=>o.x===x&&o.z===z))continue;block(root,x,3,z,96,6,96,0,true);for(let a of [-22,22])for(let b of [-22,22]){if(links.some(([l,m,h,k])=>x+a>l-34&&x+a<h+34&&z+b>m-34&&z+b<k+34))continue;let j=120+Math.abs(Math.round(x*.13+z*.23+a*.73+b*.37))%27;put(root,j,x+a,6,z+b);}}
-for(let i=0;i<440*Math.min(1,detail*detail);i++){let x=Math.sin(i*74)*570-190,z=-710+Math.cos(i*53)*226,y=elevation(x,z);if(x< -736&&z< -710||y<4||sites.some(o=>Math.hypot(x-o.x,z-o.z)<48)||links.some(([a,b,c,d])=>x>a-16&&x<c+16&&z>b-16&&z<d+16))continue;put(root,107,x,y,z)}
+for(let i=0;i<440*Math.min(1,detail*detail);i++){let x=Math.sin(i*74)*570-190,z=-710+Math.cos(i*53)*226,y=elevation(x,z);if(Math.hypot(x+780,z+660)<113||x< -736&&z< -710||y<4||sites.some(o=>Math.hypot(x-o.x,z-o.z)<48)||links.some(([a,b,c,d])=>x>a-16&&x<c+16&&z>b-16&&z<d+16))continue;put(root,107,x,y,z)}
+for(let j=0;j<96;j++){let X=(j%2?-1:1)*(10+Math.abs(Math.sin(j*78.2))*74),Z=40-((j*47)%121);if(Math.abs(X)<31&&Z<24&&Z> -25)continue;let x=-780+X,z=-660+Z,h=elevation(x,z),q=.62+.72*(.5+.5*Math.cos(j*37));let tree=put(root,190+j%5,x,h,z,j*21);tree.size=[q,q,q]}
 // Vault directly under the estate. Deck 37 m below the study.
 block(root,-780,-31.5,-700,79,1,68);put(root,112,-780,-31,-700);for(let s of [-1,1]){block(root,-780+s*38,-21,-700,1,21,68);block(root,-780,-21,-700+s*33,77,21,1)}
 platform=put(root,114,-780,6,-672)
 
 }
 function enter(o){let {x,z,k}=o,a=[];live.set(o,a);
+if(k==='manor'){put(a,200,x-14,9.5,z+22);return}
 let sign=k==='club'||k==='neon',bridge=k==='bridge',turn=bridge&&(z===600||z===-600)?1.570796:0
 put(a,200+sites.indexOf(o),x+(bridge?(turn?0:10):sign?0:-14),sign?15:bridge?12.5:9.5,z+(bridge?(turn?10:0):sign?25.95:32),turn)}
-export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage;if(!p||p.at.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if(!p.solidSurvey&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.solidSurvey=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
+export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage;if(!p||p.at.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if((!p.solidSurvey||!p.hallWinter)&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.solidSurvey=true;p.hallWinter=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
 if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=p.at,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false
 for(let o of sites){let d=Math.hypot(o.x-x,o.z-z);if(d<180&&!live.has(o))enter(o);if(d>220&&live.has(o)){for(let b of live.get(o))destroy(b);live.delete(o)}if(d<16&&y<19){inside=true;club=o.k==='club'}}
