@@ -16,7 +16,7 @@ function reset(j){j.swing=j.em=j.drive=j.aim=j.vault=j.idle=j.dash=j.shot=j.rele
 export function smash(p,dt,input,boxes,fish,remove){
  const v=p.voyage,a=p.at,m=p.motion.move,t=time.now,j=p.gamma||(p.gamma={}),r=p.strikeYaw??mainCamera.rotation.y,k=mainCamera.rotation.x
  if(p.fallState||v.seat){j.diving=false;j.smashLand=false;reset(j);return}
- let list=(a.space===4||a.space===7)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[]
+ let list=(a.space===4||a.space===7||a.space===21&&!p.voyage.story&&p.voyage.destination===10)?[...foes()]:a.space===1?boxes.map(b=>b.t).filter(Boolean):[]
  if(fish)list.push(fish)
  for(let u of near(p,95,'motorArt'))list.push(u)
  function hit(u,n,um=false){let b=boxes.find(o=>o.t===u),q=u.at;if(!q)return false
@@ -24,7 +24,7 @@ export function smash(p,dt,input,boxes,fish,remove){
   if(b){if(damageCrate(v,b,n,um)<=0){scatter(q.x,q.y,q.z,x/l,z/l,8);remove(u);b.t=null;b.resp=12}}
   else if(u===fish){damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/6),um);u.white.pain=1;if(um)u.silkStop=t+1.6}
   else if(u.jewel!==undefined){if(!realmHit(p,q.x,q.y,q.z,2,n,true,um,false,u))return false
-   if(u.at&&!u.valeDead){u.valeWind=0;u.valeNext=t+(um?2.3:1.05);u.stung=t+(um?1.48:.3);if(u.jewel!==22){let force=um?8:j.clap>t||j.combo===2?5:2;u.at.x+=force*x/l;u.at.z+=force*z/l;if(j.combo===2){let start=t,prev=0;(j.fx||=[]).push(now=>{let d=min(1,now-start),y=17*d*(1-d);if(!u.at)return false;u.at.y+=y-prev;prev=y;return d<1})}}}
+   if(u.at&&!u.valeDead){u.valeWind=0;u.valeNext=t+(um?2.3:1.05);u.stung=t+(um?1.48:.3);if(u.jewel!==22&&!u.crimeAuto){let force=um?8:j.clap>t||j.combo===2?5:2;u.at.x+=force*x/l;u.at.z+=force*z/l;if(j.combo===2){let start=t,prev=0;(j.fx||=[]).push(now=>{let d=min(1,now-start),y=17*d*(1-d);if(!u.at)return false;u.at.y+=y-prev;prev=y;return d<1})}}}
   }else rebound(p,{thing:u,x:q.x,y:q.y+.69,z:q.z,nx:-x/l,ny:.1,nz:-z/l},[x/l,0,z/l],um)
   ;
   j.hit=t+.16;return true

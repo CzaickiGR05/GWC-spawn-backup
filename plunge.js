@@ -68,7 +68,7 @@ export function plunge(p,input,boxes,fish,remove){let v=p.voyage,h=v.hero,a=p.at
  const [radius,base]=kits[h],power=h===20&&p.feral?.surge>t?base*1.35:base;sweepVU(p,a,radius,power);mark(p,d,true)
  sound(h===13?'cdn/sfx-thunder-rolling-through-a-stone-temple.mp3':h===6||h===4?'cdn/sfx-punchy-sci-fi-energy-cannon-blast-sharp-crack-low-thump.mp3':h===8||h===17||h===9?'cdn/sfx-heavy-swing-whoosh-thud.mp3':h===11||h===7||h===10?'cdn/sfx-heavy-metal-ground-slam.mp3':'cdn/sfx-heavy-body-thud-on-dirt.mp3',p,{rate:min(1.35,6/radius),gain:.92})
  spawn({at:[a.space,a.x,a.y-p.size.y*.5+.1,a.z],passable:true,'fx/emit':{dust:radius*4,out:radius,lasts:.37,fire:h===2||h===15?23:0},ends:t+.15})
- let list=a.space===7||a.space===4?foes():boxes.map(b=>b.t);if(fish)list=[...list,fish]
+ let list=a.space===7||a.space===4||a.space===21&&!p.voyage.story&&p.voyage.destination===10?foes():boxes.map(b=>b.t);if(fish)list=[...list,fish]
  for(let o of list){let b=o?.at;if(!b||o.valeDead||a.space!==b.space)continue
  let x=b.x-a.x,z=b.z-a.z,l=hypot(x,z)||.01
  if(l>radius||Math.abs(b.y-a.y)>3||raycast([a.space,a.x,a.y,a.z],[x/l,0,z/l],max(.01,l-(h===20?.88:.5)),p))continue

@@ -26,7 +26,7 @@ function danger(p,list){let a=p.at,t=time.now
  for(let f of near(a,3.2,'fx/emit'))if(f.fx.emit.fire>.54&&!f.burning)return f
 }
 export function silkFight(p,dt,input,boxes,fish,remove){
- const t=time.now,a=p.at,v=p.voyage,m=p.motion.move,c=mainCamera,r=p.strikeYaw??c.rotation.y,k=c.rotation.x,X=-sin(r),Z=-cos(r),s=p.silkKit||(p.silkKit={ammo:10,next:0,regen:0,pose:0,end:0,dodge:0,chain:0,last:-2}),list=(a.space===4||a.space===7)?foes():boxes.filter(b=>b.t?.at).map(b=>b.t)
+ const t=time.now,a=p.at,v=p.voyage,m=p.motion.move,c=mainCamera,r=p.strikeYaw??c.rotation.y,k=c.rotation.x,X=-sin(r),Z=-cos(r),s=p.silkKit||(p.silkKit={ammo:10,next:0,regen:0,pose:0,end:0,dodge:0,chain:0,last:-2}),list=(a.space===4||a.space===7||a.space===21&&!p.voyage.story&&p.voyage.destination===10)?foes():boxes.filter(b=>b.t?.at).map(b=>b.t)
  if(fish)list.push(fish)
  const gw=v.hero===14
  function stage(k,d){return spawn({at:[a.space,a.x,a.y-.89,a.z],size:[3.125,3.125,3.125],rotation:[0,p.rotation.y,0],passable:true,encore:k,ends:t+d})}
@@ -40,7 +40,7 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  let wrapped=stacks>=4||um
  o.silkStop=max(o.silkStop||0,t+(wrapped?3.6:counter?1.28:web?.16:.36));o.valeWind=0
  if(wrapped){o.silkHits=0;if(o.silkAir){o.at.y=o.silkAir.floor;b=point(o)}o.silkAir=null;bind(o,3.6)}
- else if(!web&&!(o.cocoon?.at)&&(hit===2||o.silkAir))o.silkAir={start:t,span:1.25,height:2.25,floor:o.silkAir?.floor??o.at.y}
+ else if(!o.crimeAuto&&!web&&!(o.cocoon?.at)&&(hit===2||o.silkAir))o.silkAir={start:t,span:1.25,height:2.25,floor:o.silkAir?.floor??o.at.y}
  else if(web&&!o.cocoon?.at)fx(2,b,[2.65,.25+.21*stacks,1.82],.53,o.rotation.y)
  }else if(counter){o.valeWind=0;o.silkStop=t+.88}
  if(o.jewel<20)n=um?80:web?6:18
@@ -83,7 +83,7 @@ export function silkFight(p,dt,input,boxes,fish,remove){
  sound(final?'cdn/sfx-loud-punk-crash-cymbal-and-kick-drum.mp3':i%4===0?'cdn/sfx-punchy-rock-kick-drum-single-hit.mp3':i%2===0||i>18?'cdn/sfx-tight-punk-snare-drum-hit.mp3':'cdn/sfx-short-closed-hi-hat.mp3',p,{gain:final?1:.65,rate:i>18?1.32-i*.015:1})
  for(let o of list){if(!o.at||o.valeDead||dist(a,point(o))>(final?19:14))continue
  if(o.white||o.jewel===22){if(!s.bosses.has(o)){s.bosses.add(o);impact(o,3)}continue}
- if(o.jewel===20||o.jewel===21){o.silkStop=t+.56;o.valeWind=0;let b=o.at;if(i%4===0)o.silkAir={start:t,span:.49,height:final?3:1.3,floor:o.silkAir?.floor??b.y};let d=hypot(b.x-a.x,b.z-a.z)||1;b.x+=(b.x-a.x)/d*(final?4:.05);b.z+=(b.z-a.z)/d*(final?4:.05);realmHit(p,b.x,b.y+1,b.z,1,final?48:1,true,true,false,o)}else if(final)impact(o,3)
+ if(o.jewel===20||o.jewel===21){o.silkStop=t+.56;o.valeWind=0;let b=o.at;if(!o.crimeAuto){if(i%4===0)o.silkAir={start:t,span:.49,height:final?3:1.3,floor:o.silkAir?.floor??b.y};let d=hypot(b.x-a.x,b.z-a.z)||1;b.x+=(b.x-a.x)/d*(final?4:.05);b.z+=(b.z-a.z)/d*(final?4:.05)}realmHit(p,b.x,b.y+1,b.z,1,final?48:1,true,true,false,o)}else if(final)impact(o,3)
  }}}}
  else if(s.pose===20){m.x=m.z=0;m.vy=8.1*cos(u*3.14159);p.rotation.y=s.turn+6.283*u*u*(3-2*u)
  while(u>.21+s.volley*.009&&s.volley<66){let i=s.volley++,az=i*2.4,y=((i*31)%66)/33-1,d=Math.sqrt(1-y*y)*10;let dir=[sin(az)*d*.1,y,cos(az)*d*.1],h=catchSilk(p,a,dir,10,true);if(h)stick(a.space,h,dir,true);thread(wrist(p,i%2),h||{x:a.x+sin(az)*d,y:a.y+y*10,z:a.z+cos(az)*d},.19,.245)}
