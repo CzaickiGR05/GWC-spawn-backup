@@ -1,72 +1,72 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2945,
-  "updatedAt": "2026-12-27T01:16:57.633Z",
-  "summary": "Gannon’s World Collider combines franchise free roam, character and vehicle systems, and per-player campaigns. New space 7 is Asteroid M; Superman’s cast-31 Supermobile is a bespoke flying VTOL, alongside Magneto’s Magna-Car.",
+  "basedOnSpecVersion": 2955,
+  "updatedAt": "2026-12-27T04:32:55.072Z",
+  "summary": "Gannon’s World Collider joins franchise free roam, character and vehicle systems, and per-player campaigns. catalog.js now routes DC Earth into space 21, where a procedural archipelago, landmark travel, local traffic and hero-specific interactions are built from shared atlas data.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity Island free roam; land/ground.js terrain, shore, pier and harbor; cove.js uses the beach for rescue.",
-    "space 7 - Asteroid M Marvel sandbox; orbitM.js builds the orbital station from mRock.js/mPane.js around orbitSite.js coordinates; Brotherhood pad, runway, sanctuary and interactive gravity/scan/shield/lift controls.",
+    "space 1 - Amity Island free roam; land/ground.js terrain, beach, pier and harbor; cove.js uses the beach for rescue.",
+    "space 7 - Asteroid M Marvel sandbox; orbitM.js builds orbital station from mRock.js/mPane.js around orbitSite.js coordinates; Brotherhood pad, runway and gravity/scan/shield/lift controls.",
     "spaces 16–20 - Jaws story stages: First Light, cove, offshore wreck, Break the Radio and One Shot; firstLight.js, cove.js, nightWatch.js, hunt.js, oneShot.js.",
     "spaces 2, 3, 5, 12 - title/arrival, cast/profile, fitting and world-selector staging; titles.js, select.js, fitting.js and orrery.js.",
     "spaces 21–27 - Spider-Man chapters: Bonesaw, Midtown chase, Neighborhood Watch, Festival, Goblin’s Ultimatum and Bridge; threeMinutes.js, avenue.js, impact.js, watch.js, festival.js, ash.js, river.js.",
-    "spaces 28–40 - X-Men: First Class chapters 1–5; gesell.js, club.js, allies.js, tide.js and divide.js stage Villa Gesell, Miami, Westchester/CIA, Cuba and Shaw with bespoke terrain/art.",
-    "spaces 14–15 - Bond/Municiberg survey destinations; municipal.js and district007.js build city and parcels, with Bond's isolated stage in 15.",
-    "Standalone destinations and campaign chapters are selected through catalog.js, arcs.js and roam.js rather than a persistent hub."
+    "spaces 28–40 - X-Men: First Class chapters 1–5; gesell.js, club.js, allies.js, tide.js and divide.js stage Villa Gesell, Miami, Westchester/CIA, Cuba and Shaw.",
+    "spaces 14–15 - Bond/Municiberg survey destinations; municipal.js and district007.js build city/parcels, with Bond's isolated stage in 15; catalog.js/arcs.js/roam.js route standalone destinations and campaigns.",
+    "space 21 - DC Earth, destination 10; dcAtlas.js defines island sites, links and elevation; earthLife.js builds Metropolis/Gotham landmarks, roads, traffic and interactions; earthSea.yml supplies deep surrounding water."
   ],
   "kit": [
-    "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js dash purple glass/#c99cff; showroom.js uses glass vehicle-catalog cards.",
-    "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js campaign catalog, leadStage.js, pad.js HUD, chart.js map and showroom.js; arcs.js binds campaigns.",
+    "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js dash purple glass/#c99cff.",
+    "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js campaign catalog, leadStage.js, pad.js HUD, chart.js travel map, showroom.js vehicle cards and orrery.js world selector.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast includes Magneto 30 and Superman 31 (25 skins); kent.js selects hope.js/legacyEl.js/steelEl.js rigs; motorArt.js/sculpt() catalogs vehicles, including Supermobile 82 and Magna-Car 81.",
-    "Pictures - fitting.js busts and campaign photo cards; catalog.js world logos; example cdn/image-u2m7ajrm5.webp.",
-    "Sounds - heroMix.js/speechMix.js voice bus; skyTalk.js maps speaking cast to Supermobile 82 dialogue; new vehicle cue cdn/sfx-powerful-flying-jet-roar-loop.mp3; *Lines.js and lib/sound handle chapter voices.",
-    "Effects/materials - motorArt.js shares PBR surfaces/textures with hologram.js, rolling.js, vuDisplay.js and coach.js; mRock.js uses stone/iron PBR, blueJet.js builds vehicle 82, rubyJet.js canopy; solarFx.js and fx/emit add powers/air.",
-    "Repeated play parts - garage.js deploys/drives VUs; kryptonJet.js VTOL, lift, boost and punching-fist strike; runningLight.js shares vehicle lamp/beacon/siren controls; Magneto stories use checkpoints, objectives, combat and HUD."
+    "Characters/models - catalog.js cast includes Magneto 30 and Superman 31 (25 skins); kent.js selects hope.js/legacyEl.js/steelEl.js rigs; motorArt.js/sculpt() catalogs VUs including Supermobile 82 and Magna-Car 81.",
+    "Pictures - fitting.js busts and campaign photo cards; catalog.js world logos; DC Earth logo cdn/image-u95asc4hc.webp.",
+    "Sounds - heroMix.js/speechMix.js voice bus; skyTalk.js maps Supermobile 82 dialogue; earthLines.js maps cast reactions to voice clips; earthLife.js supplies DC Earth music and location loops.",
+    "Effects/materials - dcForm.js builds indexed DC landmarks with iron/brick/stone/oak PBR surfaces; motorArt.js shares vehicle materials/shader; solarFx.js and fx/emit supply powers and air.",
+    "Repeated play parts - garage.js deploys/drives VUs; kryptonJet.js VTOL/lift/boost/fist strike; runningLight.js vehicle lamps/beacons/sirens; chart.js DC landmark fast travel and earthLife.js proximity interactions."
   ],
   "roots": [
-    "world.yml - ordered scene/world tools; orbitM before lib/land; loadVU before garage, pod after garage; kryptonJet follows garage; dive before xrDrive/qDrive; regent then kent; rewind last.",
+    "world.yml - ordered tools; earthLife precedes lib/land; loadVU before garage, pod and kryptonJet after garage; dive before xrDrive/qDrive; rewind last.",
     "you.yml - per-player walk/voyage/body and vehicle input properties; player starts at [2,0,900,0], with skyKeys controls.",
     "eye.js / follow.js - local camera and routing among foot, passage and worlds; follow.js supports Spider-Man case-camera and Superman shoulder framing.",
-    "land/ground.js - shared terrain and surfaces; spaces 14–20 use survey, First Light, cove, offshore wreck, gale and goldSea environments.",
-    "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js and orrery.js - title, selector, campaign catalog, HUD and map screens.",
+    "land/ground.js and relief.js - shared terrain/surfaces and local relief; dcAtlas.js supplies space-21 elevation; spaces 14–20 use survey, Jaws and story environments.",
+    "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js and orrery.js - title, selectors, campaign catalog, HUD and maps.",
     "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
-    "voyage.js - per-player destination and transfers; destination 9 enters Bond scene 15 through transitGlass.js arrival gating.",
-    "roam.js - dispatches LevelManager stories; Spider-Man chapters 11–15, Magneto stories 16–20 route to bespoke handlers."
+    "voyage.js / roam.js - per-player destination/transfers and LevelManager story dispatch; destination 10 remains directly in space 21 without a glass transition.",
+    "dcAtlas.js / earthLife.js / dcForm.js - space-21 site, link and elevation data; local world builder places its indexed scenery, collisions and traffic."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Magna-Car 81, Supermobile 82; campaign records and character-specific VU dialogue.",
+    "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Magna-Car 81, Supermobile 82; DC Earth destination 10 and cast world reactions.",
     "fleet.js - vehicle records and lookup/browse; 81 is Magneto's magnetic road car, 82 Superman's air/VTOL craft; garage.js and showroom.js consume it.",
     "arcs.js / chapterView.js - bindStories creates franchises, campaign/level records, gates, route IDs and thumbnailAsset metadata for storyDesk.js/storyPC.js.",
     "campaignArt.js - campaign title aliases, release years and cover URLs; arcs.js normalizes titles/posters and DC campaign posters.",
-    "kal.js - Superman cast[31], 25 skin records and skinReactions; imports elTalk.js, steelTalk.js and shardTalk.js reaction/voice maps.",
-    "skyTalk.js - character-indexed Supermobile 82 ride lines and voice clips; catalog.js attaches dialogue.vuReactions[82].",
-    "orbitSite.js - Asteroid M space-7 origin X/Y/Z and berth(x,z,y) test; orbitM.js and chassis.js use its placement coordinates.",
-    "motorArt.js - shared sculpted VU catalog, PBR surfaces/textures and shared shader; imported by rolling.js, hologram.js, vuDisplay.js and coach.js."
+    "kal.js - Superman cast[31], 25 skin records and skinReactions; imports elTalk.js, steelTalk.js and shardTalk.js reaction/voice maps; DC Earth Fortress profile is assigned by catalog.js.",
+    "dcAtlas.js - named sites, fast-travel categories, island elevation and road links; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it.",
+    "earthLines.js - cast-indexed DC Earth dialogue text and CDN voice clips; catalog.js assigns each as a world reaction.",
+    "motorArt.js - shared sculpted VU catalog, PBR surfaces/textures and shader; imported by rolling.js, hologram.js, vuDisplay.js and coach.js."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
-    "walk.js on you.yml - movement/jump/swim fields and impact range; writes player position and floor/contact state; routes hero 31 airborne flight to solarFlight.js.",
-    "skyKeys.js on you.yml - per-player rise, sink, jet and bell inputs for Supermobile; starts map Space/PadA, Ctrl/PadB, Shift/PadL3 and H/PadDown.",
+    "walk.js on you.yml - movement/jump/swim and floor contact; writes player position/contact state; DC Earth's dcFast boosts pace and its deep sea floor has a dedicated movement case.",
+    "skyKeys.js on you.yml - per-player rise, sink, jet and bell inputs for Supermobile; starts map Space/PadA, Ctrl/PadB, Shift/PadL3 and H horn.",
     "catalog.js / arcs.js - franchise, cast and campaign metadata, prerequisites and LevelManager routes; campaign completion reads/writes player voyage progress.",
     "garage.js - vehicle seat/drive session and handling; showroom.js selects/deploys; kryptonJet.js owns Supermobile 82 flight controls, HUD, boost, shield, lamp and fist strike.",
     "runningLight.js - shared VU light/beacon/siren behavior; podKeys.js supplies per-player Magna-Car controls.",
-    "orbitM.js - space-7 Asteroid M geometry, local switches and interaction flow; writes gravity/scan/overdrive state and places temporary warp/lift effects.",
-    "gesell.js / club.js / allies.js / tide.js / divide.js - p.inquiry stage, checkpoints, actors/props, timers, combat, objectives, dialogue and results for Magneto stories 16–20."
+    "earthLife.js - local space-21 scenery, traffic, site triggers, audio and temporary effects; dcForm.js draws local u16-indexed landmark forms.",
+    "chassis.js - shared pavement lookup and vehicle contacts; in space 21 it reads dcAtlas.js links/elevation and treats linked roads as level pavement."
   ],
   "flows": [
-    "world.yml → ordered scene/world tools; orbitM before lib/land; loadVU before garage, pod after garage, kryptonJet after garage; dive before xrDrive/qDrive; rewind last.",
+    "world.yml → ordered tools; earthLife before lib/land; loadVU before garage, pod and kryptonJet after garage; dive before xrDrive/qDrive; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers into play.",
+    "catalog.js → DC Earth destination 10, space 21, sites as fastTravel/OWLs and cast[31] Fortress of Solitude landmark metadata.",
+    "dcAtlas.js → earthLife.js builds named sites/road links; dcForm.js draws indexed site forms; land/ground.js elevation, chassis.js pavement and chart.js pins share the same atlas.",
+    "chart.js → pins(dcAtlas.js sites) and counts/selection; go on a space-21 pin writes player at and rotation, with stop elevation from the pin record.",
+    "roam.js → space-21 respawn preserves destination 10; voyage.js maps space 21 to that destination and omits its glass-entry transition.",
+    "earthLife.js → proximity triggers write short-lived dcFast for Flash, restore Superman HP/charge at Fortress, toggle Bat-Signal and spawn location sounds/effects.",
+    "profiles.js → dc_earth light and hover bleed for space 21; look.js shades the DC Earth view using camera.space 21.",
     "roam.js opens storyDesk.js → catalog.js franchises/campaigns from arcs.js; LevelManager dispatches chapter customSceneOrOverrideId to handlers.",
     "storyDesk.js/storyPC.js → chapterView.view for campaign/chapter images; storyReel.js draws campaign cards from posterAsset, including DC covers from arcs.js.",
-    "arcs.js registers X-Men First Class chapters 1–5; prerequisiteLevelId gates progression and completion bits advance after each story.",
-    "roam.js routes xmen_fc_ch3_unlikely_allies → allies.js spaces 34–35; schoolArt.js builds Westchester/CIA scene actors.",
-    "roam.js routes xmen_fc_ch4_magneto_unleashed → tide.js spaces 36–39; coastArt.js/surfCuba.js build Cuban surf, submarine and Shaw finale.",
-    "roam.js routes xmen_fc_ch5_the_break → divide.js; writes p.inquiry and stages chapter combat in space 40.",
-    "gesell.js/club.js/allies.js/tide.js/divide.js → *Lines.js records; dialogue and CDN voice clips feed lib/sound captions/playback.",
-    "catalog.js imports kal.js as cast[31]; skyTalk.js adds cast-specific VU 82 lines; showroom.js uses fleet.js and vuDisplay.js, then garage.js deploys the selected model.",
-    "garage.js dispatches motorArt 82 to kryptonJet.vtol(); driveView.js frames it, chassis.js skips ordinary wheel contacts, damage.js applies shield reduction; motorArt.js delegates mesh generation to blueJet.jet()."
+    "garage.js dispatches motorArt 82 to kryptonJet.vtol(); driveView.js frames it, chassis.js skips ordinary wheel contacts, damage.js applies shield reduction; motorArt.js delegates mesh to blueJet.jet()."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; solarFlight.js gives Superman jump-launched hover, bank, pitch, thrust and brake dynamics.",
@@ -75,20 +75,20 @@
     "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js and islandTailoring.js - rigs/animation vary by character/skin; Superman body and face vary by skin slot/model family.",
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
-    "gesell.js / club.js / allies.js / tide.js / divide.js - checkpointed Magneto stealth, ally assistance, magnetic prop combat, guards, boss waves, objectives and retries vary by chapter.",
-    "garage.js / chassis.js / pod.js / kryptonJet.js - fleet-specific handling; Magna-Car 81 magnetic road drive, Supermobile 82 VTOL boost/lift and alternating fists."
+    "dcAtlas.js / earthLife.js / dcForm.js - space-21 islands, sites and indexed landmarks vary by site kind; proximity activations include Fortress recovery, Bat-Signal and Flash speed.",
+    "garage.js / chassis.js / pod.js / kryptonJet.js - fleet-specific handling; Magna-Car 81 magnetic road car, Supermobile 82 VTOL boost and alternating fists."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
     "tailoring.js"
   ],
   "migrationNotes": [
-    "007 franchise profile james_bond_007 uses logical playSpaceId 14, isolated stage007=15; destination index is 9.",
-    "Tool order matters: orbitM before lib/land; scene builders before municipal.js; contact007 after station007; loadVU before garage; pod after garage; kryptonJet after garage; rewind last.",
+    "007 franchise profile james_bond_007 uses logical playSpaceId 14, isolated stage007=15; destination index is 9; DC Earth is destination 10 and space 21.",
+    "Tool order matters: earthLife before lib/land; scene builders before municipal.js; contact007 after station007; loadVU before garage; pod and kryptonJet after garage; rewind last.",
     "Municiberg coordinates use metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, streets, coast, stops and Parr lot share meter-space.",
     "Magneto roster 30; First Class stories 16–20 use xmen_fc_ch5_the_break for chapter 5 in space 40; keep LevelManager route IDs/completion bits aligned.",
-    "Superman cast 31 has 25 skins: slot 1 hope.js, slots 2–11 legacyEl.js, 12+ steelEl.js; kent.js independent rig parts remain after regent.js.",
-    "Vehicle 82 is Supermobile VTOL: garage.js dispatches to kryptonJet.js, driveView.js owns its camera framing, skyKeys.js bindings include Shift boost and H horn; keep type-82 hooks and fleet record aligned."
+    "Superman cast 31 has 25 skins: slot 1 hope.js, slots 2–11 legacyEl.js, 12+ steelEl.js; kent.js independent rig parts remain after regent.js; Fortress site interaction restores HP/charge.",
+    "DC space 21 movement, terrain and chart share dcAtlas.js coordinates; water lies at -48 and sea chart pins use -46.8; preserve linked-road pavement handling in chassis.js."
   ],
-  "basedOnManifest": "1e578b10dbc8fe43bc30d501062e6ab25f688ab612bbdd4804e386719cd455c4"
+  "basedOnManifest": "f6593299a702605ac4f1b7ed3c15703c5ec23c227367baf9596a3c0d2fbf9408"
 }
