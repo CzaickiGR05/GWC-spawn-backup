@@ -29,7 +29,8 @@ export function beginHarbor(p,num){
  s.contact=(pt,r,n,u,pull)=>contact(p,s,pt,r,n,u,pull)
  s.stun=()=>{s.freeze=s.t+2.5;if(pier){s.chill=s.t+9;s.flash('BAT-CRYO   /   FUSE FROZEN',2.5)}else{s.breachShield=s.t+9;s.flash('PREP TIME   /   SHIELD DOWN')}}
  s.aimAt=(O,D,hook)=>{let best=null,m=1.42,a=p.at;function goal(x,y,z,tag,bias){let u=x-O[1],v=y-O[2],w=z-O[3],l=H(u,v,w),dot=(D[0]*u+D[1]*v+D[2]*w)/l,err=(1-dot)*l/(1+l*.031)*bias+.002*l;if(l<=(hook?90:85)&&dot>.36&&err<m){best=P(x,y,z).concat([l,tag]);m=err}}
- if(hook){if(!pier&&(a.y<1.7||p.motion.move.swims)){let z=max(-21,min(21,a.z-s.deckZ))+s.deckZ,x=a.x>0?4:-4,l=H(x-a.x,5-a.y,z-a.z);if(l<90)return P(x,6,z).concat([l,'deck'])}
+ if(hook&&s.phase&&a.y>1.7&&!pier&&a.y<8.44&&H(a.x,a.z-s.deckZ+7)>4){let x=-a.x,z=s.deckZ-7-a.z,l=H(x,z);if((x*D[0]+z*D[2])/l>.66&&D[1]>-.45){s.towerHook=true;return P(0,11.7,s.deckZ-7).concat([H(l,11.7-a.y),'tower'])}}
+ if(hook){s.towerHook=false;if(!pier&&(a.y<1.7||p.motion.move.swims)){let z=max(-21,min(21,a.z-s.deckZ))+s.deckZ,x=a.x>0?4:-4,l=H(x-a.x,5-a.y,z-a.z);if(l<90)return P(x,6,z).concat([l,'deck'])}
  for(let q of s.anchors)if(H(q[0]-a.x,q[2]-a.z)>3)goal(...q,'deck',pier?.48:.21)}
  for(let q of s.nodes)if(q.hp>0&&(!hook||q.actor))goal(q.x,q.y,q.z,'',hook?2:q.kind==='VALVE'?.33:1);return best}
  s.runKit=(I,d)=>{p.caseCam=null;nightKit(p,d,I,[],null,()=>{});let m=p.motion.move;if(m.swims&&p.dark?.hook&&p.at.y>-.25){m.swims=false;m.airborne=true;m.vy=10;p.at.y=.44}melee(p,s,d)}
@@ -39,10 +40,10 @@ export function beginHarbor(p,num){
  panel66(s);if(pier)setPier(p,s);else setBay(p,s)
 }
 function leave(p,s,k){draw(p,null,true);resetKit(p);dropWard(s.robin);for(let o of s.props.reverse())if(o.at||o.style!==undefined)destroy(o);for(let q of s.fx)if(q.o.at)destroy(q.o);for(let a of [s.voice,s.song,s.sea,s.loop,s.band])a?.stop(.12);let v=p.voyage;v.activeSkinIds=s.before;v.mode=3;v.story=v.hit=v.cool=0;v.singlePerspective=false;p.inquiry=p.caseCam=null;p.touchWing=false;mainCamera.eye.look.turn=s.look[0];mainCamera.eye.look.tilt=s.look[1];if(k===1)beginHarbor(p,s.num)}
-export function harborStory(p,d,k){let s=p.inquiry,v=p.voyage;s.hide();if(v.mode===4){if(k===0)v.mode=3;else if(k===1||k===2)leave(p,s,k);return}
+export function harborStory(p,d,k){let s=p.inquiry,v=p.voyage;s.hide();if(v.mode===4){if(k===0){v.mode=3;if(s.hold){s.lock(...s.hold);s.hold=null}};else if(k===1||k===2)leave(p,s,k);return}
  let use=v.use.pressed||s.ui[4].press.pressed;if(s.win){if(use||v.ok.pressed){leave(p,s,0);p.returnDesk=true;return}hud(p,s);return}
- let I=draw(p,null,!!s.out);if(v.pause.pressed||I.pause){v.mode=4;draw(p,null);return}
- let t=s.t+=d;s.prompt=s.alert=s.hint='';s.goal=null;v.hit=max(0,v.hit-d);s.sink=p.skyKeys.sink.held||v.magDown.held||v.umR.held&&!v.umL.held||s.ui[5].press.held
+ let I=draw(p,null,!!s.out);if(v.pause.pressed||I.pause){s.hold=[p.at.x,p.at.y,p.at.z,p.rotation.y];v.mode=4;draw(p,null);return}
+ let t=s.t+=d;s.prompt=s.alert=s.hint='';s.goal=null;s.cradling=false;v.hit=max(0,v.hit-d);p.shoulder=!s.pilot&&(v.lt.held||v.aim?.held||I.focusGun||p.touchAim||!!(pointer.buttons&2));s.sink=p.skyKeys.sink.held||v.magDown.held||v.umR.held&&!v.umL.held||s.ui[5].press.held
  if(t>s.until&&s.queue.length){let [name,text,url,len]=dialogue[s.queue.shift()];s.caption=name+'   '+text;s.voice=sound(url,undefined,{gain:mainCamera.eye.dialogueLevel.value,group:'voice'});s.until=t+len+.27}s.song.gain=t<s.until?.068:.155
  s.skip=use||v.ok.pressed||p.walk.jump.pressed||I.fire||I.fight||v.fire.held||v.fight.pressed||abs(p.walk.move.forward)+abs(p.walk.move.right)>.18
  if(s.num===24)runPier(p,s,d,I,use);else runBay(p,s,d,I,use)
@@ -58,6 +59,6 @@ function hud(p,s){let t=s.t,v=p.voyage,[x,y,w,h]=canvas.safeArea,small=w<715,tou
  if(s.hint&&!touch)put(7,s.hint,center+pane+`bottom:${s.pilot?18:59}px;font-size:12px;color:#b3faff;`)
  if(touch&&(s.pilot||p.motion.move.swims))put(5,'DIVE',pane+'right:124px;bottom:105px;pointer-events:auto;padding:14px;')
  }
- if(s.prompt)put(4,(touch?'':pad?'△   ':'E   ')+s.prompt,center+pane+`bottom:${touch?'37%':'20%'};border-left:4px solid ${hot};pointer-events:auto;cursor:pointer;padding:12px 16px;`)
+ if(touch&&s.play&&pier&&!s.out)put(6,'RUN',pane+'left:14%;bottom:39%;pointer-events:auto;padding:12px;');if(s.prompt)put(4,(touch?'':pad?'△   ':'E   ')+s.prompt,center+pane+`bottom:${touch?'37%':'20%'};border-left:4px solid ${hot};pointer-events:auto;cursor:pointer;padding:12px 16px;`)
  if(s.until>t&&!v.hideDialogue)put(12,s.caption,center+pane+`${touch&&small&&s.play&&!s.out?'top:27%;':'bottom:'+(!s.play||s.out?'5%':touch?'16%':'26%')+';'}max-width:${small?'72%':'58%'};`)
 }
