@@ -1,6 +1,6 @@
 export function vault(g,i,{box:b,p,rod:r,C,M,S,iron,side}){
 const blue=()=>C('#63dcff',null,1.45),steel=()=>C('#435576',M),rock=()=>C('#393746',S),ring=(x,y,z,R,t)=>g.torus([x,y,z],[0,1,0],R,t,48)
-if(i===116){rock();b(0,-.6,0,2,9,14);for(let j=-5;j<=5;j++)p(1,0,j*1.18,1.45,9,.85,6);iron();b(-1,0,0,.4,8,12);return}
+if(i===116){rock();b(0,-.6,0,2,9,14);for(let j=0;j<32;j++){C(j%2?'#46434a':'#393845',S);g.sphere([1,1+(j%4)*2.1,(Math.floor(j/4)-3.5)*1.82],[1.1+.59*Math.sin(j*12),1.95,1.83],6)}iron();b(-1,0,0,.4,8,12);return}
 // Radial deck and two spans, with the landing clear to the shaft.
 steel();b(0,-.62,20,6,.62,22);b(-17,-.66,0,14,.66,5);b(-23,-.8,0,9,.8,27);b(13,-.6,0,9,.6,10);p(0,-.82,0,12.23,.82,12.23,64)
 for(let R of [11.8,12.2]){blue();ring(0,-.28,0,R,.074)}
@@ -19,5 +19,5 @@ iron();p(0,0,-6.9,.33,.6);b(0,.55,-6.9,1.26,.25,1.24,.1);b(0,.6,-6.36,1.17,1.6,.
 side(s=>{steel();for(let j of [-1,1])r([s*10,-.6,j*5],[s*6,-9,j*3],.48);for(let j=0;j<3;j++)r([s*(3+j),12,-1],[s*(4+j),33,-1],.09)})
 for(let j=-2;j<=2;j++){let z=j*5;iron();b(-24,0,z,4,5,4.92,.18);blue();b(-21.96,4.48,z,.14,.11,4);steel();p(-21.6,0,z,1.54,.32);C('#111624',M);g.sphere([-21.6,2.46,z],[.5,.84,.72],14);p(-21.6,3.14,z,.38,.67);side(s=>{p(-21.6,.29,z+s*.35,.26,1.8);p(-21.6,2,z+s*.78,.21,1.05);p(-21.6,3.73,z+s*.25,.13,.47,0);blue();b(-21.24,3.47,z+s*.13,.05,.047,.14);iron()})}
 // east ramp, local x from the hub
-let H=x=>Math.min(37,Math.max(0,(x-40)*.37));for(let x=16;x<168;x+=4){let y=H(x),Y=H(x+4);C('#414959','tarDC');g.hull([x,x+4].flatMap(u=>[-5,5].flatMap(z=>[[u,H(u)+.04,z],[u,H(u)-.65,z]])));side(s=>{blue();if(x<140)r([x,y+.08,s*4],[x+3.6,y+.08+.9*(Y-y),s*4],.054);if(x>=40&&x<140){steel();p(x,y,4.86*s,.21,6.3);r([x,y+6.3,s*4.86],[x,y+7,0],.28);blue();r([x,y+5,s*4.6],[x+3.6,y+5+.9*(Y-y),s*4.6],.09)}})}
+let H=x=>Math.min(37,Math.max(0,(x-40)*.37));for(let x=16;x<140;x+=4){let y=H(x),Y=H(x+4);C('#414959','tarDC');g.hull([x,x+4].flatMap(u=>[-5,5].flatMap(z=>[[u,H(u)+.04,z],[u,H(u)-.65,z]])));side(s=>{blue();if(x<132)r([x,y+.08,s*4],[x+3.6,y+.08+.9*(Y-y),s*4],.054);if(x>=40&&x<136){steel();p(x,y,4.86*s,.21,6.3);r([x,y+6.3,s*4.86],[x,y+7,0],.28);blue();r([x,y+5,s*4.6],[x+3.6,y+5+.9*(Y-y),s*4.6],.09)}})}
 }
