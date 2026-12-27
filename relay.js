@@ -72,7 +72,7 @@ export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,re
  if(!ready||s||v.seat||p.deck)p.swapPending=false
  const trigger=p.swapPending&&hold.held&&hold.time>=.3
  if(hold.released){p.wheelTap=!!p.swapPending;p.swapPending=false}
- hot.style=ready&&!s?abs+mid+font+`right:calc(env(safe-area-inset-right) + 10px);bottom:${touch?Math.min(286,Math.max(263,canvas.height-105)):64}px;z-index:38;${smokedPanel}border:1px solid #9ac7dc66;border-radius:3px;color:#dff5ff;font-size:12px;height:${touch?44:26}px;padding:0 12px;cursor:pointer;`:'display:none'
+ hot.style=ready&&!s?abs+mid+font+`${touch&&h<495?'left:15px;top:10px;':`right:calc(env(safe-area-inset-right) + 10px);bottom:${touch?286:64}px;`}z-index:38;${smokedPanel}border:1px solid #9ac7dc66;border-radius:3px;color:#dff5ff;font-size:12px;height:${touch?44:26}px;padding:0 12px;cursor:pointer;`:'display:none'
  hot.text=touch?'SWAP':v.padCheck.label&&!v.seat&&!p.deck?'HOLD ↓   SWAP':'X   SWAP'
  if(!ready){if(s)close(p);return false}
  remember(v)
