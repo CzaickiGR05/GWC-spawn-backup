@@ -17,6 +17,6 @@ if(k===8){g.emissive(C,2).color(C).torus([0,0,0],[0,1,0],1,.012,90);return}
 if(k===9){B(Y,0,0,0,4,.42,.47);for(let i=-1.8;i<2;i+=.63)B(D,i,0,0,.29,.45,.5);return}
 if(k===10){B(R,0,0,0,1.4,1.6,1.4);B(D,0,0,.71,1,1,.1);B(Y,0,0,.8,.24,.73,.16);return}
 if(k===11){g.emissive(R,3);B(R,0,0,0,.18,.09,1);return}
-if(k===12){g.emissive(W,1);O(W,0,0,0,[.32,.084,.75]);return}
+if(k===12){g.emissive('#b3ebff',.16);for(let i=1;i<=14;i++){let h=.035+.07*Math.abs(Math.cos(i*3));g.color(i%2?'#afe6ed':'#fffdf1').sphere([.29*Math.sin(i*9),.053*Math.cos(i*7),.53*Math.cos(i*4)],[h,.036,h*1.34],6)};return}
 if(k===13){g.emissive(R,5);B(R,.17,1.16,1,.24,.12,.06)}
 })}
