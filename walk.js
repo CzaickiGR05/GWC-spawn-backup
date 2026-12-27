@@ -106,7 +106,7 @@ export function step(own, dt) {
     let a=own.at,c=60*Math.floor(a.x/60)+30,u=a.x-c,v=a.z-(a.z<0?-73:91);if(Math.abs(u)>7.75)u-=Math.sign(u)*15.5
     if(Math.abs(u)<5.1&&Math.abs(v)<2.6&&((Math.abs(u)>4.51&&u*go.x>1)||(Math.abs(v)>2.01&&v*go.z>1))){go.vy=0;go.swims=false;go.airborne=true;a.y=4.12+own.size.y*.5;own.dip=null;if(Math.abs(v)>2.01&&v*go.z>1)a.z+=Math.sign(v)*(2.96-Math.abs(v));else a.x+=Math.sign(u)*(5.47-Math.abs(u))}
   }
-  waterMove(own,dt,move);
+  if(own.at.space===21&&own.at.y< -34&&Math.hypot(own.at.x-900,own.at.z-1740)<27){go.swims=false;go.y=0;own.dip=null;if(own.at.y< -48+own.size.y*.5+.14){own.at.y=-48+own.size.y*.5+.08;go.airborne=false;go.vy=Math.max(0,go.vy)}}else waterMove(own,dt,move);
   if(submergedJason&&go.swims){
     own.jOnBed=go.y<0&&own.at.y-bedY>go.y*dt*.48
     if(own.jOnBed&&own.jLeap){own.jLeap=null;own.jLand=time.now;bubbles(own.at,7,-.78)}
