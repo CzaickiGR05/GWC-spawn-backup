@@ -159,7 +159,7 @@ if(p.inquiry){let k=overlay(p,n),chapter=v.story,toMenu=k===2;if(k===3)k=2;if(k=
  if(v.hero===3)v.parkerHours+=dt/3600;if(v.hero===6)v.scottHours+=dt/3600;if(v.hero===5)v.doomHours+=dt/3600;if(v.hero===1)v.hours+=dt/3600
  const button=f.use||v.use.pressed;if(button&&near?.wear){wearMark(p,rackHero,near.wear);sound('cdn/sfx-heavy-brass-latch-click.mp3',null,{rate:1.35});tell('HALL OF ARMOR   /   '+near.wear.name+'   •   Equipped',2);return}if(button&&near?.note){tell(near.note,5);sound('cdn/sfx-heavy-brass-latch-click.mp3');return}if(button&&near?.lift){detachWeb(p);p.at=near.lift;p.rotation.y=near.r;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.turn=near.r;c.eye.look.tilt=0}sound(near.name.startsWith('Elevator')?'cdn/sfx-modern-lift-ascending-ding-then-doors-glide-open.mp3':'cdn/sfx-short-sliding-metal-glass-door.mp3');return}if(button&&near?.nyDoor){tell(near.name+"   /   Interior not open yet",3);return}if(button&&near?.realm)readSite(p,near,tell);else if(button&&near){sound('cdn/sfx-heavy-brass-latch-click.mp3',[a.space,near.x,1.2,near.z]);if(near!==bell)tell(near.name+'   •   '+near.note)}
  let k=[n.up||v.one.pressed,n.right||v.two.pressed,(n.down&&!v.wheelPad.held)||p.wheelTap||v.three.pressed,n.left||v.four.pressed].findIndex(Boolean);if(f.gesture>=0)k=f.gesture;if(f.pose){k=p.emoteIndex||0;p.emoteIndex=(k+1)%4}if(k>=0)reaction(p,k)
- let wet=a.y< -1.06||p.motion.move.swims;v.panic=wet&&!v.hero;fear=Math.max(0,fear-dt)
+ let wet=a.y< -1.06&&!inVault(p)||p.motion.move.swims;v.panic=wet&&!v.hero;fear=Math.max(0,fear-dt)
  if(!wet && !p.motion.move.airborne && a.y>-.45){ashore+=dt;if(ashore>.8)swimWarned=false}else ashore=0
  if(v.panic&&!swimWarned){
    swimWarned=true
@@ -181,7 +181,7 @@ function remarks(p){if(p.voyage.hero>=5)return;
  let ride=p.voyage.seat||p.deck?.boat,previous=p.lastBoard;p.lastBoard=ride
  if(ride?.traffic&&ride!==previous&&ride.motorArt!==undefined){p.nextCue=time.now+6;let id=p.voyage.hero*2+ride.motorArt;speak(p,alternate(p,12+id,aboard[id]));return}
 
- let v=p.voyage,now=time.now,old=p.cueState,wet=p.motion.move.swims||p.at.y< -1.06
+ let v=p.voyage,now=time.now,old=p.cueState,wet=p.motion.move.swims||p.at.y< -1.06&&!inVault(p)
  let state=p.cueState={hero:v.hero,hp:v.hp,boss:v.boss,wet,fin:!!dorsal,load:p.loadingGun,tether:p.castTime,money:v.gannoidsBalance,deep:wet?(old?.deep||now):0,aim:p.shoulder}
  if(!old||old.hero!==v.hero||who||v.hp<=0||p.deck||v.seat||p.fallState||p.nextCue>now)return
  let event= v.hp<43&&old.hp>=43?1:v.boss&&!old.boss?4:state.fin&&!old.fin?0:!wet&&old.deep&&now-old.deep>2?3:v.hero?state.tether!=null&&state.tether!==old.tether?2:state.money>old.money?5:-1:state.load&&!old.load?2:state.money>old.money?5:-1
@@ -286,3 +286,5 @@ LevelManager.routes.set('xmen_fc_ch4_magneto_unleashed',p=>{let v=p.voyage,a=p.a
 
 import {beginBreak,breakStory} from './divide'
 LevelManager.routes.set('xmen_fc_ch5_the_break',p=>{let v=p.voyage,a=p.at;p.storyHome=v.inGame?{hero:v.hero,dest:v.destination,at:[a.space,a.x,a.y,a.z],yaw:p.rotation.y,hp:v.hp||100,charge:v.charge}:{hero:30,dest:3,at:worlds[2].spawn,yaw:0,hp:100,charge:0};hush();holster(p);detachWeb(p);v.seat=null;v.hover=false;v.jet=v.boss=0;v.inGame=true;v.story=20;v.singlePerspective=true;v.destination=3;v.hero=30;hidePause();beginBreak(p);return true})
+
+function inVault(p){let a=p.at;return a.space===21&&Math.abs(a.x+780)<48&&Math.abs(a.z+700)<42}

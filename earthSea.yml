@@ -1,6 +1,28 @@
 earthSea:
-  at: [21,0,-40,0]
-  size: [40000,80,40000]
+  at: [21,0.0,-40,-10371.0]
+  size: [40000,80,19258]
   rotation: [0,0,0]
   color: [.23,.055,237]
   water/body: {waves: [.24,.08], clear: 18}
+
+dcSouthSea:
+  at: [21,0.0,-40,9671.0]
+  size: [40000,80,20658]
+  rotation: [0,0,0]
+  color: [.23,.055,237]
+  water/body: {waves: [.24,.08], clear: 18}
+
+dcWestSea:
+  at: [21,-10414.0,-40,-700.0]
+  size: [19172,80,84]
+  rotation: [0,0,0]
+  color: [.23,.055,237]
+  water/body: {waves: [.24,.08], clear: 18}
+
+dcEastSea:
+  at: [21,9634.0,-40,-700.0]
+  size: [20732,80,84]
+  rotation: [0,0,0]
+  color: [.23,.055,237]
+  water/body: {waves: [.24,.08], clear: 18}
+
