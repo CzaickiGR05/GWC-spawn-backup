@@ -21,9 +21,9 @@ if(i===112){
 // Bristol ridge, continuous granite roof and eroded talus above the hangar
 C('#4b504e',S);box(0,18,0,82,3,72);box(0,0,35,82,19,2);side(a=>box(a*40,0,0,2,20,72));
 for(let j=-6;j<=6;j++)for(let q=-5;q<=5;q++){
-let x=7*j,z=7*q,y=21+Math.cos(j*3+q)*2+Math.max(0,14-Math.hypot(j,q)*2.4);C((j+q)%3?'#505452':'#464942',S);g.hull([[x-8,16,z-8],[x+8,16,z-8],[x+8,16,z+8],[x-8,16,z+8],[x+5,y,z+4],[x-5,y+2,z-4],[x+4,y+1,z-4],[x-4,y,z+4]])
+let x=7*j+1.8*Math.sin(q*4+j),z=7*q+1.6*Math.cos(j*3),y=21+Math.cos(j*3+q)*2+Math.max(0,14-Math.hypot(j,q)*2.4);C((j+q)%3?'#505452':'#464942',S);g.hull([[x-8,16,z-8],[x+8,16,z-8],[x+8,16,z+8],[x-8,16,z+8],[x+5,y,z+4],[x-5,y+2,z-4],[x+4,y+1,z-4],[x-4,y,z+4]])
 if(Math.abs(j)===6||Math.abs(q)===5){let u=x*1.35,w=z*1.21;g.hull([[x-7,20,z-7],[x+7,20,z-7],[x+7,20,z+7],[x-7,20,z+7],[u-9,-4,w-9],[u+9,-4,w-9],[u+9,-4,w+9],[u-9,-4,w+9],[x,y+3,z]])}
-if((j*13+q*7)%5===0){C('#33281e','oakDC');p(x,y-2,z,.39,7);C('#203d32');for(let m=0;m<4;m++)p(x,y+1+m*2,z,3.4-.61*m,6,.1,8)}}
+if((j*13+q*7)%5===0){C('#33281e','oakDC');p(x,y-2,z,.39,7);C('#203d32');for(let m=0;m<7;m++){let h=y+1+m*1.26;for(let u=0;u<9;u++){let a=u*.698+m*.7,t=(3.6-.38*m)*(.9+.19*Math.sin(j+q+a*4));g.hull([[x,h,z],[x,h+3,z],[x+Math.sin(a)*t,h-.6,z+Math.cos(a)*t],[x+Math.sin(a+.88)*t,h,z+Math.cos(a+.88)*t]])}}}}
 for(let s of [-1,1]){for(let j=-7;j<=7;j++){C('#242836',S);p(s*37,0,j*4,5,20,3,7);p(s*31,10+4*Math.cos(j),j*4,.12,12,3,6)}for(let j=0;j<5;j++){iron();box(s*24,0,j*4,5,5,3);C(G,null,1);box(s*21.46,4,j*4,.1,.2,3);iron();p(s*21,1,j*4,.67,2,.9);g.sphere([s*21,3.5,j*4],.45,9)}}C('#272935',S);box(0,-1,-33,80,21,2);for(let j=-9;j<=9;j++){p(j*4,-1,-27+Math.sin(j)*2,3,13+j%6,.1,6);p(j*4,8+j%5,-27,.1,14-j%5,4,6)}iron();for(let a of [-1,1]){box(a*13,0,0,1,18,1);box(a*15,0,-2,10,1,26);C(G,null,1.3);box(a*10,1,-2,.18,.12,26);iron()}box(0,0,0,4,1,2,.2);C(G,null,1);for(let j=-2;j<=2;j++){box(j*1.35,1.4,-1,1.25,1,.2);iron();box(j*1.35,1.5,-.88,1,.05,.1);C(G,null,1)}return}
 if(i===113){C(R,null,1.6);g.torus([0,0,0],[0,0,1],27,.55,42);for(let j=0;j<16;j++){let x=27*Math.sin(j*.3927),y=27*Math.cos(j*.3927);C(A,M);rod([0,0,0],[x,y,0]);C(j%2?G:R,null,.7);box(x,y,0,3,2,3)}return}
 if(k==='bridge')return
