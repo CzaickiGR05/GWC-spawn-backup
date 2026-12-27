@@ -30,6 +30,8 @@ function part(k,b,x,y,z,A=0,B=0,D=0){
  if(k===9)A=kick&&active?-1.24*wind-.18*ext:-.26-.28*wind
  if(k>=10&&k<=17)B=-twist*.085
  }
+if(bay?.diveForCover){let f=bay.diveForCover;if(k===1)A=-1.26*f;if(k===4)A=f*2.49;if(k===5)A=f*.23;if(k===9)A=-.68*f}
+if(bay?.dusting&&side>0){if(k===4){A=.65+.42*sin(t*6);B=1.27;D=-.39}if(k===5)A=1.47}
 if(bay?.cradling&&k===4){A=1.46;D=.29*side;B=-side*.19}if(bay?.cradling&&k===5){A=.36;D=-side*.33;B=-.25*side}
 if(bay?.carry){let free=move||prep||gl>.1||j.down||hit||side>0&&(cast||j.hook||p.shoulder);if(!free){if(k===4){A=2.62;B=0;D=.17*side}if(k===5){A=.94;B=0;D=-.36*side}if(k===6){A=.11;D=-.26*side}}}
 if(bay?.hang){if(k===4&&side<0){A=2.74;B=.43;D=.05}if(k===5&&side<0)A=.21;if(k===4&&side>0&&bay.caught){A=.47;B=0;D=.18}if(k===5&&side>0&&bay.caught)A=.21;if(k===8||k===20){A=side>0?.08:.62+.24*sin(t*4);if(move)A+=.86*ext}if(k===9)A=side>0?-.16:-.84}
