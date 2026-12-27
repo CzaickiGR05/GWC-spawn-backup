@@ -1,5 +1,5 @@
 import {lane} from './ridgeDrive'
-let platform,ride
+let gate,opening=0,platform,ride
 import {night} from './nightWatchDC'
 import {sites,lots,links,elevation,coasts} from './dcAtlas'
 import {sound} from 'lib/sound'

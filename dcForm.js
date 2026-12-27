@@ -1,3 +1,4 @@
+import {vault} from './vaultDC'
 import {drive} from './laneStone'
 import {household} from './household'
 import {rooms} from './greatRoom'
@@ -14,7 +15,7 @@ import {sites} from './dcAtlas'
 export const schema='u16',local=true,surfaces={tarDC:"cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json",ironDC:'cdn/texture-iron.png.pbr.json',brickDC:'cdn/texture-brick.png.pbr.json',rockDC:'cdn/texture-stone.png.pbr.json',oakDC:'cdn/texture-oak.png.pbr.json'},shader=material(surfaces,{},0,{recolor:Object.keys(surfaces)})
 export function mesh(m,l,t){build(m,g=>{
 let i=t.dcForm,o=sites[i],k=o?.k,A='#dfac50',B='#182536',W='#ebe3cc',G='#64ecff',D='#344552',M='ironDC',S='rockDC',F=i>99||l>3,dark=o?.z>200&&o.x>1450&&o.x<3000,wall=dark?'#52434a':W,glass=dark?'#223147':'#276187',C=(c,s=null,e=0)=>{g.surface(s,4).color(c).metalness(s===M?.66:.1).roughness(s?.57:.22).emissive(c,e)},box=(x,y,z,w,h,d,b=0)=>g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],b),p=(x,y,z,r,h,b=r,n=12)=>g.cylinder([x,y,z],[x,y+h,z],r,b,n),ring=(x,y,z,r,b)=>g.torus([x,y,z],[0,1,0],r,b,32),rad=(n,f)=>{for(let j=0;j<n;j++){g.save();g.rotate(0,j*6.283185/n,0);f(j);g.restore()}}
-if(!k&&i<103||i===104||i>114&&i<120)return
+if(!k&&i<103||i===104||i>114&&i<120&&i!==116)return
 if(i===107){C('#633622','oakDC');p(0,0,0,.5,8,.3,7);for(let j=0;j<4;j++){C(['#295343','#406532','#578643','#75a049'][j]);p(0,4+j*2,0,4-j*.67,6,0,8)}return}
 let R='#ff3056',L='#ffbe69',T='#786861',rod=(a,b,r=.15)=>g.cylinder(a,b,r,r,7),lamp=()=>C(L,null,1.8),stone=()=>C(T,S),iron=()=>C(B,M),side=f=>{for(let s of [-1,1])f(s)},dial=(y,z,r)=>{lamp();g.sphere([0,y,z],[r,r,.18],28);iron();g.torus([0,y,z+.1],[0,0,1],r,.15*r,32);for(let j=0;j<12;j++){let a=j*.5236;rod([r*.68*Math.sin(a),y+r*.68*Math.cos(a),z+.23],[r*.91*Math.sin(a),y+r*.91*Math.cos(a),z+.23],r*.035)}rod([0,y,z+.26],[r*.51,y+r*.43,z+.26],r*.05);rod([0,y,z+.26],[-r*.42,y+r*.25,z+.26],r*.07)},spire=(x,z,y,r,h)=>{stone();p(x,0,z,r,y,r,8);iron();p(x,y,z,r*1.14,h,.1,8);lamp();p(x,y+h,z,.22,1)},face=(w,d,h,c=T)=>{C(c,k==='brick'?'brickDC':S);box(0,0,0,w,h,d,.24);iron();box(0,h,0,w+2,1,d+2);rad(4,j=>{let a=(j%2?d:w)/2,b=(j%2?w:d)/2;for(let x=4-a;x<a&&!["wayne","glass","med","cop","neon","church","bank","opera","college","castle","brick","jail"].includes(k);x+=5){stone();box(x-2,0,b,.62,h+2,.9);for(let y=3;y<h-2;y+=l>3?10:5){if((x+y+j)%7<2)C(L,null,.64);else C('#1b3044',M);box(x,y,b,2.4,2.8,.32)}}})}
 let kit={C,box,p,rod,side,rad,iron,stone,lamp,M,S,A,B,G,L,W}
@@ -33,9 +34,7 @@ if(i===108){C(R,M);p(0,0,0,.22,1);g.sphere([0,1,0],.22,9);rod([-.4,.7,0],[.4,.7,
 if(i===109){C('#522e1e','oakDC');box(0,0,0,1,3,.72,.08);dial(2.35,.4,.39);C(A,M);p(0,.32,.39,.07,1.45);return}
 if(i===110){C('#bdeaff',null,.8);p(0,0,0,1,205,19);iron();for(let j=-8;j<=8;j++)box(j*1.8,205,j*j*.13,2,.6,10-2*Math.sin(j*1.6));return}
 if(i===111){C(R,null,2);p(0,0,0,.08,2);g.sphere([0,2,0],[1,.42,1],14);return}
-if(i===112){
-C('#273746',M);box(0,-.52,0,78,.52,68);side(a=>{for(let z=-28;z<31;z+=6){C('#334959',M);box(5*a,.02,z,.45,.05,5);C(G,null,.84);box(5*a,.09,z,.11,.04,4.9)}for(let j=-5;j<=5;j++){C('#343439',S);p(30*a,13+Math.sin(j)*3,j*5,.12,12,4,7)}});
-C('#272935',S);box(0,-1,-33,80,21,2);for(let j=-9;j<=9;j++){p(j*4,-1,-27+Math.sin(j)*2,3,13+j%6,.1,6);p(j*4,8+j%5,-27,.1,14-j%5,4,6)}iron();for(let a of [-1,1]){box(a*13,0,0,1,18,1);box(a*15,0,-2,10,1,26);C(G,null,1.3);box(a*10,1,-2,.18,.12,26);iron()}box(0,0,0,4,1,2,.2);C(G,null,1);for(let j=-2;j<=2;j++){box(j*1.35,1.4,-1,1.25,1,.2);iron();box(j*1.35,1.5,-.88,1,.05,.1);C(G,null,1)}return}
+if(i===112||i===116)return vault(g,i,kit)
 if(i===114){iron();p(0,-.3,0,2.7,.34,2.7,20);side(a=>{p(a*2.3,0,0,.12,3.6);C(G,null,1.2);p(a*2.19,.12,0,.044,3.37);iron()});ring(0,3.5,0,2.38,.11);return}
 if(i===113){C(R,null,1.6);g.torus([0,0,0],[0,0,1],27,.55,42);for(let j=0;j<16;j++){let x=27*Math.sin(j*.3927),y=27*Math.cos(j*.3927);C(A,M);rod([0,0,0],[x,y,0]);C(j%2?G:R,null,.7);box(x,y,0,3,2,3)}return}
 if(k==='bridge')return
