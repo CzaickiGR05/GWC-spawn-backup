@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const local=true,schema='u8',surfaces={hide:'cdn/texture-leather.png.pbr.json',cloth:'cdn/texture-canvas.png.pbr.json',jean:'cdn/texture-denim.png.pbr.json',iron:'cdn/texture-iron.png.pbr.json'},shader=material(surfaces,{},0,{recolor:Object.keys(surfaces),wear:.22})
+export const local=true,schema='u8',surfaces={hide:'cdn/texture-leather.png.pbr.json',cloth:'cdn/texture-canvas.png.pbr.json',jean:'cdn/texture-denim.png.pbr.json',iron:'cdn/texture-iron.png.pbr.json'},shader=material(surfaces,{},0,{recolor:Object.keys(surfaces)})
 const kinds=['hood','pipe','gun','rifle','heavy','boss','cop','civilian'],{sin,cos,sqrt,max,min,hypot,atan2,acos,asin,PI}=Math
 export function mesh(m,l,t){build(m,g=>{
 let id=t.caseRig,n=id>>4,k=id%16,b=n===4||n===5,c=n===7,p=n===6,r=n===2||n===3,f=n===5,near=m.lod<=2,
