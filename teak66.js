@@ -27,7 +27,7 @@ fn keep(c:VertexOutput)->bool{
  return row*.58+grain*.42>f*f;
 }`
 export function makeTeak(){let parts=[]
- function put(id,x=0,y=0,z=0,parent=41){let p=spawn({at:[parent,x,y,z],rotation:[0,0,0],teak66:id,teakSignal:0,passable:true});parts.push(p);return p}
+ function put(id,x=0,y=0,z=0,parent=66){let p=spawn({at:[parent,x,y,z],rotation:[0,0,0],teak66:id,teakSignal:0,passable:true});parts.push(p);return p}
  put(1);put(2);let body=put(3,1,2.4,9),head=put(4,0,1.55,0,body),arm=put(5,-.216,1.433,0,body),fore=put(6,-.317,0,0,arm),hand=put(7,0,.273,0,fore)
  let o={parts,head,arm,fore,hand};poseTeak(o,0,0);return o}
 export function poseTeak(o,t,f=0){let {sin,cos}=Math,w=t*7+.6*sin(3*t),b=.5+.5*cos(t*1.85)
