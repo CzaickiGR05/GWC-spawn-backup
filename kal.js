@@ -14,3 +14,10 @@ for(let [n,name] of ['Arkhamverse','Iconic','Black Suit','Nicolas Cage','Arrowve
 let category=n===1||n===2?'DCEU':'Standalone',slot=n+12,id='superman_'+(category==='DCEU'?'dceu_':'')+name.toLowerCase().replaceAll(' ','_'),shaderProfile=n<5?'pbr_realistic':n===5?'cel_anime_tokon':n===8?'cel_comic_cosmic_painterly':'cel_comic_modern',visualOverride={cape:true,...(slot===14?{vfxColorTint:'#D6E8FF'}:slot===20?{emissiveAccents:{leftCyberEye:'#FF1E1E',torsoCoreNodes:'#FF3B3B'},voiceOverride:{filter:'cybernetic_metallic_subtle'},vfxColorTint:'#FF2A2A'}:slot===21?{vfxColorTint:'#FF5E2B'}:{})}
 kal.skins.push({id,skinId:id,name,displayName:name,category,categoryId:category,slot,isUnlocked:true,isDefault:false,displayPath:category+' > '+name,description:Object.keys(steelTalk)[2*n+1],source:category,shaderProfile,visualOverride,...visualOverride});kal.dialogue.skinReactions[id]=Object.keys(steelTalk).slice(n*2,n*2+2)
 }
+import {shardTalk} from './shardTalk'
+Object.assign(clips,shardTalk)
+kal.skinCategories.push('GWCOG')
+for(let [n,name] of ['Sunshine','Rant','Mr. Majestic','Kryptonite Sovereign'].entries()){
+let category=n===3?'GWCOG':'Standalone',slot=n+22,id='superman_'+['sunshine','rant','mr_majestic','gwcog_kryptonite_sovereign'][n],shaderProfile=['cel_comic_modern','cel_comic_cosmic_painterly','cel_comic_modern','pbr_realistic'][n],visualOverride={cape:true,vfxColorTint:['#FFD43B','#FF4D1A','#7CE8FF','#39FF14'][n],...(n===1?{voiceOverride:{filter:'insectoid_resonant_subtle'}}:n===3?{emissiveAccents:{bodyCore:'#2BFF5C',eyes:'#A6FF00',chestShield:'#39FF14',shardCape:'#1ED760'},voiceOverride:{filter:'crystalline_echo_subtle'}}:{})}
+kal.skins.push({id,skinId:id,name,displayName:name,category,categoryId:category,slot,isUnlocked:n!==3,isDefault:false,displayPath:category+' > '+name,description:Object.keys(shardTalk)[2*n+1],source:n===3?'GWC Original':category,shaderProfile,visualOverride,...visualOverride,...(n===3?{original:true,isGwcogOriginal:true,unlockHook:{campaign:'Superman',allCharacterLevels:true,orHours:5}}:{})});kal.dialogue.skinReactions[id]=Object.keys(shardTalk).slice(n*2,n*2+2)
+}
