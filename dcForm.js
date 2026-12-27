@@ -14,7 +14,7 @@ let R='#ff3056',L='#ffbe69',T='#786861',rod=(a,b,r=.15)=>g.cylinder(a,b,r,r,7),l
 let kit={C,box,p,rod,side,rad,iron,stone,lamp,M,S,A,B,G,L,W}
 if(i>=200){let site=sites[i-200],k=site.k;let name=k==='neon'?(site.x<0?'MONARCH':'AMUSEMENT MILE'):k==='club'?'ICEBERG':site.name.toUpperCase().split('/BAT')[0];let marquee=k==='neon'||k==='club',bridge=k==='bridge';lettering(g,name,marquee?21:bridge?10:14,k==='club'?G:k==='neon'?L:'#ffdc9b',marquee?0:bridge?6.5:3.5);return}
 if(i>=180)return harbor(g,i,kit)
-if(i>=160||[103,105,106].includes(i))return avenue(g,i,kit)
+if(i>=150||[103,105,106].includes(i))return avenue(g,i,kit)
 if(city(g,i,l,k,kit))return
 if(i===108){C(R,M);p(0,0,0,.22,1);g.sphere([0,1,0],.22,9);rod([-.4,.7,0],[.4,.7,0]);return}
 if(i===109){C('#522e1e','oakDC');box(0,0,0,1,3,.72,.08);dial(2.35,.4,.39);C(A,M);p(0,.32,.39,.07,1.45);return}
