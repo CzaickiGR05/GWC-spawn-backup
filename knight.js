@@ -8,7 +8,7 @@ function tether(o,p,hand,hook){
  if(r){let c=cos(r.z),s=sin(r.z);[x,y]=[c*x-s*y,s*x+c*y];c=cos(r.x);s=sin(r.x);[y,z]=[c*y-s*z,s*y+c*z];c=cos(r.y);s=sin(r.y);[x,z]=[c*x+s*z,c*z-s*x]}
  x+=a.x;y+=a.y;z+=a.z;if(node===p)break}
  let X=hook[1]-x,Y=hook[2]-y,Z=hook[3]-z,L=max(.001,hypot(X,Y,Z))
- if(!line)line=o.cord=spawn({at:[hook[0],x,y,z],rotation:[0,0,0],size:[.017,.017,L],color:[.58,.028,238],passable:true,'shape/box':true})
+ if(!line)line=o.cord=spawn({at:[hook[0],x,y,z],rotation:[0,0,0],size:[.017,.017,L],color:[.65,.028,238],passable:true,fitting:true,'shape/box':true})
  line.at=[hook[0],x+X/2,y+Y/2,z+Z/2];line.rotation=[Math.asin(Y/L),Math.atan2(-X,-Z),0];line.size.z=L;line.ends=time.now+.25
 }
 function pose(o,p,d){let t=time.now,j=p?.dark||{},v=p?.voyage,m=p?.motion.move,seat=v?.seat,air=m?.airborne&&!seat,spd=m&&!seat?hypot(m.x,m.z):0,w=air?0:min(1,spd/4),a=o.phase=(o.phase||0)+spd*d*3.3,f=t%24,e=j.em>t?j.sign:-1,hit=j.swing>t?sin((j.swing-t)*7.85):0,cast=j.throw>t?sin((j.throw-t)*10):0,dip=j.land>t?sin((j.land-t)*8):0,gl=o.gl=((o.gl||0)+d*9*(j.glide?1:0))/(1+d*9),prep=j.end>t,i=0
