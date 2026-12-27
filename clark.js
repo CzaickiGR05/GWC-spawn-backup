@@ -1,3 +1,4 @@
+import {sample} from 'lib/curve'
 // In millimetres. Sculpt cheek, socket, muzzle and nasal planes on one continuous head.
 export function clark(g,i,eyes=false){
 const old=i>=5&&i<=7,comic=i<5,lit=i===2,open=[6,7,8,10].includes(i),skin=old?'#bf8669':comic?'#e2a07c':'#a9755c',crease=old?'#945c4b':comic?'#754238':'#a56850',brow=old?'#63534c':comic?'#201320':'#482722',lip=old?'#9e5a50':'#ad6056',dark='#361b21',{sin,cos,exp,abs,sqrt,max,pow,PI}=Math
@@ -15,20 +16,31 @@ g.save().scale(open?.976:1,open?.956:1,open?.91:1).metalness(0).roughness(.64)
 if(!eyes){function skull(a,y){if(!open){let x=Math.min(67,row(y)[0]*.97)*sin(a);return pt(x,y)}let [w,f,h]=row(y),x=w*sin(a);if(cos(a)>=0)return pt(x,y);return [x*.001,y*.001,-.001*((h+f)*.5+(f-h)*.5*cos(a))]}
 g.save().texture('features').color('#ffffff').smooth().parametric((u,v)=>{let [x,y,z]=skull((u-.5)*2*PI,v*261-125);return [x,y,z,.506-x/.202,.471-(y+.005)/.265]},168,144);g.restore()
 if(open){
-function lock(a,v,extra=0){let c=cos(a),y0= c>0?-32+100*c**.55-39*exp(-((c-.48)**2)*70)+5*sin(a*7):-32+41*c;
-let y=y0+(136-y0)*v,angle=a+.61*sin(v*PI),[x,h,z]=skull(angle,y),weight=Math.min(1,v*12),r=(.003+weight*(.006+.002*cos(19*a+6*v+sin(10*a))+.0007*sin(73*a))+extra)*sqrt(1-v);return [x+r*sin(angle),h+(.004+.009*weight)*v+.004*weight+extra,z-r*cos(angle)]}
-g.color(old?'#98999c':i===10?'#70432c':'#16121a').roughness(.57).parametric((u,v)=>lock((u-.5)*2*PI,v),180,36)
-for(let j=0;j<96;j++){let a=j*2*PI/96;line(old?(j%3?'#bbbabc':'#808183'):i===10?(j%3?'#885838':'#553124'):(j%3?'#161721':'#0b0b13'),Array.from({length:17},(_,n)=>lock(a,n*.061,.0006)),Array.from({length:17},(_,n)=>.15+1.45*sin(n*PI/16)))}
+function lock(a,v){let c=cos(a),f=max(0,c),y0=-12+78*Math.min(1,f*1.55)**1.4+min0(c)*65-24*exp(-((f-.19)**2)*210)+f*(3*sin(a*9)-6*cos(5*a)+1.5*sin(23*a));
+let y=y0+(136-y0)*v,angle=a+.24*sin(v*PI),[x,h,z]=skull(angle,y),weight=Math.min(1,v*13),r=(.002+weight*(.007+.002*cos(17*a+6*v+sin(10*a))+.0007*sin(67*a)))*sqrt(1-v);return [x+r*sin(angle),h+.013*v+.003*weight,z-r*cos(angle)]}
+function min0(c){return Math.min(0,c)}
+g.color('#100f16').roughness(.65).parametric((u,v)=>lock((u-.5)*2*PI,v),220,55)
+for(let j=0;j<55;j++){let a=j*2*PI/55;let t=Array.from({length:26},(_,n)=>lock(a+.035*sin(n*.52+j),n*.037));line(j%3?'#14131b':'#19171e',t,t.map((_,n)=>.25+(2+sin(j*34))*sin(n*PI/25)))}
+for(let n=0;n<10;n++){
+ let t=n/9,x=-55+t*107,y=66-6*cos(5*x/80)+4*sin(n*5),d=depth(x,y),a=sin(n*3.7)
+ let wave=sample([[x,y,d-6],[x+7,y+5,d+3],[x+8,88+6*a,d+1],[x+2,108+8*a,89-x*x*.009],[x-13,127+4*a,58-x*x*.008],[x-20,136-x*x*.005,19],[x-10,131-x*x*.004,-36]],32,false)
+ for(let j=-3;j<=3;j++)line(j===0?'#12121a':j%2?'#191820':'#0f0e14',wave.map(([x,y,z],k)=>[(x+j*2+2*sin(k*.6+j*.13))*.001,y*.001,-z*.001]),wave.map((_,k)=>.1+(j===0?10:9-j*j*.54)*sin(PI*k/32)**.6))
+}
 }
 for(let s of [-1,1]){
  if(open){orb(skin,s*81,-27,-2,12,27,17);orb(crease,s*88,-25,5,5,15,8);line(skin,[[s*.089,-.016,-.012],[s*.092,-.006,-.008],[s*.094,-.003,.004],[s*.094,-.011,.013],[s*.093,-.028,.011],[s*.09,-.043,.002]],[2,4,4,3,3,1]);}
- mark('#582e26',s,[[7,-47],[10,-46],[13,-46],[16,-48]],[.18,1,.9,.1],1)
+ let arc=u=>12+3*sin(u*3.8)-4*u**4
+ for(let j=-2;j<=2;j++){let pts=Array.from({length:26},(_,n)=>{let u=n/25;return pt(s*(12+46*u),arc(u)+j*1.32*(1-u**3),1.1)});line(j===0?'#20151a':'#301e1c',pts,pts.map((_,n)=>.1+1.32*(1-(n/25)**2)*Math.min(1,n/2)))}
+ let seam=u=>-74+.9*sin(5*u)-.6*cos(3*u)+1.6*u**5
+ for(let top of [false,true])g.color(top?'#84443c':'#995046').parametric((u,v)=>{let w=(1-u*u)**.95;return pt(s*u*30,seam(u)+w*v*(top?5+1.6*sin(8*u):-7),.7+1.8*w*sin(v*PI))},32,8)
+ line('#502425',Array.from({length:24},(_,n)=>pt(s*30*n/23,seam(n/23),1)),Array.from({length:24},(_,n)=>.85-.7*(n/23)**3))
+ mark('#582e26' ,s,[[7,-47],[10,-46],[13,-46],[16,-48]],[.18,1,.9,.1],1)
 }}
 else for(let s of [-1,1]){
  function eye(u,v){let x=18+32*u,y=-5+u+sin(PI*u)*(v*8.6-3.7);return pt(x*s,y,1.8+sin(PI*u)*(1.5+sin(v*PI)*1.6))}
- g.save().roughness(.29).color('#776365').parametric(eye,36,12)
- for(let [r,c,b] of [[6.4,'#172338',.4],[5.65,'#1a3447',.8],[2.8,'#090d18',1.2]])g.color(c).parametric((u,v)=>{let x=cos(u*PI*2)*r*v/32+.5,y=sin(u*PI*2)*r*v/8.6+.56;let [a,h,z]=eye(x,Math.max(0,Math.min(1,y)));return [a,h,z-b*.001]},30,6)
+ g.save().roughness(.29).color('#9b8b82').parametric(eye,36,12)
+ for(let [r,c,b] of [[6.4,'#172338',.4],[5.65,'#26405a',.8],[2.8,'#090d18',1.2]])g.color(c).parametric((u,v)=>{let x=cos(u*PI*2)*r*v/32+.5,y=sin(u*PI*2)*r*v/8.6+.56;let [a,h,z]=eye(x,Math.max(0,Math.min(1,y)));return [a,h,z-b*.001]},30,6)
  let [a,h,z]=eye(.45,.74);orb('#ffffff',a*1000,h*1000,-z*1000+1.6,.7,.6,.45);g.restore()
- mark("#794536",s,[[18,-5],[24,1],[34,4],[43,3],[51,-3]],[.1,.7,.8,.7,.15]);
+ mark("#875442",s,[[18,-5],[24,1],[34,4],[43,3],[51,-3]],[.1,.7,.8,.7,.15]);
  for(let v of [0,1])line(v?'#402228':'#b27762',Array.from({length:17},(_,n)=>eye(n/16,v)),Array.from({length:17},(_,n)=>.2+sin(n*PI/16)*(v?1.3:.8)))
 }g.restore()}
