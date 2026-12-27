@@ -311,7 +311,7 @@ fn goldAir(d:vec3f)->vec3f{
  let towards=pow(saturate(dot(d,lastSun())),6.);
  return mix(vec3f(.052,.219,.436),vec3f(1.39,.631,.286),edge)+vec3f(1.42,.49,.075)*towards;
 }
-fn sky(direction:vec3f)->vec3f{let orig=gwcSky(direction);if(camera.space==7.){let u=direction.xz/(direction.y+.01);let st=step(.997,fract(sin(dot(floor(u*270.),vec2f(74.13,193.2)))*4137.));return mix(orig,vec3f(.006,.014,.065)+vec3f(st*.83),smoothstep(850.,1160.,camera.at.y)*smoothstep(.01,.55,direction.y));}return orig;} fn gwcSky(direction: vec3f) -> vec3f {if(camera.space==27.){return vec3f(.013,.029,.075);}if(camera.space==26.){return vec3f(.012,.019,.047);}if(camera.space==41.||camera.space>=22.&&camera.space<=24.){return vec3f(.017,.036,.088);}
+fn sky(direction:vec3f)->vec3f{if(camera.space==21.){let a=direction;let cloud=grained(a.xz/(.18+abs(a.y))*1.2+camera.time*.008).x;return mix(vec3f(.095,.144,.22),vec3f(.009,.019,.048),smoothstep(0.,.62,a.y))*(.62+.75*cloud)+vec3f(.15,.066,.035)*pow(max(0.,a.z),6.);}let orig=gwcSky(direction);if(camera.space==7.){let u=direction.xz/(direction.y+.01);let st=step(.997,fract(sin(dot(floor(u*270.),vec2f(74.13,193.2)))*4137.));return mix(orig,vec3f(.006,.014,.065)+vec3f(st*.83),smoothstep(850.,1160.,camera.at.y)*smoothstep(.01,.55,direction.y));}return orig;} fn gwcSky(direction: vec3f) -> vec3f {if(camera.space==27.){return vec3f(.013,.029,.075);}if(camera.space==26.){return vec3f(.012,.019,.047);}if(camera.space==41.||camera.space>=22.&&camera.space<=24.){return vec3f(.017,.036,.088);}
  if(camera.space==20.){
   let d=direction;let off=distance(d,lastSun());
   let q=d.xz/(abs(d.y)+.063)*vec2f(.009,.027)+camera.time*vec2f(.0012,.0008);
@@ -695,7 +695,7 @@ fn lit(s: Lit) -> vec4f {
   var highlight=vec3f(0.);
   if(s.roughness<1.||s.metalness!=0.){highlight=specular(s.at,s.normal,s.roughness,mix(vec3f(.04),aged,s.metalness));}
   let key=sunlight(s.at,s.normal);let fill=ambient(s.at,s.normal);let lamps=lamplight(s.at,s.normal);
- if(camera.space==21.){let q=camera.at;let d=smoothstep(100.,500.,q.z)*(smoothstep(1200.,1500.,q.x)*(1.-smoothstep(2600.,3100.,q.x))+1.-smoothstep(660.,900.,abs(q.x)));let f=distance(q,s.at);let h=mix(vec3f(.69,.79,.92),vec3f(.065,.09,.16),d);let rgb=highlight+aged*(1.-.73*s.metalness)*(key+fill+lamps+.18)+s.emissive;return vec4f(mix(rgb*mix(vec3f(1.08,1.,.94),vec3f(.42,.48,.65),d)+.014,h,1.-exp(-f*(.00054+.001*d))),1.);}
+ if(camera.space==21.){let f=distance(camera.at,s.at);let fog=vec3f(.084,.134,.198);let air=.0017+.0028*exp(-abs(s.at.y-9.)*.07);let rgb=highlight*.6+aged*(key*vec3f(.31,.43,.72)+fill*.36+lamps+vec3f(.19,.24,.34))+s.emissive;return vec4f(mix(rgb+.007,fog,1.-exp(-f*air)),1.);}
   if(profiledSky(camera.space)){return vec4f(printLight(Lit(aged,s.at,s.normal,s.roughness,s.metalness,s.emissive),key,fill,lamps,highlight),1.);}
   return vec4f(hazed(highlight+aged*(1.-s.metalness)*(key+fill+lamps)+s.emissive,s.at),1.);
 }
@@ -776,6 +776,7 @@ fn exposure(luminance:f32)->f32{return .92;}
 fn colliderUV(q:vec2f)->vec2f{let pad=.5/max(camera.resolution,vec2f(1.));return clamp(q,pad,1.-pad);}
 fn colliderTap(q:vec2f)->vec4f{return scene(colliderUV(q));}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{
+ if(camera.space==21.){let u=(uv.x+uv.y*.12)*420.;let v=fract(uv.y*5.-camera.time*5.+sin(floor(u)*83.)*37.);let rain=select(0.,.046,fract(u)<.19&&v<.093&&depth(uv)>6.);let x=pixelMoon*.96+rain;return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14)*(1.-.54*dot(uv-.5,uv-.5))+.006;}
  if(camera.space==41.||camera.space>=22.&&camera.space<=24.){let road=camera.space==22.;let streak=fract((uv.x+.08*uv.y)*162.);let drops=fract(uv.y*7.-camera.time*6.+sin(floor((uv.x+.08*uv.y)*162.)*38.));let rain=select(0.,.088,road&&streak<.15&&drops<.21);return pixelMoon*(1.-.78*dot(uv-.5,uv-.5))+rain;}
 
  if(camera.space==20.){

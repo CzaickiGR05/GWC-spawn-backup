@@ -148,7 +148,7 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
- if(camera.space==21.){let p=c.at.xz;let s=surface(grass,c,4.);let d=surface(beach,c,6.);let dry=p.x>2900.||p.x< -2000.&&p.y>210.&&p.y<1050.;var col=mix(d.color,s.color*1.45,smoothstep(2.,5.,c.at.y));if(dry){col=d.color*vec3f(1.28,.71,.37);}if(p.y< -1700.){col=vec3f(.72,.86,1.)*(.74+.5*d.color.x);}return Lit(col,c.at,c.normal,.87,0.,col*.075);}
+ if(camera.space==21.){let s=surface(grass,c,4.);let d=surface(beach,c,6.);let urban=step(-300.,c.at.z);return Lit(mix(s.color*.59,d.color*vec3f(.32,.39,.51),max(urban,1.-smoothstep(2.,5.,c.at.y))),c.at,c.normal,.52,0.,vec3f(0.));}
  if(camera.space==15.){
  let p=c.at.xz;let h=c.at.y;let g=surface(lawn,c,1.72);let r=surface(road,c,5.);let s=surface(beach,c,4.);let rock=surface(court,c,6.);
  let q=grained(p*.027).rg;let slope=1.-c.normal.y;let fleck=grained(p*.006).x;let hot=p.y>220.||p.x>780.;

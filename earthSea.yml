@@ -2,5 +2,5 @@ earthSea:
   at: [21,0,-40,0]
   size: [40000,80,40000]
   rotation: [0,0,0]
-  color: [.48,.082,218]
+  color: [.23,.055,237]
   water/body: {waves: [.24,.08], clear: 18}
