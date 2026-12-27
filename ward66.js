@@ -8,9 +8,9 @@ if(ward66(k)==3.){
  let q=v.at.x*36.+camera.time*8.+v.at.y*14.;
  c.at+=rotate(vec3f(.014*sin(q*.53),.016*cos(q),.035*sin(q)),k)*f;
 }
-if(ward66(k)==8.){
+if(ward66(k)>=7.){
  let p=min(v.at.y+.079,0.);
- let a=p*30.*(1.-color_l(k));
+ let a=p*18.*(1.-color_l(k));
  c.at+=rotate(vec3f(0.,p*(cos(a)-1.),p*sin(a)),k);
 }
 `,fragment:`
@@ -48,11 +48,11 @@ export function mesh(m,l,t){build(m,g=>{
  }
  if(k===3){satin();ring([[552,88,87],[577,84,84],[614,79,78]])
  both(()=>{
- let mantle=(u,v)=>{let a=1.68*u;return [sin(a)*(86+v*150),585-39*v-38*v*u*u+5*sin(u*22+v*3),-cos(a)*(89+v*48)+20*v]}
+ let mantle=(u,v)=>{let a=1.72*u;return [sin(a)*(86+v*150),585-37*v-12*v*u*u+5*sin(u*22+v*3),-cos(a)*(89+v*48)+20*v]}
  g.parametric(mantle,36,10);line(Array.from({length:31},(_,i)=>mantle(i/30,1)),3)
  g.hull([[0,575,-87],[68,614,-56],[89,574,-47],[67,521,-111],[15,554,-96],[62,553,-93]])
  });brass();ball([0,550,-97],[14,13,7]);satin()
- let drape=(u,v)=>{let a=2*u-1;return [a*(237+37*v),558-534*v-48*a*a+22*v*cos(7*a),10+87*(1-a*a)+125*sin(v*2)+31*sin(a*19+v*3)*(.4+v)]};g.parametric(drape,64,24);line(Array.from({length:65},(_,i)=>drape(i/64,1)),3)
+ let drape=(u,v)=>{let a=2*u-1;return [a*(241+33*v),569-545*v-41*a*a+22*v*cos(7*a),60+35*(1-a*a)+112*sin(v*2)+27*sin(a*19+v*3)*(.24+v)]};g.parametric(drape,64,24);g.parametric((u,v)=>{let a=u*2-1,[x,y,z]=drape(u,0);return [a*(82+159*v),585-(585-y)*v+7*sin(v*PI),-12+v*(12+z)]},64,7);line(Array.from({length:65},(_,i)=>drape(i/64,1)),3)
  }
  if(k===4){ // eye-line pivot. sculpt cheek, chin, alar wings, bridge into the same shell
  const rows=[[-121,4,10, -65],[-118,23,28,-52],[-110,39,48,-33],[-95,54,62,-20],[-74,65,72,-10],[-50,71,83,-2],[-27,78,91,0],[0,79,95,2],[35,79,98,4],[64,76,93,6],[91,62,75,6],[109,37,48,6],[117,1,1,6]]
@@ -71,7 +71,7 @@ export function mesh(m,l,t){build(m,g=>{
  paint('#090911',.4);g.parametric((u,v)=>{let x=24*u-12,y=40*v-14;return [x,y,front(x,y)-6]},16,12)
  for(let i of [0,1,2]){paint(['#602e26','#ad6050','#ce8069'][i]);g.parametric((u,v)=>{let a=2*u-1,x=28*a,f=1-a*a,y=-66+4*a*a+f*([4*v-2,1+v*(7-3*exp(-50*a*a)),-1-7*v][i]);return [x,y,front(x,y)-1-f*(2+2*sin(v*PI))]},36,6)}
  // side-part pomade, swept strands
- let hair=(a,v,h)=>{let lo=-.62+.99*cos(a)-.22*sin(a)+.14*cos(a*2),b=lo+v*(PI/2-lo);return [(85+h)*cos(b)*sin(a)+6*v,(124+h)*sin(b)+6,(108+h)*-cos(b)*cos(a)+4]}
+ let hair=(a,v,h)=>{let lo=-.18+.54*cos(a)-.13*sin(a)+.095*cos(a*2),b=lo+v*(PI/2-lo);return [(83+h)*cos(b)*sin(a)+6*v,(124+h)*sin(b)+6,(108+h)*-cos(b)*cos(a)+4]}
  paint('#231915',.45);g.parametric((u,v)=>hair(2*PI*u,v,0),64,24)
  for(let j=0;j<66;j++){let a=j*PI/33;paint(['#32201b','#291c17','#3b2620'][j%3],.4);line(Array.from({length:11},(_,i)=>hair(a-.65*sin(i*.22),i/10,0)),[1,4,5,5,5,5,4,4,3,2,1],7)}
  }
