@@ -40,7 +40,7 @@ export function scanner(p,e){let v=p.voyage,mobile=pointer.touch,pad=!!v.padChec
  a.marker.style=a.control.style=hide
  if(v.mode!==3){a.pip.style=a.act.style=a.notice.style=hide;return false}
  let use=t===1&&e.canUse&&!busy&&!done
- a.act.style=use?button+`z-index:8;left:${x+w*.5}px;top:${y+h*(mobile?.63:.69)}px;transform:translateX(-50%);height:48px;padding:0 15px;`+(mobile?'':pass):hide
+ a.act.style=use?button+`z-index:8;left:${x+w*.5}px;top:${y+h*(mobile?(w<h?.556:.59):.69)}px;transform:translateX(-50%);height:48px;padding:0 13px;`+(mobile?'':pass):hide
  a.distance.text=m;a.pip.style=e.pinned&&!done&&!use&&e.distance>4?beacon(e):hide
  let age=done?e.clearAge:e.age,opacity=busy?1:Math.max(0,Math.min(1,age*7,((done?3:4)-age)*2))
  if(opacity>0){a.boss.set(busy&&t===3?e.bossHP:0);a.motor.set(busy?e.motorHP:0)
