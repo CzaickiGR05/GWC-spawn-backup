@@ -1,11 +1,13 @@
 // Shared Nolan facial landmarks in millimeters. The rubber follows the same relief.
 export function narrows(g,n,k,{skin,ball,both,form}){
- const {sin,cos,PI,exp,abs,min,max,sqrt,asin,pow}=Math,bare=n===12,fear=n===14,heavy=n===11||fear
+ const {sin,cos,PI,exp,abs,min,max,sqrt,asin,pow}=Math,jason=n===30,bare=n===12||jason,fear=n===14,heavy=n===11||fear
  const paint=(c,r=.58)=>skin(c,null)||g.roughness(r),flesh=bare?'#bd8065':'#b57960',metal=heavy?'#202128':'#191c22'
+ if(jason)g.scale(1.055,.95,1)
  const ga=(a,b=0)=>exp(-a*a-b*b),cl=x=>max(0,min(1,x)),blend=(a,b,t)=>a+(b-a)*t
  const sections=[[-135,1,78,78],[-131,25,51,106],[-122,43,13,115],[-104,63,-30,116],[-86,73,-61,115],[-61,77,-81,114],[-32,85,-96,112],[0,85,-102,109],[32,86,-102,109],[66,84,-92,101],[96,70,-72,81],[119,39,-39,48],[127,0,7,7]]
+ if(jason){sections[2][1]=51;sections[3][1]=68;sections[5][1]=82;sections[6][1]=84}
  function row(y,j){let i=1;while(i<sections.length-1&&sections[i][0]<y)i++;let a=sections[i-1],b=sections[i],t=cl((y-a[0])/(b[0]-a[0])),p=sections[max(0,i-2)],q=sections[min(i+1,sections.length-1)];return blend(a[j],b[j],t*t*(3-2*t))+t*(1-t)*((1-t)*(b[j]-p[j])-t*(q[j]-a[j]))*.5}
- function relief(x,y){x=abs(x);return 9*ga((x-46)/23,(y+32)/19)-6*ga((x-59)/19,(y+66)/21)+10*ga((x-31)/28,(y-13-x*.1)/12)-9*ga((x-32)/19,(y+7)/12)+17*ga(x/10,(y+26)/33)+19*ga(x/12,(y+47)/10)+11*ga((x-12)/7,(y+51)/6)+4*ga((x-5)/4,(y+65)/9)+6*ga(x/29,(y+79)/14)-3*ga(x/20,(y+96)/6)+7*ga(x/23,(y+112)/13)-2*ga(x/4,(y+110)/10)}
+ function relief(x,y){x=abs(x);return (jason?5*ga((x-39)/24,(y+49)/26)-3*ga((x-29)/4,(y+66)/21)+7*ga(x/17,(y+46)/10):0)+9*ga((x-46)/23,(y+32)/19)-6*ga((x-59)/19,(y+66)/21)+10*ga((x-31)/28,(y-13-x*.1)/12)-9*ga((x-32)/19,(y+7)/12)+17*ga(x/10,(y+26)/33)+19*ga(x/12,(y+47)/10)+11*ga((x-12)/7,(y+51)/6)+4*ga((x-5)/4,(y+65)/9)+6*ga(x/29,(y+79)/14)-3*ga(x/20,(y+96)/6)+7*ga(x/23,(y+112)/13)-2*ga(x/4,(y+110)/10)}
  function front(x,y){let c=sqrt(max(0,1-(x/max(.001,row(y,1)))**2));return blend(row(y,2),row(y,3),.5+.5*c**.69)+relief(x,y)*c}
  function pt(x,y,d=0){return [x,y,-front(x,y)-d]}
  g.scale(.001,.001,.001);g.smooth()
@@ -25,12 +27,12 @@ export function narrows(g,n,k,{skin,ball,both,form}){
  if(bare){paint('#472e23');g.parametric((u,v)=>{let x=12+49*u,y=7+8*sin(u*2.9)+u*3+v*(7-6*u);return pt(x,y,1.6)},32,5)
  paint(flesh);dot(85,-17,-2,12,28,16);paint('#914e3c');dot(93,-15,-5,5,18,10);paint('#c88a6e');strand([[88,-37,-6],[96,-17,-14],[95,4,-9],[89,8,2]],3)}
  })
- for(let j of [-1,1,0]){paint(fear?'#101015':j===1?'#905046':j?'#a76056':'#452220');g.parametric((u,v)=>{let t=2*u-1,w=1-t*t,x=t*30,y=-80-2.5*t*t+1.4*ga((abs(t)-.3)/.26)+w*(j?v*j*(j===1?4.3:7):v*1.7-.85);return pt(x,y,.6+w*(j?3.5*sin(2.45-v*2.4):4))},48,7)}
+ for(let j of [-1,1,0]){paint(fear?'#101015':j===1?'#905046':j?'#a76056':'#452220');g.parametric((u,v)=>{let t=2*u-1,w=1-t*t,x=t*30,y=-80+(jason?4*t*t*t: -2.5*t*t)+1.4*ga((abs(t)-.3)/.26)+w*(j?v*j*(j===1?4.3:7):v*1.7-.85);return pt(x,y,.6+w*(j?3.5*sin(2.45-v*2.4):4))},48,7)}
  if(bare){
- paint('#231a18');function hair(a,v){let y=-54+max(0,cos(a))**.52*(123+7*sin(4*a)-11*ga((a-.24)/.24)),t=blend(Math.asin(max(-1,y/144)),PI/2,v),r=cos(t)**.65;return [100*r*sin(a),150*sin(t)+8*sin(v*PI)*cos(a),-126*r*cos(a)+4]}
+ paint('#231a18');function hair(a,v){let y=(jason?-72+10*sin(a*11)-16*ga((a+.14)/.12):-54)+max(0,cos(a))**.52*(123+7*sin(4*a)-11*ga((a-.24)/.24)),t=blend(Math.asin(max(-1,y/144)),PI/2,v),r=cos(t)**.65;return [100*r*sin(a),150*sin(t)+8*sin(v*PI)*cos(a),-126*r*cos(a)+4]}
  g.parametric((u,v)=>hair(PI*(2*u-1),v),100,32)
- for(let i=0;i<82;i++){let a=PI*(2*i/82-1),s=a<.42?-1:1;paint(['#291d18','#352620','#211817','#402e23'][i%4],.44);let path=[];for(let j=0;j<=15;j++){let v=j/15;path.push(hair(a+s*.44*sin(v*PI),v))}strand(path,path.map((_,j)=>.45+3.8*sin(j*PI/15)**.6))}
- paint(flesh);form([[-226,70,70,14],[-106,68,69,12],[-63,67,65,13]]);return}
+ for(let i=0;i<82;i++){let a=PI*(2*i/82-1),s=a<.42?-1:1;paint(['#291d18','#352620','#211817','#402e23'][i%4],.44);let path=[];for(let j=0;j<=15;j++){let v=j/15;path.push(hair(a+s*(jason?.18*sin(i*5):.44)*sin(v*PI),v))}strand(path,path.map((_,j)=>.45+3.8*sin(j*PI/15)**.6))}
+ if(jason){paint('#854c39');both(()=>{for(let j=0;j<2;j++)strand([pt(18,-56-j,1),pt(28,-66-j,1),pt(34,-84-j,.7)],.58);strand([pt(20,-15,.8),pt(36,-19,.6),pt(49,-13,.8)],.75)});paint('#25222a')}else paint(flesh);form([[-226,70,70,14],[-106,68,69,12],[-63,67,65,13]]);return}
  paint(metal,fear?.32:.5);form([[-211,heavy?100:74,85,12],[-127,80,80,11],[-46,83,86,10]])
  // Pointed bridge and cheek opening cut directly into the shell's lower edge.
  function hood(a,v){let c=cos(a),b=abs(a),low=-127+cl((1-b)*5)*70-12*ga(a/.16),y=blend(low,133,v),x=(row(y-6,1)+6*cl((133-y)/18))*sin(a),z=front(x*.923,y-6)+8+8*ga((abs(x)-28)/26,(y-13)/12)-15*ga((abs(x)-33)/19,(y+7)/10)+max(0,1-abs(x)/18)*cl((22-y)/70)*14;return [x,y,c>0?-z:blend(-row(y-6,2)+13,-z,1+c)]}
