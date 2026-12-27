@@ -24,8 +24,8 @@ if(hit&&!surface&&!base){destroy(b);continue}
 let nx=surface?surface.nx:-X/(L||1),ny=surface?surface.ny:-Y/(L||1),nz=surface?surface.nz:-Z/(L||1)
 let px=u.x,py=u.y,pz=u.z
 if(!surface){let yaw=Math.atan2(nx,nz);nx=sin(yaw);nz=cos(yaw);ny=0;px=base.x+.29*nx;py=base.y+(target===fish||target?.valeHP==null?0:.91);pz=base.z+.29*nz}
-px+=nx*.118;py+=ny*.118;pz+=nz*.118
+px+=nx*.076;py+=ny*.076;pz+=nz*.076
 if(base?.space===s){let turn=target.rotation?.y||0,C=cos(turn),S=sin(turn),dx=px-base.x,dz=pz-base.z;b.at=[target,C*dx-S*dz,py-base.y,S*dx+C*dz];let xx=C*nx-S*nz;nz=S*nx+C*nz;nx=xx}else b.at=[s,px,py,pz]
-b.rotation=[.58,Math.atan2(-nz,nx),0];b.rotation.x=0;b.rotation.z=Math.asin(max(-1,min(1,ny)))
+b.rotation=[0,Math.atan2(-nz,nx),Math.asin(max(-1,min(1,ny)))]
 b.ends=t+4;f.stuck=true;sound('cdn/sfx-metallic-ricochet-clang.mp3',b,{rate:.84,gain:.65})
 }j.shots=j.shots?.filter(f=>!f.stuck&&f.b.at)}
