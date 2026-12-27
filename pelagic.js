@@ -1,0 +1,45 @@
+import {patina} from './patina'
+import {keyWorks} from './keyWorks'
+import {atlantis} from './abyss'
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export const schema='u8',local=true
+export const surfaces={oceanSteel:'cdn/texture-steel.png.pbr.json',oceanRock:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',oceanWood:'cdn/texture-oak.png.pbr.json',oceanCast:'cdn/texture-cracked-weathered-mossy-concrete.png.pbr.json'}
+export const shader=material(surfaces,{},0,{fragment:patina(.041,.33,1),recolor:['oceanSteel','oceanRock','oceanWood','oceanCast']})
+export function mesh(m,l,t){build(m,g=>{
+ const i=t.pelagic,F=l<3,{sin,cos,PI}=Math,D='#122031',S='#79909b',W='#faf3de',A='#0e495d',Y='#ffc64e',R='#c73324',L='#5ffaff',G='#47702f',sign=[-1,1]
+ function ink(c){g.surface(null).roughness(.48).metalness(0).emissive('#000',0);if(c[0]==='+'){c=c.slice(1);g.emissive(c,2)}else if(c[0]!=='#'){let [a,b]=c.split(':');g.surface(a,a==='oceanRock'?8:a==='oceanCast'?5:2);c=b}if(c===S||c===Y||c===A)g.roughness(.22).metalness(.58);return g.color(c)}
+ const B=(c,x,y,z,w,h,d,b=0)=>ink(c).box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],F?b:0),T=(c,a,b,r,s=r,n=8)=>ink(c).cylinder(a,b,r,s,n),C=(c,x,y,z,r,h,s=r,n=24)=>T(c,[x,y,z],[x,y+h,z],r,s,n),O=(c,x,y,z,r,h=r,d=r,n=12)=>ink(c).sphere([x,y,z],[r,h,d],n),ring=(c,x,y,z,r,h)=>ink(c).torus([x,y,z],[0,1,0],r,h,40)
+ function turn(x,y,z,a,f){g.save().translate(x,y,z).rotate(0,a,0);f();g.restore()}
+ function rail(x,z,d,y=0){if(!F)return;for(let u=0;u<=d;u+=2)B(S,x,y,z+u,.07,1.1,.07);for(let j of [.42,1.05])B(j>1?W:S,x,y+j,z,.1,.08,.1),T(j>1?W:S,[x,y+j,z],[x,y+j,z+d],.055)}
+ if(i===0){g.save().translate(0,0,-20).rotate(0,PI/4,0);atlantis(g,l);g.restore()
+ B('oceanSteel:#474851',0,-.6,-.6,9,.635,10,.12)
+ g.save().translate(0,-2.1,12).rotate(.257,0,0);B(S,0,-.6,0,6,.6,16.7);for(let s of sign)rail(s*2.88,-8,16);g.restore()
+ B('oceanSteel:#40434b',0,-5.2,23,14,1,6,.18);for(let s of sign){C(D,s*6,-6,23,.31,2.6);C(W,s*6,-3.4,23,.34,.14)}
+ }
+ if(i===0||i===11){let gold=i?Y:L,c=i?'oceanWood:#6a3723':'oceanSteel:#334856'
+ B(c,0,10,-19,27,1,27);B(c,0,0,-32,26,10,.7);B(c,0,5,-6,6,5,.7)
+ for(let s of sign){B(c,s*8,0,-6,10,10,.7);B(c,s*13,0,-19,.7,10,26);B(D,s*3.28,0,-5.6,.84,5,.75,.14);B('+'+gold,s*3.08,.16,-5.18,.12,4.7,.08);B(S,s*8,.3,-5.56,8.5,.21,.5);for(let j=0;j<7;j++)B(i?Y:S,s*(4.2+j*1.3),1,-5.6,.19,6,.38)}
+ B(D,0,4.92,-5.45,7.4,.67,1.1,.14);B('+'+gold,0,5.08,-4.87,5.8,.18,.07)
+ }
+ if(i===3)return keyWorks(g,null,null,l<5)
+ if(i===11){let karst=i===11
+ function cliff(x,z,h,r){let a=karst?'oceanRock:#a29574':'oceanCast:#474747';C(a,x,-4,z,r*.75,h*.61,r,9);C(a,x,h*.61-4,z,r,h*.4,r*.65,9);O(G,x,h-4,z,r*.66,r*.33,r*.67,9);if(F)for(let k=0;k<9;k++){let u=x+r*.72*sin(k*.7),v=z+r*.72*cos(k*.7);C(a,u,1,v,r*.24,h*(.7+.23*sin(k*13)),r*.14,6);O('#324f25',u,h*.41,v,r*.31,r*.19,r*.32,7)}}
+ for(let j=-3;j<=3;j++)cliff(j*13,-55+6*cos(j),karst?58+21*cos(2*j):42+13*sin(j),15)
+ if(karst){cliff(-27,-19,66,14);cliff(25,-22,19,11);cliff(-8,-46,28,13);cliff(6,-44,19,10);B('oceanRock:#998267',0,9,-13,41,4,16,1);for(let s of sign){cliff(s*20,-9,18,7);for(let j=0;j<6;j++)B('oceanWood:#985538',s*8,1+j*.78,-5.2,8.4,.27,.4,.08)}}
+ else{let P='oceanCast:#c4b99f';B(P,0,0,-23,46,14,28,.4);C(P,19,0,-39,13,22);O(W,19,22,-39,13,12,13,24);for(let j=0;j<3;j++){let x=-30+j*8;C(P,x,0,-36,4,43-j*4,2);for(let k=0;k<3;k++)C(R,x,41-j*4-k*4,-36,2.3,2.15)}
+ B(A,0,8,-9,46,4,.34);B(W,0,12,-9,48,.48,4);for(let x=-22;x<=22;x+=2)B(S,x,8,-8.74,.13,4,.18);B(D,0,0,-8.6,12,7,.94);for(let j=0;j<15;j++)B(S,0,.4*j,-8.08,10,.36,.17);for(let s of sign){for(let j=0;j<4;j++)C(R,s*(9+j*3),0,-8,.58,8);B(Y,s*6,0,-8,.34,7,.52);O('+'+R,s*6,7,-8,.26)}
+ C(Y,0,14,-22,3,.5);T(Y,[-5,5,-7.8],[-5,6,-7.8],.4)
+ }
+ for(let j=0;j<16;j++){let x=(j%2?1:-1)*(31+14*Math.abs(sin(j))),z=-2-j*2,h=6+3*sin(j*64);T('#755434',[x,0,z],[x+2,h,z],.36,.19);for(let k=0;k<9;k++){let a=k*.7;ink(k%2?G:'#779030').tube([[x+2,h,z],[x+2+2*sin(a),h+1,z+2*cos(a)],[x+2+4*sin(a),h-.5+sin(k*43),z+4*cos(a)]],[.05,.45,.04],4)}}
+ }
+ if(i===20||i===31){let fun=i===31,H=fun?Y:L
+ B(fun?'oceanWood:#301e22':'oceanSteel:#1b3345',0,.005,-19,25,.02,26)
+ for(let s of sign){B('+'+H,s*3,.026,-19,.06,.02,26);for(let j=0;j<6;j++){let z=-8-j*4,neon=fun?(j%2?'#ff418d':'#51c8fe'):L
+ B(D,s*12.42,0,z,.42,10,4);B('+'+neon,s*12,1,z,.15,6,3.8);B(S,s*11.84,1.1,z,.22,5.78,3.52);B(H,s*11.74,0,z+1.92,.36,10,.32);B('+'+neon,s*6,9.65,z,12,.1,.12)
+ if(fun){for(let k=0;k<11;k++)O('+'+Y,s*11.5,.34+k*.74,z+1.92,.107);for(let k=0;k<4;k++)B(k%2?D:W,s*(4+k*2),.026,z,1.99,.008,2)}
+ else{B(D,s*10.9,0,z,1.4,1.31,3,.14);for(let k=0;k<10;k++)B('+'+(k%3?H:R),s*10.7,1.31,z-1.1+k*.24,.34,.035,.13);B(A,s*11.6,1.5,z,.22,2,3.38);for(let k=0;k<14;k++)B('+'+H,s*11.46,1.79,z-1.4+k*.2,.1,.82+.48*sin(k),.1)}
+ }}
+ B(D,0,0,-31.4,25,10,.45);turn(0,4.8,-31,0,()=>{g.save().rotate(PI/2,0,0);for(let j=0;j<9;j++)ring('+'+(fun&&j%2?'#f32472':H),0,-j*.06,0,.4+j*.48,.05);g.restore()});for(let j=0;j<3;j++){let z=-10-j*9;ring(H,0,8,z,3.7,.19);ring('+'+H,0,7.9,z,3.6,.1);C(D,0,8,z,.26,2)}
+ }
+})}
