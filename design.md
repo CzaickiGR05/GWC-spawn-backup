@@ -791,3 +791,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 • A New Weapon: after Revenge, story 17, spaces 31–33, bit 16. Only First Class chapter 2 added, no rewards. My tuning: 3 arenas/checkpoints; steal the cyclone, parry or strip blades, break diamond with mass, interrupt siphons to expose Shaw. Death resets the room. Boss bullet cap 15% above 5%.
 2026-12-27 • A New Weapon: allow standard walking and jumping during club gameplay, previously blocked by story movement gate.
 2026-12-27 • Unlikely Allies, story 18 after chapter 2. Spaces 34–35, completion bit 17. My tuning: 2 seconds per steel ring, 5 for dish. Companions assist only, never open cells or finish the vehicle. Checkpoints at estate, infiltration and lockdown. No unlocks.
+2026-12-27 — Magneto Unleashed, story 19 after 18. Isolated spaces 36–39. My tuning: five seconds per pull, eleven seconds feedback. Player-only breach, helmet and coin. Bit 18, no rewards.
