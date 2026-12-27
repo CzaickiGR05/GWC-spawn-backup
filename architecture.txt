@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3231,
-  "updatedAt": "2026-12-27T18:32:34.555Z",
+  "basedOnSpecVersion": 3234,
+  "updatedAt": "2026-12-27T19:11:47.856Z",
   "summary": "Gannon’s World Collider links free-roam worlds, hero combat, vehicles and campaign levels through world.yml, catalog.js, arcs.js and per-player voyage state. Batman 1966 has five routed chapters, with dedicated Disguise, Bomb Run and Submarine Showdown instances alongside the Bay chapters.",
   "scriptPaths": [],
   "places": [
@@ -18,7 +18,7 @@
     "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js purple glass; scope66.js dark blue panes, cyan marks, coral hot state.",
     "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js HUD, chart.js map, showroom.js, orrery.js; scope66.js Bay HUD; intermission.js chapters 23–25.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast IDs include Batman 32, Spider-Man 3; spiderProfile.js adds cut-96 Incursion Defense; spiderBody.js segmented loft rig, incursion.js relief/trim/alloy shader; fitting.js places live portrait.",
+    "Characters/models - catalog.js cast IDs include Batman 32, Spider-Man 3; spiderProfile.js adds cut-96 Incursion Defense; spiderBody.js segmented loft rig, incursion.js shapes j=2 mask and trim, shades smoked-mirror lenses and candy-crimson shell; fitting.js places live portrait.",
     "Pictures - fitting.js busts, campaign photo cards and procedural logos/signs; Batman 1966 chapter-5 poster is cdn/value.8429e86c2e4aa0e122eb6690a49a7d1ccf834849e549500240566a9b7400dbbb.webp.",
     "Sounds - heroMix.js/speechMix.js voice bus; bayFoley.js Bay score/SFX and harborLines.js chapter dialogue; Bomb Run uses cdn/sfx-hissing-sparking-fuse-crackle-loop.mp3 and cdn/sfx-salvation-brass-marching-band-parade.mp3.",
     "Effects/materials - marineKit.js shares pierOak, wharfHull, sailCloth, oilSkin and jetty PBR textures plus pier-sign textures; fuseTrail.js draws local fuse/spark particles; look.js shades Bay; wharf.js/iceberg69.js use marineKit.",
@@ -75,7 +75,7 @@
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites vary by indexed k; linked streets, coasts, harbors and local detail vary by map data/proximity; Manor ridge/drive and Batcave use dedicated builders.",
-    "spiderBody.js / incursion.js - Spider-Man cut 96 keeps an individualized loft skeleton; section proportions, armor panel placement, trim and metallic alloy shading vary from other suit cuts."
+    "spiderBody.js / incursion.js - Spider-Man cut 96 keeps an individualized loft skeleton; mask, armor proportions, relief trim and metallic shader vary from other suits."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -87,7 +87,7 @@
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; preserve coast loops, island elevation, lots, chart pins and land/chassis contacts together.",
     "Manor at x=-780,z=-660 uses graded hill; ridgeDrive.js lane/grade is shared with dcAtlas.js, land/ground.js, chassis.js and earthLife.js; keep winding drive and road joins.",
     "Manor levels align at y=0, 5.4, 12 and 18; office poles descend to Batcave deck y=-31; earthLife.js indices and dcForm.js IDs 195–199 dispatch rooms/floors.",
-    "Spider cut 96 geometry and shader share skin-loft coordinates and twist weights; spiderBody.js doubles its loft/rib tessellation and fitting.js uses a dedicated Incursion Defense live portrait/bust scale."
+    "Spider cut 96 geometry and shader share skin-loft coordinates and twist weights; incursion.js j=2 mask shaping, 52×24 trim grids and alloy shader align to those coordinates; fitting.js uses a dedicated live portrait/bust scale."
   ],
-  "basedOnManifest": "4cb618c7d463957bc23287dc781d7e7f041409ea99a0a147a9e24ff4876d33b4"
+  "basedOnManifest": "35c9b21ad85ac10ca0251c0e06bd371d5b007665dee94c10e8fb2f49e88a77da"
 }
