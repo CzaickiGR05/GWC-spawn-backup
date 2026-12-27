@@ -14,7 +14,6 @@ export function wayne(g,n,k,{skin,ball,both,form}){
  if(bare){paint('#281c17');both(()=>tube([[74,-24,-23],[76,-7,-30],[74,16,-39],[70,33,-48]],[2,6,7,3]))}
  paint(fear?'#292933':face);g.parametric((u,v)=>oval((2*u-1)*(bare?P:1.15),-127+v*(bare?252:100)),bare?164:90,112)
  both(()=>{if(!fear){
- for(let i=1;i<=630;i++){let x=59*((i*.618034)%1),y=-116+58*((i*.343729)%1);if(x<row(y,1)*.92&&y<-59-18*ga((x-26)/11)&&!(x<30&&y<-74&&y>-94)){paint(i%3?'#734538':'#563631');ball(...pt(x,y,.17),.3,.48,.29)}}
  paint('#4d251f');ball(...pt(9,-58,.3),3.4,1.25,1.1)
  for(let j of [-1,1]){paint(bare?j>0?'#a4674e':'#af7159':'#161314');g.parametric((u,v)=>{let t=2*u-1,p=eye(t,j>0?1:0),x=p[0]+t*6*v,y=p[1]-8+j*(.7+6*(1-t*t))*v;return [x,y,mix(p[2]-.4,-z(x,y)+.2,v)-1.25*S(v*P)]},36,10)
  paint(bare?j>0?'#44281e':'#844838':'#0a090d');tube(Array.from({length:25},(_,i)=>{let p=eye(i/12-1,j>0?1:0,.55);p[1]-=8;return p}),j>0?.7:.37)} }
