@@ -17,9 +17,11 @@ export function sound(name,where,how){
   speechBus('voice')
   how={...how,gain:(how.gain??1)*level()}
  }
+ if(how?.cyber)how={...how,group:'cyber'}
  if(how?.forge)how={...how,group:'forge'}
  if(how?.hood)how={...how,group:'hood'}
  const clip=play(name,localHero?null:where,how)
+ if(how?.cyber)speechBus('cyber')
  if(how?.forge)speechBus('forge')
  if(how?.hood)speechBus('hood')
  if(dialogue&&clip)lines.add(clip)
