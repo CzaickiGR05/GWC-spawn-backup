@@ -115,7 +115,7 @@ export function step(own, dt) {
     if(length<1&&!own.jLeap)own.jStride=(own.jStride||0)+length/.93
   }
   if(priorStep){go.x=priorStep[0];go.z=priorStep[1]}
-  if(dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
+  if(own.at.space!==66&&dock&&Math.abs(own.at.x)<2.96&&own.at.z>=-35.93&&own.at.z<=1.93&&own.at.y<.91){own.at.y=.92;go.vy=0;go.swims=go.airborne=false}
   if(own.plunge){}else if(own.voyage.hero>=4&&(own.voyage.hover||own.armor?.shot>time.now||own.armor?.beam>time.now||own.armor?.strike>time.now||own.armor?.ward))own.rotation.y=mainCamera.rotation.y; if(spider){afterWeave(own,go,fell);resolve(own)}
   else if(own.voyage.hero>=8){}else if(own.voyage.hero===7)dropIn(own,fell);else if(own.voyage.hero===6)landed(own,fell);else if(own.voyage.hero>=4)grounded(own,fell);else if(fell>11&&!go.airborne&&!go.swims&&own.at.y>-.6)hurt(own,Math.min(100,(fell-10)*6),'HARD FALL',go.x||1,go.z||-2,-3)
   if(own.voyage.hero>=27&&(own.shoulder||own.mi6?.end>time.now||own.mi6?.um>time.now))own.rotation.y=mainCamera.rotation.y; if(own.closeLink?.end>time.now)own.rotation.y=own.closeLink.face
