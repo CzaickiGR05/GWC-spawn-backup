@@ -1,11 +1,22 @@
 const {sin,cos,min,max,hypot}=Math
 export function knight(at,r){let o=spawn({fitting:true,at,rotation:[0,r,0],passable:true});o.bits=[];o.cut007=1;o.knight=true;pose(o,null,.016);return o}
+function tether(o,p,hand,hook){
+ let line=o.cord
+ if(!hook||!p||p.at.space!==hook[0]){if(line){destroy(line);o.cord=null}return}
+ let x=0,y=-.06,z=0
+ for(let node=hand;node;node=node.at.space){let r=node.rotation,a=node.at
+ if(r){let c=cos(r.z),s=sin(r.z);[x,y]=[c*x-s*y,s*x+c*y];c=cos(r.x);s=sin(r.x);[y,z]=[c*y-s*z,s*y+c*z];c=cos(r.y);s=sin(r.y);[x,z]=[c*x+s*z,c*z-s*x]}
+ x+=a.x;y+=a.y;z+=a.z;if(node===p)break}
+ let X=hook[1]-x,Y=hook[2]-y,Z=hook[3]-z,L=max(.001,hypot(X,Y,Z))
+ if(!line)line=o.cord=spawn({at:[hook[0],x,y,z],rotation:[0,0,0],size:[.017,.017,L],color:[.58,.028,238],passable:true,'shape/box':true})
+ line.at=[hook[0],x+X/2,y+Y/2,z+Z/2];line.rotation=[Math.asin(Y/L),Math.atan2(-X,-Z),0];line.size.z=L;line.ends=time.now+.25
+}
 function pose(o,p,d){let t=time.now,j=p?.dark||{},v=p?.voyage,m=p?.motion.move,seat=v?.seat,air=m?.airborne&&!seat,spd=m&&!seat?hypot(m.x,m.z):0,w=air?0:min(1,spd/4),a=o.phase=(o.phase||0)+spd*d*3.3,f=t%24,e=j.em>t?j.sign:-1,hit=j.swing>t?sin((j.swing-t)*7.85):0,cast=j.throw>t?sin((j.throw-t)*10):0,dip=j.land>t?sin((j.land-t)*8):0,gl=o.gl=((o.gl||0)+d*9*(j.glide?1:0))/(1+d*9),prep=j.end>t,i=0
 function part(k,b,x,y,z,A=0,B=0,D=0){let q=o.bits[i++]??=spawn({saga:k,at:[b,x,y,z],rotation:[A,B,D],passable:true});if(q.saga!==k)q.saga=k;q.at=[b,x,y,z];let h=1-Math.exp(-21*d);q.rotation.x+=(A-q.rotation.x)*h;q.rotation.y+=(B-q.rotation.y)*h;q.rotation.z+=(D-q.rotation.z)*h;return q}
 let root=part(1,o,0,.91+.007*sin(t*2)+.028*w*Math.abs(sin(a))-.16*dip,0,-.17*w-.85*gl-.65*dip-(j.down?.64:0)-(v?.hit>0?.24:0),hit*(j.combo===1?-1:.56)-cast*.44,-(p?.walk.move.right||0)*.14),head=part(2,root,0,.768,0,.13*w+.7*gl+(prep?-.38:.036*sin(t)),.18*sin(t*.86)+(e===2?.26*sin(13*t):0)),eyes=part(3,head,.002*sin(t*2),0,0);eyes.size.y=min(1,.05+Math.abs(t%4.6-.15)*14)
-for(let s of [-1,1]){let swing=s===(j.combo===1?-1:1)?hit:0,aim=s>0&&(p?.shoulder||j.hook),fold=!air&&!seat&&!w&&(f>3&&f<6||s===1&&f>10&&f<13||s<0&&f>17&&f<19),up=part(4,root,s*.241,.46,0,seat?.96:prep?.76:aim?1.42:e===1?2.5:e===0&&s>0?1.53:fold?.55:-s*sin(a)*w*.65+swing*1.83+(s>0?cast*1.93:0),0,s*(.17+gl*1.34+swing*.49)),el=part(5,up,0,-.294,0,fold?1.32:seat?.56:prep?1.06+.1*sin(t*32):.18+w*.69+hit*.31,fold?s*.92:0,fold?-s*1.32:0),hand=part(6,el,0,-.26,0);for(let n=0;n<5;n++)part(7,hand,n===4?-s*.031:0,n===4?-.032:-.075,(n-1.5)*.021,prep||gl>.5?.1:1.1,0,-s*.3)
+for(let s of [-1,1]){let swing=s===(j.combo===1?-1:1)?hit:0,aim=s>0&&(p?.shoulder||j.hook),fold=!air&&!seat&&!w&&(f>3&&f<6||s===1&&f>10&&f<13||s<0&&f>17&&f<19),up=part(4,root,s*.241,.46,0,seat?.96:prep?.76:j.hook&&s>0?1.43+Math.atan2(j.hook[2]-p.at.y-.46,hypot(j.hook[1]-p.at.x,j.hook[3]-p.at.z))+.17*w:aim?1.42:e===1?2.5:e===0&&s>0?1.53:fold?.55:-s*sin(a)*w*.65+swing*1.83+(s>0?cast*1.93:0),0,s*(.17+gl*1.34+swing*.49)),el=part(5,up,0,-.294,0,fold?1.32:seat?.56:prep?1.06+.1*sin(t*32):.18+w*.69+hit*.31,fold?s*.92:0,fold?-s*1.32:0),hand=part(6,el,0,-.26,0);if(s>0)tether(o,p,hand,j.hook);for(let n=0;n<5;n++)part(7,hand,n===4?-s*.031:0,n===4?-.032:-.075,(n-1.5)*.021,prep||gl>.5?.1:1.1,0,-s*.3)
 let thigh=part(s>0?20:8,root,s*.101,0,0,seat?1.54:air?.43+s*.38:sin(a)*w*.79+dip*1.24+(s<0&&j.combo===1?hit*.95:0),0,s*.08);part(9,thigh,0,-.423,0,seat?-1.32:air?-.71:-.04-.91*max(0,-s*cos(a))*w-1.57*dip)}
 let b=root;for(let n=0;n<8;n++){let q=part(10+n,b,0,n?-.178:.54,n?0:.198,n?.044*sin(t*5-n*.68)*(w+.3):-.086-.37*w-.58*gl,0,.016*sin(t*3-n)+hit*.038);q.size=seat||gl>.32?[.001,.001,.001]:[1+gl*3,1,1];b=q}
 let wing=part(23,root,0,.545,.143,-.28+.038*sin(t*6),0,.026*sin(t*4));wing.size=!seat&&gl>.32?[gl,.91+.09*gl,gl]:[.001,.001,.001]
 let pc=part(22,root,0,.33,-.56,.17);pc.size=prep?[1,1,1]:[.001,.001,.001]}
-export function step(d){for(let o of having('fitting'))if(o.knight&&!o.actor)pose(o,null,d);for(let p of having('voyage','walk')){let v=p.voyage,o=p.wayneRig;if(v.hero!==32||!v.inGame||p.crossing){if(o){for(let q of o.bits)destroy(q);destroy(o);p.wayneRig=null;p.dark=null}continue}if(!o){o=p.wayneRig=knight([p,0,-.9,0],0);o.actor=true}o.at=[p,0,v.seat?-.71:-.9,0];pose(o,p,d)}}
+export function step(d){for(let o of having('fitting'))if(o.knight&&!o.actor)pose(o,null,d);for(let p of having('voyage','walk')){let v=p.voyage,o=p.wayneRig;if(v.hero!==32||!v.inGame||p.crossing){if(o){if(o.cord)destroy(o.cord);for(let q of o.bits)destroy(q);destroy(o);p.wayneRig=null;p.dark=null}continue}if(!o){o=p.wayneRig=knight([p,0,-.9,0],0);o.actor=true}o.at=[p,0,v.seat?-.71:-.9,0];pose(o,p,d)}}
