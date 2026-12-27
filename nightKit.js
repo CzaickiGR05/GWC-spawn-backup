@@ -28,7 +28,7 @@ if(m.airborne){j.queue=0;j.melee=null;if(press){j.down=true;j.hook=null;sound('c
  if(attack([s,a.x+X*reach,a.y,a.z+Z*reach],1.95,[19,26,42][j.combo]))b.freeze=t+.036}
  }else j.melee=null
 }
-if(j.down){if(m.airborne)m.vy=-29;else{j.down=false;j.land=t+.39;attack(here,3.6,56);sound('cdn/sfx-heavy-armor-ground-impact.mp3');spawn({at:[s,a.x,a.y-.85,a.z],passable:true,solarFx:2,size:[7,.12,7],ends:t+.23})}}
+if(j.down){if(m.airborne)m.vy=-29;else{j.down=false;j.land=t+.39;spawn({at:[s,a.x,a.y-.84,a.z],rotation:[0,r,0],size:[3,1,3],passable:true,diveMark:true,ends:t+1.2});attack(here,3.6,56);sound('cdn/sfx-heavy-armor-ground-impact.mp3');spawn({at:[s,a.x,a.y-.85,a.z],passable:true,solarFx:2,size:[7,.12,7],ends:t+.23})}}
 if((I.trick||v.trick.pressed)&&!(j.cool>t)){let h=raycast(O,D,90,p);j.cool=t+.55;sound('cdn/sfx-pneumatic-grappling-hook-launch-motor-reel.mp3');if(h){let q=[s,c.x+D[0]*h.distance,c.y+D[1]*h.distance,c.z+D[2]*h.distance];if(!attack(q,1.85,12,false,true)){j.hook=q;j.until=t+3.4;j.reel=t;j.cut=false;j.launch=null;j.flight=null}}}
 const held=p.walk.jump.held||p.batJump,pressed=held&&!j.wasHeld;j.wasHeld=held
 if(j.hook){let q=j.hook,X=q[1]-a.x,Y=q[2]-a.y,Z=q[3]-a.z,L=H(X,Y,Z),flat=H(X,Z)
