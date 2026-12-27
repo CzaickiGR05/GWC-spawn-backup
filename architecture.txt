@@ -1,71 +1,71 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2955,
-  "updatedAt": "2026-12-27T04:32:55.072Z",
-  "summary": "Gannon’s World Collider joins franchise free roam, character and vehicle systems, and per-player campaigns. catalog.js now routes DC Earth into space 21, where a procedural archipelago, landmark travel, local traffic and hero-specific interactions are built from shared atlas data.",
+  "basedOnSpecVersion": 2962,
+  "updatedAt": "2026-12-27T04:54:00.214Z",
+  "summary": "Gannon’s World Collider combines free roam, cast, vehicles and campaigns. Space 21 is Gotham City: dcAtlas.js maps streets/sites; earthLife.js builds local scenery/interactions; chart.js and land/ground.js share its coordinates.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity Island free roam; land/ground.js terrain, beach, pier and harbor; cove.js uses the beach for rescue.",
+    "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js uses the beach for rescue.",
     "space 7 - Asteroid M Marvel sandbox; orbitM.js builds orbital station from mRock.js/mPane.js around orbitSite.js coordinates; Brotherhood pad, runway and gravity/scan/shield/lift controls.",
     "spaces 16–20 - Jaws story stages: First Light, cove, offshore wreck, Break the Radio and One Shot; firstLight.js, cove.js, nightWatch.js, hunt.js, oneShot.js.",
     "spaces 2, 3, 5, 12 - title/arrival, cast/profile, fitting and world-selector staging; titles.js, select.js, fitting.js and orrery.js.",
     "spaces 21–27 - Spider-Man chapters: Bonesaw, Midtown chase, Neighborhood Watch, Festival, Goblin’s Ultimatum and Bridge; threeMinutes.js, avenue.js, impact.js, watch.js, festival.js, ash.js, river.js.",
     "spaces 28–40 - X-Men: First Class chapters 1–5; gesell.js, club.js, allies.js, tide.js and divide.js stage Villa Gesell, Miami, Westchester/CIA, Cuba and Shaw.",
     "spaces 14–15 - Bond/Municiberg survey destinations; municipal.js and district007.js build city/parcels, with Bond's isolated stage in 15; catalog.js/arcs.js/roam.js route standalone destinations and campaigns.",
-    "space 21 - DC Earth, destination 10; dcAtlas.js defines island sites, links and elevation; earthLife.js builds Metropolis/Gotham landmarks, roads, traffic and interactions; earthSea.yml supplies deep surrounding water."
+    "space 21 - Gotham City, catalog destination gotham_city; dcAtlas.js lists 32 Gotham sites and road links/lots, earthLife.js builds the city; earthSea.yml supplies surrounding water."
   ],
   "kit": [
     "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js dash purple glass/#c99cff.",
     "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js campaign catalog, leadStage.js, pad.js HUD, chart.js travel map, showroom.js vehicle cards and orrery.js world selector.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
     "Characters/models - catalog.js cast includes Magneto 30 and Superman 31 (25 skins); kent.js selects hope.js/legacyEl.js/steelEl.js rigs; motorArt.js/sculpt() catalogs VUs including Supermobile 82 and Magna-Car 81.",
-    "Pictures - fitting.js busts and campaign photo cards; catalog.js world logos; DC Earth logo cdn/image-u95asc4hc.webp.",
-    "Sounds - heroMix.js/speechMix.js voice bus; skyTalk.js maps Supermobile 82 dialogue; earthLines.js maps cast reactions to voice clips; earthLife.js supplies DC Earth music and location loops.",
-    "Effects/materials - dcForm.js builds indexed DC landmarks with iron/brick/stone/oak PBR surfaces; motorArt.js shares vehicle materials/shader; solarFx.js and fx/emit supply powers and air.",
-    "Repeated play parts - garage.js deploys/drives VUs; kryptonJet.js VTOL/lift/boost/fist strike; runningLight.js vehicle lamps/beacons/sirens; chart.js DC landmark fast travel and earthLife.js proximity interactions."
+    "Pictures - fitting.js busts and campaign photo cards; catalog.js world logos; Gotham logo cdn/image-u95asc4hc.webp; no generated 2D art indicated.",
+    "Sounds - heroMix.js/speechMix.js voice bus; earthLines.js maps cast reactions to clips; earthLife.js loops gothic cello, city wind/sirens, urgent combat, smoky jazz, rain/foghorn and cavern drips.",
+    "Effects/materials - dcForm.js builds indexed Gotham sites with ironDC/brickDC/rockDC/oakDC from iron, brick, stone and oak PBR textures; look.js adds Gotham rain, dark sky and fog.",
+    "Repeated play parts - garage.js deploys/drives VUs; kryptonJet.js VTOL/lift/boost/fist strike; runningLight.js vehicle lamps; chart.js Gotham site travel; earthLife.js door/Bat-Signal/jazz-club/Funland interactions."
   ],
   "roots": [
-    "world.yml - ordered tools; earthLife precedes lib/land; loadVU before garage, pod and kryptonJet after garage; dive before xrDrive/qDrive; rewind last.",
+    "world.yml - ordered tools; earthLife before lib/land; loadVU before garage; pod and kryptonJet after garage; dive before xrDrive/qDrive; rewind last.",
     "you.yml - per-player walk/voyage/body and vehicle input properties; player starts at [2,0,900,0], with skyKeys controls.",
     "eye.js / follow.js - local camera and routing among foot, passage and worlds; follow.js supports Spider-Man case-camera and Superman shoulder framing.",
     "land/ground.js and relief.js - shared terrain/surfaces and local relief; dcAtlas.js supplies space-21 elevation; spaces 14–20 use survey, Jaws and story environments.",
     "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js and orrery.js - title, selectors, campaign catalog, HUD and maps.",
     "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
-    "voyage.js / roam.js - per-player destination/transfers and LevelManager story dispatch; destination 10 remains directly in space 21 without a glass transition.",
-    "dcAtlas.js / earthLife.js / dcForm.js - space-21 site, link and elevation data; local world builder places its indexed scenery, collisions and traffic."
+    "voyage.js / roam.js - per-player destination/transfers and LevelManager story dispatch; catalog routes gotham_city to space 21.",
+    "dcAtlas.js / earthLife.js / dcForm.js - space-21 Gotham site, lot, link and elevation data; local builder places scenery, collision and traffic."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Magna-Car 81, Supermobile 82; DC Earth destination 10 and cast world reactions.",
+    "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Magna-Car 81, Supermobile 82; Gotham City destination gotham_city at space 21.",
     "fleet.js - vehicle records and lookup/browse; 81 is Magneto's magnetic road car, 82 Superman's air/VTOL craft; garage.js and showroom.js consume it.",
-    "arcs.js / chapterView.js - bindStories creates franchises, campaign/level records, gates, route IDs and thumbnailAsset metadata for storyDesk.js/storyPC.js.",
+    "arcs.js / chapterView.js - bindStories creates franchises, campaign/level records, prerequisites, route IDs and thumbnailAsset metadata for story screens.",
     "campaignArt.js - campaign title aliases, release years and cover URLs; arcs.js normalizes titles/posters and DC campaign posters.",
-    "kal.js - Superman cast[31], 25 skin records and skinReactions; imports elTalk.js, steelTalk.js and shardTalk.js reaction/voice maps; DC Earth Fortress profile is assigned by catalog.js.",
-    "dcAtlas.js - named sites, fast-travel categories, island elevation and road links; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it.",
-    "earthLines.js - cast-indexed DC Earth dialogue text and CDN voice clips; catalog.js assigns each as a world reaction.",
+    "kal.js - Superman cast[31], 25 skin records and skinReactions; imports elTalk.js, steelTalk.js and shardTalk.js; catalog.js reserves its Fortress profile metadata for Gotham.",
+    "dcAtlas.js - 32 Gotham sites (first 17 OWL), road links, build lots and elevation; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it.",
+    "earthLines.js - cast-indexed dialogue text and CDN voice clips assigned by catalog.js as Gotham world reactions.",
     "motorArt.js - shared sculpted VU catalog, PBR surfaces/textures and shader; imported by rolling.js, hologram.js, vuDisplay.js and coach.js."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
-    "walk.js on you.yml - movement/jump/swim and floor contact; writes player position/contact state; DC Earth's dcFast boosts pace and its deep sea floor has a dedicated movement case.",
+    "walk.js on you.yml - movement/jump/swim and floor contact; writes player position/contact state; Gotham uses shared terrain/water movement.",
     "skyKeys.js on you.yml - per-player rise, sink, jet and bell inputs for Supermobile; starts map Space/PadA, Ctrl/PadB, Shift/PadL3 and H horn.",
     "catalog.js / arcs.js - franchise, cast and campaign metadata, prerequisites and LevelManager routes; campaign completion reads/writes player voyage progress.",
     "garage.js - vehicle seat/drive session and handling; showroom.js selects/deploys; kryptonJet.js owns Supermobile 82 flight controls, HUD, boost, shield, lamp and fist strike.",
     "runningLight.js - shared VU light/beacon/siren behavior; podKeys.js supplies per-player Magna-Car controls.",
-    "earthLife.js - local space-21 scenery, traffic, site triggers, audio and temporary effects; dcForm.js draws local u16-indexed landmark forms.",
+    "earthLife.js - local space-21 Gotham scenery, traffic, site labels, loops and interactions; dcForm.js draws local u16-indexed sites.",
     "chassis.js - shared pavement lookup and vehicle contacts; in space 21 it reads dcAtlas.js links/elevation and treats linked roads as level pavement."
   ],
   "flows": [
-    "world.yml → ordered tools; earthLife before lib/land; loadVU before garage, pod and kryptonJet after garage; dive before xrDrive/qDrive; rewind last.",
+    "world.yml → ordered tools; earthLife before lib/land; loadVU before garage; pod/kryptonJet after garage; dive before xrDrive/qDrive; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers into play.",
-    "catalog.js → DC Earth destination 10, space 21, sites as fastTravel/OWLs and cast[31] Fortress of Solitude landmark metadata.",
-    "dcAtlas.js → earthLife.js builds named sites/road links; dcForm.js draws indexed site forms; land/ground.js elevation, chassis.js pavement and chart.js pins share the same atlas.",
-    "chart.js → pins(dcAtlas.js sites) and counts/selection; go on a space-21 pin writes player at and rotation, with stop elevation from the pin record.",
-    "roam.js → space-21 respawn preserves destination 10; voyage.js maps space 21 to that destination and omits its glass-entry transition.",
-    "earthLife.js → proximity triggers write short-lived dcFast for Flash, restore Superman HP/charge at Fortress, toggle Bat-Signal and spawn location sounds/effects.",
-    "profiles.js → dc_earth light and hover bleed for space 21; look.js shades the DC Earth view using camera.space 21.",
+    "catalog.js → gotham_city at space 21, Gotham sites as fastTravel/OWLs and cast reactions; former dc_earth world key is no longer registered.",
+    "dcAtlas.js sites/lots/links/elevation → earthLife.js places local indexed scenery, roads, lots and trees; dcForm.js draws each site model.",
+    "dcAtlas.js → chart.js Gotham pins; site z offsets vary by bridge/lake/other, pin elevation is 7.25; selecting a pin writes player at and rotation.",
+    "dcAtlas.js elevation → land/ground.js terrain and chassis.js road contacts; relief.js scales space-21 relief from its Gotham region bounds.",
+    "earthLife.js → near-site enter/leave builds/destroys site detail; local traffic follows generated streets; ambient loops fade by location/combat.",
+    "earthLife.js → player voyage/use and proximity → Gotham study door/Batcave travel, Bat-Signal, jazz umbrella cabinet and Funland ride toggle; writes player at on stairs/arrival.",
+    "earthLife.js → local Gotham scenery/traffic; look.js shades space 21 with Gotham sky, fog and rain; profiles.js selects gotham_city lighting/hover bleed.",
     "roam.js opens storyDesk.js → catalog.js franchises/campaigns from arcs.js; LevelManager dispatches chapter customSceneOrOverrideId to handlers.",
-    "storyDesk.js/storyPC.js → chapterView.view for campaign/chapter images; storyReel.js draws campaign cards from posterAsset, including DC covers from arcs.js.",
     "garage.js dispatches motorArt 82 to kryptonJet.vtol(); driveView.js frames it, chassis.js skips ordinary wheel contacts, damage.js applies shield reduction; motorArt.js delegates mesh to blueJet.jet()."
   ],
   "behaviorFamilies": [
@@ -75,7 +75,7 @@
     "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js and islandTailoring.js - rigs/animation vary by character/skin; Superman body and face vary by skin slot/model family.",
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
-    "dcAtlas.js / earthLife.js / dcForm.js - space-21 islands, sites and indexed landmarks vary by site kind; proximity activations include Fortress recovery, Bat-Signal and Flash speed.",
+    "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites vary by indexed k; linked streets/lots, local detail and interiors vary by map data and proximity.",
     "garage.js / chassis.js / pod.js / kryptonJet.js - fleet-specific handling; Magna-Car 81 magnetic road car, Supermobile 82 VTOL boost and alternating fists."
   ],
   "probableOrphans": [
@@ -83,12 +83,12 @@
     "tailoring.js"
   ],
   "migrationNotes": [
-    "007 franchise profile james_bond_007 uses logical playSpaceId 14, isolated stage007=15; destination index is 9; DC Earth is destination 10 and space 21.",
+    "007 franchise profile james_bond_007 uses logical playSpaceId 14, isolated stage007=15; destination index is 9; Gotham City now uses key gotham_city and space 21.",
     "Tool order matters: earthLife before lib/land; scene builders before municipal.js; contact007 after station007; loadVU before garage; pod and kryptonJet after garage; rewind last.",
-    "Municiberg coordinates use metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, streets, coast, stops and Parr lot share meter-space.",
+    "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing and earthLife/chart/ground/chassis share these coordinates.",
     "Magneto roster 30; First Class stories 16–20 use xmen_fc_ch5_the_break for chapter 5 in space 40; keep LevelManager route IDs/completion bits aligned.",
-    "Superman cast 31 has 25 skins: slot 1 hope.js, slots 2–11 legacyEl.js, 12+ steelEl.js; kent.js independent rig parts remain after regent.js; Fortress site interaction restores HP/charge.",
-    "DC space 21 movement, terrain and chart share dcAtlas.js coordinates; water lies at -48 and sea chart pins use -46.8; preserve linked-road pavement handling in chassis.js."
+    "Superman cast 31 has 25 skins: slot 1 hope.js, slots 2–11 legacyEl.js, 12+ steelEl.js; kent.js independent rig parts remain after regent.js; Fortress metadata is reserved, not the current Gotham OWL list.",
+    "Gotham space 21 no longer uses the former DC Earth island atlas/sea pins; maintain new city sites, links, lot grid, chart pin offsets and linked-road pavement together."
   ],
-  "basedOnManifest": "f6593299a702605ac4f1b7ed3c15703c5ec23c227367baf9596a3c0d2fbf9408"
+  "basedOnManifest": "77f1d9113c1f4bcc2d7c6cb59764b690b1c25232f585d364311029eb89ce5a2e"
 }
