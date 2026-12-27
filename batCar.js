@@ -19,7 +19,7 @@ function feedback(p,t,dt){let b=t.batCar,s=b.style,q=models[s],v=p.voyage,now=ti
  title.text='◢   '+q.name.toUpperCase()+(spool?retro?' / SIREN':' / JET':'')
  speed.text=String(Math.round(mp)).padStart(3,'0')+' MPH   ·   '+(t.roadV<-.05?'R':'D'+((t.gear||0)+1));fill.style=`height:100%;width:${rpm*100}%;background:repeating-linear-gradient(90deg,${rpm>.86?'#ff635b':'#5ae7fe'} 0px 5px,transparent 5px 7px);`
  temp.text=`${Math.round(rpm*8100)} RPM   ${retro?'ENGINE':'TURBINE'} ${Math.round(b.turbine)}°C`
- display.style=`position:absolute;right:${canvas.width-a[0]-a[2]+12}px;${touch?'top:'+(a[1]+109)+'px':'bottom:'+(canvas.height-a[1]-a[3]+14)+'px'};z-index:13;display:flex;flex-direction:column;gap:5px;white-space:nowrap;padding:10px 13px;border-left:3px solid #ff5b53;pointer-events:none;${slab}transform-origin:${touch?'top':'bottom'} right;transform:scale(${touch?.74:a[2]<1030?.86:1});`
+ display.style=`position:absolute;right:${canvas.width-a[0]-a[2]+12}px;${touch?'top:'+(a[1]+106)+'px':'bottom:'+(canvas.height-a[1]-a[3]+14)+'px'};z-index:13;display:flex;flex-direction:column;gap:5px;white-space:nowrap;padding:10px 13px;border-left:3px solid #ff5b53;pointer-events:none;${slab}transform-origin:${touch?'top':'bottom'} right;transform:scale(${touch?.67:a[2]<1030?.86:1});`
  for(let i=0;i<4;i++){let key=v[keys[i]],o=button[i],name=i===2?(retro?'BEACON':s===3?'DOOR':s===4?'HATCH':'CANOPY'):i===1?(retro?'SIREN':'TURBINE'):label[i],on=[b.lamp,spool,retro?b.beacon:b.open,false][i]
  o.text=(touch?'':(padMode?pad:kb)[i]+'  ')+name;o.style=`position:absolute;top:${a[1]+(touch?61:14)}px;left:${a[0]+(a[2]-W)/2+i*W/4}px;z-index:33;width:${W/4-3}px;height:${touch?43:31}px;display:flex;align-items:center;justify-content:center;font:bold ${W<360?10:11}px Arial;cursor:pointer;${slab}`+(on?'border-color:#6bfaff;color:#80ffff;':'')
  if(!key.pressed&&!o.press.pressed)continue
@@ -37,7 +37,7 @@ export function step(dt){let show=false
  let rise=s===2?0:max(b.open?1:0,boarding,big?.71:0);if(!p||p.player===me)b.lift+=max(-dt*2,min(dt*2,rise-b.lift))
  let u=b.lift,f=a.canopy,hot=max(0,min(1,(b.special-time.now)*3)),lit=b.lamp&&!t.ruined
  if(s<=1){f.at.z=-1.09*u;f.at.y=u*.148+(big?.42:0)}else if(s===3){f.rotation.y=-1.05*u;f.at.x=-.94+.94*cos(f.rotation.y)+.523*sin(f.rotation.y);f.at.z=-.523-.94*sin(f.rotation.y)+.523*cos(f.rotation.y)}else if(s===4){f.at.y=.46*u;f.at.z=.54*u;a.fins.rotation.x=.115*max(-1,min(1,t.loadAx||0));a.fins.rotation.z=.12*b.helm}
- if(a.flash){let red=(b.beacon||hot)&&sin(time.now*14)>0;a.flash.light.lamp.intensity=red?67:0;visible(f,red);f.rotation.y=0}
+ if(a.flash){let red=(b.beacon||hot)&&sin(time.now*14)>0;a.flash.light.lamp.intensity=red?14:0;visible(f,red);f.rotation.y=0}
  for(let h of a.beam)h.light.lamp.intensity=lit?69:0;visible(a.lenses,lit);let jet=s!==2&&!t.ruined&&hot
  a.flare.light.lamp.intensity=jet?13*hot:0;a.flare.size=jet?[1,1,hot*(.96+.19*sin(time.now*45))]:[.001,.001,.001]
  if(jet&&detail>.42&&!(t.nextJet>time.now)){t.nextJet=time.now+.05;spawn({at:[t,0,.65,q.l+.3],passable:true,ends:time.now+.1,batParts:15,'fx/emit':{fire:2,smoke:.27,push:[sin(t.rotation.y)*7,.8,cos(t.rotation.y)*7],lasts:.23,out:.36}})}
