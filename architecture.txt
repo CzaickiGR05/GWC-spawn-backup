@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3189,
-  "updatedAt": "2026-12-27T16:52:51.373Z",
-  "summary": "Gannon’s World Collider connects its free-roam worlds, hero combat, story campaigns and vehicles through world.yml, catalog.js and per-player voyage state. Gotham systems remain active; Batman 1966 now has Shark Attack and Holy Hologram campaign chapters on the shared space-66 Bay stage.",
+  "basedOnSpecVersion": 3204,
+  "updatedAt": "2026-12-27T17:06:35.295Z",
+  "summary": "Gannon’s World Collider links free-roam worlds, hero combat, vehicles and campaign levels through world.yml, catalog.js, arcs.js and per-player voyage state. Batman 1966 now routes its third chapter, A Fiendish Disguise, into a dedicated space-67 encounter alongside the existing Gotham and space-66 Bay chapters.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js stages rescue.",
@@ -11,18 +11,18 @@
     "spaces 2, 3, 5, 12 - title/arrival, cast/profile, fitting and world-selector staging; titles.js, select.js, fitting.js and orrery.js.",
     "spaces 14–15 - Bond/Municiberg survey destinations; municipal.js and district007.js build city/parcels; Bond's isolated stage is 15.",
     "space 21 - Gotham City destination gotham_city; dcAtlas.js maps island coasts/sites/roads, earthLife.js builds local scene and Manor grounds, vaultDC.js builds Batcave.",
-    "spaces 22–40 - Spider-Man and X-Men campaign stage ranges per prior map; chapter scene builders include threeMinutes.js, avenue.js, gesell.js, club.js, allies.js, tide.js and divide.js.",
-    "space 66 - Batman 1966 Shark Attack (story 21) and Holy Hologram (story 22); filmSea.yml sea and polar.js local channel instance with yacht, buoy, coils and torpedoes."
+    "spaces 22–40 - Spider-Man and X-Men campaign stage ranges; chapter scene builders include threeMinutes.js, avenue.js, gesell.js, club.js, allies.js, tide.js and divide.js.",
+    "spaces 66–67 - Batman 1966 Bay chapters Shark Attack/Holy Hologram use filmSea.yml and polar.js; A Fiendish Disguise story 23 uses disguise.js, attic67.js and local encounter props at space 67."
   ],
   "kit": [
-    "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js purple glass; scope66.js dark blue panes with cyan marks and coral hot state.",
-    "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js campaign catalog, leadStage.js, pad.js HUD, chart.js map, showroom.js vehicle cards, orrery.js selector, scope66.js 1966 HUD incl. Holy Hologram.",
+    "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js purple glass; scope66.js dark blue panes, cyan marks, coral hot state.",
+    "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js HUD, chart.js map, showroom.js cards, orrery.js selector, scope66.js Bay HUD; intermission.js labels story 23 ‘A FIENDISH DISGUISE’.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast includes Batman 32; knight.js/saga.js pose 32 skin rigs; glastron.js schema u8 draws indexed 1966 boat, buoy, coils, torpedoes and props; batSpec.js lists five Batmobile styles.",
-    "Pictures - fitting.js busts, campaign photo cards and procedural world logos in catalog.js; Gotham logo cdn/image-u95asc4hc.webp; campaignArt.js/cover66.js 1966 cover cdn/value.fa83b53e3c59a4219ce4a4b035ff00286889b89269f9f1b8778a86862da8a691.webp.",
-    "Sounds - heroMix.js/speechMix.js voice bus; bayFoley.js loops Tricky Buoy: cdn/music-tricky-buoy-nelson-riddle-2jdfdjn8.mp3 for story 21/22; polarRadio.js holds nine chapter voice lines; earthLines.js/caseSound.js and motorVoice.js serve other cues.",
-    "Effects/materials - glastron.js uses iron, stone and oak PBR textures with recolored blue/red/cream/gold geometry; wind66.js transparent local cockpit wind shell; bayFoley.js sea, rotor, shark and effects cues.",
-    "Repeated play parts - nightKit.js grapnel/glide/Batarang; diveMark.js marker; earthLife.js local interactions; dispatchDC.js incidents; batCar.js five-style vehicle; shark66.js/flight66.js and polar.js reuse Bay encounter tools and props."
+    "Characters/models - catalog.js cast includes Batman 32; knight.js/saga.js pose skin rigs; masque.js schema u16 draws articulated 1966 actors from 24-part index groups; glastron.js schema u8 draws indexed Bay assets; batSpec.js lists five Batmobile styles.",
+    "Pictures - fitting.js busts, campaign photo cards and procedural logos/signs; space-67 poster is cdn/value.7c2e3f5aeb764137605bf4dc1cf8f88d616a1f09c16490bb85f671e8342c5b42.jpg.",
+    "Sounds - heroMix.js/speechMix.js voice bus; bayFoley.js loops Bay score; polarRadio.js holds chapter voice lines; disguise.js loops cdn/music-1960s-campy-brass-surf-guitar-spy-heist-jazz-loop.mp3 and dialog67.js supplies chapter dialogue.",
+    "Effects/materials - attic67.js builds art-deco apartment, alley and rooftop/dock scene pieces with oak67/brick67 PBR textures and canvas sign textures; masque.js knit67 fabric; sweep67.js local searchlight beam; look.js shades space 67.",
+    "Repeated play parts - nightKit.js grapnel/glide/Batarang; shark66.js/flight66.js and polar.js Bay encounters; disguise.js reuses breakable doors/traps, cache, grapnel anchors, bells, lamps, patrol lookouts and checkpoint waves."
   ],
   "roots": [
     "world.yml - ordered tools; earthLife before dispatchDC/impactDC/lib/land; loadVU before garage, batCar after garage; pod/kryptonJet after garage, knight after kent, rewind last.",
@@ -31,13 +31,13 @@
     "land/ground.js and relief.js - shared terrain/surfaces and local relief; dcAtlas.js supplies space-21 elevation/coasts; spaces 14–20 use survey, Jaws and story environments; filmSea.yml adds space 66 sea.",
     "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, orrery.js and showroom.js - title, selectors, campaigns, HUD, maps and vehicle cards.",
     "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
-    "voyage.js / roam.js - per-player destination/transfers and LevelManager story dispatch; catalog routes gotham_city to space 21 and Batman 1966 chapters to space 66.",
+    "voyage.js / roam.js - per-player destination/transfers and LevelManager dispatch; catalog/arcs route Gotham to 21, Batman 1966 chapters 1–2 to 66 and chapter 3 to 67; roam.js calls disguise.js.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham data, local scene builder and indexed site/vehicle/manor meshes; vaultDC.js, highHall.js, greatRoom.js and household.js build interiors."
   ],
   "shared": [
     "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Batman 32; Magna-Car 81, Supermobile 82, Batmobile 83; Gotham destination gotham_city at space 21.",
     "fleet.js - vehicle records and lookup/browse; 81 Magneto road car, 82 Superman air/VTOL craft; garage.js and showroom.js consume it; batSpec.js supplies Batmobile style dimensions/handling labels.",
-    "arcs.js / chapterView.js - franchises, campaign/level records, prerequisites, route IDs and poster metadata; Batman 1966 includes Shark Attack and Holy Hologram at sourcePlaySpaceId 66.",
+    "arcs.js / chapterView.js - franchises, campaign/level records, prerequisites, routes and posters; Batman 1966 campaign adds chapter 3 batman_1966_lbo_3_fiendish_disguise at sourcePlaySpaceId 67 after Holy Hologram.",
     "campaignArt.js / cover66.js - campaign title/poster lookup and 1966 campaign cover art; chapterView.js / storyReel.js use 3D case presentation.",
     "bruce.js - cast[32] Batman profile, 32 skin slots and voice reactions; reserved Batmobile/Wayne Manor metadata; knight.js reads equipped().",
     "batSpec.js / batWorkshop.js - five Batmobile style specs and shared geometry/material parts; batStage.js builds display mesh, batCar.js and garage.js use style for driving.",
@@ -46,26 +46,26 @@
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
-    "walk.js on you.yml - movement/jump/swim and floor contact; schema/starts include glideTurn range (2.6, 1.2–5); writes player position/contact state.",
+    "walk.js on you.yml - movement/jump/swim and floor contact; schema/starts include glideTurn range (2.6, 1.2–5); writes player position/contact state and holds Batman at the chapter-23 apartment floor while its balcony door remains.",
     "skyKeys.js on you.yml - per-player rise, sink, jet and bell inputs for Supermobile; starts map Space/PadA, Ctrl/PadB, Shift/PadL3 and H horn.",
     "catalog.js / arcs.js - franchise, cast and campaign metadata, prerequisites and LevelManager routes; campaign completion reads/writes player voyage progress.",
     "garage.js - vehicle seat/drive session and handling; showroom.js selects/deploys; kryptonJet.js owns Supermobile flight controls/HUD; batCar.js owns Batmobile style, lamps, canopy, special and cockpit HUD.",
     "runningLight.js - shared VU light/beacon/siren behavior; podKeys.js supplies per-player Magna-Car controls; motorList.js saves active Batmobile style per player.",
     "earthLife.js on earthLife property - space-21 local scenery/traffic, graded Manor grounds, entry/interactions, Bat-Signal and Batcave access; dcForm.js draws indexed geometry.",
-    "polar.js on p.inquiry - story-22 local Bay encounter, yacht/boat movement, actors, props, coil/torpedo/lens HP, checkpoints, chapter audio and HUD; glastron.js draws its indexed assets."
+    "disguise.js on p.inquiry - story-23 encounter phase, actors/nodes/HP, props, checkpoints, dialogue/music, guide and HUD; attic67.js, masque.js and sweep67.js draw its spawned environment, actors and beams."
   ],
   "flows": [
     "world.yml → ordered tools; earthLife before dispatchDC/impactDC/lib/land; loadVU before garage; batCar after garage; pod/kryptonJet after garage; knight after kent; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers into play.",
     "catalog.js → gotham_city at space 21 and Batman VU 83; batSpec.js style records feed showroom.js, garage.js, chassis.js and batCar.js.",
-    "catalog.js/arcs.js → Batman 1966 chapter routes at sourcePlaySpaceId 66; roam.js starts sharkStory() for 21 and LevelManager route starts polar.js/beginPolar() for 22.",
+    "catalog.js/arcs.js → Batman 1966 chapter routes; roam.js starts sharkStory() for 21, LevelManager starts polar.js/beginPolar() for 22 and beginDisguise() for chapter 3 at 67.",
     "filmSea.yml → Schmidlapp Bay water at space 66; shark66.js and flight66.js place/move shark, yacht, actors, sonar marks and scene props; polar.js builds the channel encounter there.",
-    "polar.js → glastron.js schema index draws boat, buoy, tower, coils, torpedoes, yacht, props and effects; wind66.js draws the local transparent wind shell.",
+    "polar.js → glastron.js schema index draws boat, buoy, tower, coils, torpedoes, yacht, props and effects; wind66.js draws local transparent wind shell.",
     "bayFoley.js → looped score and Bay SFX; polar.js plays it during story 22 and uses polarRadio.js lines for Batman/Robin voice cues.",
-    "dcAtlas.js sites/lots/links/elevation/coasts → earthLife.js places local scenery, roads, lots and trees; dcForm.js draws indexed sites and vehicles.",
-    "dcAtlas.js → chart.js Gotham pins; selecting a pin writes player at and rotation; dcAtlas elevation/coasts also feed land/ground.js and chassis.js contacts.",
-    "earthLife.js → near-site enter/leave builds/destroys local detail; nightWatchDC.js and gothamTransit.js populate phased street/harbor/air traffic.",
+    "arcs.js chapter 3 record → roam.js LevelManager route → disguise.js beginDisguise() writes p.inquiry and spawns space-67 props; dialog67.js supplies spoken lines.",
+    "disguise.js writes attic67, masque and sweep67 properties on spawned things → their mesh/shader functions draw architecture, actor parts and searchlights; walk.js reads p.inquiry/story and maintains apartment floor contact.",
+    "dcAtlas.js sites/lots/links/elevation/coasts → earthLife.js places local scenery, roads, lots and trees; dcForm.js draws indexed geometry.",
     "dispatchDC.js → dispatchSite() and begin/clear/closeCase() → player p.gcpd; crimeTargets.js and caseDrive.js update incident targets/pursuit, dispatchHud.js plots scanner."
   ],
   "behaviorFamilies": [
@@ -76,19 +76,19 @@
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites vary by indexed k; linked streets, coasts, harbors and local detail vary by map data/proximity; Manor ridge/drive and Batcave use dedicated builders.",
-    "shark66.js / polar.js - Batman 1966 chapters share Bay staging, cast and controls; shark, traps and boat in Shark Attack differ from polar.js coil, lens, torpedo and channel encounter."
+    "shark66.js / polar.js / disguise.js - Batman 1966 chapters reuse Bay staging or dedicated space-67 staging; shark, traps/boat, coils/lens/torpedoes and Bruce-cover attic/dock encounter differ by chapter."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
     "tailoring.js"
   ],
   "migrationNotes": [
-    "007 franchise profile james_bond_007 uses logical playSpaceId 14, isolated stage007=15; destination index 9; Gotham key gotham_city at space 21; Batman 1966 chapters share space 66.",
+    "007 franchise profile james_bond_007 uses logical playSpaceId 14, isolated stage007=15; destination index 9; Gotham key gotham_city at space 21; Batman 1966 chapters 1–2 use space 66 and chapter 3 uses 67.",
     "Tool order matters: earthLife before dispatchDC/impactDC/lib/land; loadVU before garage; batCar, pod and kryptonJet after garage; knight after kent; rewind last.",
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; preserve coast loops, island elevation, lots, chart pins and land/chassis contacts together.",
-    "Wayne Manor at x=-780,z=-660 is on a graded wooded hill; ridgeDrive.js lane and grade are shared with dcAtlas.js, land/ground.js, chassis.js and earthLife.js; preserve winding drive and road joins.",
-    "Manor interior levels align at y=0, 5.4, 12 and 18; office poles descend to Batcave deck y=-31. earthLife.js indices and dcForm.js IDs 195–199 dispatch rooms/floors; vaultDC.js builds cave and exit road.",
-    "Batman is cast[32]; equipped skin selects cut007 and saga.js part IDs (23 per rig). Batmobile is VU 83 with five style indices; chapter 22 is story 22/completion bit 21, boat assets are glastron.js schema u8."
+    "Manor at x=-780,z=-660 uses graded hill; ridgeDrive.js lane/grade is shared with dcAtlas.js, land/ground.js, chassis.js and earthLife.js; keep winding drive and road joins.",
+    "Manor levels align at y=0, 5.4, 12 and 18; office poles descend to Batcave deck y=-31; earthLife.js indices and dcForm.js IDs 195–199 dispatch rooms/floors.",
+    "Batman is cast[32]; equipped skin selects saga.js rig parts; Batmobile is VU 83 with five styles. Space-67 actors use masque values n*24+k (body 1, head 2, limbs 4–9); disguise.js depends on story 23, p.inquiry and walk.js floor contact."
   ],
-  "basedOnManifest": "a4a055e1cd481958acac8f5142eb43394bf35ab63d6515edabdd929b92522b44"
+  "basedOnManifest": "853abd80199b4eb140129e8126fd28888178d396b5de225cce0935f21f7a326a"
 }
