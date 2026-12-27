@@ -21,16 +21,18 @@ for(let a=0;a<count;a++){let t=(a+.5)/count,X=x+t*dx,Z=z+t*dz;if(links.some(([l,
 for(let [x,z,r] of [[-474,454,3.14159],[-434,454,3.14159],[-394,454,3.14159],[-124,867,0],[-84,867,0],[28,293,0],[88,293,0],[899,676,0],[699,-326,0]]){put(root,186,x,4,z,r);block(root,x,3.9,z+Math.cos(r)*17.5,8,.3,35,r);put(root,176,x+11,0,z+Math.cos(r)*23,r)}
 for(let [x,z] of [[640,189],[-733,429],[971,-299],[997,668]])put(root,188,x,0,z)
 for(let [x,z] of lots){if(sites.some(o=>o.x===x&&o.z===z))continue;block(root,x,3,z,96,6,96,0,true);for(let a of [-22,22])for(let b of [-22,22]){if(links.some(([l,m,h,k])=>x+a>l-34&&x+a<h+34&&z+b>m-34&&z+b<k+34))continue;let j=120+Math.abs(Math.round(x*.13+z*.23+a*.73+b*.37))%27;put(root,j,x+a,6,z+b);}}
-for(let i=0;i<440*Math.min(1,detail*detail);i++){let x=Math.sin(i*74)*570-190,z=-710+Math.cos(i*53)*226,y=elevation(x,z);if(lane.some(a=>Math.hypot(a.x-780-x,a.z-660-z)<8)||Math.hypot(x+780,z+660)<152||x< -736&&z< -710||y<4||sites.some(o=>Math.hypot(x-o.x,z-o.z)<48)||links.some(([a,b,c,d])=>x>a-16&&x<c+16&&z>b-16&&z<d+16))continue;put(root,107,x,y,z)}
+for(let i=0;i<440*Math.min(1,detail*detail);i++){let x=Math.sin(i*74)*570-190,z=-710+Math.cos(i*53)*226,y=elevation(x,z);if(x>-664&&x<-608&&Math.abs(z+700)<11||lane.some(a=>Math.hypot(a.x-780-x,a.z-660-z)<8)||Math.hypot(x+780,z+660)<152||x< -736&&z< -710||y<4||sites.some(o=>Math.hypot(x-o.x,z-o.z)<48)||links.some(([a,b,c,d])=>x>a-16&&x<c+16&&z>b-16&&z<d+16))continue;put(root,107,x,y,z)}
 let seed=7143;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 for(let i=-16;i<=19;i++)for(let j=-16;j<=15;j++){
  let X=7.3*(i+.82*rand()),Z=7.3*(j+.82*rand()),r=Math.hypot(X,Z)
- if(r>119+12*Math.sin(X*.14+Z*.03)||Math.abs(X)<33&&Math.abs(Z)<34||Math.abs(X)<10&&Z>0&&Z<55||lane.some(a=>Math.hypot(a.x-X,a.z-Z)<7.6)||rand()<.16)continue
+ if(X>122&&Math.abs(Z+40)<10||r>119+12*Math.sin(X*.14+Z*.03)||Math.abs(X)<33&&Math.abs(Z)<34||Math.abs(X)<10&&Z>0&&Z<55||lane.some(a=>Math.hypot(a.x-X,a.z-Z)<7.6)||rand()<.16)continue
  let x=-780+X,z=-660+Z,h=elevation(x,z);if(h<5)continue
  let q=.67+rand()*.87,tree=put(root,190+Math.floor(5*rand()),x,h-.22,z,rand()*6.28);tree.size=[q,q*(1.09+rand()*.48),q]
 }
 // Vault directly under the estate. Deck 37 m below the study.
-block(root,-780,-31.5,-700,79,1,68);put(root,112,-780,-31,-700);for(let s of [-1,1]){block(root,-780+s*38,-21,-700,1,21,68);block(root,-780,-21,-700+s*33,77,21,1)}
+block(root,-780,-31.5,-700,79,1,68);put(root,112,-780,-31,-700);for(let s of [-1,1]){if(s<0)block(root,-818,-21,-700,1,21,68);for(let j of [-1,1])block(root,-742,-21,-700+j*20,1,21,28);block(root,-780,-21,-700+s*33,77,21,1)}
+gate=put(root,116,-638,6,-700);opening=0
+for(let [x,y,z] of [[0,8,0],[0,4,-6],[-19,5,0],[22,4,0],[0,5,19],[53,9,0],[85,21,0],[117,33,0]])root.push(spawn({earthLife:true,passable:true,at:[21,x-780,y-31,z-700],color:[.76,.13,228],'light/lamp':{intensity:36,range:16,castShadow:false}}))
 platform=put(root,114,-780,43.4,-672)
 
 }
@@ -38,11 +40,14 @@ function enter(o){let {x,z,k}=o,a=[];live.set(o,a);
 if(k==='manor')return
 let sign=k==='club'||k==='neon',bridge=k==='bridge',turn=bridge&&(z===600||z===-600)?1.570796:0
 put(a,200+sites.indexOf(o),x+(bridge?(turn?0:10):sign?0:-14),sign?15:bridge?12.5:9.5,z+(bridge?(turn?10:0):sign?25.95:32),turn)}
-export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage;if(!p||p.at.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if((!p.solidSurvey||!p.clearShorePass)&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.solidSurvey=true;p.clearShorePass=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
+export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage;if(!p||p.at.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if((!p.solidSurvey||!p.vaultPass)&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.solidSurvey=true;p.vaultPass=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
 if(!p.shoreSwept){for(let b of having("dcForm","at"))if(b.at.space===21&&[186,176,188].includes(b.dcForm)&&b.at.x< -740&&b.at.z<0)destroy(b);p.shoreSwept=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
 if(!p.manorUnmarked){for(let b of having('dcForm','at'))if(b.at.space===21&&b.dcForm===200)destroy(b);p.manorUnmarked=true}if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=p.at,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false
 for(let o of sites){let d=Math.hypot(o.x-x,o.z-z);if(d<180&&!live.has(o))enter(o);if(d>220&&live.has(o)){for(let b of live.get(o))destroy(b);live.delete(o)}if(d<16&&y<(o.k==='manor'?63:19)){inside=true;club=o.k==='club'}}
+let driver=v.seat?.at||p.at,nearGate=Math.abs(driver.z+700)<7&&Math.abs(driver.x+638)<20&&Math.abs(driver.y-6)<9
+if(nearGate)gate.hold=time.now+2
+let lifting=gate.hold>time.now;if(lifting&&!gate.was)sound('cdn/sfx-heavy-hydraulic-rock-door-rumbling-open.mp3',gate);gate.was=lifting;opening=Math.max(0,Math.min(1,opening+dt*(lifting?1.8:-.8)));gate.at.y=6+opening*9.6
 let welcome=Math.abs(x+780)<4&&Math.abs(z+645)<6&&Math.abs(y-39)<5
 if(welcome!==opened){opened=welcome;sound('cdn/sfx-heavy-wooden-door-hinge-creak-and-latch.mp3',[21,-780,40,-645],{gain:.55})}
 swing=Math.max(0,Math.min(1,swing+(opened?2:-1.5)*dt));for(let j=0;j<leaves.length;j++)leaves[j].rotation.y=(1-2*j)*1.56*swing*swing*(3-2*swing)
