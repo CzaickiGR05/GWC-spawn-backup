@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3062,
-  "updatedAt": "2026-12-27T06:53:23.611Z",
-  "summary": "Gannon’s World Collider combines free roam, cast, vehicles and campaigns. At Gotham space 21, dcAtlas.js maps terrain/sites and earthLife.js builds local scenes; Batman is cast 32 with a skin-indexed Saga rig and grapnel/cape movement.",
+  "basedOnSpecVersion": 3082,
+  "updatedAt": "2026-12-27T07:10:39.084Z",
+  "summary": "Gannon’s World Collider combines free roam, cast, vehicles and campaigns. Gotham is destination gotham_city at space 21; Batman is cast 32, with a 32-slot skin-specific Saga rig and grapnel, cape glide, melee strings and Gargoyle Dive.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js uses the beach for rescue.",
@@ -18,11 +18,11 @@
     "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js dash purple glass/#c99cff.",
     "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js campaign catalog, leadStage.js, pad.js HUD, chart.js travel map, showroom.js vehicle cards and orrery.js world selector.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast includes Magneto 30, Superman 31 and Batman 32; knight.js poses Batman using equipped skin slot, saga.js draws 23-part u8 rigs and batCuts.js tailors slots 2–11 with batPortrait.js faces.",
-    "Pictures - fitting.js busts and campaign photo cards; catalog.js world logos; Gotham logo cdn/image-u95asc4hc.webp; Batman faces are generated 3D geometry, no generated 2D art indicated.",
-    "Sounds - heroMix.js/speechMix.js voice bus; earthLines.js maps Gotham reactions; nightKit.js Batman impacts, grapple and cape use cdn/sfx-heavy-cloth-cape-snap-in-wind.mp3; earthLife.js manor hinges, noir jazz and cavern ambience.",
-    "Effects/materials - saga.js material() recolors leather, iron and canvas PBR textures for Batman slot-specific capes, armor and suits; colony.js draws local bat flock; look.js Gotham rain/noir; dcBeam.js, dcMist.js, dcShower.js effects.",
-    "Repeated play parts - garage.js deploys/drives VUs; kryptonJet.js VTOL/lift/boost/fist; chart.js Gotham travel; earthLife.js manor doors/poles, Batcave, Bat-Signal and Funland; nightWatchDC.js traffic; nightKit.js grapnel and aerodynamic cape glide."
+    "Characters/models - catalog.js cast includes Magneto 30, Superman 31 and Batman 32; Batman has 32 equipped skin slots, knight.js poses the rig, saga.js dispatches 23-part u8 meshes to batCuts.js, secondKnight.js and thirdKnight.js.",
+    "Pictures - fitting.js busts and campaign photo cards; catalog.js world logos; Gotham logo cdn/image-u95asc4hc.webp; Batman face geometry is modeled in batPortrait.js/narrows.js, not a generated 2D portrait.",
+    "Sounds - heroMix.js/speechMix.js voice bus; earthLines.js Gotham reactions; nightKit.js clips include cdn/sfx-heavy-cloth-cape-snap-in-wind.mp3; earthLife.js manor hinges, noir jazz and cavern ambience.",
+    "Effects/materials - saga.js material() recolors leather/iron/canvas PBR; diveMark.js fading gold dive emblem; toxinVeil.js Fear Toxin wisps; colony.js bats, look.js rain/noir, dcBeam.js/dcMist.js/dcShower.js.",
+    "Repeated play parts - garage.js VU driving; kryptonJet.js VTOL/lift/boost/fist; chart.js Gotham travel; earthLife.js manor doors/poles, Batcave and Bat-Signal; nightKit.js grapnel, glide, six melee variants, Batarangs and Gargoyle Dive."
   ],
   "roots": [
     "world.yml - ordered tools; earthLife before lib/land; loadVU before garage; pod and kryptonJet after garage; knight after kent; dive before xrDrive/qDrive; rewind last.",
@@ -40,7 +40,7 @@
     "arcs.js / chapterView.js - bindStories creates franchises, campaign/level records, prerequisites, route IDs and thumbnailAsset metadata; Batman’s The Batman: Part II is upcoming metadata without levels.",
     "campaignArt.js - campaign title aliases, release years and cover URLs; arcs.js normalizes titles/posters and DC campaign posters.",
     "kal.js - Superman cast[31], 25 skin records and skinReactions; imports elTalk.js, steelTalk.js and shardTalk.js; catalog.js reserves Fortress profile metadata.",
-    "bruce.js - cast[32] Batman profile and 11 skin slots, categories, source/voice reactions and reserved Batmobile/Wayne Manor metadata; catalog.js registers it, knight.js reads equipped().",
+    "bruce.js - cast[32] Batman profile, 32 skin slots across Standalone/Burtonverse/Nolanverse/DCEU/Arkhamverse/State Farm, voice reactions and reserved Batmobile/Wayne Manor metadata; knight.js reads equipped().",
     "dcAtlas.js - sites, links, lots, elevation and five coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it; ridgeDrive.js/laneStone.js/bridle.js shape manor roads.",
     "gothamTransit.js / harborFleet.js / motorPool.js - shared traffic phase/routes and vehicle model builders; nightWatchDC.js dispatches traffic, avenueDC.js and dcForm.js build vehicles."
   ],
@@ -52,7 +52,7 @@
     "garage.js - vehicle seat/drive session and handling; showroom.js selects/deploys; kryptonJet.js owns Supermobile flight controls, HUD, boost, shield, lamp and fist strike.",
     "runningLight.js - shared VU light/beacon/siren behavior; podKeys.js supplies per-player Magna-Car controls.",
     "earthLife.js on earthLife property - space-21 local scenery/traffic, graded Manor grounds, entry/interactions, Bat-Signal and Batcave access; dcForm.js draws indexed geometry.",
-    "nightKit.js / knight.js / saga.js - Batman p.dark grapple, glide/launch state and attacks; pose and tether follow it, saga.js draws skin-indexed parts."
+    "nightKit.js / knight.js / saga.js - Batman p.dark grapple, glide/launch and attack state; knight.js poses/tethers the equipped rig, saga.js draws skin-indexed parts."
   ],
   "flows": [
     "world.yml → ordered tools; earthLife before lib/land; loadVU before garage; pod/kryptonJet after garage; knight after kent; dive before xrDrive/qDrive; rewind last.",
@@ -66,13 +66,13 @@
     "earthLife.js → manor site → dcForm.js dispatches manor to highHall.js; highHall.js composes garret.js and manorGlass.js for upper stair/roof and shell windows.",
     "earthLife.js → manor model IDs 195–197 and 198–199 → dcForm.js dispatches to greatRoom.js rooms() and household.js; manorGlass.js casements() is shared by greatRoom.js and highHall.js.",
     "earthLife.js → proximity/use → swinging manor doors, office fire poles and Batcave travel; writes player at/ride state; sound() plays action clips; vaultDC.js and colony.js draw cavern and bats.",
-    "bruce.js equipped slot → knight.js cut007 → saga.js 23-part IDs and batCuts.js/batPortrait.js era-specific body and face meshes. nightKit.js grapple release seeds glide velocity; walk.glideTurn tunes banked turns."
+    "bruce.js equipped slot → knight.js cut007 → saga.js 23-part IDs; slots route to batCuts.js (2–11), narrows.js (Nolan faces), secondKnight.js and thirdKnight.js; slot 15 spawns toxinVeil.js."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; solarFlight.js gives Superman hover; Batman nightKit.js adds grapnel launch and held-jump aerodynamic cape glide.",
     "voyage.js / roam.js - title, world, cast, story catalog, combat, map, respawn, inspection and vehicle-seat behavior vary by destination, hero and mode.",
     "combat.js / wreck.js and hero controllers - attacks vary by hero; Gamma Jack beams, Helen elastic snaps, Parr melee, Bond field kit, Magneto powers, Superman solar attacks and Batman grapnel/Batarangs/prep.",
-    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js and islandTailoring.js - rigs/animation vary by character/skin; Batman knight.js poses slot-specific Saga parts and grapnel tether.",
+    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js and islandTailoring.js - rigs/animation vary by character/skin; Batman's timed alternating melee variants and moving rig parts follow equipped skin.",
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites vary by indexed k; linked streets, five island coastlines, harbors and local detail vary by map data and proximity; Manor ridge/drive and Batcave have dedicated builders.",
@@ -88,7 +88,7 @@
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; preserve coast loops, island elevation, lots, chart pins and land/chassis contacts together.",
     "Wayne Manor at x=-780,z=-660 is on a graded wooded hill; ridgeDrive.js lane and grade are shared with dcAtlas.js, land/ground.js, chassis.js and earthLife.js; preserve the winding drive and road joins.",
     "Manor interior levels align at y=0, 5.4, 12 and 18; office poles descend to the Batcave deck at y=-31. earthLife.js indices and dcForm.js IDs 195–199 dispatch rooms/floors; vaultDC.js builds cave and exit road.",
-    "Batman is cast[32]; knight.js maps equipped slot to cut007, saga.js encodes 23-part slot variants, and batCuts.js delegates head/face geometry to batPortrait.js. Grapnel release state feeds glide; walk.glideTurn is the per-player bank-turn range."
+    "Batman is cast[32]; equipped skin slot selects cut007 and saga.js part IDs (23 per rig). Slots 2–11 use batCuts.js; narrows.js shares Nolan facial relief; Fear Toxin slot 15 spawns toxinVeil.js; diveMark.js is transient."
   ],
-  "basedOnManifest": "10b2c33a0001e55f362ca4c41d064b39ffc303e2ab6ba23efc390bbc30fc2f7a"
+  "basedOnManifest": "198300a1e5e1f9b5a1592c861c39df6ce0a810f3cfe7dc943bd218cd6c29d95d"
 }
