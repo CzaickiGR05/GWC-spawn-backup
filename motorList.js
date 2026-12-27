@@ -1,1 +1,1 @@
-export const schema={stars:'text',recent:'text'}
+export const schema={activeStyleId:'u8',stars:'text',recent:'text'}
