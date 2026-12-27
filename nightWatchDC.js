@@ -1,8 +1,8 @@
 import {phase,transit,resetTransit} from './gothamTransit'
 let portFleet=false
 let fleet=[],cells=new Map(),air=[],objects=[]
-export function night(p,t,street,put){if(!p||!portFleet){portFleet=true;resetTransit();for(let a of [air,...cells.values()])for(let b of a)if(b.at)destroy(b);cells.clear();air=[];if(!p)return}
-let {x,y,z}=p.at,R=135+105*Math.min(detail,1),budget=5
+export function night(p,t,street,put,here=p?.at){if(!p||!portFleet){portFleet=true;resetTransit();for(let a of [air,...cells.values()])for(let b of a)if(b.at)destroy(b);cells.clear();air=[];if(!p)return}
+let {x,y,z}=here,R=135+105*Math.min(detail,1),budget=5
 function beam(a,x,y,z,h){let b=spawn({earthLife:true,at:[21,x,y,z],size:[1,h,1],passable:true,dcBeam:true});a.push(b);return b}
 if(!air.length){for(let j=0;j<2;j++){let h=put(air,250+j,0,150,0);h.patrol=j;h.main=put(air,252,0,150,0);h.tail=put(air,253,0,150,0);h.main.passable=h.tail.passable=true}for(let j=0;j<2;j++){let b=put(air,167,0,266+j*54,0);b.beam=beam(air,0,b.at.y-14,0,b.at.y-32);b.route=j;}beam(air,920,47,558,41);for(let i=0;i<14;i++)put(air,175,-300+i*75,0,413);for(let j=0;j<Math.floor(16*Math.min(1,detail));j++)put(air,177,0,88+j,0).bird=j;for(let o of [[163,400,209],[163,440,209],[174,-395,683],[174,80,802],[173,-455,665]])put(air,o[0],o[1],6,o[2]).isMetallic=true}
 transit(p,t,street,put,air);for(let b of air){if(b.main){let j=b.patrol,a=t*(j?.064:.047)+j*3,x=-108+360*Math.cos(a),z=223*Math.sin(a),y=167+41*j+8*Math.sin(a*2),r=Math.atan2(-360*Math.sin(a),223*Math.cos(a));b.at=[21,x,y,z];b.rotation.y=r;b.main.at=[21,x,y+2.29,z];b.main.rotation.y=t*19;b.tail.at=[21,x-7.88*Math.sin(r),y+1.52,z-7.88*Math.cos(r)];b.tail.rotation=[t*31,r,1.570796]}if(b.beam){let a=b.orbit??(t*.031+3.14*b.route),u=335*Math.cos(a),v=-180*Math.sin(a),len=Math.hypot(u,v),obj=p.voyage.seat||p,X=obj.at.x-b.at.x,Z=obj.at.z-b.at.z,along=(X*u+Z*v)/len
