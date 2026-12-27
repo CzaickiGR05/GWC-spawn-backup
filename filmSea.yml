@@ -3,3 +3,9 @@ schmidlappBay:
   size: [10000,50,10000]
   color: [.53,.102,210]
   water/body: { waves: [.16,.065], clear: 48 }
+
+coffeePier:
+  at: [68,0,-25,-600]
+  size: [9000,50,9000]
+  color: [.43,.076,202]
+  water/body: { waves: [.087,.043], clear: 22 }

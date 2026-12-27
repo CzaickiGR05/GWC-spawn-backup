@@ -30,6 +30,7 @@ function part(k,b,x,y,z,A=0,B=0,D=0){
  if(k===9)A=kick&&active?-1.24*wind-.18*ext:-.26-.28*wind
  if(k>=10&&k<=17)B=-twist*.085
  }
+if(bay?.carry){let free=move||prep||gl>.1||j.down||hit||side>0&&(cast||j.hook||p.shoulder);if(!free){if(k===4){A=2.62;B=0;D=.17*side}if(k===5){A=.94;B=0;D=-.36*side}if(k===6){A=.11;D=-.26*side}}}
 if(bay?.hang){if(k===4&&side<0){A=2.74;B=.43;D=.05}if(k===5&&side<0)A=.21;if(k===4&&side>0&&bay.caught){A=.47;B=0;D=.18}if(k===5&&side>0&&bay.caught)A=.21;if(k===8||k===20){A=side>0?.08:.62+.24*sin(t*4);if(move)A+=.86*ext}if(k===9)A=side>0?-.16:-.84}
 if(bay&&m?.swims&&!j.hook&&!move&&!prep&&!seat&&!bay.hang){if(k===1)A=-.94;if(k===2)A=.91;if(k===4&&!p.shoulder&&!cast){A=t*4+side*1.57;D=.39*side}if(k===8||k===20)A=.31*sin(t*6)*side;if(k===9)A=-.29}
 if(k!==22)k+=23*(o.cut007-1);let q=o.bits[i++]??=spawn({saga:k,at:[b,x,y,z],rotation:[A,B,D],passable:true});if(q.saga!==k)q.saga=k;q.at=[b,x,y,z];let h=move?.freeze>t?0:1-Math.exp(-(move?36:21)*d);q.rotation.x+=(A-q.rotation.x)*h;q.rotation.y+=(B-q.rotation.y)*h;q.rotation.z+=(D-q.rotation.z)*h;return q}
@@ -38,7 +39,7 @@ for(let s of [-1,1]){side=s;let swing=s===(j.combo===1?-1:1)?hit:0,aim=s>0&&(p?.
  // Solve two-link reach in the seat frame for a pair of grips on the turned wheel.
  let angle=-.61*(seat.turnInput||0),dx=s*.19*cos(angle)-up.at.x,dy=.41+s*.18*sin(angle),dz=-.511+(cab<.39?.14:.06)-s*.062*sin(angle),y=dy*cos(recline)+dz*sin(recline)-.46,z=dz*cos(recline)-dy*sin(recline),r=hypot(dx,z),L=min(.553,hypot(r,y)),A=Math.acos(max(-1,min(1,(.294*.294+L*L-.26*.26)/(.588*L)))),B=Math.acos(max(-1,min(1,(L*L-.294*.294-.26*.26)/(.588*.26))))
  up.rotation=[Math.atan2(r,-y)-A,Math.atan2(-dx,-z),0];el.rotation=[B,0,0];hand.rotation.x=-.49
- }if(s>0){tether(o,p,hand,j.hook);if(bay)bay.grip=hand}for(let n=0;n<5;n++)part(7,hand,n===4?-s*.031:0,n===4?-.032:-.075,(n-1.5)*.021,prep||gl>.5?.1:1.1,0,-s*.3)
+ }if(s>0){tether(o,p,hand,j.hook);if(bay){bay.grip=hand;if(bay.carry)bay.spine=root}}for(let n=0;n<5;n++)part(7,hand,n===4?-s*.031:0,n===4?-.032:-.075,(n-1.5)*.021,prep||gl>.5?.1:1.1,0,-s*.3)
 let thigh=part(s>0?20:8,root,s*(o.cut007===3?.119:.101),0,0,seat?1.54:air?.43+s*.38:w*(.31+.69*s*sin(a)+.18*max(0,s*cos(a)))+dip*1.24+(s<0&&j.combo===1?hit*.95:0),0,s*.08);part(9,thigh,0,-.423,0,seat?-1.32:air?-.71:-.04-w*(.2+1.08*max(0,s*cos(a+.38)))-1.57*dip)}
 let coat=o.cut007===17||o.cut007===26,bare=o.cut007===13||o.cut007===25,b=root;for(let n=0;n<8;n++){let q=part(10+n,b,0,coat?(n?-.101:.011):n?-.178:.54,coat?0:n?0:.198,n?.044*sin(t*5-n*.68)*(w+.3):-.086-.37*w-.58*gl,0,.016*sin(t*3-n)+hit*.038);if(coat){let spring=q.flap??={v:0,x:0},target=n?.04*sin(t*5-n*.61)*(w+.45):-.05-.38*w-.65*gl;let dt=min(d,.032);spring.v+=dt*((target-spring.x)*125-spring.v*17);spring.x+=spring.v*dt;q.rotation.x=spring.x}
 q.size=bare||seat||!coat&&gl>.32?[.001,.001,.001]:[coat?1:1+gl*3,1,1];b=q}
