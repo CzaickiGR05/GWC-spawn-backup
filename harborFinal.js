@@ -48,7 +48,7 @@ export function harborStory(p,d,k){let s=p.inquiry,v=p.voyage;s.hide();if(v.mode
  s.skip=use||v.ok.pressed||p.walk.jump.pressed||I.fire||I.fight||v.fire.held||v.fight.pressed||abs(p.walk.move.forward)+abs(p.walk.move.right)>.18
  if(s.num===24)runPier(p,s,d,I,use);else runBay(p,s,d,I,use)
  for(let f of s.fx){let u=(t-f.t)/f.len;if(u>=1)destroy(f.o);else f.o.size.y=max(.001,u)}s.fx=s.fx.filter(f=>t-f.t<f.len)
- if(s.win)v.cleared|=1<<(s.num-1);hud(p,s)
+ if(s.win){v.cleared|=1<<(s.num-1);page.breather()}hud(p,s)
 }
 function hud(p,s){let t=s.t,v=p.voyage,[x,y,w,h]=canvas.safeArea,small=w<715,touch=pointer.touch,pad=v.padCheck.label,pier=s.num===24,top=y+(small?66:14),center='left:50%;transform:translateX(-50%);',hot='#ff845a',cy='#97f6ff',pane='background:linear-gradient(115deg,#061326ee,#0a2439df);border:1px solid #b3eaff70;border-radius:5px;padding:8px 13px;',put=(i,text,style)=>{let b=s.ui[i];b.text=text;b.style=`position:absolute;z-index:55;pointer-events:none;color:white;white-space:pre-line;text-align:center;font:700 ${small?11:14}px/1.36 Arial;width:max-content;max-width:88%;text-shadow:0 2px 4px #00182a;`+style}
  if(s.win){put(4,(pier?'04    /    HARBOR CLEAR\nSOME DAYS YOU JUST CAN’T GET RID OF A BOMB\n\nNext   ·   Submarine Showdown':'05    /    CAMPAIGN COMPLETE\nBATMAN   •   1966\n\nSecurity Council recovered')+'\n\n'+(touch?'TAP':pad?'✕':'ENTER')+'    /    RETURN TO LEVELS',center+pane+'top:31%;font-size:17px;line-height:1.7;pointer-events:auto;cursor:pointer;padding:21px;border-top:3px solid #78ecff;');return}
