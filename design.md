@@ -799,3 +799,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 — Flight isolation: L3 no longer opens Swap, including in flight. Hold D-pad Down (my pick: 0.30 s) on foot or flying; tap for emote. X and touch Swap remain. Magneto and Superman use C independent of L3, so boosting no longer commands descent.
 
 2026-12-27 — Superman replaces flat boost with Iron Man’s 12 m/s hover, ±16 lift, rising 88+254 boost and camera pitch. Keep hold or double jump, L3 or Shift, touch and add R1.
+
+2026-12-27 — Iconic: use the supplied frontal reference for the facial material on the reshaped head. Wardrobe and Story use a fresh pedestal capture.
