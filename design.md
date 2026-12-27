@@ -822,3 +822,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 — Batman melee: alternate jab/cross/kick and hook/rising punch/hammer strings. My tuning: .24s input buffer, contact at 40%, previous 19/26/42 damage and airborne dive preserved.
 
 2026-12-27 · Batman: capeless suits once hid glide wings. Creator wants glide-only wings matched to the cowl; use tunic black for unmasked League and fedora blue for Paladin. Last Knight keeps the lantern on his right belt.
+
+2026-12-27 — Gotham free roam only. GCPD radio after my 5 s initial delay. One personal incident 92–215 m out: two street muggers, three-in-car pursuit or six robbers at the National Bank. E/△/tap at purse, attack, ram or stand your ground to intervene. Map toggles the pip. No action required; leave by 180 m for 15 s to dismiss, no fail or deductions. 45–90 s cooldown. Stop the car, take down its crew; disrupt the van or catch it. My tuning: 42–78 street/gun HP, 135 heavy, 300 leader, 94 car, 128 van, escape attempt after 13 s. Enforcer ultimate cap 15% above 5%. Dormant 12/35/75 drops. DC streets and score now follow the seat rather than the rider's local coordinates.
