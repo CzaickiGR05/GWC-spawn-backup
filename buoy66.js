@@ -2,7 +2,7 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
 export const surfaces={marineIron:'cdn/texture-iron.png.pbr.json',raftWood:'cdn/texture-oak.png.pbr.json'}
-export const shader=material(surfaces,{},0,{recolor:['marineIron','raftWood'],wear:.21})
+export const shader=material(surfaces,{},0,{recolor:['marineIron','raftWood']})
 export function mesh(m,l,t){build(m,g=>{
  const k=t.buoy66,S=Math.sin,C=Math.cos,p=Math.PI,red='#ee391b',y='#ffca29',iron='#28343c',rim='#cedce1',aqua='#16ecfc'
  if(k===0){g.surface('marineIron',.64).color(iron).roughness(.35).metalness(.6).sphere([0,0,0],.89,26);for(let j of [-.44,.44,0])g.color(j?iron:y).torus([0,j,0],[0,1,0],j?.77:.88,.046,28);for(let i=0;i<14;i++){let r=i*2.4,h=i*.138-.86,u=Math.sqrt(1-h*h);g.save().rotate(0,r,0).rotate(-Math.asin(h),0,0).color('#425063').cylinder([0,0,.8],[0,0,1.22],.136,.078,8).color('#171a23').sphere([0,0,1.22],.109,8).restore()}
