@@ -1,3 +1,4 @@
+import {frame66} from './flight66'
 import {sound} from 'lib/sound'
 import {fx66} from './bayFoley'
 import {poseWard} from './ward66'
