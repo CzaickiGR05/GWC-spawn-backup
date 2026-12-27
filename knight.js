@@ -14,9 +14,22 @@ function tether(o,p,hand,hook){
  line.at=[hook[0],x+X/2,y+Y/2,z+Z/2];line.rotation=[Math.asin(Y/L),Math.atan2(-X,-Z),0];line.size.z=L;line.ends=time.now+.25
 }
 function pose(o,p,d){let t=time.now,j=p?.dark||{},v=p?.voyage,m=p?.motion.move,seat=v?.seat,air=m?.airborne&&!seat,spd=m&&!seat?hypot(m.x,m.z):0,w=air?0:min(1,spd/4),a=o.phase=(o.phase||0)+min(15.6,spd*2.55)*d,f=t%24,e=j.em>t?j.sign:-1,hit=j.swing>t?sin((j.swing-t)*7.85):0,cast=j.throw>t?sin((j.throw-t)*10):0,dip=j.land>t?sin((j.land-t)*8):0,gl=o.gl=((o.gl||0)+d*9*(j.glide?1:0))/(1+d*9),prep=j.end>t,i=0
-function part(k,b,x,y,z,A=0,B=0,D=0){if(k!==22)k+=23*(o.cut007-1);let q=o.bits[i++]??=spawn({saga:k,at:[b,x,y,z],rotation:[A,B,D],passable:true});if(q.saga!==k)q.saga=k;q.at=[b,x,y,z];let h=1-Math.exp(-21*d);q.rotation.x+=(A-q.rotation.x)*h;q.rotation.y+=(B-q.rotation.y)*h;q.rotation.z+=(D-q.rotation.z)*h;return q}
+let move=!seat&&!air&&!prep&&j.melee,side=0
+let id=move?.id,phase=move?min(1,(t-move.start)/move.duration):0,ext=sin(Math.PI*max(0,min(1,(phase-.1)/.76)))**1.45,wind=sin(Math.PI*min(1,phase/.31)),lead=[-1,1,-1,1,-1,1][id],twist=(ext-.54*wind)*(id===2?.98:id===0?.38:.71)*(lead||0)
+if(move)hit=0
+function part(k,b,x,y,z,A=0,B=0,D=0){
+ if(move){let active=lead===side,kick=id===2
+ if(k===1){A=-.1-.23*ext+(kick?.63*ext:0)+(id===4?.24*ext:0);B=twist;D=kick?-.37*lead*ext:lead*(wind-ext)*.13;y-=.076*wind+(id===3?.1*ext:0);z-=.125*ext}
+ if(k===2){A=-.6*b.rotation.x;B=-.82*twist}
+ if(k===4){A=.48;B=0;D=side*.28;if(active&&!kick){A+=[1.31,1.41,0,.98,1.69,1.01][id]*ext+(id===5?1.96:-.54)*wind;D+=side*([.06,.22,0,1.05,.16,.34][id]*ext+.42*wind);B=-side*(id===3?.9:.36)*ext}}
+ if(k===5){A=1.81;B=-side*.46;D=0;if(active&&!kick){A-=ext*[1.67,1.7,0,.51,.86,1.43][id];B+=side*ext*.44;D=-side*(id===3?1.22:.12)*ext}}
+ if(k===8||k===20){A=active?(kick?2.18*ext+1.14*wind:.39*ext):-.24*ext;B=-twist*.62;D=side*(.16+(kick&&active?.49:.04)*ext)}
+ if(k===9)A=kick&&active?-1.24*wind-.18*ext:-.26-.28*wind
+ if(k>=10&&k<=17)B=-twist*.085
+ }
+if(k!==22)k+=23*(o.cut007-1);let q=o.bits[i++]??=spawn({saga:k,at:[b,x,y,z],rotation:[A,B,D],passable:true});if(q.saga!==k)q.saga=k;q.at=[b,x,y,z];let h=move?.freeze>t?0:1-Math.exp(-(move?36:21)*d);q.rotation.x+=(A-q.rotation.x)*h;q.rotation.y+=(B-q.rotation.y)*h;q.rotation.z+=(D-q.rotation.z)*h;return q}
 let root=part(1,o,0,.91+.007*sin(t*2)+w*(.043*cos(2*a)-.045)-.16*dip,0,-.17*w-(.85-(j.flight?.pitch||0)*.63)*gl-.65*dip-(j.down?.64:0)-(v?.hit>0?.24:0),hit*(j.combo===1?-1:.56)-cast*.44,(j.bank||0)*.59-(p?.walk.move.right||0)*.14*(1-gl)),head=part(2,root,0,.768,0,.13*w+.7*gl+(prep?-.38:.036*sin(t)),.18*sin(t*.86)+(e===2?.26*sin(13*t):0)),eyes=part(3,head,.0008*sin(t*1.17),-.008,0);let blink=(t+.28*sin(.91*t))%4.1;eyes.size.y=min(1,.015+Math.abs(blink-.16)*(blink<.16?13:8))
-for(let s of [-1,1]){let swing=s===(j.combo===1?-1:1)?hit:0,aim=s>0&&(p?.shoulder||j.hook),fold=!air&&!seat&&!w&&(f>3&&f<6||s===1&&f>10&&f<13||s<0&&f>17&&f<19),up=part(4,root,s*(o.cut007===3?.295:o.cut007===10?.287:[4,5,6].includes(o.cut007)?.217:.241),.46,0,seat?.96:prep?.76:j.hook&&s>0?1.43+Math.atan2(j.hook[2]-p.at.y-.46,hypot(j.hook[1]-p.at.x,j.hook[3]-p.at.z))+.17*w:aim?1.42:e===1?2.5:e===0&&s>0?1.53:fold?.55:-s*sin(a)*w*.65+swing*1.83+(s>0?cast*1.93:0),0,s*(.17+gl*1.34+swing*.49)),el=part(5,up,0,-.294,0,fold?1.32:seat?.56:prep?1.06+.1*sin(t*32):.18+w*.69+hit*.31,fold?s*.92:0,fold?-s*1.32:0),hand=part(6,el,0,-.26,0);if(s>0)tether(o,p,hand,j.hook);for(let n=0;n<5;n++)part(7,hand,n===4?-s*.031:0,n===4?-.032:-.075,(n-1.5)*.021,prep||gl>.5?.1:1.1,0,-s*.3)
+for(let s of [-1,1]){side=s;let swing=s===(j.combo===1?-1:1)?hit:0,aim=s>0&&(p?.shoulder||j.hook),fold=!air&&!seat&&!w&&(f>3&&f<6||s===1&&f>10&&f<13||s<0&&f>17&&f<19),up=part(4,root,s*(o.cut007===3?.295:o.cut007===10?.287:[4,5,6].includes(o.cut007)?.217:.241),.46,0,seat?.96:prep?.76:j.hook&&s>0?1.43+Math.atan2(j.hook[2]-p.at.y-.46,hypot(j.hook[1]-p.at.x,j.hook[3]-p.at.z))+.17*w:aim?1.42:e===1?2.5:e===0&&s>0?1.53:fold?.55:-s*sin(a)*w*.65+swing*1.83+(s>0?cast*1.93:0),0,s*(.17+gl*1.34+swing*.49)),el=part(5,up,0,-.294,0,fold?1.32:seat?.56:prep?1.06+.1*sin(t*32):.18+w*.69+hit*.31,fold?s*.92:0,fold?-s*1.32:0),hand=part(6,el,0,-.26,0);if(s>0)tether(o,p,hand,j.hook);for(let n=0;n<5;n++)part(7,hand,n===4?-s*.031:0,n===4?-.032:-.075,(n-1.5)*.021,prep||gl>.5?.1:1.1,0,-s*.3)
 let thigh=part(s>0?20:8,root,s*(o.cut007===3?.119:.101),0,0,seat?1.54:air?.43+s*.38:w*(.31+.69*s*sin(a)+.18*max(0,s*cos(a)))+dip*1.24+(s<0&&j.combo===1?hit*.95:0),0,s*.08);part(9,thigh,0,-.423,0,seat?-1.32:air?-.71:-.04-w*(.2+1.08*max(0,s*cos(a+.38)))-1.57*dip)}
 let b=root;for(let n=0;n<8;n++){let q=part(10+n,b,0,n?-.178:.54,n?0:.198,n?.044*sin(t*5-n*.68)*(w+.3):-.086-.37*w-.58*gl,0,.016*sin(t*3-n)+hit*.038);q.size=seat||gl>.32?[.001,.001,.001]:[1+gl*3,1,1];b=q}
 let wing=part(23,root,0,.545,.143,-.28+.038*sin(t*6),0,.026*sin(t*4));wing.size=!seat&&gl>.32?[gl,.91+.09*gl,gl]:[.001,.001,.001]

@@ -818,3 +818,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 
 2026-12-27 — Batman Saga joins DC at 32 (31 occupied by Superman). G hook, hold jump glide, F dive within 3.6 m, Q 2.5s prep. Campaigns metadata only.
 2026-12-27 — Batman carries reel velocity into glide; jump while reeling to detach early, hold for automatic release near the anchor. Forward dives, back flares, side banks. My tuning: 2.6 base turn rate, 39 m/s cap.
+
+2026-12-27 — Batman melee: alternate jab/cross/kick and hook/rising punch/hammer strings. My tuning: .24s input buffer, contact at 40%, previous 19/26/42 damage and airborne dive preserved.
