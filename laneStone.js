@@ -6,7 +6,7 @@ export function drive(g,{C,p,iron,lamp,box:b,S}){
  for(let side of [-1,1]){
   let prev
   for(let j=0;j<=16;j++){
-   let t=j/16,x=-20+8*t,z=side*(3.6+8.4*t*t*t),v=[x,.077,z]
+   let t=j/16,x=-23+11*t,z=-.85*(1-t)+side*(2.54+1.25*t+8.21*t*t*t),v=[x,.077,z]
    if(prev){C('#535864','tarDC');g.quad(prev,v,[x,.077,0],[prev[0],.077,0]);C('#928679',S);g.hull([prev,v].flatMap(([X,Y,Z])=>[0,1].flatMap(u=>[-.42,.205].map(h=>[X-u*.32,h,Z+side*u*.48]))))}prev=v
   }
  }
