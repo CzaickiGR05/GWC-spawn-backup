@@ -12,9 +12,32 @@ if(j.end){if(t>=j.end){j.end=0;attack(here,19,999,true);j.swing=t+.4;sound('cdn/
 if((I.ultimate||v.ultimate.pressed||v.umL.held&&v.umR.held)&&v.charge>=100){v.charge=0;j.end=t+2.5;sound('cdn/sfx-low-synth-drop-rapid-keyboard-typing-sonar-pings.mp3');for(let o of foes())if(o.at&&H(o.at.x-a.x,o.at.z-a.z)<19)o.silkStop=j.end;return}
 if(I.fight||v.fight.pressed){if(m.airborne){j.down=true;j.hook=null;sound('cdn/sfx-heavy-wind-whoosh.mp3')}else if(!(j.swing>t)){j.combo=j.swing>t-.7?(j.combo+1)%3:0;j.swing=t+.4;p.rotation.y=r;sound('cdn/sfx-fast-fist-swish.mp3');attack([s,a.x+x,a.y,a.z+z],1.95,[19,26,42][j.combo])}}
 if(j.down){if(m.airborne)m.vy=-29;else{j.down=false;j.land=t+.39;attack(here,3.6,56);sound('cdn/sfx-heavy-armor-ground-impact.mp3');spawn({at:[s,a.x,a.y-.85,a.z],passable:true,solarFx:2,size:[7,.12,7],ends:t+.23})}}
-if((I.trick||v.trick.pressed)&&!(j.cool>t)){let h=raycast(O,D,90,p);j.cool=t+.55;sound('cdn/sfx-pneumatic-grappling-hook-launch-motor-reel.mp3');if(h){let q=[s,c.x+D[0]*h.distance,c.y+D[1]*h.distance,c.z+D[2]*h.distance];if(!attack(q,1.85,12,false,true)){j.hook=q;j.until=t+3.4}}}
-if(j.hook){let q=j.hook,X=q[1]-a.x,Y=q[2]-a.y,Z=q[3]-a.z,L=H(X,Y,Z);if(t>j.until||L<1.7||s!==q[0]){j.hook=null;m.vy=7}else{p.rotation.y=r;m.x=X*30/L;m.vy=Y*30/L+3;m.z=Z*30/L;p.rotation.y=Math.atan2(-X,-Z)}}
-let glide=m.airborne&&!j.hook&&!j.down&&m.vy<.1&&(p.walk.jump.held||p.batJump);if(glide){if(!j.glide)sound('cdn/sfx-heavy-cloth-cape-snap-in-wind.mp3');m.vy=max(a.space===21||a.space===4?-3.65:-3,m.vy);m.x=x*15;m.z=z*15;p.rotation.y=r}j.glide=glide
+if((I.trick||v.trick.pressed)&&!(j.cool>t)){let h=raycast(O,D,90,p);j.cool=t+.55;sound('cdn/sfx-pneumatic-grappling-hook-launch-motor-reel.mp3');if(h){let q=[s,c.x+D[0]*h.distance,c.y+D[1]*h.distance,c.z+D[2]*h.distance];if(!attack(q,1.85,12,false,true)){j.hook=q;j.until=t+3.4;j.reel=t;j.cut=false;j.launch=null;j.flight=null}}}
+const held=p.walk.jump.held||p.batJump,pressed=held&&!j.wasHeld;j.wasHeld=held
+if(j.hook){let q=j.hook,X=q[1]-a.x,Y=q[2]-a.y,Z=q[3]-a.z,L=H(X,Y,Z),flat=H(X,Z)
+ if(pressed)j.cut=true
+ if(t>j.until||s!==q[0]||L<1.7||held&&m.airborne&&(L<5||j.cut&&t-j.reel>.11)){
+  j.hook=null;j.cut=false
+  if(j.launch&&s===q[0]&&t<=j.until){j.launch.until=t+.38;if(!held)m.vy=max(7,j.launch.vy)}else j.launch=null
+ }else{m.x=X*30/L;m.z=Z*30/L;m.vy=Y*30/L+3;p.rotation.y=Math.atan2(-X,-Z)
+ j.launch={yaw:flat>.1?p.rotation.y:r,speed:H(m.x,m.z,m.vy),pitch:Math.atan2(m.vy,H(m.x,m.z)),vy:m.vy}}
+}
+let kick=j.launch?.until>t,glide=m.airborne&&!m.swims&&!j.hook&&!j.down&&held&&(kick||j.glide||m.vy<.1)
+if(glide){
+ if(!j.glide)sound('cdn/sfx-heavy-cloth-cape-snap-in-wind.mp3')
+ let f=j.flight??=(kick?j.launch:{yaw:r,speed:max(10,H(m.x,m.z,m.vy)),pitch:Math.atan2(m.vy,max(9,H(m.x,m.z)))})
+ j.launch=null
+ let yaw=r-p.walk.move.right*.92-f.yaw,turn=Math.atan2(sin(yaw),cos(yaw)),bank=Math.tanh(1.8*turn)
+ j.bank=(j.bank||0)+(bank-(j.bank||0))*(1-Math.exp(-6*d))
+ f.yaw+=j.bank*d*(p.walk.glideTurn?.value||2.6)*min(1.3,22/f.speed)
+ // Gravity trades height for speed; banking adds induced drag. Low airspeed forces the nose down.
+ let nose=k-.53*max(0,p.walk.move.forward)+.61*max(0,-p.walk.move.forward),lift=min(.43,(f.speed-17)*.07)
+ let goal=max(-1.18,min(lift,nose)-.055*j.bank*j.bank)
+ f.pitch+=(goal-f.pitch)*(1-Math.exp(-2.45*d))
+ f.speed=min(39,max(8,f.speed-d*(12*sin(f.pitch)+.0078*f.speed*f.speed+.85*j.bank*j.bank)))
+ let run=f.speed*cos(f.pitch);m.x=-sin(f.yaw)*run;m.z=-cos(f.yaw)*run;m.vy=f.speed*sin(f.pitch);p.rotation.y=f.yaw
+}else{j.flight=null;j.bank=0;if(!j.hook&&!kick)j.launch=null}
+j.glide=glide
 if((I.fire||v.fire.held||v.rt.held)&&!(j.next>t)){j.next=t+.26;j.throw=t+.31;p.rotation.y=r;sound('cdn/sfx-metal-blade-throw-spinning-whir.mp3');let h=raycast(O,D,85,p),L=h?.distance||85;let b=spawn({at:here,saga:21,rotation:[1.57,r,0],ends:t+1.6,passable:true});(j.shots??=[]).push({b,q:[s,c.x+D[0]*L,c.y+D[1]*L,c.z+D[2]*L],face:h&&{nx:h.nx,ny:h.ny,nz:h.nz,thing:h.thing}})}
 for(let f of j.shots||[]){let b=f.b,u=b.at;if(!u)continue;let X=f.q[1]-u.x,Y=f.q[2]-u.y,Z=f.q[3]-u.z,L=H(X,Y,Z),g=min(1,58*d/max(.001,L));u.x+=X*g;u.y+=Y*g;u.z+=Z*g;b.rotation.z+=34*d;if(s!==u.space){destroy(b);continue}
 let hit=attack([s,u.x,u.y,u.z],1.52,23),surface=g===1&&f.face

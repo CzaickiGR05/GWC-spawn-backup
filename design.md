@@ -817,3 +817,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 — Gotham ambient traffic: continuous lane routes, phased crossings and braking; tugs use three harbor circuits and blimps keep separate high patrols. My picks: 30 s signal cycle and 9–14 m/s cruise. Player vehicle physics unchanged.
 
 2026-12-27 — Batman Saga joins DC at 32 (31 occupied by Superman). G hook, hold jump glide, F dive within 3.6 m, Q 2.5s prep. Campaigns metadata only.
+2026-12-27 — Batman carries reel velocity into glide; jump while reeling to detach early, hold for automatic release near the anchor. Forward dives, back flares, side banks. My tuning: 2.6 base turn rate, 39 m/s cap.
