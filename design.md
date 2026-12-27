@@ -820,3 +820,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 — Batman carries reel velocity into glide; jump while reeling to detach early, hold for automatic release near the anchor. Forward dives, back flares, side banks. My tuning: 2.6 base turn rate, 39 m/s cap.
 
 2026-12-27 — Batman melee: alternate jab/cross/kick and hook/rising punch/hammer strings. My tuning: .24s input buffer, contact at 40%, previous 19/26/42 damage and airborne dive preserved.
+
+2026-12-27 · Batman: capeless suits once hid glide wings. Creator wants glide-only wings matched to the cowl; use tunic black for unmasked League and fedora blue for Paladin. Last Knight keeps the lantern on his right belt.
