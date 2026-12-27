@@ -1,27 +1,27 @@
 earthSea:
-  at: [21,0.0,-40,-10371.0]
-  size: [40000,80,19258]
+  at: [21,0.0,-40,-10385.0]
+  size: [40000,80,19230]
   rotation: [0,0,0]
   color: [.23,.055,237]
   water/body: {waves: [.24,.08], clear: 18}
 
 dcSouthSea:
-  at: [21,0.0,-40,9671.0]
-  size: [40000,80,20658]
+  at: [21,0.0,-40,9685.0]
+  size: [40000,80,20630]
   rotation: [0,0,0]
   color: [.23,.055,237]
   water/body: {waves: [.24,.08], clear: 18}
 
 dcWestSea:
-  at: [21,-10414.0,-40,-700.0]
-  size: [19172,80,84]
+  at: [21,-10440.0,-40,-700.0]
+  size: [19120,80,140]
   rotation: [0,0,0]
   color: [.23,.055,237]
   water/body: {waves: [.24,.08], clear: 18}
 
 dcEastSea:
   at: [21,9695.0,-40,-700.0]
-  size: [20610,80,84]
+  size: [20610,80,140]
   rotation: [0,0,0]
   color: [.23,.055,237]
   water/body: {waves: [.24,.08], clear: 18}
@@ -29,7 +29,7 @@ dcEastSea:
 
 caveLake:
   at: [21,-780,-42,-700]
-  size: [82,10,72]
+  size: [154,10,126]
   rotation: [0,0,0]
   color: [.32,.07,221]
   water/body: {waves: [.13,.05], clear: 4}
