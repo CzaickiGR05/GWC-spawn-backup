@@ -695,7 +695,7 @@ fn lit(s: Lit) -> vec4f {
   var highlight=vec3f(0.);
   if(s.roughness<1.||s.metalness!=0.){highlight=specular(s.at,s.normal,s.roughness,mix(vec3f(.04),aged,s.metalness));}
   let key=sunlight(s.at,s.normal);let fill=ambient(s.at,s.normal);let lamps=lamplight(s.at,s.normal);
- if(camera.space==21.){let f=distance(camera.at,s.at);let fog=vec3f(.084,.134,.198);let air=.0017+.0028*exp(-abs(s.at.y-9.)*.07);let rgb=highlight*.6+aged*(key*vec3f(.31,.43,.72)+fill*.36+lamps+vec3f(.19,.24,.34))+s.emissive;return vec4f(mix(rgb+.007,fog,1.-exp(-f*air)),1.);}
+ if(camera.space==21.){let f=distance(camera.at,s.at);let fog=vec3f(.084,.134,.198);let air=.00126+(.0016+.0017*step(560.,s.at.x))*exp(-abs(s.at.y-4.)*.16);let rgb=highlight*.83+aged*(key*vec3f(.31,.43,.72)+fill*.36+lamps+vec3f(.19,.24,.34))+s.emissive;return vec4f(mix(rgb+.007,fog,1.-exp(-f*air)),1.);}
   if(profiledSky(camera.space)){return vec4f(printLight(Lit(aged,s.at,s.normal,s.roughness,s.metalness,s.emissive),key,fill,lamps,highlight),1.);}
   return vec4f(hazed(highlight+aged*(1.-s.metalness)*(key+fill+lamps)+s.emissive,s.at),1.);
 }
@@ -776,7 +776,11 @@ fn exposure(luminance:f32)->f32{return .92;}
 fn colliderUV(q:vec2f)->vec2f{let pad=.5/max(camera.resolution,vec2f(1.));return clamp(q,pad,1.-pad);}
 fn colliderTap(q:vec2f)->vec4f{return scene(colliderUV(q));}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{
- if(camera.space==21.){let u=(uv.x+uv.y*.12)*420.;let v=fract(uv.y*5.-camera.time*5.+sin(floor(u)*83.)*37.);let h=camera.at;let c=h.xz;let roof=(h.y<25.&&((abs(h.x+780.)<41.&&abs(h.z+756.)<37.)||distance(c,vec2f(-780.,-660.))<18.||distance(c,vec2f(-180.,-60.))<18.||distance(c,vec2f(60.,180.))<18.||distance(c,vec2f(900.,-420.))<18.));let rain=select(0.,.036,!roof&&fract(u)<.19&&v<.093&&depth(uv)>6.);let x=pixelMoon*.96+rain;return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14)*(1.-.54*dot(uv-.5,uv-.5))+.006;}
+ if(camera.space==21.){let u=(uv.x+uv.y*.12)*420.;let v=fract(uv.y*5.-camera.time*5.+sin(floor(u)*83.)*37.);let h=camera.at;let c=h.xz;let roof=(h.y<25.&&((abs(h.x+780.)<41.&&abs(h.z+756.)<37.)||distance(c,vec2f(-780.,-660.))<18.||distance(c,vec2f(-180.,-60.))<18.||distance(c,vec2f(60.,180.))<18.||distance(c,vec2f(900.,-420.))<18.));let rain=select(0.,.036,!roof&&fract(u)<.19&&v<.093&&depth(uv)>6.);var col=pixelMoon;let range=depth(uv);let px=1./camera.resolution;
+if(camera.detail>.65){for(var j=0;j<4;j++){let delta=vec2f(cos(f32(j)*1.571),sin(f32(j)*1.571))*px;let c1=colliderTap(uv+delta*4.).rgb;col+=max(vec3f(0.),c1-.63)*.041;if(range>260.){col=mix(col,colliderTap(uv+delta*1.6).rgb,.13);}}}
+let ray=normalize(camera.forward+tan(camera.fov*.5)*(camera.up*(1.-2.*uv.y)+camera.right*(2.*uv.x-1.)*camera.resolution.x/camera.resolution.y));let hit=h+ray*range;
+if(abs(hit.y-6.04)<.08&&range<100.&&ray.y<0.){let pool=smoothstep(.39,.66,grained(hit.xz*.057).x);let ref=colliderTap(uv-vec2f(0.,.15+.035*grained(hit.xz*.45).y)).rgb;col+=pool*(.11*ref+.39*max(vec3f(0.),ref-.25));}
+let x=col*vec3f(.96,.991,1.03)+rain;return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14)*(1.-.54*dot(uv-.5,uv-.5))+.006;}
  if(camera.space==41.||camera.space>=22.&&camera.space<=24.){let road=camera.space==22.;let streak=fract((uv.x+.08*uv.y)*162.);let drops=fract(uv.y*7.-camera.time*6.+sin(floor((uv.x+.08*uv.y)*162.)*38.));let rain=select(0.,.088,road&&streak<.15&&drops<.21);return pixelMoon*(1.-.78*dot(uv-.5,uv-.5))+rain;}
 
  if(camera.space==20.){
