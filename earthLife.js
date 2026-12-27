@@ -3,7 +3,7 @@ import {night} from './nightWatchDC'
 import {sites,lots,links,elevation,coasts} from './dcAtlas'
 import {sound} from 'lib/sound'
 let root=[],live=new Map(),active={},mix=[],street=[],signal,clock,wheel,umbrella,slide=0,stamp=0,traffic=[]
-const hint=spawn({style:"display:none",text:"",press:{}}),tracks=["cdn/music-gothic-cello-brooding-choir-loop.mp3","cdn/sfx-coastal-city-wind-and-distant-sirens-loop.mp3","cdn/music-urgent-heroic-drums-brass-combat-loop.mp3","cdn/music-smoky-jazz-noir-club-loop.mp3","cdn/sfx-rain-on-asphalt-distant-foghorn-loop.mp3","cdn/sfx-cavernous-water-drips-echo-loop.mp3"]
+const hint=spawn({style:"display:none",text:"",press:{}}),tracks=["cdn/music-credits-epic-orchestral-5fzvs19l.mp3","cdn/sfx-coastal-city-wind-and-distant-sirens-loop.mp3","cdn/music-urgent-heroic-drums-brass-combat-loop.mp3","cdn/music-smoky-jazz-noir-club-loop.mp3","cdn/sfx-rain-on-asphalt-distant-foghorn-loop.mp3","cdn/sfx-cavernous-water-drips-echo-loop.mp3"]
 function put(a,i,x,y,z,r=0){let b=spawn({at:[21,x,y,z],rotation:[0,r,0],passable:i===110||i===177||i>=26&&i<=31,dcForm:i});a.push(b);return b}
 function block(a,x,y,z,w,h,d,rotation=0,draw=false){let t=spawn({at:[21,x,y,z],size:[w,h,d],rotation:[0,rotation,0],passable:false,'physics/body':{shape:'box',fixed:true},color:[.38,.03,248],earthLife:true,...(draw?{'shape/box':true}:{})});a.push(t);return t}
 export const schema='bool',local=true
@@ -39,4 +39,5 @@ for(let [u,w,id,msg] of actions){if(v.mode!==3||v.seat||id==='down'&&slide<2||ri
 // Only the currently carried prop loses contact, never its neighbors.
 for(let b of having('dcForm','isMetallic'))if(b.passable!==!!b.lifted)b.passable=!!b.lifted
 if(!p.gothamDrops?.at)p.gothamDrops=spawn({at:[21,x,y,z],dcShower:true,passable:true});p.gothamDrops.at=[21,x,y,z];night(p,t,street,put)
-if(!mix.length)mix=tracks.map(q=>sound(q,null,{gain:0,loop:true}));let gains=[club&&active.jazz?0:.17,inside||cave?.02:.21,v.hit>0?.26:0,club&&active.jazz?.32:0,inside||cave?.03:.22,cave||inside?.21:0];mix.forEach((b,i)=>b.gain+=(gains[i]-b.gain)*Math.min(1,dt*2))}
+if(mix.length&&mix[0].of?.sound?.loop?.name!==tracks[0]){for(let track of mix)track.stop(.35);mix=[]}
+if(!mix.length)mix=tracks.map((q,i)=>sound(q,null,{gain:0,loop:true,group:i===0?'music':'sfx'}));let gains=[club&&active.jazz?0:v.hit>0?.07:.24,inside||cave?.02:.21,v.hit>0?.26:0,club&&active.jazz?.32:0,inside||cave?.03:.22,cave||inside?.21:0];mix.forEach((b,i)=>b.gain+=(gains[i]-b.gain)*Math.min(1,dt*2))}
