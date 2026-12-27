@@ -70,7 +70,7 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  
  if(v.hero===26)c.camera+=.22*(p.rad?.speed||0);if(v.hero===24){let j=p.parr||{};if(j.um>time.now)c.camera*=1+.42*Math.min(1,(j.um-time.now)*4,(2.68-j.um+time.now)*4);c.camera+=Math.max(0,(j.kick||0)-time.now)*.45*Math.sin(time.now*110)}
  if(v.hero===23){let j=p.wish||{},kick=Math.max(0,(j.punch||0)-time.now);if(j.um>time.now)c.camera*=.75;else if(j.cast>time.now)c.camera*=.92;c.camera+=kick*.48*Math.sin(time.now*107)}
- c.rotation=[t+(phase!=null?.19*cinema:0)+boom*.05*Math.sin(now*72)+((v.hero===3||v.hero===14||v.hero===16)?0:.034)*Math.max(0,1-(time.now-(p.shotAt??-5))/.145)**2+.017*v.hit*Math.sin(now*52),a+boom*.024*Math.cos(now*63),-.055*cinema+(odin?.035*(1-zoom):.064)*(asgard?.roll||0)*flight];c.at=[p.at.space,point[1]+dir[0]*arm,Math.max(v.hero===17?-125:v.story===21?-15:-1.04,point[2]+dir[1]*arm),point[3]+dir[2]*arm]
+ c.rotation=[t+(phase!=null?.19*cinema:0)+boom*.05*Math.sin(now*72)+((v.hero===3||v.hero===14||v.hero===16)?0:.034)*Math.max(0,1-(time.now-(p.shotAt??-5))/.145)**2+.017*v.hit*Math.sin(now*52),a+boom*.024*Math.cos(now*63),-.055*cinema+(odin?.035*(1-zoom):.064)*(asgard?.roll||0)*flight];c.at=[p.at.space,point[1]+dir[0]*arm,Math.max(v.hero===17?-125:v.story>=21?-15:-1.04,point[2]+dir[1]*arm),point[3]+dir[2]*arm]
  if(v.hero===25&&p.elasticState?.um>time.now){let j=p.elasticState,r=j.r,d=Math.min(9,(j.distance||5)*.54),ang=r-.98;c.at=[p.at.space,p.at.x-Math.sin(r)*d+Math.sin(ang)*9,p.at.y+4.35,p.at.z-Math.cos(r)*d+Math.cos(ang)*9];c.rotation=[-.34,ang,-.06];c.camera=1.04}
  else if(v.hero===25&&p.elasticState?.glide)c.camera*=1.32
 }})

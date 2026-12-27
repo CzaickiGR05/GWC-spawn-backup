@@ -19,7 +19,7 @@ export function waterMove(p,dt,move){
   m.y=push?2.25:Math.max(-2.65,Math.min(1.12,1.7*(depth-2.08+stroke*1.72)))
   p.waterDrive=true;p.dip=null
  }
- if(p.voyage.story===21&&m.swims){let s=p.inquiry;m.y=p.dark?.hook?Math.max(-9,Math.min(13,p.dark.hook[2]-a.y)):p.walk.jump.held||p.touchWing?4.4:s?.sink?-3.85:Math.max(-1,Math.min(1,(depth-.24)*2.8));p.waterDrive=true;p.dip=null}
+ if(p.voyage.story>=21&&m.swims){let s=p.inquiry;m.y=p.dark?.hook?Math.max(-9,Math.min(13,p.dark.hook[2]-a.y)):p.walk.jump.held||p.touchWing?4.4:s?.sink?-3.85:Math.max(-1,Math.min(1,(depth-.24)*2.8));p.waterDrive=true;p.dip=null}
  move(p,dt)
  if((p.voyage.hero!==17||!m.swims||(!p.jLeap&&p.jOnBed))&&(m.swims||submerged(a.space,a.x,a.y-h*.5,a.z)>.015)&&!m.airborne&&!p.deck&&!p.voyage.seat){let swim=m.swims&&p.voyage.hero!==17,d=Math.hypot(a.x-x,a.z-z);if(d>.12*dt&&d<1.5){p.stroke=(p.stroke??0)-d;if(p.stroke<=0&&t>(p.nextStroke??0)){p.stroke=swim?1.35:.8;p.nextStroke=t+(swim?.39:.25);p.paddle=!p.paddle;sound(swim?"cdn/sfx-water-splash.mp3":"cdn/sfx-short-footstep-splash-in-surf.mp3",p,{gain:(swim?1:p.walk.footsteps.value)*Math.min(.66,.22+.04*d/dt+.045*h),rate:(p.paddle?1.23:1.08)*Math.sqrt(1.8/h)});ringWash(a,swim?.15:.07)}}}
  if(!air||vy> -1.5||p.voyage.seat||p.deck||t<(p.nextSplash??0))return

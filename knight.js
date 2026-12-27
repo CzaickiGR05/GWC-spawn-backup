@@ -14,7 +14,7 @@ function tether(o,p,hand,hook){
  line.at=[hook[0],x+X/2,y+Y/2,z+Z/2];line.rotation=[Math.asin(Y/L),Math.atan2(-X,-Z),0];line.size.z=L;line.ends=time.now+.25
 }
 const driverHip={0:.676,16:.414,30:.49,50:.335,51:.256,52:.239,53:.209,81:.51,82:.49}
-function pose(o,p,d){let t=time.now,j=p?.dark||{},v=p?.voyage,m=p?.motion.move,bay=v?.story===21?p.inquiry:null,seat=v?.seat||(bay?.pilot?{motorArt:0}:null),air=m?.airborne&&!seat&&!bay?.hang&&!(bay&&m.swims),spd=m&&!seat?hypot(m.x,m.z):0,w=air?0:min(1,spd/4),a=o.phase=(o.phase||0)+min(15.6,spd*2.55)*d,f=t%24,e=j.em>t?j.sign:-1,hit=j.swing>t?sin((j.swing-t)*7.85):0,cast=j.throw>t?sin((j.throw-t)*10):0,dip=j.land>t?sin((j.land-t)*8):0,gl=o.gl=((o.gl||0)+d*9*(j.glide?1:0))/(1+d*9),prep=j.end>t,i=0
+function pose(o,p,d){let t=time.now,j=p?.dark||{},v=p?.voyage,m=p?.motion.move,bay=v?.story>=21?p.inquiry:null,seat=v?.seat||(bay?.pilot?{motorArt:0}:null),air=m?.airborne&&!seat&&!bay?.hang&&!(bay&&m.swims),spd=m&&!seat?hypot(m.x,m.z):0,w=air?0:min(1,spd/4),a=o.phase=(o.phase||0)+min(15.6,spd*2.55)*d,f=t%24,e=j.em>t?j.sign:-1,hit=j.swing>t?sin((j.swing-t)*7.85):0,cast=j.throw>t?sin((j.throw-t)*10):0,dip=j.land>t?sin((j.land-t)*8):0,gl=o.gl=((o.gl||0)+d*9*(j.glide?1:0))/(1+d*9),prep=j.end>t,i=0
 // Driver hip relative to chassis floor; recline the torso in low coupes and counter-rotate the head.
 let cab=seat?.batCar?[.27,.26,.43,.31,.49][seat.batCar.style]:seat&&driverHip[seat.motorArt],recline=cab?(cab<.39?.43:.22):0
 let move=!seat&&!air&&!prep&&j.melee,side=0

@@ -6,7 +6,7 @@ import {landed} from './principal'
 const {sin,cos,hypot:H,min,max}=Math
 export function nightKit(p,d,I,boxes,fish,remove){let v=p.voyage,j=p.dark??={},m=p.motion.move,t=time.now,a=p.at,s=a.space,c=mainCamera.at,r=mainCamera.rotation.y,k=mainCamera.rotation.x,x=-sin(r),z=-cos(r),D=[x*cos(k),sin(k),z*cos(k)],O=[s,c.x,c.y,c.z],here=[s,a.x,a.y,a.z];if(v.seat)return
 let struck
-const bay=v.story===21?p.inquiry:null
+const bay=v.story>=21?p.inquiry:null
 function attack(q,R,n,um=false,pull=false){let hit=bay?.contact(q,R,n,um,pull)||false;struck=null;if(bay){if(hit){landed(p);p.impactTime=t;if(n!==23)sound('cdn/sfx-heavy-leather-punch-impact.mp3',p)}return hit}for(let o of [...foes(),...boxes.map(b=>b.t),fish]){let u=o?.at;if(!u||u.space!==s||o.valeDead||H(u.x-q[1],u.y-q[2],u.z-q[3])>R)continue;hit=true;struck??=o;let b=boxes.find(b=>b.t===o);if(b){if(damageCrate(v,b,n,um)<=0){remove(o);b.t=null;b.resp=13}}else if(o===fish)damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/10),um);else{let boss=o.jewel===22;realmHit(p,u.x,u.y+.7,u.z,1,um&&boss&&o.valeHP>25?min(75,o.valeHP-1):n,true,um,false,o);if(o.at&&!boss){o.silkStop=t+.7;if(o.riot){let f=pull?-3:n>35?3:.42;o.at.x+=x*f;o.at.z+=z*f}}}}
 if(hit){landed(p);p.impactTime=t;sound('cdn/sfx-heavy-leather-punch-impact.mp3',p)}return hit}
 if(j.end){if(t>=j.end){j.end=0;attack(here,19,999,true);j.swing=t+.4;sound('cdn/sfx-thunderous-orchestral-brass-sting.mp3')}else{m.x=m.z=0;return}}
