@@ -102,7 +102,7 @@ export function mesh(m,l,t){build(m,g=>{
     both(a=>T(locks,[[a*.074,.101,-.023],[a*.092,.022,-.019],[a*.098,-.063,.009],[a*.102,-.146,.006],[a*.126,-.176,-.019]],[.031,.026,.027,.034,.019]))
     T(locks,[[.077,.031,-.059],[.061,.086,-.074],[.019,.098,-.086],[-.042,.077,-.087],[-.082,.018,-.055]],[.01,.025,.028,.027,.011],null,14)
     if(fine)for(let j=0;j<6;j++){let y=j*.006,z=-.104+.0012*j;T(mom?'#c16b38':i===6?'#5f3926':'#dd9351',[[.06,.084+y,-.088],[.021,.082+y,z-.007],[-.039,.063+y,z-.004],[-.081,.029+y,-.066]],[.001,.002,.002,.001],undefined,5)}
-    if(mom){trim('#643526',[[-.111,.062,-.016],[-.09,.139,-.026],[-.041,.177,-.027],[.025,.18,-.026],[.09,.138,-.024],[.112,.065,-.018]],.007);pip(.103,.105,-.04,.012)}
+    if(mom){trim('#643526',[[-.11,.065,-.018],[-.101,.127,-.02],[-.083,.151,-.02],[-.048,.169,-.02],[0,.177,-.02],[.048,.169,-.02],[.083,.151,-.02],[.101,.127,-.02],[.11,.065,-.018]],.007);pip(.103,.105,-.04,.012)}
    }else if(!band&&n!==8){
     T(locks,[[.079,.063,-.041],[.048,.093,-.069],[-.024,.089,-.082],[-.067,.066,-.071],[-.087,.019,-.037]],[.015,.025,.031,.026,.01])
     if(fine)for(let j=0;j<4;j++)trim(older?'#aba297':i===4?'#553c29':'#563528',[[.035,.109,-.072],[-.018,.092+j*.006,-.111+.003*j],[-.055,.078+j*.007,-.094],[-.085,.034,-.048]],.002)
@@ -123,7 +123,7 @@ export function mesh(m,l,t){build(m,g=>{
  }
  if(k===0){
   let sx=f?.173:.201,waist=f?.137:.164,hip=f?.18:.17
-  L(F,[0,.447,0],[0,.675,0],.069,.054)
+  L(nun?pearl:F,[0,.447,0],[0,.675,0],f?.059:.069,f?.049:.056)
   form(coat,[[-.084,hip,.118],[-.009,hip+.003,.129],[.087,waist+.009,.114],[.152,waist,.104],[.263,waist+.016,.12,-.004],[.345,sx-.003,.131,f?-.019:-.009],[.411,sx,.116],[.458,sx,.095,.006],[.49,sx-.031,.083],[.519,.089,.074],[.524,.053,.051]],cloth)
   if(nun){
    // Broad starched guimpe folds, contrasting with the matte black scapular.
@@ -174,9 +174,12 @@ export function mesh(m,l,t){build(m,g=>{
    if(fine)for(let j=0;j<17;j++)O('#87613b',.13+j*.0058,.099-j*.025,-.098,.007,.008,.007,iron,6)
    B('#c5ac80',.224,-.38,-.107,.014,.121,.011,.002,iron);B('#e4c794',.224,-.363,-.107,.08,.013,.011,.002,iron)
   }else{
-   let len=mom?.435:.315
-   form(coat,[[-len,.222,.248,-.024,.006],[-len+.023,.22,.244,-.021,.006],[-.209,.2,.186,-.008,.005],[-.078,.19,.134,.004,.003],[.006,.182,.136],[.092,.15,.115]],cloth,8,32)
-   if(girl)form(pearl,[[-len,.223,.253,-.024],[-len+.017,.222,.252,-.022]],cloth)
+   if(mom){
+    form(coat,[[-.435,.223,.282,-.017,.006],[-.404,.221,.273,-.016,.006],[-.225,.207,.211,-.018,.005],[-.084,.197,.156,.004,.003],[.023,.182,.136],[.092,.15,.115]],cloth,8,32)
+   }else{
+    // Box pleat waistband. The two flared panels below ride separate thighs.
+    form(coat,[[-.073,.194,.152,0,.004],[-.013,.192,.14,0,.004],[.091,.151,.116]],cloth,8,28)
+   }
   }
   return
  }
@@ -185,6 +188,7 @@ export function mesh(m,l,t){build(m,g=>{
   if(nun){
    // Hands tucked into opposite sleeves, elbows relaxed away from the ribs.
    T(serge,[[0,.046,0],[a*.034,-.071,0],[a*.05,-.229,-.056],[a*.027,-.254,-.116],[-a*.077,-.254,-.179],[-a*.165,-.232+a*.013,-.19]],[.053,.089,.084,.093,.105,.103],cloth,14)
+   O(serge,-a*.16,-.232+a*.013,-.189,.052,.097,.096,cloth,12)
    L('#0c101b',[-a*.103,-.251,-.184],[-a*.127,-.246,-.187],.108,.108,cloth)
    return
   }
@@ -225,6 +229,13 @@ export function mesh(m,l,t){build(m,g=>{
  if(k===3||k===4){
   let bare=f&&!nun,c=bare?F:slack
   if(k===3){
+   if(mom){form(F,[[-.451,.025,.03],[-.428,.052,.053],[-.406,.054,.056],[-.32,.046,.048]]);return}
+   if(girl){
+    form(coat,[[-.322,.133,.15,0,.006],[-.291,.131,.144,0,.006],[-.108,.107,.128,0,.004],[.017,.096,.124],[.065,.078,.078]],cloth,6,24)
+    form(pearl,[[-.325,.141,.158],[-.306,.14,.157]],cloth,0,24)
+    form(F,[[-.454,.025,.029],[-.427,.055,.059],[-.409,.062,.065],[-.361,.061,.068],[-.229,.074,.08]])
+    return
+   }
    form(c,[[-.454,.025,.029],[-.427,.055,.059],[-.409,.062,.065],[-.361,.061,.068],[-.237,.074,.08],[-.089,.088,.103],[.018,.086,.104],[.062,.051,.069]],bare?null:cloth)
    if(band)both(a=>trim(ox,[[a*.081,0,0],[a*.079,-.19,0],[a*.061,-.41,0]],.006))
   }else if(bare)form(F,[[-.414,.032,.037],[-.37,.031,.032],[-.301,.036,.038,.007],[-.169,.055,.059,.018],[-.106,.056,.056,.018],[-.049,.048,.052,.01],[.004,.052,.055]])
@@ -236,9 +247,11 @@ export function mesh(m,l,t){build(m,g=>{
  }
  if(k===6){
   const c=mom?'#613c2d':girl?'#272f38':n===7||n===8?'#503327':ink
+  if(f&&!nun)g.save().scale(.79,1,.87)
   O(c,0,-.032,-.064,.061,.039,.133,leather,12);O(c,0,-.013,-.009,.057,.061,.071,leather,12)
   O('#231b1a',0,-.069,-.083,.062,.011,.118,leather,12);B('#291f1b',0,-.064,.021,.092,.033,.077,.008,leather)
   if(f&&!nun)B(gold,0,.003,-.116,.052,.01,.02,.003,iron)
+  if(f&&!nun)g.restore()
   else if(fine)for(let j=0;j<3;j++)trim('#675951',[[-.03,.018-j*.006,-.069-j*.013],[0,.032-j*.009,-.069-j*.013],[.03,.018-j*.006,-.069-j*.013]],.002)
  }
 })}
@@ -248,7 +261,7 @@ export function patron(s,n){
  const idx=cast[n]++,mom=n===1,nun=n===2,band=n===3,runner=n>=4,dress=mom||nun||n===6
  const look=nun?idx%2?11:2:band?[3,12,13,3,13,12][idx%6]:runner&&idx%2?n+10:n
  const part=(k,parent,x,y,z,id=n)=>s.add({at:[parent,x,y,z],parade:10*id+k,rotation:[0,0,0]})
- const b=part(0,68,0,-45,0,runner?look:n),head=part(1,b,0,.724,0,look),skirt=dress?part(9,b,0,0,0,look):null
+ const b=part(0,68,0,-45,0,runner?look:n),head=part(1,b,0,band?.724:nun&&idx%2?.691:.707,0,look),skirt=dress?part(9,b,0,0,0,look):null
  const limbs=[-1,1].map(a=>{
   let thigh=part(3,b,.088*a,0,0,runner?look:n),shin=part(4,thigh,0,-.411,0,runner?look:n),foot=part(6,shin,0,-.411,0,runner?look:n)
   let arm=part((band||nun)&&a>0?7:2,b,a*(mom||nun||n===6?.18:.204),.456,0,runner?look:n)
@@ -276,12 +289,13 @@ export function patron(s,n){
    glance+=(near*target-glance)*min(1,dt*4)
   }
   head.rotation=band?[.009*breath,.022*wave,.018*step]:mom?[-.22+.075*breath+.16*abs(glance),.17*S(.33*t)+1.26*glance,.046*breath]:nun?[-.096+.039*breath,(idx%2?-1:1)*(.21+.18*S(t*.34))+.52*glance,.025*breath]:sit?[.018+.055*breath,.134*S(t*1.5+idx),.06*breath]:[-lean+.043*beat+.033*breath,.32*S(t*.38+idx)+.91*glance,.055*wave]
-  if(skirt)skirt.rotation.x=sit?1.435:nun?.052*step:mom?.034*step:-lean+.28*walk+.08*step
+  if(skirt)skirt.rotation.x=sit?1.435:nun?.052*step:mom?.075*walk:-lean*.28
   for(const {a,thigh,shin,foot,arm,elbow} of limbs){
    let u=((phase/PI+(a>0?1:0))%2),stance=runner?.68:1,progress=max(0,(u-stance)/(2-stance)),swing=S(PI*progress)
    let forward=(u<stance?.5*stance-u:stance*(progress*progress*(3-2*progress)-.5)-.19*S(2*PI*progress))*stride*walk
-   let lift=swing*swing*(runner?.31:nun?.062:.11)*walk
+   let lift=swing*swing*(runner?.31:nun?.062:mom?.068:.11)*walk
    let down=rise-.08-lift,bend=acos(clamp(hypot(down,forward)/.822)),pitch=atan2(forward,down)+bend
+   if(mom)skirt.rotation.x+=.31*pitch
    if(band)thigh.at.y=-.053*step*step
    thigh.rotation.x=sit?1.46:pitch-lean;shin.rotation.x=sit?-1.42:-2*bend;foot.rotation.x=sit?0:-pitch+2*bend-swing*(runner?.86:.41)*walk
    if(nun||band)continue
