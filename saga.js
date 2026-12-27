@@ -14,14 +14,6 @@ if(era==1. || era==3. || era==9.){
 export function mesh(m,l,t){build(m,g=>{let k=t.saga,{sin,cos,PI}=Math
 function skin(c='#242631',s='hide'){g.surface(s,.26).color(c).roughness(s==='armor'?.36:.67).metalness(s==='armor'?.56:0).emissive('#000',0)}
 let steel=(c='#545866')=>skin(c,'armor'),ball=(x,y,z,a,b,c)=>g.sphere([x,y,z],[a,b,c],20),box=(x,y,z,a,b,c)=>g.box([x-a,y-b,z-c],[x+a,y+b,z+c],.004),line=(a,b,r=.002)=>g.cylinder(a,b,r,r,9),both=f=>{for(let s of [-1,1]){g.save();g.scale(s,1,1);f(s);g.restore()}},form=rows=>{for(let i=1;i<rows.length;i++)g.parametric((u,v)=>{let [y,x,z,d=0]=rows[i].map((n,j)=>n*v+(rows[i-1][j]||0)*(1-v));return [sin(u*PI*2)*x,y,cos(u*PI*2)*z+d]},32,1)},plate=(xy,z,h)=>{g.save();g.translate(0,0,z);g.extrude(xy,h,.002);g.restore()}
-if((k-1)%23===0){
- const era=(k-1)/23,span=era===2?.406:era===9?.379:[3,4,5].includes(era)?.303:.343
- g.save();skin(['#191a24','#142132','#274458','#0b0920','#252525','#20203e','#21232b','#1e1f29','#465876','#0b1122','#1d2026'][era],[1,3,9].includes(era)?null:[6,7,8,10].includes(era)?'hide':'cloth');g.roughness([5,7,8].includes(era)?.31:.67)
- // From the collar seam over the deltoids and down into the moving cape pleats.
- let mantle=(u,v)=>{let a=(u*2-1)*2.47,b=Math.abs(a),x=sin(a)*(.081+(span-.081)*v),back=Math.max(0,cos(a)),side=Math.abs(sin(a)),t=Math.max(0,Math.min(1,(1.58-b)*1.23)),f=.009*sin(18*a)*v;
- return [x,.595-.04*v-.031*side*v-.102*v**6-.062*t*v**3+.039*sin(v*PI)+f,.004+cos(a)*(.094+(.061+.105*back)*v)+.037*t*v+.019*sin(a*13)*t*v]}
- g.parametric(mantle,104,24);g.tube(Array.from({length:105},(_,j)=>mantle(j/104,1)),.004,8);g.restore()
-}
 if(k>23){let n=Math.floor((k-1)/23);k-=n*23;if(k!==23)return cut(g,n,k,{form,ball,box,plate,both,line,skin})}
 skin()
 if(k===1){skin('#30323a','cloth');form([[-.08,.104,.088],[.04,.155,.105],[.22,.143,.098],[.395,.227,.124],[.49,.219,.108],[.546,.09,.074],[.61,.075,.08]])
@@ -46,7 +38,7 @@ if(k===5){form([[0,.063,.067],[-.06,.072,.074],[-.26,.045,.048]]);both(()=>{for(
 if(k===6){skin();ball(0,-.04,0,.035,.056,.052);steel();box(0,-.054,0,.036,.015,.043);for(let i=-1;i<=1;i++)ball(0,-.073,.023*i,.041,.021,.016)}if(k===7){line([0,0,0],[0,-.036,0],.012);line([0,-.036,0],[0,-.065,.013],.011)}
 if(k===8||k===20){skin('#393b42','cloth');form([[.05,.072,.082],[-.08,.102,.115],[-.24,.087,.092],[-.41,.069,.073]]);skin();for(let y of [-.15,-.258])g.torus([0,y,0],[0,1,0],.112+y*.067,.014,26);if(k===20){box(.093,-.205,0,.035,.098,.062);box(.13,-.157,0,.008,.042,.061)}}
 if(k===9){form([[.05,.068,.073],[-.152,.077,.088],[-.369,.058,.062]]);steel();ball(0,-.014,-.066,.074,.091,.039);steel("#383a41");plate([[-.055,.04],[0,.059],[.055,.04],[.05,-.05],[0,-.084],[-.05,-.05]],-.102,.019);skin();form([[-.204,.081,.089],[-.23,.083,.089],[-.31,.069,.078],[-.406,.075,.092]]);ball(0,-.403,-.051,.073,.064,.147);box(0,-.461,-.05,.073,.021,.146);steel("#605e62");for(let i=0;i<9;i++)for(let s of [-1,1])line([s*.033,-.26-i*.013,-.079],[-s*.033,-.274-i*.013,-.086],.004)}
-if(k>=10&&k<=17){skin('#191a24','cloth');g.parametric((u,v)=>{let a=u*2-1,f=(k-10+v)/8;let tuck=k===10?(1-v)**2:0;return [a*(.27+.144*f)*(1-.32*tuck),-.192*v,.052*cos(a*17+f)-.14*a*a*(1-f)+.14*f-.103*tuck*(1-a*a)]},48,5)}
+if(k>=10&&k<=17){skin('#191a24','cloth');g.parametric((u,v)=>{let a=u*2-1,f=(k-10+v)/8;let tuck=k===10?(1-v)**2:0;return [a*(.27+.144*f)*(1-.08*tuck),-.192*v+.013*tuck*(1-3*a*a),.052*cos(a*17+f)-.14*a*a*(1-f)+.14*f-.14*tuck*(1-a*a)]},48,5)}
 if(k===23){
 // Each bay spans two reinforced fingers. A swept spar silhouettes the leading edge.
 const wing=(u,v)=>{let a=Math.abs(u*2-1),b=Math.min(2,Math.floor(a*3)),h=a*3-b,arc=Math.pow(4*h*(1-h),.72),tip=[1.76,1.41,1.13,.54],front=.55*a*a-.14*sin(PI*a),rear=tip[b]+(tip[b+1]-tip[b])*h-[.36,.34,.37][b]*arc;
