@@ -1,3 +1,4 @@
+import {bankTrail} from './gothamGold'
 import {smokedPanel} from './colliderUI'
 import {routes as winterRoads} from './lanes'
 import {quays as winterPiers,hill as ground11} from './falls'
@@ -19,20 +20,22 @@ export function drop(at,amount,from=null){if(!ENABLE_GANNOIDS_ECONOMY)return
  let t=spawn({at:from||at,gannoid:Math.floor(amount/n)+(i<amount%n?1:0),passable:true,size:[.41,.41,.41],rotation:[0,a,0],ends:time.now+45})
  t.flight={a,x,y,z,start:from||at,age:0,duration:(from?1.12:.55)+.045*i,height:(from?4:1)+.32*Math.sin(i*5),pull:false}
  }}
-function collect(t,p){if(!add(p,t.gannoid))return
- earnUM(p.voyage,Math.min(12,4*t.gannoid))
+function collect(t,p){credit(p,t.gannoid,t.at.space===21);destroy(t)}
+export function bounty(p,tier){let amount=[0,12,35,75][tier];if(p.voyage.destination!==10||p.voyage.story)return;last=-9;credit(p,amount,true,true)}
+function credit(p,amount,dc,reward=false){if(!add(p,amount))return
+ if(!reward)earnUM(p.voyage,Math.min(12,4*amount))
  let gap=time.now-last
  if(gap>1.4){total=0;note=0}
- total+=t.gannoid
+ total+=amount
  if(gap>.05||!note){sound('cdn/value.4aeef92871057e8c1410d5b4744a054029bbe3ba1561fbb82e74d4c19714d294.mp3',null,{gain:.23,rate:1+Math.min(.76,note++*.092)})}
  last=time.now
- if(!ENABLE_GANNOIDS_ECONOMY){destroy(t);return}
+ if(!ENABLE_GANNOIDS_ECONOMY&&!dc)return
  if(toast)destroy(toast)
  toast=spawn({text:`+${total}   GANNOIDS     /     ${p.voyage.gannoidsBalance}`,style:`position:absolute;top:18%;left:50%;transform:translateX(-50%);${smokedPanel}border-bottom:1px solid #93dfff88;padding:8px 17px;font:bold 14px Arial;letter-spacing:1px;color:#dff5ff;white-space:nowrap;pointer-events:none;`,ends:time.now+1.6})
- destroy(t)}
-export function step(t,dt){if(!ENABLE_GANNOIDS_ECONOMY){destroy(t);return}let f=t.flight;if(!f){destroy(t);return}
+ }
+export function step(t,dt){if(!ENABLE_GANNOIDS_ECONOMY&&t.at.space!==21){destroy(t);return}let f=t.flight;if(!f){destroy(t);return}
  let p;for(let u of having('voyage','player'))if(u.player===me)p=u
- if(!p||!p.voyage.inGame||area(p)!==(t.at.space===21?10:t.at.space===11?6:t.at.space===9?4:district(f.x))){destroy(t);return}if(p.voyage.mode!==3)return
+ if(!p||!p.voyage.inGame||t.at.space===21&&(p.voyage.destination!==10||p.voyage.story)||area(p)!==(t.at.space===21?10:t.at.space===11?6:t.at.space===9?4:district(f.x))){destroy(t);return}if(p.voyage.mode!==3)return
  let b=t.at,c=p.voyage.seat?.at||p.deck?.boat?.at||p.at,d=Math.hypot(c.x-b.x,c.y-b.y,c.z-b.z),age=f.age+=dt,s=Math.min(1,age/f.duration),h=Math.max(0,age-f.duration),v=p.voyage
  let turn=mainCamera?Math.atan2(mainCamera.at.x-b.x,mainCamera.at.z-b.z):0
  t.rotation.y=turn+(1-s)*6.28+.55*Math.sin(age*3+f.a);t.rotation.z=.09*Math.cos(f.a+age*4)
@@ -61,8 +64,10 @@ export const shader=`fn fragment(c:VertexOutput)->vec4f{let n=c.normal;let v=nor
 function district(x){return x< -1500?3:x>950?2:1}
 function area(p){const a=p.voyage.seat?.at||p.deck?.boat?.at||p.at;return a.space===21?10:a.space===11?6:a.space===9?4:district(a.x)}
 let region=0
-export function trails(p){if(!ENABLE_GANNOIDS_ECONOMY)return;let id=p.voyage.inGame?area(p):0;if(region===id)return;region=id;if(!id)return
-function gold(x,z,y){y=(y??Math.max(.04,column(x,z,id===3?7:x>950?4:1)))+.69;let a=[id===6?11:id===4?9:id===2?4:id===3?7:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false}}
+export function trails(p){let id=p.voyage.inGame?area(p):0;let dc=id===10&&p.voyage.destination===10&&!p.voyage.story
+ if(dc||region===10)bankTrail(p,dc,gold)
+ if(dc||!ENABLE_GANNOIDS_ECONOMY){region=dc?10:0;return}if(region===id)return;region=id;if(!id)return
+function gold(x,z,y){y=(y??Math.max(.04,column(x,z,id===3?7:x>950?4:1)))+.69;let a=[id===10?21:id===6?11:id===4?9:id===2?4:id===3?7:1,x,y,z],o=spawn({at:a,gannoid:1,passable:true,size:id===10?[.72,.72,.72]:id===3&&y>5?[1,1,1]:[.48,.48,.48],rotation:[0,0,0]});o.flight={a:x+z,x,y,z,start:a,age:1,duration:.25,height:0,pull:false};return o}
 if(id===6){
  // My pick: grouped runs of five, alternating lanes between runs.
  const used=[]

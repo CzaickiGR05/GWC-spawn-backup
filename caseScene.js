@@ -2,7 +2,7 @@ import {dress,pose,undress} from './caseRig'
 import {motor,scrap} from './pursuit'
 import {callout,stopSound} from './caseSound'
 import {sound} from './heroMix'
-import {drop} from './gannoid'
+import {bounty} from './gannoid'
 const {sin,cos,hypot:H}=Math
 export function prop(e,k,x,y,z,r=0){let o=spawn({at:[21,x,y,z],rotation:[0,r,0],passable:true,incidentArt:k});e.props.push(o);return o}
 function mark(e,o,kind,hp){o.crimeKind=kind;o.maxCrime=hp;o.valeHP=hp;o.valeDead=false;o.floorY=o.at.y;o.valeWind=0;o.valeNext=0;e.targets.push(o)}
@@ -29,7 +29,7 @@ export function bail(e){if(!e.rolling)return;let a=e.car.root.at,r=e.car.root.ro
  sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',e.car.root);stopSound(e)
  for(let i=0;i<3;i++){let x=(i===1?-1:1)*1.82,z=i===2?1.52:-.45,u=a.x+x*cos(r)+z*sin(r),w=a.z+z*cos(r)-x*sin(r);let j=person(e,i===0?'gun':i===1?'pipe':'rifle',u,6.06,w,r);j.o.inCab=false;j.o.at=[21,u,6.06,w];j.x=u;j.z=w;j.o.next=e.age+1+i*.32}
  officers(e)}
-export function clear(p,e){if(e.cleared)return;e.cleared=true;e.engaged=false;e.canUse=false;p.gothamFight=false;stopSound(e);sound('cdn/sfx-heroic-brass-sci-fi-three-note-horn.mp3',null,{gain:.34,rate:1.12});drop([21,e.x,e.y+.4,e.z],[0,12,35,75][e.tier]);page.moment(['','Purse recovered in Gotham','I stopped the getaway car','Gotham National Bank is safe'][e.tier],10,8)}
+export function clear(p,e){if(e.cleared)return;e.cleared=true;e.engaged=false;e.canUse=false;p.gothamFight=false;stopSound(e);sound('cdn/sfx-heroic-brass-sci-fi-three-note-horn.mp3',null,{gain:.34,rate:1.12});bounty(p,e.tier);page.moment(['','Purse recovered in Gotham','I stopped the getaway car','Gotham National Bank is safe'][e.tier],10,8)}
 export function closeCase(p){let e=p.gcpd;if(!e)return
  for(let j of e.actors){if(j.beam?.at)destroy(j.beam);if(j.o.cocoon?.at)destroy(j.o.cocoon);undress(j.h);if(j.o.at)destroy(j.o)}
  if(e.engine?.at)destroy(e.engine);for(let m of e.motors)scrap(m);for(let o of e.props)if(o.at)destroy(o);stopSound(e);p.gcpd=null;p.gothamFight=false;p.lastCall=e.tier;p.callDelay=45+45*Math.random()}
