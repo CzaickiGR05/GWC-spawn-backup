@@ -45,3 +45,43 @@ if(k===5||k===6){mat(pants,p?'cloth':'jean');if(b)g.scale(1.17,1,1.17);if(c)g.sc
  else{form([[60,0,0],[11,71,78],[-92,74,77,8],[-166,68,69,12],[-210,61,68],[-242,71,74],[-270,61,60]]);mat();if(b||r){o(0,0,-58,69,87,42);metal('#464341');box(0,0,-94,49,59,16,14)}mat();form([[-216,68,76],[-256,72,78],[-287,56,64],[-408,53,63]]);if(!c)for(let i=0;i<4;i++)line([-38,-276-i*29,-54],[38,-281-i*29,-54],6)}}
 if(k===7){mat();box(0,-39,-61,63,49,134,29);mat('#16171b');box(0,-85,-61,66,15,140,10)}
 })}
+const sat=x=>min(1,max(0,x)),smooth=x=>sat(x)**2*(3-2*sat(x))
+let serial=0
+export function dress(root,kind){let n=kinds.indexOf(kind),h={root,n,a:[],t:++serial*2.4,gait:serial*2,drop:0};pose(h,'idle',0,0,0);h.first=true;return h}
+export function undress(h){while(h.a.length)destroy(h.a.pop())}
+export function pose(h,A,P,S,d){let {n,root,a}=h,B=n===4||n===5,C=n===7,G=n===2||n===3||n===6,L=n===3,W=n===1||B,T=h.t+=d,w=sat(S/2),scale=B?1.135:C?.94:1,i=0,e=h.first||!d?1:1-Math.exp(-d*(A==='strike'||A==='fire'?39:19));h.first=false
+let down=A==='down',D=down?smooth(P*1.35):0,Y=A==='yield'?smooth(P*1.8):0,H=A==='hit'?sin(PI*P):0,M=A==='menace',R=A==='panic',J=A==='lean',K=A==='cover',F=A==='fire'?sin(PI*P):0,U=A==='reload'?sin(PI*P):0,Q=A==='aim'||A==='fire'||J,N=A==='snatch'?sin(P*PI):0,V=A==='thanks',wind=A==='wind'?smooth(P):A==='strike'?1-smooth(P*3):0,hit=A==='strike'?smooth(P*3)*(1-smooth((P-.54)*2.15)):0,bag=A==='loot'||A==='load',load=A==='load'?smooth(P):0,carry=C&&(R||V)||A==='flee'&&n===0||A==='snatch'&&P>.48,armed=!down&&!Y&&!bag,move=J||down?0:w,reach=M?.5+.5*sin(5*T):N,breath=sin(T*3),gait=h.gait+=d*min(16,max(5,S*3.95)),stride=min(.37,S*PI/(2*min(16,max(5,S*3.95))*scale)),sway=sin(gait),bend=(K?.29:J?.2:0)+.13*wind+.09*hit+.12*H+.12*N+.03*+R+.03*move*(1-cos(2*gait)),height=.899-bend-.786*D+.006*breath,tilt=-.067-.23*move-.52*N-.21*reach-.29*hit+.22*wind+.41*H-.36*+J-.23*+K-.25*load+.009*breath,twist=.15*move*sway+.68*wind-.69*hit+.39*H+.08*sin(T*2)
+function part(k,parent,x,y,z,X=0,Z=0,turn=0){let id=k>=128?k:n*16+k,q=a[i++]
+ if(!q||q.caseRig!==id){if(q)destroy(q);return a[i-1]=spawn({at:[parent,x*scale,y*scale,z*scale],size:[scale,scale,scale],passable:true,caseRig:id,rotation:[X,turn,Z]})}
+ q.at=[parent,x*scale,y*scale,z*scale];let r=q.rotation;r.x+=(X-r.x)*e;r.y+=(turn-r.y)*e;r.z+=(Z-r.z)*e;return q}
+let body=part(0,root,0,height,0,tilt*(1-D)+1.55*D,.07*move*cos(gait)+.2*H,twist*(1-D)),head=part(1,body,0,.624,-.026,-tilt*.72*(1-D)-.09+.07*sin(2*T)+(V?.23*sin(6*T):0)+.31*H,.09*H+.05*sin(T*1.7),-.68*twist+(Q?0:.25*sin(T*1.37)))
+for(let s of [-1,1]){
+ let f=(gait/(2*PI)+(s<0?.5:0))%1,step=f<.5?0:sin(PI*(f-.5)*2),z=move*stride*(f<.5?4*f-1:cos((f-.5)*2*PI))+.105*s*(1-move)+.23*s*+K,y=max(.24,height-.1-step*move*(.11+.16*sat(S/5))),alpha=atan2(-z,y),ang=acos(min(1,hypot(y,z)/.82)),hip=(alpha+ang)*(1-D)+1.54*D,shin=-2*ang*(1-D)-.11*D
+ let leg=part(5,root,s*(B?.122:.099),height,0,hip,s*(.064+.09*wind+.17*D)),calf=part(6,leg,0,-.412,0,shin);part(7,calf,0,-.408,0,(-hip-shin-.44*step*move)*(1-D),0,-s*.13)
+}
+let gunX=.17,gunY=Q?.514+.055*F:.253+.12*U,gunZ=Q?-.532+.084*F:-.397+.09*U,gunA=Q?-tilt+.17*F:-.59+.95*U,pipeA=-.29+.35*wind-1.52*hit,hand,ox,oy,oz
+for(let s of [1,-1]){
+ let side=s>0,wide=B?.275:C?.19:.23,xx=wide*s,x=(wide+.085)*s,y=-.12+.18*move,z=-.204-.27*move*s*sway
+ if(G&&armed){x=side?gunX:L?.058:.084;y=gunY+(side?0:L?.24*sin(gunA):-.04);z=gunZ-(side?0:L?.22*cos(gunA):.01);if(U&&!side){x=-.05;y-=.24*U}}
+ else if(W&&armed&&side){x=wide+.058-.21*hit;y=.17+.64*wind+.17*hit;z=-.31-.31*hit+.18*wind}
+ else if(!C&&!bag&&!carry&&(M||wind||hit||!move)){x=s*.161;y=.235+.19*+!side+.063*breath+.22*wind;z=-.28-(side?.31*(hit+reach):.03)}
+ if(R){x=.36*s;y=.57+.12*sin(7*T+s);z=-.283}
+ if(V){x=s*.13;y=.35;z=-.238}
+ if(bag||carry&&side||N&&side){x=(wide+.124)*s;y=-.11+.5*load+.43*N;z=-.145-.39*load-.45*N+.11*move*s*sway}
+ if(H){x=s*.57;y=.14;z=.15}
+ if(Y||D){x=s*(.36+.13*D);y=.43+.53*Y-.31*D;z=-.115-.06*D}
+ // Solve two bones to grip point, elbow pole out and behind
+ let dx=x-xx,dy=y-.443,dz=z,len=hypot(dx,dy,dz)||1,dist=min(.596,len),ux=dx/len,uy=dy/len,uz=dz/len,mid=dist*.5,bow=sqrt(.09-mid*mid),px=s*.56,py=-1,pz=.86,dot=ux*px+uy*py+uz*pz;px-=dot*ux;py-=dot*uy;pz-=dot*uz;let a0=bow/max(.001,hypot(px,py,pz)),ex=ux*mid+px*a0,ey=uy*mid+py*a0,ez=uz*mid+pz*a0,fx=ux*dist-ex,fy=uy*dist-ey,fz=uz*dist-ez
+ const angle=(y,z)=>{let a=atan2(-z,-y);return a<-1.65?a+PI*2:a}
+ part(2,body,xx,.443,0,angle(ey,ez),asin(max(-1,min(1,ex/.3))))
+ part(3,body,xx+ex,.443+ey,ez,angle(fy,fz),asin(max(-1,min(1,fx/.3))))
+ x=xx+ux*dist;y=.443+uy*dist;z=uz*dist
+ let open=Y||R&&!side||V&&!side||D
+ part(open?10:4,body,x,y,z,open?-2.85:G?gunA:W?pipeA:.25,s>0?0:PI)
+ if(side){ox=x;oy=y;oz=z}
+}
+if(armed&&G){let gun=part(L?131:130,body,ox,oy,oz,gunA);if(F>.59)part(134,gun,0,.061,L?-.48:-.204)}
+if(armed&&W)part(n===5?129:128,body,ox,oy,oz,pipeA)
+if(carry||bag)part(bag?133:132,body,ox,oy,oz,-tilt+.26*move*cos(gait),.08,load||N?0:1.4)
+while(a.length>i)destroy(a.pop())
+}
