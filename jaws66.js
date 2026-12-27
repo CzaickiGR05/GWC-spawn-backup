@@ -14,7 +14,7 @@ export const shader=material({}, {},0,{vertex:`
  let t=jaws66_beat(k);
  let bite66=jaws66_bite(k);
  if(p.z < -1.95){
-  let lower=c.material.y>.05 && c.material.y<.09;
+  let lower=(c.material.y>.05 && c.material.y<.09) || (c.material.y>.13 && c.material.y<.16 && p.y<0.);
   let a=select(.21,-.72,lower)*bite66*smoothstep(0.,.46,-p.z-1.95);
   let b=mat2x2f(cos(a),sin(a),-sin(a),cos(a));
   let h=vec2f(0.,-2.03);
@@ -69,6 +69,13 @@ export function mesh(m){build(m,g=>{
    g.quad(skin(i,0,low),skin(i,N,low),skin(i+1,N,low),skin(i+1,0,low))
   }
  }
+ // Elastic cheek folds follow opposite jaw bones at their upper/lower rims
+ for(let side of [-1,1]){
+  const fold=(i,l)=>[side*(body[i][1]-.035-(l?.026:0)),l?-.026:.026,body[i][0]]
+  for(let i=6;i<8;i++) paint(i===6?'#913f43':'#672e35',.32,.145).quad(fold(i,0),fold(i,1),fold(i+1,1),fold(i+1,0))
+ }
+ paint('#471926',.34).sphere([0,0,-2.1],[.712,.276,.24],24)
+ paint('#260f1b',.4).sphere([0,0,-2.221],[.47,.159,.162],18)
  // Palatal ridges and muscular tongue
  paint('#974349',.23,.07).sphere([0,-.007,-2.61],[.385,.088,.48],18)
  for(let i=0;i<6;i++){
@@ -83,7 +90,7 @@ export function mesh(m){build(m,g=>{
    for(let i=0;i<=16;i++)rim.push(gum(i/16))
    paint('#c77b75',.235,mat).tube(rim,.051,9)
    for(let row=0;row<(fine?2:1);row++)for(let i=0;i<12;i++){
-    const u=(i+.5+.34*row)/12,[x,y,z]=gum(u,.092*row),w=.039+.018*u, ht=(.154-.06*u+.013*sin(i*17+side))*(row?.71:1)
+    const u=(i+.5+.34*row)/12,[x,y,z]=gum(u,.092*row),w=.039+.018*u, ht=(.18-.068*u+.013*sin(i*17+side))*(row?.71:1)
     g.save().translate(x,y,z).rotate(0,-side*1.46*u,0)
     paint('#fff6db',.21,mat)
     const tip=[side*.015,dir*ht,.038],mid=[side*.006,dir*ht*.57,.009]
@@ -114,7 +121,7 @@ export function mesh(m){build(m,g=>{
   fin([[.31,1,1.71,.09,-.321],[.54,1.28,1.61,.079,-.416],[.79,1.716,1.74,0,-.461]],s)
   fin([[s*.19,1.79,2.61,.094],[s*.377,2.057,2.419,.056],[s*.55,2.35,2.37,0]])
   // Socket, glass eye, nickel catchlight and nostril
-  g.save().translate(.581*s,.194,-2.65).rotate(0,-.32*s,.35*s)
+  g.save().translate(.55*s,.194,-2.65).rotate(0,-.32*s,.35*s)
   paint('#394451',.24).sphere([0,0,0],[.074,.143,.177],16)
   paint('#8c9187',.26).sphere([s*.038,0,-.014],[.055,.099,.112],16)
   paint('#090e16',.106).sphere([s*.057,0,-.017],[.067,.089,.097],18)
@@ -132,11 +139,11 @@ export function mesh(m){build(m,g=>{
   }
  }
  // Twin quick-release webbing belts with gold piping and red pressure canisters.
- for(let [z,w,h] of [[-.11,.859,.854],[.523,.764,.741]]){
+ for(let [z,w,h] of [[-.11,.845,.84],[.523,.75,.728]]){
   for(let i=0;i<48;i++){
-   const p=(j,d,s)=>[(w+s)*sin(j*PI/24),.038+(h+s)*cos(j*PI/24),z+d]
+   const p=(j,d,s)=>[(w+s-.17*d)*sin(j*PI/24),.038+(h+s-.17*d)*cos(j*PI/24),z+d]
    for(let [a,b,s,col] of [[-.082,.082,.005,tar],[-.064,-.052,.009,'#eac067'],[.052,.064,.009,'#eac067']])
-    paint(col,.53,.13).quad(p(i,a,s),p(i+1,a,s),p(i+1,b,s-.69*(b-a)*.22),p(i,b,s-.69*(b-a)*.22))
+    paint(col,.53,.13).quad(p(i,a,s),p(i+1,a,s),p(i+1,b,s),p(i,b,s))
   }
  }
  for(let side of [-1,1]){
