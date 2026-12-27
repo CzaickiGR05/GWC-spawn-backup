@@ -12,7 +12,7 @@ function pit(p,e,dt){let seat=p.voyage.seat,m=e.car,o=e.engine,a=seat?.at||p.at,
  let x=a.x-b.x,z=a.z-b.z,L=H(x,z),along=-x*sin(r)-z*cos(r),side=abs(x*cos(r)-z*sin(r)),v=abs(seat?.roadV||0)
  if(seat&&L<5.2&&side<2.37&&abs(along)<4.88&&v>3&&!(e.pitAgain>e.age)){
   e.pitAgain=e.age+.52;let slam=v>13||v>8&&side>1.28;m.slide=side>1?4:0;m.flip=v>21&&side>1.06
-  inflict(p,o,slam?154:57,true,false);m.speed*=.29;seat.roadV*=.82;sound('cdn/sfx-massive-metal-train-crash-sub-bass-impact.mp3',m.root,{gain:.44});return
+  inflict(p,o,slam?154:57,true,false);m.speed*=.29;seat.roadV=(seat.roadV||0)*.82;sound('cdn/sfx-massive-metal-train-crash-sub-bass-impact.mp3',m.root,{gain:.44});return
  }
  let blocking=along>1.3&&along<17&&side<(seat?2.2:1.16)&&a.y<8.3&&(seat?v<3:H(p.motion.move.x,p.motion.move.z)<.9)
  if(e.rolling||e.escaping){e.block=blocking?(e.block||0)+dt:0;if(e.block>.31&&along<7.2){inflict(p,o,200,true,false);m.speed=0}}
