@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3227,
-  "updatedAt": "2026-12-27T17:31:12.723Z",
-  "summary": "Gannon’s World Collider links free-roam worlds, hero combat, vehicles and campaign levels through world.yml, catalog.js, arcs.js and per-player voyage state. Batman 1966 now has five routed chapters, with dedicated Disguise, Bomb Run and Submarine Showdown instances alongside the Bay chapters.",
+  "basedOnSpecVersion": 3231,
+  "updatedAt": "2026-12-27T18:32:34.555Z",
+  "summary": "Gannon’s World Collider links free-roam worlds, hero combat, vehicles and campaign levels through world.yml, catalog.js, arcs.js and per-player voyage state. Batman 1966 has five routed chapters, with dedicated Disguise, Bomb Run and Submarine Showdown instances alongside the Bay chapters.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js stages rescue.",
@@ -16,9 +16,9 @@
   ],
   "kit": [
     "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js purple glass; scope66.js dark blue panes, cyan marks, coral hot state.",
-    "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js HUD, chart.js map, showroom.js cards, orrery.js selector, scope66.js Bay HUD; intermission.js labels chapters 23–25.",
+    "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js HUD, chart.js map, showroom.js, orrery.js; scope66.js Bay HUD; intermission.js chapters 23–25.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast includes Batman 32; knight.js/saga.js pose skin rigs; parade.js schema u8 draws tailored 1966 crowd/wardrobe; masque.js draws 24-part actors; wharf.js and iceberg69.js draw indexed local waterfront/submarine models.",
+    "Characters/models - catalog.js cast IDs include Batman 32, Spider-Man 3; spiderProfile.js adds cut-96 Incursion Defense; spiderBody.js segmented loft rig, incursion.js relief/trim/alloy shader; fitting.js places live portrait.",
     "Pictures - fitting.js busts, campaign photo cards and procedural logos/signs; Batman 1966 chapter-5 poster is cdn/value.8429e86c2e4aa0e122eb6690a49a7d1ccf834849e549500240566a9b7400dbbb.webp.",
     "Sounds - heroMix.js/speechMix.js voice bus; bayFoley.js Bay score/SFX and harborLines.js chapter dialogue; Bomb Run uses cdn/sfx-hissing-sparking-fuse-crackle-loop.mp3 and cdn/sfx-salvation-brass-marching-band-parade.mp3.",
     "Effects/materials - marineKit.js shares pierOak, wharfHull, sailCloth, oilSkin and jetty PBR textures plus pier-sign textures; fuseTrail.js draws local fuse/spark particles; look.js shades Bay; wharf.js/iceberg69.js use marineKit.",
@@ -60,13 +60,12 @@
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers into play.",
     "catalog.js → gotham_city at space 21 and Batman VU 83; batSpec.js style records feed showroom.js, garage.js, chassis.js and batCar.js.",
     "catalog.js/arcs.js → Batman 1966 chapter routes; roam.js starts sharkStory, polar.js/beginPolar, beginDisguise, then beginHarbor(p,24/25) for chapters 4–5.",
-    "filmSea.yml → Schmidlapp Bay water at space 66 and coffeePier water at 68; shark66.js/flight66.js and polar.js place Bay story actors, boats, props and effects.",
-    "polar.js → glastron.js schema index draws boat, buoy, tower, coils, torpedoes, yacht, props and effects; wind66.js draws local transparent wind shell.",
-    "bayFoley.js → looped score and Bay SFX; polar.js uses polarRadio.js lines; harborFinal.js uses harborLines.js dialogue and chapter audio.",
+    "filmSea.yml → Bay water at spaces 66 and 68; polar.js/glastron.js stage boats, props and effects; bayFoley.js, polarRadio.js and harborLines.js supply score, lines and chapter audio.",
     "arcs.js chapter 3 → roam.js → disguise.js beginDisguise() writes p.inquiry and spawns space-67 props; dialog67.js supplies spoken lines; walk.js maintains apartment floor contact.",
     "roam.js routes chapters 4–5 to harborFinal.js → p.inquiry and story state; it delegates Bomb Run to coffeeRun.js and Submarine Showdown to finaleBay.js.",
     "harborFinal.js spawns wharf, iceberg69, parade and fuseTrail properties → their mesh/shader functions draw pier crowd, submarine, waterfront assets and fuse effects; marineKit.js supplies shared geometry/materials.",
-    "dcAtlas.js sites/lots/links/elevation/coasts → earthLife.js places local scenery, roads, lots and trees; dcForm.js draws indexed geometry; dispatchDC.js routes incidents to HUD/case handlers."
+    "dcAtlas.js sites/lots/links/elevation/coasts → earthLife.js places local scenery, roads, lots and trees; dcForm.js draws indexed geometry; dispatchDC.js routes incidents to HUD/case handlers.",
+    "spiderProfile.js adds Spider-Man cut 96 visualOverride → skins.js shows wardrobe tile; fitting.js draws live portrait and tailored bust; spiderBody.js calls incursion.js defense() for geometry and alloy for shader."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; solarFlight.js gives Superman hover; Batman nightKit.js adds grapnel launch and held-jump cape glide.",
@@ -76,19 +75,19 @@
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites vary by indexed k; linked streets, coasts, harbors and local detail vary by map data/proximity; Manor ridge/drive and Batcave use dedicated builders.",
-    "shark66.js / polar.js / disguise.js / harborFinal.js - Batman 1966 chapters reuse Bay staging or dedicated scenes; shark/traps, coils, Bruce-cover encounter, bomb-disposal pier and submarine duel vary by chapter."
+    "spiderBody.js / incursion.js - Spider-Man cut 96 keeps an individualized loft skeleton; section proportions, armor panel placement, trim and metallic alloy shading vary from other suit cuts."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
     "tailoring.js"
   ],
   "migrationNotes": [
-    "007 franchise profile james_bond_007 uses logical playSpaceId 14, isolated stage007=15; destination index 9; Gotham key gotham_city at space 21; Batman 1966 story IDs 21–25 use completion bits 20–24.",
-    "Batman 1966 chapters 1, 2 and 5 use space 66; chapter 3 uses 67; Bomb Run chapter 4 uses 68 and filmSea.yml coffeePier; arcs.js, roam.js and harborFinal.js keep these routes aligned.",
+    "007 uses logical playSpaceId 14, isolated stage007=15; destination index 9; Gotham key gotham_city is at space 21; Batman 1966 story IDs 21–25 use completion bits 20–24 and route through 66/67/68.",
     "Tool order matters: earthLife before dispatchDC/impactDC/lib/land; loadVU before garage; batCar, pod and kryptonJet after garage; knight after kent; rewind last.",
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; preserve coast loops, island elevation, lots, chart pins and land/chassis contacts together.",
     "Manor at x=-780,z=-660 uses graded hill; ridgeDrive.js lane/grade is shared with dcAtlas.js, land/ground.js, chassis.js and earthLife.js; keep winding drive and road joins.",
-    "Manor levels align at y=0, 5.4, 12 and 18; office poles descend to Batcave deck y=-31; earthLife.js indices and dcForm.js IDs 195–199 dispatch rooms/floors."
+    "Manor levels align at y=0, 5.4, 12 and 18; office poles descend to Batcave deck y=-31; earthLife.js indices and dcForm.js IDs 195–199 dispatch rooms/floors.",
+    "Spider cut 96 geometry and shader share skin-loft coordinates and twist weights; spiderBody.js doubles its loft/rib tessellation and fitting.js uses a dedicated Incursion Defense live portrait/bust scale."
   ],
-  "basedOnManifest": "7db5c910460f7cbb6469add6f29c4de395d5e3f5a3d3b5c15e5fabdc0bde6945"
+  "basedOnManifest": "4cb618c7d463957bc23287dc781d7e7f041409ea99a0a147a9e24ff4876d33b4"
 }
