@@ -1,3 +1,4 @@
+import {knight} from './knight'
 import {kent} from './kent'
 import {sovereign} from './regent'
 import {agentModel} from "./doubleO"
@@ -137,7 +138,7 @@ export function displayRig(slot,i,skin,point,height,turn,space=5){
  const person=i>=8&&i!==13||i>=2&&i<6?null:costume(rigs,i,skin)
  if(i>=27&&slot.performer&&slot.performer.cut007!==skin.slot||slot.performer?.avatar&&!slot.performer.heroForge||slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
- if(i>=8&&i!==13&&i!==14){if(i===24&&slot.performer&&!slot.performer.bits?.[16])drop(slot);if(!slot.performer)slot.performer=(i===31?kent:i===30?sovereign:i>=27?agentModel:i===26?idol:i===25?matriarch:i===24?strongman:i===23?freeman:i===22?gremlin:i===21?little:i===20?brawler:i===19?hiker:i===18?playerCube:i===17?killer:i===16?beast:i===15?goblin:i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([space,x,base,z],turn,skin);if(i===25){slot.performer.helenStudio=true;slot.performer.lookSlot=skin.slot;};slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([space,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[space,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3||i===14){
+ if(i>=8&&i!==13&&i!==14){if(i===24&&slot.performer&&!slot.performer.bits?.[16])drop(slot);if(!slot.performer)slot.performer=(i===32?knight:i===31?kent:i===30?sovereign:i>=27?agentModel:i===26?idol:i===25?matriarch:i===24?strongman:i===23?freeman:i===22?gremlin:i===21?little:i===20?brawler:i===19?hiker:i===18?playerCube:i===17?killer:i===16?beast:i===15?goblin:i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([space,x,base,z],turn,skin);if(i===25){slot.performer.helenStudio=true;slot.performer.lookSlot=skin.slot;};slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([space,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[space,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3||i===14){
  if(!slot.performer?.at&&typeof spawnSpider==="function")slot.performer=spawnSpider([space,x,base,z],turn,skin)
  if(slot.performer){if(i===25){slot.performer.helenStudio=true;slot.performer.lookSlot=skin.slot;};slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}
  }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
@@ -202,7 +203,7 @@ export function spin(s,dt){
  for(let [n,tile] of (s.tiles||[]).entries()){
  let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep,y=tile.liveY+tile.h/2,spot=locate(x,y,(i>=27?.68:i===26?.92:i===24?1.17:.62)/tile.w),actor=heads[n]??={}
  if(x<s.layout.gx||x>s.layout.gx+s.layout.gridW){drop(actor);continue}
- displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===31?1.76:i===30?1.682:i>=27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
+ displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===32?1.71:i===31?1.76:i===30?1.682:i>=27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
  }
  return
  }
