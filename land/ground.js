@@ -148,7 +148,9 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
- if(camera.space==21.){let s=surface(grass,c,4.);let d=surface(beach,c,6.);let urban=step(-300.,c.at.z);let coast=1.-smoothstep(2.,5.9,c.at.y);return Lit(mix(mix(s.color*.59,d.color*vec3f(.32,.39,.51),urban),d.color*vec3f(.17,.21,.23)*(.6+.4*c.normal.y),coast),c.at,c.normal,.52,0.,vec3f(0.));}
+ if(camera.space==21.){
+ let q=c.at;let m=grained(q.xz*.0027).x+.47*grained(q.xz*.024).y+.27*grained(q.xz*.13).x;let steep=1.-smoothstep(.45,.91,c.normal.y);let coast=1.-smoothstep(1.,6.1,q.y+m*2.);let rock=max(steep,coast);let urban=step(-300.,q.z);let yard=step(425.,q.z);
+ let turf=surface(grass,c,3.1);let gravel=surface(road,c,4.9);let blocks=surface(court,c,3.8);let patch=smoothstep(-.22,.24,m);let ivy=turf.color*mix(vec3f(.16,.25,.19),vec3f(.48,.57,.34),patch);let bed=gravel.color*mix(vec3f(.39,.35,.31),vec3f(.62,.69,.71),patch);let strata=.75+.25*sin(q.y*2.6+m*4.);let ridge=mix(bed,blocks.color*vec3f(.19,.23,.29),patch*.47)*strata;let path=1.-smoothstep(2.,3.9,abs(q.x+780.+m*1.7));let mud=mix(ivy,bed*vec3f(1.,.71,.51),max(path,smoothstep(.1,.49,m)));let roadbed=mix(blocks.color*vec3f(.27,.32,.39),bed,saturate(.2+.52*yard+.6*m));let paint=mix(mix(mud,roadbed,urban),ridge,rock);let norm=normalize(mix(mix(turf.normal,blocks.normal,urban),gravel.normal,rock));return Lit(paint,q,norm,.37+.26*patch-.14*coast,0.,vec3f(0.));}
  if(camera.space==15.){
  let p=c.at.xz;let h=c.at.y;let g=surface(lawn,c,1.72);let r=surface(road,c,5.);let s=surface(beach,c,4.);let rock=surface(court,c,6.);
  let q=grained(p*.027).rg;let slope=1.-c.normal.y;let fleck=grained(p*.006).x;let hot=p.y>220.||p.x>780.;
