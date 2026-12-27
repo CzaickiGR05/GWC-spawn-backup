@@ -14,6 +14,14 @@ if(era==1. || era==3. || era==9.){
 export function mesh(m,l,t){build(m,g=>{let k=t.saga,{sin,cos,PI}=Math
 function skin(c='#242631',s='hide'){g.surface(s,.26).color(c).roughness(s==='armor'?.36:.67).metalness(s==='armor'?.56:0).emissive('#000',0)}
 let steel=(c='#545866')=>skin(c,'armor'),ball=(x,y,z,a,b,c)=>g.sphere([x,y,z],[a,b,c],20),box=(x,y,z,a,b,c)=>g.box([x-a,y-b,z-c],[x+a,y+b,z+c],.004),line=(a,b,r=.002)=>g.cylinder(a,b,r,r,9),both=f=>{for(let s of [-1,1]){g.save();g.scale(s,1,1);f(s);g.restore()}},form=rows=>{for(let i=1;i<rows.length;i++)g.parametric((u,v)=>{let [y,x,z,d=0]=rows[i].map((n,j)=>n*v+(rows[i-1][j]||0)*(1-v));return [sin(u*PI*2)*x,y,cos(u*PI*2)*z+d]},32,1)},plate=(xy,z,h)=>{g.save();g.translate(0,0,z);g.extrude(xy,h,.002);g.restore()}
+if((k-1)%23===0){
+ const era=(k-1)/23,span=era===2?.406:era===9?.379:[3,4,5].includes(era)?.303:.343
+ g.save();skin(['#191a24','#142132','#274458','#0b0920','#252525','#20203e','#21232b','#1e1f29','#465876','#0b1122','#1d2026'][era],[1,3,9].includes(era)?null:[6,7,8,10].includes(era)?'hide':'cloth');g.roughness([5,7,8].includes(era)?.31:.67)
+ // From the collar seam over the deltoids and down into the moving cape pleats.
+ let mantle=(u,v)=>{let a=(u*2-1)*2.47,b=Math.abs(a),x=sin(a)*(.081+(span-.081)*v),back=Math.max(0,cos(a)),side=Math.abs(sin(a)),t=Math.max(0,Math.min(1,(1.58-b)*1.23)),f=.009*sin(18*a)*v;
+ return [x,.595-.04*v-.031*side*v-.102*v**6-.062*t*v**3+.039*sin(v*PI)+f,.004+cos(a)*(.094+(.061+.105*back)*v)+.037*t*v+.019*sin(a*13)*t*v]}
+ g.parametric(mantle,104,24);g.tube(Array.from({length:105},(_,j)=>mantle(j/104,1)),.004,8);g.restore()
+}
 if(k>23){let n=Math.floor((k-1)/23);k-=n*23;if(k!==23)return cut(g,n,k,{form,ball,box,plate,both,line,skin})}
 skin()
 if(k===1){skin('#30323a','cloth');form([[-.08,.104,.088],[.04,.155,.105],[.22,.143,.098],[.395,.227,.124],[.49,.219,.108],[.546,.09,.074],[.61,.075,.08]])
