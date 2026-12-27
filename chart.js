@@ -34,6 +34,7 @@ const valleyStops=[[1200,9,'Central Plaza',0],[1200,-47,'Artisans Castle',0],[12
 import {owls as cityStops} from './marvel'
 export function closestStop(p){
  let v=p.voyage,a=v.seat?.at||p.deck?.boat?.at||p.at,dist=Infinity,best
+ if(v.destination===10){for(let [x,z,name,r,y] of pins(21)){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[21,x,y,z],name,r}}}return best}
  if(v.destination===9){for(let [x,z,name,r,y] of travel007.entries){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[stage007,x,y,z],name,r}}}return best}
  if(v.destination===7){for(let [name,x,z] of la){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[13,x,5,z],name,r:0}}}return best}if(v.destination===6||v.destination===5||v.destination===4)return null;if(v.destination===3){
  for(let o of cityStops){let d=Math.hypot(a.x-o.door[1],a.z-o.door[3]);if(d<dist){dist=d;best={at:o.door,name:o.name,r:0}}}
