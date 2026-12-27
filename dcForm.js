@@ -28,7 +28,7 @@ let id=t.dcForm,cell=(id-300)%4,i=id>=300&&id<316?[0,195,198,199][(id-300)>>2]:i
 if(i!==id){
  const out=m,x=cell&1?12:-12,z=cell&2?8:-8
  let n=0,keep=false
- m={lod:out.lod,surfaces:out.surfaces,textures:out.textures,bare:out.bare,vertex(X,Y,Z,...data){
+ m={lod:out.lod,surfaces:surfaces,textures:out.textures,bare:out.bare,vertex(X,Y,Z,...data){
  if(n++%3===0)keep=((X>=0?1:0)+(Z>=0?2:0))===cell
  if(keep)out.vertex(X-x,Y,Z-z,...data)
  }}
@@ -82,4 +82,4 @@ if(k==='wayne'||k==='glass'){for(let j=0;j<5;j++){iron();box(0,h+j*6,0,40-j*7,6,
 if(k==='bank'||k==='opera'){C(W,S);for(let j=-4;j<=4;j++)p(j*5,0,22,1,20);box(0,20,22,47,3,8);if(k==='opera'){C(A,M);g.sphere([0,31,0],[18,11,18],18)}}
 if(k==='cop'){C(W);ring(0,h+1.1,0,12,.36);side(s=>box(4*s,h+1,0,1,.2,13));box(0,h+1,0,8,.2,1)}
 if(k==='neon'||k==='med'){C(R,null,2);for(let j=0;j<4;j++)box(0,6+j,21,22,.35,7);if(k==='med'){box(0,40,19,4,14,1);box(0,45,19,14,4,1)}}
-})}
+},surfaces)}
