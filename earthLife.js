@@ -22,7 +22,13 @@ for(let [x,z,r] of [[-474,454,3.14159],[-434,454,3.14159],[-394,454,3.14159],[-1
 for(let [x,z] of [[640,189],[-733,429],[971,-299],[997,668],[-846,-524]])put(root,188,x,0,z)
 for(let [x,z] of lots){if(sites.some(o=>o.x===x&&o.z===z))continue;block(root,x,3,z,96,6,96,0,true);for(let a of [-22,22])for(let b of [-22,22]){if(links.some(([l,m,h,k])=>x+a>l-34&&x+a<h+34&&z+b>m-34&&z+b<k+34))continue;let j=120+Math.abs(Math.round(x*.13+z*.23+a*.73+b*.37))%27;put(root,j,x+a,6,z+b);}}
 for(let i=0;i<440*Math.min(1,detail*detail);i++){let x=Math.sin(i*74)*570-190,z=-710+Math.cos(i*53)*226,y=elevation(x,z);if(lane.some(a=>Math.hypot(a.x-780-x,a.z-660-z)<8)||Math.hypot(x+780,z+660)<152||x< -736&&z< -710||y<4||sites.some(o=>Math.hypot(x-o.x,z-o.z)<48)||links.some(([a,b,c,d])=>x>a-16&&x<c+16&&z>b-16&&z<d+16))continue;put(root,107,x,y,z)}
-for(let j=0;j<96;j++){let X=(j%2?-1:1)*(10+Math.abs(Math.sin(j*78.2))*74),Z=40-((j*47)%121);if(lane.some(a=>Math.hypot(a.x-X,a.z-Z)<9)||Math.abs(X)<31&&Z<24&&Z> -25)continue;let x=-780+X,z=-660+Z,h=elevation(x,z),q=.62+.72*(.5+.5*Math.cos(j*37));let tree=put(root,190+j%5,x,h,z,j*21);tree.size=[q,q,q]}
+let seed=7143;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let i=-16;i<=19;i++)for(let j=-16;j<=15;j++){
+ let X=7.3*(i+.82*rand()),Z=7.3*(j+.82*rand()),r=Math.hypot(X,Z)
+ if(r>119+12*Math.sin(X*.14+Z*.03)||Math.abs(X)<33&&Math.abs(Z)<34||Math.abs(X)<10&&Z>0&&Z<55||lane.some(a=>Math.hypot(a.x-X,a.z-Z)<7.6)||rand()<.16)continue
+ let x=-780+X,z=-660+Z,h=elevation(x,z);if(h<5)continue
+ let q=.67+rand()*.87,tree=put(root,190+Math.floor(5*rand()),x,h-.22,z,rand()*6.28);tree.size=[q,q*(1.09+rand()*.48),q]
+}
 // Vault directly under the estate. Deck 37 m below the study.
 block(root,-780,-31.5,-700,79,1,68);put(root,112,-780,-31,-700);for(let s of [-1,1]){block(root,-780+s*38,-21,-700,1,21,68);block(root,-780,-21,-700+s*33,77,21,1)}
 platform=put(root,114,-780,43.4,-672)
@@ -32,7 +38,7 @@ function enter(o){let {x,z,k}=o,a=[];live.set(o,a);
 if(k==='manor')return
 let sign=k==='club'||k==='neon',bridge=k==='bridge',turn=bridge&&(z===600||z===-600)?1.570796:0
 put(a,200+sites.indexOf(o),x+(bridge?(turn?0:10):sign?0:-14),sign?15:bridge?12.5:9.5,z+(bridge?(turn?10:0):sign?25.95:32),turn)}
-export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage;if(!p||p.at.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if((!p.solidSurvey||!p.meadowPass)&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.solidSurvey=true;p.meadowPass=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
+export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage;if(!p||p.at.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if((!p.solidSurvey||!p.forestPass)&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.solidSurvey=true;p.forestPass=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
 if(!p.manorUnmarked){for(let b of having('dcForm','at'))if(b.at.space===21&&b.dcForm===200)destroy(b);p.manorUnmarked=true}if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=p.at,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false
 for(let o of sites){let d=Math.hypot(o.x-x,o.z-z);if(d<180&&!live.has(o))enter(o);if(d>220&&live.has(o)){for(let b of live.get(o))destroy(b);live.delete(o)}if(d<16&&y<(o.k==='manor'?63:19)){inside=true;club=o.k==='club'}}
