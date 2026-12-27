@@ -22,6 +22,7 @@ export function wayne(g,n,k,{skin,ball,both,form}){
  paint('#92523e');tube([pt(18,-17,.4),pt(26,-20,.5),pt(39,-19,.5),pt(47,-15,.4)],.42)}})
  for(let j of [-1,1,0]){paint(fear?'#19161b':j>0?'#874739':j?'#a65d50':'#48211f');g.parametric((u,v)=>{let t=2*u-1,w=1-t*t,y=-82-2*t*t+1.3*ga((A(t)-.32)/.23)+w*(j?v*j*(j>0?4.6:7):v*1.55-.76);return pt(t*28,y,.45+w*(j?3.3*S(2.4-v*2.35):3))},54,9)}
  if(bare){paint(face);form([[-226,65,65,14],[-95,61,59,14],[-49,59,61,14]])
+ paint("#a46751",.53);ball(...pt(13.7,-6.5,.25),1.95,2.05,1.9)
  function lock(a,v,d=0){
  let b=A(a),h=ga((a+.35)/.82),temple=ga((b-.84)/.24),base=52+12*temple+5*ga((a+.44)/.26)-6*ga((a-.25)/.15)-47*sat((b-.81)/.5)-69*sat((b-1.63)/.64)+2*S(a*13)+.7*S(39*a),s=S(v*P/2),t=a-.14*S(P*v)*h,p=oval(t,mix(base,125,s)),l=(4+5*s+(4+7*h)*S(P*v)+d)*(1-.91*v**7),lift=ga((a+.35)/.87)*S(P*v)*9
  return [p[0]+S(t)*l,p[1]+lift+5*s+d*s,p[2]-C(t)*l+4*s]}
