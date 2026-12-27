@@ -22,7 +22,7 @@ let was=!!j.fly
 if(up&&!j.up){if(t-j.tap<.39&&m.airborne){j.fly=!j.fly;j.skip=!j.fly;j.tap=-5}else{j.skip=false;j.tap=t}}j.up=up
 if(up&&!j.skip&&t-j.tap>.31&&!j.down)j.fly=true
 if(p.magToggle){j.fly=!j.fly;p.magToggle=false;j.skip=!j.fly}
-if(!j.fly||!was){j.jet=j.burn=j.bank=j.pitch=0;j.yaw=r}
+if(!j.fly||!was||!Number.isFinite(j.jet)){j.jet=j.burn=j.bank=j.pitch=0;j.yaw=r}
 if(j.fly&&!was){j.takeoff=t;m.vy=m.airborne?0:8.6;ring(here,2,true);sound('cdn/sfx-rushing-wind-flying-fast.mp3',p,{gain:.13});j.windBed=t+3}
 if(j.fly&&!(j.windBed>t)){sound('cdn/sfx-rushing-wind-flying-fast.mp3',p,{gain:.14+.26*j.jet});j.windBed=t+3}
 let mach=j.fly&&j.jet>.62;if(mach&&!j.mach){sound(boom);ring(here,8);p.impactTime=t}j.mach=mach;j.pull=((j.pull||0)+(j.fly?1+3*j.jet:0)*d*4)/(1+d*4)
