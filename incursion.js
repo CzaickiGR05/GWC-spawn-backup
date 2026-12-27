@@ -2,6 +2,7 @@
 const {PI,sin,cos,abs,sqrt,exp}=Math, tau=2*PI
 export function defense(grid){return {
  shapeRows(r,x){let j=r[0][4];if(j===9||j===12){r[12][4]=j+1.35;r[3][1]=.073;r[5][2]=.074;r[9][1]=.051}
+ if(j===2){r[1][1]=.036;r[2][1]=.055;r[3][1]=.069;r[4][1]=.081;r[5][1]=.086;r[6][1]=.088;r[7][1]=.082;r[4][2]=.097}
  if(j===0){r[4][1]=.137;r[5][1]=.145;r[10][2]=.137;r[11][2]=.123}
  },
  pattern(rows,m,r,x){let j=rows[0][4],S=Math.sign(x)
@@ -20,9 +21,11 @@ export function defense(grid){return {
  },
  trim(body,face){for(let S of [-1,1]){
  // swept upper edge and convex lower return; the rim wraps around the temple
- for(let [a,b,h,z,d,col] of [[.061,1.44,1,.0003,.006,3],[.082,1.395,.948,.005,.007,3],[.163,1.161,.652,.007,.011,5]])grid(48,18,(u,v)=>{
- let t=a+(b-a)*u,mid=4.6+.59*t+1.03*t*t,H=sin(PI*u)**.71*(1.52-.88*u)*h
- return face(S*t,mid+H*(v*2-1.13),z+d*(sin(PI*u)*sin(PI*v))**.52,col)})
+ // Tight nested gaskets, pointed tear duct, a rounded undercut under a swept outer corner.
+ for(let [a,b,h,z,d,col] of [[.109,1.06,1,.001,.006,3],[.129,1.032,.948,.0035,.006,12],[.151,1.004,.877,.004,.009,5]])grid(52,24,(u,v)=>{
+ let t=a+(b-a)*u,q=(t-.109)/.951,top=4.46+1.95*q-.58*q*q+.65*q**6
+ let thickness=2.06*h*sin(PI*u)**.81*(.54+.75*u)
+ return face(S*t,top-.92*(1-h)-(1-v)*thickness,z+d*(sin(PI*u)*sin(PI*v))**.62,col)})
  for(let B of [0,1]){
  let badge=(a,t,e)=>body(B*PI+S*a,t,e,B?4:3)
  for(let [t,w,l,d] of (B?[[10.26,.115,.55,.011],[9.12,.29,1.63,.023]]:[[10.22,.102,.46,.01],[8.78,.144,1.42,.015]]))grid(18,24,(u,v)=>badge(w*u*sin(PI*v)**(B?.46:.68)*(B?1:.66+.54*v),t+l*(2*v-1),.0007+d*sqrt(1-u*u)*sin(PI*v)**.5))
@@ -42,23 +45,44 @@ export const alloy=`
  let hem=select(p.y-edge,p.y-1.307-.069*abs(p.z*12.)+.016*cos(38.*p.z),cap);
  let red=hood||((chest||cap)&&hem>0.);
  let theta=atan2(p.x+.000001,-p.z-.023);
- let polar=vec2f(theta*.091,p.y-1.656);
+ // Crown and jaw ribs fan out from a small raised oval at the nose bridge.
+ let polar=vec2f(theta*.09,p.y-1.651);
  let r=length(polar);
- let spokes=select(atan2(p.x+.00001,-p.z)*3.183,atan2(polar.y,polar.x)*2.546,hood);
+ let spokes=atan2(p.x+.00001,-p.z)*2.54648;
  let radial=abs(fract(spokes+.5)-.5);
- let freq=select(.037,.025,hood);
- let ring=select(p.y-1.452,select(1.76-p.y,r,p.z<.01),hood)/freq+.18*sin(3.14159*fract(spokes));
- let dist=min(radial*select(.048,max(.017,.393*r),hood),abs(fract(ring+.5)-.5)*freq);
- let aa=clamp(length(fwidth(p))*.29,.00024,.005);
- let channel=1.-smoothstep(.0012-aa,.0012+aa,dist);
+ let ring=(p.y-1.452)/.043+.13*sin(3.14159*fract(spokes));
+ let suitDist=min(radial*.056,abs(fract(ring+.5)-.5)*.043);
+ let a=abs(polar.x);
+ let y=polar.y;
+ let fan=a/(.018+abs(y)*.74);
+ let upright=min(a,min(abs(fan-1.)*(.014+abs(y)*.6),abs(fan-2.)*(.01+abs(y)*.39)));
+ let crossbar=abs(y)-.004-.39*a;
+ let band=(abs(y)-.011+.006*abs(sin(fan*3.14159)))/.037;
+ let inset=length(vec2f(a*.42,y))-.005;
+ let frontDist=min(abs(inset),max(-inset,min(min(upright,abs(crossbar)),abs(fract(band+.5)-.5)*.037)));
+ let rearDist=min(abs(fract(theta*2.54648+.5)-.5)*.035,abs(fract((p.y-1.651)*25.+.5)-.5)*.04);
+ let dist=select(suitDist,select(rearDist,frontDist,a<.121),hood);
+ let aa=clamp(length(fwidth(p))*.22,.00012,.003);
+ let channel=1.-smoothstep(.00075-aa,.00075+aa,dist);
+ let bevel=1.-smoothstep(.0001,.0024,dist);
  let recess=dpdx(dist)*dpdx(c.at)+dpdy(dist)*dpdy(c.at);
- if(tag==5.){return Lit(vec3f(.88,.93,.99),c.at,n,.125,.32,vec3f(.18,.2,.23));}
- if(tag==3.){return Lit(vec3f(.004,.003,.007),c.at,n,.18,.32,vec3f(.0008));}
- if(tag==4.||tag==9.){return Lit(select(vec3f(.67,.008,.019),vec3f(.34,.006,.012),tag==9.),c.at,n,.23,.33,vec3f(.014,.001,.001));}
+ if(red){n=normalize(n-.48*bevel*recess/max(.00000001,length(recess)));}
+ let ray=reflect(-eye,n);
+ let env=environment(ray);
+ // Reflected rectangular strip lights in the fitting booth, in world space.
+ let strips=pow(max(0.,dot(ray,normalize(vec3f(.72,.46,.52)))),21.)+pow(max(0.,dot(ray,normalize(vec3f(-.81,.44,.39)))),32.);
+ let studio=select(0.,1.,camera.space==5.);
+ let shine=vec3f(.84,.89,1.)*(.025+.45*strips)*studio+min(env,vec3f(2.))*.13;
+ if(tag==5.){return Lit(vec3f(.003,.004,.008),c.at,n,.085,.87,shine*vec3f(.21,.27,.35)*smoothstep(-.35,.5,ray.y));}
+ if(tag==12.){return Lit(vec3f(.028,.033,.046),c.at,n,.155,.75,shine*.22);}
+ if(tag==3.){return Lit(vec3f(.004,.003,.007),c.at,n,.18,.38,shine*.049);}
+ if(tag==4.||tag==9.){return Lit(select(vec3f(.42,.006,.018),vec3f(.23,.003,.008),tag==9.),c.at,n,.205,.59,shine*vec3f(.46,.11,.14));}
  if(tag==7.||tag==8.){return Lit(vec3f(.42,.006,.015),c.at,n,.62,0.,vec3f(.006,0.,0.));}
- var col=select(vec3f(.009,.007,.016),vec3f(.51,.008,.018),red);
- var rough=select(.36,.39,red);
- if(red){col=mix(col,vec3f(.008,.002,.005),channel);rough+=channel*.29;n=normalize(n-.24*channel*recess/max(.00000001,length(recess)));}
- n=normalize(n+vec3f(knit,-knit,.3*knit)*.09);
- return Lit(col*(1.+.16*knit),c.at,n,rough,.19,col*.04+select(vec3f(.029,.019,.056),vec3f(.04,.003,.006),red)*rim);
+ let dark=vec3f(.009,.006,.014);
+ let ruby=vec3f(.294,.006,.024)*(1.-.82*channel);
+ let col=select(dark,ruby,red);
+ let rough=select(.31,.245+channel*.19,red);
+ n=normalize(n+vec3f(knit,-knit,.3*knit)*select(.064,.015,red));
+ let coat=select(vec3f(.056,.038,.088),vec3f(.62,.19,.29)*(1.-.89*channel),red);
+ return Lit(col*(1.+.062*knit),c.at,n,rough,select(.28,.63,red),col*.043+coat*(shine+rim*.18));
  }`
