@@ -22,3 +22,16 @@ bruce.skinCategories.push('DCEU','Arkhamverse')
 ['Knight','Batman: Arkham Knight (2015)','Tri-weave titanium armor. Ready for war.'],
 ['Earth 19','Batman: Gotham by Gaslight (1989)',"Gaslight and cobblestone. Gotham's shadows never change."]
 ].forEach(([name,source,line],i)=>{let category=bruce.skinCategories[i<4?2:i<6?3:i<9?4:0],id=((i===9?'':category+'_')+name).toLowerCase().replaceAll(' ','_');bruce.skins.push({slot:i+12,id,skinId:id,name,displayName:name,category,categoryId:category,shaderProfile:i===9?'cel_comic':'pbr_realistic',displayPath:category+' > '+name,isUnlocked:true,isDefault:false,description:line,visualOverride:{modelRef:id},source,...(i===3?{voiceOverride:{filter:'fear'},vfxColorTint:'#090811'}:{})});bruce.dialogue.skinReactions[id]=[line]})
+bruce.skinCategories.push('State Farm');
+;[
+['Grim Knight','The Batman Who Laughs','cel_comic_modern',"Too much firepower. I don't cross that line—even in this armor."],
+['Dynasty','Batman: Dark Knight Dynasty','pbr_realistic','Steel and shadow. The Bat endures through every century.'],
+['Ninja','Batman Ninja','cel_animated','Honor, discipline, and stealth. The shadows are the same in any era.'],
+['Last Knight','Last Knight on Earth','cel_comic',"Quiet, Joker. We've still got a long walk ahead."],
+['Paladin','Justice League of America','cel_comic','Hat, coat, and a long night ahead. Classic detective work.'],
+['One Million','DC One Million','cel_comic','Eighty-three millennia from now, and Gotham still needs a guardian.'],
+['Titans Tomorrow','Teen Titans','cel_comic_modern',"A dark future. Let's make sure it never comes to pass."],
+['Caped Crusader','Batman: Caped Crusader','cel_animated','No high-tech toys. Just instincts, shadows, and grit.'],
+["Filoiali'i",'State Farm','pbr_realistic','Good coverage—though I still prefer my own contingency plans.'],
+['Bateman','State Farm','pbr_realistic',"Wait... 'Bateman'? That's not even close to the same thing."]
+].forEach(([name,source,shaderProfile,line],i)=>{let category=i<8?'Standalone':'State Farm',id=((i<8?'':'state_farm_')+name.toLowerCase().replaceAll(' ','_').replaceAll("'",''));bruce.skins.push({slot:i+22,id,skinId:id,name,displayName:name,category,categoryId:category,shaderProfile,displayPath:category+' > '+name,isUnlocked:true,isDefault:false,description:line,visualOverride:{modelRef:id,...(i===3?{cape:false,emissiveAccents:'#ff4626',lantern:'rightHip'}:i===4?{cape:false,cloth:'coat'}:{})},source});bruce.dialogue.skinReactions[id]=[line]})

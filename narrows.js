@@ -17,7 +17,7 @@ export function narrows(g,n,k,{skin,ball,both,form}){
  paint('#eee1cc');dot(30,2,-112.5,.83,.86,.45)
  });return}
  paint(fear?'#22242a':flesh)
- g.parametric((u,v)=>{let a=2*PI*u,y=-135+262*v,c=cos(a),x=row(y,1)*sin(a);return [x,y,c>0?-front(x,y):-blend(row(y,2),row(y,3),.5+.5*c)]},128,108)
+ g.parametric((u,v)=>{let a=bare?2*PI*u:2.42*(u-.5),y=-135+(bare?262:110)*v,c=cos(a),x=row(y,1)*sin(a);return [x,y,c>0?-front(x,y):-blend(row(y,2),row(y,3),.5+.5*c)]},128,108)
  both(()=>{
  paint(fear?'#060607':'#562d26');let p=pt(10,-54,1);dot(...p,4,1.6,1.6)
  paint(bare?'#815042':'#0d0d11');dot(32,-8,-97,21,10,8)
@@ -27,13 +27,13 @@ export function narrows(g,n,k,{skin,ball,both,form}){
  })
  for(let j of [-1,1,0]){paint(fear?'#101015':j===1?'#905046':j?'#a76056':'#452220');g.parametric((u,v)=>{let t=2*u-1,w=1-t*t,x=t*30,y=-80-2.5*t*t+1.4*ga((abs(t)-.3)/.26)+w*(j?v*j*(j===1?4.3:7):v*1.7-.85);return pt(x,y,.6+w*(j?3.5*sin(2.45-v*2.4):4))},48,7)}
  if(bare){
- paint('#231a18');function hair(a,v){let y=-54+max(0,cos(a))**.52*(123+7*sin(4*a)-11*ga((a-.24)/.24)),t=blend(Math.asin(max(-1,y/144)),PI/2,v),r=cos(t)**.65;return [96*r*sin(a),145*sin(t)+8*sin(v*PI)*cos(a),-117*r*cos(a)+4]}
+ paint('#231a18');function hair(a,v){let y=-54+max(0,cos(a))**.52*(123+7*sin(4*a)-11*ga((a-.24)/.24)),t=blend(Math.asin(max(-1,y/144)),PI/2,v),r=cos(t)**.65;return [100*r*sin(a),150*sin(t)+8*sin(v*PI)*cos(a),-126*r*cos(a)+4]}
  g.parametric((u,v)=>hair(PI*(2*u-1),v),100,32)
  for(let i=0;i<82;i++){let a=PI*(2*i/82-1),s=a<.42?-1:1;paint(['#291d18','#352620','#211817','#402e23'][i%4],.44);let path=[];for(let j=0;j<=15;j++){let v=j/15;path.push(hair(a+s*.44*sin(v*PI),v))}strand(path,path.map((_,j)=>.45+3.8*sin(j*PI/15)**.6))}
  paint(flesh);form([[-226,70,70,14],[-106,68,69,12],[-63,67,65,13]]);return}
  paint(metal,fear?.32:.5);form([[-211,heavy?100:74,85,12],[-127,80,80,11],[-46,83,86,10]])
  // Pointed bridge and cheek opening cut directly into the shell's lower edge.
- function hood(a,v){let c=cos(a),b=abs(a),low=-127+cl((1-b)*5)*70-12*ga(a/.16),y=blend(low,133,v),x=(row(y-6,1)+6*cl((133-y)/18))*sin(a),z=front(x*.923,y-6)+8+8*ga((abs(x)-28)/26,(y-13)/12)-15*ga((abs(x)-33)/19,(y+7)/10)+max(0,1-abs(x)/18)*cl((22-y)/70)*14;return [x,y,c>0?-z:blend(-row(y-6,2)+6,-z,1+c)]}
+ function hood(a,v){let c=cos(a),b=abs(a),low=-127+cl((1-b)*5)*70-12*ga(a/.16),y=blend(low,133,v),x=(row(y-6,1)+6*cl((133-y)/18))*sin(a),z=front(x*.923,y-6)+8+8*ga((abs(x)-28)/26,(y-13)/12)-15*ga((abs(x)-33)/19,(y+7)/10)+max(0,1-abs(x)/18)*cl((22-y)/70)*14;return [x,y,c>0?-z:blend(-row(y-6,2)+13,-z,1+c)]}
  g.parametric((u,v)=>hood((u*2-1)*PI,v),144,72)
  both(()=>{paint(metal,.46);g.hull([[53,95,-62],[87,43,-24],[79,70,45],[heavy?81:89,heavy?184:174,3],[58,106,23]])
  strand([[6,6,-128],[23,17,-129],[53,26,-110],[71,56,-80]],[2,5,4,.5]);paint('#09090e');dot(33,-8,-100,22,11,8)
