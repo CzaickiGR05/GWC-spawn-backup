@@ -27,12 +27,12 @@ platform=put(root,114,-780,6,-672)
 
 }
 function enter(o){let {x,z,k}=o,a=[];live.set(o,a);
-if(k==='manor'){put(a,200,x-14,9.5,z+22);return}
+if(k==='manor')return
 let sign=k==='club'||k==='neon',bridge=k==='bridge',turn=bridge&&(z===600||z===-600)?1.570796:0
 put(a,200+sites.indexOf(o),x+(bridge?(turn?0:10):sign?0:-14),sign?15:bridge?12.5:9.5,z+(bridge?(turn?10:0):sign?25.95:32),turn)}
 export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage;if(!p||p.at.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if((!p.solidSurvey||!p.hallWinter)&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.solidSurvey=true;p.hallWinter=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
-if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=p.at,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false
+if(!p.manorUnmarked){for(let b of having('dcForm','at'))if(b.at.space===21&&b.dcForm===200)destroy(b);p.manorUnmarked=true}if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=p.at,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false
 for(let o of sites){let d=Math.hypot(o.x-x,o.z-z);if(d<180&&!live.has(o))enter(o);if(d>220&&live.has(o)){for(let b of live.get(o))destroy(b);live.delete(o)}if(d<16&&y<19){inside=true;club=o.k==='club'}}
 clock.at.x=-780+(slide+=((active.door?3:0)-slide)*Math.min(1,dt*4));umbrella.at.y=active.jazz?7:3;if(active.fun)wheel.rotation.z+=dt*.23;if(signal)signal.rotation.z=.34*Math.sin(t*.5)
 if(ride){let f=Math.min(1,(t-ride.start)/2.8),a=f*f*(3-2*f);platform.at.y=6-37*(ride.down?a:1-a);p.at=[21,-780,platform.at.y+p.size.y*.5+.08,-672];let go=p.motion.move;go.x=go.z=go.vy=0;if(f>=1){p.at.z=ride.down?-675:-669;ride=null}}else platform.at.y=cave?-31:6
