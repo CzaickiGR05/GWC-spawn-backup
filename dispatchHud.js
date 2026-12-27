@@ -46,7 +46,7 @@ export function scanner(p,e){let v=p.voyage,mobile=pointer.touch,pad=!!v.padChec
  if(opacity>0){a.boss.set(busy&&t===3?e.bossHP:0);a.motor.set(busy?e.motorHP:0)
  a.head.text=done?'GCPD   /   ALL CLEAR':busy?'GCPD   /   '+e.remaining+' ACTIVE':'GCPD   /   '+m+(mobile?'':'    ·    '+(pad?'Touchpad':'M')+' MAP')
  a.title.text=(done?results[t]:names[t]).toUpperCase()
- a.notice.style=abs+glass+pass+face+flex+`z-index:6;right:${canvas.width-x-w+14}px;top:${y+(mobile?69:56)}px;gap:11px;padding:9px 16px 9px 11px;border-left:3px solid ${c};opacity:${opacity};`
+ a.notice.style=abs+glass+pass+face+flex+`z-index:6;${mobile&&v.seat?.batCar?`left:${x+7}px;top:${y+110}px;transform-origin:top left;transform:scale(${Math.min(.94,(w-158)/268)});`:`right:${canvas.width-x-w+14}px;top:${y+(mobile?69:56)}px;`}gap:11px;padding:9px 16px 9px 11px;border-left:3px solid ${c};opacity:${opacity};`
  }else a.notice.style=hide
  return !!(use&&mobile&&a.act.press.pressed)
 }
