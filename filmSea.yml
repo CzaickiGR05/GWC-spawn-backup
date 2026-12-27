@@ -1,0 +1,5 @@
+schmidlappBay:
+  at: [41,0,-25,120]
+  size: [10000,50,10000]
+  color: [.53,.102,210]
+  water/body: { waves: [.16,.065], clear: 48 }
