@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 2852,
-  "updatedAt": "2026-12-27T00:08:56.744Z",
-  "summary": "Gannon’s World Collider combines franchise free roam, character and vehicle systems, and per-player campaign progress. Magneto’s First Class campaign now has playable Villa Gesell and Hellfire Club chapters, routed through roam.js with bespoke arenas, terrain and voiced dialogue.",
+  "basedOnSpecVersion": 2868,
+  "updatedAt": "2026-12-27T00:22:24.500Z",
+  "summary": "Gannon’s World Collider combines franchise free roam, character and vehicle systems, and per-player campaigns. Magneto’s First Class campaign routes four chapters through roam.js, with bespoke stories in spaces 28–39.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js terrain, shore, pier and harbor; cove.js uses the beach for rescue.",
@@ -11,38 +11,38 @@
     "spaces 21–27 - Spider-Man chapters: Bonesaw, Midtown chase, Neighborhood Watch, Festival, Goblin’s Ultimatum and Bridge; threeMinutes.js, avenue.js, impact.js, watch.js, festival.js, ash.js, river.js.",
     "spaces 28–30 - X-Men: First Class chapter 1, Revenge Is Magnetic; gesell.js runs Villa Gesell patrol and vault encounters using patagonia.js terrain and art.",
     "spaces 31–33 - X-Men: First Class chapter 2, A New Weapon; club.js stages the Miami Hellfire Club and reactor encounters with clubArt.js.",
-    "space 14 - Municiberg survey and space 15 - Bond stage007; municipal.js/metro.js and atlas007.js build their distinct surveyed environments.",
-    "space 25 - Festival and space 26–27 aftermath remain Spider-Man chapter stages; festival.js, ash.js and river.js own those chapter scenes."
+    "spaces 34–35 - X-Men: First Class chapter 3, Unlikely Allies; allies.js builds Westchester training and CIA detention hangars with schoolArt.js.",
+    "spaces 36–39 - X-Men: First Class chapter 4, Magneto Unleashed; tide.js stages Cuban surf, submarine and Shaw finale with coastArt.js and surfCuba.js."
   ],
   "kit": [
-    "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad.js glass HUD. pod.js vehicle dash uses purple glass and #c99cff trim.",
-    "Screens - titles.js, select.js, fitting.js, storyDesk.js/storyPC.js/storyReel.js catalog, leadStage.js, pad.js HUD, chart.js map, showroom.js; storyDesk routes Magneto chapter selections through arcs.js.",
+    "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad.js glass HUD. pod.js dash uses purple glass and #c99cff trim.",
+    "Screens - titles.js, select.js, fitting.js, storyDesk.js/storyPC.js/storyReel.js campaign catalog, leadStage.js, pad.js HUD, chart.js map, showroom.js; arcs.js binds campaign chapters.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - Magneto roster 30 has 21 skins; regent.js animates his rig. Magna-Car 81 uses motorArt.js/egg.js and dome.js; clubArt.js and patagonia.js draw chapter scenery and actors.",
-    "Pictures - fitting.js live cast busts; arcs.js campaign thumbnailAsset stills and campaignArt.js covers. First Class ch.2 still: cdn/value.3287ee422eb65325bfe766632efded91d7939a7124a03d98f2361bcb9c01870d.webp.",
-    "Sounds - heroMix.js/speechMix.js voice bus; chapter dialogue in gesellLines.js and clubLines.js, played by gesell.js/club.js via lib/sound; one clip: cdn/value.8ab11b96b0619591fcb904aaac7fda6b74eb862dfe35bf5575066f3100eadd4e.mp3.",
-    "Effects/materials - clubArt.js/patagonia.js share timber, rock, steel, wool and hide PBR surfaces; club adds stoneVein marble. polarity.js supplies magnetic effects; clubArt and Patagonia build chapter-specific meshes.",
-    "Repeated play parts - gesell.js/club.js repeat checkpointed Magneto stealth/combat arenas with magnetic pulls, guards, boss phases, HUD, dialogue and retry; polarity.js handles environmental magnetism."
+    "Characters/models - Magneto roster 30 has 21 skins; regent.js animates his rig. allies.js builds Xavier’s recruits, guards and half-track in schoolArt; tide.js builds Magneto, Shaw, Hellfire forces and sub in coastArt/clubArt.",
+    "Pictures - fitting.js live cast busts; arcs.js campaign thumbnailAsset stills and campaignArt.js covers. First Class ch.4: cdn/value.fd1a41c71fc59e22c59e94f9c5e20c5cf6f8491de24a5122b020160d915141ee.webp.",
+    "Sounds - heroMix.js/speechMix.js voice bus; gesellLines.js, clubLines.js, allyLines.js and tideLines.js supply voiced story dialogue; lib/sound plays clips. Allies/tide use tense 1960s espionage-cellos/electric-guitar loop.",
+    "Effects/materials - schoolArt.js uses timber, rock, stoneVein, steel, wool and hide PBR; coastArt.js sand, iron, hide and oak; surfCuba.js animates teal water/foam; polarity.js magnetic effects, fx/emit smoke.",
+    "Repeated play parts - gesell.js/club.js/allies.js/tide.js checkpointed Magneto stealth/combat stories with magnetic pulls, guards, boss phases, HUD, dialogue and retries; polarity.js handles field actions."
   ],
   "roots": [
-    "world.yml - ordered scene/world and shared tools; loadVU before garage, pod after garage, dive before xrDrive/qDrive; regent follows showboat and rewind remains last.",
+    "world.yml - ordered scene/world and shared tools; loadVU before garage, pod after garage; dive before xrDrive/qDrive; regent follows showboat and rewind remains last.",
     "you.yml - per-player walk/voyage/body and vehicle input properties; player starts at [2,0,900,0].",
     "eye.js / follow.js - local camera and routing among foot, passage and worlds; follow.js supports Spider-Man case-camera framing.",
     "land/ground.js - shared terrain and surfaces; spaces 14–20 use survey, First Light, cove, offshore wreck, gale and goldSea environments.",
     "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js and orrery.js - title, selector, campaign catalog, HUD and map screens.",
     "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
     "voyage.js - per-player destination and transfers; destination 9 enters Bond scene 15 through transitGlass.js arrival gating.",
-    "roam.js - dispatches LevelManager stories; includes Spider-Man chapters 11–15 and Magneto stories 16–17 via gesell.js and club.js."
+    "roam.js - dispatches LevelManager stories; Spider-Man chapters 11–15 and Magneto stories 16–19 route to bespoke handlers."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; Magneto roster 30, destination 9, Cougar 52, Lotus Esprit 53, Magna-Car 81; campaign records include X-Men First Class.",
+    "catalog.js - cast/world/economy/LevelManager registry; Magneto roster 30, destination 3, Cougar 52, Lotus Esprit 53, Magna-Car 81; campaign records include First Class.",
     "fleet.js - vehicle records and lookup/browse; Magna-Car 81 derives from Magneto cast[30].vu; garage.js and showroom.js consume it.",
     "arcs.js / chapterView.js - bindStories creates franchises, campaign/level records, gates, route IDs and thumbnailAsset metadata for storyDesk.js/storyPC.js.",
     "campaignArt.js - campaign title aliases, release years and cover URLs; arcs.js uses it to normalize titles/posters.",
     "wetLines.js - character dialogue/clips for VU 53; catalog.js adds speaking reactions.",
     "poleTalk.js - character-indexed Magna-Car 81 ride text/clips; catalog.js attaches dialogue.vuReactions[81].",
     "atlas007.js / coast007.js - six metres per surveyed pixel; profileKey, playSpaceId 14, stage007 15, sites, roads and terrain feed builders.",
-    "polarity.js - EnvironmentalMagnetismSystem, resetField() and magnet(); Magneto roam and both First Class chapter handlers use magnetic field/combat support."
+    "polarity.js - EnvironmentalMagnetismSystem, resetField() and magnet(); Magneto story handlers use shared magnetic field/combat support."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
@@ -50,22 +50,22 @@
     "catalog.js / arcs.js - franchise, cast and campaign metadata, prerequisites and LevelManager routes; campaign completion reads/writes player voyage progress.",
     "garage.js - vehicle seat/drive session and handling; pod.js handles Magna-Car controls and rig; podKeys.js supplies per-player lamp/pulse/alarm/horn inputs.",
     "wet.js / wetKeys.js on you.yml - Wet Nellie state and per-player bindings; wetLocal.js/wetPane.js draw local lamp and glass.",
-    "gesell.js - p.inquiry stage patrol, checkpoint, actor/prop pool, timers, stealth/alert, objectives, dialogue and results for story 16; roam.js calls ironStory().",
-    "club.js - p.inquiry stage club, arena pool, boss/combat state, timers, objectives, dialogue and results for story 17; roam.js calls clubStory().",
-    "patagonia.js / clubArt.js - local u8 properties and mesh/shader/surface rendering for chapter terrain, environment, props and actors; gesell.js/club.js place them."
+    "gesell.js / club.js / allies.js / tide.js - p.inquiry stage, checkpoints, actors/props, timers, combat, objectives, dialogue and results for Magneto stories 16–19.",
+    "patagonia.js / clubArt.js / schoolArt.js / coastArt.js - local u8 mesh/shader/surface rendering for chapter terrain, environment, props and actors; story handlers place them.",
+    "allyLines.js / tideLines.js - story dialogue and CDN voice rows imported by allies.js / tide.js; neither owns scene state."
   ],
   "flows": [
-    "world.yml → ordered scene/world tools; loadVU before garage, pod after garage, dive before xrDrive and qDrive; regent follows showboat; rewind last.",
+    "world.yml → ordered scene/world tools; loadVU before garage, pod after garage; dive before xrDrive and qDrive; regent follows showboat; rewind last.",
     "you.yml → walk/voyage/body properties → lib/avatar and lib/motion; portraitBody syncs actors.js and performer tools draw character rigs.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers into play.",
     "roam.js opens storyDesk.js → catalog.js M.franchises/campaigns from arcs.js; LevelManager dispatches chapter customSceneOrOverrideId to handlers.",
     "storyDesk.js/storyPC.js → chapterView.view for campaign/chapter images; storyReel.js updates touch campaign title, synopsis and lead portrait.",
-    "arcs.js adds Magneto chapter 1 xmen_fc_ch1_revenge_is_magnetic and chapter 2 xmen_fc_ch2_a_new_weapon; prerequisite/completion bits gate launch.",
-    "roam.js registers story 16 route → beginIron()/ironStory() in gesell.js; writes p.inquiry and places actors in spaces 28–30 using patagonia.js/hill().",
-    "roam.js registers story 17 route → beginClub()/clubStory() in club.js; writes p.inquiry and places arenas/actors in spaces 31–33 using clubArt.js.",
-    "gesell.js → gesellLines.js and club.js → clubLines.js; dialogue text and CDN voice clips feed lib/sound captions/playback.",
-    "gesell.js/club.js → polarity.js magnet()/resetField(); metallic props, weapons, coils and arena objects participate in Magneto field actions.",
-    "catalog.js applies duskCast.js → Doomsday skins and dialogue; fitting.js previews roster and skins.js saves selection.",
+    "arcs.js registers X-Men First Class chapters 1–4; prerequisiteLevelId gates chapters and completion bits progress after each story.",
+    "roam.js registers xmen_fc_ch3_unlikely_allies → beginAllies()/allyStory() in allies.js; writes p.inquiry and places actors in spaces 34–35 with schoolArt.js.",
+    "roam.js registers xmen_fc_ch4_magneto_unleashed → beginTide()/tideStory() in tide.js; writes p.inquiry and places scenes in spaces 36–39 with coastArt.js/surfCuba.js.",
+    "roam.js routes story 16 → gesell.js and story 17 → club.js; handlers place chapter actors and props with patagonia.js / clubArt.js.",
+    "gesell.js/club.js/allies.js/tide.js → their *Lines.js records; dialogue text and CDN voice clips feed lib/sound captions/playback.",
+    "Magneto story handlers → polarity.js magnet()/resetField(); metallic props, weapons, coils and arena objects participate in field actions.",
     "garage.js reads fleet.js/motorArt.js; VU 53 uses dive.js and VU 81 uses pod.js for seating, parts, controls and sounds."
   ],
   "behaviorFamilies": [
@@ -75,7 +75,7 @@
     "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js and islandTailoring.js - articulated hero/NPC rigs vary by character and skin; towns.js uses hidden avatar skeletons.",
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
-    "gesell.js / club.js - Magneto chapter stealth, magnetic prop combat, enemy waves, boss vulnerabilities and checkpoints vary between Villa Gesell and Hellfire Club arenas.",
+    "gesell.js / club.js / allies.js / tide.js - checkpointed Magneto stealth, ally assistance, magnetic prop combat, guards, boss vulnerabilities and zone progression vary by chapter.",
     "garage.js / chassis.js / pod.js - vehicle handling varies by fleet record; Magna-Car 81 uses a no-wheel magnetic chassis, hero-specific seating and toggled lamps/beacon/alarm/horn."
   ],
   "probableOrphans": [
@@ -87,8 +87,8 @@
     "007 tool order matters: scene builders before municipal.js; contact007 after station007; loadVU before garage; pod after garage; dive before xrDrive/qDrive; rewind last.",
     "Municiberg coordinates use metro.js P([x,z])=[2*x-1100,2*z-720]; terrain, streets, coast, stops and Parr lot share meter-space.",
     "Bond cast 27/28/29 are Connery/Lazenby/Moore; Lotus Esprit is VU 53; Magna-Car 81 preview maps to model 211 and pod components 212–219 plus dome.",
-    "Magneto roster 30; story 16 is Revenge Is Magnetic in spaces 28–30, story 17 is A New Weapon in spaces 31–33; keep LevelManager IDs and completion bits aligned with arcs.js.",
-    "First Class chapter voice rows live in gesellLines.js/clubLines.js; bespoke local u8 mesh properties patagonia and clubArt supply those story environments."
+    "Magneto roster 30; First Class stories 16–19 occupy spaces 28–39; keep arcs.js LevelManager route IDs and completion bits aligned.",
+    "A New Weapon permits walking/jumping during its club stage; Unlikely Allies uses schoolArt.js and Magneto Unleashed uses coastArt.js/surfCuba.js in addition to clubArt.js/patagonia.js."
   ],
-  "basedOnManifest": "406b0eb3a4cb3e60faf7df3f169c4b885ab2fdc8e6542da2a3168bcbb79afde3"
+  "basedOnManifest": "03141c58e9aaaafea283205a3c1944b94ef662d52f32108080f8988d98e6988c"
 }
