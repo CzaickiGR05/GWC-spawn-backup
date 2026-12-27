@@ -705,7 +705,7 @@ if(all(abs(roomPos.xz)<vec2f(22.1,14.36))&&roomPos.y>-.12&&roomPos.y<24.1){
  let along=abs(roomPos.x-.32*(roomPos.z-14.));let fan=exp(-abs(along-7.)*.61)*exp(-abs(roomPos.z-14.)*.16);
  let cold=vec3f(.13,.27,.53)*(shaft+fan)*max(.15,s.normal.y);
  let warm=lamps*vec3f(.86,.72,.5);let stairs=vec3f(abs(roomPos.x)-7.,roomPos.y-3.,roomPos.z+3.);let glow=exp(-dot(stairs,stairs)*.039)+.52*exp(-dot(roomPos.xz,roomPos.xz)*.028);
- let tint=vec3f(.118,.112,.156)+warm+cold+vec3f(.46,.22,.08)*glow;
+ let furnished=smoothstep(3.,9.,abs(roomPos.x));let tint=vec3f(.118,.112,.156)+furnished*vec3f(.14,.095,.066)+warm+cold+vec3f(.46,.22,.08)*glow;
  roomTone=aged*tint+highlight*.12+s.emissive*.82+vec3f(.002,.002,.005);
 }return vec4f(mix(roomTone+pool*vec3f(.23,.099,.038),mix(fog,vec3f(.036,.079,.18),grove),1.-exp(-f*(air+grove*.002))),1.);}
   if(profiledSky(camera.space)){return vec4f(printLight(Lit(aged,s.at,s.normal,s.roughness,s.metalness,s.emissive),key,fill,lamps,highlight),1.);}
