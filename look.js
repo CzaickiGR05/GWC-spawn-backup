@@ -776,7 +776,7 @@ fn exposure(luminance:f32)->f32{return .92;}
 fn colliderUV(q:vec2f)->vec2f{let pad=.5/max(camera.resolution,vec2f(1.));return clamp(q,pad,1.-pad);}
 fn colliderTap(q:vec2f)->vec4f{return scene(colliderUV(q));}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{
- if(camera.space==21.){let u=(uv.x+uv.y*.12)*420.;let v=fract(uv.y*5.-camera.time*5.+sin(floor(u)*83.)*37.);let rain=select(0.,.046,fract(u)<.19&&v<.093&&depth(uv)>6.);let x=pixelMoon*.96+rain;return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14)*(1.-.54*dot(uv-.5,uv-.5))+.006;}
+ if(camera.space==21.){let u=(uv.x+uv.y*.12)*420.;let v=fract(uv.y*5.-camera.time*5.+sin(floor(u)*83.)*37.);let h=camera.at;let c=h.xz;let roof=(h.y<25.&&((abs(h.x+780.)<41.&&abs(h.z+756.)<37.)||distance(c,vec2f(-780.,-660.))<18.||distance(c,vec2f(-180.,-60.))<18.||distance(c,vec2f(60.,180.))<18.||distance(c,vec2f(900.,-420.))<18.));let rain=select(0.,.036,!roof&&fract(u)<.19&&v<.093&&depth(uv)>6.);let x=pixelMoon*.96+rain;return (x*(2.51*x+.03))/(x*(2.43*x+.59)+.14)*(1.-.54*dot(uv-.5,uv-.5))+.006;}
  if(camera.space==41.||camera.space>=22.&&camera.space<=24.){let road=camera.space==22.;let streak=fract((uv.x+.08*uv.y)*162.);let drops=fract(uv.y*7.-camera.time*6.+sin(floor((uv.x+.08*uv.y)*162.)*38.));let rain=select(0.,.088,road&&streak<.15&&drops<.21);return pixelMoon*(1.-.78*dot(uv-.5,uv-.5))+rain;}
 
  if(camera.space==20.){
