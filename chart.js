@@ -51,7 +51,7 @@ import {regions,relief,sample} from './relief'
 let view,guide,way,seen=new Set()
 import {stops as la} from './magnolia'
 import {stops as metroPins} from './metro'
-function pins(s){if(s===21)return dc.map(o=>[o.x,o.z+(o.k==="bridge"?0:o.k==="lake"?60:34),o.name,0,7.25]);if(s===stage007)return travel007.entries;if(s===14)return metroPins.map(([n,x,z])=>[x,z,n,0]);return s===13?la.map(([name,x,z])=>[x,z,name,0]): s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
+function pins(s){if(s===21)return dc.map(o=>[o.x,o.z+(o.k==="bridge"?0:o.k==="lake"?60:o.k==="manor"?29:34),o.name,0,o.k==="manor"?39.25:7.25]);if(s===stage007)return travel007.entries;if(s===14)return metroPins.map(([n,x,z])=>[x,z,n,0]);return s===13?la.map(([name,x,z])=>[x,z,name,0]): s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
 function found(p,s,i){return seen.has(s+':'+i)||s===7&&p.voyage.nyFound.includes('|'+i+'|')}
 export function counts(p){let s=p.at.space,q=pins(s);return q.filter((_,i)=>found(p,s,i)).length+' / '+q.length}
 const plate='background:linear-gradient(125deg,#192f42ed,#091220ef);border:1px solid #88c8e766;border-radius:5px;',abs='position:absolute;',center='display:flex;align-items:center;justify-content:center;'

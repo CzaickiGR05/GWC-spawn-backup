@@ -1,3 +1,4 @@
+import {drive} from './laneStone'
 import {household} from './household'
 import {rooms} from './greatRoom'
 import {hall,winter} from './highHall'
@@ -18,6 +19,7 @@ if(i===107){C('#633622','oakDC');p(0,0,0,.5,8,.3,7);for(let j=0;j<4;j++){C(['#29
 let R='#ff3056',L='#ffbe69',T='#786861',rod=(a,b,r=.15)=>g.cylinder(a,b,r,r,7),lamp=()=>C(L,null,1.8),stone=()=>C(T,S),iron=()=>C(B,M),side=f=>{for(let s of [-1,1])f(s)},dial=(y,z,r)=>{lamp();g.sphere([0,y,z],[r,r,.18],28);iron();g.torus([0,y,z+.1],[0,0,1],r,.15*r,32);for(let j=0;j<12;j++){let a=j*.5236;rod([r*.68*Math.sin(a),y+r*.68*Math.cos(a),z+.23],[r*.91*Math.sin(a),y+r*.91*Math.cos(a),z+.23],r*.035)}rod([0,y,z+.26],[r*.51,y+r*.43,z+.26],r*.05);rod([0,y,z+.26],[-r*.42,y+r*.25,z+.26],r*.07)},spire=(x,z,y,r,h)=>{stone();p(x,0,z,r,y,r,8);iron();p(x,y,z,r*1.14,h,.1,8);lamp();p(x,y+h,z,.22,1)},face=(w,d,h,c=T)=>{C(c,k==='brick'?'brickDC':S);box(0,0,0,w,h,d,.24);iron();box(0,h,0,w+2,1,d+2);rad(4,j=>{let a=(j%2?d:w)/2,b=(j%2?w:d)/2;for(let x=4-a;x<a&&!["wayne","glass","med","cop","neon","church","bank","opera","college","castle","brick","jail"].includes(k);x+=5){stone();box(x-2,0,b,.62,h+2,.9);for(let y=3;y<h-2;y+=l>3?10:5){if((x+y+j)%7<2)C(L,null,.64);else C('#1b3044',M);box(x,y,b,2.4,2.8,.32)}}})}
 let kit={C,box,p,rod,side,rad,iron,stone,lamp,M,S,A,B,G,L,W}
 if(k==='manor')return hall(g,l,kit)
+if(i===189)return drive(g,kit)
 if(i===198||i===199)return household(g,i,kit)
 if(i>=195&&i<=197)return rooms(g,i,l,kit)
 if(i>=190&&i<=194)return winter(g,i,l,kit)
