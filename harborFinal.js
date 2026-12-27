@@ -11,7 +11,7 @@ import {panel66,mark} from './scope66'
 import {draw} from './pad'
 import {resetKit} from './shark66'
 import {setPier,runPier} from './coffeeRun'
-import {setBay,runBay} from './pelagic'
+import {setBay,runBay} from './finaleBay'
 import {melee,contact} from './seaDuel'
 const {abs,min,max,sin:S,cos:C,hypot:H,atan2:A}=Math
 export function beginHarbor(p,num){
