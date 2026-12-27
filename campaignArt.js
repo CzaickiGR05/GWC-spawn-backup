@@ -85,4 +85,22 @@ const official={
 }
 const art=new Map(covers.map(([n,year,url])=>[key(n),{year,url,name:official[n]||n}]))
 for(const entry of [...art.values()])art.set(key(entry.name),entry)
-export function campaignArt(title){return art.get(key(title))}
+// Keep the exact catalog names here: normalizing away 'The' and years
+// would merge Batman (1966), Batman (1989) and The Batman (2022).
+const gothamPosters = new Map([
+ ['Batman (1966)',1966,'cdn/image-u92dq3gee.webp','Batman'],
+ ['Batman (1989)',1989,'cdn/image-u7ytoqc2x.webp','Batman'],
+ ['Batman Returns',1992,'cdn/image-u4k9vbplp.webp'],
+ ['Batman: The Animated Series',1992,'cdn/image-u0myf4s6d.webp'],
+ ['Mask of the Phantasm',1993,'cdn/image-u6gfqt9cn.webp','Batman: Mask of the Phantasm'],
+ ['Batman Forever',1995,'cdn/image-u4y9a0mkn.webp'],
+ ['Batman & Robin',1997,'cdn/image-u1u50y9he.webp'],
+ ['Batman Begins',2005,'cdn/image-u4jqg6to1.webp'],
+ ['The Dark Knight',2008,'cdn/image-u3u7qg0fs.webp'],
+ ['Dark Knight Rises',2012,'cdn/image-u9urnb09g.webp','The Dark Knight Rises'],
+ ['Batman v Superman: Dawn of Justice',2016,'cdn/image-u92r690g5.webp'],
+ ["Zack Snyder's Justice League",2021,'cdn/image-u904a24b1.webp'],
+ ['The Batman (2022)',2022,'cdn/image-u6n4fdkli.webp','The Batman'],
+ ['The Batman: Part II',2027,'cdn/image-u690rsvd5.webp']
+].map(([title,year,url,name=title])=>[title,{year,url,name}]))
+export function campaignArt(title){return gothamPosters.get(title)||art.get(key(title))}
