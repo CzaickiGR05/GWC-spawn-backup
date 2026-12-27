@@ -10,7 +10,7 @@ function choose(c){let n=c.b,opts=n.out.filter(o=>o!==c.a),straight=opts.find(o=
  c.turn=c.next!==straight
 }
 function init(street,put,air){for(let [x,z,h] of street){let dx=h?60:0,dz=h?0:60,a=node(x-dx,z-dz),b=node(x+dx,z+dz);a.out.push(b);b.out.push(a)}
-let i=0;for(let a of nodes.values())for(let b of a.out){i++;if((i*47)%100>48)continue;let kind=[161,162,165,164,161,163,165,162,161][i%9],car=put(air,kind,a.x,6.07,a.z);car.isMetallic=true;let c={a,b,car,kind,seed:i*871,s:21+i*31%66,speed:6,cruise:kind===164?9:10+i%5};choose(c);cars.push(c)}
+let i=0;for(let a of nodes.values())for(let b of a.out){i++;if((i*47)%100>48)continue;let kind=[161,162,165,164,240,163,241,162,161,243,246,242,165,244,162,247,163,245,240,162,161][i%21],car=put(air,kind,a.x,6.07,a.z);car.isMetallic=true;let c={a,b,car,kind,seed:i*871,s:21+i*31%66,speed:6,cruise:kind===164?9:10+i%5};choose(c);cars.push(c)}
 // Open turning basins between the Tricorner and east bridge piers, plus the outer sound.
 for(let [x,z,w,d,m] of [[-50,367,168,39,3],[650,358,245,41,4],[1210,-35,105,445,2]])for(let j=0;j<m;j++){let hull=put(air,176,x,0,z);boats.push({x,z,w,d,a:tau*j/m,speed:4,hull})}}
 function place(c){let {a,b,next:n,s,car}=c,dx=(b.x-a.x)/120,dz=(b.z-a.z)/120,ex=(n.x-b.x)/120,ez=(n.z-b.z)/120
@@ -34,7 +34,7 @@ for(let f of lanes.get(b.key+':'+c.next.key)||[])if(f.s<28)gap=Math.min(gap,100-
 let r=car.rotation.y;gap=Math.min(gap,obstruction(p,car.at.x,car.at.z,Math.sin(r),Math.cos(r),7,1.7)-4)
 limit=Math.min(limit,Math.sqrt(7*Math.max(0,gap)),Math.max(0,gap*1.4));let braking=limit<c.speed-.45||limit<1
 c.speed+=Math.max(-dt*6,Math.min(dt*2.6,limit-c.speed));c.s+=Math.min(Math.max(0,gap),dt*c.speed);if(c.s>100)busy.add(b)
-if(c.s>=136){c.s-=120;c.a=b;c.b=c.next;choose(c)}place(c);let model=braking?c.kind-11:c.kind;if(car.dcForm!==model)car.dcForm=model}
+if(c.s>=136){c.s-=120;c.a=b;c.b=c.next;choose(c)}place(c);let model=braking?(c.kind>=240?c.kind+20:c.kind-11):c.kind;if(car.dcForm!==model)car.dcForm=model}
 for(let o of boats){let {x,z,w,d,hull:b}=o,u=-w*Math.sin(o.a),v=d*Math.cos(o.a),len=Math.hypot(u,v),dx=u/len,dz=v/len,free=obstruction(p,b.at.x,b.at.z,dx,dz,1,6)
 for(let f of boats)if(f!==o&&f.x===x){let q=(f.a-o.a+tau)%tau;if(q<1)free=Math.min(free,q*Math.min(w,d))}
 let want=Math.min(6,2.4+3.6*Math.abs(Math.sin(o.a)),Math.max(0,(free-19)*.32));o.speed+=(want-o.speed)*dt*1.5;o.a=(o.a+o.speed*dt/len)%tau;b.at.x=x+w*Math.cos(o.a);b.at.z=z+d*Math.sin(o.a);b.at.y=.16*Math.sin(t*1.3+x);b.rotation.y=Math.atan2(u,v);b.rotation.x=.021*Math.sin(t*1.6+z);b.rotation.z=.036*Math.cos(t+x)}
