@@ -10,7 +10,7 @@ export function setPier(p,s){let {P,art,floor,node}=s;s.carry=true;s.fuse=145;s.
  floor(0,4.65,-588,24,.7,1200);floor(0,4.65,-1200,10,.7,24);art(3,0,5,-1200);art(10,0,5,7,3.14159);floor(0,7.2,7,16,4.4,8)
  for(let i=0;i<50;i++){
  let z=-i*24,x=i%3===1?-10.7:10.7;art(1,0,5,z);let lamp=art(15,x,5,z-5);s.anchors.push([x,11.38,z-5]);if(i%3!==2||i===2||i===24){let type=i===1?5:i===5?6:i===24?9:i===6?7:6+i%5,top=type===5?5.6:4.3;art(type,-8,5,z-3,1.571);floor(-8,5+top/2,z-3,8,top,16);s.anchors.push([-5,7+top,z+2]);if(type===5||type===6){floor(-2.86,8.19,z-3,2.46,.13,14.3);s.anchors.push([-2.4,9.9,z-3])}}
- if(i%6===3){art(17,-1,5,z,.18);floor(-1,5.9,z,2,1.8,4.5)}
+ if(i%6===3){art(17,-2.5,5,z,.07);floor(-2.5,5.9,z,2,1.8,4.5)}
  if(i%4===2){let side=i%8===2?1:-1;for(let j=1;j<=2;j++){art(4,side*(j*24),5,z,1.571);floor(side*j*24,4.66,z,24,.68,16)}art(8,side*47,5,z,side*-1.571);floor(side*47,7.2,z,8,4.4,16);art(19,side*31,.04,z+12).size=[2,2,3.32];s.anchors.push([side*47,11,z]);for(let j=0;j<6;j++)s.model('glastron',6,side*(100+j*4),-.7,z+S(j*4)*9)}
  if(i===7||i===40)art(11,75+(i%3)*15,0,z+5)
  if(i%3===1&&i!==49){let high=i%2===1;let X=high?0:5.6,Y=high?8.68:6.2,Z=z-9;if(high)art(23,0,8.84,Z);node('VALVE',X,Y,Z,23,art(14,X,Y,Z));}
