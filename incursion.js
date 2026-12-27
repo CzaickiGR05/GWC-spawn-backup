@@ -25,7 +25,7 @@ export function defense(grid){return {
  return face(S*t,mid+H*(v*2-1.13),z+d*(sin(PI*u)*sin(PI*v))**.52,col)})
  for(let B of [0,1]){
  let badge=(a,t,e)=>body(B*PI+S*a,t,e,B?4:3)
- for(let [t,w,l,d] of (B?[[10.26,.115,.55,.011],[9.12,.303,1.34,.023]]:[[10.22,.102,.46,.01],[9.04,.161,1.03,.015]]))grid(18,24,(u,v)=>badge(w*u*sin(PI*v)**(B?.46:.68)*(B?1:.66+.54*v),t+l*(2*v-1),.0007+d*sqrt(1-u*u)*sin(PI*v)**.5))
+ for(let [t,w,l,d] of (B?[[10.26,.115,.55,.011],[9.12,.29,1.63,.023]]:[[10.22,.102,.46,.01],[8.78,.144,1.42,.015]]))grid(18,24,(u,v)=>badge(w*u*sin(PI*v)**(B?.46:.68)*(B?1:.66+.54*v),t+l*(2*v-1),.0007+d*sqrt(1-u*u)*sin(PI*v)**.5))
  let paths=B?[[[.045,10.12],[.33,11.16],[.72,11.49],[1.08,11.96]],[[.08,9.87],[.57,10.65],[.86,9.59],[1.09,8.32]],[[.2,9.43],[.61,9.77],[.8,8.72],[.94,6.4]],[[.16,8.79],[.47,8.86],[.56,7.54],[.49,6.02]]]:[[[.04,10.02],[.28,10.72],[.39,11.87],[.53,13.05]],[[.052,9.83],[.41,10.46],[.68,10.91],[.95,11.85]],[[.09,9.56],[.58,9.85],[.77,8.99],[.85,7.38]],[[.08,9.46],[.36,9.15],[.51,8.04],[.55,6.81]]]
  for(let path of paths)for(let j=0;j<3;j++)grid(12,8,(u,v)=>{let [x,y]=path[j],[X,Y]=path[j+1],angle=Math.atan2(.19*(Y-y),X-x),q=(2*v-1)*(B?.053:.034)*(j===2?1-u:.96),t=j===2?u:u*1.06;return badge(x+(X-x)*t-q*sin(angle),y+(Y-y)*t+5*q*cos(angle),.0008+.005*sin(v*PI)**.52*(j===2?1-u:1))})
  }
@@ -38,7 +38,7 @@ export const alloy=`
  let fade=1.-smoothstep(.34,1.45,length(fwidth(uv)));
  let knit=sin(uv.x*6.283)*cos(uv.y*6.283)*fade;
  let chest=tag==1.;let hood=tag==10.;let cap=tag==11.;
- let edge=select(1.413-.31*abs(p.x),1.135+1.23*abs(p.x),p.z<0.);
+ let edge=select(1.438-.27*abs(p.x),1.135+1.23*abs(p.x),p.z<0.);
  let hem=select(p.y-edge,p.y-1.307-.069*abs(p.z*12.)+.016*cos(38.*p.z),cap);
  let red=hood||((chest||cap)&&hem>0.);
  let theta=atan2(p.x+.000001,-p.z-.023);
@@ -47,7 +47,7 @@ export const alloy=`
  let spokes=select(atan2(p.x+.00001,-p.z)*3.183,atan2(polar.y,polar.x)*2.546,hood);
  let radial=abs(fract(spokes+.5)-.5);
  let freq=select(.037,.025,hood);
- let ring=select(p.y-1.452,r,hood)/freq+.18*sin(3.14159*fract(spokes));
+ let ring=select(p.y-1.452,select(1.76-p.y,r,p.z<.01),hood)/freq+.18*sin(3.14159*fract(spokes));
  let dist=min(radial*select(.048,max(.017,.393*r),hood),abs(fract(ring+.5)-.5)*freq);
  let aa=clamp(length(fwidth(p))*.29,.00024,.005);
  let channel=1.-smoothstep(.0012-aa,.0012+aa,dist);

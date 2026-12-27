@@ -190,6 +190,9 @@ export function spin(s,dt){
  if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW){let spot=locate(x,tile.liveY+tile.h/2,.82/tile.w);displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===20?1.36:1.59,Math.PI+Math.atan2(spot[0],-spot[2]),5);if(actor.shield)actor.shield.size=[.001,.001,.001];if(i===13)for(let bit of actor.performer?.bits||[])if(bit.uru===6)bit.size=[.001,.001,.001]}else drop(actor)}
  if(s.runway){let tile=s.tiles?.find(t=>t.t.winter),actor=s.snowBust??={},x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0;if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW){let spot=locate(x,tile.liveY+tile.h/2,(i===16?1.34:i===8?1.12:.87)/tile.w);displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===16?1.92:i===20?1.36:1.533,Math.PI+Math.atan2(spot[0],-spot[2]),5)}else drop(actor);if(s.skin.winter){drop(s.photo);return}}
  if(i===3){
+ let portrait=s.tiles?.find(t=>t.t.visualOverride?.cut===96),slot=(s.liveHeads??=[])[1]??={}
+ let cx=portrait?portrait.dx+portrait.w/2-(s.slide||0)*s.liveStep:0
+ if(portrait&&cx>=s.layout.gx&&cx<=s.layout.gx+s.layout.gridW){let q=locate(cx,portrait.liveY+portrait.h/2,.756/portrait.w);displayRig(slot,3,portrait.t,[q[0]-pos[0],q[1]-pos[1]+60+focus,q[2]-pos[2]],1.49,Math.PI+Math.atan2(q[0],-q[2]),5)}else drop(slot)
  let tile=s.tiles?.find(t=>t.t.id==='spiderman_infinite_responsibility'),actor=(s.liveHeads??=[])[0]??={}
  let x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0
  if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW&&!studioPrint(i,tile.t)){
@@ -219,7 +222,7 @@ export function spin(s,dt){
  if(s.runway&&i===22&&!s.stripeBatch2){s.stripeBatch2=true;s.queue=[...s.hero.skins];s.refresh=true;s.failed.clear()}
  if(s.runway&&i===5&&!s.courtSilver){s.courtSilver=true;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.refresh=true}
  if(s.runway&&s.printBatch!==wardrobePrints){s.failed.clear();s.printBatch=wardrobePrints;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.failed.clear();s.refresh=true}
- if((i===3||i===28&&pointer.touch)&&s.runway&&s.cols){let start=Math.floor(s.first);let want=new Set([s.skin,...s.list.slice(start,start+s.cols+1)]);s.queue=[...want].filter(t=>!studioPrint(i,t)&&!s.failed.has(t));if(!s.queue.length)drop(s.photo)}
+ if((i===3||i===28&&pointer.touch)&&s.runway&&s.cols){let start=Math.floor(s.first);let want=new Set([s.skin,...s.list.slice(start,start+s.cols+1)]);s.queue=[...want].filter(t=>!(i===3&&t.visualOverride?.cut===96)&&!studioPrint(i,t)&&!s.failed.has(t));if(!s.queue.length)drop(s.photo)}
  while(s.queue[0]?.winter||s.queue[0]?.dusk)s.queue.shift();let next=s.queue[0]
  if(next){
  if((s.runway?studioPrint(i,next):tileBust(i,next))||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
