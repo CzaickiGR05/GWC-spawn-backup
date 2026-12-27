@@ -40,10 +40,10 @@ export function beginHarbor(p,num){
  panel66(s);if(pier)setPier(p,s);else setBay(p,s)
 }
 function leave(p,s,k){draw(p,null,true);resetKit(p);dropWard(s.robin);for(let o of s.props.reverse())if(o.at||o.style!==undefined)destroy(o);for(let q of s.fx)if(q.o.at)destroy(q.o);for(let a of [s.voice,s.song,s.sea,s.loop,s.band])a?.stop(.12);let v=p.voyage;v.activeSkinIds=s.before;v.mode=3;v.story=v.hit=v.cool=0;v.singlePerspective=false;p.inquiry=p.caseCam=null;p.touchWing=false;mainCamera.eye.look.turn=s.look[0];mainCamera.eye.look.tilt=s.look[1];if(k===1)beginHarbor(p,s.num)}
-export function harborStory(p,d,k){let s=p.inquiry,v=p.voyage;s.hide();if(v.mode===4){if(k===0){v.mode=3;if(s.hold){s.lock(...s.hold);s.hold=null}}else if(k===1||k===2)leave(p,s,k);return}
+export function harborStory(p,d,k){let s=p.inquiry,v=p.voyage;s.hide();if(v.mode===4){if(s.hold)s.lock(...s.hold);if(k===0){v.mode=3;if(s.hold){s.lock(...s.hold);s.hold=null}}else if(k===1||k===2)leave(p,s,k);return}
  let use=v.use.pressed||s.ui[4].press.pressed;if(s.win){if(use||v.ok.pressed){leave(p,s,0);p.returnDesk=true;return}hud(p,s);return}
  let I=draw(p,null,!!s.out);if(v.pause.pressed||I.pause){s.hold=[p.at.x,p.at.y,p.at.z,p.rotation.y];v.mode=4;draw(p,null);return}
- let t=s.t+=d;s.prompt=s.alert=s.hint='';s.goal=null;s.cradling=false;v.hit=max(0,v.hit-d);p.shoulder=!s.pilot&&(v.lt.held||v.aim?.held||I.focusGun||p.touchAim||!!(pointer.buttons&2));s.sink=p.skyKeys.sink.held||v.magDown.held||v.umR.held&&!v.umL.held||s.ui[5].press.held
+ let t=s.t+=d;s.prompt=s.alert=s.hint='';s.goal=null;s.cradling=false;v.hit=max(0,v.hit-d);p.shoulder=!s.pilot&&(v.lt.held||v.focusGun.held||I.aimHeld||!!(pointer.buttons&2));s.sink=p.skyKeys.sink.held||v.magDown.held||v.umR.held&&!v.umL.held||s.ui[5].press.held
  if(t>s.until&&s.queue.length){let [name,text,url,len]=dialogue[s.queue.shift()];s.caption=name+'   '+text;s.voice=sound(url,undefined,{gain:mainCamera.eye.dialogueLevel.value,group:'voice'});s.until=t+len+.27}s.song.gain=t<s.until?.068:.155
  s.skip=use||v.ok.pressed||p.walk.jump.pressed||I.fire||I.fight||v.fire.held||v.fight.pressed||abs(p.walk.move.forward)+abs(p.walk.move.right)>.18
  if(s.num===24)runPier(p,s,d,I,use);else runBay(p,s,d,I,use)

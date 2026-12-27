@@ -15,7 +15,7 @@ export function contact(p,s,[,x,y,z],r,n,um,pull){let hit=false,t=s.t,v=p.voyage
  }return hit}
 export function melee(p,s,d){let t=s.t,a=p.at,pier=s.num===24,deck=s.deckZ,pick=1e6;s.target=null;s.nearFoe=null
  for(let q of s.nodes){if(!q.actor)continue;let {actor:o,n,x,y,z}=q
- if(!q.hp){if(q.gone||n===5)continue;let h=sat((t-q.dead)/1.13);o.pose(pier?x:x+(q.exitX-x)*h,y-.9+(pier?0:3.3*S(h*3.14)-h*3.7),z+2*h,0,t,0,0,h);o.body.at.space=s.space;if(h>=1){q.gone=true;o.body.at.y=-60;if(!pier)s.foam(q.exitX,0,z)}continue}
+ if(!q.hp){if(q.gone||n===5)continue;let h=sat((t-q.dead)/1.13);o.pose(pier?x:x+((q.exitX??9)-x)*h,y-.9+(pier?0:3.3*S(h*3.14)-h*3.7),z+2*h,0,t,0,0,h);o.body.at.space=s.space;if(h>=1){q.gone=true;o.body.at.y=-60;if(!pier)s.foam(q.exitX??9,0,z)}continue}
  let dx=a.x-x,dz=a.z-z,l=H(dx,dz)||.01,r=A(-dx,-dz),w=0,swing=0,hop=0,attack=n===6?2.15:n===5?4.3:n===3?9:28,can=t>s.freeze&&!(q.stun>t),range=H(l,y-a.y)
  if(pier&&abs(a.z-q.home)>47)continue
  if(!pier&&q.boss&&range<pick){pick=range;s.target=q}
