@@ -26,8 +26,8 @@ export function dispatchSite(a,last){let foot=[],road=[],pick=[]
  if(!raycast([21,x-2*dx,6.93,z-2*dz],[dx,0,dz],4.5))return {...item,tier,y}}
  }
 }
-export function followRoad(m,route,drive,dt,cap,halt){let a=m.root.at,i=m.corner||0,[x,z]=route[i],d=H(x-a.x,z-a.z),j=(i+1)%route.length,[u,v]=route[j],l=H(u-x,v-z)
- let cut=max(0,10-d);if(d<4.5||(a.x-x)*(u-x)+(a.z-z)*(v-z)>4*l)m.corner=j
+export function followRoad(m,route,drive,dt,cap,halt){let a=m.root.at,i=m.nextTurn||0,[x,z]=route[i],d=H(x-a.x,z-a.z),j=(i+1)%route.length,[u,v]=route[j],l=H(u-x,v-z)
+ let cut=max(0,10-d);if(d<4.5||(a.x-x)*(u-x)+(a.z-z)*(v-z)>4*l)m.nextTurn=j
  let speed=min(cap,Math.sqrt(66+18*max(0,d-9)))
  drive(m,dt,x+cut*(u-x)/l,z+cut*(v-z)/l,speed,halt)
 }
