@@ -88,7 +88,7 @@ for(const entry of [...art.values()])art.set(key(entry.name),entry)
 // Keep the exact catalog names here: normalizing away 'The' and years
 // would merge Batman (1966), Batman (1989) and The Batman (2022).
 const gothamPosters = new Map([
- ['Batman (1966)',1966,'cdn/image-u92dq3gee.webp','Batman'],
+ ['Batman (1966)',1966,null,'Batman'],
  ['Batman (1989)',1989,'cdn/image-u7ytoqc2x.webp','Batman'],
  ['Batman Returns',1992,'cdn/image-u4k9vbplp.webp'],
  ['Batman: The Animated Series',1992,'cdn/image-u0myf4s6d.webp'],

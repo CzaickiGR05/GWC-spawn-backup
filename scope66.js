@@ -1,0 +1,22 @@
+import {sat} from './peril66'
+const {min,max,hypot:H,sin:S,cos:C}=Math, hide='display:none;',base='position:absolute;z-index:42;pointer-events:none;white-space:pre-line;color:white;text-shadow:0 1px 4px #04142a;text-align:center;font:bold 13px/1.35 Arial;',pane='background:linear-gradient(110deg,#031835eb,#06223ad9);border:1px solid #b4eaff66;border-radius:4px;padding:7px 13px;box-shadow:0 5px 13px #08234425;',hot='#ff725d',cy='#99f6ff'
+export function panel66(s){s.ui=Array.from({length:13},(_,i)=>s.add({text:'',style:hide,...([4,5,6].includes(i)?{press:{}}:{})}));s.hide=()=>{for(let b of s.ui)b.style=hide}}
+function mark(s,i,target,label,color){let c=mainCamera,a=c.at,[,x,y,z]=target,u=x-a.x,v=y-a.y,w=z-a.z,r=c.rotation.y,t=c.rotation.x,h=canvas.height,b=canvas.width,fw=-S(r)*u-C(r)*w,F=fw*C(t)+v*S(t),L=H(u,v,w),scale=h*.5/Math.tan(c.camera/2)/max(.05,F),X=(C(r)*u-S(r)*w)*scale,Y=-(v*C(t)-fw*S(t))*scale,side=F<=.05||Math.abs(X)>b*.46||Math.abs(Y)>h*.39
+ let el=s.ui[i],xx=max(52,min(b-60,b/2+X)),yy=max(115,min(h-112,h/2+Y));if(F<=0){xx=X>0?b-68:68;yy=h*.48}
+ el.style=base+`left:${xx}px;top:${yy}px;transform:translate(-50%,-100%);font:900 11px/1.4 Arial;letter-spacing:.05em;color:${color};text-shadow:0 1px 3px #052443,0 0 4px #03142a;`;el.text=(side?(X<0?'◀ ':'▶ '):'')+label+' '+Math.round(L)+' m'+(side?'':'\n◆')}
+export function hud66(p,s){const v=p.voyage,t=s.t,a=p.at,b=s.bird,sh=s.fish,[x,y,w,h]=canvas.safeArea,pad=v.padCheck.label,touch=pointer.touch,small=w<720,skinny=h<510,top=y+(small?92:12),center='left:50%;transform:translateX(-50%);',B=(i,l,st)=>{let o=s.ui[i];o.style=base+st;o.text=l},ctl=(k,m,b)=>touch?b:pad?m:k
+ let hint=s.prompt,task=s.task,cap=s.caption,subtitle=s.until>t&&!v.hideDialogue&&cap
+ if(s.win){B(4,'CASE CLOSED   /   01\nSHARK ATTACK!\n\n'+s.mines+' MINES CLEARED    •    '+s.traps+' TRAPS DISARMED\n\n'+ctl('ENTER','✕','TAP')+'   RETURN TO STORY',center+pane+'top:28%;font-size:18px;line-height:1.65;pointer-events:auto;cursor:pointer;padding:22px;');return}
+ if(!s.out&&s.play){B(0,(sh?'EXPLODING SHARK    /    '+Math.ceil(100*sh.hp/sh.max)+'%':'01     /     GOTHAM BAY')+'\n'+task,center+pane+`top:${top}px;border-top:2px solid ${sh?hot:cy};font-size:${small?11:14}px;max-width:92%;width:max-content;`)
+ if(sh)B(8,'',center+`top:${top+(small?49:57)}px;background:#061524d9;border:1px solid #11334a;width:${min(260,w*.58)}px;height:7px;background:linear-gradient(90deg,${hot} ${100*sh.hp/sh.max}%,#061524df 0%);`)
+ if(!sh)mark(s,1,s.focus||[66,0,9,5],s.pilot?'YACHT':s.focusLabel||'BOARD',cy);else if(!s.clamp&&(!s.finish||s.hang===false))mark(s,1,[66,sh.x,sh.y+1.9,sh.z],s.ping>t?'SONAR':'FIN','#ffdd72');if(!s.hang&&!s.pilot&&b.ladder>0&&(!s.ship||p.motion.move.swims))mark(s,2,[66,b.x,b.y-b.ladder+.6,b.z+.65],'LADDER',cy)
+ if(s.danger||s.msgEnd>t)B(3,s.danger||s.msg,center+pane+`top:${top+(small?61:70)}px;width:max-content;max-width:90%;color:${s.danger?'#ffd398':cy};font-size:${small?11:13}px;`)
+ if(hint)B(4,hint,center+pane+`bottom:${touch?(skinny?'33%':'36%'):'17%'};max-width:75%;width:max-content;border-left:4px solid #ff654b;pointer-events:auto;cursor:pointer;`)
+ if(touch&&(s.pilot||p.motion.move.swims||s.hang&&!s.clamp))B(5,s.pilot?'LOWER':s.hang?'DROP':'DIVE',pane+`right:${s.pilot?98:74}px;bottom:${s.pilot?62:skinny?187:216}px;padding:14px 10px;pointer-events:auto;`)
+ if(s.pilot&&touch)B(6,'LEAP',pane+'right:20px;bottom:158px;padding:14px;pointer-events:auto;')
+ if(s.hint&&!touch)B(7,s.hint,center+pane+`bottom:${s.pilot?16:62}px;color:${cy};font-size:12px;max-width:92%;width:max-content;`)
+ if(s.clamp){let target=s.aimOK?'#a9ffc2':'#ffdc72';B(9,'',center+`top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:2px dashed ${target};`);if(s.caught)B(10,'',center+`top:56%;width:${130*s.dose}px;height:6px;background:${target};`)}
+ }else if(!s.out&&t<5.4)B(0,'BATMAN   /   1966      •      CHAPTER  01\nSHARK ATTACK!',`left:6%;top:17%;font:italic 900 ${small?19:30}px/1.13 Arial;color:#ffe22b;text-shadow:2px 3px #133057;`)
+ if(s.out&&t-s.out>2.65&&t-s.out<5.18)B(11,'KA-BOOM!',center+`transform:translateX(-50%) rotate(-11deg) scale(${min(1,(t-s.out-2.65)*4)});top:27%;font:italic 1000 ${min(w*.135,107)}px Arial;color:#ffeb38;text-shadow:4px 6px #d6261a,7px 10px #150d28;`)
+ if(subtitle)B(12,cap,center+pane+`bottom:${touch&&s.play&&!s.out?'24%':s.play&&!s.out?'25%':'7%'};width:max-content;max-width:${small?'88%':'58%'};font-size:${small?11:15}px;`)
+}
