@@ -43,7 +43,7 @@ if(k===23){
 // Each bay spans two reinforced fingers. A swept spar silhouettes the leading edge.
 const wing=(u,v)=>{let a=Math.abs(u*2-1),b=Math.min(2,Math.floor(a*3)),h=a*3-b,arc=Math.pow(4*h*(1-h),.72),tip=[1.76,1.41,1.13,.54],front=.55*a*a-.14*sin(PI*a),rear=tip[b]+(tip[b+1]-tip[b])*h-[.36,.34,.37][b]*arc;
 return [(u*2-1)*2.05,-(front*(1-v)+rear*v),.052*sin(PI*a*2)-.23*a**4+.13*sin(PI*v)*(1-a*a)+.05*arc*v+.015*cos(12*PI*a)*(1-a)]}
-skin('#181b26','cloth');g.parametric(wing,120,24);
+skin(({2:'#274458',3:'#100e27',4:'#252525',5:'#20203e',8:'#212d48',9:'#0b1122'})[Math.floor((t.saga-1)/23)]||'#181b26','cloth');g.parametric(wing,120,24);
 skin('#303342');for(let n=0;n<7;n++)g.tube(Array.from({length:17},(_,i)=>wing(n/6,i/16)),.008,7);
 for(let v of [0,1])g.tube(Array.from({length:121},(_,i)=>wing(i/120,v)),v?.007:.018,8)
 }
