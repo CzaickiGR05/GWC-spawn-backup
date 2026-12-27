@@ -88,7 +88,7 @@ export function submit(p,i,kind,key,options,oneOff){
  if(j.active?.kind==='willow'&&kind!=='skin'&&kind!=='back')return
  if(kind==='roam'&&(j.active||j.queue.length))return
  if(kind==='combat'&&(j.combatAt>now||j.active&&j.active.kind!=='roam'))return
- if(kind==='ride'&&key!==44&&key!==50&&key!==51&&key!==80&&now-j.vuAt<10)return
+ if(kind==='ride'&&key!==44&&key!==50&&key!==51&&key!==80&&key!==83&&now-j.vuAt<10)return
  if(kind==='back')clear(j)
  if(kind==='skin'){cut(j);j.queue.length=0}
  if(kind==='ride'&&j.active?.kind!=='back')cut(j)
@@ -153,7 +153,9 @@ export function principal(p,dt){
  if(j.arrival!=null&&now>=j.arrival){j.arrival=null;submit(p,i,'world',place,place==='obsession_san_fernando_valley'?d.worldReactions[place]?.slice(0,1):d.worldReactions[place]||d.futureWorld);j.twig=false}
  const ride=v.seat||p.deck?.boat||null
  if(j.ride!==ride){j.ride=ride;j.queue=j.queue.filter(a=>a.kind!=='ride')
-  if(ride&&!ride.traffic&&!ride.coaster?.wheel){let id=ride.motorArt;submit(p,i,'ride',id,d.vuReactions[id]||d.futureVehicle)}
+  if(ride&&!ride.traffic&&!ride.coaster?.wheel){let id=ride.motorArt,lines=d.vuReactions[id]||d.futureVehicle
+   if(id===83&&i===32&&lines?.length===2)lines=[lines[ride.batCar?.style===2?1:0]]
+   submit(p,i,'ride',id,lines)}
  }
  const impact=j.hit!=null||p.enemyHitAt!=null&&j.lastHit!==p.enemyHitAt
  j.lastHit=p.enemyHitAt;j.hit=null
