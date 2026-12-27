@@ -1,14 +1,14 @@
 import {fx66} from './bayFoley'
 import {sound} from 'lib/sound'
 const {sin:S,cos:C,abs,min,max,hypot:H,atan2:A}=Math,sat=t=>min(1,max(0,t))
-export function contact(p,s,[,x,y,z],r,n,um,pull){let hit=false,t=s.t,v=p.voyage
+export function contact(p,s,[,x,y,z],r,n,um,pull){let hit=false,t=s.t,v=p.voyage;s.struck=null
  for(let q of s.nodes){if(q.hp<=0||H(x-q.x,y-q.y,z-q.z)>r+(q.actor? .54:.88))continue
  if(q.kind==='VALVE'&&n!==23)continue
  hit=true;let was=q.hp,dmg=um?q.boss?Math.floor(.05*q.max):q.max:n
  if(q.n===5){if(was<=.05*q.max){if(um||pull||n===23){s.flash('FINISH WITH A STRIKE OR DIVE');continue}dmg=was}else dmg=min(dmg,was-Math.floor(.049*q.max))}
  if(q.n===2&&n===23&&q.wind==null&&!(s.breachShield>t)){dmg=7;s.flash('SHIELDED   /   INTERRUPT THE WINDUP')}
  q.hp=max(0,q.hp-dmg);q.stun=t+(q.boss?.29:.57);if(q.wind!=null&&(um||n===23||n>=42)){q.wind=null;q.next=t+2.9;s.flash(q.kind+'   /   INTERRUPTED',1);if(q.n===2)s.breachShield=t+4}
- if(q.actor){if(pull){q.x+=(p.at.x-q.x)*.23;q.z+=(p.at.z-q.z)*.23}if(!um&&n!==23){q.x-=S(p.rotation.y)*.35;q.z-=C(p.rotation.y)*.35}q.impact=t;if(!um)v.charge=min(100,v.charge+(n===23?3:8))}
+ if(q.actor){if(n===23&&q.hp>0&&!s.struck)s.struck=q.actor.body;if(pull){q.x+=(p.at.x-q.x)*.23;q.z+=(p.at.z-q.z)*.23}if(!um&&n!==23){q.x-=S(p.rotation.y)*.35;q.z-=C(p.rotation.y)*.35}q.impact=t;if(!um)v.charge=min(100,v.charge+(n===23?3:8))}
  if(q.hp)continue;q.dead=t;if(q.floor)q.floor.at.y=-90;if(q.o)q.o.at.y=-90
  if(q.actor){for(let part of [q.area,q.beam,q.smoke])if(part)part.at.y=-90;fx66('gong',.22);q.exitX=q.x>=0?9:-9;s.flash(q.kind+'   /   '+(s.num===24?'DOWN':'OVERBOARD'),1.1)}
  else if(q.kind==='VALVE'){s.fuse+=20;s.wet=t;s.shower.at=s.P(q.x,8,q.z);s.flash('DRENCHED    +20 s');sound('cdn/sfx-water-splash.mp3');fx66('blink',.31)}else{s.flash(q.kind+'   /   CLEARED',1);sound('cdn/sfx-wood-crate-smashing.mp3',p,{gain:.38});for(let i=0;i<7;i++){let o=s.art(12,q.x,q.y,q.z);o.size=[.21,.064,.25];s.splinters.push({o,i,t,x:q.x,y:q.y,z:q.z})}}

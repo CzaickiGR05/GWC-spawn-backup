@@ -7,7 +7,7 @@ const {sin,cos,hypot:H,min,max}=Math
 export function nightKit(p,d,I,boxes,fish,remove){let v=p.voyage,j=p.dark??={},m=p.motion.move,t=time.now,a=p.at,s=a.space,c=mainCamera.at,r=mainCamera.rotation.y,k=mainCamera.rotation.x,x=-sin(r),z=-cos(r),D=[x*cos(k),sin(k),z*cos(k)],O=[s,c.x,c.y,c.z],here=[s,a.x,a.y,a.z];if(v.seat)return
 let struck
 const bay=v.story>=21?p.inquiry:null
-function attack(q,R,n,um=false,pull=false){let hit=bay?.contact(q,R,n,um,pull)||false;struck=null;if(bay){if(hit){landed(p);p.impactTime=t;if(n!==23)sound('cdn/sfx-heavy-leather-punch-impact.mp3',p)}return hit}for(let o of [...foes(),...boxes.map(b=>b.t),fish]){let u=o?.at;if(!u||u.space!==s||o.valeDead||H(u.x-q[1],u.y-q[2],u.z-q[3])>R)continue;hit=true;struck??=o;let b=boxes.find(b=>b.t===o);if(b){if(damageCrate(v,b,n,um)<=0){remove(o);b.t=null;b.resp=13}}else if(o===fish)damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/10),um);else{let boss=o.jewel===22;realmHit(p,u.x,u.y+.7,u.z,1,um&&boss&&o.valeHP>25?min(75,o.valeHP-1):n,true,um,false,o);if(o.at&&!boss){o.silkStop=t+.7;if(o.riot){let f=pull?-3:n>35?3:.42;o.at.x+=x*f;o.at.z+=z*f}}}}
+function attack(q,R,n,um=false,pull=false){let hit=bay?.contact(q,R,n,um,pull)||false;struck=bay?.num&&n===23?bay.struck:null;if(bay){if(hit){landed(p);p.impactTime=t;if(n!==23)sound('cdn/sfx-heavy-leather-punch-impact.mp3',p)}return hit}for(let o of [...foes(),...boxes.map(b=>b.t),fish]){let u=o?.at;if(!u||u.space!==s||o.valeDead||H(u.x-q[1],u.y-q[2],u.z-q[3])>R)continue;hit=true;struck??=o;let b=boxes.find(b=>b.t===o);if(b){if(damageCrate(v,b,n,um)<=0){remove(o);b.t=null;b.resp=13}}else if(o===fish)damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/10),um);else{let boss=o.jewel===22;realmHit(p,u.x,u.y+.7,u.z,1,um&&boss&&o.valeHP>25?min(75,o.valeHP-1):n,true,um,false,o);if(o.at&&!boss){o.silkStop=t+.7;if(o.riot){let f=pull?-3:n>35?3:.42;o.at.x+=x*f;o.at.z+=z*f}}}}
 if(hit){landed(p);p.impactTime=t;sound('cdn/sfx-heavy-leather-punch-impact.mp3',p)}return hit}
 if(j.end){if(t>=j.end){j.end=0;attack(here,19,999,true);j.swing=t+.4;sound('cdn/sfx-thunderous-orchestral-brass-sting.mp3')}else{m.x=m.z=0;return}}
 if(!bay?.hang&&(I.ultimate||v.ultimate.pressed||v.umL.held&&v.umR.held)&&v.charge>=100){j.melee=null;j.queue=0;v.charge=0;j.end=t+2.5;sound('cdn/sfx-low-synth-drop-rapid-keyboard-typing-sonar-pings.mp3');if(bay)bay.stun();else for(let o of foes())if(o.at&&H(o.at.x-a.x,o.at.z-a.z)<19)o.silkStop=j.end;return}
@@ -68,5 +68,5 @@ if(!surface){let yaw=Math.atan2(nx,nz);nx=sin(yaw);nz=cos(yaw);ny=0;px=base.x+.2
 px+=nx*.076;py+=ny*.076;pz+=nz*.076
 if(base?.space===s){let turn=target.rotation?.y||0,C=cos(turn),S=sin(turn),dx=px-base.x,dz=pz-base.z;b.at=[target,C*dx-S*dz,py-base.y,S*dx+C*dz];let xx=C*nx-S*nz;nz=S*nx+C*nz;nx=xx}else b.at=[s,px,py,pz]
 b.rotation=[0,Math.atan2(-nz,nx),Math.asin(max(-1,min(1,ny)))]
-b.ends=t+4;f.stuck=true;sound('cdn/sfx-metallic-ricochet-clang.mp3',b,{rate:.84,gain:.65})
+b.ends=t+4;if(bay?.num)bay.props.push(b);f.stuck=true;sound('cdn/sfx-metallic-ricochet-clang.mp3',b,{rate:.84,gain:.65})
 }j.shots=j.shots?.filter(f=>!f.stuck&&f.b.at)}

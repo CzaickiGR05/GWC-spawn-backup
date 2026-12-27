@@ -46,7 +46,7 @@ export function harborStory(p,d,k){let s=p.inquiry,v=p.voyage;s.hide();if(v.mode
  let t=s.t+=d;s.prompt=s.alert=s.hint='';s.goal=null;s.cradling=false;v.hit=max(0,v.hit-d);p.shoulder=!s.pilot&&(v.lt.held||v.focusGun.held||I.aimHeld||!!(pointer.buttons&2));s.sink=p.skyKeys.sink.held||v.magDown.held||v.umR.held&&!v.umL.held||s.ui[5].press.held
  if(t>s.until&&s.queue.length){let [name,text,url,len]=dialogue[s.queue.shift()];s.caption=name+'   '+text;s.voice=sound(url,undefined,{gain:mainCamera.eye.dialogueLevel.value,group:'voice'});s.until=t+len+.27}s.song.gain=t<s.until?.068:.155
  s.skip=use||v.ok.pressed||p.walk.jump.pressed||I.fire||I.fight||v.fire.held||v.fight.pressed||abs(p.walk.move.forward)+abs(p.walk.move.right)>.18
- if(s.num===24)runPier(p,s,d,I,use);else runBay(p,s,d,I,use)
+ if(s.num===24&&pointer.touch&&s.ui[6].press.pressed)s.running=!s.running;if(s.num===24)runPier(p,s,d,I,use);else runBay(p,s,d,I,use)
  for(let f of s.fx){let u=(t-f.t)/f.len;if(u>=1)destroy(f.o);else f.o.size.y=max(.001,u)}s.fx=s.fx.filter(f=>t-f.t<f.len)
  if(s.win){v.cleared|=1<<(s.num-1);page.breather()}hud(p,s)
 }
@@ -59,6 +59,6 @@ function hud(p,s){let t=s.t,v=p.voyage,[x,y,w,h]=canvas.safeArea,small=w<715,tou
  if(s.hint&&!touch)put(7,s.hint,center+pane+`bottom:${s.pilot?18:59}px;font-size:12px;color:#b3faff;`)
  if(touch&&(s.pilot||p.motion.move.swims))put(5,'DIVE',pane+'right:124px;bottom:105px;pointer-events:auto;padding:14px;')
  }
- if(touch&&s.play&&pier&&!s.out)put(6,'RUN',pane+'left:6%;bottom:43%;pointer-events:auto;padding:12px;');if(s.prompt)put(4,(touch?'':pad?'△   ':'E   ')+s.prompt,center+pane+`bottom:${touch?'37%':'20%'};border-left:4px solid ${hot};pointer-events:auto;cursor:pointer;padding:12px 16px;`)
+ if(touch&&s.play&&pier&&!s.out)put(6,s.running?'RUN  •  ON':'RUN',pane+'left:6%;bottom:43%;pointer-events:auto;padding:12px;');if(s.prompt)put(4,(touch?'':pad?'△   ':'E   ')+s.prompt,center+pane+`bottom:${touch?'37%':'20%'};border-left:4px solid ${hot};pointer-events:auto;cursor:pointer;padding:12px 16px;`)
  if(s.until>t&&!v.hideDialogue&&!(touch&&small&&s.alert))put(12,s.caption,center+pane+`${touch&&small&&s.play&&!s.out?'top:20%;':'bottom:'+(!s.play||s.out?'5%':touch?'16%':'26%')+';'}max-width:${small?'72%':'58%'};`)
 }
