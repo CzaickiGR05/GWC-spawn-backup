@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3010,
-  "updatedAt": "2026-12-27T06:13:42.460Z",
-  "summary": "Gannon’s World Collider combines free roam, cast, vehicles and campaigns. Gotham City is a five-island destination at space 21, where dcAtlas.js supplies mapped terrain and sites and earthLife.js builds local scenery, traffic, interactions and the Wayne Manor grounds/interior.",
+  "basedOnSpecVersion": 3042,
+  "updatedAt": "2026-12-27T06:39:40.704Z",
+  "summary": "Gannon’s World Collider combines free roam, cast, vehicles and campaigns. At Gotham space 21, dcAtlas.js maps terrain/sites and earthLife.js builds local scenes; Batman is cast 32 with a bespoke rig and combat kit.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js uses the beach for rescue.",
@@ -12,71 +12,71 @@
     "spaces 21–27 - Spider-Man chapters: Bonesaw, Midtown chase, Neighborhood Watch, Festival, Goblin’s Ultimatum and Bridge; threeMinutes.js, avenue.js, impact.js, watch.js, festival.js, ash.js, river.js.",
     "spaces 28–40 - X-Men: First Class chapters 1–5; gesell.js, club.js, allies.js, tide.js and divide.js stage Villa Gesell, Miami, Westchester/CIA, Cuba and Shaw.",
     "spaces 14–15 - Bond/Municiberg survey destinations; municipal.js and district007.js build city/parcels, with Bond's isolated stage in 15; catalog.js/arcs.js/roam.js route destinations and campaigns.",
-    "space 21 - Gotham City, destination gotham_city; dcAtlas.js maps five island coasts, sites, links/lots/elevation. Wayne Manor at (-780,-660) has Gothic grounds, four furnished floors and lift access to Batcave below."
+    "space 21 - Gotham City, destination gotham_city; dcAtlas.js maps five island coasts/sites/roads. Manor at (-780,-660) crowns a wooded hill; earthLife.js builds grounds and Batcave (y=-31), vaultDC.js the cavern and hidden road exit."
   ],
   "kit": [
     "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js dash purple glass/#c99cff.",
     "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js campaign catalog, leadStage.js, pad.js HUD, chart.js travel map, showroom.js vehicle cards and orrery.js world selector.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast includes Magneto 30 and Superman 31 (25 skins); kent.js selects Superman rigs; motorArt.js/sculpt() catalogs VUs including Supermobile 82 and Magna-Car 81; dcForm.js meshes Gotham sites, traffic and manor.",
+    "Characters/models - catalog.js cast includes Magneto 30, Superman 31 and Batman 32; knight.js poses Batman, saga.js draws his u8 parts; motorArt.js/sculpt() catalogs VUs, dcForm.js meshes Gotham sites, traffic and manor.",
     "Pictures - fitting.js busts and campaign photo cards; catalog.js world logos; Gotham logo cdn/image-u95asc4hc.webp; no generated 2D art indicated.",
-    "Sounds - heroMix.js/speechMix.js voice bus; earthLines.js maps Gotham cast reactions to clips; earthLife.js uses cdn/sfx-heavy-wooden-door-hinge-creak-and-latch.mp3 plus noir jazz, rain/foghorn and cavern drips.",
-    "Effects/materials - dcForm.js shares tarDC, ironDC, brickDC, rockDC, oakDC; manor uses oakDC with brass, slate, stone and window/glass colors; look.js provides Gotham rain/noir and cold manor lighting; dcBeam.js, dcMist.js, dcShower.js draw effects.",
-    "Repeated play parts - garage.js deploys/drives VUs; kryptonJet.js VTOL/lift/boost/fist strike; chart.js Gotham site travel; earthLife.js manor doors/lift/Batcave, Bat-Signal, jazz umbrella cabinet and Funland ride; nightWatchDC.js traffic/fleet."
+    "Sounds - heroMix.js/speechMix.js voice bus; earthLines.js maps Gotham reactions; nightKit.js Batman impacts, grapple and cape use cdn/sfx-heavy-cloth-cape-snap-in-wind.mp3; earthLife.js manor hinges, noir jazz and cavern ambience.",
+    "Effects/materials - saga.js material() recolors leather, iron and canvas PBR textures for Batman; colony.js draws local bat flock; look.js supplies Gotham rain/noir and manor light; dcBeam.js, dcMist.js, dcShower.js draw effects.",
+    "Repeated play parts - garage.js deploys/drives VUs; kryptonJet.js VTOL/lift/boost/fist; chart.js Gotham travel; earthLife.js manor doors/poles, Batcave, Bat-Signal and Funland; nightWatchDC.js traffic; combat.js dispatches Batman to nightKit.js grapnel, glide and attacks."
   ],
   "roots": [
-    "world.yml - ordered tools; earthLife before lib/land; loadVU before garage; pod and kryptonJet after garage; dive before xrDrive/qDrive; rewind last.",
+    "world.yml - ordered tools; earthLife before lib/land; loadVU before garage; pod and kryptonJet after garage; knight after kent; dive before xrDrive/qDrive; rewind last.",
     "you.yml - per-player walk/voyage/body and vehicle input properties; player starts at [2,0,900,0], with skyKeys controls.",
-    "eye.js / follow.js - local camera and routing among foot, passage and worlds; follow.js supports Spider-Man case-camera and Superman shoulder framing.",
+    "eye.js / follow.js - local camera and routing among foot, passage and worlds; follow.js supports Spider-Man case-camera, Superman shoulder framing and Batman prep-move framing.",
     "land/ground.js and relief.js - shared terrain/surfaces and local relief; dcAtlas.js supplies space-21 elevation/coasts; spaces 14–20 use survey, Jaws and story environments.",
     "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js and orrery.js - title, selectors, campaign catalog, HUD and maps.",
     "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
     "voyage.js / roam.js - per-player destination/transfers and LevelManager story dispatch; catalog routes gotham_city to space 21, freeWorld.js preserves destination on return.",
-    "dcAtlas.js / earthLife.js / dcForm.js - Gotham map data, local scene builder and indexed site/vehicle/manor meshes; greatRoom.js, highHall.js and household.js build manor interiors."
+    "dcAtlas.js / earthLife.js / dcForm.js - Gotham map data, local scene builder and indexed site/vehicle/manor meshes; vaultDC.js, highHall.js, greatRoom.js, household.js build Batcave/manor interiors."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Magna-Car 81, Supermobile 82; Gotham City destination gotham_city at space 21.",
+    "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Batman 32; Magna-Car 81, Supermobile 82; Gotham destination gotham_city at space 21.",
     "fleet.js - vehicle records and lookup/browse; 81 is Magneto's magnetic road car, 82 Superman's air/VTOL craft; garage.js and showroom.js consume it.",
-    "arcs.js / chapterView.js - bindStories creates franchises, campaign/level records, prerequisites, route IDs and thumbnailAsset metadata for story screens.",
+    "arcs.js / chapterView.js - bindStories creates franchises, campaign/level records, prerequisites, route IDs and thumbnailAsset metadata; Batman’s The Batman: Part II is upcoming metadata without levels.",
     "campaignArt.js - campaign title aliases, release years and cover URLs; arcs.js normalizes titles/posters and DC campaign posters.",
     "kal.js - Superman cast[31], 25 skin records and skinReactions; imports elTalk.js, steelTalk.js and shardTalk.js; catalog.js reserves Fortress profile metadata.",
-    "dcAtlas.js - sites, links, lots, elevation and five coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it.",
-    "earthLines.js - cast-indexed dialogue text and CDN voice clips assigned by catalog.js as Gotham world reactions.",
+    "bruce.js - cast[32] Batman profile, Batman Saga skin, voice/dialogue reactions, combat labels and reserved Batmobile/Wayne Manor destination metadata; catalog.js registers it.",
+    "dcAtlas.js - sites, links, lots, elevation and five coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it; ridgeDrive.js/laneStone.js/bridle.js shape manor roads.",
     "gothamTransit.js / harborFleet.js / motorPool.js - shared traffic phase/routes and vehicle model builders; nightWatchDC.js dispatches traffic, avenueDC.js and dcForm.js build vehicles."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
-    "walk.js on you.yml - movement/jump/swim and floor contact; writes player position/contact state; Gotham uses shared terrain/water movement.",
+    "walk.js on you.yml - movement/jump/swim and floor contact; Batman's held jump feeds nightKit.js glide; writes player position/contact state.",
     "skyKeys.js on you.yml - per-player rise, sink, jet and bell inputs for Supermobile; starts map Space/PadA, Ctrl/PadB, Shift/PadL3 and H horn.",
     "catalog.js / arcs.js - franchise, cast and campaign metadata, prerequisites and LevelManager routes; campaign completion reads/writes player voyage progress.",
     "garage.js - vehicle seat/drive session and handling; showroom.js selects/deploys; kryptonJet.js owns Supermobile flight controls, HUD, boost, shield, lamp and fist strike.",
     "runningLight.js - shared VU light/beacon/siren behavior; podKeys.js supplies per-player Magna-Car controls.",
-    "earthLife.js on earthLife property - space-21 local scenery/traffic, manor entry and lift, site hints/ambience, Bat-Signal, jazz and Funland interactions; dcForm.js draws indexed geometry.",
-    "nightWatchDC.js / gothamTransit.js - local ambient traffic and harbor/air fleet lifecycle; dcBeam.js, dcMist.js and dcShower.js draw local light, mist and rain."
+    "earthLife.js on earthLife property - space-21 local scenery/traffic, graded Manor grounds, entry/interactions, Bat-Signal and Batcave access; dcForm.js draws indexed geometry.",
+    "combat.js / nightKit.js - Batman's p.dark combat, grapple, gliding cape and attack effects; knight.js reads p.dark to pose the separate rig, saga.js draws its parts."
   ],
   "flows": [
-    "world.yml → ordered tools; earthLife before lib/land; loadVU before garage; pod/kryptonJet after garage; dive before xrDrive/qDrive; rewind last.",
+    "world.yml → ordered tools; earthLife before lib/land; loadVU before garage; pod/kryptonJet after garage; knight after kent; dive before xrDrive/qDrive; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers into play.",
-    "catalog.js → gotham_city at space 21, Gotham sites as fastTravel/OWLs and cast reactions; Fortress remains reserved, not an OWL destination.",
+    "catalog.js → gotham_city at space 21, Gotham sites as fastTravel/OWLs and cast reactions; Bruce's Batmobile is reserved, not deployed.",
     "dcAtlas.js sites/lots/links/elevation/coasts → earthLife.js places local scenery, roads, lots and trees; dcForm.js draws indexed sites and vehicles.",
     "dcAtlas.js → chart.js Gotham pins; site z offsets vary by bridge/lake/other, pin elevation is 7.25; selecting a pin writes player at and rotation.",
-    "dcAtlas.js elevation/coasts → land/ground.js terrain and chassis.js road contacts; relief.js scales space-21 relief from Gotham region bounds.",
+    "dcAtlas.js elevation/coasts + ridgeDrive.js lane/grade → land/ground.js terrain, chassis.js contacts and Manor hillside; laneStone.js and bridle.js draw road sections and hidden Batcave backroad.",
     "earthLife.js → near-site enter/leave builds/destroys detail; nightWatchDC.js and gothamTransit.js populate local streets/harbor/air routes with phased traffic.",
     "earthLife.js → manor site → dcForm.js dispatches manor to highHall.js; highHall.js composes garret.js and manorGlass.js for upper stair/roof and shell windows.",
     "earthLife.js → manor model IDs 195–197 and 198–199 → dcForm.js dispatches to greatRoom.js rooms() and household.js; manorGlass.js casements() is shared by greatRoom.js and highHall.js.",
-    "earthLife.js → player proximity/use → swinging manor doors, piano/office lift and Batcave travel; writes player at and ride/platform state; sound() plays door/action clips.",
-    "earthLife.js → space-21 local scenery and manor; look.js shades the Gotham sky and room tone, dcShower.js masks rain around the manor; nightWatchDC.js handles nearby traffic."
+    "earthLife.js → proximity/use → swinging manor doors, office fire poles and Batcave travel; writes player at/ride state; sound() plays action clips; vaultDC.js and colony.js draw cavern and bats.",
+    "combat.js → hero 32 nightKit.js writes p.dark and attack/target state; walk.js supplies held jump/motion, follow.js frames prep, knight.js poses and saga.js renders the Batman parts."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; solarFlight.js gives Superman jump-launched hover, bank, pitch, thrust and brake dynamics.",
+    "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; solarFlight.js gives Superman hover; Batman nightKit.js modifies airborne motion for grapnel and held-jump glide.",
     "voyage.js / roam.js - title, world, cast, story catalog, combat, map, respawn, inspection and vehicle-seat behavior vary by destination, hero and mode.",
-    "combat.js / wreck.js and hero controllers - attacks vary by hero; Gamma Jack beams, Helen elastic snaps, Parr melee, Bond field kit, Magneto powers and Superman solar attacks.",
-    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js and islandTailoring.js - rigs/animation vary by character/skin; Superman body and face vary by skin slot/model family.",
+    "combat.js / wreck.js and hero controllers - attacks vary by hero; Gamma Jack beams, Helen elastic snaps, Parr melee, Bond field kit, Magneto powers, Superman solar attacks and Batman grapnel/Batarangs/prep.",
+    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js and islandTailoring.js - rigs/animation vary by character/skin; Batman uses saga.js part meshes and motion/emote/combat posing.",
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
-    "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites vary by indexed k; linked streets, five island coastlines, harbors and local detail vary by map data and proximity.",
-    "greatRoom.js / household.js / highHall.js / garret.js - Wayne Manor room geometry and furnishings vary by floor/model ID; manorGlass.js shares casements across the stone shell and room skins."
+    "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites vary by indexed k; linked streets, five island coastlines, harbors and local detail vary by map data and proximity; Manor ridge/drive and Batcave have dedicated builders.",
+    "greatRoom.js / household.js / highHall.js / garret.js / vaultDC.js - Wayne Manor rooms and Batcave geometry vary by floor/model ID; manorGlass.js shares casements across stone shell and room skins."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -84,11 +84,11 @@
   ],
   "migrationNotes": [
     "007 franchise profile james_bond_007 uses logical playSpaceId 14, isolated stage007=15; destination index is 9; Gotham City uses key gotham_city and space 21.",
-    "Tool order matters: earthLife before lib/land; scene builders before municipal.js; contact007 after station007; loadVU before garage; pod and kryptonJet after garage; rewind last.",
+    "Tool order matters: earthLife before lib/land; scene builders before municipal.js; contact007 after station007; loadVU before garage; pod and kryptonJet after garage; knight after kent; rewind last.",
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; preserve coast loops, island elevation, lots, chart pins and land/chassis contacts together.",
-    "Wayne Manor occupies x=-780,z=-660; its four interior levels align at y=0, 5.4, 12 and 18, with stair geometry in highHall.js/garret.js and a lift platform at y=11.4 descending to the Batcave at y=-31.",
-    "Manor site/model dispatch is coupled across earthLife.js and dcForm.js: highHall for manor, IDs 195–197 for greatRoom rooms and 198–199 for household floor sets; manorGlass.js casements match inside/outside openings.",
-    "Gotham ambient transit uses 30 s signal phases and 9–14 m/s cruise; keep gothamTransit.js route/signal state and nightWatchDC.js lifecycle coordinated, separate from player vehicle physics."
+    "Wayne Manor at x=-780,z=-660 is on a graded wooded hill; ridgeDrive.js lane and grade are shared with dcAtlas.js, land/ground.js, chassis.js and earthLife.js; preserve the winding drive and road joins.",
+    "Manor interior levels align at y=0, 5.4, 12 and 18; office poles descend to the Batcave deck at y=-31. earthLife.js indices and dcForm.js IDs 195–199 dispatch rooms/floors; vaultDC.js builds cave and exit road.",
+    "Batman is cast[32]; combat.js routes him to nightKit.js, walk.js supplies held-jump glide input, knight.js poses and saga.js draws the rig. Keep p.dark fields in sync across these files."
   ],
-  "basedOnManifest": "1d4aee7e95ce33f24a3e2b1df25c8e79284ae28ffb73edee9921f75375b9d72a"
+  "basedOnManifest": "a81da186b6c7ce156d5f93d527849501b8462f2083963a06e7a1196dd3e49afb"
 }
