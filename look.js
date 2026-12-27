@@ -536,7 +536,7 @@ fn waveFinish(w:Water)->vec4f{
 }
 fn amityWater(w:Water)->vec4f{
  if(camera.space==21.){let reflected=reflect(normalize(w.at-camera.at),w.normal);return vec4f(vec3f(.007,.011,.027)+sky(reflected)*vec3f(.31,.19,.16),1.);}var base=waterPlain(w);
- if(camera.space==1.&&camera.at.y> -1.35){
+ if(camera.space==66.&&camera.at.y>0.){let V=normalize(w.at-camera.at);let R=reflect(V,w.normal);let glint=pow(saturate(dot(R,sunDirection())),265.);let fres=pow(1.-saturate(dot(-V,w.normal)),4.);let aqua=mix(vec3f(.004,.107,.175),vec3f(.018,.38,.48),.43+.35*sin(w.at.x*.056+w.at.z*.105)+.22*w.normal.x);let film=mix(aqua,sky(R),.13+.58*fres);return vec4f(mix(base.rgb,film*base.a,.62*(1.-smoothstep(.01,.3,w.foam)))+glint*vec3f(4.8,4.5,3.8)*base.a,base.a);}if(camera.space==1.&&camera.at.y> -1.35){
   let V=normalize(w.at-camera.at);let g=pow(saturate(dot(reflect(V,w.normal),sunDirection())),382.);
   let roll=smoothstep(.76,3.9,w.thick)*(1.-smoothstep(.0,.31,w.foam));
   let seaTint=mix(vec3f(.02,.232,.43),vec3f(.0055,.046,.135),roll);
@@ -789,7 +789,7 @@ fn exposure(luminance:f32)->f32{return .92;}
 fn colliderUV(q:vec2f)->vec2f{let pad=.5/max(camera.resolution,vec2f(1.));return clamp(q,pad,1.-pad);}
 fn colliderTap(q:vec2f)->vec4f{return scene(colliderUV(q));}
 fn post(pixelMoon:vec3f,uv:vec2f)->vec3f{
- if(camera.space==66.){let l=dot(pixelMoon,vec3f(.25,.65,.1));var film=mix(vec3f(l),pixelMoon,1.14);if(camera.at.y<-.12){let d=min(45.,depth(uv));let ca=uv.x+.38*uv.y+camera.time*.021;let beams=pow(.5+.5*cos(47.*ca+sin(29.*ca)*2.3),4.);film+=vec3f(.09,.25,.24)*beams*smoothstep(2.,30.,d)*(1.-uv.y);}return max(vec3f(0.),film);}
+ if(camera.space==66.){let l=dot(pixelMoon,vec3f(.25,.65,.1));var film=mix(vec3f(l),pixelMoon,1.14);if(camera.at.y< -0.12){let d=min(45.,depth(uv));let ca=uv.x+.38*uv.y+camera.time*.021;let beams=pow(.5+.5*cos(47.*ca+sin(29.*ca)*2.3),4.);film+=vec3f(.09,.25,.24)*beams*smoothstep(2.,30.,d)*(1.-uv.y);}return max(vec3f(0.),film);}
  if(camera.space==21.){let h=camera.at;var col=pixelMoon;let range=depth(uv);let px=1./camera.resolution;
 if(camera.detail>.65){for(var j=0;j<4;j++){let delta=vec2f(cos(f32(j)*1.571),sin(f32(j)*1.571))*px;let c1=colliderTap(uv+delta*4.).rgb;col+=max(vec3f(0.),c1-.63)*.041;if(range>260.){col=mix(col,colliderTap(uv+delta*1.6).rgb,.13);}}}
 let ray=normalize(camera.forward+tan(camera.fov*.5)*(camera.up*(1.-2.*uv.y)+camera.right*(2.*uv.x-1.)*camera.resolution.x/camera.resolution.y));let hit=h+ray*range;
