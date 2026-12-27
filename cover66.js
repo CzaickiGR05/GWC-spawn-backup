@@ -22,7 +22,7 @@ function build(){
 function clear(){
  const {fish,hero,ladder}=stage
  for(const b of [...hero.bits,hero,...ladder])destroy(b)
- dropJaws(fish);stage=null
+ dropJaws(fish);if(stage.owner?.caseCam===stage.cam)stage.owner.caseCam=stage.prev;stage=null
 }
 function develop(im,c,w,h){
  const plate=new OffscreenCanvas(w,h),g=plate.getContext('2d'),s=Math.min(im.width/w,im.height/h)
@@ -45,8 +45,11 @@ function tick(){
  const i=wants[0]?0:1,c=cases[i],w=i?900:600,h=i?490:900
  if(stage.i!==i){stage.frame=0;stage.i=i}
  const height=(i?2.55:3.54)*Math.max(1,w/h*canvas.height/canvas.width)
- cam.at=[66,800.24,i?20.69:20.32,807];cam.rotation=[0,0,-.14];cam.camera=2*Math.atan(height/14)
- if(++stage.frame<(stage.n?5:19))return
+  const player=cam.eye.own
+ if(!stage.owner){stage.owner=player;stage.prev=player.caseCam;stage.cam={}}
+ stage.cam.at=[66,800.24,i?20.69:20.32,807];stage.cam.r=[0,0,-.14];stage.cam.f=2*Math.atan(height/14);player.caseCam=stage.cam
+ if(cam.at.space!==66)return
+ if(++stage.frame<(stage.n?8:32))return
  stage.n++;c.pending=true
  createImageBitmap(canvas,{hud:false}).then(im=>develop(im,c,w,h)).finally(()=>{c.pending=false})
 }
