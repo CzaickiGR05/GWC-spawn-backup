@@ -19,7 +19,7 @@ export function setBay(p,s){
  s.contact=(q,R,n,um,pull)=>{let [,x,y,z]=q,hit=false,sh=s.fish,t=s.t;for(let o of s.targs){if(o.gone||o.k===2||H(x-o.x,y-o.y-(o.k===1?1.3:0),z-o.z)>R+(o.k===1?1.22:.83))continue
  if(o.k===1){if(o.lit>t)continue;o.lit=t+5;s.ping=t+5;fx66('ping',.36);s.burst(0,o.x,1,o.z,.65);s.flash('SONAR   /   Target highlighted');hit=true;continue}
  s.explode(o,false);hit=true}
- if(sh&&!s.out&&!s.clamp&&!s.finish){let L=Infinity;for(let i=-2;i<4;i++)L=min(L,H(x-sh.x+S(sh.r)*i,y-sh.y,z-sh.z+C(sh.r)*i));if(L<R+1.04){hit=true;let damage=um?min(sh.max*.15,sh.hp-1):n;sh.hp=max(.14*sh.max,sh.hp-damage);sh.hit=t+.15;s.total+=damage;if(n===56||um||(n===23&&sh.wind)){sh.freeze=t+(n===56?3.2:1.8);sh.mode='stun';sh.wind=false;sh.start=t;s.flash(n===56?'DORSAL STRIKE   /   STUNNED':'CHARGE BROKEN')}
+ if(sh&&!s.out&&!s.clamp&&!s.finish){let L=Infinity;for(let i=-2;i<4;i++)L=min(L,H(x-sh.x+S(sh.r)*i,y-sh.y,z-sh.z+C(sh.r)*i));if(L<R+1.04){hit=true;let damage=um?min(sh.max*.05,sh.hp-1):n;sh.hp=max(.14*sh.max,sh.hp-damage);sh.hit=t+.15;s.total+=damage;if(n===56||um||(n===23&&sh.wind)){sh.freeze=t+(n===56?3.2:1.8);sh.mode='stun';sh.wind=false;sh.start=t;s.flash(n===56?'DORSAL STRIKE   /   STUNNED':'CHARGE BROKEN')}
  if(sh.hp<.15*sh.max){s.finish=t;s.flash('ROBIN   /   Grab the ladder!');s.say(3);p.dark.down=false;p.dark.hook=null}}}
  if(hit&&!um)p.voyage.charge=min(100,p.voyage.charge+(n===23?4:8));return hit}
  s.explode=(o,hurt)=>{o.gone=true;o.o.at.y=-90;fx66('boom',.37);s.burst(0,o.x,o.y,o.z);if(o.k===3)s.traps++;else s.mines++;if(hurt)s.hurt(o.k===3?12:17)}
