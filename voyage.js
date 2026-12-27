@@ -1,3 +1,4 @@
+import {freeWorld} from './freeWorld'
 import {archiveScore} from './orrery'
 import {currentArchive} from './storyDesk'
 import {gate,startGlass} from "./transitGlass"
@@ -37,7 +38,7 @@ let city,royal,active=-1,buildIsland
 function transfer(p){if(p.voyage.story>=11&&p.inquiry)return false;let v=p.voyage;if(v.story===5&&p.inquiry&&p.at.space===20&&!p.crossing)return false;if(gate(p))return true
  if(v.inGame&&p.at.space===1&&p.at.x< -1500){p.at=[7,p.at.x,p.at.y,p.at.z];let car=v.seat;if(car?.at?.space===1)car.at=[7,car.at.x,car.at.y,car.at.z]}
  const place=v.seat?.at||p.deck?.boat?.at||p.at
- let id=v.inGame?(place.space===21?10:place.space===15?9:place.space===14?8:place.space===13?7:place.space===11?6:place.space===10?5:place.space===9?4:place.space===4?2:place.space===7||place.space===6||place.x< -1500?3:1):0
+ let id=v.inGame?(freeWorld(place.space,place.x)):0
  if(active===id&&!p.crossing){if(id===3&&p.cityRev!==101){if(!p.unifying){p.unifying=true;import('./city.js').then(m=>{city=m;p.unifying=false;if(active===3){city.clear();city.build();p.cityRev=101}})}}return false}
  if(!p.crossing){
   if(city)city.clear();else if(royal)for(let t of having("ny"))destroy(t);realmOn(false);for(let o of having('harbor'))destroy(o);if(active!==2)for(let o of having('realm'))if(o.realm)destroy(o)
