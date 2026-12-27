@@ -809,3 +809,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 
 2026-12-27 • Supermobile 82 in Air, aircraft VTOL instead of runway takeoff. My tuning: cruise 87 m/s above 5 m, boost 377 above 8 m, alternating hydraulic strike every .63 s. E auto-lands then opens the ruby canopy. D-pad down is horn while seated only.
 2026-12-27 • Asteroid M #59. My scale: 1150 m altitude, 200 m approach strip, 82 m sanctuary; Brotherhood #37 pad, direct flight and map. Local gravity, scan and overdrive are sandbox switches; no missions.
+
+2026-12-27 DC Earth: Comics destination 10 uses space 21, wrestling arena moved to 41. Exploration only. 67 OWLs plus hubs including the Doghouse. My picks: 120m grid, 24s treadmill surge. Enter from Centennial Park; controls E / Triangle / tap by each console. No progress gates.
