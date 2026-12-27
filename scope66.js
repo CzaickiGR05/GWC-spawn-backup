@@ -18,5 +18,5 @@ export function hud66(p,s){const v=p.voyage,t=s.t,a=p.at,b=s.bird,sh=s.fish,[x,y
  if(s.clamp){let target=s.aimOK?'#a9ffc2':'#ffdc72';B(9,'',center+`top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:2px dashed ${target};`);if(s.caught)B(10,'',center+`top:56%;width:${130*s.dose}px;height:6px;background:${target};`)}
  }else if(!s.out&&t<5.4)B(0,'BATMAN   /   1966      •      CHAPTER  01\nSHARK ATTACK!',`left:6%;top:17%;font:italic 900 ${small?19:30}px/1.13 Arial;color:#ffe22b;text-shadow:2px 3px #133057;`)
  if(s.out&&t-s.out>2.65&&t-s.out<5.18)B(11,'KA-BOOM!',center+`transform:translateX(-50%) rotate(-11deg) scale(${min(1,(t-s.out-2.65)*4)});top:27%;font:italic 1000 ${min(w*.135,107)}px Arial;color:#ffeb38;text-shadow:4px 6px #d6261a,7px 10px #150d28;`)
- if(subtitle)B(12,cap,center+pane+`bottom:${touch&&s.play&&!s.out?(small?'auto;top:26%':'24%'):s.play&&!s.out?'25%':'7%'};width:max-content;max-width:${small?'88%':'58%'};font-size:${small?11:15}px;`)
+ if(subtitle)B(12,cap,center+pane+`bottom:${touch&&s.play&&!s.out?(small?'auto;top:26%':'24%'):s.play&&!s.out?'25%':'7%'};width:max-content;max-width:${small?'71%':'58%'};font-size:${small?11:15}px;`)
 }
