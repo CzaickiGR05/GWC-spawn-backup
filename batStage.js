@@ -17,7 +17,7 @@ export function mesh(m,l,t){displayBat(m,t.batStage)}
 export function finish(which,body=false){return material(surfaces,{},0,{recolor:Object.keys(surfaces),vertex:body?`
  let p=v.at;let fold=select(damage_left(k),damage_right(k),p.x>0.)*(1.-smoothstep(.6,2.,abs(p.z)));
  let pinch=select(damage_nose(k),damage_tail(k),p.z>0.)*smoothstep(1.35,2.5,abs(p.z));
- c.at+=rotate(vec3f(-p.x*fold*.25,-pinch*.154,-p.z*pinch*.18)*(.83+.17*sin(13.*p.x+9.*p.y)),k);`:'',fragment:`
+ c.at+=rotate(vec3f(-p.x*fold*.25,-pinch*.154,-p.z*pinch*.18)*(.83+.17*sin(13.*p.x+9.*p.y)),k);`:which.startsWith('batStage')?`c.at.x=at_x(k)+(c.at.x-at_x(k))*max(1.,batAspect(k));`:'',fragment:`
  let face=normalize(camera.at-c.at);let rim=1.-abs(dot(face,s.normal));
  if(${which}==1.){
  let h=dot(s.normal,normalize(vec3f(.37,.77,.55)));let strip=step(.84,abs(dot(reflect(-face,s.normal),normalize(vec3f(.32,.94,0.)))));

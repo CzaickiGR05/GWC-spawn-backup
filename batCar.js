@@ -7,11 +7,11 @@ const slab='background:linear-gradient(145deg,#1e3246ed,#080c18f5 56%,#14283bef)
 const hide='display:none',button=label.map(text=>spawn({text,press:{},style:hide})),title=spawn({text:'',style:'letter-spacing:1px;color:#78e8fc;font:800 11px Arial;'}),speed=spawn({text:'',style:'font:900 21px Arial;font-variant-numeric:tabular-nums;'}),temp=spawn({text:'',style:'font:700 10px monospace;color:#ffc183;'}),fill=spawn({style:''}),rail=spawn({style:'width:100%;height:5px;background:#39536580;',children:[fill]}),display=spawn({style:hide,children:[title,speed,rail,temp]})
 function type(i){return [11,12,16,17,24].includes(i)?2:[19,21,22].includes(i)?1:i===2?3:i===18?4:0}
 export function pilotSeat(p,t){let s=t.batCar.style,q=models[s],h=p.voyage.hero,rig=type(h),u=p.climb??1,b=u*u*(3-2*u),lift=sin(b*Math.PI),x=rig===2?-.165:-.37
- p.rotation.y=-.7*(1-b);return [t,x-(1-b)*(q.w+.35),.92*(1-b)+b*(rig===1?.76:rig===2?.165:rig===3?.48:rig===4?.306:h===32?q.hip:.342)+.27*lift,.36+(rig===2?.155:rig===3?-.15:0)]}
+ p.rotation.y=-.7*(1-b);return [t,x-(1-b)*(q.w+.35),.92*(1-b)+b*(rig===1?.76:rig===2?.205:rig===3?.425:rig===4?.236:h===32?q.hip:.342)+.27*lift,.36+(rig===2?.155:rig===3?-.052:0)]}
 function rig(t){let s=t.batCar.style,parts=[];function part(k,x=0,y=0,z=0,lamp){let b=spawn({batParts:s*16+k,at:[t,x,y,z],rotation:[0,0,0],size:[1,1,1],passable:true,...lamp});parts.push(b);return b}
  let q=models[s],rims=[0,1,2,3].map(i=>part(i+4,...axle(s,i)));t.rims=rims;t.spin??=0;t.sink??=0
  let beam=[-1,1].map(d=>part(15,d*q.w*.66,.68,-q.l+.07,{color:[.98,.084,87],'light/lamp':{range:55,angle:.62,intensity:0,castShadow:false}}));for(let b of beam)b.rotation.x=-.084
- return t.batRig={parts,rims,beam,canopy:part(1),fins:s===4?part(2):null,lenses:part(3),yoke:part(8),boost:part(9),flare:part(10,0,.65,q.l-.08,{color:[.84,.16,58],'light/lamp':{range:8,intensity:0,castShadow:false}}),flash:s===2?part(15,0,1.72,.62,{color:[.62,.24,28],'light/lamp':{range:10,intensity:0,castShadow:false}}):null}}
+ return t.batRig={parts,rims,beam,canopy:part(1),fins:s===4?part(2):null,lenses:part(3),yoke:part(8),boost:part(9),flare:part(10,0,.65,q.l-.08,{color:[.84,.16,58],'light/lamp':{range:8,intensity:0,castShadow:false}}),flash:s===2?part(15,0,1.55,.21,{color:[.62,.24,28],'light/lamp':{range:10,intensity:0,castShadow:false}}):null}}
 function visible(o,v){let k=v?1:.001;o.size=[k,k,k]}
 function feedback(p,t,dt){let b=t.batCar,s=b.style,q=models[s],v=p.voyage,now=time.now,retro=s===2,touch=pointer.touch,padMode=!!v.padCheck.label,a=canvas.safeArea,W=min(459,a[2]-16),mp=abs(t.roadV||0)*2.237
  let rpm=max(.1,min(1,((t.rpm||.8)-.6)/1.33)),spool=b.special>now
@@ -36,12 +36,12 @@ export function step(dt){let show=false
  if(drive){feedback(p,t,dt);show=true;b.helm=t.turnInput||0}
  let rise=s===2?0:max(b.open?1:0,boarding,big?.71:0);if(!p||p.player===me)b.lift+=max(-dt*2,min(dt*2,rise-b.lift))
  let u=b.lift,f=a.canopy,hot=max(0,min(1,(b.special-time.now)*3)),lit=b.lamp&&!t.ruined
- if(s<=1){f.at.z=-1.09*u;f.at.y=u*.148+(big?.42:0)}else if(s===3){f.rotation.y=1.05*u;f.at.x=-1.03+1.03*cos(f.rotation.y)+.68*sin(f.rotation.y);f.at.z=-.68-1.03*sin(f.rotation.y)+.68*cos(f.rotation.y)}else if(s===4){f.at.y=.46*u;f.at.z=.54*u;a.fins.rotation.x=.115*max(-1,min(1,t.loadAx||0));a.fins.rotation.z=.12*b.helm}
- if(a.flash){let red=(b.beacon||hot)&&sin(time.now*14)>0;a.flash.light.lamp.intensity=red?67:0;f.rotation.y=time.now*7.8}
+ if(s<=1){f.at.z=-1.09*u;f.at.y=u*.148+(big?.42:0)}else if(s===3){f.rotation.y=-1.05*u;f.at.x=-.94+.94*cos(f.rotation.y)+.523*sin(f.rotation.y);f.at.z=-.523-.94*sin(f.rotation.y)+.523*cos(f.rotation.y)}else if(s===4){f.at.y=.46*u;f.at.z=.54*u;a.fins.rotation.x=.115*max(-1,min(1,t.loadAx||0));a.fins.rotation.z=.12*b.helm}
+ if(a.flash){let red=(b.beacon||hot)&&sin(time.now*14)>0;a.flash.light.lamp.intensity=red?67:0;visible(f,red);f.rotation.y=0}
  for(let h of a.beam)h.light.lamp.intensity=lit?69:0;visible(a.lenses,lit);let jet=s!==2&&!t.ruined&&hot
- a.flare.light.lamp.intensity=jet?48*hot:0;a.flare.size=jet?[1,1,hot*(.96+.19*sin(time.now*45))]:[.001,.001,.001]
+ a.flare.light.lamp.intensity=jet?13*hot:0;a.flare.size=jet?[1,1,hot*(.96+.19*sin(time.now*45))]:[.001,.001,.001]
  if(jet&&detail>.42&&!(t.nextJet>time.now)){t.nextJet=time.now+.05;spawn({at:[t,0,.65,q.l+.3],passable:true,ends:time.now+.1,batParts:15,'fx/emit':{fire:2,smoke:.27,push:[sin(t.rotation.y)*7,.8,cos(t.rotation.y)*7],lasts:.23,out:.36}})}
- let x=big?-.165:-.37;a.boost.at=[t,x,.38,.36];visible(a.boost,tiny);a.yoke.at=[t,x,tiny?.986:big?1.03:q.hip+.41,tiny?.046:-.151];a.yoke.rotation=[-.34,0,-.61*b.helm];let sc=tiny?.71:big?1.29:1;a.yoke.size=[sc,sc,sc]
+ let x=big?-.165:-.37;a.boost.at=[t,x,.38,.36];visible(a.boost,tiny);a.yoke.at=[t,x,tiny?.986:big?1.03:kind===3?.69:kind===4?.65:q.hip+.41,tiny?.046:kind===3?-.113:-.151];a.yoke.rotation=[-.34,0,-.61*b.helm];let sc=tiny?.71:big?1.29:kind===3?.86:1;a.yoke.size=[sc,sc,sc]
  for(let i=0;i<4;i++){let w=a.rims[i], [x,y,z]=axle(s,i),flat=t.flats&(1<<i),sag=max(-.18,min(.18,(t.contacts?.[i]??t.at.y)-t.at.y+z*sin(t.rotation.x)-x*sin(t.rotation.z)))
  w.at=[t,x,y*(flat?.72:1)+sag,z];w.rotation=[(t.spin||0)*.416/y,i<2?-b.helm*.44:0,0];w.size=flat?[1,.72,.72]:[1,1,1]}}
  for(let t of gone('batCar'))for(let o of t.batRig?.parts||[])if(o.at)destroy(o)

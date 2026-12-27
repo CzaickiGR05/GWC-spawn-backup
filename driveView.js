@@ -13,7 +13,7 @@ export function viewSwitch(p){
  }
  const touch=pointer.touch
  badge.text=(touch?'VIEW':v.padCheck.label?'□  CAMERA':'C  CAMERA')+'   /   '+views[p.driverAngle||0]
- badge.style=`position:absolute;left:${touch?65:50}%;top:calc(env(safe-area-inset-top) + 16px);transform:translateX(-50%);background:linear-gradient(110deg,#06121ff0,#112338d9);border-bottom:1px solid #83ebff9c;color:#dcf9ff;letter-spacing:1.7px;font:700 11px Arial;white-space:pre;padding:${touch?15:10}px 17px;opacity:${touch||time.now<until?1:.54};transition:opacity .28s;`
+ badge.style=`position:absolute;left:${touch?65:50}%;top:calc(env(safe-area-inset-top) + ${t.batCar&&!touch?52:16}px);transform:translateX(-50%);background:linear-gradient(110deg,#06121ff0,#112338d9);border-bottom:1px solid #83ebff9c;color:#dcf9ff;letter-spacing:1.7px;font:700 11px Arial;white-space:pre;padding:${touch?15:10}px 17px;opacity:${touch||time.now<until?1:.54};transition:opacity .28s;`
 }
 export function driveView(c,p,t,model,small,now,dt){
  if(t.motorArt===82){let i=p.driverAngle||0,b=t.at,a=t.rotation.y,m=i===3?-3.42:i===2?.1:i===1?7:11;c.at=[b.space,b.x+m*Math.sin(a),b.y+[5,3.7,19,1.28][i],b.z+m*Math.cos(a)];c.rotation=[[-.32,-.31,-1.55,0][i],a,t.rotation.z*.21];c.camera=1+(t.kryptonJet?.boost?.16:0);return}

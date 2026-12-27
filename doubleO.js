@@ -80,6 +80,6 @@ export function step(dt){for(let o of having('fitting'))if(o.tuxStudio)pose(o,nu
  let tall=v.hero===29?1.85:1.88;if(p.player===me&&Math.abs(p.size.y-tall)>.001){if(!v.seat)p.at.y+=(tall-p.size.y)*.5;p.size=[.552,tall,.552]}
  if(o&&v.hero===28&&o.cut007!==equipped(p,single)?.slot){for(let b of o.bits)destroy(b);destroy(o);o=null}
  if(!o)o=p.dinnerRig=agentModel([p,0,-.94,0],0,v.hero===29?{id:"bond_moore_lald_red_tie",slot:1}:v.hero===28?equipped(p,single):null);o.tuxStudio=false
- let seat=v.seat,u=seat?smooth(p.climb??1):0,side=seat&&![50,51,52,53,80].includes(seat.motorArt)?-1.03*(1-u):0
- o.at=[p,side,-tall*.5+(seat?.motorArt===44?0:seat?.wet?.21:seat?.xrState||seat?.dbFive?.33:.22)*u+.21*sin(PI*u),0];o.rotation=[0,-.63*sin(PI*u),0];pose(o,p,dt)
+ let seat=v.seat,u=seat?smooth(p.climb??1):0,side=seat&&![50,51,52,53,80,83].includes(seat.motorArt)?-1.03*(1-u):0
+ o.at=[p,side,-tall*.5+(seat?.batCar?0:seat?.motorArt===44?0:seat?.wet?.21:seat?.xrState||seat?.dbFive?.33:.22)*u+.21*sin(PI*u),0];o.rotation=[0,-.63*sin(PI*u),0];pose(o,p,dt)
  }}
