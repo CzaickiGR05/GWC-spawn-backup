@@ -1,3 +1,4 @@
+import {looseDC} from './asphaltDC'
 import {yielding} from "./sandbank"
 // One dry contact per sound. Ground, raised floors and submerged steps use the same bank.
 export const strikes={
@@ -26,6 +27,7 @@ export function contact(p){
  const a=p.at,vale=a.space===4,x=a.x-(vale?1200:0),z=a.z,sole=a.y-p.size.y*.5
  const hit=raycast([a.space,a.x,sole+.44,z],[0,-1,0],.75,p)
  const y=hit?.y??sole,o=hit?.thing,k=o?.jewel,c=o?.cape,w=o?.waterfront
+ if(a.space===21){if(o?.motorArt!==undefined)return 'metal';if(y<0)return 'stone';if(y>36&&Math.abs(x+780)<32&&Math.abs(z+660)<20)return 'wood';if(looseDC(x,z,y)<.2)return 'road';if(o?.dcForm!==undefined||z> -360)return 'concrete';return 'dirt'}
  if(y<(vale?.115:-1.32))return 'water'
  if(o?.motorArt!==undefined)return o.motorArt===1?'wood':'metal'
  if(a.space===9){if(o?.lakePart!==undefined)return o.lakePart===2?"road":o.lakePart===3?"stone":"wood";if(yielding(x,z,sole))return sole<-.42?"wetSand":"sand";return "grass"}

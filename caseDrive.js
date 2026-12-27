@@ -29,9 +29,9 @@ export function convoy(p,e,dt){let m=e.car;if(!m)return
  }else drive(m,dt,b.x,b.z,0,o.valeDead)
  if(!e.rolling)for(let q of e.motors.slice(1))drive(q,dt,0,0,0,true)
  o.at=[21,b.x,b.y,b.z];o.rotation.y=r;e.motorHP=max(0,o.valeHP/o.maxCrime)
- if(e.rolling){let j=e.crew[0];j.o.at=[21,b.x+cos(r)*.91,b.y+.02,b.z-sin(r)*.91];j.o.rotation.y=r+Math.PI+.59
- pose(j.h,'lean',e.age,0,dt);let to=e.engaged&&H(a.x-b.x,a.z-b.z)<35?a:e.motors[1].root.at
- if(e.age>2&&!(e.salvo>e.age)){let q={x:b.x+cos(r),y:b.y+1.54,z:b.z-sin(r)};tracer(q,{x:to.x,y:to.y+.97,z:to.z},7);impact([21,q.x,q.y,q.z],true,false);sound('cdn/sfx-single-submachine-gun-shot-metallic-clack.mp3',j.o,{gain:.49});e.salvo=e.age+(Math.sin(e.age*3)>.4?.17:1.64)}}
+ if(e.rolling){
+ let to=e.engaged&&H(a.x-b.x,a.z-b.z)<35?a:e.motors[1].root.at
+ if(e.age>2&&!(e.salvo>e.age)){let q={x:b.x+cos(r),y:b.y+1.54,z:b.z-sin(r)};tracer(q,{x:to.x,y:to.y+.97,z:to.z},7);impact([21,q.x,q.y,q.z],true,false);sound('cdn/sfx-single-submachine-gun-shot-metallic-clack.mp3',m.root,{gain:.49});e.salvo=e.age+(Math.sin(e.age*3)>.4?.17:1.64)}}
  if(e.rolling||e.escaping||e.tier===2){e.x=b.x;e.y=b.y;e.z=b.z}
  if(e.escaping)for(let j of e.crew)if(j.o.inCab)j.o.at=[21,b.x,-120,b.z]
  if(o.valeDead&&e.distance<65&&!(e.smoke>e.age)){e.smoke=e.age+.3;spawn({at:[21,b.x-1.54*sin(r),b.y+.94,b.z-1.54*cos(r)],earthLife:true,passable:true,ends:time.now+.34,'fx/emit':{smoke:.8,push:[0,1.8,0],out:.45,lasts:1.4}})}

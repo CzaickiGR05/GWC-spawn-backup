@@ -15,7 +15,7 @@ function wheels(e,k,x,z,yaw,hp){let m=motor(k,x,6.055,z,yaw);e.motors.push(m)
 export function begin(p,site){let {x,y,z,tier,dx,dz}=site,e=p.gcpd={...site,originalX:x,originalZ:z,crew:[],actors:[],motors:[],targets:[],props:[],cover:[],age:0,since:0,remaining:0,pinned:true,engaged:false,cleared:false,clearAge:0,away:0,nextAttack:0,nextAssist:0,canUse:false,distance:H(p.at.x-x,p.at.z-z)}
  if(tier===1){let r=Math.atan2(-dx,-dz);e.victim=person(e,'civilian',x,y,z,r);person(e,'hood',x+dx*1.16,y,z+dz*1.16,r+Math.PI);person(e,'pipe',x-1.69*dx,y,z-1.69*dz,r);e.remaining=2}
  else if(tier===2){let yaw=Math.atan2(-dx,-dz);wheels(e,'car',x,z,yaw,94).speed=17;for(let s of [1,2])wheels(e,'police',x-12*s*dx,z-12*s*dz,yaw).speed=16.5
- e.remaining=3;let j=person(e,'gun',x,y,z,yaw);j.o.inCab=true;e.rolling=true}
+ e.remaining=3;e.rolling=true}
  else{wheels(e,'van',-296,111.1,-Math.PI/2,128);wheels(e,'police',-314,114.5,-.58);wheels(e,'police',-281,116.5,.85)
  for(let [kind,u,w] of [['rifle',-306,94],['gun',-292,95],['gun',-299,91],['heavy',-308,100],['heavy',-290,104],['boss',-301,97]]){let j=person(e,kind,u,y,w,Math.PI);if(kind==='boss'){e.bossHP=1;e.boss=j.o}}
  e.remaining=6
@@ -27,7 +27,7 @@ export function begin(p,site){let {x,y,z,tier,dx,dz}=site,e=p.gcpd={...site,orig
 export function officers(e){for(let i=1;i<e.motors.length;i++){let m=e.motors[i],a=m.root.at,r=m.root.rotation.y;m.bail=true;let j=person(e,'cop',a.x+Math.cos(r)*1.54,6.06,a.z-Math.sin(r)*1.54,r);j.o.next=e.age+i*.64}}
 export function bail(e){if(!e.rolling)return;let a=e.car.root.at,r=e.car.root.rotation.y;e.rolling=false;e.car.bail=true;e.engine.valeDead=true;e.motorHP=0;e.car.damage=1;e.car.speed=0
  sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',e.car.root);stopSound(e)
- for(let i=0;i<3;i++){let x=(i===1?-1:1)*1.82,z=i===2?1.52:-.45,u=a.x+x*cos(r)+z*sin(r),w=a.z+z*cos(r)-x*sin(r);let j=i?person(e,i===1?'pipe':'rifle',u,6.06,w,r):e.crew[0];j.o.inCab=false;j.o.at=[21,u,6.06,w];j.x=u;j.z=w;j.o.next=e.age+1+i*.32}
+ for(let i=0;i<3;i++){let x=(i===1?-1:1)*1.82,z=i===2?1.52:-.45,u=a.x+x*cos(r)+z*sin(r),w=a.z+z*cos(r)-x*sin(r);let j=person(e,i===0?'gun':i===1?'pipe':'rifle',u,6.06,w,r);j.o.inCab=false;j.o.at=[21,u,6.06,w];j.x=u;j.z=w;j.o.next=e.age+1+i*.32}
  officers(e)}
 export function clear(p,e){if(e.cleared)return;e.cleared=true;e.engaged=false;e.canUse=false;p.gothamFight=false;stopSound(e);sound('cdn/sfx-heroic-brass-sci-fi-three-note-horn.mp3',null,{gain:.34,rate:1.12});drop([21,e.x,e.y+.4,e.z],[0,12,35,75][e.tier]);page.moment(['','Purse recovered in Gotham','I stopped the getaway car','Gotham National Bank is safe'][e.tier],10,8)}
 export function closeCase(p){let e=p.gcpd;if(!e)return
