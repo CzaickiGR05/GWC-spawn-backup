@@ -136,7 +136,7 @@ export function principal(p,dt){
  const wish=p.at.space===13&&v.destination===7&&!v.seat&&v.hp>0&&p.willowRequest?.i===i&&p.willowRequest.until>now?p.willowRequest:null
  if(wish&&wish!==j.wish){
   clear(j);j.wish=wish;j.twig=true;j.alert=now;j.rest=interval();j.afterKO=false
-  let entry=i===30?[d.oneWishWillowWish,d.clips[d.oneWishWillowWish]]:i===29?redWish:i===28?alpineWish:i===27?bondWish:i===26?jackWish:i===25?helenWish:i===24?familyWish:wishes[i];if(entry){let [text,clip]=entry
+  let entry=i>=30?[d.oneWishWillowWish,d.clips[d.oneWishWillowWish]]:i===29?redWish:i===28?alpineWish:i===27?bondWish:i===26?jackWish:i===25?helenWish:i===24?familyWish:wishes[i];if(entry){let [text,clip]=entry
    if(actor?.isSpeaking&&d&&clip&&!muted(p,i))submit(p,i,'willow','twig',[d.oneWishWillowWish],clip)
    else j.paper=spawn({style:`position:absolute;z-index:8899;bottom:16%;left:50%;transform:translateX(-50%) rotate(-1deg);color:#402217;background:linear-gradient(95deg,#ccac7e,#f5e2b9 18%,#f8e8c4 61%,#f4deb4 65%,#ead1a5);font:italic 600 clamp(16px,2.5vh,26px)/1.25 Georgia,serif;border:1px solid #9b592e;outline:1px solid #ad5a3a;outline-offset:-5px;box-shadow:2px 6px 17px #0009;width:max-content;max-width:78%;text-align:center;padding:.75em 1.2em;pointer-events:none`,text,ends:wish.until})
   }
@@ -157,7 +157,7 @@ export function principal(p,dt){
  }
  const impact=j.hit!=null||p.enemyHitAt!=null&&j.lastHit!==p.enemyHitAt
  j.lastHit=p.enemyHitAt;j.hit=null
- if(impact){j.alert=now;if(!ride&&Math.random()<.52)submit(p,i,'combat','',i>=27?d.combatQuips.slice(1):d.combatQuips)}
+ if(impact){j.alert=now;if(!ride&&Math.random()<.52)submit(p,i,'combat','',i>=27&&i<31?d.combatQuips.slice(1):d.combatQuips)}
  if(v.hit>.05||v.fire.held||v.fight.held||p.riotActive||p.valeCombat>now||v.boss||p.plunge)j.alert=now
  if(now-j.alert<7){if(j.active?.kind==='roam')cut(j);return}
  const at=ride?.at||p.at
