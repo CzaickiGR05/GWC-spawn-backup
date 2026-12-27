@@ -149,3 +149,8 @@ worlds.push({id:'gotham_city',worldId:'gotham_city',name:'Gotham City',profile:'
 cast[31].owl={ name:'Fortress of Solitude',description:"Superman's crystalline Arctic sanctuary on DC Earth's northern ice shelf housing Kryptonian archives and solar technology.",status:'reserved',worldProfileKey:'gotham_city',playSpaceId:21,landmarkId:'fortress_of_solitude'}
 import {lines as dcVoices} from './earthLines'
 for(let [i,c] of cast.entries()){if(!c.isSpeaking||[17,18,19].includes(i))continue;let a=dcVoices.find(q=>q[0]===i);if(a&&c.dialogue){c.dialogue.worldReactions.gotham_city=[a[1]];c.dialogue.clips[a[1]]=a[2]}}
+
+import {bindBat} from './motorVoice'
+import {models as batStyles} from './batSpec'
+Object.assign(bruce.vu,{name:'Batmobile',id:83,vuId:83,ownerCharacter:'Batman',universe:'DC',status:'implemented',isUnlocked:true,physicsBranch:'road',styles:batStyles,activeStyleId:0})
+bruce.vehicle='Batmobile';bindBat(cast)

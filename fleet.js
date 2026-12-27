@@ -10,6 +10,7 @@ fleet.push(cast[28].vu)
 fleet.push(cast[29].vu)
 fleet.push({...cast[31].vu,id:82,hero:31,owner:'Superman',ownerCharacter:'Superman',universe:'DC',subcategory:'DC > Kryptonian',category:'air',physicsBranch:'aircraft',vehicleClass:'VTOL Aircraft / Action Craft',sea:false,w:3.4,l:3.6,dial:'krypton',isUnlocked:true})
 fleet.push({...cast[30].vu,id:81,hero:30,owner:"Magneto",ownerCharacter:"Magneto",universe:"Marvel",subcategory:"Marvel > X-Men",category:"land",physicsBranch:"road",vehicleClass:"Road / Magnetic Drive",sea:false,w:1.46,l:1.82,dial:"polarity",isUnlocked:true})
+fleet.push({...cast[32].vu,hero:32,dial:'batcomputer',w:1.26,l:3.37,sea:false})
 export const byId=new Map(fleet.map(v=>[v.id,v]))
 let list=[],index=0
 export function browse(p,sea){list=fleet.filter(v=>(v.id===24||unlocked(p,v.hero))).sort((a,b)=>Number(b.sea===sea)-Number(a.sea===sea)||a.name.localeCompare(b.name));index=0;return list[0]?.id??0}
