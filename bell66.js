@@ -79,7 +79,7 @@ function draw(g,id){
  box(iron,0,0,-.067,.465,.475,.061,.025);box(alloy,0,0,-.032,.437,.446,.017);box(black,0,.148,-.014,.411,.124,.008)
  let uv=print(1,254);g.parametric((u,v)=>[(u-.5)*.409,.207-v*.118,-.008,...uv(u,v)],1,1);g.texture(null)
  box(iron,0,-.214,.023,.44,.022,.115)
- for(let j=0;j<4;j++)at((j-1.5)*.103,-.055,.024,()=>{if(j!==3)can(j);tube(alloy,seq(22,u=>[.047*S(u*4.05-2.025),0,.047*C(u*4.05-2.025)]),.006)})
+ for(let j=0;j<4;j++)at((j-1.5)*.103,-.055,.024,()=>{if(j!==3)can(j);tube(alloy,seq(22,u=>[.047*S(u*4.05-2.025),-.124,.047*C(u*4.05-2.025)]),.006)})
  })
  // power plant, cooler and spotlight
  rod(black,[0,.56,-1.134],[0,.373,-1.271],.097,.109);rod(alloy,[0,.386,-1.26],[0,.355,-1.293],.113);rod(bone,[0,.352,-1.297],[0,.344,-1.305],.094)
@@ -103,7 +103,8 @@ export function poseBell(o,x,y,z,yaw,pitch,roll,len,t,taken){
  if(taken&&o.can){destroy(o.can);o.can=null}else if(!taken&&!o.can)o.can=part(5,root,.5555,1.235,-1.231)
  let n=Math.ceil(Math.max(0,len)/.325)
  while(rope.length>n)destroy(rope.pop())
+ if(rope.length&&rope.length<n)rope[rope.length-1].size=[1,1,1]
  while(rope.length<n)rope.push(part(3,root,0,-rope.length*.325,.65))
- if(n){if(n>1)rope[n-2].size=[1,1,1];rope[n-1].size=[1,Math.max(.012,len/.325-n+1),1]}
+ if(n){rope[n-1].size=[1,Math.max(.012,len/.325-n+1),1]}
 }
 export function dropBell(o){for(let t of [...o.rope,o.can,o.tail,o.main,o.glass,o.root])if(t)destroy(t)}
