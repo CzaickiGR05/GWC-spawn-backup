@@ -14,11 +14,11 @@ for(let s of [-1,1]){cyl(ink,s*35,-73,0,15,30);ring(ice,s*35,-73,0,14,.77);box(s
 if(k===2){for(let i=0;i<7;i++){box(steel,0,i*.27+.134,-17,14-i,.27,10-i);box(neon,0,i*.27+.19,-12-i*.5,14-i,.038,.07)}box(ruby,0,2.52,-17,3,1.35,2,.23);for(let i=-4;i<=4;i++){let h=6-Math.abs(i)*.8;box(i%2?steel:ruby,i*.45,2+h/2,-18,.44,h,.66,.11)}for(let s of [-1,1]){box(steel,1.52*s,3,-17,.54,1.9,2.5);for(let i=0;i<8;i++){let x=s*(21+sin(i*.51)*9),z=i*5-19;cyl(ink,x,0,z,2,1);for(let j=0;j<9;j++)g.color(j%2?'#29705a':'#679b47').sphere([x+sin(j),1.5+cos(j*7)*.5,z+cos(j)],[.6,1.27,.46],5)}for(let z of [-13,0,13]){cyl(ink,17*s,-16,z,2,14);for(let i=0;i<12;i++)ring(i%3?ruby:neon,17*s,-15+i,z,2,.23)}}for(let r of [6,8,18,32])ring(neon,0,.04,0,r,.053);for(let s of [-1,1])box(ruby,s*3,.04,26,.32,.08,39);return}
 if(k===3){cyl(ink,0,0,0,.55,1.14);ring(neon,0,1,0,.55,.08);box(ruby,0,1.27,0,1.66,.32,.89);box(ice,0,1.45,0,1.3,.04,.62);return}
 if(k===4){for(let r of [1,2,3])ring(neon,0,.08,0,r,.064);return}
-if(k===5){paint('#085599').sphere([0,0,0],3,36);for(let i=0;i<22;i++){let a=i*2.4,b=sin(i*3.75);paint(ice).sphere([2.8*sin(a)*cos(b),2.8*sin(b),2.8*cos(a)*cos(b)],.53+.4*cos(i*8),7)}for(let y=-2;y<=2;y++)ring(ice,0,y,0,Math.sqrt(9-y*y),.024);return}
+if(k===5){paint('#085599').sphere([0,0,0],3,36);for(let [lon,lat,w,h] of [[-109,49,39,24],[-94,24,18,13],[-58,-15,22,27],[-70,-40,10,16],[-38,74,14,13],[12,51,23,13],[23,6,26,31],[13,20,25,13],[63,53,46,21],[111,46,39,24],[78,20,12,14],[133,-25,20,14]]){g.save().rotate(0,lon*P/180,0);paint(ice).parametric((u,v)=>{let a=u*2*P,d=v*(1+.1*sin(a*9+lat)+.13*sin(a*5)),x=w*P/180*d*sin(a),y=(lat+h*d*cos(a))*P/180;return [3.04*sin(x)*cos(y),3.04*sin(y),3.04*cos(x)*cos(y)]},23,5);g.restore()}for(let y=-2;y<=2;y++)ring(ice,0,y,0,Math.sqrt(9-y*y),.024);return}
 if(k===6){for(let j=0;j<5;j++){g.save().rotate(j*.5,0,.45);ring(j%2?ruby:neon,0,0,0,4+j,.053);g.restore()}return}
 if(k===7){cyl(ice,0,-38,0,.3,38,12);return}
 if(k===8){cyl(neon,0,0,0,.32,40);return}
 if(k===9){ring(steel,0,0,0,3,.39);return}
-if(k===10){g.surface('deck59',5);box('#58627b',0,0,0,1,1,1,.004);return}
+if(k===10){g.surface('deck59',5);box('#252d41',0,0,0,1,1,1,.004);return}
 if(k===12)cyl(ruby,0,-.6,0,.44,1.2);else if(k===14)g.color(steel).flat().sphere([0,0,0],[.58,.47,.64],5);else{box(steel,0,0,0,1,1,1,.08);if(k===13)for(let x of [-.39,.39])for(let z of [-.39,.39])cyl(ink,x,-.65,z,.1,.2)}box(gold,0,.12,.505,.65,.08,.03,.009)
 })}
