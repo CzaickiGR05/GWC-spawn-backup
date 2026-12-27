@@ -12,7 +12,7 @@ let f=teakSignal(c.thing);
 if(f>0.){
  let tick=floor(camera.time*32.);
  let row=fract(sin(floor(c.at.y*39.)*7.34+tick)*287.26);
- let grain=fract(sin(dot(floor(c.at*117.),vec3f(9.987,12.1,63.))+tick)*4274.);
+ let grain=fract(sin(dot(floor(c.at*117.),vec3f(9.987,12.1,63.))+tick)*1174.);
  let pulse=.55+.45*sin(c.at.y*95.-camera.time*33.);
  let w=min(1.,f*2.4);
  s.emissive+=vec3f(.08,1.21,1.85)*w*(.23+row*row+pulse*.47+grain*.39);
@@ -23,7 +23,7 @@ fn keep(c:VertexOutput)->bool{
  let f=teakSignal(c.thing);if(f<=0.){return true;}
  let tick=floor(camera.time*32.);
  let row=fract(sin(floor(c.at.y*39.)*7.34+tick)*287.26);
- let grain=fract(sin(dot(floor(c.at*117.),vec3f(9.987,12.1,63.))+tick)*4274.);
+ let grain=fract(sin(dot(floor(c.at*117.),vec3f(9.987,12.1,63.))+tick)*1174.);
  return row*.58+grain*.42>f*f;
 }`
 export function makeTeak(){let parts=[]
