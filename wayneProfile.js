@@ -11,7 +11,7 @@ export function wayne(g,n,k,{skin,ball,both,form}){
  function eye(t,v,d=0){let h=M(0,1-t*t)**.72;return [31+14*t,1.1*t+h*mix(-3.9,4.1,v),-97+5*t+2*t*t-3*h-d]}
  if(k===3){if(fear)return;both(()=>{paint(bare?'#ac9181':'#776a61');g.parametric((u,v)=>eye(u*2-1,v),32,6)
  for(let [r,c,d] of [[5.9,'#29221f',.4],[5,'#564a31',.7],[3,'#140f0e',1]]){paint(c,.34);g.parametric((u,v)=>{let x=(u*2-1)*r,t=x/14,h=sqrt(M(0,r*r-x*x)),p=eye(t,v,d);p[1]=mix(M(-h+.6,eye(t,0)[1]),min(h+.6,eye(t,1)[1]),v);return p},24,6)}paint('#ebdbc6');ball(29,2,-101.3,.75,.75,.5) });return}
- if(bare){paint('#281c17');both(()=>tube([[74,-32,-27],[77,-8,-37],[75,21,-42],[70,39,-48]],[1.5,6,8,4]))}
+ if(bare){paint('#281c17');both(()=>tube([[74,-24,-23],[76,-7,-30],[74,16,-39],[70,33,-48]],[2,6,7,3]))}
  paint(fear?'#292933':face);g.parametric((u,v)=>oval((2*u-1)*(bare?P:1.15),-127+v*(bare?252:100)),bare?164:90,112)
  both(()=>{if(!fear){
  for(let i=1;i<=630;i++){let x=59*((i*.618034)%1),y=-116+58*((i*.343729)%1);if(x<row(y,1)*.92&&y<-59-18*ga((x-26)/11)&&!(x<30&&y<-74&&y>-94)){paint(i%3?'#734538':'#563631');ball(...pt(x,y,.17),.3,.48,.29)}}
@@ -23,10 +23,18 @@ export function wayne(g,n,k,{skin,ball,both,form}){
  paint('#92523e');tube([pt(18,-17,.4),pt(26,-20,.5),pt(39,-19,.5),pt(47,-15,.4)],.42)}})
  for(let j of [-1,1,0]){paint(fear?'#19161b':j>0?'#874739':j?'#a65d50':'#48211f');g.parametric((u,v)=>{let t=2*u-1,w=1-t*t,y=-82-2*t*t+1.3*ga((A(t)-.32)/.23)+w*(j?v*j*(j>0?4.6:7):v*1.55-.76);return pt(t*28,y,.45+w*(j?3.3*S(2.4-v*2.35):3))},54,9)}
  if(bare){paint(face);form([[-226,65,65,14],[-95,61,59,14],[-49,59,61,14]])
- function lock(a,v,d=0){let part=.27,b=A(a),w=sat((1.9-b)/.67),base=-65+108*w+14*ga((b-.48)/.42)+8*ga(a/.45)-15*ga((b-1.16)/.16),s=S(v*P/2),t=a-.51*S(v*P)*ga(a/1.7),p=oval(t,mix(base,125,s)),h=ga((a+.25)/.75),l=(6+5*s+11*h*S(P*v)+d)*(1-.82*v**7);return [p[0]+S(t)*l-5*s,p[1]+(5+5*h)*S(P*v)+5*s+d*s,p[2]-C(t)*l+5*s]}
- paint('#281d18');g.parametric((u,v)=>lock((2*u-1)*P,v),128,36)
- for(let i=0;i<180;i++){let a=P*(i/90-1);paint(['#39291f','#251914','#453125','#2c1e17','#31231c'][i%5],.48);tube(Array.from({length:22},(_,j)=>lock(a+.024*S(i*3+j*.3),j/21,1.2*S(i*17))),Array.from({length:22},(_,j)=>.35+1.46*S(P*j/21)**.6))}for(let i=0;i<32;i++){
- let f=i/31;paint(['#31221b','#453126','#201815'][i%3],.4);let path=[];for(let j=0;j<=20;j++){let t=j/20;let a=.32+.25*f-(1.62+.21*f)*t;let p=lock(a,.04+.66*f+.21*S(t*P),1+1*S(t*P));path.push(p)}tube(path,path.map((_,j)=>.35+1.8*S(j*P/20)**.53))}
+ function lock(a,v,d=0){
+ let b=A(a),h=ga((a+.35)/.82),temple=ga((b-.84)/.24),base=52+12*temple+5*ga((a+.44)/.26)-6*ga((a-.25)/.15)-47*sat((b-.81)/.5)-69*sat((b-1.63)/.64)+2*S(a*13)+.7*S(39*a),s=S(v*P/2),t=a-.14*S(P*v)*h,p=oval(t,mix(base,125,s)),l=(4+5*s+(4+7*h)*S(P*v)+d)*(1-.91*v**7),lift=ga((a+.35)/.87)*S(P*v)*9
+ return [p[0]+S(t)*l,p[1]+lift+5*s+d*s,p[2]-C(t)*l+4*s]}
+ paint('#211816');g.parametric((u,v)=>lock((2*u-1)*P,v),158,34)
+ // The part runs fore to aft. Curved locks split at it, following the temple and sweeping past the ear.
+ for(let side of [-1,1])for(let i=0;i<118;i++){
+ let f=(i+.4)/118,w=.5+.5*S(i*13.48),path=[],r=[],tone=['#211917','#30231c','#291f1b','#392a21','#261a16','#241917','#2a211c'][i%7];paint(tone,.57)
+ for(let j=0;j<=36;j++){
+ let u=j/36,a=.29+side*(side<0?3.42:2.85)*u,arch=S(P*u),v=sat(f+.19*arch*(1-f)+.055*S(3*P*u+i*.19)*arch+.015*S(15*u+i*12)),d=.7+1.7*w+1.4*S(41*f+3*u)+.6*S(11*f+13*u)
+ path.push(lock(a,v,d));r.push(.14+(.54+1.13*w)*arch**.39*(1-.48*f))}
+ tube(path,r)}
+ for(let i=0;i<63;i++){let a=-1.2+2.45*i/62;paint(i%3?'#211715':'#33251b');tube(Array.from({length:14},(_,j)=>lock(a+(a<.29?-1:1)*j*.05,j*.013-.021*(1+S(i*49)),.7)),Array.from({length:14},(_,j)=>.13+.64*S(P*j/13)))}
  paint('#241a15');ball(-5,126,7,26,5,24);return}
  paint(rubber,.49);form([[-220,classic?111:76,91,12],[-155,83,81,10],[-105,73,76,11],[-45,75,82,12]])
  function hood(a,v){let b=A(a),low=-126+sat((1.02-b)*6)*(70-10*ga(a/.19)+1.5*b),y=mix(low,125,v),p=oval(a,y),x=p[0],r=sat((125-y)/30)**.5,c=M(0,C(a)),eye=ga((A(x)-31)/21,(y+8)/10);p[0]+=9*S(a)*r;p[1]+=9*sat(y/95);p[2]-=r*(C(a)*10+c*(8*ga((A(x)-29)/32,(y-5-A(x)*.22)/11)-22*eye+M(0,1-A(x)/22)*sat((18-y)/78)*9));return p}
