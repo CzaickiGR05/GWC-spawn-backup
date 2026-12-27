@@ -1,3 +1,4 @@
+import {upper} from './garret'
 import {casements} from './manorGlass'
 // North headland. Keep the clear axis from the avenue to the clock.
 export function hall(g,l,{box:b,C,p,side,M,S,rod,iron,lamp}){
@@ -6,19 +7,19 @@ function window(x,y,z,w,h,on){
  ash();b(x,y-.32,z,w+.62,h+.62,.43);C(on?'#ffbf79':'#102234',on?null:M,on?.82:0);b(x,y,z+.23,w,h,.12);edge();b(x,y-.26,z+.24,w+.86,.24,.66);b(x,y+h,z+.2,w+.55,.22,.48);iron();b(x,y,z+.32,.13,h,.13);b(x,y+h*.65,z+.32,w,.13,.14)
  if(near){side(s=>b(x+s*w*.5,y,z+.33,.13,h,.18));if(w>2)side(s=>b(x+s*w*.27,y,z+.32,.1,h,.12))}}
 function peak(x,y,z,w,h,back){let tip=[x,y+h,z];ash();g.hull([z,back].flatMap(a=>[[x-w,y,a],[x+w,y,a],[x,y+h,a]]));side(s=>{let a=x+s*(w+.3);slate();g.quad([a,y,z+.25],[a,y,back],[x,y+h+.42,back],[x,y+h+.42,z+.25]);edge();rod([a,y,z+.35],[x,y+h+.44,z+.35],.23);p(a,y-.4,z,.29,2,.04,6)});iron();p(x,y+h,z,.17,3,0);if(w>3)window(x,y+.6,z,w*.54,h*.38,false)}
-ash();b(0,12,0,48,13,32);b(0,0,-15,48,12,2);side(s=>{b(23*s,0,0,2,12,32);b(14*s,0,15,20,12,2);b(s*17,0,17,11,26,5,.14)})
+upper(g,{box:b,C,M,S,p,rod,side});ash();b(0,24,0,48,1,32);side(a=>{b(a*23,12,0,2,12,32);b(0,12,a*15,44,12,2)});b(0,0,-15,48,12,2);side(s=>{b(23*s,0,0,2,12,32);b(14*s,0,15,20,12,2);b(s*17,0,17,11,26,5,.14)})
 slate();g.hull([-1,1].flatMap(s=>[[25*s,24,-17],[25*s,24,17],[20*s,36,0]]));
 for(let i=-19;i<=19;i++){iron();p(i,35.9,0,.056,1.48,.036,5);p(i,37.27,0,.14,.5,0,5)}rod([-19,36.98,0],[19,36.98,0],.08)
 for(let j=0;j<4;j++){g.save();g.rotate(0,j*Math.PI/2,0);let z=j%2?24:16,w=j%2?16:24
  for(let y of [0,1.1,10.6,16.8,23.6,24.3]){edge();if(j===0&&y<8)side(s=>b(14*s,y,z,20,.49,.78));else b(0,y,z,w*2+.54,.46,1.1)}
- for(let i=1-w;i<w;i+=4){if(!j&&(Math.abs(i)>10||Math.abs(i)<5))continue;ash();b(i,11,z,.64,13,.83);for(let y of [19])window(i+1.67,y,z,1.84,3.5,(i*17+y*5+j*3)%13===2)}g.restore()}
+ for(let i=1-w;i<w;i+=4){if(!j&&(Math.abs(i)>10||Math.abs(i)<5))continue;ash();b(i,11,z,.64,13,.83);}g.restore()}
 side(s=>{let x=s*17;peak(x,25,19.6,5.7,9,-6);for(let dx of [-4.98,4.98]){ash();b(x+dx,0,19.6,1.2,26,1.18);edge();p(x+dx,25,19.65,.6,4,.04,5)}
- for(let y of [0,1.1,10.6,16.8,24,25]){edge();b(x,y,19.6,11.7,.5,1.2)}for(let y of [19])for(let j=-1;j<2;j++)window(x+j*2.75,y,19.6,2,3.92,(s<0&&y===19&&j!==0)||(s>0&&j===1&&y===11))
+ for(let y of [0,1.1,10.6,16.8,24,25]){edge();b(x,y,19.6,11.7,.5,1.2)}
  for(let u of [0,1]){let a=s*(21-u*14),z=u?-5:3,y=u?38:41;C('#433d45','brickDC');b(a,25,z,2.65,y-25,1.96);edge();for(let k of [y-3,y-1.1,y])b(a,k,z,3.14,.4,2.48);iron();for(let j of [-1,0,1])p(a+j*.87,y+.25,z,.32,1.42,.4,8)}
  for(let u of [0,1]){let a=s*(6+u*3.52);ash();b(a,24,13,2.7,4,6);window(a,25,16,1.5,2.32,false);peak(a,28,16,1.75,3,9)}
  for(let j of [-1,1]){let a=s*23,z=j*14;ash();p(a,0,z,1.65,26,1.65,8);edge();for(let y of [1,9,17,24,26])p(a,y,z,1.97,.6,1.86,8);slate();p(a,26.5,z,2.23,9,.08,8);iron();p(a,34,z,.095,6,.02)}
 })
-ash();b(0,8,17,10,20,5);peak(0,28,19.5,5.44,13,1);iron();p(0,40,19.5,.19,7,.02);window(0,18,19.5,4.8,7.7,false);window(0,13,19.5,4.3,3.6,false)
+ash();b(0,8,17,10,20,5);peak(0,28,19.5,5.44,13,1);iron();p(0,40,19.5,.19,7,.02);
 side(s=>{for(let z of [16,20,23]){ash();p(s*4,0,z,.69,8,.56,8);edge();for(let y of [.1,1,6,7.6])p(s*4,y,z,.87,.45,.83,8)}ash();b(s*4.49,0,18,1.18,9,5);iron();for(let u=0;u<3;u++)rod([s*3.39,4.7,23+u*.21],[0,8,23+u*.21],.22);lamp();p(s*3.75,3,23.86,.27,.9,.27,6);iron();p(s*3.75,3.91,23.86,.42,.53,0,6)})
 edge();b(0,8,21,10.82,.82,6);peak(0,8.8,24,5.28,4.7,19);C('#574c4b',S);b(0,-.12,29,8,.18,38);side(s=>{edge();b(4*s,0,33,.42,.19,29);for(let z of [27,42]){ash();b(5*s,0,z,1.1,1.4,1.1,.07);iron();p(s*5,1.4,z,.18,1.8);lamp();p(5*s,3.2,z,.25,.73,.34,6);iron();p(s*5,3.93,z,.47,.47,0,6)}})
 
