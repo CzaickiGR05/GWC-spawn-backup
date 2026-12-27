@@ -1,20 +1,19 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-import {tools,surfaces,W,D,Y} from './marineKit'
+import {tools,surfaces} from './marineKit'
 export {surfaces}
 export const schema='u8',local=true,shader=material(surfaces,{},0,{recolor:Object.keys(surfaces),normalScale:.57})
 const {sin:S,cos:C,PI,abs,min,max,hypot,atan2,acos,sqrt}=Math,clamp=x=>max(-1,min(1,x))
-const ink='#121521',pearl='#fff5e5',gold='#f8be4b',ox='#bc2332',navy='#17263e',serge='#171925',biscuit='#ba9773'
+const ink='#121521',pearl='#fff5e5',gold='#f8be4b',ox='#bc2332',navy='#17263e',serge='#171925'
 // A second casting of a role gets a different head, cut and complexion. Body codes
 // stay 10 * role; the second ten are additional portraits and cafe wardrobes.
-const casting=new WeakMap()
 const dye=['', '#595953',serge,navy,'#f0e6d6','#172c4a','#207778','#e1d7ba','#684034','', '',serge,navy,navy,'#afc7ce','#81332b','#f3c265','#b6a28a','#984b35']
 const skin=['','#f1b38d','#e5a481','#dc9064','#efae83','#a66649','#efb184','#cf875f','#e5a77e','','','#f3c19e','#9b5d42','#ebae87','#b67253','#eeb78a','#e7a77c','#f0ad7f','#d18c5c']
 const hair=['','#a75429','#674733','#4c281b','#34251e','#231d20','#3f251f','#38241c','#837565','','','#988272','#241d1f','#b26031','#251c1b','#a26536','#c07738','#6d6052','#4e3227']
 const pants=['','',serge,'#1a253a','#728eaa','#8897ab','','#8a7860','#c1ab88','','',serge,navy,navy,'#495d68','#424952','','#574235','#826446']
 function role(i){return i===11?2:i===12||i===13?3:i>13?i-10:i}
 export function mesh(m,l,t){build(m,g=>{
- const i=Math.floor(t.parade/10),k=t.parade%10,n=role(i),mom=n===1,nun=n===2,band=n===3,girl=n===6,f=mom||nun||girl,F=skin[i],coat=dye[i],wool=nun?serge:coat,locks=hair[i],slack=pants[i],fine=m.lod<=3
+ const portrait=Math.floor(t.parade/10),i=portrait===19?6:portrait===20?4:portrait,k=t.parade%10,n=role(i),mom=n===1,nun=n===2,band=n===3,girl=n===6,f=mom||nun||girl,F=skin[i],coat=dye[i],locks=hair[i],slack=pants[i],fine=m.lod<=3
  const {box:B,ball:O,tube:T,rod:L,ring:H,both,iron,cloth,leather}=tools(g)
  // The same two parts are used by Robin in the two bay chapters.
  if(i===0){if(k===6||k===7){L('#e7aa78',[0,0,0],[0,-.405,0],.082,.057);if(k===6)L('#155439',[0,.032,0],[0,-.125,0],.093,.086,cloth);else{L('#154639',[0,-.28,0],[0,-.4,0],.066,.054);O('#10482e',0,-.407,-.047,.064,.055,.147,leather)}}return}
@@ -45,7 +44,7 @@ export function mesh(m,l,t){build(m,g=>{
  }
  if(k===1){
   // Jaw, zygoma, orbital recess and forehead change together; front is -z.
-  const panic=i>=4&&i!==11&&i!==12&&i!==13&&i!==18&&i!==16,older=i===8||i===11||i===17,wide=i===2||i===7||i===12||i===15,lip=girl||mom?'#b3423d':older?'#9e5950':'#a95949',brow=locks==='#a75429'?'#71371f':locks
+  const panic=portrait<19&&i>=4&&i!==11&&i!==12&&i!==13&&i!==18,older=i===8||i===11||i===17,wide=i===2||i===7||i===12||i===15,lip=girl||mom?'#b3423d':older?'#9e5950':'#a95949',brow=locks==='#a75429'?'#71371f':locks
   let jaw=wide?.075:f?.053:.067,cut=f?.94:wide?1.06:1,prev
   let slices=fine?32:20
   paint(F).smooth(.85)
@@ -175,9 +174,9 @@ export function mesh(m,l,t){build(m,g=>{
    if(fine)for(let j=0;j<17;j++)O('#87613b',.13+j*.0058,.099-j*.025,-.098,.007,.008,.007,iron,6)
    B('#c5ac80',.224,-.38,-.107,.014,.121,.011,.002,iron);B('#e4c794',.224,-.363,-.107,.08,.013,.011,.002,iron)
   }else{
-   let len=mom?.438:.361
-   form(coat,[[-len,.221,.229,.003,.006],[-len+.023,.219,.222,.003,.006],[-.209,.199,.165,.009,.005],[-.078,.19,.134,.004,.003],[.006,.182,.136],[.092,.15,.115]],cloth,8,32)
-   if(girl)form(pearl,[[-len,.223,.234],[-len+.017,.222,.232]],cloth)
+   let len=mom?.435:.315
+   form(coat,[[-len,.222,.248,-.024,.006],[-len+.023,.22,.244,-.021,.006],[-.209,.2,.186,-.008,.005],[-.078,.19,.134,.004,.003],[.006,.182,.136],[.092,.15,.115]],cloth,8,32)
+   if(girl)form(pearl,[[-len,.223,.253,-.024],[-len+.017,.222,.252,-.022]],cloth)
   }
   return
  }
@@ -245,7 +244,7 @@ export function mesh(m,l,t){build(m,g=>{
 })}
 
 export function patron(s,n){
- let cast=casting.get(s);if(!cast){cast=new Uint8Array(9);casting.set(s,cast)}
+ const cast=s.pierCasting??(s.pierCasting=new Uint8Array(9))
  const idx=cast[n]++,mom=n===1,nun=n===2,band=n===3,runner=n>=4,dress=mom||nun||n===6
  const look=nun?idx%2?11:2:band?[3,12,13,3,13,12][idx%6]:runner&&idx%2?n+10:n
  const part=(k,parent,x,y,z,id=n)=>s.add({at:[parent,x,y,z],parade:10*id+k,rotation:[0,0,0]})
@@ -256,18 +255,19 @@ export function patron(s,n){
   return {a,thigh,shin,foot,arm,elbow:nun||band?null:part(8,arm,0,-.29,0,look)}
  })
  // Travel drives a full left/right step. The route still owns world position and yaw.
- let px,pz,phase=idx*.91+n*.24,walk=0,glance=0,first=true
+ let px,pz,last=time.now,phase=idx*.91+n*.24,walk=0,glance=0,first=true
  return (x,y,z,r,t,w,sit=false)=>{
   // The pier supplies six world-space horns. Don't draw a second bell in each one.
   if(first&&band&&!s.horns?.[idx])part(5,b,0,.67,-.13)
+  if(first&&sit)head.parade=n===6?191:201
   first=false
-  const d=px===undefined?0:hypot(x-px,z-pz),dt=max(.001,min(.08,time.now-(b.strideClock??time.now)));b.strideClock=time.now;px=x;pz=z
+  const d=px===undefined?0:hypot(x-px,z-pz),dt=max(.001,min(.08,time.now-last));last=time.now;px=x;pz=z
   const stride=mom?.56:nun?.365:band?.637:.957
   if(d<1.5)phase+=d*PI/stride
   const effort=sit?0:min(1,abs(w)/(runner?.8:nun?.26:band?.55:.38))
   walk+=(min(1,d/(dt*.52))*effort-walk)*min(1,dt*11)
   const wave=S(phase)*walk,step=C(phase)*walk,beat=C(2*phase),breath=S(t*(sit?2.1:runner?.31:nun?.47:.38)+idx)
-  let rise=band?.89:sit?.89:nun?.889-.011*walk*(1+beat):runner?.885+.035*beat*walk-.019*walk:mom?.893-.022*walk*(1+beat):.89
+  const rise=band?.89:sit?.89:nun?.889-.011*walk*(1+beat):runner?.89-(.068+.027*C(2*phase-2.136))*walk:mom?.893-.022*walk*(1+beat):.89
   let lean=band||mom?0:sit?-.075+.039*breath:nun?-.021:-.06-.173*walk-.019*beat*walk
   b.at=[68,x,y+rise,z];b.rotation=[lean,r,band||mom?0:nun?.015*wave:.04*wave]
   if(!band&&!sit){
@@ -276,12 +276,13 @@ export function patron(s,n){
    glance+=(near*target-glance)*min(1,dt*4)
   }
   head.rotation=band?[.009*breath,.022*wave,.018*step]:mom?[-.22+.075*breath+.16*abs(glance),.17*S(.33*t)+1.26*glance,.046*breath]:nun?[-.096+.039*breath,(idx%2?-1:1)*(.21+.18*S(t*.34))+.52*glance,.025*breath]:sit?[.018+.055*breath,.134*S(t*1.5+idx),.06*breath]:[-lean+.043*beat+.033*breath,.32*S(t*.38+idx)+.91*glance,.055*wave]
-  if(skirt)skirt.rotation.x=sit?1.435:nun?.052*step:mom?.049*step:-lean+.061*step
+  if(skirt)skirt.rotation.x=sit?1.435:nun?.052*step:mom?.034*step:-lean+.28*walk+.08*step
   for(const {a,thigh,shin,foot,arm,elbow} of limbs){
    let u=((phase/PI+(a>0?1:0))%2),stance=runner?.68:1,progress=max(0,(u-stance)/(2-stance)),swing=S(PI*progress)
    let forward=(u<stance?.5*stance-u:stance*(progress*progress*(3-2*progress)-.5)-.19*S(2*PI*progress))*stride*walk
    let lift=swing*swing*(runner?.31:nun?.062:.11)*walk
    let down=rise-.08-lift,bend=acos(clamp(hypot(down,forward)/.822)),pitch=atan2(forward,down)+bend
+   if(band)thigh.at.y=-.053*step*step
    thigh.rotation.x=sit?1.46:pitch-lean;shin.rotation.x=sit?-1.42:-2*bend;foot.rotation.x=sit?0:-pitch+2*bend-swing*(runner?.86:.41)*walk
    if(nun||band)continue
    if(mom){
@@ -290,7 +291,7 @@ export function patron(s,n){
     arm.rotation.x=atan2(.45,dy)-acos(clamp((l*l+.29*.29-.331*.331)/(.58*l)))
     elbow.rotation.x=acos(clamp((l*l-.29*.29-.331*.331)/(.58*.331)))
    }else{
-    let drive=-a*step,flail=.5+.5*S(t*.42+n+a)
+    let drive=a*step,flail=.5+.5*S(t*.42+n+a)
     arm.rotation=sit?[.23+.04*breath,0,.12*a]:[-.1+.77*drive+.12*flail,-a*(.17+.22*walk),a*(.14+walk*(.15+.31*flail))]
     elbow.rotation.x=sit?.84+.05*breath:.37+walk*(.84+.53*flail)+.18*drive
    }
