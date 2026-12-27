@@ -17,7 +17,7 @@ export function step(){
  if(s===11){buffers.winterUniform[0]=Math.min(1,Math.max(0,(hour()-5.55)*2))*Math.max(0,Math.min(1,(19-hour())*2));gpu.writeBuffer(buffers.winterUniform)}
  let u=Math.min(1,Math.max(0,(-(mainCamera?.at?.x||0)-4980)/3160)),v=u*u*(3-2*u)
  // Non-franchise stages keep the original studio key, not the island's new sun.
- let current=s===66?{sun:[-1.04,.57,0],intensity:2.73,angle:.019}:s===21?profiles.gotham_city:s===14?profiles.the_incredibles:s===13?profiles.obsession_san_fernando_valley:s===11?light():s===10?profiles.voxel:s===9?profiles.lake:s===4?profiles.artisans:
+ let current=s===67?{sun:[-.38,.68,0],intensity:1.54,angle:.04}:s===66?{sun:[-1.04,.57,0],intensity:2.73,angle:.019}:s===21?profiles.gotham_city:s===14?profiles.the_incredibles:s===13?profiles.obsession_san_fernando_valley:s===11?light():s===10?profiles.voxel:s===9?profiles.lake:s===4?profiles.artisans:
  s===7?{sun:[-.86+.47*v,.56-1.27*v,0],intensity:2.97-1.87*v,angle:.012}:
  mainCamera?.eye?.own?.voyage?.story===1?{sun:[-.18,3.07,0],intensity:1.8}:s===1?profile:{sun:[-.88,1.04,0],intensity:3.69}
  if(s===15||s===12){
