@@ -13,7 +13,14 @@ import {avenue} from './avenueDC'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 import {sites} from './dcAtlas'
-export const schema='u16',local=true,surfaces={tarDC:"cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json",ironDC:'cdn/texture-iron.png.pbr.json',brickDC:'cdn/texture-brick.png.pbr.json',rockDC:'cdn/texture-stone.png.pbr.json',oakDC:'cdn/texture-oak.png.pbr.json'},shader=material(surfaces,{},0,{recolor:Object.keys(surfaces)})
+export const schema='u16',local=true,surfaces={tarDC:"cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json",ironDC:'cdn/texture-iron.png.pbr.json',brickDC:'cdn/texture-brick.png.pbr.json',rockDC:'cdn/texture-stone.png.pbr.json',oakDC:'cdn/texture-oak.png.pbr.json'},shader=material(surfaces,{},0,{recolor:Object.keys(surfaces),vertex:`
+ if(bentDC_wear(k)>0.){
+  let p=v.at;let axial=p.z/max(.01,bentDC_length(k));let top=p.y/max(.01,bentDC_height(k));
+  let crush=select(bentDC_left(k),bentDC_right(k),p.x>0.)*(1.-smoothstep(.44,.91,abs(axial)));
+  let buckle=select(bentDC_tail(k),bentDC_nose(k),p.z>0.)*smoothstep(.36,.95,abs(axial));
+  let dent=clamp(bentDC_roof(k),0.,1.)*smoothstep(.41,.98,top);
+  c.at+=rotate(vec3f(-p.x*crush*.41,-p.y*dent*.52+.17*buckle,-p.z*buckle*.32)*(.83+.17*sin(dot(p,vec3f(8.,12.,9.)))),k);
+ }`,fragment:`if(bentDC_wear(c.thing)>0.){let w=bentDC_wear(c.thing);s.color*=1.-w*(.7+.14*sin(dot(c.at,vec3f(7.,12.,11.))));s.emissive*=1.-w;}`})
 export function mesh(m,l,t){build(m,g=>{
 let i=t.dcForm,o=sites[i],k=o?.k,A='#dfac50',B='#182536',W='#ebe3cc',G='#64ecff',D='#344552',M='ironDC',S='rockDC',F=i>99||l>3,dark=o?.z>200&&o.x>1450&&o.x<3000,wall=dark?'#52434a':W,glass=dark?'#223147':'#276187',C=(c,s=null,e=0)=>{g.surface(s,4).color(c).metalness(s===M?.66:.1).roughness(s?.57:.22).emissive(c,e)},box=(x,y,z,w,h,d,b=0)=>g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],b),p=(x,y,z,r,h,b=r,n=12)=>g.cylinder([x,y,z],[x,y+h,z],r,b,n),ring=(x,y,z,r,b)=>g.torus([x,y,z],[0,1,0],r,b,32),rad=(n,f)=>{for(let j=0;j<n;j++){g.save();g.rotate(0,j*6.283185/n,0);f(j);g.restore()}}
 if(!k&&i<103||i===104||i>114&&i<120&&i!==116&&i!==117)return

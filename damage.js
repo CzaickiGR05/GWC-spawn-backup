@@ -1,3 +1,4 @@
+import {smashDC,blastDC} from './impactDC'
 import {raycast} from 'lib/ray'
 import {oilStep,punctureTank} from './slick'
 import {panes,crack} from './safetyGlass'
@@ -23,7 +24,7 @@ if(critical||def.w<.6&&y<.8)panelHP.engine=Math.min(1,(panelHP.engine||0)+n/98)
 if(old<1&&panelHP[zoneKey]>=1){let at=[t.at.space,t.at.x,t.at.y+y,t.at.z];sound(zoneKey==='glass'?'cdn/sfx-small-glass-crack-tinkling-shards.mp3':'cdn/sfx-heavy-dull-vehicle-body-collision.mp3',at,{gain:.55})}
 if(!t.damage){t.initialDent=panelHP;t.damage=panelHP}
 if(t.heat>=95&&!t.fuse){t.fuse=time.now+1.65;t.originZ=Math.sign(z)||-1;t.originX=Math.sign(side)||1}}
-export function hitRide(t,h,n){let car=t?.at?.parent||t;if(car?.dbFive?.rise>.74&&(h.x-car.at.x)*Math.sin(car.rotation.y)+(h.z-car.at.z)*Math.cos(car.rotation.y)>.55){spawn({at:[car.at.space,h.x,h.y,h.z],color:[.92,.17,68],'fx/emit':{glow:4,dust:1,out:5,lasts:.19},ends:time.now+.12,passable:true});return true}let cap=t?.filler;if(cap)t=t.at.parent;if(t?.safetyGlass){crack(t,n,h);return true}let wheel=t?.rolling!==undefined?t:null;let part=t?.coach!==undefined?t:null;if(part)t=t.at.parent;if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;if(!t.ruined&&!wheel)punctureTank(t,h,cap);if(t.ruined||tireHit(t,h,wheel))return true;if(part){let r=t.rotation,c=Math.cos(r.y),s=Math.sin(r.y),x=h.x-t.at.x,z=h.z-t.at.z;dent(part,{x:x*c-z*s,y:h.y-t.at.y,z:x*s+z*c,nx:h.nx*c-h.nz*s,ny:h.ny,nz:h.nx*s+h.nz*c})}else dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);let prior=t.harm||0;wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y,part);if(t.harm>prior)objectHit(t,t.harm-prior);return true}
+export function hitRide(t,h,n){if(t?.at?.space===21&&t.dcForm!==undefined&&smashDC(t,n,-(h.nx||0)*n*.086,-(h.nz||0)*n*.086,{x:h.x,y:h.y,z:h.z}))return true;let car=t?.at?.parent||t;if(car?.dbFive?.rise>.74&&(h.x-car.at.x)*Math.sin(car.rotation.y)+(h.z-car.at.z)*Math.cos(car.rotation.y)>.55){spawn({at:[car.at.space,h.x,h.y,h.z],color:[.92,.17,68],'fx/emit':{glow:4,dust:1,out:5,lasts:.19},ends:time.now+.12,passable:true});return true}let cap=t?.filler;if(cap)t=t.at.parent;if(t?.safetyGlass){crack(t,n,h);return true}let wheel=t?.rolling!==undefined?t:null;let part=t?.coach!==undefined?t:null;if(part)t=t.at.parent;if(t?.rolling!==undefined)t=t.at.parent;if(t?.motorArt===undefined)return false;if(!t.ruined&&!wheel)punctureTank(t,h,cap);if(t.ruined||tireHit(t,h,wheel))return true;if(part){let r=t.rotation,c=Math.cos(r.y),s=Math.sin(r.y),x=h.x-t.at.x,z=h.z-t.at.z;dent(part,{x:x*c-z*s,y:h.y-t.at.y,z:x*s+z*c,nx:h.nx*c-h.nz*s,ny:h.ny,nz:h.nx*s+h.nz*c})}else dent(t,h);let dx=h.x-t.at.x,dz=h.z-t.at.z,c=Math.cos(t.rotation.y),s=Math.sin(t.rotation.y);let prior=t.harm||0;wound(t,n,dx*s+dz*c,dx*c-dz*s,h.y-t.at.y,part);if(t.harm>prior)objectHit(t,t.harm-prior);return true}
 // Local engine seams, then secondary fuel/cabin fire outlets. Parent the source, not released smoke.
 const vents={44:[[.052,.086,-.15],[-.059,.084,-.136],[.04,.088,.15]],
  42:[[0,2.4,-9.1],[-4.32,3.64,-2.8],[4.32,3.64,-2.8]],
@@ -38,7 +39,7 @@ const vents={44:[[.052,.086,-.15],[-.059,.084,-.136],[.04,.088,.15]],
 function zone(t,i,boat){return [t,...(vents[t.motorArt]||[[0,.1,0],[0,.14,0],[0,.2,0]])[i%3]]}
 function outlet(t,i){let [x,y,z]=(vents[t.motorArt]||[[0,.1,0],[0,.14,0],[0,.2,0]])[i%3],r=t.rotation,c=Math.cos,s=Math.sin,u=x*c(r.z)-y*s(r.z),h=y*c(r.z)+x*s(r.z),v=z*c(r.x)+h*s(r.x);return [t.at.space,t.at.x+u*c(r.y)+v*s(r.y),t.at.y+h*c(r.x)-z*s(r.x),t.at.z+v*c(r.y)-u*s(r.y)]}
 export function pressure(space,x,y,z,r,strength=168,source=null){
- burstNear(x,y,z,r*.59,space)
+ if(space===21)blastDC(x,y,z,r,strength);burstNear(x,y,z,r*.59,space)
  for(let car of near([space,x,y,z],r+6,'motorArt')){
  if(car===source||car.ruined||car.fuse)continue
  const f=byId.get(car.motorArt);if(!f)continue

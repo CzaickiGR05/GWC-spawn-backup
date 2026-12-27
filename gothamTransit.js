@@ -23,8 +23,8 @@ function place(c){let {a,b,next:n,s,car}=c,dx=(b.x-a.x)/120,dz=(b.z-a.z)/120,ex=
 function obstruction(p,x,z,dx,dz,y,width){let o=p.voyage.seat||p;if(Math.abs(o.at.y-y)>width+2)return 999;let u=o.at.x-x,v=o.at.z-z,r=u*dx+v*dz;return r>0&&Math.abs(u*dz-v*dx)<width+(o===p?0:2)?r-(o===p?0:3):999}
 export function transit(p,t,street,put,air){if(!nodes.size)init(street,put,air);let dt=Math.min(.08,Math.max(0,t-last));last=t
 let lanes=new Map(),busy=new Set()
-for(let c of cars){if(c.car.lifted)continue;let id=c.a.key+':'+c.b.key;if(!lanes.has(id))lanes.set(id,[]);lanes.get(id).push(c);if(c.s>100)busy.add(c.b)}
-for(let c of cars){let {a,b,car,s}=c;if(car.lifted)continue
+for(let c of cars){if(c.car.lifted||c.car.crashDC)continue;let id=c.a.key+':'+c.b.key;if(!lanes.has(id))lanes.set(id,[]);lanes.get(id).push(c);if(c.s>100)busy.add(c.b)}
+for(let c of cars){let {a,b,car,s}=c;if(car.lifted||car.crashDC)continue
 let dx=(b.x-a.x)/120,dz=(b.z-a.z)/120,limit=c.cruise,gap=999
 if(s>74&&c.turn)limit=Math.min(limit,Math.sqrt(25+6*Math.max(0,104-s)))
 for(let f of lanes.get(a.key+':'+b.key))if(f.s>s)gap=Math.min(gap,f.s-s-7)
@@ -35,7 +35,7 @@ let r=car.rotation.y;gap=Math.min(gap,obstruction(p,car.at.x,car.at.z,Math.sin(r
 limit=Math.min(limit,Math.sqrt(7*Math.max(0,gap)),Math.max(0,gap*1.4));let braking=limit<c.speed-.45||limit<1
 c.speed+=Math.max(-dt*6,Math.min(dt*2.6,limit-c.speed));c.s+=Math.min(Math.max(0,gap),dt*c.speed);if(c.s>100)busy.add(b)
 if(c.s>=136){c.s-=120;c.a=b;c.b=c.next;choose(c)}place(c);let model=braking?(c.kind>=240?c.kind+20:c.kind-11):c.kind;if(car.dcForm!==model)car.dcForm=model}
-for(let o of boats){let {x,z,w,d,hull:b}=o,u=-w*Math.sin(o.a),v=d*Math.cos(o.a),len=Math.hypot(u,v),dx=u/len,dz=v/len,free=obstruction(p,b.at.x,b.at.z,dx,dz,1,6)
+for(let o of boats){if(o.hull.crashDC||o.hull.lifted)continue;let {x,z,w,d,hull:b}=o,u=-w*Math.sin(o.a),v=d*Math.cos(o.a),len=Math.hypot(u,v),dx=u/len,dz=v/len,free=obstruction(p,b.at.x,b.at.z,dx,dz,1,6)
 for(let f of boats)if(f!==o&&f.x===x){let q=(f.a-o.a+tau)%tau;if(q<1)free=Math.min(free,q*Math.min(w,d))}
 let want=Math.min(6,2.4+3.6*Math.abs(Math.sin(o.a)),Math.max(0,(free-(x>1100?65:19))*.32));o.speed+=(want-o.speed)*dt*1.5;o.a=(o.a+o.speed*dt/len)%tau;b.at.x=x+w*Math.cos(o.a);b.at.z=z+d*Math.sin(o.a);b.at.y=.16*Math.sin(t*1.3+x);b.rotation.y=Math.atan2(u,v);b.rotation.x=.021*Math.sin(t*1.6+z);b.rotation.z=.036*Math.cos(t+x)}
 }

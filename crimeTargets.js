@@ -1,3 +1,4 @@
+import {blastDC,smashDC} from './impactDC'
 // Local to the player like Gotham traffic. Never hand a Gotham target to story space 21.
 import {raycast} from 'lib/ray'
 import {earnUM} from './umRate'
@@ -12,7 +13,12 @@ export function sight(p){let c=mainCamera,r=c.rotation.y,k=c.rotation.x,a=c.at,b
  if(l>0&&d<104&&score<1.13&&score<best&&lineClear(a,{x:b.x,y:b.y+1,z:b.z},p)){mark=o;best=score}}
  return mark}
 export function intervene(p){let e=p.gcpd;if(!e||e.cleared||e.engaged||!onBeat(p))return;e.engaged=true;e.since=e.age;e.canUse=false;p.gothamFight=true;e.fresh=true}
-export function intent(p,I,full){let e=p.gcpd;if(!e||e.cleared||!onBeat(p))return
+export function intent(p,I,full){let e=p.gcpd;if(!onBeat(p))return
+ if(full&&I.ultimate)blastDC(p.at.x,p.at.y,p.at.z,15,210)
+ else if(I.fight||I.fire||I.trick){let now=time.now,cam=mainCamera,melee=I.fight,k=melee?0:cam.rotation.x,r=cam.rotation.y,x=-sin(r)*cos(k),y=sin(k),z=-cos(r)*cos(k),a=melee?p.at:cam.at
+  if(!(p.carPunch>now)){let h=raycast([21,a.x,a.y,a.z],[x,y,z],melee?3.35:120,p),power=melee?(p.motion.move.airborne?89:43):I.trick?25:21
+   if(h?.thing&&smashDC(h.thing,power,x*power*.116,z*power*.116,{x:h.x,y:h.y,z:h.z}))p.carPunch=now+(melee?.26:.18)}}
+ if(!e||e.cleared)return
  if(full&&I.ultimate)e.ultAt=time.now
  if(e.engaged||!(I.fire||I.trick||I.ultimate&&full||I.fight&&p.motion.move.airborne))return
  let a=p.at;for(let o of suspects(p)){let b=o.at;if(H(b.x-a.x,b.y+1-a.y,b.z-a.z)<(I.ultimate&&full?19:I.fire?12:8)&&lineClear(a,{x:b.x,y:b.y+1,z:b.z},p)){intervene(p);break}}

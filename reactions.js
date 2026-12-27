@@ -1,3 +1,4 @@
+import {sweepDC} from './crossingDC'
 import {sound as surfAudio} from './heroMix'
 import {level as tideAt} from 'lib/water'
 import {pavement} from './chassis'
@@ -77,6 +78,7 @@ export function expression(p,b){let m=p.motion.move,v=p.voyage,t=time.now
  for(let d of [-1,1]){let side=d===1?'right':'left',s=d*sin(phase);pose(b,side+'UpperArm',swim?1.4+s*(panic?.58:1.24):air?.64+.29*d:.69,0,-d*(swim?.95:air?1.03:.25),w);pose(b,side+'LowerArm',swim?.82+.44*s:.66,0,0,w)}b.emotePose=true}
 // Sweep the bumper and sides along this accepted movement, including reverse and drift.
 export function pedImpact(car,X,Z,a,v,u,def){
+ if(car.at.space===21)return sweepDC(car,X,Z,a,v,u,def)
  let speed=hypot(v,u),loss=1;if(speed<.02)return loss
  let s=sin(a),c=cos(a),b=car.at,dx=X-b.x,dz=Z-b.z,du=dx*c-dz*s,dv=-dx*s-dz*c,w=def.w+.265,l=def.l+.247
  for(let t of near(car,l+3+hypot(dx,dz),'locals')){
