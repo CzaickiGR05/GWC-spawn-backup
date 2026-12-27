@@ -3,7 +3,7 @@ import {build,material} from 'lib/mesh'
 import {textures} from './staffPrint'
 export {textures}
 export {attributes} from 'lib/mesh'
-export const schema='bool',local=true,bounds=20
+export const schema='bool',local=true
 export const surfaces={wallpaper:interiorPBR.stone,veneer:interiorPBR.walnut,carpet:interiorPBR.fabric}
 export const shader=material(surfaces,textures,0)
 export function mesh(m){build(m,g=>{

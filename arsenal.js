@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=460
+export const schema='u8'
 export const surfaces={carrierTar:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
 // Moving turbine shutters shouldn't strobe across Manhattan. Keep the housing and deck shadows.
 export const shader=material(surfaces)+`

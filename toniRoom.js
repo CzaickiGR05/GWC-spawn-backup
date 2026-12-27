@@ -2,7 +2,7 @@ import {interiorPBR} from './materialPool'
 import {toniPrint,rects} from './toniArt'
 import {material,build} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',local=true,bounds=38
+export const schema='u8',local=true
 export const textures={toniAtlas:toniPrint,toniLogo:{source:'cdn/value.97cf4984bdd0241c57a5d86b80319a2f89c22eeeb7bea5a9c88f4bb28ce9383c.png'}}
 export const surfaces={toniOak:interiorPBR.walnut,toniMortar:interiorPBR.brick}
 export const shader=material(surfaces,textures,.48,{fragment:`

@@ -2,7 +2,7 @@ import {build,material} from 'lib/mesh'
 import {column} from './land/ground'
 import {sound} from './heroMix'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=420
+export const schema='u8'
 export const surfaces={tura:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',basaltG:'cdn/texture-charcoal-blue-grey-roof-slate-shingles.png.pbr.json'}
 export const shader=material(surfaces).replace('return Painted_(',`if(giza(c.thing)==1.){let q=c.at.xz-vec2f(-5200.,6000.);let i=floor((c.at.y-12.+.001)/.68);let p=select(q.y,q.x,abs(q.y)>abs(q.x));let u=p/1.72+.577*i;let v=fract((c.at.y-12.)/.68);let seam=min(abs(fract(u)-.5)*1.72,min(v,1.-v)*.68);color=(color+.12)*vec3f(1.22,.96,.68)*(.88+.12*sin(floor(u+.5)*31.+i*52.)-.54*exp(-seam*42.));}return Painted_(`)
 export function plateau(){function put(giza,x,y,z,s=1,a=0){spawn({ny:true,giza,at:[7,x-5200,y,z+6000],rotation:[0,a,0],size:[s,s,s],passable:false,"physics/body":{kinematic:true,shape:"mesh"}})}

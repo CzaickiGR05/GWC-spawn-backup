@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=50
+export const schema='bool'
 const surfaces={walnut:'cdn/texture-polished-dark-walnut-parquet.png.pbr.json'}
 export const shader=material(surfaces)
 export function mesh(m){build(m,g=>{

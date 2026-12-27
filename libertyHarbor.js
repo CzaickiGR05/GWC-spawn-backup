@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=260
+export const schema='bool'
 export const shader=material().replace('return Painted_(color,',`let f=c.at.xy+c.at.z*vec2f(.62,.35);color*=.71+.38*grained(f*.012).r+.21*grained(f*.102).g;if(c.at.y<47.&&abs(c.normal.y)<.4&&fract(c.at.y/.77)<.05){color*=.59;}return Painted_(color,`)
 export function mesh(m){build(m,g=>{
 let pat=[.63,.082,167],light=[.71,.078,166],deep=[.42,.058,176],stone=[.68,.043,81],trim=[.8,.032,78],iron=[.26,.025,222],gold=[.87,.16,79],t=Math.PI*2

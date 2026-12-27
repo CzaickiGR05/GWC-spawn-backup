@@ -1,7 +1,7 @@
 import {build,material} from 'lib/mesh'
 import {pass,crown} from './crownRoad'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=780
+export const schema='u8'
 export const surfaces={royalStone:'cdn/texture-cracked-weathered-mossy-concrete.png.pbr.json',royalSlate:'cdn/texture-charcoal-blue-grey-roof-slate-shingles.png.pbr.json',royalBrick:'cdn/texture-weathered-new-york-red-brick-mortar.png.pbr.json'}
 export const shader=material(surfaces)
 export function mesh(m,l,t){build(m,g=>{

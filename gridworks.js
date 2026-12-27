@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=920
+export const schema='bool'
 export const shader=material()
 export function mesh(m){build(m,g=>{
 const G=[.363,.06,170],W=[.84,.012,247],M=[.601,.029,247],D=[.286,.02,225],R=[.56,.163,38],Y=[.827,.14,78],B=[.456,.062,229],P=[.638,.013,85],pi=Math.PI

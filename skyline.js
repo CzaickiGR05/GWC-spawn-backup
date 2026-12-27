@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',local=true,bounds=32,shader=material({}, {},0)
+export const schema='u8',local=true,shader=material({}, {},0)
 const {sin,cos,PI,abs}=Math
 const tau=2*PI,N=16,period=38
 export function mesh(m,l,t){build(m,g=>{

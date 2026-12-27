@@ -4,7 +4,7 @@ import {build,material} from 'lib/mesh'
 import {textures,paper} from './closingArt'
 export {attributes} from 'lib/mesh'
 export {textures}
-export const schema='u8',local=true,bounds=42
+export const schema='u8',local=true
 export const surfaces={stucco:interiorPBR.stone,counter:interiorPBR.walnut,felt:interiorPBR.fabric}
 export const shader=material(surfaces,textures,.46)
 export function mesh(m,l,t){build(m,g=>{

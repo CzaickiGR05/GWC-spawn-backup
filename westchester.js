@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=220
+export const schema='bool'
 const seal=new OffscreenCanvas(1536,800),ctx=seal.getContext('2d')
 ctx.fillStyle='#483819';ctx.fillRect(0,0,1536,800);ctx.textAlign='center';ctx.shadowColor='#100b04';ctx.shadowBlur=7;ctx.shadowOffsetY=6;ctx.fillStyle='#f9ce82';for(let [s,y,h] of [["XAVIER’S SCHOOL",316,123],['FOR',407,84],['GIFTED YOUNGSTERS',509,99],['1407 GRAYMALKIN LANE, SALEM CENTER',629,49],['WESTCHESTER COUNTY, NEW YORK',690,49]]){ctx.font=`bold ${h}px Georgia,serif`;ctx.fillText(s,768,y,1260)}
 export const textures={salemSeal:{source:seal}}

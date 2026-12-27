@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=140,shader=material()
+export const schema='bool',shader=material()
 export function mesh(m){build(m,g=>{
 let cold=[.82,.071,224],dark=[.236,.046,252],steel=[.48,.044,257],pi=Math.PI
 function mat(c){g.color(...c);g.roughness(.22);g.metalness(.56);g.emissive(...cold,c===cold?1.3:c===steel?.021:.011+c[0]*c[0]*.29)}

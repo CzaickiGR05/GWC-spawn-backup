@@ -6,7 +6,8 @@ import {sites,lots,links,elevation,coasts} from './dcAtlas'
 import {sound} from 'lib/sound'
 let root=[],live=new Map(),active={},mix=[],street=[],signal,clock,wheel,umbrella,slide=0,stamp=0,traffic=[]
 const hint=spawn({style:"display:none",text:"",press:{}}),tracks=["cdn/music-credits-epic-orchestral-5fzvs19l.mp3","cdn/sfx-coastal-city-wind-and-distant-sirens-loop.mp3","cdn/music-urgent-heroic-drums-brass-combat-loop.mp3","cdn/music-smoky-jazz-noir-club-loop.mp3","cdn/sfx-rain-on-asphalt-distant-foghorn-loop.mp3","cdn/sfx-cavernous-water-drips-echo-loop.mp3"]
-function put(a,i,x,y,z,r=0){let b=spawn({at:[21,x,y,z],rotation:[0,r,0],passable:i===110||i===177||i>=26&&i<=31,dcForm:i});a.push(b);return b}
+function put(a,i,x,y,z,r=0){if(!r&&x===-780&&z===-660&&y===38){let group=[0,195,198,199].indexOf(i);if(group>=0){let unit;for(let c=0;c<4;c++)unit=put(a,300+group*4+c,x+(c&1?12:-12),y,z+(c&2?8:-8));return unit}}
+let b=spawn({at:[21,x,y,z],rotation:[0,r,0],passable:i===110||i===177||i>=26&&i<=31,dcForm:i});a.push(b);return b}
 function block(a,x,y,z,w,h,d,rotation=0,draw=false){let t=spawn({at:[21,x,y,z],size:[w,h,d],rotation:[0,rotation,0],passable:false,'physics/body':{shape:'box',fixed:true},color:[.38,.03,248],earthLife:true,...(draw?{'shape/box':true}:{})});a.push(t);return t}
 export const schema='bool',local=true
 function retire(){
@@ -55,6 +56,7 @@ if(k==='manor')return
 let sign=k==='club'||k==='neon',bridge=k==='bridge',turn=bridge&&(z===600||z===-600)?1.570796:0
 put(a,200+sites.indexOf(o),x+(bridge?(turn?0:10):sign?0:-14),sign?15:bridge?12.5:9.5,z+(bridge?(turn?10:0):sign?25.95:32),turn)}
 export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage,carried=v?.seat?.at||p?.deck?.boat?.at,here=carried||p?.at;if(!p||here.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if((!p.solidSurvey||!p.gradedThicket||!p.clearedCrossings)&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.clearedCrossings=true;p.solidSurvey=true;p.gradedThicket=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
+if(root.length&&!p.wingCull){for(let j=root.length-1;j>=0;j--){let b=root[j];if(b.at?.x===-780&&b.at.z===-660&&b.at.y===38&&[0,195,198,199].includes(b.dcForm)){put(root,b.dcForm,-780,38,-660);root.splice(j,1);destroy(b)}}p.wingCull=true}
 if(!p.shoreSwept){for(let b of having("dcForm","at"))if(b.at.space===21&&[186,176,188].includes(b.dcForm)&&b.at.x< -740&&b.at.z<0)destroy(b);p.shoreSwept=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
 if(!p.manorUnmarked){for(let b of having('dcForm','at'))if(b.at.space===21&&b.dcForm===200)destroy(b);p.manorUnmarked=true}if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=here,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false

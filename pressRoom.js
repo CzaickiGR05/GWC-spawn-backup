@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=70
+export const schema='bool'
 const fronts=new OffscreenCanvas(1536,704),ctx=fronts.getContext('2d')
 for(let i=0;i<3;i++){let x=i*512;ctx.fillStyle='#ecdfc5';ctx.fillRect(x,0,512,704);ctx.fillStyle='#a82821';ctx.fillRect(x+19,24,474,79);ctx.textAlign='center';ctx.font='bold 59px Georgia';ctx.fillStyle='white';ctx.fillText('DAILY BUGLE',x+256,84,443);ctx.fillStyle='#221c19';ctx.font='900 95px Arial';ctx.fillText(['KABOOM!','CITY IN PERIL','WHO IS HE?'][i],x+256,207,457);ctx.fillRect(x+24,224,464,243);for(let j=0;j<32;j++){let h=49+(j*171%173);ctx.fillStyle=j%2?'#5c4a40':'#98816a';ctx.fillRect(x+24+j*14,467-h,14,h);ctx.fillStyle='#e4cf9c';for(let k=0;k<h-15;k+=15)ctx.fillRect(x+26+j*14,473-h+k,5,6)}for(let j=0;j<4;j++)for(let k=0;k<23;k++){ctx.fillStyle='#554d42';ctx.fillRect(x+22+j*119,483+9*k,108-k*j%19,4)}}
 export const surfaces={pressOak:'cdn/texture-deep-walnut-stained-oak-fine-grain.png.pbr.json',pressFloor:'cdn/texture-antique-oak-parquet-diamond-inlay-floor.png.pbr.json'}

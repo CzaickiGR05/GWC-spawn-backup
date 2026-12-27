@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=490
+export const schema='bool'
 export const shader=material().replace('return Painted_(color,',`if(c.at.y>180.19 && c.at.y<180.4 && c.at.x> -2980.){let q=c.at.xz;let grain=fract(sin(dot(floor(q*vec2f(13.,99.)),vec2f(2.13,7.79)))*128.19);let wear=sin(q.x*2.15+sin(q.y*1.57))*sin(q.y*.77+q.x*.81);color*=.94+.12*grain+.08*wear;}if(color.b>color.r*1.6 && color.b<.24){let p=c.at;let r=reflect(normalize(p-camera.at),c.normal);let u=fract(p.y/3.45);let col=fract((p.x*.77+p.z*.62)/1.54);let rnd=fract(sin(floor(p.y/3.45)*19.+floor((p.x*.77+p.z*.62)/1.54)*8.)*141.34);let reflection=mix(vec3f(.019,.035,.061),vec3f(.23,.42,.61),smoothstep(-.28,.45,r.y+.13*sin(17.*r.x)));color=mix(color,reflection,.41)*(.74+.26*rnd);if(u<.065||col<.024){color*=.26;}if(rnd>.988&&u>.26&&u<.71){color+=vec3f(.118,.067,.036);}}return Painted_(color,`)+`
 fn keep(c:VertexOutput)->bool{let a=c.at-vec3f(-3000.,181.,0.);let v=camera.at-vec3f(-3000.,181.,0.);let inside=v.x>18.&&v.x<35.1&&v.y>0.&&v.y<11.9&&abs(v.z)<14.;return !(inside&&a.y>.45&&a.y<11.6&&a.x>19.&&abs(a.z)>14.&&abs(a.z)<16.1);}`
 export function mesh(m){build({vertex(x,y,z,...a){m.vertex(x,y+14*Math.min(1,Math.max(0,(y-12)/104)),z,...a)}},g=>{

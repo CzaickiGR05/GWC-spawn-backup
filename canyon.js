@@ -1,7 +1,7 @@
 import {build,material} from 'lib/mesh'
 import {west,routeZ} from './pacific'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=54
+export const schema='u8'
 export const shader=material({}).replace('return Painted_(',`let uvCA=vec2f(c.at.x+c.at.z,c.at.y);let patchCA=grained(uvCA*.071);color*=.88+.18*patchCA.x+.07*grained(uvCA*2.).y;if(c.metalness>.36){let ref=reflect(normalize(c.at-camera.at),normal);color=color*.38+mix(vec3f(.027,.039,.032),vec3f(.24,.41,.53),smoothstep(-.14,.37,ref.y+.16*patchCA.x));}else{color*=.91+.09*fract(c.at.y*4.);color*=.7+.3*smoothstep(35.,36.3,c.at.y);}return Painted_(`.replace('c.metalness','metalness'))
 export function village(){let seed=12;function r(){seed=seed*16807%2147483647;return seed/2147483647}
 function put(k,x,z,a=0,s=1){if(Math.abs(x+6840)<65&&z>914&&z<1019)return;x+=400;z-=240;let y=west(x,z);if(y<.5)return;spawn({ny:true,canyon:k,at:[7,x,y,z],rotation:[0,a,0],size:[s,s,s],passable:k>=10,...k<10?{'physics/body':{kinematic:true,shape:'mesh'}}:{}})}

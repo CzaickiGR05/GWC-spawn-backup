@@ -3,7 +3,7 @@ import {build,material} from 'lib/mesh'
 import {textures,dinner} from './toniSetting'
 export {textures}
 export {attributes} from 'lib/mesh'
-export const local=true,schema='u8',bounds=3
+export const local=true,schema='u8'
 export const surfaces={toniHide:interiorPBR.leather,toniBend:interiorPBR.walnut}
 export const shader=material(surfaces,textures,0,{recolor:['toniHide','toniBend'],normalScale:.36,fragment:`
  if(roughness<.38){let pos=c.at-vec3f(at_x(c.thing),at_y(c.thing),at_z(c.thing));

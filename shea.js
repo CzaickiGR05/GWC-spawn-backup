@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=340
+export const schema='bool'
 let board=new OffscreenCanvas(2048,768),ctx=board.getContext('2d');ctx.fillStyle='#10191e';ctx.fillRect(0,0,2048,768)
 function title(t,x,y,h,c='#ffca6b'){ctx.font=`900 ${h}px monospace`;ctx.textAlign='center';ctx.fillStyle=c;ctx.fillText(t,x,y)}
 title('S H E A   S T A D I U M',1024,112,104,'#fcf6df');title('         1 2 3 4 5 6 7 8 9   R H E',1024,247,84,'#a9cbea');title('VISITOR  0 0 1 0 0 0 0       1 4 0',1024,362,84);title('NEW YORK 0 0 0 2 0 0         2 6 1',1024,470,84);title('BALL   2     STRIKE   1     OUT   2',1024,625,78,'#fcf6df');title('F L U S H I N G     •     Q U E E N S',1024,725,49,'#84c2ed');for(let i=0;i<2048;i+=6){ctx.fillStyle='#0005';ctx.fillRect(i,0,2,768);ctx.fillRect(0,i,2048,2)}

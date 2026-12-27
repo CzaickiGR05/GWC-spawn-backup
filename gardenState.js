@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=670
+export const schema='u8'
 export const surfaces={njBrick:'cdn/texture-weathered-new-york-red-brick-mortar.png.pbr.json',njSlate:'cdn/texture-charcoal-blue-grey-roof-slate-shingles.png.pbr.json',njOx:'cdn/texture-weathered-dark-rusted-industrial-steel-with-peeling-black-paint.png.pbr.json',njRock:'cdn/texture-cracked-weathered-mossy-concrete.png.pbr.json'}
 export const shader=material(surfaces)
 export function mesh(m,l,t){build(m,g=>{

@@ -1,7 +1,7 @@
 export const detailRange=[1,1]
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=132
+export const schema='bool'
 export const shader=material().replace('return Painted_(color,',`let p=c.at.xy+c.at.zz*vec2f(.75,.1);color*=.77+.32*grained(p*.021).g+.16*grained(p*.11).r;if(color.r>.26&&fract(c.at.y/.62)<.035&&abs(c.normal.y)<.1){color*=.7;}return Painted_(color,`)
 export function mesh(m){build(m,g=>{
 let limestone=[.77,.035,83],white=[.87,.032,88],dark=[.23,.021,215],copper=[.49,.07,170],glass=[.36,.07,235],brass=[.76,.129,82]

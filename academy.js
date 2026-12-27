@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=125
+export const schema='bool'
 export const surfaces={oakHall:'cdn/texture-deep-walnut-stained-oak-fine-grain.png.pbr.json',parquetHall:'cdn/texture-antique-oak-parquet-diamond-inlay-floor.png.pbr.json',rugHall:'cdn/texture-ornate-wine-red-persian-rug-gold-flowers.png.pbr.json'}
 export const shader=material(surfaces).replace('return Painted_(color,',`color+=vec3f(.024,.011,.005);return Painted_(color,`)
 export function mesh(m){build(m,g=>{

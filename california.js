@@ -5,7 +5,7 @@ import {build,material} from 'lib/mesh'
 import {west,routeZ} from './pacific'
 import {sound} from './heroMix'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=250
+export const schema='u8'
 export const surfaces={caRock:'cdn/texture-weathered-golden-desert-limestone.png.pbr.json',caSteel:'cdn/texture-faded-old-cracked-asphalt-with-gravel.png.pbr.json'}
 export const shader=material(surfaces).replace('return Painted_(',`let partCA=california(c.thing);let panelCA=vec2f(c.at.x+c.at.z,c.at.y);let fleck=grained(panelCA*.33).x;color*=.91+.11*fleck+.065*grained(panelCA*5.).x;
 if(partCA==1.&&roughness>.38&&roughness<.85&&color.r>color.b*1.7){let grainCA=grained(vec2f(panelCA.x*1.8,c.at.z*.071+c.at.y*.12));color*=.68+.58*grainCA.y+.11*sin(panelCA.x*56.+grainCA.x*9.);}

@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=45,shader=material()
+export const schema='u8',shader=material()
 export function mesh(m,l,t){build(m,g=>{
 let k=t.stoop,d=[.24,.015,253],br=[.4,.071,42],rust=[.49,.084,44],gr=[.374,.08,158],y=[.81,.16,77],r=[.58,.184,29],w=[.89,.022,87],st=[.57,.026,231],b=[.43,.125,249]
 function ring(c,a,h){g.color(...c);let u=a.map(([x,y,z])=>[x,y+h,z]);for(let i=0;i<a.length;i++){let j=(i+1)%a.length;g.quad(a[i],a[j],u[j],u[i])}for(let v of [a,u])for(let j=2;j<a.length;j++)g.tri(v[0],v[j-1],v[j])}

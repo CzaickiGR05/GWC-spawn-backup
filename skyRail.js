@@ -1,7 +1,7 @@
 import {pose,lap} from './circuit'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',local=true,bounds=110,shader=material({}, {},0)
+export const schema='bool',local=true,shader=material({}, {},0)
 export function mesh(m){build(m,g=>{
  function section(s,u,h){let {x,y,z,b,yaw,pitch}=pose(s),r=u*Math.cos(b)-h*Math.sin(b),v=u*Math.sin(b)+h*Math.cos(b);return [x-42+Math.cos(yaw)*r+Math.sin(yaw)*v*Math.sin(pitch),y-20+v*Math.cos(pitch),z+22-Math.sin(yaw)*r+Math.cos(yaw)*v*Math.sin(pitch)]}
  function plank(s,e,l,r,a,b){let end=t=>[section(t,l,a),section(t,r,a),section(t,r,b),section(t,l,b)],p=end(s),q=end(e);for(let i=0;i<4;i++){let j=(i+1)%4;g.quad(p[i],p[j],q[j],q[i])}g.quad(...p);g.quad(...q.reverse())}

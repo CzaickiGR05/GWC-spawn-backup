@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=520
+export const schema='bool'
 export const shader=material().replace('return Painted_(color,',`let p=c.at;let n=c.normal;let coord=select(select(p.xy,p.zy,abs(n.x)>.7),p.xz,abs(n.y)>.7);let grain=fract(sin(dot(floor(coord*58.),vec2f(18.61,3.9)))*652.);color*=.89+.18*grain;
 if(color.b>color.r*1.65 && abs(n.y)<.7){let ray=reflect(normalize(p-camera.at),n);let h=smoothstep(-.14,.23,ray.y+.046*sin(ray.x*41.));let q=fract(coord/vec2f(1.72,3.36));let tinting=fract(sin(dot(floor(coord/vec2f(1.72,3.36)),vec2f(1.27,41.)))*187.);color=mix(vec3f(.011,.038,.043),vec3f(.28,.45,.52),h)*(.52+tinting*.33);if(min(q.x,q.y)<.03){color*=.18;}}
 else if(color.r>.36){let q=fract(coord/vec2f(2.52,1.27));color*=.68+.32*smoothstep(.0,.014,min(q.x,q.y));}return Painted_(color,`)

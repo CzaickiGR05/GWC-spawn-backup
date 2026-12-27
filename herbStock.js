@@ -3,7 +3,7 @@ import {build,material} from 'lib/mesh'
 import {textures,inks} from './herbPrint'
 export {attributes} from 'lib/mesh'
 export {textures}
-export const schema='u8',local=true,bounds=6
+export const schema='u8',local=true
 export const surfaces={hwood:interiorPBR.walnut,hcloth:interiorPBR.fabric}
 export const shader=material(surfaces,textures,0)
 export function mesh(m,lod,t){build(m,g=>{

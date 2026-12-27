@@ -3,7 +3,7 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 import {surfaces} from './fief'
 export {surfaces}
-export const schema='u8',bounds=340,shader=material(surfaces)
+export const schema='u8',shader=material(surfaces)
 export function port(add,lamp){for(let i=0;i<=10;i++){let x=102+i*120;spawn({ny:true,quayEast:i,at:[7,x-9000,0,0],passable:false})}
 for(let i=0;i<6;i++)add(4+i%3,1309+21*(i%3),2,i<3?79:163,i<3?0:Math.PI)
 for(let x=134;x<1360;x+=92){add(7,x,Y(x),Z(x)+8);lamp(x,Y(x)+4,Z(x)+8,16)}lamp(1442,24,61,35);for(let z of [77,117,165])lamp(1380,7,z,21)}

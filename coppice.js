@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=38,shader=material()
+export const schema='u8',shader=material()
 export function mesh(m,l,t){build(m,g=>{
 let k=t.coppice,s=k+71,r=()=> (s=s*16807%2147483647)/2147483647
 if(k<4){

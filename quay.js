@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=9,shader=material()
+export const schema='bool',shader=material()
 export function mesh(m){build(m,g=>{
 function section(x,w,points){let a=points.map(([y,z])=>[x-w/2,y,z]),b=points.map(([y,z])=>[x+w/2,y,z]);for(let j=0;j<a.length;j++){let k=(j+1)%a.length;g.quad(a[j],a[k],b[k],b[j]);if(j>0&&k){g.tri(a[0],a[j],a[k]);g.tri(b[0],b[j],b[k])}}}
 g.color(.62,.016,83);section(0,3.99,[[-.27,-.36],[.22,-.36],[.29,-.29],[.29,.29],[.22,.36],[-.27,.36]])

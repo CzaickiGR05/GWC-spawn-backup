@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const surfaces={ore59:'cdn/texture-stone.png.pbr.json',deck59:'cdn/texture-iron.png.pbr.json'},shader=material(surfaces,{},0,{recolor:['ore59','deck59']}),schema='u8',local=true,bounds=520
+export const surfaces={ore59:'cdn/texture-stone.png.pbr.json',deck59:'cdn/texture-iron.png.pbr.json'},shader=material(surfaces,{},0,{recolor:['ore59','deck59']}),schema='u8',local=true
 export const caps=[[0,0,41],[-52,0,15],[52,0,15],[0,-120,22]]
 export function mesh(m,l,t){build(m,g=>{let k=t.mRock,steel='#485570',ink='#141932',ruby='#ad163e',neon='#d468ff',ice='#56caff',gold='#ffbb47',P=Math.PI,{cos,sin}=Math
 function paint(c){g.color(c).metalness(.58).roughness(.36);if([gold,ice,neon].includes(c))g.emissive(c,2);return g}

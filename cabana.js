@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',local=true,shader=material(),bounds=12
+export const schema='u8',local=true,shader=material()
 export function mesh(m,l,t){build(m,g=>{let k=t.cabana,c=['#ed4937','#16b9bb','#ffaf20','#386db6'][k%4],w='#fff3d4',r='#cc251c',b='#213747',B=(c,x,y,z,u,v,d)=>g.color(c).box([x-u/2,y-v/2,z-d/2],[x+u/2,y+v/2,z+d/2],.009),L=(c,a,b,d)=>g.color(c).cylinder(a,b,d,d,10),S=Math.sin,C=Math.cos
 if(k<4){L(w,[0,-.23,0],[0,2.49,0],.036);for(let j=0;j<16;j++){let a=j*Math.PI/8;g.color(j%2?w:c).parametric((u,v)=>[1.65*v*S(a+u*.393),2.46-.6*v*v+.12*S(u*3.14)*v,1.65*v*C(a+u*.393)],5,5)}B(c,1,.07,0,.94,.03,1.9);for(let i of [-1,1])B(w,1,.09,i*.76,.94,.01,.09);B(c,-.68,.18,0,.67,.4,.45);B(w,-.68,.405,0,.7,.07,.47);g.color(c).torus([-.6,.15,1],[0,1,0],.44,.13)}
 if(k===4){for(let j=0;j<17;j++)B(j%2?'#c39260':'#b98652',0,.075*j,-j*.39,4,.16,.42);for(let d of [-2,2]){L(w,[d,1,0],[d,2.3,-6],.05);for(let i=0;i<4;i++)L(w,[d,.4*i,-2*i],[d,1+.43*i,-2*i],.055)}}

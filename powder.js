@@ -42,13 +42,23 @@ export const vertexCount=6,instances=(detail)=>detail<.7?216*216+190*190:432*432
 export const shader=`var<storage,read> driftCut:array<f32>;var<storage,read> driftBase:array<f32>;
 struct VertexOutput{at:vec3f,packSnow:f32}
 fn driftH(p:vec2f)->f32{let a=vec2u(vec2i(floor(p))+vec2i(19200))%192u;return driftBase[a.x+192u*a.y];}
+fn inFrame_powder(point:vec3f,radius:f32)->bool{
+ let rel=point-camera.at;
+ let z=dot(rel,camera.forward);
+ let slope=tan(camera.fov*.5)*vec2f(camera.resolution.x/camera.resolution.y,1.);
+ let offset=abs(vec2f(dot(rel,camera.right),dot(rel,camera.up)));
+ return camera.fov<=0. || (z>=-radius && all(offset<=z*slope+radius*sqrt(1.+slope*slope)));
+}
 fn vertex(v:VertexInput,k:Thing,i:u32)->VertexOutput{
  let stepD=select(1u,2u,camera.detail<.7);let n=432u/stepD;
  let center=vec2f(driftBase[36864],driftBase[36865]);let q=quad(v.vertexIndex);var p=vec2f(0.);var d=0.;var h=0.;
  if(i>=n*n){let l=i-n*n;let a=vec2f(f32(l%190u),f32(l/190u))-95.;
  if(all(a>=vec2f(-18.))&&all(a<vec2f(18.))){return VertexOutput(vec3f(0.,-80.,0.),0.);}
+ if(!inFrame_powder(vec3f(center.x+a.x+.5,driftH(center+a),center.y+a.y+.5),3.)){return VertexOutput(camera.at-camera.forward,0.);}
  p=center+a+q;h=driftH(p);
- }else{let a=(vec2u(i%n,i/n)+vec2u(q))*stepD;p=center+(vec2f(a)-216.)/12.;let f=fract(p);
+ }else{let basePt=center+(vec2f(f32(i%n),f32(i/n))*f32(stepD)-216.)/12.;
+ if(!inFrame_powder(vec3f(basePt.x,driftH(basePt),basePt.y),2.)){return VertexOutput(camera.at-camera.forward,0.);}
+ let a=(vec2u(i%n,i/n)+vec2u(q))*stepD;p=center+(vec2f(a)-216.)/12.;let f=fract(p);
  h=mix(mix(driftH(p),driftH(p+vec2f(1,0)),f.x),mix(driftH(p+vec2f(0,1)),driftH(p+1.),f.x),f.y);
  d=driftCut[min(a.x+a.y*432u,186623u)]*(1.-smoothstep(10.,15.,length(p-camera.at.xz)));}
  let y=h-d*clamp(h-4.012,.012,.24)-.48*smoothstep(46.,90.,length(p-camera.at.xz));return VertexOutput(vec3f(p.x,y,p.y),d);}

@@ -1,6 +1,6 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='u8',bounds=90,shader=material()
+export const schema='u8',shader=material()
 export function mesh(m,l,t){build(m,g=>{
 let n=t.districtNY,h=4.61+n*3.35,iron=[.29,.017,244],rim=[.69,.035,80],tile=[.45,.092,34],shade=[[.38,.08,164],[.46,.139,25],[.35,.073,248],[.69,.112,73]][n%4]
 function b(c,x,y,z,w,H,d){g.color(...c);let f=(i,a)=>[x+(i===0||i===3?-w:w)/2,a,z+(i<2?-d:d)/2];for(let i=0;i<4;i++){let j=(i+1)%4;g.quad(f(i,y),f(j,y),f(j,y+H),f(i,y+H))}for(let a of [y,y+H])g.quad(f(0,a),f(1,a),f(2,a),f(3,a))}
