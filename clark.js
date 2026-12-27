@@ -13,18 +13,19 @@ function line(c,P,r){g.color(c).tube(P,r.map(v=>v*.001),8)}
 function mark(c,s,A,r,z=.6){line(c,A.map(([x,y])=>pt(s*x,y,z)),r)}
 function orb(c,x,y,d,a,b,h){g.color(c).sphere([x*.001,y*.001,-d*.001],[a*.001,b*.001,h*.001],24)}
 g.save().scale(open?.976:1,open?.956:1,open?.91:1).metalness(0).roughness(.64)
-if(!eyes){function skull(a,y){if(!open){let x=Math.min(67,row(y)[0]*.97)*sin(a);return pt(x,y)}let [w,f,h]=row(y),x=w*sin(a);if(cos(a)>=0)return pt(x,y);return [x*.001,y*.001,-.001*((h+f)*.5+(f-h)*.5*cos(a))]}
-g.save().texture('features').color('#ffffff').smooth().parametric((u,v)=>{let [x,y,z]=skull((u-.5)*2*PI,v*261-125);return [x,y,z,.506-x/.202,.471-(y+.005)/.265]},168,144);g.restore()
+if(!eyes){function crown(y){return y-.34*max(0,y-63)}
+function skull(a,y){if(!open){let x=Math.min(67,row(y)[0]*.97)*sin(a);return pt(x,y)}let [w,f,h]=row(y),x=w*sin(a);if(cos(a)>=0)return pt(x,y);return [x*.001,y*.001,-.001*((h+f)*.5+(f-h)*.5*cos(a))]}
+g.save().texture('features').color('#ffffff').smooth().parametric((u,v)=>{let [x,y,z]=skull((u-.5)*2*PI,v*261-125);return [x,crown(y*1000)*.001,z,.506-x/.202,.471-(y+.005)/.265]},168,144);g.restore()
 if(open){
 function lock(a,v){let c=cos(a),f=max(0,c),y0=-12+78*Math.min(1,f*1.55)**1.4+min0(c)*65-24*exp(-((f-.19)**2)*210)+f*(3*sin(a*9)-6*cos(5*a)+1.5*sin(23*a));
-let y=y0+(136-y0)*v,angle=a+.24*sin(v*PI),[x,h,z]=skull(angle,y),weight=Math.min(1,v*13),r=(.002+weight*(.007+.002*cos(17*a+6*v+sin(10*a))+.0007*sin(67*a)))*sqrt(1-v);return [x+r*sin(angle),h+.013*v+.003*weight,z-r*cos(angle)]}
+let y=y0+(136-y0)*v,angle=a+.24*sin(v*PI),[x,h,z]=skull(angle,y),weight=Math.min(1,v*13),r=(.002+weight*(.007+.002*cos(17*a+6*v+sin(10*a))+.0007*sin(67*a)))*sqrt(1-v);return [x+r*sin(angle),crown(h*1000+11*v+3*weight)*.001,z-r*cos(angle)]}
 function min0(c){return Math.min(0,c)}
 g.color('#100f16').roughness(.65).parametric((u,v)=>lock((u-.5)*2*PI,v),220,55)
 for(let j=0;j<55;j++){let a=j*2*PI/55;let t=Array.from({length:26},(_,n)=>lock(a+.035*sin(n*.52+j),n*.037));line(j%3?'#14131b':'#19171e',t,t.map((_,n)=>.25+(2+sin(j*34))*sin(n*PI/25)))}
 for(let n=0;n<10;n++){
- let t=n/9,x=-55+t*107,y=66-6*cos(5*x/80)+4*sin(n*5),d=depth(x,y),a=sin(n*3.7)
+ let t=n/9,x=-43+t*90,y=66-6*cos(5*x/80)+4*sin(n*5),d=depth(x,y),a=sin(n*3.7)
  let wave=sample([[x,y,d-6],[x+7,y+5,d+3],[x+8,88+6*a,d+1],[x+2,107+6*a,82-x*x*.012],[x-11,126+3*a,58-x*x*.008],[x-20,136-x*x*.005,19],[x-10,131-x*x*.004,-36]],32,false)
- for(let j=-3;j<=3;j++)line(j===0?'#12121a':j%2?'#191820':'#0f0e14',wave.map(([x,y,z],k)=>[(x+j*2+2*sin(k*.6+j*.13))*.001,y*.001,-z*.001]),wave.map((_,k)=>.1+(j===0?10:9-j*j*.54)*sin(PI*k/32)**.6))
+ for(let j=-3;j<=3;j++)line(j===0?'#12121a':j%2?'#191820':'#0f0e14',wave.map(([x,y,z],k)=>[(x+j*2+2*sin(k*.6+j*.13))*.001,crown(y)*.001,-z*.001]),wave.map((_,k)=>.1+(j===0?10:9-j*j*.54)*sin(PI*k/32)**.6))
 }
 }
 for(let s of [-1,1]){
