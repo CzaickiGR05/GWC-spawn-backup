@@ -128,8 +128,8 @@ export function studioPrint(i,s){return s&&wardrobePrints.get(outfitKey(i,s))}
 export function tileBust(i,s){return (i!==26&&i!==25&&i!==22&&headshots[s.id])||(s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s))}
 const trailPhotos=new Map([])
 // Yellow & Blue uses the studio capture of the current finish.
-export function bust(i,s){if(i>=22)return studioPrint(i,s);if(i===20)return prints[s.slot-1]||cache.get(s);if(i===19)return trailPhotos.get(s.id);if(i===3&&s.parkerRefit)return cache.get(s);if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
-export function backupBust(s){return s.isMogwaiForm===false?null:proofs[s.id]}
+export function bust(i,s){if(i===31&&s?.slot===1)return 'cdn/value.09f4a5af2ea06a9e6397d5f5cc869d6c8005816449874e3b6ec796cf4874a830.webp';if(i>=22)return studioPrint(i,s);if(i===20)return prints[s.slot-1]||cache.get(s);if(i===19)return trailPhotos.get(s.id);if(i===3&&s.parkerRefit)return cache.get(s);if(i===7&&s.lehighRefit)return lehighReframe.get(s);if(i<2)return amityPortraits.get(s);if([0,1,6,7,13].includes(i))return forgedBust.get(s);return (i===13&&thorPhotos[s.slot-2])||s.thumbnailAsset||proofs[s.id]||cache.get(s)||(s.isDefault?stock[i]:null)}
+export function backupBust(s){if(s.id==='superman_dcu_iconic')return 'cdn/value.09f4a5af2ea06a9e6397d5f5cc869d6c8005816449874e3b6ec796cf4874a830.webp';return s.isMogwaiForm===false?null:proofs[s.id]}
 function locate(x,y,k){let d=canvas.height*k/(2*Math.tan(.155)),dy=(y-canvas.height/2)*k
  return [(x-canvas.width/2)*k,50-Math.sin(.112)*d-Math.cos(.112)*dy,-Math.cos(.112)*d+Math.sin(.112)*dy]}
 export function drop(actor){if(!actor)return;if(actor.shield){destroy(actor.shield);actor.shield=null}if(actor.mount){destroy(actor.mount);actor.mount=null}let b=actor.performer;if(b){if(b.heroForge)for(let o of b.shell||[])if(o.at)destroy(o);for(let o of b.bits||[])if(o)destroy(o);destroy(b);actor.performer=null}}
