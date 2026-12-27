@@ -23,8 +23,14 @@ if(k===1){
  if(old||film||west){let r=west?.08:old?.12:.106;metal(ice?'#d6e4ff':'#ffbf24');ball(0,y,z,r,.062,.018);if(pan||ice){coat(mask);ball(0,y,z-.006,r*.91,.052,.014)}bat(y,z-.022,r*.9,.046,ice?'#d2e3f8':pan?'#937445':'#090911')}
  else{if(prime)bat(y,z-.004,.17,.068,'#ffcd64');bat(y,z-.011,prime?.158:dk?.178:toon?.126:.114,prime?.056:dk?.038:.047,'#080912')}
  g.restore();coat(mask,film?'hide':'cloth');form([[.473,.255*w,.108],[.506,.231*w,.126],[.553,.123,.117],[.59,keat?.115:.085,.096],[.682,.084,.088]])
- if(!dk){coat(mask,film?'hide':'cloth');both(()=>{g.parametric((u,v)=>{let a=u*1.98-.64,span=.098+(.235*w+.023)*v;return [span*cos(a),.56-.04*v-.076*v**4+.011*sin(14*a)*v,span*.49*sin(a)-.012]},32,12)})}
- if(bw||old||west){both(()=>g.tube([[0,.523,-.124],[.133,.518,-.109],[.232*w,.487,-.045],[.293*w,.442,.048]],bw?.024:.018,12));if(bw)ball(0,.52,-.123,.028,.025,.023)}
+ // Only the silhouettes with fabric crossing the deltoid get a visible shoulder panel.
+ const drape=({2:[.412,.128,.114,.011],3:[.305,.085,.089,.002],4:[.312,.137,.15,.008],6:[.347,.116,.079,.004],9:[.386,.135,.104,0]})[n]
+ if(drape){let [span,reach,drop,fold]=drape;coat(mask,keat?'hide':'cloth');both(()=>{
+ const panel=(u,v)=>{let x=.025+u*(span-.025),z=-reach*(1-u**5)+v*(.139+reach*(1-u**5)),r=abs(v-.52)*2,d=sin(PI*u),y=.581-.027*u-.019*u**3-drop*u**10-.069*r**2+.018*d+fold*sin(14*v+u*2)*d;
+ return [x,y,z-.013*(1-u)]}
+ g.parametric(panel,44,20);g.tube(Array.from({length:37},(_,j)=>panel(j/36,0)),toon?.002:.005,9)
+ })}
+ if(bw||old||west){both(()=>g.tube([[0,.523,-.124],[.108,.528,-.108],[.178*w,.514,-.057],[.212*w,.506,.048]],bw?.018:west?.009:.013,12));if(bw)ball(0,.52,-.123,.028,.025,.023)}
  if(dk)for(let i=0;i<4;i++)g.torus([0,.56+i*.024,0],[0,1,0],.094,.01,24)
  if(prime||dk||toon||gold){both(()=>{
  coat(toon?'#292937':gold?'#696477':dk?'#161820':'#293645',null)
