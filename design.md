@@ -813,3 +813,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 DC Earth: Comics destination 10 uses space 21, wrestling arena moved to 41. Exploration only. 67 OWLs plus hubs including the Doghouse. My picks: 120m grid, 24s treadmill surge. Enter from Centennial Park; controls E / Triangle / tap by each console. No progress gates.
 
 2026-12-27 — Creator replaces DC Earth with Gotham City, destination 10, Comics / 21. Five islands, 17 OWLs. Clocktower start, manor piano opens lift to signal console, Iceberg jazz and Funland generator. Free roam only; Fortress reserved. My scale pick: 120 m street pitch.
+
+2026-12-27 — Gotham ambient traffic: continuous lane routes, phased crossings and braking; tugs use three harbor circuits and blimps keep separate high patrols. My picks: 30 s signal cycle and 9–14 m/s cruise. Player vehicle physics unchanged.
