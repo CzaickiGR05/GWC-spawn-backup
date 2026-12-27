@@ -6,7 +6,7 @@ export function narrows(g,n,k,{skin,ball,both,form}){
  const sections=[[-135,1,78,78],[-131,25,51,106],[-122,43,13,115],[-104,63,-30,116],[-86,73,-61,115],[-61,77,-81,114],[-32,85,-96,112],[0,85,-102,109],[32,86,-102,109],[66,84,-92,101],[96,70,-72,81],[119,39,-39,48],[127,0,7,7]]
  function row(y,j){let i=1;while(i<sections.length-1&&sections[i][0]<y)i++;let a=sections[i-1],b=sections[i],t=cl((y-a[0])/(b[0]-a[0])),p=sections[max(0,i-2)],q=sections[min(i+1,sections.length-1)];return blend(a[j],b[j],t*t*(3-2*t))+t*(1-t)*((1-t)*(b[j]-p[j])-t*(q[j]-a[j]))*.5}
  function relief(x,y){x=abs(x);return 9*ga((x-46)/23,(y+32)/19)-6*ga((x-59)/19,(y+66)/21)+10*ga((x-31)/28,(y-13-x*.1)/12)-9*ga((x-32)/19,(y+7)/12)+17*ga(x/10,(y+26)/33)+19*ga(x/12,(y+47)/10)+11*ga((x-12)/7,(y+51)/6)+4*ga((x-5)/4,(y+65)/9)+6*ga(x/29,(y+79)/14)-3*ga(x/20,(y+96)/6)+7*ga(x/23,(y+112)/13)-2*ga(x/4,(y+110)/10)}
- function front(x,y){let c=sqrt(max(0,1-(x/row(y,1))**2));return blend(row(y,2),row(y,3),.5+.5*c**.69)+relief(x,y)*c}
+ function front(x,y){let c=sqrt(max(0,1-(x/max(.001,row(y,1)))**2));return blend(row(y,2),row(y,3),.5+.5*c**.69)+relief(x,y)*c}
  function pt(x,y,d=0){return [x,y,-front(x,y)-d]}
  g.scale(.001,.001,.001);g.smooth()
  const dot=(x,y,z,a,b,c)=>ball(x,y,z,a,b,c),strand=(p,r)=>g.tube(p,r,9)
