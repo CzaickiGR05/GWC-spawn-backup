@@ -1,0 +1,2 @@
+export const schema='bool',local=true,vertexCount=6
+export const shader=`fn fragment(c:VertexOutput)->vec4f{let p=c.at.xz;let t=camera.time;let w=sin(p.y*1.7+t*2.+sin(p.x*.52))+sin(p.y*4.-t+sin(p.x*2.))*.32+sin(p.x*7.+p.y*11.+t)*.14;let foam=smoothstep(1.,1.42,w+max(0.,p.y+21.)*.09);return vec4f(mix(mix(vec3f(.01,.59,.57),vec3f(.012,.09,.18),smoothstep(15.,130.,-p.y)),vec3f(.94,1.,1.),foam),1.);}`
