@@ -29,7 +29,7 @@ export function narrows(g,n,k,{skin,ball,both,form}){
  })
  for(let j of [-1,1,0]){paint(fear?'#101015':j===1?'#905046':j?'#a76056':'#452220');g.parametric((u,v)=>{let t=2*u-1,w=1-t*t,x=t*30,y=-80+(jason?4*t*t*t: -2.5*t*t)+1.4*ga((abs(t)-.3)/.26)+w*(j?v*j*(j===1?4.3:7):v*1.7-.85);return pt(x,y,.6+w*(j?3.5*sin(2.45-v*2.4):4))},48,7)}
  if(bare){
- paint('#231a18');function hair(a,v){let y=(jason?-64+6*sin(a*11)-16*ga((a+.14)/.12):-51)+max(0,cos(a))**.67*(121+4*sin(4*a)-6*ga((a+.32)/.26)),t=blend(Math.asin(max(-1,y/144)),PI/2,v),r=max(0,cos(t))**.65;return [(95+3*sin(a*6))*r*sin(a),145*sin(t)+11*sin(v*PI)*cos(a)-7*sin(a)*cos(t),-(115+13*max(0,cos(a)))*r*cos(a)+3]}
+ paint('#231a18');function hair(a,v){let y=(jason?-64+6*sin(a*11)-16*ga((a+.14)/.12):-51)+max(0,cos(a))**.67*(121+4*sin(4*a)-6*ga((a+.32)/.26)),t=blend(Math.asin(max(-1,y/144)),PI/2,v),r=max(0,cos(t))**.65;return [(101+2*sin(a*6))*r*sin(a),145*sin(t)+11*sin(v*PI)*cos(a)-7*sin(a)*cos(t),-(122+10*max(0,cos(a)))*r*cos(a)+3]}
  g.parametric((u,v)=>hair(PI*(2*u-1),v),100,32)
  for(let i=0;i<124;i++){let a=PI*(2*i/124-1),s=a<.32?-1:1;paint(['#291d18','#352620','#211817','#402e23'][i%4],.44);let path=[];for(let j=0;j<=15;j++){let v=j/15;path.push(hair(a+(jason?.22*sin(i*5):-.38+.07*sin(i*.31))*sin(v*PI),v))}strand(path,path.map((_,j)=>.28+2.35*sin(j*PI/15)**.6))}
  if(jason){paint('#854c39');both(()=>{for(let j=0;j<2;j++)strand([pt(18,-56-j,1),pt(28,-66-j,1),pt(34,-84-j,.7)],.58);strand([pt(20,-15,.8),pt(36,-19,.6),pt(49,-13,.8)],.75)});paint('#25222a')}else paint(flesh);form([[-226,70,70,14],[-106,68,69,12],[-63,67,65,13]]);return}
