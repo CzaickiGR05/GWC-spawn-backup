@@ -1,5 +1,5 @@
 import {night} from './nightWatchDC'
-import {sites,lots,links,elevation} from './dcAtlas'
+import {sites,lots,links,elevation,coasts} from './dcAtlas'
 import {sound} from 'lib/sound'
 let root=[],live=new Map(),active={},mix=[],street=[],signal,clock,wheel,umbrella,slide=0,stamp=0,traffic=[]
 const hint=spawn({style:"display:none",text:"",press:{}}),tracks=["cdn/music-gothic-cello-brooding-choir-loop.mp3","cdn/sfx-coastal-city-wind-and-distant-sirens-loop.mp3","cdn/music-urgent-heroic-drums-brass-combat-loop.mp3","cdn/music-smoky-jazz-noir-club-loop.mp3","cdn/sfx-rain-on-asphalt-distant-foghorn-loop.mp3","cdn/sfx-cavernous-water-drips-echo-loop.mp3"]
@@ -11,7 +11,12 @@ function retire(){
 for(let o of having('shape/box','at','color'))if(o.at.space===21&&o.earthLife===undefined&&o.color.l===.38&&Math.abs(o.color.c-.03)<.002&&Math.abs(o.color.h-248)<1)destroy(o)
 }
 function build(){for(let [i,o] of sites.entries()){let {x,z,k}=o;put(root,i,x,6,z);if(k==='clock')for(let s of [-1,1])for(let dz of [24,36])block(root,x+14*s,6.68,z+dz,1,1.3,6);if(k==='wheel')wheel=put(root,113,x,38,z);if(k==='manor')clock=put(root,109,x,6,z-12);if(k==='club')umbrella=put(root,111,x,5,z);if(k==='lake')block(root,x,6,z,7,1,100)}
-let used=new Set();for(let [x,z,X,Z] of links){let r=x===X?0:1.571;for(let j=60;j<Math.hypot(X-x,Z-z);j+=120){let u=r?x+j:x,w=r?z:z+j;let key=u+':'+w+':'+r;if(used.has(key))continue;used.add(key);put(root,elevation(u,w)<3?160:106,u,r?6.009:6,w,r);block(root,u,5.61,w,r?120:24,.8,r?24:120);street.push([u,w,r]);if(elevation(u,w)<3)for(let s of [-11,11]){block(root,u+(r?0:s),8,w+(r?s:0),2,62,2,0,true);for(let h of [-1,1])block(root,u+(r?29*h:s),23,w+(r?s:29*h),r?67:.6,.6,r?.6:67,0,true).rotation[r?'z':'x']=h*(r?-.46:.46)}}}
+let used=new Set();for(let [x,z,X,Z] of links){let r=x===X?0:1.571;for(let j=60;j<Math.hypot(X-x,Z-z);j+=120){let u=r?x+j:x,w=r?z:z+j;let key=u+':'+w+':'+r;if(used.has(key))continue;used.add(key);let span=elevation(u,w)<3;put(root,106,u,r?6.009:6,w,r);block(root,u,5.61,w,r?120:24,.8,r?24:120);street.push([u,w,r,span]);if(span){put(root,r||u===600?182:u===240?181:180,u,6,w,r);for(let sign of [-1,1]){block(root,u+(r?0:12.6*sign),6.8,w+(r?12.6*sign:0),r?120:.5,1.6,r?.5:120);for(let z1 of [-48,48])block(root,u+(r?z1:12.6*sign),16,w+(r?12.6*sign:z1),2,58,2)}}}}
+for(let [n,loop] of coasts.entries())for(let j=0;j<loop.length;j++){
+let [x,z]=loop[j],[u,w]=loop[(j+1)%loop.length],dx=u-x,dz=w-z,len=Math.hypot(dx,dz),count=Math.ceil(len/30),r=Math.atan2(dz,-dx),hard=n===2||n===1&&z>180||n===4&&z>570||n===3&&z> -360
+for(let a=0;a<count;a++){let t=(a+.5)/count,X=x+t*dx,Z=z+t*dz;if(links.some(([l,m,h,k])=>X>=l-28&&X<=h+28&&Z>=m-28&&Z<=k+28))continue;let o=put(root,hard?185:187,X,hard?5.74:0,Z,r);o.size=[(len/count+.45)/30,1,1];if(hard)block(root,X,.38,Z,len/count,11.3,4,r)}}
+for(let [x,z,r] of [[-474,454,3.14159],[-434,454,3.14159],[-394,454,3.14159],[-124,867,0],[-84,867,0],[28,293,0],[88,293,0],[899,676,0],[699,-326,0],[-766,-548,0]]){put(root,186,x,4,z,r);block(root,x,3.9,z+Math.cos(r)*17.5,8,.3,35,r);put(root,176,x+11,0,z+Math.cos(r)*23,r)}
+for(let [x,z] of [[640,189],[-733,429],[971,-299],[997,668],[-846,-524]])put(root,188,x,0,z)
 for(let [x,z] of lots){if(sites.some(o=>o.x===x&&o.z===z))continue;block(root,x,3,z,96,6,96,0,true);for(let a of [-22,22])for(let b of [-22,22]){let j=120+Math.abs(Math.round(x*.13+z*.23+a*.73+b*.37))%27;put(root,j,x+a,6,z+b);let h=19+j%9*8;block(root,x+a,6+h/2,z+b,35,h,35)}}
 for(let i=0;i<440*Math.min(1,detail*detail);i++){let x=Math.sin(i*74)*570-190,z=-710+Math.cos(i*53)*226,y=elevation(x,z);if(x< -736&&z< -710||y<4||sites.some(o=>Math.hypot(x-o.x,z-o.z)<48)||links.some(([a,b,c,d])=>x>a-16&&x<c+16&&z>b-16&&z<d+16))continue;put(root,107,x,y,z)}
 // cliff hangar behind the study
