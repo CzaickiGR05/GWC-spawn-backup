@@ -788,3 +788,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-26 — Magna-Car 81 joins the existing fleet, road handling, showroom and 28 speaking characters’ ride dialogue. L/K/J/H lights, beacon, warning and horn.
 
 2026-12-26 — Revenge Is Magnetic, First Class (2011). Standalone story 16, three checkpoints in 28–30. Free roam Magneto, Leather on entry, return skin restored. My tuning: six perimeter guards, four reinforcements, two conduit pulls, three hits per column, director 700 HP (UM capped at 105 above 35). Death retries the zone. No gear rewards. Test pacing against requested 5–8 min.
+2026-12-27 • A New Weapon: after Revenge, story 17, spaces 31–33, bit 16. Only First Class chapter 2 added, no rewards. My tuning: 3 arenas/checkpoints; steal the cyclone, parry or strip blades, break diamond with mass, interrupt siphons to expose Shaw. Death resets the room. Boss bullet cap 15% above 5%.
