@@ -11,8 +11,8 @@ import {sound} from './heroMix'
 const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3','cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3','cdn/hub-base-track-quiet-npbk0hzg.mp3','cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3','cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3','cdn/music-late-for-work-jerry-goldsmith-fsojviqo.mp3','cdn/can-u-sleep-with-me-ambient-knt009nx.mp3']
 import {theme} from './midScore'
 import {hoverSpy,watchLoop} from './spyScore'
-tracks[7]=theme
-const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1,3,1],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
+tracks[7]=theme;tracks[9]="cdn/sfx-six-second-heroic-brass-crystalline-chord-swell.mp3"
+const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1,3,1,2],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
 const orders=['Franchise A–Z','Franchise Z–A','World name A–Z','Recently visited','Original order']
 let order=0,sortCursor=-1
 function sorted(list){
@@ -118,7 +118,7 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  btn('prev',pointer.touch?'‹':pad?'L1':'Q',at(x,y,4,6)+muted);btn('next',pointer.touch?'›':pad?'R1':'E',at(x+len-4,y,4,6)+muted)
  rings.forEach((name,i)=>btn('tab'+i,name,at(x+4+(len-8)*i/8,y,(len-8)/8,6)+'font-size:.86em;transition:color .2s;'+(tab===i?'color:white;box-shadow:inset 0 -2px #8ae5ff;background:linear-gradient(transparent,#7fdaff1a);':track+muted))) }
  if(row.length>20&&!t)btn('',abc.split('').join('\n'),'left:0;width:4%;height:56%;top:20%;font-size:1.32vh;line-height:2.14vh;color:#7797af')
- if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1,10,15][chosen],local=archive(chosen)
+ if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1,10,15,67][chosen],local=archive(chosen)
  let line=t?69:74
  btn('go',w.logo?'':w.franchise,at(5,line,t?30:18,11)+`background:url("${w.logo}") center/contain no-repeat;`)
  let l=t?39:26

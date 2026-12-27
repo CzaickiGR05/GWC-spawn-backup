@@ -1,3 +1,4 @@
+import {elevation} from "../dcAtlas"
 import {surveyInk} from "../surveyInk"
 import {north} from '../alberta'
 import {west,routeZ} from '../pacific'
@@ -68,7 +69,7 @@ import {lake} from '../cunningham'
 import {ground as voxelGround} from '../overworld'
 import {height as spyHeight} from '../atlas007'
 import {height as metroHeight} from '../metro'
-export function column(x,z,space){if(space===18||space===19||space===20)return -30;if(space===17)return Math.max(-12,Math.min(2.4,(273+.0018*(x-220)**2-z)*.082)+Math.max(0,1-Math.abs(z-241)/10)*(1+.7*Math.sin(x*.25)));if(space===16)return Math.max(-15,Math.min(1.6,(273-z)*.062)+Math.max(0,1-Math.abs(z-243)/11)*(.6+.4*Math.sin(x*.28))+.04*Math.sin(x*.28+z*.47));if(space===15)return spyHeight(x,z);if(space===14)return metroHeight(x,z);if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
+export function column(x,z,space){if(space===21)return elevation(x,z);if(space===18||space===19||space===20)return -30;if(space===17)return Math.max(-12,Math.min(2.4,(273+.0018*(x-220)**2-z)*.082)+Math.max(0,1-Math.abs(z-241)/10)*(1+.7*Math.sin(x*.25)));if(space===16)return Math.max(-15,Math.min(1.6,(273-z)*.062)+Math.max(0,1-Math.abs(z-243)/11)*(.6+.4*Math.sin(x*.28))+.04*Math.sin(x*.28+z*.47));if(space===15)return spyHeight(x,z);if(space===14)return metroHeight(x,z);if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
 import {hill} from '../falls'
 import {coast} from '../magnolia'
 function mainland(x,z,space){if(space===13)return coast(x,z);if(space===11)return hill(x,z);if(space===10)return voxelGround(x,z);if(space===9)return lake(x,z);if(space===7&&z>2600){let a=x+5200,b=z-6000,r=Math.hypot(a,b),edge=1350+95*Math.sin(a*.009+b*.003)+52*Math.cos(.017*b)-r;if(edge< -160)return -32;let f=Math.min(1,Math.max(0,(r-196)/240)),n=Math.sin(a*.018+b*.011+1.4*Math.sin(.012*b))+.6*Math.cos(.028*b-.01*a);return Math.max(-32,Math.min(edge*.2,12+f*(26+15*n+4*Math.sin(a*.05+b*.063))+Math.min(1,Math.max(0,(r-162)/17))*.072*Math.sin(a*.61+b*.32))) }
@@ -147,6 +148,7 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
+ if(camera.space==21.){let p=c.at.xz;let s=surface(grass,c,4.);let d=surface(beach,c,6.);let dry=p.x>2900.||p.x< -2000.&&p.y>210.&&p.y<1050.;var col=mix(d.color,s.color*1.45,smoothstep(2.,5.,c.at.y));if(dry){col=d.color*vec3f(1.28,.71,.37);}if(p.y< -1700.){col=vec3f(.72,.86,1.)*(.74+.5*d.color.x);}return Lit(col,c.at,c.normal,.87,0.,col*.075);}
  if(camera.space==15.){
  let p=c.at.xz;let h=c.at.y;let g=surface(lawn,c,1.72);let r=surface(road,c,5.);let s=surface(beach,c,4.);let rock=surface(court,c,6.);
  let q=grained(p*.027).rg;let slope=1.-c.normal.y;let fleck=grained(p*.006).x;let hot=p.y>220.||p.x>780.;

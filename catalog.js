@@ -143,3 +143,6 @@ for(let [i,line,file] of magneticLines){let h=cast[i];if(h.isSpeaking){h.dialogu
 
 import {rows as jetLines} from './skyTalk'
 for(let [i,h] of cast.entries())if(h?.isSpeaking&&![17,18,19].includes(i)){let row=jetLines.find(a=>a[0]===i);if(row){h.dialogue.vuReactions[82]=[row[1]];h.dialogue.clips[row[1]]=row[2]}}
+import {sites as earthSites} from './dcAtlas'
+worlds.push({id:'dc_earth',worldId:'dc_earth',name:'DC Earth',profile:'dc_earth',profileKey:'dc_earth',space:21,playSpaceId:21,visualStyle:'dc_earth',franchise:'DC',franchiseName:'DC',cluster:'DC Multiverse',ring:'Comics',logo:'cdn/image-u95asc4hc.webp',spawn:[21,1860,7.2,-564],owls:earthSites.filter(o=>o.category==='OWL'),fastTravel:earthSites,worldSelectDiorama:{ring:'Comics',profileKey:'dc_earth',hoverVisualProfileBleed:'dc_earth',playSpaceId:21}})
+cast[31].owl={ name:'Fortress of Solitude',description:"Superman's crystalline Arctic sanctuary on DC Earth's northern ice shelf housing Kryptonian archives and solar technology.",status:'implemented',worldProfileKey:'dc_earth',landmarkId:'fortress_of_solitude'}

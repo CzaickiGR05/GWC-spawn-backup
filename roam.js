@@ -44,7 +44,7 @@ let refreshed=-1
 let pose=0,dorsal=null,fear=0,passed=false
 const bell={name:'Ring pier bell',x:1.9,z:-33}
 import {clearSelection} from './select'
-export function respawn(p,stop){p.optic=null;p.voyage.hover=false;p.voyage.jet=0;p.armor=null;if(stop){let a=stop.at;if((a[0]===15?9:a[0]===14?8:a[0]===13?7:a[0]===11?6:a[0]===10?5:a[0]===9?4:a[0]===4?2:a[1]< -1500?3:1)!==p.voyage.destination)stop=null}clearHunt(p);if(p.player===me)clearSelection();cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=stop?.at??worlds[(p.voyage.destination||1)-1].spawn;surfaceSwap(p,stop?.fromHero,p.voyage.hero);p.rotation.y=stop?.r??(p.at.space===15?.32:0);p.reviveStop=null;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=0;c.eye.look.turn=p.rotation.y}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
+export function respawn(p,stop){p.optic=null;p.voyage.hover=false;p.voyage.jet=0;p.armor=null;if(stop){let a=stop.at;if((a[0]===21?10:a[0]===15?9:a[0]===14?8:a[0]===13?7:a[0]===11?6:a[0]===10?5:a[0]===9?4:a[0]===4?2:a[1]< -1500?3:1)!==p.voyage.destination)stop=null}clearHunt(p);if(p.player===me)clearSelection();cut(p);reset(p);p.motion.move.x=p.motion.move.z=0;p.voyage.hit=0;p.at=stop?.at??worlds[(p.voyage.destination||1)-1].spawn;surfaceSwap(p,stop?.fromHero,p.voyage.hero);p.rotation.y=stop?.r??(p.at.space===15?.32:0);p.reviveStop=null;p.motion.move.vy=0;for(let c of having('eye')){c.eye.look.tilt=0;c.eye.look.turn=p.rotation.y}p.voyage.hp=100;p.voyage.boss=0;p.deathClock=0}
 const brodyLines=[
  // [subtle natural North Jersey and New York metro accent, understated, friendly] Morning. Everything quiet down here? ...Good, let’s keep it that way.
  "cdn/value.5ce2d68b3a14c78b0fb5c435355ba2d285d3fb07cd96d7bc1ca0398fc3eb37f2.mp3",
