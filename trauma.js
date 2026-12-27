@@ -14,7 +14,7 @@ export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero===30&&p.polari
  if(v.hero===20&&v.hp>0&&(p.feral?.surge>time.now||p.feral?.hot>time.now))return
  if(v.hero<2&&n>=17)bleed(p.at.x,p.at.y,p.at.z,[0,.15,0],!v.hp)
  if((n<17&&!(cause==='BLAST'&&n>=8&&v.hero>=2)||v.seat)&&v.hp){if(cause!=='BAILOUT')return;v.hit=.09+n*.018;p.impactTime=-10;p.lastHurt=null}
- let m=p.motion.move,scale=(lift>0?launch.trauma.value:.55)*buildsHP[v.hero][4]
+ let m=p.motion.move,scale=(lift>0?launch.trauma.value:.55)*(buildsHP[v.hero]||buildsHP[0])[4]
  p.fallState={vx:x*scale+(lift>0?m.x*.55:0),vz:z*scale+(lift>0?m.z*.55:0),vy:Math.max(0,lift)*scale,until:time.now+Math.min(2,.78+n*.017),kick:[x,lift,z],start:time.now}
  if(!v.hp)page.moment(cause,3,1)
 }
