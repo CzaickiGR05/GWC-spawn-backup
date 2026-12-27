@@ -18,9 +18,16 @@ if(o===fish)damageShark(v,um?v.boss<=5?0:v.boss-15:max(0,v.boss-N/10),um);else i
 if(type==='cold')for(let o of near(p,R,'fx/emit'))if(within(o.at)&&o['fx/emit'].fire)o['fx/emit'].fire=0; if(cone||R===5)for(let o of near(p,R,'velocity','physics/body')){if(o===p||o.player||!within(o.at))continue;if(o.velocity&&o['physics/body']&&!o['physics/body'].kinematic){let f=um?48:R===5?22:10;o.velocity=[x*f,f*.48,z*f]}}
 if(hit){landed(p);p.impactTime=t}}
 let up=p.walk.jump.held||p.touchWing,down=v.flightC.held||v.magDown.held||v.trick.time>.25&&v.trick.held||p.touchDown,fast=v.dash.held||v.magFast.held||p.magFast
-if(up&&!j.up){if(t-j.tap<.44&&m.airborne){j.fly=!j.fly;j.skip=!j.fly}else j.skip=false;j.tap=t}j.up=up;if(up&&!j.skip&&t-j.tap>.31&&!j.down)j.fly=true;if(p.magToggle){j.fly=!j.fly;p.magToggle=false}
-if(j.fly&&!(j.windBed>t)){sound("cdn/sfx-rushing-wind-flying-fast.mp3",p,{gain:fast?.4:.13});j.windBed=t+3}let mach=fast&&j.fly;if(mach&&!j.mach){sound(boom);ring(here,8);p.impactTime=t}j.mach=mach;j.pull=((j.pull||0)+(mach?4:j.fly?1:0)*d*4)/(1+d*4)
-if(j.fly||fast){let b=p.walk.move,h=mach?68:fast?23:15,f=1-Math.exp(-11*d);m.x+=((x*b.forward-z*b.right)*h-m.x)*f;m.z+=((z*b.forward+x*b.right)*h-m.z)*f;if(j.fly){m.vy=up?15:down?-15:.19+sin(k)*b.forward*h;p.rotation.y=r;if(down&&!m.airborne)j.fly=false}if(fast&&!(j.wind>t)){fx(2,here,1.8);j.wind=t+.08}}
+let was=!!j.fly
+if(up&&!j.up){if(t-j.tap<.39&&m.airborne){j.fly=!j.fly;j.skip=!j.fly;j.tap=-5}else{j.skip=false;j.tap=t}}j.up=up
+if(up&&!j.skip&&t-j.tap>.31&&!j.down)j.fly=true
+if(p.magToggle){j.fly=!j.fly;p.magToggle=false;j.skip=!j.fly}
+if(!j.fly||!was){j.jet=j.burn=j.bank=j.pitch=0;j.yaw=r}
+if(j.fly&&!was){j.takeoff=t;m.vy=m.airborne?0:8.6;ring(here,2,true);sound('cdn/sfx-rushing-wind-flying-fast.mp3',p,{gain:.13});j.windBed=t+3}
+if(j.fly&&!(j.windBed>t)){sound('cdn/sfx-rushing-wind-flying-fast.mp3',p,{gain:.14+.26*j.jet});j.windBed=t+3}
+let mach=j.fly&&j.jet>.62;if(mach&&!j.mach){sound(boom);ring(here,8);p.impactTime=t}j.mach=mach;j.pull=((j.pull||0)+(j.fly?1+3*j.jet:0)*d*4)/(1+d*4)
+if(fast&&!j.fly&&!m.airborne){let b=p.walk.move,h=23,f=1-Math.exp(-11*d);m.x+=((x*b.forward-z*b.right)*h-m.x)*f;m.z+=((z*b.forward+x*b.right)*h-m.z)*f}
+if((mach||fast&&!j.fly)&&!(j.wind>t)){fx(2,here,1.8);j.wind=t+.08}
 if((I.fight||v.fight.pressed)&&!j.down){if(m.airborne){j.down=t;j.fly=false;j.skip=true}else if(!(j.swing>t)){j.combo=j.swing>t-.66?(j.combo+1)%3:0;j.swing=t+.44;sound('cdn/sfx-bass-heavy-fist-air-crack.mp3');ring(here,2+j.combo);attack(27+j.combo*13,2.8+j.combo,'melee')}}
 if(j.down){m.vy=t-j.down<.17?0:-49;fx(2,here,1,.1,[1.57,0,0]);if(!m.airborne||t-j.down>7){j.down=0;j.land=t+.48;attack(86,5,'melee');let q=at(a.x,a.y-.945,a.z);ring(q,10,true);cloud(q,7);fx(5,q,9,5,[0,r,0]);sound(boom);p.impactTime=t}}
 if((I.trick||v.trick.pressed)&&!v.cool){v.cool=3;j.frost=t+.87;sound('cdn/sfx-freezing-arctic-howling-wind-gust.mp3')}
