@@ -70,7 +70,7 @@ export function step(own, dt) {
     if(wants>0&&own.jOnBed&&!own.jLeap){own.jLeap={speed:4.65,start:time.now};own.jOnBed=false;bubbles(own.at,9,-.73)}
     wants=stood=0
   }else if (wants > 0 && stood > 0) { go.vy = own.voyage.hero===17?5.65:own.voyage.hero>=21?LEAP*1.13:LEAP; wants = 0; stood = 0; }
-  else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt; }
+  else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt * (own.orbitLow?.21:1); }
   if(own.voyage.hero===2){go.step=go.airborne?.18:.78;soar(own,go,dt,hand.jump)}
   }
   if(own.voyage.hero===18&&own.craft?.fly&&go.airborne){let turn=mainCamera.rotation.y,sin=Math.sin(turn),cos=Math.cos(turn);go.x=-sin*12;go.z=-cos*12;go.vy=Math.max(go.vy,-2.1+Math.min(0,mainCamera.rotation.x)*6);own.rotation.y=turn}

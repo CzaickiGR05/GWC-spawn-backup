@@ -311,7 +311,7 @@ fn goldAir(d:vec3f)->vec3f{
  let towards=pow(saturate(dot(d,lastSun())),6.);
  return mix(vec3f(.052,.219,.436),vec3f(1.39,.631,.286),edge)+vec3f(1.42,.49,.075)*towards;
 }
-fn sky(direction: vec3f) -> vec3f {if(camera.space==27.){return vec3f(.013,.029,.075);}if(camera.space==26.){return vec3f(.012,.019,.047);}if(camera.space>=21.&&camera.space<=24.){return vec3f(.017,.036,.088);}
+fn sky(direction:vec3f)->vec3f{let orig=gwcSky(direction);if(camera.space==7.){let u=direction.xz/(direction.y+.01);let st=step(.997,fract(sin(dot(floor(u*270.),vec2f(74.13,193.2)))*4137.));return mix(orig,vec3f(.006,.014,.065)+vec3f(st*.83),smoothstep(850.,1160.,camera.at.y)*smoothstep(.01,.55,direction.y));}return orig;} fn gwcSky(direction: vec3f) -> vec3f {if(camera.space==27.){return vec3f(.013,.029,.075);}if(camera.space==26.){return vec3f(.012,.019,.047);}if(camera.space>=21.&&camera.space<=24.){return vec3f(.017,.036,.088);}
  if(camera.space==20.){
   let d=direction;let off=distance(d,lastSun());
   let q=d.xz/(abs(d.y)+.063)*vec2f(.009,.027)+camera.time*vec2f(.0012,.0008);
