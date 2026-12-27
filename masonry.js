@@ -21,7 +21,7 @@ if(k==='church'){rad(12,j=>{g.translate(0,25,19);g.rotate(0,0,j*.524);C(j%2?G:'#
 if(k==='neon'||k==='club'){iron();b(0,7,25,25,4,1);for(let y of [7,10.8]){C(k==='club'?G:L,null,2);b(0,y,25.6,25,.16,.2)}side(s=>{C(A,M);for(let j=0;j<6;j++)p(s*4,0,24+j*3,.09,1.3);C('#9a1624');b(s*4,1,31,.13,.14,16);if(k==='neon'){iron();b(s*9,0,23,4,4,4,.3);lamp();b(s*9,1,25,3,2,.2)}})}
 if(k==='cop'){iron();p(0,48,0,2,2);g.cylinder([0,50,0],[0,53,2],1.6,2,20);lamp();g.sphere([0,53,2],1.8,14)}
 if(k==='wheel'){side(s=>{C('#814932',M);p(14*s,0,20,1,12);for(let j=0;j<19;j++)r([(j*2-18)*2,12+8*Math.cos((j*2-18)*.34),-19],[(j*2-16)*2,0,-19]);C('#7cff58',null,2);arch(0,12,20,14);g.sphere([s*4,21,20],1.4,12);r([0,15,20],[s*7,18,20],.48)})}
-if(['ace','power'].includes(k)){iron();b(0,9,13,68,.4,4);for(let x=-34;x<=34;x+=2)p(x,9,15,.07,1.4);b(0,10.4,15,68,.14,.14);for(let a of [-24,0,24]){C('#874432',M);g.tube([[a,0,19],[a,16,19],[a,20,15],[a,20,0],[a,16,0]],.83,9);if(k==='ace'){C('#71ff35',null,2);p(a,17,0,9,.12)}else{stone();g.save();g.translate(a,0,-22);g.lathe([[12,0],[7,26],[9,42]],20);g.restore()}}}}
+if(['ace','power'].includes(k)){iron();b(0,9,13,68,.4,4);for(let x=-34;x<=34;x+=2)p(x,9,15,.07,1.4);b(0,10.4,15,68,.14,.14);for(let a of [-24,0,24]){C('#874432',M);g.tube([[a,0,19],[a,16,19],[a,20,15],[a,20,0],[a,16,0]],.83,9);if(k==='ace'){C('#71ff35',null,2);p(a,17,0,9,.12)}else{stone();g.save();g.translate(a,0,-22);g.lathe([[12,0],[7,26],[9,42]],20);g.restore()}}}
 if(k==='garden'){rad(20,j=>{green();for(let y=0;y<16;y++){let z=29.6*Math.sqrt(1-y*y/576);g.sphere([Math.sin(y+j),y,z],[1,.84,.48],6)}})}
 if(k==='jail'){side(s=>{stone();b(s*32,0,0,2,14,72);b(s*19,0,35,26,12,2);iron();for(let u=6;u<=32;u++)g.torus([s*u,13,35],[1,0,0],.84,.055,9)})}
 return false}
