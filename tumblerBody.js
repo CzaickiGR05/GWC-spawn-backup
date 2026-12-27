@@ -42,7 +42,7 @@ export function sculpt(g,part){
   box([-.107,.28,-.56],[.107,.56,.74],black,.018)
   box([-.11,.63,-.47],[.11,1.052,-.385],coal)
   box([-.094,.84,-.39],[.094,1.032,-.378],black,0)
-  for(let i=0;i<6;i++)box([-.08,.86+i*.026,-.379],[-.015+.08*Math.sin(i),.866+i*.026,-.375],i===4?'#ef9929':'#82afb0',0)
+  for(let i=0;i<6;i++)box([-.08,.86+i*.026,-.379],[.006+.064*Math.sin(i),.866+i*.026,-.375],i===4?'#ef9929':'#82afb0',0)
   // Afterburner. Recessed black throat with hot ceramic rings, vanes and overlapping nozzle leaves.
   const jet=(z,f,r,R,c)=>rod([0,.65,z],[0,.65,f],r,c,32,R)
   jet(1.93,2.174,.474,.414,ash);jet(2.17,2.21,.454,.45,iron);jet(2.21,2.25,.398,.392,black)
