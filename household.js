@@ -21,9 +21,9 @@ at(-20.41,0,-6,pi/2,()=>{casework(0,0,6,2.74);for(let y of [1,1.6,2.2]){oak();b(
 rug(-15.8,6.5,7,11);table(-15.8,6.5,2.66,8);for(let j=0;j<5;j++){let z=3.45+j*1.52;side(s=>{chair(-15.8+s*1.96,z,-s*pi/2);china();p(-15.8+s*.92,.93,z,.31,.04,.338,14);gold();p(-15.8+s*.49,.92,z+.34,.035,.16);p(-15.8+s*.49,1.08,z+.34,.07,.13,.105)})}lamp(-15.8,.92,4.8);lamp(-15.8,.92,8.2);casework(-16,-.39,6,1.3)
 // East: hearth lounge, breakfast and library
 fire(16,-.26);rug(16,6,8,9);side(s=>sofa(16+3*s,6,-s*pi/2));table(16,6,1.63,3);lamp(16,.92,5);sofa(16,9.4,pi);for(let x of [12,16,20])books(x,-11.49);table(15.6,-6.4,4,1.5);for(let x of [14.4,16.8]){chair(x,-5,pi);lamp(x,.92,-6.4)}at(20.42,0,-6,-pi/2,()=>{books(-1.7,0);books(1.7,0)})
-for(let s of [-1,1]){table(s*6,-5,2,1);lamp(s*6,.92,-5);casework(s*2,-10,3,1.13);china();ball(s*2,1.63,-10,.29,.41,.29)}
+for(let s of [-1,1]){casework(s*2,-10,3,1.13);china();ball(s*2,1.63,-10,.29,.41,.29)}
 // Second: billiards, music, linen room and study reading alcove
- g.translate(0,5.12,0);rug(-15,1,8,10);table(-15,1,3,5.5);C('#174639');b(-15,.92,1,2.77,.042,5.22);for(let j=-1;j<=1;j++)side(s=>{deep();p(-15+1.27*s,.97,1+2.46*j,.127,.018)});for(let j=0;j<8;j++){C(['#f3dbb7','#38151b','#a84625','#a98a3a'][j%4]);ball(-15+.69*Math.sin(j*24),1.05,1+j*.44-1.8,.089)}sofa(-19,1,pi/2);table(-15,9,2.4,1.56);lamp(-15,.92,9);side(s=>chair(-15+s*1.87,9,-s*pi/2));for(let x of [-19,-15])books(x,-7.74)
+ g.translate(0,5.12,0);rug(-15,1,8,10);table(-15,1,3,5.5);C('#174639');b(-15,.92,1,2.77,.042,5.22);for(let j=-1;j<=1;j++)side(s=>{deep();p(-15+1.27*s,.97,1+2.46*j,.127,.018)});for(let j=0;j<8;j++){C(['#f3dbb7','#38151b','#a84625','#a98a3a'][j%4]);ball(-15+.69*Math.sin(j*24),1.05,1+j*.44-1.8,.089)}sofa(-19,1,pi/2);table(-15,9,2.4,1.56);lamp(-15,.92,9);side(s=>chair(-15+s*1.87,9,-s*pi/2));for(let x of [-19,-15])books(x,-6.13)
 for(let z of [-4,0,4,8])at(20.53,0,z,-pi/2,()=>casework(0,0,3,2.75));table(18,2,1.37,4);for(let j=0;j<6;j++){china();b(18,.93+j*.125,1,1,.11,.91,.04)}rug(15,10,7,4);sofa(18,10,-pi/2);chair(12.8,10,pi/2);table(15,10,1.6,1.2);lamp(15,.93,10)
 return}
 // Third: four suites with dressing cabinets, paired baths beyond the landing.

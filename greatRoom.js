@@ -13,7 +13,7 @@ for(let x=-20;x<=20;x+=4){if(x===12||x===16)continue;dark();b(x,11.45,0,.46,.56,
 for(let z of [7,-3]){gold();p(0,7,z,.075,5);for(let j=0;j<10;j++){let a=j*.6283,x=1.64*Math.cos(a),u=z+1.64*Math.sin(a);gold();r([0,9,z],[x,7.2,u],.053);r([0,7,z],[x,7.2,u],.079);lamp(x,7.17,u)}gold();loop(0,7.2,z,1.69,.1);orb(0,6.84,z,.4,.5,.4)}
 // gallery
 function rail(x,X,z){oak();b((x+X)/2,6.43,z,X-x,.18,.22);for(let u=x;u<=X;u+=.38){dark();p(u,5.38,z,.073,1.11);gold();p(u,5.8,z,.115,.21,.08)}}
-dark();b(0,4.94,-11,44,.46,5);rail(-22,-9,-8.5);rail(-5,-4,-8.5);rail(4,5,-8.5);rail(9,22,-8.5)
+dark();b(0,4.94,-11,44,.46,5);rail(-9.6,-9,-8.5);rail(-5,-4,-8.5);rail(4,5,-8.5);rail(9,9.6,-8.5)
 side(s=>{let x=s*7;for(let j=0;j<27;j++){let z=2.1-j*.4,y=(j+1)*.2;oak();b(x,0,z,4,y,.41);velvet();b(x,y-.19,z+.012,3,.21,.42);gold();b(x,y,z+.2,3.05,.035,.04);for(let a of [-1,1]){dark();p(x+a*1.88,y,z,.077,1);gold();p(x+a*1.88,y+.5,z,.12,.2,.075)}}for(let a of [-1,1]){oak();r([x+a*1.88,1.2,2.1],[x+a*1.88,6.53,-8.61],.125)}
 for(let u of [4,10,16,20]){let a=s*u;oak();p(a,0,-8.85,.31,11.6);gold();for(let y of [.16,4.38,5.35,10.6])p(a,y,-8.85,.47,.3,.39)}
 // book bays
