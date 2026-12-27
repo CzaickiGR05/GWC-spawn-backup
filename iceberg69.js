@@ -2,7 +2,7 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 import {tools,surfaces,textures,W,D,R,Y,A,N,G,P} from './marineKit'
 export {surfaces,textures}
-export const local=true,schema='u8',shader=material(surfaces,textures,0,{recolor:Object.keys(surfaces),wear:.13,normalScale:.45})
+export const local=true,schema='u8',shader=material(surfaces,textures,0,{recolor:Object.keys(surfaces),normalScale:.45})
 export function mesh(m,l,o){build(m,g=>{
 const k=o.iceberg69,{S,C,paint,wood,iron,cloth,leather,box:B,ball:O,rod:L,tube:T,ring:H,both,place,sign,lamp}=tools(g),slate='#333e4b',ice='#a2dded',rust='#b05c3c',amber='#ff7415',steel='#7a8085'
 if(k===0){ // submerged keel and surfaced fighting deck, local y=0 at plating

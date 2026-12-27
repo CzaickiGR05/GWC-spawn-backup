@@ -2,7 +2,7 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 import {tools,surfaces,textures,W,D,R,Y,A,N,G,P} from './marineKit'
 export {surfaces,textures}
-export const local=true,schema='u8',shader=material(surfaces,textures,0,{recolor:Object.keys(surfaces),wear:.18,normalScale:.52})
+export const local=true,schema='u8',shader=material(surfaces,textures,0,{recolor:Object.keys(surfaces),normalScale:.52})
 export function mesh(m,l,o){build(m,g=>{
 const k=o.wharf,{S,C,paint,wood,iron,cloth,leather,box:B,ball:O,rod:L,tube:T,ring:H,both,place,sign,lamp}=tools(g),oak='#725044',rubber='#28232a',rail='#e2ddc8',tin='#65747e',brass='#c6863c'
 if(k===0){paint('#181925',iron).roughness(.68).metalness(.32).sphere([0,0,0],.285,44);L(P,[0,.248,0],[0,.348,0],.079,.055,iron);H(D,[0,.32,0],[0,1,0],.061,.012,iron);T('#bfa278',[[0,.335,0],[.016,.412,-.01],[.046,.47,0]],.017,cloth);lamp('#ffb51a',.046,.47,0,.049);return}

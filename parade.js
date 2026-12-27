@@ -1,0 +1,15 @@
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+import {tools,surfaces,W,R,D,Y,N,G,A} from './marineKit'
+export {surfaces}
+export const schema='u8',local=true,shader=material(surfaces,{},0,{recolor:Object.keys(surfaces)})
+export function mesh(m,l,t){build(m,g=>{let i=Math.floor(t.parade/10),k=t.parade%10,{paint,box:B,ball:O,tube:T,rod:L,ring:H,both,iron,cloth,leather,sign}=tools(g),hair=i===1?'#aa6333':i%2?A:D,col=[D,'#685c50',D,'#17263c','#b74227','#f0d481','#287878','#d1d8dc','#9f433c'][i],F=i===5?'#995f44':'#efb18b',nun=i===2,band=i===3,f=i===1||nun||i===6
+if(k===0){O(col,0,.29,0,.204,.32,.132,cloth);L(col,[0,-.09,0],[0,.28,0],.191,.154,cloth);if(f)L(col,[0,nun?-.76:-.33,0],[0,.145,0],nun?.311:.252,.176,cloth);L(F,[0,.48,0],[0,.7,0],.07);L(nun?W:band?R:W,[0,.443,0],[0,.586,0],nun?.206:.116,.089,cloth);if(band)for(let j=0;j<5;j++)B(Y,0,.379-j*.065,-.139,.178,.013,.015);return}
+if(k===1){O(F,0,0,0,.105,.142,.115);O(F,0,-.064,-.034,.085,.076,.077);O(F,0,-.035,-.107,.018,.026,.028);O(hair,0,.073,.014,.111,.092,.117);O(hair,0,0,.061,.111,.117,.074);both(a=>{O(W,a*.042,0,-.104,.021,.009,.008);O(D,a*.041,0,-.111,.007);O(F,a*.101,-.021,0,.018,.029,.015);if(f)T(hair,[[a*.078,.103,0],[a*.104,0,.042],[a*.112,-.186,.019]],.043)});O('#983934',0,-.073,-.107,.031,.005,.004);if(nun){B(D,0,-.061,.116,.326,.521,.129,.048,cloth);L(W,[0,.04,0],[0,.145,0],.133,.144,cloth);O(D,0,.12,.021,.152,.078,.154);both(a=>B(W,.126*a,-.054,-.026,.033,.27,.17,.014,cloth))}if(band){L(N,[0,.069,0],[0,.18,0],.121,.143);L(R,[0,.072,0],[0,.123,0],.13);O(D,0,.069,-.112,.118,.018,.083);O(Y,0,.127,-.131,.032)}return}
+if(k===2){let c=i===1?W:col;T(c,[[0,.026,0],[0,-.21,0],[0,-.34,-.016],[0,-.53,-.065]],[.078,.061,.068,.045],cloth);O(c,0,0,0,.077);O(F,0,-.56,-.08,.049,.074,.046);return}
+if(k===3||k===4){let c=i===1||i===6?F:nun?D:i===8?'#efd198':'#343045';L(c,[0,.035,0],[0,-.442,0],k===3?.094:.073,.07,cloth);O(c,0,0,0,.076);if(k===4)O(D,0,-.404,-.057,.082,.063,.16,leather)}
+if(k===5){L(Y,[0,0,0],[0,0,-.51],.026,.042,iron);L(Y,[0,0,-.47],[0,0,-.74],.04,.185,iron);H(Y,[0,0,-.737],[0,0,1],.19,.012,iron);O(A,0,0,-.739,.163,.163,.009);T(Y,[[0,0,-.4],[0,-.12,-.48],[0,-.12,-.19],[0,0,-.13]],.022,iron)}
+if(k===6||k===7){L('#e7aa78',[0,0,0],[0,-.405,0],.082,.057);if(k===6)L('#155439',[0,.032,0],[0,-.125,0],.093,.086,cloth);else{L('#154639',[0,-.28,0],[0,-.4,0],.066,.054);O('#10482e',0,-.407,-.047,.064,.055,.147,leather)}}
+})}
+export function patron(s,n){let part=(k,b,x,y,z)=>s.add({at:[b,x,y,z],parade:10*n+k,rotation:[0,0,0]}),b=part(0,68,0,-45,0),head=part(1,b,0,.724,0),limbs=[-1,1].map(a=>{let leg=part(3,b,.092*a,0,0);return [part(2,b,.198*a,.457,0),leg,part(4,leg,0,-.419,0)]});if(n===3)part(5,b,0,.664,-.106)
+return (x,y,z,r,t,w,sit=false)=>{b.at=[68,x,y+.89+.023*w*Math.sin(2*t),z];b.rotation=[-.14*w,r,.03*Math.sin(t)];head.rotation.y=Math.sin(t*.53)*.23;limbs.forEach(([arm,leg,shin],i)=>{let a=(i*2-1)*w*Math.sin(t);arm.rotation=[n===1?.91:n===3?1.78:n===2?.16:.51+a*.85,0,(i*2-1)*.14];leg.rotation.x=sit?1.5:-a*.81;shin.rotation.x=sit?-1.46:-Math.max(0,-a)*.84})}}
