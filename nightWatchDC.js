@@ -1,7 +1,7 @@
 import {phase,transit,resetTransit} from './gothamTransit'
-let refFleet=false
+let portFleet=false
 let fleet=[],cells=new Map(),air=[],objects=[]
-export function night(p,t,street,put){if(!p||!refFleet){refFleet=true;resetTransit();for(let a of [air,...cells.values()])for(let b of a)if(b.at)destroy(b);cells.clear();air=[];if(!p)return}
+export function night(p,t,street,put){if(!p||!portFleet){portFleet=true;resetTransit();for(let a of [air,...cells.values()])for(let b of a)if(b.at)destroy(b);cells.clear();air=[];if(!p)return}
 let {x,y,z}=p.at,R=135+105*Math.min(detail,1),budget=5
 function beam(a,x,y,z,h){let b=spawn({earthLife:true,at:[21,x,y,z],size:[1,h,1],passable:true,dcBeam:true});a.push(b);return b}
 if(!air.length){for(let j=0;j<2;j++){let h=put(air,250+j,0,150,0);h.patrol=j;h.main=put(air,252,0,150,0);h.tail=put(air,253,0,150,0);h.main.passable=h.tail.passable=true}for(let j=0;j<2;j++){let b=put(air,167,0,266+j*54,0);b.beam=beam(air,0,b.at.y-14,0,b.at.y-32);b.route=j;}beam(air,920,47,558,41);for(let i=0;i<14;i++)put(air,175,-300+i*75,0,413);for(let j=0;j<Math.floor(16*Math.min(1,detail));j++)put(air,177,0,88+j,0).bird=j;for(let o of [[163,400,209],[163,440,209],[174,-395,683],[174,80,802],[173,-455,665]])put(air,o[0],o[1],6,o[2]).isMetallic=true}
