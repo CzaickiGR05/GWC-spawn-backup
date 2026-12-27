@@ -795,3 +795,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 — The Break: story 20 after 19, space 40. My tuning: 24/36 missiles then stray salvos and final 48. Player catches and releases, downs the trio. Completion bit 19 only; no unlocks.
 
 2026-12-27 — DC launches with #31, Iconic only. Ten story stubs; no Supermobile or Fortress access. My tuning: Mach 68 m/s, solar pool 100, recharge 15 outdoors vs 10 indoors, frost 4 seconds. Meteor 5m, sneeze boss ceiling 15% above 5%.
+
+2026-12-27 — Flight isolation: L3 no longer opens Swap, including in flight. Hold D-pad Down (my pick: 0.30 s) on foot or flying; tap for emote. X and touch Swap remain. Magneto and Superman use C independent of L3, so boosting no longer commands descent.

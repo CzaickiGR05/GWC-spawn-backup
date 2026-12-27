@@ -52,7 +52,7 @@ function show(p,latched){const {list,recent}=listFor(p),n=list.length,[x,y,w,h]=
  }
  s.title=box(font+`font-size:${Math.max(15,23*z)}px;color:${cream};`);s.note=box(font+`font-size:${Math.max(9,11*z)}px;letter-spacing:.11em;color:${gold};`)
  let centerButton=box(center(cx,cy)+mid+font+`width:${side*.385}px;height:${side*.385}px;border-radius:50%;background:${ink};border:1px solid #f5c980a1;flex-direction:column;gap:3px;`,'',[s.note,s.title,box(font+'font-size:10px;color:#98b8c6;letter-spacing:.09em;margin-top:4px;',pointer.touch?'CANCEL':pad?'○  BACK':'ESC  BACK')],true);s.cancel=centerButton
- let hint=pointer.touch?'Tap a portrait to swap':pad?'Steer and release L3   •   ✕  Swap':'Point and release X    •    1–'+(n-1)+'  Swap    •    Esc  Back'
+ let hint=pointer.touch?'Tap a portrait to swap':pad?'Steer and release ↓   •   ✕  Swap':'Point and release X    •    1–'+(n-1)+'  Swap    •    Esc  Back'
  nodes.push(...layers,...faces,centerButton,box(center(cx,cy-side*.55)+font+`color:${gold};font-size:${Math.max(12,15*z)}px;letter-spacing:.19em;text-shadow:0 2px 6px #000;white-space:nowrap;`,'GWC   /   QUICK SWAP'),box(center(cx,cy+side*.55)+font+`font-size:${Math.max(12,14*z)}px;color:${cream};background:${ink};border-radius:19px;padding:8px 15px;white-space:nowrap;`,hint))
  s.root=box(wheelFX+';'+abs+'inset:0;z-index:105;','',nodes);tick(1.22);paint(s)
 }
@@ -66,12 +66,17 @@ function close(p,i){let s=p.relay,v=p.voyage;destroy(s.root);p.relay=null
  p.spTouchDive=p.spTouchHold=p.spTouchPerch=false;p.spEmote=null;p.spActionUntil=0;v.spPose=0;surfaceSwap(p,v.hero,i);reveal();v.hero=i;v.panic=!i&&p.motion.move.swims;remember(v);dress(p,i);tick(.82)
 }
 export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,ready=can(p)
- const cruising=v.hero===26&&p.rad?.fly&&!v.seat&&!p.deck, touch=pointer.touch,diving=v.hero===3&&p.motion.move.airborne&&!v.spSwap.held&&!v.seat&&!p.deck
+ const touch=pointer.touch,hold=v.wheelPad,key=v.spSwap
+ p.wheelTap=false
+ if(hold.pressed)p.swapPending=ready&&!s&&!v.seat&&!p.deck
+ if(!ready||s||v.seat||p.deck)p.swapPending=false
+ const trigger=p.swapPending&&hold.held&&hold.time>=.3
+ if(hold.released){p.wheelTap=!!p.swapPending;p.swapPending=false}
  hot.style=ready&&!s?abs+mid+font+`right:calc(env(safe-area-inset-right) + 10px);bottom:${touch?Math.min(286,canvas.height-105):64}px;z-index:38;${smokedPanel}border:1px solid #9ac7dc66;border-radius:3px;color:#dff5ff;font-size:12px;height:${touch?44:26}px;padding:0 12px;cursor:pointer;`:'display:none'
- hot.text=touch?'SWAP':cruising&&v.padCheck.label?(p.rad.cruise?'L3   BRAKE':'L3   BOOST'):diving&&v.padCheck.label?'L3   DIVE':v.padCheck.label?'L3   SWAP':'X   SWAP'
+ hot.text=touch?'SWAP':v.padCheck.label&&!v.seat&&!p.deck?'HOLD ↓   SWAP':'X   SWAP'
  if(!ready){if(s)close(p);return false}
  remember(v)
- if(!s){if((!v.quick.pressed||diving||(cruising&&!v.spSwap.held))&&!hot.press.pressed)return false;show(p,hot.press.pressed);return true}
+ if(!s){if(!key.pressed&&!trigger&&!hot.press.pressed)return false;show(p,hot.press.pressed);if(p.relay)p.relay.byPad=trigger;p.swapPending=false;return true}
  if(w!==s.w||h!==s.h||n.pause||n.back||s.cancel.press.pressed){close(p);return true}
  let index=s.index,dx=pointer.x-s.cx,dy=pointer.y-s.cy
  const hover=pointer.x!==s.ox||pointer.y!==s.oy
@@ -94,7 +99,7 @@ export function wheel(p,n){let v=p.voyage,s=p.relay,[x,y,w,h]=canvas.safeArea,re
  const j=[v.one,v.two,v.three,v.four,v.five].findIndex(b=>b.pressed),clicked=s.slots.findIndex(t=>t.face.press.pressed)
  if(clicked>=0||j>=0){close(p,s.list[clicked>=0?clicked:j]);return true}
  if(s.cover.press.pressed){let r=Math.hypot(pointer.x-s.cx,pointer.y-s.cy);close(p,r>s.side*.19&&r<s.side*.49?s.list[(Math.round(Math.atan2(pointer.x-s.cx,s.cy-pointer.y)*s.n/tau)+s.n)%s.n]:null);return true}
- if(n.ok||s.latched&&v.quick.pressed){close(p,s.list[s.index]);return true}
- if(!s.latched&&v.quick.released){if(time.now-s.born<.19&&!vector&&!s.aimed)s.latched=true;else close(p,s.list[s.index])}
+ if(n.ok||s.latched&&key.pressed){close(p,s.list[s.index]);return true}
+ if(!s.latched&&(s.byPad?hold.released:key.released)){if(!s.byPad&&time.now-s.born<.19&&!vector&&!s.aimed)s.latched=true;else close(p,s.list[s.index])}
  return true
 }
