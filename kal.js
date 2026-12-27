@@ -3,8 +3,14 @@ export const kal={"name": "Superman", "title": "The Man of Steel", "realName": "
 kal.dialogue.clips=clips
 import {reactions} from './elTalk'
 Object.assign(clips,reactions)
-kal.skinCategories=['DCU','Standalone']
+kal.skinCategories=['DCU','DCEU','Standalone']
 for(let [n,name] of ['Lasered Eyes','Ultraman','Donnerverse','Prime Earth','First Appearance','Kingdom Come','New 52','DCAU','Smallville Blur','Returns'].entries()){
 let category=n<2?'DCU':'Standalone',slot=n+2,id='superman_'+(n<2?'dcu_':'')+name.toLowerCase().replaceAll(' ','_'),shaderProfile=({5:'cel_comic_modern',6:'cel_comic',7:'cel_comic_cosmic_painterly',8:'cel_comic_modern',9:'cel_animated'})[slot]||'pbr_realistic',visualOverride={cape:slot!==3&&slot!==10,...(slot===2?{emissiveAccents:{eyes:'#FF3B1F',eyeCorona:'#FFAA33'},vfxColorTint:'#FF4522'}:slot===3?{voiceOverride:{filter:'helmeted_subtle'},vfxColorTint:'#7E8FA6'}:slot===7?{vfxColorTint:'#D92626'}:{})}
 kal.skins.push({id,skinId:id,name,displayName:name,category,categoryId:category,slot,isUnlocked:true,isDefault:false,displayPath:category+' > '+name,description:Object.keys(reactions)[2*n+1],source:category,shaderProfile,visualOverride,...visualOverride});kal.dialogue.skinReactions[id]=Object.keys(reactions).slice(n*2,n*2+2)
+}
+import {steelTalk} from './steelTalk'
+Object.assign(clips,steelTalk)
+for(let [n,name] of ['Arkhamverse','Iconic','Black Suit','Nicolas Cage','Arrowverse','My Adventures','Red Son','American Alien','Cyborg','Godfall'].entries()){
+let category=n===1||n===2?'DCEU':'Standalone',slot=n+12,id='superman_'+(category==='DCEU'?'dceu_':'')+name.toLowerCase().replaceAll(' ','_'),shaderProfile=n<5?'pbr_realistic':n===5?'cel_anime_tokon':n===8?'cel_comic_cosmic_painterly':'cel_comic_modern',visualOverride={cape:true,...(slot===14?{vfxColorTint:'#D6E8FF'}:slot===20?{emissiveAccents:{leftCyberEye:'#FF1E1E',torsoCoreNodes:'#FF3B3B'},voiceOverride:{filter:'cybernetic_metallic_subtle'},vfxColorTint:'#FF2A2A'}:slot===21?{vfxColorTint:'#FF5E2B'}:{})}
+kal.skins.push({id,skinId:id,name,displayName:name,category,categoryId:category,slot,isUnlocked:true,isDefault:false,displayPath:category+' > '+name,description:Object.keys(steelTalk)[2*n+1],source:category,shaderProfile,visualOverride,...visualOverride});kal.dialogue.skinReactions[id]=Object.keys(steelTalk).slice(n*2,n*2+2)
 }

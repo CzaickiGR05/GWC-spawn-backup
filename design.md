@@ -803,3 +803,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 — Iconic: use the supplied frontal reference for the facial material on the reshaped head. Wardrobe and Story use a fresh pedestal capture.
 2026-12-27 — Iconic: remove projected photo material (uncanny in motion); geometry for brows, lips, waved hair and curl, model capture only.
 2026-12-27 — Superman slots 2–11 follow the supplied DCU and Standalone sequence. Live wardrobe rigs; no cape links on Ultraman or Blur. Two recorded lines each, no economy or gameplay changes.
+2026-12-27 • Superman slots 12–21: DCEU and Standalone, 20 Eric lines, distinct profiles and mechanical voice, original eleven and gameplay unchanged.
