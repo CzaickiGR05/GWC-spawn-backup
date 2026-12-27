@@ -1,5 +1,7 @@
+import {wayne} from './wayneProfile'
 // Shared Nolan facial landmarks in millimeters. The rubber follows the same relief.
 export function narrows(g,n,k,{skin,ball,both,form}){
+ if(n!==30)return wayne(g,n,k,{skin,ball,both,form})
  const {sin,cos,PI,exp,abs,min,max,sqrt,asin,pow}=Math,jason=n===30,bare=n===12||jason,fear=n===14,heavy=n===11||fear
  const paint=(c,r=.58)=>skin(c,null)||g.roughness(r),flesh=bare?jason?'#bd8065':'#ac7057':'#b57960',metal=heavy?'#202128':'#191c22'
  if(bare&&!jason)g.scale(1.015,1,.97);if(jason)g.scale(1.055,.95,1)
