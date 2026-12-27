@@ -63,7 +63,7 @@ export function mesh(m,l,t){build(m,g=>{
  paint('#d38b6e');ball([79,-16,1],[15,28,13]);paint('#ad624e');ball([86,-13,-7],[7,16,6]);paint(skin);line([[80,-29,-12],[92,-6,-8],[87,6,-9],[77,7,-12]],3)
  paint('#68392e');ball([10,-40,front(10,-40)-1],[4,1.7,2]);
  // Domino constructed outward from the eye slits
- let mask=(u,v)=>{let a=u*2*PI,x=max(0,33+cos(a)*(19+30*v)),y=sin(a)*(7+24*v)+3*cos(a)+3*v;return [x,y,front(x,y)-4-3*v]};paint('#090911',.4,'wardKid');g.parametric(mask,60,12);line(Array.from({length:61},(_,i)=>mask(i/60,0)),1.3)
+ let mask=(u,v)=>{let a=u*2*PI,x=max(0,33+cos(a)*(19+24*v)),y=sin(a)*(7+24*v)+3*cos(a)+3*v;return [x,y,front(x,y)-4-3*v]};paint('#090911',.4,'wardKid');g.parametric(mask,60,12);line(Array.from({length:61},(_,i)=>mask(i/60,0)),1.3)
  paint('#f6e5cf');g.parametric((u,v)=>{let x=31+u*22*cos(v*PI*2),y=u*10*sin(v*PI*2);return [x,y,front(x,y)-2.7]},6,32)
  for(let [r,c,h] of [[6.7,'#332824',3.4],[4.5,'#523822',3.7],[3,'#0c0c11',4]]){paint(c,.31);g.parametric((u,v)=>{let x=31+u*r*cos(v*PI*2),y=u*r*sin(v*PI*2);return [x,y,front(x,y)-h]},3,20)}
  paint('#fff');g.emissive('#fff',.65);ball([30,2,front(30,2)-4.6],1.1,8);g.emissive('#000',0)
@@ -82,11 +82,11 @@ export function mesh(m,l,t){build(m,g=>{
  if(k===7||k===8){kid();ball([0,-43,0],[45,58,25]);for(let i=0;i<4;i++){let x=i*21-32,j=abs(i-1.4);line([[x*.8,-61,0],[x,-92,0],[x*1.14,-124+j*9,5],[x*1.2,-158+j*14,13]],[11,11,10,7]);ball([x*1.2,-158+j*14,13],7,10)}line([[-24,-29,6],[-46,-51,12],[-58,-78,19],[-59,-89,24]],[19,16,12,7])}
 })}
 export function makeWard(){let bits=[];function part(n,parent,x=0,y=0,z=0){let b=spawn({ward66:n,passable:true,at:[parent,x,y,z],rotation:[0,0,0],color:[0,0,0]});bits.push(b);return b}
- let hip=part(1,41),body=part(2,hip,0,.07,0),dress=part(3,body),head=part(4,body,0,.704,-.021),arms=[-1,1].map(s=>[part(5,body,s*.196,.476,0),part(6,body),part(s<0?7:8,body)])
+ let hip=part(1,66),body=part(2,hip,0,.07,0),dress=part(3,body),head=part(4,body,0,.704,-.021),arms=[-1,1].map(s=>[part(5,body,s*.196,.476,0),part(6,body),part(s<0?7:8,body)])
  return {bits,hip,body,head,arms}}
 export function dropWard(o){for(let b of o.bits.reverse())destroy(b);o.bits.length=0}
-export function poseWard(o,x,y,z,yaw,pitch,roll,t,l=0,w=0){let {hip,body,head,arms}=o;hip.at=[41,x,y,z];hip.rotation=[pitch,yaw,roll];let a=.64*l+.012*sin(t*2),c=cos(a),s=sin(a);body.at=[hip,0,.07,0];body.rotation=[0,0,-a];head.rotation=[-.025+.035*sin(t*3)-.78*l,.14*sin(t*1.8)-.74*l-.23*w,.1*l+.044*sin(t*2.2)]
- for(let i=0;i<2;i++){let [upper,lower,hand]=arms[i],side=i*2-1,wave=i*w*(1-l),reach=i*l,X=.17*side+wave*(.22+.077*sin(t*9))+reach*.63,Y=.29+wave*.5-reach*.32,Z=-.403+wave*.27+reach*.29,dx=c*X-s*Y-.196*side,dy=s*X+c*Y-.476,dz=Z,d=hypot(dx,dy,dz),u=dx/d,v=dy/d,q=dz/d
+export function poseWard(o,x,y,z,yaw,pitch,roll,t,l=0,w=0){let {hip,body,head,arms}=o;hip.at=[66,x,y,z];hip.rotation=[pitch,yaw,roll];let a=.64*l+.012*sin(t*2),c=cos(a),s=sin(a);body.at=[hip,0,.07,0];body.rotation=[0,0,-a];head.rotation=[-.025+.035*sin(t*3)-.78*l,.14*sin(t*1.8)-.74*l-.23*w,.1*l+.044*sin(t*2.2)]
+ for(let i=0;i<2;i++){let [upper,lower,hand]=arms[i],side=i*2-1,wave=i*w*(1-l),reach=i*l,X=.17*side+wave*(.22+.077*sin(t*9))+reach*.63,Y=.29+wave*.5-reach*.26,Z=-.403+wave*.27+reach*.29,dx=c*X-s*Y-.196*side,dy=s*X+c*Y-.476,dz=Z,d=hypot(dx,dy,dz),u=dx/d,v=dy/d,q=dz/d
  let px=side*.36,py=-1,pz=.62,dot=u*px+v*py+q*pz;px-=dot*u;py-=dot*v;pz-=dot*q;let h=sqrt(max(.001,.273**2-d*d*.25))/max(.01,hypot(px,py,pz)),ex=dx*.53+h*px,ey=dy*.53+h*py,ez=dz*.53+h*pz
  function aim(b,X,Y,Z,n){let r=hypot(X,Y,Z);b.rotation=[Math.atan2(-Z,-Y),0,Math.asin(X/r)];b.size=[1,r/n,1]}
  aim(upper,ex,ey,ez,.286);lower.at=[body,.196*side+ex,.476+ey,ez];aim(lower,dx-ex,dy-ey,dz-ez,.235);hand.at=[body,c*X-s*Y,s*X+c*Y,Z];hand.rotation=[1.41-1.68*reach+1.62*wave,side*.17,a+.36*wave*sin(9*t+.7)];hand.color.l=wave
