@@ -30,7 +30,7 @@ for(let i=-16;i<=19;i++)for(let j=-16;j<=15;j++){
  let q=.67+rand()*.87,tree=put(root,190+Math.floor(5*rand()),x,h-.22,z,rand()*6.28);tree.size=[q,q*(1.09+rand()*.48),q]
 }
 // Vault directly under the estate. Deck 37 m below the study.
-block(root,-780,-31.5,-700,79,1,68);put(root,112,-780,-31,-700);for(let s of [-1,1]){if(s<0)block(root,-818,-21,-700,1,21,68);for(let j of [-1,1])block(root,-742,-21,-700+j*20,1,21,28);block(root,-780,-21,-700+s*33,77,21,1)}
+root.push(spawn({at:[21,-780,-31,-700],passable:true,colony:true}));put(root,112,-780,-31,-700);for(let s of [-1,1]){if(s<0)block(root,-818,-21,-700,1,21,68);for(let j of [-1,1])block(root,-742,-21,-700+j*20,1,21,28);block(root,-780,-21,-700+s*33,77,21,1)}
 gate=put(root,116,-638,6,-700);opening=0
 for(let [x,y,z] of [[0,8,0],[0,4,-6],[-19,5,0],[22,4,0],[0,5,19],[53,9,0],[85,21,0],[117,33,0]])root.push(spawn({earthLife:true,passable:true,at:[21,x-780,y-31,z-700],color:[.76,.13,228],'light/lamp':{intensity:36,range:16,castShadow:false}}))
 platform=put(root,114,-780,-31,-672);platform.passable=true
@@ -40,7 +40,7 @@ function enter(o){let {x,z,k}=o,a=[];live.set(o,a);
 if(k==='manor')return
 let sign=k==='club'||k==='neon',bridge=k==='bridge',turn=bridge&&(z===600||z===-600)?1.570796:0
 put(a,200+sites.indexOf(o),x+(bridge?(turn?0:10):sign?0:-14),sign?15:bridge?12.5:9.5,z+(bridge?(turn?10:0):sign?25.95:32),turn)}
-export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage;if(!p||p.at.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if((!p.solidSurvey||!p.polePass)&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.solidSurvey=true;p.polePass=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
+export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=p?.voyage;if(!p||p.at.space!==21){if(root.length){ride=null;night(null);for(let a of [root,traffic,...live.values()])for(let t of a)destroy(t);root=[];street=[];live.clear();traffic=[];for(let t of mix)t.stop(.4);mix=[];signal=null;active={}}return}if((!p.solidSurvey||!p.chasmPass)&&root.length){for(let a of [root,...live.values()])for(let b of a)if(b.at)destroy(b);root=[];street=[];live.clear();night(null);signal=null}p.solidSurvey=true;p.chasmPass=true;if(!p.oldDCGone){retire();p.oldDCGone=true}
 if(!p.shoreSwept){for(let b of having("dcForm","at"))if(b.at.space===21&&[186,176,188].includes(b.dcForm)&&b.at.x< -740&&b.at.z<0)destroy(b);p.shoreSwept=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
 if(!p.manorUnmarked){for(let b of having('dcForm','at'))if(b.at.space===21&&b.dcForm===200)destroy(b);p.manorUnmarked=true}if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=p.at,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false
@@ -48,7 +48,7 @@ for(let o of sites){let d=Math.hypot(o.x-x,o.z-z);if(d<180&&!live.has(o))enter(o
 let driver=v.seat?.at||p.at,nearGate=Math.abs(driver.z+700)<7&&Math.abs(driver.x+638)<20&&Math.abs(driver.y-6)<9
 if(nearGate)gate.hold=time.now+2
 let lifting=gate.hold>time.now;if(lifting&&!gate.was)sound('cdn/sfx-heavy-hydraulic-rock-door-rumbling-open.mp3',gate);gate.was=lifting;opening=Math.max(0,Math.min(1,opening+dt*(lifting?1.8:-.8)));gate.at.y=6+opening*9.6
-let welcome=Math.abs(x+780)<4&&Math.abs(z+645)<6&&Math.abs(y-39)<5
+if(cave&&y< -37.1&&!v.seat){p.at=[21,-780,-29.9,-677];p.motion.move.vy=0;sound('cdn/sfx-large-water-splash.mp3')}let welcome=Math.abs(x+780)<4&&Math.abs(z+645)<6&&Math.abs(y-39)<5
 if(welcome!==opened){opened=welcome;sound('cdn/sfx-heavy-wooden-door-hinge-creak-and-latch.mp3',[21,-780,40,-645],{gain:.55})}
 swing=Math.max(0,Math.min(1,swing+(opened?2:-1.5)*dt));for(let j=0;j<leaves.length;j++)leaves[j].rotation.y=(1-2*j)*1.56*swing*swing*(3-2*swing)
 clock.at.x=-780+(slide+=((active.door?3:0)-slide)*Math.min(1,dt*4));umbrella.at.y=active.jazz?7:3;if(active.fun)wheel.rotation.z+=dt*.23;if(signal)signal.rotation.z=.34*Math.sin(t*.5)

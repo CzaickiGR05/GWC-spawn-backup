@@ -26,3 +26,10 @@ dcEastSea:
   color: [.23,.055,237]
   water/body: {waves: [.24,.08], clear: 18}
 
+
+caveLake:
+  at: [21,-780,-42,-700]
+  size: [82,10,72]
+  rotation: [0,0,0]
+  color: [.32,.07,221]
+  water/body: {waves: [.13,.05], clear: 4}
