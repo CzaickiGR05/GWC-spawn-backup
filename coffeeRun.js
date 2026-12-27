@@ -12,7 +12,7 @@ export function setPier(p,s){let {P,art,floor,node}=s;s.carry=true;s.fuse=145;s.
  let z=-i*24,x=i%3===1?-10.7:10.7;art(1,0,5,z);let lamp=art(15,x,5,z-5);s.anchors.push([x,11.38,z-5]);if(i%3!==2||i===2||i===24){let type=i===1?5:i===5?6:i===24?9:i===6?7:6+i%5,top=type===5?5.6:4.3;art(type,-8,5,z-3,1.571);floor(-8,5+top/2,z-3,8,top,16);s.anchors.push([-5,7+top,z+2]);if(type===5||type===6){floor(-2.86,8.19,z-3,2.46,.13,14.3);s.anchors.push([-2.4,9.9,z-3])}}
  if(i%6===3){art(17,-1,5,z,.18);floor(-1,5.9,z,2,1.8,4.5)}
  if(i%4===2){let side=i%8===2?1:-1;for(let j=1;j<=2;j++){art(4,side*(j*24),5,z,1.571);floor(side*j*24,4.66,z,24,.68,16)}art(8,side*47,5,z,side*-1.571);floor(side*47,7.2,z,8,4.4,16);art(19,side*31,.04,z+12).size=[2,2,3.32];s.anchors.push([side*47,11,z]);for(let j=0;j<6;j++)s.model('glastron',6,side*(100+j*4),-.7,z+S(j*4)*9)}
- if(i%5===2)art(11,75+(i%3)*15,0,z+5)
+ if(i===7||i===40)art(11,75+(i%3)*15,0,z+5)
  if(i%3===1&&i!==49){let high=i%2===1;let X=high?0:5.6,Y=high?8.68:6.2,Z=z-9;if(high)art(23,0,8.84,Z);node('VALVE',X,Y,Z,23,art(14,X,Y,Z));}
  }
  for(let z of [-153,-252,-346,-463,-529,-692,-786,-966,-1080,-1162]){for(let j=-2;j<=3;j++){let x=j*2;let q=node('CRATE',x,6,z,42,art(12,x,6,z));q.floor=floor(x,6,z,1.92,2,1.94)}if(z!==-153){let q=node('NET',1,8.58,z,23,art(13,1,8.58,z));q.floor=floor(1,8.58,z,8,3.2,.27)}
@@ -33,8 +33,8 @@ function crowd(p,s){let t=s.t,a=p.at,P=s.P
  let r=s.robin,rz=s.out?-1206:max(-1206,min(-6,a.z-12.4+2*S(t))),rx=s.out?-1.1:8.6;poseWard(r,rx,5.89,rz,s.out?2.5:0,0,0,t,.03,.48+.32*S(5*t));r.hip.at.space=68;s.actorLegs.forEach(([b,c],i)=>{let step=s.out?0:S(t*10+i*3.14);b.rotation.x=.68*step;c.rotation.x=-max(0,-step)*1.23})
 }
 export function runPier(p,s,d,I,use){let t=s.t,a=p.at,v=p.voyage,P=s.P,m=p.motion.move,cam=s.cam
- if(!s.play){let u=sat(t/9),z=1-18*u;s.lock(0,5.9,z);m.z=-2;if(t<5)cam([2.66-.32*t,6.89,z-4],[0,6.62,z],.84);else cam([6-5*sat((t-5)/7),8,z+4],[-2,6.74,z-5],.99);if(t>=12||s.skip){s.play=t;s.stage='club';p.caseCam=null}}
- crowd(p,s);if(s.carry){let j=p.dark||{},tuck=j.melee||j.glide||j.down||j.end>time.now;s.bomb.at=s.spine?[s.spine,tuck?-.38:0,tuck?.52:1.076,tuck?.21:-.04]:P(a.x,a.y+1.12,a.z);s.trail.size.z=min(2,.28+H(m.x,m.z)*.15)}
+ if(!s.play){let u=sat(t/9),z=1-18*u;s.lock(0,5.9,z);m.z=-2;if(t<5)cam([2.66-.32*t,6.89,z-4],[0,6.62,z],.84);else cam([6-5*sat((t-5)/7),8,z+4],[-2,6.74,z-5],.99);if(t>=12||s.skip){if(z> -3.5)s.lock(0,5.91,-3.5);s.play=t;s.stage='club';p.caseCam=null}}
+ crowd(p,s);if(s.carry){let j=p.dark||{},tuck=j.melee||j.glide||j.down||j.end>time.now;s.bomb.at=s.spine?[s.spine,tuck?-.38:0,tuck?.52:1.076,tuck?.21:-.04]:P(a.x,a.y+1.12,a.z);s.trail.size.z=min(1.7,.28+H(m.x,m.z)*.15)}
  if(s.play&&!s.out){if(!(s.chill>t))s.fuse-=d;let l=-a.z
  if(a.y<5.88&&a.y>4.9&&abs(a.x)<(l<1188?12:5)&&l> -12&&l<1212&&m.vy<=0){a.y=5.9;m.vy=0;m.airborne=false;m.stands=true}
  s.runKit(I,d);if(s.wet<t-2||!s.wet)s.shower.at.y=-100

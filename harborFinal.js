@@ -59,5 +59,5 @@ function hud(p,s){let t=s.t,v=p.voyage,[x,y,w,h]=canvas.safeArea,small=w<715,tou
  if(touch&&(s.pilot||p.motion.move.swims))put(5,'DIVE',pane+'right:124px;bottom:105px;pointer-events:auto;padding:14px;')
  }
  if(s.prompt)put(4,(touch?'':pad?'△   ':'E   ')+s.prompt,center+pane+`bottom:${touch?'37%':'20%'};border-left:4px solid ${hot};pointer-events:auto;cursor:pointer;padding:12px 16px;`)
- if(s.until>t&&!v.hideDialogue)put(12,s.caption,center+pane+`bottom:${!s.play||s.out?'5%':touch?'16%':'26%'};max-width:${small?'72%':'58%'};`)
+ if(s.until>t&&!v.hideDialogue)put(12,s.caption,center+pane+`${touch&&small&&s.play&&!s.out?'top:27%;':'bottom:'+(!s.play||s.out?'5%':touch?'16%':'26%')+';'}max-width:${small?'72%':'58%'};`)
 }
