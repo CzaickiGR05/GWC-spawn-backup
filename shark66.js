@@ -45,7 +45,7 @@ function finale(p,s,dt){ let u=s.t-s.out,b=s.bird,q=s.fish,h=sat((u-3)/6);s.hang
  if(u>16&&!s.win){s.win=true;fx66('gong');page.moment('Shark Attack! • Case closed',17,8)}}
 export function sharkStory(p,d,k,menu){let v=p.voyage,s=p.inquiry,a=p.at,m=p.motion.move,b=s.bird;s.hide();if(v.mode===4){if(k===0)v.mode=3;else if(k===1||k===2)leave(p,s,menu,k===1);return}
  if(s.win){if(s.ui[4].press.pressed||v.ok.pressed||v.pause.pressed){leave(p,s,true,false);return}hud66(p,s);return}
- let I=draw(p,null,!!s.out),use=v.use.pressed||s.ui[4].press.pressed,jump=p.walk.jump.pressed||I.jump,ctl=(kb,pad,touch)=>pointer.touch?touch:v.padCheck.label?pad:kb
+ let I=draw(p,null,!!s.out),use=v.use.pressed||I.use||s.ui[4].press.pressed,jump=p.walk.jump.pressed||I.jump,ctl=(kb,pad,touch)=>pointer.touch?touch:v.padCheck.label?pad:kb
  if(v.pause.pressed||I.pause){v.mode=4;draw(p,null);return}let t=s.t+=d;s.prompt=s.hint=s.danger='';s.sink=v.magDown.held||v.umR.held&&!v.umL.held||s.ui[5].press.held;v.hit=max(0,v.hit-d);radio(s,v);s.song.gain=s.until>t?.068:.165
  if(s.out)finale(p,s,d);else if(s.pilot){pilot66(p,s,d,I,use,jump,ctl);poseTeak(s.ship,t,0)}else {
  p.caseCam=null;partner66(p,s,d);let held=ladder66(p,s,d,I,use,jump,ctl);if(!held||s.clamp)nightKit(p,d,I,[],null,()=>{});
