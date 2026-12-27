@@ -9,3 +9,16 @@ eras.forEach(([id,line,path],n)=>{
  bruce.skins.push({slot:n+2,id,skinId:id,name,displayName:name,category,categoryId:category,shaderProfile,displayPath:category+' > '+name,isUnlocked:true,isDefault:false,description:line,visualOverride:{modelRef:id},source:['DC Rebirth','The Dark Knight Returns (1986)','Detective Comics #27 (1939)','Batman (1943)','Batman (1966)','Batman (1989)','Batman Forever (1995)','Batman & Robin (1997)','Batman: The Animated Series (1992)','The Dark Knight (2008)'][n]})
  bruce.dialogue.skinReactions[id]=[line];voice[line]=path
 })
+bruce.skinCategories.push('DCEU','Arkhamverse')
+;[
+['Begins','Batman Begins (2005)','A symbol can be incorruptible. Time to put it to work.'],
+['League of Shadows','Batman Begins (2005)','Theatricality and deception. Powerful agents to the uninitiated.'],
+['Rises','The Dark Knight Rises (2012)','Not everything. Not yet.'],
+['Fear Toxin','Batman Begins (2005)','...Taste of your own medicine.'],
+['Iconic','Batman v Superman: Dawn of Justice (2016)',"Twenty years in Gotham. Let's see how many good guys are left."],
+['Nightmare','Batman v Superman: Dawn of Justice (2016)',"A world gone to ash. I won't let it happen again."],
+['Asylum','Batman: Arkham Asylum (2009)',"Long night ahead. Good thing I'm used to Arkham."],
+['City','Batman: Arkham City (2011)','Protocol Ten or not, this city is under my watch.'],
+['Knight','Batman: Arkham Knight (2015)','Tri-weave titanium armor. Ready for war.'],
+['Earth 19','Batman: Gotham by Gaslight (1989)',"Gaslight and cobblestone. Gotham's shadows never change."]
+].forEach(([name,source,line],i)=>{let category=bruce.skinCategories[i<4?2:i<6?3:i<9?4:0],id=((i===9?'':category+'_')+name).toLowerCase().replaceAll(' ','_');bruce.skins.push({slot:i+12,id,skinId:id,name,displayName:name,category,categoryId:category,shaderProfile:i===9?'cel_comic':'pbr_realistic',displayPath:category+' > '+name,isUnlocked:true,isDefault:false,description:line,visualOverride:{modelRef:id},source,...(i===3?{voiceOverride:{filter:'fear'},vfxColorTint:'#090811'}:{})});bruce.dialogue.skinReactions[id]=[line]})

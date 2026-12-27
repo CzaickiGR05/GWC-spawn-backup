@@ -17,6 +17,7 @@ export function speechBus(name){
  const node=groups[name]?.node
  if(!node||shaped.has(node))return
  node.disconnect(output)
+ if(name==='fear'){let dist=context.createWaveShaper(),echo=context.createDelay(),wet=context.createGain();dist.curve=Float32Array.from({length:256},(_,i)=>Math.tanh((i-128)/37)*.57);echo.delayTime.value=.116;wet.gain.value=.42;node.connect(dist);dist.connect(output);dist.connect(echo);echo.connect(wet);wet.connect(output);wet.connect(echo);shaped.add(node);return}
  if(name==='forge'||name==='cyber'||name==='chitin'||name==='mineral'){let delay=context.createDelay(),ring=context.createGain();delay.delayTime.value=name==='cyber'?.011:name==='chitin'?.022:name==='mineral'?.098:.063;ring.gain.value=name==='cyber'?.27:.34;shapeSpeech(context,node,output);node.connect(delay);delay.connect(ring);ring.connect(delay);ring.connect(output);shaped.add(node);return}
  if(name==='hood'){
   const veil=context.createBiquadFilter(),seal=context.createBiquadFilter()

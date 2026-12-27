@@ -68,12 +68,12 @@ function pump(p,j){
   const a=j.queue.shift(),{actor,kind,i}=a
   if(a.expire<now||!actor.isSpeaking||!actor.dialogue)continue
   if(kind!=='skin'&&(v.hero!==i||!v.inGame||v.mode!==3||v.hp<=0||p.fittingRoom||p.showroom||muted(p,i)))continue
-  let bag=a.options.filter(line=>(a.oneOff||actor.dialogue.clips[line])&&(!namesNY(line)||inNY(p)))
+  let bag=a.options.filter(line=>(a.oneOff||actor.dialogue.clips[line]||i===32&&kind==='skin')&&(!namesNY(line)||inNY(p)))
   if(!bag.length&&kind==='world')bag=actor.dialogue.futureWorld.filter(line=>actor.dialogue.clips[line])
   if(!bag.length)continue
   a.text=pick(j,a.key,bag);a.city=namesNY(a.text)
   quietEffort();a.file=a.oneOff||actor.dialogue.clips[a.text]
-  a.clip=sound(a.file,null,{group:'voice',resonance:i===31?({insectoid_resonant_subtle:'chitin',crystalline_echo_subtle:'mineral'})[equipped(p,actor)?.voiceOverride?.filter]:null,cyber:i===31&&equipped(p,actor)?.voiceOverride?.filter==='cybernetic_metallic_subtle',forge:i===30&&equipped(p,actor)?.voiceOverride?.filter==='resonant_metallic_echo',hood:(i===30||i===31)&&equipped(p,actor)?.voiceOverride?.filter==='helmeted_subtle'||i===27&&equipped(p,actor)?.voiceOverride==='hood',gain:1.04,rate:actor.voiceProfile.rate})
+  let fear=i===32&&(kind==='skin'?a.key.endsWith('nolanverse_fear_toxin'):equipped(p,actor)?.voiceOverride?.filter==='fear');a.clip=!a.file?{get playing(){return time.now<now+4},stop(){}}:sound(a.file,null,{group:'voice',resonance:fear?'fear':i===31?({insectoid_resonant_subtle:'chitin',crystalline_echo_subtle:'mineral'})[equipped(p,actor)?.voiceOverride?.filter]:null,cyber:i===31&&equipped(p,actor)?.voiceOverride?.filter==='cybernetic_metallic_subtle',forge:i===30&&equipped(p,actor)?.voiceOverride?.filter==='resonant_metallic_echo',hood:(i===30||i===31)&&equipped(p,actor)?.voiceOverride?.filter==='helmeted_subtle'||i===27&&equipped(p,actor)?.voiceOverride==='hood',gain:1.04,rate:fear?.72:actor.voiceProfile.rate})
   a.started=now;j.active=a;if(kind==='roam')j.rest=interval()
   if(kind==='combat')j.combatAt=now+12+6*Math.random()
   if(kind==='ride')j.vuAt=now
