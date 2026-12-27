@@ -63,4 +63,4 @@ for(let [u,w,id,msg] of actions){if(id==='door'&&active.door)continue;if(v.mode!
 for(let b of having('dcForm','isMetallic'))if(b.passable!==!!b.lifted)b.passable=!!b.lifted
 if(!p.gothamDrops?.at)p.gothamDrops=spawn({at:[21,x,y,z],dcShower:true,passable:true});p.gothamDrops.at=[21,x,y,z];night(p,t,street,put)
 if(mix.length&&mix[0].of?.sound?.loop?.name!==tracks[0]){for(let track of mix)track.stop(.35);mix=[]}
-if(!mix.length)mix=tracks.map((q,i)=>sound(q,null,{gain:0,loop:true,group:i===0?'music':'sfx'}));let gains=[club&&active.jazz?0:v.hit>0?.14:.78,inside||cave?.009:.055,v.hit>0?.26:0,club&&active.jazz?.32:0,inside||cave?.012:.06,cave||inside?.055:0];mix.forEach((b,i)=>b.gain+=(gains[i]-b.gain)*Math.min(1,dt*2))}
+if(!mix.length)mix=tracks.map((q,i)=>sound(q,null,{gain:0,loop:true,group:i===0||i===2?'music':'sfx'}));let combat=p.gothamFight&&v.mode===3;let gains=[club&&active.jazz?0:combat?0:v.hit>0?.14:.78,inside||cave?.009:.055,combat?.51:v.hit>0?.26:0,club&&active.jazz?.32:0,inside||cave?.012:.06,cave||inside?.055:0];mix.forEach((b,i)=>b.gain+=(gains[i]-b.gain)*Math.min(1,dt*2))}
