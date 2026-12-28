@@ -1,4 +1,4 @@
-export const schema='bool',local=true,vertexCount=6,bounds=120,pointerEvents='none',instances=d=>Math.floor(9800*Math.min(1,d*d)),pipeline={depthWriteEnabled:false,blend:'add'}
+export const schema='bool',local=true,vertexCount=6,bounds=120,pointerEvents='none',instances=d=>d<=.25?0:Math.floor(9800*Math.min(1,d*d)),pipeline={depthWriteEnabled:false,blend:'add'}
 export const shader=`struct VertexOutput{at:vec3f,q:vec2f,glint:vec3f}
 fn inFrame_dcShower(point:vec3f,radius:f32)->bool{
  let rel=point-camera.at;
