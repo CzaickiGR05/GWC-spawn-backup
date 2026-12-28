@@ -1,0 +1,3 @@
+import {sound} from 'lib/sound'
+const clips=['cdn/sfx-heavy-industrial-caster-wheels-rolling-hollow-wooden-thump.mp3','cdn/sfx-long-low-wooden-frame-settling-creak.mp3','cdn/sfx-heavy-cloth-flap-wooden-slam-crunching-leaves.mp3','cdn/sfx-thunderous-concrete-cracking-impact.mp3','cdn/sfx-scraping-stone-metal-grind.mp3','cdn/sfx-terrazzo-floor-tile-shattering.mp3','cdn/sfx-accelerating-wheel-thunder-with-fluorescent-hum.mp3','cdn/sfx-steel-girders-groaning-snapping.mp3','cdn/sfx-massive-building-collapse-glass-shattering-deep-reverb.mp3']
+export function timber(i,p,g=.55,r=1){sound(clips[i],p,{gain:g,rate:r})}
