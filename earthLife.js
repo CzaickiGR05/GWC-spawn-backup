@@ -53,6 +53,10 @@ platform=put(root,114,-780,-31,-672);platform.passable=true
 }
 function enter(o){let {x,z,k}=o,a=[];live.set(o,a);
 if(k==='manor')return
+if(k==='opera'){
+ for(let [u,y,w,e,r] of [[-10,9,25,65,14],[10,9,25,65,14],[-26,6,33,67,14],[26,6,33,67,14],[0,18,24,88,14],[-8,26,15,145,20],[8,26,15,145,20],[0,37,16,155,21],[5,6,40,52,10],[-1,8,36,29,9]])a.push(spawn({earthLife:true,passable:true,at:[21,x+u,y+6,z+w],color:[.83,.15,77],'light/lamp':{intensity:e,range:r,castShadow:false}}))
+ return
+}
 if(k==='clock'){
  for(let u of [-1,1])for(let v of [-1,1])for(let [d,y,power,r] of [[19,40,66,14],[15,70,36,9]])a.push(spawn({earthLife:true,passable:true,at:[21,x+d*u,y+35.4,z+d*v],color:y===70?[.67,.22,269]:[.87,.09,197],'light/lamp':{intensity:power,range:r,castShadow:false}}))
  return
@@ -67,6 +71,7 @@ export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=
 if(root.length&&!p.wingCull){for(let j=root.length-1;j>=0;j--){let b=root[j];if(b.at?.x===-780&&b.at.z===-660&&b.at.y===38&&[0,195,198,199].includes(b.dcForm)){put(root,b.dcForm,-780,38,-660);root.splice(j,1);destroy(b)}}p.wingCull=true}
 if(!p.shoreSwept){for(let b of having("dcForm","at"))if(b.at.space===21&&[186,176,188].includes(b.dcForm)&&b.at.x< -740&&b.at.z<0)destroy(b);p.shoreSwept=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
+if(!p.operaLight){p.operaLight=true;for(let [o,a] of live)if(o.k==='opera'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===206)destroy(t)}
 if(!p.highClockSpire){p.highClockSpire=true;for(let [o,a] of live)if(o.k==='clock'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===204)destroy(t)}
 if(!p.bankSteps2){p.bankSteps2=true;for(let [o,a] of live)if(o.k==='bank'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===205)destroy(t)}
 if(!p.manorUnmarked){for(let b of having('dcForm','at'))if(b.at.space===21&&b.dcForm===200)destroy(b);p.manorUnmarked=true}if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=here,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false
