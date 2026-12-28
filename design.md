@@ -836,3 +836,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-27 • My chase tuning: sonar reacquires the next exposed weak point after 515 m of submarine travel. Dodge on the surface or dive under the mine patterns. Use the same kit on deck.
 
 2026-12-28 • Ignacio: use free ID 33 (30 occupied by Magneto); unmasked only. No world, vehicle or level launches. Lucha combo (my tuning: 21, 3×11, 49), third toss bursts, air press radius 3.6, tap roll / hold surge 6s with 10s cooldown, charge to wrap and slam. 52 Eduardo clips; roster still from in-game wardrobe, live wardrobe bust.
+2026-12-28 • Per creator: sculpt Ignacio's face from the supplied close-up, never a photo overlay. Replace the flat-looking curls with layered, varied coils. Keep portraits renders of this mesh.
