@@ -37,7 +37,7 @@ function init(){live=true;seed=371;sequence=0;reveal=time.now
  area(588,356,69,A=>{put(A,8,588,18,356);for(let s of [-1,1]){wall(A,588+16*s,18,356,.45,7.5,18);wall(A,588+9*s,18,365,14,7.5,.5);wall(A,588+s*20,18,356,1.77,1.48,38);wall(A,588+s*7,18,356,2,.65,7)}wall(A,588,18,347,32,7.5,.44);wall(A,588,25.46,356,33,.3,19);lamp(A,588,23,356,38,14)})
  area(604,-431,100,A=>cliffBodies(A,(a,x,y,z,...rest)=>wall(a,x,y,z-92,...rest)))
  for(let [x,z,k] of [[-543,-30,1.57],[-481,-37,1.95],[-549,-6,1.23],[-479,5,1.72],[-542,-72,2.04],[-486,-74,1.74],[-535,-75,1.88]]){put(root,25,x,18,z,k,k);wall(root,x,18,z,.51*k,3.85*k,.51*k)}
- for(let [x,z,k] of [[-537,-17,.98],[-539,-16,1.21],[-540,-18,.68],[-484,9,1.14],[-489,11,.8],[-554,-13,.95]]){put(root,22,x,18,z,k,k);wall(root,x,18,z,.45*k,3.69*k,.45*k)}
+ for(let [x,z,k] of [[-537,-26,.98],[-539,-25,1.21],[-540,-28,.68],[-474,9,1.14],[-477,11,.8],[-550,-4,.95]]){put(root,22,x,18,z,k,k);wall(root,x,18,z,.45*k,3.69*k,.45*k)}
  for(let i=0;i<8;i++)birds.push(put(root,71,-520+i*2.74,24.19,-40,PI))
  for(let i=0;i<2;i++)birds.push(put(root,76,604,134,-431,0,1.7))
  // breaks in the grid leave four good north/south vehicle routes
@@ -53,8 +53,8 @@ function init(){live=true;seed=371;sequence=0;reveal=time.now
  for(let i=0;i<24;i++){let x=115+random()*69,z=217+random()*23,s=1+random()*4;if(H(x-144,z-234)<s+3||abs(x-132)<3+s||H(x-155,z-221)<s+3.52)x=x<140?121:177;villager(i%6+60,x,6,z,s)}
  for(let i=0;i<7;i++){villager(60+i%7,-47+i*6,6,245,3);villager(72,153+sin(i)*13,6,230+cos(i)*10,2);villager(i%3===0?73:72,-340+i*3,8,171,3);villager(60+i%6,-580+i*4,5,273,1)}
  for(let i=0;i<12;i++)traffic.push(put(root,74+i%2,0,-44,0))
- put(root,14,438,9,48);wall(root,438,9,45,8,3,.2);for(let i of [-1,1])wall(root,438+i*3.7,9,48,.22,3,6);object(root,33,442,9.55,53);object(root,30,434,9.51,51)
- for(let i=0;i<6;i++){house(13,-365+i*12,141,8);for(let j=0;j<5;j++)put(root,22,-365+i*12,8,146+j*4,0,.56)}house(19,-316,173,8);for(let i=0;i<12;i++)for(let j=0;j<5;j++)put(root,23,-359+3.56*i,8,181+4*j,0,1.1)
+ put(root,14,442,9,43);wall(root,442,9,40,8,3,.2);for(let i of [-1,1])wall(root,442+i*3.7,9,43,.22,3,6);object(root,33,446,9.55,48);object(root,30,439,9.51,48)
+ for(let i=0;i<6;i++){house(13,-365+i*12,141,8);for(let j=0;j<5;j++)put(root,22,-365+i*12,8,146+j*4,0,.56)}house(19,-314,144,8);for(let i=0;i<12;i++)for(let j=0;j<5;j++)put(root,23,-359+3.56*i,8,181+4*j,0,1.1)
  put(root,18,-350,13,-185);for(let i=0;i<=72;i++){let t=i/72,x=riverX(t),z=-185-280*t,water=13.12-13.3*t;if(height(x,z)>water+.4)continue;put(root,26,x,water,z,0,1.29);if(i%4===0)for(let s of [-1,1]){let u=x+s*(5+random()*1.8);put(root,i%8?24:23,u,height(u,z)-.16,z,t*11,.56+random()*.44)}}
  for(let i=0;i<5;i++)house(13,-591+i*11,260,5);for(let i=0;i<4;i++)if(i!==2)house(13,-595+i*13,272,5);let ax=-569,az=280;for(let i=0;i<2;i++){let x=ax-36.9*i,z=az+19.4*i;put(root,15,x,5,z,-1.087);wall(root,x-18.4,4.91,z+9.66,3.31,.26,41.89,-1.087)}for(let j=0;j<5;j++)put(root,16+(j%2),-649+j*12,.07,344+sin(j)*9,j)
  for(let i=0;i<5;i++){object(root,33,177+i*1.18,6.56,239);object(root,30,-11,6.5,239+i*1.15);object(root,31,-503+i*1.34,18.45,-44)}
@@ -80,7 +80,7 @@ const highway=routes[0][1],distances=[0];for(let i=1;i<highway.length;i++)distan
 function tickTraffic(t,a){let L=distances[distances.length-1];for(let [i,o] of traffic.entries()){let u=(t*(i%2?12:13)+i*L/6)%(L*2),s=u>L?-1:1;if(s<0)u=2*L-u;let j=1;while(distances[j]<u)j++;let [x,z]=highway[j-1],[X,Z]=highway[j],k=(u-distances[j-1])/(distances[j]-distances[j-1]),r=Math.atan2(X-x,Z-z)+(s<0?PI:0);x+=(X-x)*k-2.66*cos(r);z+=(Z-z)*k+2.66*sin(r);o.at=[22,x,height(x,z)+.02,z];o.rotation.y=r}}
 function reset(){for(let a of regions)clean(a.items);clean(root);clean(rivals);score(null);plate.style='display:none';live=false;ring=null;regions=[];objects=[];guests=[];traffic=[];birds=[];lights=[];decor=[];offer=flash=0}
 export function step(dt){let p=mainCamera?.eye?.own,v=p?.voyage,a=v?.seat?.at||p?.deck?.boat?.at||p?.at;if(a?.space!==22||!v?.inGame||v.story){if(live)reset();return}
- if(live&&p.oaxRevision!==5)reset();if(!live){init();p.oaxRevision=5}vegetation();let t=time.now,x=a.x,z=a.z
+ if(live&&p.oaxRevision!==6)reset();if(!live){init();p.oaxRevision=6}vegetation();let t=time.now,x=a.x,z=a.z
  for(let r of regions){let inView=abs(r.x-x)<r.r+(r.in?10:0)&&abs(r.z-z)<r.r+(r.in?10:0);if(inView===r.in)continue;r.in=inView;if(inView)r.maker(r.items);else{clean(r.items);objects=objects.filter(o=>o.at);lights=lights.filter(o=>o.at)}}
  let inside=abs(x+28)<17.9&&abs(z-222)<15&&a.y<16||abs(x+510)<5&&z< -24&&z> -31&&a.y<27||abs(x+510)<23&&abs(z+50)<19&&(abs(x+510)>14||abs(z+50)>10)&&a.y<24||abs(x-588)<16&&abs(z-356)<9&&a.y<25
  score(p,inside,!!ring||activity>t,dt);tickTraffic(t,a)
