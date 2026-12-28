@@ -46,6 +46,7 @@ export function actCrew(p,e,j,dt){let o=j.o,a=o.at,t=e.age,b=p.voyage.seat?.at||
  if(o.kx)knock(e,j,dt)
  if(o.silkAir){let q=o.silkAir,u=sat((time.now-q.start)/q.span);a.y=o.floorY+sin(PI*u)*q.height;if(u>=1)o.silkAir=null}else if(!o.baggedUntil||o.baggedUntil<time.now)a.y=o.floorY
  if(o.stagger>time.now||o.silkStop>time.now||o.baggedUntil>time.now){clean(j);o.attack=null;return play('hit',min(.63,(time.now-(o.hitAt??time.now-.1))*3))}
+ let lure=p.scav?.decoy;if(lure?.until>t&&dist(a,lure)<10&&!o.attack){face(j,lure,dt);return dist(a,lure)>1.2?go('run',lure.x,lure.z,3.6):play('menace')}
  if(j.beam&&!o.attack)clean(j)
  if(o.attack)return attack(p,e,j,o.attack.atCop?e.motors[1].root.at:b,dt)
  if(e.tier===1&&j.kind==='hood'&&t-e.since<4.8&&t-e.since>.72&&!o.hitAt){let x=e.originalX+e.dx*24,z=e.originalZ+e.dz*24;return go('flee',x,z,4.45)}

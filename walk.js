@@ -72,6 +72,7 @@ export function step(own, dt) {
     wants=stood=0
   }else if (wants > 0 && stood > 0) { go.vy = own.at.space===22&&own.eggTill>time.now?LEAP*1.75:own.voyage.hero===33&&own.lucha?.surge>time.now?LEAP*1.13*Math.sqrt(1.2):own.voyage.hero===17?5.65:own.voyage.hero>=21?LEAP*1.13:LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt * (own.orbitLow?.21:1); }
+  if(own.voyage.hero===35){let j=own.scav||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-24}else if(j.stop>t||j.lock>t)go.x=go.z=0;else if(j.roll>t||j.lunge>t){go.x=j.dx*9;go.z=j.dz*9}else if(j.burstUntil>t){go.x*=1.33;go.z*=1.33}}
   if(own.voyage.hero===34){let j=own.crown||{},l=j.lock-time.now;if(l>0){go.x=-Math.sin(j.r)*(l>1.5?1:12);go.z=-Math.cos(j.r)*(l>1.5?1:12)}else if(j.down){go.x=go.z=0;go.vy=-23}else if(j.stop>time.now)go.x=go.z=0;else {go.x*=.87;go.z*=.87}}
   if(own.voyage.hero===33){let j=own.lucha||{};if(j.surge>time.now)go.vy=Math.max(-4,go.vy);if(j.down){go.vy=-17;go.x=j.dx*6;go.z=j.dz*6}else if(j.roll>time.now||j.lunge>time.now){go.x=j.dx*10;go.z=j.dz*10}if(go.airborne&&go.vy>0)go.step=.84}
   if(own.voyage.hero===2){go.step=go.airborne?.18:.78;soar(own,go,dt,hand.jump)}
@@ -84,7 +85,7 @@ export function step(own, dt) {
     go.step=.38
     if(go.airborne&&!go.swims&&forward>.38&&!j.drop&&!(j.vault>t-.38)){
       const wall=y=>jackRay([a.space,a.x,a.y+y,a.z],[-sin,0,-cos],.86,own)
-      if(wall(-.42)&&!wall(.45)&&!wall(.93)){go.vy=Math.max(4.2,go.vy);j.vault=t+.39}
+      if((wall(-.42)||own.voyage.hero===35&&wall(.03))&&!wall(.45)&&!wall(.93)){go.vy=Math.max(own.voyage.hero===35?5.6:4.2,go.vy);j.vault=t+.39}
     }
     if(j.drop&&!go.swims)go.vy=j.hang>t?.25:-20
     if(own.voyage.hero===28&&(j.slide>t||j.drop)){let skid=j.drop?8:16;go.x=-sin*skid;go.z=-cos*skid}
@@ -152,11 +153,11 @@ export function step(own, dt) {
       const side=(own.heelCount||0)+1;own.heelCount=side
       const weight=own.voyage.hero===34?1.56:own.voyage.hero===33?1.32:own.voyage.hero===24?1.52:mask?1.47:dragon?.76:own.voyage.hero===1?1.1:1
       const strength=.34*own.walk.footsteps.value*(landed?Math.min(.78,.38+fell*.035):own.shoulder?.24:.385)
-      const pitch=(own.voyage.hero===34?.77:own.voyage.hero===33?.87:own.voyage.hero===24?.74:mask?.74:dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
+      const pitch=(own.voyage.hero===35?1.17:own.voyage.hero===34?.77:own.voyage.hero===33?.87:own.voyage.hero===24?.74:mask?.74:dragon?1.21:own.voyage.hero===1?.924:1)*(1+.047*Math.sin(2.4*side)+(side%2?.024:-.024))
       if(change&&materialUnderfoot){lastStep?.stop(.063);own.stepBlend=materialUnderfoot+' to '+kind}
       materialUnderfoot=kind;own.stepSurface=kind;lastContact=time.now;foot=stride
       if(landed&&(own.voyage.hero===32||own.voyage.hero===11||own.voyage.hero===30)){let a=own.at; sound('cdn/sfx-heavy-armor-ground-impact.mp3',own,{gain:.145*own.walk.footsteps.value,rate:.71});if(a.space===7&&(a.z>3000||a.y>760))spawn({at:[7,a.x,a.y-1.4,a.z],passable:true,ends:time.now+.16,'fx/emit':{dust:a.z>3000?6:0,glow:a.z>3000?0:5,out:2,lasts:.27},color:[.83,.17,65]})}
-lastStep=sound((own.voyage.hero===34||own.voyage.hero>=27&&own.voyage.hero<31)&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)?'cdn/sfx-single-sharp-leather-oxford-dress-shoe-heel-click-on-stone.mp3':own.voyage.hero===18?strikes[kind==="grass"?kind:"stone"]||strikes[kind]:own.voyage.hero===11?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':own.voyage.hero===10?(kind==='grass'?'cdn/sfx-short-grassy-turf-crunch.mp3':'cdn/sfx-football-cleats-clack-on-concrete.mp3'):strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
+lastStep=sound((own.voyage.hero===35||own.voyage.hero===34||own.voyage.hero>=27&&own.voyage.hero<31)&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)?'cdn/sfx-single-sharp-leather-oxford-dress-shoe-heel-click-on-stone.mp3':own.voyage.hero===18?strikes[kind==="grass"?kind:"stone"]||strikes[kind]:own.voyage.hero===11?'cdn/sfx-heavy-hydraulic-metal-clank.mp3':own.voyage.hero===10?(kind==='grass'?'cdn/sfx-short-grassy-turf-crunch.mp3':'cdn/sfx-football-cleats-clack-on-concrete.mp3'):strikes[kind],null,{group:'sfx',gain:strength*weight,rate:pitch*(landed?.91:1)})
       if(dragon&&['metal','wood','road','marble','tile','rock','stone','concrete'].includes(kind)){
         scuff?.stop(.034);scuff=sound(strikes.claw,null,{group:'sfx',gain:strength*.42,rate:pitch*.92})
       }
