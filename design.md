@@ -844,3 +844,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-28 — Ramses: Party only, silent paper wish, Ring and Cruiser stubs. #31 occupied by Superman, next #34. My tuning: 23/34/62 chop, lariat, slam. 3.8m leg drop, 1.2s reversal or 5m intimidation with 4s armor / 10s cooldown. Gateway rush counts each boss once.
 
 2026-12-28 — Golden Cruiser: my pick 85 (82 occupied by Supermobile), shared road drivetrain, 35% sand penalty, 0.56 flood exit. 31 speaking reactions; Ramses silent.
+
+2026-12-28 — Softer menu navigation: creator set menu volume to 0.26 instead of 1.35 in god mode. Keep range 0–2.
