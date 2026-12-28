@@ -6,8 +6,29 @@ earthSea:
   water/body: {waves: [.24,.08], clear: 18}
 
 dcSouthSea:
-  at: [21,0.0,-40,9685.0]
-  size: [40000,80,20630]
+  at: [21,0.0,-40,10111.0]
+  size: [40000,80,19778]
+  rotation: [0,0,0]
+  color: [.23,.055,237]
+  water/body: {waves: [.24,.08], clear: 18}
+
+towerNorthWater:
+  at: [21,0,-40,-246]
+  size: [40000,80,768]
+  rotation: [0,0,0]
+  color: [.23,.055,237]
+  water/body: {waves: [.24,.08], clear: 18}
+
+towerWestWater:
+  at: [21,-9871,-40,180]
+  size: [20258,80,84]
+  rotation: [0,0,0]
+  color: [.23,.055,237]
+  water/body: {waves: [.24,.08], clear: 18}
+
+towerEastWater:
+  at: [21,10171,-40,180]
+  size: [19658,80,84]
   rotation: [0,0,0]
   color: [.23,.055,237]
   water/body: {waves: [.24,.08], clear: 18}
