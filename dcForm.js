@@ -29,7 +29,10 @@ export const schema='u16',local=true,surfaces={tarDC:"cdn/texture-faded-old-crac
  let facade=(.28+.72*col*2.)*(.35+.65*pow(max(0.,1.-abs(q.y-7.)/13.),2.));
  let drum=.4+.6*pow(max(0.,1.-abs(q.y-26.)/14.),2.);
  let wash=mix(facade,drum,smoothstep(18.,24.,q.y))*(.45+.55*max(0.,s.normal.z))*(1.-smoothstep(28.,35.,q.z));
- s.emissive+=s.color*vec3f(1.,.49,.115)*wash*1.35;
+ let pool=exp(-abs(q.y-19.3)*1.35)*smoothstep(17.,21.,q.z)+.6*exp(-abs(q.y-25.)*.41);
+ let grade=(1.-smoothstep(27.,35.,q.z))*(.54+.46*smoothstep(0.,7.,q.y));
+ s.color*=mix(vec3f(1.),vec3f(.49,.264,.067),grade);
+ s.emissive+=s.color*vec3f(1.,.77,.22)*(wash*3.4+pool*2.2);
  }if(bentDC_wear(c.thing)>0.){let w=bentDC_wear(c.thing);s.color*=1.-w*(.7+.14*sin(dot(c.at,vec3f(7.,12.,11.))));s.emissive*=1.-w;}`})
 export function mesh(m,l,t){
 // A triangle belongs to just one wing. Keep full triangle extent, not the

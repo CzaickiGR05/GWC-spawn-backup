@@ -11,18 +11,19 @@ export function opera(g,l,{C,box:b,p,rod,rad,side,M,S}){
  function block(x,z,w,d,h){stone();b(x,0,z,w,h,d);base();b(x,0,z,w+.16,5,d+.16);for(let [y,t,f] of [[.05,.45,.8],[4.85,.5,.72],[5.5,.19,1],[15.2,.42,.83],[15.75,.31,1.4],[h-.86,.55,.78],[h-.3,.38,1.54],[h+.13,.18,1.89]]){trim();b(x,y,z,w+f,t,d+f)}base();b(x,h+.32,z,w-.2,.25,d-.2)}
  block(0,-3,52,40,20);side(s=>block(32*s,1,16,54,22))
  function gallery(n,z,upper){for(let i=0;i<n;i++){let x=(i-(n-1)/2)*4;arch(x,.52,z,1.12,2.74,true);for(let y of [6.4,11.38])arch(x,y,z,.79,2.08);column(x-2,5.32,z+.43,9.88,.46);if(upper){C(i%3?'#ffe4bc':'#624b35',null,i%3?1.25:.1);b(x,16.75,z,1.51,3.06,.16);trim();b(x,19.77,z+.12,2,.2,.32);b(x-2,16.1,z,.7,5,.7)}else arch(x,16.3,z,.76,1.24);if(fine){trim();for(let j=-3;j<=3;j++)p(x+j*.46,5.64,z+.75,.08,.68,.11,5);b(x,6.29,z+.75,4,.14,.22);b(x,10.4,z,3.3,.2,.41)}}}
- gallery(12,17.04,false);side(s=>{g.save();g.translate(s*32,0,0);gallery(4,28.04,true);g.restore();g.save();g.translate(s*40,0,1);g.rotate(0,s*pi/2,0);if(fine)gallery(13,.04,true);else for(let i=-6;i<=6;i++){trim();b(i*4,5,0,.6,10,.79);black();b(i*4+2,7,0,1.55,6,.2)}g.restore()})
+ gallery(12,17.04,false);side(s=>{g.save();g.translate(s*32,0,0);gallery(4,28.04,true);g.restore();g.save();g.translate(s*24,0,22.5);g.rotate(0,-s*pi/2,0);gallery(2,.04,true);g.restore();g.save();g.translate(s*40,0,1);g.rotate(0,s*pi/2,0);if(fine)gallery(13,.04,true);else for(let i=-6;i<=6;i++){trim();b(i*4,5,0,.6,10,.79);black();b(i*4+2,7,0,1.55,6,.2)}g.restore()})
  // Projecting loggia, rusticated arcade, double cornice and tympanum
  base();b(0,0,19.1,24,5.6,4.2);for(let x=-10;x<=10;x+=4){arch(x,.13,21.23,1.48,3.07,true);lamp();b(x,4.77,21.52,.52,.11,.2)}
  trim();b(0,5.25,19.52,25,.59,5.65);for(let x of [-11,-9,-5,-2,2,5,9,11])column(x,5.84,21,11.16,.73)
  for(let [y,w,h] of [[17,25,.4],[17.4,24.5,1.1],[18.5,26,.4]]){stone();b(0,y,19.47,w,h,5.65)}
  trim();for(let x=-12;x<=12;x++)b(x,18,22.38,.53,.43,.48)
  g.save();g.translate(0,18.9,19.4);stone();g.extrude([[-13,0],[13,0],[0,4.6]],5.8);trim();side(s=>{for(let [r,y] of [[.31,.1],[.14,-.39]])rod([s*13,y,3],[0,4.6+y,3],r)});lamp();b(0,.08,2.96,22,.09,.18);g.restore()
+ trim();side(s=>{rod([s*13,18.9,22.5],[0,23.55,22.5],.33);rod([s*11.5,19.05,22.5],[0,23.05,22.5],.12)});b(0,18.95,22.49,26.2,.27,.52)
  // The rotunda
- stone();p(0,20,0,14,4,14,40);p(0,24,0,11.6,11,11.6,48)
+ g.save();g.translate(0,2.8,1);stone();p(0,17.2,0,14,3,14,40);p(0,20,0,14,4,14,40);p(0,24,0,11.6,11,11.6,48)
  for(let [y,r,h] of [[20.8,14.3,.42],[23.5,14.7,.7],[24.25,13,.43],[30,11.84,.24],[34,12.9,.84],[34.9,13.37,.32],[35.25,12.96,.44]]){trim();p(0,y,0,r,h,r,48)}
  rad(12,()=>{arch(0,25.4,11.64,1,2.04);black();b(0,31,11.58,1.61,1.81,.25);trim();b(0,32.89,11.7,2.1,.2,.45);for(let s of [-1,1])column(s*2.52,24.63,11.89,9.37,.48);lamp();b(0,24.76,12.19,1.82,.09,.23)})
- let roof=[];for(let i=0;i<=16;i++){let a=i*pi/32;roof.push([11.94*Math.cos(a),35.68+11*Math.sin(a)])}base();g.lathe(roof,48);trim();rad(16,()=>g.tube(roof.map(([r,y])=>[0,y,r]),.13,6));p(0,46.55,0,1.91,.94,.82,24);bronze();p(0,47.47,0,.21,4,.075);lamp();g.sphere([0,51.51,0],.14,8)
+ let roof=[];for(let i=0;i<=16;i++){let a=i*pi/32;roof.push([11.94*Math.cos(a),35.68+13*Math.sin(a)])}base();g.lathe(roof,48);trim();rad(16,()=>g.tube(roof.map(([r,y])=>[0,y,r]),.13,6));p(0,48.55,0,1.91,.94,.82,24);bronze();p(0,49.47,0,.21,4,.075);lamp();g.sphere([0,53.51,0],.14,8);g.restore()
  g.save();g.translate(0,0,22.27);black();b(0,8,0,17.7,5.5,.12);C('#e4c68c',M,.32)
  function type(text,y,u){let x=-(text.length*6-2)*u/2;for(let c of text){for(let line of (strokes[c]||'').split(' ')){let prev;for(let j=0;j<line.length;j+=2){let t=[x+line[j]*u,y-line[j+1]*u*1.4,.11];if(prev)rod(prev,t,u*.33);prev=t}}x+=6*u}}
  type('GOTHAM OPERA HOUSE',12.85,.133);type('LA BOHEME',11.13,.237);rod([.2,11.39,.12],[-.16,11.74,.12],.06);g.restore()
@@ -31,6 +32,7 @@ export function opera(g,l,{C,box:b,p,rod,rad,side,M,S}){
  for(let [y,w,h] of [[0,5,.46],[.46,4.55,.35],[.81,4,.39],[1.2,3.55,3.54],[4.74,4.14,.36],[5.1,3.94,.3],[5.4,3.11,.8],[6.2,2.75,.58],[6.78,3,.32]]){stone();b(0,y,0,w,h,w+2,.09)}
  side(s=>{bronze();b(s*1.79,1.67,0,.13,2.66,4.5);g.torus([0,3.21,s*2.84],[0,0,1],.77,.13,20);for(let j of [-1,1]){trim();g.torus([s*1.48,5.66,j*1.65],[1,0,0],.56,.17,14);rod([s*1.44,5.51,j*2.7],[s*1.2,6.46,j*.51],.24)}})
  bronze();const ball=(x,y,z,a,d,c)=>g.sphere([x,y,z],[a,d,c],fine?14:8),tube=(pts,r)=>g.tube(pts,r,9)
+ if(fine)side(s=>{g.save();g.rotate(0,s*pi/2,0);for(let j=-4;j<=4;j++){let x=j*.43,h=2.2+.19*Math.cos(j*2);ball(x,h+.92,1.9,.164,.19,.13);tube([[x-.1,1.88,1.9],[x+.06,h+.35,1.91],[x,h+.71,1.91]],[.22,.14,.2]);rod([x-.17,h+.63,1.95],[x-.32,h+1.53,1.94],.042)}for(let y of [1.77,4.14])b(0,y,1.93,4.44,.09,.14);g.restore()})
  ball(0,9.57,0,.75,.9,1.94);ball(0,9.37,-1.32,.82,.91,.88);ball(0,9.95,1.21,.77,1,.91)
  tube([[0,9.78,1.25],[0,10.79,1.65],[0,11.72,2.09],[0,11.96,2.56]],[.86,.72,.52,.37]);tube([[0,11.91,2.31],[0,11.64,2.88],[0,11.15,3.26]],[.54,.39,.32]);ball(0,11.13,3.25,.33,.32,.32)
  side(s=>{let x=.47*s;for(let f of [-1,1]){let z=f*1.36,k=z+s*.46;tube([[x,9.64,z],[x,8.89,z+.26],[x,8.25,k-.21],[x,7.29,k]],[.37,.3,.17,.11]);ball(x,7.23,k+.04,.2,.17,.26)}tube([[s*.22,12.13,2.27],[s*.33,12.7,2.25]],[.16,.02]);ball(s*.411,11.86,2.65,.08,.09,.1);tube([[s*.34,11.36,3.1],[s*.6,10.83,1.54],[s*.21,11.33,.88]],.04)})
