@@ -54,7 +54,7 @@ platform=put(root,114,-780,-31,-672);platform.passable=true
 function enter(o){let {x,z,k}=o,a=[];live.set(o,a);
 if(k==='manor')return
 if(k==='bank'){
- for(let u=-4;u<=4;u++)a.push(spawn({earthLife:true,passable:true,at:[21,x+5*u,10.12,z+20.5],color:[.83,.145,65],'light/lamp':{intensity:10,range:10,castShadow:false}}))
+ for(let u=-4;u<=4;u++)a.push(spawn({earthLife:true,passable:true,at:[21,x+5*u,10.12,z+20.5],color:[.83,.145,65],'light/lamp':{intensity:5.5,range:10,castShadow:false}}))
  return
 }
 let sign=k==='club'||k==='neon',bridge=k==='bridge',turn=bridge&&(z===600||z===-600)?1.570796:0
@@ -63,7 +63,7 @@ export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=
 if(root.length&&!p.wingCull){for(let j=root.length-1;j>=0;j--){let b=root[j];if(b.at?.x===-780&&b.at.z===-660&&b.at.y===38&&[0,195,198,199].includes(b.dcForm)){put(root,b.dcForm,-780,38,-660);root.splice(j,1);destroy(b)}}p.wingCull=true}
 if(!p.shoreSwept){for(let b of having("dcForm","at"))if(b.at.space===21&&[186,176,188].includes(b.dcForm)&&b.at.x< -740&&b.at.z<0)destroy(b);p.shoreSwept=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
-if(!p.bankSteps){p.bankSteps=true;for(let [o,a] of live)if(o.k==='bank'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===205)destroy(t)}
+if(!p.bankSteps2){p.bankSteps2=true;for(let [o,a] of live)if(o.k==='bank'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===205)destroy(t)}
 if(!p.manorUnmarked){for(let b of having('dcForm','at'))if(b.at.space===21&&b.dcForm===200)destroy(b);p.manorUnmarked=true}if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=here,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false
 for(let o of sites){let d=Math.hypot(o.x-x,o.z-z);if(d<180&&!live.has(o))enter(o);if(d>220&&live.has(o)){for(let b of live.get(o))destroy(b);live.delete(o)}if(d<16&&y<(o.k==='manor'?63:19)){inside=true;club=o.k==='club'}}
 let driver=here,nearGate=Math.abs(driver.z+700)<7&&driver.x> -658&&driver.x< -625&&Math.abs(driver.y-6)<9

@@ -19,7 +19,7 @@ export function bank(g,l,{box:b,C,p,side,S,M}){
  g.restore()}
  for(let [y,h,d] of [[19,1,1],[20.25,.28,1.5],[28,.45,.6],[29,.34,1],[29.34,.83,1.38],[30.17,.33,1.76],[30.5,1,.3]]){stone();b(0,y,-2,48+d,h,32+d,.06)}
  stone('#75685a');b(0,0,17,48,3,6,.04)
- for(let j=0;j<15;j++){stone(j%3?'#71675e':'#796e62');b(0,0,25.8-j*.4,46,.2*(j+1),.4,.018)}
+ for(let j=0;j<15;j++){stone(j%3?'#71675e':'#796e62');b(0,0,25.8-j*.4,46,.2*(j+1),.4,.018);stone('#a29888');b(0,.2*(j+1)-.045,25.995-j*.4,45.95,.042,.038,.006)}
  for(let x of [-23,-13,13,23]){
  for(let j=0;j<3;j++){let h=1.1+j;stone('#443f3b');b(x,0,25-2*j,1.65,h,2.01,.06);stone();b(x,h,25-2*j,1.8,.15,2,.035)}
  bronze();b(x,.24,26.04,1.49,.69,.12,.04);gold();b(x,.52,26.112,.93,.04,.02);lit();b(x,.89,26.13,1.35,.046,.08)
@@ -31,7 +31,7 @@ export function bank(g,l,{box:b,C,p,side,S,M}){
  g.save();g.translate(j*5,0,18.45);stone('#908375');b(0,3,0,3.34,.48,3.34,.075)
  g.lathe([[1.63,3.48],[1.62,3.61],[1.36,3.78],[1.51,3.89],[1.46,4],[1.22,4.17],[1.21,4.37],[1.19,4.45]],36)
  const pt=(a,y,d=0)=>{let r=1.24-.012*(y-4.4)+.049*Math.cos(24*a)+d;return [r*Math.sin(a),y,r*Math.cos(a)]}
- stone('#97856d');g.parametric((u,v)=>pt(u*6.283185,4.4+12*v),near?144:72,2)
+ stone('#7d6d55');g.parametric((u,v)=>pt(u*6.283185,4.4+12*v),near?144:72,2)
  g.lathe([[1.2,16.25],[1.34,16.38],[1.28,16.5],[1.62,17.1],[1.68,17.22]],32);b(0,17.2,0,3.55,.5,3.55,.05)
  if(near)for(let q=0;q<12;q++){let a=q*Math.PI/6;g.sphere([1.44*Math.sin(a),16.94,1.44*Math.cos(a)],[.22,.29,.22],8)}
  lit();b(0,3.03,1.85,1.05,.05,.12)
@@ -40,10 +40,10 @@ export function bank(g,l,{box:b,C,p,side,S,M}){
 }
 // Broken edges, runs and overspray on the flutes, not a floating decal.
 function paint(g,pt,i){
- const letters=['0910 007091935508 5596977919','0910 007091945515 5599','20010719398997927020','0019 1590 3599','90000989 1584']
+ const letters=['0009 007091935505 055596977909','0910 007091945515 5599','20010719398997927020','0019 1590 3599','90000989 1584']
  let seed=71+i,rand=()=>((seed=seed*16807%2147483647)/2147483647)
  const mark=(x,y)=>pt((x-4.5)*.205+.05*Math.sin(y),8.57-.348*y+.043*x+.14*Math.sin(i*7),.035)
- g.surface(null).color('#e6d5ae').roughness(.92).metalness(0).emissive('#ffc77b',.18)
+ g.surface(null).color('#d9bd93').roughness(.92).metalness(0).emissive('#ffc77b',.09)
  for(let str of letters[i].split(' '))for(let n=2;n<str.length;n+=2){let x=+str[n-2],y=+str[n-1],dx=str[n]-x,dy=str[n+1]-y,N=Math.ceil(Math.hypot(dx,dy)*6),angle=Math.atan2(dy,dx),a,b
  for(let k=0;k<=N;k++){let X=x+dx*k/N,Y=y+dy*k/N,t=.63+.33*rand(),u=-Math.sin(angle)*t,v=.66*Math.cos(angle)*t,c=mark(X+u,Y+v),d=mark(X-u,Y-v);if(k)g.quad(a,b,d,c);a=c;b=d
  if(rand()<.08)g.tri(mark(X-.1,Y),mark(X+.15,Y),mark(X+.03,Y+.6+rand()*1.7))
