@@ -32,7 +32,7 @@ function credit(p,amount,dc,reward=false){if(!add(p,amount))return
  last=time.now
  if(!ENABLE_GANNOIDS_ECONOMY&&!dc)return
  if(toast)destroy(toast)
- toast=spawn({text:`+${total}   GANNOIDS     /     ${p.voyage.gannoidsBalance}`,style:`position:absolute;top:18%;left:50%;transform:translateX(-50%);${smokedPanel}border-bottom:1px solid #93dfff88;padding:8px 17px;font:bold 14px Arial;letter-spacing:1px;color:#dff5ff;white-space:nowrap;pointer-events:none;`,ends:time.now+1.6})
+ toast=spawn({text:`+${total}   GANNOIDS     /     ${p.voyage.gannoidsBalance}`,style:`position:absolute;top:18%;left:50%;transform:translateX(-50%);${smokedPanel}border-bottom:1px solid #93dfff88;padding:8px 17px;font:bold 14px Arial;letter-spacing:1px;color:#dff5ff;white-space:nowrap;pointer-events:none;${p.voyage.destination===11?(pointer.touch&&canvas.width<canvas.height?'top:calc(env(safe-area-inset-top) + 67px);left:26%;font-size:10px;line-height:1.2;white-space:normal;text-align:center;width:max-content;max-width:45vw;letter-spacing:.1px;padding:6px 7px;':'top:6%;font-size:12px;max-width:34vw;text-align:center;white-space:normal;'):''}`,ends:time.now+1.6})
  }
 export function step(t,dt){if(!ENABLE_GANNOIDS_ECONOMY&&t.at.space!==21&&t.at.space!==22){destroy(t);return}let f=t.flight;if(!f){destroy(t);return}
  let p;for(let u of having('voyage','player'))if(u.player===me)p=u
