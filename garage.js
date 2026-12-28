@@ -42,7 +42,7 @@ import {strikes} from "./treads"
 import {take} from "./traffic"
 import {highway} from './linksNY'
 import {cast as drivers} from "./catalog"
-import {mountCart,buzz} from './trike'
+import {mountCart,buzz,pedal} from './trike'
 function canDrive(p,t){if(t?.motorArt===84)return true;if(t?.motorArt===83||t?.motorArt===82)return true;if(t?.motorArt===81)return true;if(t?.motorArt===53||t?.motorArt===52||t?.motorArt===51||t?.motorArt===50||t?.motorArt===80)return true;if(p.voyage.hero>=21)return true;if(t?.motorArt===40||t?.motorArt===44)return true;if([11,12,16].includes(p.voyage.hero))return false;if(t?.motorArt===30||t?.motorArt===24||t?.motorArt===26)return true;let hero=drivers[p.voyage.hero];return (hero?.canDrive??hero?.humanoid)===true}
 import {electrics} from './runningLight'
 import {floatHull} from './seakeeping'
@@ -138,7 +138,7 @@ if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(!canDrive(p,t)||t.lost
  if(p.exiting||p.climb<1){p.climb=clamp((p.climb??1)+(p.exiting?-1:1)*dt/(t.motorArt===1?1.55:1.02),0,1);speed=slide=0
  t.boarding=p.climb<.76&&p.climb>.04; if(p.exiting&&p.climb<=0){leave(p,t);return true}
  if(p.climb<1){p.at=t.motorArt===84?mountCart(p,t):t.motorArt===83?pilotSeat(p,t):t.motorArt===81?sitPod(p,t):t.motorArt===53?wetSeat(p,t):t.motorArt===52?xrSeat(p,t):t.motorArt===51?dbSeat(p,t):t.motorArt===80?cycleSeat(p,t):t.motorArt===50?bucket(p,t):t.motorArt===44?(tiny(p)?[t,0,.41,.11]:[t,-.114,.21+p.size.y*.5,.066]):t.motorArt===40?[t,0,1.04,.17]:t.motorArt===26?[t,0,.805,.18]:t.motorArt===24?[t,0,.85,.18]:[t,t.motorArt===1?0:-.45,t.motorArt===1?4.4:1.055,t.motorArt===1?1.79:.095];return true}}
- let a=t.rotation.y,b=t.at,k=byId.get(t.motorArt).sea,gas=clamp(p.walk.move.forward+(t.motorArt!==51&&v.rt.held?1:0)-(v.lt.held?1:0),-1,1),hand=g.brake.held||pointer.touch&&driverKeys[0].press.held,turn=p.walk.move.right,old=speed
+ let a=t.rotation.y,b=t.at,k=byId.get(t.motorArt).sea,gas=clamp(pedal(t)+p.walk.move.forward+(t.motorArt!==51&&v.rt.held?1:0)-(v.lt.held?1:0),-1,1),hand=g.brake.held||pointer.touch&&driverKeys[0].press.held,turn=p.walk.move.right,old=speed
 if(k)gas*=1-(t.grounded||0);gas*=1-(t.harm||0)*.006;
 if(t.wet&&!Number.isFinite(speed)){speed=slide=steer=vy=0;t.yawRate=t.gear=0}if(t.blindTo>time.now)speed*=Math.exp(-dt*2);if(t.wet){t.flood=0;t.spin=t.spin||0;let value=swimCar(p,t,dt,speed,turn,gas,pavement(b.x,b.z,b.y),engine);if(value!==null){speed=value;slide=0;parkDial();return true}if(engine)engine.gain=.45}let water=k||t.wet?0:surf(t,dt,speed)
 if(!k){speed*=Math.exp(-dt*water*(.77+.076*abs(speed)));slide*=Math.exp(-dt*water*3);gas*=Math.max(0,1-water*.66-(t.flood||0));if(t.flood>=.56){leave(p,t);t.wreck=true;t.passable=true;p.at=[mainCamera.at.space,b.x-1.7*cos(a),-1.05,b.z+1.7*sin(a)];return true}}
