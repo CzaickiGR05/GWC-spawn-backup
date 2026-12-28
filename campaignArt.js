@@ -84,6 +84,12 @@ const official={
  'Thor The Dark World':'Thor: The Dark World','Thor Ragnarok':'Thor: Ragnarok','Thor Love and Thunder':'Thor: Love and Thunder','Avengers Infinity War':'Avengers: Infinity War','Spider Gwen Vol 1':'Spider-Gwen Vol. 1',
  'Let There Be Carnage':'Venom: Let There Be Carnage','The Last Dance':'Venom: The Last Dance',X2:'X2: X-Men United','Days of Future Past':'X-Men: Days of Future Past','Friday the 13th Part 6: Jason Lives':'Friday the 13th Part VI: Jason Lives'
 }
+covers.push(
+ ['GWCOG Victory Timeline',null,'cdn/image-u8cy61g1q.webp'],
+ ['GWCOG Alternate Timeline',null,'cdn/image-u17cmvruj.webp'],
+ ["GWCOG Average Player's Minecraft Experience",null,'cdn/image-u5x5ztme1.webp'],
+ ['GWCOG Omnidroid Defeat',null,'cdn/gamazing-cinematic-theatrical-animated-movie-poster-23-vertic-2d070b22-1a03-4f06-ab65-b44d8e279ffe-0-u392fw14l.webp']
+)
 const art=new Map(covers.map(([n,year,url])=>[key(n),{year,url,name:official[n]||n}]))
 for(const entry of [...art.values()])art.set(key(entry.name),entry)
 // Keep the exact catalog names here: normalizing away 'The' and years
