@@ -60,7 +60,7 @@ export function syncActors(){
  if(p.voyage.hero===2){animate(p);continue}
  if(p.performer?.wisp)delete p.performer.wisp
  const b=actor(p);if(b.leaveHunt&&p.voyage.story!==4)b.leaveHunt();if(p.deck){b.at=[2,0,-2000,0];continue}expression(p,b);let seat=p.voyage?.seat;if(seat||b.riding){
- const u=seat?(p.climb??1):0, f=u*u*(3-2*u),w=seat?1:0,turn=seat?.turnInput||0,scoot=seat?.motorArt===26,bar=scoot?seat.barYaw||0:0,bike=seat?.motorArt===24||seat?.motorArt===80,ford=seat?.motorArt===16,boat=byId.get(seat?.motorArt)?.sea,lift=Math.sin(Math.PI*f);b.riding=!!seat
+ const u=seat?(p.climb??1):0, f=u*u*(3-2*u),w=seat?1:0,turn=seat?.turnInput||0,scoot=seat?.motorArt===26||seat?.motorArt===84,bar=scoot?seat.barYaw||0:0,bike=seat?.motorArt===24||seat?.motorArt===80,ford=seat?.motorArt===16,boat=byId.get(seat?.motorArt)?.sea,lift=Math.sin(Math.PI*f);b.riding=!!seat
  for(let bone of ['hips','spine','chest'])pose(b,bone,bone==='chest'?(scoot?-.17:.08):0,0,scoot?bar*.055:turn*.03,w)
  pose(b,'head',scoot?.145:-.055,scoot?bar*.59:-turn*.28,0,w)
  for(let side of ['left','right']){let d=side==='left'?-1:1

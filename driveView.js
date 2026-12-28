@@ -19,7 +19,7 @@ export function driveView(c,p,t,model,small,now,dt){
  if(t.motorArt===82){let i=p.driverAngle||0,b=t.at,a=t.rotation.y,m=i===3?-3.42:i===2?.1:i===1?7:11;c.at=[b.space,b.x+m*Math.sin(a),b.y+[5,3.7,19,1.28][i],b.z+m*Math.cos(a)];c.rotation=[[-.32,-.31,-1.55,0][i],a,t.rotation.z*.21];c.camera=1+(t.kryptonJet?.boost?.16:0);return}
  const i=p.driverAngle||0,b=t.at,id=t.motorArt,k=model.sea,jet=id===42,rc=id===44,look=c.eye.look
  const {sin,cos,max,min}=Math,hit=k?0:t.shock||0
- const base=id===83?max(9.7,6.5*canvas.height/canvas.width):rc?(small?2.2:4.45):jet?max(29,24*canvas.height/canvas.width):k?15:id===40?4.25:id===26?3.74:id===80?4.1:id===24?4.65:8
+ const base=id===84?5.3:id===83?max(9.7,6.5*canvas.height/canvas.width):rc?(small?2.2:4.45):jet?max(29,24*canvas.height/canvas.width):k?15:id===40?4.25:id===26?3.74:id===80?4.1:id===24?4.65:8
  const h=rc?(small?.44:1.11):jet?2.8:k?3:1.35
  const past=p.camTrack,cut=!past||past.t!==t||i===3||past.i===3
  const ease=1-Math.exp(-10*dt),mix=(x,y)=>cut?y:x+(y-x)*ease

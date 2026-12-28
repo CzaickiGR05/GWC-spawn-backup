@@ -174,7 +174,7 @@ function animate(b,p,dt){let v=p?.voyage||{},g=p?.motion?.move||{},k=v.spPose||0
  if(seat?.motorArt===8||seat?.motorArt===16){twist=spin=roll=0;look=.01}if(seat){tilt=0;lift=0;bend=.08}
  // Follow live joint targets at display cadence. Filter angles before building the
  // bone chain so a change in footing never stretches a limb or splits a wrist.
- const scoot=seat?.motorArt===26,bar=scoot?seat.barYaw||0:0
+ const scoot=seat?.motorArt===26||seat?.motorArt===84,bar=scoot?seat.barYaw||0:0
  if(scoot){k=0;tilt=spin=roll=twist=lift=run=0;bend=-.25;look=.23}
  const gw=b.spiderBody.cut>=101&&!seat,solo=(t*3.72-.55),hop=min(1,t*6),idle=gw&&!k&&!air&&!sw&&speed<.1
  b.quiet=idle?(b.quiet||0)+dt:0;let pointe=b.quiet>12?sin(PI*min(1,(b.quiet-12)%14/2)):0

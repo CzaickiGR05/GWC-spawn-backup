@@ -16,7 +16,7 @@ function pose(o,p,dt){
  let stand=!air&&!seat&&!swim&&!braced&&draw<.05&&attack<0&&ult<0&&gesture<0&&toss<0,loop=t%8,act=watch?1:j.victory>t?2:stand&&loop>5.65&&h<.05?Math.floor(t/8)%3:-1,weight=watch||j.victory>t?1:act>=0?arc((loop-5.65)/2.35):0
  let skid=ease('sled',j.slide>t?1:0,19),cold=laz&&(p?.at.space===11||p?.at.space===15&&p.at.y>60),posh=laz&&p?.at.space===15&&!cold
  if(rp){toss=-1;if(ult>=0)draw=smooth(ult*2.2);if(act===2)act=0;if(act<0&&!p)weight=0}if(laz){toss=-1;if(cold&&act===0)act=3}
- let skate=seat?.motorArt===44?footwork(seat):null,sit=seat&&!skate?smooth(p.climb??1):0,bike=[24,26,80].includes(seat?.motorArt),shift=sin(t*1.36)*.006*(1-h),twist=ease('torque',attack>=0?(attack===0?-.56:.71)*sin(PI*(prog*1.6-.15)):draw*.27+.13*q*h+(studio?.15:0),24),pitch=ease('bend',sit*(seat?.wet?.29:bike?-.34:-.08)-.21*h-.09*run-.35*land-(braced?.6:0)-force*.19+(v?.hit||0)*.4+(swim?-1.13:0),20)
+ let skate=seat?.motorArt===44?footwork(seat):null,sit=seat&&!skate?smooth(p.climb??1):0,bike=[24,26,80,84].includes(seat?.motorArt),shift=sin(t*1.36)*.006*(1-h),twist=ease('torque',attack>=0?(attack===0?-.56:.71)*sin(PI*(prog*1.6-.15)):draw*.27+.13*q*h+(studio?.15:0),24),pitch=ease('bend',sit*(seat?.wet?.29:bike?-.34:-.08)-.21*h-.09*run-.35*land-(braced?.6:0)-force*.19+(v?.hit||0)*.4+(swim?-1.13:0),20)
  if(rp){pitch*=.72;if(attack===2)twist+=force*1.73;if(p?.at.space===15&&!h)pitch+=.036}if(laz){pitch+=.62*skid+(braced?.99:0)+(posh?.04:0);twist+=attack===2?force*1.62:attack===1?force*.44:0}
  if(skate)pitch=skate.bend;let y=.95-skid*.55-.34*sit+.004*sin(t*3)-h*.033*(1+cos(phase*2))-.16*land-(air?.09:0),dy=cos(pitch),dz=sin(pitch),lean=shift+.048*bank
  let chest=(x,b,z)=>[lean+x*cos(twist)+z*sin(twist),y+b*dy-z*dz,b*dz+z*cos(twist)-x*sin(twist)]

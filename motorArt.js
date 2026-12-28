@@ -1,3 +1,4 @@
+import {cart} from './chipCart'
 import {jet} from './blueJet'
 import {egg} from './egg'
 import {esprit,plate} from "./nellie"
@@ -31,6 +32,7 @@ export const textures={nelliePlate:{source:plate},bingLogo:{source:airline},broa
  `}).replace('return Painted_(color,',`let scorch=damage_burn(c.thing);let scars=damage_wear(c.thing)*clamp(.48+shoreWear(c.at*5.),0.,1.);color=mix(color,vec3f(.019,.016,.014),max(scorch*.96,scars));return Painted_(color,`)
 export function mesh(m,l,t){if(t.motorArt===83)return;if(t.motorArt===40&&t.coaster?.wheel)return;sculpt(m,t.motorArt===51?150:t.motorArt,true,-1,t.traffic)}
 export function sculpt(m,k,body=false,part=-1,civil=0){build(m,g=>{
+if(k===84&&body||k>=230&&k<=234)return cart(g,k)
 if(k===82&&body||k>=221&&k<=229)return jet(g,k)
 if(k===220)return
 if(k===81&&body||k>=211&&k<=219)return egg(g,k)
