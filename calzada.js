@@ -1,6 +1,6 @@
 import {routes} from './sierra'
 // Ground masks in island metres, independent of display size. Red = sealed, green = earth, blue = paint.
-export function laneInk(){let c=new OffscreenCanvas(2048,1280),g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.translate(1024,640);g.lineJoin='round';g.lineCap='round';for(let k of [2,1])for(let [id,row] of routes){if(k!==id)continue;g.beginPath();for(let [x,z] of row)g.lineTo(x,z);g.strokeStyle=id===2?'#0c0':'#f00';g.lineWidth=id===2?8:12;g.stroke();if(id===1){g.setLineDash([6,7]);g.strokeStyle='#f0f';g.lineWidth=.92;g.stroke();g.setLineDash([])}}return c}
+export function laneInk(){let c=new OffscreenCanvas(2048,1280),g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.translate(1024,640);g.lineJoin='round';g.lineCap='round';for(let [id,row] of routes){g.beginPath();for(let [x,z] of row)g.lineTo(x,z);g.strokeStyle=id===2?'#0c0':'#f00';g.lineWidth=id===2?8:12;g.stroke();if(id===1){g.setLineDash([6,7]);g.strokeStyle='#f0f';g.lineWidth=.92;g.stroke();g.setLineDash([])}}return c}
 export const oxGround=`if(camera.space==22.){
  let q=c.at;let p=q.xz;let w=grained(p*.038).x;let u=grained(p*.0087).y;let mask=oaxWays(p/vec2f(2048.,1280.)+.5).rgb;
  let sand=surface(beach,c,3.2);let gravel=surface(road,c,5.1);let bricks=surface(court,c,3.9);let scrub=surface(grass,c,3.5);
