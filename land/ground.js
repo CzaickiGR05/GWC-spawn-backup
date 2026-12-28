@@ -1,3 +1,5 @@
+import {height as oaxacaY} from '../sierra'
+import {laneInk,oxGround} from '../calzada'
 import {elevation} from "../dcAtlas"
 import {surveyInk} from "../surveyInk"
 import {north} from '../alberta'
@@ -69,7 +71,7 @@ import {lake} from '../cunningham'
 import {ground as voxelGround} from '../overworld'
 import {height as spyHeight} from '../atlas007'
 import {height as metroHeight} from '../metro'
-export function column(x,z,space){if(space===68)return -22;if(space===67)return -9;if(space===66)return -16+1.5*Math.sin(x*.072+z*.036)+1.25*Math.cos(z*.105);if(space===21)return elevation(x,z);if(space===18||space===19||space===20)return -30;if(space===17)return Math.max(-12,Math.min(2.4,(273+.0018*(x-220)**2-z)*.082)+Math.max(0,1-Math.abs(z-241)/10)*(1+.7*Math.sin(x*.25)));if(space===16)return Math.max(-15,Math.min(1.6,(273-z)*.062)+Math.max(0,1-Math.abs(z-243)/11)*(.6+.4*Math.sin(x*.28))+.04*Math.sin(x*.28+z*.47));if(space===15)return spyHeight(x,z);if(space===14)return metroHeight(x,z);if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
+export function column(x,z,space){if(space===22)return oaxacaY(x,z);if(space===42)return -40;if(space===68)return -22;if(space===67)return -9;if(space===66)return -16+1.5*Math.sin(x*.072+z*.036)+1.25*Math.cos(z*.105);if(space===21)return elevation(x,z);if(space===18||space===19||space===20)return -30;if(space===17)return Math.max(-12,Math.min(2.4,(273+.0018*(x-220)**2-z)*.082)+Math.max(0,1-Math.abs(z-241)/10)*(1+.7*Math.sin(x*.25)));if(space===16)return Math.max(-15,Math.min(1.6,(273-z)*.062)+Math.max(0,1-Math.abs(z-243)/11)*(.6+.4*Math.sin(x*.28))+.04*Math.sin(x*.28+z*.47));if(space===15)return spyHeight(x,z);if(space===14)return metroHeight(x,z);if(space===13)return coast(x,z);let base=mainland(x,z,space);return space===7&&x< -4685&&x> -5760&&z< -53&&z> -2270?north(x,z,base):base}
 import {hill} from '../falls'
 import {coast} from '../magnolia'
 function mainland(x,z,space){if(space===13)return coast(x,z);if(space===11)return hill(x,z);if(space===10)return voxelGround(x,z);if(space===9)return lake(x,z);if(space===7&&z>2600){let a=x+5200,b=z-6000,r=Math.hypot(a,b),edge=1350+95*Math.sin(a*.009+b*.003)+52*Math.cos(.017*b)-r;if(edge< -160)return -32;let f=Math.min(1,Math.max(0,(r-196)/240)),n=Math.sin(a*.018+b*.011+1.4*Math.sin(.012*b))+.6*Math.cos(.028*b-.01*a);return Math.max(-32,Math.min(edge*.2,12+f*(26+15*n+4*Math.sin(a*.05+b*.063))+Math.min(1,Math.max(0,(r-162)/17))*.072*Math.sin(a*.61+b*.32))) }
@@ -137,7 +139,7 @@ stripe(9.6,'#222');stripe(8.7,'#888');stripe(8.05,'white');stripe(7.26,'#0ff');s
 // Both consumers read only one scalar. Keep the original texel grid and seed.
 function shellMap(){let data=new Uint8Array(2048*2048);for(let j=0,seed=217;j<data.length;j++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[j]=seed>>>24}return {source:data,size:[2048,2048],format:'r8unorm',mipLevelCount:12}}
 function laneMap(){let data=new Uint8Array(4096*3072);for(let y=0;y<3072;y+=128){let a=pen.getImageData(0,y,4096,128).data;for(let n=0;n<a.length;n+=4)data[y*4096+n/4]=Math.max(a[n],a[n+1])}return {source:data,size:[4096,3072],format:'r8unorm',mipLevelCount:13}}
-export const textures={civicMap:{source:surveyInk()},shellDust:shellMap(),amityPaint:laneMap()}
+export const textures={oaxWays:laneInk(),civicMap:{source:surveyInk()},shellDust:shellMap(),amityPaint:laneMap()}
 // Distance to the lane in metres, independent of texture texels.
 let segments=[]
 for(let path of roads){let [x,z]=path[0],run=0
@@ -152,6 +154,7 @@ fn accessLane(q:vec2f,a:vec2f,b:vec2f,w:f32,old:vec4f)->vec4f{
 fn laneDistance(p:vec2f)->vec2f{var best=vec2f(100.,0.);${segments.join('\n')}return vec2f(sqrt(best.x),best.y);}
 
 fn fragment(c:VertexOutput)->Lit{
+ ${oxGround}
  if(camera.space==21.){
  let q=c.at;let m=grained(q.xz*.0027).x+.47*grained(q.xz*.024).y+.27*grained(q.xz*.13).x;let steep=1.-smoothstep(.45,.91,c.normal.y);let coast=1.-smoothstep(1.,6.1,q.y+m*2.);let rock=max(steep,coast);let urban=step(-300.,q.z);let yard=step(425.,q.z);
  let turf=surface(grass,c,3.1);let gravel=surface(road,c,4.9);let blocks=surface(court,c,3.8);let patch=smoothstep(-.22,.24,m);let ivy=turf.color*mix(vec3f(.16,.25,.19),vec3f(.48,.57,.34),patch);let bed=gravel.color*mix(vec3f(.39,.35,.31),vec3f(.62,.69,.71),patch);let strata=.75+.25*sin(q.y*2.6+m*4.);let ridge=mix(bed,blocks.color*vec3f(.19,.23,.29),patch*.47)*strata;let path=1.-smoothstep(2.,3.9,abs(q.x+780.+m*1.7)+max(0.,q.z+628.));let mud=mix(ivy,bed*vec3f(1.,.71,.51),max(path,smoothstep(.1,.49,m)));let roadbed=mix(blocks.color*vec3f(.27,.32,.39),bed,saturate(.2+.52*yard+.6*m));let paint=mix(mix(mud,roadbed,urban),ridge,rock);let norm=normalize(mix(mix(turf.normal,blocks.normal,urban),gravel.normal,rock));return Lit(paint,q,norm,.37+.26*patch-.14*coast,0.,vec3f(0.));}
