@@ -1,81 +1,81 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3259,
-  "updatedAt": "2026-12-28T03:09:38.372Z",
-  "summary": "Gannon’s World Collider links free-roam, hero combat, vehicles and campaigns through world.yml, catalog.js, arcs.js and per-player voyage state. Gotham’s atlas feeds indexed local forms; story menus rank campaigns and use poster art.",
+  "basedOnSpecVersion": 3309,
+  "updatedAt": "2026-12-28T04:04:03.803Z",
+  "summary": "Gannon’s World Collider links free-roam, hero combat, vehicles and campaigns through world.yml, catalog.js, arcs.js and per-player voyage state. Gotham’s atlas drives indexed, proximity-built scenes; local property meshes furnish its landmarks and interiors.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js stages rescue.",
     "space 7 - Asteroid M Marvel sandbox; orbitM.js builds the station from mRock.js/mPane.js around orbitSite.js coordinates.",
     "spaces 16–20 - Jaws story stages: First Light, cove, offshore wreck, Break the Radio and One Shot; firstLight.js, cove.js, nightWatch.js, hunt.js, oneShot.js.",
     "spaces 2, 3, 5, 12 - title/arrival, cast/profile, fitting and world-selector staging; titles.js, select.js, fitting.js and orrery.js.",
-    "spaces 14–15 - Bond/Municiberg survey destinations; municipal.js and district007.js build city/parcels; Bond's isolated stage is 15.",
-    "space 21 - Gotham City gotham_city; dcAtlas.js maps coasts/sites/roads, earthLife.js builds local scenery and Manor grounds, vaultDC.js Batcave; Bank of Gotham, Opera House and Clock Tower forms.",
+    "spaces 14–15 - Incredibles/Municiberg and Bond survey destinations; municipal.js and district007.js build city/parcels; Bond's isolated stage is 15.",
+    "space 21 - Gotham City gotham_city; dcAtlas.js maps coasts/sites/roads, earthLife.js builds proximity scenery; Wayne Tower includes Applied Sciences basement, rideable lift and prototype bays; Iceberg Lounge is a lit two-level club.",
     "spaces 22–40 - Spider-Man and X-Men campaign stage ranges; chapter scene builders include threeMinutes.js, avenue.js, gesell.js, club.js, allies.js, tide.js and divide.js.",
     "spaces 66–68 - Batman 1966 Bay stories 1, 2 and 5 at 66, Disguise 3 at 67, Bomb Run 4 at 68; harborFinal.js stages 4–5. Doomsday remains archive-only."
   ],
   "kit": [
     "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js cyan, pod.js purple glass, scope66.js blue/cyan/coral.",
-    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; storyDesk ranks franchises/leads by campaign count; reel tags GWCOG originals.",
+    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; storyDesk ranks campaigns; fitting.js now presents Nacho Libre's wrestler bust.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast IDs include Batman 32, Thor 13, Spider-Man 3; spiderProfile.js adds cut-96 Incursion Defense; spiderBody.js segmented loft rig, incursion.js shapes mask/trim and smoked-mirror lenses.",
-    "Pictures - fitting.js busts, campaign photo cards and procedural logos; campaignArt.js maps four GWCOG posters, e.g. cdn/image-u8cy61g1q.webp; storyReel.js uses full poster art with GWCOG ORIGINAL tag.",
-    "Sounds - heroMix.js/speechMix.js voice bus, sagaVoice.js Batman reaction clips, bayFoley.js score/SFX and harborLines.js dialogue; Bomb Run fuse/parade loops.",
-    "Effects/materials - marineKit.js shares pierOak, wharfHull, sailCloth, oilSkin and jetty PBR textures; fuseTrail.js local fuse/sparks; dcForm.js routes Opera House to opera.js, Clock Tower to belfry.js, Bank to gothamBank.js.",
-    "Repeated play parts - nightKit.js grapnel/glide/Batarang; shark66.js/flight66.js and polar.js Bay encounters; harborFinal.js reuses combat, grapnel and patrol actors across Bomb Run and Submarine Showdown."
+    "Characters/models - catalog.js cast includes Nacho Libre Ignacio ID 33; ignacio.js profile/skins, lucha.js independent wrestling rig and ringKit.js fighting; spiderBody.js retains Spider-Man cut-96 segmented loft rig.",
+    "Pictures - fitting.js renders character busts, campaign photo cards and procedural logos; Nacho Libre logo is cdn/image-u3hzazmcn.webp; campaignArt.js includes GWCOG poster art.",
+    "Sounds - heroMix.js/speechMix.js voice bus; friarLines.js supplies Nacho dialogue, chipVoices.js adds VU-84 ride lines; bayFoley.js, harborLines.js and sagaVoice.js cover Bay and Batman audio.",
+    "Effects/materials - marineKit.js shares pier PBR surfaces; dcForm.js routes Wayne Tower to wayneTower.js and Iceberg Lounge to iceClub.js; applied.js/towerCab.js/prototypeBay.js furnish the lift and basement; clubBodies.js/clubFog.js crowds and haze.",
+    "Repeated play parts - ringKit.js reuses Nacho's combo attacks, chip throws, grab/wrap and surge/roll; trike.js mounts/drives the Chip Chariot; harborFinal.js reuses combat and patrol actors across Bay chapters."
   ],
   "roots": [
-    "world.yml - ordered tools; earthLife before dispatchDC/impactDC/lib/land; loadVU before garage, batCar after garage; pod/kryptonJet after garage, knight after kent, rewind last.",
+    "world.yml - ordered tools; earthLife before dispatchDC/impactDC/lib/land; loadVU before garage, trike before batCar; pod/kryptonJet after garage, knight before lucha, rewind last.",
     "you.yml - player properties walk/voyage/body and skyKeys; player movement, destination/controls and local Supermobile input begin here.",
-    "eye.js / follow.js - local camera and routing among foot, passage and worlds; supports Spider-Man case-camera, Superman shoulder framing and Batman prep-move framing.",
+    "eye.js / follow.js - local camera and routing among foot, passage and worlds; supports Spider-Man case-camera, Superman shoulder framing, Batman prep framing and Wayne Tower's lift ride.",
     "land/ground.js and relief.js - shared terrain/surfaces and local relief; dcAtlas.js supplies space-21 elevation/coasts; spaces 14–20 use survey/Jaws/story environments; filmSea.yml adds Bay water at 66 and 68.",
     "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, orrery.js and showroom.js - title, selectors, campaigns, HUD, maps and vehicle cards.",
     "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
     "voyage.js / roam.js - per-player destination/transfers and LevelManager dispatch; catalog/arcs route Gotham to 21 and Batman 1966 chapters 1–5 to 66–68; roam.js calls story modules.",
-    "dcAtlas.js / earthLife.js / dcForm.js - Gotham data, local scene builder and indexed landmark meshes; belfry.js, opera.js and gothamBank.js supply Clock Tower, Opera House and bank forms."
+    "dcAtlas.js / earthLife.js / dcForm.js - Gotham data, proximity scene builder and indexed landmark meshes; wayneTower.js, iceClub.js, belfry.js, opera.js and gothamBank.js supply dedicated forms."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Batman 32, Thor 13; Magna-Car 81, Supermobile 82, Batmobile 83; Gotham destination gotham_city at space 21.",
-    "fleet.js - vehicle records and lookup/browse; 81 Magneto road car, 82 Superman air/VTOL craft; garage.js and showroom.js consume it; batSpec.js supplies Batmobile style dimensions/handling labels.",
-    "arcs.js / chapterView.js - franchises, campaign/level records, prerequisites, routes and posters; Batman 1966 chapters 1–5 route through 66–68; chapterView.js renders available campaign thumbnails.",
-    "campaignArt.js / cover66.js - campaign title/poster lookup and 1966 cover art; arcs.js resolves catalog posters, chapterView.js/storyReel.js display them; four GWCOG poster URLs added.",
+    "catalog.js - cast/world/economy/LevelManager registry; Batman 32, Nacho Libre 33, Magneto 30, Superman 31; Gotham destination gotham_city at space 21; character dialogue gets VU-84 ride clips.",
+    "fleet.js - vehicle records and lookup/browse; garage.js/showroom.js consume it; Magna-Car 81, Supermobile 82, Batmobile 83 and Chip Chariot 84 use vehicle-specific models/handling.",
+    "trike.js / chipCart.js - Chip Chariot parts, mount, pedal/buzz drive behavior and sprung three-wheel frame; garage.js mounts it and catalog.js/chipVoices.js provide roster dialogue.",
+    "arcs.js / chapterView.js - franchises, campaign/level records, prerequisites, routes and posters; Batman 1966 chapters 1–5 route through 66–68; chapterView.js renders campaign thumbnails.",
+    "campaignArt.js / cover66.js - campaign title/poster lookup and 1966 cover art; arcs.js resolves catalog posters, chapterView.js/storyReel.js display them.",
     "doomsday.js / odinson.js - five stubbed Avengers: Doomsday briefings and Thor cast entry; odinson.js appends to thor.lbo; no route or scene is supplied.",
-    "bruce.js / sagaVoice.js - Batman cast profile, 32 skin slots and voice reactions; sagaVoice.js adds voice assets for skin/world reactions; knight.js reads equipped().",
-    "batSpec.js / batWorkshop.js - five Batmobile style specs and shared geometry/material parts; batStage.js builds display mesh, batCar.js and garage.js use style for driving.",
-    "dcAtlas.js - Gotham sites, links, lots, elevation and five coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it; site is Bank of Gotham."
+    "bruce.js / sagaVoice.js - Batman cast profile, 32 skin slots and voice reactions; knight.js reads equipped(); batSpec.js/batWorkshop.js share five Batmobile style specs and geometry.",
+    "dcAtlas.js - Gotham sites, links, lots, elevation and five coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it; Wayne Tower and Iceberg Lounge are indexed sites."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
-    "walk.js on you.yml - movement/jump/swim and floor contact; schema/starts include glideTurn range (2.6, 1.2–5); writes player position/contact state and maintains story-scene deck/floor contact.",
+    "walk.js on you.yml - movement/jump/swim and floor contact; writes player position/contact state and maintains story-scene deck/floor contact, including traversable Gotham lift floors.",
     "skyKeys.js on you.yml - per-player rise, sink, jet and bell inputs for Supermobile; starts map Space/PadA, Ctrl/PadB, Shift/PadL3 and H horn.",
     "catalog.js / arcs.js - franchise, cast and campaign metadata, prerequisites and LevelManager routes; campaign completion reads/writes player voyage progress.",
     "garage.js / runningLight.js / podKeys.js / motorList.js - vehicle seat and drive session, shared beacons, Magna-Car controls and player-saved Batmobile style; showroom.js selects/deploys.",
-    "kryptonJet.js owns Supermobile flight controls/HUD; batCar.js owns Batmobile style, lamps, canopy, special and cockpit HUD.",
-    "earthLife.js on earthLife property - space-21 scenery/traffic, graded Manor grounds and local landmark lights/interactions; spawns divided Manor forms; dcForm.js draws indexed forms and culls wings.",
-    "harborFinal.js on p.inquiry - Batman 1966 stories 24–25, phase/HUD, combat and local scene lifecycle; coffeeRun.js and finaleBay.js run Bomb Run and Submarine Showdown."
+    "kryptonJet.js owns Supermobile flight controls/HUD; batCar.js owns Batmobile style, lamps, canopy, special and cockpit HUD; trike.js owns the three-wheel drive simulation.",
+    "earthLife.js on earthLife property - space-21 proximity scenery/traffic, landmark forms, interiors, lighting and local interactions; liftRun.js operates cabin/travel; dcForm.js draws indexed forms.",
+    "ringKit.js on Nacho combat state - per-player combo/attack timing, target/grab, roll/surge and thrown snack; lucha.js steps the wrestler, luchaMesh.js draws thrown props."
   ],
   "flows": [
-    "world.yml → ordered tools; earthLife before dispatchDC/impactDC/lib/land; loadVU before garage; batCar after garage; pod/kryptonJet after garage; knight after kent; rewind last.",
+    "world.yml → ordered tools; earthLife before dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; pod/kryptonJet after garage; knight then lucha; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers into play.",
-    "catalog.js → gotham_city at space 21 and Batman VU 83; batSpec.js style records feed showroom.js, garage.js, chassis.js and batCar.js.",
+    "catalog.js → Gotham at space 21, Nacho Libre cast ID 33, VU 84; fleet.js/trike.js and chipCart.js feed garage vehicle deployment and drive.",
+    "catalog.js → Gotham and Batman VU 83; batSpec.js style records feed showroom.js, garage.js, chassis.js and batCar.js.",
     "catalog.js/arcs.js → Batman 1966 chapter routes; roam.js starts sharkStory, polar.js/beginPolar, beginDisguise, then beginHarbor(p,24/25) for chapters 4–5.",
     "filmSea.yml → Bay water at spaces 66 and 68; polar.js/glastron.js stage boats, props and effects; bayFoley.js, polarRadio.js and harborLines.js supply score, lines and chapter audio.",
     "arcs.js chapter 3 → roam.js → disguise.js beginDisguise() writes p.inquiry and spawns space-67 props; dialog67.js supplies spoken lines; walk.js maintains apartment floor contact.",
     "roam.js routes chapters 4–5 to harborFinal.js → p.inquiry and story state; it delegates Bomb Run to coffeeRun.js and Submarine Showdown to finaleBay.js.",
-    "dcAtlas.js sites/lots/links/elevation/coasts → earthLife.js places local scenery, roads, lots and trees; dcForm.js draws indexed site forms and culls Manor wings; dispatchDC.js routes incidents to HUD/case handlers.",
-    "dcForm.js dispatches indexed bank/opera/clock forms to gothamBank.js/opera.js/belfry.js; earthLife.js spawns their proximity lamps and cleans replaced IDs.",
-    "Mesh WGSL in Gotham/environment properties tests camera frustum; off-frustum vertices move out of view, including animated instances and powder cells.",
-    "odinson.js appends doomsday.js to thor.lbo → arcs.js creates five stubbed isPlayable:false levels; campaignArt.js supplies poster; storyDesk.js ranks menus, storyPC.js uses chapterView.js."
+    "dcAtlas.js sites/lots/links/elevation/coasts → earthLife.js places local scenery/forms; dcForm.js dispatches indexed Wayne Tower/Iceberg meshes and other landmarks; earthLife.js controls proximity lifetimes.",
+    "earthLife.js Wayne site → liftRun.js installs/operates cabin and writes lift ride state; applied.js is the basement property, towerCab.js cabin doors, prototypeBay.js display bays; follow.js keeps camera with rider.",
+    "dcForm.js routes Wayne Tower to wayneTower.js and Iceberg Lounge to iceClub.js; earthLife.js spawns clubBodies.js/clubFog.js and toggles club audio; ringKit.js combat state drives luchaMesh.js snack/fist meshes."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; solarFlight.js gives Superman hover; Batman nightKit.js adds grapnel launch and held-jump cape glide.",
+    "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; solarFlight.js Superman hover; Batman nightKit.js grapnel launch and held-jump cape glide.",
     "voyage.js / roam.js - title, world, cast, story catalog, combat, map, respawn, inspection and vehicle-seat behavior vary by destination, hero and mode.",
-    "combat.js / wreck.js and hero controllers - attacks vary by hero; Gamma Jack beams, Helen elastic snaps, Parr melee, Bond field kit, Magneto powers, Superman solar attacks and Batman grapnel/Batarangs/prep.",
-    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js and islandTailoring.js - rigs/animation vary by character/skin; Batman timing and rig parts follow equipped skin.",
+    "combat.js / wreck.js and hero controllers - attacks vary by hero; Gamma Jack beams, Helen elastic snaps, Parr melee, Bond field kit, Magneto powers, Superman solar attacks, Batman prep, and Nacho wrestling combo/grab/snack attacks.",
+    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js, lucha.js and islandTailoring.js - rigs/animation vary by character/skin; Nacho's separate wrestler rig and timing remain distinct.",
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
-    "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites vary by indexed k; roads/coasts/harbors and local detail vary by map/proximity; Manor, Bank, Opera House and Clock Tower have dedicated forms.",
+    "dcAtlas.js / earthLife.js / dcForm.js - Gotham indexed sites vary by location/proximity; Wayne Tower lift/basement, Iceberg two-level club, Manor, Bank, Opera House and Clock Tower have dedicated forms.",
     "spiderBody.js / incursion.js - Spider-Man cut 96 geometry has individualized loft skeleton; mask, armor proportions, relief trim and metallic shader vary from other suits."
   ],
   "probableOrphans": [
@@ -84,11 +84,11 @@
   ],
   "migrationNotes": [
     "007 uses logical playSpaceId 14, isolated stage007=15; destination index 9; Gotham key gotham_city is at space 21; Batman 1966 story IDs 21–25 use completion bits 20–24 and route through 66/67/68.",
-    "Tool order matters: earthLife before dispatchDC/impactDC/lib/land; loadVU before garage; batCar, pod and kryptonJet after garage; knight after kent; rewind last.",
+    "Tool order matters: earthLife before dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar, pod and kryptonJet after garage; knight before lucha; rewind last.",
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; preserve coast loops, island elevation, lots, chart pins and land/chassis contacts together.",
     "Manor at x=-780,z=-660 uses graded hill; ridgeDrive.js lane/grade is shared with dcAtlas.js, land/ground.js, chassis.js and earthLife.js; keep winding drive and road joins.",
-    "Manor levels align at y=0, 5.4, 12 and 18; dcForm IDs 195–199 dispatch floors/rooms; IDs 300–315 subdivide forms 0/195/198/199 into four wings, placed x±12,z±8 for frustum culling.",
-    "Spider cut 96 geometry and shader share skin-loft coordinates and twist weights; incursion.js j=2 mask shaping, 52×24 trim grids and alloy shader align to those coordinates; fitting.js uses dedicated portrait/bust scale."
+    "Manor levels align at y=0, 5.4, 12 and 18; dcForm IDs 195–199 dispatch floors/rooms; IDs 300–315 subdivide forms 0/195/198/199 into four wings at x±12,z±8.",
+    "Wayne Tower lift, Applied Sciences basement, prototypeBay and landing floor share space-21 coordinates/camera routing; keep liftRun.js, applied.js, towerCab.js, walk.js and follow.js aligned."
   ],
-  "basedOnManifest": "c4acc005ac6c4218c7c189f2d5fa732293f07b5fde823e607939a613e1e98327"
+  "basedOnManifest": "098b7aee73e338551cad438b6d52b025df0d8dcf3f7ec3f35be86bf486498808"
 }
