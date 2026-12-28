@@ -12,7 +12,7 @@ export function belfry(g,l,{C,box:b,p,rod,rad,side,S,M}){
  voids();b(0,12,17.6,5.2,44,4.9);lead();for(let x of [-2.6,2.6])for(let z of [15.6,20.1])b(x,12,z,.42,45,.42)
  for(let j=0;j<9;j++){let y=12+j*4.9;C('#364951',M);b(0,y,20.08,4.97,4.73,.13);lead();b(0,y,17.72,5.88,.33,5.8);for(let x of [-2.58,2.58])rod([x,y,15.6],[x,y+4.9,20.14],.11);if(close){for(let x of [-2.35,2.35])rod([x,y,20.21],[-x,y+4.9,20.21],.08)}ice();b(2.87,y+.23,20.42,.17,.41,.19)}g.restore()
  // Raised parapet, repeated carved bays and lancet lights
- rad(4,()=>{
+ rad(4,(face)=>{
  lead();b(0,57.3,15.4,31,.25,.7);b(0,58.35,15.4,31,.23,.67)
  for(let x=-14;x<=14;x++){stone();b(x,57.5,15.4,.42,.91,.44);b(x,55.1,15.35,.5,.44,.66)}
  for(let x=-10;x<=10;x+=4){voids();b(x,14,15.06,3.5,13,.24);lead();for(let u of [-1,0,1]){b(x+u,14,15.21,.14,13,.2);if(close)for(let y of [16,20,24]){C('#734b3a',null,.25);b(x+u+.34,y,15.2,.45,1.8,.07);lead()}}
@@ -22,7 +22,7 @@ export function belfry(g,l,{C,box:b,p,rod,rad,side,S,M}){
  for(let j=-5;j<=5;j++){let x=j*2;stone();b(x,30.5,15.34,1.52,4.32,.7,.11);voids();b(x,31,15.7,.83,3,.12);ice();b(x,31.15,15.79,.18,2.2,.08);ash();b(x,34.42,15.74,1.45,.35,.5);C('#d9ebb0',null,.69);b(x,53,15.06,1.48,1.9,.13);lead();b(x,53,15.2,.145,1.98,.14)}
  for(let x of [-11,-10.4,-9.8,9.8,10.4,11]){lead();b(x,37,15.37,.44,15,.72)}
  voids();b(0,37,15.03,19,15,.18)
- g.save();g.translate(0,44.55,15.3);dial(g,C,b,rod,M,S,close);g.restore()
+ if(face%2===0){g.save();g.translate(0,44.55,15.3);dial(g,C,b,rod,M,S,close);g.restore()}else{stone();b(0,37,15.19,18.9,15,.12);for(let j=-4;j<=4;j++){lead();b(j*2,37,15.35,.36,15,.26);if(j%2){ice();b(j*2,47,15.51,.18,.46,.09)}}}
  })
  rad(4,()=>{
  g.translate(15,0,15);stone();b(0,0,0,5,57,5,.22)
