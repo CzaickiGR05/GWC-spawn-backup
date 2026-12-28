@@ -41,14 +41,14 @@ export function mallKit(p,dt,I,boxes,fish,remove){let v=p.voyage,j=p.mall??={},a
  if(v.seat)return
  if(j.shot){let {o,A,B,start,life}=j.shot,l=min(1,(t-start)/life),P=A.map((n,i)=>n+(B[i]-n)*l);P[2]+=3*l*(1-l);if(o.at){o.at=P;o.rotation.x=11*l}if(l>=1){if(o.at)destroy(o);area(B,2,58,2);dust(B,42);timber(5,B);scatter(p,B,16,12);j.shot=null}}
  if(j.slab){let {o,B,start}=j.slab,l=max(0,(t-start-.68)/.83);if(o.at){o.at.y=B[2]+8*(1-l*l);o.rotation.z=.16*l}if(l>=1){j.slab=null;p.impactTime=t;area(B,12,550,6,true);timber(8,B,1);scatter(p,B,120,12);for(let i=0;i<26*detail;i++)dust([s,B[1]+sin(i*2.4)*i*.31,B[2]+.6,B[3]+cos(i*2.4)*i*.31],115,[sin(i)*6,6,cos(i)*6]);if(o.at)o.at.y=B[2]-.35}return}
- if(j.air&&!m.airborne&&m.vy<1){let A=at(0,-1.56);scatter(p,A,29);timber(3,p,j.down?.88:.36);if(j.down){j.down=false;piece(14,A,r,3);area(A,4.5,100,5);dust(A,100);p.impactTime=t}}j.air=m.airborne
+ if(j.air&&!m.airborne&&m.vy<1){let A=at(0,-1.56);scatter(p,A,29);timber(3,p,j.down?.88:.36);if(j.down){j.down=false;j.dropped=t;piece(14,A,r,3);area(A,4.5,100,5);dust(A,100);p.impactTime=t}}j.air=m.airborne
  if(j.down)return
  if(j.roll>t){area(at(),2.1,54,3,false,j.seen);if(!(j.trail>t)){dust(at(0,-1.4),32);j.trail=t+.065}return}
  if(j.end>t){if(I.fight)j.queue=t+.53;if(!j.done&&t>j.end-j.len*.46){j.done=true;area(at(j.dx*1.5,-.57,j.dz*1.5),2.23,[32,44,74][j.combo],j.combo===2?4:1);timber(2,p);scatter(p,at(j.dx,.1,j.dz),12)}return}
  if(j.cast>t)return
  if(I.ultimate&&v.charge>=100){v.charge=0;p.umLeft=75;j.lock=t+1.65;let B=aim(22),g=raycast([s,B[1],B[2]+2,B[3]],[0,-1,0],35,p);B[2]=g?.y??a.y-1.6;j.slab={B,start:t,o:piece(9,[s,B[1],B[2]+8,B[3]],r,2.17)};timber(7,p);return}
  if(I.trick&&!(j.cd>t)){j.roll=t+.69;j.cd=t+2.3;j.seen=new Set();j.dx=x;j.dz=z;p.spSafe=t+.69;timber(6,p);return}
- if(I.fight&&(m.airborne||m.vy>2||p.walk.jump.pressed)){j.down=j.air=true;return}
+ if(I.fight&&(m.airborne||m.vy>2||p.walk.jump.pressed)){j.down=j.air=true;j.dropStart=t;return}
  if(I.fight||j.queue>t){j.queue=0;j.combo=j.end>t-.86?(j.combo+1)%3:0;j.len=[.51,.6,.76][j.combo];j.end=t+j.len;j.done=false;j.dx=x;j.dz=z;p.rotation.y=r;timber(1,p,.45,1.4);return}
  if(I.fire&&!j.shot){j.cast=t+.786;let A=at(x,.62,z),B=aim(51);j.shot={A,B,start:t,life:max(.23,H(B[1]-A[1],B[2]-A[2],B[3]-A[3])/32),o:piece(10,A,r,2.6)};timber(4,p)}
 }
