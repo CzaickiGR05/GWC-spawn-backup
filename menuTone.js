@@ -5,7 +5,7 @@ const navigationTrim=.36
 let last=-1,menuClock=0
 on("frame",(_,elapsed)=>{menuClock+=elapsed})
 export function menuLevel(){
- let volume=1.35
+ let volume=.26
  for(const c of having('eye'))volume=c.eye.menuVolume.value
  return volume*navigationTrim
 }
