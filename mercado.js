@@ -1,5 +1,5 @@
 import {height,loose,routes,pads} from './sierra'
-import {cliffPath} from './cima'
+import {cliffBodies} from './cima'
 import {score} from './oaxScore'
 import {sound} from 'lib/sound'
 import {earnUM} from './umRate'
@@ -28,7 +28,7 @@ function init(){live=true;seed=371;sequence=0;reveal=time.now
  area(366,184,63,A=>{setRing(A,366,6,184,2.91);wall(A,366,6,176.5,16,4,.26);for(let j of [-1,1])wall(A,366+j*8,6,184,.3,5,15);wall(A,366,11.9,184,16,.19,16)})
  area(-510,-50,67,A=>{put(A,5,-510,18,-50);for(let j of [-1,1]){wall(A,-510+23*j,18,-50,.5,6,38);for(let b of [-1,1]){wall(A,-510+13*j,18,-50+19*b,20,6,.44);wall(A,-510+14*j,18,-50+12*b,.42,6,14)}wall(A,-510+18.4*j,23.94,-50,10,.26,38);wall(A,-510,23.94,-50+j*14.65,28,.24,9);for(let k=-2;k<=2;k++)wall(A,-510+k*6.5,18,-50+j*10,.75,6,.75);lamp(A,-510+j*18,22,-47,13,9)}wall(A,-510,18,-61,16,6,.52);wall(A,-510,18,-69,15,5,.44);wall(A,-530.7,18,-34,4.61,15,4.61);wall(A,-528,18,-44,2.15,1.28,2.15);for(let i of [-10,-3])wall(A,-529,18,-50+i,2.1,1.14,5);for(let i of [-12,-7,6,12])wall(A,-492,18,-50+i,3.22,.86,2);let steam=spawn({mercado:true,passable:true,at:[22,-528,19.42,-44],'fx/emit':{mist:2,dust:1,push:[0,.5,0],lasts:1}});A.push(steam)})
  area(588,356,69,A=>{put(A,8,588,18,356);for(let s of [-1,1]){wall(A,588+16*s,18,356,.45,7.5,18);wall(A,588+9*s,18,365,14,7.5,.5);wall(A,588+s*20,18,356,1.77,1.48,38);wall(A,588+s*7,18,356,2,.65,7)}wall(A,588,18,347,32,7.5,.44);wall(A,588,25.46,356,33,.3,19);lamp(A,588,23,356,38,14)})
- area(604,-339,92,A=>{cliffPath((x,y,z,r,a,d)=>wall(A,x+604,y+29.68,z-339,6.4,.32,d,r,a));wall(A,604,124.8,-339,9,1.21,9);for(let j=0;j<5;j++){let w=34-j*6;wall(A,604,30+18*j,-339,w,18,w)}})
+ area(604,-339,92,A=>cliffBodies(A,wall))
  for(let i=0;i<8;i++)birds.push(put(root,71,-520+i*2.74,24.19,-40,PI))
  for(let i=0;i<2;i++)birds.push(put(root,76,604,134,-339,0,1.7))
  // breaks in the grid leave four good north/south vehicle routes

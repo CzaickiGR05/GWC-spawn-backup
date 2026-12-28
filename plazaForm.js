@@ -1,5 +1,5 @@
 import {build,material} from 'lib/mesh'
-import {cliffPath} from './cima'
+import {drawCliff} from './cima'
 export {attributes} from 'lib/mesh'
 export const schema='u16',local=true
 export const surfaces={cal:'cdn/texture-sun-bleached-weathered-lime-stucco-with-pitting.png.pbr.json',barro:'cdn/texture-terracotta-adobe-mud-brick.png.pbr.json',cedro:'cdn/texture-oak.png.pbr.json',losa:'cdn/texture-warm-creamy-gold-limestone-cobblestone.png.pbr.json',tin:'cdn/texture-iron.png.pbr.json',piel:'cdn/texture-leather.png.pbr.json',manta:'cdn/texture-canvas.png.pbr.json',riscos:'cdn/texture-red-sandstone-layered-weathered-cliff.png.pbr.json',penca:'cdn/texture-ridged-cactus-skin-green.png.pbr.json'}
@@ -47,7 +47,7 @@ if(id===15){for(let i=0;i<76;i++){let z=i*.55;B(i%3?wood:'#9b6a46',0,.01,z,3.4,.
 if(id===16||id===17){P('#faf0c6',0,0,0,1,.1,1);for(let a of [-1,1]){c(id===16?jade:red,'cedro');g.tube([[-3,.88,0],[-1.7,.31,a*.86],[1.79,.31,a*.94],[2.45,.61,0]],.22,7);B(wood,a,.48,0,.41,.13,1.71,'cedro')}P(cedar,0,.13,0,.063,3.37);return}
 if(id===18){P('#2d9994',0,.065,0,10,.16,10,'tin',30);for(let i=0;i<35;i++){let a=i*2.4;ball('#927464',sin(a)*11,0,cos(a)*11,[1.56,1.31,1.82],'riscos')}for(let j=0;j<9;j++)ball('#936549',j*1.47-6,0,9,[2.1,3+sin(j*2),2.1],'riscos');for(let i=0;i<14;i++)L('#9cdfe2',[i*.23-1.57,3,7.89],[i*.21-1.52,0,5.41],.2,'tin');return}
 if(id===19){B(cream,0,0,0,7,6,12,'cal');tileRoof(0,7.37,0,7.6,8);door(0,0,6,2.1,3.1);B(wood,0,6.9,0,.21,3,.21);B(wood,0,8.93,0,1.64,.21,.21);return}
-if(id===20){for(let i=0;i<14;i++){let a=i*2.4,r=9+i*1.18;L(i%2?'#b46437':'#b8784b',[sin(a)*r,-6,cos(a)*r],[sin(a)*r*.19,76+sin(i*2)*11,cos(a)*r*.19],7, 'riscos',2.9,7)}P('#ead0a2',0,57,0,9.32,39,5.4,'riscos');for(let k=0;k<9;k++)P('#b27b53',0,k*10,0,26-k*2.31,.79,25.6-k*2.31,'riscos',13);cliffPath((x,y,z,r,a,d,i)=>{g.save().translate(x,y,z).rotate(a,r,0);B('#b37643',0,-1.65,0,6.65,1.61,d+.25,'riscos',.12);B('#efbe77',0,-.12,0,5.81,.12,d,'losa');if(i%3===0){P(cedar,2.69,0,0,.088,1.27);B(red,2.93,.84,0,.59,.38,.05,'manta')}g.restore()});P('#d4965a',0,95.1,0,6.2,.91,6.1,'riscos');for(let j=0;j<21;j++){let a=j*2.4;L(wood,[1.37*sin(a),96,1.37*cos(a)],[1.8*sin(a+1.4),96.61,1.8*cos(a+1.4)],.134,'cedro')}for(let j=-1;j<=1;j++)ball(cream,j*.41,96.34,.24*cos(3*j),[.25,.38,.25],'cal');return}
+if(id===20){drawCliff(g,low,far);return}
 if(id===21){P('#ad4c29',0,-8,0,14,29,8,'riscos',7);for(let k=0;k<9;k++)P(k%2?'#c16032':'#bc653f',sin(k*7)*8,-8,cos(k*7)*8,5,16+k*.98,3,'riscos',6);P('#d57744',0,20,0,9,2,8,'riscos',7);return}
 if(id===22){P('#316b38',0,-.32,0,.29,4.7,.21,'penca');ball('#346a34',0,4.36,0,.214,'penca');for(let a of [-1,1]){let h=1.65+a*.66;c('#488046','penca');g.tube([[0,h,0],[a*.69,h+.17,0],[a*.83,h+.43,0],[a*.85,h+1.89,.06]],.161,8);ball('#4a833c',a*.85,h+1.89,.06,.167,'penca');for(let k=-2;k<=2;k++)L('#75914c',[k*.067,0,a*.208],[k*.062,4.22,a*.154],.022)}return}
 if(id===23){for(let i=0;i<(low?11:28);i++){let a=i*2.4,r=1.14-i*.031;c(i%3?'#34785d':'#709753','penca');let u=[sin(a)*r*.57,.37,cos(a)*r*.57],v=[sin(a)*r,.52+i*.033,cos(a)*r];for(let s of [-1,1])g.tri([0,0,0],[u[0]+s*cos(a)*.131,.35,u[2]-s*sin(a)*.131],v)}return}
