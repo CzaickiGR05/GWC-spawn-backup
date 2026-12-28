@@ -16,7 +16,7 @@ export function storyHeader({w,h,nodes,add,f,c,group,ps,search,q,picking=false,c
  if(picking)nodes.push(box(pos(rt,y,rw,bar)+row+text+'justify-content:flex-end;color:#9feaff;','',[count]))
  else add('search',pos(rt,y,rw,bar)+row+text+button+'justify-content:flex-end;gap:.72em;','',[box(thin,search?'DONE':q||'SEARCH'),...(pointer.touch?[]:[box('padding:.24em .4em;border:1px solid #afdafa78;border-radius:.16em;',ps?'△':'T')])])
  if(!compact){
-  let by=y+bar+h*.013,bh=h*.061,off=0
+  let by=y+bar+Math.min(.42*u,h*.013),bh=Math.min(h*.061,Math.min(h/48,w/84)*7.88-by),off=0
   if(f?.logo){let a=Math.min(w*.116,bh*2.45);nodes.push(box(pos(x,by,a,bh)+`background:url("${f.logo}") left center/contain no-repeat;`));off=a+1.34*u}
   let sub=c?c.title+(c.releaseYear&&!c.title.includes(c.releaseYear)?' ('+c.releaseYear+')':''):picking?'SELECT CHARACTER':f?(group?cast[f.campaigns.find(g=>g.leadCharacterId===[...new Set(f.campaigns.map(g=>g.leadCharacterId))][group-1]).leadCharacterId].name:f.title):'SELECT FRANCHISE'
   nodes.push(box(pos(x+off,by,w*.84-off,bh)+row+`font:700 ${u*1.05}px Arial;letter-spacing:.105em;gap:1.35em;`,'',[box(thin,sub.toUpperCase()),...picking?[]:[box('font:600 .89em monospace;color:#9aecff;',String(count).padStart(2,'0'))]]))
