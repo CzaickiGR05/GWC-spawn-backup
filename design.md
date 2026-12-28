@@ -855,3 +855,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-28 • Correct both thumbs toward forward −Z, retaining finger curl toward the thighs. Refresh hand geometry on already deployed rigs.
 
 2026-12-28 • #36 Rolling Giant, Iconic only, silent. Free roam, no new world. My tuning: Stalk 17 m/s for .69s, 2.3s cooldown. Caster Drop 4.5m, AMC 12m single impact.
+
+2026-12-28 · Creator change: The Rolling Giant (#36) can no longer summon, enter or use vehicles on any skin. No boarding, rides or swapping into him while seated.

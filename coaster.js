@@ -19,7 +19,7 @@ export function step(){let p=mainCamera?.eye?.own,v=p?.voyage,t=v?.seat,a=t?.at|
  if(empty&&!parked)parked=spawn({rolling:40,at:[rail,10,-11.91,10],rotation:[0,-Math.PI/2,0],passable:true});if(!empty&&parked){destroy(parked);parked=null}
  if(v.mode!==3||p.showroom||p.vuPlacement||t&&!t.coaster)hide()
 }
-export function ride(p,dt){let v=p.voyage,t=v.seat;if(!t?.coaster){if(t||p.at.space!==10||p.showroom||p.vuPlacement||p.deck||v.hp<=0||v.mode!==3){hide();return false}
+export function ride(p,dt){let v=p.voyage,t=v.seat;if(v.hero===36){if(t?.coaster)unload(p,t);else hide();return false}if(!t?.coaster){if(t||p.at.space!==10||p.showroom||p.vuPlacement||p.deck||v.hp<=0||v.mode!==3){hide();return false}
  let {x,y,z}=p.at,d=Math.hypot(x-52,z+10,y-9);let w=x<42?-1:1,fd=Math.hypot(x-42-w*34,z-7.5,y-8.2)
  if(fd<19&&fd<d){let near=fd<5.6;sign(near?promptKey(v)+'   /   Ride Ferris wheel':'FERRIS WHEEL   •   '+Math.round(fd)+' m   /   Gold lamps',near)
  if(!near||!(v.use.pressed||label.press.pressed))return false
