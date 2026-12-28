@@ -20,8 +20,8 @@ export function begin(p,site){let {x,y,z,tier,dx,dz}=site,e=p.gcpd={...site,orig
  for(let [kind,u,w] of [['rifle',-306,94],['gun',-292,95],['gun',-299,91],['heavy',-308,100],['heavy',-290,104],['boss',-301,97]]){let j=person(e,kind,u,y,w,Math.PI);if(kind==='boss'){e.bossHP=1;e.boss=j.o}}
  e.remaining=6
  for(let [u,w] of [[-306,95],[-292,96],[-302,103]])e.cover.push(prop(e,5,u,y,w))
- for(let s of [-1,1]){let lamp=prop(e,3,-300+s*5,9.42,83.1);let l=spawn({at:[21,-300+s*5,9.55,84],earthLife:true,passable:true,color:[.65,.245,24],'light/lamp':{intensity:55,range:13,castShadow:false}});e.props.push(l);(e.lamps??=[]).push(l)}
- for(let i=0;i<7;i++){prop(e,i%3===0?1:2,-302.61+5.1*Math.sin(i*2.14),y,86+i*.83,.41*i);if(i%2===0)prop(e,2,-298+i*.24,y,109+i*.26,.51*i)}
+ for(let s of [-1,1]){let lamp=prop(e,3,-300+s*5,11.32,80.6);let l=spawn({at:[21,-300+s*5,11.55,81],earthLife:true,passable:true,color:[.65,.245,24],'light/lamp':{intensity:55,range:13,castShadow:false}});e.props.push(l);(e.lamps??=[]).push(l)}
+ for(let i=0;i<7;i++){prop(e,i%3===0?1:2,-302.61+5.1*Math.sin(i*2.14),y,87+i*.83,.41*i);if(i%2===0)prop(e,2,-298+i*.24,y,109+i*.26,.51*i)}
  officers(e)}
  callout(e);return e}
 export function officers(e){for(let i=1;i<e.motors.length;i++){let m=e.motors[i],a=m.root.at,r=m.root.rotation.y;m.bail=true;let j=person(e,'cop',a.x+Math.cos(r)*1.54,6.06,a.z-Math.sin(r)*1.54,r);j.o.next=e.age+i*.64}}
@@ -29,7 +29,7 @@ export function bail(e){if(!e.rolling)return;let a=e.car.root.at,r=e.car.root.ro
  sound('cdn/sfx-heavy-old-car-door-latch-clunk.mp3',e.car.root);stopSound(e)
  for(let i=0;i<3;i++){let x=(i===1?-1:1)*1.82,z=i===2?1.52:-.45,u=a.x+x*cos(r)+z*sin(r),w=a.z+z*cos(r)-x*sin(r);let j=person(e,i===0?'gun':i===1?'pipe':'rifle',u,6.06,w,r);j.o.inCab=false;j.o.at=[21,u,6.06,w];j.x=u;j.z=w;j.o.next=e.age+1+i*.32}
  officers(e)}
-export function clear(p,e){if(e.cleared)return;e.cleared=true;e.engaged=false;e.canUse=false;p.gothamFight=false;stopSound(e);sound('cdn/sfx-heroic-brass-sci-fi-three-note-horn.mp3',null,{gain:.34,rate:1.12});bounty(p,e.tier);page.moment(['','Purse recovered in Gotham','I stopped the getaway car','Gotham National Bank is safe'][e.tier],10,8)}
+export function clear(p,e){if(e.cleared)return;e.cleared=true;e.engaged=false;e.canUse=false;p.gothamFight=false;stopSound(e);sound('cdn/sfx-heroic-brass-sci-fi-three-note-horn.mp3',null,{gain:.34,rate:1.12});bounty(p,e.tier);page.moment(['','Purse recovered in Gotham','I stopped the getaway car','Bank of Gotham is safe'][e.tier],10,8)}
 export function closeCase(p){let e=p.gcpd;if(!e)return
  for(let j of e.actors){if(j.beam?.at)destroy(j.beam);if(j.o.cocoon?.at)destroy(j.o.cocoon);undress(j.h);if(j.o.at)destroy(j.o)}
  if(e.engine?.at)destroy(e.engine);for(let m of e.motors)scrap(m);for(let o of e.props)if(o.at)destroy(o);stopSound(e);p.gcpd=null;p.gothamFight=false;p.lastCall=e.tier;p.callDelay=45+45*Math.random()}

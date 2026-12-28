@@ -4,7 +4,7 @@ Castle Bat|-540|-900|castle
 Gotham University|-420|-420|college
 Gotham Cemetery|180|-660|grave
 Gotham City Clocktower|-180|-60|clock
-Gotham City National Bank|-300|60|bank
+Bank of Gotham|-300|60|bank
 Gotham Opera House|-60|60|opera
 Monarch Theater|-180|180|neon
 Elliot Memorial Hospital|-60|-180|med
