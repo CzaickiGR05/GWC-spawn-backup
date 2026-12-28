@@ -48,7 +48,8 @@ export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===
  if(j.air&&!m.airborne&&m.vy<1){let A=at(0,-1.18);if(j.down){j.down=false;area(A,4,116,6);if(life){hiss(2,p,.75);spawn({at:A,hypha:9,ends:t+.53,passable:true})}else{chips(A);rasp(6,p,.84)};dust(A,124);p.impactTime=t;spawn({at:A,effigy:14,rotation:[0,r,0],ends:t+1,passable:true})}else dust(A,32)}j.air=m.airborne
  if(j.down)return
  if(life&&j.pit){let w=j.pit,age=t-w.start
- if(age>.44&&!w.hit){w.hit=true;hiss(10,p,.68);for(let b of targets()){let u=b.o.at;if(!u||H(u.x-w.x,u.z-w.z)>12||abs(u.y-w.y)>5)continue;hurt(b,460,3,0,w);if(!b.object&&!b.box&&!b.fish&&!b.o.crimeAuto&&b.o.at&&!b.o.valeDead)w.falls.push({o:b.o,y:u.y})}}
+ if(age>.44&&!w.hit){w.hit=true;hiss(10,p,.68);for(let b of targets()){let u=b.o.at;if(!u||H(u.x-w.x,u.z-w.z)>12||abs(u.y-w.y)>5)continue;if(!b.object&&!b.box&&!b.fish&&!b.o.crimeAuto&&b.o.at&&!b.o.valeDead){b.o.silkStop=t+3;w.falls.push({o:b.o,y:u.y,b})}else hurt(b,460,3,0,w)}}
+ if(age>=3.37&&!w.crushed){w.crushed=true;for(let f of w.falls)if(f.o.at&&!f.o.valeDead){f.o.at.y=f.y;hurt(f.b,460,1.2,4,w)}hiss(2,p)}
  if(age>3.46)j.pit=null;return}
  if(j.lock>t){let w=j.um;p.rotation.y=w.r
  for(let b of targets()){let u=b.o.at;if(!u||w.seen.has(b.o))continue;let X=u.x-w.x,Z=u.z-w.z,D=H(X,Z);if(D>10||X*j.dx+Z*j.dz<D*.62||abs(u.y-a.y)>4)continue
