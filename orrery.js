@@ -26,7 +26,7 @@ const field=spawn({text:'',textInput:{},style:'display:none'})
 const archive=i=>LevelManager.franchises.find(f=>f.franchiseId===(worlds[i]?.id==='gotham_city'?'dc':worlds[i]?.profile))
 const centered=()=>!modal&&sortCursor<0&&row.includes(chosen)&&Math.abs(offset)<.035&&!drag?.moved&&archive(chosen)
 let ringHome
-function clear(carry=false){if(!carry){previewOax(false);hoverSpy(false);}sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];if(!carry){music?.stop(.32);playing=-1;music=null;}ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null;offset=0}
+function clear(carry=false){previewOax(false);if(!carry)hoverSpy(false);sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];if(!carry){music?.stop(.32);playing=-1;music=null;}ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null;offset=0}
 export function orbitCamera(c){if(!sky)return false;let u=Math.min(1,zoom/.47)**2,d=8-u*6.8;c.camera=.91;c.at=[12,0,1000+d*.29+(canvas.width<canvas.height?-.45:0),d];c.rotation=[-.23,0,0];return true}
 on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){clear();return}offset*=Math.exp(-Math.min(dt,.05)*9);if(Math.abs(offset)<.001)offset=0
  layout()
@@ -34,7 +34,7 @@ on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){cl
  // Mouse previews never navigate or change search results.
  let over=!modal&&sortCursor<0&&!drag&&!pointer.touch&&Math.abs(offset)<.035&&shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<.86)
  let idx=over?over.miniature%1000:chosen
- let ox=idx===10&&row.length>0;previewOax(ox);let spy=!ox&&(idx===8||chosen===8)&&row.length>0;hoverSpy(spy);if(music)music.gain=spy?0:ox?.14:.32
+ let ox=idx===10&&row.length>0;previewOax(ox,chosen===10);let spy=!ox&&(idx===8||chosen===8)&&row.length>0;hoverSpy(spy);if(music)music.gain=spy||ox&&chosen!==10?0:.32
  let source=profiles[worlds[idx]?.profile]?.hoverVisualProfileBleed
  let softness=mainCamera?.eye?.shardGlow?.value??.28
  let target=source&&row.length?softness:0,match=a.bleed===idx

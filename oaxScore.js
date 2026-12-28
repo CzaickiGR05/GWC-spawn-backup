@@ -1,9 +1,9 @@
 import {sound} from 'lib/sound'
 import {context,groups,output} from 'lib/sound/core'
-export const serenade='cdn/music-playful-acoustic-nylon-guitar-mexican-marimba-whistling-warm-mariachi-brass-sunny-indie-film-loop.mp3'
+export const serenade='cdn/mucha-muchacha-by-esquivel-y1ahk7gk.mp3'
 const tracks=['cdn/sfx-breeze-in-dry-grass-distant-cicadas-loop.mp3','cdn/sfx-gentle-surf-on-a-sandy-shore-loop.mp3',serenade,'cdn/music-lucha-libre-combat-mariachi-trumpet-fanfare-driving-drums-fast-strumming-guitars-loop.mp3','cdn/sfx-small-indoor-crowd-arena-reverb-distant-murmur-loop.mp3','cdn/sfx-small-waterfall-rocky-stream-loop.mp3']
-let loops=[],last=0,preview=null,was=false,echo
-export function previewOax(on){if(was===on)return;was=on;if(!on){preview?.stop(.26);preview=null;return}preview=sound('cdn/sfx-five-second-mariachi-nylon-guitar-strum-with-desert-wind-then-distant-wrestling-ring-bell.mp3',null,{gain:.4,group:'music'})}
+let loops=[],last=0,preview=null,was=false,echo,hoverSong
+export function previewOax(on,centered=false){if(on&&!centered&&!hoverSong)hoverSong=sound(serenade,null,{gain:.29,group:'music',loop:true});if(!on||centered){hoverSong?.stop(.19);hoverSong=null}if(was===on)return;was=on;if(!on){preview?.stop(.26);preview=null;return}preview=sound('cdn/sfx-warm-desert-wind-distant-single-wrestling-bell-five-seconds.mp3',null,{gain:.22,group:'sfx'})}
 // A local, filtered exterior bus: never change another world's mixer.
 let air
 function breeze(){let a={volume:0,live:true};air=a;files.bytes(tracks[0]).then(b=>context.decodeAudioData(new Uint8Array(b).buffer)).then(b=>{if(!a.live)return;let src=context.createBufferSource(),low=context.createBiquadFilter(),gain=context.createGain(),delay=context.createDelay(),reverb=context.createGain();src.buffer=b;src.loop=true;low.type='lowpass';gain.gain.value=0;src.connect(low);low.connect(gain);low.connect(delay);delay.delayTime.value=.12;delay.connect(reverb);reverb.connect(gain);reverb.connect(delay);reverb.gain.value=0;gain.connect(output);Object.assign(a,{src,gain,low,reverb});src.start()}).catch(()=>{if(a.live)a.alt=sound(tracks[0],null,{loop:true,gain:.14})})}
