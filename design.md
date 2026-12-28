@@ -857,3 +857,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-28 • #36 Rolling Giant, Iconic only, silent. Free roam, no new world. My tuning: Stalk 17 m/s for .69s, 2.3s cooldown. Caster Drop 4.5m, AMC 12m single impact.
 
 2026-12-28 · Creator change: The Rolling Giant (#36) can no longer summon, enter or use vehicles on any skin. No boarding, rides or swapping into him while seated.
+
+2026-12-28 · Captain Clark 37: Iconic only, 2.44 m, silent. Maul, 4 m Spike, Hurl, Lunge (my tuning: 17 m/s for .34s after .25s freeze), Saturn Devouring (10 m, 15 heal, boss cap). Backrooms, co-op, VU and story stubbed.
