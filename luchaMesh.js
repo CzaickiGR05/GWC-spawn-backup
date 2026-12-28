@@ -1,3 +1,4 @@
+import {dress} from './vestments'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true
@@ -7,6 +8,7 @@ let id=o.luchaMesh,skin='#d39672',red='#bd1022',sky='#7dcdec',hair='#301d17',gol
 function paint(c,r=.58){g.color(c).roughness(r)}function ball(c,x,y,z,a,b,d,n=20){paint(c);g.sphere([x,y,z],[a,b,d],n)}function cord(c,p,r){paint(c);g.tube(p,r,8)}
 function loft(c,L,r=.52){paint(c,r);g.smooth();g.parametric((u,v)=>{let a=u*6.283185,i=Math.min(L.length-2,Math.floor(v*(L.length-1))),f=v*(L.length-1)-i,[y,x,z,b]=L[i].map((k,j)=>k+(L[i+1][j]-k)*f);return [x*S(a),y,z*C(a)+(b||0)]},44,L.length-1)}
 let sides=[-1,1]
+if(id>32){dress(g,id,{paint,loft,ball,cord});if((id>>5)!==2||id%32===4)return;id%=32}
 if(id===1){loft(skin,[[-.04,.17,.14,0],[.1,.217,.17,-.017],[.21,.239,.192,-.023],[.3,.234,.18,-.013],[.41,.267,.17,0],[.49,.266,.163,0],[.54,.215,.139,0],[.58,.11,.096,0],[.7,.081,.08,0]])
 for(let s of sides){ball(skin,s*.115,.42,-.078,.137,.092,.097);ball('#a96551',s*.166,.396,-.169,.014,.011,.005);ball(skin,s*.239,.49,0,.096,.094,.107);cord(red,[[s*.25,.53,.07],[s*.19,.569,-.059],[s*.104,.558,-.119],[0,.531,-.167]], [.05,.039,.022,.013]);cord(gold,[[s*.225,.586,.009],[s*.112,.585,-.106],[0,.55,-.161]],.006)}ball(gold,0,.53,-.167,.021,.019,.013);ball('#99563f',0,.196,-.214,.01,.006,.003)}
 if(id===2){loft(red,[[-.136,.049,.107,0],[-.1,.132,.155,0],[-.04,.217,.179,0],[.034,.24,.18,0],[.107,.228,.18,-.02],[.148,.23,.185,-.023],[.158,.216,.175,-.023]],.39);for(let y of [.062,.081,.131,.151])cord('#a20b1c',Array.from({length:64},(_,i)=>[.235*S(i*.1-.15),y+.006*C(i*.2),.191*C(i*.1-.15)-.022]),.005)}
