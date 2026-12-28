@@ -72,7 +72,7 @@ export function step(own, dt) {
     wants=stood=0
   }else if (wants > 0 && stood > 0) { go.vy = own.at.space===22&&own.eggTill>time.now?LEAP*1.75:own.voyage.hero===33&&own.lucha?.surge>time.now?LEAP*1.13*Math.sqrt(1.2):own.voyage.hero===17?5.65:own.voyage.hero>=21?LEAP*1.13:LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt * (own.orbitLow?.21:1); }
-  if(own.voyage.hero===35){let j=own.scav||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-24}else if(j.stop>t||j.lock>t)go.x=go.z=0;else if(j.roll>t||j.lunge>t){go.x=j.dx*9;go.z=j.dz*9}else if(j.burstUntil>t){go.x*=1.33;go.z*=1.33}}
+  if(own.voyage.hero===35){let j=own.scav||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-24}else if(j.stop>t||j.lock>t)go.x=go.z=0;else if(j.roll>t||j.lunge>t){go.x=j.dx*9;go.z=j.dz*9}else if(j.burstUntil>t){let r=mainCamera.rotation.y,l=7.3/Math.max(1,Math.hypot(right,forward));go.x=(right*Math.cos(r)-forward*Math.sin(r))*l;go.z=(-right*Math.sin(r)-forward*Math.cos(r))*l}}
   if(own.voyage.hero===34){let j=own.crown||{},l=j.lock-time.now;if(l>0){go.x=-Math.sin(j.r)*(l>1.5?1:12);go.z=-Math.cos(j.r)*(l>1.5?1:12)}else if(j.down){go.x=go.z=0;go.vy=-23}else if(j.stop>time.now)go.x=go.z=0;else {go.x*=.87;go.z*=.87}}
   if(own.voyage.hero===33){let j=own.lucha||{};if(j.surge>time.now)go.vy=Math.max(-4,go.vy);if(j.down){go.vy=-17;go.x=j.dx*6;go.z=j.dz*6}else if(j.roll>time.now||j.lunge>time.now){go.x=j.dx*10;go.z=j.dz*10}if(go.airborne&&go.vy>0)go.step=.84}
   if(own.voyage.hero===2){go.step=go.airborne?.18:.78;soar(own,go,dt,hand.jump)}
