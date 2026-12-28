@@ -1,0 +1,57 @@
+import {rasp} from './still'
+import {raycast} from 'lib/ray'
+import {realmHit,foes} from './realm'
+import {damageCrate,damageShark} from './umRate'
+import {landed} from './principal'
+const {sin,cos,hypot:H,min,max,abs,atan2}=Math
+function chips(A){for(let i=0;i<19*detail*detail;i++)spawn({at:[A[0],A[1]+sin(i*4)*i*.09,A[2]+.08,A[3]+cos(i*4)*i*.09],haberdash:27,rotation:[i,2*i,i*.71],passable:true,ends:time.now+.65})}
+function dust(at,power=15,push=[0,1,0]){if(detail>.25)spawn({at,passable:true,'fx/emit':{dust:power*detail,out:2.3,push,lasts:.39},ends:time.now+.15})}
+function sweep(A,B,list,pad){let x=B[1]-A[1],y=B[2]-A[2],z=B[3]-A[3],d=x*x+y*y+z*z||1,best=2,hit
+ for(let b of list){let u=b.o.at;if(!u||b.o.valeDead)continue
+ let dx=u.x-A[1],dy=u.y+b.h-A[2],dz=u.z-A[3],l=min(1,max(0,(x*dx+z*dz+y*dy)/d)),miss=H(dx-x*l,max(0,abs(dy-y*l)-b.span),dz-z*l)
+ if(l<best&&miss<b.r+pad){best=l;hit=b}}
+ return hit}
+// Per-cast budget. Never open a fresh execute window by ticking below 5%.
+function allowance(w,b,hp,full,n){let key=b.fish?'white':b.o,account=w.caps.get(key)
+ if(!account){account={execute:hp<=full*.05,left:full*.15};w.caps.set(key,account)}
+ if(account.execute)return hp
+ // The valley handler auto-executes on any UM touch at or below 25.
+ if(b.o.jewel===22&&hp<=25)return 0
+ let take=min(n,account.left,max(0,hp-1));account.left-=take;return take}
+export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,j=p.clark??={},a=p.at,s=a.space,t=time.now,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,x=-sin(r),z=-cos(r),at=(X=0,Y=0,Z=0)=>[s,a.x+X,a.y+Y,a.z+Z]
+ if(j.space!==undefined&&s!==j.space)j=p.clark={};j.space=s
+ let cached
+ function targets(){if(cached)return cached;cached=[]
+ for(let o of foes()){if(o?.at?.space!==s||o.valeDead)continue;let big=o.jewel===22,object=!!o.oxHome||s===15;cached.push({o,object,h:big?1.7:object?.25:.96,r:big?1.28:o.crimeAuto?1.72:object?.63:.44,span:big?1:object?.24:.62})}
+ for(let box of boxes)if(box.t?.at?.space===s)cached.push({o:box.t,box,h:0,r:.68,span:.34})
+ if(fish?.at?.space===s&&v.boss>0)cached.push({o:fish,fish:true,h:0,r:1.75,span:.4});return cached}
+ function hurt(b,n,stop,push=0,w=null){let o=b.o,u=o.at,um=!!w,boss=o.jewel===22||o.crimeKind==='boss';if(!u||o.valeDead)return false
+ if(b.box){if(!b.box.t)return false;if(damageCrate(v,b.box,n,um)<=0){remove(o);b.box.t=null;b.box.resp=13}return true}
+ if(b.fish){let d=um?allowance(w,b,v.boss,100,15):n/10;if(d<=0)return false;damageShark(v,max(0,v.boss-d),um);if(o.white)o.white.pain=1;o.silkStop=t+min(.2,stop)}else{
+ if(um&&boss)n=allowance(w,b,o.valeHP,o.maxCrime||500,n)
+ if(n<=0||!realmHit(p,u.x,u.y+b.h,u.z,1.2,n,true,um,false,o))return false
+ if(o.at&&!o.valeDead&&!o.crimeAuto&&!b.object){o.silkStop=max(o.silkStop||0,t+(boss?min(.17,stop):stop));if(o.oxLife)o.oxStun=o.silkStop
+ if(push&&!boss){let dx=u.x-a.x,dz=u.z-a.z,l=H(dx,dz)||1;dx/=l;dz/=l
+ let wall=raycast([s,u.x,u.y+.83,u.z],[dx,0,dz],push+.42,p),d=wall?max(0,wall.distance-.42):push
+ if(o.crimeKind){o.kx=dx*d;o.kz=dz*d}else{u.x+=dx*d;u.z+=dz*d}}}}
+ if(!b.object){p.enemyHitAt=t;landed(p)}return true}
+ function area(A,R,n,push,um=false,once=null){let w=um?{caps:new Map()}:null;for(let b of targets()){let u=b.o.at;if(!u||once?.has(b.o)||H(u.x-A[1],u.y+b.h-A[2],u.z-A[3])>R)continue;if(hurt(b,n,um?3:1,push,w)){once?.add(b.o);p.impactTime=t}}}
+ function aim(range){let O=[s,c.at.x,c.at.y,c.at.z],D=[x*cos(k),sin(k),z*cos(k)],wall=raycast(O,D,range,p),l=wall?.distance||range,B=O.map((v,i)=>i?v+D[i-1]*l:v),h=sweep(O,B,targets(),.35);if(h){let u=h.o.at;return [s,u.x,u.y+h.h,u.z]}return B}
+ if(v.seat)return
+ if(j.shot){let {o,A,B,start,life}=j.shot,l=min(1,(t-start)/life),P=A.map((n,i)=>n+(B[i]-n)*l);P[2]+=3*l*(1-l);if(o.at){o.at=P;o.rotation.x=11*l}if(l>=1){if(o.at)destroy(o);area(B,2,58,2);dust(B,42);rasp(7,B);chips(B);j.shot=null}}
+ if(j.air&&!m.airborne&&m.vy<1){let A=at(0,-1.18);if(j.down){j.down=false;area(A,4,116,6);chips(A);rasp(6,p,.84);dust(A,124);p.impactTime=t;spawn({at:A,effigy:14,rotation:[0,r,0],ends:t+1,passable:true})}else dust(A,32)}j.air=m.airborne
+ if(j.down)return
+ if(j.lock>t){let w=j.um;p.rotation.y=w.r
+ for(let b of targets()){let u=b.o.at;if(!u||w.seen.has(b.o))continue;let X=u.x-w.x,Z=u.z-w.z,D=H(X,Z);if(D>10||X*j.dx+Z*j.dz<D*.62||abs(u.y-a.y)>4)continue
+ if(j.lock-t>.67){if(!b.object&&!b.fish&&!b.box&&!b.o.crimeAuto&&!b.o.crimeKind&&b.o.jewel!==22){u.x+=(a.x+j.dx-u.x)*min(1,dt*4);u.z+=(a.z+j.dz-u.z)*min(1,dt*4);b.o.silkStop=t+.4}}
+ else{w.seen.add(b.o);if(hurt(b,485,3,7,w))p.impactTime=t}}
+ if(!w.bite&&j.lock-t<.67){w.bite=true;v.hp=min(100,v.hp+15);dust(at(j.dx,.3,j.dz),92);rasp(5,p)}return}
+ if(j.roll>t){if(j.freeze>t)return;if(!j.rushed){j.rushed=true;rasp(8,p)}area(at(),1.9,65,1,false,j.seen);dust(at(0,-1.11),19);return}
+ if(j.end>t){if(I.fight)j.queue=t+.61;if(!j.done&&t>j.end-j.len*.49){j.done=true;area(at(j.dx*1.31,-.26,j.dz*1.31),1.89,[31,47,83][j.combo],j.combo===2?5:1);rasp(j.combo===2?0:5,p,.62);if(p.enemyHitAt===t)j.stop=t+.05}return}
+ if(j.cast>t)return
+ if(I.ultimate&&v.charge>=100){v.charge=0;p.umLeft=75;j.lock=t+1.65;j.um={caps:new Map(),seen:new Set(),x:a.x,z:a.z,r};j.dx=x;j.dz=z;spawn({at:at(0,-1.175),rotation:[0,r,0],eclipse:true,passable:true,ends:j.lock});rasp(9,p,.79);return}
+ if(I.trick&&!(j.cd>t)){j.freeze=t+.25;j.roll=t+.59;j.cd=t+2.65;j.rushed=false;j.seen=new Set();j.dx=x;j.dz=z;p.rotation.y=r;p.spSafe=j.freeze;rasp(10,p);return}
+ if(I.fight&&(m.airborne||m.vy>2||p.walk.jump.pressed)){j.down=j.air=true;j.dropStart=t;return}
+ if(I.fight||j.queue>t){j.queue=0;j.combo=j.end>t-.86?(j.combo+1)%3:0;j.len=[.51,.6,.76][j.combo];j.end=t+j.len;j.done=false;j.dx=x;j.dz=z;p.rotation.y=r;rasp(10,p,.21);return}
+ if(I.fire&&!j.shot){j.cast=t+.786;let A=at(x,.62,z),B=aim(51);j.shot={A,B,start:t,life:max(.23,H(B[1]-A[1],B[2]-A[2],B[3]-A[3])/32),o:spawn({at:A,haberdash:24+((j.toss=(j.toss||0)+1)%3),rotation:[0,r,0],passable:true,ends:t+3})};rasp(6,p,.34)}
+}
