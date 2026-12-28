@@ -18,7 +18,7 @@ export function iceClub(g,l,{C,box:b,p,rod,side,S,M}){
  // Folded planes. Tapered openings cut through to the floor.
  function skin(a,b,c,d,t='#576274'){C(t,S);if(d)g.quad(a,b,c,d);else g.tri(a,b,c);iron();rod(a,b,.062);rod(b,c,.062)}
  const A=[-43,2,31],B=[-27,29,32],D=[-13,2,32],E=[-14,24,27],F=[18,3,21],H=[-5,34,5],J=[-40,2,-20],K=[-21,25,-21]
- skin(A,B,K,J,'#374253');skin(K,B,H);skin(B,E,H);skin(E,F,H,null,'#394456');skin(K,H,[11,20,-20]);skin(H,F,[11,20,-20]);skin(D,B,E,F,'#485367');skin(D,F,[17,2,21],null);skin(A,J,[-40,2,18]);
+ skin(A,B,[-40,20,17],J,'#374253');skin(B,K,[-40,20,17]);skin(K,B,H);skin(B,E,H);skin(E,F,H,null,'#394456');skin(K,H,[11,20,-20]);skin(H,[17,20,17],[11,20,-20]);skin(H,F,[17,20,17]);skin(D,B,E,F,'#485367');skin(D,F,[17,2,21],null);skin(A,J,[-40,2,18]);
  function porch(x,z,w,apex,left,right){let a=[x-w,2,z],d=[x+w,2,z],u=[x-2.6,7,z],v=[x+2.6,7,z],m=[x+4,x>0?10:14,z+1],n=[x-5,x>0?8:11,z+.4];skin(left,apex,n,a);skin(n,apex,m);skin(apex,right,d,m);skin(a,n,m,u,'#29374a');skin(u,m,v,null,'#202838');skin(m,d,v,null,'#364861');let path=[a,u,v,d];for(let i=0;i<3;i++){let r=path[i],s=path[i+1];skin(r,s,[s[0],s[1],17.9],[r[0],r[1],17.9],'#253951');blue();rod(r,s,.061)}for(let j=19;j<z;j+=3){iron();side(t=>{rod([x+t*w,2,j],[x+t*2.6,7,j],.16);blue();b(x+t*3,2.03,j,.24,.06,.42);iron()});blue();b(x,6.86,j,4.8,.08,.1)}}
  porch(-24,32,5.5,B,A,D);porch(30,27,5,[25,12,23],[18,2,23],[41,2,22]);
  // Glazed triangular screen lies just above the slant
