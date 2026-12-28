@@ -7,7 +7,7 @@ const chapters=[
         { id: "backrooms_05", title: "5. Faulty Reality", summary: "Make a final stand against Cap'n Clark with a keepsake chunk of cement until an Async gas trap triggers.", status: "coming_soon" }
 ]
 const melee='Keepsake Cement Stand',primary='Clinical Precision Throw',gimmick='Break the Loop',ultimate='Async Retrieval'
-export const mary={id:'mary_kline',index:39,rosterNumber:39,dialogue,melee,primary,primaryMelee:melee,primaryRanged:primary,gimmick,uniqueGimmick:gimmick,ultimate,ultimateMove:ultimate,downAirAttack:'Concrete Anchor Drop',height:1.72,rigArchetype:'standard_humanoid',isSpeaking:true,canDrive:true,isUnlocked:true,
+export const mary={id:'mary_kline',index:39,rosterNumber:39,voiceProfile:{rate:1,gain:1},dialogue,melee,primary,primaryMelee:melee,primaryRanged:primary,gimmick,uniqueGimmick:gimmick,ultimate,ultimateMove:ultimate,downAirAttack:'Concrete Anchor Drop',height:1.72,rigArchetype:'standard_humanoid',isSpeaking:true,canDrive:true,isUnlocked:true,
 name: "Dr. Mary Kline",
 title: "The Psychologist",
 realName: "Mary Kline",

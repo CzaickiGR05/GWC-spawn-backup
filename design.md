@@ -867,3 +867,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-28 Lifeform 38, Found Footage #1 only. Stalk, lash or hurl, mimic for 1.5s then rush; Pitfalls 12m for 3.5s, shared boss budget. No new world.
 
 2026-12-28 — Lifeform 38: retain Found Footage #1 as default. Added Standalone #2 (PBR roots) and Minecraft (matte voxels) on its joint chain, with silent equip foley, live wardrobe busts and roster crops of the models to prevent stale portrait bodies or unrelated captures.
+
+2026-12-28 — Dr. Mary Kline at 39. Finale / Bloody only. F cement chain, jump + F 3.4m slam, aimed throw, G evade, Q two agents and five seconds of containment within 11m. My tuning: .48s evade, 2s recharge. Uploaded poster and logo for Backrooms, five coming-soon chapters. No new world or VU.
