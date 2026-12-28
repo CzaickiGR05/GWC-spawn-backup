@@ -59,7 +59,7 @@ const cells=new Map(),cell=(x,z)=>Math.floor(x/1.1)*8192+Math.floor(z/1.1)
 for(let o of live){const id=cell(o.at.x,o.at.z);let list=cells.get(id);if(!list)cells.set(id,list=[]);list.push(o);o.inMob=t}
 const offsets=[-8193,-8192,-8191,-1,0,1,8191,8192,8193]
 for(let o of [...gang]){let b=o.at;if(!b||dist(o)>85||(!o.silkAir&&!o.valeDead&&o.floorY>1.5)||o.fall<t-2.1){remove(o);continue}let D=dist(o)||.01,r=Math.atan2(b.x-a.x,b.z-a.z),ready=active.includes(o),down=o.valeDead,stun=o.inMob!==t,walk=0
-if(o.qBlind>t)stun=true;if(stun){o.valeWind=0;o.punch=0;}if(!down){o.rotation.y=r;if(o.silkAir){let q=o.silkAir,u=(t-q.start)/q.span;b.y=o.floorY+q.height*sin(Math.PI*min(1,u));if(u>=1)o.silkAir=null}
+let tin=p.scav?.decoy;if(tin?.until>t&&hypot(b.x-tin.x,b.z-tin.z)<10){r=Math.atan2(b.x-tin.x,b.z-tin.z);D=hypot(b.x-tin.x,b.z-tin.z);ready=false;o.valeWind=0;o.punch=0}if(o.qBlind>t)stun=true;if(stun){o.valeWind=0;o.punch=0;}if(!down){o.rotation.y=r;if(o.silkAir){let q=o.silkAir,u=(t-q.start)/q.span;b.y=o.floorY+q.height*sin(Math.PI*min(1,u));if(u>=1)o.silkAir=null}
 if(!o.silkAir&&!o.baggedUntil&&!o.groundVerified){
  const ground=raycast([mainCamera.at.space,b.x,b.y+.45,b.z],[0,-1,0],5,p)
  if(ground){b.y=o.floorY=ground.y+.01;o.groundVerified=true}
