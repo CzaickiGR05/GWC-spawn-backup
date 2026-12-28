@@ -32,6 +32,7 @@ const covers=[
  ['Thor',2011,'cdn/mfjjlzk9jvflskm3gvmnx7qjzkj-u5nhd7se6.webp'],
  ['Thor The Dark World',2013,'cdn/wp6oxe4poj4g7c0u2zixastsmr7-u1d5hs6ch.webp'],
  ['Thor Ragnarok',2017,'cdn/rzrwtcfvttcn1zpx2xv4j3tsdju-u03ueqgu4.webp'],
+ ['Avengers: Doomsday',2026,'cdn/image-u4kytfmlc.webp'],
  ['Thor Love and Thunder',2022,'cdn/pikryd18kl4fhocnquwxwu5cblm-u1we7ufq4.webp'],
  ['Avengers Infinity War',2018,'cdn/7wsychqleftfidovtgkv3hfpyyt-u7pw0029k.webp'],
  ['Spider Gwen Vol 1',2015,'cdn/spider-gwen-vol-1-1-u80a0f6j7.webp'],
