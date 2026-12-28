@@ -22,15 +22,15 @@ function house(i,x,z,y=6,r=0){let data=put(root,i,x,y,z,r);let w=i>=100?12:i===1
 function villager(id,x,y,z,r=2,a=0){let o=put(root,id,x,y,z,a);guests.push({o,x,y,z,r,phase:random()*6,a})}
 function init(){live=true;seed=371;sequence=0;reveal=time.now
  // The avenue is kept clear from the market to the arena.
- put(root,1,-28,6,222);put(root,3,366,6,184);put(root,4,-510,18,-50);put(root,6,588,18,356);put(root,20,604,30,-339)
+ put(root,1,-28,6,222);put(root,3,366,6,184);put(root,4,-510,18,-50);put(root,6,588,18,356);put(root,20,604,30,-431)
  area(-28,222,80,A=>{for(let a of [-1,1]){wall(A,-28+17.82*a,6,222,.46,10,30);wall(A,-28+10.6*a,6,236.9,14.8,10,.57);wall(A,-28+9.1*a,6,238.84,5.53,3.41,3.93)}wall(A,-28,6,207.1,36,10,.4);wall(A,-28,15.95,222,36,.43,30);wall(A,-28,10,237,6,6,1)})
  area(-28,222,45,A=>{put(A,2,-28,6,222);setRing(A,-28,6,222,3.7);for(let j of [-1,1]){wall(A,-28+j*9.97,6,211.2,15.2,4,.32);for(let i=0;i<5;i++)wall(A,-28+j*(8.3+i*1.43),6,222,1.5,.61*(1+i),22);lamp(A,-28+j*7,13,225,34,15)}lamp(A,-28,9,209,10,7)})
  area(366,184,63,A=>{setRing(A,366,6,184,2.91);wall(A,366,6,176.5,16,4,.26);for(let j of [-1,1])wall(A,366+j*8,6,184,.3,5,15);wall(A,366,11.9,184,16,.19,16)})
  area(-510,-50,67,A=>{put(A,5,-510,18,-50);for(let j of [-1,1]){wall(A,-510+23*j,18,-50,.5,6,38);for(let b of [-1,1]){wall(A,-510+13*j,18,-50+19*b,20,6,.44);wall(A,-510+14*j,18,-50+12*b,.42,6,14)}wall(A,-510+18.4*j,23.94,-50,10,.26,38);wall(A,-510,23.94,-50+j*14.65,28,.24,9);for(let k=-2;k<=2;k++)wall(A,-510+k*6.5,18,-50+j*10,.75,6,.75);lamp(A,-510+j*18,22,-47,13,9)}wall(A,-510,18,-61,16,6,.52);wall(A,-510,18,-69,15,5,.44);wall(A,-530.7,18,-34,4.61,15,4.61);wall(A,-528,18,-44,2.15,1.28,2.15);for(let i of [-10,-3])wall(A,-529,18,-50+i,2.1,1.14,5);for(let i of [-12,-7,6,12])wall(A,-492,18,-50+i,3.22,.86,2);let steam=spawn({mercado:true,passable:true,at:[22,-528,19.42,-44],'fx/emit':{mist:2,dust:1,push:[0,.5,0],lasts:1}});A.push(steam)})
  area(588,356,69,A=>{put(A,8,588,18,356);for(let s of [-1,1]){wall(A,588+16*s,18,356,.45,7.5,18);wall(A,588+9*s,18,365,14,7.5,.5);wall(A,588+s*20,18,356,1.77,1.48,38);wall(A,588+s*7,18,356,2,.65,7)}wall(A,588,18,347,32,7.5,.44);wall(A,588,25.46,356,33,.3,19);lamp(A,588,23,356,38,14)})
- area(604,-339,92,A=>cliffBodies(A,wall))
+ area(604,-431,100,A=>cliffBodies(A,(a,x,y,z,...rest)=>wall(a,x,y,z-92,...rest)))
  for(let i=0;i<8;i++)birds.push(put(root,71,-520+i*2.74,24.19,-40,PI))
- for(let i=0;i<2;i++)birds.push(put(root,76,604,134,-339,0,1.7))
+ for(let i=0;i<2;i++)birds.push(put(root,76,604,134,-431,0,1.7))
  // breaks in the grid leave four good north/south vehicle routes
  for(let i=0;i<16;i++)for(let j=0;j<10;j++){
  let x=32+18*i+(i%3===1?-2:i%3===2?-6:0),z=153+16*j+(j%3===1?-2:j%3===2?-5:0)
@@ -54,7 +54,7 @@ function vegetation(){for(let k=0;k<100&&sequence<4900;k++,sequence++){let x=ran
  let q=random(),id=z< -151&&q<.1?21:q<.26?24:q<.48?22:q<.91?23:25;if(id===21&&[[-12,-12],[-12,12],[12,-12],[12,12]].some(([u,v])=>loose(x+u,z+v)<.9))continue
  let s=.57+random()*(id===21?1.13:id===24?1.9:.69);if(id!==21&&id!==22&&id!==25&&sequence>3000*detail)continue;let o=put(root,id,x,y-.1,z,random()*PI,s);decor.push(o);if(id===21)area(x,z,48,A=>wall(A,x,y-3,z,16*s,22*s,16*s));else if(id===24||id===25||id===22)area(x,z,19,A=>wall(A,x,y-.13,z,(id===24?2:.38)*s,(id===24?1.56:3.61)*s,(id===24?2:.38)*s))}}
 function effect(x,y,z){spawn({at:[22,x,y,z],mercado:true,passable:true,color:[.75,.14,63],'fx/emit':{dust:54,out:3,lasts:.48},ends:time.now+.18})}
-const interact=[[138,7,229,'Buttered elote'],[147,7,218,'Tortilla chips'],[-526,19,-38,'Pull the bell rope'],[-528,19,-44,'Check the soup'],[604,127,-339,'Claim eagle egg'],[-23.92,7,225.7,'Ring the arena bell'],[369.29,7,186.91,'Ring the alley bell']]
+const interact=[[138,7,229,'Buttered elote'],[147,7,218,'Tortilla chips'],[-526,19,-38,'Pull the bell rope'],[-528,19,-44,'Check the soup'],[604,127,-431,'Claim eagle egg'],[-23.92,7,225.7,'Ring the arena bell'],[369.29,7,186.91,'Ring the alley bell']]
 let offer=0,venue=5
 export function nearby(p){if(p.voyage.mode!==3||p.at.space!==22||p.voyage.seat||p.deck)return null;let a=p.at;for(let [i,[x,y,z,name]] of interact.entries())if(H(x-a.x,y-a.y,z-a.z)<(i===4?4:3.56)){if(i>=5&&ring)return null;return {ox:true,i,name:i>=5&&venue===i&&offer>time.now?'Spar  •  optional':name}}return null}
 export function use(p,o,tell){let i=o.i,t=time.now;if(t<tap)return;tap=t+.38;let [x,y,z]=interact[i],v=p.voyage;effect(x,y,z)
@@ -71,12 +71,12 @@ const highway=routes[0][1],distances=[0];for(let i=1;i<highway.length;i++)distan
 function tickTraffic(t,a){let L=distances[distances.length-1];for(let [i,o] of traffic.entries()){let u=(t*(i%2?12:13)+i*L/6)%(L*2),s=u>L?-1:1;if(s<0)u=2*L-u;let j=1;while(distances[j]<u)j++;let [x,z]=highway[j-1],[X,Z]=highway[j],k=(u-distances[j-1])/(distances[j]-distances[j-1]),r=Math.atan2(X-x,Z-z)+(s<0?PI:0);x+=(X-x)*k-2.66*cos(r);z+=(Z-z)*k+2.66*sin(r);o.at=[22,x,height(x,z)+.02,z];o.rotation.y=r}}
 function reset(){for(let a of regions)clean(a.items);clean(root);clean(rivals);score(null);plate.style='display:none';live=false;ring=null;regions=[];objects=[];guests=[];traffic=[];birds=[];lights=[];decor=[];offer=flash=0}
 export function step(dt){let p=mainCamera?.eye?.own,v=p?.voyage,a=v?.seat?.at||p?.deck?.boat?.at||p?.at;if(a?.space!==22||!v?.inGame||v.story){if(live)reset();return}
- if(!live)init();vegetation();let t=time.now,x=a.x,z=a.z
+ if(live&&p.oaxRevision!==3)reset();if(!live){init();p.oaxRevision=3}vegetation();let t=time.now,x=a.x,z=a.z
  for(let r of regions){let inView=abs(r.x-x)<r.r+(r.in?10:0)&&abs(r.z-z)<r.r+(r.in?10:0);if(inView===r.in)continue;r.in=inView;if(inView)r.maker(r.items);else{clean(r.items);objects=objects.filter(o=>o.at);lights=lights.filter(o=>o.at)}}
  let inside=abs(x+28)<17.9&&abs(z-222)<15&&a.y<16||abs(x+510)<23&&abs(z+50)<19&&(abs(x+510)>14||abs(z+50)>10)&&a.y<24||abs(x-588)<16&&abs(z-356)<9&&a.y<25
  score(p,inside,!!ring||activity>t,dt);tickTraffic(t,a)
  for(let g of guests){if(H(x-g.x,z-g.z)>100||!g.r)continue;let u=t*.36+g.phase;g.o.at.x=g.x+g.r*sin(u);g.o.at.z=g.z+g.r*cos(u);g.o.rotation.y=u+PI*.5;g.o.at.y=g.y+.047*abs(sin(u*8))}
- for(let [j,o] of birds.entries()){if(j>=8){let u=t*.33+j*PI;o.at=[22,604+sin(u)*14,136+2*sin(3*u),-339+cos(u)*14];o.rotation.y=u+1.57;continue}let l=t-(o.oxLift??t);if(l>=0&&l<9){let h=sin(l*PI/9);o.at=[22,-520+j*2.74+17*h*sin(l+j),24.19+h*(13+j),-40+24*h*cos(l)];o.rotation.y=l+j}else if(l>=9)o.at=[22,-520+j*2.74,24.19,-40]}
+ for(let [j,o] of birds.entries()){if(j>=8){let u=t*.33+j*PI;o.at=[22,604+sin(u)*14,136+2*sin(3*u),-431+cos(u)*14];o.rotation.y=u+1.57;continue}let l=t-(o.oxLift??t);if(l>=0&&l<9){let h=sin(l*PI/9);o.at=[22,-520+j*2.74+17*h*sin(l+j),24.19+h*(13+j),-40+24*h*cos(l)];o.rotation.y=l+j}else if(l>=9)o.at=[22,-520+j*2.74,24.19,-40]}
  for(let [i,o] of lights.entries()){if(!o?.at)continue;o.light.lamp.intensity=t<flash?194:52;o.rotation.x=t<flash?-1.53+.7*sin(3*t+i):-1.55}
  for(let o of objects)if(o.valeDead&&t>o.valeDead){o.at=o.oxHome;o.valeDead=0;o.oxLife=16}
  if(ring&&(H(x-ring.x,z-ring.z)>9||v.hp<=0||v.seat)){clean(rivals);ring=null}
