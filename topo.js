@@ -3,6 +3,7 @@ import {streets,loop,runway} from "./metro"
 import {skyline} from './mapBlocks'
 import {roads as laRoads} from './magnolia'
 import {regions,sample} from './relief'
+import {routes as oxLanes} from './sierra'
 import {routes} from './lanes'
 import {lines} from './cunningham'
 import {roads,paths} from './geography'
@@ -23,15 +24,15 @@ export function mesh(m,l,t){let s=t.topo,[X,Z,L]=regions[s],N=s===15?224:180,pre
  let cut=s===15?41:0;for(let j=cut;j<=N-cut;j++){let row=[];for(let i=0;i<=N;i++){let a=i/N-.5,b=j/N-.5,x=X+L*a,z=Z+L*b,h=sample(s,x,z),r=s===10&&path(x,z)||s===7&&x>-3500&&x<-2220&&Math.abs(z)<600&&avenues(x+3000,z)<14;let p=[a,h,b,r&&h>0?.78:0];row.push(p);if(i&&j>cut){let u=prev[i-1],v=prev[i],w=row[i-1];emit(u);emit(w);emit(v);emit(v);emit(w);emit(p)}}prev=row;if(s===15)rows[j]=row}
  // Interpolate the actual two terrain faces under each edge of the ribbon.
  // Keeps the alpine switchbacks visible even on steep, coarsely sampled slopes.
- if(s===15){
+ if(s===15||s===22){
   function ribbon(x,z,span){let a=x/L,b=z/L,u=(a+.5)*N,v=(b+.5)*N,i=Math.floor(u),j=Math.floor(v);u-=i;v-=j
    let h0=rows[j][i][1],h1=rows[j][i+1][1],h2=rows[j+1][i][1],h3=rows[j+1][i+1][1]
    let h=u+v<1?h0*(1-u-v)+h1*u+h2*v:h3*(u+v-1)+h1*(1-v)+h2*(1-u)
    return [a,Math.max(h,span?(bridgeAt(x,z)||0)*2/L:0)+.0018,b,span?6:1]
   }
-  highways.forEach((path,id)=>{let left,right,span=id>=1&&id<=3
+  let course=s===22?oxLanes.map(e=>e[1]):highways;course.forEach((path,id)=>{let left,right,span=s===15&&id>=1&&id<=3
    for(let i=1;i<path.length;i++){let [x,z]=path[i-1],dx=path[i][0]-x,dz=path[i][1]-z,d=Math.hypot(dx,dz);if(!d)continue
-    let n=Math.ceil(d/11),w=(span?12:8)/d
+    let n=Math.ceil(d/11),w=(s===22?(id<3?5.8:3.4):span?12:8)/d
     for(let j=left?1:0;j<=n;j++){let a=x+j*dx/n,b=z+j*dz/n,l=ribbon(a+dz*w,b-dx*w,span),r=ribbon(a-dz*w,b+dx*w,span)
      if(left){emit(left);emit(right);emit(r);emit(left);emit(r);emit(l)}left=l;right=r}
    }
