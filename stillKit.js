@@ -1,4 +1,5 @@
-import {rasp,growl} from './still'
+import {equipped} from './outfits'
+import {rasp,growl,clark} from './still'
 import {raycast} from 'lib/ray'
 import {realmHit,foes} from './realm'
 import {damageCrate,damageShark} from './umRate'
@@ -38,6 +39,8 @@ export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,j=p.clark??={}
  function area(A,R,n,push,um=false,once=null){let w=um?{caps:new Map()}:null;for(let b of targets()){let u=b.o.at;if(!u||once?.has(b.o)||H(u.x-A[1],u.y+b.h-A[2],u.z-A[3])>R)continue;if(hurt(b,n,um?3:1,push,w)){once?.add(b.o);p.impactTime=t}}}
  function aim(range){let O=[s,c.at.x,c.at.y,c.at.z],D=[x*cos(k),sin(k),z*cos(k)],wall=raycast(O,D,range,p),l=wall?.distance||range,B=O.map((v,i)=>i?v+D[i-1]*l:v),h=sweep(O,B,targets(),.35);if(h){let u=h.o.at;return [s,u.x,u.y+h.h,u.z]}return B}
  if(v.seat)return
+ let ink=equipped(p,clark).slot===2
+ function blot(n){for(let i=0;i<n*detail*detail;i++){let f=i*2.4;spawn({at:at(j.dx*.81+sin(f)*.95,cos(i*2)*.54,j.dz*.81+cos(f)*.95),rotation:[i,f,i+t],wallInk:24,passable:true,ends:t+.17})}}
  if(!m.airborne&&!m.swims&&v.dash.held&&H(m.x,m.z)>1&&!(j.em>t||j.roll>t||j.end>t||j.lock>t||j.cast>t)){j.runTime=(j.runTime||0)+dt;if(j.runTime>1.23){growl(p,0,.26);j.runTime=-1.22}}else if(!v.dash.held)j.runTime=0
  if(!j.air&&m.airborne&&m.vy>1&&!I.fight&&!j.down)growl(p,1,.42)
  if(j.shot){let {o,A,B,start,life}=j.shot,l=min(1,(t-start)/life),P=A.map((n,i)=>n+(B[i]-n)*l);P[2]+=3*l*(1-l);if(o.at){o.at=P;o.rotation.x=11*l}if(l>=1){if(o.at)destroy(o);area(B,2,58,2);dust(B,42);rasp(7,B);chips(B);j.shot=null}}
@@ -48,10 +51,10 @@ export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,j=p.clark??={}
  if(j.lock-t>.67){if(!b.object&&!b.fish&&!b.box&&!b.o.crimeAuto&&!b.o.crimeKind&&b.o.jewel!==22){u.x+=(a.x+j.dx-u.x)*min(1,dt*4);u.z+=(a.z+j.dz-u.z)*min(1,dt*4);b.o.silkStop=t+.4}}
  else{w.seen.add(b.o);if(hurt(b,485,3,7,w))p.impactTime=t}}
  if(!w.bite&&j.lock-t<.67){w.bite=true;v.hp=min(100,v.hp+15);dust(at(j.dx,.3,j.dz),92);rasp(5,p)}return}
- if(j.roll>t){if(j.freeze>t)return;if(!j.rushed){j.rushed=true;rasp(8,p)}area(at(),1.9,65,1,false,j.seen);dust(at(0,-1.11),19);return}
- if(j.end>t){if(I.fight)j.queue=t+.61;if(!j.done&&t>j.end-j.len*.49){j.done=true;area(at(j.dx*1.31,-.26,j.dz*1.31),1.89,[31,47,83][j.combo],j.combo===2?5:1);rasp(j.combo===2?0:5,p,.62);if(p.enemyHitAt===t)j.stop=t+.05}return}
+ if(j.roll>t){if(j.freeze>t)return;if(!j.rushed){j.rushed=true;rasp(8,p)}if(ink&&!(j.blotted>t)){blot(8);j.blotted=t+.046}area(at(),1.9,65,1,false,j.seen);dust(at(0,-1.11),19);return}
+ if(j.end>t){if(I.fight)j.queue=t+.61;if(!j.done&&t>j.end-j.len*.49){j.done=true;if(ink)blot(19);area(at(j.dx*1.31,-.26,j.dz*1.31),1.89,[31,47,83][j.combo],j.combo===2?5:1);rasp(j.combo===2?0:5,p,.62);if(p.enemyHitAt===t)j.stop=t+.05}return}
  if(j.cast>t)return
- if(I.ultimate&&v.charge>=100){v.charge=0;p.umLeft=75;j.lock=t+1.65;j.um={caps:new Map(),seen:new Set(),x:a.x,z:a.z,r};j.dx=x;j.dz=z;spawn({at:at(0,-1.175),rotation:[0,r,0],eclipse:true,passable:true,ends:j.lock});rasp(9,p,.79);return}
+ if(I.ultimate&&v.charge>=100){v.charge=0;p.umLeft=75;j.lock=t+1.65;j.um={caps:new Map(),seen:new Set(),x:a.x,z:a.z,r};j.dx=x;j.dz=z;spawn({at:at(0,-1.175),rotation:[0,r,0],eclipse:true,color:[ink?1:0,0,0],passable:true,ends:j.lock});rasp(9,p,.79);return}
  if(I.trick&&!(j.cd>t)){j.freeze=t+.25;j.roll=t+.59;j.cd=t+2.65;j.rushed=false;j.seen=new Set();j.dx=x;j.dz=z;p.rotation.y=r;p.spSafe=j.freeze;rasp(10,p);return}
  if(I.fight&&(m.airborne||m.vy>2||p.walk.jump.pressed)){j.down=j.air=true;j.dropStart=t;growl(p,2,.57);return}
  if(I.fight||j.queue>t){j.queue=0;j.combo=j.end>t-.86?(j.combo+1)%3:0;j.len=[.51,.6,.76][j.combo];j.end=t+j.len;growl(p,j.combo,.4+.08*j.combo);j.done=false;j.dx=x;j.dz=z;p.rotation.y=r;rasp(10,p,.21);return}
