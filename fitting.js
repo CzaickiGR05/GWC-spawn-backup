@@ -128,7 +128,7 @@ import {thorPhotos} from './odinson'
 const centeredStudio=new Map()
 function needsStudio(i,s){return i===6&&s.id==='cyclops_comics'||i===7&&s.name==='SSR Field'}
 const wardrobePrints=new Map([])
-function outfitKey(i,s){if(i===3&&s.visualOverride?.cut===96)return '3:incursionRoss2';return i+':'+s.id+(i===27?':gold4':i===29?':royal73':i===28?':bern3':i===26?':radiant2':i===25?':helenSilk4':i===24?':parrWeave3':i===23?':nikkiDrape6':i===22?':stripeBatch2':i===5?([191,192].includes(s.visualOverride?.mark)?':courtSilver1':':scoopedCollar'):'')}
+function outfitKey(i,s){if(i===3&&s.visualOverride?.cut===96)return '3:incursionRoss2';return i+':'+s.id+(i===38?':knot2':i===27?':gold4':i===29?':royal73':i===28?':bern3':i===26?':radiant2':i===25?':helenSilk4':i===24?':parrWeave3':i===23?':nikkiDrape6':i===22?':stripeBatch2':i===5?([191,192].includes(s.visualOverride?.mark)?':courtSilver1':':scoopedCollar'):'')}
 export function studioPrint(i,s){return s&&wardrobePrints.get(outfitKey(i,s))}
 export function tileBust(i,s){return (i!==26&&i!==25&&i!==22&&headshots[s.id])||(s.aesir||needsStudio(i,s)?centeredStudio.get(s):bust(i,s))}
 const trailPhotos=new Map([])
@@ -161,8 +161,8 @@ const headshots={batman_saga:'cdn/value.030d62c07b5c781d65795f8250f00069ce3b3b67
 const gallery=new Map([['29:bond_moore_lald_red_tie:royal73','cdn/value.cd4f76c3e6b03a44f7b0f123948a73780d0a34a6a9c2b347f970a8a1fb7b682a.webp'],['27:bond_connery_goldfinger_white_tux','cdn/value.e4bd391148c0b5e17a706918e8d6c319a174e2eaae7bbcd24945247bc30d992c.webp'],['24:the_incredibles:parrWeave3','cdn/value.d9a565a7d1597e2dea30362e99fa971770d36932865b9bb2336c5771aae8b47a.webp']])
 import {stalk} from './filament'
 import {pirate} from './limper'
-export function card(i,skin){if(i===36&&skin.slot===1)return 'cdn/value.2d45d2bc7bcbe7ea1f4b2a4c1642519af480797266b90152d949b2f6e44a1b38.webp';if(i===35&&skin.slot>1)return ['cdn/value.5c087302032a36259cc1f4c424f086f3687884e5c7075c5fa7e8cc4853577558.webp','cdn/value.a6ebd393d7bd143c9e46adcd11555224a5c12cb14232bc673a5822e06de7af28.webp','cdn/value.38d0d65f74f56bdf8d5c81c686136ab1cb6e6be9e270098962d9a8239f9691a3.webp'][skin.slot-2];if(i===35&&skin.slot===1)return 'cdn/value.e30861259974b006facd1ec48388f91aeb5cb53fbd2695652ecff781f06fdc9c.webp';return (i!==26&&i!==25&&i!==22&&headshots[skin.id])||gallery.get(i+':'+skin.id+(i===27?':gold4':i===29?':royal73':i===28?':bern3':i===26?':radiant2':i===25?':helenSilk4':i===24?':parrWeave3':i===20?skin.shaderProfile:''))||tileBust(i,skin)||bust(i,skin)}
-export function cardRevision(){return gallery.size}
+export function card(i,skin){if(i===36&&skin.slot===1)return 'cdn/value.2d45d2bc7bcbe7ea1f4b2a4c1642519af480797266b90152d949b2f6e44a1b38.webp';if(i===35&&skin.slot>1)return ['cdn/value.5c087302032a36259cc1f4c424f086f3687884e5c7075c5fa7e8cc4853577558.webp','cdn/value.a6ebd393d7bd143c9e46adcd11555224a5c12cb14232bc673a5822e06de7af28.webp','cdn/value.38d0d65f74f56bdf8d5c81c686136ab1cb6e6be9e270098962d9a8239f9691a3.webp'][skin.slot-2];if(i===35&&skin.slot===1)return 'cdn/value.e30861259974b006facd1ec48388f91aeb5cb53fbd2695652ecff781f06fdc9c.webp';return (i!==26&&i!==25&&i!==22&&headshots[skin.id])||gallery.get(i+':'+skin.id+(i===38?':knot2':i===27?':gold4':i===29?':royal73':i===28?':bern3':i===26?':radiant2':i===25?':helenSilk4':i===24?':parrWeave3':i===20?skin.shaderProfile:''))||tileBust(i,skin)||bust(i,skin)}
+export function cardRevision(){return gallery.size+100}
 function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.height
  createImageBitmap(canvas,{hud:false}).then(im=>{
  const sheet=new OffscreenCanvas(384,336),ctx=sheet.getContext('2d');let sx=im.width/W,sy=im.height/H
@@ -171,7 +171,7 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  for(let n=0;n<v.length;n+=64){let q=v[n]+v[n+1]+v[n+2];lo=Math.min(lo,q);hi=Math.max(hi,q)}
  if(hi-lo<65){s.start=time.now;if(s.i===20)s.age=0;return null}
  }return sheet.convertToBlob()
- }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id+(s.i===27?':gold4':s.i===29?':royal73':s.i===28?':bern3':s.i===26?':radiant2':s.i===25?':helenSilk4':s.i===24?':parrWeave3':s.i===20?skin.shaderProfile:''),URL.createObjectURL(file));return}if(!s.closed&&file?.size){if(s.runway){wardrobePrints.set(outfitKey(s.i,skin),URL.createObjectURL(file));s.refresh=true;return}cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(e=>{s.printError=String(e);s.failed.add(skin)}).finally(()=>pending.delete(skin))
+ }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id+(s.i===38?':knot2':s.i===27?':gold4':s.i===29?':royal73':s.i===28?':bern3':s.i===26?':radiant2':s.i===25?':helenSilk4':s.i===24?':parrWeave3':s.i===20?skin.shaderProfile:''),URL.createObjectURL(file));return}if(!s.closed&&file?.size){if(s.runway){wardrobePrints.set(outfitKey(s.i,skin),URL.createObjectURL(file));s.refresh=true;return}cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(e=>{s.printError=String(e);s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
 export function spin(s,dt){
  if(!s.cyclo)s.cyclo=spawn({studioWall:true,passable:true,at:[5,0,22,-240],size:[520,164,.1]})
@@ -246,13 +246,13 @@ export function spin(s,dt){
 // Its existing 0.48 rad lens in studio 3 also supplies the quick-change wheel.
 let sitter=null
 export function portraitSession(list){
- let next=list?.find(([i,t])=>!gallery.has(i+':'+t.id+(i===27?':gold4':i===29?':royal73':i===28?':bern3':i===26?':radiant2':i===25?':helenSilk4':i===24?':parrWeave3':i===20?t.shaderProfile:''))&&!pending.has(t))
+ let next=list?.find(([i,t])=>!gallery.has(i+':'+t.id+(i===38?':knot2':i===27?':gold4':i===29?':royal73':i===28?':bern3':i===26?':radiant2':i===25?':helenSilk4':i===24?':parrWeave3':i===20?t.shaderProfile:''))&&!pending.has(t))
  if(sitter&&(!list||sitter.done||!pending.has(sitter.skin)&&sitter.skin!==next?.[1])){sitter.closed=true;drop(sitter.actor);destroy(sitter.wall);sitter=null}
  if(!next||mainCamera?.at?.space!==5||!spawnSpider)return
  if(sitter&&pending.has(sitter.skin))return
  let [i,skin]=next,w=canvas.width,h=canvas.height,l=Math.min(w,h)*.92
  if(!sitter)sitter={i,skin,directory:true,actor:{},wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
- let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.795,1.455,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96][i]
+ let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.795,1.455,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49][i]
  let span=i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===25?.69:i===24?1.12:i===22?.74:i===21?.72:i===20?.83:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:i===13?1.05:.92
  let cam=mainCamera.at;l=Math.min(w*.28,h*.213);let px=w*.25,py=h*(w<h?.73:.42);let spot=locate(px,py,span/l)
  displayRig(sitter.actor,i,skin,[cam.x+spot[0],cam.y+spot[1]-50,cam.z+spot[2]],i===22&&skin.slot===3?.524:height||.93,Math.PI-.22,5)
@@ -271,7 +271,7 @@ export function rosterBusts(p,tiles){
  if(!cam||mainCamera?.at.space!==5)return
  let ready=[]
  for(let {i,skin,x,y,l} of tiles){let a=lineUp.get(i);if(!a){a={actor:{},skin,i,directory:true,start:time.now,age:0,failed:new Set()};lineUp.set(i,a)}
- let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96][i]||1.5
+ let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49][i]||1.5
  let span=i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===25?.595:i===24?1.17:i===22?.74:i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
  let q=locate(x,y,span/l);displayRig(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],i===22&&skin.slot===3?.524:h,Math.PI+Math.atan2(q[0],-q[2]),5)
  let body=a.actor.performer;if(!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>.35&&++a.age>6)ready.push([a,skin,x,y,l])
