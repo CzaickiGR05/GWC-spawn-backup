@@ -54,6 +54,8 @@ export function cliffBodies(A,wall){
  }
  block(-6.35,5,-8.2,4.4,94,96)
  block(-.77,.77,-.72,.72,96,96.54)
+ block(3.35,3.96,.82,1.34,96,97.68)
+ for(let [x,z,r,h] of [[-35,7,3,30],[-30,9,2,26],[-27,9,1,14],[-41,11,3,11],[-35,23,3,5],[30,8,3,16],[37,4,3,17],[24,19,3,8],[23,-25,3,17],[5,-29,4,13],[-6,-31,3,35],[-19,-30,3,24],[-22,-21,3,35],[-7,19,2,4],[10,22,3,6],[15,21,3,10],[-21,29,3,4],[-12,29,2,2]])block(x-r,x+r,z-r,z+r,-1,h)
 }
 
 // A deterministic broken profile: vertical joints continue across the beds,
@@ -80,7 +82,7 @@ export function drawCliff(g,low,far){
    }
    ring.push(ring[0]);paint(rock(y,rand(seed+k)-.63),8)
    if(prev)band(prev,ring)
-   if(end){paint(landing?'#ce985f':rock(y,1),4);cap(ring,[x,y,z])}
+   if(end){paint(landing?'#b87544':seed===11?'#cea06d':rock(y,1),4);cap(ring,[x,y,z])}
    prev=ring
   }
  }
@@ -112,7 +114,7 @@ export function drawCliff(g,low,far){
   link([x,y-.11,z],[x+.11,y+1.48,z-.09],.072,.045,'#69412a')
   link([x+.06,y+.79,z-.05],[x+.1,y+1.36,z-.085],.084,.076,'#d62d18','manta',6)
   link([x+.105,y+1.29,z-.085],[x+.11,y+1.38,z-.09],.081,.081,'#ffbe31','manta')
-  let X=x+.1,Z=z-.08,p=[X,y+1.23,Z],q=[X+.43,y+1.22,Z+.12],r=[X+.84,y+1.06,Z+.07]
+  let X=x+.1,Z=z-.08,p=[X,y+1.23,Z],q=[X+.36,y+1.22,Z+.25],r=[X+.81+.14*cos(a),y+1.1+.12*sin(a),Z+.32]
   paint('#d32411',.5,'manta',.08);g.quad(p,q,[q[0],q[1]-.31,q[2]],[X,y+.91,Z]);g.tri(q,[q[0],q[1]-.31,q[2]],r);g.tri([X,y+1.1,Z],[X+.24,y+1.12,Z+.05],[X+.49,y+.49,Z-.08])
   if(!low)for(let j=0;j<3;j++){paint(j===2?'#fff3ce':'#81523c',.9);g.sphere([x+.05*j,y+.13*j,z-.025*j],[.37-.07*j,.15,.27-.04*j],5)}
  }
@@ -125,7 +127,7 @@ export function drawCliff(g,low,far){
  // A pale broken paint stroke pointing up the next pitch. It sits on the
  // slope, never on the camera, like the lime blazes on the pilgrims' trail.
  function blaze(at){
-  paint('#ffeab1',1.2,'cal')
+  paint('#a73a1c',.88,'cal')
   for(let side of [-1,1])g.quad(at(0,.53),at(.49*side,-.06),at(.51*side,-.32),at(0,.19))
  }
  for(let [i,t] of flights.entries()){
@@ -142,28 +144,44 @@ export function drawCliff(g,low,far){
   for(let side of [-1,1]){
    let out=outer===side||!i,rows=[[],[],[],[],[]]
    for(let [j,s] of S.entries()){
-    let h=grade(s),k=rand(i*111+side*42+j),w=2.67+.61*k,F=foot(i,h),lip=1.7+rand(i*27+side+53*j)*1.08
+    let h=grade(s),k=rand(i*111+side*42+j),w=2.61+.79*k,F=foot(i,h),lip=1.7+rand(i*27+side+53*j)*1.08
     rows[0].push(top(s,w*side));rows[1].push(pos(s,side*(w+.21*k),h-.42-.39*k));rows[2].push(pos(s,side*(w-.35),h-lip*.6));rows[3].push(pos(s,side*(w+.58*k),h-lip));rows[4].push(pos(s,side*(out?2.3+1.36*k:5.48),F))
    }
-   paint(rock(y,.54),5);band(rows[0],rows[1]);paint(rock(y,-.82),7);band(rows[1],rows[2]);paint(rock(y,-.46),7);band(rows[2],rows[3]);paint(rock(y-7,-.62),8);band(rows[3],rows[4]);edges.push(rows)
+   paint(rock(y,.54),5);band(rows[0],rows[1]);paint(rock(y,-.82),7);band(rows[1],rows[2]);paint(rock(y,-.46),7);band(rows[2],rows[3]);if(!far&&out&&i>0){
+    // Jointed rock, not a plain retaining wall. Vary the runout below the
+    // lip; keep every spur below the tread and clear of the next traverse.
+    let lo=rows[4].map((p,j)=>{
+     let k=rand(j*83+i),q=mix(p,rows[3][j],.24+.23*k),spur=(i===1?2:1.34)*(k-.38)
+     q[0]+=spur*side*v;q[2]-=spur*side*u;return q
+    })
+    let hi=lo.map((p,j)=>{let t=mix(p,rows[3][j],.44+.21*rand(j*61+i));t[0]+=.28*side*v;t[2]-=.28*side*u;return t})
+    paint(rock(y-2,.56),10);band(rows[3],hi);paint(rock(y-5,-.33),8.3);band(hi,lo);paint(rock(y-10,.4),11);band(lo,rows[4])
+   }else{paint(rock(y-7,-.62),8);band(rows[3],rows[4])}edges.push(rows)
   }
   for(let s of [0,S.length-1]){let A=edges[0].map(a=>a[s]),B=edges[1].map(a=>a[s]);band(A,B)}
   if(i>=4)band(edges[0][4],edges[1][4])
   let left=[],right=[]
   for(let [j,s] of S.entries()){
-   let m=.27*sin(i+s*.41),w=1.31+.41*rand(j+i*125)
+   let m=.39*sin(i+s*.41),w=1.01+.73*rand(j+i*125)
    left.push(top(s,m-w));right.push(top(s,m+w))
    if(far||s<.7||s>d-.7)continue
-   let w0=outer*(2.27+.18*rand(j+12*i)),[X,H,Z]=top(s,w0),cairn=j===1||!low&&j%9===1
+   let w0=outer*(2.27+.18*rand(j+12*i)),[X,H,Z]=top(s,w0),cairn=i>0&&(j===1||!low&&j%9===1)
    if(cairn)marker(X,H,Z,i+j)
    else if(!low&&j%7===3)agave(X,H,Z,.48,121*j+i)
+   else if(!low&&rand(i+43*j)<.44){
+    for(let blade=0;blade<9;blade++){
+     let a=blade*2.4,g0=.24+.39*rand(blade+71*j),base=top(s+.23*cos(a),w0+.1*sin(a))
+     let [x,y,z]=base;paint(blade%3?'#b28236':'#e0bd63',1,'penca');g.tri([x-.043,y-.035,z-.04],[x+.043,y-.035,z+.04],[x+.13+g0*cos(a),y+g0,z+.38*sin(a)])
+    }
+   }
    if(!low)for(let l=0;l<3;l++){
-    let k=rand(j*91+12*l+i),r=l?.07+.12*k:.18+.17*k,w=l?(l===1?1:-1)*(1.43+.91*k):w0
+    let k=rand(j*91+12*l+i),r=l?.046+.14*k:.12+.22*k,w=l?(l===1?1:-1)*(1.24+1.12*k):w0
+    if(l&&rand(l*147+j+i*31)<.31)continue
     let a=top(s-r,w+r),b=top(s+r,w+r*.54),c=top(s+r*.64,w-r),d=top(s-r*.82,w-r*.8),p=top(s-r*.35,w+r*.42),q=top(s+r*.34,w-r*.57);p[1]+=r*.59;q[1]+=r*.49
     paint(!l&&j%4===0?'#f3deae':rock(y,rand(j)*1.62),1.8);g.tri(a,b,p);g.quad(p,b,c,q);g.tri(q,c,d);g.quad(a,p,q,d)
    }
   }
-  paint('#c48954',3.2);band(edges[0][0],left);band(right,edges[1][0]);paint('#e9b96f',2.85);band(left,right)
+  paint('#af6940',3.2);band(edges[0][0],left);band(right,edges[1][0]);paint('#d69b5c',1.72,'cal');band(left,right)
   if(!far)blaze((w,s)=>{let a=top(1.75+s,w);a[1]+=.025;return a})
   // Level sandstone promontory: rough edges outside the two adjoining cuts.
   let m=(l+r)/2,n=(f+b)/2
@@ -178,7 +196,7 @@ export function drawCliff(g,low,far){
    let a=line[max(j-1,0)],c=line[min(j+1,line.length-1)],w=(1.24+.27*rand(i*37+j))/hypot(c[0]-a[0],c[2]-a[2]),[x,y,z]=line[j],dx=(c[2]-a[2])*w,dz=(a[0]-c[0])*w
    A.push([x-dx,y,z-dz]);B.push([x+dx,y,z+dz])
   }
-  paint('#e9b96f',2.85);band(A,B)
+  paint('#d69b5c',1.72,'cal');band(A,B)
   let p=m+u*((r-l)/2-.79),q=n+v*((f-b)/2-.79)
   marker(p,Y,q,i)
   agave(p+(v||0)*.94,Y,q-(u||0)*.94,.78,17*i)
@@ -195,12 +213,19 @@ export function drawCliff(g,low,far){
  }
  // Nest: dark swept bowl, lighter interlocking sticks, down and a single
  // warm ivory shell with a speckled crown. No painted planes or billboards.
+ if(!far){
+  // Short contour feathers blown across the cap.
+  for(let i=0;i<13;i++){
+   let a=i*2.4,r=1.17+2.24*rand(i*71+11),x=r*sin(a),z=r*cos(a),s=.22+.17*rand(9*i)
+   paint(i%3?'#ecdbb7':'#683921',.64,'manta');g.quad([x,96.03,z],[x+s*.55,96.07,z-.089],[x+s,96.15,z+.13],[x+s*.46,96.075,z+.085])
+  }
+ }
  paint('#673f20',.64,'cedro');g.save().translate(0,96,0);g.lathe([[0,0],[.69,-.03],[1.03,.26],[1.15,.45],[.94,.54],[.59,.36],[0,.37]],far?8:17)
  if(!far)for(let j=0;j<(low?19:51);j++){
-  let a=j*2.4,h=rand(2*j),r=1.01+.27*h,root=[r*sin(a),.08+.32*h,r*cos(a)],mid=[(.79+.14*h)*sin(a+.77),.36+.18*h,(.79+.14*h)*cos(a+.77)],tip=[1.5*sin(a+1.28),.46+.25*rand(5*j),1.5*cos(a+1.28)]
+  let a=j*2.4,h=rand(2*j),r=1.01+.27*h,root=[r*sin(a),.08+.32*h,r*cos(a)],mid=[(.79+.14*h)*sin(a+.77),.36+.18*h,(.79+.14*h)*cos(a+.77)],tip=[(1.22+.46*h)*sin(a+1.28),.46+.25*rand(5*j),(1.25+.39*h)*cos(a+1.28)]
   paint(['#bb8040','#73451f','#d9af70','#905931','#513123'][j%5],1,'cedro');g.tube([root,mid,tip],[.048,.059,.014],4)
   if(!low&&j%3===1)link(mid,[tip[0]+.24,.75,tip[2]-.34],.025,.009,'#986534')
-  if(j%3===2){let a=j*2.4,p=[.47*sin(a),.38,.47*cos(a)],t=[1.22*sin(a+.71),.72,1.22*cos(a+.71)],m=mix(p,t,.58);paint(j%2?'#f4dab0':'#97552c',.28,'manta');g.quad(p,[m[0]-.095,m[1]+.063,m[2]+.06],t,[m[0]+.13,m[1]-.03,m[2]-.06])}
+  if(j%4===2){let a=j*2.4,p=[.47*sin(a),.38,.47*cos(a)],t=[1.22*sin(a+.71),.59+.13*h,1.22*cos(a+.71)],m=mix(p,t,.58);paint(j%2?'#f4dab0':'#97552c',.28,'manta');g.quad(p,[m[0]-.095,m[1]+.063,m[2]+.06],t,[m[0]+.13,m[1]-.03,m[2]-.06])}
  }
  paint('#ffe9ac',.39,'cal',.16);g.save().translate(0,.32,0).rotate(.13,0,-.26);g.lathe([[0,0],[.128,.03],[.206,.105],[.25,.221],[.246,.342],[.211,.461],[.157,.554],[.086,.611],[0,.63]],far?7:low?11:21)
  if(!low)for(let j=0;j<24;j++){
