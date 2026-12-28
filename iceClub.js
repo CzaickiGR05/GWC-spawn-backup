@@ -24,11 +24,15 @@ export function iceClub(g,l,{C,box:b,p,rod,side,S,M}){
  // Glazed triangular screen lies just above the slant
  function pt(i,j){let t=j/8,s=i/4;let a=[-23+10*s,26-4*s,31.9-3.6*s],b=[-14+10*s,8+4*s,32.5-4*s];return a.map((v,k)=>v+(b[k]-v)*t)}
  for(let i=0;i<4;i++)for(let j=0;j<8;j++){let a=pt(i,j),q=pt(i+1,j),c=pt(i+1,j+1),d=pt(i,j+1);C('#109ee3',M,.34+((i+2*j)%5)*.19);g.tri(a,q,c);C('#12c8ef',M,.3+((i*7+j)%6)*.17);g.tri(a,c,d);iron();for(let [u,v] of [[a,q],[q,c],[a,c],[a,d],[d,c]])rod(u,v,.13)}
- for(let x of [-32,-24,-16,-8,0,8,16,24,32]){
- iron();b(x,2,-21,7.8,11,.72);for(let k=-3;k<=3;k++){C(k%2?'#274674':'#294464',M,.32);b(x+k,3,-20.54,.75,9,.18);blue();b(x+k,3,-20.38,.043,6+2*Math.cos(k*x),.07)}
- p(x,2,-15,.16,1);p(x,3,-15,1.22,.13,1.22,20);C('#254667',M);b(x,2,-18,6,.56,1.48,.14);b(x,2.45,-18.6,6,1.1,.5,.15);side(t=>b(x+t*2.92,2,-16.8,1.1,.61,3,.13));blue();p(x,3.14,-15,.13,.36)
- }
- for(let x of [-34,-17,17,34])for(let z of [-9,6]){iron();p(x,2,z,.69,17);for(let y of [2.2,5.6,11.5]){blue();p(x,y,z,.75,.1)}}
- for(let x of [-24,30]){blue();for(let z=0;z<16;z+=2)b(x,2.015,z,1.36,.02,.052);b(x/2,2.015,0,Math.abs(x),.012,.04)}
- for(let j=0;j<6;j++){blue();g.torus([0,11-j*.32,0],[0,1,0],6-j*.7,.1,24)}for(let a=-5;a<=5;a++)for(let d=-4;d<=4;d++){C((a+d)%2?'#64ecff':'#ff3056',null,.44);b(a*1.4,2.01,d*1.4,1.34,.04,1.34)}iron();b(0,2,0,4,1,1);for(let x of [-24,30]){blue();name(x,8.9,17.43,.09);side(s=>{iron();p(x+s*3,2,15,.34,15);blue();p(x+s*3,2,15,.38,.21)})}
+ const red=()=>C('#ff3824',null,4),steel=()=>C('#292329',M)
+ steel();b(0,2,-2,79.9,.04,38.9);b(0,2,0,4,1,1)
+ side(s=>{
+ let z=s*10;steel();b(0,7.51,z+s*3,50,.49,6.7);side(t=>b(t*38.4,7.51,z+s*3,2.9,.49,6.7));rails(-39,39,8,z);b(0,7.43,z,79,.19,.4);red();b(0,7.72,z-.17*s,79,.045,.05)
+ for(let x=-36;x<=36;x+=6){steel();b(x,2,z,.46,17,.51);b(x,13,z,.82,.42,7);rod([x,6,z],[x+1.5,7.55,z],.13);b(x,2,s*16.8,.51,17,.5);C('#29161b',M);b(x,9,s*16.86,5.8,7,.3);for(let i=-2;i<3;i++){iron();b(x+i,9,s*16.58,.09,7,.19)}red();b(x,14,s*16.5,5,.055,.12)}
+ for(let x of [-18,-6,6,18]){C('#461d27');b(x,2,s*14,8,.5,2,.12);b(x,2.5,s*14.8,8,.8,.4,.1);iron();p(x,2,s*12.5,.12,.8);p(x,2.8,s*12.5,.93,.09);red();p(x,2.9,s*12.5,.08,.3)}
+ for(let t of [-1,1]){for(let j=0;j<30;j++){steel();b(t*(36.8-j*.4),2,z+s*3, .4,.2*(j+1),3.3);if(j%4===0){red();b(t*(36.8-j*.4),2.2+j*.2,z+s*3,.05,.02,3)}}}
+ })
+ // Access through the ends of each gallery
+ for(let x=-30;x<=30;x+=10){let y=13+Math.cos(x);for(let z of [-6,0,6]){iron();for(let s of [-1,1]){for(let h of [0,.84])rod([x-3,y+h,z+s],[x+3,y+h,z+s],.075);rod([x+2*s,y,z-1],[x+2*s,y,z+1],.09);rod([x+2*s,y,z+s],[x+s,y+5,z+s],.05);if(fine)for(let i=-3;i<3;i++)rod([x+i,y+(i%2?0:.84),z+s],[x+i+1,y+(i%2?.84:0),z+s],.045)}for(let j of [-2,0,2]){iron();b(x+j,y-.3,z,.62,.52,1.1,.05);p(x+j,y-.82,z,.36,.57,.43);red();p(x+j,y-.85,z,.31,.04)}}}
+ steel();b(36,2,0,7,1.1,18);b(35,3,-.2,2,1.4,9);for(let z=-9;z<=9;z++){red();b(39,3,z,.22,8+4*Math.sin(z*4),.25);if(Math.abs(z)>6){iron();b(33,3,z,1.27,6,.98);for(let h of [4,6,8])g.cylinder([32.3,h,z],[32.42,h,z],.41,.44,10)}}
 }

@@ -26,6 +26,10 @@ export const schema='u16',local=true,surfaces={tarDC:"cdn/texture-faded-old-crac
   c.at+=rotate(vec3f(-p.x*crush*.41,-p.y*dent*.52+.17*buckle,-p.z*buckle*.32)*(.83+.17*sin(dot(p,vec3f(8.,12.,9.)))),k);
  }`,fragment:`if(dcForm(c.thing)==11.){
  let q=c.at-vec3f(60.,6.,180.);
+ if(q.z<17.6 && q.z> -21.5 && q.y<18.98 && q.y>=1.99 && abs(q.x)<40.){
+ let heat=max(0.,sin(camera.time*.49+c.at.x*.022));let dye=vec3f(1.,.006+.19*heat,.028-.022*heat);
+ s.color*=vec3f(.34,.075,.065);s.emissive=s.emissive.r*dye+s.color*dye*(.5+1.5*heat);
+ }
  let spots=pow(.5+.5*cos((q.x+3.)*1.04),2.);
  let pool=exp(-.22*abs(q.y-3.))*(.48+spots)*smoothstep(16.,26.,q.z);
  s.emissive+=s.color*vec3f(.43,1.95,3.8)*pool;
