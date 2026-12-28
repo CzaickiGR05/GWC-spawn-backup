@@ -1,4 +1,3 @@
-import {strokes} from './dcLetters'
 export function opera(g,l,{C,box:b,p,rod,rad,side,M,S}){
  const fine=l<=2,stone=()=>C('#bdb4a2',S),trim=()=>C('#e1d9c7',S),base=()=>C('#82796d',S),black=()=>C('#171626'),lamp=()=>C('#ffda90',null,2),bronze=()=>{C('#826444',M);g.roughness(.31).metalness(.76)},pi=Math.PI
  function arch(x,y,z,r,h,door=false){
@@ -24,9 +23,6 @@ export function opera(g,l,{C,box:b,p,rod,rad,side,M,S}){
  for(let [y,r,h] of [[20.8,14.3,.42],[23.5,14.7,.7],[24.25,13,.43],[30,11.84,.24],[34,12.9,.84],[34.9,13.37,.32],[35.25,12.96,.44]]){trim();p(0,y,0,r,h,r,48)}
  rad(12,()=>{arch(0,25.4,11.64,1,2.04);black();b(0,31,11.58,1.61,1.81,.25);trim();b(0,32.89,11.7,2.1,.2,.45);for(let s of [-1,1])column(s*2.52,24.63,11.89,9.37,.48);lamp();b(0,24.76,12.19,1.82,.09,.23)})
  let roof=[];for(let i=0;i<=16;i++){let a=i*pi/32;roof.push([11.94*Math.cos(a),35.68+13*Math.sin(a)])}base();g.lathe(roof,48);trim();rad(16,()=>g.tube(roof.map(([r,y])=>[0,y,r]),.13,6));p(0,48.55,0,1.91,.94,.82,24);bronze();p(0,49.47,0,.21,4,.075);lamp();g.sphere([0,53.51,0],.14,8);g.restore()
- g.save();g.translate(0,0,22.27);black();b(0,8,0,17.7,5.5,.12);C('#e4c68c',M,.32)
- function type(text,y,u){let x=-(text.length*6-2)*u/2;for(let c of text){for(let line of (strokes[c]||'').split(' ')){let prev;for(let j=0;j<line.length;j+=2){let t=[x+line[j]*u,y-line[j+1]*u*1.4,.11];if(prev)rod(prev,t,u*.33);prev=t}}x+=6*u}}
- type('GOTHAM OPERA HOUSE',12.85,.133);type('LA BOHEME',11.13,.237);rod([.2,11.39,.12],[-.16,11.74,.12],.06);g.restore()
  // Monument and rider
  g.save();g.translate(3,0,36);g.rotate(0,.98,0)
  for(let [y,w,h] of [[0,5,.46],[.46,4.55,.35],[.81,4,.39],[1.2,3.55,3.54],[4.74,4.14,.36],[5.1,3.94,.3],[5.4,3.11,.8],[6.2,2.75,.58],[6.78,3,.32]]){stone();b(0,y,0,w,h,w+2,.09)}
