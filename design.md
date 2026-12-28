@@ -865,3 +865,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-28 — Captain Clark: Iconic default; Shadow Mural (cel ink, charcoal strike effects) and Casual Clark Attire (PBR) share his rig, equip silently with foley.
 
 2026-12-28 Lifeform 38, Found Footage #1 only. Stalk, lash or hurl, mimic for 1.5s then rush; Pitfalls 12m for 3.5s, shared boss budget. No new world.
+
+2026-12-28 — Lifeform 38: retain Found Footage #1 as default. Added Standalone #2 (PBR roots) and Minecraft (matte voxels) on its joint chain, with silent equip foley, live wardrobe busts and roster crops of the models to prevent stale portrait bodies or unrelated captures.
