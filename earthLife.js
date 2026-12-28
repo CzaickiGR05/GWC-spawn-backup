@@ -53,6 +53,10 @@ platform=put(root,114,-780,-31,-672);platform.passable=true
 }
 function enter(o){let {x,z,k}=o,a=[];live.set(o,a);
 if(k==='manor')return
+if(k==='club'){
+ for(let [u,y,w,e] of [[-39,3,34,36],[-31,4,34,40],[-24,5,26,49],[-24,3,17,40],[-14,4,34,49],[-5,4,31,63],[6,4,28,59],[14,4,25,43],[30,5,26,60],[30,4,16,45],[29,16,24,29],[0,7,0,18],[-18,2,40,10],[19,11,22,36],[39,11,22,36]])a.push(spawn({earthLife:true,passable:true,at:[21,x+u,y+6,z+w],color:y===11?[.87,.04,230]:[.76,.14,231],'light/lamp':{intensity:e,range:14,castShadow:false}}))
+ return
+}
 if(k==='opera'){
  for(let [u,y,w,e,r] of [[-10,9,25,65,14],[10,9,25,65,14],[-26,6,33,67,14],[26,6,33,67,14],[0,18,24,88,14],[-8,26,15,145,20],[8,26,15,145,20],[0,37,16,155,21],[5,6,40,52,10],[-1,8,36,29,9]])a.push(spawn({earthLife:true,passable:true,at:[21,x+u,y+6,z+w],color:[.83,.15,77],'light/lamp':{intensity:e,range:r,castShadow:false}}))
  return
@@ -71,6 +75,7 @@ export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=
 if(root.length&&!p.wingCull){for(let j=root.length-1;j>=0;j--){let b=root[j];if(b.at?.x===-780&&b.at.z===-660&&b.at.y===38&&[0,195,198,199].includes(b.dcForm)){put(root,b.dcForm,-780,38,-660);root.splice(j,1);destroy(b)}}p.wingCull=true}
 if(!p.shoreSwept){for(let b of having("dcForm","at"))if(b.at.space===21&&[186,176,188].includes(b.dcForm)&&b.at.x< -740&&b.at.z<0)destroy(b);p.shoreSwept=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
+if(!p.clubIce){p.clubIce=true;for(let [o,a] of live)if(o.k==='club'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===211)destroy(t)}
 if(!p.operaLight){p.operaLight=true;for(let [o,a] of live)if(o.k==='opera'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===206)destroy(t)}
 if(!p.highClockSpire){p.highClockSpire=true;for(let [o,a] of live)if(o.k==='clock'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===204)destroy(t)}
 if(!p.bankSteps2){p.bankSteps2=true;for(let [o,a] of live)if(o.k==='bank'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===205)destroy(t)}
@@ -82,7 +87,7 @@ let lifting=gate.hold>time.now;if(lifting&&!gate.was)sound('cdn/sfx-heavy-hydrau
 if(Math.abs(x+780)<80&&Math.abs(z+700)<66&&y< -37.1&&!v.seat){p.at=[21,-780,-29.9,-677];p.motion.move.vy=0;sound('cdn/sfx-large-water-splash.mp3')}let welcome=Math.abs(x+780)<4&&Math.abs(z+645)<6&&Math.abs(y-39)<5
 if(welcome!==opened){opened=welcome;sound('cdn/sfx-heavy-wooden-door-hinge-creak-and-latch.mp3',[21,-780,40,-645],{gain:.55})}
 swing=Math.max(0,Math.min(1,swing+(opened?2:-1.5)*dt));for(let j=0;j<leaves.length;j++)leaves[j].rotation.y=(1-2*j)*1.56*swing*swing*(3-2*swing)
-clock.at.x=-780+(slide+=((active.door?3:0)-slide)*Math.min(1,dt*4));umbrella.at.y=active.jazz?7:3;if(active.fun)wheel.rotation.z+=dt*.23;if(signal)signal.rotation.z=.34*Math.sin(t*.5)
+clock.at.x=-780+(slide+=((active.door?3:0)-slide)*Math.min(1,dt*4));umbrella.at.y=active.jazz?9:3;if(active.fun)wheel.rotation.z+=dt*.23;if(signal)signal.rotation.z=.34*Math.sin(t*.5)
 if(ride){let f=Math.min(1,(t-ride.start)/(ride.down?2.65:4)),a=f*f*(3-2*f);p.at=[21,ride.x,-31+74.4*(ride.down?1-a:a)+p.size.y*.5+.13,-671.61];let go=p.motion.move;go.x=go.z=go.vy=0;p.rotation.y=0;if(f>=1){p.at=[21,ride.x,(ride.down?-31:43.4)+p.size.y*.5+.18,ride.down?-675:-668];go.vy=0;ride=null}}
 let actions=[[-782,-666,'door',active.door?'Office · poles behind clock':'Play grand piano'],[-780,-672,'down','Slide down · '+(x<-780?'left':'right')+' pole'],[-780,-700,'bat',signal?'GCPD · signal online / disable':'GCPD · signal offline / activate'],[-780,-672,'up','Climb pole to office'],[60,180,'jazz','Iceberg · umbrella cabinet'],[540,66,'fun','Funland · ride generator']]
 for(let [u,w,id,msg] of actions){if(id==='door'&&active.door)continue;if(v.mode!==3||carried||id==='down'&&slide<2||ride||Math.hypot(x-u,z-w,y-(id==='up'||id==='bat'?-30:id==='door'||id==='down'?44.4:7))>(id==='door'||id==='down'?3.6:5))continue;hint.text=(pointer.touch?'TAP':v.padCheck.label?'△':'E')+'   /   '+msg;hint.style='position:absolute;left:50%;z-index:45;bottom:'+(pointer.touch?'53%':'24%')+';transform:translateX(-50%);background:#071423ed;color:#ffe2a1;border:1px solid #62e1ff;padding:14px;font:bold 13px Arial;white-space:nowrap';if(!v.use.pressed&&!hint.press.pressed)break;active[id]=!active[id];sound(id==='door'?'cdn/sfx-grand-piano-three-notes-stone-door-slide.mp3':id==='fun'?'cdn/sfx-creepy-clown-laughter-coaster-creak.mp3':'cdn/sfx-metallic-snap-zing.mp3');if(id==='down'||id==='up'){active.door=true;ride={start:t,down:id==='down',x:x<-780?-780.87:-779.13};p.motion.move.vy=0}if(id==='bat'){if(signal){destroy(signal);root.splice(root.indexOf(signal),1);signal=null}else signal=put(root,110,420,55,180)}break}
