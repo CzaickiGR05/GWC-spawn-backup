@@ -60,7 +60,7 @@ function caption(p,a){
  const copy=spawn({text:a.text,style:'color:#eef8ff;font:600 1em/1.35 Arial;'})
  a.label=spawn({children:[name,copy],style:`position:absolute;z-index:8900;left:50%;bottom:calc(env(safe-area-inset-bottom) + ${p.voyage.seat?.motorArt===84&&(pointer.touch||canvas.width<600)?(canvas.height>460?'34%':'27%'):a.kind==='skin'?(canvas.width<canvas.height?'89.5%':a.i>=27?'33%':'18.5%'):p.voyage.seat?.motorArt===84&&(pointer.touch||canvas.width<600)?(canvas.height>460?'34%':'27%'):pointer.touch?'29%':a.i===20&&p.voyage.seat?'24%':p.voyage.destination===11?'21%':'10%'});transform:translateX(-50%);pointer-events:none;width:max-content;max-width:min(87%,46em);padding:.52em 1.12em .62em;${smokedPanel}border-left:2px solid #93eaff;text-align:left;box-shadow:0 3px 12px #03091652;font-size:clamp(14px,2.08vmin,27px);${p.voyage.destination===11&&a.kind!=='skin'&&pointer.touch&&canvas.height>canvas.width&&!p.voyage.seat?'top:auto;bottom:49%;max-width:79%;font-size:clamp(10px,1.72vh,13px);':a.i===27&&a.kind!=='skin'&&(pointer.touch||canvas.width<760)?'bottom:auto;top:calc(env(safe-area-inset-top) + 63px);font-size:clamp(11px,2.6vmin,15px);max-width:74%;':a.i===27&&a.kind!=='skin'?'bottom:max(122px,10%);':''}${(p.voyage.seat?.motorArt===52||p.voyage.seat?.motorArt===51)?(pointer.touch?'top:auto;bottom:31%;max-width:55%;font-size:11px;':'max-width:55%;bottom:max(130px,14%);'):''}${a.i===29&&pointer.touch&&a.kind!=='skin'?'top:calc(env(safe-area-inset-top) + 52px);bottom:auto;width:54vw;max-width:54vw;font-size:10px;':''}`})
 }
-function muted(p,i){return i===8&&!!equipped(p,cast[i])?.disableVoiceLines}
+function muted(p,i){return i===39&&equipped(p,cast[i]).slot===4|| i===8&&!!equipped(p,cast[i])?.disableVoiceLines}
 function pump(p,j){
  const now=time.now,v=p.voyage
  if(j.active&&(!j.active.clip?.playing||j.active.city&&!inNY(p)))cut(j)
@@ -98,7 +98,7 @@ export function submit(p,i,kind,key,options,oneOff){
  j.queue.push(item);j.queue.sort((a,b)=>rank[b.kind]-rank[a.kind]);pump(p,j)
 }
 export function wardrobeLine(p,i,skin){
- const a=cast[i];if(!a?.isSpeaking){clear(state(p));return}
+ const a=cast[i];if(i===39&&(skin.slot===4||muted(p,i))){clear(state(p));return}if(!a?.isSpeaking){clear(state(p));return}
  submit(p,i,'skin',skin.id,a.dialogue?.skinReactions[skin.id])
 }
 // Retain the original replies to a driver, but play them through the same channel.

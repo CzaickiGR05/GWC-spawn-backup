@@ -1,6 +1,6 @@
 import {sound} from 'lib/sound'
 const {sin,cos,hypot:H,min,max}=Math
-export function retrieve(p,j,I,targets,hurt,area,aim,at,dust,r,x,z,t,m,v){let fx=(path,gain=.55)=>sound(path,p,{gain}),thud=()=>fx('cdn/sfx-concrete-thud-sharp-woman-exertion.mp3')
+export function retrieve(p,j,I,targets,hurt,area,aim,at,dust,r,x,z,t,m,v){let fx=(path,gain=.55)=>sound(path,p,{gain}),thud=()=>fx(p.doctor?.cut007===4?'cdn/sfx-heavy-stone-impact.mp3':'cdn/sfx-concrete-thud-sharp-woman-exertion.mp3')
 if(j.air&&!m.airborne&&m.vy<1){j.land=t+.29;if(j.down){j.down=false;area(at(0,-.7),3.4,113,5);dust(at(0,-.81),115);fx('cdn/sfx-cracking-concrete-ground-slam.mp3');p.impactTime=t}}j.air=m.airborne
 if(j.shot){let {A,B,o,start,len}=j.shot,f=min(1,(t-start)/len);if(o.at){o.at=A.map((a,k)=>a+f*(B[k]-a)+(k===2?.58*sin(f*3.14):0));o.rotation.x=f*12}if(f===1){area(B,1.32,46,1);dust(B,24);fx('cdn/sfx-small-stone-clatter.mp3');destroy(o);j.shot=null}}
 if(j.team){let w=j.team,a=t-w.start,k=max(.001,min(1,a*3,(6.7-a)*3));if(a>=6.7){j.team=null;return}if(w.gate.at)w.gate.size=[k*(1+.07*sin(t*38)),k,1];for(let [n,b] of w.agents.entries()){let l=min(1,a/1.04,(6.68-a)/.65),d=-.78+l*(n?3.6:4.46),s=n?1:-1;if(!b.at)continue;b.at=[w.A[0],w.A[1]+w.x*d-w.z*s,w.A[2]+.85+.04*sin(18*a),w.A[3]+w.z*d+w.x*s];for(let [i,h] of b.legs.entries())h.rotation.x=l<1?(i?1:-1)*sin(14*a)*.67:.19}
