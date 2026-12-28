@@ -1,0 +1,19 @@
+import {build,material} from 'lib/mesh'
+import {lettering} from './dcLetters'
+export {attributes} from 'lib/mesh'
+export const schema='bool',local=true,surfaces={cement:'cdn/texture-stone.png.pbr.json',metal:'cdn/texture-steel.png.pbr.json'}
+export const shader=material(surfaces,{},0,{recolor:['cement','metal'],fragment:`let q=c.local;let d=length((fract((q.xz+3.)/6.)-.5)*6.);let pool=exp(-.36*d*d);s.emissive+=s.color*(vec3f(.105,.136,.17)+vec3f(.15,.17,.19)*pool);if(q.y< -23.94){s.emissive+=vec3f(.058,.067,.081)*pool;}`})
+export function mesh(m,l){build(m,g=>{
+ const c=(v,s='metal',e=0)=>g.surface(s,3).color(v).emissive(v,e).metalness(s==='metal'?.48:.06).roughness(.42),steel=()=>c('#49535e'),dark=()=>c('#202733'),lit=()=>c('#fff1d8',null,3),b=(x,y,z,w,h,d,r=0)=>g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],r),p=(x,y,z,r,h)=>g.cylinder([x,y,z],[x,y+h,z],r,r,14),sign=(y,z,t,w)=>{g.save();g.translate(0,y,z);lettering(g,t,w,'#ffdb96');g.restore()}
+ function lift(){steel();b(0,0,3,7,8,3);for(let i=-3;i<=3;i++){dark();b(i,0,4.51,.022,8,.03)}for(let s of [-1,1]){c('#939aa1');b(.72*s,0,4.58,1.42,3,.13,.03);dark();b(1.52*s,0,4.61,.14,3.1,.23);lit();b(1.84*s,1.34,4.56,.1,.23,.12)}lit();b(0,3,4.6,3,.08,.23)}
+ c('#383638','cement');b(0,-.08,12,47,.14,24);b(0,8,12,48,4,24);b(0,0,1.2,47,8,.5);lift();sign(4.26,4.71,'APPLIED SCIENCES',6.4)
+ for(let s of [-1,1]){b(0,0,0,.1,.1,.1);c('#857969','cement');b(s*23,0,12,1,8,24);for(let z of [6,13,20])for(let x of [5,13,20]){c('#aca08b','cement');p(x*s,0,z,.56,8);c('#aa803c');p(x*s,0,z,.61,.5);lit();p(x*s,7.79,z,.76,.17)}for(let x of [3,10,17]){lit();b(x*s,7.94,13,.16,.08,20)}c('#71503a');b(s*10,0,11,7,1.15,1.4,.09);dark();b(s*10,1.15,11,7.4,.11,1.6);b(s*10,1.26,11,.85,.56,.17)}
+ g.translate(0,-24,0);c('#78808a','cement');g.roughness(.23);b(0,-.38,0,76,.38,76);dark();b(0,8,0,76,.6,76);for(let i=-36;i<=36;i+=4){b(i,.002,0,.018,.004,76);b(0,.001,i,76,.003,.016);b(i,7.72,0,.13,.28,76);b(0,7.68,i,76,.26,.16)}
+ for(let s of [-1,1]){steel();b(s*38,0,0,.6,8,76);b(0,0,s*38,76,8,.6)}
+ for(let x=-32;x<=32;x+=8){for(let z=-32;z<=32;z+=8){if(x===0||Math.abs(x)===8&&z===0)continue;c('#94999b','cement');p(x,0,z,.48,8);steel();p(x,0,z,.5,.2);p(x,7,z,.57,.35);if(z%16===0)b(x,1.5,z+.47,.32,.5,.18,.03)}steel();b(x+2,6.95,0,1.25,.73,75,.06);for(let z=-34;z<=34;z+=4){dark();b(x+2,6.91,z,1.34,.83,.075);if(z%12===2){p(x+2,6.76,z,.88,.18);steel();for(let r of [.75,.53,.31])g.torus([x+2,6.71,z],[0,1,0],r,.059,16)}}}
+ for(let x=-36;x<=36;x+=6)for(let z=-36;z<=36;z+=6){dark();p(x,6.52,z,.38,.25);p(x,6.7,z,.037,1.29);lit();p(x,6.48,z,.31,.05)}
+ g.save();g.translate(0,0,20);g.rotate(0,Math.PI,0);lift();sign(4,4.73,'B1   APPLIED SCIENCES',6.6);g.restore()
+ for(let x of [-34,-27,-20,20,27,34])for(let z of [-29,-17,-5,7,19,31]){steel();for(let i of [-4.5,0,4.5])for(let s of [-1,1])b(x+s,0,z+i,.1,6.5,.12);for(let j=0;j<4;j++){steel();b(x,.15+j*1.58,z,2.25,.14,9.2);for(let i=-2;i<=2;i++){let u=z+i*1.75,h=.3+j*1.58;c((i+j)%2?'#956b45':'#ad8858',null);b(x,h,u,1.94,1.34,1.61);for(let s of [-1,1]){c('#ccb283',null);b(x+s*.977,h+.69,u,.02,1,.088);c('#ece5d0',null);b(x+s*.981,h+.94,u+.44,.025,.22,.28)}}}}
+ for(let [x,z] of [[-9,11],[8,6],[-4,-4],[13,-8],[-12,1],[5,-11]]){dark();for(let s of [-1,1])for(let t of [-1,1])p(x+.81*s,0,z+.38*t,.1,.18);c('#913431');b(x,.18,z,1.96,.94,.96,.05);steel();b(x,1.12,z,2,.06,1);for(let j=0;j<6;j++)b(x,.28+.14*j,z+.5,1.79,.04,.06);dark();b(x,1.18,z,.84,.28,.52,.05);for(let j=0;j<3;j++)g.torus([x+1.86,.16+.28*j,z],[0,1,0],.45,.15,18)}
+ for(let z of [-25,-17,24,31])for(let x of [-12,-5,5,12]){steel();b(x,1,z,4,.09,1.25);for(let s of [-1,1]){b(x+s*1.8,0,z,.08,1,1.1);p(x+s*2.6,0,z,.3,1.43);p(x+s*2.6,1.43,z,.11,.2);dark();b(x+s,1.09,z,.83,.61,.12);c('#88d9eb',null,.58);b(x+s,1.16,z+.07,.74,.47,.03)}for(let i=-2;i<=2;i++){steel();p(x+i*.18,1.09,z+.26,.066,.3)}}
+ },surfaces)}

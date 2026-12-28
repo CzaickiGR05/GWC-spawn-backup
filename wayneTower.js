@@ -23,7 +23,7 @@ export function wayneTower(g,l,{box:b,C,side,rad,rod,S,M}){
  if(close){bronze();b(u,h+.6,z+.12,.068,dy-.6,.06)}
  }}belt(x,top,z-.06,w,1.23)
  }
- limestone();b(0,0,0,48,17,48,.27);belt(0,17,0,48,48)
+ limestone();b(0,12,0,48,5,48,.18);b(0,0,0,48,12,2);belt(0,17,0,48,48)
  for(let [y,h,r] of [[17,144,23],[144,173,21],[173,202,18],[202,205,16.7]]){limestone();b(0,y,0,2*r,h-y,2*r,.18);belt(0,h,0,2*r,2*r)}
  rad(4,f=>{
  side(s=>{bay(s*17.3,23.12,10.7,17,144,6,f);bay(s*16.28,21.12,9,144,173,5,f);bay(s*14.55,18.12,6.64,173,202,4,f)})
@@ -31,7 +31,7 @@ export function wayneTower(g,l,{box:b,C,side,rad,rod,S,M}){
  bay(0,23.59,22.72,17,163,12,f,true);bay(0,18.86,22,173,202,12,f,true)
  shadow();b(0,163,23.57,22.72,9.54,.58);limestone();b(0,163.25,23.86,22.39,9.13,.26);belt(0,173,23.59,22.8,1.1);mark(170.15,24.22,1)
  // dark bronze street doors and stepped stone reveals
- for(let i=-4;i<=4;i++){let x=5*i;bronze();b(x,0,24.12,4.54,14,.44);glass();b(x,.1,24.38,3.97,13.5,.16);for(let m=-1;m<=1;m++){C(Math.abs(i)<=1?'#efc582':'#cbb496',null,.44);b(x+m*1.23,6,24.48,1.12,7.1,.08);bronze();b(x+m*1.23,6,24.57,.092,7.2,.1)}
+ for(let i=-4;i<=4;i++){let x=5*i;if(i===0){bronze();b(0,4.45,24.22,4.6,9.65,.55);continue}bronze();b(x,0,24.12,4.54,14,.44);glass();b(x,.1,24.38,3.97,13.5,.16);for(let m=-1;m<=1;m++){C(Math.abs(i)<=1?'#efc582':'#cbb496',null,.44);b(x+m*1.23,6,24.48,1.12,7.1,.08);bronze();b(x+m*1.23,6,24.57,.092,7.2,.1)}
  for(let j=6;j<14;j+=1.75)b(x,j,24.56,3.94,.09,.11)
  if(Math.abs(i)<=1){side(s=>{bronze();b(x+s*.97,0,24.54,1.91,4.25,.22);glass();b(x+s*.97,.55,24.68,1.64,3.43,.12);C('#ceaa65',M,.12);b(x+s*.24,1,24.81,.065,1.11,.09)});C('#ffe1a3',null,1);b(x,4.32,24.54,3.9,.12,.12)}
  side(s=>{limestone();b(x+s*2.24,0,24.41,.42,14.32,1);trim();b(x+s*2.44,0,24.8,.12,14.6,.55);shadow();b(x+s*2.23,0,24.74,.46,1.15,.76)})}
