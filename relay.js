@@ -1,4 +1,4 @@
-import {navigationTrim} from "./menuTone"
+import {menuLevel} from "./menuTone"
 import {smokedPanel} from './colliderUI'
 import {surfaceSwap} from './waterEntry'
 import {reveal} from "./colliderShift"
@@ -36,7 +36,7 @@ function sector(n,lit){const key=2*n+Number(lit);if(arcs.has(key))return arcs.ge
  const c=new OffscreenCanvas(640,640),g=c.getContext('2d');g.translate(320,320);g.rotate(-Math.PI/2)
  const h=Math.PI/n-.018;let fill=g.createRadialGradient(0,0,126,0,0,310);fill.addColorStop(0,lit?'#754030':'#0b1e2cf7');fill.addColorStop(1,lit?'#b9402a':'#12394cf7');g.fillStyle=fill;g.beginPath();g.arc(0,0,302,-h,h);g.arc(0,0,127,h,-h,true);g.closePath();g.fill();g.strokeStyle=lit?gold:'#6c92a5';g.lineWidth=2;g.stroke();g.lineWidth=lit?8:2;g.beginPath();g.arc(0,0,312,-h,h);g.stroke();g.strokeStyle=lit?'#ffdf96':'#8eb4c6';g.lineWidth=1.6;for(let i=-12;i<=12;i++){let a=h*i/13;g.beginPath();g.moveTo(294*Math.cos(a),294*Math.sin(a));g.lineTo((i%4?290:284)*Math.cos(a),(i%4?290:284)*Math.sin(a));g.stroke()}
  const entry={url:null};arcs.set(key,entry);c.convertToBlob().then(b=>entry.url=URL.createObjectURL(b));return entry}
-function tick(rate){sound('cdn/sfx-short-soft-mechanical-menu-tick.mp3',null,{rate,gain:.35*navigationTrim})}
+function tick(rate){sound('cdn/sfx-short-soft-mechanical-menu-tick.mp3',null,{rate:rate*.9,gain:.23*menuLevel()})}
 function show(p,latched){const {list,recent}=listFor(p),n=list.length,[x,y,w,h]=canvas.safeArea,side=Math.min(w*.92,h*.71,590),cx=x+w/2,cy=y+h*.49,z=side/460,ring=side*.329,photo=side*(n>4?.169:.183),pad=!!p.voyage.padCheck.label
  let e=mainCamera?.eye?.look
  const s=p.relay={list,recent,cx,cy,side,n,latched,index:0,angle:e?.turn,tilt:e?.tilt,slots:[],ox:pointer.x,oy:pointer.y,w,h,dx:0,dy:0,born:time.now}
