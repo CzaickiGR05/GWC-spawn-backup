@@ -54,6 +54,7 @@ platform=put(root,114,-780,-31,-672);platform.passable=true
 function enter(o){let {x,z,k}=o,a=[];live.set(o,a);
 if(k==='manor')return
 if(k==='club'){
+ block(a,x,7,z+5,87.98,1.98,65.98)
  for(let prop of ['clubBodies','clubFog'])a.push(spawn({earthLife:true,passable:true,at:[21,x,8,z],[prop]:true}))
  for(let u of [-32,-20,-8,4,16,28])for(let v of [-5,5])a.push(spawn({earthLife:true,passable:true,at:[21,x+u,15,z+v],color:[.66,.25,21],'light/lamp':{intensity:115,range:16,castShadow:false}}))
  for(let [u,y,w,e] of [[-39,3,34,36],[-31,4,34,40],[-24,5,26,49],[-24,3,17,40],[-14,4,34,49],[-5,4,31,63],[6,4,28,59],[14,4,25,43],[30,5,26,60],[30,4,16,45],[29,16,24,29],[-18,2,40,10],[19,11,22,36],[39,11,22,36]])a.push(spawn({earthLife:true,passable:true,at:[21,x+u,y+6,z+w],color:y===11?[.87,.04,230]:[.76,.14,231],'light/lamp':{intensity:e,range:14,castShadow:false}}))
@@ -77,7 +78,8 @@ export function step(dt){hint.style='display:none';let p=mainCamera?.eye?.own,v=
 if(root.length&&!p.wingCull){for(let j=root.length-1;j>=0;j--){let b=root[j];if(b.at?.x===-780&&b.at.z===-660&&b.at.y===38&&[0,195,198,199].includes(b.dcForm)){put(root,b.dcForm,-780,38,-660);root.splice(j,1);destroy(b)}}p.wingCull=true}
 if(!p.shoreSwept){for(let b of having("dcForm","at"))if(b.at.space===21&&[186,176,188].includes(b.dcForm)&&b.at.x< -740&&b.at.z<0)destroy(b);p.shoreSwept=true}
 if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dcForm===104||o.at.y>6.099&&o.at.y<6.101&&[103,105,108].includes(o.dcForm)))destroy(o);p.cleanTraffic=true}
-if(!p.clubHall){p.clubHall=true;for(let [o,a] of live)if(o.k==='club'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===211)destroy(t)}
+if(p.at.space===21&&!v.seat&&Math.abs(p.at.x-60)<40&&p.at.z>159&&p.at.z<197&&p.at.y<8.65&&p.at.y>5)p.at.y=8.94
+if(!p.clubDeck){p.clubDeck=true;for(let [o,a] of live)if(o.k==='club'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===211)destroy(t)}
 if(!p.operaLight){p.operaLight=true;for(let [o,a] of live)if(o.k==='opera'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===206)destroy(t)}
 if(!p.highClockSpire){p.highClockSpire=true;for(let [o,a] of live)if(o.k==='clock'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===204)destroy(t)}
 if(!p.bankSteps2){p.bankSteps2=true;for(let [o,a] of live)if(o.k==='bank'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===205)destroy(t)}
