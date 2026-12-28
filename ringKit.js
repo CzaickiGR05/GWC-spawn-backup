@@ -7,7 +7,7 @@ import {lines} from './friarLines'
 const {sin,cos,hypot:H,max,min}=Math
 export function ring(p,d,I,boxes,fish,remove){let v=p.voyage,j=p.lucha??={},m=p.motion.move,t=time.now,a=p.at,s=a.space,c=mainCamera,r=c.rotation.y,k=c.rotation.x,x=-sin(r),z=-cos(r),here=[s,a.x,a.y,a.z],all=[...foes(),...boxes.map(b=>b.t),fish].filter(o=>o?.at?.space===s&&!o.valeDead),fx=(file,gain=.5)=>sound(file,p,{gain}),voice=n=>submit(p,33,'combat','',[lines.combatQuips[n]])
 if(v.seat)return
-if(!(j.food>t)&&(s===11&&H(a.x-3,a.z+5)<4||v.destination===6&&H(a.x-21,a.z+19)<11)){submit(p,33,"roam","",[lines.ambientFreeRoam[3]]);j.food=t+50}
+if(!(j.food>t)&&(s===11&&H(a.x-3,a.z+5)<4||s===13&&H(a.x-21,a.z+19)<11)){submit(p,33,"roam","",[lines.ambientFreeRoam[3]]);j.food=t+50}
 function wave(R){let o=spawn({luchaMesh:25,passable:true,at:[s,a.x,a.y-.65,a.z],size:[1,1,1],ends:t+.39});j.wave={o,R,end:t+.39};for(let i=0;i<Math.floor(9*detail);i++)spawn({at:[s,a.x+sin(i),a.y-.69,a.z+cos(i)],'fx/emit':{dust:4,out:2,lasts:.31},ends:t+.18})}
 if(j.wave?.end>t&&j.wave.o.at){let q=j.wave,b=q.R*(1-(q.end-t)/.39);q.o.size=[b,1,b]}
 function attack(Q,R,n,um=false){let hit=false;for(let o of all){let u=o.at;if(!u||H(u.x-Q[1],u.y-Q[2],u.z-Q[3])>R)continue;let b=boxes.find(b=>b.t===o);hit=true;if(b){if(damageCrate(v,b,n,um)<=0){remove(o);b.t=null;b.resp=13}}else if(o===fish)damageShark(v,um?v.boss<=5?0:max(1,v.boss-15):max(0,v.boss-n/10),um);else{let boss=o.jewel===22;realmHit(p,u.x,u.y+.7,u.z,1,um&&boss&&o.valeHP>25?min(75,o.valeHP-1):n,true,um,false,o);if(o.at&&!boss){o.silkStop=t+(n>=32?1:.45);if(n>38&&o.riot){let h=H(u.x-a.x,u.z-a.z)||1;o.at.x+=3*(u.x-a.x)/h;o.at.z+=3*(u.z-a.z)/h}}}}
