@@ -139,7 +139,7 @@ stripe(9.6,'#222');stripe(8.7,'#888');stripe(8.05,'white');stripe(7.26,'#0ff');s
 // Both consumers read only one scalar. Keep the original texel grid and seed.
 function shellMap(){let data=new Uint8Array(2048*2048);for(let j=0,seed=217;j<data.length;j++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;data[j]=seed>>>24}return {source:data,size:[2048,2048],format:'r8unorm',mipLevelCount:12}}
 function laneMap(){let data=new Uint8Array(4096*3072);for(let y=0;y<3072;y+=128){let a=pen.getImageData(0,y,4096,128).data;for(let n=0;n<a.length;n+=4)data[y*4096+n/4]=Math.max(a[n],a[n+1])}return {source:data,size:[4096,3072],format:'r8unorm',mipLevelCount:13}}
-export const textures={oaxWays:laneInk(),civicMap:{source:surveyInk()},shellDust:shellMap(),amityPaint:laneMap()}
+export const textures={oaxWays:{source:laneInk()},civicMap:{source:surveyInk()},shellDust:shellMap(),amityPaint:laneMap()}
 // Distance to the lane in metres, independent of texture texels.
 let segments=[]
 for(let path of roads){let [x,z]=path[0],run=0
