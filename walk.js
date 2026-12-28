@@ -28,8 +28,8 @@ import { move } from "lib/motion/move";
 import {travel as soar} from './wings'
 import {fly} from "./radAir"
 import {solarFlight} from "./solarFlight"
-export const schema = { glideTurn:"range", impact:"range",radDown:"button", titleGlide:"range", rosterGlide:"range", footsteps:"range", move: "stick", jump: "button", slow: "button" };
-export const starts = { glideTurn:{value:2.6,min:1.2,max:5}, impact:{value:.83,min:.25,max:1.5},radDown:["KeyC","ControlLeft","ControlRight","PadB"], titleGlide:{value:.34,min:.18,max:.65}, rosterGlide:{value:.32,min:.12,max:.7}, footsteps:{value:.5,min:0,max:1}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
+export const schema = { pegLoad:"range", glideTurn:"range", impact:"range",radDown:"button", titleGlide:"range", rosterGlide:"range", footsteps:"range", move: "stick", jump: "button", slow: "button" };
+export const starts = { pegLoad:{value:.78,min:0,max:1}, glideTurn:{value:2.6,min:1.2,max:5}, impact:{value:.83,min:.25,max:1.5},radDown:["KeyC","ControlLeft","ControlRight","PadB"], titleGlide:{value:.34,min:.18,max:.65}, rosterGlide:{value:.32,min:.12,max:.7}, footsteps:{value:.5,min:0,max:1}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
 const RUN = 5; // meters a second at a full push: a run
 const EASE = 7; // how quickly they come to the speed the stick asks, and to a stop: a second, seven times what is left
 const LEAP = 6.8; // meters a second a jump leaves the ground at
@@ -62,7 +62,9 @@ export function step(own, dt) {
   if (!go.airborne) stood = LATE; else if (stood > 0) stood -= dt;
   if (!(own.closeLink?.end>time.now) && own.voyage.hero<27 && own.voyage.hero!==25 && own.voyage.hero!==24 && own.voyage.hero!==2 && !(own.voyage.hero===19&&(own.peak?.wall||own.peak?.vault>time.now)) && wants <= 0 && right === 0 && forward === 0 && go.x === 0 && go.z === 0 && !go.airborne&&!go.swims) return;
   const turn = mainCamera?.rotation?.y || 0, sin = Math.sin(turn), cos = Math.cos(turn);
-  const pace=own.at.space===22&&own.eggTill>time.now?1.85:own.at.space===21&&own.dcFast>time.now?2.65:own.at.space===17?(own.inquiry?.pull||own.inquiry?.haul?.71:own.at.z>276?.82:1):own.voyage.hero>=27?(go.swims?.78:own.shoulder?.36:own.voyage.dash.held||own.voyage.story===24&&(own.inquiry?.running||own.voyage.magFast.held)?1.47:1):own.voyage.hero===22?(own.alpha?.dash>time.now?2.45:1.14):own.voyage.hero===21?(own.mog?.roll>time.now?2.1:1.06):own.voyage.hero===20&&go.swims?.48:own.voyage.hero===17?(go.swims?1/(1.4*mainCamera.eye.waterDrag.value):own.voyage.jBag>time.now?0:own.shoulder?.34:hand.slow.held?.92:.62):own.shoulder?(mainCamera.eye.aimWalk.value||.32):1; const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
+  let limp=1
+  if(own.voyage.hero===37&&!go.swims&&!go.airborne){let j=own.clark??={},load=hand.pegLoad.value,effort=Math.min(1,Math.hypot(right,forward));if(!(j.roll>time.now||j.lock>time.now||j.down||j.sign===2&&j.em>time.now))j.phase=(j.phase||0)+dt*effort*(own.shoulder?4.8:own.voyage.dash.held?10:7.3);let plant=Math.max(0,Math.sin(j.phase||0));limp=1-load*(.29+.62*plant*plant);j.weight=load*plant*effort}
+  const pace=limp*(own.at.space===22&&own.eggTill>time.now?1.85:own.at.space===21&&own.dcFast>time.now?2.65:own.at.space===17?(own.inquiry?.pull||own.inquiry?.haul?.71:own.at.z>276?.82:1):own.voyage.hero>=27?(go.swims?.78:own.shoulder?.36:own.voyage.dash.held||own.voyage.story===24&&(own.inquiry?.running||own.voyage.magFast.held)?1.47:1):own.voyage.hero===22?(own.alpha?.dash>time.now?2.45:1.14):own.voyage.hero===21?(own.mog?.roll>time.now?2.1:1.06):own.voyage.hero===20&&go.swims?.48:own.voyage.hero===17?(go.swims?1/(1.4*mainCamera.eye.waterDrag.value):own.voyage.jBag>time.now?0:own.shoulder?.34:hand.slow.held?.92:.62):own.shoulder?(mainCamera.eye.aimWalk.value||.32):1); const wx = (right * cos - forward * sin) * RUN*pace, wz = (-right * sin - forward * cos) * RUN*pace, gain = 1 - Math.exp(-dt * (own.runOff>time.now?3.6:EASE));
   const vx = go.x + (wx - go.x) * gain, vz = go.z + (wz - go.z) * gain;
   // within a centimeter a second of what the stick asks they go as it asks
   go.x = Math.abs(wx - vx) < .01 ? wx : vx; go.z = Math.abs(wz - vz) < .01 ? wz : vz;
