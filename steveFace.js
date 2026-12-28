@@ -87,3 +87,10 @@ function hair(g,id,mat,patch){
  lock([[-15+x*.3,169-14*t*t,-42,9],[-15+x*.57,180-23*t*t,9,14],[-8+x*.84,164-27*t*t,62-19*t*t,16],[x+8*S(i),133-19*t*t,d-6,12],[x+7*p,end+17,d+3,8],[x-6+7*S(i),end,d-5,.14]],.58*t,i,4)
  }
 }
+// TEMP
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export const schema='u8',local=true
+export const surfaces={hide:'cdn/texture-leather.png.pbr.json'}
+export const shader=material(surfaces,{},0,{recolor:['hide'],normalScale:.3})
+export function mesh(m,l,o){build(m,g=>{for(let i=20;i<27;i++){g.save();if(i===21)g.translate(0,-.011*o.steveFace,0);face(g,i);g.restore()}})}
