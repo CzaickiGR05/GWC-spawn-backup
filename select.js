@@ -122,7 +122,7 @@ export function select(p,nav,photos=[]){
  const lens=hits.filter(i=>matrix||query||cast[i].universe===universe),cats=['ALL',...new Set(lens.map(i=>matrix?cast[i].universe:cast[i].subcategory).filter(Boolean))].sort((a,b)=>a===b?0:a==="ALL"?-1:b==="ALL"?1:a.localeCompare(b))
  if(!search&&!details&&(nav.prev||nav.next||v.ultimate.pressed||v.use.pressed||key==='prev'||key==='next')){sub=(sub+(nav.prev||v.ultimate.pressed||key==='prev'?-1:1)+cats.length)%cats.length;key=null}
  if(sub>=cats.length||query)sub=0
- const all=lens.filter(i=>(!sub||(matrix?cast[i].universe:cast[i].subcategory)===cats[sub])&&(!pick||[false,stars.has(i),!!cast[i].vu,LevelManager.forLead[i].length>0][pick])),row=all
+ const all=lens.filter(i=>(!sub||(matrix?cast[i].universe:cast[i].subcategory)===cats[sub])&&(!pick||[false,stars.has(i),!!cast[i].vu&&!cast[i].vu.isStubbed,LevelManager.forLead[i].length>0][pick])),row=all
  if(!all.includes(idx)&&all.length)idx=all[0]
  if(!search&&!details&&all.length){if(key==='random'||v.reload.pressed){idx=all[Math.floor(Math.random()*all.length)];key=null}
  if(!portrait&&pointer.down&&pointer.x<x+w*.06){const letter=String.fromCharCode(65+Math.floor(((pointer.y-y)/h-.2)*40));idx=all.find(i=>cast[i].name.toUpperCase().startsWith(letter))??idx}

@@ -5,3 +5,5 @@ buildsHP[27]=[100,1,1,1,1]
 buildsHP[28]=[100,1,1,1,1]
 export function points(v){return Math.ceil(v.hp*(buildsHP[v.hero]||buildsHP[8]||buildsHP[0])[0]/100)}
 export function injury(v,n,cause){let [max,blast,fall,impact]=buildsHP[v.hero]||buildsHP[0];return n*100/max*(cause==='BLAST'?blast:cause==='HARD FALL'||cause==='BAILOUT'?fall:impact)}
+
+buildsHP[35]=[115,1,.82,.94,1] // wiry street fighter
