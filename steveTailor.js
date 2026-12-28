@@ -5,7 +5,7 @@ export function tailor(g,id){
  g.save();g.scale(.001)
  function dye(c,s=null,r=.69,m=0){g.surface(s,s==='cotton'?.132:s==='knit'?.091:.18).color(c).roughness(r).metalness(m).smooth(1.48)}
  const line=(p,r=1,n=7)=>g.tube(p,r,n),dot=(p,x,y=x,z=x)=>g.sphere(p,[x,y,z],16),patch=(n,h,f)=>g.parametric(f,n,h),seq=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n))
- function cut(rows,u){let j=clam(u)*(rows.length-1),i=min(rows.length-2,Math.floor(j));return rows[i].map((a,k)=>a+(rows[i+1][k]-a)*(j-i))}
+ function cut(rows,u){let j=clam(u)*(rows.length-1),i=min(rows.length-2,Math.floor(j));return Array.from({length:max(rows[i].length,rows[i+1].length)},(_,k)=>(rows[i][k]||0)*(1-j+i)+(rows[i+1][k]||0)*(j-i))}
  // circumference starts at centre front. Rows: height, half width, depth, sagittal offset, lateral offset.
  function ring(a,[y,w,d,b=0,x=0],p=0){return [x+S(a)*(w+p),y,b-C(a)*(d+p)]}
  function lat(rows,n=40,warp){patch(n,rows.length-1,(u,v)=>{let r=cut(rows,v);return ring(u*T,r,warp?warp(u*T,r[0]):0)})}
