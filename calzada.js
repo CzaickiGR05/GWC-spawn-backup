@@ -7,8 +7,8 @@ g.beginPath();g.lineTo(-730,164);g.lineTo(-738,-10);g.lineTo(-748,-180);g.lineTo
 g.beginPath();g.lineTo(-524,248);g.lineTo(-458,196);g.lineTo(-380,206);g.lineTo(-328,236);g.lineTo(-232,288);g.lineTo(-180,336);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
 g.beginPath();g.lineTo(-472,-24);g.lineTo(-502,44);g.lineTo(-448,136);g.lineTo(-380,206);g.lineTo(-334,170);g.lineTo(-234,162);g.lineTo(-200,86);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
 g.beginPath();g.lineTo(-300,-10);g.lineTo(-160,-56);g.lineTo(0,-38);g.lineTo(156,-42);g.lineTo(252,10);g.lineTo(240,122);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
-g.beginPath();g.lineTo(252,10);g.lineTo(334,32);g.lineTo(434,54);g.lineTo(536,62);g.lineTo(648,36);g.lineTo(684,172);g.lineTo(536,260);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
-g.beginPath();g.lineTo(314,170);g.lineTo(394,118);g.lineTo(434,54);g.lineTo(530,-70);g.lineTo(644,-82);g.lineTo(686,-210);g.lineTo(614,-282);g.lineTo(608,-322);g.lineTo(604,-372);g.lineTo(604,-390);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
+g.beginPath();g.lineTo(252,10);g.lineTo(334,32);g.lineTo(434,54);g.lineTo(456,64);g.lineTo(536,62);g.lineTo(648,36);g.lineTo(684,172);g.lineTo(536,260);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
+g.beginPath();g.lineTo(314,170);g.lineTo(394,118);g.lineTo(434,54);g.lineTo(424,42);g.lineTo(428,28);g.lineTo(530,-70);g.lineTo(644,-82);g.lineTo(686,-210);g.lineTo(614,-282);g.lineTo(608,-322);g.lineTo(604,-372);g.lineTo(604,-390);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
 g.beginPath();g.lineTo(252,10);g.lineTo(314,-88);g.lineTo(386,-124);g.lineTo(480,-94);g.lineTo(498,-128);g.lineTo(438,-178);g.lineTo(500,-208);g.lineTo(572,-210);g.lineTo(614,-282);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
 g.beginPath();g.lineTo(-40,-134);g.lineTo(56,-156);g.lineTo(144,-138);g.lineTo(220,-264);g.lineTo(342,-290);g.lineTo(438,-178);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
 g.beginPath();g.lineTo(144,-138);g.lineTo(230,-130);g.lineTo(314,-88);g.strokeStyle="#0c0";g.lineWidth=8;g.stroke();
