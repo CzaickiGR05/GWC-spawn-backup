@@ -1,3 +1,4 @@
+import {belfry} from './belfry'
 import {bank} from './gothamBank'
 import {backroad} from './bridle'
 import {vault} from './vaultDC'
@@ -52,7 +53,7 @@ if(i>=240||i>=150&&i<=154||i>=161&&i<=165)return pool(g,i,l,kit)
 if(i>=200){let site=sites[i-200],k=site.k;let name=k==='neon'?(site.x<0?'MONARCH':'AMUSEMENT MILE'):k==='club'?'ICEBERG':site.name.toUpperCase().split('/BAT')[0];let marquee=k==='neon'||k==='club',bridge=k==='bridge';lettering(g,name,marquee?21:bridge?10:14,k==='club'?G:k==='neon'?L:'#ffdc9b',marquee?0:bridge?6.5:3.5);return}
 if(i>=180)return harbor(g,i,kit)
 if(i>=150||[103,105,106].includes(i))return avenue(g,i,kit)
-if(city(g,i,l,k,kit))return
+if(k!=='clock'&&city(g,i,l,k,kit))return
 if(i===108){C(R,M);p(0,0,0,.22,1);g.sphere([0,1,0],.22,9);rod([-.4,.7,0],[.4,.7,0]);return}
 if(i===109){C('#522e1e','oakDC');box(0,0,0,1,3,.72,.08);dial(2.35,.4,.39);C(A,M);p(0,.32,.39,.07,1.45);return}
 if(i===110){C('#bdeaff',null,.8);p(0,0,0,1,205,19);iron();for(let j=-8;j<=8;j++)box(j*1.8,205,j*j*.13,2,.6,10-2*Math.sin(j*1.6));return}
@@ -63,13 +64,13 @@ if(i===113){C(R,null,1.6);g.torus([0,0,0],[0,0,1],27,.55,42);for(let j=0;j<16;j+
 if(k==='bridge')return
 if(k==='lake'){stone();box(0,.1,0,7,.4,92);side(s=>box(s*3,0,0,.4,1.6,92));return}
 if(['clock','manor','club','asylum'].includes(k)){
-stone();box(0,12,0,40,2,32);box(0,0,-15,40,12,2);side(s=>{box(s*19,0,0,2,12,32);box(s*12,0,15,16,12,2);spire(s*18,-14,k==='manor'?36:21,5,15)});C(k==='club'?G:L,null,1);for(let j=0;j<6;j++)g.torus([0,11-j*.32,0],[0,1,0],6-j*.7,.1,24)
+stone();box(0,12,0,40,2,32);box(0,0,-15,40,12,2);side(s=>{box(s*19,0,0,2,12,32);box(s*12,0,15,16,12,2);if(k!=='clock')spire(s*18,-14,k==='manor'?36:21,5,15)});C(k==='club'?G:L,null,1);for(let j=0;j<6;j++)g.torus([0,11-j*.32,0],[0,1,0],6-j*.7,.1,24)
 if(k==='clock'){
 C('#34323c',S);box(0,0,28,94,.085,39);for(let j=-9;j<=9;j++){C('#817464',M);box(j*5,.086,28,.06,.009,38);if(j>0)box(0,.086,8+j*4,94,.009,.05)}
 side(a=>{for(let j=0;j<4;j++){let x=a*(5+j*4);stone();p(x,0,16,.69,13);C(A,M);for(let y of [.1,1,9,11])p(x,y,16,.88,.38);if(j<3){C('#131827');box(x+a*2,1,16,2.8,8,.21);lamp();for(let i=-1;i<=1;i++)box(x+a*2+i*.7,2,16.2,.32,6,.28)}}
 for(let z of [20,32,44]){iron();p(10*a,0,z,.16,5);p(10*a,0,z,.37,.84);lamp();g.sphere([10*a,5,z],[.46,.83,.46],10);iron();p(10*a,5.68,z,.61,.66,0)}
 for(let z of [24,36]){C('#65331d','oakDC');box(14*a,.52,z,1,.16,6);box(14.5*a,.52,z,.14,1,6);iron();for(let j of [-2,2])box(14*a,0,z+j,.7,.5,.15)}})
-C(A,M);g.tube([[-4,6,16.5],[-4,9,16.5],[0,12,16.5],[4,9,16.5],[4,6,16.5]],.32,8);stone();box(0,14,0,22,42,22);rad(4,()=>{dial(43,11.2,7);for(let x of [-10,10])spire(x,10,58,1.6,10)});iron();p(0,56,0,15,36,0,4);C(A,M);for(let x of [-7,0,7]){g.torus([x,5,-8],[0,0,1],3.5,.45,24);for(let a=0;a<6;a++)rod([x,5,-8],[x+3.5*Math.cos(a*1.047),5+3.5*Math.sin(a*1.047),-8],.24)}}
+C(A,M);g.tube([[-4,6,16.5],[-4,9,16.5],[0,12,16.5],[4,9,16.5],[4,6,16.5]],.32,8);belfry(g,l,kit);C(A,M);for(let x of [-7,0,7]){g.torus([x,5,-8],[0,0,1],3.5,.45,24);for(let a=0;a<6;a++)rod([x,5,-8],[x+3.5*Math.cos(a*1.047),5+3.5*Math.sin(a*1.047),-8],.24)}}
 if(k==='manor'){g.translate(0,14,0);face(39,30,13);iron();p(0,14,0,23,13,0,4);g.translate(0,-14,0);box(-2,.7,3,3,.55,2,.16);for(let x of [-3,-1])p(x,0,3,.11,1);for(let a=0;a<24;a++){C(a%3?W:B);box(-3.2+a*.1,1.25,3.85,.09,.055,.45)}}
 if(k==='club'){C(G,null,1.6);for(let j=0;j<4;j++)box(0,13+j*2,0,42-4*j,1,34-4*j);for(let a=-5;a<=5;a++)for(let b=-4;b<=4;b++){C((a+b)%2?G:R,null,.44);box(a*1.4,.06,b*1.4,1.34,.04,1.34)}iron();box(0,0,0,4,1,1)}
 if(k==='asylum'){g.translate(0,14,0);face(40,30,21);spire(0,-4,31,7,20)}return}
