@@ -10,7 +10,7 @@ export function operate(p,v,carried,hint,dt){if(!cab?.at||!panels[0][0]?.at||v.m
  let h=q,t=h.t+=dt,s=h.state,open=1,px=300,pz=183.21,done=false
  function next(i){h.state=i;h.t=0}
  if(s===0){open=smooth(t/.68);let f=smooth((t-.57)/1.16);px=h.x+(300-h.x)*f;pz=h.z+(183.21-h.z)*f;if(t>1.74)next(1)}
- if(s>0&&s<4){let dx=p.at.x-300,dz=p.at.z-183.21;px=300+Math.max(-1.01,Math.min(1.01,dx));pz=183.21+Math.max(-.64,Math.min(.64,dz));h.px=px;h.pz=pz}
+ if(s>0&&s<4){let dx=(h.px??300)-300-p.walk.move.right*dt*1.86,dz=(h.pz??183.21)-183.21+p.walk.move.forward*dt*1.86;px=300+Math.max(-1.01,Math.min(1.01,dx));pz=183.21+Math.max(-.64,Math.min(.64,dz));h.px=px;h.pz=pz}
  if(s===1){if(label(h.n?'G   ·   Lobby':'B1   ·   Applied Sciences')){next(2);sound('cdn/sfx-hydraulic-metal-sliding-door-close.mp3')}else if(p.walk.jump.pressed||t>9){next(4)}}
  if(s===2){open=1-smooth(t/.68);if(t>.75){next(3);sound('cdn/sfx-elevator-motor-low-whir-four-seconds.mp3')}}
  if(s===3){open=0;h.floor=h.start+(h.target-h.start)*smooth(t/4);label((h.n?'▲   G':'▼   B1')+'     /     '+Math.round(6.06-h.floor)+' m',false);if(t>=4){h.n=1-h.n;next(4);ding()}}
