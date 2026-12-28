@@ -1,57 +1,26 @@
-import {cowlFit} from "./cowlFit"
-import {royalFold} from "./royalFold"
-// Local coordinates of the existing monarch skeleton
-export function regalia(g,m,i){
-const white=m===190,lord=m===191,ribbed=m===192,wild=m===193,iron=m===194,santa=m===195,pand=m===196,abs=m===197,plate=iron||pand||abs||white
-const court=lord||ribbed,forest='#194133'
-const cloth=['#dddeda',forest,forest,'#403334','#1b2535','#cd1727','#076243','#0c4838'][m-190],dark='#111622',gold='#cf9940',silver='#dae4ec',steel=white?'#aabacb':abs?'#495562':iron?'#8699b8':'#acb7c3',edge=court||pand||santa?gold:white?'#b2c2d1':abs?'#73828a':silver,fur=wild?'#483d3b':'#fffaf0',skin='#d6966c',light=iron?'#93faff':'#46ff99',leather='#332832',S=[-1,1],{cos,sin}=Math
-function paint(c){let metal=[steel,gold,silver,edge].includes(c);g.color(c);g.metalness(metal?.79:0);g.roughness(metal?.34:.84);g.emissive(c,c===light?3:0)}
-function ball(c,x,y,z,a,b=a,d=a){paint(c);g.sphere([x,y,z],[a,b,d],14)}
-function line(c,p,r=.005){paint(c);g.tube(p,r,7)}
-function box(c,x,y,z,a,b,d){paint(c);g.box([x-a,y-b,z-d],[x+a,y+b,z+d],Math.min(a,b,d)*.44)}
-function ring(c,rows,n=32){paint(c);let prev;for(let [y,w,d,z=0,x=0] of rows){let q=Array.from({length:n},(_,j)=>[x+w*sin(j*6.283/n),y,z-d*cos(j*6.283/n)]);if(prev)for(let j=0;j<n;j++){let k=(j+1)%n;g.quad(prev[j],prev[k],q[k],q[j])}else for(let j=2;j<n;j++)g.tri(q[0],q[j-1],q[j]);prev=q}for(let j=2;j<n;j++)g.tri(prev[0],prev[j-1],prev[j])}
-function coin(c,x,y,z,r,n=24){paint(c);g.cylinder([x,y,z+.015],[x,y,z-.01],r,r*.9,n)}
-function tufts(x,y,z,w,h){for(let j=0;j<22;j++){let a=j*2.4;ball(fur,x+w*sin(a),y+h*cos(a)*.55,z+.033*cos(3*a),.037,h*(.45+.4*sin(j)**2),.04)}}
-function panel(c,pts){paint(c);for(let j=2;j<pts.length;j++)g.tri(pts[0],pts[j-1],pts[j])}
-if(!i){
-ring(wild?skin:plate?steel:cloth,[[-.12,.194,.145],[.12,.166,.132],[.32,.211,.154],[.46,.258,.171],[.54,.25,.135],[.604,.132,.11],[.69,.088,.084]])
-if(!iron&&!abs){ring(wild?leather:cloth,[[-.209,.25,.198],[-.14,.245,.188],[.108,.187,.154]])
- if(white||pand||wild){for(let s of S)line(wild?leather:edge,[[s*.102,.09,-.166],[s*.128,-.21,-.207],[s*.145,-.54,-.236],[0,-.594,-.24]],.009);panel(cloth,[[-.103,.09,-.166],[.103,.09,-.166],[.145,-.54,-.236],[0,-.594,-.24],[-.145,-.54,-.236]]);for(let j=0;j<10;j++){let y=.01-j*.052,z=-.194-j*.006;line(wild?leather:edge,[[-.072,y,z],[0,y-.026,z],[.072,y,z]],.004);if(white)for(let k=-2;k<=2;k++)line(steel,[[k*.022,y,z],[k*.022+.008,y+.012,z],[k*.022,y+.019,z]],.002)}}}
-for(let s of S){
- if(plate){for(let j=0;j<6;j++){let y=.54-j*.07,w=.24-j*.013,z=-.202+j*.006;panel(j%2?steel:edge,[[0,y,z],[s*w,y+.044,-.096],[s*w*.92,y-.034,-.112],[0,y-.089,z-.002]]);line(pand?gold:white?edge:dark,[[0,y-.087,z-.006],[s*w*.64,y-.018,z+.027],[s*w*.92,y-.034,-.113]],.006);if((pand||abs)&&j>1)line(light,[[s*w*.73,y-.04,-.14],[s*w*.96,y,-.105]],.004)}
- if(pand)for(let j=0;j<4;j++)line(gold,Array.from({length:24},(_,k)=>[s*(.109+(.061-.002*k)*sin(k*.31)),.473-j*.036+.054*cos(k*.31),-.199+.019*sin(k*.31)]),.005)
- if(iron){coin(dark,s*.163,.501,-.168,.045);coin(light,s*.163,.501,-.18,.032)}
- }else if(wild){ball(skin,s*.12,.443,-.109,.138,.093,.084);for(let j=0;j<3;j++)ball(skin,s*.064,.332-j*.074,-.135,.068,.046,.043);line(leather,[[s*.168,.58,-.125],[s*.09,.438,-.212],[-s*.14,.182,-.17]],.021);for(let j=0;j<5;j++){let x=s*(.014+j*.03),y=.526+j*j*.003;paint('#ffebba');g.cylinder([x,y,-.213],[x*.9,y-.077+j*.007,-.224],.013,.001,9)}}
- if(court){box(cloth,s*.127,-.055,-.152,.056,.074,.017);box(cloth,s*.127,-.011,-.17,.061,.023,.012);for(let j=0;j<5;j++)ball(gold,s*.045,.43-j*.064,-.172+j*.007,.009);line(gold,[[s*.12,.58,-.127],[0,.419,-.175],[0,.16,-.147]],.005);if(ribbed)for(let j=1;j<13;j++){let x=j*.014;line('#234b3d',[[s*x,.18,-.15+x*x*2],[s*x,.458,-.174+x*x*1.45]],.003)}}
- if(!wild){line(santa?'#113f32':cloth,[[s*.084,.601,.075],[s*.24,.548,.024],[s*.186,.537,-.107]],.078);if(!santa&&(!ribbed||s>0)){coin(edge,s*.187,.543,-.18,.061);coin(steel,s*.187,.543,-.193,.05);coin(edge,s*.187,.543,-.205,.032,6)}}
- if(white||wild||santa)tufts(s*.213,.554,-.074,.131,.067)
- if(lord&&s<0)for(let j=0;j<3;j++)line(gold,Array.from({length:28},(_,k)=>[-.193+.085*sin(k*.233),.516-(.117+.021*j)*sin(k*.116),-.174+.034*sin(k*.233)]),.007)
-}
-if(court)for(let j=-13;j<=13;j++)ball(edge,j*.014,.46+.076*(j/13)**2,-.195,.01,.007,.008)
-if(iron){coin(dark,0,.409,-.206,.082,6);coin(silver,0,.409,-.216,.068,6);coin(light,0,.409,-.23,.051,6)}
-if(santa){for(let j=0;j<14;j++)ball(fur,0,.47-j*.048,-.184,.039);tufts(0,-.195,-.139,.205,.044)}
-ring(court?gold:white?cloth:dark,[[.038,.206,.178],[.132,.199,.174]])
-box(edge,0,.086,-.182,.072,.047,.016);box(court||white?gold:dark,0,.086,-.201,.058,.034,.006);if(!ribbed)line(white?silver:edge,[[0,.126,-.213],[.045,.086,-.213],[0,.047,-.213],[-.045,.086,-.213],[0,.126,-.213]],.006)
-if(pand||abs)for(let s of S)for(let j=0;j<4;j++)ball(edge,s*(.089+j*.027),.087,-.167+.017*j,.008)
-}
-if(i===1){if(!white&&!court)ball(dark,0,0,0,.126,.161,.121)
-if(!wild&&!santa)cowlFit(g,paint,cloth,pand?gold:cloth,!court&&!white)
-if(white||court)return
-ring(steel,[[-.129,.066,.082,-.043],[-.094,.097,.104,-.029],[.046,.118,.126,-.013],[.118,.094,.1,-.013],[.146,.047,.05]])
-for(let s of S){let pt=(x,y,z)=>[s*x,y,z];panel(steel,[pt(0,.04,-.154),pt(.094,.079,-.108),pt(.099,.115,-.059),pt(0,.139,-.11)]);panel(dark,[pt(.006,.039,-.156),pt(.097,.069,-.114),pt(.079,.009,-.134),pt(.014,.006,-.163)]);line(iron?light:abs?'#9ce5af':'#baa990',[pt(.025,.022,-.16),pt(.069,.034,-.142)],iron?.007:.003);panel(steel,[pt(.018,.006,-.16),pt(.095,.019,-.117),pt(.104,-.024,-.106),pt(.062,-.089,-.131)]);panel(steel,[pt(0,.049,-.154),pt(.021,-.032,-.154),pt(0,-.027,-.185)]);line(dark,[pt(.094,.016,-.128),pt(.061,-.035,-.145),pt(.055,-.096,-.132)],.004);for(let y of [.088,-.015,-.082])ball(edge,s*.078,y,-.116,.006)
- if(wild){line(leather,[pt(.09,0,-.087),pt(.132,0,0),pt(.08,0,.11),pt(.205,-.038,.22),pt(.32,-.022,.29)],.012)} }
-box(steel,0,-.067,-.133,.056,.03,.012);box(iron?light:dark,0,-.065,-.148,.048,.006,.003);if(abs||pand)for(let j=-3;j<=3;j++)box(dark,j*.012,-.071,-.148,.003,.012,.003)
-if(santa){ring(cloth,[[.101,.15,.152],[.171,.143,.14],[.236,.092,.088,0,.052],[.23,.043,.05,0,.153],[.152,.01,.01,0,.2]]);ball(fur,.2,.142,0,.056);for(let j=0;j<25;j++)ball(fur,.135*sin(j*.25),.11,.138*cos(j*.25),.04);for(let j=-6;j<=6;j++){let x=j*.016;ball(fur,x,-.151+Math.abs(x)*.59,-.144,.036,.119-Math.abs(x)*.71,.044);ball(fur,x,-.051-Math.abs(x)*.43,-.186,.025,.021,.03)}}}
-if(i===2||i===4){let arm=i===2,w=arm?.088:.109,c=wild?skin:plate&&arm?steel:arm&&court?cloth:plate?steel:court?dark:cloth;ring(c,[[arm?-.34:-.443,w*.76,w*.8],[-.22,w,w],[0,w*1.04,w],[.071,w*.69,w*.75]])
- if(arm&&plate){ball(steel,0,.015,0,.128,.113,.143);for(let j=0;j<4;j++)ring(j?steel:edge,[[-.063-j*.054,.121-j*.009,.143-j*.013],[-.015-j*.054,.116-j*.009,.135-j*.013]])}
- if(!arm&&plate)for(let j=0;j<4;j++){let y=-.081-j*.079;ring(steel,[[y-.073,.105,.112],[y,.114,.123]]);line(abs?dark:edge,[[-.091,y,-.076],[0,y-.046,-.125],[.091,y,-.076]],.006)}
- if(!arm&&lord)for(let s of S)line(gold,[[s*.105,0,0],[s*.109,-.223,0],[s*.084,-.413,0]],.006)
- if(!arm&&(abs||wild))for(let j=0;j<3;j++)box(wild?leather:steel,0,-.07-j*.057,-.1,.097,.048,.021)
- if(arm&&pand)for(let s of S)line(gold,[[s*.073,.102,-.04],[s*.116,.036,-.059],[s*.122,-.032,-.058],[s*.074,-.091,-.114],[0,-.024,-.149]],.007)
- if(arm&&wild)tufts(0,.031,0,.094,.065)}
-if(i===3||i===5){let hand=i===3,c=court?dark:wild?leather:steel,w=hand?.079:.102;ring(c,[[hand?-.258:-.446,w*.76,w*.83],[-.178,w,w],[-.056,w*1.04,w*1.07],[.018,w*.75,w*.77]])
- for(let j=0;j<4;j++){let y=-.057-j*(hand?.052:.085),r=w*(1.11-j*.079);ring(court&&hand?gold:plate&&j===0?edge:c,[[y,r,r],[y+.024,r*.97,r*.97]])}
- if(hand){if(wild||santa)tufts(0,-.212,0,.052,.039);ball(wild?skin:c,0,-.301,0,.069,.078,.071);for(let j=-2;j<=2;j++)ball(wild?skin:c,.023*j,-.343,-.031,.016,.044,.029);if(iron)coin(light,0,-.31,-.068,.033)}else{ball(c,0,-.423,-.058,.103,.071,.178);box(dark,0,-.474,-.064,.103,.019,.163);ball(c,0,0,-.081,.097,.094,.051);if(ribbed)for(let j=0;j<3;j++)box(gold,.047,-.081-j*.085,-.078,.019,.011,.008);if(pand)for(let s of S)line(gold,[[s*.071,0,-.125],[0,-.165,-.109],[s*.04,-.35,-.078]],.009)}}
-if(i===6){let prev;for(let j=0;j<=24;j++){let v=j/24,q=Array.from({length:41},(_,k)=>{let u=k/20-1;return [u*(.318+.24*v),.59-v*(1.36+(wild?.145*sin(k*8):.033*cos(10*u))),royalFold(u,v,cos(15*u))]});if(prev)for(let k=0;k<40;k++){paint(pand&&(k===0||k===39||j===24)?gold:santa?'#10362b':abs?'#12382f':cloth);g.quad(prev[k],prev[k+1],q[k+1],q[k])}prev=q}}
-if(i===7||i===8)ball(light,0,0,0,.038,.095,.038)
-}
+import {build,material} from 'lib/mesh'
+export {attributes} from 'lib/mesh'
+export const schema='u8',local=true
+export const surfaces={silk:'cdn/texture-fabric.png.pbr.json',hide:'cdn/texture-leather.png.pbr.json'}
+export const shader=material(surfaces,{},0,{recolor:['silk','hide'],normalScale:.34})
+export function mesh(m,l,o){build(m,g=>{
+const id=o.regalia,P='#f8adc1',D='#cf8196',W='#fff8ee',K='#181323',G='#ffba39',B='#a85b39',S=Math.sin,C=Math.cos,A=[-1,1],seq=(n,f)=>Array.from({length:n},(_,i)=>f(i/(n-1),i))
+function mat(c,r=.64,b=0){g.surface(c===P||c===D||c===G?'silk':c===W?'hide':null,c===G?.053:.23).color(c).roughness(r).metalness(b).smooth()}
+function au(){mat(G,.29,.71)}function dot(x,y,z,a,b=a,d=a){g.sphere([x,y,z],[a,b,d],20)}function line(p,r){g.tube(p,r,8)}function panel(p){for(let i=2;i<p.length;i++)g.tri(p[0],p[i-1],p[i]);line([...p,p[0]],.002)}
+function loft(rows,n=44){g.parametric((u,v)=>{let f=v*(rows.length-1),i=Math.min(rows.length-2,Math.floor(f)),[y,x,z,b]=rows[i].map((a,j)=>a+(rows[i+1][j]-a)*(f-i));return [x*S(u*6.283),y,(b||0)+z*C(u*6.283),u,v]},n,rows.length-1)}
+if(id===1){mat(P);loft([[-.098,.207,.159,0],[.03,.231,.173,0],[.18,.222,.173,0],[.32,.243,.187,0],[.45,.286,.19,0],[.538,.319,.156,0],[.589,.276,.119,0],[.635,.109,.094,0]]);mat(B);dot(0,.625,0,.108,.115,.104);mat(W);loft([[.55,.12,.124],[.635,.115,.119],[.65,.11,.115]])
+for(let s of A){mat(D);panel([[0,.059,-.19],[s*.171,.11,-.139],[s*.131,.516,-.167],[0,.5,-.194]]);mat(W);panel([[0,.323,-.203],[s*.115,.566,-.166],[s*.089,.64,-.092],[0,.588,-.159]]);panel([[s*.008,.584,-.17],[s*.103,.645,-.094],[s*.09,.495,-.197]]);mat(P);panel([[s*.021,.044,-.19],[s*.193,.008,-.095],[s*.238,.426,-.116],[s*.143,.562,-.169]]);panel([[s*.028,.16,-.205],[s*.216,.489,-.158],[s*.167,.531,-.169],[s*.216,.539,-.15],[s*.108,.634,-.101],[s*.115,.53,-.189]]);mat(D);line([[s*.112,.56,-.174],[s*.025,.158,-.204],[s*.021,.018,-.192]],.002);mat(P);for(let y of s<0?[.129,.425]:[.129]){g.save();g.translate(s*.145,y,y>.3?-.174:-.145);g.rotate(0,-s*.57,.06*s);g.box([-.062,-.02,-.008],[.062,.017,.008],.006);g.restore()}}
+for(let i=0;i<5;i++){mat('#9b5362');dot(0,.083+.052*i,-.199,.011,.011,.005);mat(P);dot(0,.085+.052*i,-.203,.009,.009,.004)}}
+if(id===2){au();let rows=[[-.013,.034,.046,-.057],[0,.064,.078,-.039],[.036,.099,.103,-.021],[.092,.119,.127,0],[.156,.12,.128,.003],[.214,.113,.12,.006],[.258,.085,.095,.008],[.284,.042,.049,.009],[.291,0,0,.01]];loft(rows,84)
+for(let s of A){let eye=seq(57,u=>{let a=u*6.283,x=.05+.041*C(a);return [s*x,.141+.009*C(a)+.023*S(a),-.134+.048*(x/.1)**2]});mat('#482315');panel(eye);mat(W);line(eye,.008);mat('#d4bb92');for(let i=0;i<55;i+=2){let [x,y,z]=eye[i];line([[x,y,z-.008],[x+.001,y+.002,z-.008]],.00065)}mat('#552814');line([[s*.015,.155,-.135],[s*.047,.167,-.129],[s*.078,.163,-.108]],.006);au();line([[s*.01,.135,-.133],[s*.022,.109,-.15],[s*.03,.099,-.141]],[.008,.016,.008]);mat(W);line([[s*.012,.131,-.135],[s*.038,.091,-.133],[s*.055,.055,-.113]],.005)}
+au();dot(0,.109,-.139,.027,.022,.022);mat('#502323');for(let s of A)dot(.013*s,.094,-.153,.009,.004,.005);mat(B);dot(0,.052,-.121,.052,.027,.011);mat(W);line(seq(65,u=>[.052*C(6.283*u),.051+.027*S(6.283*u),-.134+.012*C(6.283*u)**2]),.007);line([[-.017,.161,-.132],[0,.157,-.135],[.017,.161,-.132]],.008);au();line([[0,.163,-.126],[0,.216,-.117],[0,.258,-.089],[0,.287,-.041],[0,.292,.011],[0,.269,.09],[0,.211,.129],[0,.075,.125]],.0024);for(let i=0;i<10;i++){mat('#a86c19');line([[-.022,.062+i*.014,.128],[.022,.075+i*.014,.128]],.002);line([[.022,.062+i*.014,.129],[-.022,.075+i*.014,.129]],.002)}}
+if(id===3){mat('#dbb297',.21);dot(0,0,0,.023,.009,.007);mat('#31190e',.1);dot(0,0,-.006,.009);mat('#120b09',.1);dot(0,0,-.01,.005);mat(W);dot(.003,.004,-.013,.0017)}
+if(id===4){mat('#8b362d');dot(0,0,0,.037,.011,.006);mat('#461712');line([[-.035,-.002,-.002],[0,.002,-.007],[.035,-.002,-.002]],.002)}
+if(id===5){mat(K,.24);loft([[0,.025,.014,0],[-.019,.041,.022,-.012],[-.058,.019,.016,-.027],[-.16,.035,.012,-.05],[-.245,.04,.01,-.053],[-.265,0,0,-.052]]);mat('#c6a382',.31);for(let i=0;i<5;i++){let z=-.042-Math.min(.026,i*.012);line([[-.022,-.048-i*.044,z+.005],[.022,-.073-i*.044,z-.003]],.003)}}
+if(id===6){mat(P);loft([[.087,.012,.036],[.078,.069,.088],[.043,.093,.108],[-.05,.092,.104],[-.198,.081,.085],[-.252,.073,.078],[-.266,.078,.077],[-.319,.066,.07],[-.349,.036,.05]])}
+if(id===7||id===17){mat(P);loft([[.064,.042,.05],[.021,.074,.077],[-.025,.079,.075],[-.052,.073,.069],[-.176,.063,.066],[-.259,.056,.056]]);mat(W);dot(0,-.259,0,.051,.023,.05);mat('#9b5362');for(let i=0;i<4;i++)dot(0,-.245+i*.019,.061,.008);if(id===17){au();g.torus([0,-.28,0],[0,1,0],.041,.01);dot(-.043,-.277,0,.009,.022,.022)}}
+if(id===8){mat(B);dot(0,-.036,0,.047,.059,.033);dot(.035,-.047,-.017,.021,.039,.021)}if(id===9||id===19){mat(B);line([[0,0,0],[0,-.035,0],[0,-.061,.01],[0,-.071,.023]],[.012,.011,.009,.008]);if(id===19){au();g.torus([0,-.017,0],[0,1,0],.013,.005);dot(0,-.017,-.015,.012,.012,.007)}}
+if(id===10||id===11){mat(P);if(id===10)loft([[.099,.049,.077],[0,.117,.138],[-.119,.112,.127],[-.306,.094,.101],[-.39,.088,.087],[-.45,.066,.067]]);else loft([[.077,.063,.079,0],[.018,.088,.09,0],[-.101,.085,.085,.009],[-.298,.076,.074,.004],[-.34,.084,.079,0],[-.36,.081,.09,-.007],[-.38,.088,.09,0],[-.403,.082,.088,0]]);line([[0,-.019,id===10?-.136:-.089],[0,-.31,id===10?-.102:-.076],[0,-.37,-.091]],.003)}
+if(id===12){mat('#22191c',.2);dot(0,0,-.058,.078,.061,.151);dot(0,.026,0,.069,.071,.084);mat('#130e12');dot(0,-.037,-.059,.08,.021,.155);for(let i=0;i<5;i++)line([[-.029,.057-i*.004,-.042-i*.015],[.029,.057-i*.004,-.052-i*.015]],.003)}
+if(id===13){mat(P);g.parametric((u,v)=>[.225*S((u-.5)*3.6),-.242*v,.175*C((u-.5)*3.6)+.033*v],32,8)}
+})}
