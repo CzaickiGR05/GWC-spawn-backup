@@ -207,7 +207,7 @@ export function select(p,nav,photos=[]){
  }
  if(!tall&&all.length)add(null,`A–Z     /     ${offset+1}–${Math.min(all.length,offset+cap)}   OF   ${all.length}`,left,top+trackH/h*100+1,right,4,'letter-spacing:.15em;color:#a3c7db;font-size:.66em;')
  const cards=[]
- visible.forEach((i,j)=>{let px=origin+j%span*(tw+gap),py=4+Math.floor(j/span)*dy,pic=bust(i,equipped(p,cast[i])),name=names[i]
+ visible.forEach((i,j)=>{let px=origin+j%span*(tw+gap),py=4+Math.floor(j/span)*dy,pic=i===33?'cdn/value.57e0e34f917bcd46daed1286caae31e2986bbfde4c385f6cb63249c083fe6a43.webp':bust(i,equipped(p,cast[i])),name=names[i]
  if(!pic&&py+(startRow-offset/span)*dy>=0&&py+(startRow-offset/span)*dy<trackH)p.liveTiles.push({i,skin:equipped(p,cast[i]),x:x+px+tw/2,y:y+gridTop+py-4+(startRow-offset/span)*dy+th/2,l:tw})
  pic=pic||i===25&&equipped(p,cast[i]).slot===1&&'cdn/value.a76790160552a6a8061a73c23aa41e1af0fcddead7faa3209154d2d651a7701a.webp'||i!==26&&i!==25&&warmBust[equipped(p,cast[i]).id]
  let css=`position:absolute;left:${px}px;top:${py}px;width:${tw}px;height:${th}px;border:1px solid ${idx===i?'#ddfbff':'#91b4cd80'};border-radius:5px;overflow:hidden;`+(pic?'background:linear-gradient(105deg,#0e263a,#1e3648);':'background:radial-gradient(transparent 52%,#0c1d3033);')+(idx===i?'box-shadow:0 0 0 2px #74dafc,0 0 12px #ad83ff;':'')
