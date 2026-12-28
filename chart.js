@@ -35,6 +35,7 @@ const valleyStops=[[1200,9,'Central Plaza',0],[1200,-47,'Artisans Castle',0],[12
 import {owls as cityStops} from './marvel'
 export function closestStop(p){
  let v=p.voyage,a=v.seat?.at||p.deck?.boat?.at||p.at,dist=Infinity,best
+ if(v.destination===11){for(let [x,z,name,r,y] of oxPins){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[22,x,y,z],name,r}}}return best}
  if(v.destination===10){for(let [x,z,name,r,y] of pins(21)){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[21,x,y,z],name,r}}}return best}
  if(v.destination===9){for(let [x,z,name,r,y] of travel007.entries){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[stage007,x,y,z],name,r}}}return best}
  if(v.destination===7){for(let [name,x,z] of la){let d=Math.hypot(x-a.x,z-a.z);if(d<dist){dist=d;best={at:[13,x,5,z],name,r:0}}}return best}if(v.destination===6||v.destination===5||v.destination===4)return null;if(v.destination===3){
@@ -52,7 +53,8 @@ import {regions,relief,sample} from './relief'
 let view,guide,way,seen=new Set()
 import {stops as la} from './magnolia'
 import {stops as metroPins} from './metro'
-function pins(s){if(s===21)return dc.map(o=>[o.x,o.z+(o.k==="bridge"?0:o.k==="lake"?60:o.k==="manor"?29:34),o.name,0,o.k==="manor"?39.25:7.25]);if(s===stage007)return travel007.entries;if(s===14)return metroPins.map(([n,x,z])=>[x,z,n,0]);return s===13?la.map(([name,x,z])=>[x,z,name,0]): s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
+import {entries as oxPins} from './sierra'
+function pins(s){if(s===22)return oxPins;if(s===21)return dc.map(o=>[o.x,o.z+(o.k==="bridge"?0:o.k==="lake"?60:o.k==="manor"?29:34),o.name,0,o.k==="manor"?39.25:7.25]);if(s===stage007)return travel007.entries;if(s===14)return metroPins.map(([n,x,z])=>[x,z,n,0]);return s===13?la.map(([name,x,z])=>[x,z,name,0]): s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
 function found(p,s,i){return seen.has(s+':'+i)||s===7&&p.voyage.nyFound.includes('|'+i+'|')}
 export function counts(p){let s=p.at.space,q=pins(s);return q.filter((_,i)=>found(p,s,i)).length+' / '+q.length}
 const plate='background:linear-gradient(125deg,#192f42ed,#091220ef);border:1px solid #88c8e766;border-radius:5px;',abs='position:absolute;',center='display:flex;align-items:center;justify-content:center;'
@@ -66,7 +68,7 @@ export function chart(p,n){if(p.voyage.mode!==5&&terrain)removeTerrain();let v=p
  if(!view)view={yaw:0,tilt:.83,pan:false,i:closest,z:1,dx:0,dy:0,f:0,keys:[]};let r=view,k=r.keys.find(q=>q[1].press.pressed)?.[0],mission=i=>LevelManager.missions.find(o=>o.start?.[0]===s&&o.start[1]===list[i][0]&&o.start[2]===list[i][1]),exit=()=>{removeTerrain();if(r.root)leaveGlass(r.root);view=null;cue(2);return 0}
  if(n.back||n.pause||v.map.pressed||k==='close')return exit()
  if(v.pageRight.pressed||v.pageLeft.pressed||typeof k==='string'&&k.startsWith('filter')){r.f=typeof k==='string'?+k.slice(6):(r.f+(v.pageRight.pressed?1:3))%4;cue()}
- let ids=list.map((_,i)=>i).filter(i=>s===21?r.f===1?dc[i].category==="OWL":r.f!==2:bond?(r.f===2?i>=15:r.f===1?i<15:true):r.f===2?mission(i):r.f===1?!mission(i):true)
+ let ids=list.map((_,i)=>i).filter(i=>s===22?r.f===1?i<3:r.f!==2:s===21?r.f===1?dc[i].category==="OWL":r.f!==2:bond?(r.f===2?i>=15:r.f===1?i<15:true):r.f===2?mission(i):r.f===1?!mission(i):true)
  if(!ids.includes(r.i))r.i=ids[0]??-1
  if(typeof k==='number')r.i=k
  let step=n.left||n.up||k==='prev'?-1:n.right||n.down||k==='next'?1:0
@@ -74,7 +76,7 @@ export function chart(p,n){if(p.voyage.mode!==5&&terrain)removeTerrain();let v=p
  let i=r.i,q=list[i],mis=q&&mission(i),[X,Z,T,R]=q||[cx,cz,'No markers',0]
  if(q&&(k==='way'||v.info.pressed||v.quick.pressed||s===11&&v.fight.pressed)){way={s,i};return exit()}
  if(q&&(k==='go'||n.ok)&&!v.seat&&!p.deck){let u=X,b=Z;if(s===9){u+=i===6?21:0;b+=i===6?-5:23;R=i===6?1.34:0}if(s===10)b+=[62,9,11,22,6,8,8,12,7,8][i]||0;if(s===7){unthread(p);R=i===53||i===54?Math.PI:0}
- p.at=bond||s===21?[s,u,q[4],b]:s===7?(i===51?[7,-9009,7.22,166]:cityStops[i].door):[s,u,s===11?5:column(u,b,s)+1.15,b];p.rotation.y=R;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;mainCamera.eye.look.turn=s===11&&i===3?-2.12:s===7&&i===49?-.56:R;mainCamera.eye.look.tilt=s===7&&i===52?.32:0;way=null;return exit()}
+ p.at=bond||s===22||s===21?[s,u,q[4],b]:s===7?(i===51?[7,-9009,7.22,166]:cityStops[i].door):[s,u,s===11?5:column(u,b,s)+1.15,b];p.rotation.y=R;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;mainCamera.eye.look.turn=s===11&&i===3?-2.12:s===7&&i===49?-.56:R;mainCamera.eye.look.tilt=s===7&&i===52?.32:0;way=null;return exit()}
  let W=w*(t?.9:.695),H=h*(t?.455:.715),D=Math.min(W*.96,H*(bond?1.67:1.3)),scale=r.z
  r.z=Math.min(12,Math.max(.75,r.z*Math.exp(-pointer.wheel*.0018+(k==='+'?.28:k==='-'?-.28:0)+(v.rt.held?.028:v.lt.held?-.028:0))))
  r.dx*=r.z/scale;r.dy*=r.z/scale

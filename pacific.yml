@@ -1,0 +1,6 @@
+marOaxaca:
+  at: [22,0,-40,0]
+  size: [40000,80,40000]
+  rotation: [0,0,0]
+  color: [.59,.12,202]
+  water/body: {waves: [.23,.08], clear: 24}

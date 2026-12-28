@@ -19,6 +19,7 @@ import {rev} from './twinPipe'
 import {burble} from './variator'
 import {coastZ} from './crownRoad'
 import {fly,turbine} from './airline'
+import {loose as oxLoose} from './sierra'
 function mergeEdge(b){let r=clamp((-b.x-4308)/203,0,1),w=5.34+8.66*r*r*(3-2*r);return clamp((Math.min(abs(b.x+4280)-5.34,abs(b.z+200)-w))*.6,0,1)}
 function roadEdge(b){
  if(b.x<=-4280&&b.x>=-4521&&abs(b.z+200)<21)return mergeEdge(b)
@@ -96,7 +97,7 @@ if(voxel&&!placing&&car){
  if(next>prev+1&&next>b.y+1.15&&Math.min(blockHeight(px,oz),blockHeight(ox,pz))<next-1&&Math.max(blockHeight(px,oz),blockHeight(ox,pz))!==prev+1){reason='Cliff';break}
  }
 }
-if(!k&&(!voxel||placing)&&(placing||lo>-.47)&&hi-lo>1.65&&(mainCamera.at.space===21?looseDC(x,z,h)>.8:mainCamera.at.space===11?winterLoose(x,z)>.8:roadsD(x,z)>5.6))reason='Too steep';if(k)h=Math.max(-1.35,hi+.1)
+if(!k&&(!voxel||placing)&&(placing||lo>-.47)&&hi-lo>1.65&&(mainCamera.at.space===22?oxLoose(x,z)>.8:mainCamera.at.space===21?looseDC(x,z,h)>.8:mainCamera.at.space===11?winterLoose(x,z)>.8:roadsD(x,z)>5.6))reason='Too steep';if(k)h=Math.max(-1.35,hi+.1)
 if(def.id===82){reason="";h=hi+.21;k=false;front=back=left=right=0}let pitch=k?0:Math.atan2(front-back,l*2),roll=k?0:Math.atan2(right-left,w*2)
 if(mainCamera.at.space!==15&&!placing&&!k&&car?.at.y>18&&Math.abs(x+3130)<680&&Math.abs(z-752)<680&&!runway(x,z))return [h,0,0];if(mainCamera.at.space!==15&&!k&&x< -1500){
  for(let o of near([x< -1500?7:1,x,h,z],7,'taxi')){
@@ -117,7 +118,7 @@ if(coupeHull){
  for(let [start,end,width,level] of [[-l,l,w,.42-drop],[-l+.08,l-.14,w-.04,.76-drop],[-l+.57,l-.32,w-.12,.976-drop],[-.59-offset,1.45-offset,.89,1.116-drop],[-.36+.47*extension-offset,1.09-offset,.801,roof-.04]]){
  for(let i=-3;i<=3&&!reason;i++){let u=width*i/3;if(raycast([mainCamera.at.space,x+c*u+s*start,h+level+u*roll-start*pitch,z-s*u+c*start],[s,-pitch,c],end-start,skip)?.thing?.at)reason='Not enough clearance'}
  }
-}else for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (def.id===44?[.16,.32]:k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([mainCamera.at.space,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit&&(k?!!hit.thing?.at:hit.thing?.at||lo>-.47&&(mainCamera.at.space===21?looseDC(x,z,h)>.8:mainCamera.at.space===11?winterLoose(x,z)>.8:roadsD(x,z)>5.6))){reason='Not enough clearance';break}}}
+}else for(let i=-2;i<=2&&!reason;i++){let u=i*w/2;for(let j of (def.id===44?[.16,.32]:k?[.32,1.6,3,5,8]:[.55,1.18,1.91])){let hit=raycast([mainCamera.at.space,x+c*u-s*l,h+j+u*roll+l*pitch,z-s*u-c*l],[s,-pitch,c],l*2+.06,skip);if(hit&&(k?!!hit.thing?.at:hit.thing?.at||lo>-.47&&(mainCamera.at.space===22?oxLoose(x,z)>.8:mainCamera.at.space===21?looseDC(x,z,h)>.8:mainCamera.at.space===11?winterLoose(x,z)>.8:roadsD(x,z)>5.6))){reason='Not enough clearance';break}}}
 if(placing&&!reason&&!coupeHull)for(let v=-l;v<=l;v+=.6){if(raycast([mainCamera.at.space,x+s*v-c*w,h+1-v*pitch-w*roll,z+c*v+s*w],[c,roll,-s],2*w,skip)){reason='Space blocked';break}}
 for(let o of near([mainCamera.at.space,x,h,z],k?10:7,'cape'))if(o.cape>=21&&o.cape<=23){let dx=o.at.x-x,dz=o.at.z-z;if(abs(dx*c-dz*s)<w+.16&&abs(dx*s+dz*c)<l+.16)reason='Tree in the way'}
 return [h,pitch,roll]}
@@ -143,7 +144,7 @@ if(p.deck)return explore(p,dt,use,open||n.pause);if(t){if(!canDrive(p,t)||t.lost
 if(k)gas*=1-(t.grounded||0);gas*=1-(t.harm||0)*.006;
 if(t.wet&&!Number.isFinite(speed)){speed=slide=steer=vy=0;t.yawRate=t.gear=0}if(t.blindTo>time.now)speed*=Math.exp(-dt*2);if(t.wet){t.flood=0;t.spin=t.spin||0;let value=swimCar(p,t,dt,speed,turn,gas,pavement(b.x,b.z,b.y),engine);if(value!==null){speed=value;slide=0;parkDial();return true}if(engine)engine.gain=.45}let water=k||t.wet?0:surf(t,dt,speed)
 if(!k){speed*=Math.exp(-dt*water*(.77+.076*abs(speed)));slide*=Math.exp(-dt*water*3);gas*=Math.max(0,1-water*.66-(t.flood||0));if(t.flood>=.56){leave(p,t);t.wreck=true;t.passable=true;p.at=[mainCamera.at.space,b.x-1.7*cos(a),-1.05,b.z+1.7*sin(a)];return true}}
-let dirt=t.at.space===21?(t.loose=k?0:looseDC(b.x,b.z,b.y)):t.at.space===13||t.at.space===14||t.at.space===15?0:t.at.space===11&&!k?(t.loose=winterLoose(b.x,b.z)):b.x< -1500&&b.z>3000&&!k?(t.loose=clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)):t.motorArt===26?(t.loose=roadEdge(b)):k||b.y>deck-2?0:t.motorArt===24&&b.x<=-4280&&abs(b.z-routeZ(b.x))<21?(b.x>=-4521?mergeEdge(b):clamp((abs(b.z-routeZ(b.x))-14)*.6,0,1)):t.motorArt===24&&b.x< -3810?clamp((highway(b.x+3000,b.z)[0]-5)*.65,0,1):clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
+let dirt=t.at.space===22?(t.loose=k?0:oxLoose(b.x,b.z)):t.at.space===21?(t.loose=k?0:looseDC(b.x,b.z,b.y)):t.at.space===13||t.at.space===14||t.at.space===15?0:t.at.space===11&&!k?(t.loose=winterLoose(b.x,b.z)):b.x< -1500&&b.z>3000&&!k?(t.loose=clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)):t.motorArt===26?(t.loose=roadEdge(b)):k||b.y>deck-2?0:t.motorArt===24&&b.x<=-4280&&abs(b.z-routeZ(b.x))<21?(b.x>=-4521?mergeEdge(b):clamp((abs(b.z-routeZ(b.x))-14)*.6,0,1)):t.motorArt===24&&b.x< -3810?clamp((highway(b.x+3000,b.z)[0]-5)*.65,0,1):clamp((roadsD(b.x,b.z)-3.42)/1.55,0,1)
 if(t.motorArt===52)t.snowXR=t.at.space===11&&dirt>.1||t.at.space===15&&b.y>96;if((t.motorArt===52||t.motorArt===51)&&t.at.space===15&&b.y>96)dirt=Math.min(1,(b.y-96)/62);gas*=1-.78*Math.min(1,(t.damage?.engine||0));if(t.flatCount){speed*=Math.exp(-dt*t.flatCount*.27);turn*=1-.13*t.flatCount}if(t.oilUntil>time.now){slide+=dt*6;t.rotation.y+=dt*3;speed*=Math.exp(-dt)}let before=t.gear,yaw;[speed,slide,steer,yaw]=drive(t,dt,speed,slide,steer,gas,turn,hand,dirt,water,k);
 if(!k){rut(t);plow(t,speed)}t.roadV=speed;a+=yaw*dt;let x=b.x+(-sin(a)*speed+cos(a)*slide)*dt,z=b.z+(-cos(a)*speed-sin(a)*slide)*dt,[h,tilt,bank]=check(x,z,a,t.motorArt,t,false)
 if(reason){if(abs(old)>2&&time.now>bump){sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',t);wound(t,old*old*.33,old>0?-2:2);bump=time.now+.6;t.shock=clamp(abs(old)/13,.28,1);t.nod=-Math.sign(old)*t.shock*(k?2.5:.88);t.sink=.98*t.shock}speed=-old*.24;slide*=.34;t.yawRate*=.36}else{let loss=pedImpact(t,x,z,a,speed,slide,t.batCar?batSpecs[t.batCar.style]:byId.get(t.motorArt));if(t.batCar)loss=1-(1-loss)*[.85,.83,1,.61,.38][t.batCar.style];speed*=loss;slide*=loss;b.x=x;b.z=z;t.rotation.y=a; }
@@ -170,7 +171,7 @@ if(pointer.touch)chip(menu,(pointer.touch?'':g.open.label+'  ')+'VU','100%','100
  chip(cancel,(pointer.touch?'Tap':v.use.label)+(o.driver?' Steal car':o.traffic?' Drive car':wet?' Climb ladder':' Board '+byId.get(o.motorArt).name),'50%','69%');if(use){let ride=o;if(o.traffic){take(o,p);o.passable=true}else if(o.harbor){purge(o.motorArt,o);ride=spawn({motorArt:o.motorArt,at:[mainCamera.at.space,o.at.x,o.at.y,o.at.z],rotation:[0,o.rotation.y,0],passable:true});owned[o.motorArt]=ride;destroy(o)}else {purge(o.motorArt,o);o.passable=true}if(ride.motorArt===1){ride.visit=true;p.deck={boat:ride,x:.16,z:4.53,steps:0};if(wet)p.deck.rungs=0;mainCamera.eye.look.turn=ride.rotation.y+(wet?1.57:0);mainCamera.eye.look.tilt=-.09;return explore(p,dt,false,false)}sit(p,ride);return true}break}return false}
 import {hurt} from './trauma'
 function drift(t,dt){let f=t.coast;if(!f)return
- let sea=t.motorArt===1,b=t.at,old=f.v,water=sea?0:surf(t,dt,old),drag=sea?.24:.046+water*1.7+(b.space===21?looseDC(b.x,b.z,b.y)*.32:b.space===13||t.at.space===14||t.at.space===15?0:b.space===11?winterLoose(b.x,b.z)*.32:roadsD(b.x,b.z)>4?.32:0)
+ let sea=t.motorArt===1,b=t.at,old=f.v,water=sea?0:surf(t,dt,old),drag=sea?.24:.046+water*1.7+(b.space===22?oxLoose(b.x,b.z)*.32:b.space===21?looseDC(b.x,b.z,b.y)*.32:b.space===13||t.at.space===14||t.at.space===15?0:b.space===11?winterLoose(b.x,b.z)*.32:roadsD(b.x,b.z)>4?.32:0)
  f.v=Math.sign(old)*Math.max(0,abs(old)*(1-drag*dt)-dt*(sea?.42:1.23));f.u*=Math.exp(-dt*(sea?1.4:3));f.w*=Math.exp(-dt*2.4)
  let a=t.rotation.y+f.w*dt,x=b.x+(cos(a)*f.u-sin(a)*f.v)*dt,z=b.z-(cos(a)*f.v+sin(a)*f.u)*dt
  if(!sea){rut(t);plow(t,f.v)}let [h]=check(x,z,a,t.motorArt,t,false)
