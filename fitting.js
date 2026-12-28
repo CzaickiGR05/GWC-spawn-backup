@@ -1,4 +1,4 @@
-import {parade} from './parade'
+import {parade} from './casterFrame'
 import {skeletal} from './wiry'
 import {king} from './royalty'
 import {wrestler} from './lucha'

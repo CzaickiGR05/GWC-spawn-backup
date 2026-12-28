@@ -1,0 +1,15 @@
+import {timber} from './timber'
+import {raycast} from 'lib/ray'
+const {sin:S,cos:C,min,max,hypot:H}=Math
+export function parade(at,r){let o=spawn({at,rotation:[0,r,0],fitting:true,passable:true});o.bits=[];o.cut007=1;o.parade=true;pose(o,null,1);return o}
+export function piece(effigy,at,r,d){return spawn({effigy,at,passable:true,size:[1,1,1],rotation:[0,r,0],ends:time.now+d})}
+export function scatter(p,A,N,id=11){let j=p.mall??={};for(let i=0;i<N*detail*detail;i++){let o=piece(id,A,i*2.4,1.2);(j.fx??=[]).push({o,A,t:time.now,a:i*2.4,v:(1+i%6)*(id===11?.34:2)})}}
+function pose(o,p,d){let j=p?.mall||{},t=time.now,b=p?.voyage.seat,m=p?.motion.move,s=m&&!b?H(m.x,m.z):0,w=min(1,s/7),e=j.em>t?j.sign:-1,a=o.spin=(o.spin||0)+s*d*12,rock=e===1?S(t*8):0,sh=e===3||p?.voyage.hit>0?S(t*39):0,h=j.end>t?S(3.14*(j.end-t)/j.len):0,f=j.cast>t?S(4*(j.cast-t)):0,up=j.lock>t?1:e===0?.29:m?.airborne?.21:0,q=b?.215:1,i=0,turn=p?.rotation.y||0,bank=S(turn-(o.last??turn)),brake=max(0,(o.speed||0)-s);o.last=turn;o.speed=s
+function add(id,parent,x,y,z,X=0,Y=0,Z=0){let u=o.bits[i++]??=spawn({effigy:id,passable:true,at:[parent,x,y,z],rotation:[X,Y,Z],size:[1,1,1]});u.at=[parent,x*q,y*q,z*q];u.size=[q,q,q];let r=u.rotation,k=min(1,d*13);r.x+=(X-r.x)*k;r.y+=(Y-r.y)*k;r.z+=(Z-r.z)*k;return u}
+let base=add(1,o,0,.007*w*S(a*.33),0,-.048*w-.048*rock-.024*brake+.025*sh,j.combo===0?h*.72:0,-bank*.79+.018*sh),head=add(2,base,0,2.77,-.268,-.075+.09*w,e===2?0:p?max(-.43,min(.43,S((mainCamera.rotation.y-turn))*.6)):.09*S(t*.61),-.116-(e===0?.36:0)),beard=add(3,head,0,0,0,.038*S(3*t)+.09*w,.087*sh)
+for(let l of [-1,1]){let swing=(j.combo===0&&l>0||j.combo===1&&l<0?h:0)+(l<0?f:0),arm=add(l<0?4:5,base,l*.552,2.42,0,.8*up+.45*swing,l*(b?1.04:swing*1.42+.15),l*(up*1.4+.13*w+.13*rock+.025*S(t*2+l)+.35*h));add(l<0?6:7,arm,l*.704,-.31,-.59,.11*S(3*t)+.25*sh,l*.36,l*(.33+.13*rock));for(let z of [-1,1])add(8,o,l*.181,.08,z*.19,-a)}
+if(!p||b)return;let A=p.at;if(j.fx)j.fx=j.fx.filter(({o,A,t:start,a,v})=>{let k=t-start;if(!o.at||k>=1.2)return false;o.at=[A[0],A[1]+S(a)*v*k,A[2]+k*(3+v*.35-5*k),A[3]+C(a)*v*k];o.rotation.x=k*8;return true})
+if(e===1&&!(j.pet>t)){scatter(p,[A.space,A.x,A.y+.9,A.z],9);j.pet=t+.26}
+if(j.echo<t){timber(0,p,.09,.74);j.echo=Infinity}
+if(!(j.next>t)&&!m.airborne){j.next=t+(s>.2?max(.18,1.7/s):2.8);timber(s>.2?0:1,p,s>.2?.38:.13,.91);if(s>.2){if(raycast([A.space,A.x,A.y,A.z],[0,1,0],8,p))j.echo=t+.14;if([1,22,11].includes(A.space))for(let l of [-1,1])piece(13,[A.space,A.x+.19*l*C(turn),A.y-1.587,A.z-.19*l*S(turn)],turn,2.6)}}}
+export function step(d){for(let o of having('fitting'))if(o.parade&&!o.live)pose(o,null,d);for(let p of having('voyage','walk')){let v=p.voyage,o=p.floatRig;if(v.hero!==36||!v.inGame||p.crossing){if(o){for(let u of o.bits)destroy(u);destroy(o);p.floatRig=p.mall=null;if(p.player===me&&p.size.y>3.19&&p.size.y<3.21)p.size=[.6,1.8,.6]}continue}if(!o){o=p.floatRig=parade([p,0,-1.6,0],0);o.live=true}if(p.player===me&&!v.seat&&Math.abs(p.size.y-3.2)>.01)p.size=[1,3.2,1];o.at.y=v.seat?-.23:-1.6;pose(o,p,d)}}

@@ -1,4 +1,4 @@
-import {piece,scatter} from './parade'
+import {piece,scatter} from './casterFrame'
 import {timber} from './timber'
 import {sound} from 'lib/sound'
 import {raycast} from 'lib/ray'
@@ -40,7 +40,7 @@ export function mallKit(p,dt,I,boxes,fish,remove){let v=p.voyage,j=p.mall??={},a
  function aim(range){let O=[s,c.at.x,c.at.y,c.at.z],D=[x*cos(k),sin(k),z*cos(k)],wall=raycast(O,D,range,p),l=wall?.distance||range,B=O.map((v,i)=>i?v+D[i-1]*l:v),h=sweep(O,B,targets(),.35);if(h){let u=h.o.at;return [s,u.x,u.y+h.h,u.z]}return B}
  if(v.seat)return
  if(j.shot){let {o,A,B,start,life}=j.shot,l=min(1,(t-start)/life),P=A.map((n,i)=>n+(B[i]-n)*l);P[2]+=3*l*(1-l);if(o.at){o.at=P;o.rotation.x=11*l}if(l>=1){if(o.at)destroy(o);area(B,2,58,2);dust(B,42);timber(5,B);scatter(p,B,16,12);j.shot=null}}
- if(j.slab){let {o,B,start}=j.slab,l=max(0,(t-start-.68)/.83);if(o.at){o.at.y=B[2]+8*(1-l*l);o.rotation.z=.16*l}if(l>=1){j.slab=null;p.impactTime=t;area(B,12,550,6,true);timber(8,B,1);scatter(p,B,120,12);for(let i=0;i<26*detail;i++)dust([s,B[1]+S(i*2.4)*i*.31,B[2]+.6,B[3]+C(i*2.4)*i*.31],115,[S(i)*6,6,C(i)*6]);if(o.at)o.at.y=B[2]-.35}return}
+ if(j.slab){let {o,B,start}=j.slab,l=max(0,(t-start-.68)/.83);if(o.at){o.at.y=B[2]+8*(1-l*l);o.rotation.z=.16*l}if(l>=1){j.slab=null;p.impactTime=t;area(B,12,550,6,true);timber(8,B,1);scatter(p,B,120,12);for(let i=0;i<26*detail;i++)dust([s,B[1]+sin(i*2.4)*i*.31,B[2]+.6,B[3]+cos(i*2.4)*i*.31],115,[sin(i)*6,6,cos(i)*6]);if(o.at)o.at.y=B[2]-.35}return}
  if(j.air&&!m.airborne&&m.vy<1){let A=at(0,-1.56);scatter(p,A,29);timber(3,p,j.down?.88:.36);if(j.down){j.down=false;piece(14,A,r,3);area(A,4.5,100,5);dust(A,100);p.impactTime=t}}j.air=m.airborne
  if(j.down)return
  if(j.roll>t){area(at(),2.1,54,3,false,j.seen);if(!(j.trail>t)){dust(at(0,-1.4),32);j.trail=t+.065}return}
