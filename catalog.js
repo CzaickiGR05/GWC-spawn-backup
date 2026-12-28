@@ -134,6 +134,7 @@ import {wetLines} from './wetLines'
 for(let [i,line,path] of wetLines){let h=cast[i];if(h.isSpeaking){h.dialogue.vuReactions[53]=[line];h.dialogue.clips[line]=path}}
 
 import {bruce} from './bruce';cast[32]=bruce
+import {nacho} from './ignacio';cast[33]=nacho
 import {kal} from './kal';cast[31]=kal
 import {erik} from './erik';cast[30]=erik
 erik.vu={vuId:81,name:"Magna-Car",description:"A retro purple domed craft emblazoned with Magneto's crimson 'M', propelled smoothly by electromagnetic fields.",status:"implemented"}
