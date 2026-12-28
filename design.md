@@ -863,3 +863,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-28 · Clark: increased face, tailoring and jewelry mesh density. Creator wants a harder walk; peg Load default .78 (my pick) shortens the wood step and shifts weight.
 
 2026-12-28 — Captain Clark: Iconic default; Shadow Mural (cel ink, charcoal strike effects) and Casual Clark Attire (PBR) share his rig, equip silently with foley.
+
+2026-12-28 Lifeform 38, Found Footage #1 only. Stalk, lash or hurl, mimic for 1.5s then rush; Pitfalls 12m for 3.5s, shared boss budget. No new world.

@@ -74,6 +74,7 @@ export function step(own, dt) {
     wants=stood=0
   }else if (wants > 0 && stood > 0) { go.vy = own.at.space===22&&own.eggTill>time.now?LEAP*1.75:own.voyage.hero===33&&own.lucha?.surge>time.now?LEAP*1.13*Math.sqrt(1.2):own.voyage.hero===17?5.65:own.voyage.hero>=21?LEAP*1.13:LEAP; wants = 0; stood = 0; }
   else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt * (own.orbitLow?.21:1); }
+  if(own.voyage.hero===38){let j=own.germ||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-31}else if(j.stop>t||j.freeze>t||j.lock>t||j.em>t&&j.sign===2)go.x=go.z=0;else if(j.roll>t||j.combo===2&&j.end>t+.33){let speed=j.roll>t?21:6;go.x=j.dx*speed;go.z=j.dz*speed}}
   if(own.voyage.hero===37){let j=own.clark||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-30}else if(j.stop>t||j.freeze>t||j.em>t&&j.sign===2)go.x=go.z=0;else if(j.roll>t||j.lock>t){let rate=j.roll>t?17:j.lock-t<1.21&&j.lock-t>.77?8:0;go.x=j.dx*rate;go.z=j.dz*rate}}
   if(own.voyage.hero===36){let j=own.mall||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-29}else if(j.lock>t)go.x=go.z=0;else if(j.roll>t||j.combo===2&&j.end>t+.18){let speed=j.roll>t?17:8;go.x=j.dx*speed;go.z=j.dz*speed}else if(j.em>t&&j.sign===2){let yaw=j.stareYaw??=own.rotation.y,left=j.em-t,ramp=Math.min(1,left/.26,(2.34-left)/.26),speed=.53*ramp*ramp*(3-2*ramp);go.x=Math.sin(yaw)*speed;go.z=Math.cos(yaw)*speed}}
   if(own.voyage.hero===35){let j=own.scav||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-24}else if(j.stop>t||j.lock>t)go.x=go.z=0;else if(j.roll>t||j.lunge>t){go.x=j.dx*9;go.z=j.dz*9}else if(j.burstUntil>t){let r=mainCamera.rotation.y,l=7.3/Math.max(1,Math.hypot(right,forward));go.x=(right*Math.cos(r)-forward*Math.sin(r))*l;go.z=(-right*Math.sin(r)-forward*Math.cos(r))*l}}
@@ -152,7 +153,7 @@ export function step(own, dt) {
       foot=own.jHeel===Math.floor(own.jStride)?1:0
       if(landed)own.jLand=time.now
     }else foot-=travel
-    if(own.voyage.hero!==37&&own.voyage.hero!==36&&(landed||(foot<=0||change)&&gap>(dragon?.105:.138))){
+    if(own.voyage.hero!==38&&own.voyage.hero!==37&&own.voyage.hero!==36&&(landed||(foot<=0||change)&&gap>(dragon?.105:.138))){
       if(mask)own.jHeel=Math.floor(own.jStride)
       const stride=dragon?(own.rush?1.85:1.15):own.shoulder?.89:1.56
       const side=(own.heelCount||0)+1;own.heelCount=side
