@@ -1,7 +1,7 @@
 export const schema='u8',local=true,attributes={tone:'float32'}
 export const shader=`struct VertexOutput{at:vec3f,p:vec3f,t:f32}
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{return VertexOutput(toWorld(v.at,k),v.at,v.tone);}
-fn fragment(c:VertexOutput)->vec4f{let h=fract(sin(dot(floor(c.p*890.),vec3f(17.12,18.31,9.12)))*4375.1);let band=step(.35,dot(c.normal,normalize(vec3f(-.6,.8,.1))));var col=vec3f(.003,.003,.004)+vec3f(.008*band+.006*h*h);if c.t>.5{col=vec3f(.99,.84,.52);}if c.t>1.5{col=vec3f(.99,.64,.012);}if c.t>2.5{col=vec3f(.96,.086,.014);}if c.t>3.5{col=vec3f(.26,.094,.017);}return vec4f(col*(.82+.18*h),1.);}`
+fn fragment(c:VertexOutput)->vec4f{let cell=vec3u((c.p+2.)*890.);let h=hash(cell.x+cell.z*4096u,cell.y).x;let band=step(.35,dot(c.normal,normalize(vec3f(-.6,.8,.1))));var col=vec3f(.003,.003,.004)+vec3f(.008*band+.006*h*h);if c.t>.5{col=vec3f(.99,.84,.52);}if c.t>1.5{col=vec3f(.99,.64,.012);}if c.t>2.5{col=vec3f(.96,.086,.014);}if c.t>3.5{col=vec3f(.26,.094,.017);}return vec4f(col*(.82+.18*h),1.);}`
 export function mesh(m,l,t){let i=t.wallInk,s=i%2?1:-1,seed=17,R=()=> (seed=seed*16807%2147483647)/2147483647
 function tri(a,b,c,k=0){for(let p of [a,b,c])m.vertex(...p,k)}
 function stroke(a,b,w,d=0,k=0){let [x,y,z]=a,X=b[0]-x,Y=b[1]-y,L=Math.hypot(X,Y)||1,u=-Y/L,v=X/L;function ring([x,y,z],r){return [[x+r*u,y+r*v,z],[x,y,z-r*.72],[x-r*u,y-r*v,z],[x,y,z+r*.72]]}let A=ring(a,w),B=ring(b,d);for(let n=0;n<4;n++){let j=(n+1)%4;tri(A[n],A[j],B[n],k);tri(A[j],B[j],B[n],k);tri(a,A[j],A[n],k);tri(b,B[n],B[j],k)}}
