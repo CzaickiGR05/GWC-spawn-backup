@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3329,
-  "updatedAt": "2026-12-28T07:46:13.748Z",
-  "summary": "Gannon’s World Collider links free roam, hero combat, vehicles and campaigns through world.yml, catalog.js, arcs.js and per-player voyage state. Gotham’s atlas drives indexed proximity scenes; Ramses has a bespoke suit rig and now brings the gold-trimmed Golden Cruiser into the shared road-vehicle system.",
+  "basedOnSpecVersion": 3332,
+  "updatedAt": "2026-12-28T20:21:13.783Z",
+  "summary": "Gannon’s World Collider links free roam, hero combat, vehicles and campaigns through world.yml, catalog.js, arcs.js and per-player voyage state. Gotham’s atlas drives indexed proximity scenes; Ramses has a bespoke suit rig and a Golden Cruiser in the shared road-vehicle system.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js stages rescue.",
@@ -20,7 +20,7 @@
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
     "Characters/models - catalog.js cast index 34 Ramses; royalty.js places king rig on player/fitting, partySuit.js draws local suit parts, campeon.js supplies alternate dress geometry; VU 85 is Golden Cruiser.",
     "Pictures - fitting.js renders character busts, campaign cards and procedural logos; Nacho Libre logo cdn/image-u3hzazmcn.webp; Ramses bust cdn/value.9cd3a8472b7a6db616b7211fec38f4fb980776537c81e0d8dedceee7380ac843.webp.",
-    "Sounds - heroMix.js/speechMix.js voice bus; friarLines.js and chipVoices.js supply Nacho/VU dialogue; luxLines.js adds vehicle-85 lines/clips for speaking cast; contempt.js uses wrestling SFX.",
+    "Sounds - menuTone.js cue/pickTone serves shared UI navigation; softened gain/rates and cooldowns, relay.js uses menuLevel() for mechanical ticks; heroMix.js/speechMix.js voice bus, friarLines.js/chipVoices.js dialogue.",
     "Effects/materials - partySuit.js shares fabric/leather PBR surfaces and recolored silk/hide; motorArt.js shares vehicle surfaces/textures and dispatches Golden Cruiser geometry to bullion.js; goldDoor.js and contempt.js draw/emit gold props and effects.",
     "Repeated play parts - ringKit.js reuses Nacho combos/grab/snack throws; contempt.js adds Ramses guard/counter, combo, cup hurl and Golden Gateway attacks with goldDoor.js props; garage.js/chassis.js reuse road driving for VU 85."
   ],
@@ -39,10 +39,10 @@
     "fleet.js - vehicle records and lookup/browse; garage.js/showroom.js consume it; Magna-Car 81, Supermobile 82, Batmobile 83, Chip Chariot 84 and Golden Cruiser 85 share vehicle flow.",
     "trike.js / chipCart.js - Chip Chariot parts, mount, pedal/buzz drive behavior and sprung three-wheel frame; garage.js mounts it and catalog.js/chipVoices.js provide roster dialogue.",
     "cruiser.js / bullion.js / luxPane.js - VU 85 seat/door/ribbon behavior, gold car geometry and glazing; motorArt.js dispatches bullion and chassis.js calls cruiser; luxLines.js adds driver dialogue.",
-    "arcs.js / chapterView.js - franchises, campaign/level records, prerequisites, routes and posters; Batman 1966 chapters 1–5 route through 66–68; chapterView.js renders campaign thumbnails.",
-    "campaignArt.js / cover66.js - campaign title/poster lookup and 1966 cover art; arcs.js resolves catalog posters, chapterView.js/storyReel.js display them.",
+    "arcs.js / chapterView.js / campaignArt.js / cover66.js - franchises, levels, prerequisites, routes, posters and 1966 cover art; chapterView.js/storyReel.js display campaign art.",
     "doomsday.js / odinson.js - five stubbed Avengers: Doomsday briefings and Thor cast entry; odinson.js appends to thor.lbo; no route or scene is supplied.",
-    "dcAtlas.js - Gotham sites, links, lots, elevation and five coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it; Wayne Tower and Iceberg Lounge are indexed sites."
+    "dcAtlas.js - Gotham sites, links, lots, elevation and five coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it; Wayne Tower and Iceberg Lounge are indexed sites.",
+    "menuTone.js - shared menuLevel(), cue() and pickTone() clips/gain/cadence; titles.js, select.js, voyage.js and other menus consume it; relay.js reads menuLevel()."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
@@ -57,7 +57,7 @@
   "flows": [
     "world.yml → ordered tools; earthLife before dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; pod/kryptonJet after garage; knight then lucha then royalty; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile input.",
-    "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers into play.",
+    "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast and selection transfers into play; menuTone.js supplies shared cues, while relay.js ticks via menuLevel().",
     "catalog.js cast[34]/champion.js skins → fitting.js displays Ramses; combat.js dispatches hero 34 to contempt.js; contempt.js writes p.crown; royalty.js reads it for the rig and partySuit.js draws the outfit.",
     "catalog.js → Gotham and Batman VU 83; batSpec.js style records feed showroom.js, garage.js, chassis.js and batCar.js.",
     "catalog.js cast[34].vu → fleet.js record 85 and luxLines.js dialogue → showroom.js/garage.js; motorArt.js dispatches body/parts to bullion.js; garage.js seats via cruiser.bench(), chassis.js updates cruiser.js and luxPane.js.",
@@ -90,5 +90,5 @@
     "Manor levels align at y=0, 5.4, 12 and 18; dcForm IDs 195–199 dispatch floors/rooms; IDs 300–315 subdivide forms 0/195/198/199 into four wings at x±12,z±8.",
     "Wayne Tower lift, Applied Sciences basement, prototypeBay and landing floor share space-21 coordinates/camera routing; keep liftRun.js, applied.js, towerCab.js, walk.js and follow.js aligned."
   ],
-  "basedOnManifest": "967ca358b9741cbaba4e993f0ea3b5b33cdd068284adb1332a27fe925043b6aa"
+  "basedOnManifest": "a0a6aa27bdd28cf0f0596b8395c5b25c85c24dcb808655a63de07131233076f2"
 }
