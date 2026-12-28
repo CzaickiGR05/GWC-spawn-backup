@@ -155,3 +155,5 @@ import {bindBat} from './motorVoice'
 import {models as batStyles} from './batSpec'
 Object.assign(bruce.vu,{name:'Batmobile',id:83,vuId:83,ownerCharacter:'Batman',universe:'DC',status:'implemented',isUnlocked:true,physicsBranch:'road',styles:batStyles,activeStyleId:0})
 bruce.vehicle='Batmobile';bindBat(cast)
+import {rides as chariotLines} from './chipVoices'
+for(let [i,line,path] of chariotLines){let h=cast[i];if(h?.isSpeaking){let d=h.dialogue;d.vuReactions[84]=[line];d.clips[line]=path}}

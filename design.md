@@ -838,3 +838,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-28 • Ignacio: use free ID 33 (30 occupied by Magneto); unmasked only. No world, vehicle or level launches. Lucha combo (my tuning: 21, 3×11, 49), third toss bursts, air press radius 3.6, tap roll / hold surge 6s with 10s cooldown, charge to wrap and slam. 52 Eduardo clips; roster still from in-game wardrobe, live wardrobe bust.
 2026-12-28 • Per creator: sculpt Ignacio's face from the supplied close-up, never a photo overlay. Replace the flat-looking curls with layered, varied coils. Keep portraits renders of this mesh.
 2026-12-28 • Append slots 2–6 from supplied outfit references, default and combat unchanged. Cape only on slots 1 and 2; Eduardo swap lines and disposable live busts.
+
+2026-12-28 • Chip Chariot, Nacho #33, VU 84 (81 remains Magna-Car). V to deploy in Free Roam; road trike, my pick ~33 mph, sand grip 68%, conventional flood exit. User logo for franchise & profile, poster stays on campaign. No story or map change.
