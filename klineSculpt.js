@@ -11,7 +11,10 @@ for(let s of [-1,1]){
  for(let j=0;j<22;j++)wash(s*(14+j*.61),-27-j,2,4,'#843e301e')
 }
 for(let i=0;i<16000;i++)wash(150*r()-75,200*r()-95,r()*.68+.07,.34,i%3?'#70362524':'#ffe1b334',true)
-export const fresh=new OffscreenCanvas(1024,1024);fresh.getContext('2d').drawImage(dermis,0,0)
+export const fresh=new OffscreenCanvas(1024,1024);const bare=fresh.getContext('2d');bare.drawImage(dermis,0,0)
+// Retain a hint of contour without carrying the distressed shading onto clean skin.
+bare.fillStyle='#ce9274e8';bare.fillRect(0,0,1024,1024)
+for(let side of [-1,1]){let blush=bare.createRadialGradient(512+side*165,568,0,512+side*165,568,96);blush.addColorStop(0,'#de786521');blush.addColorStop(1,'#de786500');bare.fillStyle=blush;bare.fillRect(0,0,1024,1024)}
 for(let [cx,cy,w,h,k] of [[-29,59,25,18,85],[10,48,44,25,60],[38,-28,23,39,85],[-42,-26,20,25,42],[0,-12,20,15,20],[-13,-76,21,9,31]]){
  wash(cx,cy,w,h,'#88352062');for(let j=0;j<k;j++){let a=r()*6.28,x=cx+w*r()*S(a),y=cy+h*r()*C(a),d=.18+2.35*r()**6;wash(x,y,d*1.35,d*1.6,'#72221be6');wash(x,y,d,d*(1+r()*.6),j%3?'#681c16e3':'#481615db',true);if(j%18===0)wash(x,y-3,d*.65,8,'#781811c9')}
 }
@@ -24,7 +27,7 @@ export function kline(g,i,slot){let ghost=slot===4,office=slot===3;seed=852;g.sa
 function ink(c,q=.58){g.texture(null).color(c).roughness(q)}
 function bead(c,x,y,d,w,h,z){ink(c,.37);g.sphere([x,y,-d],[w,h,z],20)}
 function curve(c,p,width,n=18,sides=7){ink(c,.48);let a=[],b=[];for(let k=0;k<=n;k++){let v=k/n*(p.length-1);a.push(spline(p,v));b.push(M(.11,spline(width.map(x=>[x]),v)[0]))}g.tube(a,b,sides)}
-if(i===1){g.texture(slot===1?'complexion':'clearFace').color(ghost?'#cebfd0':'#ffffff').roughness(ghost?.34:slot===1?.51:.62);g.parametric((u,v)=>{let y=226*v-101,[,w,f,h]=row(y),a=u*PI*2,x=S(a)*w,d=C(a)>0?depth(x,y):.5*(f+h+(f-h)*C(a));if(ghost){d+=6*S(x*.35+y*.037)*E(-((y-55)**2/1000+x*x/850))+6*E(-x*x/180);x+=5*S(y*.06);if(y<0)y*=1.15}return [x,y,-d,.5+x/256,.5-y/256]},144,163)
+if(i===1){g.texture(slot===1?'complexion':'clearFace').color(ghost?'#e3e3ea':'#ffffff').roughness(ghost?.34:slot===1?.51:.62);g.parametric((u,v)=>{let y=226*v-101,[,w,f,h]=row(y),a=u*PI*2,x=S(a)*w,d=C(a)>0?depth(x,y):.5*(f+h+(f-h)*C(a));if(ghost){d+=6*S(x*.35+y*.037)*E(-((y-55)**2/1000+x*x/850))+6*E(-x*x/180);x+=5*S(y*.06);if(y<0)y*=1.15}return [x,y,-d,.5+x/256,.5-y/256]},144,163)
 for(let s of [-1,1]){bead('#ac6b54',s*72,-7,1,9,19,12);bead('#51201b',s*9.4,-25.1,depth(9.4,-25.1),3.95,1.8,1.5)
  function lid(t,b){let x=18+30*t,y=11+2*t+(b?7:-4.9)*S(PI*t)**.79;return [s*x,y,-depth(x,y)-.85-4.4*S(PI*t)]}
  for(let b of [0,1]){let p=Array.from({length:11},(_,k)=>lid(k/10,b));curve(b?'#301a18':'#985747',p,p.map((_,k)=>.22+S(k*.314)*(b?1.12:.53)));let fold=p.map(([x,y,z],k)=>{y+=(b?4:-3)*S(.314*k);return [x,y,-depth(x,y)-.48]});curve(b?'#754132':'#b07661',fold,p.map((_,k)=>.12+.46*S(k*.314)))}
