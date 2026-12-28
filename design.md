@@ -853,3 +853,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-28 • Creator: Steven Esqueleto joins at 35, Party only, value 2240 with buying disabled; no new vehicle or story, Eagle Nest association pending. My pick: 115 HP, .47 m wide, 1.72 tall. F slap → elbow → dropkick or plunge from the air (3.4 m), aim and lob rocks/corn, G or Shift scramble with distraction. Q at full charge shakes a hive and throws it, swarm for 6 seconds within 10 m, no boss execution above 5% and 15% max HP cap. Uses the existing roam loop, with wishes, reactions, four emotes and vehicle seats.
 2026-12-28 • Steven 35: retain Party, append New Clothes, Homeless and Luchador with voiced swaps and live busts. Correct hand orientation. Scramble boost uses input at my cap 7.3 m/s instead of multiplying prior velocity.
 2026-12-28 • Correct both thumbs toward forward −Z, retaining finger curl toward the thighs. Refresh hand geometry on already deployed rigs.
+
+2026-12-28 • #36 Rolling Giant, Iconic only, silent. Free roam, no new world. My tuning: Stalk 17 m/s for .69s, 2.3s cooldown. Caster Drop 4.5m, AMC 12m single impact.
