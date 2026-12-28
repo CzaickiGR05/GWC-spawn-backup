@@ -33,9 +33,17 @@ if(i===5)curve('#bb6956',[[-22,-52,-86],[-14,-55,-91],[0,-57,-94],[14,-55,-91],[
 if(i===3)for(let s of [-1,1]){ink('#c0ae9d',.27);g.parametric((u,v)=>{let x=18+30*u,y=11+2*u+(-4.9+11.9*v)*S(PI*u)**.79;return [s*x,y,-depth(x,y)-.65-S(PI*u)*(4.3+2.6*S(PI*v))]},36,14);let d=depth(33,13)+8.2;g.save().translate(s*33,13,-d).rotate(0,-s*.24,0);bead('#291d19',0,0,0,6.25,6.05,1.65);bead('#695039',0,0,1,5,5,1);bead('#120e10',0,.4,1.9,3.45,3.6,.9);bead('#fff9e8',1.9,2.6,2.76,1,1,.44);g.restore()}
 if(i===4)for(let s of [-1,1])for(let j=0;j<14;j++){let y=r()*5-2.5,p=[[14+r()*4,32+y],[25,33+y],[36,34+y],[47,32+y*.75],[57+r()*3,26+y*.36]].map(([x,h])=>[s*x,h,-depth(x,h)-1.5-r()*.6]);curve(j%3?'#48291f':'#603c2b',p,[.25,.67,.7,.5,.12],14,5)}
 if(i===2){
+// A fitted, continuous scalp follows the cranium even while locks sway.
+ink('#1d1311');g.parametric((u,v)=>{let a=(u-.5)*3.86,y=125-220*v,[,w,f,h]=row(y),b=N(1,(1-v)*9),x=M(w,74*N(1,v*3))*S(a),z=(M(-h,92*N(1,v*3))+10)*C(a);return [x*1.086,y+4,z+4]},90,56)
+for(let j=0;j<116;j++){
+let a=(j%58/57-.5)*3.55,x=S(a),z=C(a),fine=j>=58,k=r()*6,L=224+r()*105,offset=fine?6:0
+let p=[[x*5,127,9],[x*32,120,48*z],[x*59,99,82*z],[x*77,61,106*z],[x*82,16,114*z],[x*83,-42,112*z],[x*82,-98,106*z],[x*88,-155,112*z],[x*104,-206,133*z],[x*116,-L,150*z]]
+for(let l=0;l<p.length;l++){p[l][0]+=x*offset+S(k+l*.76)*(l<4?2:6);p[l][2]+=z*offset+4*C(k+l*.7);p[l][1]+=r()*4}
+curve((fine?['#442a1d','#36241c','#1b1110']:['#231614','#1a1210','#2c1c17'])[j%3],p,fine?[.3,.6,.75,.72,.7,.65,.62,.5,.4,.11]:[4,7,9,10,10,10,10,10,7,.2],35,fine?4:7)
+}
 // Offset part; overlapping sweeps continue from scalp past shoulders.
-for(let s of [-1,1])for(let j=0;j<138;j++){
-let f=j%69/68,t=f*PI,a=r()*9,b=r()*7,w=S(t),z=-C(t),x=80*w+9,h=215+90*r()+18*S(7*t+s),fine=j>=69,k=r()*6,front=M(0,-z),curl=10*S(k),shift=s*3
+for(let s of [-1,1])for(let j=0;j<94;j++){
+let f=j%47/46,t=f*PI*.55,a=r()*9,b=r()*7,w=S(t),z=-C(t),x=80*w+9,h=215+90*r()+18*S(7*t+s),fine=j>=47,k=r()*6,front=M(0,-z),curl=10*S(k),shift=s*3
 let p=[[shift,123-35*z*z,82*z],[28+shift,119-36*z*z,80*z],[54+shift,101-42*z*z,72*z],[69,67-37*z*z,62*z],[76+a,10-22*z*z,58*z],[74+a+curl*.35,-54,60*z],[x*.58+35+a,-103,87*z],[x*.56+43+curl*.55,-154,112*z],[92+curl+20*w,-193,130*z],[98+curl+24*S(k),-h,149*z+15*S(k)] ];
 // Bring front locks around temples, close the back down to the nape.
 for(let l=0;l<p.length;l++){let q=p[l];if(l<4&&z<0){q[0]-=8*front*l/3;q[1]+=4*z*z}if(l>=3&&fine){q[2]+=9*S(k+l*.6);q[0]+=7*C(k+l*.6)}if(l>=4){q[0]*=1-.9*M(0,z)**4;q[2]+=M(0,z)*19;if(l>6&&front<.7)q[0]+=35*w}q[0]=q[0]*s+S(k+l)*2;q[1]+=b+(fine?4:0);q[2]+=3*C(k+l)}
