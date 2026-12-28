@@ -1,16 +1,26 @@
 // Clock chamber above the original open plaza and gear hall.
 export function belfry(g,l,{C,box:b,p,rod,rad,side,S,M}){
  const close=l<=3,stone=()=>C('#495359',S),ash=()=>C('#778187',S),lead=()=>C('#23393b',M),voids=()=>C('#101921'),ice=()=>C('#b3e8eb',null,.86),blue=()=>C('#586aff',null,6)
- stone();b(0,14,0,30,43,30,.2)
+ const rise=29.4
+ stone();b(0,14,0,30,43+rise,30,.2)
+ for(let y of [14,28.7])rad(4,()=>{
+   stone();b(15,y,15,5,14.7,5,.14);ash();b(15,y,15,5.6,.55,5.6,.06);b(0,y,15,26,.46,1.6,.06)
+   for(let x of [-15,15]){lead();b(x,y+.6,17.53,2.7,14,.18);stone();for(let a of [-1,1])b(x+a,y+.5,17.65,.38,14.2,.38)}
+   for(let x=-10;x<=10;x+=4){voids();b(x,y+.5,15.06,3.4,12,.16);stone();b(x-2,y+.4,15.38,.54,14.3,.88);ash();g.tube([[x-1.65,y+10,15.24],[x-1.46,y+12,15.24],[x,y+14,15.24],[x+1.46,y+12,15.24],[x+1.65,y+10,15.24]],.19,6)
+   for(let j=0;j<3;j++){lead();b(x,y+1+j*3.4,15.21,3.6,.28,.3);C((j+x+y)%3===0?'#bf855c':'#2b4049',null,.19);for(let u of [-1,0,1])b(x+u,y+1.4+j*3.4,15.17,.61,2.72,.1)}}
+ })
+ g.save();g.translate(0,rise,0)
  for(let [y,h,w] of [[12,.5,34],[12.6,.8,33],[13.5,.6,31],[30,.4,31],[35,.5,31],[35.55,.7,32],[36.3,.24,33],[36.6,.5,31],[52,.52,31],[52.6,.3,31.5],[55.4,1,31],[56.5,.47,32],[57,.32,33]]){ash();b(0,y,0,w,h,w,.09);lead();b(0,y+h,0,w+.1,.09,w+.1)}
+ g.restore()
  // Masonry base and the steel lift on the eastern flank
  for(let n=1;n<=3;n++){
  g.save();g.rotate(0,n*Math.PI/2,0);let z=n===2?16:20
  for(let j=-4;j<=4;j++){let x=j*4;stone();b(x,0,z,.72,12,.94);ash();b(x,10.9,z,1,.6,1.18);if(j<4){voids();b(x+2,1,z+.07,2.92,9,.19);lead();for(let a=0;a<3;a++)b(x+1+a,1,z+.18,.14,9,.16);for(let y=2;y<10;y+=2)b(x+2,y,z+.19,2.94,.18,.23)}}g.restore()}
  g.save();g.translate(0,0,16.12);stone();g.tube([[-4,0,0],[-4,8,0],[-3.1,10,0],[0,12.4,0],[3.1,10,0],[4,8,0],[4,0,0]],.38,8);g.restore()
  g.save();g.rotate(0,Math.PI/2,0);g.translate(-6.5,0,0)
- voids();b(0,12,17.6,5.2,44,4.9);lead();for(let x of [-2.6,2.6])for(let z of [15.6,20.1])b(x,12,z,.42,45,.42)
- for(let j=0;j<9;j++){let y=12+j*4.9;C('#364951',M);b(0,y,20.08,4.97,4.73,.13);lead();b(0,y,17.72,5.88,.33,5.8);for(let x of [-2.58,2.58])rod([x,y,15.6],[x,y+4.9,20.14],.11);if(close){for(let x of [-2.35,2.35])rod([x,y,20.21],[-x,y+4.9,20.21],.08)}ice();b(2.87,y+.23,20.42,.17,.41,.19)}g.restore()
+ voids();b(0,12,17.6,5.2,44+rise,4.9);lead();for(let x of [-2.6,2.6])for(let z of [15.6,20.1])b(x,12,z,.42,45+rise,.42)
+ for(let j=0;j<15;j++){let y=12+j*4.9;C('#364951',M);b(0,y,20.08,4.97,4.73,.13);lead();b(0,y,17.72,5.88,.33,5.8);for(let x of [-2.58,2.58])rod([x,y,15.6],[x,y+4.9,20.14],.11);if(close){for(let x of [-2.35,2.35])rod([x,y,20.21],[-x,y+4.9,20.21],.08)}ice();b(2.87,y+.23,20.42,.17,.41,.19)}g.restore()
+ g.save();g.translate(0,rise,0)
  // Raised parapet, repeated carved bays and lancet lights
  rad(4,(face)=>{
  lead();b(0,57.3,15.4,31,.25,.7);b(0,58.35,15.4,31,.23,.67)
@@ -25,14 +35,15 @@ export function belfry(g,l,{C,box:b,p,rod,rad,side,S,M}){
  if(face%2===0){g.save();g.translate(0,44.55,15.3);dial(g,C,b,rod,M,S,close);g.restore()}else{stone();b(0,37,15.19,18.9,15,.12);for(let j=-4;j<=4;j++){lead();b(j*2,37,15.35,.36,15,.26);if(j%2){ice();b(j*2,47,15.51,.18,.46,.09)}}}
  })
  rad(4,()=>{
- g.translate(15,0,15);stone();b(0,0,0,5,57,5,.22)
- for(let [y,h,w] of [[0,2,6],[11,2,5.7],[13,.7,6.2],[29,.85,5.5],[35,1.3,6],[36.4,.63,6.6],[51,.53,6],[51.6,.8,5.6],[56.5,.84,5.65],[60,.53,4.43]]){ash();b(0,y,0,w,h,w,.12)}
- for(let s of [-1,1]){g.save();if(s<0)g.rotate(0,Math.PI/2,0);voids();b(0,14,2.52,3.3,20,.2);for(let x of [-2,-1.6,0,1.6,2]){stone();b(x,2,2.64,.27,32,.36);b(x,37,2.63,.31,14,.35);lead();b(x,52.3,2.49,.31,6,.4)}g.restore()}
+ g.translate(15,0,15);stone();b(0,14,0,5,43,5,.22)
+ for(let [y,h,w] of [[13,.7,6.2],[29,.85,5.5],[35,1.3,6],[36.4,.63,6.6],[51,.53,6],[51.6,.8,5.6],[56.5,.84,5.65],[60,.53,4.43]]){ash();b(0,y,0,w,h,w,.12)}
+ for(let s of [-1,1]){g.save();if(s<0)g.rotate(0,Math.PI/2,0);voids();b(0,14,2.52,3.3,20,.2);for(let x of [-2,-1.6,0,1.6,2]){stone();b(x,14,2.64,.27,20,.36);b(x,37,2.63,.31,14,.35);lead();b(x,52.3,2.49,.31,6,.4)}g.restore()}
  g.save();g.rotate(0,Math.PI/4,0);ash();p(0,35,3.3,1.4,2.4,3,10);p(0,37.4,3.3,3,.6,3,10);lead();p(0,38,3.3,2.7,.42,2.7,10);ice();p(0,38.41,5.3,.46,.09);if(close)sentinel(g,C,S,rod);else{ash();p(0,38.4,3.65,1.7,10,.95);g.sphere([0,49,3.6],.81,8)}g.restore()
  stone();b(0,57,0,3.9,4,3.9,.13);lead();p(0,60.5,0,2.82,7.9,.26,8)
  for(let a of [-1,1])for(let d of [-1,1]){stone();p(a*1.93,57,d*1.93,.59,5,.43,6);lead();p(a*1.93,62,d*1.93,.61,3,0,6)}
  ash();p(0,68,0,.25,2,.09);blue();g.sphere([0,70,0],.28,10)
  })
+ g.restore()
 }
 function dial(g,C,b,rod,M,S,close){
  const metal=()=>C('#37291d',M),axis=[0,0,1]
