@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3418,
-  "updatedAt": "2026-12-28T21:58:23.391Z",
-  "summary": "Gannon’s World Collider connects its title, cast, vehicles, campaigns and roaming worlds through catalog.js, voyage state and ordered tools in world.yml. Regional survey builders and character-specific controllers, rigs and meshes supply the varied worlds and play; Captain Clark is now cast entry 37 with a dedicated combat kit and rig.",
+  "basedOnSpecVersion": 3434,
+  "updatedAt": "2026-12-28T22:12:47.377Z",
+  "summary": "Gannon’s World Collider connects its title, cast, vehicles, campaigns and roaming worlds through catalog.js, voyage state and ordered tools in world.yml. Regional survey builders and character-specific controllers, rigs and meshes supply varied worlds and play; cast now includes The Lifeform at index 38 alongside Captain Clark at 37.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js stages rescue.",
@@ -14,19 +14,19 @@
     "space 22 - Oaxaca / Nacho Libre; sierra.js survey, land/ground.js relief, calzada.js paint masks, mercado.js proximity plaza/town, plazaForm.js models; pacific.yml water at [22,0,-40,0]."
   ],
   "kit": [
-    "Interface - select.js button() and pad.js btn(); touchFX/focusFX, navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad HUD hudPlate with hero-specific controls/status including Clark’s Saturn Devouring.",
-    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; fitting.js displays live cast rigs including Clark via limper.js.",
+    "Interface - select.js button() and pad.js btn(); touchFX/focusFX, navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad HUD hudPlate includes hero controls/status and The Lifeform’s Pitfalls.",
+    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; fitting.js assembles live rigs, including filament.js for The Lifeform.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast[37] Captain Clark / The Still Life; fitting.js routes him to limper.js's bespoke articulated pirate rig, whose parts use haberdash.js; still.js defines roster and voice cues.",
-    "Pictures - fitting.js busts, campaign cards and procedural logos; card art can be generated from live rigs; existing Giant card cdn/value.d3325267f6e3a05cf4bc167702f44e4402aecd999c190ece61a5d4ae2b6c6e4d.webp.",
-    "Sounds - menuTone.js shared UI cues, heroMix.js/speechMix.js voice buses, oaxScore.js Oaxaca score; timber.js Foley; still.js rasp() supplies Clark action, step and ambient cues.",
-    "Effects/materials - haberdash.js property mesh uses cloth, hide, oak and metal PBR textures for Clark and prop fragments; eclipse.js renders the `eclipse` ultimate marker; stillKit.js emits dust and haberdash debris.",
-    "Repeated play parts - ringKit.js Nacho combos/grab/snack throws; mercado.js Oaxaca targets/pickups/rings; scavenger.js Steven decoys, thrown food/rocks and hive; mall.js Giant sweep/collapse; stillKit.js Clark’s maul, hurl, lunge, combos and ultimate."
+    "Characters/models - catalog.js cast[38] The Lifeform / The Bacteria, plus Clark cast[37]; fitting.js routes Lifeform portraits to filament.js stalk() with hypha/bramble/wireCube skin-specific parts.",
+    "Pictures - fitting.js busts, campaign cards and procedural logos; cards may be generated from live rigs; existing Giant card cdn/value.cd4f76c3e6b03a44f7b0f123948a73780d0a34a6a9c2b347f970a8a1fb7b682a.webp.",
+    "Sounds - menuTone.js shared UI cues, heroMix.js/speechMix.js voice buses, oaxScore.js Oaxaca score; timber.js Foley; spores.js hiss() uses 12 cdn/sfx-spindly-dry-claw-tap.mp3 through cdn/sfx-dark-fluorescent-light-buzz-loop.mp3 cues for Lifeform.",
+    "Effects/materials - haberdash.js / workShirt.js Clark body tailoring; hypha.js and bramble.js use bark/leather PBR surfaces, wallInk.js inks forms, wireCube.js voxel look; pitfall.js renders Lifeform ultimate ground effect.",
+    "Repeated play parts - ringKit.js and hero combat kits; stillKit.js shares Clark/Lifeform combat dispatch; Lifeform p.germ state, stalk/fallGrid and pitfall.js ultimate, with filament.js steps and grows hypha trails."
   ],
   "roots": [
-    "world.yml - ordered tools; earthLife then mercado before dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight/lucha/royalty then wiry/casterFrame/limper; rewind last.",
+    "world.yml - ordered tools; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight/lucha/royalty then wiry/casterFrame/limper/filament; rewind last.",
     "you.yml - player properties walk/voyage/body and skyKeys; player movement, destination/controls and local Supermobile input begin here.",
-    "eye.js / follow.js - local camera and routing among foot, passage and worlds; includes hero framing and Wayne Tower lift ride, with Clark-specific framing.",
+    "eye.js / follow.js - local camera and routing among foot, passage and worlds; includes hero framing and Wayne Tower lift ride, with Clark and Lifeform framing.",
     "land/ground.js / relief.js - shared terrain/surfaces and regional relief; imports Oaxaca sierra/calzada and pacific coast data alongside city and campaign surveys.",
     "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, orrery.js and showroom.js - title, selectors, campaigns, HUD, maps and vehicle cards.",
     "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
@@ -34,27 +34,27 @@
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites, proximity scene builder and indexed landmark meshes; Wayne Tower, Iceberg, Manor, Bank and Opera forms."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; cast[35] Steven, cast[36] The Rolling Giant and cast[37] Captain Clark.",
+    "catalog.js - cast/world/economy/LevelManager registry; cast[35] Steven, cast[36] The Rolling Giant, cast[37] Captain Clark, cast[38] The Lifeform.",
     "fleet.js - vehicle records/lookup; garage.js and showroom.js consume it; Magna-Car 81, Supermobile 82, Batmobile 83, Chip Chariot 84, Golden Cruiser 85.",
     "trike.js / chipCart.js - Chip Chariot parts, mount, pedal/buzz drive and sprung frame; garage.js mounts it; catalog.js/chipVoices.js provide dialogue.",
     "cruiser.js / bullion.js / luxPane.js - VU 85 seat/door/ribbon behavior, gold car geometry and glazing; motorArt.js dispatches body/parts; chassis.js calls cruiser.",
     "arcs.js / chapterView.js / campaignArt.js / cover66.js - franchises, levels, prerequisites, routes, posters and 1966 cover art; chapterView.js/storyReel.js display campaigns.",
     "dcAtlas.js - Gotham sites, links, lots, elevation and coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it.",
     "sierra.js / calzada.js / pacific.yml - Oaxaca survey, ground-mask paint and Mar Oaxaca water; land/ground.js and mercado.js use local coordinates in space 22.",
-    "still.js / stillKit.js / limper.js / haberdash.js - Captain Clark roster, combat and rasp cues, articulated rig and shared numbered body/prop mesh; combat.js, fitting.js and walk.js dispatch by hero 37."
+    "still.js / stillKit.js / limper.js / haberdash.js / workShirt.js - Clark combat, voice, articulated rig and tailored body; spores.js / filament.js add Lifeform roster, sounds and rig; combat.js and fitting.js dispatch both."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
-    "walk.js on you.yml - movement/jump/swim and floor contact; hero-specific movement writes player position/contact; Clark's p.clark load/phase adjusts gait and his action states drive forced movement.",
+    "walk.js on you.yml - movement/jump/swim and floor contact; hero movement writes player position/contact; Clark p.clark and Lifeform p.germ force motion, lock, roll and down states.",
     "skyKeys.js on you.yml - per-player rise, sink, jet and bell inputs for Supermobile; starts map Space/PadA, Ctrl/PadB, Shift/PadL3 and H horn.",
     "catalog.js / arcs.js - franchise, cast, campaign metadata and LevelManager routes; completion reads/writes voyage progress; catalog assigns hero and vehicle metadata.",
     "garage.js / runningLight.js / podKeys.js / motorList.js - vehicle seat/drive session, shared beacons, Magna-Car controls and player-saved Batmobile style; showroom selects/deploys.",
     "kryptonJet.js / batCar.js / trike.js / cruiser.js - Supermobile flight/HUD, Batmobile style/lights/canopy, three-wheel drive, and VU 85 seat pose/door/instrument ribbon.",
     "earthLife.js on earthLife - space-21 proximity scenery/traffic, forms, interiors, lighting and interactions; liftRun.js operates cabin/travel; dcForm.js draws indexed forms.",
-    "mercado.js / mall.js / stillKit.js - regional targets, pickups and combat; Clark's p.clark stores combo, lunge, cooldown, projectile and ultimate state, with stillKit.js spawning attack props and effects."
+    "stillKit.js / filament.js - Clark p.clark and Lifeform p.germ combat/action state, attacks and effects; filament.js writes stalk piece transforms and p.fallGrid falling-ground timing."
   ],
   "flows": [
-    "world.yml → ordered tools; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight/lucha/royalty then wiry/casterFrame/limper; rewind last.",
+    "world.yml → ordered tools; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight/lucha/royalty then wiry/casterFrame/limper/filament; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast, selection transfers into play; menuTone.js cues UI.",
     "catalog.js → Oaxaca world at space 22, spawn/fastTravel from sierra.js sites and Nacho/Ramses vehicles; orrery.js uses oaxScore.js for diorama preview.",
@@ -63,28 +63,28 @@
     "catalog.js cast[34]/champion.js skins → fitting.js; combat.js dispatches Ramses to contempt.js; p.crown feeds royalty.js rig and partySuit.js outfit.",
     "catalog.js → cast[35] steven.js; combat.js routes to scavenger.js, fitting.js to wiry.js, which uses steveSuit.js/steveCuts.js; decoys lure caseCast.js foes.",
     "catalog.js → cast[36] reverchon.js; equipped(p,giant) selects skin slot; casterFrame.js spawns local effigy/festivalRig/pixelGiant pieces; fitting.js uses parade(); mall.js supplies combat.",
-    "catalog.js cast[37] still.js → combat.js stillKit.js and fitting.js limper.js; limper articulates numbered haberdash.js meshes, while walk.js and follow.js apply Clark gait, action motion and framing.",
-    "stillKit.js → p.clark action state, haberdash projectiles/chips and eclipse marker; walk.js consumes roll/lock/down/freeze movement states; pad.js reads cooldown and action state for Clark HUD.",
-    "catalog.js → Gotham and Batman VU 83; batSpec.js style records feed showroom.js, garage.js, chassis.js and batCar.js."
+    "catalog.js cast[37] still.js → combat.js stillKit.js and fitting.js limper.js; limper articulates haberdash.js meshes, while walk.js and follow.js apply Clark gait, action motion and framing.",
+    "catalog.js cast[38] spores.js → combat.js stillKit.js, roam.js reactions and pad.js HUD; fitting.js calls filament.stalk(); outfits select hypha, bramble or wireCube, while filament.step reads p.germ and drives pose/fallGrid.",
+    "stillKit.js → p.clark / p.germ action state, haberdash or hypha projectiles, wallInk and pitfall effect; walk.js consumes roll/lock/down/freeze motion; pad.js reads cooldown/action state."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - movement/jump/swim/floor contact; hero-specific flight, grappling, pose and combat contact vary by character; Clark has load-weighted limping and kit-driven lunges.",
+    "walk.js on you.yml - movement/jump/swim/floor contact; hero-specific flight, grappling, pose and combat contact vary by character; Clark and Lifeform have custom forced-motion states.",
     "voyage.js / roam.js - title, world, cast, story catalog, combat, map, respawn, inspection and vehicle-seat behavior vary by destination, hero and mode.",
-    "combat.js / wreck.js and hero controllers - attacks vary by hero: Bond kit, Superman solar, Batman prep, Nacho wrestling, Ramses guard/counter, Steven scavenging, Giant caster combat and Clark's Still Life kit.",
-    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js, lucha.js, royalty.js, wiry.js, casterFrame.js, limper.js - rigs/animation vary by character; Clark's articulated parts and gait use limper.js and haberdash.js.",
+    "combat.js / wreck.js and hero controllers - attacks vary by hero: Bond kit, Superman solar, Batman prep, Nacho wrestling, Ramses guard/counter, Steven scavenging, Giant caster, Clark Still Life and Lifeform Pitfalls.",
+    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js, lucha.js, royalty.js, wiry.js, casterFrame.js, limper.js, filament.js - rigs/animation vary by character; Clark and Lifeform use custom articulated meshes.",
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
-    "dcAtlas.js / earthLife.js / dcForm.js - Gotham indexed sites vary by location/proximity; Wayne Tower lift/basement, Iceberg two-level club, Manor, Bank and Opera have dedicated forms.",
+    "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites, proximity scene builder and indexed landmark meshes; Wayne Tower, Iceberg two-level club, Manor, Bank and Opera have dedicated forms.",
     "sierra.js / mercado.js / plazaForm.js - Oaxaca terrain and town features vary by survey site; sparring rings, pickups, cliff path, village, arena and buildings occupy distinct local coordinates."
   ],
   "probableOrphans": [],
   "migrationNotes": [
     "007 logical playSpaceId 14 uses isolated stage 15; destination index 9; Gotham is space 21; Batman 1966 story IDs 21–25 route through 66/67/68.",
-    "Tool order matters: earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight, lucha, royalty, wiry, casterFrame, limper; rewind last.",
+    "Tool order matters: earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight, lucha, royalty, wiry, casterFrame, limper, filament; rewind last.",
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; keep coasts, elevation, lots, chart pins and land/chassis contacts aligned.",
     "Manor at x=-780,z=-660 uses graded hill; ridgeDrive.js lane/grade is shared with dcAtlas.js, land/ground.js, chassis.js and earthLife.js; preserve winding drive and joins.",
     "Oaxaca is space 22 and survey coordinates are local metres; sierra.js, calzada.js, pacific.yml, land/ground.js and mercado.js share terrain, road masks, coast water and placed props.",
-    "Captain Clark is cast index 37; combat.js, walk.js, follow.js, pad.js and fitting.js specialize on hero 37. Keep limper.js haberdash part IDs aligned with haberdash.js and Clark's effect/projectile IDs."
+    "Clark is cast index 37 and Lifeform index 38; preserve combat/rig dispatch, outfits slots 1–3 and filament.js part ownership, hypha/wallInk/wireCube IDs, p.germ and fallGrid motion coupling."
   ],
-  "basedOnManifest": "78bfcc96d88c47b44b63e6d33ff79534e4115fe440c4f49ce5db592205131594"
+  "basedOnManifest": "14d97f43d424279df973b97441439f1371e7d39d7a8f3a773af681f494395434"
 }
