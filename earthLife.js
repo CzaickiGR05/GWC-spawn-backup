@@ -91,7 +91,7 @@ if(!p.cleanTraffic){for(let o of having('dcForm','at'))if(o.at.space===21&&(o.dc
 if(p.at.space===21&&!v.seat&&Math.abs(p.at.x-60)<40&&p.at.z>159&&p.at.z<197&&p.at.y<8.65&&p.at.y>5)p.at.y=8.94
 if(!p.clubStair){p.clubStair=true;for(let [o,a] of live)if(o.k==='club'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===211)destroy(t)}
 if(!p.operaLight){p.operaLight=true;for(let [o,a] of live)if(o.k==='opera'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===206)destroy(t)}
-if(!p.liftB1){p.liftB1=true;for(let [o,a] of live)if(o.k==="wayne"){for(let t of a)destroy(t);live.delete(o)}}
+if(!p.liftSeal){p.liftSeal=true;for(let [o,a] of live)if(o.k==="wayne"){for(let t of a)destroy(t);live.delete(o)}}
 if(!p.highClockSpire){p.highClockSpire=true;for(let [o,a] of live)if(o.k==='clock'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===204)destroy(t)}
 if(!p.bankSteps2){p.bankSteps2=true;for(let [o,a] of live)if(o.k==='bank'){for(let t of a)destroy(t);live.delete(o)}for(let t of having('dcForm','at'))if(t.at.space===21&&t.dcForm===205)destroy(t)}
 if(!p.manorUnmarked){for(let b of having('dcForm','at'))if(b.at.space===21&&b.dcForm===200)destroy(b);p.manorUnmarked=true}if(!root.length){build();if(p.at.x>1500&&p.at.x<2000&&p.at.z<0&&p.at.z> -800&&!v.seat&&!p.gothamArrival){p.at=[21,-180,7.3,-16]}p.gothamArrival=true}let {x,y,z}=here,t=time.now,inside=false,cave=Math.abs(x+780)<39&&Math.abs(z+700)<36&&y<4,club=false
