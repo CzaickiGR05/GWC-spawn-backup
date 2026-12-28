@@ -1,4 +1,4 @@
-import {height,loose,routes,pads} from './sierra'
+import {height,loose,routes,pads,riverX} from './sierra'
 import {cliffBodies} from './cima'
 import {score} from './oaxScore'
 import {sound} from 'lib/sound'
@@ -40,14 +40,14 @@ function init(){live=true;seed=371;sequence=0;reveal=time.now
  for(let [x,z,i] of [[138,228,10],[147,217,11],[168,237,10],[137,205,11],[166,207,11],[111,240,10],[-51,247,11],[-5,247,10]]){put(root,i,x,6,z);wall(root,x,6,z,3.69,1.14,1.5);villager(61,x,6,z-1.2,0);object(root,30,x-2.6,6.51,z);object(root,31,x+2.54,6.45,z)}
  for(let x of [7,30,53,76,99,121,144,167,190,213,236,259,282])flag(root,x,6,231,PI/2)
  for(let z of [197,219,241,263])flag(root,154,6,z)
- for(let i of [-1,1]){for(let z of [201,247])for(let x of [118,161,186])put(root,25,x,6,z,0,.75+random()*.46);flag(root,-28,6,250+i*4);flag(root,-510,18,-50+7*i);put(root,25,588+i*13,18,372)}
+ for(let z of [201,247])for(let x of [118,161,186])put(root,25,x,6,z,0,.75+random()*.46);for(let i of [-1,1]){flag(root,-28,6,250+i*4);flag(root,-510,18,-50+7*i);put(root,25,588+i*13,18,372)}
  for(let i=0;i<24;i++)villager(i%6+60,115+random()*69,6,217+random()*23,1+random()*4)
  for(let i=0;i<7;i++){villager(60+i%7,-47+i*6,6,245,3);villager(72,153+sin(i)*13,6,230+cos(i)*10,2);villager(i%3===0?73:72,-340+i*3,8,171,3);villager(60+i%6,-580+i*4,5,273,1)}
  for(let i=0;i<12;i++)traffic.push(put(root,74+i%2,0,-44,0))
  put(root,14,438,9,48);wall(root,438,9,45,8,3,.2);for(let i of [-1,1])wall(root,438+i*3.7,9,48,.22,3,6);object(root,33,442,9.55,53);object(root,30,434,9.51,51)
  for(let i=0;i<6;i++){house(13,-365+i*12,141,8);for(let j=0;j<5;j++)put(root,22,-365+i*12,8,146+j*4,0,.56)}house(19,-316,173,8);for(let i=0;i<12;i++)for(let j=0;j<5;j++)put(root,23,-359+3.56*i,8,181+4*j,0,1.1)
- put(root,18,-350,13,-185);for(let i=0;i<=42;i++){let t=i/42,x=-350-124*t-11*sin(t*11),z=-170-250*t;put(root,26,x,12.36-11*t,z,0,1.26)}
- for(let i=0;i<5;i++)house(13,-591+i*11,260,5);for(let i=0;i<4;i++)house(13,-595+i*13,272,5);put(root,15,-569,5,280,-.37);wall(root,-576.4,4.91,299,3.31,.26,42,-.37);for(let j=0;j<5;j++)put(root,16+(j%2),-605+j*8,.07,343+sin(j)*12,j)
+ put(root,18,-350,13,-185);for(let i=0;i<=72;i++){let t=i/72,x=riverX(t),z=-185-280*t,water=13.12-13.3*t;if(height(x,z)>water+.4)continue;put(root,26,x,water,z,0,1.29);if(i%4===0)for(let s of [-1,1]){let u=x+s*(5+random()*1.8);put(root,i%8?24:23,u,height(u,z)-.16,z,t*11,.56+random()*.44)}}
+ for(let i=0;i<5;i++)house(13,-591+i*11,260,5);for(let i=0;i<4;i++)if(i!==2)house(13,-595+i*13,272,5);let ax=-569,az=280;for(let i=0;i<2;i++){let x=ax-36.9*i,z=az+19.4*i;put(root,15,x,5,z,-1.087);wall(root,x-18.4,4.91,z+9.66,3.31,.26,41.89,-1.087)}for(let j=0;j<5;j++)put(root,16+(j%2),-649+j*12,.07,344+sin(j)*9,j)
  for(let i=0;i<5;i++){object(root,33,177+i*1.18,6.56,239);object(root,30,-11,6.5,239+i*1.15);object(root,31,-503+i*1.34,18.45,-44)}
 }
 function vegetation(){for(let k=0;k<100&&sequence<4900;k++,sequence++){let x=random()*1650-825,z=random()*980-490;if(loose(x,z)<.8||pads.some(([u,v,w,d])=>abs(x-u)<w+9&&abs(z-v)<d+9))continue;let y=height(x,z);if(y<2.3||z>316&&abs(x)<335||x< -300&&z< -126&&abs(x+350-124*(z+170)/250)<20)continue

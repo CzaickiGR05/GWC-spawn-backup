@@ -32,8 +32,9 @@ for(let [id,r] of routes)for(let i=1;i<r.length;i++)index(lanes,r[i-1],r[i],35,i
 export function loose(x,z){if((x>22&&x<325&&z>100&&z<318)||(x> -114&&x<22&&z>144&&z<310))return 0
  for(let [a,b,c,e,f,k] of lanes[cell(x,z)]||none){let t=cl(((x-a)*c+(z-b)*e)*f);if((x-a-t*c)**2+(z-b-t*e)**2<(k===1?37:20))return k===1?0:.32}return .92}
 // Ground levels in metres, also used by the footprints and map pins.
-export const pads=[[ -510,-50,49,43,18],[-28,222,61,57,6],[604,-339,49,56,30],[168,224,166,103,6],[588,356,42,34,18],[366,184,22,22,6],[438,48,26,20,9],[-345,-185,17,16,13],[-334,165,40,36,8],[-569,263,26,21,5],[-40,-4,163,26,11]]
+export const pads=[[ -510,-50,49,43,18],[-28,222,61,57,6],[604,-339,49,56,30],[168,224,166,103,6],[588,356,42,34,18],[366,184,22,22,6],[438,48,26,20,9],[-345,-185,19,18,13],[-334,165,40,36,8],[-569,263,26,21,5],[-40,-4,163,26,11],[30,344,167,16,5.7]]
 const levels={};for(let p of pads){let [x,z,w,d]=p;for(let i=floor((x-w-40)/64);i<=floor((x+w+40)/64);i++)for(let j=floor((z-d-40)/64);j<=floor((z+d+40)/64);j++)(levels[i+j*256]??=[]).push(p)}
+export function riverX(t){return -350-141*t-10*sin(t*11)}
 export function height(x,z){if(abs(x)>1100||abs(z)>700)return -35
  let d=shore(x,z),idx=cell(x,z),bad=smooth((-z-54)/150),west=smooth((-x-250)/230),east=smooth((x-430)/230),high=max(bad,west*.68,east*.61)
  let n=sin(x*.023+z*.017)+.56*cos(z*.056+x*.026)+.24*sin(x*.107-z*.092),h=11-.014*z+east*7+high*(11+15*n+6*cos(x*.048-z*.009))+1.1*n+.12*sin(z*.23)*sin(x*.18)
@@ -43,7 +44,7 @@ export function height(x,z){if(abs(x)>1100||abs(z)>700)return -35
  for(let [a,b,c,e,f,k,y,l] of lanes[idx]||none){let t=cl(((x-a)*c+(z-b)*e)*f),q=(x-a-t*c)**2+(z-b-t*e)**2;if(q<minD){minD=q;rh=y+l*t;width=k===1?8:5.8}}
  if(minD<1225)h=mix(rh,h,smooth((sqrt(minD)-width)/(35-width)))
  for(let [u,v,w,l,Y] of levels[idx]||none){let q=max(abs(x-u)-w,abs(z-v)-l);if(q<=0)return Y;h=mix(Y,h,smooth(q/36))}
- if(z< -136&&x< -293&&x> -540){let t=cl((-z-170)/250),u=x+350+124*t+11*sin(t*11),q=abs(u);let wet=smooth((t+.03)*11)*smooth((1-t)*8);h=mix(h,12.05-t*11+1.6*smooth((q-4)/3),wet*smooth((19-q)/11))}
+ if(z< -176&&x< -307&&x> -540){let t=cl((-z-185)/280),q=abs(x-riverX(t));let bed=12.48-t*13.3+1.1*smooth((q-3.7)/3.5),wet=smooth((t+.022)*19)*smooth((38-q)/32);let track=smooth((sqrt(minD)-5.75)/12);h=mix(h,bed,wet*track)}
  return h}
 export const entries=[[-510,-29,'Oaxaca Monastery Orphanage'],[-28,247,"Ramses' Ring"],[604,-298,'Eagle Nest Cliff'],[144,234,'Oaxaca Town Center & Mercado',.9],[588,378,"Ramses' Mansion & Party Villa"],[366,195,'Back-Alley Lucha Ring'],[438,58,"Esqueleto's Camp"],[-342,-173,'Baptismal River'],[-334,173,'Agave Ranchos'],[-569,276,'Puerto Oaxaca Fishing Cove'],[-23,-6,'Central Oaxacan Valley'],[191,-262,'Northern Red-Rock Badlands'],[27,375,'Southern Beaches'],[700,84,'Eastern Sea Bluffs'],[-621,-26,'Western Foothills']].map(([x,z,n,r=0])=>[x,z,n,r,height(x,z)+1.15])
 export const sites=entries.map(([x,z,name,r,y],i)=>({x,z,name,r,y,at:[S,x,y,z],profileKey:key,playSpaceId:S,category:i<3?'OWL':i<10?'Area':'Region'}))

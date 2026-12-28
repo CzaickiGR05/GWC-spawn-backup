@@ -21,7 +21,7 @@ export function mesh(m,l,t){let s=t.topo,[X,Z,L]=regions[s],N=s===15?224:180,pre
  if(!roof)face(...top,4);else{let H=h+base+Math.min(w,d)*.38,a=point(-w/2,0,H),b=point(w/2,0,H);face(top[0],top[1],b,a,4);face(top[2],top[3],a,b,5);face(top[1],top[2],b,null,2);face(top[3],top[0],a,null,2)}
  })
  function emit(p){m.vertex(...p)}
- let cut=s===15?41:0;for(let j=cut;j<=N-cut;j++){let row=[];for(let i=0;i<=N;i++){let a=i/N-.5,b=j/N-.5,x=X+L*a,z=Z+L*b,h=sample(s,x,z),r=s===10&&path(x,z)||s===7&&x>-3500&&x<-2220&&Math.abs(z)<600&&avenues(x+3000,z)<14;let p=[a,h,b,r&&h>0?.78:0];row.push(p);if(i&&j>cut){let u=prev[i-1],v=prev[i],w=row[i-1];emit(u);emit(w);emit(v);emit(v);emit(w);emit(p)}}prev=row;if(s===15)rows[j]=row}
+ let cut=s===15?41:0;for(let j=cut;j<=N-cut;j++){let row=[];for(let i=0;i<=N;i++){let a=i/N-.5,b=j/N-.5,x=X+L*a,z=Z+L*b,h=sample(s,x,z),r=s===10&&path(x,z)||s===7&&x>-3500&&x<-2220&&Math.abs(z)<600&&avenues(x+3000,z)<14;let p=[a,h,b,r&&h>0?.78:0];row.push(p);if(i&&j>cut){let u=prev[i-1],v=prev[i],w=row[i-1];emit(u);emit(w);emit(v);emit(v);emit(w);emit(p)}}prev=row;if(s===15||s===22)rows[j]=row}
  // Interpolate the actual two terrain faces under each edge of the ribbon.
  // Keeps the alpine switchbacks visible even on steep, coarsely sampled slopes.
  if(s===15||s===22){
