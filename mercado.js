@@ -1,4 +1,4 @@
-import {height,loose,routes,pads,riverX} from './sierra'
+import {height,loose,clearShoulder,routes,pads,riverX} from './sierra'
 import {cliffBodies} from './cima'
 import {score} from './oaxScore'
 import {sound} from 'lib/sound'
@@ -50,7 +50,7 @@ function init(){live=true;seed=371;sequence=0;reveal=time.now
  for(let x of [7,30,53,76,99,121,144,167,190,213,236,259,282])flag(root,x,6,231,PI/2)
  for(let z of [197,219,241,263])flag(root,154,6,z)
  for(let z of [201,247])for(let x of [118,161,186])put(root,25,x,6,z,0,.75+random()*.46);for(let i of [-1,1]){flag(root,-28,6,250+i*4);flag(root,-510,18,-50+7*i);put(root,25,588+i*13,18,372)}
- for(let i=0;i<24;i++)villager(i%6+60,115+random()*69,6,217+random()*23,1+random()*4)
+ for(let i=0;i<24;i++){let x=115+random()*69,z=217+random()*23,s=1+random()*4;if(H(x-144,z-234)<s+3||abs(x-132)<3+s||H(x-155,z-221)<s+3.52)x=x<140?121:177;villager(i%6+60,x,6,z,s)}
  for(let i=0;i<7;i++){villager(60+i%7,-47+i*6,6,245,3);villager(72,153+sin(i)*13,6,230+cos(i)*10,2);villager(i%3===0?73:72,-340+i*3,8,171,3);villager(60+i%6,-580+i*4,5,273,1)}
  for(let i=0;i<12;i++)traffic.push(put(root,74+i%2,0,-44,0))
  put(root,14,438,9,48);wall(root,438,9,45,8,3,.2);for(let i of [-1,1])wall(root,438+i*3.7,9,48,.22,3,6);object(root,33,442,9.55,53);object(root,30,434,9.51,51)
@@ -60,8 +60,8 @@ function init(){live=true;seed=371;sequence=0;reveal=time.now
  for(let i=0;i<5;i++){object(root,33,177+i*1.18,6.56,239);object(root,30,-11,6.5,239+i*1.15);object(root,31,-503+i*1.34,18.45,-44)}
 }
 function vegetation(){for(let k=0;k<100&&sequence<4900;k++,sequence++){let x=random()*1650-825,z=random()*980-490;if(loose(x,z)<.8||pads.some(([u,v,w,d])=>abs(x-u)<w+9&&abs(z-v)<d+9))continue;let y=height(x,z);if(y<2.3||z>316&&abs(x)<335||x< -300&&z< -126&&abs(x+350-124*(z+170)/250)<20)continue
- let q=random(),id=z< -151&&q<.1?21:q<.26?24:q<.48?22:q<.91?23:25;if(id===21&&[[-12,-12],[-12,12],[12,-12],[12,12]].some(([u,v])=>loose(x+u,z+v)<.9))continue
- let s=.57+random()*(id===21?1.13:id===24?1.9:.69);if(id!==21&&id!==22&&id!==25&&sequence>3000*detail)continue;let o=put(root,id,x,y-.1,z,random()*PI,s);decor.push(o);if(id===21)area(x,z,48,A=>wall(A,x,y-3,z,16*s,22*s,16*s));else if(id===24||id===25||id===22)area(x,z,19,A=>wall(A,x,y-.13,z,(id===24?2:.38)*s,(id===24?1.56:3.61)*s,(id===24?2:.38)*s))}}
+ let q=random(),id=z< -151&&q<.1?21:q<.26?24:q<.48?22:q<.91?23:25;
+ let s=.57+random()*(id===21?1.13:id===24?1.9:.69);let angle=random()*PI;if(!clearShoulder(x,z,(id===21?14.1:id===25?3.7:id===24?2.3:1.12)*s))continue;if(id!==21&&id!==22&&id!==25&&sequence>3000*detail)continue;let o=put(root,id,x,y-.1,z,angle,s);decor.push(o);if(id===21)area(x,z,64,A=>wall(A,x,y-5*s,z,16*s,26.95*s,16*s));else if(id===24||id===25||id===22)area(x,z,19,A=>wall(A,x,y-.13,z,(id===24?2:.38)*s,(id===24?1.56:3.61)*s,(id===24?2:.38)*s))}}
 function effect(x,y,z){spawn({at:[22,x,y,z],mercado:true,passable:true,color:[.75,.14,63],'fx/emit':{dust:54,out:3,lasts:.48},ends:time.now+.18})}
 const interact=[[138,7,229,'Buttered elote'],[147,7,218,'Tortilla chips'],[-499.12,19,-25.03,'Pull the bell rope'],[-528,19,-44,'Check the soup'],[604,127,-431,'Claim eagle egg'],[-23.92,7,225.7,'Ring the arena bell'],[369.29,7,186.91,'Ring the alley bell']]
 let offer=0,venue=5
@@ -80,7 +80,7 @@ const highway=routes[0][1],distances=[0];for(let i=1;i<highway.length;i++)distan
 function tickTraffic(t,a){let L=distances[distances.length-1];for(let [i,o] of traffic.entries()){let u=(t*(i%2?12:13)+i*L/6)%(L*2),s=u>L?-1:1;if(s<0)u=2*L-u;let j=1;while(distances[j]<u)j++;let [x,z]=highway[j-1],[X,Z]=highway[j],k=(u-distances[j-1])/(distances[j]-distances[j-1]),r=Math.atan2(X-x,Z-z)+(s<0?PI:0);x+=(X-x)*k-2.66*cos(r);z+=(Z-z)*k+2.66*sin(r);o.at=[22,x,height(x,z)+.02,z];o.rotation.y=r}}
 function reset(){for(let a of regions)clean(a.items);clean(root);clean(rivals);score(null);plate.style='display:none';live=false;ring=null;regions=[];objects=[];guests=[];traffic=[];birds=[];lights=[];decor=[];offer=flash=0}
 export function step(dt){let p=mainCamera?.eye?.own,v=p?.voyage,a=v?.seat?.at||p?.deck?.boat?.at||p?.at;if(a?.space!==22||!v?.inGame||v.story){if(live)reset();return}
- if(live&&p.oaxRevision!==4)reset();if(!live){init();p.oaxRevision=4}vegetation();let t=time.now,x=a.x,z=a.z
+ if(live&&p.oaxRevision!==5)reset();if(!live){init();p.oaxRevision=5}vegetation();let t=time.now,x=a.x,z=a.z
  for(let r of regions){let inView=abs(r.x-x)<r.r+(r.in?10:0)&&abs(r.z-z)<r.r+(r.in?10:0);if(inView===r.in)continue;r.in=inView;if(inView)r.maker(r.items);else{clean(r.items);objects=objects.filter(o=>o.at);lights=lights.filter(o=>o.at)}}
  let inside=abs(x+28)<17.9&&abs(z-222)<15&&a.y<16||abs(x+510)<5&&z< -24&&z> -31&&a.y<27||abs(x+510)<23&&abs(z+50)<19&&(abs(x+510)>14||abs(z+50)>10)&&a.y<24||abs(x-588)<16&&abs(z-356)<9&&a.y<25
  score(p,inside,!!ring||activity>t,dt);tickTraffic(t,a)

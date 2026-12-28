@@ -29,6 +29,11 @@ export const routes=[
 [2,[[584,219,21],[627,223,16],[669,244,13]]],
 ].map(([id,pts])=>[id,pts.map(([u,v,h])=>[u*2-1024,v*2-576,h])])
 for(let [id,r] of routes)for(let i=1;i<r.length;i++)index(lanes,r[i-1],r[i],35,id,r[i-1][2],r[i][2])
+// Give the whole mesa, not just its centre or four samples, a clear shoulder.
+export function clearShoulder(x,z,r){
+ for(let [a,b,c,e,f,k] of lanes[cell(x,z)]||none){let t=cl(((x-a)*c+(z-b)*e)*f);if((x-a-t*c)**2+(z-b-t*e)**2<(r+(k===1?7.5:5.8))**2)return false}
+ return true
+}
 export function loose(x,z){if((x>22&&x<325&&z>100&&z<318)||(x> -114&&x<22&&z>144&&z<310))return 0
  for(let [a,b,c,e,f,k] of lanes[cell(x,z)]||none){let t=cl(((x-a)*c+(z-b)*e)*f);if((x-a-t*c)**2+(z-b-t*e)**2<(k===1?37:20))return k===1?0:.32}return .92}
 // Ground levels in metres, also used by the footprints and map pins.
