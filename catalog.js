@@ -162,3 +162,10 @@ for(let [i,line,path] of chariotLines){let h=cast[i];if(h?.isSpeaking){let d=h.d
 import {lux} from './luxLines'
 Object.assign(cast[34].vu,{id:85,vuId:85,hero:34,ownerCharacter:'Ramses',universe:'Nacho Libre',category:'land',vehicleClass:'Land',physicsBranch:'road',isImplemented:true,status:'implemented',isUnlocked:true});cast[34].vehicle=cast[34].vu.name
 for(let [i,line,path] of lux){let h=cast[i];if(h?.isSpeaking){h.dialogue.vuReactions[85]=[line];h.dialogue.clips[line]=path}}
+
+import {sites as oxSites,key as oxKey} from './sierra'
+import {greetings} from './oaxVoices'
+const oxRef={profileKey:oxKey,playSpaceId:22}
+worlds.push({...oxRef,id:oxKey,worldId:oxKey,profile:oxKey,space:22,visualStyle:oxKey,name:'Oaxaca',franchise:'Nacho Libre',ring:'Cinema',cluster:'Comedy & Lucha',logo:'cdn/image-u3hzazmcn.webp',spawn:oxSites[3].at,owls:oxSites.slice(0,3),fastTravel:oxSites,vehicles:[cast[33].vu,cast[34].vu],worldSelectDiorama:{...oxRef,ring:'Cinema',hoverVisualProfileBleed:oxKey,orreryHoverAudioPreview:true}})
+for(let i of [33,34]){Object.assign(cast[i].owl,oxRef,{worldProfileKey:oxKey,status:'implemented',isImplemented:true,arrival:oxSites[i-33].at});Object.assign(cast[i].vu,{worldProfileKey:oxKey})}
+for(let [i,c] of cast.entries()){if(!c.isSpeaking)continue;let q=greetings.find(([h])=>i===h);if(!q?.[2])continue;c.dialogue.worldReactions[oxKey]=[q[1]];c.dialogue.clips[q[1]]=q[2]}
