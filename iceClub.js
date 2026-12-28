@@ -19,10 +19,16 @@ export function iceClub(g,l,{C,box:b,p,rod,side,S,M}){
  function skin(a,b,c,d,t='#576274'){C(t,S);if(d)g.quad(a,b,c,d);else g.tri(a,b,c);iron();rod(a,b,.062);rod(b,c,.062)}
  const A=[-43,2,31],B=[-27,29,32],D=[-13,2,32],E=[-14,24,27],F=[18,3,21],H=[-5,34,5],J=[-40,2,-20],K=[-21,25,-21]
  skin(A,B,K,J,'#374253');skin(K,B,H);skin(B,E,H);skin(E,F,H,null,'#394456');skin(K,H,[11,20,-20]);skin(H,F,[11,20,-20]);skin(D,B,E,F,'#485367');skin(D,F,[17,2,21],null);skin(A,J,[-40,2,18]);
- function porch(x,z,w,apex,left,right){let a=[x-w,2,z],d=[x+w,2,z],u=[x-2.6,7,z],v=[x+2.6,7,z],m=[x+4,14,z+1],n=[x-5,11,z+.4];skin(left,apex,n,a);skin(n,apex,m);skin(apex,right,d,m);skin(a,n,m,u,'#29374a');skin(u,m,v,null,'#202838');skin(m,d,v,null,'#364861');let path=[a,u,v,d];for(let i=0;i<3;i++){let r=path[i],s=path[i+1];skin(r,s,[s[0],s[1],17.9],[r[0],r[1],17.9],'#253951');blue();rod(r,s,.061)}for(let j=19;j<z;j+=3){iron();side(t=>{rod([x+t*w,2,j],[x+t*2.6,7,j],.16);blue();b(x+t*3,2.03,j,.24,.06,.42);iron()});blue();b(x,6.86,j,4.8,.08,.1)}}
- porch(-24,32,5.5,B,A,D);porch(30,27,5,[25,15,23],[18,2,23],[41,2,22]);
+ function porch(x,z,w,apex,left,right){let a=[x-w,2,z],d=[x+w,2,z],u=[x-2.6,7,z],v=[x+2.6,7,z],m=[x+4,x>0?10:14,z+1],n=[x-5,x>0?8:11,z+.4];skin(left,apex,n,a);skin(n,apex,m);skin(apex,right,d,m);skin(a,n,m,u,'#29374a');skin(u,m,v,null,'#202838');skin(m,d,v,null,'#364861');let path=[a,u,v,d];for(let i=0;i<3;i++){let r=path[i],s=path[i+1];skin(r,s,[s[0],s[1],17.9],[r[0],r[1],17.9],'#253951');blue();rod(r,s,.061)}for(let j=19;j<z;j+=3){iron();side(t=>{rod([x+t*w,2,j],[x+t*2.6,7,j],.16);blue();b(x+t*3,2.03,j,.24,.06,.42);iron()});blue();b(x,6.86,j,4.8,.08,.1)}}
+ porch(-24,32,5.5,B,A,D);porch(30,27,5,[25,12,23],[18,2,23],[41,2,22]);
  // Glazed triangular screen lies just above the slant
  function pt(i,j){let t=j/8,s=i/4;let a=[-23+10*s,26-4*s,31.9-3.6*s],b=[-14+10*s,8+4*s,32.5-4*s];return a.map((v,k)=>v+(b[k]-v)*t)}
  for(let i=0;i<4;i++)for(let j=0;j<8;j++){let a=pt(i,j),q=pt(i+1,j),c=pt(i+1,j+1),d=pt(i,j+1);C('#109ee3',M,.34+((i+2*j)%5)*.19);g.tri(a,q,c);C('#12c8ef',M,.3+((i*7+j)%6)*.17);g.tri(a,c,d);iron();for(let [u,v] of [[a,q],[q,c],[a,c],[a,d],[d,c]])rod(u,v,.13)}
+ for(let x of [-32,-24,-16,-8,0,8,16,24,32]){
+ iron();b(x,2,-21,7.8,11,.72);for(let k=-3;k<=3;k++){C(k%2?'#274674':'#294464',M,.32);b(x+k,3,-20.54,.75,9,.18);blue();b(x+k,3,-20.38,.043,6+2*Math.cos(k*x),.07)}
+ p(x,2,-15,.16,1);p(x,3,-15,1.22,.13,1.22,20);C('#254667',M);b(x,2,-18,6,.56,1.48,.14);b(x,2.45,-18.6,6,1.1,.5,.15);side(t=>b(x+t*2.92,2,-16.8,1.1,.61,3,.13));blue();p(x,3.14,-15,.13,.36)
+ }
+ for(let x of [-34,-17,17,34])for(let z of [-9,6]){iron();p(x,2,z,.69,17);for(let y of [2.2,5.6,11.5]){blue();p(x,y,z,.75,.1)}}
+ for(let x of [-24,30]){blue();for(let z=0;z<16;z+=2)b(x,2.015,z,1.36,.02,.052);b(x/2,2.015,0,Math.abs(x),.012,.04)}
  for(let j=0;j<6;j++){blue();g.torus([0,11-j*.32,0],[0,1,0],6-j*.7,.1,24)}for(let a=-5;a<=5;a++)for(let d=-4;d<=4;d++){C((a+d)%2?'#64ecff':'#ff3056',null,.44);b(a*1.4,2.01,d*1.4,1.34,.04,1.34)}iron();b(0,2,0,4,1,1);for(let x of [-24,30]){blue();name(x,8.9,17.43,.09);side(s=>{iron();p(x+s*3,2,15,.34,15);blue();p(x+s*3,2,15,.38,.21)})}
 }
