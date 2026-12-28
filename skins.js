@@ -113,7 +113,7 @@ export function skinStep(p,dt,n){
  }else if(key||delta||pointer.wheel||pointer.down)s.clickedSkin=null
  if(priorSkin!==s.skin){s.oldLook=s.actor.previewSkin||priorSkin;s.sweep=0}
  if(key==='voice'||v.info.pressed)wardrobeLine(p,s.i,s.skin)
- if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){const prior=equipped(p,s.hero);s.swapped=true;s.inspect=.62;equip(p,s.hero,s.skin);if(s.i===37&&s.skin.slot>1)suitRustle(s.skin.slot===2?'cdn/sfx-charcoal-scrape-airy-echo-no-words.mp3':'cdn/sfx-starched-shirt-rustle-soft-fluorescent-hum.mp3',null,{gain:.26});if(s.i===36&&s.skin.slot>1)suitRustle(s.skin.slot===2?'cdn/sfx-plastic-sheet-crinkle-hollow-bamboo-clack.mp3':'cdn/sfx-short-retro-disc-spin-and-grainy-wood-creak.mp3',null,{gain:.28});
+ if(twice||key==='equip'||n.ok){s.clickedSkin=null;if(enabled(s.skin,p)){const prior=equipped(p,s.hero);s.swapped=true;s.inspect=.62;equip(p,s.hero,s.skin);if(s.i===38&&s.skin.slot>1)suitRustle(s.skin.slot===2?'cdn/sfx-wet-creeping-mycelium-crackle-low-static-hum.mp3':'cdn/sfx-retro-block-clack-eight-bit-static-buzz.mp3',null,{gain:.24});if(s.i===37&&s.skin.slot>1)suitRustle(s.skin.slot===2?'cdn/sfx-charcoal-scrape-airy-echo-no-words.mp3':'cdn/sfx-starched-shirt-rustle-soft-fluorescent-hum.mp3',null,{gain:.26});if(s.i===36&&s.skin.slot>1)suitRustle(s.skin.slot===2?'cdn/sfx-plastic-sheet-crinkle-hollow-bamboo-clack.mp3':'cdn/sfx-short-retro-disc-spin-and-grainy-wood-creak.mp3',null,{gain:.28});
  if(s.skin.winter||s.i>=22||s.skin.id==="spiderman_infinite_responsibility"||s.skin.regalia&&prior!==s.skin)wardrobeLine(p,s.i,s.skin)
  if(v.mode===1&&prior!==equipped(p,s.hero)){
   s.deploy=true
