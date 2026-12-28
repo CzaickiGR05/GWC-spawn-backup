@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3237,
-  "updatedAt": "2026-12-27T23:50:33.562Z",
-  "summary": "Gannon’s World Collider connects free-roam destinations, hero combat, vehicles and campaigns through world.yml, catalog.js, arcs.js and per-player voyage state. Gotham’s local scene and many environmental meshes now cull geometry against the active camera frustum; Batman 1966 runs five chapters across spaces 66–68.",
+  "basedOnSpecVersion": 3241,
+  "updatedAt": "2026-12-28T02:34:58.190Z",
+  "summary": "Gannon’s World Collider connects free-roam destinations, hero combat, vehicles and campaigns through world.yml, catalog.js, arcs.js and per-player voyage state. Gotham’s local scene and many environmental meshes cull against the active camera; Batman 1966 runs five chapters across spaces 66–68. Thor’s 2026 Avengers: Doomsday record is a five-chapter, non-launchable archive entry in the Marvel campaign catalog.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js stages rescue.",
@@ -12,14 +12,14 @@
     "spaces 14–15 - Bond/Municiberg survey destinations; municipal.js and district007.js build city/parcels; Bond's isolated stage is 15.",
     "space 21 - Gotham City destination gotham_city; dcAtlas.js maps island coasts/sites/roads, earthLife.js builds local scene and Manor grounds, vaultDC.js builds Batcave.",
     "spaces 22–40 - Spider-Man and X-Men campaign stage ranges; chapter scene builders include threeMinutes.js, avenue.js, gesell.js, club.js, allies.js, tide.js and divide.js.",
-    "spaces 66–68 - Batman 1966 Bay stories 1, 2 and 5 at 66 (filmSea.yml), Disguise story 3 at 67, Bomb Run story 4 at 68 (coffeePier); harborFinal.js stages chapters 4–5."
+    "spaces 66–68 - Batman 1966 Bay stories 1, 2 and 5 at 66 (filmSea.yml), Disguise story 3 at 67, Bomb Run story 4 at 68 (coffeePier); harborFinal.js stages chapters 4–5. Doomsday has no scene or route."
   ],
   "kit": [
     "Interface - select.js button() uses touchFX/focusFX; navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; skins.js wardrobe cyan, pod.js purple glass; scope66.js dark blue panes, cyan marks, coral hot state.",
-    "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js HUD, chart.js map, showroom.js, orrery.js; scope66.js Bay HUD; intermission.js chapters 23–25.",
+    "Screens - titles.js, select.js, fitting.js, skins.js wardrobe, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js HUD, chart.js map, showroom.js, orrery.js; scope66.js Bay HUD; intermission.js chapters 23–25. storyDesk uses storyHeader and chapterView.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast IDs include Batman 32, Spider-Man 3; spiderProfile.js adds cut-96 Incursion Defense; spiderBody.js segmented loft rig, incursion.js shapes j=2 mask and trim, shades smoked-mirror lenses and candy-crimson…",
-    "Pictures - fitting.js busts, campaign photo cards and procedural logos/signs; Batman 1966 chapter-5 poster is cdn/value.8429e86c2e4aa0e122eb6690a49a7d1ccf834849e549500240566a9b7400dbbb.webp.",
+    "Characters/models - catalog.js cast IDs include Batman 32, Thor 13, Spider-Man 3; spiderProfile.js adds cut-96 Incursion Defense; spiderBody.js segmented loft rig, incursion.js shapes j=2 mask and trim, shades smoked-mirror lenses and candy-crimson shader.",
+    "Pictures - fitting.js busts, campaign photo cards, procedural logos; Doomsday poster cdn/image-u4kytfmlc.webp and etched chapterView.js plates; Batman poster cdn/value.8429e86c2e4aa0e122eb6690a49a7d1ccf834849e549500240566a9b7400dbbb.webp.",
     "Sounds - heroMix.js/speechMix.js voice bus; bayFoley.js Bay score/SFX and harborLines.js chapter dialogue; Bomb Run uses cdn/sfx-hissing-sparking-fuse-crackle-loop.mp3 and cdn/sfx-salvation-brass-marching-band-parade.mp3.",
     "Effects/materials - marineKit.js shares pierOak, wharfHull, sailCloth, oilSkin and jetty PBR textures plus pier-sign textures; fuseTrail.js draws local fuse/spark particles; look.js shades Bay; wharf.js/iceberg69.js use marineKit.",
     "Repeated play parts - nightKit.js grapnel/glide/Batarang; shark66.js/flight66.js and polar.js Bay encounters; harborFinal.js reuses combat, grapnel and patrol actors across Bomb Run and Submarine Showdown."
@@ -35,14 +35,14 @@
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham data, local scene builder and indexed site/vehicle/manor meshes; vaultDC.js, highHall.js, greatRoom.js and household.js build interiors."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Batman 32; Magna-Car 81, Supermobile 82, Batmobile 83; Gotham destination gotham_city at space 21.",
+    "catalog.js - cast/world/economy/LevelManager registry; Magneto 30, Superman 31, Batman 32, Thor 13; Magna-Car 81, Supermobile 82, Batmobile 83; Gotham destination gotham_city at space 21.",
     "fleet.js - vehicle records and lookup/browse; 81 Magneto road car, 82 Superman air/VTOL craft; garage.js and showroom.js consume it; batSpec.js supplies Batmobile style dimensions/handling labels.",
-    "arcs.js / chapterView.js - franchises, campaign/level records, prerequisites, routes and posters; Batman 1966 chapters 1–5 route through 66, 67 and 68.",
-    "campaignArt.js / cover66.js - campaign title/poster lookup and 1966 campaign cover art; chapterView.js / storyReel.js use 3D case presentation.",
+    "arcs.js / chapterView.js - franchises, campaign/level records, prerequisites, routes and posters; Batman 1966 chapters 1–5 route through 66, 67 and 68; Doomsday archive chapters are not launchable.",
+    "campaignArt.js / cover66.js - campaign title/poster lookup and 1966 campaign cover art; chapterView.js / storyReel.js use 3D case presentation; Doomsday maps to cdn/image-u4kytfmlc.webp.",
+    "doomsday.js / odinson.js - five stubbed Avengers: Doomsday briefings and Thor cast entry; odinson.js appends the record to thor.lbo; no route or scene is supplied.",
     "bruce.js - cast[32] Batman profile, 32 skin slots and voice reactions; reserved Batmobile/Wayne Manor metadata; knight.js reads equipped().",
     "batSpec.js / batWorkshop.js - five Batmobile style specs and shared geometry/material parts; batStage.js builds display mesh, batCar.js and garage.js use style for driving.",
-    "dcAtlas.js - Gotham sites, links, lots, elevation and five coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it.",
-    "marineKit.js - shared PBR surface/texture catalog and mesh-building tools imported by wharf.js and iceberg69.js for the 1966 waterfront and submarine."
+    "dcAtlas.js - Gotham sites, links, lots, elevation and five coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
@@ -66,7 +66,7 @@
     "harborFinal.js spawns wharf, iceberg69, parade and fuseTrail properties → their mesh/shader functions draw pier crowd, submarine, waterfront assets and fuse effects; marineKit.js supplies shared geometry/materials.",
     "dcAtlas.js sites/lots/links/elevation/coasts → earthLife.js places local scenery, roads, lots and trees; dcForm.js draws indexed geometry and culls Manor wings; dispatchDC.js routes incidents to HUD/case handlers.",
     "Mesh WGSL in Gotham and environment properties tests geometry against camera.at/forward/right/up, fov and resolution; off-frustum vertices are moved out of view, including animated instances and powder cells.",
-    "spiderProfile.js adds Spider-Man cut 96 visualOverride → skins.js shows wardrobe tile; fitting.js draws live portrait and tailored bust; spiderBody.js calls incursion.js defense() for geometry and alloy for shader."
+    "odinson.js appends doomsday.js to thor.lbo → arcs.js creates five stubbed isPlayable:false levels; campaignArt.js resolves poster; chapterView.js draws plates; storyDesk.js/storyPC.js/storyReel.js show without launching."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement, jumping, swimming and floor contact; radAir.js adds Gamma Jack flight; solarFlight.js gives Superman hover; Batman nightKit.js adds grapnel launch and held-jump cape glide.",
@@ -76,7 +76,7 @@
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites vary by indexed k; linked streets, coasts, harbors and local detail vary by map data/proximity; Manor ridge/drive and Batcave use dedicated builders.",
-    "spiderBody.js / incursion.js - Spider-Man cut 96 keeps an individualized loft skeleton; mask, armor proportions, relief trim and metallic shader vary from other suits."
+    "spiderBody.js / incursion.js - Spider-Man cut 96 geometry has individualized loft skeleton; mask, armor proportions, relief trim and metallic shader vary from other suits."
   ],
   "probableOrphans": [
     "geometry/scatter.js",
@@ -90,5 +90,5 @@
     "Manor levels align at y=0, 5.4, 12 and 18; dcForm IDs 195–199 dispatch floors/rooms; IDs 300–315 subdivide forms 0/195/198/199 into four wings, placed x±12,z±8 for frustum culling.",
     "Spider cut 96 geometry and shader share skin-loft coordinates and twist weights; incursion.js j=2 mask shaping, 52×24 trim grids and alloy shader align to those coordinates; fitting.js uses a dedicated live portrait/bust scale."
   ],
-  "basedOnManifest": "b606890a7c2c78c0900cca2399f4380d6aec1d9f5b4b4c5f9a428c2350721085"
+  "basedOnManifest": "ccbf4a9eb95dab50e62b4ae822a20b499fe5a1550bb909fa3a36e6594c6f56e0"
 }
