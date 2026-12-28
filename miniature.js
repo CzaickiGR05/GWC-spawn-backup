@@ -1,10 +1,11 @@
+import {shard,breeze} from './oaxShard'
 import {harbor,harborVertex,harborFragment} from './gothamShard'
 import {bondShard,bondVertex,bondFragment} from "./bondShard"
 import {closeup} from "./shardStories"
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const ringBleeds=having('astral')
-export const schema='u16',local=true,shader=material({}, {},0,{vertex:`${harborVertex} else ${bondVertex} else if(miniature(k)==7.){if(v.at.y>.475&&v.at.y<.59&&length(v.at.xz)>.85){let a=camera.time; c.at=toWorld(vec3f(cos(a)*v.at.x+sin(a)*v.at.z,v.at.y,cos(a)*v.at.z-sin(a)*v.at.x),k);}if(v.at.x>1.04){c.at.y+=.07*sin(camera.time*1.7);if(v.at.y>.84){c.at.y+=.075*sin(camera.time*2.+v.at.x*10.);c.at.x+=.043*cos(camera.time*2.);}}}`,fragment:`${harborFragment} else ${bondFragment} else if(miniature(c.thing)==6. || miniature(c.thing)==1006.){
+export const schema='u16',local=true,shader=material({}, {},0,{vertex:`${breeze} else ${harborVertex} else ${bondVertex} else if(miniature(k)==7.){if(v.at.y>.475&&v.at.y<.59&&length(v.at.xz)>.85){let a=camera.time; c.at=toWorld(vec3f(cos(a)*v.at.x+sin(a)*v.at.z,v.at.y,cos(a)*v.at.z-sin(a)*v.at.x),k);}if(v.at.x>1.04){c.at.y+=.07*sin(camera.time*1.7);if(v.at.y>.84){c.at.y+=.075*sin(camera.time*2.+v.at.x*10.);c.at.x+=.043*cos(camera.time*2.);}}}`,fragment: `if(miniature(c.thing)==10.&&c.local.y<.025&&c.local.y> -.06){s.emissive+=vec3f(.015,.17,.19)*pow(.5+.5*sin(c.local.z*113.+camera.time*2.8+c.local.x*8.),4.);} else ${harborFragment} else ${bondFragment} else if(miniature(c.thing)==6. || miniature(c.thing)==1006.){
  let p=c.local/max(.001,size_y(c.thing));let d=length((p-vec3f(.08,.615,.205))*vec3f(1.,.77,1.16));
  if(camera.space==12.&&ringBleeds_count()>0u){
   let k=ringBleeds_k(0u);let f=astral_power(k)*select(0.,1.,astral_bleed(k)==6.);
@@ -31,6 +32,7 @@ export const schema='u16',local=true,shader=material({}, {},0,{vertex:`${harborV
 }`})
 export function mesh(m,l,t){build(m,g=>{
 let i=t.miniature%1000,far=t.miniature>=1000,s=98+i,r=()=>((s=s*16807%2147483647)/2147483647),C=(h,b=.6,c=.1)=>{g.color(b,c,h);g.emissive(b,c,h,.16)},B=(x,y,z,w,h,d)=>g.box([x-w/2,y,z-d/2],[x+w/2,y+h,z+d/2],.007),P=(x,y,z,a,b,h,n=10)=>g.cylinder([x,y,z],[x,y+h,z],a,b,n),tree=(x,z,h)=>{C(53,.33);P(x,0,z,.03,.02,.3);for(let j=0;j<3;j++){C(i===5?205:158,i===5?.88:.35+j*.06,.07);P(x,h*(.12+j*.21),z,h*(.28-j*.04),0,.46*h,7)}}
+if(i===10)return shard(g,far||l>=5,r)
 if(i===8)return bondShard(g,far||l>=5,r)
 for(let j=0;j<34;j++){let a=j*2.4,d=Math.sqrt(j/34)*1.23,x=d*Math.sin(a),z=d*Math.cos(a);C(223+r()*42,.25+.23*r(),.05);P(x,-.42-r()*(1.4-d*.75),z,.03,.34,.34,5);let h=.28+r()*(1.4-d*.68);P(x,-h,z,.025,.32,h-.04,6)}
 if(i===9)return harbor(g,far||l>=5,r)

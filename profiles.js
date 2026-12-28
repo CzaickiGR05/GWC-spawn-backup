@@ -1,7 +1,7 @@
 import {tier} from './renderChoice'
-export const buffers={spyWeather:new Float32Array(8),gwcBudget:new Float32Array(4),winterUniform:new Float32Array([1,0,0,0])}
+export const buffers={oaxFilm:new Float32Array(4),spyWeather:new Float32Array(8),gwcBudget:new Float32Array(4),winterUniform:new Float32Array([1,0,0,0])}
 // World-level scene treatment. Custom styles can replace either function independently.
-export const profiles={gotham_city:{sun:[-.63,-.38,.52],intensity:1.1,angle:.011,hoverVisualProfileBleed:{ink:[.25,.19,.15],intensity:1.5,grain:0}},james_bond_007:{sun:[-.53,-.68,0],intensity:2.08,angle:.016,hoverVisualProfileBleed:{ink:[.165,.355,.48],intensity:1.26,grain:.0021}},the_incredibles:{sun:[-.82,-.59,-.31],intensity:2.22,angle:.014,hoverVisualProfileBleed:{ink:[.99,.56,.21],intensity:.83,grain:0}},
+export const profiles={nacho_libre_oaxaca:{sun:[-1.03,-.71,0],intensity:2.2,angle:.017,hoverVisualProfileBleed:{ink:[1.,.52,.17],intensity:1.16,grain:.0035}},gotham_city:{sun:[-.63,-.38,.52],intensity:1.1,angle:.011,hoverVisualProfileBleed:{ink:[.25,.19,.15],intensity:1.5,grain:0}},james_bond_007:{sun:[-.53,-.68,0],intensity:2.08,angle:.016,hoverVisualProfileBleed:{ink:[.165,.355,.48],intensity:1.26,grain:.0021}},the_incredibles:{sun:[-.82,-.59,-.31],intensity:2.22,angle:.014,hoverVisualProfileBleed:{ink:[.99,.56,.21],intensity:.83,grain:0}},
  lake:{sun:[-Math.atan2(.166,Math.hypot(.18,1)),Math.atan2(.18,-1),0],intensity:.62,angle:.007,hoverVisualProfileBleed:{ink:[.095,.245,.5],intensity:.42,grain:.006}},
  voxel:{sun:[-.88,.67,0],intensity:2.14,angle:.005,hoverVisualProfileBleed:{ink:[.19,.56,.93],intensity:1.88,grain:0}},
  gremlins:{hoverVisualProfileBleed:{ink:[.056,.168,.54],intensity:.63,grain:.003}},
@@ -9,6 +9,7 @@ export const profiles={gotham_city:{sun:[-.63,-.38,.52],intensity:1.1,angle:.011
 profiles.marvel_new_york=profiles.marvel
 export const profile=profiles.amity
 import {hour,light} from './falls'
+let sunStart,prevSpace
 export function step(){
  const q=tier(mainCamera?.eye?.own?.voyage)
  const b=buffers.gwcBudget
@@ -34,6 +35,10 @@ export function step(){
   else {w.set([0,0,0,0,1,0,hover,0]);if(hover>0)current={...current,sun:current.sun.map((a,i)=>a+(spy.sun[i]-a)*hover),angle:spy.angle,intensity:current.intensity+(spy.intensity-current.intensity)*hover}}
   gpu.writeBuffer(w)
  }
+ let ox=profiles.nacho_libre_oaxaca,amt=0,dusk=0
+ if(s===22){if(prevSpace!==22)sunStart=time.now;dusk=(.5-.5*Math.cos((time.now-sunStart)*.012))**3;amt=1;current={sun:[ox.sun[0]+dusk*.79,-.71-.55*dusk,0],intensity:ox.intensity-.7*dusk,angle:ox.angle}}
+ if(s===12)for(let a of having('astral'))if(a.astral.bleed===10){amt=a.astral.power;current={...current,sun:current.sun.map((v,i)=>v+(ox.sun[i]-v)*amt),intensity:current.intensity+(ox.intensity-current.intensity)*amt}}
+ prevSpace=s;let film=buffers.oaxFilm;if(Math.abs(film[0]-amt)>.001||Math.abs(film[1]-dusk)>.0001){film.set([amt,dusk,0,0]);gpu.writeBuffer(film)}
  for(let t of having('light/sun')){
   let radius=current.angle??.017
   if(Math.abs(t.light.sun.angle-radius)>.0001)t.light.sun.angle=radius

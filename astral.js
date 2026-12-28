@@ -41,6 +41,7 @@ fn shardAir(p:vec2f,kind:f32)->vec3f{
  if(kind==3.){return vec3f(.04,.11,.245)*halo+vec3f(.086,.147,.224)*bank*exp(-a*1.76)+vec3f(.56,.205,.034)*lamp*(.96+.04*sin(timeB*3.));}
  if(kind==0.){return vec3f(.96,.77,.49)*wash+vec3f(.153,.245,.29)*bank*exp(-a*2.)+vec3f(.006,.09,.29)*bounce;}
  let motes=(driftPrism(q,kind,0.)+driftPrism(q,kind,1.))*exp(-1.4*a-1.9*abs(y));
+ if(kind==10.){return vec3f(.94,.34,.074)*halo+vec3f(.008,.53,.63)*bounce+vec3f(1.,.72,.21)*wash+vec3f(1.6,.87,.24)*motes;}
  if(kind==1.){return vec3f(.35,.062,.68)*halo+vec3f(.014,.43,.64)*bounce+vec3f(1.,.52,.135)*wash+motes;}
  if(kind==2.){return vec3f(.68,.408,.162)*wash+vec3f(.14,.26,.43)*halo+vec3f(.056,.11,.26)*bounce+motes;}
  if(kind==4.){return vec3f(.018,.284,.79)*halo+vec3f(.22,.37,.44)*wash+vec3f(.74,.27,.01)*lamp*(.9+.095*sin(timeB*9.)+.061*cos(timeB*16.))+motes;}

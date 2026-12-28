@@ -11,8 +11,9 @@ import {sound} from './heroMix'
 const tracks=['cdn/value.551eaba38102cdf7b8b33bb1c1118018ee864c4a4d97deb022b62bc5da7558af.mp3','cdn/music-artisans-home-whimsical-marimba-kmg2kr7w.mp3','cdn/hub-base-track-quiet-npbk0hzg.mp3','cdn/music-friday-the-thirteenth-waiting-lobby-v5isn8s1.mp3','cdn/music-haggstrom-peaceful-piano-lgwc09h2.mp3','cdn/music-late-for-work-jerry-goldsmith-fsojviqo.mp3','cdn/can-u-sleep-with-me-ambient-knt009nx.mp3']
 import {theme} from './midScore'
 import {hoverSpy,watchLoop} from './spyScore'
-tracks[7]=theme;tracks[9]="cdn/music-credits-epic-orchestral-5fzvs19l.mp3"
-const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1,3,1,2],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
+import {previewOax,serenade} from './oaxScore'
+tracks[10]=serenade;tracks[7]=theme;tracks[9]="cdn/music-credits-epic-orchestral-5fzvs19l.mp3"
+const rings=['ALL WORLDS','CINEMA','COMICS','ANIMATION','GAMING','TV','FAVORITES','RECENT'],types=[1,4,2,1,4,1,1,3,1,2,1],abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fav=new Set(),recent=[]
 const orders=['Franchise A–Z','Franchise Z–A','World name A–Z','Recently visited','Original order']
 let order=0,sortCursor=-1
 function sorted(list){
@@ -25,7 +26,7 @@ const field=spawn({text:'',textInput:{},style:'display:none'})
 const archive=i=>LevelManager.franchises.find(f=>f.franchiseId===(worlds[i]?.id==='gotham_city'?'dc':worlds[i]?.profile))
 const centered=()=>!modal&&sortCursor<0&&row.includes(chosen)&&Math.abs(offset)<.035&&!drag?.moved&&archive(chosen)
 let ringHome
-function clear(carry=false){if(!carry)hoverSpy(false);sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];if(!carry){music?.stop(.32);playing=-1;music=null;}ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null;offset=0}
+function clear(carry=false){if(!carry){previewOax(false);hoverSpy(false);}sortCursor=-1;if(ui)destroy(ui);if(sky)destroy(sky);for(let o of shards)destroy(o);shards=[];if(!carry){music?.stop(.32);playing=-1;music=null;}ui=sky=null;keys=[];field.style='display:none';field.textInput.focused=false;modal=false;zoom=0;sig=previous='';drag=null;offset=0}
 export function orbitCamera(c){if(!sky)return false;let u=Math.min(1,zoom/.47)**2,d=8-u*6.8;c.camera=.91;c.at=[12,0,1000+d*.29+(canvas.width<canvas.height?-.45:0),d];c.rotation=[-.23,0,0];return true}
 on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){clear();return}offset*=Math.exp(-Math.min(dt,.05)*9);if(Math.abs(offset)<.001)offset=0
  layout()
@@ -33,7 +34,7 @@ on('frame',(_,dt)=>{if(!sky)return;if(mainCamera?.eye?.own?.voyage?.mode!==2){cl
  // Mouse previews never navigate or change search results.
  let over=!modal&&sortCursor<0&&!drag&&!pointer.touch&&Math.abs(offset)<.035&&shards.find(o=>o.pickSize>1&&Math.hypot((pointer.x-o.pickX)/o.pickSize,(pointer.y-o.pickY+o.pickSize*.25)/(o.pickSize*1.2))<.86)
  let idx=over?over.miniature%1000:chosen
- let spy=(idx===8||chosen===8)&&row.length>0;hoverSpy(spy);if(music)music.gain=spy?0:.32
+ let ox=idx===10&&row.length>0;previewOax(ox);let spy=!ox&&(idx===8||chosen===8)&&row.length>0;hoverSpy(spy);if(music)music.gain=spy?0:ox?.14:.32
  let source=profiles[worlds[idx]?.profile]?.hoverVisualProfileBleed
  let softness=mainCamera?.eye?.shardGlow?.value??.28
  let target=source&&row.length?softness:0,match=a.bleed===idx
@@ -51,11 +52,11 @@ function layout(){
  if(!row.length)return
  let n=row.length,tall=canvas.width<canvas.height,center=row.indexOf(chosen)
  for(let j=0;j<shards.length;j++){
-  let o=shards[j],k=row.indexOf(o.miniature)-center
+  let o=shards[j],k=row.indexOf(o.miniature%1000)-center
   let a=k+offset;if(n>1)a-=n*Math.floor((a+n/2)/n);else a=0
   let b=Math.abs(a),edge=n===2?2:Math.min(3,n/2)
   if(b>=edge){if(o.pickSize!==0){o.at=[12,0,1000,30];o.pickSize=0}continue}
-  o.slot=a-offset
+  if(o.miniature%1000===10)o.miniature=b>1.25?1010:10; o.slot=a-offset
   // Match the ellipse in the sky in camera coordinates, then unproject the plinth.
   let radius=Math.min(.84,canvas.width/canvas.height*.377),phase=a*.676
   let px=radius*Math.sin(phase),py=.078-.11*px-.135*Math.cos(phase)
@@ -103,8 +104,8 @@ export function orrery(p,n){let v=p.voyage;if(ui&&!ui.cleanCount){destroy(ui);ui
  menuTrack(active)
  let token=['storyInline',!!centered(),worlds[7].name,worlds[3].name,sortCursor,active,id,v.padCheck.label,modal,canvas.width,canvas.height,pointer.touch].join('|');if(ui&&sig===token&&shards.every(o=>o.boundWorld))return;sig=token
  // Never reassign the mesh key of a live shard, even on a filter change.
- shards=shards.filter(o=>{if(row.includes(o.miniature)&&o.boundWorld)return true;destroy(o);return false})
- for(let i of row)if(!shards.some(o=>o.miniature===i)){
+ shards=shards.filter(o=>{if(row.includes(o.miniature%1000)&&o.boundWorld)return true;destroy(o);return false})
+ for(let i of row)if(!shards.some(o=>o.miniature%1000===i)){
   let o=spawn({at:[12,0,1000,30],rotation:[0,0,0],size:[.01,.01,.01],passable:true,miniature:i});o.boundWorld=true;shards.push(o)
  }
  layout()
@@ -118,7 +119,7 @@ function renderRing(p){if(ui)destroy(ui);keys=[];let kids=[],w=worlds[chosen],t=
  btn('prev',pointer.touch?'‹':pad?'L1':'Q',at(x,y,4,6)+muted);btn('next',pointer.touch?'›':pad?'R1':'E',at(x+len-4,y,4,6)+muted)
  rings.forEach((name,i)=>btn('tab'+i,name,at(x+4+(len-8)*i/8,y,(len-8)/8,6)+'font-size:.86em;transition:color .2s;'+(tab===i?'color:white;box-shadow:inset 0 -2px #8ae5ff;background:linear-gradient(transparent,#7fdaff1a);':track+muted))) }
  if(row.length>20&&!t)btn('',abc.split('').join('\n'),'left:0;width:4%;height:56%;top:20%;font-size:1.32vh;line-height:2.14vh;color:#7797af')
- if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1,10,15,67][chosen],local=archive(chosen)
+ if(row.length){let count=[10,7,owls.length,sites.length,w.owls?.length,stops.length,1,10,15,67,3][chosen],local=archive(chosen)
  let line=t?69:74
  btn('go',w.logo?'':w.franchise,at(5,line,t?30:18,11)+`background:url("${w.logo}") center/contain no-repeat;`)
  let l=t?39:26
