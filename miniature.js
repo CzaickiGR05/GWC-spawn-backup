@@ -1,11 +1,11 @@
-import {shard,breeze} from './oaxShard'
+import {shard,breeze,glaze} from './oaxShard'
 import {harbor,harborVertex,harborFragment} from './gothamShard'
 import {bondShard,bondVertex,bondFragment} from "./bondShard"
 import {closeup} from "./shardStories"
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const ringBleeds=having('astral')
-export const schema='u16',local=true,shader=material({}, {},0,{vertex:`${breeze} else ${harborVertex} else ${bondVertex} else if(miniature(k)==7.){if(v.at.y>.475&&v.at.y<.59&&length(v.at.xz)>.85){let a=camera.time; c.at=toWorld(vec3f(cos(a)*v.at.x+sin(a)*v.at.z,v.at.y,cos(a)*v.at.z-sin(a)*v.at.x),k);}if(v.at.x>1.04){c.at.y+=.07*sin(camera.time*1.7);if(v.at.y>.84){c.at.y+=.075*sin(camera.time*2.+v.at.x*10.);c.at.x+=.043*cos(camera.time*2.);}}}`,fragment: `if(miniature(c.thing)==10.&&c.local.y<.025&&c.local.y> -.06){s.emissive+=vec3f(.015,.17,.19)*pow(.5+.5*sin(c.local.z*113.+camera.time*2.8+c.local.x*8.),4.);} else ${harborFragment} else ${bondFragment} else if(miniature(c.thing)==6. || miniature(c.thing)==1006.){
+export const schema='u16',local=true,shader=material({}, {},0,{vertex:`${breeze} else ${harborVertex} else ${bondVertex} else if(miniature(k)==7.){if(v.at.y>.475&&v.at.y<.59&&length(v.at.xz)>.85){let a=camera.time; c.at=toWorld(vec3f(cos(a)*v.at.x+sin(a)*v.at.z,v.at.y,cos(a)*v.at.z-sin(a)*v.at.x),k);}if(v.at.x>1.04){c.at.y+=.07*sin(camera.time*1.7);if(v.at.y>.84){c.at.y+=.075*sin(camera.time*2.+v.at.x*10.);c.at.x+=.043*cos(camera.time*2.);}}}`,fragment: `${glaze} else ${harborFragment} else ${bondFragment} else if(miniature(c.thing)==6. || miniature(c.thing)==1006.){
  let p=c.local/max(.001,size_y(c.thing));let d=length((p-vec3f(.08,.615,.205))*vec3f(1.,.77,1.16));
  if(camera.space==12.&&ringBleeds_count()>0u){
   let k=ringBleeds_k(0u);let f=astral_power(k)*select(0.,1.,astral_bleed(k)==6.);
