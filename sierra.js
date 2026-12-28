@@ -41,7 +41,7 @@ function nestCoast(x,z){
  let apron=max((abs(u+1.5)-42.5),-v-26)
  let back=max(abs(u+9)-20,-v-37),flute=max(abs(u-13)-11,-v-35)
  let rim=min(apron,back,flute)+n*1.31
- return max(-35,min(30,29-6.8*max(0,rim)))
+ return max(-35,min(30,30-6.8*max(0,rim)))
 }
 export function height(x,z){if(abs(x)>1100||abs(z)>700)return -35
  if(x>492&&x<716&&z< -360&&z> -534){let q=nestCoast(x,z),blend=smooth((z+534)/36)*smooth((-z-360)/38)*smooth((112-abs(x-604))/42);if(blend===1)return q}
