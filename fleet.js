@@ -12,6 +12,7 @@ fleet.push({...cast[31].vu,id:82,hero:31,owner:'Superman',ownerCharacter:'Superm
 fleet.push({...cast[30].vu,id:81,hero:30,owner:"Magneto",ownerCharacter:"Magneto",universe:"Marvel",subcategory:"Marvel > X-Men",category:"land",physicsBranch:"road",vehicleClass:"Road / Magnetic Drive",sea:false,w:1.46,l:1.82,dial:"polarity",isUnlocked:true})
 fleet.push({...cast[32].vu,hero:32,dial:'batcomputer',w:1.26,l:3.37,sea:false})
 fleet.push({...cast[33].vu,hero:33,dial:"monastery",sea:false,w:.7,l:1.34})
+fleet.push({...cast[34].vu,dial:'ribbon',sea:false,w:1.055,l:2.87})
 export const byId=new Map(fleet.map(v=>[v.id,v]))
 let list=[],index=0
 export function browse(p,sea){list=fleet.filter(v=>(v.id===24||unlocked(p,v.hero))).sort((a,b)=>Number(b.sea===sea)-Number(a.sea===sea)||a.name.localeCompare(b.name));index=0;return list[0]?.id??0}

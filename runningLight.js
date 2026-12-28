@@ -25,7 +25,7 @@ function indicators(p,t,dt){
   if(direction===i*2-1)set(kit[1+i*4],on?18:.36,on?5:0)
  }
 }
-function install(t){direction=phase=straight=litSide=0;if(t.motorArt===84){mount(t,0,1,-1.354,[.15,.15,.02],[.96,.1,75],30,.49,-.1);return}if(t.motorArt===80){mount(t,0,.887,-.915,[.11,.018,.006],white,42,.49,-.088);mount(t,0,1.076,1.019,[.125,.009,.006],red,2,.87,0,Math.PI);return}if(t.motorArt===44){
+function install(t){direction=phase=straight=litSide=0;if(t.motorArt===85){for(let s of [-1,1]){mount(t,s*.725,.72,-2.84,[.4,.157,.032],[.98,.094,78],46,.46,-.09);mount(t,s*.57,.704,2.81,[.82,.13,.026],red,2,.87,0,Math.PI)}return}if(t.motorArt===84){mount(t,0,1,-1.354,[.15,.15,.02],[.96,.1,75],30,.49,-.1);return}if(t.motorArt===80){mount(t,0,.887,-.915,[.11,.018,.006],white,42,.49,-.088);mount(t,0,1.076,1.019,[.125,.009,.006],red,2,.87,0,Math.PI);return}if(t.motorArt===44){
  // RC sticker faces end at -.5435 / +.544 in chassis coordinates.
  for(let side of [-1,1]){
   mount(t,side*.157,.155,-.544,[.063,.018,.004],white,9,.52,-.075)
@@ -61,7 +61,7 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
  if(car&&k){flash=!flash;if(!flash)siren=false}
  if(t&&(l||car&&(j||k)))sound('cdn/sfx-vintage-dashboard-toggle-switch-click.mp3',t,{gain:.45})
  if(t)t.policeCall=siren;if(siren&&!wail)wail=sound('cdn/value.d6836da20c6c441d9457aa86afc872c3c2e6217fc7d11d1ef55cca0f7e318671.mp3',t,{loop:true,gain:.68});if(!siren&&wail){wail.stop(.2);wail=null}
- if(!t)return;if(t.motorArt===84){set(kit[0],lamps?3:0,lamps?51+4*Math.sin(time.now*47):0);return}if(t.motorArt===80){let u=t.modular?.gap||0,g=.37*u*u*(3-2*u);kit[0].at.z=-.915-g;kit[1].at.z=1.019+g;set(kit[0],lamps?3:0,lamps?80:0);set(kit[1],v.brake.held?8:2,v.brake.held?1:.12);return}if(t.motorArt===30){if(kit[4]?.fx?.emit)kit[4].fx.emit.smoke=.057+.096*Math.min(1,Math.abs(speed)/16);for(let i of [0,2]){set(kit[i],lamps?4:0,lamps?58:0);set(kit[i+1],v.brake.held?9:1,1)}return}
+ if(!t)return;if(t.motorArt===85){for(let i of [0,2]){set(kit[i],lamps?4:1,lamps?94:22);set(kit[i+1],t.goldBrake?9:lamps?3:0,t.goldBrake?2:lamps?.26:0)}return}if(t.motorArt===84){set(kit[0],lamps?3:0,lamps?51+4*Math.sin(time.now*47):0);return}if(t.motorArt===80){let u=t.modular?.gap||0,g=.37*u*u*(3-2*u);kit[0].at.z=-.915-g;kit[1].at.z=1.019+g;set(kit[0],lamps?3:0,lamps?80:0);set(kit[1],v.brake.held?8:2,v.brake.held?1:.12);return}if(t.motorArt===30){if(kit[4]?.fx?.emit)kit[4].fx.emit.smoke=.057+.096*Math.min(1,Math.abs(speed)/16);for(let i of [0,2]){set(kit[i],lamps?4:0,lamps?58:0);set(kit[i+1],v.brake.held?9:1,1)}return}
  let gas=Math.max(-1,Math.min(1,p.walk.move.forward+Number(v.rt.held)-Number(v.lt.held))),brake=v.brake.held||gas*speed<-.1,reverse=speed<-.14||speed<=0&&gas<0
  if(t.motorArt===44){
   for(let i of [0,2]){

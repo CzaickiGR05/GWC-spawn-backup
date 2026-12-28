@@ -158,3 +158,7 @@ Object.assign(bruce.vu,{name:'Batmobile',id:83,vuId:83,ownerCharacter:'Batman',u
 bruce.vehicle='Batmobile';bindBat(cast)
 import {rides as chariotLines} from './chipVoices'
 for(let [i,line,path] of chariotLines){let h=cast[i];if(h?.isSpeaking){let d=h.dialogue;d.vuReactions[84]=[line];d.clips[line]=path}}
+
+import {lux} from './luxLines'
+Object.assign(cast[34].vu,{id:85,vuId:85,hero:34,ownerCharacter:'Ramses',universe:'Nacho Libre',category:'land',vehicleClass:'Land',physicsBranch:'road',isImplemented:true,status:'implemented',isUnlocked:true});cast[34].vehicle=cast[34].vu.name
+for(let [i,line,path] of lux){let h=cast[i];if(h?.isSpeaking){h.dialogue.vuReactions[85]=[line];h.dialogue.clips[line]=path}}
