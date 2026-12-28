@@ -1,3 +1,4 @@
 export const schema='bool',local=true,pointerEvents='none'
+export const bounds=26
 export function mesh(m){for(let n=0;n<72;n++){m.vertex(0,0,0);for(let a of [n,n+1])m.vertex(12*Math.sin(a*Math.PI/36),0,12*Math.cos(a*Math.PI/36))}}
 export const shader=`fn fragment(c:VertexOutput)->vec4f{let p=c.at.xz-vec2f(at_x(c.thing),at_z(c.thing));let r=c.at-camera.at;let uv=fract(p/3.2+.5)-.5;let h=vec2u((p+13.)*290.);let f=.76+.13*sin(camera.time*41.)+.18*hash(h.x,h.y).x;let a=abs(uv);let d=max(a.x,a.y);var col=vec3f(.78,.68,.32)*f;if d<.389{let ray=r.xz/max(.01,abs(r.y));let dep=(vec2f(1.245)-sign(ray)*uv*3.2)/max(abs(ray),vec2f(.0001));let z=min(dep.x,dep.y);col=vec3f(.32,.265,.115)*f*exp(-2.*z)*select(.54,1.,dep.x>dep.y); }return vec4f(col,1.);}`
