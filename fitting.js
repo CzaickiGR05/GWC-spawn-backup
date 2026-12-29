@@ -225,7 +225,7 @@ import {goblin} from './osborn'
 // Single optical bench shared across directories. Never photograph a neighboring rig.
 const editions=new Map(),retry=new Map()
 let job=null,revision=0
-const keyOf=(i,t)=>'studio-face-1:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
+const keyOf=(i,t)=>'studio-face-2:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
 export function standardPrint(i,t){let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
 function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
 function frameFor(i,t){
@@ -257,7 +257,7 @@ function expose(owner,tiles){
 }
 async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  try{
- if(!j.warmed){j.warmed=true;let warm=await createImageBitmap(canvas,{hud:false});warm.close();j.frames=0;return}
+ if((j.warmed||0)<([7,12].includes(j.i)?2:1)){j.warmed=(j.warmed||0)+1;let warm=await createImageBitmap(canvas,{hud:false});warm.close();j.frames=0;return}
  let im=await createImageBitmap(canvas,{hud:false});if(job!==j){im.close();return}
  let sheet=new OffscreenCanvas(512,512),ctx=sheet.getContext('2d'),sx=im.width/W,sy=im.height/H
  ctx.drawImage(im,(x-l/2)*sx,(y-l/2)*sy,l*sx,l*sy,0,0,512,512);im.close()
