@@ -1,3 +1,4 @@
+import {ground as mogoGround} from "./mogo"
 import {sound} from 'lib/sound'
 import {raycast} from 'lib/ray'
 import {pavement} from './chassis'
@@ -14,7 +15,7 @@ for(let tag of ['motorArt','cape','strand'])for(let o of near(t,10,tag)){if(o===
 for(let o of foes())if(check(o?.at)){let b=o.at;realmHit(p,b.x,b.y+.8,b.z,1,60,true,false,false,o);if(o.at){o.at.x-=s*3;o.at.z-=c*3}impact=true}
 if(impact){spark(t,x,-6);sound('cdn/sfx-heavy-metallic-alloy-impact-clang.mp3',t)}}
 export function vtol(p,t,d,engine,use){if(!t.kryptonJet){t.kryptonJet={};return}let h=t.kryptonJet,v=p.voyage,a=t.at,i=v.hero,r=h.fit=[19,21,22].includes(i)?1:[11,12,17].includes(i)?2:i===2?3:i===18?4:0,now=time.now,k=p.skyKeys,b=p.podKeys,touch=pointer.touch,press=i=>keys[i].press.pressed,held=i=>keys[i].press.held
-live=t;let skip=o=>o===p||o===t||o.at?.parent===t||o.at?.parent===p||o.water?.body,ground=(x,z)=>max(-1.32,pavement(x,z,a.y),raycast([a.space,x,a.y+.57,z],[0,-1,0],5,skip)?.y??-1000)+.21
+live=t;let skip=o=>o===p||o===t||o.at?.parent===t||o.at?.parent===p||o.water?.body,ground=(x,z)=>a.space===21&&a.y>2240?mogoGround(x,z)+.21:max(-1.32,pavement(x,z,a.y),raycast([a.space,x,a.y+.57,z],[0,-1,0],5,skip)?.y??-1000)+.21
 let y=ground(a.x,a.z),alt=max(0,a.y-y),speed=t.roadV||0
 if(use||press(9)){if(alt<.48&&abs(speed)<2)p.exiting=true;else t.autoland=true}
 let u=p.climb=max(0,min(1,(p.climb??1)+d*(p.exiting?-1:1)/1.5)),q=min(1,max(0,(u-.15)/.67));h.roof=min(1,u*4,(1-u)*5);p.at=[t,-2.85*(1-q),[1.05,1.63,1.11,1.46,1.2][r]+1.54*sin(q*Math.PI),[.16,0,.28,.08,.18][r]];p.rotation=[0,0,0];if(p.exiting&&!u)return true

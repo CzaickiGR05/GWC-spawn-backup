@@ -2,7 +2,7 @@ import {height,vents} from './living'
 import {sound} from 'lib/sound'
 let back=false,ball,B,music=[],pulse=-99,launch=0,arrivals=0,entry=false
 const H=Math.hypot,unit=v=>v.map(x=>x/H(...v)),cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d],hide='display:none',key=spawn({style:hide,text:'',press:{}}),mix=['cdn/music-majestic-ethereal-emerald-orchestra-harp-strings-loop.mp3','cdn/sfx-high-altitude-wind-rushing-loop.mp3','cdn/sfx-deep-space-cosmic-hush-loop.mp3','cdn/sfx-waterfall-jungle-birds-loop.mp3','cdn/sfx-desert-wind-loop.mp3','cdn/sfx-slow-deep-heartbeat-loop.mp3']
-export function ground(x,z){if(!B)return 2412;x-=ball.at.x;z-=ball.at.z;let n=unit(B[1].map((v,i)=>112*v+x*B[0][i]+z*B[2][i]));return 2300+height(n)}
+export function ground(x,z){if(!B||!ball)return 2412;x-=ball.at.x;z-=ball.at.z;let n=unit(B[1].map((v,i)=>112*v+x*B[0][i]+z*B[2][i]));return 2300+height(n)}
 function roll(x,z){let [r,u,b]=B;u=unit(u.map((v,i)=>112*v+x*r[i]+z*b[i]));let k=r.reduce((t,q,i)=>t+q*u[i],0);r=unit(r.map((q,i)=>q-k*u[i]));B=[r,u,cross(r,u)]}
 export function step(dt){let p;for(let q of having('voyage','player'))if(q.player===me)p=q
 key.style=hide;let a=p?.at,v=p?.voyage,y=a?.space===21?a.y:0,m=p?.motion.move,t=time.now
@@ -22,8 +22,8 @@ let [r,u,b]=B;ball.rotation=[Math.asin(-u[2]),Math.atan2(r[2],b[2]),Math.atan2(u
 if(entry){mainCamera.eye.look.tilt+=((y<2460?.38:-.94)-mainCamera.eye.look.tilt)*Math.min(1,dt*4);a.y=Math.max(floor,y-47*dt);m.vy=0;if(car)car.at.y=a.y;if(y<=floor+.3){entry=false;if(fly)fly.fly=false}}
 else if(y>2560){back=true;let [x,z]=p.homeDC||[-180,-16];p.at=[21,x,2175,z];if(car)car.at=[21,x,2175,z];m.vy=-45;return}
 if(t<launch){a.x-=Math.sin(p.rotation.y)*22*dt;a.z-=Math.cos(p.rotation.y)*22*dt}
-if(a.y<floor-1.6&&m.vy<=0&&!car||!m.airborne&&!car){if(a.y<floor-1.6)a.y=floor;m.vy=0;m.airborne=false;m.stands=true;if(vents.some(w=>H(...w.map((q,i)=>q-n[i]))<.043)){m.vy=24;launch=t+1.6;m.airborne=true}}
+if(!m.airborne&&!car||a.y<2380&&!car){if(a.y<2380)a.y=floor;m.vy=0;m.airborne=false;m.stands=true;if(vents.some(w=>H(...w.map((q,i)=>q-n[i]))<.043)){m.vy=24;launch=t+1.6;m.airborne=true}}
 
-if(d<(n[1]>0?13:6)&&Math.abs(y-floor)<3&&t-pulse>2){key.style='position:absolute;bottom:24%;left:50%;transform:translateX(-50%);padding:14px;background:#051b21ef;color:#9cffcc;font:bold 15px Arial;border:1px solid #53cd92;border-radius:9px;z-index:40';key.text=(pointer.touch?'Tap':v.padCheck.label?'△':'E')+(n[1]>0?'  Recharge':'  Resonate');if(key.press.pressed||v.use.pressed){pulse=t;sound('cdn/sfx-resonant-emerald-crystal-wave.mp3');if(n[1]>0){sound('cdn/value.7a6b1cf148d3e53d833d400f558bbffef7012e1d80f43d34d8efc8d8e6afa9f3.mp3',null,{group:'voice',rate:.76});if(v.hero===40){v.charge=100;p.ringState.power=100}}}}
+if(d<(n[1]>0?13:6)&&Math.abs(y-floor)<4&&t-pulse>2){key.style='position:absolute;bottom:24%;left:50%;transform:translateX(-50%);padding:14px;background:#051b21ef;color:#9cffcc;font:bold 15px Arial;border:1px solid #53cd92;border-radius:9px;z-index:40';key.text=(pointer.touch?'Tap':v.padCheck.label?'△':'E')+(n[1]>0?'  Recharge':'  Resonate');if(key.press.pressed||v.use.pressed){pulse=t;sound('cdn/sfx-resonant-emerald-crystal-wave.mp3');if(n[1]>0){sound('cdn/value.7a6b1cf148d3e53d833d400f558bbffef7012e1d80f43d34d8efc8d8e6afa9f3.mp3',null,{group:'voice',rate:.76});if(v.hero===40){v.charge=100;p.ringState.power=100}}}}
 ball.color=[t-pulse<1?t-pulse:0,Math.max(0,.5-(t-pulse)/20),0]
 }
