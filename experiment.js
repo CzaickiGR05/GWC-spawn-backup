@@ -13,7 +13,7 @@ let fire=I.fire&&!j.fire,orange=v.focusGun.pressed||v.lt.pressed||hud[2].press.p
 if((v.reload.pressed||hud[3].press.pressed)&&!I.ultimate){shutSound(g);clear(j);return}
 if(j.cube?.at&&!j.cube.ballast){if(j.hold===j.cube)j.hold=null;if(j.thrown===j.cube)j.thrown=null;destroy(j.cube);j.cube=null}
 if(j.hold?.at&&(I.trick||fire)){if(j.hold===j.cube){
- let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55),passable:false});j.armed=t+3;j.spin=[-4*z,1.35,4*x]
+ let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:fire?D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55):[m.x*.45,0,m.z*.45],passable:false});j.armed=t+3;j.spin=fire?[-4*z,1.35,4*x]:[.35,.1,.28]
 }else{j.thrown=j.hold;j.vel=D.map(x=>x*32)}j.hold=null;fire=false;play(shot,.85)}else if(I.trick){let hit=raycast([s,...O],D,14,p),o=hit?.thing;j.hold=o&&(o.physics?.body&&!o.player&&!o.motorArt||targets().some(b=>b.o===o&&(b.box||o.silkStop>t)&&!b.fish))?o:j.cube?.at?j.cube:(j.cube=spawn({ballast:true,at:at(0,1),size:[.84,.84,.84],rotation:[0,r,0],passable:true}));j.thrown=null;play('cdn/sfx-mechanical-claw-click.mp3')}
 let dist=8;for(let q of g)if(q)dist=Math.min(dist,H(...sub(q.a,A)))
 let bed=dist<7?'cdn/portal-ambient-loop-scifi-hum-mgt190aq.mp3':j.hold?.at?'cdn/sfx-quiet-electronic-shimmer-hum-loop.mp3':null
@@ -40,11 +40,11 @@ for(let q of g)if(q.door&&Math.abs(q.n[1])>.75){let delta=sub(O,q.a),yaw=Math.at
 for(let q of g)for(let o of near(P(q.a),2,'velocity'))if(o!==p&&o!==j.hold&&!o.player&&!o.motorArt)pass(o,pos(o.velocity),false);for(let b of targets())if(!b.fish&&!b.o.crimeAuto)pass(b.o,[0,0,0],false)}
 if(j.cube?.velocity&&j.hold!==j.cube&&j.cube.at.space===s){
  let o=j.cube,V=pos(o.velocity),a=pos(o.at),spin=j.spin||[0,0,0],ground=false
- V[1]-=15*dt
+ V[1]-=9.81*dt
  for(let i of [1,0,2]){
  let dir=[0,0,0];dir[i]=Math.sign(V[i]);if(!dir[i])continue
  let h=raycast(P(a),dir,Math.abs(V[i])*dt+.425,o)
- if(h){let force=Math.abs(V[i]);a[i]+=dir[i]*(h.distance-.42);V[i]*=force>2?-.32:0
+ if(h){let force=Math.abs(V[i]);a[i]+=dir[i]*(h.distance-.42);V[i]*=force>2?-.24:0
  if(i===1&&dir[i]<0){ground=true;for(let k of [0,2])V[k]*=Math.exp(-dt*7)}
  if(force>2&&!(j.knock>t)){j.knock=t+.1;sound(boom,o,{gain:Math.min(.5,force*.05)});if(j.armed>t){area(P(a),1.65,32,4);j.armed=0}}}
  else a[i]+=V[i]*dt

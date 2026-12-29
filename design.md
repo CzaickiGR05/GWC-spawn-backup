@@ -884,3 +884,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-29 — Chell’s stiff sine run replaced with speed-linked recovery, knee drive, shoulder counterturn and bank. Run Flex tunes motion without changing speed.
 2026-12-29 — Companion Cube: replace stopped ray projectile with weighted rigid box, damped spin and rebound. Six raised heart medallions, pink seams and corner pads from supplied cube reference.
 2026-12-29 — Probe the entire portal rim and search nearby supported placements, orient horizontal ovals with aim and prevent overlap. Held cube no longer obstructs the camera; swept throws use gravity, spin, rebound and friction. Preserve Chell’s wardrobe slot on her studio rig.
+2026-12-29 — G again sets the cube down under gravity; primary fire throws. Distinct placement because creator saw a floating cube.
