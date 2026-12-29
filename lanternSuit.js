@@ -1,3 +1,4 @@
+import {gaze} from "./steadyGaze"
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const local=true,schema='u8',shader=material({}, {},0,{fragment:`let l=dot(s.normal,normalize(vec3f(-.45,.75,-.53)));let edge=abs(dot(s.normal,normalize(camera.at-c.at)));let base=s.color;s.color*=.23;s.emissive+=base*select(select(.29,.84,l>-.12),1.22,l>.64)+vec3f(.12,.22,.18)*select(0.,.65,edge<.29);if(edge<.145){s.color*=.07;s.emissive*=.055;}`})
@@ -29,7 +30,7 @@ for(let j=0;j<16;j++){let u=.046+j*.059;col(['#4a2920','#39201a','#41221c'][j%3]
 lock([[.028,.169,-.087],[-.018,.252,-.124],[-.078,.222,-.051],[-.093,.18,-.031]],.017,.011,'#45241b','#955731')
 lock([[.028,.169,-.087],[-.006,.231,-.131],[-.071,.207,-.075],[-.082,.161,-.053]],.009,.006,'#341917','#784125')
 }
-if(i===4)for(let s of [-1,1]){let p=[[.009,.105,-.104],[.057,.119,-.092],[.046,.103,-.097],[.025,.099,-.104]].map(([x,y,z])=>[x*s,y,z]);col(W);g.quad(...p);cut(D,p.slice(0,2),[.002,.003])}
+if(i===4)gaze(g,1)
 if(i===5){function lip(u,v){let x=2*u-1,z=-.095+.011*x*x,y=.039+.004*x+.004*x*x,w=1-x*x;return [.031*x,y+w*v,z]}
 for(let [c,low,hi] of [['#d98251',-.008,0],['#401c1d',-.003,.002],['#fff1dc',-.0013,.001]]){col(c);g.parametric((u,v)=>{let q=lip(u,low+(hi-low)*v);q[2]-=c==='#401c1d'?.001:c==='#fff1dc'?.0017:0;return q},24,2)}}
 if(i===6)oval(B,0,0,0,.157,.118,.113)
