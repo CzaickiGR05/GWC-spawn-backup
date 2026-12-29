@@ -44,7 +44,7 @@ export function smashDC(t,n,vx=0,vz=0,h=null){let type=shell(t);if(type==='rotor
  s.n+=n;s.x+=max(-26,min(26,vx))/mass;s.z+=max(-26,min(26,vz))/mass;s.spin+=max(-5,min(5,((bx*vz-bz*vx)/l*.37+power*1.6)/mass));s.y=max(s.y,s.water?0:power*3.86);s.rx+=Math.sign(z)*power*.19;s.rz-=Math.sign(x)*power*.23;s.last=time.now
  let wear=min(1,s.n/hp);s.panel??={length:l,height,nose:0,tail:0,left:0,right:0,roof:0};let key=abs(z)/l>abs(x)/w*.75?(z>0?'nose':'tail'):x<0?'left':'right';s.panel[key]=min(1,s.panel[key]+power*2);s.panel.wear=wear;s.panel.roof=max(s.panel.roof,h&&h.y-a.y>height*.7?power*1.4:wear*.52);t.bentDC=s.panel
  if(!(s.clang>time.now)){s.clang=time.now+.17;let q=h?[21,h.x,h.y,h.z]:[21,a.x,a.y+min(1,height*.64),a.z];debris(q,n,vx,vz,s.water?1:0);sound('cdn/sfx-heavy-dull-vehicle-body-collision.mp3',q,{gain:min(.95,.35+power),rate:1.21-power*.54});if(wear>.43)sound('cdn/sfx-small-glass-crack-tinkling-shards.mp3',q,{gain:.56})}
- if(wear>=1&&!s.ruined){s.ruined=true;s.bank=s.air?1.4:s.water?.44:abs(x)>.63||n>112?Math.sign(x||1)*PI:0;blast(t,s)}
+ if((wear>=1||type==='airship')&&!s.ruined){s.ruined=true;s.bank=s.air?1.4:s.water?.44:abs(x)>.63||n>112?Math.sign(x||1)*PI:0;blast(t,s)}
  return true}
 export function blastDC(x,y,z,r,n){for(let t of near([21,x,y,z],r+8,'dcForm')){let u=shell(t);if(!u||u==='rotor')continue;let a=t.at,X=a.x-x,Z=a.z-z,D=max(.1,H(X,Z,a.y+1-y));if(D<r+sizes[u][0]){let f=min(1,1-D/(r+sizes[u][0])+.21);smashDC(t,n*f,X*f*12/D,Z*f*12/D,{x,y,z})}}}
 export function carStrike(t,X,Z,a,v,u,def){if(t.at.space!==21||H(v,u)<1.3)return 1;let x=-sin(a)*v+cos(a)*u,z=-cos(a)*v-sin(a)*u,force=1
