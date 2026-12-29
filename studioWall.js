@@ -2,6 +2,7 @@ export const local=true,schema='bool',vertexCount=6
 export const shader=`
 fn vertex(v:VertexInput,k:Thing)->VertexOutput{var o:VertexOutput; o.at=toWorld(vec3f(quad(v.vertexIndex)-.5,0.),k);return o;}
 fn fragment(c:VertexOutput)->vec4f{
+ if(size_y(c.thing)<10.){return vec4f(.0052,.0194,.0423,1.);}
  let uv=c.pixel.xy/camera.resolution;
  let q=(uv-vec2f(select(.535,.25,camera.resolution.x<camera.resolution.y),.452))*vec2f(camera.resolution.x/camera.resolution.y,1.);
  if(size_y(c.thing)==164.){

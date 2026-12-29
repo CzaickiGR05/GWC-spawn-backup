@@ -157,7 +157,7 @@ export function displayRig(slot,i,skin,point,height,turn,space=5){
  }
  return [space,x,base,z]
 }
-export function cleanup(s){if(s.duskBust)drop(s.duskBust);if(s.snowBust)drop(s.snowBust);for(let a of s.liveHeads||[])drop(a);if(s.beam)destroy(s.beam);if(s.toast){destroy(s.toast);s.toast=null}drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
+export function cleanup(s){if(job?.owner===s)retire();if(s.duskBust)drop(s.duskBust);if(s.snowBust)drop(s.snowBust);for(let a of s.liveHeads||[])drop(a);if(s.beam)destroy(s.beam);if(s.toast){destroy(s.toast);s.toast=null}drop(s.actor);drop(s.photo);if(s.disc)destroy(s.disc);if(s.cyclo)destroy(s.cyclo);s.closed=true}
 const headshots={batman_saga:'cdn/value.030d62c07b5c781d65795f8250f00069ce3b3b67934395b8f2e3b46fd7d835d1.webp',"brody_beach": "cdn/value.be340c8e945aa17c1732f8a59a299c851726487f4d6efec5a51690d7ee2d3f59.webp", "quint_town": "cdn/value.4dc359435deb65201e5d78fcf1b88d17ab4b6e3553bbf4660647f6c5beea0a6b.webp", "cyclops_doomsday": "cdn/value.98c399ee863de70b496d6865699dee2418234bb0ba367034779d97d79e3b43ee.webp", "captain_america_comics_cap_wolf": "cdn/value.c5b5b63b4544e97c5c8e5709e625f6ac502588250e3e1d263e3905c87b9c0ff9.webp", "hulk_mcu_brand_new_day": "cdn/value.bbe763238cd5190de7999d0aef78b6bd8258ba9939b2fd09467f4b651b0347f5.webp", "standalone_classic": "cdn/value.c351aae6f502465475c7d793b1d21e560ca9ca5aeed8fcf40762c3e6f63ca74c.webp", "standalone_zombie": "cdn/value.48605c220e291035737524a9b4c24ce2b2a57eabcb50669859b587e6f6a37431.webp", "thor_mcu_vanaheim_battle": "cdn/value.b7c3e587979adc2d64e7f78b96c0be7655966b67983a76b00be1b6d5b13405e9.webp", "iron_man_comics_model_2": "cdn/value.6d984a43472b34c8dcbf3189bd09acb06139a7cc24a19774073c48d76807b195.webp", "doctor_doom_fan4stic": "cdn/value.e3ca187dd14947f1a1b5fc5f04e9eaa33acda63499e1fd2e02607a9a15eae5ea.webp", "dp_comics_iconic": "cdn/value.b7c4eb39121702f3a585f90a0bf6e6ba8a39c6a2036ec68d7957838ef506f623.webp", "mk_standalone_viking": "cdn/value.ba24f0a61302a24fe833d5da1f9ab449415bac32534bc9a6e7ed469252682d87.webp", "spiderman_comics_ditko": "cdn/value.a8a09bd3eaa61d2f65d0a3ca2015e166ed9f9636cc0e4775e5aa5b649e73d88f.webp", "superpro_iconic": "cdn/value.6ad4c627fce20ca4a2e4a0e859d142f6308280e2d7942aa9b0c8e517824c68f5.webp", "iron_monger_2008": "cdn/value.32b01f260baaf169fa2de95df6f6da66af5b1f28009b0430e0edd8a7136c1351.webp", "spider_gwen_sv_unmasked": "cdn/value.8f377de864b753447399fbfe8537d4881b48eb07d3b59b0b069364a3df2d2ddc.webp", "green_goblin_1967_cartoon": "cdn/value.d929aae0790be21edcb83a5b8785c4e60ce978da4943ff70e0d7541511d47cb2.webp", "venom_spumc": "cdn/value.45c39f12ac98985540b5f6c7b2b5ea24ff238f95896f54557b4576128be48b40.webp", "jason_nes": "cdn/value.245b2acd6d2211317327a7b4ccdb01b114482e9b7b0904f946042840dbab0c41.webp", "steve_default": "cdn/value.65f5859489260d9f76153ef57182ef0fcc461c95d4d607f96a46b8aff4bb0f51.webp", "scout_purple_soldier": "cdn/value.2178021a96e0e117418090999b6f90ac652579b52e929b7167599418bbae3bf9.webp", "spyro_concept": "cdn/value.dff7a2bc0a74a28b05ac0eb0578007aa315f7610bc7d6116b5d51cf002367e8b.webp"}
 const gallery=new Map([['29:bond_moore_lald_red_tie:royal73','cdn/value.cd4f76c3e6b03a44f7b0f123948a73780d0a34a6a9c2b347f970a8a1fb7b682a.webp'],['27:bond_connery_goldfinger_white_tux','cdn/value.e4bd391148c0b5e17a706918e8d6c319a174e2eaae7bbcd24945247bc30d992c.webp'],['24:the_incredibles:parrWeave3','cdn/value.d9a565a7d1597e2dea30362e99fa971770d36932865b9bb2336c5771aae8b47a.webp']])
 import {pilot} from './testPilot'
@@ -165,7 +165,7 @@ import {survivor} from './therapist'
 import {stalk} from './filament'
 import {pirate} from './limper'
 export function card(i,skin){if(i===41&&skin.slot===1)return "cdn/value.2aac3d8bbd61c974c1038c18aa19602bf7dd1d3c816000860ca551c6f5a57190.webp";if(i===39&&skin.id==='finale_bloody')return 'cdn/value.75679056e625bb90ec4cef8fd374d9829e474b18575e4aec170c43edac7a52c7.jpg';if(i===38&&skin.id==='found_footage_2')return 'cdn/value.22c3144d4949045138754e82df401af4c5e4a7c7fb87ee13b47e2f22478447e8.png';if(i===38&&skin.id==='minecraft')return 'cdn/value.e0a29084d6c3195d9a0be6e02986c69fdba6883d58f1bd8201362f018f1edbd9.jpg';if(i===38&&skin.id==='found_footage_1')return 'cdn/value.e9565175e579b696162c1c562e0675d3b55c51f15058f17f0a42af65fd693620.webp';if(i===36&&skin.slot===1)return 'cdn/value.2d45d2bc7bcbe7ea1f4b2a4c1642519af480797266b90152d949b2f6e44a1b38.webp';if(i===35&&skin.slot>1)return ['cdn/value.5c087302032a36259cc1f4c424f086f3687884e5c7075c5fa7e8cc4853577558.webp','cdn/value.a6ebd393d7bd143c9e46adcd11555224a5c12cb14232bc673a5822e06de7af28.webp','cdn/value.38d0d65f74f56bdf8d5c81c686136ab1cb6e6be9e270098962d9a8239f9691a3.webp'][skin.slot-2];if(i===35&&skin.slot===1)return 'cdn/value.e30861259974b006facd1ec48388f91aeb5cb53fbd2695652ecff781f06fdc9c.webp';return (i!==26&&i!==25&&i!==22&&headshots[skin.id])||gallery.get(i+':'+skin.id+(i===38?':knot2':i===27?':gold4':i===29?':royal73':i===28?':bern3':i===26?':radiant2':i===25?':helenSilk4':i===24?':parrWeave3':i===20?skin.shaderProfile:''))||tileBust(i,skin)||bust(i,skin)}
-export function cardRevision(){return gallery.size+103}
+export function cardRevision(){return gallery.size+700+revision}
 function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.height
  createImageBitmap(canvas,{hud:false}).then(im=>{
  const sheet=new OffscreenCanvas(384,336),ctx=sheet.getContext('2d');let sx=im.width/W,sy=im.height/H
@@ -195,53 +195,9 @@ export function spin(s,dt){
  let at=displayRig(s.actor,i,suit,[0,60+focus,0],focus,turn),r=dragon?2.53:1.94
  if(!s.disc)s.disc=spawn({plinth:true,at,size:[r,r,r],passable:true});s.disc.at=at
  if(s.prismatic)return
- if(s.runway&&[7,13,20].includes(i)){let tile=s.tiles?.find(t=>t.t.dusk),actor=s.duskBust??={},x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0
- if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW){let spot=locate(x,tile.liveY+tile.h/2,.82/tile.w);displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===20?1.36:1.59,Math.PI+Math.atan2(spot[0],-spot[2]),5);if(actor.shield)actor.shield.size=[.001,.001,.001];if(i===13)for(let bit of actor.performer?.bits||[])if(bit.uru===6)bit.size=[.001,.001,.001]}else drop(actor)}
- if(s.runway){let tile=s.tiles?.find(t=>t.t.winter),actor=s.snowBust??={},x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0;if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW){let spot=locate(x,tile.liveY+tile.h/2,(i===16?1.34:i===8?1.12:.87)/tile.w);displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===16?1.92:i===20?1.36:1.533,Math.PI+Math.atan2(spot[0],-spot[2]),5)}else drop(actor);if(s.skin.winter){drop(s.photo);return}}
- if(i===3){
- let portrait=s.tiles?.find(t=>t.t.visualOverride?.cut===96),slot=(s.liveHeads??=[])[1]??={}
- let cx=portrait?portrait.dx+portrait.w/2-(s.slide||0)*s.liveStep:0
- if(portrait&&cx>=s.layout.gx&&cx<=s.layout.gx+s.layout.gridW){let q=locate(cx,portrait.liveY+portrait.h/2,.835/portrait.w);displayRig(slot,3,portrait.t,[q[0]-pos[0],q[1]-pos[1]+60+focus,q[2]-pos[2]],1.468,Math.PI+Math.atan2(q[0],-q[2]),5)}else drop(slot)
- let tile=s.tiles?.find(t=>t.t.id==='spiderman_infinite_responsibility'),actor=(s.liveHeads??=[])[0]??={}
- let x=tile?tile.dx+tile.w/2-(s.slide||0)*s.liveStep:0
- if(tile&&x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW&&!studioPrint(i,tile.t)){
- let y=tile.liveY+tile.h/2,spot=locate(x,y,.68/tile.w)
- displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],1.49,Math.PI+Math.atan2(spot[0],-spot[2]),5)
- }else drop(actor)
- }
- if(i===23||i===24||i===25||i===26||i>=27){
- let heads=s.liveHeads??=[]
- while(heads.length>(s.tiles?.length||0))drop(heads.pop())
- for(let [n,tile] of (s.tiles||[]).entries()){
- let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep,y=tile.liveY+tile.h/2,spot=locate(x,y,(i===41?tile.t.slot>=3?.97:.45:i===40?.52:i===39?.5:i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===26?.92:i===24?1.17:.62)/tile.w),actor=heads[n]??={}
- if(i===36)actor.bustOnly=true;if(x<s.layout.gx||x>s.layout.gx+s.layout.gridW){drop(actor);continue}
- displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===41?([0,1.39,1.39,1.11,1.29,.96][tile.t.slot]):i===40?1.531:i===39?1.496:i===38?2.49:i===37?1.96:i===36?2.68:i===35?1.484:i===34?1.658:i===33?1.45:i===32?1.71:i===31?1.76:i===30?1.682:i>=27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
- }
- return
- }
- if(i===13&&s.asgardBatch!==centeredStudio){s.asgardBatch=centeredStudio;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.refresh=true;s.age=0}
- if((i===6||i===7)&&s.centerRevision!==centeredStudio){
-  s.centerRevision=centeredStudio
-  let target=s.hero.skins.find(t=>needsStudio(i,t))
-  if(target&&!centeredStudio.has(target)){drop(s.photo);s.age=0;s.failed.delete(target);s.queue=[target,...s.queue.filter(t=>t!==target)];s.refresh=true}
- }
- if(i===19&&s.scoutBatch!==trailPhotos){s.scoutBatch=trailPhotos;drop(s.photo);s.photo={};s.failed.clear();s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.age=0;s.refresh=true}
- if(!s.photo)s.photo={}
- if(s.runway&&i===23&&!s.drape6){s.drape6=true;s.queue=[...s.hero.skins];s.failed.clear();s.refresh=true}
- if(s.runway&&i===22&&!s.stripeBatch2){s.stripeBatch2=true;s.queue=[...s.hero.skins];s.refresh=true;s.failed.clear()}
- if(s.runway&&i===5&&!s.courtSilver){s.courtSilver=true;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.refresh=true}
- if(s.runway&&s.printBatch!==wardrobePrints){s.failed.clear();s.printBatch=wardrobePrints;s.queue=[s.skin,...s.hero.skins.filter(t=>t!==s.skin)];s.failed.clear();s.refresh=true}
- if((i===40||i===3||i===28&&pointer.touch)&&s.runway&&s.cols){let start=Math.floor(s.first);let want=new Set([s.skin,...s.list.slice(start,start+s.cols+1)]);s.queue=[...want].filter(t=>!(i===3&&t.visualOverride?.cut===96)&&!studioPrint(i,t)&&!s.failed.has(t));if(!s.queue.length)drop(s.photo)}
- while(s.queue[0]?.winter||s.queue[0]?.dusk)s.queue.shift();let next=s.queue[0]
- if(next){
- if((s.runway?studioPrint(i,next):tileBust(i,next))||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
- let ross=i===3&&next.visualOverride?.cut===96;let spot=locate(bx+(needsStudio(i,next)?(i===6?.145:-.023)*bw:0),by,(ross?.72:i===22?.74:i===21?.72:i===20?.82:i===19?(next.slot===4?1.58:1.32):i===18?1.02:i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?(next.visualOverride.poolCut===30?1.14:[20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:(next.quartz||next.lehighRefit)?.71:i===7?.84:i<2?.635:.81)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.11
- if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
- displayRig(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],ross?1.493:i===41?1.39:i===40?1.531:i===39?1.496:i===38?2.49:i===37?1.96:i===22?(next.slot===3?.524:.635):i===21?.53:i===20?1.37:i===19?(next.slot===4?1.45:1.32):i===18?1.475:i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?(next.visualOverride.poolCut===30?1.42:[20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:next.aesir>=11?1.59:next.aesir?1.62:i===13?1.67:(next.quartz||next.lehighRefit)?1.54:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
- s.age=(s.age||0)+(dt||1/80)
- if(i===20&&(s.photo.performer?.cut!==(next.visualOverride.howlettCut||0)||s.photo.performer?.finish!==next.shaderProfile)){drop(s.photo);s.age=0;return}
- if(i===19&&s.photo.performer?.cut!==(next.visualOverride.summitCut||0)){drop(s.photo);s.age=0;return}
- if((!s.photo.performer?.heroForge||s.photo.performer.forged)&&(i!==3||s.photo.performer)&&s.age>(s.runway?(i===3||i===40?.24:.125):.53)&&!pending.has(next)&&mainCamera.at.space===5)shoot(s,next,bx,by,bw)
+ if(s.runway&&s.tiles){
+  let visible=s.tiles.filter(tile=>{let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep;return x>=s.layout.gx&&x<=s.layout.gx+s.layout.gridW})
+  expose(s,visible.map(tile=>({skin:tile.t,i,selected:tile.t===s.skin})))
  }
 }
 
@@ -266,18 +222,48 @@ export function portraitSession(list){
 import {goblin} from './osborn'
 // Live gallery: crop the view into the actor's own cell before caching it.
 
-const lineUp=new Map()
-
-export function rosterBusts(p,tiles){
- let cam=p.prismStage?.cameraAt
- for(let [i,a] of lineUp)if(!cam||!tiles.some(t=>t.i===i&&t.skin===a.skin)){drop(a.actor);a.closed=true;lineUp.delete(i)}
- if(!cam||mainCamera?.at.space!==5)return
- let ready=[]
- for(let {i,skin,x,y,l} of tiles){let a=lineUp.get(i);if(!a){a={actor:{},skin,i,directory:true,start:time.now,age:0,failed:new Set()};lineUp.set(i,a)}
- let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5,1.53][i]||1.5
- let span=i===41?.45:i===40?.52:i===39?.5:i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===25?.595:i===24?1.17:i===22?.74:i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
- let q=locate(x,y,span/l);displayRig(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],i===22&&skin.slot===3?.524:h,Math.PI+Math.atan2(q[0],-q[2]),5)
- let body=a.actor.performer;if(!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>.35&&++a.age>6)ready.push([a,skin,x,y,l])
- }
- if(ready.length&&!pending.size){let job=ready.find(a=>a[0].i===31)||ready.find(a=>a[0].i===29)||ready[(p.captureCursor=(p.captureCursor||0)+1)%ready.length];job[0].age=0;job[0].start=time.now;shoot(...job)}
+// Single optical bench shared across directories. Never photograph a neighboring rig.
+const editions=new Map(),retry=new Map()
+let job=null,revision=0
+const keyOf=(i,t)=>'studio-dec29-b:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
+export function standardPrint(i,t){let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
+function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
+function frameFor(i,t){
+ let height=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5,1.53,1.39][i]
+ let span=[.67,.68,1.82,.68,.83,.83,.68,.73,1.12,.7,.68,1.74,1.4,.79,.7,.75,1.19,.76,.97,1.29,.72,.73,.76,.69,1.08,.61,.69,.64,.64,.64,.68,.67,.74,.68,.81,.64,1.75,.85,1.23,.56,.58,.51][i]
+ if(i===41&&t.slot>2)return [[1.13,.76],[1.24,1.1],[1.04,1.24]][t.slot-3]
+ if(i===22&&t.slot===3)height=.524
+ if(i===36)height=2.68
+ if(/hood|helmet|crown|hat|spectre|knight|cowboy/i.test(t.name))span*=1.14
+ return [height,span]
+}
+export function rosterBusts(p,tiles){if(p.fittingRoom)return;expose(p.prismStage,tiles)}
+function expose(owner,tiles){
+ if(!owner||!tiles.length||owner.closed||!owner.cameraAt||mainCamera?.at.space!==5){retire();return}
+ let live=tiles.filter(({i,skin})=>!standardPrint(i,skin)&&!(retry.get(keyOf(i,skin))>time.now))
+ if(job&&(job.owner!==owner||!live.some(t=>t.skin===job.skin)))retire()
+ if(!live.length)return
+ if(!job){let {i,skin}=live.find(t=>t.selected)||live[0];job={owner,i,skin,actor:{bustOnly:true},frames:0,start:time.now}}
+ let j=job,{i,skin,actor}=j,W=canvas.width,H=canvas.height,tall=W<H,cam=owner.cameraAt
+ let l=Math.min(W*(tall?.68:.325),H*(tall?.256:.52)),x=W*(tall?.5:.235),y=H*(tall?.78:.53),[height,span]=frameFor(i,skin),q=locate(x,y,span/l)
+ let pos=[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],turn=Math.PI+Math.atan2(q[0],-q[2])
+ displayRig(actor,i,skin,pos,height,turn,5)
+ let back=[5,pos[0],pos[1],pos[2]-span*.94]
+ if(!j.back)j.back=spawn({at:back,studioWall:true,passable:true,size:[span*1.48,span*1.45,.01]});j.back.at=back
+ if(actor.shield)actor.shield.size=[.001,.001,.001]
+ if(j.busy||++j.frames<6||time.now-j.start<.14||actor.performer?.heroForge&&!actor.performer.forged)return
+ j.busy=true
+ capture(j,x,y,l,W,H)
+}
+async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
+ try{
+ let im=await createImageBitmap(canvas,{hud:false});if(job!==j){im.close();return}
+ let sheet=new OffscreenCanvas(512,512),ctx=sheet.getContext('2d'),sx=im.width/W,sy=im.height/H
+ ctx.drawImage(im,(x-l/2)*sx,(y-l/2)*sy,l*sx,l*sy,0,0,512,512);im.close()
+ let pixels=ctx.getImageData(146,100,220,220).data,lo=765,hi=0
+ for(let k=0;k<pixels.length;k+=32){let v=pixels[k]+pixels[k+1]+pixels[k+2];lo=Math.min(lo,v);hi=Math.max(hi,v)}
+ if(hi-lo<70)return
+ let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
+ editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
+ }catch(e){j.owner.printError=String(e)}finally{if(job===j){if(!editions.has(key))retry.set(key,time.now+.85);retire()}}
 }
