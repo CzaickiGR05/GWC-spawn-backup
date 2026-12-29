@@ -1,7 +1,7 @@
 import {build,material} from 'lib/mesh'
 import {weighted} from './weighted'
 export {attributes} from 'lib/mesh'
-export const schema='u8',local=true,shader=material({}, {},0,{fragment:`let edge=abs(dot(normalize(camera.at-c.at),c.normal));let uv=c.pixel.xy;let h=step(.81,fract((uv.x+uv.y)*.17));s.lit.color*=select(.075,select(.73-.32*h,1.,edge>.53),edge>.22);`})
+export const schema='u8',local=true,shader=material({}, {},0,{fragment:`let edge=abs(dot(normalize(camera.at-c.at),c.normal));let uv=c.pixel.xy;let h=step(.81,fract((uv.x+uv.y)*.17));s.color*=select(.075,select(.73-.32*h,1.,edge>.53),edge>.22);`})
 export function mesh(m,l,t){build(m,g=>{let k=t.penLab,D='#141528',W='#f3faff',B='#8194ab',F='#ffdac9',R='#b45058',S=Math.sin,C=Math.cos
 function ball(c,x,y,z,a,b,d){g.color(c).sphere([x,y,z],[a,b,d],24)}function line(c,p,r){g.color(c).tube(p,r,10)}function box(c,x,y,z,w,h,d){g.color(c).box([x-w,y-h,z-d],[x+w,y+h,z+d],.003)}
 if(k===1){line(W,[[0,-.08,0],[0,.18,.016],[0,.38,0],[0,.46,0]],[.154,.134,.181,.12]);ball(D,0,.27,-.077,.124,.22,.098);line(F,[[0,.42,0],[0,.604,-.04]],.067);for(let a of [-1,1]){let p=[[a*.17,.515,0],[a*.088,.492,-.171],[a*.185,.346,-.1],[a*.095,.315,-.168],[a*.046,.03,-.154],[a*.005,-.078,-.158],[a*.17,-.068,-.05]];g.color(W).hull([...p,[a*.113,.22,.108],[a*.182,.383,.06]]);line(D,p,.004);g.color(W).tri(p[0],p[1],p[2]);g.tri(p[2],p[3],p[4]);for(let i=0;i<9;i++)line(B,[[a*.11,.18-i*.006,-.124],[a*.15,.15-i*.005,-.087]],.0016)}box(W,.103,.241,-.146,.05,.051,.009);g.color(B).torus([.104,.25,-.157],[0,0,1],.023,.004,8)}
