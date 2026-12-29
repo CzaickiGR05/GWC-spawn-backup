@@ -2,11 +2,14 @@ import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true,shader=material({}, {},0,{fragment:`let rim=pow(max(0.,1.-abs(dot(normalize(camera.at-c.at),s.normal))),3.);let grid=step(.97,max(cos(c.local.y*26.-camera.time*9.),cos(c.local.x*26.)));s.color*=.54;s.emissive*=.45;s.emissive+=vec3f(.05,1.,.2)*(.15+rim+grid*.4);s.alpha=.38+.42*rim+.14*grid;
 let kind=hardLight(c.thing);
+if(kind==17.){s.alpha=.24+.73*rim;s.emissive=vec3f(.13,2.6,.55);}
+if(kind<=4.||kind==7.||kind==8.){s.alpha=.74+.22*rim;s.emissive+=vec3f(.04,.7,.12)*(.5+grid+rim);}
 if(kind==5.){s.alpha=.09+.52*rim+.085*grid;}
 if(kind==15.){s.alpha=.018+.71*rim*rim;s.emissive=vec3f(.04,2.,.36);}
-if(kind==14.||kind==16.){let fade=clamp(size_x(c.thing),0.,1.);s.alpha=fade*fade*.81;s.emissive=mix(vec3f(0.,.96,.29),vec3f(.48,2.4,.93),fade*fade);}
+if(kind==14.||kind==16.){let fade=clamp(size_x(c.thing),0.,1.);s.alpha=fade*fade*.48;s.emissive=mix(vec3f(0.,.96,.29),vec3f(.16,1.9,.55),fade*fade);}
 `}),pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
 export function mesh(m,l,t){build(m,g=>{let i=t.hardLight,S=Math.sin,C=Math.cos;g.color('#12cf53').emissive('#08af42',.53);function box(x,y,z,w,h,d){g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],Math.min(w,h,d)*.15)}function gun(x,y,r){g.cylinder([x,y,.48],[x,y,-1.4],r,r*.82,12);for(let k=0;k<4;k++)g.torus([x,y,-1.32+k*.35],[0,0,1],r,.04)}
+if(i===17){g.sphere([0,0,0],.73,16);g.torus([0,0,0],[1,0,0],1,.045,24);g.torus([0,0,0],[0,1,0],.95,.037,24)}
 if(i===14){for(let R of [.028,.076,.13])g.cylinder([0,0,0],[0,0,-1],R,R,10)}
 if(i===15)g.sphere([0,0,0],1,28)
 if(i===16)for(let s of [-1,1])g.cylinder([0,0,0],[0,s*.19,0],.055,0,5)
