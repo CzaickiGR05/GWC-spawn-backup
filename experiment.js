@@ -42,7 +42,7 @@ else if(fire||orange){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=
    offsets.sort(([a,b],[c,d])=>H(a,b)-H(c,d))
  }
  for(let [u,vv] of offsets){let a=add(add(center,right,u),up,vv),good=true
- if(paired&&H((dx-u)/wide,(dy-vv)/2.55)<.999)continue}
+ if(paired&&H((dx-u)/wide,(dy-vv)/2.55)<.999)continue
  for(let l=-1;l<12;l++){let angle=l*Math.PI/6,edge=l<0?a:add(add(a,right,.822*Math.cos(angle)),up,1.245*Math.sin(angle)),q=raycast(P(add(edge,n,.13)),n.map(x=>-x),.26,p)
  if(!q||Math.abs(q.distance-.168)>.034||dot(n,[q.nx,q.ny,q.nz])<.975||q.thing?.ballast){good=false;break}}
  if(good){place(orange?1:0,a,n);ok=true;break}}
