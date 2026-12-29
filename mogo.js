@@ -18,7 +18,7 @@ if(v.mode!==3)return
 ball.passable=false
 let dx=a.x-ball.at.x,dz=a.z-ball.at.z
 if(H(dx,dz)>.002){roll(dx,dz);ball.at.x=a.x;ball.at.z=a.z}
-let [r,u,b]=B;ball.rotation=[Math.asin(-u[2]),Math.atan2(r[2],b[2]),Math.atan2(u[0],u[1])];let n=unit(u.map((q,i)=>112*q)),d=H(n[0],n[2])*112,floor=ground(a.x,a.z)+p.size.y/2,fly=[40,44].includes(v.hero)?p.ringState:v.hero===31?p.solar:null
+let [r,u,b]=B;ball.rotation=[Math.asin(-u[2]),Math.atan2(r[2],b[2]),Math.atan2(u[0],u[1])];let n=unit(u.map((q,i)=>112*q)),d=H(n[0],n[2])*112,floor=ground(a.x,a.z)+p.size.y/2,fly=[40,44,45].includes(v.hero)?p.ringState:v.hero===31?p.solar:null
 if(entry&&car?.rotor){car.land86=true;car.up86=-24;entry=false}
 if(entry){mainCamera.eye.look.tilt+=((y<2460?.38:-.94)-mainCamera.eye.look.tilt)*Math.min(1,dt*4);a.y=Math.max(floor,y-47*dt);m.vy=0;if(car)car.at.y=a.y;if(y<=floor+.3){entry=false;if(fly)fly.fly=false}}
 else if(y>2560){back=true;let [x,z]=p.homeDC||[-180,-16];p.at=[21,x,2175,z];if(car)car.at=[21,x,2175,z];m.vy=-45;return}
