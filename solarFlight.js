@@ -10,7 +10,7 @@ export function solarFlight(p,m,d,right,forward,r){
  let speed=1
  if(v.hero===40){
   if(!(j.probe>t)){let floor=raycast(p.at,[0,-1,0],120,p);j.clearance=floor?Math.max(0,floor.distance-.9):120;j.probe=t+.07}
-  j.altitude+=((j.clearance||0)-j.altitude)*(1-Math.exp(-5*d))
+  if(!Number.isFinite(j.altitude))j.altitude=0; j.altitude+=((j.clearance||0)-j.altitude)*(1-Math.exp(-5*d))
   speed+= (p.walk.highFlight.value-1)*Math.min(1,Math.max(0,(j.altitude-3)/97))
  }
  const thrust=v.hero===40?j.jet*48*speed:j.jet*(88+254*j.burn**3),f=forward*12*speed+thrust*Math.cos(k),l=right*12*speed
