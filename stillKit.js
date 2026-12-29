@@ -24,7 +24,7 @@ function allowance(w,b,hp,full,n){let key=b.fish?'white':b.o,account=w.caps.get(
  if(b.o.jewel===22&&hp<=25)return 0
  let take=min(n,account.left,max(0,hp-1));account.left-=take;return take}
 export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===38,key=v.hero===41?"lab":v.hero===40?'ringState':v.hero===39?'therapy':life?'germ':'clark',j=p[key]??={},a=p.at,s=a.space,t=time.now,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,x=-sin(r),z=-cos(r),at=(X=0,Y=0,Z=0)=>[s,a.x+X,a.y+Y,a.z+Z]
- if(j.space!==undefined&&s!==j.space)j=p[key]={};j.space=s
+ if(j.space!==undefined&&s!==j.space){if(v.hero===41){for(let q of j.gates||[])if(q){destroy(q.rim);if(q.door)destroy(q.door)}if(j.cube?.at)destroy(j.cube);j.hum?.stop(.1)}j=p[key]={}};j.space=s
  let cached
  function targets(){if(cached)return cached;cached=[]
  for(let o of foes()){if(o?.at?.space!==s||o.valeDead)continue;let big=o.jewel===22,object=!!o.oxHome||s===15;cached.push({o,object,h:big?1.7:object?.25:.96,r:big?1.28:o.crimeAuto?1.72:object?.63:.44,span:big?1:object?.24:.62})}
