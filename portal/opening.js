@@ -42,7 +42,7 @@ function apertureView(w,out){
  out.clip=[...b.n,-dot3(b.n,b.a)-.005];out.scissor=[x0,y0,x1-x0,y1-y0]
 }
 export function seen(w, out) {
-  if(w.aperture)return apertureView(w,out)
+  if(w.portal.window.space)for(let ring of having('ovalGate','at'))if(ring.aperture&&ring.at.space===w.at.space&&Math.hypot(ring.at.x-w.at.x,ring.at.y-w.at.y,ring.at.z-w.at.z)<.08){posed.set(w,new Float64Array(9));return apertureView(ring,out)}
   const p = w.portal.window; let was = posed.get(w); if (was === undefined) posed.set(w, (was = new Float64Array(9)));
   if (!(p.space > 0) || !worldPosition(w, W) || W[0] !== out.at.space) return shut(out);
   let on = lies(w, p.turn, out); for (let i = 0; i < 4; i++) CUT[i] = BOX[i];
