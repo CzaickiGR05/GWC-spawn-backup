@@ -13,16 +13,19 @@ let fire=I.fire&&!j.fire,orange=v.focusGun.pressed||v.lt.pressed||hud[2].press.p
 if((v.reload.pressed||hud[3].press.pressed)&&!I.ultimate){shutSound(g);clear(j);return}
 if(j.cube?.at&&!j.cube.ballast){if(j.hold===j.cube)j.hold=null;if(j.thrown===j.cube)j.thrown=null;destroy(j.cube);j.cube=null}
 if(j.hold?.at&&(I.trick||fire)){if(j.hold===j.cube){
- let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:fire?D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55):[m.x*.45,0,m.z*.45],passable:false});j.armed=t+3;j.spin=fire?[-4*z,1.35,4*x]:[.35,.1,.28]
+ j.recall=null;let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:fire?D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55):[m.x*.45,0,m.z*.45],passable:false});j.armed=t+3;j.spin=fire?[-4*z,1.35,4*x]:[.35,.1,.28]
 }else{j.thrown=j.hold;j.vel=D.map(x=>x*32)}j.hold=null;fire=false;play(shot,.85)}else if(I.trick){let hit=raycast([s,...O],D,14,p),o=hit?.thing;j.hold=o&&(o.physics?.body&&!o.player&&!o.motorArt||targets().some(b=>b.o===o&&(b.box||o.silkStop>t)&&!b.fish))?o:j.cube?.at?j.cube:(j.cube=spawn({ballast:true,at:at(0,1),size:[.84,.84,.84],rotation:[0,r,0],passable:true}));j.thrown=null;play('cdn/sfx-mechanical-claw-click.mp3')}
 let dist=8;for(let q of g)if(q)dist=Math.min(dist,H(...sub(q.a,A)))
 let bed=dist<7?'cdn/portal-ambient-loop-scifi-hum-mgt190aq.mp3':j.hold?.at?'cdn/sfx-quiet-electronic-shimmer-hum-loop.mp3':null
 if(j.hum&&bed!==j.bed){j.hum.stop(.17);j.hum=null}
 j.bed=bed;if(bed){let gain=dist<7?.11*(1-dist/7):.09;if(!j.hum)j.hum=sound(bed,p,{gain,loop:true});else j.hum.gain=gain}
 if(j.hold?.at&&j.hold===j.cube){
- let o=j.cube;j.armed=0;if(!o.passable){let origin=P(pos(o.at));destroy(o);o=j.hold=j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],passable:true})}
+ let o=j.cube;j.armed=0;if(!o.passable){let start=pos(o.at),dist=H(...sub(start,A));j.recall=dist<24&&o.at.space===s?{start,rot:pos(o.rotation),time:t,duration:.33+.043*dist}:null;let origin=P(start);destroy(o);o=j.hold=j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],passable:true})}
  let origin=add(A,[0,1,0],.38),wall=raycast(P(origin),D,2.55,p),goal=add(origin,D,wall?Math.max(.97,wall.distance-.57):1.95),cur=pos(o.at),ease=H(...sub(goal,cur))>4?1:1-Math.exp(-dt*22)
- o.at=P(add(cur,sub(goal,cur),ease));o.rotation=[0,r,0]
+ let pull=j.recall
+ if(pull){let u=Math.min(1,(t-pull.time)/pull.duration),v=u*u*(3-2*u),arc=Math.sin(Math.PI*u),a=add(pull.start,sub(goal,pull.start),v)
+ a[1]+=arc*Math.min(1.45,.31+pull.duration*.72);let diff=r-pull.rot[1];o.at=P(a);o.rotation=[pull.rot[0]*(1-v)+arc*.18,pull.rot[1]+Math.atan2(Math.sin(diff),Math.cos(diff))*v,pull.rot[2]*(1-v)-arc*.09];if(u>=1)j.recall=null
+ }else{o.at=P(add(cur,sub(goal,cur),ease));o.rotation=[0,r,0]}
 }else if(j.hold?.at){j.hold.at=P(add(add(A,[0,1,0],.38),D,1.95));if(j.hold.velocity)j.hold.velocity=[0,0,0]}
 else if(fire||orange){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=raycast(P(O),D,165,p);if(h&&!h.thing?.motorArt&&!h.thing?.player&&h.y>-.18){let n=[h.nx,h.ny,h.nz],center=add(pos(h),n,.038),flat=Math.abs(n[1])>.75,ok=false
  if(Math.abs(n[1])>.9999)n=[0,Math.sign(n[1]),0]
