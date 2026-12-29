@@ -17,7 +17,7 @@ function cycle(v,u){let x=u*v.length,i=Math.floor(x),r=x-i,N=v.length,a=v[(i+N-1
 const pitch=Math.max(-1.12,Math.min(1.15,k*.88+.13*f+lean*.81-.115-.052*run+.028*swing)),gunYaw=.115-twist*.65,cp=C(pitch),sp=S(pitch),cy=C(gunYaw),sy=S(gunYaw)
 const raise=.73+pitch*.65+.065*swing+.12*h,elbow=[.203+.012*run,.407-.26*C(raise),-.26*S(raise)+.026*f]
 function grip(x,y,z){let w=sp*y+cp*(z-.188);return [elbow[0]+cy*x+sy*w,elbow[1]+cp*y-sp*(z-.188),elbow[2]+cy*w-sy*x]}
-function bone(id,a,b,len){let x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],L=Math.hypot(x,y,z),q=put(id,hip,...a,Math.atan2(-z,Math.hypot(x,y)),0,Math.atan2(x,-y));q.size=[1,L/len,1];return q}
+function bone(id,a,b,len){let x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],L=Math.hypot(x,y,z),q=put(id,hip,...a,Math.atan2(-z,-y),0,Math.atan2(x,Math.hypot(y,z)));q.size=[1,L/len,1];return q}
 for(let s of [-1,1]){
  let u=(phase+(s<0?.5:0))%1,reach=cycle([.32,.09,-.21,-.49,-.59,-.47,-.16,.19,.51,.61,.54,.43],u),bend=cycle([.39,.59,.61,.42,.58,1.04,1.48,1.69,1.64,1.28,.84,.48],u)
  let knee=.1*(1-weight)+bend*weight*(.76+.24*flex),push=reach*weight*(.81+.19*flex)
