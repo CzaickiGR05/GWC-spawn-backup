@@ -225,7 +225,7 @@ import {goblin} from './osborn'
 // Single optical bench shared across directories. Never photograph a neighboring rig.
 const editions=new Map(),retry=new Map()
 let job=null,revision=0
-const keyOf=(i,t)=>'studio-dec29-c:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
+const keyOf=(i,t)=>'studio-dec29-d:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
 export function standardPrint(i,t){let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
 function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
 function frameFor(i,t){
@@ -233,7 +233,7 @@ function frameFor(i,t){
  let span=[.67,.68,1.82,.68,.83,.83,.68,.73,1.12,.7,.68,1.74,1.4,.79,.7,.75,1.19,.76,.97,1.29,.72,.73,.76,.69,1.08,.61,.69,.64,.64,.64,.68,.67,.74,.68,.81,.64,1.75,.85,1.23,.56,.58,.51][i]
  if(i===41&&t.slot>2)return [[1.18,.82],[1.24,1.1],[1.04,1.24]][t.slot-3]
  if(i===22&&t.slot===3)height=.524
- if(i===36)height=2.68
+ if(i===36)height=2.44; if(i===2)span=1.15;if(i===21)span=.92
  if(/hood|helmet|crown|hat|spectre|knight|cowboy/i.test(t.name))span*=1.14
  return [height,span]
 }
@@ -251,7 +251,7 @@ function expose(owner,tiles){
  let back=[5,pos[0],pos[1],pos[2]-span*.94]
  if(!j.back)j.back=spawn({at:back,studioWall:true,passable:true,size:[span*1.48,span*1.45,.01]});j.back.at=back
  if(actor.shield)actor.shield.size=[.001,.001,.001]
- if(j.busy||++j.frames<4||time.now-j.start<.105||actor.performer?.heroForge&&!actor.performer.forged)return
+ if(j.busy||++j.frames<11||time.now-j.start<.32||actor.performer?.heroForge&&!actor.performer.forged)return
  j.busy=true
  capture(j,x,y,l,W,H)
 }
