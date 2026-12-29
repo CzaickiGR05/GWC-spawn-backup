@@ -5,11 +5,11 @@ export {attributes} from 'lib/mesh'
 export const local=true,schema='u16',shader=material({}, {},0,{fragment:`let suit=floor(sectorSuit(c.thing)/20.);if(suit==16.){
 let id=sectorSuit(c.thing)%20.;let q=c.local;let x=abs(q.x);
 if(id==1.||id>5.){
-let chest=id==1.;let shoulder=id==7.;let leg=id==12.;let phase=select((q.x+q.z)*670.+sin(q.y*22.)*6.+q.y*91.,(q.y-.43*x+.016*sin(34.*x+q.y*16.))*600.,chest);
+let chest=id==1.;let shoulder=id==7.;let leg=id==12.;let phase=select((q.x+q.z)*670.+sin(q.y*22.)*6.+q.y*91.,(q.y-.35*x+.009*sin(34.*x+q.y*16.))*1560.,chest);
 let field=select(select(select(1.-smoothstep(-.34,-.24,q.y),.08,leg),smoothstep(-.15,.012,q.y),shoulder),1.-smoothstep(.08,.19,x-.14*q.y),chest);
 let strength=select(field,1.,id==6.||id==9.||id==10.||id==11.||id==14.);
 let wire=pow(.5+.5*cos(phase),6.)*(1.-smoothstep(.8,3.5,fwidth(phase)));let pulse=.5+.5*sin(camera.time*2.7+q.y*30.+x*8.);
-if(length(s.emissive)<.1&&!(chest&&q.z<-.151&&length(vec2f(q.x,q.y-.334))<.079)){s.color=mix(vec3f(.004,.009,.013),vec3f(.005,.116,.058),strength)*(.62+wire*.96+.27*sin(phase*.32));s.emissive+=vec3f(.005,.14,.062)*wire*(.12+pulse)*strength;s.roughness=.39-wire*.19;s.metalness=.32;}
+if(length(s.emissive)<.1&&!(chest&&q.z<-.151&&length(vec2f(q.x,q.y-.334))<.079)){s.color=mix(vec3f(.004,.009,.013),vec3f(.005,.116,.058),strength)*(.62+wire*.62+.11*sin(phase*.32));s.emissive+=vec3f(.005,.14,.062)*wire*(.12+pulse)*strength;s.roughness=.39-wire*.19;s.metalness=.32;}
 }else{s.color*=.96+.08*fract(sin(dot(q,vec3f(5432.,7391.,9911.)))*123.);}
 }else if(suit>=17.){
 let part=sectorSuit(c.thing)%20.;let p=c.local;let grit=fract(52.982*fract(dot(p,vec3f(57.321,913.631,344.223))))-.5;
