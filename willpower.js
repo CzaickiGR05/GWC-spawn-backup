@@ -1,3 +1,4 @@
+import {smashDC as hitDirigible} from "./impactDC"
 import {equipped} from './outfits'
 import {hal} from './hal'
 import {sound} from 'lib/sound'
@@ -34,6 +35,12 @@ if(I.fight&&!j.down){if(m.airborne&&!m.stands){j.down=t;j.fly=false;play('cdn/sf
 if(j.swing>t){let l=(t+.445-j.swing)/.445,h=sin(l*3.14),n=j.combo;fx(n+1,forward(.69+h*(n===1?.25:n===2?3:1.47),.4+n*.1,.41),min(1.13,.35+h*2),.05,[0,r+(n===1?3*l-1.5:0),0]);if(l>.41&&!j.hit){j.hit=true;let Q=forward(1.8);area(Q,2+n*.83,30+18*n,n===2?6:1);burst(Q,1+n*.5);play(shot,.24);if(p.enemyHitAt===t){p.impactTime=t;j.freeze=t+.046}}}
 if(j.down){fx(4,at(0,-1.35));if(!m.airborne||t-j.down>6){j.down=0;j.land=t+.39;area(zero,5.5,84,5);burst(at(0,-.81),5.5);play(boom);m.vy=3;p.impactTime=t}return}
 let A=forward(.69,.45,.26),B=aim(62),aimed=v.focusGun.held||v.lt.held||p.touchAim;j.fire=I.fire&&j.power>1
+if(j.fire&&a.space===21&&!(j.nextBalloon>t)){
+ let cam=mainCamera.at,dx=-sin(r)*cos(k),dy=sin(k),dz=-cos(r)*cos(k)
+ for(let ship of near(p,100,'dcForm'))if(ship.dcForm===167&&!ship.crashDC){let b=ship.at,angle=ship.rotation.y
+ for(let n=-24;n<=24;n+=8){let X=b.x+sin(angle)*n-cam.x,Y=b.y-cam.y,Z=b.z+cos(angle)*n-cam.z,dot=X*dx+Y*dy+Z*dz
+ if(dot>0&&dot<66&&H(X-dot*dx,Y-dot*dy,Z-dot*dz)<11-.005*n*n){hitDirigible(ship,21,dx,dz);j.nextBalloon=t+.2;break}}
+ }}
 if(j.fire&&aimed&&!(j.spin>t)){play("cdn/sfx-whirring-rapid-energy-gatling-burst.mp3",.2);j.spin=t+.63}if(j.fire){if(aimed)fx(7,forward(.2,.69,.48),.8,.05,[k,r,t*16]);if(!(j.shot>t)){beam(aimed?forward(1,.69,.48):A,B,aimed?3.2:2.4);fx(17,A,.195,.13);area(B,1.25,aimed?13:23,.22);play(shot,.29);j.shot=t+(aimed?.084:.21);j.power=max(0,j.power-(aimed?2:3))}}else j.power=min(100,j.power+18*d)
 if(I.trick&&!(j.cd>t)&&j.power>=14&&!(j.fly&&v.dash.held)){let n=j.next;j.next=(n+1)%4;j.power-=14;j.cast=t+.48;j.cd=t+.56;play(chime,.23);if(!n){j.shield=t+4}if(n===1){area(forward(3),4,55,7);play(boom)}if(n===2){j.dash=t+.39;j.dx=x;j.dz=z;j.once=new Set();play('cdn/sfx-rushing-wind-flying-fast.mp3')}if(n===3){beam(A,B,2,true);play('cdn/sfx-taut-metal-chain-snap.mp3');let pulled=false;for(let b of targets()){let u=b.o.at;if(!u||H(u.x-B[1],u.y+b.h-B[2],u.z-B[3])>1.6)continue;pulled=true;hurt(b,25,1);if(!b.fish&&!b.object&&!b.box&&u&&b.o.jewel!==22&&b.o.crimeKind!=='boss'){u.x=a.x+x*2;u.z=a.z+z*2;u.y=a.y-.85}}if(!pulled&&B[2]>a.y&&H(B[1]-a.x,B[2]-a.y,B[3]-a.z)<59)j.hook=B}}
 if(j.shield>t)fx(5,zero,2,.018);if(j.reflect){let near=32,Q;for(let b of targets()){let u=b.o.at;if(!u)continue;let L=H(u.x-a.x,u.z-a.z);if(L<near){near=L;Q=b}}if(Q){let u=Q.o.at;beam(A,[a.space,u.x,u.y+Q.h,u.z],3);hurt(Q,35,.3)}j.reflect=false}
