@@ -17,8 +17,14 @@ export function step(dt){for(let p of having('player','voyage'))if(p.player===me
  run={elapsed:0,total:mission?2.2:p.finalShot?.seconds??duration(),mission}
  id.text=((cast[v.hero]?.name||me.name)+'   /   '+(worlds[v.destination-1]?.name||'GWC')).toUpperCase()
  reason.text=(p.reason||'KNOCKED OUT').toUpperCase()
- quip.text=quips[n++%quips.length]
+ quip.style=hide
  sound('cdn/sfx-mechanical-powered-armor-dying-power-down-single.mp3',null,{gain:.23,rate:1.34})}
+ if(!run.mission&&!p.finalShot&&mainCamera?.at?.space===p.at.space){
+  let c=mainCamera,drift=Math.min(1,run.elapsed/run.total);drift=drift*drift*(3-2*drift)
+  if(!run.view)run.view=[c.at.x,c.at.y,c.at.z,c.rotation.x,c.rotation.y,c.camera]
+  let [x,y,z,k,a,lens]=run.view
+  c.at=[p.at.space,x,y+.55*drift,z];c.rotation=[k-.15*drift,a,.018*Math.sin(Math.PI*drift)];c.camera=lens-.076*drift
+ }
  let r=run,t=r.elapsed+=dt,u=clamp(t/r.total),left=Math.max(0,r.total-t)
  if(u===1&&r.mission){root.style=hide;return}
  if(!r.ping&&left<.54&&!r.mission){r.ping=true;sound('cdn/sfx-brief-crystalline-reversed-cymbal-silver-warning-ping.mp3',null,{gain:.41})}

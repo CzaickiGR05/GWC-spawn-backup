@@ -11,7 +11,7 @@ const phase=o.strideTime=((o.strideTime||0)+d*Math.min(2.13,pace/(1.14+.36*pace)
 const roll=(turn*.105-side*.115)*run+.036*S(A+.62)*weight*flex,twist=-.128*swing*forward,down=.018+.034*beat
 let slot=o.cut007
 if(slot>=3){
- let brick=slot===3,atlas=slot===5,N=20*(slot-1),y=brick?.615:atlas?.965:1.22
+ let brick=slot===3,atlas=slot===5,N=20*(slot-1),y=brick?.615:atlas?.965:1.172
  let core=put(N+1,o,0,(b?brick?.81:1.06:y)-.035*beat*weight-l*.13,0,-lean*.55,h*.42+twist,roll)
  if(brick)put(N+2,core,0,.608,0,k*.31,-twist)
  else for(let s of [-1,1])put(N+2,core,0,(atlas?0:.096)+s*(.053+.078*Math.min(1,Math.abs(t%4-2)*12)-f*.021),atlas?-.297:-.221)
