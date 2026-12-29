@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3640,
-  "updatedAt": "2026-12-29T05:48:05.925Z",
-  "summary": "Gannon’s World Collider combines franchise and cast selection, character-specific combat, free-roam and campaign worlds. New Green Lantern John Stewart and Peacemaker character records use dedicated rigs, combat modules and wardrobe geometry; summon.js manages cleanup of player-issued vehicles and portal/cube equipment.",
+  "basedOnSpecVersion": 3648,
+  "updatedAt": "2026-12-29T05:58:10.062Z",
+  "summary": "Gannon’s World Collider combines franchise/cast selection, character combat, free-roam and campaign worlds. John Stewart’s Casual Detective fitting uses sculpted face/hair and jacket geometry; Peacemaker’s chrome46 model uses a separate bust sculpt.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds beach, pier and harbor terrain, cove.js stages rescue; the pier-end bell is the optional shark-fight trigger.",
@@ -18,10 +18,10 @@
     "Interface - select.js button() and pad.js btn(); navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad.js carries hero-specific controls/status; experiment.js paired cyan/orange reticles.",
     "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; fitting.js stages cast rigs and skins.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast[45] is John Stewart (#37), rigged by architect.js and painted by regalia45.js; cast[46] is Peacemaker (#35), rigged by liberty46.js and smith46.js; fitting.js places both.",
+    "Characters/models - catalog.js cast[45] John Stewart (#37): architect.js rig, regalia45.js wardrobe; detective.js sculpts Casual Detective face/hair, bomber.js jacket. cast[46] Peacemaker (#35): liberty46.js / smith46.js.",
     "Pictures - fitting.js uses 512-square studio prints and wardrobe captures; square portraitGrid tiles use dark gradient faces with inset accent; example cdn/value.2aac3d8bbd61c974c1038c18aa19602bf7dd1d3c816000860ca551c6f5a57190.webp.",
     "Sounds - corpsLeader.js holds John’s voice/dialogue clips; butterfly.js uses sonic-boom, cavern-rumble, sonar, eagle and combat sounds; rotor.js uses cdn/sfx-helicopter-twin-blade-thudding-rotor-loop.mp3.",
-    "Effects/materials - corpsSuit.js shades John’s suit; regalia45.js varies suit/construct colors by wardrobe, draft.js draws constructs, chrome46.js supplies Peacemaker metal facets; toll.js and echoMark.js serve Rot Lop Fan.",
+    "Effects/materials - corpsSuit.js shades John’s suit; regalia45.js paints wardrobes and uses detective.js complexion; draft.js constructs; chrome46.js Peacemaker metal facets and smithBust.js bust; toll.js/echoMark.js Rot Lop Fan.",
     "Repeated play - precision.js runs John’s blueprint/construct combat; butterfly.js runs Peacemaker’s Butterfly, combos, guard/scan, pistol and ultimate; summon.js expires issued equipment; trauma.js routes damage."
   ],
   "roots": [
@@ -36,7 +36,7 @@
   ],
   "shared": [
     "catalog.js - cast/world/economy/LevelManager; cast[44] is bellHero, cast[45] imports leader, cast[46] imports smith; hero IDs 45/46 are separate storage slots from character indices 37/35.",
-    "corpsLeader.js / smith46.js - John Stewart and Peacemaker cast metadata, voice/dialogue, skins and combat identity; catalog.js and fitting.js consume these records.",
+    "corpsLeader.js / smith46.js - John Stewart and Peacemaker cast metadata, voice/dialogue, skins and combat identity; catalog.js and fitting.js consume these records. regalia45.js imports bomber.js/detective.js; chrome46.js imports smithBust.js.",
     "fleet.js - vehicle records/lookup; garage.js/showroom.js consume it; Magna-Car 81, Supermobile 82, Batmobile 83, Chip Chariot 84, Golden Cruiser 85, Hal's hybrid VU 86.",
     "summon.js - schema owner/visitor/retired, issue(), away(), occupied(), scrap() and cleanup step; garage.js, experiment.js and precision.js issue summonable things.",
     "arcs.js / chapterView.js / campaignArt.js / cover66.js - franchises, levels, prerequisites, routes, posters and 1966 cover art; chapterView.js/storyReel.js display campaigns; Portal uses profile portal, space 0.",
@@ -58,10 +58,10 @@
     "world.yml → ordered tools; summon before garage; loadVU before garage; rotor before trike/batCar; character/construct modules after testPilot and before runner99; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile/rotor input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast, selection transfers into play; menuTone.js cues UI.",
-    "catalog.js cast[45] leader (#37 John) → fitting.js architect.js rig and regalia45.js wardrobe; cast[46] smith (#35 Peacemaker) → fitting.js liberty46.js / smith46.js rig and skins.",
+    "catalog.js cast[45] leader (#37 John) → fitting.js uses architect.js rig and regalia45.js wardrobe; cast[46] smith (#35 Peacemaker) → fitting.js uses liberty46.js / smith46.js rig and skins.",
     "stillKit.js routes hero 45 to precision.js and p.ringState, hero 46 to butterfly.js and p.peace; both use shared targets, hurt(), area() and voyage charge.",
-    "architect.js builds John’s live/fitting rig; precision.js makes draft.js constructs and draws chrome46.js effects; corpsSuit.js and regalia45.js shade body/skin pieces.",
-    "butterfly.js reads Peacemaker input/state, applies melee/ranged/ultimate hits through hurt()/area(), and spawns short-lived chrome46.js metal effects.",
+    "architect.js builds John’s live/fitting rig; fitting.js selects Casual Detective; regalia45.js draws face via detective.js, jacket via bomber.js, and complexion shading; precision.js makes draft.js constructs.",
+    "butterfly.js reads Peacemaker input/state, applies hits through hurt()/area(), and spawns chrome46.js metal effects; chrome46.js delegates bust geometry to smithBust.js.",
     "walk.js gate crossing writes player at, motion and lastGate → follow.js smooths local camera near gates; crossing clears camera blend on exit.",
     "garage.js boards harbor vehicles through summon.issue(); fleet.js purge() removes unoccupied duplicates; garage seat/deck state marks occupied and summon visitor.",
     "experiment.js creates summon-stamped portal doors and uses summon.away(); summon.step() clears stale stamps after reload, cleans unoccupied objects >60 m away after 15 s, and preserves portal pairs/occupied things.",
@@ -72,7 +72,7 @@
     "walk.js on you.yml - movement/jump/swim/floor contact; hero-specific flight, grappling, pose and combat contact vary; heroes 40/44/45 use Lantern flight with hero-specific rig and actions.",
     "voyage.js / roam.js - title, world, cast, story catalog, combat, map, respawn, inspection and vehicle-seat behavior vary by destination, hero and mode.",
     "combat.js / stillKit.js - attacks vary: Bond, Superman, Batman, Nacho, Ramses, Steven, Hal and John Lantern constructs, Rot Lop Fan F-Sharp Symphony, Peacemaker Butterfly, Chell portals, Rattmann beacon/cans and Bendy ricochet/turrets.",
-    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js, lucha.js, royalty.js, wiry.js, casterFrame.js, limper.js, filament.js, therapist.js, testPilot.js, runner99.js, listener.js, architect.js and liberty46.js - rigs/animation vary by character and motion.",
+    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js, lucha.js, royalty.js, wiry.js, casterFrame.js, limper.js, filament.js, therapist.js, testPilot.js, runner99.js, listener.js, architect.js and liberty46.js - rigs/animation vary by character; John skin geometry varies in regalia45.js.",
     "municipal.js / metro.js and district007.js / atlas007.js / parcels.js - spaces 14–15 survey, traffic, landmarks and seeded parcels/buildings/paving/vegetation vary by location and terrain.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites, proximity scene builder and indexed landmark meshes; Wayne Tower, Iceberg two-level club, Manor, Bank and Opera have dedicated forms.",
     "mogo.js / corps.js / living.js - globe terrain and surface activity vary by radial position; B transports the tangent frame as the player moves, with height, vents and cutout features.",
@@ -85,7 +85,7 @@
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; keep coasts, elevation, lots, chart pins and land/chassis contacts aligned.",
     "Oaxaca is space 22 and survey coordinates are local metres; sierra.js, calzada.js, pacific.yml, land/ground.js and mercado.js share terrain, road masks, coast water and placed props.",
     "summon.js uses shared owner/visitor/retired but issuedHere is local and resets on reload; preserve 15-second outSince cleanup beyond 60 m, and do not scrap occupied objects or paired portal rings.",
-    "John is catalog storage cast[45] but character #37; Peacemaker is cast[46] but #35. John’s Lantern ringState/flight is distinct from Peacemaker p.peace combat state."
+    "John is catalog storage cast[45] but character #37; Peacemaker is cast[46] but #35. John’s ringState/flight is distinct from Peacemaker p.peace; fitting.js caches John's slot 11 with dcu-wave-3 and Peacemaker with studio-sculpt-11."
   ],
-  "basedOnManifest": "156dcdd2a44b33ef5af21255a45cf68fa59737c710b8ed8099240924435978b9"
+  "basedOnManifest": "34e9cc931040a945ebbf52bb3f398683ceb9eacb55d886c9246446759bff4a5b"
 }
