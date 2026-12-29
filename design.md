@@ -889,3 +889,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-29 — Portal replacement: instead of requiring a clear on crowded shots, search beside the opposite colour for a supported opening. Keep the partner linked; invalid hits keep both. My pick: cap edge snap at 2.6 m.
 2026-12-29 — Chell anchors the gun to her right elbow, left palm supporting, with continuous high waist. Check portal shots against the first solid from her shoulder as well as the camera, rejecting occluded wall placements.
 2026-12-29 — Replace yaw-only portal views and speed-only launch with a single paired 3D rotation for the camera, player velocity and thrown objects. Keep horizontal momentum until landing.
+2026-12-29 — Throw only: swept cube impact hits an enemy for the existing 32 damage, with knockback and rebound. Setting it down cannot attack.

@@ -13,7 +13,7 @@ export const textures = {
   portalAir: { format: "rgba16float", size: [2 * AIR, 2 * AIR] }, portalCloud: { format: "rgba16float", size: [2 * AIR, 2 * AIR] },
 };
 // an opening off the glass costs none of them: till all that shows one is made they run for one that stands in the eye's place
-const times = () => {for(const w of windows)if(w.aperture)return 1;return +(shows.on !== 0 || (shows.n !== 0 && !shows.ran()));}
+const times = () => +(shows.on !== 0 || (shows.n !== 0 && !shows.ran()));
 export const passes = [
   { label: "geometry through doorways", shader: "yonderId", target: ["portalIds", "portalDepth"], camera: [windows, seen], mainCamera: true, times },
   ...stores("portal", "portalDepth", { label: "surfaces through doorways", camera: [windows, seen], mainCamera: true, times }),

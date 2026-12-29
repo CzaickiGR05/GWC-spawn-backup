@@ -17,13 +17,13 @@ function clear(j){for(let q of j.gates||[]){if(q){destroy(q.rim);if(q.door)destr
 export function step(){tickSounds();if(last&&(last.voyage.hero!==41||last.voyage.mode!==3||last.voyage.seat)){for(let h of hud)h.style=hide;if(last.lab?.hum){last.lab.hum.stop(.1);last.lab.hum=null}if(last.voyage.hero!==41||!last.voyage.inGame){clear(last.lab||{});if(last.lab?.cube?.at)destroy(last.lab.cube);last.lab=null;last=null}}}
 export function experiment(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt){last=p;let s=p.at.space,A=pos(p.at),c=mainCamera,k=c.rotation.x,D=[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],O=pos(c.at),P=(a)=>[s,...a],g=j.gates??=[],boom='cdn/sfx-metallic-spring-piston-impact.mp3',fail='cdn/sfx-portal-fizzle-energy-deactivate-yfc7kpk8.mp3',shot='cdn/sfx-punchy-electronic-energy-thump.mp3';p.rotation.y=r
 for(let i=0;i<2;i++){let ink=i?'#ff7a00':'#00a8ff';hud[i].style=`position:absolute;left:calc(50% + ${i?7:-7}px);top:50%;transform:translate(-50%,-50%);color:${ink};font:24px Arial;text-shadow:0 0 4px black;opacity:${g[i]?1:.55};pointer-events:none`;hud[i].text=g[i]?i?'◗':'◖':i?'❭':'❬';hud[i+2].style=pointer.touch?`position:absolute;right:${12+i*77}px;bottom:265px;background:#061421dc;border:1px solid ${ink};border-radius:16px;color:white;font:bold 11px Arial;padding:15px 9px;z-index:90`:hide}
-function place(i,a,n){let q=g[i];openSound(i,P(a),q?P(q.a):null);if(q)destroy(q.rim);for(let w of g)if(w?.door){destroy(w.door);w.door=null}let yaw=Math.abs(n[1])>.9999?r:Math.atan2(n[0],n[2]),rot=[-Math.asin(n[1]),yaw,0];g[i]={a,n,yaw,rim:spawn({at:P(a),rotation:rot,ovalGate:true,ceramic:17+i,passable:true})};if(g[0]&&g[1])for(let l=0;l<2;l++){let w=g[l],b=g[1-l];w.rim.aperture=[w,b];w.door=spawn({at:P(w.a),size:[1.6,2.44,.04],rotation:[0,w.yaw,0],passable:true,'portal/to':P(add(b.a,b.n,.15)),'portal/turn':b.yaw-w.yaw+Math.PI})}}
+function place(i,a,n){let q=g[i];openSound(i,P(a),q?P(q.a):null);if(q)destroy(q.rim);for(let w of g)if(w?.door){destroy(w.door);w.door=null}let yaw=Math.abs(n[1])>.9999?r:Math.atan2(n[0],n[2]),rot=[-Math.asin(n[1]),yaw,0];g[i]={a,n,yaw,rim:spawn({at:P(a),rotation:rot,ovalGate:true,ceramic:17+i,passable:true})};if(g[0]&&g[1])for(let l=0;l<2;l++){let w=g[l],b=g[1-l];w.rim.aperture=[w,b];w.door=spawn({at:P(w.a),size:[1.6,2.44,.04],rotation:[0,w.yaw,0],passable:true,'portal/to':P(add(b.a,b.n,.15)),'portal/turn':b.yaw-w.yaw+Math.PI});w.door.pairRing=w.rim}}
 
 let fire=v.fire.pressed||I.fire&&!j.fire,orange=v.focusGun.pressed||v.lt.pressed||hud[2].press.pressed;j.fire=I.fire
 if((v.reload.pressed||hud[3].press.pressed)&&!I.ultimate){shutSound(g);clear(j);return}
 if(j.cube?.at&&!j.cube.ballast){if(j.hold===j.cube)j.hold=null;if(j.thrown===j.cube)j.thrown=null;destroy(j.cube);j.cube=null}
 if(j.hold?.at&&(I.trick||fire)){if(j.hold===j.cube){
- j.recall=null;let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:fire?D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55):[m.x*.45,0,m.z*.45],passable:false});j.armed=t+3;j.spin=fire?[-4*z,1.35,4*x]:[.35,.1,.28]
+ j.recall=null;let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:fire?D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55):[m.x*.45,0,m.z*.45],passable:false});j.armed=fire?t+3:0;j.spin=fire?[-4*z,1.35,4*x]:[.35,.1,.28]
 }else{j.thrown=j.hold;j.vel=D.map(x=>x*32)}j.hold=null;fire=false;play(shot,.85)}else if(I.trick){let hit=raycast([s,...O],D,14,p),o=hit?.thing;j.hold=o&&(o.physics?.body&&!o.player&&!o.motorArt||targets().some(b=>b.o===o&&(b.box||o.silkStop>t)&&!b.fish))?o:j.cube?.at?j.cube:(j.cube=spawn({ballast:true,at:at(0,1),size:[.84,.84,.84],rotation:[0,r,0],passable:true}));j.thrown=null;play('cdn/sfx-mechanical-claw-click.mp3')}
 let dist=8;for(let q of g)if(q)dist=Math.min(dist,H(...sub(q.a,A)))
 let bed=dist<7?'cdn/portal-ambient-loop-scifi-hum-mgt190aq.mp3':j.hold?.at?'cdn/sfx-quiet-electronic-shimmer-hum-loop.mp3':null
@@ -70,11 +70,24 @@ if(h&&!h.thing?.motorArt&&!h.thing?.player&&h.y>-.18){let n=[h.nx,h.ny,h.nz],cen
  if(!ok)play(fail)}else play(fail)}
 function pass(o,vel,body){if(!o?.at||o.at.space!==s||o.lastGate>t)return;for(let i=0;i<2;i++){let a=g[i],b=g[1-i];if(!a||!b)continue;let u=sub(pos(o.at),a.a),d=dot(u,a.n),speed=H(...vel);if(o===j.cube&&(speed<.2||dot(vel,a.n)>=0))continue;if(d<-.2||d>(body?.41+.57*Math.abs(a.n[1]):.46)+Math.min(.55,speed*dt)||H(...add(u,a.n,-d))>1.04||dot(vel,a.n)>.2)continue;let w=carry(a,b,vel);if(o===j.cube&&j.spin)j.spin=carry(a,b,j.spin);o.at=P(add(b.a,b.n,body?1.09:.6));o.lastGate=t+.16;if(body){m.x=w[0];m.vy=w[1];m.z=w[2];m.airborne=true;j.launch=t+.36;j.vector=w}else if(o===j.thrown)j.vel=w;else if(o.velocity)o.velocity=w;transit(i,s,b);break}}
 if(g[0]&&g[1]){for(let q of g)if(q.rim?.at&&!q.rim.ovalGate)q.rim.ovalGate=true;
-for(let q of g)if(q.door&&Math.abs(q.n[1])>.01){let delta=sub(O,q.a);q.door.rotation.y=Math.atan2(delta[0],delta[2]);q.door.size.y=3;q.door.size.x=3}
+for(let q of g)if(q.door&&Math.abs(q.n[1])>.01){let delta=sub(O,q.a);q.door.rotation.y=Math.atan2(delta[0],delta[2]);q.door.size.y=.025;q.door.size.x=2.5}
 for(let q of g)for(let o of near(P(q.a),2,'velocity'))if(o!==p&&o!==j.hold&&!o.player&&!o.motorArt)pass(o,pos(o.velocity),false);for(let b of targets())if(!b.fish&&!b.o.crimeAuto)pass(b.o,[0,0,0],false)}
 if(j.cube?.velocity&&j.hold!==j.cube&&j.cube.at.space===s){
  let o=j.cube,V=pos(o.velocity),a=pos(o.at),spin=j.spin||[0,0,0],ground=false
  V[1]-=9.81*dt
+ if(j.armed>t&&H(...V)>2){
+  let L=H(...V),dir=V.map(x=>x/L),best=L*dt+.001,victim=null
+  for(let b of targets()){
+    if(b.box||!b.o.at||b.o.valeDead)continue
+    let delta=sub(pos(b.o.at),a);delta[1]+=b.h
+    let along=Math.max(0,Math.min(best,dot(delta,dir))),gap=sub(delta,dir.map(x=>x*along));gap[1]-=Math.max(-b.span,Math.min(b.span,gap[1]))
+    if(H(...gap)>b.r+.42||raycast(P(a),dir,along,o)?.distance<along)continue
+    victim=b;best=along
+  }
+  if(victim&&hurt(victim,32,.6,3)){
+    j.armed=0;p.impactTime=t;j.knock=t+.13;play(boom);V=V.map(x=>-x*.23);V[1]=Math.max(2,V[1]);spawn({at:P(a),passable:true,'fx/emit':{dust:20,out:3,lasts:.24},ends:t+.15})
+  }
+ }
  for(let i of [1,0,2]){
  let dir=[0,0,0];dir[i]=Math.sign(V[i]);if(!dir[i])continue
  let h=raycast(P(a),dir,Math.abs(V[i])*dt+.425,o)
