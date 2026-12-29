@@ -100,8 +100,24 @@ export function step(own, dt) {
   }
   if(own.voyage.hero===21){go.step=.42;if(own.mog?.drop)go.vy=-23}
   if(own.voyage.hero===20)hookLedge(own,go,forward)
-  if(own.voyage.hero===41&&own.lab?.gates?.length===2&&!(own.lastGate>time.now)){let j=own.lab,a=own.at;for(let i=0;i<2;i++){let q=j.gates[i],b=j.gates[1-i];if(!q||!b)continue;let [x,y,z]=q.a,[u,v,w]=q.n,d=(a.x-x)*u+(a.y-y)*v+(a.z-z)*w,s=Math.hypot(go.x,go.vy,go.z);if(d<-.1||d>.51+.64*Math.abs(v)+s*dt||Math.hypot(a.x-x-u*d,a.y-y-v*d,a.z-z-w*d)>1||go.x*u+go.vy*v+go.z*w>.05)continue;own.at=[a.space,...b.a.map((x,k)=>x+1.13*b.n[k])];j.vector=b.n.map(x=>x*s);j.launch=time.now+.29;go.vy=j.vector[1];go.airborne=true;own.lastGate=time.now+.17;sound("cdn/sfx-spatial-doppler-whoosh.mp3",own);break}}
-  if(own.voyage.hero===41&&own.lab?.launch>time.now){go.x=own.lab.vector[0];go.z=own.lab.vector[2]}
+  if(own.voyage.hero===41&&own.lab?.gates?.length===2){
+    const j=own.lab,a=own.at,t=time.now
+    if(!(own.lastGate>t))for(let i=0;i<2;i++){
+      const q=j.gates[i],b=j.gates[1-i];if(!q||!b||q.rim?.at?.space!==a.space)continue
+      const [u,v,w]=q.n, dx=a.x-q.a[0],dy=a.y-q.a[1],dz=a.z-q.a[2],d=dx*u+dy*v+dz*w
+      const side=dx*Math.cos(q.yaw)-dz*Math.sin(q.yaw),up=dy*Math.hypot(u,w)-v*(dx*Math.sin(q.yaw)+dz*Math.cos(q.yaw))
+      const approach=-(go.x*u+go.vy*v+go.z*w),flat=Math.abs(v)>.7,wall=Math.abs(b.n[1])<.4
+      if(d<-.1||d>(flat?.92:.31)+Math.max(0,approach)*dt||side*side/.54+up*up/1.36>1||approach<(flat?-.01:.02))continue
+      const speed=Math.hypot(go.x,go.vy,go.z),walking=!flat&&wall,angle=b.yaw-q.yaw+Math.PI
+      const offset=walking?-side:0,clearance=wall?.37:1.01
+      own.at=[a.space,b.a[0]+b.n[0]*clearance+offset*Math.cos(b.yaw),b.a[1]+b.n[1]*clearance+(walking?Math.max(-.21,Math.min(.24,up)):0),b.a[2]+b.n[2]*clearance-offset*Math.sin(b.yaw)]
+      if(wall){let look=mainCamera.eye.look;let yaw=walking?look.turn+angle:b.yaw+Math.PI;look.turn=yaw;own.rotation.y=yaw}
+      j.vector=walking?[go.x*Math.cos(angle)+go.z*Math.sin(angle),go.vy,go.z*Math.cos(angle)-go.x*Math.sin(angle)]:b.n.map(x=>x*speed)
+      j.launch=t+(walking?.065:.34);go.vy=j.vector[1];go.airborne=true;own.lastGate=t+.16;j.emerged=t;j.exitGate=b
+      sound('cdn/sfx-spatial-doppler-whoosh.mp3',own);break
+    }
+    if(j.launch>t){go.x=j.vector[0];go.z=j.vector[2]}
+  }
   const fell = !own.plunge&&go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const priorStep=footwork(own,dt);const oldX=own.at.x,oldZ=own.at.z;

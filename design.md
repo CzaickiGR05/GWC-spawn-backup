@@ -880,3 +880,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-29 — Replace approximate ground clamp with solid rendered globe including bridges and architecture; radial trunk axes, continuously transported tangent frame instead of 30 m recenters. Creator saw wrong collision and tree alignment.
 2026-12-29 — Hide Mogo below 1200 m per creator, replacing the faint street-level sphere. Orbital reveal only.
 2026-12-29 — Chell at 41 to preserve Steven at 35. Portal 2 default only, silent written wish, two coming-soon campaigns, no new world. R clears linked portals, G grabs or summons one cube, Q loops 3.5s with existing boss budget.
+2026-12-29 — Chell: clip linked views to each physical oval, not a rectangle. One walk crossing, with rotated heading and preserved stride and lateral offset instead of centering and launching. Ease the shoulder camera in and out.
