@@ -934,3 +934,4 @@ Replaces per-character guesswork for new and revised character-select and skin-s
 2026-12-29 — Creator: remove abandoned player objects and clear them on reload rather than leaving them in the room. My tuning: 15 continuous seconds over 60 m away (different space counts); return resets it, portal pair counts from nearer end. Protect occupied vehicles, not tied to vehicle unlocks.
 2026-12-29 — John Stewart wardrobe expanded from Iconic only to 11 per creator. Keep original mesh in slot one. New suits 3,5,7,8 change the spectrum on constructs and trails; other suits use emerald.
 2026-12-29 — Peacemaker #35 uses storage 46 to preserve occupied slots. DCEU only, 10 non-playable chapters. My tuning: G hold .38s, tap cooldown 3s, Butterfly radius 21m. John slot 11 uses reference-mapped face geometry.
+2026-12-29 — Creator rejected the photo-mapped face. Casual Detective uses sculpted geometry only, with the image as a proportion reference, never as a face overlay.
