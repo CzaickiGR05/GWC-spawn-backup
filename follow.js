@@ -82,7 +82,7 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
    if(face<0&&side<1.6)blend=Math.min(blend,Math.max(0,(d-.34)/3.6,side*1.5-1.4))
  }
  blend=Math.min(1,blend);let reach=.19+2.96*blend,shift=.23+.68*blend;
- let off=[s*Math.cos(t)*reach+o*shift,-Math.sin(t)*reach,o*Math.cos(t)*reach-s*shift],L=Math.hypot(...off),hit=raycast(point,off.map(n=>n/L),L,p),weight=hit?Math.max(.06,hit.distance-.15)/L:1;c.at=[p.at.space,point[1]+off[0]*weight,point[2]+off[1]*weight,point[3]+off[2]*weight];c.camera=1.08}
+ let off=[s*Math.cos(t)*reach+o*shift,-Math.sin(t)*reach,o*Math.cos(t)*reach-s*shift],L=Math.hypot(...off),hit=raycast(point,off.map(n=>n/L),L,p),weight=hit&&hit.thing!==p.lab?.cube?Math.max(.06,hit.distance-.15)/L:1;c.at=[p.at.space,point[1]+off[0]*weight,point[2]+off[1]*weight,point[3]+off[2]*weight];c.camera=1.08}
  if(v.hero===25&&p.elasticState?.um>time.now){let j=p.elasticState,r=j.r,d=Math.min(9,(j.distance||5)*.54),ang=r-.98;c.at=[p.at.space,p.at.x-Math.sin(r)*d+Math.sin(ang)*9,p.at.y+4.35,p.at.z-Math.cos(r)*d+Math.cos(ang)*9];c.rotation=[-.34,ang,-.06];c.camera=1.04}
  else if(v.hero===25&&p.elasticState?.glide)c.camera*=1.32
 }})

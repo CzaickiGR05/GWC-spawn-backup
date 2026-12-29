@@ -1,4 +1,4 @@
-export function runner(at,r){let o=spawn({at,rotation:[0,r,0],fitting:true,passable:true});o.subject=true;o.bits=[];return o}
+export function runner(at,r,skin){let o=spawn({at,rotation:[0,r,0],fitting:true,passable:true});o.subject=true;o.cut007=skin?.slot||1;o.bits=[];return o}
 function pose(o,p,d){let n=0,j=p?.lab||{},t=time.now,m=p?.motion.move,b=p?.voyage.seat,e=j.em>t?j.sign:-1,speed=b?0:Math.min(1,Math.hypot(m?.x||0,m?.z||0)/5),k=p&&mainCamera?mainCamera.rotation.x:0,f=Math.max(0,(j.flash||0)-t)*6,h=Math.sin(8*Math.max(0,(j.bash||0)-t)),l=Math.max(0,(j.land||0)-t)*2
 function put(i,parent,x,y,z,a=0,r=0,c=0){let q=o.bits[n]??=spawn({ceramic:i,at:[parent,x,y,z],rotation:[a,r,c],passable:true});n++;q.ceramic=i;q.at=[parent,x,y,z];q.rotation=[a,r,c];return q}
 const S=Math.sin,C=Math.cos,clamp=x=>Math.max(-1,Math.min(1,x)),smooth=(key,target,rate)=>o[key]=(o[key]||0)+(target-(o[key]||0))*(1-Math.exp(-d*rate))
