@@ -70,6 +70,7 @@ import {thorPhotos} from './odinson'
 let wardrobeTime=0,wardrobeFrame=0
 on("frame",(_,elapsed)=>{wardrobeTime+=Math.min(.065,elapsed)})
 export function skinStep(p,dt,n){
+ if(p.fittingRoom?.i===40&&p.fittingRoom.hero!==cast[40]){cleanup(p.fittingRoom);destroy(p.fittingRoom.root);openSkins(p,40)}
  let current=p.fittingRoom;if(current&&(!current.skin||current.i===32&&(current.hero!==cast[32]||current.tabs.length!==cast[32].skinCategories.length+1)||current.i===31&&current.hero!==cast[31]||current.i===30&&current.hero!==cast[30]||current.i===27&&current.hero!==cast[27]||current.i===22&&current.hero!==cast[22]||current.i===5&&current.hero!==cast[5])){cleanup(current);if(current.root?.style!==undefined)destroy(current.root);openSkins(p,current.i);return}
  if(p.fittingRoom.i===20&&p.fittingRoom.printsReady!==31){p.fittingRoom.refresh=true;p.fittingRoom.printsReady=31;filter(p.fittingRoom)}
  if(p.player===me&&p.fittingRoom.i===20&&(p.fittingRoom.hero.skins.length!==cast[20].skins.length||p.fittingRoom.hero!==cast[20]||p.fittingRoom.hero!==cast[20])){let old=p.fittingRoom;cleanup(old);destroy(old.root);openSkins(p,20)}
