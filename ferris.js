@@ -1,7 +1,7 @@
 // Film suit. Dimensions in mm on the pilot skeleton.
 import {gaze} from './steadyGaze'
 export function ferris(g,i){
-if(i===4)return gaze(g,16)
+
 g.scale(.001,.001,.001)
 const {sin:S,cos:C,abs:A,exp:E,sqrt:Q,max:M,min:N,PI}=Math,sides=[-1,1],skin='#bd7957',main='#096144',dark='#0c1c22',hair='#241916'
 let seed=11;function rnd(){return (seed=seed*16807%2147483647)/2147483647}
@@ -9,13 +9,15 @@ function col(c,r=.55,m=0){g.color(c).roughness(r).metalness(m)}
 function oval(c,x,y,z,a,b,d){col(c);g.sphere([x,y,z],[a,b,d],28)}
 function line(c,p,w){col(c);g.tube(p,w,7)}
 function loft(c,rows,warp,n=56){col(c,.44);g.parametric((u,v)=>{let t=u*2*PI,k=v*(rows.length-1),j=N(rows.length-2,Math.floor(k)),[y,w,d,z=0]=rows[j].map((x,l)=>x+(rows[j+1][l]-x)*(k-j)),p=[w*S(t),y,z-d*C(t)];return warp?warp(...p,t):p},n,(rows.length-1)*(warp?7:1))}
-if(i===2){let rows=[[0,11,18,-65],[4,25,32,-54],[13,35,44,-42],[28,49,55,-27],[43,60,63,-15],[60,65,70,-5],[84,71,82,2],[107,73,86,3],[136,75,88,4],[169,75,88,6],[190,69,81,7],[213,52,62,8],[228,0,0,9]]
+if(i===2||i===4){let rows=[[0,11,18,-65],[4,25,32,-54],[13,35,44,-42],[28,49,55,-27],[43,60,63,-15],[60,65,70,-5],[84,71,82,2],[107,73,86,3],[136,75,88,4],[169,75,88,6],[190,69,81,7],[213,52,62,8],[228,0,0,9]]
 function sculpt(x,y,z,t){let X=A(x),b=(a,h,w,d)=>E(-(((X-a)/w)**2+((y-h)/d)**2));return [x,y,z-M(0,C(t))*(10*b(0,15,22,12)+13*b(0,43,37,16)+10*b(37,84,26,17)+8*b(33,123,32,11)-5*b(33,107,22,9)+19*b(0,88,11,27)+23*b(0,69,11,10)+13*b(13,67,7,6)-3*b(31,48,5,8)-4*b(0,27,16,4))]}
+function front(x,y){let j=0;while(rows[j+1][0]<y)j++;let f=(y-rows[j][0])/(rows[j+1][0]-rows[j][0]),[,w,d,z]=rows[j].map((a,k)=>a+f*(rows[j+1][k]-a)),a=Math.asin(N(.98,A(x)/w));return sculpt(x,y,z-d*C(a),a)[2]}
+if(i===4){g.scale(1000,1000,1000);return gaze(g,16,front)}
 loft(skin,rows,sculpt,108)
 for(let s of sides){oval(skin,74*s,92,0,12,28,16);oval('#96553c',79*s,95,-8,5,18,9);oval('#522820',11*s,64,-94,4,1.8,3)
 // wrap the domino between the orbital rim and the outside of the cheek
-col('#086542',.39,.12);g.parametric((u,v)=>{let a=u*PI*2,x=32+(15+23*v)*C(a),y=109+(6+16*v)*S(a)+.19*(x-32)+v*4*C(2*a);x=M(0,x);let z=-106+.005*x*x-20*E(-((x/12)**2))*M(0,(108-y)/27)+v*(8+.49*M(0,x-34));return [s*x,y,z]},72,12)
-col(main,.38);g.parametric((u,v)=>{let x=14*u;return [s*x,119-48*v+u*v*8,-102-20*v+u*u*(6+12*v)]},12,12);line('#804837',[[s*25,39,-84],[s*29,43,-81],[s*31,47,-78]],[.5,.9,.1])}
+col('#086542',.39,.12);g.parametric((u,v)=>{let a=u*PI*2,x=32+(15+23*v)*C(a),y=109+(6+16*v)*S(a)+.19*(x-32)+v*4*C(2*a);x=M(0,x);let z=front(x,y)-2.2;return [s*x,y,z]},72,12)
+col(main,.38);g.parametric((u,v)=>{let x=14*u;let y=119-48*v+u*v*8;return [s*x,y,front(x,y)-2.4]},12,12);line('#804837',[[s*25,39,-84],[s*29,43,-81],[s*31,47,-78]],[.5,.9,.1])}
 for(let n=0;n<1100;n++){let k=Math.floor(rnd()*5),a=(rnd()-.5)*2.8,q=rnd(),[y,w,d,o]=rows[k].map((x,l)=>x+q*(rows[k+1][l]-x)),x=w*S(a);if(y>25+A(x)*.63&&!(y>46&&y<59&&A(x)<26)||y>32&&y<47&&A(x)<26)continue;let p=sculpt(x,y,o-d*C(a),a);line('#80553f',[p,[x+S(a),y-1.3,p[2]-.84]],.37)}
 }
 if(i===5)for(let s of sides){let p=[[0,42,-92],[s*7,43,-91],[s*17,41,-89],[s*28,43+s,-82]];line('#934a3c',p,[2.4,3,2,.3]);line('#b86654',[[0,36,-94],[s*12,37,-92],[s*22,40,-87],[s*28,43+s,-82]],[3.5,3,1.6,.2]);line('#622e27',[[0,40,-95],[s*12,40,-93],[s*27,43+s,-83]],[.8,.7,.1])}
