@@ -1,3 +1,4 @@
+const {sin,cos}=Math
 import {smithBust} from './smithBust'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
