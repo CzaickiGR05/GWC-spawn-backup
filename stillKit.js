@@ -1,3 +1,4 @@
+import {arsenal} from './willpower'
 import {retrieve} from './retrieval'
 import {hiss} from './spores'
 import {equipped} from './outfits'
@@ -21,7 +22,7 @@ function allowance(w,b,hp,full,n){let key=b.fish?'white':b.o,account=w.caps.get(
  // The valley handler auto-executes on any UM touch at or below 25.
  if(b.o.jewel===22&&hp<=25)return 0
  let take=min(n,account.left,max(0,hp-1));account.left-=take;return take}
-export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===38,key=v.hero===39?'therapy':life?'germ':'clark',j=p[key]??={},a=p.at,s=a.space,t=time.now,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,x=-sin(r),z=-cos(r),at=(X=0,Y=0,Z=0)=>[s,a.x+X,a.y+Y,a.z+Z]
+export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===38,key=v.hero===40?'ringState':v.hero===39?'therapy':life?'germ':'clark',j=p[key]??={},a=p.at,s=a.space,t=time.now,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,x=-sin(r),z=-cos(r),at=(X=0,Y=0,Z=0)=>[s,a.x+X,a.y+Y,a.z+Z]
  if(j.space!==undefined&&s!==j.space)j=p[key]={};j.space=s
  let cached
  function targets(){if(cached)return cached;cached=[]
@@ -41,6 +42,7 @@ export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===
  function area(A,R,n,push,um=false,once=null){let w=um?{caps:new Map()}:null;for(let b of targets()){let u=b.o.at;if(!u||once?.has(b.o)||H(u.x-A[1],u.y+b.h-A[2],u.z-A[3])>R)continue;if(hurt(b,n,um?3:1,push,w)){once?.add(b.o);p.impactTime=t}}}
  function aim(range){let O=[s,c.at.x,c.at.y,c.at.z],D=[x*cos(k),sin(k),z*cos(k)],wall=raycast(O,D,range,p),l=wall?.distance||range,B=O.map((v,i)=>i?v+D[i-1]*l:v),h=sweep(O,B,targets(),.35);if(h){let u=h.o.at;return [s,u.x,u.y+h.h,u.z]}return B}
  if(v.seat)return
+ if(v.hero===40)return arsenal(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)
  if(v.hero===39)return retrieve(p,j,I,targets,hurt,area,aim,at,dust,r,x,z,t,m,v)
  let ink=!life&&equipped(p,clark).slot===2
  function blot(n){for(let i=0;i<n*detail*detail;i++){let f=i*2.4;spawn({at:at(j.dx*.81+sin(f)*.95,cos(i*2)*.54,j.dz*.81+cos(f)*.95),rotation:[i,f,i+t],wallInk:24,passable:true,ends:t+.17})}}

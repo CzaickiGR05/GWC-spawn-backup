@@ -141,6 +141,7 @@ import {giant} from './reverchon';cast[36]=giant
 import {clark} from './still';cast[37]=clark
 import {bacteria} from './spores';cast[38]=bacteria
 import {mary} from './mary';cast[39]=mary
+import {hal} from './hal';cast[40]=hal
 import {kal} from './kal';cast[31]=kal
 import {erik} from './erik';cast[30]=erik
 erik.vu={vuId:81,name:"Magna-Car",description:"A retro purple domed craft emblazoned with Magneto's crimson 'M', propelled smoothly by electromagnetic fields.",status:"implemented"}
