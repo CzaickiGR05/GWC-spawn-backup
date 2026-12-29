@@ -53,7 +53,7 @@ if(bit==2.){
  let orbital=length(vec2f((x-37.)*.65,y+1.));
  let lipShadow=length(vec2f(x*.49,y+65.));
  let pores=fract(sin(dot(floor(p*1.84),vec3f(92.,31.,65.)))*617.);
- let jaw=smoothstep(49.,81.,-y+0.61*x)*step(p.z,-31.);
+ let jaw=smoothstep(49.,81.,-y+0.61*x)*smoothstep(15.,65.,-p.z);
  s.color*=1.-step(p.z,-55.)*(.28*(1.-smoothstep(5.,21.,orbital))+.26*(1.-smoothstep(5.,16.,lipShadow))+.24*(1.-smoothstep(1.,10.,length(vec2f(x*.54,y+101.)))));
  s.color*=1.-.22*jaw*(1.-pores)+.16*(grain-.5)-.49*eyeShade*step(p.z,-50.)-.16*min(1.,beard)*(.5+grain);
  s.color=mix(s.color,vec3f(.009,.007,.007)*(.44+1.8*pores+.31*wave),hair*fade);
