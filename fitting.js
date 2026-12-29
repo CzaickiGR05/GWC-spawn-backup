@@ -230,7 +230,7 @@ import {goblin} from './osborn'
 // Single optical bench shared across directories. Never photograph a neighboring rig.
 const editions=new Map(),retry=new Map()
 let job=null,revision=0
-const keyOf=(i,t)=>'studio-face-3:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
+const keyOf=(i,t)=>(i===45&&t.slot===11||i===46?'studio-sculpt-8:':'studio-face-3:')+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
 export function standardPrint(i,t){if(i===44&&t?.id==="rot_lop_fan_action_figure")return "cdn/value.257096d2035444dc3cdd88f70800ef58299567b0c73eaa1fc598ff4205a38cb0.webp";if(i===44&&t?.id==="rot_lop_fan_new_earth")return "cdn/value.c446644ad6f905e54fc0917cd7e34801ad42e7fba47f23adfaac1a4943968961.webp";if(i===44&&t?.id==="rot_lop_fan_2011_film")return "cdn/value.a669fdde7550bdafea54f8dcb85df3e2074d9f3f958ec3c5524b9c28fd65b1a7.webp";let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
 function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
 function frameFor(i,t){if(i===46)return [1.56,.56];if(i===45)return [1.54,t?.slot===10?.61:.54];if(i===44)return [1.57,1.02];if(i===43)return t?.slot===2?[1.32,1.23]:[1.25,.97];if(i===42)return [1.52,.64]
