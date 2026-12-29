@@ -21,4 +21,4 @@ export function pick(delta){index=(index+delta+list.length)%list.length;return l
 export function label(){return `${index+1}/${list.length} · ${list[index]?.name||'Locked'}`}
 export function many(){return list.length>6}
 export function allowed(p,id){let v=byId.get(id);return v&&(v.id===24||unlocked(p,v.hero))}
-export function purge(id,keep){for(let o of having('motorArt'))if(!o.traffic&&o.motorArt===id&&o!==keep){let used=false;for(let p of having('voyage'))if(p.voyage.seat===o)used=true;if(!used){for(let r of having('rolling'))if(r.at.parent===o)destroy(r);destroy(o)}}}
+export function purge(id,keep){for(let o of having('motorArt'))if(o.summon?.owner===me&&!o.summon.visitor&&!o.visit&&o.motorArt===id&&o!==keep){let used=false;for(let p of having('voyage'))if(p.voyage.seat===o)used=true;if(!used){for(let r of having('rolling'))if(r.at.parent===o)destroy(r);destroy(o)}}}

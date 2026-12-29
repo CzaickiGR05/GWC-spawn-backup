@@ -19,6 +19,8 @@ if(j.was&&!m.airborne){grid(at(0,-.79),1);j.land=t+.26}j.was=m.airborne
 let rail=v.lt.held||v.focusGun.held||p.touchAim,cost=rail?18:4;if(rail||I.fire){if(!(j.ready>t)||rail!==j.rail){j.form=t;j.rail=rail;play(click,.16)}j.ready=t+.27}
 if(j.ready>t){let A=F(.36,.43,.23),B=aim(rail?130:80);fx((rail?10:8)+(t-j.form<.09?20:0),A,.52,angle(A,B));if(I.fire&&!(j.shot>t)&&j.power>=cost){j.shot=t+(rail?.75:.18);j.power-=cost;play(rail?'cdn/sfx-electromagnetic-railgun-crack.mp3':shot);ray(A,B,rail?2:1);if(!rail)area(B,.72,29,.2);else{let k=mainCamera.rotation.x;for(let b of targets()){let u=b.o.at;if(!u)continue;let X=u.x-mainCamera.at.x,Y=u.y+b.h-mainCamera.at.y,Z=u.z-mainCamera.at.z,L=(X*x+Z*z)*cos(k)+Y*sin(k);if(L>0&&L<130&&X*X+Y*Y+Z*Z-L*L<(b.r+.53)**2)hurt(b,98,.58,2)}}}}if(!I.fire)j.power=min(100,j.power+d*16)
 if(((I.trick&&!(j.fly&&(v.dash.held||v.trick.held)))||(j.fly&&v.trick.released&&t-j.keyAt<.25))&&j.power>=18&&!(j.cd>t)){let n=j.next;j.next=(n+1)%3;j.power-=18;j.cd=t+.48;j.cast=t+.54;play(click);play(['cdn/sfx-heavy-steel-lock-thud.mp3','cdn/sfx-turret-servo-whir.mp3','cdn/sfx-structural-girder-locking.mp3'][n]);if(!n){j.shield=t+5;j.wall=F(2,.14);j.wallR=r}else if(n===1)j.post={A:F(2,.2,1),start:t+.33,end:t+8.33,r,fire:t+.34};else{let A=F(5.2,.36),R=[.28,r,0];fx(27,A,1,R,.32);j.bridge={A,R,start:t+.31}}}
-if(j.bridge&&t>j.bridge.start){let {A,R}=j.bridge;fx(7,A,1,R,10);spawn({at:A,rotation:R,size:[2.6,.2,10],ends:t+10});j.bridge=null}
+if(j.bridge&&t>j.bridge.start){let {A,R}=j.bridge;fx(7,A,1,R,10);issue(p,{at:A,rotation:R,size:[2.6,.2,10],ends:t+10});j.bridge=null}
 if(j.shield>t&&j.wall){fx(j.shield-t>4.72?25:5,j.wall,1,[0,j.wallR,0]);if(H(O[1]-j.wall[1],O[3]-j.wall[3])>4)j.shield=0;if(j.reflect){play(hit);j.reflect=false}}
 }
+
+import {issue} from './summon'

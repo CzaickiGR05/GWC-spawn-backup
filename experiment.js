@@ -13,7 +13,7 @@ function surfaceHit(origin,d,far,p){
 }
 const H=Math.hypot,hide='display:none',hud=['◖','◗','ORANGE','CLEAR'].map(text=>spawn({text,style:hide,press:{}})),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),pos=a=>[a.x,a.y,a.z],add=(a,b,k)=>a.map((x,i)=>x+b[i]*k),sub=(a,b)=>add(a,b,-1),play=(s,rate=1)=>sound(s,null,{gain:.52,rate})
 let last
-function clear(j){for(let q of j.gates||[]){if(q){destroy(q.rim);if(q.door)destroy(q.door)}}j.gates=[];j.hum?.stop(.2);j.hum=null}
+function clear(j){for(let q of j.gates||[]){if(q){destroy(q.rim);if(q.door)destroy(q.door)}}j.remote=null;j.gates=[];j.hum?.stop(.2);j.hum=null}
 let falling
 function land(j,hurt){
  const victims=j.victims||[],w={caps:new Map()}
@@ -30,19 +30,26 @@ function land(j,hurt){
   if(hurt)hurt(b,900,2,0,w)
  }
 }
+import {issue,away} from './summon'
 export function step(){tickSounds();
+ let lab=last?.lab
+ if(lab?.gates?.length&&!lab.end){
+  let a=last.voyage.seat?.at||last.deck?.boat?.at||last.at
+  if(lab.gates.some(g=>g&&!away(a,g.rim?.at)))lab.remote=null
+  else if(time.now-(lab.remote??=time.now)>=15)clear(lab)
+ }
  if(falling&&(!last||last.lab!==falling||last.at.space!==falling.space||last.voyage.hero!==41||last.voyage.mode!==3||last.voyage.seat||!last.voyage.inGame||last.voyage.hp<=0||time.now>falling.end+.08))land(falling)
 if(last&&(last.voyage.hero!==41||last.voyage.mode!==3||last.voyage.seat)){for(let h of hud)h.style=hide;if(last.lab?.hum){last.lab.hum.stop(.1);last.lab.hum=null}if(last.voyage.hero!==41||!last.voyage.inGame){clear(last.lab||{});if(last.lab?.cube?.at)destroy(last.lab.cube);last.lab=null;last=null}}}
 export function experiment(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt){last=p;let s=p.at.space,A=pos(p.at),c=mainCamera,k=c.rotation.x,D=[x*Math.cos(k),Math.sin(k),z*Math.cos(k)],O=pos(c.at),P=(a)=>[s,...a],g=j.gates??=[],boom='cdn/sfx-metallic-spring-piston-impact.mp3',fail='cdn/sfx-portal-fizzle-energy-deactivate-yfc7kpk8.mp3',shot='cdn/sfx-punchy-electronic-energy-thump.mp3';p.rotation.y=r
 for(let i=0;i<2;i++){let ink=i?'#ff7a00':'#00a8ff';hud[i].style=`position:absolute;left:calc(50% + ${i?7:-7}px);top:50%;transform:translate(-50%,-50%);color:${ink};font:24px Arial;text-shadow:0 0 4px black;opacity:${g[i]?1:.55};pointer-events:none`;hud[i].text=g[i]?i?'◗':'◖':i?'❭':'❬';hud[i+2].style=pointer.touch?`position:absolute;right:${12+i*77}px;bottom:265px;background:#061421dc;border:1px solid ${ink};border-radius:16px;color:white;font:bold 11px Arial;padding:15px 9px;z-index:90`:hide}
-function place(i,a,n){let q=g[i];openSound(i,P(a),q?P(q.a):null);if(q)destroy(q.rim);for(let w of g)if(w?.door){destroy(w.door);w.door=null}let yaw=Math.abs(n[1])>.9999?r:Math.atan2(n[0],n[2]),rot=[-Math.asin(n[1]),yaw,0];g[i]={a,n,yaw,rim:spawn({at:P(a),rotation:rot,ovalGate:true,ceramic:17+i,passable:true})};if(g[0]&&g[1])for(let l=0;l<2;l++){let w=g[l],b=g[1-l];w.rim.aperture=[w,b];w.door=spawn({at:P(w.a),size:[1.6,2.44,.04],rotation:[0,w.yaw,0],passable:true,'portal/to':P(add(b.a,b.n,.15)),'portal/turn':b.yaw-w.yaw+Math.PI});w.door.pairRing=w.rim}}
+function place(i,a,n){let q=g[i];openSound(i,P(a),q?P(q.a):null);if(q)destroy(q.rim);for(let w of g)if(w?.door){destroy(w.door);w.door=null}let yaw=Math.abs(n[1])>.9999?r:Math.atan2(n[0],n[2]),rot=[-Math.asin(n[1]),yaw,0];g[i]={a,n,yaw,rim:spawn({at:P(a),rotation:rot,ovalGate:true,ceramic:17+i,passable:true})};if(g[0]&&g[1])for(let l=0;l<2;l++){let w=g[l],b=g[1-l];w.rim.aperture=[w,b];w.door=spawn({at:P(w.a),size:[1.6,2.44,.04],rotation:[0,w.yaw,0],passable:true,summon:{owner:p.player},'portal/to':P(add(b.a,b.n,.15)),'portal/turn':b.yaw-w.yaw+Math.PI});w.door.issuedHere=true;w.door.pairRing=w.rim}}
 
 let fire=v.fire.pressed||I.fire&&!j.fire,orange=v.focusGun.pressed||v.lt.pressed||hud[2].press.pressed;j.fire=I.fire
 if(!j.end&&(v.reload.pressed||hud[3].press.pressed)&&!I.ultimate){shutSound(g);clear(j);return}
 if(j.cube?.at&&!j.cube.ballast){if(j.hold===j.cube)j.hold=null;if(j.thrown===j.cube)j.thrown=null;destroy(j.cube);j.cube=null}
 if(j.hold?.at&&(I.trick||fire)){if(j.hold===j.cube){
- j.recall=null;let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:fire?D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55):[m.x*.45,0,m.z*.45],passable:false});j.armed=fire?t+3:0;j.spin=fire?[-4*z,1.35,4*x]:[.35,.1,.28]
-}else{j.thrown=j.hold;j.vel=D.map(x=>x*32)}j.hold=null;fire=false;play(shot,.85)}else if(I.trick){let hit=raycast([s,...O],D,14,p),o=hit?.thing;j.hold=o&&(o.physics?.body&&!o.player&&!o.motorArt||targets().some(b=>b.o===o&&(b.box||o.silkStop>t)&&!b.fish))?o:j.cube?.at?j.cube:(j.cube=spawn({ballast:true,at:at(0,1),size:[.84,.84,.84],rotation:[0,r,0],passable:true}));j.thrown=null;play('cdn/sfx-mechanical-claw-click.mp3')}
+ j.recall=null;let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=issue(p,{ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:fire?D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55):[m.x*.45,0,m.z*.45],passable:false});j.armed=fire?t+3:0;j.spin=fire?[-4*z,1.35,4*x]:[.35,.1,.28]
+}else{j.thrown=j.hold;j.vel=D.map(x=>x*32)}j.hold=null;fire=false;play(shot,.85)}else if(I.trick){let hit=raycast([s,...O],D,14,p),o=hit?.thing;j.hold=o&&(o.physics?.body&&!o.player&&!o.motorArt||targets().some(b=>b.o===o&&(b.box||o.silkStop>t)&&!b.fish))?o:j.cube?.at?j.cube:(j.cube=issue(p,{ballast:true,at:at(0,1),size:[.84,.84,.84],rotation:[0,r,0],passable:true}));j.thrown=null;play('cdn/sfx-mechanical-claw-click.mp3')}
 let dist=8;for(let q of g)if(q)dist=Math.min(dist,H(...sub(q.a,A)))
 let bed=dist<7?'cdn/portal-ambient-loop-scifi-hum-mgt190aq.mp3':j.hold?.at?'cdn/sfx-quiet-electronic-shimmer-hum-loop.mp3':null
 if(j.hum&&bed!==j.bed){j.hum.stop(.17);j.hum=null}
@@ -52,7 +59,7 @@ if(I.fight&&!(j.bash>t)&&!j.recall){
  else {j.combo=j.bash>t-.52?j.combo%3+1:1;j.bash=t+.38;j.wind=t;j.club=!!j.cube?.at&&j.hold===j.cube;j.connect=t+.154;play('cdn/sfx-short-air-whoosh.mp3',j.club?.79:1.19)}
 }
 if(j.hold?.at&&j.hold===j.cube){
- let o=j.cube;j.armed=0;if(!o.passable){let start=pos(o.at),dist=H(...sub(start,A));j.recall=dist<24&&o.at.space===s?{start,rot:pos(o.rotation),time:t,duration:.33+.043*dist}:null;let origin=P(start);destroy(o);o=j.hold=j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],passable:true})}
+ let o=j.cube;j.armed=0;if(!o.passable){let start=pos(o.at),dist=H(...sub(start,A));j.recall=dist<24&&o.at.space===s?{start,rot:pos(o.rotation),time:t,duration:.33+.043*dist}:null;let origin=P(start);destroy(o);o=j.hold=j.cube=issue(p,{ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],passable:true})}
  let origin=add(A,[0,1,0],.38),wall=raycast(P(origin),D,2.55,p),goal=add(origin,D,wall?Math.max(.97,wall.distance-.57):1.95),cur=pos(o.at),ease=H(...sub(goal,cur))>4?1:1-Math.exp(-dt*22)
  let u=Math.min(1,(t-(j.wind??-10))/.38),sweep=j.club&&u<1?Math.sin(Math.PI*u):0,arcTurn=sweep*Math.cos(3.8*u),chop=j.combo===3,side=j.combo===1?1:-1
  if(sweep){let stroke=Math.sin(Math.PI*Math.min(1,u/.83))**2,shift=chop?0:side*arcTurn*1.55

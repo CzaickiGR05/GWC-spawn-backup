@@ -930,3 +930,5 @@ Replaces per-character guesswork for new and revised character-select and skin-s
 2026-12-29 • Rot Lop Fan, requested index 36; runtime 44 to avoid overwriting Giant, alphabetical roster. 2011 Film only, Sector 911 stub. My tuning: 100 resonance +17/s; G spends 14, scans 32m for 6s then barrier then lift. Q shares one boss budget across three tolls.
 2026-12-29 • Follow-up supersedes film-only: standalone 2 New Earth (ink), 3 Action Figure (PVC). Same rig & kit; 2011 mesh unchanged.
 2026-12-29 • John Stewart #37 uses save 45 (Clark owns 37), Iconic only, Lanterns poster only. My tuning: 100 precision, 16/s recovery, 18/deploy, 3 volleys sharing one 15% boss cap.
+
+2026-12-29 — Creator: remove abandoned player objects and clear them on reload rather than leaving them in the room. My tuning: 15 continuous seconds over 60 m away (different space counts); return resets it, portal pair counts from nearer end. Protect occupied vehicles, not tied to vehicle unlocks.
