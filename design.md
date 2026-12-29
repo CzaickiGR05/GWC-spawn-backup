@@ -894,3 +894,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-29 — Infinite Fall deletes both linked openings on the final hit. Restore each captured target to its own footing before damage, without airborne knockback. Interruptions also release the group and remove the pair.
 
 2026-12-29 — Chell 41 appends Portal, Lego, P-Body and Atlas after Portal 2. Live wardrobe rigs, silent, distinct gun and footstep variants.
+
+2026-12-29 — Infinite Fall radius from 5 to 10 m (my pick), staggered falls. Cast-wide knockout softened into a rising fade and shrinking sync line.
