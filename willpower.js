@@ -1,9 +1,9 @@
 import {sound} from 'lib/sound'
 const {sin,cos,hypot:H,min,max,atan2}=Math
 export function arsenal(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,d){let a=p.at,k=mainCamera.rotation.x,zero=at(),forward=(f,y=0,w=0)=>at(x*f-z*w,y,z*f+x*w),up=p.walk.jump.held||p.touchWing
-function fx(i,A,size=1,life=.06,R=[0,r,0]){let S=typeof size==='number'?[size,size,size]:size
-if(life<=.06){let slot=i===11?i+(j.arm=1-(j.arm||0))*.5:i,cache=j.forms??={},obj=cache[slot];if(obj?.at){obj.at=A;obj.size=S;obj.rotation=R;obj.ends=t+.085;return obj}return cache[slot]=spawn({hardLight:i,at:A,rotation:R,size:S,passable:true,ends:t+.085})}
-return spawn({hardLight:i,at:A,rotation:R,size:S,passable:true,ends:t+life})}
+function fx(i,A,size=1,life=.06,R=[0,r,0]){let part=(i===14||i===16)?{hardLight:i}:{emerald:i};let S=typeof size==='number'?[size,size,size]:size
+if(life<=.06){let slot=i===11?i+(j.arm=1-(j.arm||0))*.5:i,cache=j.cores??={},obj=cache[slot];if(obj?.at){obj.at=A;obj.size=S;obj.rotation=R;obj.ends=t+.085;return obj}return cache[slot]=spawn({...part,at:A,rotation:R,size:S,passable:true,ends:t+.085})}
+return spawn({...part,at:A,rotation:R,size:S,passable:true,ends:t+life})}
 function beam(A,B,w=1,chain=false){let X=B[1]-A[1],Y=B[2]-A[2],Z=B[3]-A[3],L=H(X,Y,Z);fx(8,A,[w,w,L],.105,[atan2(Y,H(X,Z)),atan2(-X,-Z),0]);if(chain)for(let n=0;n<L;n+=.28/max(.33,detail))fx(13,[a.space,A[1]+X*n/L,A[2]+Y*n/L,A[3]+Z*n/L],1,.39,[n*11,r,0])}
 function burst(A,R){for(let n=1;n<=4;n++)fx(9,A,R*n/4,n*.074);for(let n=0;n<17*detail*detail;n++)fx(12,[A[0],A[1]+sin(n*4)*n*.081,A[2]+.16*n,A[3]+cos(n*4)*n*.081],1,.26,[n,n*2,n*3])}
 function play(file,gain=.54){sound(file,p,{gain})}let chime='cdn/sfx-crystal-energy-materialize-chime.mp3',boom='cdn/sfx-supersonic-sonic-boom-thunder-crack.mp3',shot='cdn/sfx-short-laser-sizzle.mp3'

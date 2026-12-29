@@ -8,7 +8,8 @@ if(kind==5.){s.alpha=.09+.52*rim+.085*grid;}
 if(kind==15.){s.alpha=.018+.71*rim*rim;s.emissive=vec3f(.04,2.,.36);}
 if(kind==14.||kind==16.){let fade=clamp(size_x(c.thing),0.,1.);s.alpha=fade*fade*.48;s.emissive=mix(vec3f(0.,.96,.29),vec3f(.16,1.9,.55),fade*fade);}
 `}),pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
-export function mesh(m,l,t){build(m,g=>{let i=t.hardLight,S=Math.sin,C=Math.cos;g.color('#12cf53').emissive('#08af42',.53);function box(x,y,z,w,h,d){g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],Math.min(w,h,d)*.15)}function gun(x,y,r){g.cylinder([x,y,.48],[x,y,-1.4],r,r*.82,12);for(let k=0;k<4;k++)g.torus([x,y,-1.32+k*.35],[0,0,1],r,.04)}
+export function mesh(m,l,t){shape(m,t.hardLight)}
+export function shape(m,i){build(m,g=>{let S=Math.sin,C=Math.cos;g.color('#12cf53').emissive('#08af42',.53);function box(x,y,z,w,h,d){g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],Math.min(w,h,d)*.15)}function gun(x,y,r){g.cylinder([x,y,.48],[x,y,-1.4],r,r*.82,12);for(let k=0;k<4;k++)g.torus([x,y,-1.32+k*.35],[0,0,1],r,.04)}
 if(i===17){g.sphere([0,0,0],.73,16);g.torus([0,0,0],[1,0,0],1,.045,24);g.torus([0,0,0],[0,1,0],.95,.037,24)}
 if(i===14){for(let R of [.028,.076,.13])g.cylinder([0,0,0],[0,0,-1],R,R,10)}
 if(i===15)g.sphere([0,0,0],1,28)

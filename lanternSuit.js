@@ -13,7 +13,7 @@ oval('#2c1818',0,.189,.013,.083,.049,.089);oval('#2c1818',0,.151,.048,.078,.083,
 // Contoured back comb, short graduated occipital layers taper to nape
 for(let i=-9;i<=9;i++){
  let a=i/9,tip=.058+.044*a*a+.004*S(i*14),top=.226-.026*a*a
- function comb(u,v){let angle=a*1.31+u*.135+.17*(1-v)**2+.08*S(5*v+a),w=1-v**5,theta=angle-u*.135*(1-w),y=top+(tip-top)*v+.01*u*u*v**5,r=Math.sqrt(Math.max(.02,1-((y-.149)/.101)**2)),ridge=.005*(1-u*u)*S(3.14*v);return [(.085*r+ridge)*S(theta),y,.022+(.091*r+ridge)*C(theta)]}
+ function comb(u,v){let angle=a*1.31+u*.135+.17*(1-v)**2+.08*S(5*v+a),w=1-.39*v**6,theta=angle-u*.135*(1-w),y=top+(tip-top)*v+.001*u*u*v**5,r=Math.sqrt(Math.max(.02,1-((y-.149)/.101)**2)),ridge=.005*(1-u*u)*S(3.14*v);return [(.085*r+ridge)*S(theta),y,.022+(.091*r+ridge)*C(theta)]}
  col(['#361d19','#30191a','#41221b','#381c18'][(i+9)%4],.79);g.parametric((u,v)=>comb(u*2-1,v),8,20)
  if(i%3!==0){col('#653927');g.parametric((u,v)=>{let [x,y,z]=comb(.34+.14*u*S(v*3.14),.13+v*.55);return [x+.0005*a,y,z+.0006]},2,13)}
 }
