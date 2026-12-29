@@ -890,3 +890,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-29 — Chell anchors the gun to her right elbow, left palm supporting, with continuous high waist. Check portal shots against the first solid from her shoulder as well as the camera, rejecting occluded wall placements.
 2026-12-29 — Replace yaw-only portal views and speed-only launch with a single paired 3D rotation for the camera, player velocity and thrown objects. Keep horizontal momentum until landing.
 2026-12-29 — Throw only: swept cube impact hits an enemy for the existing 32 damage, with knockback and rebound. Setting it down cannot attack.
+
+2026-12-29 — Infinite Fall deletes both linked openings on the final hit. Restore each captured target to its own footing before damage, without airborne knockback. Interruptions also release the group and remove the pair.
