@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3506,
-  "updatedAt": "2026-12-29T01:45:50.100Z",
-  "summary": "Gannon’s World Collider connects its title, cast, campaigns and free-roam worlds through catalog.js, voyage state and the ordered tools in world.yml. Hal Jordan is cast[40], using the shared ring/flight systems; space 21 now has the Mogo orbital world with radial terrain, gravity-aligned movement and vehicle ground support.",
+  "basedOnSpecVersion": 3521,
+  "updatedAt": "2026-12-29T01:59:49.142Z",
+  "summary": "Gannon’s World Collider routes its title, franchises, cast, campaigns and free-roam play through catalog.js, voyage state and world.yml’s ordered tools. Portal is added as a franchise and Chell as cast[41], with a custom test-subject rig, Portal Gun play, paired portals and a copied portal-window property.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds beach, pier and harbor terrain, cove.js stages rescue.",
@@ -15,64 +15,65 @@
     "space 22 - Oaxaca / Nacho Libre; sierra.js survey, land/ground.js relief, calzada.js paint masks, mercado.js town/props, plazaForm.js models; pacific.yml water at [22,0,-40,0]."
   ],
   "kit": [
-    "Interface - select.js button() and pad.js btn(); touchFX/focusFX, navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad HUD has Hal ring controls and willpower gauge.",
-    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; fitting assembles live rigs.",
+    "Interface - select.js button() and pad.js btn(); touchFX/focusFX, navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; experiment.js adds paired cyan/orange portal reticles and touch actions.",
+    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; fitting assembles live rigs and shows Chell via her card portrait.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - catalog.js cast[40] Hal Jordan; fitting.js uses testPilot.js pilot(), Hal suit meshes in lanternSuit.js/spectrumSuit.js/sectorSuit.js; sectorSuit.js routes style 16 to ferris.js and 17+ to veteran.js.",
-    "Pictures - fitting.js bust() routes Hal slot 1 portrait to cdn/value.6698425c0c74dbd376ddbd262d33412215e19321b075fd9b8ba7c62ef648d415.webp; turntable lens, .94 inspection, 3/4 yaw, 448×384 crop.",
-    "Sounds - menuTone.js UI cues; heroMix.js/speechMix.js voice buses; oathLines.js Hal dialogue; willpower.js ring/construct/flight/impact; mogo.js orbital music and ambient beds, including cdn/music-majestic-ethereal-emerald-orchestra-harp-strings-loop.mp3.",
-    "Effects/materials - hardLight.js and emerald.js share constructs; skyBurn.js draws age-driven soot clouds for impactDC.js; corps.js uses cliff/ore/sand/grass PBR textures and living.js terrain shape.",
-    "Repeated play parts - stillKit.js dispatches Hal ring state to willpower.js arsenal(); solarFlight.js handles Hal/Kal flight; earthLife.js has rider Ferris wheels; mogo.js handles globe traversal, recharge and altitude return."
+    "Characters/models - catalog.js cast[41] Chell, standard_humanoid; fitting.js calls runner99.runner() for test-subject rig; ceramic.js builds limbs/outfit/props by ceramic u8 index.",
+    "Pictures - fitting.js uses Chell card and bust cdn/value.2aac3d8bbd61c974c1038c18aa19602bf7dd1d3c816000860ca551c6f5a57190.webp; live character turntable and compact tiled roster use runner99.js.",
+    "Sounds - experiment.js Portal Gun shots, mechanical-claw click, portal hum, spatial Doppler whoosh, metallic piston, electric fizz, sonic boom; walk.js uses cdn/sfx-ceramic-boot-clack.mp3 for Chell.",
+    "Effects/materials - ceramic.js shares cotton/weave fabric and canvas PBR surfaces plus generated APERTURE laboratory texture; material() recolors mesh parts; fx/emit dust on Chell landing.",
+    "Repeated play parts - experiment.js creates and clears two portal gates, maps player/objects through paired apertures, supports held/thrown objects and Chell combat; walk.js crosses gates, follow.js blends camera near portal.",
+    "Portal geometry - ovalGate.js testRings supplies local oval rings; portal/window.js copies lib/portal/window.js and clips portal image to oval aperture while preserving copied window schema and shader."
   ],
   "roots": [
-    "world.yml - ordered tools start the game's loops; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; coastline then mogo before follow; rig tools then revLight; rewind last.",
+    "world.yml - ordered tools start the game's loops; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; coastline then mogo; runner99, experiment, ovalGate, lib/portal before revLight; rewind last.",
     "you.yml - player's voyage/walk/body and skyKeys properties; binds destination, movement and local Supermobile input.",
     "voyage.js / roam.js - orientation for title, world selection, cast, story catalog, combat, map, respawn and vehicle interaction.",
-    "walk.js - movement/jump/swim/floor contact and hero-specific movement hooks; follow.js / eye.js frame local camera and route among foot, passage and worlds.",
+    "walk.js - movement/jump/swim/floor contact and Chell portal crossings; follow.js frames local camera and eases in close to her gates.",
     "land/ground.js / relief.js - shared terrain and surfaces, using regional surveys and masks.",
     "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, orrery.js, showroom.js - title, selectors, campaigns, HUD, maps and vehicle cards.",
     "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites, proximity scene builder and indexed landmark meshes; mogo.js adds space-21 orbital approach and surface."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager registry; cast[35] Steven, [36] Rolling Giant, [37] Captain Clark, [38] Lifeform, [39] Dr. Mary Kline, [40] Hal Jordan.",
+    "catalog.js - cast/world/economy/LevelManager registry; cast[35] Steven through [41] Chell; arcs.js creates Portal franchise entry and game campaign metadata.",
     "fleet.js - vehicle records/lookup; garage.js and showroom.js consume it; Magna-Car 81, Supermobile 82, Batmobile 83, Chip Chariot 84, Golden Cruiser 85.",
-    "arcs.js / chapterView.js / campaignArt.js / cover66.js - franchises, levels, prerequisites, routes, posters and 1966 cover art; chapterView.js/storyReel.js display campaigns; arcs adds Hal LBO.",
+    "arcs.js / chapterView.js / campaignArt.js / cover66.js - franchises, levels, prerequisites, routes, posters and 1966 cover art; chapterView.js/storyReel.js display campaigns; Portal uses profile portal, space 0.",
     "dcAtlas.js - Gotham sites, links, lots, elevation and coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it.",
     "sierra.js / calzada.js / pacific.yml - Oaxaca survey, ground-mask paint and Mar Oaxaca water; land/ground.js and mercado.js use local coordinates in space 22.",
     "still.js / stillKit.js / limper.js / haberdash.js / workShirt.js - Clark combat, voice, articulated rig and body tailoring; spores.js / filament.js add Lifeform roster, sounds and rig.",
-    "mary.js / klineLines.js - cast[39] profile, campaign metadata, skin reactions and dialogue clips; catalog.js and arcs.js use its roster/LBO records.",
-    "hal.js / oathLines.js / willpower.js - cast[40] profile and ring arsenal; hardLight.js/emerald.js construct effects; lanternSuit.js, spectrumSuit.js and sectorSuit.js supply suit parts; mogo.js/corps.js/living.js supply orbital globe."
+    "hal.js / oathLines.js / willpower.js - cast[40] profile and ring arsenal; hardLight.js/emerald.js construct effects; lanternSuit.js, spectrumSuit.js and sectorSuit.js supply suit parts; mogo.js/corps.js/living.js supply orbital globe.",
+    "subject99.js / runner99.js / ceramic.js - cast[41] Chell metadata, runner-based posed test-subject model and indexed ceramic pieces; fitting.js and experiment.js use them."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
-    "walk.js on you.yml - movement/jump/swim and floor contact; player motion/contact; Clark p.clark, Lifeform p.germ, Mary p.therapy and Hal p.ringState drive custom motion.",
+    "walk.js on you.yml - movement/jump/swim and floor contact; player motion/contact and Chell gate crossing; p.lab stores paired gate/cube/hold/launch combat state.",
     "skyKeys.js on you.yml - per-player rise, sink, jet and bell inputs for Supermobile; starts map Space/PadA, Ctrl/PadB, Shift/PadL3 and H horn.",
     "catalog.js / arcs.js - franchise, cast, campaign metadata and LevelManager routes; completion reads/writes voyage progress; catalog assigns hero/vehicle metadata.",
     "garage.js / runningLight.js / podKeys.js / motorList.js - vehicle seat/drive session, shared beacons, Magna-Car controls and player-saved Batmobile style; showroom selects/deploys.",
     "kryptonJet.js / batCar.js / trike.js / cruiser.js - Supermobile flight/HUD, Batmobile style/lights/canopy, three-wheel drive, and VU 85 seat pose/door/instrument ribbon.",
-    "earthLife.js on earthLife - space-21 proximity scenery/traffic, forms, interiors, lighting and interactions; liftRun.js operates cabin/travel; dcForm.js draws indexed forms.",
-    "mogo.js / corps.js / living.js - orbital globe frame, surface height/vents/cut, local terrain mesh and transition; kryptonJet.js and garage.js query mogo.ground(); sectorSuit.js uses ferris.js for style 16 geometry."
+    "experiment.js - p.lab gates, held/thrown objects, impacts and ultimate; runner99.js creates/removes Chell's local test rig from voyage hero/mode/crossing state.",
+    "ceramic.js / ovalGate.js / portal/window.js - ceramic u8 mesh parts; ovalGate local ring instances; copied window property owns space/by/rest/turn/far/open/slot and draws the other-side portal view."
   ],
   "flows": [
-    "world.yml → ordered tools; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; coastline then mogo; knight/lucha/royalty then rig tools/revLight; rewind last.",
+    "world.yml → ordered tools; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; coastline then mogo/follow; runner99, experiment, ovalGate, lib/portal before revLight; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast, selection transfers into play; menuTone.js cues UI.",
     "catalog.js → Oaxaca world at space 22, spawn/fastTravel from sierra.js sites and Nacho/Ramses vehicles; orrery.js uses oaxScore.js for diorama preview.",
     "sierra.js survey + calzada.js masks + pacific.yml water → land/ground.js terrain and surf; mercado.js places town, plaza and interactive props in survey coordinates.",
-    "roam.js imports mercado.js nearby/use → Oaxaca targets and use actions; realm.js dispatches space-22 damage, targets and foes to Oaxaca combat.",
-    "catalog.js cast[38] spores.js → combat.js/stillKit.js, roam.js reactions and pad.js HUD; fitting.js uses filament.js; filament.step drives pose/fallGrid.",
+    "catalog.js cast[41] subject99.js → stillKit.js selects experiment.js; runner99.js animates p.testRig; fitting.js uses runner for Chell roster and display rigs.",
+    "experiment.js writes p.lab.gates, cube, hold, thrown and launch → walk.js transports player across pair; near() object checks and portal/to + portal/turn create object portals.",
+    "experiment.js spawns ovalGate and ceramic ring → ovalGate.testRings → portal/window.js clips the opening shader to the oval aperture; lib/portal supplies shared portal rendering.",
+    "walk.js gate crossing writes player at, motion and lastGate → follow.js smooths local camera distance/arm near gates; crossing clears camera blend on exit.",
+    "combat.js → stillKit.js for heroes 37–41; stillKit dispatches p.ringState to willpower.js for Hal and p.lab to experiment.js for Chell.",
     "catalog.js cast[39] mary.js → arcs.js Backrooms campaign and fitting.js survivor rig; klineLines.js supplies dialogue; therapist.js steps rig and retrieves p.therapy.",
-    "combat.js → stillKit.js for heroes 37–40; stillKit.js passes p.ringState/helpers to willpower.js arsenal(), which writes ring state, creates effects and applies attacks.",
-    "walk.js reads p.ringState → solarFlight.js for Hal flight/dash/hook/down states; follow.js frames ringState; trauma.js reads shield and marks reflected attacks.",
-    "testPilot.js reads equipped Hal skin slot and motion/seat → lanternSuit.js, spectrumSuit.js or sectorSuit.js parts; sectorSuit.js uses ferris.js at style 16 and veteran.js at ≥17; fitting.js imports pilot().",
     "mogo.js reads space-21 player's height/flight and writes orbital transition, globe frame and local body; corps.js renders it from living.js; garage.js/kryptonJet.js sample ground; chart.js pins Mogo at 2412.91."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - movement/jump/swim/floor contact; hero-specific flight, grappling, pose and combat contact vary; Clark, Lifeform, Mary and Hal have custom forced-motion states.",
+    "walk.js on you.yml - movement/jump/swim/floor contact; hero-specific flight, grappling, pose and combat contact vary; Clark, Lifeform, Mary, Hal and Chell have custom motion states.",
     "voyage.js / roam.js - title, world, cast, story catalog, combat, map, respawn, inspection and vehicle-seat behavior vary by destination, hero and mode.",
-    "combat.js / wreck.js and hero controllers - attacks vary by hero: Bond kit, Superman solar, Batman prep, Nacho wrestling, Ramses guard/counter, Steven scavenging, Giant caster, Clark, Lifeform, Mary retrieval and Hal's ring arsenal.",
-    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js, lucha.js, royalty.js, wiry.js, casterFrame.js, limper.js, filament.js, therapist.js and testPilot.js - rigs/animation; articulated meshes for Clark, Lifeform, Mary and Hal, Hal suits vary by slot.",
+    "combat.js / wreck.js and hero controllers - attacks vary by hero: Bond kit, Superman solar, Batman prep, Nacho wrestling, Ramses guard/counter, Steven scavenging, Giant caster, Clark, Lifeform, Mary, Hal ring arsenal and Chell portals.",
+    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js, lucha.js, royalty.js, wiry.js, casterFrame.js, limper.js, filament.js, therapist.js, testPilot.js and runner99.js - rigs/animation differ by character and motion.",
     "municipal.js / metro.js - space-14 survey, traffic routes, stops and landmarks; streets/buildings vary by surveyed location.",
     "district007.js / atlas007.js / parcels.js - space-15 surveyed blocks; seeded parcels vary buildings, paving, parking and vegetation by terrain/clearance/zone.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites, proximity scene builder and indexed landmark meshes; Wayne Tower, Iceberg two-level club, Manor, Bank and Opera have dedicated forms.",
@@ -84,8 +85,8 @@
     "Tool order matters: earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; coastline before mogo/follow; knight, lucha, royalty, rig tools, revLight; rewind last.",
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; keep coasts, elevation, lots, chart pins and land/chassis contacts aligned.",
     "Oaxaca is space 22 and survey coordinates are local metres; sierra.js, calzada.js, pacific.yml, land/ground.js and mercado.js share terrain, road masks, coast water and placed props.",
-    "Clark is cast[37], Lifeform [38], Mary [39], Hal [40]; combat routes 37–40 through stillKit.js; Hal p.ringState is shared by willpower.js, walk.js, solarFlight.js, follow.js and trauma.js.",
-    "Mogo surface is space 21 around [21,0,2300,0], radius 112 m; mogo.js transforms its local tangent frame and returns travelers above the orbital approach; chart's orbital pin altitude is 2412.91."
+    "Chell is cast[41]; Portal campaign metadata uses space 0, while live experiment state is p.lab and its paired gates are local to the player's current space.",
+    "Chell portal walk crossing, object pass-through and portal/window aperture dimensions are coupled; ring ceramic ids 17/18 and ceramic.js model geometry define visible gate frames."
   ],
-  "basedOnManifest": "44316b7613b0b91de26cb5af1c240fd5a96426f7b8d65228961578374ff024da"
+  "basedOnManifest": "604654137708f3d80297205ba87d891ab278464eac10b096b2774c3f6676762c"
 }
