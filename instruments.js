@@ -26,8 +26,8 @@ function build(id){
  const root=spawn({style:hidden,children:parts})
  return {arrows,root,id,needle,status,base,max,start,arc}
 }
-export function parkDial(){if(cluster)cluster.root.style=hidden}
-export function instrument(id,speed,t,water,dt){
+export function parkDial(){glow73.style='display:none';if(cluster)cluster.root.style=hidden}
+export function instrument(id,speed,t,water,dt){if(id==='comet'){parkDial();return cometMeters(t,speed)}glow73.style='display:none';
  if(cluster?.id!==id||!cluster.arrows){if(cluster)destroy(cluster.root);cluster=build(id)}
  let c=cluster,boat=id==='pilot',value=Math.abs(speed)*(boat?1.943844:2.236936)
  let [x,y,w,h]=canvas.safeArea,s=Math.max(.58,Math.min(1.32,h/820,w/540))
@@ -70,3 +70,7 @@ function primavera(){
  ring(15,'linear-gradient(155deg,#ffffff36,transparent 42%,#ffffff15 43%,transparent 68%)')
  return {id:'primavera',root:spawn({style:hidden,children:parts}),start,arc,max,status,needle,base,arrows}
 }
+const glow73=spawn({style:'display:none'}),dial73=[]
+function cometMeters(t,speed){if(!dial73.length){let kids=[];for(let i=0;i<2;i++){let ticks=[];for(let j=0;j<=8;j++){let a=(j-4)*.55;ticks.push(spawn({text:String(j*(i?1:15)),style:`position:absolute;left:${44+35*Math.sin(a)}px;top:${44-35*Math.cos(a)}px;transform:translate(-50%,-50%);font:bold 9px Arial;color:#ffcf80;`}))}let needle=spawn({style:'display:none'}),read=spawn({style:'position:absolute;bottom:10px;width:100%;text-align:center;font:bold 10px monospace;color:#ffe7ad'});dial73.push({needle,read});kids.push(spawn({style:`position:relative;width:96px;height:96px;background:radial-gradient(#352117,#140e0d);border:4px ridge #bc9977;border-radius:50%;box-shadow:inset 0 0 9px #c4732a`,children:[...ticks,needle,read]}))}glow73.children=kids}
+glow73.style=`position:absolute;left:12px;top:${pointer.touch?96:62}px;display:flex;gap:5px;background:#251714;padding:6px;border:2px solid #876751;border-radius:16px;box-shadow:0 3px 8px #231102;transform-origin:top left;transform:scale(${canvas.width<650?.74:1})`
+let mph=Math.abs(speed)*2.237,rpm=Math.min(7.8,.86+Math.abs(speed)/[11,19,46][t.gear||0]*5.5);dial73.forEach(({needle,read},i)=>{needle.style=`position:absolute;left:43px;bottom:44px;width:2px;height:31px;transform-origin:bottom;transform:rotate(${(Math.min(8,i?rpm:mph/15)-4)*.55}rad);background:#ff9339;box-shadow:0 0 6px #f73`;read.text=i?'RPM ×1K':(speed<-.2?'R':1+(t.gear||0))+' · MPH'})}
