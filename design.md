@@ -919,3 +919,5 @@ Replaces per-character guesswork for new and revised character-select and skin-s
 2026-12-29 — No Orca fallback. Only explicitly supported vehicles use running lights; VU 86 mounts its own pair and underglow.
 
 2026-12-29 — Doug Rattmann occupies free slot 42 (36 remains Rolling Giant). Bearded only. Tap G for four-second distraction, hold to guard. My pick: 21 cube drops with shared UM hit ledger. Lab Rat poster and five chapters coming soon; no chambers built.
+
+2026-12-29 — Doug: shared hip joint holds torso, coat and thighs together. Bearded remains slot 1. Young and Wounded Leg are alternate comic models, wound fidget idle only, no stat change.
