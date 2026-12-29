@@ -1,10 +1,11 @@
+import {detective,complexion} from './detective'
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const textures={}
 export const schema='u16',local=true
 export const shader=material({}, textures,0,{fragment:`let slot=floor(regalia45(c.thing)/24.);let bit=regalia45(c.thing)-24.*slot;
 if(slot==8.&&(bit==1.||bit==6.||bit==16.||bit==8.)&&s.color.b>s.color.r){let cell=floor(c.local*53.);let noise=fract(sin(dot(cell,vec3f(83.,37.,17.)))*719.);s.color=select(select(vec3f(.036,.014,.084),s.color,noise>.28),vec3f(.54,.47,.78),noise>.76);}
-if(slot==11.){s.color*=.94+.06*sin(1600.*c.local.y)*sin(1300.*c.local.x);}else{let facing=abs(dot(c.normal,normalize(camera.at-c.at)));let l=dot(c.normal,normalize(vec3f(.45,.84,-.37)));s.color*=select(select(.49,1.,l>-.12),1.4,l>.58)*select(.12,1.,facing>.19);s.emissive+=s.color*.17;if(slot==5.){s.emissive+=vec3f(.35,1.,.07)*pow(1.-facing,2.);}if(slot==10.&&s.color.r>s.color.g*2.&&bit==1.){s.emissive+=s.color*.68;}}`})
+if(slot==11.&&bit>=2.&&bit<=5.){${complexion}}else if(slot==11.){s.color*=.94+.06*sin(1600.*c.local.y)*sin(1300.*c.local.x);}else{let facing=abs(dot(c.normal,normalize(camera.at-c.at)));let l=dot(c.normal,normalize(vec3f(.45,.84,-.37)));s.color*=select(select(.49,1.,l>-.12),1.4,l>.58)*select(.12,1.,facing>.19);s.emissive+=s.color*.17;if(slot==5.){s.emissive+=vec3f(.35,1.,.07)*pow(1.-facing,2.);}if(slot==10.&&s.color.r>s.color.g*2.&&bit==1.){s.emissive+=s.color*.68;}}`})
 export function mesh(m,l,o){build(m,g=>{let f=Math.floor(o.regalia45/24),n=o.regalia45%24,right=n>=16&&n<=17;if(right)n-=10;let K='#100e1b',D='#1b2030',E='#008759',H='#48db86',A='#a45e42',B='#613335',W='#efffff';function ball(c,x,y,z,a,b,d){g.color(c).sphere([x,y,z],[a,b,d],24)}function line(c,r,...P){g.color(c).tube(P,r,9)}function form(c,...P){g.color(c).parametric((u,v)=>{let k=v*(P.length-1),i=Math.min(P.length-2,Math.floor(k)),[y,a,b,z]=P[i].map((x,j)=>x+(P[i+1][j]-x)*(k-i)),t=u*6.283185;return [Math.sin(t)*a,y,z-Math.cos(t)*b]},40,P.length-1)}
 E=['','','#008059','#be286f','#008349','#63ef21','#00af57','#d12b3c','#564089','#007346','#47573c','#202337'][f];D=[4,6,5].includes(f)?E:f===11?'#685947':f===10?'#141518':D;H=f===3?'#ff47cc':f===8?'#603aea':H
 if(f===5){A=E;B='#197833';K='#005831';g.emissive(E,.29)}if(n>=11&&n<=15&&[2,6,7].includes(f))A=W
@@ -28,17 +29,7 @@ if(n===7||n===9){let arm=n===7,c=arm?({2:white,4:K,6:white,7:white,8:A,10:tan})[
 if(n===8){let c=f===6||f===2?navy:f===4||f===8||f===10?E:D;ball(c,0,-.147,0,.106,.237,.116);ball(c,0,-.229,-.04,.091,.174,.079);ball(c,0,-.402,0,.073,.086,.08);if([8,10].includes(f)){if(f===10)box(red,0,-.206,-.114,.049,.314,.021);box(E,0,-.146,-.117,.124,.131,.054);box(K,0,-.1,-.147,.125,.03,.014)}}
 if(n===10){ball([4,7,8,10,11].includes(f)?K:E,0,.015,-.045,.075,.077,.147);box(K,0,-.052,-.061,.14,.037,.254)}
 if(f===11&&n>=2&&n<=5){
- const umber='#925338',shadow='#623528',hair='#19151a',lip='#864137';g.roughness(.68)
- if(n===2){
- const rows=[[-.126,.001,.001,-.057],[-.119,.033,.045,-.051],[-.108,.053,.072,-.033],[-.089,.069,.082,-.022],[-.065,.076,.089,-.015],[-.046,.081,.094,-.007],[-.025,.09,.099,-.002],[.003,.089,.102,.001],[.027,.087,.107,.003],[.06,.086,.106,.004],[.087,.079,.094,.007],[.109,.065,.079,.009],[.124,.039,.052,.009],[.129,0,0,.009]]
- function surface(u,v){let a=u*6.283185,k=v*13,i=Math.min(12,Math.floor(k)),[y,w,d,z]=rows[i].map((p,h)=>p+(rows[i+1][h]-p)*(k-i)),x=w*sin(a),X=Math.abs(x),bump=(h,l,r,s)=>Math.exp(-(((X-h)/r)**2+((y-l)/s)**2));let relief=.008*bump(.048,-.024,.027,.022)+.009*bump(.036,.022,.033,.011)-.009*bump(.036,.003,.023,.012)+.012*bump(0,-.054,.044,.026)+.009*bump(0,-.103,.035,.015)+.026*bump(0,-.024,.012,.039)+.015*bump(0,-.036,.02,.011);return [x,y,z-d*cos(a)-relief*Math.max(0,cos(a))]}
- g.color(umber).smooth().parametric(surface,104,78)
- for(let s of [-1,1]){ball(umber,s*.089,-.016,.003,.014,.031,.019);ball(shadow,s*.097,-.015,-.007,.006,.019,.01);ball(umber,s*.015,-.037,-.117,.012,.009,.011);ball('#381f1c',s*.012,-.042,-.126,.006,.0026,.003);line('#2e1d1a',[.002,.004,.0035,.001],[s*.013,.018,-.111],[s*.031,.022,-.106],[s*.049,.023,-.094],[s*.065,.016,-.075]);line(lip,[.003,.005,.001],[0,-.063,-.117],[s*.009,-.062,-.117],[s*.031,-.068,-.104]);line('#492425',.0016,[0,-.068,-.119],[s*.014,-.068,-.115],[s*.031,-.068,-.104])}
- g.color('#302329').parametric((u,v)=>{let a=u*6.283185,Y=.069-.039*(1-cos(a))-.027*sin(a)**8;return [(.089-.006*v)*sin(a),Y+(.085-Y)*v,.005-(.109-.009*v)*cos(a)]},72,6)
- form(hair,[.071,.086,.105,.005],[.091,.086,.102,.006],[.111,.073,.084,.008],[.129,.048,.06,.008],[.135,.024,.032,.007],[.136,0,0,0])
- }
- if(n===3){ball('#a95849',0,-.074,-.11,.026,.006,.008)}
- if(n===4||n===5)for(let s of [-1,1]){g.save().translate(s*.036,.001,-.09).rotate(0,-s*.39,s*.055);ball('#bb9980',0,0,0,.017,.006,.005);ball('#39241c',0,0,-.004,.0067,.0061,.002);ball('#140f11',0,0,-.006,.003,.003,.001);ball('#fff4da',-.002,.002,-.007,.0013,.0013,.001);line(shadow,[.001,.002,.001],[-.018,0,0],[0,.007,-.005],[.018,0,0]);g.restore()}
+ detective(g,n)
  return}
 if(n===2){if(f===11){A='#98563d';B='#723e32'}form(A,[-.11,.037,.045,-.044],[-.095,.064,.076,-.027],[-.06,.088,.09,-.009],[.006,.094,.105,0],[.069,.092,.104,.002],[.106,.073,.082,0],[.126,.001,.001,0]);for(let s of [-1,1]){ball(A,s*.094,-.01,.004,.017,.031,.02);ball(B,s*.101,-.01,-.006,.009,.018,.011);line(B,.007,[s*.008,.002,-.105],[s*.045,.012,-.095],[s*.076,.014,-.059]);line(K,f===11?[.003,.004,.001]:[.006,.008,.002],[s*.008,.011,-.108],[s*.048,.024,-.094],[s*.078,.019,-.066]);line(B,f===11?.0002:.002,[s*.072,-.018,-.069],[s*.051,-.035,-.089],[s*.041,-.072,-.097]);ball(B,s*.014,-.038,-.113,.012,.006,.009)}line(A,[.008,.013,.018],[0,.016,-.101],[0,-.023,-.107],[0,-.034,-.115]);ball(K,0,-.065,-.104,.033,.004,.003);form('#36202a',[.027,.096,.104,.008],[.083,.091,.099,.002],[.11,.064,.07,.002]);form('#090913',[.055,.096,.109,0],[.089,.089,.1,0],[.118,.069,.077,0],[.128,.041,.056,0],[.13,0,0,0]);for(let j=0;j<240;j++){let a=j*2.399;ball(K,.096*Math.sin(a),.029+.03*((j*71)%241)/241,.008-.105*Math.cos(a),.0016,.002,.0016)}}
 if(n===3){ball(A,0,-.086,-.078,.045,.025,.027);ball(B,0,-.071,-.105,.027,.005,.005)}
