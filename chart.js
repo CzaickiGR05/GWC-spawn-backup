@@ -76,7 +76,7 @@ export function chart(p,n){if(p.voyage.mode!==5&&terrain)removeTerrain();let v=p
  let i=r.i,q=list[i],mis=q&&mission(i),[X,Z,T,R]=q||[cx,cz,'No markers',0]
  if(q&&(k==='way'||v.info.pressed||v.quick.pressed||s===11&&v.fight.pressed)){way={s,i};return exit()}
  if(q&&(k==='go'||n.ok)&&!v.seat&&!p.deck){let u=X,b=Z;if(s===9){u+=i===6?21:0;b+=i===6?-5:23;R=i===6?1.34:0}if(s===10)b+=[62,9,11,22,6,8,8,12,7,8][i]||0;if(s===7){unthread(p);R=i===53||i===54?Math.PI:0}
- p.at=bond||s===22||s===21?[s,u,q[4],b]:s===7?(i===51?[7,-9009,7.22,166]:cityStops[i].door):[s,u,s===11?5:column(u,b,s)+1.15,b];p.rotation.y=R;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;mainCamera.eye.look.turn=s===11&&i===3?-2.12:s===7&&i===49?-.56:R;mainCamera.eye.look.tilt=s===22&&i===0?.412:s===22&&i===2?.54:s===7&&i===52?.32:0;way=null;return exit()}
+ p.at=bond||s===22||s===21?[s,u,q[4],b]:s===7?(i===51?[7,-9009,7.22,166]:cityStops[i].door):[s,u,s===11?5:column(u,b,s)+1.15,b];p.rotation.y=R;p.motion.move.x=p.motion.move.z=p.motion.move.vy=0;mainCamera.eye.look.turn=s===11&&i===3?-2.12:s===7&&i===49?-.56:R;if(s===21){p.mogoReset=true;if(p.ringState)p.ringState.fly=false;if(p.solar)p.solar.fly=false}mainCamera.eye.look.tilt=s===21&&q[4]>2200?.41:s===22&&i===0?.412:s===22&&i===2?.54:s===7&&i===52?.32:0;way=null;return exit()}
  let W=w*(t?.9:.695),H=h*(t?.455:.715),D=Math.min(W*.96,H*(bond?1.67:1.3)),scale=r.z
  r.z=Math.min(12,Math.max(.75,r.z*Math.exp(-pointer.wheel*.0018+(k==='+'?.28:k==='-'?-.28:0)+(v.rt.held?.028:v.lt.held?-.028:0))))
  r.dx*=r.z/scale;r.dy*=r.z/scale

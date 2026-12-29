@@ -118,7 +118,7 @@ export function step(own, dt) {
     if(Math.abs(u)<5.1&&Math.abs(v)<2.6&&((Math.abs(u)>4.51&&u*go.x>1)||(Math.abs(v)>2.01&&v*go.z>1))){go.vy=0;go.swims=false;go.airborne=true;a.y=4.12+own.size.y*.5;own.dip=null;if(Math.abs(v)>2.01&&v*go.z>1)a.z+=Math.sign(v)*(2.96-Math.abs(v));else a.x+=Math.sign(u)*(5.47-Math.abs(u))}
   }
   const deck66=own.voyage.story>=21&&own.inquiry;const was66=deck66?own.at.y:0
-  waterMove(own,dt,move);
+  if(own.at.space===21&&own.at.y>2240){let a=own.at;a.x+=go.x*dt;a.z+=go.z*dt;go.vy-=9.81*dt;a.y+=go.vy*dt;go.airborne=true;go.stands=false}else waterMove(own,dt,move);
   if(deck66){let a=own.at,top=-100;const test=o=>{let b=o.at;if(!b||b.y< -20)return;let h=b.y+o.size.y*.5;if(Math.abs(a.x-b.x)>o.size.x*.5+.06||Math.abs(a.z-b.z)>o.size.z*.5+.06)return;if(was66>=h+.49&&a.y<=h+.91&&go.vy<=0)top=Math.max(top,h);else if(was66<h+.49&&a.y+.84>b.y-o.size.y*.5&&was66>.6&&!own.dark?.hook){let dx=o.size.x*.5+.08-Math.abs(a.x-b.x),dz=o.size.z*.5+.08-Math.abs(a.z-b.z);if(dx<dz)a.x+=Math.sign(a.x-b.x||1)*dx;else a.z+=Math.sign(a.z-b.z||1)*dz}};if(deck66.ship)for(let o of deck66.deck)test(o);for(let o of deck66.targs)if(o.floor)test(o.floor);if(top> -50){a.y=top+.9;go.vy=0;go.swims=go.airborne=false;go.stands=true;own.dip=null}}
   if(submergedJason&&go.swims){
     own.jOnBed=go.y<0&&own.at.y-bedY>go.y*dt*.48

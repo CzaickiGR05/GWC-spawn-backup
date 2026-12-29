@@ -875,3 +875,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-29 • Added slots 12–18 to Hal, Qward yellow on 14. Recut Spectre hood to shade the face instead of a round opening.
 
 2026-12-29 — Hal only: creator wants reliable flight and faster travel higher up. My settings: replace .31s airborne gate with .16s hold or second airborne press, scale cruise and boost to 3x at 100m clearance (highFlight).
+
+2026-12-29 — Gotham orbital OWL for Hal (existing 40, Steven remains 35). Map or climb past 2200, guided descent, battery E/△/tap fills ring and ultimate; opposite carved mesa pulses, four vents. My scale 224 m, local rolling frame, altitude-only return corridor. No economy changes.
