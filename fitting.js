@@ -245,7 +245,7 @@ function expose(owner,tiles){
  if(!live.length)return
  if(!job){let {i,skin}=live.find(t=>t.selected)||live[0];job={owner,i,skin,actor:{bustOnly:true},frames:0,start:time.now}}
  let j=job,{i,skin,actor}=j,W=canvas.width,H=canvas.height,tall=W<H,cam=owner.cameraAt
- let l=Math.min(W*(tall?.68:.325),H*(tall?.233:.39)),x=W*(tall?.5:.235),y=H*(tall?.83:.71),[baseHeight,baseSpan]=frameFor(i,skin),height=baseHeight+.085*baseSpan,span=baseSpan*1.18,q=locate(x,y,span/l)
+ let l=Math.min(W*(tall?.68:.325),H*(tall?.233:.39)),x=W*(tall?.5:.235),y=H*(tall?.83:.71),[baseHeight,baseSpan]=frameFor(i,skin),height=baseHeight+([7,12,39].includes(i)?-.115:.085)*baseSpan,span=baseSpan*1.18,q=locate(x,y,span/l)
  let pos=[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],turn=Math.PI-Math.atan2(q[0],-q[2])
  displayRig(actor,i,skin,pos,height,turn,5)
  let back=[5,pos[0],pos[1],pos[2]-span*.94]
@@ -265,7 +265,7 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  for(let k=0;k<pixels.length;k+=32){let v=pixels[k]+pixels[k+1]+pixels[k+2];lo=Math.min(lo,v);hi=Math.max(hi,v)}
  // Detect crown against the flat backplate. Retain at least seven percent breathing room.
  let all=ctx.getImageData(0,0,512,512).data,top=0
- for(;top<215;top++){
+ for(;top<288;top++){
   let hits=0
   for(let x=88;x<424;x+=2){let n=(top*512+x)*4
    if(Math.abs(all[n]-all[0])+Math.abs(all[n+1]-all[1])+Math.abs(all[n+2]-all[2])>32)hits++}
@@ -293,7 +293,7 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  let cropY=Math.max(0,Math.min(512-side,top-side*.069,eye-side*(bot?.5:.4)))
  let cropX=Math.max(0,Math.min(512-side,cx-side/2))
  ctx.drawImage(sheet,cropX,cropY,side,side,0,0,512,512)
- if(hi-lo<(j.i===36||j.i===38?18:70)||top>=215&&![36,38].includes(j.i)){j.owner.printError="blank";j.owner.rejects={...j.owner.rejects,[i]:[top,lo,hi,centers.length]};return}
+ if(hi-lo<(j.i===36||j.i===38?18:70)||top>=288&&![36,38].includes(j.i)){j.owner.printError="blank";return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
  editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
  }catch(e){j.owner.printError=String(e)}finally{if(job===j&&j.frames===0){j.busy=false}else if(job===j){if(!editions.has(key))retry.set(key,time.now+.85);retire()}}
