@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3613,
-  "updatedAt": "2026-12-29T05:24:48.785Z",
-  "summary": "Gannon’s World Collider combines franchise/cast selection and character combat with free-roam and campaign worlds. Rot Lop Fan, cast[44], extends Lantern flight, rig, combat and effects through bellData.js, listener.js and symphony.js.",
+  "basedOnSpecVersion": 3640,
+  "updatedAt": "2026-12-29T05:48:05.925Z",
+  "summary": "Gannon’s World Collider combines franchise and cast selection, character-specific combat, free-roam and campaign worlds. New Green Lantern John Stewart and Peacemaker character records use dedicated rigs, combat modules and wardrobe geometry; summon.js manages cleanup of player-issued vehicles and portal/cube equipment.",
   "scriptPaths": [],
   "places": [
     "space 1 - Amity Island free roam; land/ground.js builds beach, pier and harbor terrain, cove.js stages rescue; the pier-end bell is the optional shark-fight trigger.",
@@ -11,37 +11,37 @@
     "space 9 - Crystal Lake; lake survey/terrain and Gannoid trails persist through its visit; lakeWorld.js and land/ground.js.",
     "spaces 14–15 - Municiberg and Bond survey; municipal.js / district007.js build city and parcels; Bond stage 15 is isolated from logical space 14.",
     "spaces 16–20, 22–40, 66–68 - Jaws and campaign stages; First Light through One Shot in 16–20, Spider-Man/X-Men chapters, Batman 1966 Bay stories at 66–68.",
-    "space 21 - Gotham/DC atlas and Mogo orbital OWL; earthLife.js builds city scenery, mogo.js manages orbital approach and the rotating globe, revealed above 1200 m.",
+    "space 21 - Gotham/DC atlas and Mogo orbital OWL; earthLife.js builds city scenery, mogo.js manages orbital approach and rotating globe, revealed above 1200 m.",
     "space 22 - Oaxaca / Nacho Libre; sierra.js survey, land/ground.js relief, calzada.js paint masks, mercado.js town/props, plazaForm.js models; pacific.yml water at [22,0,-40,0]."
   ],
   "kit": [
-    "Interface - select.js button() and pad.js btn(); navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad.js adds F-Sharp Symphony controls/status; experiment.js paired cyan/orange reticles.",
-    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; fitting.js dispatches cast[44] to listener.js.",
+    "Interface - select.js button() and pad.js btn(); navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad.js carries hero-specific controls/status; experiment.js paired cyan/orange reticles.",
+    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; fitting.js stages cast rigs and skins.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
-    "Characters/models - cast[44] Rot Lop Fan / The F-Sharp Bell is listed in bellData.js; fitting.js uses listener.js; acoustic.js and bellEditions.js draw Lantern bodies by edition.",
-    "Pictures - face-first eyes/optic framing in fitting.js 512-square studio prints; square portraitGrid tiles have dark gradient faces and inset accent; example cdn/value.2aac3d8bbd61c974c1038c18aa19602bf7dd1d3c816000860ca551c6f5a57190.webp.",
-    "Sounds - symphony.js uses F-sharp cathedral bell toll, crystalline sonar ping, temple gong and crescendo; rotor.js uses cdn/sfx-helicopter-twin-blade-thudding-rotor-loop.mp3; den.js/safety.js combat foley.",
-    "Effects/materials - acoustic.js draws detailed Lantern acoustic instruments; bellEditions.js varies local comic/toy bodies; toll.js draws emissive green Lantern constructs and echoes; echoMark.js marks targets.",
-    "Repeated play - symphony.js handles Rot Lop Fan flight, strikes, shield/reflect, scan marks and three-beat ultimate waves; trauma.js routes incoming damage and ring shield behavior."
+    "Characters/models - catalog.js cast[45] is John Stewart (#37), rigged by architect.js and painted by regalia45.js; cast[46] is Peacemaker (#35), rigged by liberty46.js and smith46.js; fitting.js places both.",
+    "Pictures - fitting.js uses 512-square studio prints and wardrobe captures; square portraitGrid tiles use dark gradient faces with inset accent; example cdn/value.2aac3d8bbd61c974c1038c18aa19602bf7dd1d3c816000860ca551c6f5a57190.webp.",
+    "Sounds - corpsLeader.js holds John’s voice/dialogue clips; butterfly.js uses sonic-boom, cavern-rumble, sonar, eagle and combat sounds; rotor.js uses cdn/sfx-helicopter-twin-blade-thudding-rotor-loop.mp3.",
+    "Effects/materials - corpsSuit.js shades John’s suit; regalia45.js varies suit/construct colors by wardrobe, draft.js draws constructs, chrome46.js supplies Peacemaker metal facets; toll.js and echoMark.js serve Rot Lop Fan.",
+    "Repeated play - precision.js runs John’s blueprint/construct combat; butterfly.js runs Peacemaker’s Butterfly, combos, guard/scan, pistol and ultimate; summon.js expires issued equipment; trauma.js routes damage."
   ],
   "roots": [
-    "world.yml - ordered tools; loadVU before garage, rotor before trike/batCar; listener, bellEditions, acoustic, toll and echoMark load after testPilot; runner99 then den/safety/enamel before experiment; rewind last.",
+    "world.yml - ordered tools; loadVU, summon before garage; rotor before trike/batCar; after testPilot: listener, architect, liberty46, chrome46, regalia45, corpsSuit, draft, then bell/construct tools; rewind last.",
     "you.yml - player's voyage/walk/body and skyKeys properties; binds destination, movement and local Supermobile/rotor input.",
     "voyage.js / roam.js - orientation for title, world selection, cast, story catalog, combat, map, respawn and vehicle interaction.",
-    "walk.js - movement/jump/swim/floor contact and Chell portal crossings; follow.js frames local camera and eases at gates; heroes 40 and 44 use ringState flight.",
+    "walk.js - movement/jump/swim/floor contact and Chell portal crossings; follow.js frames local camera and eases at gates; heroes 40, 44 and 45 use Lantern flight state.",
+    "titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, orrery.js, showroom.js - title, selectors, wardrobe, campaigns, HUD, maps and vehicle cards.",
     "land/ground.js / relief.js - shared terrain and surfaces, using regional surveys and masks.",
-    "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, orrery.js, showroom.js - title, selectors, campaigns, HUD, maps and vehicle cards.",
-    "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
-    "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites, proximity scene builder and indexed landmark meshes; mogo.js adds space-21 orbital approach and surface."
+    "summon.js - shared spawned-object lifecycle tool; garage.js, experiment.js and precision.js call its issue/cleanup helpers.",
+    "municipal.js / atlas007.js and dcAtlas.js / earthLife.js / dcForm.js - surveyed city builders and Gotham sites, proximity scenery and indexed landmark meshes."
   ],
   "shared": [
-    "catalog.js - cast/world/economy/LevelManager; cast[44] imports bellHero from bellData.js; cast[42]/[43] are Doug Rattmann/Bendy, cast[40] Hal.",
-    "bellData.js - Rot Lop Fan identity, dialogue and edition metadata; fitting.js, listener.js and catalog.js consume bellHero; bellEditions.js provides the body geometry by edition.",
+    "catalog.js - cast/world/economy/LevelManager; cast[44] is bellHero, cast[45] imports leader, cast[46] imports smith; hero IDs 45/46 are separate storage slots from character indices 37/35.",
+    "corpsLeader.js / smith46.js - John Stewart and Peacemaker cast metadata, voice/dialogue, skins and combat identity; catalog.js and fitting.js consume these records.",
     "fleet.js - vehicle records/lookup; garage.js/showroom.js consume it; Magna-Car 81, Supermobile 82, Batmobile 83, Chip Chariot 84, Golden Cruiser 85, Hal's hybrid VU 86.",
+    "summon.js - schema owner/visitor/retired, issue(), away(), occupied(), scrap() and cleanup step; garage.js, experiment.js and precision.js issue summonable things.",
     "arcs.js / chapterView.js / campaignArt.js / cover66.js - franchises, levels, prerequisites, routes, posters and 1966 cover art; chapterView.js/storyReel.js display campaigns; Portal uses profile portal, space 0.",
     "dcAtlas.js - Gotham sites, links, lots, elevation and coasts; catalog.js, chart.js, land/ground.js, chassis.js, dcForm.js and earthLife.js consume it.",
     "sierra.js / calzada.js / pacific.yml - Oaxaca survey, ground-mask paint and Mar Oaxaca water; land/ground.js and mercado.js use local coordinates in space 22.",
-    "still.js / stillKit.js / limper.js / haberdash.js / workShirt.js and spores.js / filament.js - Clark combat/rig and Lifeform roster, sounds and rig; stillKit.js dispatches cast[44] to symphony.js.",
     "durability.js - buildsHP, points, invincible(), immune() and injury() normalize HP/damage; trauma.js, roam.js and pad.js use these helpers."
   ],
   "ownership": [
@@ -50,29 +50,29 @@
     "skyKeys.js on you.yml - per-player rise, sink, jet, bell and rotorKey inputs; rotorKey starts on G / PadB.",
     "catalog.js / arcs.js - franchise, cast, campaign metadata and LevelManager routes; completion reads/writes voyage progress; catalog assigns hero/vehicle metadata.",
     "garage.js / runningLight.js / podKeys.js / motorList.js - vehicle seat/drive session and controls; showroom selects/deploys; rotor.js manages VU 86 rotor state and HUD; vehicle modules own motion and parts.",
-    "experiment.js / den.js / safety.js - experiment owns p.lab portal/cube state; stillKit.js dispatches p.den for Rattmann and p.diagram for Bendy combat, and symphony.js for Rot Lop Fan ringState combat.",
-    "ceramic.js / ovalGate.js / portal/window.js - ceramic u8 pieces, local oval rings and local portal/window schema space/by/rest/turn/far/open/slot; portal/window draws the other-side view.",
-    "durability.js defines normalized health and immunity helpers; trauma.js writes voyage.hp/hit, p.impactTime, p.lastHurt, p.reason and p.fallState during damage and knockback."
+    "stillKit.js dispatches p.ringState for John (hero 45), p.peace for Peacemaker (hero 46), p.diagram for Bendy and p.den for Rattmann; combat modules write each character’s state and effects.",
+    "summon.js writes shared summon.owner, visitor and retired; issuedHere/outSince are device-local lifecycle stamps; summon.step removes expired unoccupied equipment and detaches Chell’s cube references.",
+    "trauma.js writes voyage.hp/hit, p.impactTime, p.lastHurt, p.reason and p.fallState during damage and knockback."
   ],
   "flows": [
-    "world.yml → ordered tools; loadVU before garage; rotor before trike/batCar; listener, bellEditions, acoustic, toll, echoMark before runner99; runner99 then den/safety/enamel before experiment; rewind last.",
+    "world.yml → ordered tools; summon before garage; loadVU before garage; rotor before trike/batCar; character/construct modules after testPilot and before runner99; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile/rotor input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast, selection transfers into play; menuTone.js cues UI.",
-    "catalog.js cast[44] ← bellData.js bellHero → fitting.js listener.js for the live rig; stillKit.js dispatches combat to symphony.js; bellEditions.js models alternate suit editions.",
-    "listener.js → spawned acoustic, bellEditions and toll props, parented to its live rig; local edition slot selects acoustic or bellEditions model variants; pose follows p.ringState and outfit.",
-    "symphony.js → toll.js transient constructs and echoMark.js scan marks; symphony attack/ultimate calls shared hurt() on nearby targets and updates p.ringState/voyage charge.",
-    "fleet.js VU 86 from Hal → garage.js seat and vehicle state; garage calls rotor.js cockpit/change86/gas86/brake86; rotor parts feed chassis.js and motorArt.js/willRod.js.",
-    "skyKeys.js rotorKey (G/PadB) + garage controls → rotor.js toggles VTOL/auto-land; air/spin drive flight, rotor-loop sound and VU HUD.",
+    "catalog.js cast[45] leader (#37 John) → fitting.js architect.js rig and regalia45.js wardrobe; cast[46] smith (#35 Peacemaker) → fitting.js liberty46.js / smith46.js rig and skins.",
+    "stillKit.js routes hero 45 to precision.js and p.ringState, hero 46 to butterfly.js and p.peace; both use shared targets, hurt(), area() and voyage charge.",
+    "architect.js builds John’s live/fitting rig; precision.js makes draft.js constructs and draws chrome46.js effects; corpsSuit.js and regalia45.js shade body/skin pieces.",
+    "butterfly.js reads Peacemaker input/state, applies melee/ranged/ultimate hits through hurt()/area(), and spawns short-lived chrome46.js metal effects.",
     "walk.js gate crossing writes player at, motion and lastGate → follow.js smooths local camera near gates; crossing clears camera blend on exit.",
+    "garage.js boards harbor vehicles through summon.issue(); fleet.js purge() removes unoccupied duplicates; garage seat/deck state marks occupied and summon visitor.",
+    "experiment.js creates summon-stamped portal doors and uses summon.away(); summon.step() clears stale stamps after reload, cleans unoccupied objects >60 m away after 15 s, and preserves portal pairs/occupied things.",
     "durability.js immune(p) → trauma.js hurt() rejects damage and roam.js borderHunt() suppresses the shark hunt for immune players; injury() returns zero for free-roam invincible heroes.",
-    "trauma.js writes p.lastHurt only for real incoming damage; follow.js uses it for camera boom while combat impactTime remains separate; heroes 40/44 ring shield can set ringState.reflect.",
-    "mogo.js reads the selected hero's ringState for orbital flight/landing; solarFlight.js shares Ring flight behavior for heroes 40 and 44."
+    "mogo.js reads selected hero ringState for orbital flight/landing; solarFlight.js shares Ring flight behavior for heroes 40 and 44."
   ],
   "behaviorFamilies": [
-    "walk.js on you.yml - movement/jump/swim/floor contact; hero-specific flight, grappling, pose and combat contact vary; heroes 40/44 share ringState flight and grappling.",
+    "walk.js on you.yml - movement/jump/swim/floor contact; hero-specific flight, grappling, pose and combat contact vary; heroes 40/44/45 use Lantern flight with hero-specific rig and actions.",
     "voyage.js / roam.js - title, world, cast, story catalog, combat, map, respawn, inspection and vehicle-seat behavior vary by destination, hero and mode.",
-    "combat.js / stillKit.js - hero attacks vary: Bond, Superman, Batman, Nacho, Ramses, Steven, Hal ring arsenal, Rot Lop Fan F-Sharp Symphony, Chell portals, Rattmann beacon/cans and Bendy ricochet/turrets.",
-    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js, lucha.js, royalty.js, wiry.js, casterFrame.js, limper.js, filament.js, therapist.js, testPilot.js, runner99.js and listener.js - rigs/animation vary by character and motion.",
+    "combat.js / stillKit.js - attacks vary: Bond, Superman, Batman, Nacho, Ramses, Steven, Hal and John Lantern constructs, Rot Lop Fan F-Sharp Symphony, Peacemaker Butterfly, Chell portals, Rattmann beacon/cans and Bendy ricochet/turrets.",
+    "showboat.js, elastic.js, parrRig.js, doubleO.js, regent.js, kent.js, knight.js, lucha.js, royalty.js, wiry.js, casterFrame.js, limper.js, filament.js, therapist.js, testPilot.js, runner99.js, listener.js, architect.js and liberty46.js - rigs/animation vary by character and motion.",
     "municipal.js / metro.js and district007.js / atlas007.js / parcels.js - spaces 14–15 survey, traffic, landmarks and seeded parcels/buildings/paving/vegetation vary by location and terrain.",
     "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites, proximity scene builder and indexed landmark meshes; Wayne Tower, Iceberg two-level club, Manor, Bank and Opera have dedicated forms.",
     "mogo.js / corps.js / living.js - globe terrain and surface activity vary by radial position; B transports the tangent frame as the player moves, with height, vents and cutout features.",
@@ -81,11 +81,11 @@
   "probableOrphans": [],
   "migrationNotes": [
     "007 logical playSpaceId 14 uses isolated stage 15; destination index 9; Gotham is space 21; Batman 1966 story IDs 21–25 route through 66/67/68.",
-    "Tool order matters: loadVU before garage; rotor before trike/batCar; listener/bell editions/acoustic/toll/echoMark before runner99; runner99 then den/safety/enamel before experiment and portal; rewind last.",
+    "Tool order matters: summon before garage; loadVU before garage; rotor before trike/batCar; architect/liberty46 and John/Peacemaker materials after testPilot; runner99 then den/safety/enamel before experiment; rewind last.",
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; keep coasts, elevation, lots, chart pins and land/chassis contacts aligned.",
     "Oaxaca is space 22 and survey coordinates are local metres; sierra.js, calzada.js, pacific.yml, land/ground.js and mercado.js share terrain, road masks, coast water and placed props.",
-    "durability.js invincible(v) is free-roam-only for hero IDs 31, 12 and 13; immune(p) also honors Bendy's p.diagram.flat and p.spSafe. Keep these protections distinct from normalized buildsHP damage.",
-    "Rot Lop Fan is cast[44]; hero 44 shares ringState flight, grappling and shield handling with Hal hero 40, while symphony.js owns the F-Sharp-specific attacks and effects."
+    "summon.js uses shared owner/visitor/retired but issuedHere is local and resets on reload; preserve 15-second outSince cleanup beyond 60 m, and do not scrap occupied objects or paired portal rings.",
+    "John is catalog storage cast[45] but character #37; Peacemaker is cast[46] but #35. John’s Lantern ringState/flight is distinct from Peacemaker p.peace combat state."
   ],
-  "basedOnManifest": "3a6555a49cbd13ae91cdd77e4bf28910d4df50cc122e631b465672dc5caf2051"
+  "basedOnManifest": "156dcdd2a44b33ef5af21255a45cf68fa59737c710b8ed8099240924435978b9"
 }
