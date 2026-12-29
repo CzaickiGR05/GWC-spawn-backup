@@ -7,6 +7,10 @@ if(kind<=4.||kind==7.||kind==8.){s.alpha=.74+.22*rim;s.emissive+=vec3f(.04,.7,.1
 if(kind==5.){s.alpha=.09+.52*rim+.085*grid;}
 if(kind==15.){s.alpha=.018+.71*rim*rim;s.emissive=vec3f(.04,2.,.36);}
 if(kind==14.||kind==16.){let fade=clamp(size_x(c.thing),0.,1.);s.alpha=fade*fade*.48;s.emissive=mix(vec3f(0.,.96,.29),vec3f(.16,1.9,.55),fade*fade);}
+
+let cut=round(color_h(c.thing));var glow=vec3f(.07,1.,.29);let pulse=.5+.5*sin(camera.time*11.+c.at.y*3.);
+if(cut==3.){glow=vec3f(.035,.29,.52)*(1.+pulse);}if(cut==4.){glow=vec3f(.49,1.52,1.8);}if(cut==5.){glow=vec3f(.74,.83,1.);}if(cut==6.){glow=vec3f(.35+.62*pulse,1.,.05);}if(cut==8.){glow=vec3f(.42,1.3,.81);}if(cut==9.){glow=vec3f(1.6,.016,.008);}if(cut==10.){glow=vec3f(1.22)+.23*sin(c.at.y*4.+camera.time+vec3f(0.,2.,4.));}if(cut==11.){glow=vec3f(.04,1.,.24)*(.65+step(.76,pulse));}
+if(cut>=3.&&cut!=7.){s.color=glow*.26;s.emissive=glow*s.emissive.g;}
 `}),pipeline={blend:{color:{srcFactor:'src-alpha',dstFactor:'one-minus-src-alpha'},alpha:{srcFactor:'one',dstFactor:'one-minus-src-alpha'}},depthWriteEnabled:false}
 export function mesh(m,l,t){shape(m,t.hardLight)}
 export function shape(m,i){build(m,g=>{let S=Math.sin,C=Math.cos;g.color('#12cf53').emissive('#08af42',.53);function box(x,y,z,w,h,d){g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2],Math.min(w,h,d)*.15)}function gun(x,y,r){g.cylinder([x,y,.48],[x,y,-1.4],r,r*.82,12);for(let k=0;k<4;k++)g.torus([x,y,-1.32+k*.35],[0,0,1],r,.04)}

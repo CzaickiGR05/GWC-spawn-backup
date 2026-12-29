@@ -1,9 +1,11 @@
+import {equipped} from './outfits'
+import {hal} from './hal'
 import {sound} from 'lib/sound'
 const {sin,cos,hypot:H,min,max,atan2}=Math
 export function arsenal(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,d){let a=p.at,k=mainCamera.rotation.x,zero=at(),forward=(f,y=0,w=0)=>at(x*f-z*w,y,z*f+x*w),up=p.walk.jump.held||p.touchWing
-function fx(i,A,size=1,life=.06,R=[0,r,0]){let part=(i===14||i===16)?{hardLight:i}:{emerald:i};let S=typeof size==='number'?[size,size,size]:size
-if(life<=.06){let slot=i===11?i+(j.arm=1-(j.arm||0))*.5:i,cache=j.cores??={},obj=cache[slot];if(obj?.at){obj.at=A;obj.size=S;obj.rotation=R;obj.ends=t+.085;return obj}return cache[slot]=spawn({...part,at:A,rotation:R,size:S,passable:true,ends:t+.085})}
-return spawn({...part,at:A,rotation:R,size:S,passable:true,ends:t+life})}
+let suit=equipped(p,hal).slot;function fx(i,A,size=1,life=.06,R=[0,r,0]){let part=(i===14||i===16)?{hardLight:i}:{emerald:i};let S=typeof size==='number'?[size,size,size]:size
+if(life<=.06){let slot=i===11?i+(j.arm=1-(j.arm||0))*.5:i,cache=j.cores??={},obj=cache[slot];if(obj?.at){obj.color=[.7,.1,suit];obj.at=A;obj.size=S;obj.rotation=R;obj.ends=t+.085;return obj}return cache[slot]=spawn({...part,color:[.7,.1,suit],at:A,rotation:R,size:S,passable:true,ends:t+.085})}
+return spawn({...part,color:[.7,.1,suit],at:A,rotation:R,size:S,passable:true,ends:t+life})}
 function beam(A,B,w=1,chain=false){let X=B[1]-A[1],Y=B[2]-A[2],Z=B[3]-A[3],L=H(X,Y,Z);fx(8,A,[w,w,L],.105,[atan2(Y,H(X,Z)),atan2(-X,-Z),0]);if(chain)for(let n=0;n<L;n+=.28/max(.33,detail))fx(13,[a.space,A[1]+X*n/L,A[2]+Y*n/L,A[3]+Z*n/L],1,.39,[n*11,r,0])}
 function burst(A,R){for(let n=1;n<=4;n++)fx(9,A,R*n/4,n*.074);for(let n=0;n<17*detail*detail;n++)fx(12,[A[0],A[1]+sin(n*4)*n*.081,A[2]+.16*n,A[3]+cos(n*4)*n*.081],1,.26,[n,n*2,n*3])}
 function play(file,gain=.54){sound(file,p,{gain})}let chime='cdn/sfx-crystal-energy-materialize-chime.mp3',boom='cdn/sfx-supersonic-sonic-boom-thunder-crack.mp3',shot='cdn/sfx-short-laser-sizzle.mp3'
@@ -24,7 +26,7 @@ if(I.ultimate&&v.charge>=100&&!(j.robo>t)){v.charge=0;j.robo=t+3.6;j.caps=new Ma
 if(j.robo>t){let l=t+3.6-j.robo,g=min(1,l*2.4,(j.robo-t)*4),B=forward(0,-.88),angle=l<1?2.56:l<1.28?2.56*(1.28-l)/.28:.17;fx(10,B,g);for(let s of [-1,1])fx(11,forward(0,4.99*g-.88,2.34*g*s),g,.055,[angle,r,0]);function blast(A,R,N){for(let b of targets()){let u=b.o.at;if(u&&H(u.x-A[1],u.y+b.h-A[2],u.z-A[3])<R)hurt(b,N,1,3,j)}}if(!j.slam&&l>=1.27){j.slam=true;blast(zero,13,220);burst(B,13);play(boom);p.impactTime=t}if(l>1.65&&l<3.32&&!(j.salvo>t)){let Q=aim(58);for(let s of [-1,1])beam(forward(1.4,5.54,1.52*s),Q,9);blast(Q,6,55);burst(Q,3);play('cdn/sfx-thunderous-energy-cannon-blast.mp3');j.salvo=t+.22}return}
 if(!j.fly&&!j.down){
  let channel=j.swing>t||j.cast>t||I.fire||v.focusGun.held||v.lt.held
- let hand=p.pilotRig?.bits?.find(q=>q?.lanternSuit===11)
+ let hand=p.pilotRig?.bits?.find(q=>q?.lanternSuit===11||q?.spectrumSuit%20===11)
  if(hand?.at)fx(17,[hand,.018,-.013,0],(channel?.165:.082)*(1+.09*sin(10*t)))
  if(channel||j.shield>t)fx(15,zero,[.57,1.06,.57])
 }
