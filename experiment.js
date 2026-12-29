@@ -35,7 +35,11 @@ if(j.hold?.at&&j.hold===j.cube){
  a[1]+=arc*Math.min(1.45,.31+pull.duration*.72);let diff=r-pull.rot[1];o.at=P(a);o.rotation=[pull.rot[0]*(1-v)+arc*.18,pull.rot[1]+Math.atan2(Math.sin(diff),Math.cos(diff))*v,pull.rot[2]*(1-v)-arc*.09];if(u>=1)j.recall=null
  }else{o.at=P(add(cur,sub(goal,cur),ease));o.rotation=[0,r,0]}
 }else if(j.hold?.at){j.hold.at=P(add(add(A,[0,1,0],.38),D,1.95));if(j.hold.velocity)j.hold.velocity=[0,0,0]}
-else if(fire||orange){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=surfaceHit(P(O),D,165,p);if(h&&!h.thing?.motorArt&&!h.thing?.player&&h.y>-.18){let n=[h.nx,h.ny,h.nz],center=add(pos(h),n,.038),flat=Math.abs(n[1])>.75,ok=false
+else if(fire||orange){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=surfaceHit(P(O),D,165,p)
+// The third-person camera can peek through a doorway while the barrel is still outside.
+const shoulder=add(A,[0,1,0],.39)
+if(h){let ray=sub(pos(h),shoulder),L=H(...ray);if(L>.12)h=surfaceHit(P(shoulder),ray.map(x=>x/L),L+.05,p)}
+if(h&&!h.thing?.motorArt&&!h.thing?.player&&h.y>-.18){let n=[h.nx,h.ny,h.nz],center=add(pos(h),n,.038),flat=Math.abs(n[1])>.75,ok=false
  if(Math.abs(n[1])>.9999)n=[0,Math.sign(n[1]),0]
  let yaw=Math.abs(n[1])===1?r:Math.atan2(n[0],n[2]),right=[Math.cos(yaw),0,-Math.sin(yaw)],up=[-n[1]*Math.sin(yaw),H(n[0],n[2]),-n[1]*Math.cos(yaw)]
  let offsets=[[0,0]];for(let f of [.24,.5,.81])for(let k of [-f,f])offsets.push([k,0],[0,k],[k,k],[k,-k])
@@ -53,6 +57,13 @@ else if(fire||orange){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=
  if(paired&&H((dx-u)/wide,(dy-vv)/2.55)<.999)continue
  for(let l=-1;l<12;l++){let angle=l*Math.PI/6,edge=l<0?a:add(add(a,right,.822*Math.cos(angle)),up,1.245*Math.sin(angle)),q=surfaceHit(P(add(edge,n,.13)),n.map(x=>-x),.26,p)
  if(!q||Math.abs(q.distance-.168)>.034||dot(n,[q.nx,q.ny,q.nz])<.975||q.thing?.ballast){good=false;break}}
+ if(good&&!flat){
+   // A supported patch on a recessed wall is not valid through a nearer facade.
+   for(let [from,offset] of [[shoulder,0],[O,0],[O,.74],[O,-.74]]){
+     let ray=sub(add(a,right,offset),from),L=H(...ray)
+     if(dot(ray,n)>=0||L<.025||surfaceHit(P(from),ray.map(x=>x/L),L-.018,p)){good=false;break}
+   }
+ }
  if(good){place(orange?1:0,a,n);ok=true;break}}
  if(!ok)play(fail)}else play(fail)}
 function pass(o,vel,body){if(!o?.at||o.at.space!==s||o.lastGate>t)return;for(let i=0;i<2;i++){let a=g[i],b=g[1-i];if(!a||!b)continue;let u=sub(pos(o.at),a.a),d=dot(u,a.n),speed=H(...vel);if(o===j.cube&&(speed<.2||dot(vel,a.n)>=0))continue;if(d<-.2||d>(body?.41+.57*Math.abs(a.n[1]):.46)+Math.min(.55,speed*dt)||H(...add(u,a.n,-d))>1.04||dot(vel,a.n)>.2)continue;let w=b.n.map(q=>q*speed);o.at=P(add(b.a,b.n,body?1.09:.6));o.lastGate=t+.16;if(body){m.x=w[0];m.vy=w[1];m.z=w[2];m.airborne=true;j.launch=t+.36;j.vector=w}else if(o===j.thrown)j.vel=w;else if(o.velocity)o.velocity=w;transit(i,s,b);break}}
