@@ -2,6 +2,14 @@
 import {fireSound,openSound,shutSound,transit,tickSounds} from './apertureAudio'
 import {sound} from 'lib/sound'
 import {raycast} from 'lib/ray'
+import {asked} from 'lib/physics/asked'
+import {own} from 'lib/physics/share'
+// Only placement tests need the underlying surface. Other shots still travel through portals.
+function surfaceHit(origin,d,far,p){
+ const query=asked(),solid=query?.plain
+ if(!solid?.raycast)return raycast(origin,d,far,p)
+ return solid.raycast(...origin,...d,far,p)?own.hit:null
+}
 const H=Math.hypot,hide='display:none',hud=['◖','◗','ORANGE','CLEAR'].map(text=>spawn({text,style:hide,press:{}})),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),pos=a=>[a.x,a.y,a.z],add=(a,b,k)=>a.map((x,i)=>x+b[i]*k),sub=(a,b)=>add(a,b,-1),play=(s,rate=1)=>sound(s,null,{gain:.52,rate})
 let last
 function clear(j){for(let q of j.gates||[]){if(q){destroy(q.rim);if(q.door)destroy(q.door)}}j.gates=[];j.hum?.stop(.2);j.hum=null}
@@ -27,7 +35,7 @@ if(j.hold?.at&&j.hold===j.cube){
  a[1]+=arc*Math.min(1.45,.31+pull.duration*.72);let diff=r-pull.rot[1];o.at=P(a);o.rotation=[pull.rot[0]*(1-v)+arc*.18,pull.rot[1]+Math.atan2(Math.sin(diff),Math.cos(diff))*v,pull.rot[2]*(1-v)-arc*.09];if(u>=1)j.recall=null
  }else{o.at=P(add(cur,sub(goal,cur),ease));o.rotation=[0,r,0]}
 }else if(j.hold?.at){j.hold.at=P(add(add(A,[0,1,0],.38),D,1.95));if(j.hold.velocity)j.hold.velocity=[0,0,0]}
-else if(fire||orange){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=raycast(P(O),D,165,p);if(h&&!h.thing?.motorArt&&!h.thing?.player&&h.y>-.18){let n=[h.nx,h.ny,h.nz],center=add(pos(h),n,.038),flat=Math.abs(n[1])>.75,ok=false
+else if(fire||orange){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=surfaceHit(P(O),D,165,p);if(h&&!h.thing?.motorArt&&!h.thing?.player&&h.y>-.18){let n=[h.nx,h.ny,h.nz],center=add(pos(h),n,.038),flat=Math.abs(n[1])>.75,ok=false
  if(Math.abs(n[1])>.9999)n=[0,Math.sign(n[1]),0]
  let yaw=Math.abs(n[1])===1?r:Math.atan2(n[0],n[2]),right=[Math.cos(yaw),0,-Math.sin(yaw)],up=[-n[1]*Math.sin(yaw),H(n[0],n[2]),-n[1]*Math.cos(yaw)]
  let offsets=[[0,0]];for(let f of [.24,.5,.81])for(let k of [-f,f])offsets.push([k,0],[0,k],[k,k],[k,-k])
@@ -43,7 +51,7 @@ else if(fire||orange){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=
  }
  for(let [u,vv] of offsets){let a=add(add(center,right,u),up,vv),good=true
  if(paired&&H((dx-u)/wide,(dy-vv)/2.55)<.999)continue
- for(let l=-1;l<12;l++){let angle=l*Math.PI/6,edge=l<0?a:add(add(a,right,.822*Math.cos(angle)),up,1.245*Math.sin(angle)),q=raycast(P(add(edge,n,.13)),n.map(x=>-x),.26,p)
+ for(let l=-1;l<12;l++){let angle=l*Math.PI/6,edge=l<0?a:add(add(a,right,.822*Math.cos(angle)),up,1.245*Math.sin(angle)),q=surfaceHit(P(add(edge,n,.13)),n.map(x=>-x),.26,p)
  if(!q||Math.abs(q.distance-.168)>.034||dot(n,[q.nx,q.ny,q.nz])<.975||q.thing?.ballast){good=false;break}}
  if(good){place(orange?1:0,a,n);ok=true;break}}
  if(!ok)play(fail)}else play(fail)}
