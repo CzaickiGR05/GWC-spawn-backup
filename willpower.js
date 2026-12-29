@@ -10,8 +10,8 @@ function beam(A,B,w=1,chain=false){let X=B[1]-A[1],Y=B[2]-A[2],Z=B[3]-A[3],L=H(X
 function burst(A,R){for(let n=1;n<=4;n++)fx(9,A,R*n/4,n*.074);for(let n=0;n<17*detail*detail;n++)fx(12,[A[0],A[1]+sin(n*4)*n*.081,A[2]+.16*n,A[3]+cos(n*4)*n*.081],1,.26,[n,n*2,n*3])}
 function play(file,gain=.54){sound(file,p,{gain})}let chime='cdn/sfx-crystal-energy-materialize-chime.mp3',boom='cdn/sfx-supersonic-sonic-boom-thunder-crack.mp3',shot='cdn/sfx-short-laser-sizzle.mp3'
 j.power??=100;j.next??=0;j.jet??=0;j.bank??=0
-if(up&&!j.up)j.tap=t;j.up=up
-if(up&&t-j.tap>.31&&m.airborne&&!j.down&&!j.fly){j.fly=true;j.takeoff=t;burst(zero,1.5)}
+if(up&&!j.up){j.tap=t;j.secondLift=!!m.airborne}j.up=up
+if(up&&(j.secondLift||t-j.tap>=.16)&&!j.down&&!j.fly&&!(j.robo>t)&&!v.seat){j.fly=true;j.takeoff=t;j.liftY=a.y-.9;j.altitude=0;j.probe=0;m.vy=max(m.vy,8);burst(zero,1.5)}
 if(j.fly){
  if(j.jet>.55&&!(j.wind>t)){play('cdn/sfx-rushing-wind-flying-fast.mp3',.095);j.wind=t+3}
  let speed=H(m.x,m.z,m.vy),flight=speed>1.3
