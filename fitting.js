@@ -233,7 +233,7 @@ function frameFor(i,t){
  let span=[.67,.68,1.82,.68,.83,.83,.68,.73,1.12,.7,.68,1.74,1.4,.79,.7,.75,1.19,.76,.97,1.29,.72,.73,.76,.69,1.08,.61,.69,.64,.64,.64,.68,.67,.74,.68,.81,.64,1.75,.85,1.23,.56,.58,.51][i]
  if(i===41&&t.slot>2)return [[1.18,.82],[1.24,1.1],[1.04,1.24]][t.slot-3]
  if(i===22&&t.slot===3)height=.524
- if(i===36)height=2.44; if(i===2)span=1.15;if(i===21)span=.92
+ if(i===36)height=2.3; if(i===2)span=1.15;if(i===21)span=.92
  if(/hood|helmet|crown|hat|spectre|knight|cowboy/i.test(t.name))span*=1.14
  return [height,span]
 }
@@ -251,12 +251,13 @@ function expose(owner,tiles){
  let back=[5,pos[0],pos[1],pos[2]-span*.94]
  if(!j.back)j.back=spawn({at:back,studioWall:true,passable:true,size:[span*1.48,span*1.45,.01]});j.back.at=back
  if(actor.shield)actor.shield.size=[.001,.001,.001]
- if(j.busy||++j.frames<11||time.now-j.start<.32||actor.performer?.heroForge&&!actor.performer.forged)return
+ if(j.busy||++j.frames<6||time.now-j.start<.14||actor.performer?.heroForge&&!actor.performer.forged)return
  j.busy=true
  capture(j,x,y,l,W,H)
 }
 async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  try{
+ let warm=await createImageBitmap(canvas,{hud:false});warm.close();if(job!==j)return
  let im=await createImageBitmap(canvas,{hud:false});if(job!==j){im.close();return}
  let sheet=new OffscreenCanvas(512,512),ctx=sheet.getContext('2d'),sx=im.width/W,sy=im.height/H
  ctx.drawImage(im,(x-l/2)*sx,(y-l/2)*sy,l*sx,l*sy,0,0,512,512);im.close()
@@ -271,7 +272,7 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
   if(hits>=4)break
  }
  if(top>47&&top<215&&j.i!==22&&j.i!==2){let cut=Math.min(122,Math.round((top-36)/.93));ctx.drawImage(sheet,cut*.5,cut,512-cut,512-cut,0,0,512,512)}
- if(hi-lo<70){j.owner.printError="blank";return}
+ if(hi-lo<70||top>=215&&![36,38].includes(j.i)){j.owner.printError="blank";return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
  editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
  }catch(e){j.owner.printError=String(e)}finally{if(job===j){if(!editions.has(key))retry.set(key,time.now+.85);retire()}}
