@@ -37,7 +37,7 @@ function apertureView(w,out){
  x0=Math.max(0,Math.floor(x0)-2);y0=Math.max(0,Math.floor(y0)-2);x1=Math.min(wide,Math.ceil(x1)+2);y1=Math.min(high,Math.ceil(y1)+2)
  if(x1<=x0||y1<=y0)return shut(out)
  const R=carry(a,b,right),U=carry(a,b,up),B=carry(a,b,back),offset=carry(a,b,delta)
- out.rotation={x:Math.asin(Math.max(-1,Math.min(1,-B[1]))),y:Math.atan2(B[0],B[2]),z:Math.atan2(R[1],U[1])}
+ rot.x=Math.asin(Math.max(-1,Math.min(1,-B[1])));rot.y=Math.atan2(B[0],B[2]);rot.z=Math.atan2(R[1],U[1]);w.viewAngles=[rot.x,rot.y,rot.z]
  eye.x=b.a[0]+offset[0];eye.y=b.a[1]+offset[1];eye.z=b.a[2]+offset[2]
  out.clip=[...b.n,-dot3(b.n,b.a)-.005];out.scissor=[x0,y0,x1-x0,y1-y0]
 }
