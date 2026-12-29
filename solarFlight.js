@@ -1,3 +1,4 @@
+import {raycast} from "lib/ray"
 // Iron Man's thrust curve, with Kal's jump-hold launch and a level hover.
 export function solarFlight(p,m,d,right,forward,r){
  const j=p.voyage.hero===40?p.ringState:p.solar,v=p.voyage,t=time.now,k=mainCamera.rotation.x
@@ -6,8 +7,14 @@ export function solarFlight(p,m,d,right,forward,r){
  const g=1-Math.exp(-9*d)
  j.jet=(j.jet||0)+((boost?1:0)-(j.jet||0))*(1-Math.exp(-d*(boost?4:9)))
  j.burn=boost?Math.min(1,(j.burn||0)+d*.43):0
- const thrust=p.voyage.hero===40?j.jet*48:j.jet*(88+254*j.burn**3),f=forward*12+thrust*Math.cos(k),l=right*12
- const y=(rise?16:descend?-16:0)+thrust*Math.sin(k)
+ let speed=1
+ if(v.hero===40){
+  if(!(j.probe>t)){let floor=raycast(p.at,[0,-1,0],120,p);j.clearance=floor?Math.max(0,floor.distance-.9):120;j.probe=t+.07}
+  j.altitude+=((j.clearance||0)-j.altitude)*(1-Math.exp(-5*d))
+  speed+= (p.walk.highFlight.value-1)*Math.min(1,Math.max(0,(j.altitude-3)/97))
+ }
+ const thrust=v.hero===40?j.jet*48*speed:j.jet*(88+254*j.burn**3),f=forward*12*speed+thrust*Math.cos(k),l=right*12*speed
+ const y=(rise?16:descend?-16:0)*Math.sqrt(speed)+thrust*Math.sin(k)
  m.x+=(l*Math.cos(r)-f*Math.sin(r)-m.x)*g
  m.z+=(-l*Math.sin(r)-f*Math.cos(r)-m.z)*g
  m.vy+=(y-m.vy)*g+9.81*d

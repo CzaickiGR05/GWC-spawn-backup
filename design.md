@@ -873,3 +873,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-29 • Hal Jordan, Prime Earth only. Build 3330 requested 35; Steven now occupies it, so 40 preserves existing IDs. DC campaign poster and five chapters coming soon. My tuning: 100 willpower, constructs cost 14, recharge 18/s; 3.6s Robo shares one boss budget across slam and both cannons.
 2026-12-29 • Hal stays at his existing roster 40 (35 belongs to Steven). Iconic remains default; slots 2–11 add Long Coat through Earth One with spectrum-specific light and responses. Same combat and vehicle inputs.
 2026-12-29 • Added slots 12–18 to Hal, Qward yellow on 14. Recut Spectre hood to shade the face instead of a round opening.
+
+2026-12-29 — Hal only: creator wants reliable flight and faster travel higher up. My settings: replace .31s airborne gate with .16s hold or second airborne press, scale cruise and boost to 3x at 100m clearance (highFlight).
