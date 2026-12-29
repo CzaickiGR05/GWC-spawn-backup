@@ -119,7 +119,7 @@ if(j.cube?.velocity&&j.hold!==j.cube&&j.cube.at.space===s){
 }
 if(j.thrown?.at){let o=j.thrown;pass(o,j.vel,false);let a=pos(o.at);j.vel[1]-=dt*14;let h=raycast(P(a),j.vel.map(x=>x/H(...j.vel)),H(...j.vel)*dt+.37,o);if(h){area(P(a),1.65,32,4);play(boom);j.thrown=null}else o.at=P(add(a,j.vel,dt))}
 if(I.fight&&!(j.bash>t)){if(m.airborne)j.down=true;else{j.combo=j.bash>t-.52?j.combo%3+1:1;j.bash=t+.38;area(at(x,0,z),1.74,j.combo*9,j.combo===3?3:.4);play(boom,1.3-j.combo*.12)}}if(j.down&&m.airborne)m.vy=-36;if(!m.airborne&&(j.down||j.speed< -13)){if(j.down)area(at(),3.5,36,5);j.down=false;j.land=t+.46;play(boom);spawn({at:at(0,-.77),passable:true,'fx/emit':{dust:23,out:4,lasts:.35},ends:t+.16})}j.speed=m.vy
-if(!j.end&&I.ultimate&&v.charge>=100){v.charge=0;falling=j;j.end=t+3.5;let a=aim(18).slice(1);if(H(...sub(a,A))>16)a=add(A,[x,0,z],6);j.center=a;j.victims=targets().filter(b=>b.o.at&&H(...sub(pos(b.o.at),a))<5);
+if(!j.end&&I.ultimate&&v.charge>=100){v.charge=0;falling=j;j.end=t+3.5;let a=aim(18).slice(1);if(H(...sub(a,A))>16)a=add(A,[x,0,z],6);j.center=a;j.victims=targets().filter(b=>b.o.at&&H(...sub(pos(b.o.at),a))<10);
 for(const b of j.victims)if(!b.fish){
  const o=b.o,u=o.at
  // Keep each actor's own footing and pivot, not the aim point at chest height.
@@ -136,5 +136,5 @@ for(const b of j.victims)if(!b.fish){
 place(0,add(a,[0,-1,0],.8),[0,1,0]);play('cdn/sfx-portal-open-energy-whoosh-l2d7q07s.mp3');place(1,add(a,[0,1,0],6),[0,-1,0]);play('cdn/sfx-escalating-wind-rush.mp3')}
 if(j.end){
  if(t>=j.end){land(j,hurt);play('cdn/sfx-supersonic-sonic-boom-thunder-crack.mp3')}
- else {let l=3.5-j.end+t;for(let b of j.victims)if(b.o.at?.space===s&&!b.fish)b.o.at=P(add(j.center,[0,1,0],5-(l*l*5)%5))}
+ else {let l=3.5-j.end+t;for(let [i,b] of j.victims.entries())if(b.o.at?.space===s&&!b.fish)b.o.at=P(add(add(j.center,[Math.sin(i*2.4),0,Math.cos(i*2.4)],i?.57:0),[0,1,0],5-(l*l*5+i*1.39)%5))}
 }}
