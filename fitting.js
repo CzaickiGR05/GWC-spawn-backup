@@ -226,7 +226,7 @@ import {goblin} from './osborn'
 // Single optical bench shared across directories. Never photograph a neighboring rig.
 const editions=new Map(),retry=new Map()
 let job=null,revision=0
-const keyOf=(i,t)=>'studio-face-2:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
+const keyOf=(i,t)=>'studio-face-3:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
 export function standardPrint(i,t){let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
 function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
 function frameFor(i,t){if(i===42)return [1.52,.64]
@@ -258,7 +258,7 @@ function expose(owner,tiles){
 }
 async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  try{
- if((j.warmed||0)<([7,12].includes(j.i)?2:1)){j.warmed=(j.warmed||0)+1;let warm=await createImageBitmap(canvas,{hud:false});warm.close();j.frames=0;return}
+ if((j.warmed||0)<(j.i===42?4:[7,12].includes(j.i)?2:1)){j.warmed=(j.warmed||0)+1;let warm=await createImageBitmap(canvas,{hud:false});warm.close();j.frames=0;return}
  let im=await createImageBitmap(canvas,{hud:false});if(job!==j){im.close();return}
  let sheet=new OffscreenCanvas(512,512),ctx=sheet.getContext('2d'),sx=im.width/W,sy=im.height/H
  ctx.drawImage(im,(x-l/2)*sx,(y-l/2)*sy,l*sx,l*sy,0,0,512,512);im.close()
@@ -292,7 +292,7 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  let cx=Math.max(194,Math.min(318,median(centers)??256)),wide=median(widths)??0
  let side=Math.min(508,Math.max(special?420:296,wide/(special?.82:.62),(eye-top)/(bot?.42:.33)))
  let cropY=Math.max(0,Math.min(512-side,top-side*.069,eye-side*(bot?.5:.4)))
- let cropX=Math.max(0,Math.min(512-side,cx-side/2))
+ if(i===42)cx=256;let cropX=Math.max(0,Math.min(512-side,cx-side/2))
  ctx.drawImage(sheet,cropX,cropY,side,side,0,0,512,512)
  if(hi-lo<(j.i===36||j.i===38?18:70)||top>=288&&![36,38].includes(j.i)){j.owner.printError="blank";return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
