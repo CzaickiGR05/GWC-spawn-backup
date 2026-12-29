@@ -176,3 +176,6 @@ const oxRef={profileKey:oxKey,playSpaceId:22}
 worlds.push({...oxRef,id:oxKey,worldId:oxKey,profile:oxKey,space:22,visualStyle:oxKey,name:'Oaxaca',franchise:'Nacho Libre',ring:'Cinema',cluster:'Comedy & Lucha',logo:'cdn/image-u3hzazmcn.webp',spawn:oxSites[3].at,owls:oxSites.slice(0,3),fastTravel:oxSites,vehicles:[cast[33].vu,cast[34].vu],worldSelectDiorama:{...oxRef,ring:'Cinema',hoverVisualProfileBleed:oxKey,orreryHoverAudioPreview:true}})
 for(let i of [33,34]){Object.assign(cast[i].owl,oxRef,{worldProfileKey:oxKey,status:'implemented',isImplemented:true,arrival:oxSites[i-33].at});Object.assign(cast[i].vu,{worldProfileKey:oxKey})}
 for(let [i,c] of cast.entries()){if(!c.isSpeaking)continue;let q=greetings.find(([h])=>i===h);if(!q?.[2])continue;c.dialogue.worldReactions[oxKey]=[q[1]];c.dialogue.clips[q[1]]=q[2]}
+
+import {rotorLines} from './rotorLines'
+for(let [i,line,path] of rotorLines){let h=cast[i];if(h?.isSpeaking){h.dialogue.vuReactions[86]=[line];h.dialogue.clips[line]=path}}
