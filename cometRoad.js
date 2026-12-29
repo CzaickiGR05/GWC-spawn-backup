@@ -1,0 +1,3 @@
+export function fitComet(p,t){let i=p.voyage.hero,tiny=i===21||i===22,heavy=[11,12,16,17,24,34].includes(i);t.small73=tiny;t.big73=heavy;p.rotation.y=0;return [t,heavy?-.24:-.372,tiny?.82:i===2?.65:i===11?0:i===12?.09:heavy?.28:.48,.16]}
+export function road73(t,r,h,d){if(!t.pane73)t.pane73=spawn({cometPane:true,at:[t,0,0,0],passable:true});t.roll73=(t.roll73||0)-(t.roadV||0)*d/.347;for(let i=0;i<4;i++){let x=i%2?.745:-.745,z=i<2?-1.36:1.36;r[i].at=[t,x,.347+Math.max(-.11,Math.min(.12,h[i]-t.at.y+z*Math.sin(t.rotation.x)-x*Math.sin(t.rotation.z))),z];r[i].rotation=[t.roll73,i<2?-.49*(t.turnInput||0):0,0]}
+r[4].at=[t,t.big73?-.24:-.372,.836,t.small73?-.11:-.276];r[4].rotation=[-.34,0,-(t.turnInput||0)*1.3];r[5].at=[t,-.372,t.small73?.611:.376,.151]}

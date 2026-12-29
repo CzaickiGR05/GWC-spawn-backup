@@ -184,3 +184,8 @@ for(let [i,c] of cast.entries()){if(!c.isSpeaking)continue;let q=greetings.find(
 
 import {rotorLines} from './rotorLines'
 for(let [i,line,path] of rotorLines){let h=cast[i];if(h?.isSpeaking){h.dialogue.vuReactions[86]=[line];h.dialogue.clips[line]=path}}
+
+import {cometLines} from './cometLines'
+cast[46].vu={id:86,vuId:86,name:'PSS-MKR',hero:46,ownerCharacter:'Peacemaker',universe:'DC',category:'land',status:'live',implemented:true,isUnlocked:true,vehicleClass:'1973 Muscle Coupe',physicsBranch:'road',description:'1973 Mercury Comet GT • RWD V8'}
+for(let [i,line,file] of cometLines){let h=cast[i];if(!h?.isSpeaking)continue;let d=h.dialogue;d.vuReactions[87]=[line];d.clips[line]=file}
+export function missingComet(){return cast.filter(h=>h.isSpeaking&&!h.dialogue.clips[h.dialogue.vuReactions[87]?.[0]]).map(h=>h.name)}

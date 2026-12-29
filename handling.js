@@ -4,7 +4,7 @@ export const schema={grip:'range',steering:'range'}
 const settings=spawn({handling:{grip:{value:1,min:.65,max:1.4},steering:{value:1,min:.6,max:1.4}}})
 const {abs,sign,min,max,tanh,exp}=Math,clip=(x,m)=>max(-m,min(m,x)),slow=(x,n)=>sign(x)*max(0,abs(x)-n)
 export function drive(t,dt,v,u,rack,gas,turn,brake,sand,water,boat){
- let bat=t.motorArt===83?Math.min(4,t.batCar?.style||0):-1,GT=bat===0||bat===1,classic=bat===2,muscle=bat===3,heavy=bat===4
+ let bat=t.motorArt===83?Math.min(4,t.batCar?.style||0):-1,GT=bat===0||bat===1,classic=bat===2,muscle=t.motorArt===87||bat===3,heavy=bat===4
  let plush=t.motorArt===85,trike=t.motorArt===84,ev=t.motorArt===80,arm=ev?.77+.37*(t.modular?.gap||0):.74,coupe=t.motorArt===50,S=coupe?sport(t):0,rc=t.motorArt===44,cart=rc||t.motorArt===40,scooter=trike||t.motorArt===26,bike=ev||t.motorArt===24,ford=t.motorArt===16,w=t.yawRate||0,m=abs(v),gear=t.gear||0
  let h=t.contacts,grade=h?(h[0]+h[1]-h[2]-h[3])/(rc?1.34:cart?2.88:scooter?2.64:6.12):0
  let contact=h?min(1,max(0,1-(t.at.y-(h[0]+h[1]+h[2]+h[3])/4-.09)*6)):1
