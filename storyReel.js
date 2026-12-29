@@ -34,7 +34,7 @@ on('frame',(now,dt)=>{
 function cover(l,i,w,portrait){
  if(film66(l)&&!l.posterAsset)return [print66(fill,0)]
  const tag=l.isGwcogOriginal?'GWCOG ORIGINAL':l.mediaType.toUpperCase(),title=l.title,art=l.posterAsset,accent=l.isGwcogOriginal?coral:ice
- const kids=[box(fill+(art?`background:url("${art}") center/${l.leadCharacterId===31||l.leadCharacterId===32?"contain":"cover"} no-repeat;`:portrait(l.leadCharacterId,l))),box(fill+'background:linear-gradient(118deg,#ffffff18,transparent 31%,transparent 81%,#97e4ff0a),linear-gradient(180deg,#000d2299,transparent 23%,transparent 54%,'+(art?'#02102433':'#030b17f7 91%')+');box-shadow:inset 0 0 0 1px #d5f7ff75,inset 0 0 0 4px #07121e5e;')]
+ const kids=[box(fill+(art?`background:url("${art}") center/${l.leadCharacterId===41||l.leadCharacterId===31||l.leadCharacterId===32?"contain":"cover"} no-repeat;`:portrait(l.leadCharacterId,l))),box(fill+'background:linear-gradient(118deg,#ffffff18,transparent 31%,transparent 81%,#97e4ff0a),linear-gradient(180deg,#000d2299,transparent 23%,transparent 54%,'+(art?'#02102433':'#030b17f7 91%')+');box-shadow:inset 0 0 0 1px #d5f7ff75,inset 0 0 0 4px #07121e5e;')]
  if(!art){kids.push(box('position:absolute;left:7%;right:6%;bottom:7%;display:flex;flex-direction:column;gap:.7em;text-shadow:0 2px 8px #020918;','',[box('width:15%;height:3px;background:'+coral),box(`font:900 ${w*(title.length>50?.079:title.length>29?.097:.116)}px/1.01 Arial;letter-spacing:-.042em;overflow-wrap:anywhere;`,title.toUpperCase())]))}
  if(art&&l.isGwcogOriginal)kids.push(box(`position:absolute;left:2%;top:1.1%;background:#071525ed;color:${accent};padding:.22em .48em;font:700 ${Math.max(9,w*.047)}px monospace;letter-spacing:.12em;text-shadow:0 1px 5px #000;`,tag))
  if(!art)kids.push(box('position:absolute;left:6%;right:6%;top:4.6%;'+row+'justify-content:space-between;font:700 '+(w*.047)+'px monospace;letter-spacing:.12em;text-shadow:0 1px 5px #000;','',[box('background:#071525ed;color:'+accent+';padding:.42em .65em;',tag),box('color:white;background:#071525d9;padding:.42em .6em;',l.releaseYear?String(l.releaseYear):'Nº '+pad(i+1))]))
@@ -77,7 +77,7 @@ export function reel({nodes,add,list,f,focus,portrait,p,ps,touch,area:[X,Y,W,H],
  const select=i=>{
   const a=list[i],count=a.levels.length,done=a.levels.filter(l=>M.done(p,l)).length,live=a.levels.some(l=>l.status!=='coming_soon'),who=cast[a.leadCharacterId]
   ordinal.text=pad(i+1);info.scroll.y=0
-  label.text=a.isPlayable===false?`FILM   ·   0/${count} PLAYABLE (STUBBED)`+(tall?'   /   '+who.name.toUpperCase():''): (a.posterAsset||film66(a)?(a.isGwcogOriginal?'GWCOG ORIGINAL':a.mediaType.toUpperCase())+'   ·   ':'')+(a.leadCharacterId===30?'5 / 5 PLAYABLE — CAMPAIGN COMPLETE':live?`${done} / ${count} COMPLETE`:`${count} LEVELS   ·   COMING SOON`)+(tall?'   /   '+who.name.toUpperCase():'')
+  label.text=a.isPlayable===false?`${a.leadCharacterId===41?"GAME":"FILM"}   ·   0/${count} PLAYABLE (STUBBED)`+(tall?'   /   '+who.name.toUpperCase():''): (a.posterAsset||film66(a)?(a.isGwcogOriginal?'GWCOG ORIGINAL':a.mediaType.toUpperCase())+'   ·   ':'')+(a.leadCharacterId===30?'5 / 5 PLAYABLE — CAMPAIGN COMPLETE':live?`${done} / ${count} COMPLETE`:`${count} LEVELS   ·   COMING SOON`)+(tall?'   /   '+who.name.toUpperCase():'')
   title.text=a.title;summary.text=a.synopsis
   if(lead){lead.text=who.name;face.style=frame+portrait(a.leadCharacterId,a)}
   for(let {b,style,sign} of arrows)b.style=style+(i+sign<0||i+sign>=n?';opacity:.18;cursor:default;':'')
