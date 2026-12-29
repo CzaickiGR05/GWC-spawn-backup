@@ -27,7 +27,7 @@ function allowance(w,b,hp,full,n){let key=b.fish?'white':b.o,account=w.caps.get(
  // The valley handler auto-executes on any UM touch at or below 25.
  if(b.o.jewel===22&&hp<=25)return 0
  let take=min(n,account.left,max(0,hp-1));account.left-=take;return take}
-export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===38,key=v.hero===45?'ringState':v.hero===44?'ringState':v.hero===43?"diagram":v.hero===42?"den":v.hero===41?"lab":v.hero===40?'ringState':v.hero===39?'therapy':life?'germ':'clark',j=p[key]??={},a=p.at,s=a.space,t=time.now,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,x=-sin(r),z=-cos(r),at=(X=0,Y=0,Z=0)=>[s,a.x+X,a.y+Y,a.z+Z]
+export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===38,key=v.hero===46?'peace':v.hero===45?'ringState':v.hero===44?'ringState':v.hero===43?"diagram":v.hero===42?"den":v.hero===41?"lab":v.hero===40?'ringState':v.hero===39?'therapy':life?'germ':'clark',j=p[key]??={},a=p.at,s=a.space,t=time.now,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,x=-sin(r),z=-cos(r),at=(X=0,Y=0,Z=0)=>[s,a.x+X,a.y+Y,a.z+Z]
  if(j.space!==undefined&&s!==j.space){if(v.hero===41){for(let q of j.gates||[])if(q){destroy(q.rim);if(q.door)destroy(q.door)}if(j.cube?.at)destroy(j.cube);j.hum?.stop(.1)}j=p[key]={}};j.space=s
  let cached
  function targets(){if(cached)return cached;cached=[]
@@ -47,7 +47,7 @@ export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===
  function area(A,R,n,push,um=false,once=null){let w=um?{caps:new Map()}:null;for(let b of targets()){let u=b.o.at;if(!u||once?.has(b.o)||H(u.x-A[1],u.y+b.h-A[2],u.z-A[3])>R)continue;if(hurt(b,n,um?3:1,push,w)){once?.add(b.o);p.impactTime=t}}}
  function aim(range){let O=[s,c.at.x,c.at.y,c.at.z],D=[x*cos(k),sin(k),z*cos(k)],wall=raycast(O,D,range,p),l=wall?.distance||range,B=O.map((v,i)=>i?v+D[i-1]*l:v),h=sweep(O,B,targets(),.35);if(h){let u=h.o.at;return [s,u.x,u.y+h.h,u.z]}return B}
  if(v.seat)return
- if(v.hero===45)return precision(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt);if(v.hero===44)return orchestra(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)
+ if(v.hero===46)return butterfly(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt);if(v.hero===45)return precision(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt);if(v.hero===44)return orchestra(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)
  if(v.hero===43)return warn(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)
  if(v.hero===42)return scrawl(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)
  if(v.hero===41)return experiment(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)
@@ -79,3 +79,4 @@ export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===
  if(I.fight||j.queue>t){j.queue=0;j.combo=j.end>t-.86?(j.combo+1)%3:0;j.len=[.51,.6,.76][j.combo];j.end=t+j.len;if(!life)growl(p,j.combo,.4+.08*j.combo);j.done=false;j.dx=x;j.dz=z;p.rotation.y=r;if(!life)rasp(10,p,.21);return}
  if(I.fire&&!j.shot){j.cast=t+.786;if(life)hiss(3,p);else growl(p,1,.46);let A=at(x,.62,z),B=aim(51);j.shot={A,B,start:t,life:max(.23,H(B[1]-A[1],B[2]-A[2],B[3]-A[3])/32),o:spawn({at:A,...(life?{hypha:10}:{haberdash:24+((j.toss=(j.toss||0)+1)%3)}),rotation:[0,r,0],passable:true,ends:t+3})};if(!life)rasp(6,p,.34)}
 }
+import {butterfly} from './butterfly'

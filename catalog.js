@@ -147,6 +147,7 @@ import {doug} from './denData';cast[42]=doug
 import {bendy} from './warningData';cast[43]=bendy
 import {bellHero} from "./bellData";cast[44]=bellHero
 import {leader} from "./corpsLeader";cast[45]=leader
+import {smith} from "./smith46";cast[46]=smith
 import {kal} from './kal';cast[31]=kal
 import {erik} from './erik';cast[30]=erik
 erik.vu={vuId:81,name:"Magna-Car",description:"A retro purple domed craft emblazoned with Magneto's crimson 'M', propelled smoothly by electromagnetic fields.",status:"implemented"}
