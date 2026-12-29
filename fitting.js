@@ -225,7 +225,7 @@ import {goblin} from './osborn'
 // Single optical bench shared across directories. Never photograph a neighboring rig.
 const editions=new Map(),retry=new Map()
 let job=null,revision=0
-const keyOf=(i,t)=>'studio-dec29-b:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
+const keyOf=(i,t)=>'studio-dec29-c:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
 export function standardPrint(i,t){let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
 function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
 function frameFor(i,t){
@@ -237,7 +237,7 @@ function frameFor(i,t){
  if(/hood|helmet|crown|hat|spectre|knight|cowboy/i.test(t.name))span*=1.14
  return [height,span]
 }
-export function rosterBusts(p,tiles){if(p.fittingRoom)return;expose(p.prismStage,tiles)}
+export function rosterBusts(p,tiles){if(p.fittingRoom){if(job?.owner?.prismatic)retire();return}expose(p.prismStage,tiles)}
 function expose(owner,tiles){
  if(!owner||!tiles.length||owner.closed||!owner.cameraAt||mainCamera?.at.space!==5){retire();return}
  let live=tiles.filter(({i,skin})=>!standardPrint(i,skin)&&!(retry.get(keyOf(i,skin))>time.now))
@@ -262,6 +262,15 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  ctx.drawImage(im,(x-l/2)*sx,(y-l/2)*sy,l*sx,l*sy,0,0,512,512);im.close()
  let pixels=ctx.getImageData(146,100,220,220).data,lo=765,hi=0
  for(let k=0;k<pixels.length;k+=32){let v=pixels[k]+pixels[k+1]+pixels[k+2];lo=Math.min(lo,v);hi=Math.max(hi,v)}
+ // Detect crown against the flat backplate. Retain at least seven percent breathing room.
+ let all=ctx.getImageData(0,0,512,512).data,top=0
+ for(;top<215;top++){
+  let hits=0
+  for(let x=88;x<424;x+=2){let n=(top*512+x)*4
+   if(Math.abs(all[n]-all[0])+Math.abs(all[n+1]-all[1])+Math.abs(all[n+2]-all[2])>32)hits++}
+  if(hits>=4)break
+ }
+ if(top>47&&top<215&&j.i!==22&&j.i!==2){let cut=Math.min(122,Math.round((top-36)/.93));ctx.drawImage(sheet,cut*.5,cut,512-cut,512-cut,0,0,512,512)}
  if(hi-lo<70){j.owner.printError="blank";return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
  editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
