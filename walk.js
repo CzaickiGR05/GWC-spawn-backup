@@ -1,3 +1,4 @@
+import {transit} from './apertureAudio'
 import {raycast as jackRay} from "lib/ray"
 import {elasticMove} from './sling'
 import {hookLedge} from './mutant'
@@ -114,7 +115,7 @@ export function step(own, dt) {
       if(wall){let look=mainCamera.eye.look;let yaw=walking?look.turn+angle:b.yaw+Math.PI;look.turn=yaw;own.rotation.y=yaw}
       j.vector=walking?[go.x*Math.cos(angle)+go.z*Math.sin(angle),go.vy,go.z*Math.cos(angle)-go.x*Math.sin(angle)]:b.n.map(x=>x*speed)
       j.launch=t+(walking?.065:.34);go.vy=j.vector[1];go.airborne=true;own.lastGate=t+.16;j.emerged=t;j.exitGate=b
-      sound('cdn/sfx-spatial-doppler-whoosh.mp3',own);break
+      transit(i,a.space,b,true);break
     }
     if(j.launch>t){go.x=j.vector[0];go.z=j.vector[2]}
   }
