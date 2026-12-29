@@ -10,7 +10,7 @@ import {reveal} from "./colliderShift"
 import {touchFX,focusFX,enter,wheelFX} from './kinetic'
 import {cue,pickTone} from './menuTone'
 import {capKey,hint,heading} from './chrome'
-import {standardPrint,rosterBusts,card as bust,cardRevision,portraitSession} from './fitting'
+import {inspectTiles,standardPrint,rosterBusts,card as bust,cardRevision,portraitSession} from './fitting'
 import {openSkins} from './skins'
 import {equipped} from './outfits'
 import {collider} from './wiki'
@@ -193,7 +193,7 @@ export function select(p,nav,photos=[]){
  modal.push(box(fill+coastUI+center,'',[box('width:88%;height:91%;','',[box(rowStyle+'height:16%;justify-content:space-between;','',[box(f(tall?21:34)+'font-weight:700;',hero.name),button('info',hot+f(16),'Close  ×')]),profileScroll])]))
  }
  if(search){buttons=[];modal.push(finder(w,h,x,y,world,hits,names))}
- if(details)p.liveTiles=[];if(!details){p.prismVisible=visible;p.liveTiles=[];destroy(panel);buttons=search?buttons.filter(([k])=>["clear","ok","back","filters"].includes(k)||k?.startsWith?.("type:")):[];
+ if(details)p.liveTiles=[];if(!details){p.tileReview??=inspectTiles(cast);p.prismVisible=visible;p.liveTiles=[];destroy(panel);buttons=search?buttons.filter(([k])=>["clear","ok","back","filters"].includes(k)||k?.startsWith?.("type:")):[];
  const list=[],pos=(a,b,c,d)=>`position:absolute;left:${a}%;top:${b}%;width:${c}%;height:${d}%;`,add=(k,text,a,b,c,d,style='')=>{let css=pos(a,b,c,d)+center+'text-align:center;overflow:hidden;'+(k!==null?'color:#bed5e4;font-size:.85em;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 4px black;&:hover{color:white;text-shadow:0 0 10px #86eaff}':'')+style;list.push(k===null?box(css,text):button(k,css,text))}
  add(null,'',0,tall?53:9,tall?100:50,tall?47:91,'background:linear-gradient(110deg,#061324,#10263a);');add(null,'CHARACTER ROSTER',1,1,44,7,'letter-spacing:.12em;color:#b9edff;font-weight:900');add('scope',matrix?'ALL UNIVERSES  ▾':universe.toUpperCase()+'  ▾',46,1,30,7);add('search','SEARCH',77,1,22,7)
  let left=tall?6:6,right=tall?94:43,top=tall?62:21,gh=tall?25:53
@@ -211,7 +211,7 @@ export function select(p,nav,photos=[]){
  if(!pic&&py+(startRow-offset/span)*dy>=0&&py+(startRow-offset/span)*dy<trackH)p.liveTiles.push({i,selected:i===idx,skin:equipped(p,cast[i]),x:x+px+tw/2,y:y+gridTop+py-4+(startRow-offset/span)*dy+th/2,l:tw})
  let css=`position:absolute;left:${px}px;top:${py}px;width:${tw}px;height:${th}px;border:1px solid ${idx===i?'#ddfbff':'#91b4cd80'};border-radius:5px;overflow:hidden;`+(pic?'background:linear-gradient(105deg,#0e263a,#1e3648);':'background:radial-gradient(transparent 52%,#0c1d3033);')+(idx===i?'box-shadow:0 0 0 2px #74dafc,0 0 12px #ad83ff;':'')
  cards.push(button(i,css,'',pic?[box(portraitFace(pic,idx===i),'')]:[]))
- cards.push(box(`position:absolute;left:${px}px;top:${py+th}px;width:${tw}px;height:${dy-th-1}px;white-space:nowrap;overflow:hidden;${center}font-size:${Math.max(8,Math.min(th*.15,tw/(name.length*.61)))}px;color:${i===idx?'white':'#bfd4e6'};text-align:center;line-height:1;`,name))})
+ cards.push(box(`position:absolute;left:${px}px;top:${py+th}px;width:${tw}px;height:${dy-th-1}px;white-space:nowrap;overflow:hidden;${center}font-size:${Math.max(5,Math.min(th*.15,tw/(name.length*.61)))}px;color:${i===idx?'white':'#bfd4e6'};text-align:center;line-height:1;`,name))})
  const base='position:absolute;inset:0;',sheet=box(base,'',cards)
  reel={base,sheet,thumb,paint,start:startRow,pitch,rows:totalRows,glide:p.walk.rosterGlide.value||.32};drawReel()
  list.push(box(`position:absolute;left:0;width:${origin+span*(tw+gap)-gap+4}px;top:${gridTop-4}px;height:${trackH+6}px;overflow:hidden;`,'',[sheet]))
