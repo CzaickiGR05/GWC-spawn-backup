@@ -21,7 +21,28 @@ const shut = (out) => { out.resolution = ONE; CUT[2] = 0; out.scissor = CUT; };
 export const BOX = new Float64Array(4);
 const W = new Float64Array(7), CLIP = [0, 0, 0, 0], CUT = [0, 0, 0, 0], ONE = [1, 1], posed = new Map();
 export const told = (w) => posed.has(w);
+import {carry,basis,dot3} from '../refraction'
+function apertureView(w,out){
+ const [a,b]=w.aperture,eye=out.at,rot=out.rotation,delta=[eye.x-a.a[0],eye.y-a.a[1],eye.z-a.a[2]]
+ if(dot3(delta,a.n)<.001||eye.space!==w.at.space)return shut(out)
+ const m=new Float64Array(9);E[0]=rot.x;E[1]=rot.y;E[2]=rot.z;turnOf(m,0)
+ const right=m.slice(0,3),up=m.slice(3,6),back=m.slice(6),[r,u]=basis(a),port=out.resolution,wide=port.x,high=port.y,scale=high*.5/Math.tan(out.fov*.5)
+ let x0=wide,y0=high,x1=0,y1=0
+ for(let i of [-.85,.85])for(let j of [-1.26,1.26]){
+   const d=delta.map((v,k)=>r[k]*i+u[k]*j-v),z=-dot3(d,back)
+   if(z<.01){x0=y0=0;x1=wide;y1=high;continue}
+   let x=wide*.5+scale*dot3(d,right)/z,y=high*.5-scale*dot3(d,up)/z
+   x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)
+ }
+ x0=Math.max(0,Math.floor(x0)-2);y0=Math.max(0,Math.floor(y0)-2);x1=Math.min(wide,Math.ceil(x1)+2);y1=Math.min(high,Math.ceil(y1)+2)
+ if(x1<=x0||y1<=y0)return shut(out)
+ const R=carry(a,b,right),U=carry(a,b,up),B=carry(a,b,back),offset=carry(a,b,delta)
+ out.rotation={x:Math.asin(Math.max(-1,Math.min(1,-B[1]))),y:Math.atan2(B[0],B[2]),z:Math.atan2(R[1],U[1])}
+ eye.x=b.a[0]+offset[0];eye.y=b.a[1]+offset[1];eye.z=b.a[2]+offset[2]
+ out.clip=[...b.n,-dot3(b.n,b.a)-.005];out.scissor=[x0,y0,x1-x0,y1-y0]
+}
 export function seen(w, out) {
+  if(w.aperture)return apertureView(w,out)
   const p = w.portal.window; let was = posed.get(w); if (was === undefined) posed.set(w, (was = new Float64Array(9)));
   if (!(p.space > 0) || !worldPosition(w, W) || W[0] !== out.at.space) return shut(out);
   let on = lies(w, p.turn, out); for (let i = 0; i < 4; i++) CUT[i] = BOX[i];
