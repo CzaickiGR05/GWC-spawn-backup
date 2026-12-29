@@ -290,9 +290,9 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  const median=a=>a.sort((a,b)=>a-b)[a.length>>1]
  let cx=Math.max(194,Math.min(318,median(centers)??256)),wide=median(widths)??0
  let side=Math.min(508,Math.max(special?420:296,wide/(special?.82:.62),(eye-top)/(bot?.42:.33)))
- let sy=Math.max(0,Math.min(512-side,top-side*.069,eye-side*(bot?.5:.4)))
- let sx=Math.max(0,Math.min(512-side,cx-side/2))
- ctx.drawImage(sheet,sx,sy,side,side,0,0,512,512)
+ let cropY=Math.max(0,Math.min(512-side,top-side*.069,eye-side*(bot?.5:.4)))
+ let cropX=Math.max(0,Math.min(512-side,cx-side/2))
+ ctx.drawImage(sheet,cropX,cropY,side,side,0,0,512,512)
  if(hi-lo<(j.i===36||j.i===38?18:70)||top>=215&&![36,38].includes(j.i)){j.owner.printError="blank";return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
  editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
