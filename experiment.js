@@ -11,20 +11,20 @@ for(let i=0;i<2;i++){let ink=i?'#ff7a00':'#00a8ff';hud[i].style=`position:absolu
 function place(i,a,n){let q=g[i];openSound(i,P(a),q?P(q.a):null);if(q)destroy(q.rim);for(let w of g)if(w?.door){destroy(w.door);w.door=null}let yaw=Math.atan2(n[0],n[2]),rot=[-Math.asin(n[1]),yaw,0];g[i]={a,n,yaw,rim:spawn({at:P(a),rotation:rot,ovalGate:true,ceramic:17+i,passable:true})};if(g[0]&&g[1])for(let l=0;l<2;l++){let w=g[l],b=g[1-l];w.door=spawn({at:P(w.a),size:[1.60,2.44,.04],rotation:[-Math.asin(w.n[1]),w.yaw,0],passable:true,'portal/to':P(add(b.a,b.n,.15)),'portal/turn':b.yaw-w.yaw+Math.PI})}}
 let fire=I.fire&&!j.fire,orange=v.focusGun.pressed||v.lt.pressed||hud[2].press.pressed;j.fire=I.fire
 if((v.reload.pressed||hud[3].press.pressed)&&!I.ultimate){shutSound(g);clear(j);return}
-if(j.cube?.at&&!j.cube.physics?.body){if(j.hold===j.cube)j.hold=null;if(j.thrown===j.cube)j.thrown=null;destroy(j.cube);j.cube=null}
+if(j.cube?.at&&!j.cube.ballast){if(j.hold===j.cube)j.hold=null;if(j.thrown===j.cube)j.thrown=null;destroy(j.cube);j.cube=null}
 if(j.cube?.at&&j.hold!==j.cube){for(let c of contacts)if((c.a===j.cube||c.b===j.cube)&&Math.abs(c.speed)>1.4&&!(j.knock>t)){
  j.knock=t+.12;sound(boom,j.cube,{gain:Math.min(.6,.055*Math.abs(c.speed)),rate:.86});if(j.armed>t){area(P(pos(j.cube.at)),1.65,32,4);j.armed=0}
 }}
 if(j.hold?.at&&(I.trick||fire)){if(j.hold===j.cube){
- let o=j.cube;o.physics.body.kinematic=false;o.physics.body.mask=4294967295;o.velocity=D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55);o['physics/awake']={angularVelocity:[-4*z,1.35,4*x]};j.armed=t+3
-}else{j.thrown=j.hold;j.vel=D.map(x=>x*32)}j.hold=null;fire=false;play(shot,.85)}else if(I.trick){let hit=raycast([s,...O],D,14,p),o=hit?.thing;j.hold=o&&(o.physics?.body&&!o.player&&!o.motorArt||targets().some(b=>b.o===o&&(b.box||o.silkStop>t)&&!b.fish))?o:j.cube?.at?j.cube:(j.cube=spawn({ceramic:19,at:at(0,1),size:[.84,.84,.84],rotation:[0,r,0],passable:false,'physics/body':{shape:'box',kinematic:true,mass:18,friction:.62,restitution:.29,linearDamping:.055,angularDamping:.47,rolling:.16}}));j.thrown=null;play('cdn/sfx-mechanical-claw-click.mp3')}
+ let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55),'physics/body':{shape:'box',mass:18,friction:.62,restitution:.29,linearDamping:.055,angularDamping:.47,rolling:.16},'physics/awake':{angularVelocity:[-4*z,1.35,4*x]}});j.armed=t+3
+}else{j.thrown=j.hold;j.vel=D.map(x=>x*32)}j.hold=null;fire=false;play(shot,.85)}else if(I.trick){let hit=raycast([s,...O],D,14,p),o=hit?.thing;j.hold=o&&(o.physics?.body&&!o.player&&!o.motorArt||targets().some(b=>b.o===o&&(b.box||o.silkStop>t)&&!b.fish))?o:j.cube?.at?j.cube:(j.cube=spawn({ballast:true,at:at(0,1),size:[.84,.84,.84],rotation:[0,r,0],passable:true})));j.thrown=null;play('cdn/sfx-mechanical-claw-click.mp3')}
 let dist=8;for(let q of g)if(q)dist=Math.min(dist,H(...sub(q.a,A)))
 let bed=dist<7?'cdn/portal-ambient-loop-scifi-hum-mgt190aq.mp3':j.hold?.at?'cdn/sfx-quiet-electronic-shimmer-hum-loop.mp3':null
 if(j.hum&&bed!==j.bed){j.hum.stop(.17);j.hum=null}
 j.bed=bed;if(bed){let gain=dist<7?.11*(1-dist/7):.09;if(!j.hum)j.hum=sound(bed,p,{gain,loop:true});else j.hum.gain=gain}
 if(j.hold?.at&&j.hold===j.cube){
- let o=j.cube;j.armed=0;o.physics.body.kinematic=true;o.physics.body.mask=2147483647;o.velocity=[0,0,0];if(o.physics.awake)o.physics.awake.angularVelocity=[0,0,0]
- let origin=add(A,[0,1,0],.38),wall=raycast(P(origin),D,2.55,o),goal=add(origin,D,wall?Math.max(.38,wall.distance-.61):1.95),cur=pos(o.at),ease=H(...sub(goal,cur))>4?1:1-Math.exp(-dt*22)
+ let o=j.cube;j.armed=0;if(o.physics?.body){let origin=P(pos(o.at));destroy(o);o=j.hold=j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],passable:true})}
+ let origin=add(A,[0,1,0],.38),wall=raycast(P(origin),D,2.55,p),goal=add(origin,D,wall?Math.max(.97,wall.distance-.57):1.95),cur=pos(o.at),ease=H(...sub(goal,cur))>4?1:1-Math.exp(-dt*22)
  o.at=P(add(cur,sub(goal,cur),ease));o.rotation=[0,r,0]
 }else if(j.hold?.at){j.hold.at=P(add(add(A,[0,1,0],.38),D,1.95));if(j.hold.velocity)j.hold.velocity=[0,0,0]}
 else if(fire||orange){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=raycast(P(O),D,165,p);if(h&&!h.thing?.motorArt&&!h.thing?.player&&h.y>-.18){let n=[h.nx,h.ny,h.nz],a=add(pos(h),n,.055),ok=true;for(let l of [-1,1]){let q=raycast(P(add(add(a,n,.21),Math.abs(n[1])>.7?[0,0,1]:[0,1,0],l*.85)),n.map(q=>-q),.45,p);if(!q)ok=false}if(ok){place(orange?1:0,a,n);}else play(fail)}else play(fail)}
