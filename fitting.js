@@ -230,7 +230,7 @@ let job=null,revision=0
 const keyOf=(i,t)=>'studio-face-3:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
 export function standardPrint(i,t){let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
 function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
-function frameFor(i,t){if(i===43)return [1.25,.97];if(i===42)return [1.52,.64]
+function frameFor(i,t){if(i===43)return t?.slot===2?[1.32,1.23]:[1.25,.97];if(i===42)return [1.52,.64]
  let height=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5,1.53,1.39][i]
  let span=[.67,.68,1.82,.68,.83,.83,.68,.73,1.12,.7,.68,1.74,1.4,.79,.7,.75,1.19,.76,.97,1.29,.72,.73,.76,.69,1.08,.61,.69,.64,.64,.64,.68,.67,.74,.68,.81,.64,1.75,.85,1.23,.56,.58,.51][i]
  if(i===41&&t.slot>2)return [[1.18,.82],[1.24,1.1],[1.04,1.24]][t.slot-3]
@@ -259,7 +259,7 @@ function expose(owner,tiles){
 }
 async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  try{
- if((j.warmed||0)<(j.i===42?4:[7,12].includes(j.i)?2:1)){j.warmed=(j.warmed||0)+1;let warm=await createImageBitmap(canvas,{hud:false});warm.close();j.frames=0;return}
+ if((j.warmed||0)<(j.i===43?6:j.i===42?4:[7,12].includes(j.i)?2:1)){j.warmed=(j.warmed||0)+1;let warm=await createImageBitmap(canvas,{hud:false});warm.close();j.frames=0;return}
  let im=await createImageBitmap(canvas,{hud:false});if(job!==j){im.close();return}
  let sheet=new OffscreenCanvas(512,512),ctx=sheet.getContext('2d'),sx=im.width/W,sy=im.height/H
  ctx.drawImage(im,(x-l/2)*sx,(y-l/2)*sy,l*sx,l*sy,0,0,512,512);im.close()

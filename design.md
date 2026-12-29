@@ -923,3 +923,5 @@ Replaces per-character guesswork for new and revised character-select and skin-s
 2026-12-29 — Doug: shared hip joint holds torso, coat and thighs together. Bearded remains slot 1. Young and Wounded Leg are alternate comic models, wound fidget idle only, no stat change.
 
 2026-12-29 — Bendy at free 43, preserving Clark. Silent paper wish only, Normal only, no playable chapters. Faith Plate sidestep, twice-reflecting pellet, four seconds of turret fire with one shared boss cap.
+
+2026-12-29 — Bendy 2 Viking Helmet, 3–5 Covered in Gel orange/blue/white. Silent cosmetics and wet foley only; no change to movement or powers.
