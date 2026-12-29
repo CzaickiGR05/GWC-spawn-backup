@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 3461,
-  "updatedAt": "2026-12-29T01:01:21.704Z",
-  "summary": "Gannon’s World Collider routes its title, cast, campaigns, vehicles and roaming worlds through catalog.js, voyage state and ordered tools in world.yml. Character-specific controllers and rigs sit beside shared regional world builders; Hal Jordan is cast[40], with a dedicated willpower arsenal, ring flight and construct pilot rig.",
+  "basedOnSpecVersion": 3469,
+  "updatedAt": "2026-12-29T01:11:43.064Z",
+  "summary": "Gannon’s World Collider routes its title, cast, campaigns, vehicles and roaming worlds through catalog.js, voyage state and ordered tools in world.yml. Character-specific controllers and rigs sit beside shared regional builders; Hal Jordan is cast[40] with a ring arsenal and construct pilot rig.",
   "scriptPaths": [],
   "places": [
-    "space 1 - Amity Island free roam; land/ground.js builds terrain, beach, pier and harbor; cove.js stages rescue.",
+    "space 1 - Amity Island free roam; land/ground.js builds beach, pier and harbor terrain, cove.js stages rescue.",
     "spaces 2–5, 12 - title/arrival, cast/profile, fitting and world-selector staging; titles.js, select.js, fitting.js and orrery.js.",
     "space 7 - Asteroid M Marvel sandbox; orbitM.js builds station from mRock.js/mPane.js around orbitSite.js coordinates.",
     "space 9 - Crystal Lake; lake survey/terrain and Gannoid trails persist through its visit; lakeWorld.js and land/ground.js.",
     "spaces 14–15 - Municiberg and Bond survey; municipal.js / district007.js build city and parcels; Bond stage 15 is isolated from logical space 14.",
-    "spaces 16–20, 22–40, 66–68 - Jaws and campaign stages; First Light through One Shot in 16–20, Spider-Man/X-Men chapter builders, Batman 1966 Bay stories at 66–68.",
-    "space 22 - Oaxaca / Nacho Libre; sierra.js survey, land/ground.js relief, calzada.js paint masks, mercado.js proximity plaza/town, plazaForm.js models; pacific.yml water at [22,0,-40,0]."
+    "spaces 16–20, 22–40, 66–68 - Jaws and campaign stages; First Light through One Shot in 16–20, Spider-Man/X-Men chapters, Batman 1966 Bay stories at 66–68.",
+    "space 22 - Oaxaca / Nacho Libre; sierra.js survey, land/ground.js relief, calzada.js paint masks, mercado.js town/props, plazaForm.js models; pacific.yml water at [22,0,-40,0]."
   ],
   "kit": [
-    "Interface - select.js button() and pad.js btn(); touchFX/focusFX, navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad HUD includes Hal's ring controls and willpower gauge.",
-    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; fitting assembles live rigs incl. Hal's test-pilot suit.",
+    "Interface - select.js button() and pad.js btn(); touchFX/focusFX, navy #061324/#10263a, coral #ee3529, gold #f5da99, green captions; pad HUD has Hal's ring controls and willpower gauge.",
+    "Screens - titles.js, select.js, fitting.js, skins.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, showroom.js, orrery.js; fitting assembles live rigs.",
     "Mods - no mods/<name> directory or mod catalog appears in the tree.",
     "Characters/models - catalog.js cast[40] Hal Jordan; fitting.js uses testPilot.js pilot() for live rig poses and lanternSuit.js indexed u8 body parts; Green Lantern Prime Earth Iconic skin.",
-    "Pictures - fitting.js bust() routes Hal slot 1 portrait to cdn/value.6698425c0c74dbd376ddbd262d33412215e19321b075fd9b8ba7c62ef648d415.webp; other cast busts use live rigs and cached assets.",
-    "Sounds - menuTone.js UI cues, heroMix.js/speechMix.js voice buses; oathLines.js carries Hal dialogue and voice clips, while willpower.js plays ring beams, constructs, flight and impact SFX.",
-    "Effects/materials - willpower.js spawns hardLight.js u8 green emissive constructs; hardLight.js draws ring constructs, beams and shapes; lanternSuit.js shades the segmented green/black/white suit.",
-    "Repeated play parts - stillKit.js dispatches Hal ring state to willpower.js arsenal(); solarFlight.js handles Hal/Kal flight; trauma.js reflects hits from an active ring shield."
+    "Pictures - fitting.js bust() routes Hal slot 1 portrait to cdn/value.6698425c0c74dbd376ddbd262d33412215e19321b075fd9b8ba7c62ef648d415.webp; other cast busts use live rigs/cached assets.",
+    "Sounds - menuTone.js UI cues, heroMix.js/speechMix.js voice buses; oathLines.js carries Hal dialogue/clips, willpower.js plays ring, construct, flight and impact sounds.",
+    "Effects/materials - hardLight.js shape(m,i) draws green translucent shapes; emerald.js reuses shape for opaque/cutout emerald glow; lanternSuit.js draws segmented green/black/white suit.",
+    "Repeated play parts - stillKit.js dispatches Hal ring state to willpower.js arsenal(); solarFlight.js handles Hal/Kal flight; fx() emits/caches ring constructs and wing trails."
   ],
   "roots": [
-    "world.yml - ordered tools list; shared world systems, title/catalog tools, regional builders and character rigs enter in this sequence.",
-    "you.yml - player properties walk/voyage/body and skyKeys; player movement, destination/controls and local Supermobile input begin here.",
-    "eye.js / follow.js - local camera and routing among foot, passage and worlds; includes hero framing and Wayne Tower lift ride, with Clark, Lifeform and Hal framing.",
-    "land/ground.js / relief.js - shared terrain/surfaces and regional relief; imports Oaxaca sierra/calzada and pacific coast data alongside city and campaign surveys.",
-    "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, orrery.js and showroom.js - title, selectors, campaigns, HUD, maps and vehicle cards.",
+    "world.yml - ordered tools start the game's loops; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; rig tools then revLight; rewind last.",
+    "you.yml - player's voyage/walk/body and skyKeys properties; binds destination, movement and local Supermobile input.",
+    "voyage.js / roam.js - orientation for title, world selection, cast, story catalog, combat, map, respawn and vehicle interaction.",
+    "walk.js - movement/jump/swim/floor contact and hero-specific movement hooks; follow.js / eye.js frame local camera and route among foot, passage and worlds.",
+    "land/ground.js / relief.js - shared terrain and surfaces, using regional surveys and masks.",
+    "titles.js, select.js, storyDesk.js/storyPC.js/storyReel.js, leadStage.js, pad.js, chart.js, orrery.js, showroom.js - title, selectors, campaigns, HUD, maps and vehicle cards.",
     "municipal.js / atlas007.js - local builders for surveyed spaces 14 and 15; roads, parcels, landmarks and terrain use shared survey data.",
-    "voyage.js / roam.js - per-player destination/transfers and LevelManager dispatch; catalog/arcs route worlds and stories, roam invokes regional interactions and hero reactions.",
-    "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites, proximity scene builder and indexed landmark meshes; Wayne Tower, Iceberg, Manor, Bank and Opera forms."
+    "dcAtlas.js / earthLife.js / dcForm.js - Gotham sites, proximity scene builder and indexed landmark meshes."
   ],
   "shared": [
     "catalog.js - cast/world/economy/LevelManager registry; cast[35] Steven, [36] Rolling Giant, [37] Captain Clark, [38] Lifeform, [39] Dr. Mary Kline, [40] Hal Jordan.",
@@ -41,31 +41,31 @@
     "sierra.js / calzada.js / pacific.yml - Oaxaca survey, ground-mask paint and Mar Oaxaca water; land/ground.js and mercado.js use local coordinates in space 22.",
     "still.js / stillKit.js / limper.js / haberdash.js / workShirt.js - Clark combat, voice, articulated rig and body tailoring; spores.js / filament.js add Lifeform roster, sounds and rig.",
     "mary.js / klineLines.js - cast[39] profile, campaign metadata, skin reactions and dialogue clips; catalog.js and arcs.js use its roster/LBO records.",
-    "hal.js / oathLines.js / willpower.js - cast[40] profile, dialogue/voice clips and Hal's ring arsenal; hardLight.js and lanternSuit.js supply its effects and rig parts."
+    "hal.js / oathLines.js / willpower.js - cast[40] profile, Hal dialogue and arsenal; hardLight.js exports shared shape(m,i), reused by emerald.js; lanternSuit.js provides articulated body parts."
   ],
   "ownership": [
     "voyage.js on you.yml - per-player destination, mode, hero, HP/combat, controls, Gannoid balance, graphics and active character skins.",
-    "walk.js on you.yml - movement/jump/swim and floor contact; hero movement writes player position/contact; Clark p.clark, Lifeform p.germ, Mary p.therapy and Hal p.ringState drive custom motion.",
+    "walk.js on you.yml - movement/jump/swim and floor contact; player motion/contact; Clark p.clark, Lifeform p.germ, Mary p.therapy and Hal p.ringState drive custom motion.",
     "skyKeys.js on you.yml - per-player rise, sink, jet and bell inputs for Supermobile; starts map Space/PadA, Ctrl/PadB, Shift/PadL3 and H horn.",
-    "catalog.js / arcs.js - franchise, cast, campaign metadata and LevelManager routes; completion reads/writes voyage progress; catalog assigns hero and vehicle metadata.",
+    "catalog.js / arcs.js - franchise, cast, campaign metadata and LevelManager routes; completion reads/writes voyage progress; catalog assigns hero/vehicle metadata.",
     "garage.js / runningLight.js / podKeys.js / motorList.js - vehicle seat/drive session, shared beacons, Magna-Car controls and player-saved Batmobile style; showroom selects/deploys.",
     "kryptonJet.js / batCar.js / trike.js / cruiser.js - Supermobile flight/HUD, Batmobile style/lights/canopy, three-wheel drive, and VU 85 seat pose/door/instrument ribbon.",
     "earthLife.js on earthLife - space-21 proximity scenery/traffic, forms, interiors, lighting and interactions; liftRun.js operates cabin/travel; dcForm.js draws indexed forms.",
-    "stillKit.js / willpower.js / testPilot.js - stillKit owns dispatch to Hal arsenal and p.ringState; testPilot creates and poses Hal's lanternSuit rig and glow attachments."
+    "stillKit.js / willpower.js / testPilot.js - stillKit dispatches Hal arsenal and p.ringState; willpower writes ring state/spawns effects; testPilot builds and poses lanternSuit rig."
   ],
   "flows": [
-    "world.yml → ordered tools; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight/lucha/royalty then wiry/casterFrame/limper/filament/therapist/testPilot/revLight; rewind last.",
+    "world.yml → ordered tools; earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight/lucha/royalty then rig tools/revLight; rewind last.",
     "you.yml → walk/voyage/body and skyKeys properties → player movement, destination/controls and local Supermobile input.",
     "voyage.js → titles.js, orrery.js, select.js and roam.js; catalog.js supplies worlds/cast, selection transfers into play; menuTone.js cues UI.",
     "catalog.js → Oaxaca world at space 22, spawn/fastTravel from sierra.js sites and Nacho/Ramses vehicles; orrery.js uses oaxScore.js for diorama preview.",
     "sierra.js survey + calzada.js masks + pacific.yml water → land/ground.js terrain and surf; mercado.js places town, plaza and interactive props in survey coordinates.",
     "roam.js imports mercado.js nearby/use → Oaxaca targets and use actions; realm.js dispatches space-22 damage, targets and foes to Oaxaca combat.",
-    "catalog.js cast[38] spores.js → combat.js stillKit.js, roam.js reactions and pad.js HUD; fitting.js uses filament.js, outfits choose hypha/bramble/wireCube, filament.step drives pose/fallGrid.",
-    "catalog.js cast[39] mary.js → arcs.js Backrooms campaign and fitting.js survivor rig; klineLines.js supplies dialogue, while therapist.js steps the rig and retrieves p.therapy state.",
-    "combat.js → stillKit.js for heroes 37–40; stillKit.js passes p.ringState and combat helpers to willpower.js arsenal(), which writes ring state, creates constructs and applies attacks.",
-    "walk.js reads p.ringState → solarFlight.js for ring flight and Hal dash/hook/down states; follow.js frames the ringState; trauma.js reads shield and marks reflected attacks.",
-    "testPilot.js reads Hal p.ringState and player motion/seat → creates, positions and animates lanternSuit.js pieces; fitting.js imports pilot() for profile rigs.",
-    "revLight.js imports hardLight.js and lanternSuit.js as properties; willpower.js spawns hardLight IDs for effects, and testPilot.js spawns lanternSuit IDs for Hal's body."
+    "catalog.js cast[38] spores.js → combat.js/stillKit.js, roam.js reactions and pad.js HUD; fitting.js uses filament.js; filament.step drives pose/fallGrid.",
+    "catalog.js cast[39] mary.js → arcs.js Backrooms campaign and fitting.js survivor rig; klineLines.js supplies dialogue; therapist.js steps rig and retrieves p.therapy.",
+    "combat.js → stillKit.js for heroes 37–40; stillKit.js passes p.ringState/helpers to willpower.js arsenal(), which writes ring state, creates constructs and applies attacks.",
+    "walk.js reads p.ringState → solarFlight.js for Hal flight/dash/hook/down states; follow.js frames ringState; trauma.js reads shield and marks reflected attacks.",
+    "testPilot.js reads Hal p.ringState and player motion/seat → lanternSuit.js body pieces; fitting.js imports pilot() for profile rigs. willpower.js uses hardLight IDs and emerald IDs for effects.",
+    "revLight.js imports hardLight.js, lanternSuit.js and emerald.js; emerald.js imports hardLight.shape; revLight.step scales short beam/trail hardLight widths as ends approaches."
   ],
   "behaviorFamilies": [
     "walk.js on you.yml - movement/jump/swim/floor contact; hero-specific flight, grappling, pose and combat contact vary; Clark, Lifeform, Mary and Hal have custom forced-motion states.",
@@ -80,11 +80,11 @@
   "probableOrphans": [],
   "migrationNotes": [
     "007 logical playSpaceId 14 uses isolated stage 15; destination index 9; Gotham is space 21; Batman 1966 story IDs 21–25 route through 66/67/68.",
-    "Tool order matters: earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight, lucha, royalty, wiry, casterFrame, limper, filament, therapist, testPilot, revLight; rewind last.",
+    "Tool order matters: earthLife before mercado/dispatchDC/impactDC/lib/land; loadVU before garage; trike before batCar; knight, lucha, royalty, rig tools, revLight; rewind last.",
     "Gotham coordinates are city-scale around x=-180,z=-16; dcAtlas.js roads use 120 m spacing; keep coasts, elevation, lots, chart pins and land/chassis contacts aligned.",
     "Oaxaca is space 22 and survey coordinates are local metres; sierra.js, calzada.js, pacific.yml, land/ground.js and mercado.js share terrain, road masks, coast water and placed props.",
-    "Clark is cast[37], Lifeform [38], Mary [39], Hal [40]; combat routes 37–40 through stillKit.js; Hal's p.ringState is shared by willpower.js, walk.js, solarFlight.js, follow.js and trauma.js.",
+    "Clark is cast[37], Lifeform [38], Mary [39], Hal [40]; combat routes 37–40 through stillKit.js; Hal p.ringState is shared by willpower.js, walk.js, solarFlight.js, follow.js and trauma.js.",
     "Mary slots 1–4 are Bloody, Clean, Clark Session and Still Life; slot 4 is voice-muted. Backrooms has five coming-soon chapters in mary.js; Hal's five chapters are coming-soon in hal.js."
   ],
-  "basedOnManifest": "f06f30fb8e886e077834afdac664d77321ab535c5d741225932c830c927be0b8"
+  "basedOnManifest": "72c7f59abdaaa640aa7724e51fd3742d54abef2bb256b5a6e0c4daec42b9255f"
 }
