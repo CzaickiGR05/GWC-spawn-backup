@@ -245,7 +245,7 @@ function expose(owner,tiles){
  if(!live.length)return
  if(!job){let {i,skin}=live.find(t=>t.selected)||live[0];job={owner,i,skin,actor:{bustOnly:true},frames:0,start:time.now}}
  let j=job,{i,skin,actor}=j,W=canvas.width,H=canvas.height,tall=W<H,cam=owner.cameraAt
- let l=Math.min(W*(tall?.68:.325),H*(tall?.256:.52)),x=W*(tall?.5:.235),y=H*(tall?.78:.53),[height,span]=frameFor(i,skin),q=locate(x,y,span/l)
+ let l=Math.min(W*(tall?.68:.325),H*(tall?.233:.39)),x=W*(tall?.5:.235),y=H*(tall?.83:.71),[height,span]=frameFor(i,skin),q=locate(x,y,span/l)
  let pos=[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],turn=Math.PI+Math.atan2(q[0],-q[2])
  displayRig(actor,i,skin,pos,height,turn,5)
  let back=[5,pos[0],pos[1],pos[2]-span*.94]
@@ -262,7 +262,7 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  ctx.drawImage(im,(x-l/2)*sx,(y-l/2)*sy,l*sx,l*sy,0,0,512,512);im.close()
  let pixels=ctx.getImageData(146,100,220,220).data,lo=765,hi=0
  for(let k=0;k<pixels.length;k+=32){let v=pixels[k]+pixels[k+1]+pixels[k+2];lo=Math.min(lo,v);hi=Math.max(hi,v)}
- if(hi-lo<70)return
+ if(hi-lo<70){j.owner.printError="blank";return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
  editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
  }catch(e){j.owner.printError=String(e)}finally{if(job===j){if(!editions.has(key))retry.set(key,time.now+.85);retire()}}
