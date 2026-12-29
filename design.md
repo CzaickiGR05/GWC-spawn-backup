@@ -872,3 +872,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-28 — Mary 39 retains Bloody 1; Clean 2, Clark Session 3 and Still Life 4 share the rig. Still Life uses written wishes and hollow breath instead of speech, by request.
 2026-12-29 • Hal Jordan, Prime Earth only. Build 3330 requested 35; Steven now occupies it, so 40 preserves existing IDs. DC campaign poster and five chapters coming soon. My tuning: 100 willpower, constructs cost 14, recharge 18/s; 3.6s Robo shares one boss budget across slam and both cannons.
 2026-12-29 • Hal stays at his existing roster 40 (35 belongs to Steven). Iconic remains default; slots 2–11 add Long Coat through Earth One with spectrum-specific light and responses. Same combat and vehicle inputs.
+2026-12-29 • Added slots 12–18 to Hal, Qward yellow on 14. Recut Spectre hood to shade the face instead of a round opening.

@@ -26,7 +26,7 @@ if(I.ultimate&&v.charge>=100&&!(j.robo>t)){v.charge=0;j.robo=t+3.6;j.caps=new Ma
 if(j.robo>t){let l=t+3.6-j.robo,g=min(1,l*2.4,(j.robo-t)*4),B=forward(0,-.88),angle=l<1?2.56:l<1.28?2.56*(1.28-l)/.28:.17;fx(10,B,g);for(let s of [-1,1])fx(11,forward(0,4.99*g-.88,2.34*g*s),g,.055,[angle,r,0]);function blast(A,R,N){for(let b of targets()){let u=b.o.at;if(u&&H(u.x-A[1],u.y+b.h-A[2],u.z-A[3])<R)hurt(b,N,1,3,j)}}if(!j.slam&&l>=1.27){j.slam=true;blast(zero,13,220);burst(B,13);play(boom);p.impactTime=t}if(l>1.65&&l<3.32&&!(j.salvo>t)){let Q=aim(58);for(let s of [-1,1])beam(forward(1.4,5.54,1.52*s),Q,9);blast(Q,6,55);burst(Q,3);play('cdn/sfx-thunderous-energy-cannon-blast.mp3');j.salvo=t+.22}return}
 if(!j.fly&&!j.down){
  let channel=j.swing>t||j.cast>t||I.fire||v.focusGun.held||v.lt.held
- let hand=p.pilotRig?.bits?.find(q=>q?.lanternSuit===11||q?.spectrumSuit%20===11)
+ let hand=p.pilotRig?.bits?.find(q=>q?.lanternSuit===11||q?.spectrumSuit%20===11||q?.sectorSuit%20===11)
  if(hand?.at)fx(17,[hand,.018,-.013,0],(channel?.165:.082)*(1+.09*sin(10*t)))
  if(channel||j.shield>t)fx(15,zero,[.57,1.06,.57])
 }
