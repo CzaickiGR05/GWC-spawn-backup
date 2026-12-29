@@ -9,7 +9,7 @@ const id=box('white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c
 const title=box('','OUT OF SYNC')
 const card=box('position:relative;width:43em;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.67em;text-shadow:0 2px 10px #020812;','',[id,title,reason,box('position:relative;height:2px;width:17em;background:#97aecd40;','',[meter]),count])
 const root=box(hide,'',[card])
-let run=null,n=0
+quip.style=hide;quip.text="";let run=null,n=0
 const clamp=x=>Math.max(0,Math.min(1,x))
 export function step(dt){for(let p of having('player','voyage'))if(p.player===me){let v=p.voyage
  if(!v.inGame||v.hp>0||v.mode!==3||p.crossing){if(run){root.style=hide;run=null}return}
