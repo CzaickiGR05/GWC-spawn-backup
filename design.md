@@ -886,3 +886,4 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-29 — Probe the entire portal rim and search nearby supported placements, orient horizontal ovals with aim and prevent overlap. Held cube no longer obstructs the camera; swept throws use gravity, spin, rebound and friction. Preserve Chell’s wardrobe slot on her studio rig.
 2026-12-29 — G again sets the cube down under gravity; primary fire throws. Distinct placement because creator saw a floating cube.
 2026-12-29 — Recall a nearby Companion Cube on an easing arc to the moving beam instead of instantly snapping it over. My pick: 24 m pickup radius.
+2026-12-29 — Portal replacement: instead of requiring a clear on crowded shots, search beside the opposite colour for a supported opening. Keep the partner linked; invalid hits keep both. My pick: cap edge snap at 2.6 m.
