@@ -1,3 +1,4 @@
+import {warn} from './safety'
 import {scrawl} from './den'
 import {experiment} from "./experiment"
 import {arsenal} from './willpower'
@@ -24,7 +25,7 @@ function allowance(w,b,hp,full,n){let key=b.fish?'white':b.o,account=w.caps.get(
  // The valley handler auto-executes on any UM touch at or below 25.
  if(b.o.jewel===22&&hp<=25)return 0
  let take=min(n,account.left,max(0,hp-1));account.left-=take;return take}
-export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===38,key=v.hero===42?"den":v.hero===41?"lab":v.hero===40?'ringState':v.hero===39?'therapy':life?'germ':'clark',j=p[key]??={},a=p.at,s=a.space,t=time.now,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,x=-sin(r),z=-cos(r),at=(X=0,Y=0,Z=0)=>[s,a.x+X,a.y+Y,a.z+Z]
+export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===38,key=v.hero===43?"diagram":v.hero===42?"den":v.hero===41?"lab":v.hero===40?'ringState':v.hero===39?'therapy':life?'germ':'clark',j=p[key]??={},a=p.at,s=a.space,t=time.now,m=p.motion.move,c=mainCamera,r=c.rotation.y,k=c.rotation.x,x=-sin(r),z=-cos(r),at=(X=0,Y=0,Z=0)=>[s,a.x+X,a.y+Y,a.z+Z]
  if(j.space!==undefined&&s!==j.space){if(v.hero===41){for(let q of j.gates||[])if(q){destroy(q.rim);if(q.door)destroy(q.door)}if(j.cube?.at)destroy(j.cube);j.hum?.stop(.1)}j=p[key]={}};j.space=s
  let cached
  function targets(){if(cached)return cached;cached=[]
@@ -44,6 +45,7 @@ export function stillKit(p,dt,I,boxes,fish,remove){let v=p.voyage,life=v.hero===
  function area(A,R,n,push,um=false,once=null){let w=um?{caps:new Map()}:null;for(let b of targets()){let u=b.o.at;if(!u||once?.has(b.o)||H(u.x-A[1],u.y+b.h-A[2],u.z-A[3])>R)continue;if(hurt(b,n,um?3:1,push,w)){once?.add(b.o);p.impactTime=t}}}
  function aim(range){let O=[s,c.at.x,c.at.y,c.at.z],D=[x*cos(k),sin(k),z*cos(k)],wall=raycast(O,D,range,p),l=wall?.distance||range,B=O.map((v,i)=>i?v+D[i-1]*l:v),h=sweep(O,B,targets(),.35);if(h){let u=h.o.at;return [s,u.x,u.y+h.h,u.z]}return B}
  if(v.seat)return
+ if(v.hero===43)return warn(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)
  if(v.hero===42)return scrawl(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)
  if(v.hero===41)return experiment(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)
  if(v.hero===40)return arsenal(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,dt)

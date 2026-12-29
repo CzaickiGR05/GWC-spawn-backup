@@ -143,7 +143,7 @@ export function displayRig(slot,i,skin,point,height,turn,space=5){
  const person=i>=8&&i!==13||i>=2&&i<6?null:costume(rigs,i,skin)
  if(i>=27&&slot.performer&&slot.performer.cut007!==skin.slot||slot.performer?.avatar&&!slot.performer.heroForge||slot.previewSkin!==skin||slot.fittedPerson!==person){drop(slot);slot.previewSkin=skin;slot.fittedPerson=person}
  let [x,y,z]=point,base=y-height
- if(i>=8&&i!==13&&i!==14){if(i===24&&slot.performer&&!slot.performer.bits?.[16])drop(slot);if(!slot.performer)slot.performer=(i===42?rat:i===41?runner:i===40?pilot:i===39?survivor:i===38?stalk:i===37?pirate:i===36?parade:i===35?skeletal:i===34?king:i===33?wrestler:i===32?knight:i===31?kent:i===30?sovereign:i>=27?agentModel:i===26?idol:i===25?matriarch:i===24?strongman:i===23?freeman:i===22?gremlin:i===21?little:i===20?brawler:i===19?hiker:i===18?playerCube:i===17?killer:i===16?beast:i===15?goblin:i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([space,x,base,z],turn,skin);if(i===25){slot.performer.helenStudio=true;slot.performer.lookSlot=skin.slot;};if(i===36)slot.performer.bustOnly=!!slot.bustOnly;slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([space,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[space,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3||i===14){
+ if(i>=8&&i!==13&&i!==14){if(i===24&&slot.performer&&!slot.performer.bits?.[16])drop(slot);if(!slot.performer)slot.performer=(i===43?iconRig:i===42?rat:i===41?runner:i===40?pilot:i===39?survivor:i===38?stalk:i===37?pirate:i===36?parade:i===35?skeletal:i===34?king:i===33?wrestler:i===32?knight:i===31?kent:i===30?sovereign:i>=27?agentModel:i===26?idol:i===25?matriarch:i===24?strongman:i===23?freeman:i===22?gremlin:i===21?little:i===20?brawler:i===19?hiker:i===18?playerCube:i===17?killer:i===16?beast:i===15?goblin:i===12?green:i===11?forge:i===10?quarterback:i===9?statue:mannequin)([space,x,base,z],turn,skin);if(i===25){slot.performer.helenStudio=true;slot.performer.lookSlot=skin.slot;};if(i===36)slot.performer.bustOnly=!!slot.bustOnly;slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}else if(i>=4&&i<6){if(!slot.performer)slot.performer=suit([space,x,base+.91,z],turn,skin.visualOverride?.mark);slot.performer.at=[space,x,base+.91,z];slot.performer.rotation.y=turn}else if(i===3||i===14){
  if(!slot.performer?.at&&typeof spawnSpider==="function")slot.performer=spawnSpider([space,x,base,z],turn,skin)
  if(slot.performer){if(i===25){slot.performer.helenStudio=true;slot.performer.lookSlot=skin.slot;};if(i===36)slot.performer.bustOnly=!!slot.bustOnly;slot.performer.at=[space,x,base,z];slot.performer.rotation.y=turn}
  }else if(i===2){Object.assign(slot,{at:{x,y:base+.9,z},size:{y:1.8},rotation:{y:turn},motion:{move:{x:0,z:0}},walk:{move:{right:0}},voyage:{hero:2,hit:0},restStart:time.now});animate(slot)}
@@ -219,6 +219,7 @@ export function portraitSession(list){
  if((i===2||body&&(!body.heroForge||body.forged))&&++sitter.age>9&&time.now-sitter.start>(i===7?1.4:.55))shoot(sitter,skin,px,py,l)
 }
 
+import {iconRig} from './safety'
 import {rat} from './den'
 import {goblin} from './osborn'
 // Live gallery: crop the view into the actor's own cell before caching it.
@@ -229,7 +230,7 @@ let job=null,revision=0
 const keyOf=(i,t)=>'studio-face-3:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
 export function standardPrint(i,t){let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
 function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
-function frameFor(i,t){if(i===42)return [1.52,.64]
+function frameFor(i,t){if(i===43)return [1.25,.97]if(i===42)return [1.52,.64]
  let height=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5,1.53,1.39][i]
  let span=[.67,.68,1.82,.68,.83,.83,.68,.73,1.12,.7,.68,1.74,1.4,.79,.7,.75,1.19,.76,.97,1.29,.72,.73,.76,.69,1.08,.61,.69,.64,.64,.64,.68,.67,.74,.68,.81,.64,1.75,.85,1.23,.56,.58,.51][i]
  if(i===41&&t.slot>2)return [[1.18,.82],[1.24,1.1],[1.04,1.24]][t.slot-3]
@@ -292,9 +293,9 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  let cx=Math.max(194,Math.min(318,median(centers)??256)),wide=median(widths)??0
  let side=Math.min(508,Math.max(special?420:296,wide/(special?.82:.62),(eye-top)/(bot?.42:.33)))
  let cropY=Math.max(0,Math.min(512-side,top-side*.069,eye-side*(bot?.5:.4)))
- if(i===42)cx=256;let cropX=Math.max(0,Math.min(512-side,cx-side/2))
+ if(i===43||i===42)cx=256;let cropX=Math.max(0,Math.min(512-side,cx-side/2))
  ctx.drawImage(sheet,cropX,cropY,side,side,0,0,512,512)
- if(hi-lo<(j.i===36||j.i===38?18:70)||top>=288&&![36,38].includes(j.i)){j.owner.printError="blank";return}
+ if(hi-lo<(j.i===43||j.i===36||j.i===38?18:70)||top>=288&&![36,38].includes(j.i)){j.owner.printError="blank";return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
  editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
  }catch(e){j.owner.printError=String(e)}finally{if(job===j&&j.frames===0){j.busy=false}else if(job===j){if(!editions.has(key))retry.set(key,time.now+.85);retire()}}
