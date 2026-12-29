@@ -225,7 +225,7 @@ import {goblin} from './osborn'
 // Single optical bench shared across directories. Never photograph a neighboring rig.
 const editions=new Map(),retry=new Map()
 let job=null,revision=0
-const keyOf=(i,t)=>'studio-dec29-e:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
+const keyOf=(i,t)=>'studio-face-1:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
 export function standardPrint(i,t){let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
 function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
 function frameFor(i,t){
@@ -245,7 +245,7 @@ function expose(owner,tiles){
  if(!live.length)return
  if(!job){let {i,skin}=live.find(t=>t.selected)||live[0];job={owner,i,skin,actor:{bustOnly:true},frames:0,start:time.now}}
  let j=job,{i,skin,actor}=j,W=canvas.width,H=canvas.height,tall=W<H,cam=owner.cameraAt
- let l=Math.min(W*(tall?.68:.325),H*(tall?.233:.39)),x=W*(tall?.5:.235),y=H*(tall?.83:.71),[height,span]=frameFor(i,skin),q=locate(x,y,span/l)
+ let l=Math.min(W*(tall?.68:.325),H*(tall?.233:.39)),x=W*(tall?.5:.235),y=H*(tall?.83:.71),[baseHeight,baseSpan]=frameFor(i,skin),height=baseHeight+.085*baseSpan,span=baseSpan*1.18,q=locate(x,y,span/l)
  let pos=[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],turn=Math.PI-Math.atan2(q[0],-q[2])
  displayRig(actor,i,skin,pos,height,turn,5)
  let back=[5,pos[0],pos[1],pos[2]-span*.94]
@@ -271,7 +271,28 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
    if(Math.abs(all[n]-all[0])+Math.abs(all[n+1]-all[1])+Math.abs(all[n+2]-all[2])>32)hits++}
   if(hits>=4)break
  }
- if(top>47&&top<215&&j.i!==22&&j.i!==2&&j.i!==36){let cut=Math.min(122,Math.round((top-36)/.93));ctx.drawImage(sheet,cut*.5,cut,512-cut,512-cut,0,0,512,512)}
+ // Resolve the face in this skin's overscan, not the center of the body or costume.
+ const i=j.i,t=j.skin,bot=i===41&&t.slot>=4
+ const special=bot||[2,18,19,21,22,36,38].includes(i)
+ const hat=/hood|helmet|crown|hat|spectre|knight|cowboy/i.test(t.name)
+ // Crown-to-eye distance in model metres; alternate proportions need their own guides.
+ let guide=[.15,.16,.29,.146,.17,.17,.15,.16,.23,.16,.145,.42,.32,.175,.15,.16,.245,.165,.28,.33,.17,.22,.19,.17,.188,.144,.164,.145,.145,.145,.16,.16,.18,.15,.2,.15,.41,.205,.29,.14,.143,.135][i]??.16
+ if(i===41&&t.slot>=3)guide=[.215,.38,.45][t.slot-3]
+ const unit=512/(frameFor(i,t)[1]*1.18),eye=top+guide*unit*(hat?1.23:1)
+ let centers=[],widths=[]
+ // Median of cheek/temple scan lines suppresses stray hair tips and separate props.
+ for(let y=Math.max(1,Math.round(eye-34));y<Math.min(511,eye+42);y+=2){
+  let left=512,right=0
+  for(let x=32;x<480;x+=2){let n=(y*512+x)*4
+   if(Math.abs(all[n]-all[0])+Math.abs(all[n+1]-all[1])+Math.abs(all[n+2]-all[2])>32){left=Math.min(left,x);right=x}}
+  if(right-left>36&&right-left<395){centers.push((left+right)/2);widths.push(right-left)}
+ }
+ const median=a=>a.sort((a,b)=>a-b)[a.length>>1]
+ let cx=Math.max(194,Math.min(318,median(centers)??256)),wide=median(widths)??0
+ let side=Math.min(508,Math.max(special?420:296,wide/(special?.82:.62),(eye-top)/(bot?.42:.33)))
+ let sy=Math.max(0,Math.min(512-side,top-side*.069,eye-side*(bot?.5:.4)))
+ let sx=Math.max(0,Math.min(512-side,cx-side/2))
+ ctx.drawImage(sheet,sx,sy,side,side,0,0,512,512)
  if(hi-lo<(j.i===36||j.i===38?18:70)||top>=215&&![36,38].includes(j.i)){j.owner.printError="blank";return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
  editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
