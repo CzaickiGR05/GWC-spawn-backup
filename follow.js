@@ -23,7 +23,7 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  if(p.at.x< (p.at.y>4.15?-3.22:-5.34)&&p.at.x> -13.2&&p.at.z> -18.67&&p.at.z< -11.32&&p.at.y>3.1&&p.at.y<9.8){let a=c.eye.look.turn;c.at=[p.at.space,p.at.x-.23*Math.sin(a),p.at.y+.68,p.at.z-.23*Math.cos(a)];c.rotation=[c.eye.look.tilt,a,0];c.camera=1.21;arm=.37;continue}
  zoom+=((p.shoulder&&v.mode===3?1:0)-zoom)*(1-Math.exp(-16*dt))
  const narrow=canvas.width<canvas.height,wide=me.fov||(narrow?1.3:canvas.height<480?.95:1.1)
- const phase=p.dramatic,boom=Math.max(0,1-(time.now-(p.impactTime??-8))/.52)**2,cinema=phase==null?0:Math.sin(phase*.766)
+ const phase=p.dramatic,boom=Math.max(0,1-(time.now-(p.lastHurt??-8))/.52)**2,cinema=phase==null?0:Math.sin(phase*.766)
  const m=p.motion.move
  cling+=((p.weaving?.wall?1:0)-cling)*(1-Math.exp(-dt*10))
  wind+=(((v.hero===3||v.hero===14||v.hero===16)&&!p.shoulder?Math.min(1,Math.max(0,(Math.hypot(m.x,m.vy,m.z)-8)/30)):0)-wind)*(1-Math.exp(-dt*6))
@@ -70,8 +70,8 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  arm=Math.min(len,reach,arm+dt*(11+32*giant+21*moon))
  if(p.at.space===11&&Math.abs(p.at.x+840)<5.9&&p.at.z< -16.17&&p.at.z> -24.9&&p.at.y<10.2&&arm<.92){c.at=[11,p.at.x-.37*s,p.at.y+p.size.y*.36,p.at.z-.37*o];c.rotation=[t,a,0];c.camera=1.21;continue}
  
- if(v.hero===26)c.camera+=.22*(p.rad?.speed||0);if(v.hero===24){let j=p.parr||{};if(j.um>time.now)c.camera*=1+.42*Math.min(1,(j.um-time.now)*4,(2.68-j.um+time.now)*4);c.camera+=Math.max(0,(j.kick||0)-time.now)*.45*Math.sin(time.now*110)}
- if(v.hero===23){let j=p.wish||{},kick=Math.max(0,(j.punch||0)-time.now);if(j.um>time.now)c.camera*=.75;else if(j.cast>time.now)c.camera*=.92;c.camera+=kick*.48*Math.sin(time.now*107)}
+ if(v.hero===26)c.camera+=.22*(p.rad?.speed||0);if(v.hero===24){let j=p.parr||{};if(j.um>time.now)c.camera*=1+.42*Math.min(1,(j.um-time.now)*4,(2.68-j.um+time.now)*4)}
+ if(v.hero===23){let j=p.wish||{};if(j.um>time.now)c.camera*=.75;else if(j.cast>time.now)c.camera*=.92}
  c.rotation=[t+(phase!=null?.19*cinema:0)+boom*.05*Math.sin(now*72)+((v.hero===3||v.hero===14||v.hero===16)?0:.034)*Math.max(0,1-(time.now-(p.shotAt??-5))/.145)**2+.017*v.hit*Math.sin(now*52),a+boom*.024*Math.cos(now*63),-.055*cinema+(odin?.035*(1-zoom):.064)*(asgard?.roll||0)*flight];c.at=[p.at.space,point[1]+dir[0]*arm,Math.max(v.hero===17?-125:v.story>=21?-15:-1.04,point[2]+dir[1]*arm),point[3]+dir[2]*arm]
  if(v.hero===43&&p.diagram?.end>time.now&&!v.seat){let yaw=p.diagram.yaw,cam=p.at;c.at=[cam.space,cam.x-10*Math.sin(yaw)+4*Math.cos(yaw),cam.y+3.8,cam.z-10*Math.cos(yaw)-4*Math.sin(yaw)];c.rotation=[-.19,yaw+Math.PI-.29,0];c.camera=1.12;continue}
  if(v.hero===41&&!v.seat){let j=p.lab,blend=1;

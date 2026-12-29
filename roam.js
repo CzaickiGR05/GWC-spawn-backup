@@ -28,6 +28,7 @@ import {duty} from './duty'
 import {closestStop} from './chart'
 import {site,readSite} from "./realm"
 import {finalTake,cut,duration} from './lastShot'
+import {immune} from './durability'
 import {tumble,reset} from './trauma'
 import {garage} from "./garage"
 import {holster} from './combat'
@@ -217,7 +218,7 @@ let line=visitorLines[h][first];if(h===2)p.bark=p.visitorVoice=sound(line,p,{gro
 function clearHunt(p){if(dorsal)destroy(dorsal);dorsal=null;p.taken=false;p.pullUnder=0}
 function borderHunt(p,dt,wet){
  let a=p.at,v=p.voyage,d=a.space===1&&wet&&!p.deck&&!v.seat?-bank(a.x,a.z):0
- if(d<48){if(dorsal)clearHunt(p);return false}
+ if(d<48||immune(p)){if(dorsal)clearHunt(p);return false}
  if(!dorsal){
   dorsal=spawn({white:{},at:[1,a.x,-1.76,a.z-8],rotation:[0,0,0],size:[8,8,8],passable:true})
   dorsal.stalk=0;dorsal.heading=mainCamera.rotation.y+.68

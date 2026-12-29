@@ -925,3 +925,5 @@ Replaces per-character guesswork for new and revised character-select and skin-s
 2026-12-29 — Bendy at free 43, preserving Clark. Silent paper wish only, Normal only, no playable chapters. Faith Plate sidestep, twice-reflecting pellet, four seconds of turret fire with one shared boss cap.
 
 2026-12-29 — Bendy 2 Viking Helmet, 3–5 Covered in Gel orange/blue/white. Silent cosmetics and wet foley only; no change to movement or powers.
+
+2026-12-29 • Invincible characters must not take damage. My free-roam picks: Superman, Hulk and Thor, all skins, instead of human fallback or percentage mitigation. Protect against direct shark KO too. Preserve normalized health across swaps. Enemy damage no longer shakes or punches in the camera; keep target recoil and incoming damage feedback.

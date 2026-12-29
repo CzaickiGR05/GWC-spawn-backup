@@ -1,5 +1,5 @@
 import {defend} from "./liberty"
-import {injury,buildsHP} from './durability'
+import {injury,buildsHP,immune} from './durability'
 import {bleed} from './spatter'
 import {demolition} from './fracture'
 import {move} from 'lib/motion/move'
@@ -7,7 +7,7 @@ import {limp,knock} from 'lib/motion'
 import {sound} from './heroMix'
 export const schema='range'
 const launch=spawn({trauma:{value:1,min:.5,max:1.65}})
-export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(v.hero===40&&p.ringState?.shield>time.now){p.ringState.reflect=true;return}if(v.hero===30&&p.polarity?.shield>time.now){if(/bullet|shot|metal|gun|dart|blade|round|missile/i.test(cause))p.polarity.reflect={x,z};return}if(v.hero===29&&p.mi6?.magnet>time.now&&/bullet|shot|metal|gun|dart|blade|round|missile/i.test(cause)){spawn({qPulse:3,at:p.at,size:[1,1,1],passable:true,ends:time.now+.18});return}if(v.hero===7&&defend(p,n,cause,x,z))return;if(v.hero===5&&p.armor?.ward)return;if(v.hero>=3&&(p.spSafe>time.now||v.hero!==6&&cause==='HARD FALL'))return;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
+export function hurt(p,n,cause,x,z,lift){let v=p.voyage;if(immune(p))return;if(v.hero===40&&p.ringState?.shield>time.now){p.ringState.reflect=true;return}if(v.hero===30&&p.polarity?.shield>time.now){if(/bullet|shot|metal|gun|dart|blade|round|missile/i.test(cause))p.polarity.reflect={x,z};return}if(v.hero===29&&p.mi6?.magnet>time.now&&/bullet|shot|metal|gun|dart|blade|round|missile/i.test(cause)){spawn({qPulse:3,at:p.at,size:[1,1,1],passable:true,ends:time.now+.18});return}if(v.hero===7&&defend(p,n,cause,x,z))return;if(v.hero===5&&p.armor?.ward)return;if(v.hero>=3&&(p.spSafe>time.now||v.hero!==6&&cause==='HARD FALL'))return;if(v.hp<=0||v.mode!==3||me.god||p.player!==me)return
  if(v.hero===34&&p.crown){let j=p.crown;if(j.lock>time.now)return;if(j.guard>time.now){j.guard=0;j.counter=true;return}if(j.armor>time.now)n*=.31}
  if(v.hero===24&&p.parr){let j=p.parr;if(j.ram>time.now)return;if(j.guard&&x*Math.sin(j.r)+z*Math.cos(j.r)>=0){v.hp=Math.max(0,v.hp-injury(v,n,cause)*.09);if(n>=12)v.charge=Math.min(100,v.charge+n*.7);v.hit=.25;return}}
  if(v.hero===23&&p.wish?.until>time.now&&n<20){v.hp-=Math.min(3,Math.max(0,v.hp-10));v.charge=Math.min(100,v.charge+14);return}
