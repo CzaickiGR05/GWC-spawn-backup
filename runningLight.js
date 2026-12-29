@@ -51,7 +51,7 @@ function install(t){direction=phase=straight=litSide=0;if(t.motorArt===85){for(l
  mount(t,side*1.026,1.146,-2.163,[.02,.059,.15],amber,2)
  }mount(t,.61,.39,2.56,[.01,.01,.01],white,1)}let tail=kit.at(-1);tail.size=[.115,.115,.17];tail.runningLight.power=0;tail['fx/emit']={smoke:.15,push:[0,.36,2.1],out:.24}}
 function set(b,p,i){b.runningLight.power=p;b.light.lamp.intensity=i}
-export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.seat?.at&&v.seat.motorArt!==83&&v.seat.motorArt!==82&&v.seat.motorArt!==81&&v.seat.motorArt!==53&&v.seat.motorArt!==52&&v.seat.motorArt!==51&&v.seat.motorArt!==50&&v.seat.motorArt!==42&&v.seat.motorArt!==40&&!v.seat.ruined?v.seat:null
+export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.seat?.at&&[0,1,8,16,24,26,30,44,80,84,85].includes(v.seat.motorArt)&&!v.seat.ruined?v.seat:null
  if(active?.at&&active!==t)active.policeCall=false;if(active!==t||t?.motorArt===44&&kit.length!==4||t?.motorArt===24&&kit.length!==3||t&&!t.motorArt&&kit.length!==13){for(let b of kit)destroy(b);kit=[];active=t;flash=siren=false;lamps=true;started=time.now;if(t)install(t)}
  let car=t&&!t.motorArt
  for(let i=0;i<3;i++)switches[i].style=pointer.touch&&t&&(car&&!t.traffic||!i)?`position:absolute;right:calc(env(safe-area-inset-right) + ${14+i*70}px);top:65px;width:66px;text-align:center;padding:12px 0;background:${[lamps,flash,siren][i]?'#ac391d':'#0e2736dd'};color:#e4faff;border:1px solid #98e5ff99;border-radius:5px;font:bold 11px Arial`:'display:none'
@@ -90,7 +90,7 @@ export function electrics(p,speed,dt){let v=p.voyage,t=v.mode===3&&v.hp>0&&v.sea
  }
  if(t.motorArt===16||t.motorArt===8)for(let i of [2,5])kit[i].fx.emit.smoke=.06+.035*Math.sin(time.now*26+i)+.12*Math.abs(gas);if(t.motorArt===8||t.motorArt===16){for(let i of [0,3]){set(kit[i],lamps?3:.3,lamps?106:0);set(kit[i+1],brake?12:1,brake?4:.14)}return}
  if(car)for(let i of [0,4]){set(kit[i],lamps?7:.5,lamps?125:0);set(kit[i+1],brake?12:lamps?1.65:.45,brake?3:lamps?.2:0);set(kit[i+2],reverse?6:.5,reverse?12:0);let dome=kit[i+3],angle=(time.now*9+i*.39)%(2*Math.PI);dome.rotation.y=angle;if(t.traffic)dome.at.y=-3;let d=mainCamera.at,a=t.at,view=Math.atan2(a.x-d.x,a.z-d.z)-t.rotation.y;let beam=Math.max(0,Math.cos(angle-view))**8;set(dome,flash?2+beam*32:.42,flash?62:0)}
- else {for(let i=0;i<4;i++)set(kit[i],5,1.25);set(kit[4],lamps?9:.6,lamps?430:0)}
+ else if(t.motorArt===1){for(let i=0;i<4;i++)set(kit[i],5,1.25);set(kit[4],lamps?9:.6,lamps?430:0)}
  if(car)indicators(p,t,dt)
  let exhaust=kit.at(-1),f=exhaust.fx.emit,hot=Math.exp(-4*(time.now-started)),load=brake?0:Math.abs(gas);f.smoke=(car?.19:.43)*(1+.24*Math.sin(time.now*27)+load*1.9+hot*6);f.mist=car?.08:.55+load*.5;f.push.z=1.6+load*2+hot;f.out=.3+load*.37
 }

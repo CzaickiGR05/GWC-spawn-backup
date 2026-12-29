@@ -915,3 +915,5 @@ Replaces per-character guesswork for new and revised character-select and skin-s
 2026-12-29 — Creator rule, all present and future roster and wardrobe tiles: replace crown-only cropping with face-first framing. Center the eye pair horizontally per skin, or the main optic/face feature for nonhumans. Use the composition targets above. Check the rendered face, not the rig origin, body, props or hair outline. Correct variant guides and invalidate outdated prints whenever the crop misses.
 
 2026-12-29 — Drag Racing Helicopter 86, Hal (actual 40). G / Circle toggles rotor and auto-land. Tap C for view, hold C for descent. My pick: 118 m/s boost. Shared road handling, square-free live podium and 34 reaction records.
+
+2026-12-29 — No Orca fallback. Only explicitly supported vehicles use running lights; VU 86 mounts its own pair and underglow.
