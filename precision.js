@@ -1,7 +1,7 @@
 import {sound} from 'lib/sound'
 const {min,max,hypot:H,sin,cos,atan2}=Math
 export function precision(p,j,I,targets,hurt,area,aim,at,r,x,z,t,m,v,d){let O=at(),F=(l,y=0,w=0)=>at(x*l-z*w,y,z*l+x*w),play=(f,g=.38)=>sound(f,p,{gain:g}),click='cdn/sfx-holographic-blueprint-mechanical-lock-click.mp3',boom='cdn/sfx-thundering-heavy-artillery-barrage.mp3',hit='cdn/sfx-heavy-metallic-energy-impact.mp3',shot='cdn/sfx-tactical-carbine-crack.mp3'
-function fx(i,A,S=1,R=[0,r,0],life=.066){return spawn({at:A,draft:i,rotation:R,size:typeof S==='number'?[S,S,S]:S,passable:true,ends:t+life})}
+let hue45=({3:1,5:2,7:3,8:4})[p.jRig?.cut007]||0;function fx(i,A,S=1,R=[0,r,0],life=.066){return spawn({at:A,draft:i+40*hue45,rotation:R,size:typeof S==='number'?[S,S,S]:S,passable:true,ends:t+life})}
 function angle(A,B){let X=B[1]-A[1],Y=B[2]-A[2],Z=B[3]-A[3];return [atan2(Y,H(X,Z)),atan2(-X,-Z),0]}
 function ray(A,B,w=1){fx(12,A,[w,w,H(...B.slice(1).map((u,i)=>u-A[i+1]))||.1],angle(A,B),.13)}
 function grid(A,R){fx(13,A,[R,1,R],[0,r,0],.33)}

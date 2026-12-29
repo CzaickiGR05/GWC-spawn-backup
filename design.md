@@ -932,3 +932,4 @@ Replaces per-character guesswork for new and revised character-select and skin-s
 2026-12-29 • John Stewart #37 uses save 45 (Clark owns 37), Iconic only, Lanterns poster only. My tuning: 100 precision, 16/s recovery, 18/deploy, 3 volleys sharing one 15% boss cap.
 
 2026-12-29 — Creator: remove abandoned player objects and clear them on reload rather than leaving them in the room. My tuning: 15 continuous seconds over 60 m away (different space counts); return resets it, portal pair counts from nearer end. Protect occupied vehicles, not tied to vehicle unlocks.
+2026-12-29 — John Stewart wardrobe expanded from Iconic only to 11 per creator. Keep original mesh in slot one. New suits 3,5,7,8 change the spectrum on constructs and trails; other suits use emerald.
