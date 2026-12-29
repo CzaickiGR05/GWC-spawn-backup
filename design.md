@@ -927,3 +927,4 @@ Replaces per-character guesswork for new and revised character-select and skin-s
 2026-12-29 — Bendy 2 Viking Helmet, 3–5 Covered in Gel orange/blue/white. Silent cosmetics and wet foley only; no change to movement or powers.
 
 2026-12-29 • Invincible characters must not take damage. My free-roam picks: Superman, Hulk and Thor, all skins, instead of human fallback or percentage mitigation. Protect against direct shark KO too. Preserve normalized health across swaps. Enemy damage no longer shakes or punches in the camera; keep target recoil and incoming damage feedback.
+2026-12-29 • Rot Lop Fan, requested index 36; runtime 44 to avoid overwriting Giant, alphabetical roster. 2011 Film only, Sector 911 stub. My tuning: 100 resonance +17/s; G spends 14, scans 32m for 6s then barrier then lift. Q shares one boss budget across three tolls.
