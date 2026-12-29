@@ -293,7 +293,7 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  let cropY=Math.max(0,Math.min(512-side,top-side*.069,eye-side*(bot?.5:.4)))
  let cropX=Math.max(0,Math.min(512-side,cx-side/2))
  ctx.drawImage(sheet,cropX,cropY,side,side,0,0,512,512)
- if(hi-lo<(j.i===36||j.i===38?18:70)||top>=215&&![36,38].includes(j.i)){j.owner.printError="blank";return}
+ if(hi-lo<(j.i===36||j.i===38?18:70)||top>=215&&![36,38].includes(j.i)){j.owner.printError="blank";j.owner.rejects={...j.owner.rejects,[i]:[top,lo,hi,centers.length]};return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
  editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
  }catch(e){j.owner.printError=String(e)}finally{if(job===j&&j.frames===0){j.busy=false}else if(job===j){if(!editions.has(key))retry.set(key,time.now+.85);retire()}}
