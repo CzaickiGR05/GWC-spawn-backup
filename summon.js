@@ -12,7 +12,7 @@ export function step(){
  let players=[...having('voyage','player')],p=players.find(q=>q.player===me);if(!p)return
  let a=p.voyage.seat?.at||p.deck?.boat?.at||p.at
  for(let o of having('summon','at')){
-  let s=o.summon;if(s.owner&&s.owner!==me)continue
+  let s=o.summon;if(s.visitor===me&&p.deck?.boat!==o)s.visitor=null;if(s.owner&&s.owner!==me)continue
   let expired=!s.owner||!o.issuedHere||s.retired||!p.voyage.inGame
   if(!expired){if(o.pairRing||!away(a,o.at)||occupied(o)){o.outSince=null;continue}o.outSince??=time.now;if(time.now-o.outSince<15)continue}
   detach(p,o);scrap(o)
