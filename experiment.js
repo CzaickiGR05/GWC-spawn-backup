@@ -17,7 +17,7 @@ if(j.cube?.at&&j.hold!==j.cube){for(let c of contacts)if((c.a===j.cube||c.b===j.
 }}
 if(j.hold?.at&&(I.trick||fire)){if(j.hold===j.cube){
  let origin=P(pos(j.cube.at));destroy(j.cube);j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],velocity:D.map((v,i)=>v*28+[m.x,m.vy,m.z][i]*.55),'physics/body':{shape:'box',mass:18,friction:.62,restitution:.29,linearDamping:.055,angularDamping:.47,rolling:.16},'physics/awake':{angularVelocity:[-4*z,1.35,4*x]}});j.armed=t+3
-}else{j.thrown=j.hold;j.vel=D.map(x=>x*32)}j.hold=null;fire=false;play(shot,.85)}else if(I.trick){let hit=raycast([s,...O],D,14,p),o=hit?.thing;j.hold=o&&(o.physics?.body&&!o.player&&!o.motorArt||targets().some(b=>b.o===o&&(b.box||o.silkStop>t)&&!b.fish))?o:j.cube?.at?j.cube:(j.cube=spawn({ballast:true,at:at(0,1),size:[.84,.84,.84],rotation:[0,r,0],passable:true})));j.thrown=null;play('cdn/sfx-mechanical-claw-click.mp3')}
+}else{j.thrown=j.hold;j.vel=D.map(x=>x*32)}j.hold=null;fire=false;play(shot,.85)}else if(I.trick){let hit=raycast([s,...O],D,14,p),o=hit?.thing;j.hold=o&&(o.physics?.body&&!o.player&&!o.motorArt||targets().some(b=>b.o===o&&(b.box||o.silkStop>t)&&!b.fish))?o:j.cube?.at?j.cube:(j.cube=spawn({ballast:true,at:at(0,1),size:[.84,.84,.84],rotation:[0,r,0],passable:true}));j.thrown=null;play('cdn/sfx-mechanical-claw-click.mp3')}
 let dist=8;for(let q of g)if(q)dist=Math.min(dist,H(...sub(q.a,A)))
 let bed=dist<7?'cdn/portal-ambient-loop-scifi-hum-mgt190aq.mp3':j.hold?.at?'cdn/sfx-quiet-electronic-shimmer-hum-loop.mp3':null
 if(j.hum&&bed!==j.bed){j.hum.stop(.17);j.hum=null}
