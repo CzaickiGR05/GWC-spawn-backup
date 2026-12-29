@@ -1,7 +1,7 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
 export const schema='u8',local=true,surfaces={cotton:'cdn/texture-fabric.png.pbr.json',weave:'cdn/texture-canvas.png.pbr.json'}
-let logo=new OffscreenCanvas(512,128),ctx=logo.getContext('2d');ctx.fillStyle='#222b30';ctx.font='italic bold 72px Arial';ctx.fillText('APERTURE',10,75);ctx.font='bold 32px Arial';ctx.fillText('L A B O R A T O R I E S',62,112)
+const logo=new OffscreenCanvas(512,128),ctx=logo.getContext('2d');ctx.fillStyle='#222b30';ctx.font='italic bold 72px Arial';ctx.fillText('APERTURE',10,75);ctx.font='bold 32px Arial';ctx.fillText('L A B O R A T O R I E S',62,112)
 export const textures={laboratory:logo},shader=material(surfaces,textures,.4,{recolor:['cotton','weave']})
 export function mesh(m,l,t){build(m,g=>{let i=t.ceramic,S=Math.sin,C=Math.cos,T=6.283185,skin='#c38663',hair='#281a17',white='#faf9ed',black='#191c22',orange='#cf4c1a',blue='#00a8ff',col=i===15||i===18?'#ff7a00':blue
 function ink(c,tex=null,p=0){g.texture(null).surface(tex,.34).color(c).roughness(c===white?.28:.6).emissive(c,p)}function oval(c,x,y,z,w,h,d){ink(c);g.sphere([x,y,z],[w,h,d],24)}function line(c,a,w){ink(c);g.tube(a,w,12)}function form(c,rows,tex){ink(c,tex);g.smooth(.86);for(let k=1;k<rows.length;k++){let a=rows[k-1],b=rows[k];g.parametric((u,v)=>{let f=j=>(a[j]||0)*(1-v)+(b[j]||0)*v;return [S(T*u)*f(1),f(0),C(T*u)*f(2)+f(3)]},36,2)}}

@@ -100,6 +100,7 @@ export function step(own, dt) {
   }
   if(own.voyage.hero===21){go.step=.42;if(own.mog?.drop)go.vy=-23}
   if(own.voyage.hero===20)hookLedge(own,go,forward)
+  if(own.voyage.hero===41&&own.lab?.launch>time.now){go.x=own.lab.vector[0];go.z=own.lab.vector[2]}
   const fell = !own.plunge&&go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
   const priorStep=footwork(own,dt);const oldX=own.at.x,oldZ=own.at.z;
