@@ -100,7 +100,7 @@ export function step(own, dt) {
   }
   if(own.voyage.hero===21){go.step=.42;if(own.mog?.drop)go.vy=-23}
   if(own.voyage.hero===20)hookLedge(own,go,forward)
-  if(own.voyage.hero===41&&own.lab?.gates?.length===2&&!(own.lastGate>time.now)){let j=own.lab,a=own.at;for(let i=0;i<2;i++){let q=j.gates[i],b=j.gates[1-i];if(!q||!b)continue;let [x,y,z]=q.a,[u,v,w]=q.n,d=(a.x-x)*u+(a.y-y)*v+(a.z-z)*w,s=Math.hypot(go.x,go.vy,go.z);if(d<-.1||d>.44+.57*Math.abs(v)+s*dt||Math.hypot(a.x-x-u*d,a.y-y-v*d,a.z-z-w*d)>1||go.x*u+go.vy*v+go.z*w>.05)continue;own.at=[a.space,...b.a.map((x,k)=>x+1.13*b.n[k])];j.vector=b.n.map(x=>x*s);j.launch=time.now+.29;go.vy=j.vector[1];go.airborne=true;own.lastGate=time.now+.17;sound("cdn/sfx-spatial-doppler-whoosh.mp3",own);break}}
+  if(own.voyage.hero===41&&own.lab?.gates?.length===2&&!(own.lastGate>time.now)){let j=own.lab,a=own.at;for(let i=0;i<2;i++){let q=j.gates[i],b=j.gates[1-i];if(!q||!b)continue;let [x,y,z]=q.a,[u,v,w]=q.n,d=(a.x-x)*u+(a.y-y)*v+(a.z-z)*w,s=Math.hypot(go.x,go.vy,go.z);if(d<-.1||d>.51+.64*Math.abs(v)+s*dt||Math.hypot(a.x-x-u*d,a.y-y-v*d,a.z-z-w*d)>1||go.x*u+go.vy*v+go.z*w>.05)continue;own.at=[a.space,...b.a.map((x,k)=>x+1.13*b.n[k])];j.vector=b.n.map(x=>x*s);j.launch=time.now+.29;go.vy=j.vector[1];go.airborne=true;own.lastGate=time.now+.17;sound("cdn/sfx-spatial-doppler-whoosh.mp3",own);break}}
   if(own.voyage.hero===41&&own.lab?.launch>time.now){go.x=own.lab.vector[0];go.z=own.lab.vector[2]}
   const fell = !own.plunge&&go.airborne ? -go.vy : 0;
   const dock=own.at.y>.64;
