@@ -212,9 +212,9 @@ export function spin(s,dt){
  let heads=s.liveHeads??=[]
  while(heads.length>(s.tiles?.length||0))drop(heads.pop())
  for(let [n,tile] of (s.tiles||[]).entries()){
- let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep,y=tile.liveY+tile.h/2,spot=locate(x,y,(i===39?.5:i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===26?.92:i===24?1.17:.62)/tile.w),actor=heads[n]??={}
+ let x=tile.dx+tile.w/2-(s.slide||0)*s.liveStep,y=tile.liveY+tile.h/2,spot=locate(x,y,(i===40?.52:i===39?.5:i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===26?.92:i===24?1.17:.62)/tile.w),actor=heads[n]??={}
  if(i===36)actor.bustOnly=true;if(x<s.layout.gx||x>s.layout.gx+s.layout.gridW){drop(actor);continue}
- displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===39?1.496:i===38?2.49:i===37?1.96:i===36?2.68:i===35?1.484:i===34?1.658:i===33?1.45:i===32?1.71:i===31?1.76:i===30?1.682:i>=27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
+ displayRig(actor,i,tile.t,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],i===40?1.531:i===39?1.496:i===38?2.49:i===37?1.96:i===36?2.68:i===35?1.484:i===34?1.658:i===33?1.45:i===32?1.71:i===31?1.76:i===30?1.682:i>=27?1.634:i===24?1.71:1.486,Math.PI+Math.atan2(spot[0],-spot[2]),5)
  }
  return
  }
@@ -236,7 +236,7 @@ export function spin(s,dt){
  if((s.runway?studioPrint(i,next):tileBust(i,next))||s.failed.has(next)){s.queue.shift();drop(s.photo);s.age=0;return}
  let ross=i===3&&next.visualOverride?.cut===96;let spot=locate(bx+(needsStudio(i,next)?(i===6?.145:-.023)*bw:0),by,(ross?.72:i===22?.74:i===21?.72:i===20?.82:i===19?(next.slot===4?1.58:1.32):i===18?1.02:i===17?.83:i===16?1.09:i===12?1.2:i===11?2:dragon?1.19:i===9?.79:i===8?(next.visualOverride.poolCut===30?1.14:[20,24].includes(next.visualOverride.poolCut)?1.04:[9,19,22,29].includes(next.visualOverride.poolCut)?.92:.81):i===4?.78:i===13?.85:(next.quartz||next.lehighRefit)?.71:i===7?.84:i<2?.635:.81)/bw),yaw=Math.PI+Math.atan2(spot[0],-spot[2])-.11
  if(dragon){spot[0]+=Math.sin(yaw)*.44;spot[2]+=Math.cos(yaw)*.44}
- displayRig(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],ross?1.493:i===39?1.496:i===38?2.49:i===37?1.96:i===22?(next.slot===3?.524:.635):i===21?.53:i===20?1.37:i===19?(next.slot===4?1.45:1.32):i===18?1.475:i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?(next.visualOverride.poolCut===30?1.42:[20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:next.aesir>=11?1.59:next.aesir?1.62:i===13?1.67:(next.quartz||next.lehighRefit)?1.54:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
+ displayRig(s.photo,i,next,[spot[0]-pos[0],spot[1]-pos[1]+60+focus,spot[2]-pos[2]],ross?1.493:i===40?1.531:i===39?1.496:i===38?2.49:i===37?1.96:i===22?(next.slot===3?.524:.635):i===21?.53:i===20?1.37:i===19?(next.slot===4?1.45:1.32):i===18?1.475:i===17?1.66:i===16?1.88:i===12?2.19:i===11?2.43:dragon?.885:i===8?(next.visualOverride.poolCut===30?1.42:[20,24].includes(next.visualOverride.poolCut)?1.57:1.515):i===15?1.62:next.aesir>=11?1.59:next.aesir?1.62:i===13?1.67:(next.quartz||next.lehighRefit)?1.54:i===7?1.66:i>=3?1.55:rigs[i].height-.235,yaw)
  s.age=(s.age||0)+(dt||1/80)
  if(i===20&&(s.photo.performer?.cut!==(next.visualOverride.howlettCut||0)||s.photo.performer?.finish!==next.shaderProfile)){drop(s.photo);s.age=0;return}
  if(i===19&&s.photo.performer?.cut!==(next.visualOverride.summitCut||0)){drop(s.photo);s.age=0;return}
@@ -254,8 +254,8 @@ export function portraitSession(list){
  if(sitter&&pending.has(sitter.skin))return
  let [i,skin]=next,w=canvas.width,h=canvas.height,l=Math.min(w,h)*.92
  if(!sitter)sitter={i,skin,directory:true,actor:{},wall:spawn({studioWall:true,passable:true,at:[3,0,50,-12],size:[150,60,.1]}),failed:new Set(),age:0,start:time.now}
- let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.795,1.455,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5][i]
- let span=i===39?.5:i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===25?.69:i===24?1.12:i===22?.74:i===21?.72:i===20?.83:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:i===13?1.05:.92
+ let height=[1.54,1.5,0,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.795,1.455,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5,1.53][i]
+ let span=i===40?.52:i===39?.5:i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===25?.69:i===24?1.12:i===22?.74:i===21?.72:i===20?.83:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:i===13?1.05:.92
  let cam=mainCamera.at;l=Math.min(w*.28,h*.213);let px=w*.25,py=h*(w<h?.73:.42);let spot=locate(px,py,span/l)
  displayRig(sitter.actor,i,skin,[cam.x+spot[0],cam.y+spot[1]-50,cam.z+spot[2]],i===22&&skin.slot===3?.524:height||.93,Math.PI-.22,5)
  let body=sitter.actor.performer
@@ -273,8 +273,8 @@ export function rosterBusts(p,tiles){
  if(!cam||mainCamera?.at.space!==5)return
  let ready=[]
  for(let {i,skin,x,y,l} of tiles){let a=lineUp.get(i);if(!a){a={actor:{},skin,i,directory:true,start:time.now,age:0,failed:new Set()};lineUp.set(i,a)}
- let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5][i]||1.5
- let span=i===39?.5:i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===25?.595:i===24?1.17:i===22?.74:i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
+ let h=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5,1.53][i]||1.5
+ let span=i===40?.52:i===39?.5:i===38?1.07:i===37?.84:i===36?1.75:i>=27?.68:i===25?.595:i===24?1.17:i===22?.74:i===21?.72:i===2?1.8:i===19?1.46:i===18?1.21:i===11?2.1:i===12?1.5:i===16?1.25:.96
  let q=locate(x,y,span/l);displayRig(a.actor,i,skin,[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],i===22&&skin.slot===3?.524:h,Math.PI+Math.atan2(q[0],-q[2]),5)
  let body=a.actor.performer;if(!pending.has(skin)&&(i===2||body&&(!body.heroForge||body.forged))&&time.now-a.start>.35&&++a.age>6)ready.push([a,skin,x,y,l])
  }
