@@ -6,7 +6,7 @@ function beam(A,B){let X=B[1]-A[1],Y=B[2]-A[2],Z=B[3]-A[3];fx(6,A,[1,1,H(X,Y,Z)|
 function wave(A,L,kind=2){(j.waves??=[]).push({A,L,t,kind})}
 for(let w of j.waves||[]){let f=(t-w.t)*1.6;if(f<1)fx(w.kind,w.A,.1+w.L*f)}j.waves=j.waves?.filter(w=>t-w.t<.63)||[]
 j.power??=100;j.next??=0;j.jet??=0
-if(up&&!j.up)j.tap=t;j.up=up;if(up&&m.airborne&&t-j.tap>.15&&!j.down&&!j.fly&&!(j.robo>t)){j.fly=true;j.takeoff=t;j.probe=0;wave(O,2)}
+if(up&&!j.up)j.tap=t;j.up=up;if(up&&t-j.tap>.19&&!j.down&&!j.fly&&!(j.robo>t)){j.fly=true;m.vy=max(8,m.vy);j.takeoff=t;j.probe=0;wave(O,2)}
 if(j.fly){if(!(j.wind>t)){play('cdn/sfx-pure-soothing-f-sharp-resonance-hum.mp3',.16);j.wind=t+2}if(!(j.tail>t)){fx(2,O,.65+j.jet,[1.57,r,0],.36);j.tail=t+.22-.14*j.jet}}else j.jet=j.bank=0
 j.pull=((j.pull||0)+(j.fly?1+j.jet*2:0)*d*5)/(1+d*5);j.wide=((j.wide||0)+(j.robo>t?1:0)*d*6)/(1+d*6)
 if(I.ultimate&&v.charge>=100&&!(j.robo>t)){Object.assign(j,{robo:t+4,caps:new Map(),beat:0,down:0,fly:false});v.charge=0;play('cdn/sfx-majestic-brass-cosmic-bell-chime-orchestral-crescendo.mp3')}
