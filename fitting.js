@@ -229,7 +229,7 @@ import {goblin} from './osborn'
 const editions=new Map(),retry=new Map()
 let job=null,revision=0
 const keyOf=(i,t)=>'studio-face-3:'+i+':'+t.id+':'+t.shaderProfile+':'+t.slot
-export function standardPrint(i,t){let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
+export function standardPrint(i,t){if(i===44&&t?.id==="rot_lop_fan_2011_film")return "cdn/value.a669fdde7550bdafea54f8dcb85df3e2074d9f3f958ec3c5524b9c28fd65b1a7.webp";let rec=editions.get(keyOf(i,t));return rec?.skin===t?rec.src:null}
 function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.back)destroy(old.back)}
 function frameFor(i,t){if(i===44)return [1.57,1.02];if(i===43)return t?.slot===2?[1.32,1.23]:[1.25,.97];if(i===42)return [1.52,.64]
  let height=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5,1.53,1.39][i]
