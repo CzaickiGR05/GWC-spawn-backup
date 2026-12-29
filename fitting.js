@@ -231,7 +231,7 @@ function retire(){if(!job)return;let old=job;job=null;drop(old.actor);if(old.bac
 function frameFor(i,t){
  let height=[1.54,1.5,.92,1.51,1.57,1.57,1.58,1.64,1.52,1.58,1.61,2.43,2.19,1.63,1.5,1.57,1.85,1.66,1.48,1.32,1.37,.53,.635,1.49,1.71,1.5,1.5,1.635,1.635,1.635,1.634,1.664,1.71,1.45,1.658,1.484,2.68,1.96,2.49,1.5,1.53,1.39][i]
  let span=[.67,.68,1.82,.68,.83,.83,.68,.73,1.12,.7,.68,1.74,1.4,.79,.7,.75,1.19,.76,.97,1.29,.72,.73,.76,.69,1.08,.61,.69,.64,.64,.64,.68,.67,.74,.68,.81,.64,1.75,.85,1.23,.56,.58,.51][i]
- if(i===41&&t.slot>2)return [[1.13,.76],[1.24,1.1],[1.04,1.24]][t.slot-3]
+ if(i===41&&t.slot>2)return [[1.18,.82],[1.24,1.1],[1.04,1.24]][t.slot-3]
  if(i===22&&t.slot===3)height=.524
  if(i===36)height=2.68
  if(/hood|helmet|crown|hat|spectre|knight|cowboy/i.test(t.name))span*=1.14
@@ -246,12 +246,12 @@ function expose(owner,tiles){
  if(!job){let {i,skin}=live.find(t=>t.selected)||live[0];job={owner,i,skin,actor:{bustOnly:true},frames:0,start:time.now}}
  let j=job,{i,skin,actor}=j,W=canvas.width,H=canvas.height,tall=W<H,cam=owner.cameraAt
  let l=Math.min(W*(tall?.68:.325),H*(tall?.233:.39)),x=W*(tall?.5:.235),y=H*(tall?.83:.71),[height,span]=frameFor(i,skin),q=locate(x,y,span/l)
- let pos=[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],turn=Math.PI+Math.atan2(q[0],-q[2])
+ let pos=[cam[1]+q[0],cam[2]+q[1]-50,cam[3]+q[2]],turn=Math.PI-Math.atan2(q[0],-q[2])
  displayRig(actor,i,skin,pos,height,turn,5)
  let back=[5,pos[0],pos[1],pos[2]-span*.94]
  if(!j.back)j.back=spawn({at:back,studioWall:true,passable:true,size:[span*1.48,span*1.45,.01]});j.back.at=back
  if(actor.shield)actor.shield.size=[.001,.001,.001]
- if(j.busy||++j.frames<6||time.now-j.start<.14||actor.performer?.heroForge&&!actor.performer.forged)return
+ if(j.busy||++j.frames<4||time.now-j.start<.105||actor.performer?.heroForge&&!actor.performer.forged)return
  j.busy=true
  capture(j,x,y,l,W,H)
 }
