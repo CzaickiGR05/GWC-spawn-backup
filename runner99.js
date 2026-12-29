@@ -9,7 +9,7 @@ const forward=smooth('direction',(-(m?.x||0)*S(yaw)-(m?.z||0)*C(yaw))/Math.max(.
 const turn=smooth('bank',clamp(S(yaw-(o.prevYaw??yaw))/Math.max(.001,d)*.24),9);o.prevYaw=yaw
 const phase=o.strideTime=((o.strideTime||0)+d*Math.min(2.13,pace/(1.14+.36*pace))*(1-air))%1,A=phase*6.283185,beat=C(2*A-1.84),swing=C(A)*weight*flex,lean=run*(.145+.046*Math.min(1,pace/7))*forward*flex
 const roll=(turn*.105-side*.115)*run+.036*S(A+.62)*weight*flex,twist=-.128*swing*forward,down=.018+.034*beat
-const u=Math.max(0,Math.min(1,(t-(j.wind??-1))/.38)),arc=Math.sin(u*Math.PI),snap=arc*Math.cos(4.2*u),sideHit=j.combo===2?-1:1,slam=j.combo===3
+const u=Math.max(0,Math.min(1,(t-(j.wind??-1))/.38)),arc=u>=1?0:Math.sin(u*Math.PI),snap=arc*Math.cos(4.2*u),sideHit=j.combo===2?-1:1,slam=j.combo===3
 h=arc*arc
 if(arc>0){o.at.z=p?-.233*h:0;o.rotation.y=slam?.22*snap:sideHit*snap*(j.club?1.15:.91);o.rotation.x=slam?.53*snap:-.16*h;o.rotation.z=sideHit*.175*arc;o.wasSwing=true}
 else if(o.wasSwing){o.at.z=0;o.rotation=[0,0,0];o.wasSwing=false}

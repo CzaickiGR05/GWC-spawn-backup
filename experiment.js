@@ -54,7 +54,7 @@ if(I.fight&&!(j.bash>t)&&!j.recall){
 if(j.hold?.at&&j.hold===j.cube){
  let o=j.cube;j.armed=0;if(!o.passable){let start=pos(o.at),dist=H(...sub(start,A));j.recall=dist<24&&o.at.space===s?{start,rot:pos(o.rotation),time:t,duration:.33+.043*dist}:null;let origin=P(start);destroy(o);o=j.hold=j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],passable:true})}
  let origin=add(A,[0,1,0],.38),wall=raycast(P(origin),D,2.55,p),goal=add(origin,D,wall?Math.max(.97,wall.distance-.57):1.95),cur=pos(o.at),ease=H(...sub(goal,cur))>4?1:1-Math.exp(-dt*22)
- let u=Math.min(1,(t-(j.wind??-10))/.38),sweep=j.club?Math.sin(Math.PI*u):0,arcTurn=sweep*Math.cos(3.8*u),chop=j.combo===3,side=j.combo===1?1:-1
+ let u=Math.min(1,(t-(j.wind??-10))/.38),sweep=j.club&&u<1?Math.sin(Math.PI*u):0,arcTurn=sweep*Math.cos(3.8*u),chop=j.combo===3,side=j.combo===1?1:-1
  if(sweep){let stroke=Math.sin(Math.PI*Math.min(1,u/.83))**2,shift=chop?0:side*arcTurn*1.55
  goal=add(add(origin,[x,0,z],1.95+.66*stroke-.65*Math.max(0,arcTurn)),[-z,0,x],shift);goal[1]+=chop?1.75*arcTurn-.45*stroke:-.34*stroke+.25*arcTurn
  let delta=sub(goal,origin),l=H(...delta),dir=delta.map(v=>v/l),block=surfaceHit(P(origin),dir,l+.45,p);if(block)goal=add(origin,dir,Math.max(.35,block.distance-.48));ease=1-Math.exp(-dt*68)}
