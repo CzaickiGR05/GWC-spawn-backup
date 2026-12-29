@@ -73,7 +73,7 @@ on('frame',(now,dt)=>{for(const c of having('eye')){let p=c.eye.own,v=p?.voyage;
  if(v.hero===26)c.camera+=.22*(p.rad?.speed||0);if(v.hero===24){let j=p.parr||{};if(j.um>time.now)c.camera*=1+.42*Math.min(1,(j.um-time.now)*4,(2.68-j.um+time.now)*4);c.camera+=Math.max(0,(j.kick||0)-time.now)*.45*Math.sin(time.now*110)}
  if(v.hero===23){let j=p.wish||{},kick=Math.max(0,(j.punch||0)-time.now);if(j.um>time.now)c.camera*=.75;else if(j.cast>time.now)c.camera*=.92;c.camera+=kick*.48*Math.sin(time.now*107)}
  c.rotation=[t+(phase!=null?.19*cinema:0)+boom*.05*Math.sin(now*72)+((v.hero===3||v.hero===14||v.hero===16)?0:.034)*Math.max(0,1-(time.now-(p.shotAt??-5))/.145)**2+.017*v.hit*Math.sin(now*52),a+boom*.024*Math.cos(now*63),-.055*cinema+(odin?.035*(1-zoom):.064)*(asgard?.roll||0)*flight];c.at=[p.at.space,point[1]+dir[0]*arm,Math.max(v.hero===17?-125:v.story>=21?-15:-1.04,point[2]+dir[1]*arm),point[3]+dir[2]*arm]
- if(v.hero===43&&p.diagram?.end>time.now&&!v.seat){let yaw=p.diagram.yaw,cam=p.at;c.at=[cam.space,cam.x+14*Math.sin(yaw),cam.y+5,cam.z+14*Math.cos(yaw)];c.rotation=[-.31,yaw,0];c.camera=1.12;continue}
+ if(v.hero===43&&p.diagram?.end>time.now&&!v.seat){let yaw=p.diagram.yaw,cam=p.at;c.at=[cam.space,cam.x-10*Math.sin(yaw)+4*Math.cos(yaw),cam.y+3.8,cam.z-10*Math.cos(yaw)-4*Math.sin(yaw)];c.rotation=[-.19,yaw+Math.PI-.29,0];c.camera=1.12;continue}
  if(v.hero===41&&!v.seat){let j=p.lab,blend=1;
  if(j?.gates?.[0]&&j.gates[1])for(let q of j.gates){
    let [u,v,w]=q.n;if(Math.abs(v)>.4)continue
