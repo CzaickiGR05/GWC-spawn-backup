@@ -54,7 +54,7 @@ let view,guide,way,seen=new Set()
 import {stops as la} from './magnolia'
 import {stops as metroPins} from './metro'
 import {entries as oxPins} from './sierra'
-function pins(s){if(s===22)return oxPins;if(s===21)return dc.map(o=>[o.x,o.z+(o.k==="bridge"?0:o.k==="lake"?60:o.k==="manor"?29:34),o.name,0,o.k==="manor"?39.25:7.25]);if(s===stage007)return travel007.entries;if(s===14)return metroPins.map(([n,x,z])=>[x,z,n,0]);return s===13?la.map(([name,x,z])=>[x,z,name,0]): s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
+function pins(s){if(s===22)return oxPins;if(s===21)return dc.map(o=>[o.x,o.z+(o.k==="bridge"?0:o.k==="lake"?60:o.k==="manor"?29:34),o.name,0,o.k==="manor"?39.25:7.25]).concat([[0,24,"Mogo (Orbital OWL)",0,2412.91]]);if(s===stage007)return travel007.entries;if(s===14)return metroPins.map(([n,x,z])=>[x,z,n,0]);return s===13?la.map(([name,x,z])=>[x,z,name,0]): s===7?cityStops.map(o=>[o.x,o.z,o.name,0]):s===1?islandStops:s===4?valleyStops:(s===9?lakePins:s===10?cubes:snow).map(([name,x,z])=>[x,z,name,0])}
 function found(p,s,i){return seen.has(s+':'+i)||s===7&&p.voyage.nyFound.includes('|'+i+'|')}
 export function counts(p){let s=p.at.space,q=pins(s);return q.filter((_,i)=>found(p,s,i)).length+' / '+q.length}
 const plate='background:linear-gradient(125deg,#192f42ed,#091220ef);border:1px solid #88c8e766;border-radius:5px;',abs='position:absolute;',center='display:flex;align-items:center;justify-content:center;'
@@ -68,7 +68,7 @@ export function chart(p,n){if(p.voyage.mode!==5&&terrain)removeTerrain();let v=p
  if(!view)view={yaw:0,tilt:.83,pan:false,i:closest,z:1,dx:0,dy:0,f:0,keys:[]};let r=view,k=r.keys.find(q=>q[1].press.pressed)?.[0],mission=i=>LevelManager.missions.find(o=>o.start?.[0]===s&&o.start[1]===list[i][0]&&o.start[2]===list[i][1]),exit=()=>{removeTerrain();if(r.root)leaveGlass(r.root);view=null;cue(2);return 0}
  if(n.back||n.pause||v.map.pressed||k==='close')return exit()
  if(v.pageRight.pressed||v.pageLeft.pressed||typeof k==='string'&&k.startsWith('filter')){r.f=typeof k==='string'?+k.slice(6):(r.f+(v.pageRight.pressed?1:3))%4;cue()}
- let ids=list.map((_,i)=>i).filter(i=>s===22?r.f===1?i<3:r.f===2?i>=3:true:s===21?r.f===1?dc[i].category==="OWL":r.f!==2:bond?(r.f===2?i>=15:r.f===1?i<15:true):r.f===2?mission(i):r.f===1?!mission(i):true)
+ let ids=list.map((_,i)=>i).filter(i=>s===22?r.f===1?i<3:r.f===2?i>=3:true:s===21?r.f===1?i===dc.length||dc[i].category==="OWL":r.f!==2:bond?(r.f===2?i>=15:r.f===1?i<15:true):r.f===2?mission(i):r.f===1?!mission(i):true)
  if(!ids.includes(r.i))r.i=ids[0]??-1
  if(typeof k==='number')r.i=k
  let step=n.left||n.up||k==='prev'?-1:n.right||n.down||k==='next'?1:0
@@ -102,7 +102,7 @@ export function chart(p,n){if(p.voyage.mode!==5&&terrain)removeTerrain();let v=p
  if(!terrain||terrain.topo!==s){removeTerrain();terrain=spawn({topo:s,at:[14,0,0,0],size:[1,1,1],rotation:[0,0,0],passable:true});glassMap=spawn({topoScreen:[0,0,1,1],at:[0,0,0,0],size:[1,1,1],passable:true})}
  glassMap.at=[0,canvas.width/2,canvas.height/2,0];glassMap.size=[canvas.width,canvas.height,1];glassMap.topoScreen=[x/canvas.width,(y+h*.16)/canvas.height,W/canvas.width,H/canvas.height]
  terrain.rotation=[r.tilt,0,0];terrain.rotation.z=0;terrain.at=[14,r.dx/W*16/9,-r.dy/H,0];terrain.size=[d/W*16/9,d/H,1];terrain.rotation.y=r.yaw
- for(let [pin,ax,az,j,alt] of r.mark){let [px,py]=projectMap(ax,az,alt);if(bond){let hub=j>=15,size=j===i?28:hub?15:21,color=j===i?'#fff':hub?'#ffcf87':'#91efff'
+ for(let [pin,ax,az,j,alt] of r.mark){let [px,py]=projectMap(ax,az,alt);if(s===21&&j===dc.length){pin.text="◉  MOGO";pin.style=abs+center+"top:5%;right:6%;background:#042123ec;border:1px solid #55ffbf;color:#8affca;border-radius:22px;padding:10px;cursor:pointer;z-index:6;";continue}if(bond){let hub=j>=15,size=j===i?28:hub?15:21,color=j===i?'#fff':hub?'#ffcf87':'#91efff'
   pin.style=abs+center+`left:${u+d*px}px;top:${b+d*py}px;transform:translate(-50%,-50%);width:${size}px;height:${size}px;border-radius:50%;border:1px solid ${color};color:${color};background:${j===i?'#ba463e':'#071b2e'};box-shadow:0 0 0 2px #01102177,0 0 9px #63efff66;font:bold ${hub?13:17}px Arial;cursor:pointer;z-index:${j===i?3:hub?1:2};&:hover{z-index:5;background:#186588;}`;continue}
  pin.style=abs+center+`left:${u+d*px}px;top:${b+d*py}px;transform:translate(-50%,-50%);width:${j===i?31:23}px;aspect-ratio:1;border-radius:50%;border:1px solid #91efff;background:${j===i?'#934eaa':'#102e44'};box-shadow:0 0 9px #63efff77;font:bold 17px Arial;cursor:pointer;z-index:${j===i?3:1};`
  }
