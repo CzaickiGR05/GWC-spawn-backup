@@ -47,13 +47,21 @@ let dist=8;for(let q of g)if(q)dist=Math.min(dist,H(...sub(q.a,A)))
 let bed=dist<7?'cdn/portal-ambient-loop-scifi-hum-mgt190aq.mp3':j.hold?.at?'cdn/sfx-quiet-electronic-shimmer-hum-loop.mp3':null
 if(j.hum&&bed!==j.bed){j.hum.stop(.17);j.hum=null}
 j.bed=bed;if(bed){let gain=dist<7?.11*(1-dist/7):.09;if(!j.hum)j.hum=sound(bed,p,{gain,loop:true});else j.hum.gain=gain}
+if(I.fight&&!(j.bash>t)&&!j.recall){
+ if(m.airborne)j.down=true
+ else {j.combo=j.bash>t-.52?j.combo%3+1:1;j.bash=t+.38;j.wind=t;j.club=!!j.cube?.at&&j.hold===j.cube;j.connect=t+.154;play('cdn/sfx-short-air-whoosh.mp3',j.club?.79:1.19)}
+}
 if(j.hold?.at&&j.hold===j.cube){
  let o=j.cube;j.armed=0;if(!o.passable){let start=pos(o.at),dist=H(...sub(start,A));j.recall=dist<24&&o.at.space===s?{start,rot:pos(o.rotation),time:t,duration:.33+.043*dist}:null;let origin=P(start);destroy(o);o=j.hold=j.cube=spawn({ballast:true,at:origin,size:[.84,.84,.84],rotation:[0,r,0],passable:true})}
  let origin=add(A,[0,1,0],.38),wall=raycast(P(origin),D,2.55,p),goal=add(origin,D,wall?Math.max(.97,wall.distance-.57):1.95),cur=pos(o.at),ease=H(...sub(goal,cur))>4?1:1-Math.exp(-dt*22)
+ let u=Math.min(1,(t-(j.wind??-10))/.38),sweep=j.club?Math.sin(Math.PI*u):0,arcTurn=sweep*Math.cos(3.8*u),chop=j.combo===3,side=j.combo===1?1:-1
+ if(sweep){let stroke=Math.sin(Math.PI*Math.min(1,u/.83))**2,shift=chop?0:side*arcTurn*1.55
+ goal=add(add(origin,[x,0,z],1.95+.66*stroke-.65*Math.max(0,arcTurn)),[-z,0,x],shift);goal[1]+=chop?1.75*arcTurn-.45*stroke:-.34*stroke+.25*arcTurn
+ let delta=sub(goal,origin),l=H(...delta),dir=delta.map(v=>v/l),block=surfaceHit(P(origin),dir,l+.45,p);if(block)goal=add(origin,dir,Math.max(.35,block.distance-.48));ease=1-Math.exp(-dt*68)}
  let pull=j.recall
  if(pull){let u=Math.min(1,(t-pull.time)/pull.duration),v=u*u*(3-2*u),arc=Math.sin(Math.PI*u),a=add(pull.start,sub(goal,pull.start),v)
  a[1]+=arc*Math.min(1.45,.31+pull.duration*.72);let diff=r-pull.rot[1];o.at=P(a);o.rotation=[pull.rot[0]*(1-v)+arc*.18,pull.rot[1]+Math.atan2(Math.sin(diff),Math.cos(diff))*v,pull.rot[2]*(1-v)-arc*.09];if(u>=1)j.recall=null
- }else{o.at=P(add(cur,sub(goal,cur),ease));o.rotation=[0,r,0]}
+ }else{o.at=P(add(cur,sub(goal,cur),ease));o.rotation=[chop?sweep*3.14159:arcTurn,r+side*sweep*1.571,side*arcTurn]}
 }else if(j.hold?.at){j.hold.at=P(add(add(A,[0,1,0],.38),D,1.95));if(j.hold.velocity)j.hold.velocity=[0,0,0]}
 else if(!j.end&&(fire||orange)){fireSound(orange?1:0);j.orange=orange;j.flash=t+.16;let h=surfaceHit(P(O),D,165,p)
 // The third-person camera can peek through a doorway while the barrel is still outside.
@@ -118,7 +126,9 @@ if(j.cube?.velocity&&j.hold!==j.cube&&j.cube.at.space===s){
  o.rotation=rot;o.at=P(a);o.velocity=V
 }
 if(j.thrown?.at){let o=j.thrown;pass(o,j.vel,false);let a=pos(o.at);j.vel[1]-=dt*14;let h=raycast(P(a),j.vel.map(x=>x/H(...j.vel)),H(...j.vel)*dt+.37,o);if(h){area(P(a),1.65,32,4);play(boom);j.thrown=null}else o.at=P(add(a,j.vel,dt))}
-if(I.fight&&!(j.bash>t)){if(m.airborne)j.down=true;else{j.combo=j.bash>t-.52?j.combo%3+1:1;j.bash=t+.38;area(at(x,0,z),1.74,j.combo*9,j.combo===3?3:.4);play(boom,1.3-j.combo*.12)}}if(j.down&&m.airborne)m.vy=-36;if(!m.airborne&&(j.down||j.speed< -13)){if(j.down)area(at(),3.5,36,5);j.down=false;j.land=t+.46;play(boom);spawn({at:at(0,-.77),passable:true,'fx/emit':{dust:23,out:4,lasts:.35},ends:t+.16})}j.speed=m.vy
+if(j.connect&&t>=j.connect){j.connect=0;let club=j.club&&j.hold===j.cube&&j.cube?.at
+ let reach=club?1.55:1,hit=area(at(x*reach,0,z*reach),1.74,j.combo*9,j.combo===3?3:.4);if(p.impactTime===t)play(boom,club?.82:1.3-j.combo*.12)}
+if(j.down&&m.airborne)m.vy=-36;if(!m.airborne&&(j.down||j.speed< -13)){if(j.down)area(at(),3.5,36,5);j.down=false;j.land=t+.46;play(boom);spawn({at:at(0,-.77),passable:true,'fx/emit':{dust:23,out:4,lasts:.35},ends:t+.16})}j.speed=m.vy
 if(!j.end&&I.ultimate&&v.charge>=100){v.charge=0;falling=j;j.end=t+3.5;let a=aim(18).slice(1);if(H(...sub(a,A))>16)a=add(A,[x,0,z],6);j.center=a;j.victims=targets().filter(b=>b.o.at&&H(...sub(pos(b.o.at),a))<10);
 for(const b of j.victims)if(!b.fish){
  const o=b.o,u=o.at

@@ -896,3 +896,5 @@ MJ shares a sculpt between the festival and the bridge, with distinct outfits. E
 2026-12-29 — Chell 41 appends Portal, Lego, P-Body and Atlas after Portal 2. Live wardrobe rigs, silent, distinct gun and footstep variants.
 
 2026-12-29 — Infinite Fall radius from 5 to 10 m (my pick), staggered falls. Cast-wide knockout softened into a rising fade and shrinking sync line.
+
+2026-12-29 — All five Chell rigs wind up, step in and recover on F. My pick: +0.55 m reach when swinging a held companion cube, alternate lateral cuts then overhead chop. Keep combo damage and cooldown. Center Lego torso across the belt.
