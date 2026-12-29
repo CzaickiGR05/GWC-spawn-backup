@@ -1,3 +1,4 @@
+import {carry,basis} from './refraction'
 import {transit} from './apertureAudio'
 import {raycast as jackRay} from "lib/ray"
 import {elasticMove} from './sling'
@@ -74,7 +75,7 @@ export function step(own, dt) {
     if(wants>0&&own.jOnBed&&!own.jLeap){own.jLeap={speed:4.65,start:time.now};own.jOnBed=false;bubbles(own.at,9,-.73)}
     wants=stood=0
   }else if (wants > 0 && stood > 0) { go.vy = own.at.space===22&&own.eggTill>time.now?LEAP*1.75:own.voyage.hero===33&&own.lucha?.surge>time.now?LEAP*1.13*Math.sqrt(1.2):own.voyage.hero===17?5.65:own.voyage.hero>=21?LEAP*1.13:LEAP; wants = 0; stood = 0; }
-  else if (go.airborne) { if (go.vy > 0 && hand.jump.released) go.vy *= .5; go.vy -= HEAVY * dt * (own.orbitLow?.21:1); }
+  else if (go.airborne) { if (go.vy > 0 && hand.jump.released && !(own.voyage.hero===41&&own.lab?.sailing)) go.vy *= .5; go.vy -= HEAVY * dt * (own.orbitLow?.21:1); }
   if(own.voyage.hero===38){let j=own.germ||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-31}else if(j.stop>t||j.freeze>t||j.lock>t||j.em>t&&j.sign===2)go.x=go.z=0;else if(j.roll>t||j.combo===2&&j.end>t+.33){let speed=j.roll>t?21:6;go.x=j.dx*speed;go.z=j.dz*speed}}
   if(own.voyage.hero===37){let j=own.clark||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-30}else if(j.stop>t||j.freeze>t||j.em>t&&j.sign===2)go.x=go.z=0;else if(j.roll>t||j.lock>t){let rate=j.roll>t?17:j.lock-t<1.21&&j.lock-t>.77?8:0;go.x=j.dx*rate;go.z=j.dz*rate}}
   if(own.voyage.hero===36){let j=own.mall||{},t=time.now;if(j.down){go.x=go.z=0;go.vy=-29}else if(j.lock>t)go.x=go.z=0;else if(j.roll>t||j.combo===2&&j.end>t+.18){let speed=j.roll>t?17:8;go.x=j.dx*speed;go.z=j.dz*speed}else if(j.em>t&&j.sign===2){let yaw=j.stareYaw??=own.rotation.y,left=j.em-t,ramp=Math.min(1,left/.26,(2.34-left)/.26),speed=.53*ramp*ramp*(3-2*ramp);go.x=Math.sin(yaw)*speed;go.z=Math.cos(yaw)*speed}}
@@ -103,18 +104,23 @@ export function step(own, dt) {
   if(own.voyage.hero===20)hookLedge(own,go,forward)
   if(own.voyage.hero===41&&own.lab?.gates?.length===2){
     const j=own.lab,a=own.at,t=time.now
+    if(j.vector&&(j.launch>t||j.sailing&&go.airborne)){
+      go.x=j.vector[0];go.z=j.vector[2]
+    }else j.sailing=false
     if(!(own.lastGate>t))for(let i=0;i<2;i++){
       const q=j.gates[i],b=j.gates[1-i];if(!q||!b||q.rim?.at?.space!==a.space)continue
       const [u,v,w]=q.n, dx=a.x-q.a[0],dy=a.y-q.a[1],dz=a.z-q.a[2],d=dx*u+dy*v+dz*w
       const side=dx*Math.cos(q.yaw)-dz*Math.sin(q.yaw),up=dy*Math.hypot(u,w)-v*(dx*Math.sin(q.yaw)+dz*Math.cos(q.yaw))
       const approach=-(go.x*u+go.vy*v+go.z*w),flat=Math.abs(v)>.7,wall=Math.abs(b.n[1])<.4
       if(d<-.1||d>(flat?.92:.31)+Math.max(0,approach)*dt||side*side/.54+up*up/1.36>1||approach<(flat?-.01:.02))continue
-      const speed=Math.hypot(go.x,go.vy,go.z),walking=!flat&&wall,angle=b.yaw-q.yaw+Math.PI
-      const offset=walking?-side:0,clearance=wall?.37:1.01
-      own.at=[a.space,b.a[0]+b.n[0]*clearance+offset*Math.cos(b.yaw),b.a[1]+b.n[1]*clearance+(walking?Math.max(-.21,Math.min(.24,up)):0),b.a[2]+b.n[2]*clearance-offset*Math.sin(b.yaw)]
-      if(wall){let look=mainCamera.eye.look;let yaw=walking?look.turn+angle:b.yaw+Math.PI;look.turn=yaw;own.rotation.y=yaw}
-      j.vector=walking?[go.x*Math.cos(angle)+go.z*Math.sin(angle),go.vy,go.z*Math.cos(angle)-go.x*Math.sin(angle)]:b.n.map(x=>x*speed)
-      j.launch=t+(walking?.065:.34);go.vy=j.vector[1];go.airborne=true;own.lastGate=t+.16;j.emerged=t;j.exitGate=b
+      let incoming=[go.x,go.vy,go.z]
+      if(flat&&v>0&&!go.airborne&&go.vy===0)incoming[1]=-Math.sqrt(2*HEAVY*.86)
+      const out=carry(q,b,incoming),[R,U,N]=basis(b),clearance=.36+.64*Math.abs(N[1]),lateral=Math.max(-.46,Math.min(.46,side)),vertical=Math.max(wall?-.22:-.8,Math.min(wall?.22:.8,up))
+      own.at=[a.space,...b.a.map((x,k)=>x+N[k]*clearance-R[k]*lateral+U[k]*vertical)]
+      let look=mainCamera.eye.look,yaw=look.turn,pitch=look.tilt,dir=carry(q,b,[-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)])
+      look.turn=Math.hypot(dir[0],dir[2])>.02?Math.atan2(-dir[0],-dir[2]):b.yaw+Math.PI
+      look.tilt=Math.asin(Math.max(-.995,Math.min(.995,dir[1])));own.rotation.y=look.turn
+      j.vector=out;j.incoming=incoming;j.sailing=true;j.launch=t+(!flat&&wall?.065:.14);go.vy=out[1];go.airborne=true;own.lastGate=t+.1;j.emerged=t;j.exitGate=b
       transit(i,a.space,b,true);break
     }
     if(j.launch>t){go.x=j.vector[0];go.z=j.vector[2]}
