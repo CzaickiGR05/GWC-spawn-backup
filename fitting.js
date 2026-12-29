@@ -174,7 +174,7 @@ function shoot(s,skin,x,y,l){pending.add(skin);let W=canvas.width,H=canvas.heigh
  ctx.drawImage(im,(x-l*.5)*sx,(y-l*.4375)*sy,l*sx,l*.875*sy,0,0,384,336);im.close();if(s.directory){
  let v=ctx.getImageData(110,60,164,160).data,lo=765,hi=0
  for(let n=0;n<v.length;n+=64){let q=v[n]+v[n+1]+v[n+2];lo=Math.min(lo,q);hi=Math.max(hi,q)}
- if(hi-lo<65){s.start=time.now;if(s.i===20)s.age=0;return null}
+ if(i===45&&top>179){j.owner.printError="warming";return}if(hi-lo<65){s.start=time.now;if(s.i===20)s.age=0;return null}
  }return sheet.convertToBlob()
  }).then(file=>{if(s.directory){if(!s.closed&&file?.size)gallery.set(s.i+':'+skin.id+(s.i===38?':knot2':s.i===27?':gold4':s.i===29?':royal73':s.i===28?':bern3':s.i===26?':radiant2':s.i===25?':helenSilk4':s.i===24?':parrWeave3':s.i===20?skin.shaderProfile:''),URL.createObjectURL(file));return}if(!s.closed&&file?.size){if(s.runway){wardrobePrints.set(outfitKey(s.i,skin),URL.createObjectURL(file));s.refresh=true;return}cache.set(skin,URL.createObjectURL(file));if(s.i===19&&s.body?.cut===(skin.visualOverride.summitCut||0))trailPhotos.set(skin.id,cache.get(skin));if(s.i===19&&s.photo?.performer?.cut===(skin.visualOverride.summitCut||0)&&s.photo.previewSkin===skin)trailPhotos.set(skin.id,cache.get(skin));if(s.photo&&(skin.aesir||needsStudio(s.i,skin)))centeredStudio.set(skin,cache.get(skin));if(/^(quint|brody)_/.test(skin.id))amityPortraits.set(skin,cache.get(skin));else if(skin.lehighRefit)lehighReframe.set(skin,cache.get(skin));else forgedBust.set(skin,cache.get(skin));s.refresh=true}else s.failed.add(skin)}).catch(e=>{s.printError=String(e);s.failed.add(skin)}).finally(()=>pending.delete(skin))
 }
@@ -261,7 +261,7 @@ function expose(owner,tiles){
 }
 async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  try{
- if((j.warmed||0)<(j.i===45?1:j.i>=43?6:j.i===42?4:[7,12].includes(j.i)?2:1)){j.warmed=(j.warmed||0)+1;let warm=await createImageBitmap(canvas,{hud:false});warm.close();j.frames=0;return}
+ if((j.warmed||0)<(j.i===45?7:j.i>=43?6:j.i===42?4:[7,12].includes(j.i)?2:1)){j.warmed=(j.warmed||0)+1;let warm=await createImageBitmap(canvas,{hud:false});warm.close();j.frames=0;return}
  let im=await createImageBitmap(canvas,{hud:false});if(job!==j){im.close();return}
  let sheet=new OffscreenCanvas(512,512),ctx=sheet.getContext('2d'),sx=im.width/W,sy=im.height/H
  ctx.drawImage(im,(x-l/2)*sx,(y-l/2)*sy,l*sx,l*sy,0,0,512,512);im.close()
@@ -282,7 +282,7 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  // Crown-to-eye distance in model metres; alternate proportions need their own guides.
  let guide=[.15,.16,.29,.146,.17,.17,.15,.16,.23,.16,.145,.42,.32,.175,.15,.16,.245,.165,.28,.33,.17,.22,.19,.17,.188,.144,.164,.145,.145,.145,.16,.16,.18,.15,.2,.15,.41,.205,.29,.14,.143,.135][i]??.16
  if(i===41&&t.slot>=3)guide=[.215,.38,.45][t.slot-3]
- const unit=512/(frameFor(i,t)[1]*1.18),eye=top+guide*unit*(hat?1.23:1)
+ if(i===45)guide=t.slot===10?.19:t.slot===6||t.slot===7?.16:.133;const unit=512/(frameFor(i,t)[1]*1.18),eye=top+guide*unit*(hat&&i!==45?1.23:1)
  let centers=[],widths=[]
  // Median of cheek/temple scan lines suppresses stray hair tips and separate props.
  for(let y=Math.max(1,Math.round(eye-34));y<Math.min(511,eye+42);y+=2){
@@ -297,7 +297,7 @@ async function capture(j,x,y,l,W,H){let key=keyOf(j.i,j.skin)
  let cropY=Math.max(0,Math.min(512-side,top-side*.069,eye-side*(bot?.5:.4)))
  if(i>=42)cx=256;let cropX=Math.max(0,Math.min(512-side,cx-side/2))
  ctx.drawImage(sheet,cropX,cropY,side,side,0,0,512,512)
- if(hi-lo<(j.i===43||j.i===36||j.i===38?18:70)||top>=288&&![36,38].includes(j.i)){j.owner.printError="blank";return}
+ if(i===45&&top>179){j.owner.printError="warming";return}if(hi-lo<(j.i===43||j.i===36||j.i===38?18:70)||top>=288&&![36,38].includes(j.i)){j.owner.printError="blank";return}
  let file=await sheet.convertToBlob({type:'image/png'});if(job!==j||!file?.size)return
  editions.set(key,{skin:j.skin,src:URL.createObjectURL(file)});revision++;j.owner.refresh=true
  }catch(e){j.owner.printError=String(e)}finally{if(job===j&&j.frames===0){j.busy=false}else if(job===j){if(!editions.has(key))retry.set(key,time.now+.85);retire()}}
