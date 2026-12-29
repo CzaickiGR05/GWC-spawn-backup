@@ -29,8 +29,8 @@ import { move } from "lib/motion/move";
 import {travel as soar} from './wings'
 import {fly} from "./radAir"
 import {solarFlight} from "./solarFlight"
-export const schema = { highFlight:"range", instability:"range", pegLoad:"range", glideTurn:"range", impact:"range",radDown:"button", titleGlide:"range", rosterGlide:"range", footsteps:"range", move: "stick", jump: "button", slow: "button" };
-export const starts = { highFlight:{value:3,min:1,max:5}, instability:{value:.74,min:0,max:1}, pegLoad:{value:.78,min:0,max:1}, glideTurn:{value:2.6,min:1.2,max:5}, impact:{value:.83,min:.25,max:1.5},radDown:["KeyC","ControlLeft","ControlRight","PadB"], titleGlide:{value:.34,min:.18,max:.65}, rosterGlide:{value:.32,min:.12,max:.7}, footsteps:{value:.5,min:0,max:1}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
+export const schema = { runFlex:"range", highFlight:"range", instability:"range", pegLoad:"range", glideTurn:"range", impact:"range",radDown:"button", titleGlide:"range", rosterGlide:"range", footsteps:"range", move: "stick", jump: "button", slow: "button" };
+export const starts = { runFlex:{value:1,min:.45,max:1.35}, highFlight:{value:3,min:1,max:5}, instability:{value:.74,min:0,max:1}, pegLoad:{value:.78,min:0,max:1}, glideTurn:{value:2.6,min:1.2,max:5}, impact:{value:.83,min:.25,max:1.5},radDown:["KeyC","ControlLeft","ControlRight","PadB"], titleGlide:{value:.34,min:.18,max:.65}, rosterGlide:{value:.32,min:.12,max:.7}, footsteps:{value:.5,min:0,max:1}, jump: ["Space", "PadA"], slow: ["ShiftLeft", "PadL3"] };
 const RUN = 5; // meters a second at a full push: a run
 const EASE = 7; // how quickly they come to the speed the stick asks, and to a stop: a second, seven times what is left
 const LEAP = 6.8; // meters a second a jump leaves the ground at
